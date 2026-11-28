@@ -27,6 +27,14 @@ metadata({
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
+	ci = {
+		-- A release Rust build with thin LTO and one codegen unit; the default
+		-- runner's 2 vCPUs and 8 GB are too little.
+		tags = {
+			["linux-amd64"] = "saas-linux-large-amd64",
+			linux = "saas-linux-large-amd64",
+		},
+	},
 	types = { "source" },
 	zoios = true,
 	tags = { "rust", "cli", "tui", "terminal", "multiplexer" },

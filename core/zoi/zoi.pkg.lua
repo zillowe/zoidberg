@@ -45,6 +45,13 @@ metadata({
 	scopes = { "system" },
 	zoios = true,
 	platforms = { "linux-amd64" },
+	ci = {
+		-- A release Rust build: 28 minutes on the default 2-vCPU runner.
+		tags = {
+			["linux-amd64"] = "saas-linux-large-amd64",
+			linux = "saas-linux-large-amd64",
+		},
+	},
 	tags = { "zillowe", "package-manager", "cli" },
 })
 
