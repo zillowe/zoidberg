@@ -1,0 +1,5 @@
+# Follows Arch Linux's rpcbind.
+[rpcbind]
+source = "archpkg"
+archpkg = "rpcbind"
+strip_release = true
