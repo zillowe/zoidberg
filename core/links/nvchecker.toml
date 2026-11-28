@@ -1,0 +1,5 @@
+# Follows Arch Linux's links (Gentoo's Manifest supplies the pinned hash).
+[links]
+source = "archpkg"
+archpkg = "links"
+strip_release = true
