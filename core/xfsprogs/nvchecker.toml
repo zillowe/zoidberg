@@ -1,0 +1,5 @@
+# Follows Arch Linux's xfsprogs.
+[xfsprogs]
+source = "archpkg"
+archpkg = "xfsprogs"
+strip_release = true
