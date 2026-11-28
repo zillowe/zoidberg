@@ -1,0 +1,5 @@
+[oniguruma]
+source = "github"
+github = "kkos/oniguruma"
+use_latest_release = true
+prefix = "v"
