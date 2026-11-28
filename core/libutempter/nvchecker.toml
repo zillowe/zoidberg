@@ -1,0 +1,7 @@
+# Upstream tags releases <version>-alt1.
+[libutempter]
+source = "git"
+git = "https://github.com/altlinux/libutempter.git"
+include_regex = "[\\d.]+-alt1"
+from_pattern = "-alt1"
+to_pattern = ""
