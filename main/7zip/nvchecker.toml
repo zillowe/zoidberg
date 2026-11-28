@@ -1,0 +1,4 @@
+[7zip]
+source = "github"
+github = "ip7z/7zip"
+use_latest_release = true
