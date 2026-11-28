@@ -1,0 +1,5 @@
+# Follows Arch Linux's lua51-lpeg.
+[lua51-lpeg]
+source = "archpkg"
+archpkg = "lua51-lpeg"
+strip_release = true
