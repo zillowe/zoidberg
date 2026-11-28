@@ -1,0 +1,5 @@
+# Follows Arch Linux's nano (Gentoo's Manifest supplies the pinned hash).
+[nano]
+source = "archpkg"
+archpkg = "nano"
+strip_release = true
