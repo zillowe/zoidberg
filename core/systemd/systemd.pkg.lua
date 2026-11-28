@@ -9,7 +9,7 @@ metadata({
 	name = "systemd",
 	repo = "core",
 	version = version,
-	revision = "12",
+	revision = "13",
 	debug = { sub_package = true },
 	description = "System and service manager for Linux",
 	website = "https://systemd.io",
@@ -248,20 +248,32 @@ dependencies({
 })
 
 hooks({
+	-- Hooks run for every sub-package installed, and systemd:libs installs
+	-- early in a new system, before systemd itself, grep or coreutils. So
+	-- the hook only acts once systemctl (the main sub-package) is present,
+	-- and uses no tools beyond the shell.
 	post_install = {
 		[[
-		if [ -x /usr/bin/systemd-machine-id-setup ] && [ ! -f /etc/machine-id ]; then
-			/usr/bin/systemd-machine-id-setup 2>/dev/null || true
+		if [ -x /usr/bin/systemctl ]; then
+			if [ -x /usr/bin/systemd-machine-id-setup ] && [ ! -f /etc/machine-id ]; then
+				/usr/bin/systemd-machine-id-setup 2>/dev/null || true
+			fi
+			if [ -x /usr/bin/systemd-sysusers ]; then
+				/usr/bin/systemd-sysusers 2>/dev/null || true
+			fi
+			if [ -f /etc/shells ]; then
+				listed=no
+				while IFS= read -r line; do
+					[ "$line" = /usr/bin/systemd-home-fallback-shell ] && listed=yes
+				done < /etc/shells
+				[ "$listed" = yes ] ||
+					echo /usr/bin/systemd-home-fallback-shell >> /etc/shells
+			fi
+			# Enabled by default, as Arch does: a login prompt on the
+			# console (getty@tty1), remote mounts, and the user database
+			# socket.
+			systemctl enable getty@.service remote-fs.target systemd-userdbd.socket
 		fi
-		if [ -x /usr/bin/systemd-sysusers ]; then
-			/usr/bin/systemd-sysusers 2>/dev/null || true
-		fi
-		if [ -f /etc/shells ] && ! grep -qe '^/usr/bin/systemd-home-fallback-shell$' /etc/shells; then
-			echo '/usr/bin/systemd-home-fallback-shell' >> /etc/shells
-		fi
-		# Enabled by default, as Arch does: a login prompt on the console
-		# (getty@tty1), remote mounts, and the user database socket.
-		systemctl enable getty@.service remote-fs.target systemd-userdbd.socket
 		]],
 	},
 	post_remove = {

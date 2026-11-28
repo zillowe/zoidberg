@@ -17,7 +17,7 @@ metadata({
 	name = "zoi",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Advanced Package Manager & Environment Orchestrator",
 	website = "https://zillowe.qzz.io/zds/zoi",
@@ -98,7 +98,7 @@ dependencies({
 hooks({
 	post_install = {
 		[[
-		if [ -f /usr/lib/systemd/system/zoid.service ]; then
+		if [ -f /usr/lib/systemd/system/zoid.service ] && [ -x /usr/bin/systemctl ]; then
 			systemctl enable zoid.service
 		fi
 		]],
