@@ -187,6 +187,37 @@
         "test": []
       }
     },
+    "@core/b43-fwcutter": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "021",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Firmware extractor for the b43 kernel module",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/base": {
       "repo": "core",
       "repo_type": "official",
@@ -413,6 +444,61 @@
         "test": []
       }
     },
+    "@core/btrfs-progs": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "7.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Btrfs filesystem utilities",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libgcrypt",
+          "zoi:@core/lzo",
+          "zoi:@core/systemd:libs",
+          "zoi:@core/util-linux:libs",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd",
+          "zoi:@core/python:for the libbtrfsutil Python bindings",
+          "zoi:@core/e2fsprogs:for btrfs-convert"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:asciidoc",
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:e2fsprogs",
+              "pacman:gcc",
+              "pacman:libgcrypt",
+              "pacman:lzo",
+              "pacman:make",
+              "pacman:pkgconf",
+              "pacman:python",
+              "pacman:python-setuptools",
+              "pacman:python-sphinx",
+              "pacman:python-sphinx_rtd_theme",
+              "pacman:systemd",
+              "pacman:util-linux",
+              "pacman:xmlto",
+              "pacman:xz",
+              "pacman:zlib",
+              "pacman:zstd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/bubblewrap": {
       "repo": "core",
       "repo_type": "official",
@@ -630,6 +716,42 @@
         "test": []
       }
     },
+    "@core/cracklib": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.10.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Password Checking Library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:tar",
+              "pacman:xz",
+              "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/cryptsetup": {
       "repo": "core",
       "repo_type": "official",
@@ -772,6 +894,119 @@
               "pacman:patch",
               "pacman:pkgconf",
               "pacman:sqlite",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/dash": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.5.13.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "POSIX compliant shell that aims to be as small as possible",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libedit"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:autoconf",
+              "pacman:automake",
+              "pacman:gcc",
+              "pacman:libedit",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/db": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "6.2.32",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The Berkeley DB embedded database system",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:autoconf",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libtool",
+              "pacman:make",
+              "pacman:patch",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/db5.3": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "5.3.28",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The Berkeley DB embedded database system v5.3",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:autoconf",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libtool",
+              "pacman:make",
+              "pacman:patch",
               "pacman:tar"
             ]
           }
@@ -924,7 +1159,7 @@
       "repo_type": "official",
       "version": "2.03.44",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Device mapper userspace library and tools",
       "scope": "system",
       "scopes": [
@@ -935,6 +1170,8 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/gcc:libgcc",
           "zoi:@core/glibc",
           "zoi:@core/systemd:libs"
         ],
@@ -943,11 +1180,16 @@
             "type": "source",
             "packages": [
               "pacman:base-devel",
+              "pacman:bash",
               "pacman:curl",
               "pacman:gcc",
+              "pacman:libaio",
               "pacman:make",
               "pacman:pkgconf",
-              "pacman:systemd"
+              "pacman:readline",
+              "pacman:systemd",
+              "pacman:thin-provisioning-tools",
+              "pacman:util-linux"
             ]
           }
         ],
@@ -982,6 +1224,105 @@
               "pacman:make",
               "pacman:tar",
               "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/ding-libs": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.7.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "\"DING is not GNU\" helper libraries for SSSD and FreeIPA",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:check",
+              "pacman:doxygen",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/dmraid": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.0.0.rc16.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Device mapper RAID interface",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/device-mapper",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:autoconf",
+              "pacman:automake",
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:device-mapper",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:patch"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/dnssec-anchors": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "20250524",
+      "epoch": 0,
+      "revision": "1",
+      "description": "DNSSEC trust anchors for the root zone",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:coreutils"
             ]
           }
         ],
@@ -1608,12 +1949,47 @@
         "test": []
       }
     },
+    "@core/gc": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "8.2.12",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A garbage collector for C and C++",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/gcc": {
       "repo": "core",
       "repo_type": "official",
       "version": "16.2.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "The GNU Compiler Collection - C and C++ frontends and runtimes",
       "scope": "system",
       "scopes": [
@@ -1828,12 +2204,67 @@
         "test": []
       }
     },
+    "@core/glib2": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.90.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Low level core library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "devel"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:dbus",
+              "pacman:gcc",
+              "pacman:gettext",
+              "pacman:gobject-introspection",
+              "pacman:libelf",
+              "pacman:libffi",
+              "pacman:meson",
+              "pacman:ninja",
+              "pacman:patch",
+              "pacman:pcre2",
+              "pacman:pkgconf",
+              "pacman:python",
+              "pacman:python-docutils",
+              "pacman:python-packaging",
+              "pacman:shared-mime-info",
+              "pacman:tar",
+              "pacman:util-linux",
+              "pacman:util-linux-libs",
+              "pacman:xz",
+              "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/glibc": {
       "repo": "core",
       "repo_type": "official",
       "version": "2.44",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "GNU C Library for Parlex Linux",
       "scope": "system",
       "scopes": [
@@ -1851,7 +2282,8 @@
       "dependencies": {
         "runtime": [
           "zoi:@core/filesystem",
-          "zoi:@core/iana-etc"
+          "zoi:@core/iana-etc",
+          "zoi:@core/linux-api-headers"
         ],
         "build": [
           {
@@ -2069,6 +2501,46 @@
         "test": []
       }
     },
+    "@core/gpgme": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.3.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "C wrapper library for GnuPG",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/gnupg",
+          "zoi:@core/libassuan",
+          "zoi:@core/libgpg-error"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:bzip2",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:gnupg",
+              "pacman:libassuan",
+              "pacman:libgpg-error",
+              "pacman:make",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/gpm": {
       "repo": "core",
       "repo_type": "official",
@@ -2229,6 +2701,101 @@
         "test": []
       }
     },
+    "@core/gssproxy": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.9.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "GSSAPI Proxy",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/ding-libs",
+          "zoi:@core/glibc",
+          "zoi:@core/krb5",
+          "zoi:@core/libverto",
+          "zoi:@core/popt",
+          "zoi:@core/systemd:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:ding-libs",
+              "pacman:docbook-xsl",
+              "pacman:doxygen",
+              "pacman:gcc",
+              "pacman:krb5",
+              "pacman:libverto",
+              "pacman:libxslt",
+              "pacman:make",
+              "pacman:pkgconf",
+              "pacman:po4a",
+              "pacman:popt",
+              "pacman:systemd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/guile": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.0.11",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Portable, embeddable Scheme implementation written in C",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gc",
+          "zoi:@core/glibc",
+          "zoi:@core/gmp",
+          "zoi:@core/libffi",
+          "zoi:@core/libunistring",
+          "zoi:@core/libxcrypt",
+          "zoi:@core/ncurses",
+          "zoi:@core/readline"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gc",
+              "pacman:gcc",
+              "pacman:gmp",
+              "pacman:libffi",
+              "pacman:libunistring",
+              "pacman:libxcrypt",
+              "pacman:make",
+              "pacman:ncurses",
+              "pacman:readline",
+              "pacman:tar",
+              "pacman:texinfo",
+              "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/gzip": {
       "repo": "core",
       "repo_type": "official",
@@ -2257,6 +2824,39 @@
               "pacman:make",
               "pacman:tar",
               "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/hdparm": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "9.65",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A shell utility for manipulating Linux IDE drive/driver parameters",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:patch"
             ]
           }
         ],
@@ -2557,6 +3157,41 @@
         "test": []
       }
     },
+    "@core/iw": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "6.17",
+      "epoch": 0,
+      "revision": "1",
+      "description": "nl80211 based CLI configuration utility for wireless devices",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libnl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:libnl",
+              "pacman:linux-api-headers",
+              "pacman:make",
+              "pacman:pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/jansson": {
       "repo": "core",
       "repo_type": "official",
@@ -2619,6 +3254,41 @@
               "pacman:base-devel",
               "pacman:gcc",
               "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/jfsutils": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.1.15",
+      "epoch": 0,
+      "revision": "1",
+      "description": "JFS filesystem utilities",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/util-linux:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:patch",
+              "pacman:util-linux"
             ]
           }
         ],
@@ -2823,6 +3493,76 @@
         "test": []
       }
     },
+    "@core/ldns": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.9.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Fast DNS library supporting recent RFCs",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/dnssec-anchors",
+          "zoi:@core/openssl",
+          "zoi:@core/libpcap: ldns-dpa tool"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:libpcap",
+              "pacman:make",
+              "pacman:openssl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/leancrypto": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.9.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Lean cryptographic library usable for bare-metal environments",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:meson",
+              "pacman:ninja",
+              "pacman:tar",
+              "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/less": {
       "repo": "core",
       "repo_type": "official",
@@ -2853,6 +3593,38 @@
               "pacman:make",
               "pacman:ncurses",
               "pacman:pcre2"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libaio": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.3.113",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The Linux-native asynchronous I/O facility (aio) library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
             ]
           }
         ],
@@ -3312,6 +4084,41 @@
               "pacman:gcc",
               "pacman:libunistring",
               "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libinih": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "62",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A simple .INI file parser written in C",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:meson",
+              "pacman:ninja"
             ]
           }
         ],
@@ -3970,6 +4777,54 @@
         "test": []
       }
     },
+    "@core/libsecret": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.21.8.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library for storing and retrieving passwords and other secrets",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glib2",
+          "zoi:@core/glibc",
+          "zoi:@core/libgcrypt",
+          "zoi:@core/tpm2-tss"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:bash-completion",
+              "pacman:curl",
+              "pacman:docbook-xsl",
+              "pacman:gcc",
+              "pacman:glib2",
+              "pacman:glib2-devel",
+              "pacman:gobject-introspection",
+              "pacman:libgcrypt",
+              "pacman:libxslt",
+              "pacman:meson",
+              "pacman:ninja",
+              "pacman:pkgconf",
+              "pacman:tar",
+              "pacman:tpm2-tss",
+              "pacman:vala",
+              "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/libssh2": {
       "repo": "core",
       "repo_type": "official",
@@ -4143,6 +4998,38 @@
         "test": []
       }
     },
+    "@core/liburcu": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.15.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "LGPLv2.1 userspace RCU (read-copy-update) library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/liburing": {
       "repo": "core",
       "repo_type": "official",
@@ -4272,6 +5159,40 @@
         "test": []
       }
     },
+    "@core/libverto": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.3.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Main event loop abstraction library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libevent"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:libevent",
+              "pacman:make",
+              "pacman:pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/libvterm": {
       "repo": "core",
       "repo_type": "official",
@@ -4382,12 +5303,61 @@
         "test": []
       }
     },
+    "@core/links": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.30",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A text WWW browser, similar to Lynx",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/brotli",
+          "zoi:@core/bzip2",
+          "zoi:@core/glibc",
+          "zoi:@core/gpm",
+          "zoi:@core/libevent",
+          "zoi:@core/openssl",
+          "zoi:@core/xz",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:autoconf",
+              "pacman:automake",
+              "pacman:brotli",
+              "pacman:bzip2",
+              "pacman:gcc",
+              "pacman:gpm",
+              "pacman:libevent",
+              "pacman:make",
+              "pacman:openssl",
+              "pacman:xz",
+              "pacman:zlib",
+              "pacman:zstd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/linux": {
       "repo": "core",
       "repo_type": "official",
       "version": "7.3.6.parlex.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "3",
       "description": "The Linux kernel and modules (Parlex Linux)",
       "scope": "system",
       "scopes": [
@@ -4437,6 +5407,38 @@
               "pacman:xz",
               "pacman:zlib",
               "pacman:zstd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/linux-api-headers": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "7.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Kernel headers sanitized for use in userspace",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:rsync",
+              "pacman:xz"
             ]
           }
         ],
@@ -4566,6 +5568,43 @@
         "test": []
       }
     },
+    "@core/logrotate": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.22.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Rotates system logs automatically",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/acl",
+          "zoi:@core/glibc",
+          "zoi:@core/gzip",
+          "zoi:@core/popt"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:acl",
+              "pacman:gcc",
+              "pacman:gzip",
+              "pacman:make",
+              "pacman:popt"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/lua": {
       "repo": "core",
       "repo_type": "official",
@@ -4667,6 +5706,52 @@
         "test": []
       }
     },
+    "@core/lvm2": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.03.44",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Logical Volume Manager 2 utilities",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/device-mapper",
+          "zoi:@core/glibc",
+          "zoi:@core/libaio",
+          "zoi:@core/readline",
+          "zoi:@core/systemd:libs",
+          "zoi:@core/thin-provisioning-tools",
+          "zoi:@core/util-linux:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:bash",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libaio",
+              "pacman:make",
+              "pacman:pkgconf",
+              "pacman:readline",
+              "pacman:systemd",
+              "pacman:thin-provisioning-tools",
+              "pacman:util-linux"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/lz4": {
       "repo": "core",
       "repo_type": "official",
@@ -4694,6 +5779,38 @@
               "pacman:gcc",
               "pacman:meson",
               "pacman:ninja"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/lzo": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.10",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Portable lossless data compression library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
             ]
           }
         ],
@@ -4877,6 +5994,43 @@
         "test": []
       }
     },
+    "@core/mdadm": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A tool for managing/monitoring Linux md device arrays, also known as Software RAID",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/systemd",
+          "zoi:@core/bash:for the mdcheck script"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:man-db",
+              "pacman:pkgconf",
+              "pacman:systemd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/mpdecimal": {
       "repo": "core",
       "repo_type": "official",
@@ -4981,6 +6135,41 @@
         "test": []
       }
     },
+    "@core/nano": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "9.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Pico editor clone with enhancements",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/file",
+          "zoi:@core/glibc",
+          "zoi:@core/ncurses"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:file",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:ncurses"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/ncurses": {
       "repo": "core",
       "repo_type": "official",
@@ -5017,6 +6206,37 @@
         "test": []
       }
     },
+    "@core/net-tools": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.10",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Configuration tools for Linux networking",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/nettle": {
       "repo": "core",
       "repo_type": "official",
@@ -5046,6 +6266,58 @@
               "pacman:gmp",
               "pacman:make",
               "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/nfs-utils": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.2.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Support programs for Network File Systems",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "nfsidmap"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:device-mapper",
+              "pacman:e2fsprogs",
+              "pacman:gcc",
+              "pacman:keyutils",
+              "pacman:krb5",
+              "pacman:libcap",
+              "pacman:libevent",
+              "pacman:libnl",
+              "pacman:libtirpc",
+              "pacman:libxml2",
+              "pacman:make",
+              "pacman:openldap",
+              "pacman:pkgconf",
+              "pacman:readline",
+              "pacman:rpcsvc-proto",
+              "pacman:sqlite",
+              "pacman:systemd",
+              "pacman:util-linux"
             ]
           }
         ],
@@ -5099,6 +6371,43 @@
         "test": []
       }
     },
+    "@core/nilfs-utils": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.3.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A log-structured file system supporting continuous snapshotting (userspace utils)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/util-linux:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:autoconf",
+              "pacman:automake",
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libtool",
+              "pacman:make",
+              "pacman:util-linux"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/npth": {
       "repo": "core",
       "repo_type": "official",
@@ -5128,6 +6437,44 @@
               "pacman:gcc",
               "pacman:make",
               "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/nspr": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.41",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Netscape Portable Runtime",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:autoconf",
+              "pacman:automake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:patch",
+              "pacman:tar",
+              "pacman:zip"
             ]
           }
         ],
@@ -5315,6 +6662,46 @@
               "pacman:gcc",
               "pacman:make",
               "pacman:patch",
+              "pacman:perl",
+              "pacman:tar",
+              "pacman:zlib",
+              "pacman:zstd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/openssl-3": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.5.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The Open Source toolkit for cryptography and Transport Layer Security; Version 3.5 LTS",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/brotli",
+          "zoi:@core/glibc",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:brotli",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
               "pacman:perl",
               "pacman:tar",
               "pacman:zlib",
@@ -5593,6 +6980,52 @@
               "pacman:make",
               "pacman:tar",
               "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/pcre": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "8.45",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A deprecated library that implements Perl 5-style regular expressions",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/bzip2",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/readline",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:autoconf",
+              "pacman:automake",
+              "pacman:bzip2",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libtool",
+              "pacman:make",
+              "pacman:patch",
+              "pacman:readline",
+              "pacman:tar",
+              "pacman:zlib"
             ]
           }
         ],
@@ -5878,6 +7311,81 @@
         "test": []
       }
     },
+    "@core/ppp": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.5.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A daemon which implements the Point-to-Point Protocol for dial-up networking",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libpcap",
+          "zoi:@core/libxcrypt",
+          "zoi:@core/openssl",
+          "zoi:@core/systemd:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:libpcap",
+              "pacman:libxcrypt",
+              "pacman:make",
+              "pacman:openssl",
+              "pacman:pkgconf",
+              "pacman:systemd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/pptpclient": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.10.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Client for the proprietary Microsoft Point-to-Point Tunneling Protocol, PPTP.",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/iproute2",
+          "zoi:@core/perl",
+          "zoi:@core/ppp"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/procps-ng": {
       "repo": "core",
       "repo_type": "official",
@@ -6111,6 +7619,40 @@
         "test": []
       }
     },
+    "@core/python-packaging": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "26.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Core utilities for Python packages",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-flit-core",
+              "pacman:python-installer",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/python-pefile": {
       "repo": "core",
       "repo_type": "official",
@@ -6284,6 +7826,113 @@
               "pacman:ncurses",
               "pacman:patch",
               "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/rpcbind": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.3.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "portmap replacement which supports RPC over various protocols",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libtirpc",
+          "zoi:@core/systemd:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:libtirpc",
+              "pacman:make",
+              "pacman:patch",
+              "pacman:pkgconf",
+              "pacman:systemd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/s-nail": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "14.9.25",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Environment for sending and receiving mail",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/krb5",
+          "zoi:@core/libidn2",
+          "zoi:@core/openssl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:krb5",
+              "pacman:libidn2",
+              "pacman:make",
+              "pacman:openssl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/sdparm": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.12",
+      "epoch": 0,
+      "revision": "1",
+      "description": "An utility similar to hdparm but for SCSI devices",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
             ]
           }
         ],
@@ -6493,6 +8142,45 @@
         "test": []
       }
     },
+    "@core/syslinux": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "6.04.pre3.r3.g05ac953c",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Collection of boot loaders that boot from FAT, ext2/3/4 and btrfs filesystems, from CDs and via PXE",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/util-linux: For isohybrid",
+          "zoi:@core/efibootmgr: For EFI support",
+          "zoi:@core/dosfstools: For EFI support"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:asciidoc",
+              "pacman:gcc",
+              "pacman:git",
+              "pacman:lib32-glibc",
+              "pacman:make",
+              "pacman:nasm",
+              "pacman:python",
+              "pacman:upx"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/systemd": {
       "repo": "core",
       "repo_type": "official",
@@ -6686,6 +8374,43 @@
               "pacman:perl",
               "pacman:tar",
               "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/thin-provisioning-tools": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.3.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Suite of tools for manipulating the metadata of the dm-thin device-mapper target",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/systemd:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:clang",
+              "pacman:curl",
+              "pacman:device-mapper",
+              "pacman:pkgconf",
+              "pacman:rust",
+              "pacman:systemd"
             ]
           }
         ],
@@ -7038,6 +8763,45 @@
         "test": []
       }
     },
+    "@core/unixodbc": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.3.14",
+      "epoch": 0,
+      "revision": "1",
+      "description": "ODBC is an open specification for providing application developers with a predictable API with which to access Data Sources",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libtool",
+          "zoi:@core/readline"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:autoconf",
+              "pacman:automake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libtool",
+              "pacman:make",
+              "pacman:readline",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/usbutils": {
       "repo": "core",
       "repo_type": "official",
@@ -7331,6 +9095,128 @@
         "test": []
       }
     },
+    "@core/wireless-regdb": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2026.09.03",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Central Regulatory Domain Database",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/iw"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gzip",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/wpa_supplicant": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.12",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A utility providing key negotiation for WPA wireless networks",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/dbus",
+          "zoi:@core/glibc",
+          "zoi:@core/libnl",
+          "zoi:@core/openssl",
+          "zoi:@core/readline"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:dbus",
+              "pacman:docbook-sgml",
+              "pacman:docbook-utils",
+              "pacman:gcc",
+              "pacman:libnl",
+              "pacman:make",
+              "pacman:openssl",
+              "pacman:perl-sgmls",
+              "pacman:pkgconf",
+              "pacman:readline"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/xfsprogs": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "7.2.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "XFS filesystem utilities",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/device-mapper",
+          "zoi:@core/libedit",
+          "zoi:@core/libinih",
+          "zoi:@core/liburcu",
+          "zoi:@core/util-linux:libs",
+          "zoi:@core/icu:for xfs_scrub"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:device-mapper",
+              "pacman:gcc",
+              "pacman:icu",
+              "pacman:libedit",
+              "pacman:libinih",
+              "pacman:liburcu",
+              "pacman:make",
+              "pacman:pkgconf",
+              "pacman:systemd",
+              "pacman:util-linux",
+              "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/xxhash": {
       "repo": "core",
       "repo_type": "official",
@@ -7441,9 +9327,9 @@
     "@core/zoi": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.29.23",
+      "version": "1.29.25",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Advanced Package Manager & Environment Orchestrator",
       "scope": "system",
       "scopes": [
