@@ -1,0 +1,5 @@
+# Follows Arch Linux's guile.
+[guile]
+source = "archpkg"
+archpkg = "guile"
+strip_release = true

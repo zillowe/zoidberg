@@ -1,0 +1,164 @@
+local version = ZOI.VERSION or "3.0.11"
+local sha512 = "46066f627d1d98f32b8d30a9b95874da95c8a33f1f7a4a02d30b11b295dd58c9c0a9d3ab1a450f761c9637bb684d100ed3193055c3537f53ab59e4cb872a07a0"
+-- The hash matches Gentoo's Manifest (sha512). Arch Linux builds the
+-- .tar.gz of the same release; upstream signs both, and the .tar.xz is
+-- smaller.
+-- Release signing key (Ludovic Courtès), one of Arch Linux's validpgpkeys.
+-- It has since expired; signatures are checked against the key as it was
+-- when the release was signed.
+local signing_key = "3CE464558A84FDC69DB40CFB090B11993D9AEBB5"
+local series = version:match("^(%d+%.%d+)")
+
+metadata({
+	name = "guile",
+	repo = "core",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "Portable, embeddable Scheme implementation written in C",
+	website = "https://www.gnu.org/software/guile/",
+	-- libguile and the Scheme modules are LGPL-3.0-or-later, the programs
+	-- GPL-3.0-or-later (Arch Linux lists the legacy "GPL").
+	license = "LGPL-3.0-or-later AND GPL-3.0-or-later",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "Free Software Foundation",
+		website = "https://www.fsf.org",
+	},
+	bins = {
+		"guild",
+		"guile",
+		"guile-config",
+		"guile-snarf",
+		"guile-tools",
+	},
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:base-devel",
+					"pacman:curl",
+					"pacman:gc",
+					"pacman:gcc",
+					"pacman:gmp",
+					"pacman:libffi",
+					"pacman:libunistring",
+					"pacman:libxcrypt",
+					"pacman:make",
+					"pacman:ncurses",
+					"pacman:readline",
+					"pacman:tar",
+					"pacman:texinfo",
+					"pacman:xz",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/gc",
+			"zoi:@core/glibc",
+			"zoi:@core/gmp",
+			"zoi:@core/libffi",
+			"zoi:@core/libunistring",
+			"zoi:@core/libxcrypt",
+			"zoi:@core/ncurses",
+			-- The (ice-9 readline) extension links libreadline; Arch Linux
+			-- leaves it out of depends because readline is always there.
+			"zoi:@core/readline",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+local opts = { check = true, env = { VER = version, SHA512 = sha512, SERIES = series } }
+
+function prepare()
+	local tarball = "guile-" .. version .. ".tar.xz"
+	cmd(
+		[[
+		fetch() {
+			for base in \
+				"https://ftpmirror.gnu.org/gnu/guile" \
+				"https://mirrors.kernel.org/gnu/guile" \
+				"https://ftp.gnu.org/gnu/guile"; do
+				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
+			done
+			return 1
+		}
+		fetch "guile-$VER.tar.xz"
+		fetch "guile-$VER.tar.xz.sig"
+		echo "$SHA512  guile-$VER.tar.xz" | sha512sum -c -
+	]],
+		opts
+	)
+	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
+	if not verifySignature(tarball, tarball .. ".sig", key) then
+		error("bad upstream signature on " .. tarball)
+	end
+	cmd([[tar -xf "guile-$VER.tar.xz"]], opts)
+end
+
+function build()
+	-- Options follow Arch Linux's PKGBUILD; the libtool edit prevents
+	-- overlinking.
+	cmd(
+		[[
+		cd "guile-$VER"
+		./configure \
+			--prefix=/usr \
+			--disable-static \
+			--disable-error-on-warning
+		sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
+		make -j"$(nproc)"
+	]],
+		opts
+	)
+end
+
+function package()
+	-- As Arch Linux, without the GDB helper script next to the library,
+	-- libtool archives (makepkg's !libtool) and the info directory file,
+	-- which texinfo's hook regenerates.
+	cmd(
+		[[
+		make -C "guile-$VER" DESTDIR="$ROOT" install
+		rm "$ROOT"/usr/lib/libguile-$SERIES.so.*-gdb.scm
+		find "$ROOT/usr/lib" -name '*.la' -delete
+		rm -f "$ROOT/usr/share/info/dir"
+	]],
+		opts
+	)
+
+	local src = "guile-" .. version
+	zlicense(src .. "/COPYING")
+	zlicense(src .. "/COPYING.LESSER")
+end
+
+function test()
+	-- The staged library and modules, not ones the build host may have
+	-- installed.
+	cmd(
+		[[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		export GUILE_LOAD_PATH="$ROOT/usr/share/guile/$SERIES"
+		export GUILE_LOAD_COMPILED_PATH="$ROOT/usr/lib/guile/$SERIES/ccache"
+		"$ROOT/usr/bin/guile" --no-auto-compile -c '(display (+ 1 2))' | grep -qx 3
+	]],
+		opts
+	)
+	return true
+end
