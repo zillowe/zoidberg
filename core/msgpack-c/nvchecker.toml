@@ -1,0 +1,5 @@
+# Follows Arch Linux's msgpack-c.
+[msgpack-c]
+source = "archpkg"
+archpkg = "msgpack-c"
+strip_release = true
