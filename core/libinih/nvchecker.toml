@@ -1,0 +1,5 @@
+# Follows Arch Linux's libinih.
+[libinih]
+source = "archpkg"
+archpkg = "libinih"
+strip_release = true

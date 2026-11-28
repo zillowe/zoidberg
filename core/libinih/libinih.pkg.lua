@@ -1,0 +1,111 @@
+local version = ZOI.VERSION or "62"
+local sha512 =
+	"206ddfaa55d29396c3a44f8d1dfcf578c5ebf892e81fe875cd6b4ec2af5cccf400ca13fc6585b6d8232bd122bd8aef7522bfc83898b5609b29c20bad9390ee02"
+-- Upstream publishes no signature; this is GitHub's archive of the r62 tag
+-- (the commit Arch Linux builds), pinned by hash. The hash matches Gentoo's
+-- Manifest and Alpine Linux's APKBUILD (sha512).
+
+metadata({
+	name = "libinih",
+	repo = "core",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "A simple .INI file parser written in C",
+	website = "https://github.com/benhoyt/inih",
+	git = "https://github.com/benhoyt/inih",
+	license = "BSD-3-Clause",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "Ben Hoyt",
+		website = "https://github.com/benhoyt",
+	},
+	provides = { "libinih.so", "libINIReader.so" },
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:base-devel",
+					"pacman:curl",
+					"pacman:gcc",
+					"pacman:meson",
+					"pacman:ninja",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/gcc:libgcc",
+			"zoi:@core/gcc:libstdc++",
+			"zoi:@core/glibc",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+
+function prepare()
+	-- The archive unpacks to inih-r<version>.
+	cmd(
+		[[
+		curl -sSfL --retry 3 --retry-all-errors \
+			"https://github.com/benhoyt/inih/archive/r$VER.tar.gz" \
+			-o "inih-$VER.tar.gz"
+		echo "$SHA512  inih-$VER.tar.gz" | sha512sum -c -
+		tar -xf "inih-$VER.tar.gz"
+	]],
+		opts
+	)
+end
+
+function build()
+	-- Options follow Arch Linux's PKGBUILD: shared libraries, installed
+	-- with their pkg-config files, and the C++ INIReader.
+	cmd(
+		[[
+		meson setup "inih-r$VER" build \
+			--prefix=/usr \
+			--buildtype=release \
+			-Ddefault_library=shared \
+			-Ddistro_install=true \
+			-Dwith_INIReader=true
+		meson compile -C build -j"$(nproc)"
+	]],
+		opts
+	)
+end
+
+function package()
+	cmd([[DESTDIR="$ROOT" meson install -C build]], opts)
+
+	local src = "inih-r" .. version
+	zdoc(src .. "/README.md")
+	zlicense(src .. "/LICENSE.txt")
+end
+
+function test()
+	cmd(
+		[[
+		test -f "$ROOT/usr/include/ini.h"
+		test -e "$ROOT/usr/lib/libinih.so.0"
+		test -e "$ROOT/usr/lib/libINIReader.so.0"
+	]],
+		opts
+	)
+	return true
+end
