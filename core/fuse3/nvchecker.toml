@@ -1,0 +1,6 @@
+[fuse3]
+source = "github"
+github = "libfuse/libfuse"
+use_max_tag = true
+include_regex = "fuse-3\\.[\\d\\.]+"
+prefix = "fuse-"
