@@ -1,0 +1,10 @@
+name: syslinux-update
+description: Updating syslinux...
+platforms: ["linux"]
+trigger:
+  packages: ["syslinux"]
+  operation: ["upgrade"]
+action:
+  when: PostTransaction
+  exec: |
+    /usr/bin/syslinux-install_update -s

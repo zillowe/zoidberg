@@ -1,0 +1,6 @@
+# Follows the syslinux git snapshot Arch Linux packages
+# (<tag>.r<commits>.g<commit>); the commit is pinned in the recipe.
+[syslinux]
+source = "archpkg"
+archpkg = "syslinux"
+strip_release = true
