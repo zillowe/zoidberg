@@ -1,0 +1,4 @@
+[most]
+source = "regex"
+url = "https://www.jedsoft.org/releases/most/"
+regex = 'most-([\d.]+)\.tar\.gz"'
