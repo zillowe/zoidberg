@@ -1,0 +1,5 @@
+# Follows Arch Linux's llhttp.
+[llhttp]
+source = "archpkg"
+archpkg = "llhttp"
+strip_release = true
