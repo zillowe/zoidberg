@@ -1,0 +1,5 @@
+# Follows Arch Linux's iw (Gentoo's Manifest supplies the pinned hash).
+[iw]
+source = "archpkg"
+archpkg = "iw"
+strip_release = true
