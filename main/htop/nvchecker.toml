@@ -1,0 +1,4 @@
+[htop]
+source = "github"
+github = "htop-dev/htop"
+use_latest_release = true
