@@ -1,0 +1,5 @@
+# Follows Arch Linux's hdparm.
+[hdparm]
+source = "archpkg"
+archpkg = "hdparm"
+strip_release = true
