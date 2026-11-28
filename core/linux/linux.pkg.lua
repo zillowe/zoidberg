@@ -11,12 +11,22 @@ local patch_sha512 =
 	"770a0396e3f27d534e2f53ab210a6c57cda26ac400112e544d557588978f0f6641676311ab4001f416e53bb21706228303ae3f061330b3a972c3d5630e27ee1e"
 -- Greg Kroah-Hartman signs the kernel.org tarballs
 local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
+-- The Parlex patchset (Arch's linux-v<upstream>-arch1 patch with Parlex's
+-- EXTRAVERSION), downloaded from the release of the Parlex kernel repository
+-- (https://gitlab.com/zillowe/zillowex/parlex/linux/kernel) and checked
+-- against this hash. The release tag is the version with a "-" before
+-- "parlex": 7.3.6.parlex.1 -> v7.3.6-parlex.1.
+local parlex_tag = "v" .. string.gsub(version, "%.parlex%.", "-parlex.")
+local parlex_patch_sha512 =
+	"fbdeba194b87f8e6b392d10d83bd88e0757eafaca0ef5b53775a1382b5cae0f3cf9ee5411433aeea01ab0593f663de805fab4ed4b4cf9eed24984da2bebcd1ab"
+local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/"
+	.. parlex_tag
 
 metadata({
 	name = "linux",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "The Linux kernel and modules (Parlex Linux)",
 	website = "https://kernel.org",
 	license = "GPL-2.0-only",
@@ -129,6 +139,9 @@ local opts = {
 		BASE = base_ver,
 		BASE_SHA512 = base_sha512,
 		PATCH_SHA512 = patch_sha512,
+		PARLEX_TAG = parlex_tag,
+		PARLEX_SHA512 = parlex_patch_sha512,
+		PARLEX_RELEASE = parlex_release,
 	},
 }
 
@@ -165,6 +178,9 @@ function prepare()
 			fetch "patch-$UPSTREAM.xz"
 			echo "$PATCH_SHA512  patch-$UPSTREAM.xz" | sha512sum -c -
 		fi
+		curl -sSfL --retry 3 --retry-all-errors \
+			"$PARLEX_RELEASE/linux-$PARLEX_TAG.patch" -o "linux-$PARLEX_TAG.patch"
+		echo "$PARLEX_SHA512  linux-$PARLEX_TAG.patch" | sha512sum -c -
 		# kernel.org signs the uncompressed tar.
 		xz -dk "linux-$BASE.tar.xz"
 	]],
@@ -184,9 +200,10 @@ function prepare()
 			xz -dc "patch-$UPSTREAM.xz" | patch -d "linux-$UPSTREAM" -Np1 -s
 		fi
 		cd "linux-$UPSTREAM"
-		# Arch's linux-v<upstream>-arch1 patch (i915 eDP wake, the
-		# unprivileged_userns_clone sysctl) with Parlex's EXTRAVERSION.
-		patch -Np1 -i "$PKGLUADIR/patches/0001-parlexlinux.patch"
+		# The Parlex patchset: Arch's linux-v<upstream>-arch1 patch (i915 eDP
+		# wake, the unprivileged_userns_clone sysctl) with Parlex's
+		# EXTRAVERSION.
+		patch -Np1 -i "../linux-$PARLEX_TAG.patch"
 
 		# Arch's config.x86_64 with Parlex's hostname and panic QR-code URL.
 		# LOCALVERSION stays empty as in Arch; the version suffix comes from
