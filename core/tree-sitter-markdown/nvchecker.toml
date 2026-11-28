@@ -1,0 +1,5 @@
+# Follows Arch Linux's tree-sitter-markdown.
+[tree-sitter-markdown]
+source = "archpkg"
+archpkg = "tree-sitter-markdown"
+strip_release = true
