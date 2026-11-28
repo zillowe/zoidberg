@@ -1,0 +1,5 @@
+# Follows Arch Linux's dnssec-anchors.
+[dnssec-anchors]
+source = "archpkg"
+archpkg = "dnssec-anchors"
+strip_release = true
