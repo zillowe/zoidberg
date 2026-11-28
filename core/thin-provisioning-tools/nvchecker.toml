@@ -1,0 +1,5 @@
+# Follows Arch Linux's thin-provisioning-tools.
+[thin-provisioning-tools]
+source = "archpkg"
+archpkg = "thin-provisioning-tools"
+strip_release = true
