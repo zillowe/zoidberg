@@ -1,0 +1,5 @@
+# Info-ZIP has not released since 6.0 (2009); follows Arch Linux's unzip.
+[unzip]
+source = "archpkg"
+archpkg = "unzip"
+strip_release = true
