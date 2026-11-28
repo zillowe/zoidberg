@@ -1,0 +1,5 @@
+# Follows Arch Linux's sdparm.
+[sdparm]
+source = "archpkg"
+archpkg = "sdparm"
+strip_release = true
