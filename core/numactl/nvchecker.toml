@@ -1,0 +1,5 @@
+[numactl]
+source = "github"
+github = "numactl/numactl"
+use_max_tag = true
+prefix = "v"
