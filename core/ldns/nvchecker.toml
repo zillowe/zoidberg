@@ -1,0 +1,5 @@
+# Follows Arch Linux's ldns.
+[ldns]
+source = "archpkg"
+archpkg = "ldns"
+strip_release = true
