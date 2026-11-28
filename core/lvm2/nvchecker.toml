@@ -1,0 +1,5 @@
+# Follows Arch Linux's lvm2.
+[lvm2]
+source = "archpkg"
+archpkg = "lvm2"
+strip_release = true
