@@ -100,9 +100,14 @@ dependencies({
 		},
 	},
 	runtime = {
+		-- As Arch Linux: the kernel headers glibc's own headers include, so
+		-- C programs build on the installed system. Arch Linux's tzdata is
+		-- left out: core/tzdata depends on glibc, and Zoi refuses
+		-- dependency cycles (the base package installs tzdata).
 		required = {
 			"zoi:@core/filesystem",
 			"zoi:@core/iana-etc",
+			"zoi:@core/linux-api-headers",
 		},
 		sub_packages = {
 			lib32 = {
