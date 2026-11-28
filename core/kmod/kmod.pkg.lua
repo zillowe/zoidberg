@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "34.3"
-local sha512 = "3d47d52443d685b35ecd379427b71c7def6253e9c3152229068ef84682348056cb32755e2c5ee1433617f0e3b90ce96c541fe38b2f7415ebe297e46bad5c97b0"
+local version = ZOI.VERSION or "34.4"
+local sha512 = "1ae7293482f2a2930e87480111a4f8dce54635c3ce1cab656eacd68d9e2d196d118cf34af267b7a290097633424a745e0c5fb88759887be4bf99136d3203eb46"
 -- Release signing key (Lucas De Marchi), matching Arch Linux's validpgpkeys.
 local signing_key = "EAB33C9690013C733916AC839BA2A5A630CBEA53"
 
@@ -7,7 +7,7 @@ metadata({
 	name = "kmod",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Linux kernel module management tools and library (modprobe, lsmod, depmod)",
 	website = "https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git",
