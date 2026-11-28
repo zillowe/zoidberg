@@ -1,0 +1,4 @@
+[usbutils]
+source = "regex"
+url = "https://www.kernel.org/pub/linux/utils/usb/usbutils/"
+regex = 'usbutils-(\d+)\.tar\.xz"'

@@ -1,0 +1,141 @@
+local version = ZOI.VERSION or "020"
+local sha512 = "61234ddd4f45dca4b33eb9d0babf09d82a3ddb3f02e7eec2709487a126951de626ca82af20809e75410e7f06875a6a83ad42ee65959686c58e9a9d73d11c14af"
+-- Release signing key (Greg Kroah-Hartman), as listed by Arch Linux. The
+-- hash matches Arch's PKGBUILD (sha512). kernel.org signs the uncompressed
+-- tarball.
+local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
+
+metadata({
+	name = "usbutils",
+	repo = "core",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "A collection of USB tools to query connected USB devices",
+	website = "https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usbutils.git/",
+	license = "GPL-2.0-only AND GPL-2.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND LGPL-2.1-or-later AND MIT",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "Greg Kroah-Hartman and the usbutils contributors",
+		website = "https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usbutils.git/",
+	},
+	bins = { "lsusb", "lsusb.py", "usb-devices", "usbhid-dump", "usbreset" },
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:base-devel",
+					"pacman:gcc",
+					"pacman:libusb",
+					"pacman:meson",
+					"pacman:ninja",
+					"pacman:systemd",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/glibc",
+			"zoi:@core/hwdata",
+			"zoi:@core/libusb",
+			-- libudev
+			"zoi:@core/systemd:libs",
+		},
+		optional = {
+			"zoi:@core/python: for lsusb.py usage",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+
+function prepare()
+	local tarball = "usbutils-" .. version .. ".tar.xz"
+	cmd(
+		[[
+		fetch() {
+			for base in \
+				"https://cdn.kernel.org/pub/linux/utils/usb/usbutils" \
+				"https://www.kernel.org/pub/linux/utils/usb/usbutils" \
+				"https://mirrors.kernel.org/pub/linux/utils/usb/usbutils"; do
+				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
+			done
+			return 1
+		}
+		fetch "usbutils-$VER.tar.xz"
+		fetch "usbutils-$VER.tar.sign"
+		echo "$SHA512  usbutils-$VER.tar.xz" | sha512sum -c -
+	]],
+		opts
+	)
+	cmd([[xz -dk "usbutils-$VER.tar.xz"]], opts)
+	local tar = tarball:gsub("%.xz$", "")
+	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
+	if not verifySignature(tar, tar .. ".sign", key) then
+		error("bad upstream signature on " .. tarball)
+	end
+	cmd([[tar -xf "usbutils-$VER.tar.xz"]], opts)
+end
+
+function build()
+	-- Options follow Arch Linux's PKGBUILD (its arch-meson defaults).
+	cmd(
+		[[
+		rm -rf build
+		meson setup \
+			--prefix /usr \
+			--libexecdir lib \
+			--sbindir bin \
+			--buildtype plain \
+			--auto-features enabled \
+			--wrap-mode nodownload \
+			-D b_pie=true \
+			"usbutils-$VER" build
+		meson compile -C build
+	]],
+		opts
+	)
+end
+
+function package()
+	cmd(
+		[[
+		meson install -C build --destdir "$ROOT"
+		# As Arch Linux: usbreset, which upstream builds but does not install.
+		install -vDm755 build/usbreset -t "$ROOT/usr/bin"
+		install -vDm644 "usbutils-$VER/NEWS" "usbutils-$VER/README.md" -t "$ROOT/usr/share/doc/usbutils/"
+	]],
+		opts
+	)
+
+	local src = "usbutils-" .. version .. "/LICENSES/"
+	for _, f in ipairs({
+		"GPL-2.0-only.txt",
+		"GPL-2.0-or-later.txt",
+		"GPL-3.0-only.txt",
+		"LGPL-2.1-or-later.txt",
+		"MIT.txt",
+	}) do
+		zlicense(src .. f)
+	end
+end
+
+function test()
+	cmd([["$ROOT/usr/bin/lsusb" --version | grep -q "$VER"]], opts)
+	return true
+end
