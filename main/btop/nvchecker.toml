@@ -1,0 +1,5 @@
+[btop]
+source = "github"
+github = "aristocratos/btop"
+use_max_tag = true
+prefix = "v"
