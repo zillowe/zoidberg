@@ -1,0 +1,5 @@
+# Follows Arch Linux's db.
+[db]
+source = "archpkg"
+archpkg = "db"
+strip_release = true

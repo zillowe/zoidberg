@@ -1,0 +1,145 @@
+local version = ZOI.VERSION or "6.2.32"
+local sha512 = "83bdbf18a7b9782409cf4563f8d5f11322d5e564a39946c890604a60440a6ea6361e0236bbc30bd4e8e1de1fa9196b8e815fd126baa035f55c5826c2c6aa3401"
+-- Oracle publishes no signature for Berkeley DB releases. The tarball is
+-- pinned by hash; the hash matches pkgsrc's distinfo (sha512).
+
+metadata({
+	name = "db",
+	repo = "core",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "The Berkeley DB embedded database system",
+	website = "https://www.oracle.com/database/technologies/related/berkeleydb.html",
+	license = "AGPL-3.0-only",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "Oracle",
+		website = "https://www.oracle.com",
+	},
+	bins = {
+		"db_archive",
+		"db_checkpoint",
+		"db_convert",
+		"db_deadlock",
+		"db_dump",
+		"db_hotbackup",
+		"db_load",
+		"db_log_verify",
+		"db_printlog",
+		"db_recover",
+		"db_replicate",
+		"db_stat",
+		"db_tuner",
+		"db_upgrade",
+		"db_verify",
+	},
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:base-devel",
+					"pacman:autoconf",
+					"pacman:curl",
+					"pacman:gcc",
+					"pacman:libtool",
+					"pacman:make",
+					"pacman:patch",
+					"pacman:tar",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/bash",
+			"zoi:@core/gcc:libgcc",
+			"zoi:@core/gcc:libstdc++",
+			"zoi:@core/glibc",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+
+function prepare()
+	-- Arch Linux's patch (from Gentoo, bugs 898074 and 918936) fixes the
+	-- thread-local storage check for compilers that reject passing a
+	-- pointer as pthread_key_t; configure is regenerated with upstream's
+	-- script, since it changes the autoconf macros.
+	cmd(
+		[[
+		curl -sSfL --retry 3 --retry-all-errors \
+			"https://download.oracle.com/berkeley-db/db-$VER.tar.gz" \
+			-o "db-$VER.tar.gz"
+		echo "$SHA512  db-$VER.tar.gz" | sha512sum -c -
+		tar -xf "db-$VER.tar.gz"
+		cd "db-$VER"
+		patch -Np1 -i "$PKGLUADIR/patches/db-4.8.30-tls-configure.patch"
+		cd dist
+		./s_config
+	]],
+		opts
+	)
+end
+
+function build()
+	-- Options follow Arch Linux's PKGBUILD.
+	cmd(
+		[[
+		cd "db-$VER/build_unix"
+		export CFLAGS="${CFLAGS:-} -std=gnu99"
+		../dist/configure \
+			--prefix=/usr \
+			--enable-compat185 \
+			--enable-shared \
+			--enable-static \
+			--enable-cxx \
+			--enable-dbm \
+			--enable-stl
+		make -j"$(nproc)" LIBSO_LIBS=-lpthread
+	]],
+		opts
+	)
+end
+
+function package()
+	-- As Arch Linux, without the HTML documentation, and without libtool
+	-- archives and static libraries (makepkg's !libtool and !staticlibs).
+	cmd(
+		[[
+		make -C "db-$VER/build_unix" DESTDIR="$ROOT" install
+		rm -r "$ROOT/usr/docs"
+		find "$ROOT/usr/lib" \( -name '*.la' -o -name '*.a' \) -delete
+	]],
+		opts
+	)
+
+	zlicense("db-" .. version .. "/LICENSE")
+end
+
+function test()
+	-- The staged library, not one the build host may have installed.
+	cmd(
+		[[
+		test -f "$ROOT/usr/include/db.h"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/db_dump" -V | grep -q "Berkeley DB $VER"
+	]],
+		opts
+	)
+	return true
+end
