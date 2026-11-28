@@ -1,0 +1,5 @@
+# Follows Arch Linux's zoxide.
+[zoxide]
+source = "archpkg"
+archpkg = "zoxide"
+strip_release = true
