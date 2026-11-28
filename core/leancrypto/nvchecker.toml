@@ -1,0 +1,5 @@
+# Follows Arch Linux's leancrypto.
+[leancrypto]
+source = "archpkg"
+archpkg = "leancrypto"
+strip_release = true
