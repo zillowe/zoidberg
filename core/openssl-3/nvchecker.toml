@@ -1,0 +1,5 @@
+# Follows Arch Linux's openssl-3.
+[openssl-3]
+source = "archpkg"
+archpkg = "openssl-3"
+strip_release = true
