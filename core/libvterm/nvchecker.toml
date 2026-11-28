@@ -1,0 +1,5 @@
+# Follows Arch Linux's libvterm.
+[libvterm]
+source = "archpkg"
+archpkg = "libvterm"
+strip_release = true
