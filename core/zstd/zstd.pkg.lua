@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "1.5.7"
-local sha512 = "b4de208f179b68d4c6454139ca60d66ed3ef3893a560d6159a056640f83d3ee67cdf6ffb88971cdba35449dba4b597eaa8b4ae908127ef7fd58c89f40bf9a705"
+local version = ZOI.VERSION or "1.6.0"
+local sha512 = "1f0cff634c27ab066621ceeed359479f7e8a7dfe70f23076c04adb03271704b89293f9f78f7ce94485e969bcb04270c2700eaeb12b3dd32ba957c000236b3c32"
 -- Release signing key (Zstandard Release Signing Key), from upstream's published keys.
 local signing_key = "4EF4AC63455FC9F4545D9B7DEF8FE99528B52FFD"
 
@@ -7,7 +7,7 @@ metadata({
 	name = "zstd",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Zstandard - Fast real-time compression algorithm",
 	website = "https://facebook.github.io/zstd/",
@@ -87,11 +87,10 @@ function prepare()
 		[[
 		tar -xf "zstd-$VER.tar.gz"
 		cd "zstd-$VER"
-		sed '/build static library to build tests/d' -i build/cmake/CMakeLists.txt
+		# As Arch Linux: the tests link the shared library.
+		sed '/if(ZSTD_BUILD_TESTS AND NOT ZSTD_BUILD_STATIC)/,/endif()/d' \
+			-i build/cmake/CMakeModules/ZstdBuild.cmake
 		sed 's/libzstd_static/libzstd_shared/g' -i build/cmake/tests/CMakeLists.txt
-
-		# Upstream commit 6af3842118ea, regenerated man pages for 1.5.7.
-		patch -Np1 -i "$PKGLUADIR/patches/0001-updated-man-pages-and-manual.patch"
 	]],
 		opts
 	)
@@ -109,11 +108,13 @@ function build()
 			-DCMAKE_BUILD_TYPE=Release \
 			-DCMAKE_INSTALL_PREFIX=/usr \
 			-DCMAKE_INSTALL_LIBDIR=lib \
+			-DBUILD_SHARED_LIBS=ON \
 			-DZSTD_ZLIB_SUPPORT=ON \
 			-DZSTD_LZMA_SUPPORT=ON \
 			-DZSTD_LZ4_SUPPORT=ON \
 			-DZSTD_BUILD_CONTRIB=ON \
 			-DZSTD_BUILD_STATIC=OFF \
+			-DZSTD_BUILD_SHARED=ON \
 			-DZSTD_BUILD_TESTS=OFF \
 			-DZSTD_PROGRAMS_LINK_SHARED=ON
 
