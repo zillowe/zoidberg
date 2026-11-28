@@ -1,0 +1,4 @@
+[tmux]
+source = "github"
+github = "tmux/tmux"
+use_latest_release = true
