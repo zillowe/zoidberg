@@ -1,0 +1,5 @@
+# Follows Arch Linux's nfs-utils.
+[nfs-utils]
+source = "archpkg"
+archpkg = "nfs-utils"
+strip_release = true
