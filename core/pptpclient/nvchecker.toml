@@ -1,0 +1,5 @@
+# Follows Arch Linux's pptpclient.
+[pptpclient]
+source = "archpkg"
+archpkg = "pptpclient"
+strip_release = true
