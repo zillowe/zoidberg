@@ -1,0 +1,5 @@
+# Follows Arch Linux's gssproxy.
+[gssproxy]
+source = "archpkg"
+archpkg = "gssproxy"
+strip_release = true
