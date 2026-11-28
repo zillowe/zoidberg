@@ -1,0 +1,5 @@
+# Follows Arch Linux's libluv.
+[libluv]
+source = "archpkg"
+archpkg = "libluv"
+strip_release = true
