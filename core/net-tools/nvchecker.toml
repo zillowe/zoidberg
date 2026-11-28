@@ -1,0 +1,5 @@
+# Follows Arch Linux's net-tools (Gentoo's Manifest supplies the pinned hash).
+[net-tools]
+source = "archpkg"
+archpkg = "net-tools"
+strip_release = true
