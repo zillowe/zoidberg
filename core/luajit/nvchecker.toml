@@ -1,0 +1,5 @@
+# Follows the LuaJIT git snapshot Arch Linux packages (2.1.<commit time>+<commit>).
+[luajit]
+source = "archpkg"
+archpkg = "luajit"
+strip_release = true
