@@ -46,8 +46,8 @@ metadata({
 	platforms = { "linux-amd64" },
 	ci = {
 		tags = {
-			["linux-amd64"] = "saas-linux-large-amd64",
-			linux = "saas-linux-large-amd64",
+			["linux-amd64"] = "saas-linux-xlarge-amd64",
+			linux = "saas-linux-xlarge-amd64",
 		},
 	},
 	types = { "source" },
@@ -220,9 +220,15 @@ function prepare()
 end
 
 function build()
+	-- build() runs again for every sub-package in the same build directory;
+	-- the first run builds everything, the later ones have nothing to do.
+	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
+		return
+	end
 	cmd(kbuild_env .. [[
 		make -j"$(nproc)" all
 		make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
+		touch "$BUILD_DIR/.zoi-built"
 	]], opts)
 end
 
@@ -244,8 +250,10 @@ function package(args)
 			# Names the kernel for initramfs generators.
 			echo linux | install -Dm644 /dev/stdin "$MODULES_DIR/pkgbase"
 
-			ZSTD_CLEVEL=19 make INSTALL_MOD_PATH="$ROOT/usr" INSTALL_MOD_STRIP=1 \
-				DEPMOD=/doesnt/exist modules_install # depmod runs on install
+			# -j: the modules are compressed (zstd -19) in parallel.
+			ZSTD_CLEVEL=19 make -j"$(nproc)" INSTALL_MOD_PATH="$ROOT/usr" \
+				INSTALL_MOD_STRIP=1 DEPMOD=/doesnt/exist \
+				modules_install # depmod runs on install
 			rm "$MODULES_DIR/build"
 		]], opts)
 	elseif sub == "headers" then
