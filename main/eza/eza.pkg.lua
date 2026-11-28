@@ -1,0 +1,136 @@
+local version = ZOI.VERSION or "0.23.5"
+local sha512 = "6a9b26ee9b000bb8fb9e4e7e7d984e20295b6a4eb85e6d4d6327efcf4fdffbea7fa4e40c485ec4a51f4f49231d11c82059dfaad1637971c10c8369347c9de4f5"
+-- Upstream publishes no signature; this is GitHub's archive of the v0.23.5
+-- tag, as Arch Linux uses it, pinned by hash. The hash matches Gentoo's
+-- Manifest (sha512) and Arch Linux's PKGBUILD (sha256 and b2).
+
+metadata({
+	name = "eza",
+	repo = "main",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "A modern replacement for ls (community fork of exa)",
+	website = "https://eza.rocks",
+	git = "https://github.com/eza-community/eza",
+	license = "EUPL-1.2",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "The eza contributors",
+		website = "https://github.com/eza-community/eza",
+	},
+	-- With the exa compatibility link Arch Linux ships.
+	bins = { "eza", "exa" },
+	provides = { "exa" },
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+	tags = { "rust", "cli", "ls" },
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:base-devel",
+					"pacman:libgit2",
+					"pacman:pandoc",
+					"pacman:pkgconf",
+					"pacman:rust",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/gcc:libgcc",
+			"zoi:@core/glibc",
+			"zoi:@core/libgit2",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+-- As Arch Linux: debug information (split off into the debug sub-package),
+-- LTO, and the system libgit2 (the build fails if it is out of range
+-- rather than building the copy bundled in libgit2-sys).
+local opts = {
+	check = true,
+	env = {
+		VER = version,
+		SHA512 = sha512,
+		CARGO_PROFILE_RELEASE_DEBUG = "2",
+		CARGO_PROFILE_RELEASE_STRIP = "false",
+		CARGO_PROFILE_RELEASE_LTO = "true",
+		CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1",
+		CARGO_PROFILE_RELEASE_OPT_LEVEL = "3",
+		LIBGIT2_NO_VENDOR = "1",
+	},
+}
+
+function prepare()
+	-- Crates are fetched into the build directory (CARGO_HOME, as Arch
+	-- Linux sets it), so the offline build below finds them.
+	cmd(
+		[[
+		curl -sSfL --retry 3 --retry-all-errors \
+			"https://github.com/eza-community/eza/archive/refs/tags/v$VER/eza-$VER.tar.gz" \
+			-o "eza-$VER.tar.gz"
+		echo "$SHA512  eza-$VER.tar.gz" | sha512sum -c -
+		tar -xf "eza-$VER.tar.gz"
+		export CARGO_HOME="$PWD/cargo-home"
+		cd "eza-$VER"
+		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+	]],
+		opts
+	)
+end
+
+function build()
+	cmd(
+		[[
+		export CARGO_HOME="$PWD/cargo-home"
+		export CFLAGS="${CFLAGS:-} -ffat-lto-objects"
+		cd "eza-$VER"
+		cargo build --frozen --release
+		mkdir -p target/man
+		for manpage in eza.1 eza_colors.5 eza_colors-explanation.5; do
+			pandoc --standalone -f markdown -t man "man/$manpage.md" > "target/man/$manpage"
+		done
+	]],
+		opts
+	)
+end
+
+function package()
+	cmd(
+		[[
+		cd "eza-$VER"
+		install -Dm755 target/release/eza "$ROOT/usr/bin/eza"
+		ln -s eza "$ROOT/usr/bin/exa"
+	]],
+		opts
+	)
+
+	local src = "eza-" .. version
+	zshell(src .. "/completions/bash/eza", "bash")
+	zshell(src .. "/completions/zsh/_eza", "zsh")
+	zshell(src .. "/completions/fish/eza.fish", "fish")
+	zman(src .. "/target/man/eza.1")
+	zman(src .. "/target/man/eza_colors.5")
+	zman(src .. "/target/man/eza_colors-explanation.5")
+	zlicense(src .. "/LICENSE.txt")
+end
+
+function test()
+	cmd([["$ROOT/usr/bin/eza" --version]], opts)
+	return true
+end

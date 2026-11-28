@@ -1,0 +1,5 @@
+# Follows Arch Linux's eza.
+[eza]
+source = "archpkg"
+archpkg = "eza"
+strip_release = true
