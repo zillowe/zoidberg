@@ -1,0 +1,4 @@
+[man-pages]
+source = "regex"
+url = "https://www.kernel.org/pub/linux/docs/man-pages/"
+regex = 'man-pages-([\d.]+)\.tar\.xz"'
