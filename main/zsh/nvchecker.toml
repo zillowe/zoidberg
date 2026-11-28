@@ -1,0 +1,4 @@
+[zsh]
+source = "regex"
+url = "https://www.zsh.org/pub/"
+regex = 'zsh-([\d.]+)\.tar\.xz"'
