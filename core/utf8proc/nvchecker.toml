@@ -1,0 +1,5 @@
+# Follows Arch Linux's libutf8proc.
+[utf8proc]
+source = "archpkg"
+archpkg = "libutf8proc"
+strip_release = true
