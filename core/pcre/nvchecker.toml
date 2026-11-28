@@ -1,0 +1,5 @@
+# Follows Arch Linux's pcre.
+[pcre]
+source = "archpkg"
+archpkg = "pcre"
+strip_release = true
