@@ -1,0 +1,5 @@
+# Follows Arch Linux's logrotate (Gentoo's Manifest supplies the pinned hash).
+[logrotate]
+source = "archpkg"
+archpkg = "logrotate"
+strip_release = true
