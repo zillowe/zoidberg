@@ -1,0 +1,5 @@
+# Follows Arch Linux's fzf (Gentoo's Manifest confirms the pinned hash).
+[fzf]
+source = "archpkg"
+archpkg = "fzf"
+strip_release = true
