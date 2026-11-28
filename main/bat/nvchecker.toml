@@ -1,0 +1,5 @@
+# Follows Arch Linux's bat.
+[bat]
+source = "archpkg"
+archpkg = "bat"
+strip_release = true
