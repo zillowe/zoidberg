@@ -1,0 +1,5 @@
+# Follows Arch Linux's gpgme.
+[gpgme]
+source = "archpkg"
+archpkg = "gpgme"
+strip_release = true
