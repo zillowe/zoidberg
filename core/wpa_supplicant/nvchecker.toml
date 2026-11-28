@@ -1,0 +1,6 @@
+# Follows Arch Linux's wpa_supplicant, without its epoch (Gentoo's Manifest
+# supplies the pinned hash).
+[wpa_supplicant]
+source = "archpkg"
+archpkg = "wpa_supplicant"
+strip_release = true
