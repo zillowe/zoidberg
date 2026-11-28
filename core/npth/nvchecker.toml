@@ -1,0 +1,4 @@
+[npth]
+source = "regex"
+url = "https://www.gnupg.org/ftp/gcrypt/npth/"
+regex = 'npth-(\d+(?:\.\d+)+)\.tar\.bz2'
