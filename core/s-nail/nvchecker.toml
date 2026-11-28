@@ -1,0 +1,5 @@
+# Follows Arch Linux's s-nail (Gentoo's Manifest supplies the pinned hash).
+[s-nail]
+source = "archpkg"
+archpkg = "s-nail"
+strip_release = true
