@@ -1,0 +1,4 @@
+[libassuan]
+source = "regex"
+url = "https://www.gnupg.org/ftp/gcrypt/libassuan/"
+regex = 'libassuan-(\d+(?:\.\d+)+)\.tar\.bz2'
