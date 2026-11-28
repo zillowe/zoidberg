@@ -19,14 +19,13 @@ local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
 local parlex_tag = "v" .. string.gsub(version, "%.parlex%.", "-parlex.")
 local parlex_patch_sha512 =
 	"fbdeba194b87f8e6b392d10d83bd88e0757eafaca0ef5b53775a1382b5cae0f3cf9ee5411433aeea01ab0593f663de805fab4ed4b4cf9eed24984da2bebcd1ab"
-local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/"
-	.. parlex_tag
+local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/" .. parlex_tag
 
 metadata({
 	name = "linux",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	description = "The Linux kernel and modules (Parlex Linux)",
 	website = "https://kernel.org",
 	license = "GPL-2.0-only",
