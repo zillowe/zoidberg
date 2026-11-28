@@ -1,0 +1,5 @@
+# Follows Arch Linux's wireless-regdb (Gentoo's Manifest supplies the pinned hash).
+[wireless-regdb]
+source = "archpkg"
+archpkg = "wireless-regdb"
+strip_release = true
