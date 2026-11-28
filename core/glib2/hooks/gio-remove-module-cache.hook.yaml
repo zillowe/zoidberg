@@ -1,0 +1,14 @@
+name: gio-remove-module-cache
+description: Removing GIO module cache...
+platforms: ["linux"]
+# Arch Linux triggers on the removal of the glib2 package. Every glib2
+# sub-package is named glib2 here, so the trigger is a file only the main
+# sub-package installs: removing glib2:devel alone keeps the cache.
+trigger:
+  paths:
+    - "${usrroot}/usr/bin/gio-querymodules"
+  operation: ["remove"]
+action:
+  when: PreTransaction
+  exec: |
+    rm -f /usr/lib/gio/modules/giomodule.cache

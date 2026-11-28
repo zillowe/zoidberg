@@ -1,0 +1,5 @@
+# Follows Arch Linux's glib2.
+[glib2]
+source = "archpkg"
+archpkg = "glib2"
+strip_release = true

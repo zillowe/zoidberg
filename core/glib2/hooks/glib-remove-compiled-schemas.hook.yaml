@@ -1,0 +1,14 @@
+name: glib-remove-compiled-schemas
+description: Removing compiled GSettings schemas...
+platforms: ["linux"]
+# Arch Linux triggers on the removal of the glib2 package. Every glib2
+# sub-package is named glib2 here, so the trigger is a file only the main
+# sub-package installs: removing glib2:devel alone keeps the schemas.
+trigger:
+  paths:
+    - "${usrroot}/usr/bin/glib-compile-schemas"
+  operation: ["remove"]
+action:
+  when: PreTransaction
+  exec: |
+    rm -f /usr/share/glib-2.0/schemas/gschemas.compiled

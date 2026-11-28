@@ -1,0 +1,13 @@
+name: gio-querymodules
+description: Updating GIO module cache...
+platforms: ["linux"]
+trigger:
+  paths:
+    - "${usrroot}/usr/lib/gio/modules/*.so"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -x /usr/bin/gio-querymodules ]; then
+      /usr/bin/gio-querymodules /usr/lib/gio/modules
+    fi
