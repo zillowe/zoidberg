@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "262.1"
-local sha512 = "a4d696dc03d096b815b6780f910fab4e79e01b8414b26529a8585b437b27a50b10c1082e534f1cdcb8bbec330a2af0f98fdcacf189e75f64a157c8bbc4774976"
+local version = ZOI.VERSION or "262.2"
+local sha512 = "111da2e78c999f299c40532a69d5ea7aa564e9f761e889d781777c90f771770767ba5625b79d7b4ae179830b191cae2f80dca85799dd5ad973144e82d0b3735d"
 -- systemd publishes no release tarball (only signed git tags), so this is
 -- GitHub's archive of the v<version> tag; stable point releases are tagged
 -- in systemd/systemd itself. The hash matches the one Gentoo records for the
@@ -9,7 +9,7 @@ metadata({
 	name = "systemd",
 	repo = "core",
 	version = version,
-	revision = "13",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "System and service manager for Linux",
 	website = "https://systemd.io",
