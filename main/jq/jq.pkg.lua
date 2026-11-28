@@ -95,7 +95,10 @@ function build()
 		cd "jq-$VER"
 		./configure --prefix=/usr --with-oniguruma=yes
 		make
-		make check
+		# Some tests run jq without an input file, reading stdin; Zoi before
+		# 1.29.26 feeds cmd() scripts through the shell's stdin, so they
+		# swallowed the rest of it and the build hung.
+		make check </dev/null
 	]],
 		opts
 	)
