@@ -1,0 +1,5 @@
+# Follows Arch Linux's lzo.
+[lzo]
+source = "archpkg"
+archpkg = "lzo"
+strip_release = true
