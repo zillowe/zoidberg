@@ -1,0 +1,5 @@
+# Follows Arch Linux's tree-sitter-query.
+[tree-sitter-query]
+source = "archpkg"
+archpkg = "tree-sitter-query"
+strip_release = true
