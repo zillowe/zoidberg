@@ -1,0 +1,146 @@
+local version = ZOI.VERSION or "2.10.3"
+local sha512 = "5a86116b888dd324d17495c3ccefb061bfc6b31a7dcebc394324d87878dec5dec268591f9d7ef30cf60f70df9ff3bbf3d891c60efc198dba80f83cc43a08273c"
+-- The hash matches Gentoo's Manifest (sha512). Arch Linux builds the
+-- .tar.gz of the same release; upstream signs both, and the .tar.xz is
+-- smaller.
+-- Release signing key (Nathan Neulinger), matches Arch Linux's
+-- validpgpkeys.
+local signing_key = "FCE0F8C65F5B2972C2EB55E2350D0B0705E9C3CB"
+
+metadata({
+	name = "cracklib",
+	repo = "core",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "Password Checking Library",
+	website = "https://github.com/cracklib/cracklib",
+	git = "https://github.com/cracklib/cracklib",
+	-- CrackLib has been LGPL-2.1 since 2.8.15 (README-LICENSE, COPYING.LIB);
+	-- Arch Linux still lists GPL-2.0-or-later.
+	license = "LGPL-2.1-only",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "Alec Muffett and the CrackLib contributors",
+		website = "https://github.com/cracklib/cracklib",
+	},
+	bins = {
+		"cracklib-check",
+		"cracklib-format",
+		"cracklib-packer",
+		"cracklib-unpacker",
+		"cracklib-update",
+		"create-cracklib-dict",
+	},
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:base-devel",
+					"pacman:curl",
+					"pacman:gcc",
+					"pacman:make",
+					"pacman:tar",
+					"pacman:xz",
+					"pacman:zlib",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/glibc",
+			"zoi:@core/zlib",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+
+function prepare()
+	local tarball = "cracklib-" .. version .. ".tar.xz"
+	cmd(
+		[[
+		base="https://github.com/cracklib/cracklib/releases/download/v$VER"
+		curl -sSfL --retry 3 --retry-all-errors "$base/cracklib-$VER.tar.xz" \
+			-o "cracklib-$VER.tar.xz"
+		curl -sSfL --retry 3 --retry-all-errors "$base/cracklib-$VER.tar.xz.asc" \
+			-o "cracklib-$VER.tar.xz.asc"
+		echo "$SHA512  cracklib-$VER.tar.xz" | sha512sum -c -
+	]],
+		opts
+	)
+	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
+	if not verifySignature(tarball, tarball .. ".asc", key) then
+		error("bad upstream signature on " .. tarball)
+	end
+	cmd([[tar -xf "cracklib-$VER.tar.xz"]], opts)
+end
+
+function build()
+	-- Options follow Arch Linux's PKGBUILD (the Python bindings are not
+	-- built).
+	cmd(
+		[[
+		cd "cracklib-$VER"
+		./configure \
+			--prefix=/usr \
+			--sbindir=/usr/bin \
+			--without-python
+		make -j"$(nproc)"
+	]],
+		opts
+	)
+end
+
+function package()
+	-- As Arch Linux: the small word list linked into /usr/share/dict, and
+	-- the default dictionary built from it with the freshly built tools.
+	-- Without libtool archives and static libraries (makepkg's !libtool
+	-- and !staticlibs).
+	cmd(
+		[[
+		cd "cracklib-$VER"
+		make DESTDIR="$ROOT" install
+		find "$ROOT/usr/lib" \( -name '*.la' -o -name '*.a' \) -delete
+
+		mkdir -p "$ROOT/usr/share/dict"
+		ln -sf /usr/share/cracklib/cracklib-small "$ROOT/usr/share/dict/cracklib-small"
+		sh ./util/cracklib-format dicts/cracklib-small \
+			| sh ./util/cracklib-packer "$ROOT/usr/share/cracklib/pw_dict"
+	]],
+		opts
+	)
+
+	local src = "cracklib-" .. version
+	zlicense(src .. "/COPYING.LIB")
+	zlicense(src .. "/README-LICENSE")
+end
+
+function test()
+	cmd(
+		[[
+		test -L "$ROOT/usr/lib/libcrack.so"
+		test -f "$ROOT/usr/include/crack.h"
+		test -s "$ROOT/usr/share/cracklib/pw_dict.pwd"
+		test -s "$ROOT/usr/share/cracklib/pw_dict.pwi"
+		test -x "$ROOT/usr/bin/cracklib-check"
+	]],
+		opts
+	)
+	return true
+end

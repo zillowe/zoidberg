@@ -1,0 +1,5 @@
+# Follows Arch Linux's cracklib.
+[cracklib]
+source = "archpkg"
+archpkg = "cracklib"
+strip_release = true
