@@ -1,0 +1,5 @@
+# Follows Arch Linux's git-lfs (upstream's signed hashes.asc confirms the pinned hash).
+[git-lfs]
+source = "archpkg"
+archpkg = "git-lfs"
+strip_release = true
