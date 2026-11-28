@@ -1,0 +1,5 @@
+[tpm2-tss]
+source = "github"
+github = "tpm2-software/tpm2-tss"
+use_max_tag = true
+include_regex = '^\d+\.\d+\.\d+$'
