@@ -1,0 +1,5 @@
+# Follows Arch Linux's liburcu.
+[liburcu]
+source = "archpkg"
+archpkg = "liburcu"
+strip_release = true
