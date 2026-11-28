@@ -1,0 +1,122 @@
+local version = ZOI.VERSION or "0.24.1"
+local sha512 = "51cf052230ee835d4ae5e6c5adb24aeaeba3b4f106aceefaf4000bd0e57321946f1b3e3b0f9ea71d1c17a618604c6c7269c80c3ecc5ca17e22c883ff5ce4c304"
+-- Upstream publishes no release tarball or signature (Arch Linux builds
+-- the git tag and does not check its signature); this is GitHub's archive
+-- of the v0.24.1 tag, pinned by hash. The hash matches Gentoo's Manifest
+-- (sha512).
+
+metadata({
+	name = "tree-sitter-c",
+	repo = "core",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "C grammar for tree-sitter",
+	website = "https://github.com/tree-sitter/tree-sitter-c",
+	git = "https://github.com/tree-sitter/tree-sitter-c",
+	license = "MIT",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "Max Brunsfeld, Amaan Qureshi and the tree-sitter contributors",
+		website = "https://github.com/tree-sitter/tree-sitter-c",
+	},
+	provides = { "libtree-sitter-c.so" },
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+})
+
+-- As Arch Linux, no required runtime dependencies (the parser uses no
+-- libc functions); programs that load it bring the tree-sitter library.
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:base-devel",
+					"pacman:curl",
+					"pacman:gcc",
+					"pacman:make",
+					-- Regenerates the parser from its grammar.
+					"pacman:tree-sitter-cli",
+				},
+			},
+		},
+	},
+	runtime = {
+		optional = {
+			"zoi:@core/tree-sitter: core library",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+local opts = {
+	check = true,
+	env = {
+		VER = version,
+		SHA512 = sha512,
+		URL = "https://github.com/tree-sitter/tree-sitter-c",
+	},
+}
+
+function prepare()
+	cmd(
+		[[
+		curl -sSfL --retry 3 --retry-all-errors \
+			"$URL/archive/v$VER.tar.gz" \
+			-o "tree-sitter-c-$VER.tar.gz"
+		echo "$SHA512  tree-sitter-c-$VER.tar.gz" | sha512sum -c -
+		tar -xf "tree-sitter-c-$VER.tar.gz"
+		cd "tree-sitter-c-$VER"
+		tree-sitter generate src/grammar.json
+	]],
+		opts
+	)
+end
+
+function build()
+	-- Options follow Arch Linux's PKGBUILD.
+	cmd(
+		[[
+		cd "tree-sitter-c-$VER"
+		make PREFIX=/usr PARSER_URL="$URL"
+	]],
+		opts
+	)
+end
+
+function package()
+	-- As Arch Linux, the parser is also linked into /usr/lib/tree_sitter,
+	-- where Neovim and other programs look for parsers.
+	cmd(
+		[[
+		install -d "$ROOT/usr/lib/tree_sitter"
+		ln -s /usr/lib/libtree-sitter-c.so "$ROOT/usr/lib/tree_sitter/c.so"
+		cd "tree-sitter-c-$VER"
+		make DESTDIR="$ROOT" PREFIX=/usr install
+		install -Dm644 -t "$ROOT/usr/share/doc/tree-sitter-c" README.md
+	]],
+		opts
+	)
+
+	zlicense("tree-sitter-c-" .. version .. "/LICENSE")
+end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libtree-sitter-c.so"
+		test -L "$ROOT/usr/lib/tree_sitter/c.so"
+	]],
+		opts
+	)
+	return true
+end

@@ -1,0 +1,5 @@
+# Follows Arch Linux's tree-sitter-c.
+[tree-sitter-c]
+source = "archpkg"
+archpkg = "tree-sitter-c"
+strip_release = true
