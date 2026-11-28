@@ -1,0 +1,4 @@
+[gnupg]
+source = "regex"
+url = "https://www.gnupg.org/ftp/gcrypt/gnupg/"
+regex = 'gnupg-(2\.4(?:\.\d+)+)\.tar\.bz2'
