@@ -1,0 +1,5 @@
+# Follows Arch Linux's ripgrep.
+[ripgrep]
+source = "archpkg"
+archpkg = "ripgrep"
+strip_release = true
