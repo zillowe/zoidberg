@@ -1,0 +1,6 @@
+[liburing]
+source = "github"
+github = "axboe/liburing"
+use_max_tag = true
+prefix = "liburing-"
+exclude_regex = ".*(rc).*"
