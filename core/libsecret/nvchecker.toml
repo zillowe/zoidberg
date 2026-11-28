@@ -1,0 +1,5 @@
+# Follows Arch Linux's libsecret.
+[libsecret]
+source = "archpkg"
+archpkg = "libsecret"
+strip_release = true
