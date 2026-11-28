@@ -1,14 +1,14 @@
 -- Versioning: <upstream>.parlex.<N>. N counts Parlex patchset releases for
 -- one upstream kernel (the patch's EXTRAVERSION, -parlex.<N>, so `uname -r`
--- is 7.3.5-parlex.1) and starts again at 1 for a new upstream version.
+-- is 7.3.6-parlex.1) and starts again at 1 for a new upstream version.
 -- `revision` goes up with every change to this recipe or the patchset.
-local version = ZOI.VERSION or "7.3.5.parlex.1"
-local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.5"
+local version = ZOI.VERSION or "7.3.6.parlex.1"
+local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.6"
 local base_ver = string.match(upstream_ver, "^(%d+%.%d+)") or "7.3"
 local base_sha512 =
 	"14b99ea7cc2adc0798a183ac5f3e184587f2496c3b2d1d53b625574389891c69e8be375b5d03875fe859b09ac9314aa15da604087274ba815671135bd6a0e590"
 local patch_sha512 =
-	"496566da73c3267aca092b4b5d13075844fa8ac3be1ee4b319534826e22410d8b8d373b7cbe84d02b0e187d0de4f821a5727314d913109ceee1dd1fda821e786"
+	"770a0396e3f27d534e2f53ab210a6c57cda26ac400112e544d557588978f0f6641676311ab4001f416e53bb21706228303ae3f061330b3a972c3d5630e27ee1e"
 -- Greg Kroah-Hartman signs the kernel.org tarballs
 local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
 
@@ -16,7 +16,7 @@ metadata({
 	name = "linux",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "The Linux kernel and modules (Parlex Linux)",
 	website = "https://kernel.org",
 	license = "GPL-2.0-only",

@@ -1,5 +1,5 @@
 From: ZilloweZ <zillowez@proton.me>
-Subject: [PATCH] Parlex Linux baseline patches (based on Arch Linux 7.3.5-arch1)
+Subject: [PATCH] Parlex Linux baseline patches (based on Arch Linux 7.3.6-arch1)
 
 Includes:
 - EXTRAVERSION set to -parlex.1
@@ -13,13 +13,13 @@ Includes:
  3 files changed, 63 insertions(+), 1 deletion(-)
 
 diff --git a/Makefile b/Makefile
-index 51e278ccea9c537234a6fb3efd67cb304d2ce76f..88bfe1c440bbf1e1954c81868484563f446fd393 100644
+index 28ae92d9d760ed4a52b9981d004ecd30de8041c4..f8fd41f2f202f09b481b8e9bead7e61e802a26cd 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -2,7 +2,7 @@
  VERSION = 7
  PATCHLEVEL = 3
- SUBLEVEL = 5
+ SUBLEVEL = 6
 -EXTRAVERSION =
 +EXTRAVERSION = -parlex.1
  NAME = Baby Opossum Posse
@@ -85,7 +85,7 @@ index d79b6367cd57f696539fdfb6e6e65b0eb724b0a9..28cc65fd75c060b4250a048dca1d4b66
  		return false;
  
 diff --git a/kernel/fork.c b/kernel/fork.c
-index 48d7ca0644042f22019fb0d3d6d1e2f576056178..ec222e9cc049243d0a327e29cd8474a980957594 100644
+index ddd3dbc0850b783f0f81310f42179544011d6d45..a3fc98f086ab1fba7ae7d29cd4d40e6f59c3d98b 100644
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
 @@ -127,6 +127,12 @@
@@ -113,7 +113,7 @@ index 48d7ca0644042f22019fb0d3d6d1e2f576056178..ec222e9cc049243d0a327e29cd8474a9
  	/*
  	 * Force any signals received before this point to be delivered
  	 * before the fork happens.  Collect up signals sent to multiple
-@@ -3213,6 +3224,10 @@ static int check_unshare_flags(unsigned long unshare_flags)
+@@ -3219,6 +3230,10 @@ static int check_unshare_flags(unsigned long unshare_flags)
  		if (!current_is_single_threaded())
  			return -EINVAL;
  	}
@@ -124,7 +124,7 @@ index 48d7ca0644042f22019fb0d3d6d1e2f576056178..ec222e9cc049243d0a327e29cd8474a9
  
  	return 0;
  }
-@@ -3446,6 +3461,15 @@ static const struct ctl_table fork_sysctl_table[] = {
+@@ -3452,6 +3467,15 @@ static const struct ctl_table fork_sysctl_table[] = {
  		.mode		= 0644,
  		.proc_handler	= sysctl_max_threads,
  	},
