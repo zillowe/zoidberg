@@ -1,0 +1,5 @@
+# Follows Arch Linux's dash (its PKGBUILD supplies the pinned hash).
+[dash]
+source = "archpkg"
+archpkg = "dash"
+strip_release = true
