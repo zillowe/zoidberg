@@ -1,0 +1,4 @@
+[pass]
+source = "git"
+git = "https://git.zx2c4.com/password-store"
+include_regex = '^\d+\.\d+(?:\.\d+)*$'
