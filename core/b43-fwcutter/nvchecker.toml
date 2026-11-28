@@ -1,0 +1,5 @@
+# Follows Arch Linux's b43-fwcutter (Alpine and Fedora supply the pinned hash).
+[b43-fwcutter]
+source = "archpkg"
+archpkg = "b43-fwcutter"
+strip_release = true
