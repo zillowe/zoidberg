@@ -633,9 +633,9 @@
     "@core/cryptsetup": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.8.8",
+      "version": "2.8.9",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Userspace setup tool for transparent encryption of block devices using dm-crypt",
       "scope": "system",
       "scopes": [
@@ -1433,7 +1433,7 @@
     "@core/flex": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.7.5",
+      "version": "2.7.9",
       "epoch": 0,
       "revision": "1",
       "description": "A tool for generating text-scanning programs",
@@ -1461,6 +1461,109 @@
               "pacman:m4",
               "pacman:make",
               "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/fuse-common": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.18.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Common files for fuse2/3 packages",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/fuse2": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.9.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Interface for userspace programs to export a filesystem to the Linux kernel",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/fuse-common",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:patch",
+              "pacman:pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/fuse3": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.18.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Interface for userspace programs to export a filesystem to the Linux kernel",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/fuse-common",
+          "zoi:@core/glibc",
+          "zoi:@core/liburing",
+          "zoi:@core/numactl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:liburing",
+              "pacman:meson",
+              "pacman:ninja",
+              "pacman:numactl",
+              "pacman:pkgconf",
+              "pacman:systemd"
             ]
           }
         ],
@@ -1845,6 +1948,71 @@
         "test": []
       }
     },
+    "@core/gnupg": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.4.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Complete and free implementation of the OpenPGP standard",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/bzip2",
+          "zoi:@core/glibc",
+          "zoi:@core/gnutls",
+          "zoi:@core/libassuan",
+          "zoi:@core/libgcrypt",
+          "zoi:@core/libgpg-error",
+          "zoi:@core/libksba",
+          "zoi:@core/libusb",
+          "zoi:@core/npth",
+          "zoi:@core/openldap:libs",
+          "zoi:@core/pinentry",
+          "zoi:@core/readline",
+          "zoi:@core/sqlite",
+          "zoi:@core/tpm2-tss",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:bzip2",
+              "pacman:curl",
+              "pacman:fig2dev",
+              "pacman:gcc",
+              "pacman:gnutls",
+              "pacman:imagemagick",
+              "pacman:libassuan",
+              "pacman:libgcrypt",
+              "pacman:libgpg-error",
+              "pacman:libksba",
+              "pacman:libldap",
+              "pacman:librsvg",
+              "pacman:libusb",
+              "pacman:make",
+              "pacman:npth",
+              "pacman:pcsclite",
+              "pacman:readline",
+              "pacman:sqlite",
+              "pacman:tar",
+              "pacman:tpm2-tss",
+              "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/gnutls": {
       "repo": "core",
       "repo_type": "official",
@@ -2095,6 +2263,36 @@
         "test": []
       }
     },
+    "@core/hicolor-icon-theme": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.18",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Freedesktop.org Hicolor icon theme",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:meson",
+              "pacman:ninja"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/hwdata": {
       "repo": "core",
       "repo_type": "official",
@@ -2126,7 +2324,7 @@
     "@core/iana-etc": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2026.11.23",
+      "version": "2026.11.28",
       "epoch": 0,
       "revision": "1",
       "description": "/etc/protocols and /etc/services provided by IANA",
@@ -2393,6 +2591,40 @@
         "test": []
       }
     },
+    "@core/jemalloc": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "5.4.0",
+      "epoch": 1,
+      "revision": "1",
+      "description": "General-purpose scalable concurrent malloc implementation",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/perl: for jeprof"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/json-c": {
       "repo": "core",
       "repo_type": "official",
@@ -2505,9 +2737,9 @@
     "@core/kmod": {
       "repo": "core",
       "repo_type": "official",
-      "version": "34.3",
+      "version": "34.4",
       "epoch": 0,
-      "revision": "5",
+      "revision": "1",
       "description": "Linux kernel module management tools and library (modprobe, lsmod, depmod)",
       "scope": "system",
       "scopes": [
@@ -2676,6 +2908,43 @@
         "test": []
       }
     },
+    "@core/libassuan": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "IPC library used by some GnuPG related software",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc",
+          "zoi:@core/libgpg-error"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:bzip2",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libgpg-error",
+              "pacman:make",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/libbpf": {
       "repo": "core",
       "repo_type": "official",
@@ -2831,6 +3100,42 @@
         "test": []
       }
     },
+    "@core/libevent": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.1.13",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Event notification library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/openssl",
+          "zoi:@core/python: event_rpcgen.py"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:cmake",
+              "pacman:gcc",
+              "pacman:ninja",
+              "pacman:openssl",
+              "pacman:python"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/libffi": {
       "repo": "core",
       "repo_type": "official",
@@ -2893,6 +3198,51 @@
               "pacman:libgpg-error",
               "pacman:make",
               "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libgit2": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.9.7",
+      "epoch": 1,
+      "revision": "1",
+      "description": "A linkable library for Git",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/libssh2",
+          "zoi:@core/llhttp",
+          "zoi:@core/openssl",
+          "zoi:@core/pcre2",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:cmake",
+              "pacman:gcc",
+              "pacman:libssh2",
+              "pacman:llhttp",
+              "pacman:make",
+              "pacman:openssl",
+              "pacman:pcre2",
+              "pacman:pkgconf",
+              "pacman:python",
+              "pacman:zlib"
             ]
           }
         ],
@@ -2998,6 +3348,79 @@
               "pacman:make",
               "pacman:tar",
               "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libksba": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.8.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library for working with X.509 certificates, CMS data and related objects",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc",
+          "zoi:@core/libgpg-error"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:bzip2",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libgpg-error",
+              "pacman:make",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libluv": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.53.0.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Bare libuv bindings for Lua",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/libuv",
+          "zoi:@core/luajit"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:cmake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libuv",
+              "pacman:luajit",
+              "pacman:ninja"
             ]
           }
         ],
@@ -3317,6 +3740,40 @@
               "pacman:pkgconf",
               "pacman:tar",
               "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libnl": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.12.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library for applications dealing with netlink sockets",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:bison",
+              "pacman:flex",
+              "pacman:gcc",
+              "pacman:make"
             ]
           }
         ],
@@ -3686,6 +4143,168 @@
         "test": []
       }
     },
+    "@core/liburing": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.15",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Linux-native io_uring I/O access library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libusb": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.0.30",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library that provides generic access to USB devices",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/systemd:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:systemd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libutempter": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.2.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Interface for terminal emulators to record user sessions to utmp and wtmp files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libuv": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.53.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Multi-platform support library with a focus on asynchronous I/O",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libnsl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:python-sphinx",
+              "pacman:python-sphinx-copybutton"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libvterm": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.3.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Abstract library implementation of a VT220/xterm/ECMA-48 terminal emulator",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/libxcrypt": {
       "repo": "core",
       "repo_type": "official",
@@ -3766,9 +4385,9 @@
     "@core/linux": {
       "repo": "core",
       "repo_type": "official",
-      "version": "7.3.5.parlex.1",
+      "version": "7.3.6.parlex.1",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "The Linux kernel and modules (Parlex Linux)",
       "scope": "system",
       "scopes": [
@@ -3827,9 +4446,9 @@
     "@core/linux-firmware": {
       "repo": "core",
       "repo_type": "official",
-      "version": "20261019",
+      "version": "20261124",
       "epoch": 0,
-      "revision": "6",
+      "revision": "1",
       "description": "Firmware files for Linux",
       "scope": "system",
       "scopes": [
@@ -3882,6 +4501,38 @@
         "test": []
       }
     },
+    "@core/llhttp": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "9.3.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Port of http_parser to llparse",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:cmake",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/lmdb": {
       "repo": "core",
       "repo_type": "official",
@@ -3909,6 +4560,107 @@
               "pacman:gcc",
               "pacman:make",
               "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/lua": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "5.5.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Powerful lightweight programming language designed for extending applications",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/readline"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:patch"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/lua51-lpeg": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Parsing Expression Grammars For Lua 5.1",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:lua51"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/luajit": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.1.1795687819+3bfb8fa",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Just-in-time compiler and drop-in replacement for Lua 5.1",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/gcc:libgcc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
             ]
           }
         ],
@@ -4060,6 +4812,71 @@
         "test": []
       }
     },
+    "@core/man-pages": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "6.20",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Linux man pages",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "utils"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:git",
+              "pacman:make",
+              "pacman:man2html",
+              "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/man-pages-posix": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2017a",
+      "epoch": 0,
+      "revision": "1",
+      "description": "POSIX.1-2017 man pages (sections 0p, 1p and 3p)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:make",
+              "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/mpdecimal": {
       "repo": "core",
       "repo_type": "official",
@@ -4125,6 +4942,39 @@
               "pacman:make",
               "pacman:tar",
               "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/msgpack-c": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "7.0.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "An efficient object serialization library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:cmake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
             ]
           }
         ],
@@ -4243,6 +5093,104 @@
               "pacman:readline",
               "pacman:tar",
               "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/npth": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.8",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The new GNU portable threads library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:bzip2",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/numactl": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.0.19",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Simple NUMA policy support",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/oniguruma": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "6.9.10",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A regular expressions library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:make"
             ]
           }
         ],
@@ -4825,6 +5773,47 @@
         "test": []
       }
     },
+    "@core/pinentry": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.3.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Collection of simple PIN or passphrase entry dialogs which utilize the Assuan protocol",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc",
+          "zoi:@core/libassuan",
+          "zoi:@core/libgpg-error",
+          "zoi:@core/ncurses"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:bzip2",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libassuan",
+              "pacman:libgpg-error",
+              "pacman:make",
+              "pacman:ncurses",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/pkgconf": {
       "repo": "core",
       "repo_type": "official",
@@ -5157,6 +6146,44 @@
         "test": []
       }
     },
+    "@core/python-psutil": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "7.2.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A cross-platform process and system utilities module for Python",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/python-pycparser": {
       "repo": "core",
       "repo_type": "official",
@@ -5164,6 +6191,41 @@
       "epoch": 0,
       "revision": "2",
       "description": "C parser and AST generator written in Python",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python-six": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.17.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python 2 and 3 compatibility utilities",
       "scope": "system",
       "scopes": [
         "system"
@@ -5317,6 +6379,40 @@
         "test": []
       }
     },
+    "@core/slang": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.3.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "S-Lang is a powerful interpreted language",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:ncurses",
+              "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/sqlite": {
       "repo": "core",
       "repo_type": "official",
@@ -5400,9 +6496,9 @@
     "@core/systemd": {
       "repo": "core",
       "repo_type": "official",
-      "version": "262.1",
+      "version": "262.2",
       "epoch": 0,
-      "revision": "12",
+      "revision": "1",
       "description": "System and service manager for Linux",
       "scope": "system",
       "scopes": [
@@ -5596,6 +6692,287 @@
         "test": []
       }
     },
+    "@core/tpm2-tss": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.2.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Implementation of the TCG Trusted Platform Module 2.0 Software Stack (TSS2)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/curl",
+          "zoi:@core/glibc",
+          "zoi:@core/json-c",
+          "zoi:@core/openssl",
+          "zoi:@core/util-linux:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:json-c",
+              "pacman:make",
+              "pacman:openssl",
+              "pacman:pkgconf",
+              "pacman:systemd",
+              "pacman:tar",
+              "pacman:util-linux-libs"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/tree-sitter": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.26.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Incremental parsing library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "cli"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:clang",
+              "pacman:cmake",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:rust"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/tree-sitter-c": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.24.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "C grammar for tree-sitter",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/tree-sitter: core library"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:tree-sitter-cli"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/tree-sitter-lua": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.5.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Lua grammar for tree-sitter",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/tree-sitter: core library"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:tree-sitter-cli"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/tree-sitter-markdown": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.5.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Markdown grammar for tree-sitter",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/tree-sitter: core library"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:cmake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:tree-sitter-cli"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/tree-sitter-query": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.8.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "TS query grammar for tree-sitter",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/tree-sitter: core library"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:tree-sitter-cli"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/tree-sitter-vim": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.8.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Vimscript grammar for tree-sitter",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/tree-sitter: core library"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:tree-sitter-cli"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/tree-sitter-vimdoc": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Vim help file grammar for tree-sitter",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/tree-sitter: core library"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/tzdata": {
       "repo": "core",
       "repo_type": "official",
@@ -5619,6 +6996,110 @@
             "type": "source",
             "packages": [
               "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/unibilium": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.1.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A terminfo parsing library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/usbutils": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "020",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A collection of USB tools to query connected USB devices",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/hwdata",
+          "zoi:@core/libusb",
+          "zoi:@core/systemd:libs",
+          "zoi:@core/python: for lsusb.py usage"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:libusb",
+              "pacman:meson",
+              "pacman:ninja",
+              "pacman:systemd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/utf8proc": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.12.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "C library for processing UTF-8 encoded Unicode strings",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:cmake",
               "pacman:curl",
               "pacman:gcc",
               "pacman:make"
@@ -5962,7 +7443,7 @@
       "repo_type": "official",
       "version": "1.29.23",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Advanced Package Manager & Environment Orchestrator",
       "scope": "system",
       "scopes": [
@@ -5999,9 +7480,9 @@
     "@core/zstd": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.5.7",
+      "version": "1.6.0",
       "epoch": 0,
-      "revision": "6",
+      "revision": "1",
       "description": "Zstandard - Fast real-time compression algorithm",
       "scope": "system",
       "scopes": [
@@ -6148,6 +7629,977 @@
               "pacman:libgit2",
               "pacman:zlib",
               "pacman:git"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@extra/superfile": {
+      "repo": "extra",
+      "repo_type": "official",
+      "version": "1.6.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Pretty fancy and modern terminal file manager",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:git",
+              "pacman:go"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/7zip": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "26.06",
+      "epoch": 0,
+      "revision": "1",
+      "description": "File archiver for extremely high compression",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:uasm"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/bat": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.26.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Cat clone with syntax highlighting and git integration",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/libgit2",
+          "zoi:@core/oniguruma",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:libgit2",
+              "pacman:oniguruma",
+              "pacman:pkgconf",
+              "pacman:rust",
+              "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/bottom": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.15.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A graphical process/system monitor",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:rust"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/btop": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.4.8",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A monitor of system resources, bpytop ported to C++",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/hicolor-icon-theme"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:lowdown",
+              "pacman:make",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/eza": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.23.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A modern replacement for ls (community fork of exa)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/libgit2"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:libgit2",
+              "pacman:pandoc",
+              "pacman:pkgconf",
+              "pacman:rust"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/fd": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "10.5.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Simple, fast and user-friendly alternative to find",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/jemalloc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:jemalloc",
+              "pacman:rust"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/fzf": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.75.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Command-line fuzzy finder",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc",
+          "zoi:@core/vim: plugin"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:git",
+              "pacman:go"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/git-lfs": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.8.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Git extension for versioning large files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/git"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:git",
+              "pacman:go",
+              "pacman:asciidoctor",
+              "pacman:go-tools",
+              "pacman:ruby-ronn"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/htop": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.5.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Interactive process viewer",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libcap",
+          "zoi:@core/libnl",
+          "zoi:@core/ncurses"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:libcap",
+              "pacman:libnl",
+              "pacman:lm_sensors",
+              "pacman:make",
+              "pacman:ncurses"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/jq": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.8.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Command-line JSON processor",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/oniguruma"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:oniguruma"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/lazygit": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.66.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Simple terminal UI for git commands",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/git",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:git",
+              "pacman:go"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/luarocks": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.13.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Deployment and management system for Lua modules",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/coreutils",
+          "zoi:@core/curl",
+          "zoi:@core/lua",
+          "zoi:@main/unzip",
+          "zoi:@main/zip",
+          "zoi:@core/git: for fetching sources from git repositories"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:coreutils",
+              "pacman:curl",
+              "pacman:lua",
+              "pacman:make",
+              "pacman:unzip",
+              "pacman:zip"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/most": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "5.2.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A terminal pager similar to 'more' and 'less'",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/slang"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:slang"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/neovim": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.12.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Fork of Vim aiming to improve user experience, plugins, and GUIs",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/libluv",
+          "zoi:@core/libuv",
+          "zoi:@core/libvterm",
+          "zoi:@core/lua51-lpeg",
+          "zoi:@core/luajit",
+          "zoi:@core/msgpack-c",
+          "zoi:@core/tree-sitter:main",
+          "zoi:@core/unibilium",
+          "zoi:@core/utf8proc",
+          "zoi:@core/tree-sitter-c",
+          "zoi:@core/tree-sitter-lua",
+          "zoi:@core/tree-sitter-markdown",
+          "zoi:@core/tree-sitter-query",
+          "zoi:@core/tree-sitter-vim",
+          "zoi:@core/tree-sitter-vimdoc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:cmake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:gettext",
+              "pacman:ninja",
+              "pacman:lua51-mpack",
+              "pacman:libluv",
+              "pacman:libutf8proc",
+              "pacman:libuv",
+              "pacman:libvterm",
+              "pacman:lua51-lpeg",
+              "pacman:luajit",
+              "pacman:msgpack-c",
+              "pacman:tree-sitter",
+              "pacman:unibilium"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/pass": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.7.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Stores, retrieves, generates, and synchronizes passwords securely",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/gnupg",
+          "zoi:@main/tree",
+          "zoi:@core/git: for Git support",
+          "zoi:@core/vim: for redact_pass.vim"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:make",
+              "pacman:tar",
+              "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/ripgrep": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "16.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A search tool that combines the usability of ag with the raw speed of grep",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/pcre2"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:pcre2",
+              "pacman:pkgconf",
+              "pacman:rust"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/starship": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.27.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The cross-shell prompt for astronauts",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:cmake",
+              "pacman:rust"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/tmux": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.8",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Terminal multiplexer",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libevent",
+          "zoi:@core/libutempter",
+          "zoi:@core/ncurses",
+          "zoi:@core/systemd:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:libevent",
+              "pacman:libutempter",
+              "pacman:make",
+              "pacman:ncurses",
+              "pacman:pkgconf",
+              "pacman:systemd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/trash-cli": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.26.9.29",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Command line trashcan (recycle bin) interface",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python-psutil",
+          "zoi:@core/python-six"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel",
+              "pacman:python-psutil",
+              "pacman:python-shtab",
+              "pacman:python-six",
+              "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/tree": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.3.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A directory listing program displaying a depth indented list of files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/unzip": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "6.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "For extracting and viewing files in .zip archives",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/bzip2",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:bzip2",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/whois": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "5.6.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Intelligent WHOIS client",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libidn2",
+          "zoi:@core/libxcrypt"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:bash-completion",
+              "pacman:gcc",
+              "pacman:gettext",
+              "pacman:libidn2",
+              "pacman:libxcrypt",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/zellij": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.46.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A terminal multiplexer",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/curl",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:pkgconf",
+              "pacman:rust",
+              "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/zip": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Compressor/archiver for creating and modifying zipfiles",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bzip2",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:bzip2",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/zoxide": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.10.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A smarter cd command for your terminal",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@main/fzf: for interactive selection"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:rust"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/zsh": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "5.9.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A very advanced and programmable command interpreter (shell) for UNIX",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gdbm",
+          "zoi:@core/glibc",
+          "zoi:@core/libcap",
+          "zoi:@core/ncurses",
+          "zoi:@core/pcre2"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:gdbm",
+              "pacman:libcap",
+              "pacman:make",
+              "pacman:ncurses",
+              "pacman:pcre2",
+              "pacman:yodl"
             ]
           }
         ],
