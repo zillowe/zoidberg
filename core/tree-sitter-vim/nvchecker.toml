@@ -1,0 +1,5 @@
+# Follows Arch Linux's tree-sitter-vim.
+[tree-sitter-vim]
+source = "archpkg"
+archpkg = "tree-sitter-vim"
+strip_release = true
