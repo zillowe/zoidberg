@@ -1,0 +1,5 @@
+# Follows Arch Linux's unixodbc.
+[unixodbc]
+source = "archpkg"
+archpkg = "unixodbc"
+strip_release = true
