@@ -1,0 +1,5 @@
+# Follows Arch Linux's lua (the current 5.x series).
+[lua]
+source = "archpkg"
+archpkg = "lua"
+strip_release = true
