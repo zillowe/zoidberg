@@ -1,0 +1,5 @@
+# Follows Arch Linux's fd.
+[fd]
+source = "archpkg"
+archpkg = "fd"
+strip_release = true
