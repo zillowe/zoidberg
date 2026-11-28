@@ -9,7 +9,7 @@ metadata({
 	name = "glibc",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	-- The dynamic loader, libc and libthread_db keep their symbols and debug
 	-- info: valgrind needs the loader's symbols and gdb needs libthread_db's
 	-- to debug threads.
@@ -56,6 +56,14 @@ metadata({
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
+	ci = {
+		-- glibc and lib32-glibc plus the locales: about 50 minutes on the
+		-- default 2-vCPU runner.
+		tags = {
+			["linux-amd64"] = "saas-linux-large-amd64",
+			linux = "saas-linux-large-amd64",
+		},
+	},
 	types = { "source" },
 	zoios = true,
 	zsa = false,
@@ -167,6 +175,11 @@ function prepare()
 end
 
 function build()
+	-- build() runs again for every sub-package in the same build directory;
+	-- the first run builds everything, the later ones have nothing to do.
+	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
+		return
+	end
 	cmd(
 		[[
 		_configure_flags=(
@@ -231,6 +244,7 @@ function build()
 		# Pregenerate locales
 		make -C "glibc-$VER/localedata" objdir="$(pwd)/glibc-build" \
 			DESTDIR="$(pwd)/locales" install-locale-files
+		touch "$BUILD_DIR/.zoi-built"
 	]],
 		opts
 	)
