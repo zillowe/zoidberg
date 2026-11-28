@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "1.29.23"
-local sha512 = "c09db02b839e6b271db3f3c2a9353988de5c21c35b42104c66c0ba0e0968524a75b06658c686a22b6fef18d7cdda7894a300606bff72abafdde42a5f19e66628"
+local version = ZOI.VERSION or "1.29.25"
+local sha512 = "c6c3aaa547085a7606709ce72ea1c24a66a4147efbff217e7a80d5f053761e2a2750bea1fb6ac2a528bfd7cdd93760826898f0a44bd4f853149364feac56b06e"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
 -- https://zillowe.pages.dev/keys/zillowe-main.asc.
@@ -17,7 +17,7 @@ metadata({
 	name = "zoi",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Advanced Package Manager & Environment Orchestrator",
 	website = "https://zillowe.qzz.io/zds/zoi",
