@@ -1,0 +1,5 @@
+# Follows Arch Linux's btrfs-progs.
+[btrfs-progs]
+source = "archpkg"
+archpkg = "btrfs-progs"
+strip_release = true
