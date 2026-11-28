@@ -1,0 +1,5 @@
+# Follows Arch Linux's neovim.
+[neovim]
+source = "archpkg"
+archpkg = "neovim"
+strip_release = true

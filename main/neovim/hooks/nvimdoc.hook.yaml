@@ -1,0 +1,16 @@
+name: nvim-helptags
+description: Updating Neovim help tags...
+platforms: ["linux"]
+trigger:
+  paths:
+    - "${usrroot}/usr/share/nvim/site/pack/dist/start/*/doc/**"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -x /usr/bin/nvim ]; then
+      for f in /usr/share/nvim/site/pack/dist/start/*/doc/; do
+        [ -d "$f" ] || continue
+        /usr/bin/nvim -es "+helptags $f" +q
+      done
+    fi
