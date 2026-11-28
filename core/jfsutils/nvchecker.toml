@@ -1,0 +1,5 @@
+# Follows Arch Linux's jfsutils.
+[jfsutils]
+source = "archpkg"
+archpkg = "jfsutils"
+strip_release = true
