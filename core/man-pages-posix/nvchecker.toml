@@ -1,0 +1,7 @@
+# Upstream names releases <year>-<letter> (2017-a); the version drops the dash.
+[man-pages-posix]
+source = "regex"
+url = "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/"
+regex = 'man-pages-posix-(\d+-\w)\.tar\.xz"'
+from_pattern = '(\d+)-(\w)'
+to_pattern = '\1\2'
