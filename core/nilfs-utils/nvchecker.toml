@@ -1,0 +1,5 @@
+# Follows Arch Linux's nilfs-utils.
+[nilfs-utils]
+source = "archpkg"
+archpkg = "nilfs-utils"
+strip_release = true
