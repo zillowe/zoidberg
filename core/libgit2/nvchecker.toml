@@ -1,0 +1,5 @@
+# Follows Arch Linux's libgit2.
+[libgit2]
+source = "archpkg"
+archpkg = "libgit2"
+strip_release = true
