@@ -1,0 +1,5 @@
+[libusb]
+source = "github"
+github = "libusb/libusb"
+use_latest_release = true
+prefix = "v"
