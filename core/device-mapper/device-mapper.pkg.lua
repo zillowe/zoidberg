@@ -10,7 +10,7 @@ metadata({
 	name = "device-mapper",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Device mapper userspace library and tools",
 	website = "https://sourceware.org/dm/",
@@ -24,7 +24,8 @@ metadata({
 		name = "Red Hat",
 		website = "https://sourceware.org/lvm2/",
 	},
-	bins = { "dmsetup", "dmstats" },
+	bins = { "dmsetup", "dmstats", "dmeventd", "blkdeactivate" },
+	provides = { "libdevmapper.so", "libdevmapper-event.so" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -36,26 +37,39 @@ dependencies({
 	build = {
 		types = {
 			source = {
+				-- The whole of LVM2 is built, as Arch Linux builds
+				-- device-mapper and lvm2 from one configured tree.
 				required = {
 					"pacman:base-devel",
+					"pacman:bash",
 					"pacman:curl",
 					"pacman:gcc",
+					"pacman:libaio",
 					"pacman:make",
 					"pacman:pkgconf",
+					"pacman:readline",
 					"pacman:systemd",
+					"pacman:thin-provisioning-tools",
+					"pacman:util-linux",
 				},
 			},
 		},
 	},
 	runtime = {
 		required = {
+			"zoi:@core/bash",
+			"zoi:@core/gcc:libgcc",
 			"zoi:@core/glibc",
 			"zoi:@core/systemd:libs",
 		},
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+-- The build system requires bash
+-- (https://www.redhat.com/archives/linux-lvm/2020-January/msg00004.html).
+local opts = { check = true, env = { VER = version, SHA512 = sha512, CONFIG_SHELL = "/bin/bash" } }
 
 function prepare()
 	local tarball = "LVM2." .. version .. ".tgz"
@@ -74,41 +88,72 @@ function prepare()
 	]],
 		opts
 	)
-	cmd([[tar -xf "LVM2.$VER.tgz"]], opts)
+	-- As Arch Linux: drop the [Install] section of the units that are
+	-- enabled by default (through the links package() creates here and in
+	-- core/lvm2).
+	cmd(
+		[[
+		tar -xf "LVM2.$VER.tgz"
+		cd "LVM2.$VER"
+		sed -i -e '/^\[Install\]$/,$d' \
+			scripts/dm_event_systemd_red_hat.socket.in \
+			scripts/lvm2_lvmpolld_systemd_red_hat.socket.in \
+			scripts/lvm2_monitoring_systemd_red_hat.service.in
+	]],
+		opts
+	)
 end
 
 function build()
+	-- Options follow Arch Linux's PKGBUILD (the same as core/lvm2's, which
+	-- builds this tree for the LVM half).
 	cmd(
 		[[
 		cd "LVM2.$VER"
 		./configure \
+			CONFIG_SHELL=/bin/bash \
 			--prefix=/usr \
 			--sbindir=/usr/bin \
 			--sysconfdir=/etc \
 			--localstatedir=/var \
+			--enable-cmdlib \
+			--enable-dmeventd \
+			--enable-lvmpolld \
 			--enable-pkgconfig \
+			--enable-readline \
 			--enable-udev_rules \
 			--enable-udev_sync \
-			--disable-readline \
-			--disable-selinux \
-			--disable-sd-notify \
-			--disable-systemd-journal \
-			--disable-blkid_wiping \
-			--without-libaio \
+			--enable-write_install \
+			--with-cache=internal \
 			--with-default-dm-run-dir=/run \
+			--with-default-locking-dir=/run/lock/lvm \
+			--with-default-pid-dir=/run \
 			--with-default-run-dir=/run/lvm \
+			--with-libexecdir=/usr/lib/lvm2 \
+			--with-systemdsystemunitdir=/usr/lib/systemd/system \
+			--with-thin=internal \
 			--with-udev-prefix=/usr
-		make -j"$(nproc)" device-mapper
+		make -j"$(nproc)"
 	]],
 		opts
 	)
 end
 
 function package()
+	-- What Arch Linux's package_device-mapper installs: libdevmapper,
+	-- dmsetup, dmstats, dmeventd and libdevmapper-event, blkdeactivate, the
+	-- device-mapper udev rules and man pages, and the dm-event units
+	-- (socket enabled). The other units belong to core/lvm2.
 	cmd(
 		[[
 		cd "LVM2.$VER"
 		make DESTDIR="$ROOT" install_device-mapper
+
+		units="$ROOT/usr/lib/systemd/system"
+		make DESTDIR="$ROOT" install_systemd_units
+		rm -f "$units/blk-availability.service" "$units"/lvm*
+		install -d -m0755 "$units/sockets.target.wants"
+		ln -sf ../dm-event.socket "$units/sockets.target.wants/dm-event.socket"
 	]],
 		opts
 	)
@@ -116,4 +161,20 @@ function package()
 	local src = "LVM2." .. version
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYING.LIB")
+end
+
+function test()
+	-- dmsetup asks the kernel's device mapper for its version, which a build
+	-- sandbox may not have; check the staged files instead.
+	cmd(
+		[[
+		test -x "$ROOT/usr/bin/dmsetup"
+		test -x "$ROOT/usr/bin/dmeventd"
+		test -f "$ROOT/usr/include/libdevmapper-event.h"
+		test -e "$ROOT/usr/lib/libdevmapper-event.so"
+		test -f "$ROOT/usr/lib/systemd/system/dm-event.socket"
+	]],
+		opts
+	)
+	return true
 end
