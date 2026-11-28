@@ -10,7 +10,7 @@ metadata({
 	name = "gcc",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "The GNU Compiler Collection - C and C++ frontends and runtimes",
 	website = "https://gcc.gnu.org",
@@ -428,6 +428,11 @@ function prepare()
 end
 
 function build()
+	-- build() runs again for every sub-package in the same build directory;
+	-- the first run builds everything, the later ones have nothing to do.
+	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
+		return
+	end
 	cmd(
 		[[
 		CHOST="${CHOST:-x86_64-pc-linux-gnu}"
@@ -670,6 +675,7 @@ function build()
 		# Byte-compiling the gdb pretty printers is an optimisation only.
 		python3 -m compileall "split/main/usr/share/gcc-${_pkgver%%.*}/" 2>/dev/null || true
 		python3 -O -m compileall "split/main/usr/share/gcc-${_pkgver%%.*}/" 2>/dev/null || true
+		touch "$BUILD_DIR/.zoi-built"
 	]],
 		opts
 	)
