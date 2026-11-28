@@ -1,0 +1,4 @@
+[luarocks]
+source = "regex"
+url = "https://luarocks.org/releases/"
+regex = 'luarocks-([\d.]+)\.tar\.gz"'

@@ -1,0 +1,13 @@
+name: luarocks-make-manifest-5.5
+description: Generating luarocks manifest for Lua 5.5...
+platforms: ["linux"]
+trigger:
+  dirs:
+    - "${usrroot}/usr/lib/luarocks/rocks-5.5"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -x /usr/bin/luarocks-admin ] && [ -d /usr/lib/luarocks/rocks-5.5 ]; then
+      /usr/bin/luarocks-admin make_manifest --local-tree --lua-version=5.5 /usr/lib/luarocks/rocks-5.5/
+    fi
