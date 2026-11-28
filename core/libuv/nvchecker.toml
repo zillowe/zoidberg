@@ -1,0 +1,5 @@
+# Follows Arch Linux's libuv.
+[libuv]
+source = "archpkg"
+archpkg = "libuv"
+strip_release = true
