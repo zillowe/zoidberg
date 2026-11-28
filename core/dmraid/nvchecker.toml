@@ -1,0 +1,5 @@
+# Follows Arch Linux's dmraid.
+[dmraid]
+source = "archpkg"
+archpkg = "dmraid"
+strip_release = true
