@@ -1,0 +1,8 @@
+# Upstream tags releases libnl<major>_<minor>_<patch>.
+[libnl]
+source = "github"
+github = "thom311/libnl"
+use_max_tag = true
+include_regex = "libnl\\d+_\\d+_\\d+"
+from_pattern = "libnl(\\d+)_(\\d+)_(\\d+)"
+to_pattern = "\\1.\\2.\\3"
