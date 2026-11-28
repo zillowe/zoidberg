@@ -1,0 +1,5 @@
+# Follows Arch Linux's ppp.
+[ppp]
+source = "archpkg"
+archpkg = "ppp"
+strip_release = true
