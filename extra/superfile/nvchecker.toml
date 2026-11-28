@@ -1,0 +1,5 @@
+# Follows Arch Linux's superfile (whose checksum confirms the pinned archive).
+[superfile]
+source = "archpkg"
+archpkg = "superfile"
+strip_release = true
