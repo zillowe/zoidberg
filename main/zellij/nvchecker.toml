@@ -1,0 +1,5 @@
+# Follows Arch Linux's zellij.
+[zellij]
+source = "archpkg"
+archpkg = "zellij"
+strip_release = true
