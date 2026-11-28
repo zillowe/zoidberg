@@ -1,0 +1,5 @@
+# Follows Arch Linux's linux-api-headers.
+[linux-api-headers]
+source = "archpkg"
+archpkg = "linux-api-headers"
+strip_release = true
