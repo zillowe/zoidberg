@@ -1,0 +1,5 @@
+# Follows Arch Linux's ding-libs.
+[ding-libs]
+source = "archpkg"
+archpkg = "ding-libs"
+strip_release = true
