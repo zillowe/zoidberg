@@ -1,0 +1,5 @@
+# Follows Arch Linux's unibilium.
+[unibilium]
+source = "archpkg"
+archpkg = "unibilium"
+strip_release = true
