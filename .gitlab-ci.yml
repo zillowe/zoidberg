@@ -192,9 +192,13 @@ generate-child:
             '      GPG_KEY_ID=$(cat gpg_key_id.txt 2>/dev/null || echo "")' \
             '      SIGN_ARG=""; [ -n "$GPG_KEY_ID" ] && SIGN_ARG="--sign $GPG_KEY_ID"' \
             '      echo "Building $PKG_FILE for $ZOI_BUILD_PLATFORM..."' \
-            '      zoi package build "$PKG_FILE" --install-deps --platform "$ZOI_BUILD_PLATFORM" --method native -o built_packages $SIGN_ARG' \
+            '      # Zoi lists every bundled file; vendored crates and Go modules run' \
+            '      # to tens of thousands of lines, past the 4 MiB job log limit,' \
+            '      # hiding the build error. pipefail keeps a failed build failing.' \
+            '      set -o pipefail' \
+            '      zoi package build "$PKG_FILE" --install-deps --platform "$ZOI_BUILD_PLATFORM" --method native -o built_packages $SIGN_ARG | sed "/^  Included fetch: /d"' \
             '      echo "Bundling .zsa for $PKG_FILE..."' \
-            '      zoi package bundle "$PKG_FILE" -o built_packages' \
+            '      zoi package bundle "$PKG_FILE" -o built_packages | sed "/^  Included fetch: /d"' \
             '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json)' \
             '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
             '      PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")' \
@@ -280,9 +284,13 @@ generate-child:
             '      GPG_KEY_ID=$(cat gpg_key_id.txt 2>/dev/null || echo "")' \
             '      SIGN_ARG=""; [ -n "$GPG_KEY_ID" ] && SIGN_ARG="--sign $GPG_KEY_ID"' \
             '      echo "Building $PKG_FILE for $ZOI_BUILD_PLATFORM..."' \
-            '      zoi package build "$PKG_FILE" --install-deps --platform "$ZOI_BUILD_PLATFORM" --method native -o built_packages $SIGN_ARG' \
+            '      # Zoi lists every bundled file; vendored crates and Go modules run' \
+            '      # to tens of thousands of lines, past the 4 MiB job log limit,' \
+            '      # hiding the build error. pipefail keeps a failed build failing.' \
+            '      set -o pipefail' \
+            '      zoi package build "$PKG_FILE" --install-deps --platform "$ZOI_BUILD_PLATFORM" --method native -o built_packages $SIGN_ARG | sed "/^  Included fetch: /d"' \
             '      echo "Bundling .zsa for $PKG_FILE..."' \
-            '      zoi package bundle "$PKG_FILE" -o built_packages' \
+            '      zoi package bundle "$PKG_FILE" -o built_packages | sed "/^  Included fetch: /d"' \
             '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json)' \
             '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
             '      PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")' \
