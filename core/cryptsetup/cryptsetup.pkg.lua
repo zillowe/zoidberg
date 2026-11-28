@@ -1,6 +1,6 @@
-local version = ZOI.VERSION or "2.8.8"
+local version = ZOI.VERSION or "2.8.9"
 local sha512 =
-	"cec6499d90540f6b7b118f12bd4f150d06d18465ca93e38d792e8e3f3c39882bb9f33c893ed92974a1dd52df4c59629c002cae045b0bfbb44ca468d346e8383f"
+	"34f61a0e45cd0e138b6ef6d253d4c637bd181f68aea33d661e073cc6f6b17814e13757db58ae978a9ea942231b2df8350c6f6a16149810bb9450536a4cf7237e"
 -- Release signing key (Milan Broz), from upstream's published keys.
 local signing_key = "2A2918243FDE46648D0686F9D9B0577BD93E98FC"
 
@@ -8,7 +8,7 @@ metadata({
 	name = "cryptsetup",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Userspace setup tool for transparent encryption of block devices using dm-crypt",
 	website = "https://gitlab.com/cryptsetup/cryptsetup",
