@@ -1,0 +1,5 @@
+# Follows Arch Linux's tree (the GitLab tag archive is pinned by hash).
+[tree]
+source = "archpkg"
+archpkg = "tree"
+strip_release = true
