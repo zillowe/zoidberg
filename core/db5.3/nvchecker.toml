@@ -1,0 +1,5 @@
+# Follows Arch Linux's db5.3.
+[db5.3]
+source = "archpkg"
+archpkg = "db5.3"
+strip_release = true
