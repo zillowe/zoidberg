@@ -1,0 +1,5 @@
+# Follows Arch Linux's lazygit (whose checksums confirm the pinned archive).
+[lazygit]
+source = "archpkg"
+archpkg = "lazygit"
+strip_release = true

@@ -1,0 +1,136 @@
+local version = ZOI.VERSION or "0.66.3"
+local sha512 = "669561c93023c8d74ae8e01d21492dede44337b161d5409af264fdec2d5af3c47e193ba682ad48570135d9dfa0c8f7191b43d8ae808a9aa9661c07611f499b26"
+-- Upstream publishes no source tarball or signature; this is GitHub's
+-- archive of the v0.66.3 tag (the source Arch Linux's PKGBUILD uses),
+-- pinned by hash. The archive matches Arch's checksums (sha256 and b2).
+
+metadata({
+	name = "lazygit",
+	repo = "main",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "Simple terminal UI for git commands",
+	website = "https://github.com/jesseduffield/lazygit",
+	git = "https://github.com/jesseduffield/lazygit",
+	license = "MIT",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "Jesse Duffield",
+		website = "https://github.com/jesseduffield",
+	},
+	bins = { "lazygit" },
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+	tags = { "go", "git", "tui" },
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:base-devel",
+					"pacman:git",
+					"pacman:go",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/git",
+			"zoi:@core/glibc",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+-- GOFLAGS are Arch Linux's.
+local opts = {
+	check = true,
+	env = {
+		VER = version,
+		SHA512 = sha512,
+		GOFLAGS = "-buildmode=pie -trimpath -mod=readonly -modcacherw -x -v",
+	},
+}
+
+function prepare()
+	cmd(
+		[[
+		curl -sSfL --retry 3 --retry-all-errors \
+			"https://github.com/jesseduffield/lazygit/archive/v$VER/lazygit-$VER.tar.gz" \
+			-o "lazygit-$VER.tar.gz"
+		echo "$SHA512  lazygit-$VER.tar.gz" | sha512sum -c -
+		tar -xf "lazygit-$VER.tar.gz"
+	]],
+		opts
+	)
+	-- Fetches the Go modules into the build directory (-mod=readonly builds
+	-- from the module cache, not the bundled vendor directory), so that
+	-- build() needs no network.
+	cmd(
+		[[
+		export GOPATH="$PWD/gopath"
+		export GOMODCACHE="$GOPATH/pkg/mod"
+		cd "lazygit-$VER"
+		go mod download
+	]],
+		opts
+	)
+end
+
+function build()
+	-- The build date is SOURCE_DATE_EPOCH's when it is set, as in Arch
+	-- Linux; otherwise the current time.
+	cmd(
+		[[
+		export GOPATH="$PWD/gopath"
+		export GOMODCACHE="$GOPATH/pkg/mod"
+		export GOPROXY=off
+		export CGO_CPPFLAGS="${CPPFLAGS:-}"
+		export CGO_CFLAGS="${CFLAGS:-}"
+		export CGO_CXXFLAGS="${CXXFLAGS:-}"
+		cd "lazygit-$VER"
+		builddate="$(date -u ${SOURCE_DATE_EPOCH:+--date=@$SOURCE_DATE_EPOCH} +%Y-%m-%dT%H:%M:%SZ)"
+		go build \
+			-ldflags "\
+				-linkmode external \
+				-extldflags '${LDFLAGS:-}' \
+				-X main.date=$builddate \
+				-X main.buildSource=binaryRelease \
+				-X main.version=$VER \
+				-X main.commit=v$VER \
+			"
+	]],
+		opts
+	)
+end
+
+function package()
+	cmd(
+		[[
+		cd "lazygit-$VER"
+		install -Dm755 lazygit -t "$ROOT/usr/bin"
+		install -Dm644 README*.md -t "$ROOT/usr/share/doc/lazygit"
+		cp -r docs/* -t "$ROOT/usr/share/doc/lazygit"
+	]],
+		opts
+	)
+
+	zlicense("lazygit-" .. version .. "/LICENSE")
+end
+
+function test()
+	cmd([["$ROOT/usr/bin/lazygit" --version]], opts)
+	return true
+end
