@@ -1,0 +1,5 @@
+[whois]
+source = "github"
+github = "rfc1036/whois"
+use_max_tag = true
+prefix = "v"
