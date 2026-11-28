@@ -1,0 +1,4 @@
+[libksba]
+source = "regex"
+url = "https://www.gnupg.org/ftp/gcrypt/libksba/"
+regex = 'libksba-(\d+(?:\.\d+)+)\.tar\.bz2'
