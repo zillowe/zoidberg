@@ -1,0 +1,5 @@
+# Follows Arch Linux's mdadm.
+[mdadm]
+source = "archpkg"
+archpkg = "mdadm"
+strip_release = true
