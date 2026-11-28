@@ -1,0 +1,8 @@
+# Stable releases are tagged release-<version>-stable.
+[libevent]
+source = "github"
+github = "libevent/libevent"
+use_max_tag = true
+include_regex = "release-[\\d.]+-stable"
+from_pattern = "release-(.*)-stable"
+to_pattern = "\\1"
