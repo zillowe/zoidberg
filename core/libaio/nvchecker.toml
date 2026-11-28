@@ -1,0 +1,5 @@
+# Follows Arch Linux's libaio.
+[libaio]
+source = "archpkg"
+archpkg = "libaio"
+strip_release = true
