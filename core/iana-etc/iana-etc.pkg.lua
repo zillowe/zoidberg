@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "2026.11.23"
-local ports_xml = "service-names-port-numbers-2026.11.20.xml"
+local version = ZOI.VERSION or "2026.11.28"
+local ports_xml = "service-names-port-numbers-2026.11.25.xml"
 local protocols_xml = "protocol-numbers-2026.10.13.xml"
 local ports_sha512 =
-	"7a979cd35aadc9f1dabff665ce7684b992633a5171535474b0a2a88136f2d524be32387e4661386a52b650374278043f08aa646e1fc2b12bf72d3a490ceb9edf"
+	"6b3dc42cc340736a172fe8fc6a34768852800fe00add153e4314ae5e7f2b4e24947e8e1d01c0e39cdcc2a730072bd58b3b315e6e749c33573587fc7813f59f6e"
 local protocols_sha512 =
 	"e8fcdbe8eda9ea338d5ca558f97d6b739e18b9e47e38805126adbbfab7609e02bc5f5371f3888fbd425a3d189cc34f139be80ab85934ed6d70c10a98a8fbde3e"
 
