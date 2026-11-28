@@ -1,0 +1,5 @@
+# Follows Arch Linux's starship.
+[starship]
+source = "archpkg"
+archpkg = "starship"
+strip_release = true
