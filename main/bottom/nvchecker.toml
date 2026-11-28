@@ -1,0 +1,5 @@
+# Follows Arch Linux's bottom.
+[bottom]
+source = "archpkg"
+archpkg = "bottom"
+strip_release = true
