@@ -1,0 +1,5 @@
+# Follows Arch Linux's nspr.
+[nspr]
+source = "archpkg"
+archpkg = "nspr"
+strip_release = true

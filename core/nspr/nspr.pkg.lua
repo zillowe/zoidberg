@@ -1,0 +1,140 @@
+local version = ZOI.VERSION or "4.41"
+local sha512 = "c4b622b1045e7089a58657fcf6f230f8fdb8e0b8c6f73c7200fac6d1c80bd18d348f09a8df9f3fed7867de77070e783675e865b3b5746b916e749ff8d8b2c86f"
+-- Mozilla publishes unsigned release tarballs (Arch Linux builds the
+-- NSPR_4_41_RTM git tag). The tarball is pinned by hash; the hash matches
+-- Gentoo's Manifest (sha512).
+
+metadata({
+	name = "nspr",
+	repo = "core",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "Netscape Portable Runtime",
+	website = "https://firefox-source-docs.mozilla.org/nspr/",
+	git = "https://github.com/mozilla/nspr",
+	license = "MPL-2.0",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "Mozilla Foundation",
+		website = "https://www.mozilla.org",
+	},
+	bins = { "nspr-config" },
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:base-devel",
+					"pacman:autoconf",
+					"pacman:automake",
+					"pacman:curl",
+					"pacman:gcc",
+					"pacman:make",
+					"pacman:patch",
+					"pacman:tar",
+					"pacman:zip",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/bash",
+			"zoi:@core/glibc",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+
+function prepare()
+	-- The tarball holds the nspr tree (Arch Linux's git checkout) in its
+	-- nspr/ directory. Arch Linux's patches build NSPR's atomics with GCC
+	-- builtins instead of assembly (Mozilla bug 1496426); the build system
+	-- is regenerated, as the second one changes configure.in.
+	cmd(
+		[[
+		curl -sSfL --retry 3 --retry-all-errors \
+			"https://archive.mozilla.org/pub/nspr/releases/v$VER/src/nspr-$VER.tar.gz" \
+			-o "nspr-$VER.tar.gz"
+		echo "$SHA512  nspr-$VER.tar.gz" | sha512sum -c -
+		tar -xf "nspr-$VER.tar.gz"
+		cd "nspr-$VER/nspr"
+		for p in "$PKGLUADIR"/patches/00*.patch; do
+			patch -Np1 -i "$p"
+		done
+		autoreconf -fvi
+	]],
+		opts
+	)
+end
+
+function build()
+	-- Options follow Arch Linux's PKGBUILD. With SOURCE_DATE_EPOCH set, the
+	-- build time compiled into the library is that date, as in Arch Linux.
+	cmd(
+		[[
+		cd "nspr-$VER/nspr"
+		./configure \
+			--prefix=/usr \
+			--libdir=/usr/lib \
+			--includedir=/usr/include/nspr \
+			--enable-optimize \
+			--disable-debug \
+			--enable-64bit
+		if [ -n "${SOURCE_DATE_EPOCH:-}" ]; then
+			make \
+				SH_NOW="${SOURCE_DATE_EPOCH}000000" \
+				SH_DATE="$(date --utc --date="@$SOURCE_DATE_EPOCH" '+%Y-%m-%d %T')"
+		else
+			make
+		fi
+	]],
+		opts
+	)
+end
+
+function package()
+	-- As Arch Linux: the mozilla-nspr pkg-config alias, without the
+	-- platform headers and the error table tools only NSPR's build uses,
+	-- and without static libraries (makepkg's !staticlibs).
+	cmd(
+		[[
+		cd "nspr-$VER/nspr"
+		make DESTDIR="$ROOT" install
+		ln -s nspr.pc "$ROOT/usr/lib/pkgconfig/mozilla-nspr.pc"
+		rm -r "$ROOT/usr/include/nspr/md"
+		rm "$ROOT/usr/bin/compile-et.pl" "$ROOT/usr/bin/prerr.properties"
+		find "$ROOT/usr/lib" -name '*.a' -delete
+	]],
+		opts
+	)
+
+	zlicense("nspr-" .. version .. "/nspr/LICENSE")
+end
+
+function test()
+	cmd(
+		[[
+		test -f "$ROOT/usr/lib/libnspr4.so"
+		test -f "$ROOT/usr/include/nspr/prinit.h"
+		"$ROOT/usr/bin/nspr-config" --version | grep -qx "$VER"
+	]],
+		opts
+	)
+	return true
+end
