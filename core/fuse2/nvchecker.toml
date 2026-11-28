@@ -1,0 +1,5 @@
+# libfuse 2 is in maintenance; follow Arch Linux's fuse2.
+[fuse2]
+source = "archpkg"
+archpkg = "fuse2"
+strip_release = true
