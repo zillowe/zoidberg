@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "20261019"
-local sha512 = "725bfcc57def709e43dcd89683e1a663c2d221e3d34da58ffcbf8af3b9c6da2b763739ec8fe0c2ece2620c71b2556b97f93e784c2d3f7c320b98bf35338e6aed"
+local version = ZOI.VERSION or "20261124"
+local sha512 = "27afc319dc1b6fd27d7c86dfc234fe1ce453c327a6676200f68aafbe56cd859c4fdf09570e8e509d849b8de2a47ea592b34d162d77b00a82c4f3682a925b68e5"
 -- Release signing key (Josh Boyer), from kernel.org's pgpkeys repository
 -- (keys/A31B6BD72486CFD6.asc), listed in Arch Linux's validpgpkeys.
 local signing_key = "4CDE8575E547BF835FE15807A31B6BD72486CFD6"
@@ -8,7 +8,7 @@ metadata({
 	name = "linux-firmware",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "1",
 	-- Firmware blobs can be ELF files for other processors (DSPs, Wi-Fi and
 	-- GPU microcontrollers) and must reach the device byte-for-byte.
 	debug = { strip = "none" },
