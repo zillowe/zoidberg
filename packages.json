@@ -70,7 +70,7 @@
       "repo_type": "official",
       "version": "4.2.1",
       "epoch": 0,
-      "revision": "5",
+      "revision": "6",
       "description": "Userspace components of the audit framework",
       "scope": "system",
       "scopes": [
@@ -78,7 +78,9 @@
       ],
       "sub_packages": [
         "main",
-        "python"
+        "python",
+        "plugins",
+        "plugins-zos"
       ],
       "main_sub_packages": [
         "main"
@@ -801,14 +803,20 @@
       "repo_type": "official",
       "version": "8.23.0",
       "epoch": 0,
-      "revision": "5",
+      "revision": "6",
       "description": "Command line tool and library for transferring data with URLs",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "compat",
+        "gnutls"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
         "runtime": [
@@ -818,11 +826,8 @@
           "zoi:@core/krb5",
           "zoi:@core/libidn2",
           "zoi:@core/libnghttp2",
-          "zoi:@core/libnghttp3",
-          "zoi:@core/libngtcp2",
           "zoi:@core/libpsl",
           "zoi:@core/libssh2",
-          "zoi:@core/openssl",
           "zoi:@core/zlib",
           "zoi:@core/zstd"
         ],
@@ -833,6 +838,7 @@
               "pacman:brotli",
               "pacman:ca-certificates",
               "pacman:gcc",
+              "pacman:gnutls",
               "pacman:krb5",
               "pacman:libidn2",
               "pacman:libnghttp2",
@@ -841,7 +847,9 @@
               "pacman:libpsl",
               "pacman:libssh2",
               "pacman:make",
+              "pacman:nettle",
               "pacman:openssl",
+              "pacman:patchelf",
               "pacman:pkgconf",
               "pacman:zlib",
               "pacman:zstd"
@@ -1413,27 +1421,29 @@
       "repo_type": "official",
       "version": "1.47.4",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Ext2/3/4 filesystem utilities",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "fuse2fs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
-        "runtime": [
-          "zoi:@core/bash",
-          "zoi:@core/glibc",
-          "zoi:@core/util-linux:libs"
-        ],
+        "runtime": [],
         "build": [
           {
             "type": "source",
             "packages": [
               "pacman:base-devel",
               "pacman:curl",
+              "pacman:fuse3",
               "pacman:gcc",
               "pacman:make",
               "pacman:pkgconf",
@@ -3077,14 +3087,19 @@
       "repo_type": "official",
       "version": "1.8.13",
       "epoch": 0,
-      "revision": "3",
+      "revision": "4",
       "description": "Linux kernel packet control tool (using nft interface) and the libxtables library",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "legacy"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
         "runtime": [
@@ -3094,8 +3109,7 @@
           "zoi:@core/libnetfilter_conntrack",
           "zoi:@core/libnfnetlink",
           "zoi:@core/libnftnl",
-          "zoi:@core/libpcap",
-          "zoi:@core/nftables"
+          "zoi:@core/libpcap"
         ],
         "build": [
           {
@@ -4935,14 +4949,19 @@
       "repo_type": "official",
       "version": "2.6.2",
       "epoch": 0,
-      "revision": "5",
+      "revision": "6",
       "description": "A generic library support script",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "lib32"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
         "runtime": [
@@ -4959,7 +4978,9 @@
               "pacman:automake",
               "pacman:gcc",
               "pacman:m4",
-              "pacman:make"
+              "pacman:make",
+              "pacman:lib32-gcc-libs",
+              "pacman:lib32-glibc"
             ]
           }
         ],
@@ -6475,6 +6496,52 @@
               "pacman:patch",
               "pacman:tar",
               "pacman:zip"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/nss": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.134",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Network Security Services",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/nspr",
+          "zoi:@core/p11-kit",
+          "zoi:@core/sqlite"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:gyp",
+              "pacman:ninja",
+              "pacman:nspr",
+              "pacman:perl",
+              "pacman:pkgconf",
+              "pacman:python",
+              "pacman:sqlite",
+              "pacman:tar",
+              "pacman:zlib"
             ]
           }
         ],
@@ -8067,7 +8134,7 @@
       "repo_type": "official",
       "version": "3.54.1",
       "epoch": 0,
-      "revision": "5",
+      "revision": "6",
       "description": "A C library that implements an SQL database engine",
       "scope": "system",
       "scopes": [
@@ -8075,7 +8142,9 @@
       ],
       "sub_packages": [
         "main",
-        "tcl"
+        "tcl",
+        "analyzer",
+        "lemon"
       ],
       "main_sub_packages": [
         "main"
@@ -8090,6 +8159,7 @@
               "pacman:curl",
               "pacman:gcc",
               "pacman:make",
+              "pacman:patch",
               "pacman:readline",
               "pacman:tcl",
               "pacman:unzip",
@@ -9327,7 +9397,7 @@
     "@core/zoi": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.29.25",
+      "version": "1.29.26",
       "epoch": 0,
       "revision": "1",
       "description": "Advanced Package Manager & Environment Orchestrator",
