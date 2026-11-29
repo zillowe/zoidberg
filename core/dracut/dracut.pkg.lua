@@ -9,7 +9,7 @@ metadata({
 	name = "dracut",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "An event driven initramfs infrastructure",
 	website = "https://github.com/dracut-ng/dracut-ng",
@@ -111,18 +111,9 @@ function package()
 	cmd(
 		[[
 		make -C "dracut-$VER" DESTDIR="$ROOT" install
-
-		# Helper scripts
-		if [ -f "${PKGLUADIR}/files/dracut-install.script" ]; then
-			mkdir -p "$ROOT"/usr/lib/dracut "$ROOT"/usr/share/libalpm/scripts
-			install -m755 "${PKGLUADIR}/files/dracut-install.script" "$ROOT"/usr/lib/dracut/dracut-install
-			ln -sf /usr/lib/dracut/dracut-install "$ROOT"/usr/share/libalpm/scripts/dracut-install
-		fi
-		if [ -f "${PKGLUADIR}/files/dracut-remove.script" ]; then
-			mkdir -p "$ROOT"/usr/lib/dracut "$ROOT"/usr/share/libalpm/scripts
-			install -m755 "${PKGLUADIR}/files/dracut-remove.script" "$ROOT"/usr/lib/dracut/dracut-remove
-			ln -sf /usr/lib/dracut/dracut-remove "$ROOT"/usr/share/libalpm/scripts/dracut-remove
-		fi
+		# The initramfs is built by the hooks in hooks/ (Zoi runs their
+		# commands itself). /usr/lib/dracut/dracut-install is dracut's own
+		# helper program, which dracut uses to copy files into the image.
 	]],
 		opts
 	)

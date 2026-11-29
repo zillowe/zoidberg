@@ -9,10 +9,14 @@ trigger:
     - "${usrroot}/usr/lib/modules/*/vmlinuz"
     - "${usrroot}/usr/lib/modules/*/pkgbase"
     - "${usrroot}/usr/lib/firmware/**"
+    # The console keymap and locale are copied into the initramfs.
+    - "${usrroot}/etc/vconsole.conf"
+    - "${usrroot}/etc/locale.conf"
   operation: ["install", "upgrade"]
 action:
   when: PostTransaction
   exec: |
+    status=0
     if command -v dracut >/dev/null 2>&1; then
       for mod_pkg in /usr/lib/modules/*/pkgbase; do
         [ -f "$mod_pkg" ] || continue
@@ -28,6 +32,10 @@ action:
         if [ -e "/usr/lib/modules/${kver}/modules.order" ]; then
           depmod "$kver"
         fi
-        dracut --force -L 3 "/boot/initramfs-${pkgbase}.img" --kver "$kver" || true
+        if ! dracut --force -L 3 "/boot/initramfs-${pkgbase}.img" --kver "$kver"; then
+          echo "dracut failed for ${pkgbase} (${kver})" >&2
+          status=1
+        fi
       done
     fi
+    exit "$status"
