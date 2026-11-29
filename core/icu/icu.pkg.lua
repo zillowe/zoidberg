@@ -131,7 +131,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/uconv --version || uconv --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/uconv" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

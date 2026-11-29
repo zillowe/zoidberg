@@ -146,7 +146,11 @@ function package(args)
 end
 
 function test()
-	cmd([[
-		test -e /usr/lib/libcap-ng.so.0 || true
-	]])
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libcap-ng.so.0"
+	]],
+		{ check = true }
+	)
+	return true
 end

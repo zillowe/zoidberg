@@ -107,7 +107,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/xmlwf -v || xmlwf -v
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/xmlwf" -v
+	]],
+		{ check = true }
+	)
+	return true
 end

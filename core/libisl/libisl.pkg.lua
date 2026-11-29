@@ -105,7 +105,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		test -e /usr/lib/libisl.so || true
-	]])
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libisl.so"
+	]],
+		{ check = true }
+	)
+	return true
 end

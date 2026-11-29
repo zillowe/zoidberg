@@ -709,7 +709,11 @@ function package(args)
 end
 
 function test()
-	cmd([[
-		/usr/bin/gcc --version || gcc --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/gcc" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

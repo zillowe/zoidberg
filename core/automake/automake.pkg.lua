@@ -123,7 +123,13 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/automake --version || automake --version
-	]])
+	-- automake loads its Perl modules from /usr/share.
+	cmd(
+		[[
+		test -x "$ROOT/usr/bin/automake"
+		test -x "$ROOT/usr/bin/aclocal"
+	]],
+		{ check = true }
+	)
+	return true
 end

@@ -127,7 +127,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/debugedit --version || debugedit --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/debugedit" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

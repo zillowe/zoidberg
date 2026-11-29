@@ -105,7 +105,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/getfacl --version || getfacl --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/getfacl" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

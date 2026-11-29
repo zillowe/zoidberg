@@ -85,7 +85,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		test -f /usr/share/hwdata/pci.ids || true
-	]])
+	cmd(
+		[[
+		test -s "$ROOT/usr/share/hwdata/pci.ids"
+	]],
+		{ check = true }
+	)
+	return true
 end

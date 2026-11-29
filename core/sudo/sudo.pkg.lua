@@ -157,7 +157,13 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/sudo --version || sudo --version
-	]])
+	-- sudo loads its plugins from /usr/lib/sudo.
+	cmd(
+		[[
+		test -x "$ROOT/usr/bin/sudo"
+		test -e "$ROOT/usr/lib/sudo/sudoers.so"
+	]],
+		{ check = true }
+	)
+	return true
 end

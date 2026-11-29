@@ -179,6 +179,6 @@ function package(args)
 end
 
 function test()
-	local _, _, code = cmd("/usr/bin/zoi --version")
-	return code == 0
+	cmd([["$ROOT/usr/bin/zoi" --version]], { check = true })
+	return true
 end

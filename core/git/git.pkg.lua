@@ -172,7 +172,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/git --version || git --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/git" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

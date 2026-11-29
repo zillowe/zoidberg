@@ -153,7 +153,11 @@ function package(args)
 end
 
 function test()
-	cmd([[
-		/usr/bin/tar --version || tar --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/tar" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

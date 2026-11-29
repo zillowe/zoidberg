@@ -189,5 +189,11 @@ function package()
 end
 
 function test()
-	cmd([[/usr/bin/python3 --version]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/python3" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

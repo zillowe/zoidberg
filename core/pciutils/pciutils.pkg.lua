@@ -127,7 +127,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/lspci --version || lspci --version || true
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/lspci" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

@@ -107,7 +107,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		test -e /usr/lib/libmpc.so || true
-	]])
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libmpc.so"
+	]],
+		{ check = true }
+	)
+	return true
 end

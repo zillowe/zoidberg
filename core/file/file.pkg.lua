@@ -117,7 +117,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/file --version || file --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/file" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

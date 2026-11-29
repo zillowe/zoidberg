@@ -138,7 +138,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/bsdtar --version || bsdtar --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/bsdtar" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

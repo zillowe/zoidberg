@@ -103,7 +103,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/grep --version || grep --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/grep" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

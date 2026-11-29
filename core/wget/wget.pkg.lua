@@ -158,7 +158,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/wget --version || wget --version || true
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/wget" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

@@ -134,7 +134,12 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/dracut --help || dracut --help || true
-	]])
+	-- dracut is a script that needs a full system to run.
+	cmd(
+		[[
+		test -x "$ROOT/usr/bin/dracut"
+	]],
+		{ check = true }
+	)
+	return true
 end

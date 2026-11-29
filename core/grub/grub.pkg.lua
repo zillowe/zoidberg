@@ -205,7 +205,13 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/grub-mkconfig --version || grub-mkconfig --version || true
-	]])
+	-- grub-mkconfig loads its library from /usr/share/grub.
+	cmd(
+		[[
+		test -x "$ROOT/usr/bin/grub-mkconfig"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/grub-mkimage" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

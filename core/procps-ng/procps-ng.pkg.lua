@@ -130,7 +130,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/ps --version || /usr/bin/free --version || true
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ps" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

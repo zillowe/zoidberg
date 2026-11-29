@@ -106,7 +106,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/patch --version || patch --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/patch" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

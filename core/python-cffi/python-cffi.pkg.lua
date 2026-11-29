@@ -102,5 +102,12 @@ function package()
 end
 
 function test()
-	cmd([[/usr/bin/python3 -c "import cffi, _cffi_backend"]])
+	cmd(
+		[[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 -c "import cffi, _cffi_backend"
+	]],
+		{ check = true }
+	)
+	return true
 end

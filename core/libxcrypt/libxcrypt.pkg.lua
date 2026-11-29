@@ -155,7 +155,11 @@ function package(args)
 end
 
 function test()
-	cmd([[
-		test -e /usr/lib/libcrypt.so.2 || true
-	]])
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libcrypt.so.2"
+	]],
+		{ check = true }
+	)
+	return true
 end

@@ -131,7 +131,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/bzip2 --help || bzip2 --help
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/bzip2" --help 2>/dev/null
+	]],
+		{ check = true }
+	)
+	return true
 end

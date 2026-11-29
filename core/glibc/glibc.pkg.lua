@@ -376,7 +376,14 @@ function package(args)
 end
 
 function test()
-	cmd([[
-		/usr/bin/locale-gen --help || true
-	]])
+	-- The staged binaries would mix with the build host's glibc.
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libc.so.6"
+		test -e "$ROOT/usr/lib/ld-linux-x86-64.so.2"
+		"$ROOT/usr/bin/ldd" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

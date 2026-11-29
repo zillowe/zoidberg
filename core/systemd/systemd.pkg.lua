@@ -558,7 +558,11 @@ function package(args)
 end
 
 function test()
-	cmd([[
-		/usr/bin/systemctl --version || systemctl --version || true
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib/systemd:$ROOT/usr/lib" "$ROOT/usr/bin/systemctl" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

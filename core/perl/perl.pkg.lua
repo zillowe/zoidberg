@@ -170,7 +170,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/perl -v || perl -v
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/perl" -v
+	]],
+		{ check = true }
+	)
+	return true
 end

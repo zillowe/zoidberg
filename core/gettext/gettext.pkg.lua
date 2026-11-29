@@ -165,7 +165,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/gettext --version || gettext --version || true
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/gettext" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

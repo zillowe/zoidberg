@@ -106,8 +106,12 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/find --version || find --version
-		/usr/bin/xargs --version || xargs --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/find" --version
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/xargs" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

@@ -165,7 +165,11 @@ function package(args)
 end
 
 function test()
-	cmd([[
-		test -f /usr/lib/libz.so || test -f /usr/lib/libz.a || true
-	]])
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libz.so"
+	]],
+		{ check = true }
+	)
+	return true
 end

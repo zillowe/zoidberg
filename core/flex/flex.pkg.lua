@@ -109,7 +109,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/flex --version || flex --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/flex" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

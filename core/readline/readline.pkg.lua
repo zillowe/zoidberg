@@ -130,7 +130,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		test -f /usr/lib/libreadline.so || true
-	]])
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libreadline.so"
+	]],
+		{ check = true }
+	)
+	return true
 end

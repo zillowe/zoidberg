@@ -128,7 +128,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/pahole --version || pahole --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/pahole" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

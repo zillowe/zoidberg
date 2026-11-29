@@ -209,7 +209,13 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/passwd --help || /usr/bin/useradd --help || true
-	]])
+	-- passwd and useradd need a configured system to run.
+	cmd(
+		[[
+		test -x "$ROOT/usr/bin/passwd"
+		test -x "$ROOT/usr/bin/useradd"
+	]],
+		{ check = true }
+	)
+	return true
 end

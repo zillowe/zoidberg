@@ -117,5 +117,6 @@ function package(args)
 end
 
 function test()
-	-- Meta-package verified via dependency satisfaction
+	-- A metapackage: its dependencies are the content.
+	return true
 end

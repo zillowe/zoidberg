@@ -346,4 +346,5 @@ function test()
 	]],
 		opts
 	)
+	return true
 end

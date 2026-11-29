@@ -107,7 +107,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/bwrap --version || bwrap --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/bwrap" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

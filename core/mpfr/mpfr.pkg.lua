@@ -107,7 +107,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		test -e /usr/lib/libmpfr.so || true
-	]])
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libmpfr.so"
+	]],
+		{ check = true }
+	)
+	return true
 end

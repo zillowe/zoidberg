@@ -161,7 +161,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/clear -V || /usr/bin/tic -V || true
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/tic" -V
+	]],
+		{ check = true }
+	)
+	return true
 end

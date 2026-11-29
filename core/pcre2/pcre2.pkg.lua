@@ -130,7 +130,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/pcre2test -C >/dev/null || true
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/pcre2test" -C >/dev/null
+	]],
+		{ check = true }
+	)
+	return true
 end

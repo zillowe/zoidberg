@@ -94,5 +94,12 @@ function package()
 end
 
 function test()
-	cmd([[/usr/bin/python3 -c "import pycparser"]])
+	cmd(
+		[[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 -c "import pycparser"
+	]],
+		{ check = true }
+	)
+	return true
 end

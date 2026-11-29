@@ -129,7 +129,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		test -e /usr/lib/libgmp.so || true
-	]])
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libgmp.so"
+	]],
+		{ check = true }
+	)
+	return true
 end

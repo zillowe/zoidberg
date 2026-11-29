@@ -122,7 +122,13 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/makeinfo --version || makeinfo --version
-	]])
+	-- makeinfo loads its Perl modules from /usr/share/texinfo.
+	cmd(
+		[[
+		test -x "$ROOT/usr/bin/makeinfo"
+		test -x "$ROOT/usr/bin/install-info"
+	]],
+		{ check = true }
+	)
+	return true
 end

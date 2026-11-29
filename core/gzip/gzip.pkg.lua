@@ -116,7 +116,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/gzip --version || gzip --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/gzip" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

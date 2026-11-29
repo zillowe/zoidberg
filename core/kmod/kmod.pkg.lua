@@ -139,7 +139,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/kmod --version || kmod --version || true
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/kmod" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

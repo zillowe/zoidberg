@@ -153,7 +153,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/groff --version || groff --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/groff" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

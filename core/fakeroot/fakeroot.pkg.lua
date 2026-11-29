@@ -124,7 +124,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/fakeroot --version || fakeroot --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/fakeroot" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

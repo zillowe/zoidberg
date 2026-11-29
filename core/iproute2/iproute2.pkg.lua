@@ -159,7 +159,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/ip -V || ip -V || true
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ip" -V
+	]],
+		{ check = true }
+	)
+	return true
 end

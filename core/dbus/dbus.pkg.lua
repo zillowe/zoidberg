@@ -169,7 +169,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/dbus-daemon --version || dbus-daemon --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/dbus-daemon" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

@@ -92,7 +92,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/efivar --version || efivar --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/efivar" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

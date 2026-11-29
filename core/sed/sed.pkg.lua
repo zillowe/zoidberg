@@ -104,7 +104,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/sed --version || sed --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/sed" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

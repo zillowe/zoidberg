@@ -120,7 +120,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/pkgconf --version || pkgconf --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/pkgconf" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

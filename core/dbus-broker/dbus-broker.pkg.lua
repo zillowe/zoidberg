@@ -132,7 +132,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/dbus-broker --version || dbus-broker --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/dbus-broker" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

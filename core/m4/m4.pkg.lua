@@ -102,7 +102,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/m4 --version || m4 --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/m4" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

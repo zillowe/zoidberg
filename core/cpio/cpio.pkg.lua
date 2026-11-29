@@ -112,7 +112,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/cpio --version || cpio --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/cpio" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

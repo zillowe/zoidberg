@@ -98,7 +98,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/which sh || which sh
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/which" sh
+	]],
+		{ check = true }
+	)
+	return true
 end

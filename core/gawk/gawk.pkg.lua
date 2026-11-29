@@ -104,7 +104,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/gawk --version || gawk --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/gawk" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

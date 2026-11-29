@@ -139,7 +139,12 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/getcap -h >/dev/null 2>&1 || true
-	]])
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libcap.so.2"
+		test -x "$ROOT/usr/bin/getcap"
+	]],
+		{ check = true }
+	)
+	return true
 end

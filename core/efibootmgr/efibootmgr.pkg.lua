@@ -99,7 +99,12 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/efibootmgr --help || efibootmgr --help || true
-	]])
+	-- efibootmgr needs EFI variables to run.
+	cmd(
+		[[
+		test -x "$ROOT/usr/bin/efibootmgr"
+	]],
+		{ check = true }
+	)
+	return true
 end

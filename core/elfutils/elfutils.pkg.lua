@@ -273,7 +273,11 @@ function package(args)
 end
 
 function test()
-	cmd([[
-		/usr/bin/eu-readelf --version || eu-readelf --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/eu-readelf" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

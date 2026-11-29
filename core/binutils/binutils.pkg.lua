@@ -206,7 +206,12 @@ EOS
 end
 
 function test()
-	cmd([[
-		/usr/bin/ld --version || ld --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ld" --version
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/as" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

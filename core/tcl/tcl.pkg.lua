@@ -122,7 +122,13 @@ function package()
 end
 
 function test()
-	cmd([[
-		echo 'puts [info patchlevel]' | /usr/bin/tclsh
-	]])
+	-- tclsh loads its init.tcl from /usr/lib/tcl<version>.
+	cmd(
+		[[
+		test -x "$ROOT/usr/bin/tclsh"
+		find "$ROOT/usr/lib" -name init.tcl | grep -q .
+	]],
+		{ check = true }
+	)
+	return true
 end

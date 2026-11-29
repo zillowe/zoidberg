@@ -187,7 +187,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/ssh -V || ssh -V || true
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ssh" -V
+	]],
+		{ check = true }
+	)
+	return true
 end

@@ -116,7 +116,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/ping -V || ping -V || true
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ping" -V
+	]],
+		{ check = true }
+	)
+	return true
 end

@@ -229,7 +229,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/ls --version || ls --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ls" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

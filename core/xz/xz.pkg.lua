@@ -136,7 +136,11 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/xz --version || xz --version
-	]])
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/xz" --version
+	]],
+		{ check = true }
+	)
+	return true
 end

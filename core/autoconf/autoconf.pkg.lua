@@ -119,7 +119,13 @@ function package()
 end
 
 function test()
-	cmd([[
-		/usr/bin/autoconf --version || autoconf --version
-	]])
+	-- autoconf loads its data from /usr/share/autoconf.
+	cmd(
+		[[
+		test -x "$ROOT/usr/bin/autoconf"
+		test -x "$ROOT/usr/bin/autom4te"
+	]],
+		{ check = true }
+	)
+	return true
 end
