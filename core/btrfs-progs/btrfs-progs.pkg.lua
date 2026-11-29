@@ -1,7 +1,9 @@
 local version = ZOI.VERSION or "7.3"
 local sha512 =
 	"27d54320db97388721709bf359e0bbe18b22551f3839696725d474a8b8e55c3081024c2be1965e5b42a2cb149ac7b78743ded4b774a2b30e98b42df8932c72f8"
--- Release signing key (David Sterba), as listed by Arch Linux.
+-- Release signing key (David Sterba), as listed by Arch Linux. The key file
+-- is keyserver.ubuntu.com's current copy: the one in Arch Linux's repository
+-- expired in 2024, before this release was signed.
 local signing_key = "F2B41200C54EFB30380C1756C565D5F9D76D583B"
 
 metadata({
