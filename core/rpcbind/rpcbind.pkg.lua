@@ -1,8 +1,9 @@
 local version = ZOI.VERSION or "1.3.1"
-local sha512 = "469cddc697413a82027513b505f3fdad14a4d70ab7fa699e3632a8fc149e4d83393f07599e7d5c862903852898480ac790c96e2918369ac8c117b5402cc76634"
+local sha512 = "364e841749cd00cf526b2d4a145be9c11fa9531637c8450cbb06f26502434ee890ccd5926ad3adad7b13fa9552a3a821801d24470b95108b9cafcfa023f562c8"
 -- Upstream publishes no signature for its SourceForge release tarballs; the
--- tarball is pinned by hash, which matches Fedora's sources (sha512) for the
--- same file.
+-- tarball is pinned by hash. No distribution publishes a sha512 of it (the
+-- file Fedora lists under the same name differs): it was computed from the
+-- tarball, whose sha256 matches Arch Linux's PKGBUILD.
 
 metadata({
 	name = "rpcbind",
