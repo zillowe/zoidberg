@@ -1,9 +1,10 @@
 local version = ZOI.VERSION or "2.3.1"
--- No distribution publishes a sha512 for this release; it was computed from
--- the release tarball, whose sha256 matches Arch Linux's PKGBUILD and whose
--- signature verified against the key below.
+-- GitHub's archive of the v2.3.1 tag, which upstream signs (the signature
+-- is a release asset). Arch Linux's SourceForge tarball is refused (403) to
+-- CI runners. No distribution publishes a sha512 of the archive; it was
+-- computed from it after the signature verified against the key below.
 local sha512 =
-	"db4cc9873be95ac40a8ca2671f0f765ac38fbfc6ef98562a2828234c8c33a813239b2015354df46efc61929af4ede404419439fc56668d1ed8ad53eca572947d"
+	"a220b6973b47eaca916e6dc4e23f82e3a7ab146e687c286b9b13791fd62d01231a4e65fdfbd1988a9a576a873842ad6fd7067f56fd7a06fcf8052adfd62e50ee"
 -- Release signing key (Ryusuke Konishi). Arch Linux does not check the
 -- signature; the key is the one Fedora verifies nilfs-utils releases with.
 local signing_key = "6147BCD96F8AA0C3527DFF3C8B055AE86DEFF458"
@@ -85,13 +86,16 @@ dependencies({
 local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
 
 function prepare()
-	local tarball = "nilfs-utils-" .. version .. ".tar.bz2"
+	local tarball = "nilfs-utils-" .. version .. ".tar.gz"
 	cmd(
 		[[
-		base="https://nilfs.sourceforge.io/download"
-		curl -sSfL --retry 3 --retry-all-errors "$base/nilfs-utils-$VER.tar.bz2" -o "nilfs-utils-$VER.tar.bz2"
-		curl -sSfL --retry 3 --retry-all-errors "$base/nilfs-utils-$VER.tar.bz2.asc" -o "nilfs-utils-$VER.tar.bz2.asc"
-		echo "$SHA512  nilfs-utils-$VER.tar.bz2" | sha512sum -c -
+		base="https://github.com/nilfs-dev/nilfs-utils"
+		curl -sSfL --retry 3 --retry-all-errors \
+			"$base/archive/refs/tags/v$VER.tar.gz" -o "nilfs-utils-$VER.tar.gz"
+		curl -sSfL --retry 3 --retry-all-errors \
+			"$base/releases/download/v$VER/v$VER.tar.gz.asc" \
+			-o "nilfs-utils-$VER.tar.gz.asc"
+		echo "$SHA512  nilfs-utils-$VER.tar.gz" | sha512sum -c -
 	]],
 		opts
 	)
@@ -101,7 +105,7 @@ function prepare()
 	end
 	cmd(
 		[[
-		tar -xf "nilfs-utils-$VER.tar.bz2"
+		tar -xf "nilfs-utils-$VER.tar.gz"
 		cd "nilfs-utils-$VER"
 		autoreconf -fiv
 	]],
