@@ -7,7 +7,7 @@ metadata({
 	name = "iptables",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "Linux kernel packet control tool (using nft interface) and the libxtables library",
 	website = "https://www.netfilter.org/projects/iptables/",
@@ -27,13 +27,22 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	-- legacy: the same build with the default names pointing at the legacy
-	-- (xtables-legacy-multi) backend, Arch's iptables-legacy. Arch marks
-	-- iptables and iptables-legacy as conflicting; Zoi has no per-sub-package
-	-- conflicts (a package-wide `conflicts` would apply to main as well), so
-	-- the overlap is left to Zoi's file conflict check: both ship
-	-- /usr/bin/iptables*, the iptables-flush helper and /etc/iptables.
+	-- (xtables-legacy-multi) backend, Arch's iptables-legacy. As in Arch,
+	-- the two conflict: both ship /usr/bin/iptables*, the iptables-flush
+	-- helper and /etc/iptables.
 	sub_packages = { "main", "legacy" },
 	main_subs = { "main" },
+	sub_conflicts = {
+		main = { "iptables:legacy" },
+		legacy = { "iptables:main" },
+	},
+	-- legacy has no arptables, ebtables or ethertypes configuration.
+	sub_backup = {
+		legacy = {
+			"${usrroot}/etc/iptables/ip6tables.rules",
+			"${usrroot}/etc/iptables/iptables.rules",
+		},
+	},
 	backup = {
 		"${usrroot}/etc/arptables.conf",
 		"${usrroot}/etc/ebtables.conf",
