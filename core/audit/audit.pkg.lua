@@ -6,7 +6,7 @@ metadata({
 	name = "audit",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "7",
 	debug = { sub_package = true },
 	description = "Userspace components of the audit framework",
 	website = "https://github.com/linux-audit/audit-userspace",
@@ -54,21 +54,29 @@ metadata({
 	-- configs, Arch's audispd-plugins and audispd-plugins-zos.
 	sub_packages = { "main", "python", "plugins", "plugins-zos" },
 	main_subs = { "main" },
-	-- Package-wide in Zoi: covers the files of every sub-package.
+	-- main's configuration; each other sub-package lists its own, so
+	-- removing one leaves the others' files alone.
 	backup = {
 		"${usrroot}/etc/libaudit.conf",
 		"${usrroot}/etc/audit/audit-stop.rules",
 		"${usrroot}/etc/audit/auditd.conf",
-		"${usrroot}/etc/audit/audisp-filter.conf",
-		"${usrroot}/etc/audit/audisp-remote.conf",
-		"${usrroot}/etc/audit/audisp-statsd.conf",
-		"${usrroot}/etc/audit/plugins.d/af_unix.conf",
-		"${usrroot}/etc/audit/plugins.d/au-remote.conf",
-		"${usrroot}/etc/audit/plugins.d/au-statsd.conf",
-		"${usrroot}/etc/audit/plugins.d/filter.conf",
-		"${usrroot}/etc/audit/plugins.d/syslog.conf",
-		"${usrroot}/etc/audit/zos-remote.conf",
-		"${usrroot}/etc/audit/plugins.d/audispd-zos-remote.conf",
+	},
+	sub_backup = {
+		python = {},
+		plugins = {
+			"${usrroot}/etc/audit/audisp-filter.conf",
+			"${usrroot}/etc/audit/audisp-remote.conf",
+			"${usrroot}/etc/audit/audisp-statsd.conf",
+			"${usrroot}/etc/audit/plugins.d/af_unix.conf",
+			"${usrroot}/etc/audit/plugins.d/au-remote.conf",
+			"${usrroot}/etc/audit/plugins.d/au-statsd.conf",
+			"${usrroot}/etc/audit/plugins.d/filter.conf",
+			"${usrroot}/etc/audit/plugins.d/syslog.conf",
+		},
+		["plugins-zos"] = {
+			"${usrroot}/etc/audit/zos-remote.conf",
+			"${usrroot}/etc/audit/plugins.d/audispd-zos-remote.conf",
+		},
 	},
 })
 
