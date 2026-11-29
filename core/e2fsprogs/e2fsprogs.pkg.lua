@@ -8,7 +8,7 @@ metadata({
 	name = "e2fsprogs",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Ext2/3/4 filesystem utilities",
 	website = "https://e2fsprogs.sourceforge.net",
@@ -53,11 +53,18 @@ metadata({
 		"resize2fs",
 		"tune2fs",
 	},
+	-- Binaries of sub-packages other than the ones above.
+	sub_bins = {
+		fuse2fs = { "fuse2fs" },
+	},
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- fuse2fs: the ext2/3/4 FUSE driver, Arch's fuse2fs.
+	sub_packages = { "main", "fuse2fs" },
+	main_subs = { "main" },
 	backup = {
 		"${usrroot}/etc/mke2fs.conf",
 		"${usrroot}/etc/e2scrub.conf",
@@ -71,6 +78,7 @@ dependencies({
 				required = {
 					"pacman:base-devel",
 					"pacman:curl",
+					"pacman:fuse3",
 					"pacman:gcc",
 					"pacman:make",
 					"pacman:pkgconf",
@@ -83,10 +91,21 @@ dependencies({
 		},
 	},
 	runtime = {
-		required = {
-			"zoi:@core/bash",
-			"zoi:@core/glibc",
-			"zoi:@core/util-linux:libs",
+		sub_packages = {
+			main = {
+				required = {
+					"zoi:@core/bash",
+					"zoi:@core/glibc",
+					"zoi:@core/util-linux:libs",
+				},
+			},
+			fuse2fs = {
+				required = {
+					"zoi:@core/e2fsprogs",
+					"zoi:@core/fuse3",
+					"zoi:@core/glibc",
+				},
+			},
 		},
 	},
 })
@@ -94,6 +113,11 @@ dependencies({
 local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
 
 function prepare()
+	-- prepare() runs again for every sub-package in the same build
+	-- directory; download, verify and unpack only once.
+	if UTILS.FS.exists(BUILD_DIR .. "/e2fsprogs-" .. version .. "/.zoi-prepared") then
+		return
+	end
 	local tarball = "e2fsprogs-" .. version .. ".tar.xz"
 	cmd(
 		[[
@@ -112,7 +136,7 @@ function prepare()
 	]],
 		opts
 	)
-	cmd([[xz -dk "e2fsprogs-$VER.tar.xz"]], opts)
+	cmd([[xz -dkf "e2fsprogs-$VER.tar.xz"]], opts)
 	local tar = tarball:gsub("%.xz$", "")
 	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
 	if not verifySignature(tar, tar .. ".sign", key) then
@@ -124,14 +148,20 @@ function prepare()
 		cd "e2fsprogs-$VER"
 		# Remove the unnecessary init.d directory
 		sed -i '/init\.d/s|^|#|' misc/Makefile.in
+		touch .zoi-prepared
 	]],
 		opts
 	)
 end
 
 function build()
-	-- libuuid/libblkid come from util-linux. fuse2fs is not built: Parlex
-	-- ships no fuse3 (Arch packages it separately).
+	-- build() runs again for every sub-package in the same build directory;
+	-- the first run builds everything, the later ones have nothing to do.
+	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
+		return
+	end
+	-- libuuid/libblkid come from util-linux. fuse2fs (against fuse3) is
+	-- built as in Arch and split into the fuse2fs sub-package.
 	cmd(
 		[[
 		cd "e2fsprogs-$VER"
@@ -145,30 +175,48 @@ function build()
 			--disable-fsck \
 			--disable-uuidd \
 			--disable-libuuid \
-			--disable-libblkid \
-			--disable-fuse2fs
+			--disable-libblkid
 		make -j"$(nproc)"
+		# Fail here, not in package(), if configure did not find fuse3.
+		test -x misc/fuse2fs
+		touch "$BUILD_DIR/.zoi-built"
 	]],
 		opts
 	)
 end
 
-function package()
-	cmd(
-		[[
-		cd "e2fsprogs-$VER"
-		make -j1 DESTDIR="$ROOT" install install-libs
+function package(args)
+	local sub = (args and args.sub) or "main"
 
-		sed -i -e 's/^AWK=.*/AWK=awk/' "$ROOT/usr/bin/compile_et"
+	if sub == "main" or sub == "" then
+		cmd(
+			[[
+			cd "e2fsprogs-$VER"
+			make -j1 DESTDIR="$ROOT" install install-libs
 
-		# Remove references to the build directory
-		sed -i -e 's#^DIR=.*#DIR="/usr/share/ss"#' "$ROOT/usr/bin/mk_cmds"
-		sed -i -e 's#^DIR=.*#DIR="/usr/share/et"#' "$ROOT/usr/bin/compile_et"
+			sed -i -e 's/^AWK=.*/AWK=awk/' "$ROOT/usr/bin/compile_et"
 
-		# Remove static libraries with a shared counterpart
-		rm "$ROOT"/usr/lib/lib{com_err,e2p,ext2fs,ss}.a
-	]],
-		opts
-	)
+			# Remove references to the build directory
+			sed -i -e 's#^DIR=.*#DIR="/usr/share/ss"#' "$ROOT/usr/bin/mk_cmds"
+			sed -i -e 's#^DIR=.*#DIR="/usr/share/et"#' "$ROOT/usr/bin/compile_et"
+
+			# Remove static libraries with a shared counterpart
+			rm "$ROOT"/usr/lib/lib{com_err,e2p,ext2fs,ss}.a
+
+			# fuse2fs is the fuse2fs sub-package
+			rm "$ROOT"/usr/{bin/fuse2fs,share/man/man1/fuse2fs.1}
+		]],
+			opts
+		)
+	elseif sub == "fuse2fs" then
+		cmd(
+			[[
+			cd "e2fsprogs-$VER"
+			install -D -m0755 misc/fuse2fs "$ROOT/usr/bin/fuse2fs"
+			install -D -m0644 misc/fuse2fs.1 "$ROOT/usr/share/man/man1/fuse2fs.1"
+		]],
+			opts
+		)
+	end
 	zlicense("e2fsprogs-" .. version .. "/NOTICE")
 end
