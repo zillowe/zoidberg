@@ -1,0 +1,5 @@
+# Follows Arch Linux's nss.
+[nss]
+source = "archpkg"
+archpkg = "nss"
+strip_release = true
