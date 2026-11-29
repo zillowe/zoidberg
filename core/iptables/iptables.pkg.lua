@@ -7,7 +7,7 @@ metadata({
 	name = "iptables",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "Linux kernel packet control tool (using nft interface) and the libxtables library",
 	website = "https://www.netfilter.org/projects/iptables/",
@@ -26,6 +26,14 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- legacy: the same build with the default names pointing at the legacy
+	-- (xtables-legacy-multi) backend, Arch's iptables-legacy. Arch marks
+	-- iptables and iptables-legacy as conflicting; Zoi has no per-sub-package
+	-- conflicts (a package-wide `conflicts` would apply to main as well), so
+	-- the overlap is left to Zoi's file conflict check: both ship
+	-- /usr/bin/iptables*, the iptables-flush helper and /etc/iptables.
+	sub_packages = { "main", "legacy" },
+	main_subs = { "main" },
 	backup = {
 		"${usrroot}/etc/arptables.conf",
 		"${usrroot}/etc/ebtables.conf",
@@ -58,8 +66,8 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			-- iptables-apply and the iptables-flush helper are bash scripts;
-			-- the flush helper calls nft.
+			-- iptables-apply and the iptables-flush helpers are bash scripts;
+			-- main's flush helper calls nft (as Arch, legacy needs no nftables).
 			"zoi:@core/bash",
 			"zoi:@core/glibc",
 			"zoi:@core/libmnl",
@@ -67,7 +75,13 @@ dependencies({
 			"zoi:@core/libnfnetlink",
 			"zoi:@core/libnftnl",
 			"zoi:@core/libpcap",
-			"zoi:@core/nftables",
+		},
+		sub_packages = {
+			main = {
+				required = {
+					"zoi:@core/nftables",
+				},
+			},
 		},
 	},
 })
@@ -77,6 +91,11 @@ dependencies({
 local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
 
 function prepare()
+	-- prepare() runs again for every sub-package in the same build
+	-- directory; download, verify, unpack and patch only once.
+	if UTILS.FS.exists(BUILD_DIR .. "/iptables-" .. version .. "/.zoi-prepared") then
+		return
+	end
 	local tarball = "iptables-" .. version .. ".tar.xz"
 	cmd(
 		[[
@@ -104,6 +123,7 @@ function prepare()
 		# Use Arch Linux (and Zoidberg) paths in iptables-apply. Touches only
 		# the script and its man page source, so no autoreconf is needed.
 		patch -Np1 -i "$PKGLUADIR/patches/0001-fix-iptables-apply-FS-75401.patch"
+		touch .zoi-prepared
 	]],
 		opts
 	)
@@ -113,7 +133,14 @@ end
 -- (xtables-nft-multi) is the default `iptables`, `ip6tables`, `arptables`
 -- and `ebtables`; the legacy backend stays available as `iptables-legacy`,
 -- `ip6tables-legacy` and their -save/-restore variants (installed by make).
+-- As in Arch, one build serves both sub-packages; they differ only in where
+-- the default names point.
 function build()
+	-- build() runs again for every sub-package in the same build directory;
+	-- the first run builds everything, the later ones have nothing to do.
+	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
+		return
+	end
 	cmd(
 		[[
 		cd "iptables-$VER"
@@ -132,40 +159,78 @@ function build()
 			--disable-nfsynproxy
 		sed -e 's/ -shared / -Wl,-O1,--as-needed\0/g' -i libtool
 		make -j"$(nproc)"
+		touch "$BUILD_DIR/.zoi-built"
 	]],
 		opts
 	)
 end
 
-function package()
-	cmd(
-		[[
-		cd "iptables-$VER"
-		make DESTDIR="$ROOT" install
+function package(args)
+	local sub = (args and args.sub) or "main"
 
-		# Point the default names at the nft backend, as Arch does.
-		for x in arptables arptables-restore arptables-save \
-			ebtables ebtables-restore ebtables-save \
-			iptables iptables-restore iptables-save \
-			ip6tables ip6tables-restore ip6tables-save \
-			iptables-xml; do
-			ln -sf xtables-nft-multi "$ROOT/usr/bin/$x"
-		done
+	if sub == "main" or sub == "" then
+		cmd(
+			[[
+			cd "iptables-$VER"
+			make DESTDIR="$ROOT" install
 
-		install -Dt "$ROOT/usr/lib/systemd/system" -m644 \
-			"$PKGLUADIR/files/iptables.service" "$PKGLUADIR/files/ip6tables.service" \
-			"$PKGLUADIR/files/arptables.service" "$PKGLUADIR/files/ebtables.service"
-		install -D "$PKGLUADIR/files/iptables-nft-flush" "$ROOT/usr/lib/systemd/scripts/iptables-flush"
+			# Point the default names at the nft backend, as Arch does.
+			for x in arptables arptables-restore arptables-save \
+				ebtables ebtables-restore ebtables-save \
+				iptables iptables-restore iptables-save \
+				ip6tables ip6tables-restore ip6tables-save \
+				iptables-xml; do
+				ln -sf xtables-nft-multi "$ROOT/usr/bin/$x"
+			done
 
-		install -Dm644 "$PKGLUADIR/files/empty.rules" "$ROOT/etc/iptables/iptables.rules"
-		install -Dm644 "$PKGLUADIR/files/empty.rules" "$ROOT/etc/iptables/ip6tables.rules"
-		install -Dt "$ROOT/usr/share/iptables" -m644 "$PKGLUADIR"/files/*.rules
-		ln -srt "$ROOT/etc/iptables" \
-			"$ROOT/usr/share/iptables/empty.rules" \
-			"$ROOT/usr/share/iptables/simple_firewall.rules"
-		touch "$ROOT/etc/arptables.conf" "$ROOT/etc/ebtables.conf"
-	]],
-		opts
-	)
+			install -Dt "$ROOT/usr/lib/systemd/system" -m644 \
+				"$PKGLUADIR/files/iptables.service" "$PKGLUADIR/files/ip6tables.service" \
+				"$PKGLUADIR/files/arptables.service" "$PKGLUADIR/files/ebtables.service"
+			install -D "$PKGLUADIR/files/iptables-nft-flush" "$ROOT/usr/lib/systemd/scripts/iptables-flush"
+
+			install -Dm644 "$PKGLUADIR/files/empty.rules" "$ROOT/etc/iptables/iptables.rules"
+			install -Dm644 "$PKGLUADIR/files/empty.rules" "$ROOT/etc/iptables/ip6tables.rules"
+			install -Dt "$ROOT/usr/share/iptables" -m644 "$PKGLUADIR"/files/*.rules
+			ln -srt "$ROOT/etc/iptables" \
+				"$ROOT/usr/share/iptables/empty.rules" \
+				"$ROOT/usr/share/iptables/simple_firewall.rules"
+			touch "$ROOT/etc/arptables.conf" "$ROOT/etc/ebtables.conf"
+		]],
+			opts
+		)
+	elseif sub == "legacy" then
+		cmd(
+			[[
+			cd "iptables-$VER"
+			make DESTDIR="$ROOT" install
+
+			# Point the iptables names at the legacy backend and drop the
+			# arptables/ebtables ones (they have no legacy backend), as Arch's
+			# iptables-legacy does.
+			for x in arptables arptables-restore arptables-save \
+				ebtables ebtables-restore ebtables-save \
+				iptables iptables-restore iptables-save \
+				ip6tables ip6tables-restore ip6tables-save \
+				iptables-xml; do
+				case "$x" in
+				ip*) ln -sf xtables-legacy-multi "$ROOT/usr/bin/$x" ;;
+				*) rm "$ROOT/usr/bin/$x" ;;
+				esac
+			done
+
+			install -Dt "$ROOT/usr/lib/systemd/system" -m644 \
+				"$PKGLUADIR/files/iptables.service" "$PKGLUADIR/files/ip6tables.service"
+			install -D "$PKGLUADIR/files/iptables-legacy-flush" "$ROOT/usr/lib/systemd/scripts/iptables-flush"
+
+			install -Dm644 "$PKGLUADIR/files/empty.rules" "$ROOT/etc/iptables/iptables.rules"
+			install -Dm644 "$PKGLUADIR/files/empty.rules" "$ROOT/etc/iptables/ip6tables.rules"
+			install -Dt "$ROOT/usr/share/iptables" -m644 "$PKGLUADIR"/files/*.rules
+			ln -srt "$ROOT/etc/iptables" \
+				"$ROOT/usr/share/iptables/empty.rules" \
+				"$ROOT/usr/share/iptables/simple_firewall.rules"
+		]],
+			opts
+		)
+	end
 	zlicense("iptables-" .. version .. "/COPYING")
 end
