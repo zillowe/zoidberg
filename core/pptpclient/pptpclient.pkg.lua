@@ -94,9 +94,12 @@ function prepare()
 end
 
 function build()
+	-- The man page is made with pod2man, which Arch Linux's perl installs in
+	-- /usr/bin/core_perl (makepkg's login shell has it on PATH; cmd() does not).
 	cmd(
 		[[
 		cd "pptp-$VER"
+		export PATH="$PATH:/usr/bin/core_perl"
 		make
 	]],
 		opts
