@@ -17,7 +17,7 @@ metadata({
 	name = "sqlite",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "A C library that implements an SQL database engine",
 	website = "https://www.sqlite.org/",
@@ -49,6 +49,8 @@ metadata({
 	-- Binaries of sub-packages other than the ones above.
 	sub_bins = {
 		tcl = { "sqltclsh" },
+		analyzer = { "sqlite3_analyzer" },
+		lemon = { "lemon" },
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -57,7 +59,9 @@ metadata({
 	zoios = true,
 	provides = { "sqlite3" },
 	-- tcl: the Tcl extension (TEA) and sqltclsh, Arch's sqlite-tcl.
-	sub_packages = { "main", "tcl" },
+	-- analyzer: sqlite3_analyzer, Arch's sqlite-analyzer.
+	-- lemon: the lemon parser generator, Arch's lemon.
+	sub_packages = { "main", "tcl", "analyzer", "lemon" },
 	main_subs = { "main" },
 })
 
@@ -69,6 +73,7 @@ dependencies({
 					"pacman:curl",
 					"pacman:gcc",
 					"pacman:make",
+					"pacman:patch",
 					"pacman:readline",
 					"pacman:tcl",
 					"pacman:unzip",
@@ -94,6 +99,18 @@ dependencies({
 					"zoi:@core/zlib",
 				},
 			},
+			analyzer = {
+				required = {
+					"zoi:@core/glibc",
+					"zoi:@core/sqlite",
+					"zoi:@core/tcl",
+				},
+			},
+			lemon = {
+				required = {
+					"zoi:@core/glibc",
+				},
+			},
 		},
 	},
 })
@@ -103,6 +120,11 @@ dependencies({
 local opts = { check = true, env = { SRCVER = srcver, YEAR = release_year, SHA512 = sha512 } }
 
 function prepare()
+	-- prepare() runs again for every sub-package in the same build
+	-- directory; download, unpack and patch only once.
+	if UTILS.FS.exists(BUILD_DIR .. "/sqlite-src-" .. srcver .. "/.zoi-prepared") then
+		return
+	end
 	cmd(
 		[[
 		fetch() {
@@ -117,12 +139,21 @@ function prepare()
 		fetch "sqlite-src-$SRCVER.zip"
 		echo "$SHA512  sqlite-src-$SRCVER.zip" | sha512sum -c -
 		unzip -q "sqlite-src-$SRCVER.zip"
+		cd "sqlite-src-$SRCVER"
+		# Support a system-wide template (/usr/share/lemon/lempar.c) in lemon.
+		patch -Np1 -i "$PKGLUADIR/patches/sqlite-lemon-system-template.patch"
+		touch .zoi-prepared
 	]],
 		opts
 	)
 end
 
 function build()
+	-- build() runs again for every sub-package in the same build directory;
+	-- the first run builds everything, the later ones have nothing to do.
+	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
+		return
+	end
 	cmd(
 		[[
 		export CFLAGS="$(printf '%s' "${CFLAGS:-}" | sed 's/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2/')"
@@ -149,10 +180,12 @@ function build()
 			--rtree \
 			--soname=legacy
 
+		sed -i 's/$(B.cc) -o \$@ $(TOP)\/tool\/lemon.c/$(B.cc) $(LDFLAGS) -o $@ $(TOP)\/tool\/lemon.c/' main.mk
 		sed -i -e 's/$(LDFLAGS.libsqlite3)/ -Wl,-O1,--as-needed \0/g' main.mk
 		make -j"$(nproc)"
 		make -j"$(nproc)" dbdump dbhash dbtotxt index_usage showdb showjournal showshm \
-			showstat4 showwal sqldiff sqlite3_expert sqlite3_rsync sqltclsh
+			showstat4 showwal sqldiff sqlite3_analyzer sqlite3_expert sqlite3_rsync sqltclsh
+		touch "$BUILD_DIR/.zoi-built"
 	]],
 		opts
 	)
@@ -187,6 +220,24 @@ function package(args)
 		]],
 			opts
 		)
+	elseif sub == "analyzer" then
+		cmd(
+			[[
+			install -Dm755 "sqlite-src-$SRCVER/sqlite3_analyzer" "$ROOT/usr/bin/sqlite3_analyzer"
+		]],
+			opts
+		)
+	elseif sub == "lemon" then
+		-- Arch also ships lemon.html from the sqlite-doc archive, which this
+		-- recipe does not download.
+		cmd(
+			[[
+			cd "sqlite-src-$SRCVER"
+			install -Dm755 lemon "$ROOT/usr/bin/lemon"
+			install -Dm644 lempar.c "$ROOT/usr/share/lemon/lempar.c"
+		]],
+			opts
+		)
 	else
 		cmd(
 			[[
@@ -212,8 +263,22 @@ function package(args)
 	zlicense("${pkgluadir}/files/license.txt")
 end
 
-function test()
-	cmd([[
-		/usr/bin/sqlite3 --version || sqlite3 --version
-	]])
+function test(args)
+	local sub = (args and args.sub) or "main"
+	if sub == "lemon" then
+		cmd([[test -x "$ROOT/usr/bin/lemon" && test -f "$ROOT/usr/share/lemon/lempar.c"]], opts)
+	elseif sub == "analyzer" then
+		cmd([[test -x "$ROOT/usr/bin/sqlite3_analyzer"]], opts)
+	elseif sub == "tcl" then
+		cmd([[
+			test -x "$ROOT/usr/bin/sqltclsh"
+			find "$ROOT/usr/lib" -name pkgIndex.tcl -path '*sqlite*' | grep -q .
+		]], opts)
+	else
+		cmd([[
+			echo "select 6 * 7;" |
+				LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/sqlite3" | grep -qx 42
+		]], opts)
+	end
+	return true
 end
