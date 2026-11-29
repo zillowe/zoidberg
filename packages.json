@@ -1373,7 +1373,7 @@
       "repo_type": "official",
       "version": "113",
       "epoch": 0,
-      "revision": "3",
+      "revision": "4",
       "description": "An event driven initramfs infrastructure",
       "scope": "system",
       "scopes": [
@@ -6932,51 +6932,22 @@
       "repo_type": "official",
       "version": "2026.11",
       "epoch": 0,
-      "revision": "7",
+      "revision": "8",
       "description": "Package set for a bootable Parlex Linux installation",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "fastfetch"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
-        "runtime": [
-          "zoi:@core/base",
-          "zoi:@core/linux",
-          "zoi:@core/dracut",
-          "zoi:@core/grub",
-          "zoi:@core/systemd",
-          "zoi:@core/systemd:sysvcompat",
-          "zoi:@core/sudo",
-          "zoi:@core/zoi:zoid",
-          "zoi:@core/base:docs",
-          "zoi:@core/inetutils",
-          "zoi:@core/vim",
-          "zoi:@core/openssh",
-          "zoi:@core/dosfstools",
-          "zoi:@core/linux-firmware:main:the default set (all common vendors)",
-          "zoi:@core/linux-firmware:amd_ucode:AMD CPU microcode",
-          "zoi:@core/linux-firmware:intel:firmware for Intel Wi-Fi, Bluetooth, GPUs and CPU-integrated devices",
-          "zoi:@core/linux-firmware:amdgpu:firmware for AMD Radeon GPUs (amdgpu driver)",
-          "zoi:@core/linux-firmware:radeon:firmware for older AMD/ATI GPUs (radeon driver)",
-          "zoi:@core/linux-firmware:nvidia:firmware for NVIDIA GPUs (nouveau, nova)",
-          "zoi:@core/linux-firmware:realtek:firmware for Realtek network, Wi-Fi and Bluetooth",
-          "zoi:@core/linux-firmware:atheros:firmware for Qualcomm Atheros Wi-Fi and Bluetooth",
-          "zoi:@core/linux-firmware:broadcom:firmware for Broadcom and Cypress network adapters",
-          "zoi:@core/linux-firmware:mediatek:firmware for MediaTek and Ralink Wi-Fi and Bluetooth",
-          "zoi:@core/linux-firmware:amd:firmware for non-GPU AMD devices (NPU, TEE)",
-          "zoi:@core/linux-firmware:cirrus:firmware for Cirrus Logic audio",
-          "zoi:@core/linux-firmware:ti:firmware for Texas Instruments audio and connectivity",
-          "zoi:@core/linux-firmware:other:firmware for other devices",
-          "zoi:@core/linux-firmware:marvell:firmware for Marvell devices",
-          "zoi:@core/linux-firmware:qcom:firmware for Qualcomm SoCs",
-          "zoi:@core/linux-firmware:qlogic:firmware for QLogic adapters",
-          "zoi:@core/linux-firmware:mellanox:firmware for Mellanox Spectrum switches",
-          "zoi:@core/linux-firmware:nfp:firmware for Netronome Flow Processors",
-          "zoi:@core/linux-firmware:liquidio:firmware for Cavium LiquidIO adapters"
-        ],
+        "runtime": [],
         "build": [],
         "test": []
       }
@@ -9510,7 +9481,7 @@
       "repo_type": "official",
       "version": "2.71.0",
       "epoch": 0,
-      "revision": "3",
+      "revision": "4",
       "description": "A feature-rich and performance oriented neofetch like system information tool",
       "scope": "system",
       "scopes": [
@@ -9524,7 +9495,8 @@
           "zoi:@core/glibc",
           "zoi:@core/hwdata: GPU names (pci.ids)",
           "zoi:@core/zlib: faster image output with the kitty graphics protocol",
-          "zoi:@core/sqlite: SQLite integration and Soar package count"
+          "zoi:@core/sqlite: SQLite integration and Soar package count",
+          "zoi:@core/parlex:fastfetch: Parlex's logo and default configuration"
         ],
         "build": [
           {
