@@ -83,6 +83,12 @@ function build()
 	cmd(
 		[[
 		cd "net-tools-$VER"
+		# Linux 7.3 removed the ROSE and NET/ROM packet radio protocols and
+		# their headers (linux/rose.h, linux/netrom.h), so their support,
+		# on by default, no longer builds; Arch Linux's package predates
+		# this. Default them to off.
+		sed -i -E 's/^(bool .* HAVE_(AF|HW)(ROSE|NETROM)) y$/\1 n/' config.in
+		grep -E 'HAVE_(AF|HW)(ROSE|NETROM) n$' config.in | wc -l | grep -qx 4
 		export BINDIR=/usr/bin SBINDIR=/usr/bin
 		yes "" | make -j1
 	]],
