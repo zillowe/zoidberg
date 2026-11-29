@@ -17,6 +17,15 @@ action:
   when: PostTransaction
   exec: |
     status=0
+    # dracut defaults to host-only: an initramfs tailored to the machine it
+    # runs on (its root filesystem, storage drivers, keymap). That is right
+    # on a booted system, but building into another root (an image or an
+    # install target) would tailor it to the build machine instead, so it
+    # gets a generic initramfs that boots anywhere.
+    hostonly=""
+    if [ ! -d /run/systemd/system ]; then
+      hostonly="--no-hostonly"
+    fi
     if command -v dracut >/dev/null 2>&1; then
       for mod_pkg in /usr/lib/modules/*/pkgbase; do
         [ -f "$mod_pkg" ] || continue
@@ -32,7 +41,7 @@ action:
         if [ -e "/usr/lib/modules/${kver}/modules.order" ]; then
           depmod "$kver"
         fi
-        if ! dracut --force -L 3 "/boot/initramfs-${pkgbase}.img" --kver "$kver"; then
+        if ! dracut --force -L 3 $hostonly "/boot/initramfs-${pkgbase}.img" --kver "$kver"; then
           echo "dracut failed for ${pkgbase} (${kver})" >&2
           status=1
         fi
