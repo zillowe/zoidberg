@@ -1,0 +1,5 @@
+# Follows Arch Linux's squashfs-tools.
+[squashfs-tools]
+source = "archpkg"
+archpkg = "squashfs-tools"
+strip_release = true
