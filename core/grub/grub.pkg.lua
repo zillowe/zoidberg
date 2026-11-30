@@ -8,7 +8,7 @@ metadata({
 	name = "grub",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "7",
 	-- GRUB's modules and kernel images are loaded and relocated by GRUB
 	-- itself, which needs their symbols; only the host tools are stripped.
 	debug = {
@@ -28,7 +28,9 @@ metadata({
 		website = "https://www.fsf.org",
 	},
 	bins = {
+		"grub-bios-setup",
 		"grub-editenv",
+		"grub-file",
 		"grub-fstest",
 		"grub-glue-efi",
 		"grub-install",
@@ -40,16 +42,19 @@ metadata({
 		"grub-mkimage",
 		"grub-mklayout",
 		"grub-mknetdir",
+		"grub-mkpasswd-argon2",
 		"grub-mkpasswd-pbkdf2",
 		"grub-mkrelpath",
 		"grub-mkrescue",
 		"grub-mkstandalone",
 		"grub-mount",
+		"grub-ofpathname",
 		"grub-probe",
 		"grub-reboot",
 		"grub-render-label",
 		"grub-script-check",
 		"grub-set-default",
+		"grub-sparc64-setup",
 		"grub-syslinux2cfg",
 	},
 	scope = "system",
@@ -150,6 +155,16 @@ function prepare()
 end
 
 function build()
+	-- build() runs again for every sub-package in the same build directory;
+	-- the first run builds everything, the later ones have nothing to do.
+	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
+		return
+	end
+	-- As in Arch Linux's PKGBUILD, GRUB is built once per platform, each in
+	-- its own copy of the sources: i386-pc (BIOS), i386-efi and x86_64-efi.
+	-- The target images are freestanding, so the i386 builds need no 32-bit
+	-- (multilib) libraries. Arch appends each platform's options to one
+	-- list, so later options win; the options below are the resulting ones.
 	cmd(
 		[[
 		cd "grub-$VER"
@@ -163,37 +178,69 @@ function build()
 		find . -type f -name configure -exec touch {} +
 		sleep 1
 		find . -type f \( -name "config*.h.in" -o -name "config.hin" -o -name "configh.in" -o -name "Makefile.in" \) -exec touch {} +
+		cd ..
 
-		# x86_64-efi build
-		./configure \
-			--prefix=/usr \
-			--bindir=/usr/bin \
-			--sbindir=/usr/bin \
-			--mandir=/usr/share/man \
-			--infodir=/usr/share/info \
-			--sysconfdir=/etc \
-			--with-bootdir=boot \
-			--with-grubdir=grub \
-			--with-platform=efi \
-			--target=x86_64 \
-			--enable-boot-time \
+		_configure_options=(
+			--prefix=/usr
+			--bindir=/usr/bin
+			--sbindir=/usr/bin
+			--mandir=/usr/share/man
+			--infodir=/usr/share/info
+			--datarootdir=/usr/share
+			--sysconfdir=/etc
+			--program-prefix=""
+			--with-bootdir=boot
+			--with-grubdir=grub
+			--enable-boot-time
 			--enable-cache-stats
+		)
 
-		make -j"$(nproc)"
+		for i in i386-pc i386-efi x86_64-efi; do
+			unset CFLAGS
+			# Keep the timestamps set above.
+			rm -rf "grub-$i"
+			cp -a "grub-$VER" "grub-$i"
+			cd "grub-$i"
+			case "$i" in
+				i386-pc) _platform_options=(--enable-efiemu --with-platform=pc --target=i386) ;;
+				i386-efi) _platform_options=(--disable-efiemu --with-platform=efi --target=i386) ;;
+				x86_64-efi) _platform_options=(--disable-efiemu --with-platform=efi --target=x86_64) ;;
+			esac
+			./configure "${_configure_options[@]}" "${_platform_options[@]}"
+			if [ "$i" = "x86_64-efi" ]; then
+				# Translations and documentation come from this build only;
+				# the po directory does not build in parallel.
+				make -j1 po/
+			else
+				sed -i -e 's#po docs##' Makefile
+			fi
+			make -j"$(nproc)"
+			cd ..
+		done
+		touch "$BUILD_DIR/.zoi-built"
 	]],
 		opts
 	)
 end
 
 function package()
+	-- x86_64-efi is installed last, as in Arch Linux, so its host tools are
+	-- the ones shipped. The gdb debugging helpers and the unrelocated
+	-- module/kernel images are removed, as Arch Linux does.
 	cmd(
 		[[
 		mkdir -p "$ROOT"/etc/default "$ROOT"/etc/grub.d "$ROOT"/boot/grub
-		make -C "grub-$VER" DESTDIR="$ROOT" bashcompletiondir="/usr/share/bash-completion/completions" install
+		for i in i386-pc i386-efi x86_64-efi; do
+			make -C "grub-$i" DESTDIR="$ROOT" bashcompletiondir="/usr/share/bash-completion/completions" install
+			rm -f "$ROOT/usr/lib/grub/$i"/*.module
+			rm -f "$ROOT/usr/lib/grub/$i"/*.image
+			rm -f "$ROOT/usr/lib/grub/$i"/{kernel.exec,gdb_grub,gmodule.pl}
+		done
 
 		install -m644 "${PKGLUADIR}/files/grub.default" "$ROOT"/etc/default/grub
 		mkdir -p "$ROOT"/usr/share/grub
-		install -m644 "${PKGLUADIR}/files/sbat.csv" "$ROOT"/usr/share/grub/sbat.csv
+		sed -e "s/%PKGVER%/$VER/" < "${PKGLUADIR}/files/sbat.csv" > "$ROOT"/usr/share/grub/sbat.csv
+		chmod 644 "$ROOT"/usr/share/grub/sbat.csv
 	]],
 		opts
 	)
@@ -209,6 +256,9 @@ function test()
 	cmd(
 		[[
 		test -x "$ROOT/usr/bin/grub-mkconfig"
+		test -f "$ROOT/usr/lib/grub/i386-pc/boot.img"
+		test -f "$ROOT/usr/lib/grub/i386-efi/normal.mod"
+		test -f "$ROOT/usr/lib/grub/x86_64-efi/normal.mod"
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/grub-mkimage" --version
 	]],
 		{ check = true }
