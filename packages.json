@@ -2701,6 +2701,7 @@
               "pacman:libusb",
               "pacman:make",
               "pacman:patch",
+              "pacman:pkgconf",
               "pacman:python",
               "pacman:texinfo",
               "pacman:ttf-dejavu",
