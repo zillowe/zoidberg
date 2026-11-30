@@ -1,0 +1,5 @@
+# Follows Arch Linux's libisofs.
+[libisofs]
+source = "archpkg"
+archpkg = "libisofs"
+strip_release = true
