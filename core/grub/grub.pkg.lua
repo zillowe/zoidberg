@@ -3,12 +3,19 @@ local sha512 = "a6b3fd592cc6458bb3796fb0b197ff10fed4ed746a51f50705af5761fdde2359
 -- Release signing key (Leonardo Sandoval), GRUB release manager; listed as a
 -- valid key by Arch Linux and Gentoo.
 local signing_key = "DFB62CC1A987E6C76EBF8143916EC0708CDFDDFD"
+-- GNU Unifont, from which the build makes GRUB's fonts (unicode.pf2,
+-- ascii.pf2, euro.pf2), as Arch Linux does. grub-mkrescue needs
+-- unicode.pf2. Signed by Paul Hardy, Unifont's maintainer.
+local unifont_version = "18.0.01"
+local unifont_sha512 =
+	"d954f9bcb4df1435531942490eca03562a86693e25d501b56fd097af7245b7d688f75d31de99b1ec8b747161c091b86ad20d8e62dc31b2c181b5bce1953a9339"
+local unifont_signing_key = "95D2E9AB8740D8046387FD151A09227B1F435A33"
 
 metadata({
 	name = "grub",
 	repo = "core",
 	version = version,
-	revision = "7",
+	revision = "8",
 	-- GRUB's modules and kernel images are loaded and relocated by GRUB
 	-- itself, which needs their symbols; only the host tools are stripped.
 	debug = {
@@ -115,7 +122,15 @@ hooks({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = {
+	check = true,
+	env = {
+		VER = version,
+		SHA512 = sha512,
+		UNIFONT_VER = unifont_version,
+		UNIFONT_SHA512 = unifont_sha512,
+	},
+}
 
 function prepare()
 	local tarball = "grub-" .. version .. ".tar.xz"
@@ -140,6 +155,28 @@ function prepare()
 	if not verifySignature(tarball, tarball .. ".sig", key) then
 		error("bad upstream signature on " .. tarball)
 	end
+	local unifont = "unifont-" .. unifont_version .. ".bdf.gz"
+	cmd(
+		[[
+		fetch() {
+			for base in \
+				"https://ftpmirror.gnu.org/gnu/unifont/unifont-$UNIFONT_VER" \
+				"https://ftp.gnu.org/gnu/unifont/unifont-$UNIFONT_VER"; do
+				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
+			done
+			return 1
+		}
+		fetch "unifont-$UNIFONT_VER.bdf.gz"
+		fetch "unifont-$UNIFONT_VER.bdf.gz.sig"
+		echo "$UNIFONT_SHA512  unifont-$UNIFONT_VER.bdf.gz" | sha512sum -c -
+	]],
+		opts
+	)
+	local unifont_key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. unifont_signing_key .. ".asc"
+	if not verifySignature(unifont, unifont .. ".sig", unifont_key) then
+		error("bad upstream signature on " .. unifont)
+	end
+	cmd([[gzip -cd "unifont-$UNIFONT_VER.bdf.gz" > unifont.bdf]], opts)
 	cmd(
 		[[
 		tar -xf "grub-$VER.tar.xz"
@@ -180,6 +217,9 @@ function build()
 		find . -type f \( -name "config*.h.in" -o -name "config.hin" -o -name "configh.in" -o -name "Makefile.in" \) -exec touch {} +
 		cd ..
 
+		# The fonts are named explicitly: grub-mkrescue needs unicode.pf2,
+		# and the starfield theme needs the DejaVu fonts. GRUB does not stop
+		# when a font is missing, so test() checks the fonts were built.
 		_configure_options=(
 			--prefix=/usr
 			--bindir=/usr/bin
@@ -193,6 +233,10 @@ function build()
 			--with-grubdir=grub
 			--enable-boot-time
 			--enable-cache-stats
+			--enable-grub-mkfont
+			--enable-grub-themes
+			--with-unifont="$PWD/unifont.bdf"
+			--with-dejavufont=/usr/share/fonts/TTF/DejaVuSans.ttf
 		)
 
 		for i in i386-pc i386-efi x86_64-efi; do
@@ -259,6 +303,11 @@ function test()
 		test -f "$ROOT/usr/lib/grub/i386-pc/boot.img"
 		test -f "$ROOT/usr/lib/grub/i386-efi/normal.mod"
 		test -f "$ROOT/usr/lib/grub/x86_64-efi/normal.mod"
+		# Fonts: grub-mkrescue fails without unicode.pf2.
+		test -s "$ROOT/usr/share/grub/unicode.pf2"
+		test -s "$ROOT/usr/share/grub/ascii.pf2"
+		test -s "$ROOT/usr/share/grub/euro.pf2"
+		test -s "$ROOT/usr/share/grub/themes/starfield/dejavu_16.pf2"
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/grub-mkimage" --version
 	]],
 		{ check = true }
