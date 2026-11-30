@@ -1,0 +1,5 @@
+# Follows Arch Linux's mtools.
+[mtools]
+source = "archpkg"
+archpkg = "mtools"
+strip_release = true
