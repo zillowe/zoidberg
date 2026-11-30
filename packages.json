@@ -70,7 +70,7 @@
       "repo_type": "official",
       "version": "4.2.1",
       "epoch": 0,
-      "revision": "6",
+      "revision": "7",
       "description": "Userspace components of the audit framework",
       "scope": "system",
       "scopes": [
@@ -2669,7 +2669,7 @@
       "repo_type": "official",
       "version": "2.16",
       "epoch": 0,
-      "revision": "6",
+      "revision": "7",
       "description": "GNU GRand Unified Bootloader (2)",
       "scope": "system",
       "scopes": [
@@ -3087,7 +3087,7 @@
       "repo_type": "official",
       "version": "1.8.13",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "Linux kernel packet control tool (using nft interface) and the libxtables library",
       "scope": "system",
       "scopes": [
@@ -9368,7 +9368,7 @@
     "@core/zoi": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.29.26",
+      "version": "1.29.28",
       "epoch": 0,
       "revision": "1",
       "description": "Advanced Package Manager & Environment Orchestrator",
@@ -9557,6 +9557,191 @@
               "pacman:libgit2",
               "pacman:zlib",
               "pacman:git"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@extra/libburn": {
+      "repo": "extra",
+      "repo_type": "official",
+      "version": "1.5.8",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library for reading, mastering and writing optical discs",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@extra/libisoburn": {
+      "repo": "extra",
+      "repo_type": "official",
+      "version": "1.5.8.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Frontend for libraries libburn & libisofs",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc",
+          "zoi:@core/readline",
+          "zoi:@extra/libburn",
+          "zoi:@extra/libisofs",
+          "zoi:@core/sudo: for use with xorriso-dd-target"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libburn",
+              "pacman:libisofs",
+              "pacman:make",
+              "pacman:readline"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@extra/libisofs": {
+      "repo": "extra",
+      "repo_type": "official",
+      "version": "1.5.8.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library to pack up hard disk files and directories into a ISO 9660 disk image",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/acl",
+          "zoi:@core/glibc",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:acl",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@extra/mtools": {
+      "repo": "extra",
+      "repo_type": "official",
+      "version": "4.0.50",
+      "epoch": 1,
+      "revision": "1",
+      "description": "A collection of utilities to access MS-DOS disks",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:texinfo"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@extra/squashfs-tools": {
+      "repo": "extra",
+      "repo_type": "official",
+      "version": "4.7.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Tools for squashfs, a highly compressed read-only filesystem for Linux",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/lz4",
+          "zoi:@core/lzo",
+          "zoi:@core/xz",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:base-devel",
+              "pacman:gcc",
+              "pacman:help2man",
+              "pacman:lz4",
+              "pacman:lzo",
+              "pacman:make",
+              "pacman:xz",
+              "pacman:zlib",
+              "pacman:zstd"
             ]
           }
         ],
