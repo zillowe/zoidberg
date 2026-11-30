@@ -1,0 +1,5 @@
+# Follows Arch Linux's libburn.
+[libburn]
+source = "archpkg"
+archpkg = "libburn"
+strip_release = true
