@@ -93,6 +93,9 @@ dependencies({
 					"pacman:libusb",
 					"pacman:make",
 					"pacman:patch",
+					-- configure finds freetype2 (grub-mkfont, the fonts)
+					-- and fuse3 (grub-mount) through pkg-config.
+					"pacman:pkgconf",
 					"pacman:python",
 					"pacman:texinfo",
 					"pacman:ttf-dejavu",
@@ -235,6 +238,7 @@ function build()
 			--enable-cache-stats
 			--enable-grub-mkfont
 			--enable-grub-themes
+			--enable-grub-mount
 			--with-unifont="$PWD/unifont.bdf"
 			--with-dejavufont=/usr/share/fonts/TTF/DejaVuSans.ttf
 		)
@@ -307,6 +311,7 @@ function test()
 		test -s "$ROOT/usr/share/grub/unicode.pf2"
 		test -s "$ROOT/usr/share/grub/ascii.pf2"
 		test -s "$ROOT/usr/share/grub/euro.pf2"
+		test -x "$ROOT/usr/bin/grub-mount"
 		test -s "$ROOT/usr/share/grub/themes/starfield/dejavu_16.pf2"
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/grub-mkimage" --version
 	]],
