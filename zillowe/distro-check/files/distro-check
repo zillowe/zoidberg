@@ -1,0 +1,4 @@
+#!/bin/sh
+# distro-check finds its C helper's source (syscheck.c) next to itself, so
+# it is run from its own directory rather than linked into /usr/bin.
+exec /usr/lib/distro-check/distro-check.sh "$@"
