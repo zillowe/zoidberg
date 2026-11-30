@@ -2669,7 +2669,7 @@
       "repo_type": "official",
       "version": "2.16",
       "epoch": 0,
-      "revision": "7",
+      "revision": "8",
       "description": "GNU GRand Unified Bootloader (2)",
       "scope": "system",
       "scopes": [
@@ -10713,6 +10713,43 @@
               "pacman:ncurses",
               "pacman:pcre2",
               "pacman:yodl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@zillowe/distro-check": {
+      "repo": "zillowe",
+      "repo_type": "official",
+      "version": "1.29.28",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Checks a Linux distribution against freedesktop.org, FHS 3.0, POSIX.1-2024 and common practice",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/coreutils",
+          "zoi:@core/findutils",
+          "zoi:@core/gawk",
+          "zoi:@core/glibc",
+          "zoi:@core/grep",
+          "zoi:@core/sed",
+          "zoi:@core/gcc:main:for the C library and header checks (cc)",
+          "zoi:@core/curl:main:for the HTTPS check (--network)"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl"
             ]
           }
         ],
