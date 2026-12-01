@@ -1,0 +1,3 @@
+[net-http]
+source = "cpan"
+cpan = "Net-HTTP"
