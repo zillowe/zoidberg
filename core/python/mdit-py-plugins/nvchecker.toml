@@ -1,0 +1,3 @@
+[mdit-py-plugins]
+source = "pypi"
+pypi = "mdit-py-plugins"
