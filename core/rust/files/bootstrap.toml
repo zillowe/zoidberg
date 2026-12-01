@@ -1,0 +1,65 @@
+# Arch Linux's bootstrap.x86_64.toml for the x86_64 GNU target only (no
+# musl, i686, AArch64 or WebAssembly targets). The recipe fills in
+# %description% and %clangdir%.
+profile = "dist"
+change-id = 162423
+
+[llvm]
+download-ci-llvm = false
+link-shared = true
+
+[gcc]
+download-ci-gcc = false
+
+[build]
+description = "%description%"
+target = [
+  "x86_64-unknown-linux-gnu",
+]
+cargo = "/usr/bin/cargo"
+rustc = "/usr/bin/rustc"
+rustfmt = "/usr/bin/rustfmt"
+locked-deps = true
+vendor = true
+tools = [
+  "cargo",
+  "clippy",
+  "rustdoc",
+  "rustfmt",
+  "rust-analyzer-proc-macro-srv",
+  "analysis",
+  "rust-src",
+  "rustc-dev",
+]
+sanitizers = true
+profiler = true
+docs = false
+
+[install]
+prefix = "/usr"
+
+[rust]
+codegen-units = 16
+codegen-units-std = 1
+debuginfo-level = 2
+debuginfo-level-std = 2
+channel = "stable"
+rpath = false
+frame-pointers = true
+lld = false
+bootstrap-override-lld = "external"
+llvm-bitcode-linker = false
+deny-warnings = false
+backtrace-on-ice = true
+remap-debuginfo = false
+compress-debuginfo = "off"
+lto = "thin"
+parallel-frontend-threads = 0
+
+[dist]
+compression-formats = ["gz"]
+compression-profile = "fast"
+
+[target.x86_64-unknown-linux-gnu]
+llvm-config = "/usr/bin/llvm-config"
+optimized-compiler-builtins = "%clangdir%/lib/x86_64-pc-linux-gnu/libclang_rt.builtins.a"
