@@ -8,7 +8,7 @@ metadata({
 	name = "fastfetch",
 	repo = "extra",
 	version = version,
-	revision = "4",
+	revision = "5",
 	description = "A feature-rich and performance oriented neofetch like system information tool",
 	website = "https://github.com/fastfetch-cli/fastfetch",
 	git = "https://github.com/fastfetch-cli/fastfetch",
@@ -49,26 +49,13 @@ dependencies({
 					"pacman:python",
 					-- Headers for features fastfetch loads with dlopen() at
 					-- runtime; none of these becomes a hard dependency.
-					"pacman:chafa",
+					-- Graphics, image and desktop-settings features are
+					-- built out (Parlex is headless).
 					"pacman:dbus",
-					"pacman:dconf",
-					"pacman:imagemagick",
-					"pacman:libdrm",
+					"pacman:glib2",
 					"pacman:libelf",
-					"pacman:libglvnd",
-					"pacman:libva",
-					"pacman:libvdpau",
-					"pacman:libxcb",
-					"pacman:libxrandr",
 					"pacman:lua",
-					"pacman:ocl-icd",
-					"pacman:opencl-headers",
 					"pacman:sqlite",
-					"pacman:vulkan-headers",
-					"pacman:vulkan-icd-loader",
-					"pacman:wayland",
-					"pacman:xfconf",
-					"pacman:zlib",
 				},
 			},
 		},
@@ -79,7 +66,6 @@ dependencies({
 		},
 		optional = {
 			"zoi:@core/hwdata: GPU names (pci.ids)",
-			"zoi:@core/zlib: faster image output with the kitty graphics protocol",
 			"zoi:@core/sqlite: SQLite integration and Soar package count",
 			"zoi:@core/parlex:fastfetch: Parlex's logo and default configuration",
 		},
@@ -119,6 +105,25 @@ function build()
 			-DENABLE_SQLITE3=ON \
 			-DENABLE_RPM=OFF \
 			-DENABLE_IMAGEMAGICK6=OFF \
+			-DENABLE_IMAGEMAGICK7=OFF \
+			-DENABLE_IMAGE_LOGO=OFF \
+			-DENABLE_CHAFA=OFF \
+			-DENABLE_SIXEL=OFF \
+			-DENABLE_ZLIB=OFF \
+			-DENABLE_FREETYPE=OFF \
+			-DENABLE_VULKAN=OFF \
+			-DENABLE_WAYLAND=OFF \
+			-DENABLE_XCB_RANDR=OFF \
+			-DENABLE_XRANDR=OFF \
+			-DENABLE_DRM=OFF \
+			-DENABLE_VADRM=OFF \
+			-DENABLE_VAX11=OFF \
+			-DENABLE_VDPAU=OFF \
+			-DENABLE_EGL=OFF \
+			-DENABLE_GLX=OFF \
+			-DENABLE_OPENCL=OFF \
+			-DENABLE_DCONF=OFF \
+			-DENABLE_EET=OFF \
 			-DPACKAGES_DISABLE_APK=ON \
 			-DPACKAGES_DISABLE_DPKG=ON \
 			-DPACKAGES_DISABLE_EMERGE=ON \
