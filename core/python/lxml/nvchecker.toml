@@ -1,0 +1,5 @@
+[lxml]
+source = "github"
+github = "lxml/lxml"
+use_max_tag = true
+prefix = "lxml-"
