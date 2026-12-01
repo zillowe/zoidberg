@@ -7,7 +7,7 @@ metadata({
 	name = "groff",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "GNU troff text-formatting system",
 	website = "https://www.gnu.org/software/groff/groff.html",
@@ -57,9 +57,7 @@ dependencies({
 					"pacman:gettext",
 					"pacman:m4",
 					"pacman:make",
-					"pacman:netpbm",
 					"pacman:perl",
-					"pacman:psutils",
 					"pacman:texinfo",
 				},
 			},
@@ -109,9 +107,14 @@ function build()
 	-- Parlex has no X11 or uchardet, so gxditview and preconv's charset
 	-- detection are disabled rather than linked against the build host.
 	-- Serial make: groff's build is not reliably parallel.
+	-- As Gentoo without its postscript feature: no Ghostscript or netpbm,
+	-- whose only use here is images for the HTML and PDF documentation.
 	cmd(
 		[[
 		cd "groff-$VER"
+		export ac_cv_prog_XPMTOPPM=missing GHOSTSCRIPT=missing ac_cv_prog_ac_ct_GHOSTSCRIPT=missing
+		export ac_cv_prog_pamcut=missing ac_cv_prog_pnmcrop=missing
+		export ac_cv_prog_pnmtopng=missing ac_cv_prog_pnmtops=missing
 		./configure \
 			--prefix=/usr \
 			--without-x \
