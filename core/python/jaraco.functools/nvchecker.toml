@@ -1,0 +1,3 @@
+[jaraco.functools]
+source = "pypi"
+pypi = "jaraco.functools"
