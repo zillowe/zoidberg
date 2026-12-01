@@ -33,6 +33,79 @@
         "test": []
       }
     },
+    "@core/asciidoc": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "10.2.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Text document format for short documents, articles, books and UNIX man pages",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/docbook-xsl",
+          "zoi:@core/libxslt",
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:autoconf",
+              "pacman:curl",
+              "pacman:docbook-xml",
+              "pacman:docbook-xsl",
+              "pacman:libxml2",
+              "pacman:libxslt",
+              "pacman:make",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/asciidoctor": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.0.26",
+      "epoch": 0,
+      "revision": "1",
+      "description": "An implementation of AsciiDoc in Ruby",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/ruby"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:ruby",
+              "pacman:ruby-rdoc"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/attr": {
       "repo": "core",
       "repo_type": "official",
@@ -147,6 +220,36 @@
               "pacman:perl",
               "pacman:tar",
               "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/autoconf-archive": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2026.11.11",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A collection of freely re-usable Autoconf macros",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/autoconf"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make"
             ]
           }
         ],
@@ -285,6 +388,36 @@
         "test": []
       }
     },
+    "@core/bash-completion": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.18.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Programmable completion functions for bash",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/bc": {
       "repo": "core",
       "repo_type": "official",
@@ -396,6 +529,88 @@
               "pacman:patch",
               "pacman:tar",
               "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/bmake": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "20260912",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Portable version of the NetBSD make build tool",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/bpf": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "7.3.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "BPF tools",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/binutils",
+          "zoi:@core/elfutils:libelf",
+          "zoi:@core/glibc",
+          "zoi:@core/libcap",
+          "zoi:@core/llvm:libs",
+          "zoi:@core/readline",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:binutils",
+              "pacman:bison",
+              "pacman:clang",
+              "pacman:curl",
+              "pacman:flex",
+              "pacman:gcc",
+              "pacman:libcap",
+              "pacman:libelf",
+              "pacman:llvm",
+              "pacman:make",
+              "pacman:patch",
+              "pacman:python-docutils",
+              "pacman:readline",
+              "pacman:xz",
+              "pacman:zlib",
+              "pacman:zstd"
             ]
           }
         ],
@@ -637,6 +852,100 @@
         "test": []
       }
     },
+    "@core/check": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.15.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A unit testing framework for C",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gawk",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:autoconf",
+              "pacman:automake",
+              "pacman:curl",
+              "pacman:gawk",
+              "pacman:gcc",
+              "pacman:libtool",
+              "pacman:make",
+              "pacman:patch",
+              "pacman:pkgconf",
+              "pacman:texinfo"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/cmake": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.5.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A cross-platform open-source make system",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/cppdap",
+          "zoi:@core/curl",
+          "zoi:@core/expat",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/jsoncpp",
+          "zoi:@core/libarchive",
+          "zoi:@core/libuv",
+          "zoi:@core/ncurses",
+          "zoi:@core/rhash",
+          "zoi:@core/zlib",
+          "zoi:@core/make:for the Unix Makefiles generator",
+          "zoi:@core/ninja:for the Ninja generator"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:cppdap",
+              "pacman:curl",
+              "pacman:expat",
+              "pacman:gcc",
+              "pacman:jsoncpp",
+              "pacman:libarchive",
+              "pacman:libuv",
+              "pacman:make",
+              "pacman:ncurses",
+              "pacman:nlohmann-json",
+              "pacman:python-sphinx",
+              "pacman:rhash",
+              "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/coreutils": {
       "repo": "core",
       "repo_type": "official",
@@ -712,6 +1021,42 @@
               "pacman:make",
               "pacman:patch",
               "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/cppdap": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.58.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "C++ library for the Debug Adapter Protocol",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:cmake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:nlohmann-json",
+              "pacman:patch"
             ]
           }
         ],
@@ -1337,6 +1682,101 @@
         "test": []
       }
     },
+    "@core/docbook-xml": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A widely used XML scheme for writing documentation and help",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/libxml2"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:libxml2",
+              "pacman:unzip"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/docbook-xsl": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.79.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "XML stylesheets for Docbook-xml transformations",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/docbook-xml",
+          "zoi:@core/libxml2",
+          "zoi:@core/libxslt"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:patch"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/docbook5-xml": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "5.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A complete rewrite of the well-known DocBook 4 XML schema (DTD, Relax NG, W3C schema) for Docbook 5.X",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/libxml2",
+          "zoi:@core/perl:for the DocBook 4 upgrade tools"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:libxml2",
+              "pacman:unzip"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/dosfstools": {
       "repo": "core",
       "repo_type": "official",
@@ -1362,6 +1802,53 @@
               "pacman:base-devel",
               "pacman:gcc",
               "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/doxygen": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.18.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Documentation system for C++, C, Java, IDL and PHP",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/fmt",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/llvm:clang-libs",
+          "zoi:@core/llvm:libs",
+          "zoi:@core/spdlog",
+          "zoi:@core/sqlite"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:bison",
+              "pacman:clang",
+              "pacman:cmake",
+              "pacman:curl",
+              "pacman:flex",
+              "pacman:fmt",
+              "pacman:gcc",
+              "pacman:llvm",
+              "pacman:make",
+              "pacman:python",
+              "pacman:spdlog",
+              "pacman:sqlite"
             ]
           }
         ],
@@ -1818,6 +2305,81 @@
         "test": []
       }
     },
+    "@core/fmt": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "12.2.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Open-source formatting library for C++",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:cmake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:ninja",
+              "pacman:unzip"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/freetype2": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.15.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Font rasterization library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/brotli",
+          "zoi:@core/bzip2",
+          "zoi:@core/glibc",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:brotli",
+              "pacman:bzip2",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:meson",
+              "pacman:ninja",
+              "pacman:patch",
+              "pacman:pkgconf",
+              "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/fuse-common": {
       "repo": "core",
       "repo_type": "official",
@@ -1999,7 +2561,7 @@
       "repo_type": "official",
       "version": "16.2.0",
       "epoch": 0,
-      "revision": "3",
+      "revision": "4",
       "description": "The GNU Compiler Collection - C and C++ frontends and runtimes",
       "scope": "system",
       "scopes": [
@@ -2019,14 +2581,10 @@
         "libtsan",
         "liblsan",
         "libhwasan",
-        "lib32-gcc-libs",
         "gcc-fortran",
         "libgfortran",
         "gcc-go",
         "libgo",
-        "gcc-ada",
-        "gcc-d",
-        "libgphobos",
         "gcc-objc",
         "libobjc",
         "gcc-rust",
@@ -2055,12 +2613,8 @@
               "pacman:doxygen",
               "pacman:flex",
               "pacman:gawk",
-              "pacman:gcc-ada",
               "pacman:curl",
-              "pacman:gcc-d",
               "pacman:gmp",
-              "pacman:lib32-gcc-libs",
-              "pacman:lib32-glibc",
               "pacman:libisl",
               "pacman:libmpc",
               "pacman:make",
@@ -2168,7 +2722,7 @@
       "repo_type": "official",
       "version": "2.56.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "The fast distributed version control system",
       "scope": "system",
       "scopes": [
@@ -2186,8 +2740,8 @@
           "zoi:@core/openssl",
           "zoi:@core/pcre2",
           "zoi:@core/perl",
-          "zoi:@core/perl-error",
-          "zoi:@core/perl-mailtools",
+          "zoi:@core/perl/error",
+          "zoi:@core/perl/mailtools",
           "zoi:@core/shadow",
           "zoi:@core/zlib"
         ],
@@ -2219,7 +2773,7 @@
       "repo_type": "official",
       "version": "2.90.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "3",
       "description": "Low level core library",
       "scope": "system",
       "scopes": [
@@ -2246,7 +2800,6 @@
               "pacman:dbus",
               "pacman:gcc",
               "pacman:gettext",
-              "pacman:gobject-introspection",
               "pacman:libelf",
               "pacman:libffi",
               "pacman:meson",
@@ -2257,7 +2810,6 @@
               "pacman:python",
               "pacman:python-docutils",
               "pacman:python-packaging",
-              "pacman:shared-mime-info",
               "pacman:tar",
               "pacman:util-linux",
               "pacman:util-linux-libs",
@@ -2274,7 +2826,7 @@
       "repo_type": "official",
       "version": "2.44",
       "epoch": 0,
-      "revision": "3",
+      "revision": "4",
       "description": "GNU C Library for Parlex Linux",
       "scope": "system",
       "scopes": [
@@ -2282,7 +2834,6 @@
       ],
       "sub_packages": [
         "main",
-        "lib32",
         "locales"
       ],
       "main_sub_packages": [
@@ -2310,8 +2861,7 @@
               "pacman:texinfo",
               "pacman:gettext",
               "pacman:diffutils",
-              "pacman:perl",
-              "pacman:lib32-gcc-libs"
+              "pacman:perl"
             ]
           }
         ],
@@ -2395,7 +2945,7 @@
       "repo_type": "official",
       "version": "2.4.9",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Complete and free implementation of the OpenPGP standard",
       "scope": "system",
       "scopes": [
@@ -2430,20 +2980,16 @@
               "pacman:base-devel",
               "pacman:bzip2",
               "pacman:curl",
-              "pacman:fig2dev",
               "pacman:gcc",
               "pacman:gnutls",
-              "pacman:imagemagick",
               "pacman:libassuan",
               "pacman:libgcrypt",
               "pacman:libgpg-error",
               "pacman:libksba",
               "pacman:libldap",
-              "pacman:librsvg",
               "pacman:libusb",
               "pacman:make",
               "pacman:npth",
-              "pacman:pcsclite",
               "pacman:readline",
               "pacman:sqlite",
               "pacman:tar",
@@ -2505,6 +3051,70 @@
               "pacman:xz",
               "pacman:zlib",
               "pacman:zstd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/go": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.27.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Core compiler tools for the Go programming language",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:go"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/gperf": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Perfect hash function generator",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
             ]
           }
         ],
@@ -2627,7 +3237,7 @@
       "repo_type": "official",
       "version": "1.25.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "GNU troff text-formatting system",
       "scope": "system",
       "scopes": [
@@ -2654,9 +3264,7 @@
               "pacman:gettext",
               "pacman:m4",
               "pacman:make",
-              "pacman:netpbm",
               "pacman:perl",
-              "pacman:psutils",
               "pacman:texinfo"
             ]
           }
@@ -2669,7 +3277,7 @@
       "repo_type": "official",
       "version": "2.16",
       "epoch": 0,
-      "revision": "8",
+      "revision": "9",
       "description": "GNU GRand Unified Bootloader (2)",
       "scope": "system",
       "scopes": [
@@ -2704,7 +3312,6 @@
               "pacman:pkgconf",
               "pacman:python",
               "pacman:texinfo",
-              "pacman:ttf-dejavu",
               "pacman:xz"
             ]
           }
@@ -2874,6 +3481,41 @@
         "test": []
       }
     },
+    "@core/help2man": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.49.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Conversion tool to create man files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/perl",
+          "zoi:@core/perl/locale-gettext"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-locale-gettext"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/hicolor-icon-theme": {
       "repo": "core",
       "repo_type": "official",
@@ -3036,6 +3678,40 @@
         "test": []
       }
     },
+    "@core/intltool": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.51.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The internationalization tool collection",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/xml-parser"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:patch",
+              "pacman:perl",
+              "pacman:perl-xml-parser"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/iproute2": {
       "repo": "core",
       "repo_type": "official",
@@ -3166,6 +3842,41 @@
               "pacman:meson",
               "pacman:ninja",
               "pacman:systemd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/itstool": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.0.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "XML to PO and back again",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/docbook-xml",
+          "zoi:@core/libxml2:python",
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:libxml2",
+              "pacman:make",
+              "pacman:patch",
+              "pacman:python"
             ]
           }
         ],
@@ -3343,6 +4054,72 @@
         "test": []
       }
     },
+    "@core/jsoncpp": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.9.8",
+      "epoch": 0,
+      "revision": "1",
+      "description": "C++ library for interacting with JSON",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:meson",
+              "pacman:ninja",
+              "pacman:python"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/just": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.59.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A handy way to save and run project-specific commands",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:rust"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/kbd": {
       "repo": "core",
       "repo_type": "official",
@@ -3375,6 +4152,43 @@
               "pacman:make",
               "pacman:pam",
               "pacman:pkgconf",
+              "pacman:xz",
+              "pacman:zlib",
+              "pacman:zstd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/kexec-tools": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.0.32",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Load another kernel from the currently executing Linux kernel",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/xz",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
               "pacman:xz",
               "pacman:zlib",
               "pacman:zstd"
@@ -3851,6 +4665,37 @@
         "test": []
       }
     },
+    "@core/libdatrie": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.2.14",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Implementation of double-array structure for representing trie",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/libedit": {
       "repo": "core",
       "repo_type": "official",
@@ -4249,6 +5094,37 @@
         "test": []
       }
     },
+    "@core/libmd": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.3.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Message Digest functions from BSD systems",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/libmicrohttpd": {
       "repo": "core",
       "repo_type": "official",
@@ -4310,6 +5186,38 @@
               "pacman:base-devel",
               "pacman:curl",
               "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libmpack": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.0.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Simple implementation of msgpack in C",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libtool",
               "pacman:make"
             ]
           }
@@ -4797,7 +5705,7 @@
       "repo_type": "official",
       "version": "0.21.8.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Library for storing and retrieving passwords and other secrets",
       "scope": "system",
       "scopes": [
@@ -4824,7 +5732,6 @@
               "pacman:gcc",
               "pacman:glib2",
               "pacman:glib2-devel",
-              "pacman:gobject-introspection",
               "pacman:libgcrypt",
               "pacman:libxslt",
               "pacman:meson",
@@ -4832,7 +5739,6 @@
               "pacman:pkgconf",
               "pacman:tar",
               "pacman:tpm2-tss",
-              "pacman:vala",
               "pacman:xz"
             ]
           }
@@ -4911,6 +5817,40 @@
         "test": []
       }
     },
+    "@core/libthai": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.1.30",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Thai language support routines",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libdatrie"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libdatrie",
+              "pacman:make",
+              "pacman:pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/libtirpc": {
       "repo": "core",
       "repo_type": "official",
@@ -4950,19 +5890,14 @@
       "repo_type": "official",
       "version": "2.6.2",
       "epoch": 0,
-      "revision": "6",
+      "revision": "7",
       "description": "A generic library support script",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [
-        "main",
-        "lib32"
-      ],
-      "main_sub_packages": [
-        "main"
-      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
       "vuln": [],
       "dependencies": {
         "runtime": [
@@ -4979,9 +5914,7 @@
               "pacman:automake",
               "pacman:gcc",
               "pacman:m4",
-              "pacman:make",
-              "pacman:lib32-gcc-libs",
-              "pacman:lib32-glibc"
+              "pacman:make"
             ]
           }
         ],
@@ -5014,6 +5947,45 @@
               "pacman:curl",
               "pacman:gcc",
               "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libunwind": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.8.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Portable and efficient C programming interface (API) to determine the call-chain of a program",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/xz",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:autoconf",
+              "pacman:automake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libtool",
+              "pacman:make",
+              "pacman:patch",
+              "pacman:xz",
+              "pacman:zlib"
             ]
           }
         ],
@@ -5293,21 +6265,22 @@
       "repo_type": "official",
       "version": "2.15.4",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "XML C parser and toolkit",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "python"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
-        "runtime": [
-          "zoi:@core/glibc",
-          "zoi:@core/icu",
-          "zoi:@core/zlib"
-        ],
+        "runtime": [],
         "build": [
           {
             "type": "source",
@@ -5318,7 +6291,75 @@
               "pacman:icu",
               "pacman:meson",
               "pacman:ninja",
+              "pacman:python",
               "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libxslt": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.1.45",
+      "epoch": 0,
+      "revision": "1",
+      "description": "XML stylesheet transformation library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libxml2",
+              "pacman:make",
+              "pacman:patch"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/libyaml": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.2.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "YAML 1.1 library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
             ]
           }
         ],
@@ -5557,6 +6598,142 @@
         "test": []
       }
     },
+    "@core/llvm": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "23.1.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Compiler infrastructure",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs",
+        "lit",
+        "clang",
+        "clang-libs",
+        "compiler-rt",
+        "lld"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:cmake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libedit",
+              "pacman:libelf",
+              "pacman:libffi",
+              "pacman:libxml2",
+              "pacman:ncurses",
+              "pacman:ninja",
+              "pacman:patch",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-myst-parser",
+              "pacman:python-setuptools",
+              "pacman:python-sphinx",
+              "pacman:python-wheel",
+              "pacman:xz",
+              "pacman:zlib",
+              "pacman:zstd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/llvm22": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "22.1.8",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Compiler infrastructure (LLVM 22)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs",
+        "clang",
+        "lld"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:cmake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libedit",
+              "pacman:libffi",
+              "pacman:libxml2",
+              "pacman:ninja",
+              "pacman:patch",
+              "pacman:python",
+              "pacman:zlib",
+              "pacman:zstd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/lm_sensors": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.6.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Collection of user space tools for general SMBus access and hardware monitoring",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc",
+          "zoi:@core/perl:for sensor detection and configuration convert"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:bison",
+              "pacman:curl",
+              "pacman:flex",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/lmdb": {
       "repo": "core",
       "repo_type": "official",
@@ -5627,6 +6804,39 @@
         "test": []
       }
     },
+    "@core/lowdown": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.2.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A simple markdown translator",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libmd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:bmake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libmd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/lua": {
       "repo": "core",
       "repo_type": "official",
@@ -5662,12 +6872,47 @@
         "test": []
       }
     },
-    "@core/lua51-lpeg": {
+    "@core/lua51": {
       "repo": "core",
+      "repo_type": "official",
+      "version": "5.1.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A powerful light-weight programming language designed for extending applications (version 5.1)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/readline"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:ncurses",
+              "pacman:patch",
+              "pacman:readline"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/lua51/lpeg": {
+      "repo": "core/lua51",
       "repo_type": "official",
       "version": "1.1.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Parsing Expression Grammars For Lua 5.1",
       "scope": "system",
       "scopes": [
@@ -5688,6 +6933,40 @@
               "pacman:curl",
               "pacman:gcc",
               "pacman:make",
+              "pacman:lua51"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/lua51/mpack": {
+      "repo": "core/lua51",
+      "repo_type": "official",
+      "version": "1.0.13",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Simple implementation of msgpack in C Lua 5.1",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libmpack",
+          "zoi:@core/lua51"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libmpack",
               "pacman:lua51"
             ]
           }
@@ -5801,6 +7080,39 @@
               "pacman:gcc",
               "pacman:meson",
               "pacman:ninja"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/lzip": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.26",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A lossless data compressor based on the LZMA algorithm",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
             ]
           }
         ],
@@ -5979,7 +7291,6 @@
               "pacman:base-devel",
               "pacman:git",
               "pacman:make",
-              "pacman:man2html",
               "pacman:xz"
             ]
           }
@@ -6009,6 +7320,81 @@
             "packages": [
               "pacman:base-devel",
               "pacman:make",
+              "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/mandoc": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.14.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A suite of tools compiling mdoc and man",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/zlib",
+          "zoi:@core/less:default pager"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:less",
+              "pacman:make",
+              "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/maturin": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.16.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Build and publish crates with pyo3, rust-cpython and cffi bindings",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "python"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-setuptools-rust",
+              "pacman:python-wheel",
+              "pacman:rust",
               "pacman:xz"
             ]
           }
@@ -6047,6 +7433,42 @@
               "pacman:man-db",
               "pacman:pkgconf",
               "pacman:systemd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/meson": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.12.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "High productivity build system",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/ninja",
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
             ]
           }
         ],
@@ -6186,6 +7608,42 @@
               "pacman:gcc",
               "pacman:make",
               "pacman:ncurses"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/nasm": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.02",
+      "epoch": 0,
+      "revision": "1",
+      "description": "80x86 assembler designed for portability and modularity",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:asciidoc",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:xmlto",
+              "pacman:zlib"
             ]
           }
         ],
@@ -6430,6 +7888,70 @@
         "test": []
       }
     },
+    "@core/ninja": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.13.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Small build system with a focus on speed",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:python"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/nlohmann-json": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.12.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "JSON for Modern C++",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:cmake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:patch"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/npth": {
       "repo": "core",
       "repo_type": "official",
@@ -6508,7 +8030,7 @@
       "repo_type": "official",
       "version": "3.134",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Network Security Services",
       "scope": "system",
       "scopes": [
@@ -6534,8 +8056,6 @@
               "pacman:base-devel",
               "pacman:curl",
               "pacman:gcc",
-              "pacman:gyp",
-              "pacman:ninja",
               "pacman:nspr",
               "pacman:perl",
               "pacman:pkgconf",
@@ -6862,7 +8382,7 @@
       "repo_type": "official",
       "version": "1.7.3",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "PAM (Pluggable Authentication Modules) library",
       "scope": "system",
       "scopes": [
@@ -6892,7 +8412,6 @@
               "pacman:docbook-xsl",
               "pacman:docbook5-xml",
               "pacman:flex",
-              "pacman:fop",
               "pacman:gcc",
               "pacman:gettext",
               "pacman:libnsl",
@@ -6904,7 +8423,6 @@
               "pacman:ninja",
               "pacman:systemd",
               "pacman:tar",
-              "pacman:w3m",
               "pacman:xz"
             ]
           }
@@ -6928,12 +8446,45 @@
       "vuln": [],
       "dependencies": null
     },
+    "@core/parallel": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "20261122",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A shell tool for executing jobs in parallel",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/procps-ng"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:patch",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/parlex": {
       "repo": "core",
       "repo_type": "official",
       "version": "2026.11",
       "epoch": 0,
-      "revision": "8",
+      "revision": "9",
       "description": "Package set for a bootable Parlex Linux installation",
       "scope": "system",
       "scopes": [
@@ -6981,6 +8532,41 @@
               "pacman:ed",
               "pacman:gcc",
               "pacman:gettext",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/patchelf": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.19.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A small utility to modify the dynamic linker and RPATH of ELF executables",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:autoconf",
+              "pacman:automake",
+              "pacman:curl",
+              "pacman:gcc",
               "pacman:make"
             ]
           }
@@ -7145,12 +8731,203 @@
         "test": []
       }
     },
-    "@core/perl-error": {
-      "repo": "core",
+    "@core/perl/capture-tiny": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.50",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Capture STDOUT and STDERR from Perl, XS or external programs",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/class-inspector": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "1.36",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Get information about a class and its structure",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/clone": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.51",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Recursively copy Perl datatypes",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/cpan-requirements-dynamic": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.003",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Dynamic prerequisites in meta files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/extutils-config"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-extutils-config"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/devel-checklib": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "1.16",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Check that a library is available",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-capture-tiny"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/encode-locale": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "1.05",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Determine the locale encoding",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/error": {
+      "repo": "core/perl",
       "repo_type": "official",
       "version": "0.17031",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Perl/CPAN Error module - Error/exception handling in an OO-ish way",
       "scope": "system",
       "scopes": [
@@ -7178,12 +8955,673 @@
         "test": []
       }
     },
-    "@core/perl-mailtools": {
-      "repo": "core",
+    "@core/perl/extutils-config": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.010",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A wrapper for perl's configuration",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/extutils-helpers": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.028",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Various portability utilities for module builders",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/extutils-installpaths": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.015",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Build.PL install path logic made easy",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/extutils-config"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-extutils-config"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/file-listing": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "6.16",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Parse directory listing",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/http-date"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-http-date"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/file-sharedir": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "1.118",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Locate per-dist and per-module shared files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/class-inspector"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-class-inspector"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/file-sharedir-install": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.14",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Install shared files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/html-parser": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "3.87",
+      "epoch": 0,
+      "revision": "1",
+      "description": "HTML parser class",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/html-tagset",
+          "zoi:@core/perl/http-message",
+          "zoi:@core/perl/uri",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-html-tagset",
+              "pacman:perl-http-message",
+              "pacman:perl-uri"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/html-tagset": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "3.24",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Data tables useful in parsing HTML",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/http-cookiejar": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.014",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A minimalist HTTP user agent cookie jar",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/http-date"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-http-date"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/http-cookies": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "6.12",
+      "epoch": 0,
+      "revision": "1",
+      "description": "HTTP cookie jars",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/http-date",
+          "zoi:@core/perl/http-message"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-http-date",
+              "pacman:perl-http-message"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/http-daemon": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "6.17",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A simple http server class",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/http-date",
+          "zoi:@core/perl/http-message",
+          "zoi:@core/perl/lwp-mediatypes"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-http-date",
+              "pacman:perl-http-message",
+              "pacman:perl-lwp-mediatypes",
+              "pacman:perl-module-build-tiny"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/http-date": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "6.08",
+      "epoch": 0,
+      "revision": "1",
+      "description": "HTTP::Date - date conversion routines",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/timedate"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-timedate"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/http-message": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "7.04",
+      "epoch": 0,
+      "revision": "1",
+      "description": "HTTP style message (base class)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/clone",
+          "zoi:@core/perl/encode-locale",
+          "zoi:@core/perl/http-date",
+          "zoi:@core/perl/io-html",
+          "zoi:@core/perl/lwp-mediatypes",
+          "zoi:@core/perl/uri"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-clone",
+              "pacman:perl-encode-locale",
+              "pacman:perl-http-date",
+              "pacman:perl-io-html",
+              "pacman:perl-lwp-mediatypes",
+              "pacman:perl-uri"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/http-negotiate": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "6.01",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Choose a variant to serve",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/http-message"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-http-message"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/inc-latest": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.500",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Use modules bundled in inc/ if they are newer than installed ones",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/io-html": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "1.004",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Open an HTML file with automatic charset detection",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/libwww": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "6.83",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The World-Wide Web library for Perl",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/encode-locale",
+          "zoi:@core/perl/file-listing",
+          "zoi:@core/perl/html-parser",
+          "zoi:@core/perl/http-cookies",
+          "zoi:@core/perl/http-daemon",
+          "zoi:@core/perl/http-cookiejar",
+          "zoi:@core/perl/http-date",
+          "zoi:@core/perl/http-negotiate",
+          "zoi:@core/perl/lwp-mediatypes",
+          "zoi:@core/perl/net-http",
+          "zoi:@core/perl/try-tiny",
+          "zoi:@core/perl/uri",
+          "zoi:@core/perl/www-robotrules"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-encode-locale",
+              "pacman:perl-file-listing",
+              "pacman:perl-html-parser",
+              "pacman:perl-http-cookiejar",
+              "pacman:perl-http-cookies",
+              "pacman:perl-http-daemon",
+              "pacman:perl-http-date",
+              "pacman:perl-http-negotiate",
+              "pacman:perl-lwp-mediatypes",
+              "pacman:perl-net-http",
+              "pacman:perl-try-tiny",
+              "pacman:perl-uri",
+              "pacman:perl-www-robotrules"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/locale-gettext": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "1.07",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Permits access from Perl to the gettext() family of functions",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gettext",
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:gettext",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/lwp-mediatypes": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "6.05",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Guess media type for a file or a URL",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/mailtools": {
+      "repo": "core/perl",
       "repo_type": "official",
       "version": "2.22",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Various e-mail related modules",
       "scope": "system",
       "scopes": [
@@ -7195,7 +9633,7 @@
       "dependencies": {
         "runtime": [
           "zoi:@core/perl",
-          "zoi:@core/perl-timedate"
+          "zoi:@core/perl/timedate"
         ],
         "build": [
           {
@@ -7212,12 +9650,337 @@
         "test": []
       }
     },
-    "@core/perl-timedate": {
-      "repo": "core",
+    "@core/perl/mime-base32": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "1.303",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Base32 encoder and decoder",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/mime-charset": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "1.013.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Charset Information for MIME",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/module-build": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.4234",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Build and install Perl modules",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/inc-latest"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-inc-latest"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/module-build-tiny": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.053",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A tiny replacement for Module::Build",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/extutils-config",
+          "zoi:@core/perl/extutils-helpers",
+          "zoi:@core/perl/extutils-installpaths"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-cpan-requirements-dynamic",
+              "pacman:perl-extutils-config",
+              "pacman:perl-extutils-helpers",
+              "pacman:perl-extutils-installpaths"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/net-http": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "6.24",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Low-level HTTP connection (client)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/pod-parser": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "1.67",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Modules for parsing/translating POD format documents",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/sgmls": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "1.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A perl5 class library for parsing the output from James Clark's SGMLS and NSGMLS parsers",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/term-readkey": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "2.38",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Change terminal modes, and perform non-blocking reads",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/text-charwidth": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.04",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Get number of occupied columns of a string on terminal",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/text-wrapi18n": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.06",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Line wrapping module with support for multibyte, fullwidth, and combining characters and languages without whitespaces between words",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/text-charwidth"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-text-charwidth"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/timedate": {
+      "repo": "core/perl",
       "repo_type": "official",
       "version": "2.35",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Date formating subroutines",
       "scope": "system",
       "scopes": [
@@ -7239,6 +10002,212 @@
               "pacman:make",
               "pacman:perl",
               "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/try-tiny": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.32",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Minimal try/catch with proper preservation of $@",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/unicode-linebreak": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "2019.001",
+      "epoch": 0,
+      "revision": "1",
+      "description": "UAX #14 Unicode Line Breaking Algorithm",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/mime-charset",
+          "zoi:@core/libthai",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libthai",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-mime-charset"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/uri": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "5.40",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Uniform Resource Identifiers (absolute and relative)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/mime-base32"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-mime-base32"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/www-robotrules": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "6.03",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Database of robots.txt-derived permissions",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/uri"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-uri"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/xml-parser": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "2.61",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A perl module for parsing XML documents",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/file-sharedir",
+          "zoi:@core/perl/libwww",
+          "zoi:@core/expat",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:expat",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:perl",
+              "pacman:perl-devel-checklib",
+              "pacman:perl-file-sharedir",
+              "pacman:perl-file-sharedir-install",
+              "pacman:perl-libwww"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/yaml-tiny": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "1.76",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Read/Write YAML files with as little code as possible",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:make",
+              "pacman:perl"
             ]
           }
         ],
@@ -7312,6 +10281,55 @@
               "pacman:gcc",
               "pacman:meson",
               "pacman:ninja"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/po4a": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.74",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Tools for helping translation of documentation",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gettext",
+          "zoi:@core/perl",
+          "zoi:@core/perl/unicode-linebreak",
+          "zoi:@core/perl/yaml-tiny",
+          "zoi:@core/perl/locale-gettext:translated po4a messages",
+          "zoi:@core/perl/sgmls:the SGML format",
+          "zoi:@core/perl/term-readkey:wrapping to the terminal width",
+          "zoi:@core/perl/text-wrapi18n:wrapping of wide characters"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:docbook-xsl",
+              "pacman:gettext",
+              "pacman:libxml2",
+              "pacman:libxslt",
+              "pacman:perl",
+              "pacman:perl-locale-gettext",
+              "pacman:perl-module-build",
+              "pacman:perl-pod-parser",
+              "pacman:perl-sgmls",
+              "pacman:perl-term-readkey",
+              "pacman:perl-text-wrapi18n",
+              "pacman:perl-unicode-linebreak",
+              "pacman:perl-yaml-tiny"
             ]
           }
         ],
@@ -7509,7 +10527,7 @@
       "repo_type": "official",
       "version": "3.14.10",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "The Python programming language",
       "scope": "system",
       "scopes": [
@@ -7541,7 +10559,6 @@
             "type": "source",
             "packages": [
               "pacman:base-devel",
-              "pacman:bluez-libs",
               "pacman:bzip2",
               "pacman:curl",
               "pacman:expat",
@@ -7567,12 +10584,217 @@
         "test": []
       }
     },
-    "@core/python-cffi": {
-      "repo": "core",
+    "@core/python/alabaster": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Light, configurable Sphinx theme",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/autocommand": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.2.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A library to create a command-line program from a function",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/babel": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.19.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Internationalization utilities",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-hatchling"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/build": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.6.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A simple, correct Python build frontend",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/pyproject-hooks"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/calver": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2025.10.20",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Setuptools extension for CalVer package versions",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/certifi": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2026.11.20",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python package for providing Mozilla's CA Bundle",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/ca-certificates"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel",
+              "pacman:ca-certificates"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/cffi": {
+      "repo": "core/python",
       "repo_type": "official",
       "version": "2.1.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Foreign Function Interface for Python calling C code",
       "scope": "system",
       "scopes": [
@@ -7586,7 +10808,7 @@
           "zoi:@core/glibc",
           "zoi:@core/libffi",
           "zoi:@core/python",
-          "zoi:@core/python-pycparser"
+          "zoi:@core/python/pycparser"
         ],
         "build": [
           {
@@ -7609,12 +10831,80 @@
         "test": []
       }
     },
-    "@core/python-cryptography": {
-      "repo": "core",
+    "@core/python/charset-normalizer": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "3.5.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The Real First Universal Charset Detector. Open, modern and actively maintained alternative to Chardet",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/commonmark": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.9.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python parser for the CommonMark Markdown spec",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/cryptography": {
+      "repo": "core/python",
       "repo_type": "official",
       "version": "50.0.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A package designed to expose cryptographic recipes and primitives to Python developers",
       "scope": "system",
       "scopes": [
@@ -7629,7 +10919,7 @@
           "zoi:@core/glibc",
           "zoi:@core/openssl",
           "zoi:@core/python",
-          "zoi:@core/python-cffi"
+          "zoi:@core/python/cffi"
         ],
         "build": [
           {
@@ -7658,12 +10948,892 @@
         "test": []
       }
     },
-    "@core/python-packaging": {
-      "repo": "core",
+    "@core/python/cython": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "3.3.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "C-Extensions for Python",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel",
+              "pacman:gcc"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/docutils": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.23",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Docutils -- Python Documentation Utilities",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/editables": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Editable installations",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/fastjsonschema": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.21.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Fastest Python implementation of JSON schema",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/flit-core": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "4.2.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Distribution-building parts of Flit. See flit package for more information",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/hatch-fancy-pypi-readme": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "25.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Fancy PyPI READMEs with Hatch",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/hatchling"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-hatchling"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/hatch-vcs": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.5.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Hatch plugin for versioning with your preferred VCS",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/hatchling",
+          "zoi:@core/python/setuptools-scm"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-hatchling"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/hatchling": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.32.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Modern, extensible Python build backend",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/editables",
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/pathspec",
+          "zoi:@core/python/pluggy",
+          "zoi:@core/python/tomlkit",
+          "zoi:@core/python/trove-classifiers"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-editables",
+              "pacman:python-packaging",
+              "pacman:python-pathspec",
+              "pacman:python-pluggy",
+              "pacman:python-trove-classifiers"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/idna": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "3.20",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Internationalized Domain Names in Applications (IDNA)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/imagesize": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.0.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Get image size from headers (BMP/PNG/JPEG/JPEG2000/GIF/TIFF/SVG/Netpbm/WebP/AVIF/HEIC/HEIF)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/installer": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A library for installing Python wheels",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/jaraco.collections": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "5.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Collection objects similar to those in stdlib by jaraco",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/jaraco.text"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-setuptools-scm",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/jaraco.context": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "6.1.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Useful decorators and context managers",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-setuptools-scm",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/jaraco.functools": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "4.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Functools like those found in stdlib",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/more-itertools"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-setuptools-scm",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/jaraco.text": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "4.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Module for text manipulation",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/autocommand",
+          "zoi:@core/python/jaraco.context",
+          "zoi:@core/python/jaraco.functools",
+          "zoi:@core/python/more-itertools"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-setuptools-scm",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/jinja2": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "3.1.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A very fast and expressive template engine",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/markupsafe"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/lark": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.3.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A modern parsing library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/typing-extensions"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-setuptools-scm",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/lxml": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "6.2.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Lxml",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/libxml2",
+          "zoi:@core/libxslt",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel",
+              "pacman:cython",
+              "pacman:libxml2",
+              "pacman:libxslt",
+              "pacman:gcc"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/markdown-it-py": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "4.3.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python port of markdown-it. Markdown parsing, done right!",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/mdurl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/markupsafe": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "3.0.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Safely add untrusted strings to HTML/XML markup",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel",
+              "pacman:gcc"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/mdit-py-plugins": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.7.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Collection of plugins for markdown-it-py",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/markdown-it-py"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/mdurl": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.1.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Markdown URL utilities",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/more-itertools": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "11.2.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "More routines for operating on iterables, beyond itertools",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/myst-parser": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "5.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "An extended [CommonMark](https://spec.commonmark.org/) compliant parser,",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/docutils",
+          "zoi:@core/python/jinja2",
+          "zoi:@core/python/markdown-it-py",
+          "zoi:@core/python/mdit-py-plugins",
+          "zoi:@core/python/pyyaml",
+          "zoi:@core/python/sphinx"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/packageurl-python": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.17.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A purl aka. Package URL parser and builder",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/packaging": {
+      "repo": "core/python",
       "repo_type": "official",
       "version": "26.4",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Core utilities for Python packages",
       "scope": "system",
       "scopes": [
@@ -7692,12 +11862,45 @@
         "test": []
       }
     },
-    "@core/python-pefile": {
-      "repo": "core",
+    "@core/python/pathspec": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.1.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Utility library for gitignore style pattern matching of file paths",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/pefile": {
+      "repo": "core/python",
       "repo_type": "official",
       "version": "2024.8.26",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Python PE parsing module",
       "scope": "system",
       "scopes": [
@@ -7727,12 +11930,118 @@
         "test": []
       }
     },
-    "@core/python-psutil": {
-      "repo": "core",
+    "@core/python/platformdirs": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "4.14.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A small Python package for determining appropriate platform-specific dirs, e.g. a `user data dir`",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-hatchling",
+              "pacman:python-hatch-vcs",
+              "pacman:python-hatch-fancy-pypi-readme",
+              "pacman:python-python-sbom"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/pluggy": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.7.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Plugin and hook calling mechanisms for python",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-setuptools-scm",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/poetry-core": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.5.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Poetry PEP 517 Build Backend",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/fastjsonschema",
+          "zoi:@core/python/lark",
+          "zoi:@core/python/packaging"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/psutil": {
+      "repo": "core/python",
       "repo_type": "official",
       "version": "7.2.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A cross-platform process and system utilities module for Python",
       "scope": "system",
       "scopes": [
@@ -7765,12 +12074,12 @@
         "test": []
       }
     },
-    "@core/python-pycparser": {
-      "repo": "core",
+    "@core/python/pycparser": {
+      "repo": "core/python",
       "repo_type": "official",
       "version": "3.12",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "C parser and AST generator written in Python",
       "scope": "system",
       "scopes": [
@@ -7800,12 +12109,488 @@
         "test": []
       }
     },
-    "@core/python-six": {
-      "repo": "core",
+    "@core/python/pyelftools": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.33",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library for analyzing ELF files and DWARF debugging information",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/pygments": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.21.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Pygments is a syntax highlighting package written in Python",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-hatchling"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/pyproject-hooks": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.3.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Wrappers to call pyproject.toml-based build backend hooks",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/python-sbom": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.5.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "SBOMs for Python distributions: write PEP 770 CycloneDX SBOMs into wheels",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/installer",
+          "zoi:@core/python/packageurl-python",
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/zipremove"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-hatchling",
+              "pacman:python-hatch-vcs",
+              "pacman:python-hatch-fancy-pypi-readme",
+              "pacman:python-packageurl-python",
+              "pacman:python-zipremove"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/pytz": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2026.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "World timezone definitions, modern and historical",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/tzdata"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/pyyaml": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "6.0.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "YAML parser and emitter for Python",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/libyaml",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel",
+              "pacman:cython",
+              "pacman:libyaml",
+              "pacman:gcc"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/requests": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.34.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python HTTP for Humans",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/certifi",
+          "zoi:@core/python/charset-normalizer",
+          "zoi:@core/python/idna",
+          "zoi:@core/python/urllib3"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/roman-numerals": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "4.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Manipulate well-formed Roman numerals",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/semantic-version": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.10.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A library implementing the 'SemVer' scheme",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/setuptools": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "84.2.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Most extensible Python build backend with support for C/C++ extension modules",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/jaraco.collections",
+          "zoi:@core/python/jaraco.functools",
+          "zoi:@core/python/jaraco.text",
+          "zoi:@core/python/more-itertools",
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/platformdirs",
+          "zoi:@core/python/wheel"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-jaraco.collections",
+              "pacman:python-jaraco.functools",
+              "pacman:python-jaraco.text",
+              "pacman:python-more-itertools",
+              "pacman:python-packaging",
+              "pacman:python-platformdirs",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/setuptools-rust": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.14.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Setuptools Rust extension plugin",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/semantic-version",
+          "zoi:@core/python/setuptools"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-setuptools-scm",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/setuptools-scm": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "10.3.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The blessed package to manage your versions by scm tags",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/setuptools",
+          "zoi:@core/python/vcs-versioning"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-typing_extensions",
+              "pacman:python-vcs-versioning"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/shtab": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.14.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Automagic shell tab completion for Python CLI applications",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-setuptools-scm",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/six": {
+      "repo": "core/python",
       "repo_type": "official",
       "version": "1.17.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Python 2 and 3 compatibility utilities",
       "scope": "system",
       "scopes": [
@@ -7829,6 +12614,730 @@
               "pacman:python-setuptools",
               "pacman:python-wheel",
               "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/snowballstemmer": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "3.1.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "This package provides 36 stemmers for 34 languages generated from Snowball algorithms",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/sphinx": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "9.2.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python documentation generator",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/alabaster",
+          "zoi:@core/python/babel",
+          "zoi:@core/python/docutils",
+          "zoi:@core/python/imagesize",
+          "zoi:@core/python/jinja2",
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/pygments",
+          "zoi:@core/python/requests",
+          "zoi:@core/python/roman-numerals",
+          "zoi:@core/python/snowballstemmer",
+          "zoi:@core/python/sphinxcontrib-applehelp",
+          "zoi:@core/python/sphinxcontrib-devhelp",
+          "zoi:@core/python/sphinxcontrib-htmlhelp",
+          "zoi:@core/python/sphinxcontrib-jsmath",
+          "zoi:@core/python/sphinxcontrib-qthelp",
+          "zoi:@core/python/sphinxcontrib-serializinghtml"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core",
+              "pacman:python-sphinx-alabaster-theme",
+              "pacman:python-babel",
+              "pacman:python-docutils",
+              "pacman:python-imagesize",
+              "pacman:python-jinja",
+              "pacman:python-packaging",
+              "pacman:python-pygments",
+              "pacman:python-requests",
+              "pacman:python-roman-numerals-py",
+              "pacman:python-snowballstemmer",
+              "pacman:python-sphinxcontrib-applehelp",
+              "pacman:python-sphinxcontrib-devhelp",
+              "pacman:python-sphinxcontrib-htmlhelp",
+              "pacman:python-sphinxcontrib-jsmath",
+              "pacman:python-sphinxcontrib-qthelp",
+              "pacman:python-sphinxcontrib-serializinghtml"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/sphinx-copybutton": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.5.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Add a copy button to each of your code cells",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/sphinx"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/sphinx-rtd-theme": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "3.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Read the Docs theme for Sphinx",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/docutils",
+          "zoi:@core/python/sphinx",
+          "zoi:@core/python/sphinxcontrib-jquery"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/sphinxcontrib-applehelp": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Sphinxcontrib-applehelp is a Sphinx extension which outputs Apple help books",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/sphinxcontrib-devhelp": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Sphinxcontrib-devhelp is a sphinx extension which outputs Devhelp documents",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/sphinxcontrib-htmlhelp": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Sphinxcontrib-htmlhelp is a sphinx extension which renders HTML help files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/sphinxcontrib-jquery": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "4.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Extension to include jQuery on newer Sphinx releases",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/sphinx"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/sphinxcontrib-jsmath": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Sphinxcontrib-jsmath is a sphinx extension which renders displayed maths in HTML via JavaScript",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/sphinxcontrib-qthelp": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Sphinxcontrib-qthelp is a sphinx extension which outputs QtHelp documents",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/sphinxcontrib-serializinghtml": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Sphinxcontrib-serializinghtml is a sphinx extension which outputs \"serialized\" HTML files (json and pickle)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/tomlkit": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.15.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Style preserving TOML library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-poetry-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/trove-classifiers": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2026.9.21.13",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Canonical source for classifiers on PyPI (pypi.org)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-calver",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/typing-extensions": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "4.16.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Backported and Experimental Type Hints for Python 3.9+",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/urllib3": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.8.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "HTTP library with thread-safe connection pooling, file post, and more",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-hatchling",
+              "pacman:python-hatch-vcs",
+              "pacman:python-setuptools-scm"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/vcs-versioning": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.6.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The blessed package to manage your versions by vcs metadata",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/setuptools"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-packaging",
+              "pacman:python-setuptools",
+              "pacman:python-typing_extensions"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/wheel": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.48.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Command line tool for manipulating wheel files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/packaging"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-flit-core"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/python/zipremove": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.10.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Extend `zipfile` with remove-related capabilities",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:python",
+              "pacman:python-build",
+              "pacman:python-installer",
+              "pacman:python-setuptools",
+              "pacman:python-wheel"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/quota-tools": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.11",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Tools to manage kernel-level quotas in Linux",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/dbus",
+          "zoi:@core/e2fsprogs",
+          "zoi:@core/glibc",
+          "zoi:@core/libnl",
+          "zoi:@core/libtirpc",
+          "zoi:@core/openldap:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:dbus",
+              "pacman:e2fsprogs",
+              "pacman:gcc",
+              "pacman:libldap",
+              "pacman:libnl",
+              "pacman:libtirpc",
+              "pacman:make",
+              "pacman:pkgconf",
+              "pacman:rpcsvc-proto"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/rdfind": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.8.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Redundant data find - a program that finds duplicate files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/nettle",
+          "zoi:@core/xxhash"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:nettle",
+              "pacman:xxhash"
             ]
           }
         ],
@@ -7865,6 +13374,37 @@
               "pacman:ncurses",
               "pacman:patch",
               "pacman:tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/rhash": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.4.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Utility and library for computing and checking hash sums",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
             ]
           }
         ],
@@ -7908,6 +13448,211 @@
         "test": []
       }
     },
+    "@core/rpcsvc-proto": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.4.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "rpcsvc protocol definitions from glibc, and rpcgen",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/rsync": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.5.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A fast and versatile file copying tool for remote and local files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/acl",
+          "zoi:@core/glibc",
+          "zoi:@core/lz4",
+          "zoi:@core/openssl",
+          "zoi:@core/popt",
+          "zoi:@core/xxhash",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd",
+          "zoi:@core/python:for rrsync"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:acl",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:lz4",
+              "pacman:make",
+              "pacman:openssl",
+              "pacman:patch",
+              "pacman:popt",
+              "pacman:python",
+              "pacman:xxhash",
+              "pacman:zlib",
+              "pacman:zstd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/ruby": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.4.13",
+      "epoch": 0,
+      "revision": "1",
+      "description": "An object-oriented language for quick and easy programming",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:gdbm",
+              "pacman:gmp",
+              "pacman:libffi",
+              "pacman:libxcrypt",
+              "pacman:libyaml",
+              "pacman:make",
+              "pacman:openssl",
+              "pacman:readline",
+              "pacman:rust",
+              "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/rust": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.100.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Systems programming language focused on safety, speed and concurrency",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "src",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:clang",
+              "pacman:cmake",
+              "pacman:compiler-rt",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:libffi",
+              "pacman:libgit2",
+              "pacman:libssh2",
+              "pacman:lld",
+              "pacman:llvm",
+              "pacman:ninja",
+              "pacman:openssl",
+              "pacman:patch",
+              "pacman:perl",
+              "pacman:python",
+              "pacman:rust",
+              "pacman:sqlite",
+              "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/rust-bindgen": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.73.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Automatically generates Rust FFI bindings to C (and some C++) libraries",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/llvm:clang"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:clang",
+              "pacman:curl",
+              "pacman:rust"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/s-nail": {
       "repo": "core",
       "repo_type": "official",
@@ -7939,6 +13684,37 @@
               "pacman:libidn2",
               "pacman:make",
               "pacman:openssl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/scdoc": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.11.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Tool for generating roff manual pages",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make"
             ]
           }
         ],
@@ -8101,6 +13877,43 @@
         "test": []
       }
     },
+    "@core/spdlog": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.17.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Very fast, header-only/compiled, C++ logging library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/fmt",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:cmake",
+              "pacman:curl",
+              "pacman:fmt",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:patch"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/sqlite": {
       "repo": "core",
       "repo_type": "official",
@@ -8184,12 +13997,49 @@
         "test": []
       }
     },
+    "@core/swig": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.5.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Generate scripting interfaces to C/C++ code",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/pcre2",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:pcre2",
+              "pacman:zlib"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/syslinux": {
       "repo": "core",
       "repo_type": "official",
       "version": "6.04.pre3.r3.g05ac953c",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Collection of boot loaders that boot from FAT, ext2/3/4 and btrfs filesystems, from CDs and via PXE",
       "scope": "system",
       "scopes": [
@@ -8212,11 +14062,9 @@
               "pacman:asciidoc",
               "pacman:gcc",
               "pacman:git",
-              "pacman:lib32-glibc",
               "pacman:make",
               "pacman:nasm",
-              "pacman:python",
-              "pacman:upx"
+              "pacman:python"
             ]
           }
         ],
@@ -8228,7 +14076,7 @@
       "repo_type": "official",
       "version": "262.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "System and service manager for Linux",
       "scope": "system",
       "scopes": [
@@ -8772,6 +14620,39 @@
         "test": []
       }
     },
+    "@core/uasm": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.57",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A free MASM-compatible assembler based on JWasm",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/sed"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:make",
+              "pacman:patch"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/unibilium": {
       "repo": "core",
       "repo_type": "official",
@@ -9174,7 +15055,7 @@
       "repo_type": "official",
       "version": "2.12",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A utility providing key negotiation for WPA wireless networks",
       "scope": "system",
       "scopes": [
@@ -9197,8 +15078,6 @@
             "packages": [
               "pacman:base-devel",
               "pacman:dbus",
-              "pacman:docbook-sgml",
-              "pacman:docbook-utils",
               "pacman:gcc",
               "pacman:libnl",
               "pacman:make",
@@ -9253,6 +15132,45 @@
               "pacman:systemd",
               "pacman:util-linux",
               "pacman:xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/xmlto": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.0.29",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Convert xml to many other formats",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc",
+          "zoi:@core/libxslt",
+          "zoi:@core/util-linux"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:autoconf",
+              "pacman:automake",
+              "pacman:curl",
+              "pacman:docbook-xsl",
+              "pacman:flex",
+              "pacman:gcc",
+              "pacman:libxslt",
+              "pacman:make"
             ]
           }
         ],
@@ -9323,6 +15241,42 @@
         "test": []
       }
     },
+    "@core/zig": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.17.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/llvm22:clang",
+          "zoi:@core/llvm22:libs",
+          "zoi:@core/llvm22:lld"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:clang22",
+              "pacman:cmake",
+              "pacman:curl",
+              "pacman:gcc",
+              "pacman:lld22",
+              "pacman:llvm22"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/zlib": {
       "repo": "core",
       "repo_type": "official",
@@ -9369,7 +15323,7 @@
     "@core/zoi": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.29.29",
+      "version": "1.29.31",
       "epoch": 0,
       "revision": "1",
       "description": "Advanced Package Manager & Environment Orchestrator",
@@ -9482,7 +15436,7 @@
       "repo_type": "official",
       "version": "2.71.0",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "A feature-rich and performance oriented neofetch like system information tool",
       "scope": "system",
       "scopes": [
@@ -9495,7 +15449,6 @@
         "runtime": [
           "zoi:@core/glibc",
           "zoi:@core/hwdata: GPU names (pci.ids)",
-          "zoi:@core/zlib: faster image output with the kitty graphics protocol",
           "zoi:@core/sqlite: SQLite integration and Soar package count",
           "zoi:@core/parlex:fastfetch: Parlex's logo and default configuration"
         ],
@@ -9510,26 +15463,11 @@
               "pacman:ninja",
               "pacman:pkgconf",
               "pacman:python",
-              "pacman:chafa",
               "pacman:dbus",
-              "pacman:dconf",
-              "pacman:imagemagick",
-              "pacman:libdrm",
+              "pacman:glib2",
               "pacman:libelf",
-              "pacman:libglvnd",
-              "pacman:libva",
-              "pacman:libvdpau",
-              "pacman:libxcb",
-              "pacman:libxrandr",
               "pacman:lua",
-              "pacman:ocl-icd",
-              "pacman:opencl-headers",
-              "pacman:sqlite",
-              "pacman:vulkan-headers",
-              "pacman:vulkan-icd-loader",
-              "pacman:wayland",
-              "pacman:xfconf",
-              "pacman:zlib"
+              "pacman:sqlite"
             ]
           }
         ],
@@ -9926,7 +15864,7 @@
       "repo_type": "official",
       "version": "0.23.5",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A modern replacement for ls (community fork of exa)",
       "scope": "system",
       "scopes": [
@@ -9947,7 +15885,7 @@
             "packages": [
               "pacman:base-devel",
               "pacman:libgit2",
-              "pacman:pandoc",
+              "pacman:lowdown",
               "pacman:pkgconf",
               "pacman:rust"
             ]
@@ -10047,9 +15985,7 @@
               "pacman:base-devel",
               "pacman:git",
               "pacman:go",
-              "pacman:asciidoctor",
-              "pacman:go-tools",
-              "pacman:ruby-ronn"
+              "pacman:asciidoctor"
             ]
           }
         ],
@@ -10237,7 +16173,7 @@
       "repo_type": "official",
       "version": "0.12.6",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Fork of Vim aiming to improve user experience, plugins, and GUIs",
       "scope": "system",
       "scopes": [
@@ -10253,7 +16189,7 @@
           "zoi:@core/libluv",
           "zoi:@core/libuv",
           "zoi:@core/libvterm",
-          "zoi:@core/lua51-lpeg",
+          "zoi:@core/lua51/lpeg",
           "zoi:@core/luajit",
           "zoi:@core/msgpack-c",
           "zoi:@core/tree-sitter:main",
@@ -10440,7 +16376,7 @@
       "repo_type": "official",
       "version": "0.26.9.29",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Command line trashcan (recycle bin) interface",
       "scope": "system",
       "scopes": [
@@ -10452,8 +16388,8 @@
       "dependencies": {
         "runtime": [
           "zoi:@core/python",
-          "zoi:@core/python-psutil",
-          "zoi:@core/python-six"
+          "zoi:@core/python/psutil",
+          "zoi:@core/python/six"
         ],
         "build": [
           {
@@ -10685,7 +16621,7 @@
       "repo_type": "official",
       "version": "5.9.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A very advanced and programmable command interpreter (shell) for UNIX",
       "scope": "system",
       "scopes": [
@@ -10712,8 +16648,7 @@
               "pacman:libcap",
               "pacman:make",
               "pacman:ncurses",
-              "pacman:pcre2",
-              "pacman:yodl"
+              "pacman:pcre2"
             ]
           }
         ],
@@ -10723,7 +16658,7 @@
     "@zillowe/distro-check": {
       "repo": "zillowe",
       "repo_type": "official",
-      "version": "1.29.29",
+      "version": "1.29.31",
       "epoch": 0,
       "revision": "1",
       "description": "Checks a Linux distribution against freedesktop.org, FHS 3.0, POSIX.1-2024 and common practice",
