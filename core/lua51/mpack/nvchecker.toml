@@ -1,0 +1,4 @@
+[mpack]
+source = "github"
+github = "libmpack/libmpack-lua"
+use_max_tag = true
