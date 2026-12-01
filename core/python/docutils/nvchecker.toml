@@ -1,0 +1,3 @@
+[docutils]
+source = "pypi"
+pypi = "docutils"
