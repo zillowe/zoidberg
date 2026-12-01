@@ -1,0 +1,3 @@
+[mime-base32]
+source = "cpan"
+cpan = "MIME-Base32"
