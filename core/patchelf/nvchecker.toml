@@ -1,0 +1,4 @@
+[patchelf]
+source = "github"
+github = "NixOS/patchelf"
+use_max_tag = true
