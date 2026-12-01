@@ -64,7 +64,6 @@ dependencies({
 					"pacman:base-devel",
 					"pacman:git",
 					"pacman:make",
-					"pacman:man2html",
 					"pacman:xz",
 				},
 			},
