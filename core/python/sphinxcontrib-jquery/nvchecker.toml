@@ -1,0 +1,3 @@
+[sphinxcontrib-jquery]
+source = "pypi"
+pypi = "sphinxcontrib-jquery"
