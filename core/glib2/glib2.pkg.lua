@@ -14,7 +14,7 @@ metadata({
 	name = "glib2",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Low level core library",
 	website = "https://gitlab.gnome.org/GNOME/glib",
@@ -84,9 +84,6 @@ dependencies({
 					"pacman:dbus",
 					"pacman:gcc",
 					"pacman:gettext",
-					-- Builds the GIR data (Arch Linux bootstraps it the
-					-- same way); only needed at build time.
-					"pacman:gobject-introspection",
 					"pacman:libelf",
 					"pacman:libffi",
 					"pacman:meson",
@@ -97,7 +94,6 @@ dependencies({
 					"pacman:python",
 					"pacman:python-docutils",
 					"pacman:python-packaging",
-					"pacman:shared-mime-info",
 					"pacman:tar",
 					"pacman:util-linux",
 					"pacman:util-linux-libs",
@@ -207,6 +203,9 @@ function build()
 		[[
 		export CFLAGS="${CFLAGS:-} -g3 -ffat-lto-objects"
 		export CXXFLAGS="${CXXFLAGS:-} -g3 -ffat-lto-objects"
+		# introspection: no GIR/typelib data for GLib's own libraries, which
+		# would need gobject-introspection's scanner (Arch Linux builds
+		# them); libgirepository and the gi-* tools are still built.
 		meson setup \
 			--prefix /usr \
 			--libexecdir lib \
@@ -220,7 +219,7 @@ function build()
 			-D documentation=false \
 			-D dtrace=disabled \
 			-D glib_debug=disabled \
-			-D introspection=enabled \
+			-D introspection=disabled \
 			-D man-pages=enabled \
 			-D selinux=disabled \
 			-D sysprof=disabled \
@@ -316,7 +315,7 @@ function test(args)
 		-- The staged libraries, not ones the build host may have installed.
 		cmd(
 			[[
-			test -f "$ROOT/usr/lib/girepository-1.0/GLib-2.0.typelib"
+			test -e "$ROOT/usr/lib/libgirepository-2.0.so"
 			test -f "$ROOT/usr/lib/pkgconfig/glib-2.0.pc"
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/gio" version
 		]],
