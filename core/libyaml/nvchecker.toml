@@ -1,0 +1,4 @@
+[libyaml]
+source = "github"
+github = "yaml/libyaml"
+use_max_tag = true
