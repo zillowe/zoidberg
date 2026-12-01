@@ -1,0 +1,3 @@
+[urllib3]
+source = "pypi"
+pypi = "urllib3"
