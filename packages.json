@@ -10834,6 +10834,43 @@
         "test": []
       }
     },
+    "@zillowe/mkparlex": {
+      "repo": "zillowe",
+      "repo_type": "official",
+      "version": "2026.12.01",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Builds Parlex Linux images (the live ISO, BIOS and UEFI) from Zoidberg packages",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/bubblewrap",
+          "zoi:@core/coreutils",
+          "zoi:@core/findutils",
+          "zoi:@core/grep",
+          "zoi:@core/sed",
+          "zoi:@core/util-linux:main",
+          "zoi:@core/zoi:main"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "pacman:curl",
+              "pacman:sed"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@zillowe/rust": {
       "repo": "zillowe",
       "repo_type": "official",
