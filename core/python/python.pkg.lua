@@ -9,7 +9,7 @@ metadata({
 	name = "python",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "The Python programming language",
 	website = "https://www.python.org/",
@@ -49,7 +49,8 @@ dependencies({
 			source = {
 				required = {
 					"pacman:base-devel",
-					"pacman:bluez-libs",
+					-- No bluez-libs (Arch Linux's, for AF_BLUETOOTH sockets):
+					-- Parlex has no BlueZ.
 					"pacman:bzip2",
 					"pacman:curl",
 					"pacman:expat",
