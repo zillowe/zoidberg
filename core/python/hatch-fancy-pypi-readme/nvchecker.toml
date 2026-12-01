@@ -1,0 +1,3 @@
+[hatch-fancy-pypi-readme]
+source = "pypi"
+pypi = "hatch-fancy-pypi-readme"
