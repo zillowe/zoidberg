@@ -1,0 +1,4 @@
+[go]
+source = "regex"
+url = "https://go.dev/dl/?mode=json"
+regex = 'go(\d+\.\d+\.\d+)\.src\.tar\.gz'
