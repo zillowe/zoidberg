@@ -1,0 +1,4 @@
+[zig]
+source = "regex"
+url = "https://ziglang.org/download/index.json"
+regex = '"(\d+\.\d+\.\d+)":'
