@@ -1,0 +1,3 @@
+[markdown-it-py]
+source = "pypi"
+pypi = "markdown-it-py"
