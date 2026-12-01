@@ -1,0 +1,4 @@
+[nasm]
+source = "regex"
+url = "https://www.nasm.us/pub/nasm/releasebuilds/"
+regex = '"(\d+\.\d+(?:\.\d+)?)/"'
