@@ -1,0 +1,4 @@
+[freetype2]
+source = "regex"
+url = "https://download.savannah.gnu.org/releases/freetype/"
+regex = 'freetype-(\d+\.\d+\.\d+)\.tar\.xz'
