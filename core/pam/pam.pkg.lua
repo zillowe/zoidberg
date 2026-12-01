@@ -8,7 +8,7 @@ metadata({
 	name = "pam",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "PAM (Pluggable Authentication Modules) library",
 	website = "https://github.com/linux-pam/linux-pam",
@@ -62,7 +62,6 @@ dependencies({
 					"pacman:docbook-xsl",
 					"pacman:docbook5-xml",
 					"pacman:flex",
-					"pacman:fop",
 					"pacman:gcc",
 					"pacman:gettext",
 					"pacman:libnsl",
@@ -74,7 +73,6 @@ dependencies({
 					"pacman:ninja",
 					"pacman:systemd",
 					"pacman:tar",
-					"pacman:w3m",
 					"pacman:xz",
 				},
 			},
@@ -118,13 +116,25 @@ function prepare()
 	if not verifySignature(tarball, tarball .. ".asc", key) then
 		error("bad upstream signature on " .. tarball)
 	end
-	cmd([[tar -xf "Linux-PAM-$VER.tar.xz"]], opts)
+	-- The text documentation is made by dumping HTML through w3m or elinks,
+	-- which docs=enabled requires; Parlex leaves it out (as the PDF, which
+	-- needs fop), so the browser becomes optional. The man pages and HTML
+	-- are still built.
+	cmd(
+		[[
+		tar -xf "Linux-PAM-$VER.tar.xz"
+		cd "Linux-PAM-$VER"
+		sed -i "/'elinks',/{n;s/required: feature_docs,/required: false,/}" meson.build
+		grep -A1 "'elinks'," meson.build | grep -q "required: false,"
+	]],
+		opts
+	)
 end
 
 function build()
 	-- With --auto-features enabled, auto features become hard requirements:
 	-- i18n (glibc intl + gettext), docs (xsltproc, xmllint, xmlcatalog,
-	-- docbook catalogs, w3m), audit (libaudit), pam_unix (libxcrypt) and NIS
+	-- docbook catalogs), audit (libaudit), pam_unix (libxcrypt) and NIS
 	-- support in pam_unix (libnsl + libtirpc, as in Arch). openssl defaults
 	-- to disabled.
 	cmd(
