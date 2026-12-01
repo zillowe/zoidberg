@@ -1,0 +1,4 @@
+[kexec-tools]
+source = "regex"
+url = "https://www.kernel.org/pub/linux/utils/kernel/kexec/"
+regex = 'kexec-tools-([\d.]+)\.tar\.xz'
