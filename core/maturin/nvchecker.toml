@@ -1,0 +1,5 @@
+[maturin]
+source = "github"
+github = "PyO3/maturin"
+use_latest_release = true
+prefix = "v"
