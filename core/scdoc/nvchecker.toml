@@ -1,0 +1,4 @@
+[scdoc]
+source = "regex"
+url = "https://git.sr.ht/~sircmpwn/scdoc/refs"
+regex = 'refs/(\d+\.\d+\.\d+)'
