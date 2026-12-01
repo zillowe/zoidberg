@@ -1,0 +1,3 @@
+[encode-locale]
+source = "cpan"
+cpan = "Encode-Locale"
