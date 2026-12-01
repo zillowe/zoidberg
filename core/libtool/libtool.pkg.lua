@@ -8,7 +8,7 @@ metadata({
 	name = "libtool",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "7",
 	debug = { sub_package = true },
 	description = "A generic library support script",
 	website = "https://www.gnu.org/software/libtool",
@@ -23,18 +23,11 @@ metadata({
 		website = "https://www.fsf.org",
 	},
 	bins = { "libtool", "libtoolize" },
-	-- Binaries of sub-packages other than the ones above.
-	sub_bins = {
-		lib32 = {},
-	},
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
-	-- lib32 is Arch Linux's lib32-libltdl: the 32-bit libltdl.
-	sub_packages = { "main", "lib32" },
-	main_subs = { "main" },
 })
 
 dependencies({
@@ -49,9 +42,6 @@ dependencies({
 					"pacman:gcc",
 					"pacman:m4",
 					"pacman:make",
-					-- The 32-bit libltdl (lib32 sub-package)
-					"pacman:lib32-gcc-libs",
-					"pacman:lib32-glibc",
 				},
 			},
 		},
@@ -61,14 +51,6 @@ dependencies({
 			"zoi:@core/bash",
 			"zoi:@core/glibc",
 			"zoi:@core/tar",
-		},
-		sub_packages = {
-			lib32 = {
-				required = {
-					"zoi:@core/glibc:lib32",
-					"zoi:@core/libtool",
-				},
-			},
 		},
 	},
 })
@@ -105,11 +87,10 @@ function prepare()
 	if not verifySignature(tarball, tarball .. ".sig", key) then
 		error("bad upstream signature on " .. tarball)
 	end
-	-- As Arch Linux, the 32-bit build gets its own copy of the tree.
+	-- Parlex builds no 32-bit libltdl (Arch Linux's lib32-libltdl).
 	cmd(
 		[[
 		tar -xf "libtool-$VER.tar.xz"
-		cp -a "libtool-$VER" libtool32
 		touch "$BUILD_DIR/.zoi-prepared"
 	]],
 		opts
@@ -129,69 +110,30 @@ function build()
 			--prefix=/usr \
 			lt_cv_sys_lib_dlsearch_path_spec="/usr/lib /usr/lib32"
 		make -j"$(nproc)"
-		cd ..
-
-		# 32-bit libltdl, as Arch Linux's lib32-libltdl
-		cd libtool32
-		export CC="gcc -m32" CXX="g++ -m32"
-		./configure \
-			--prefix=/usr \
-			lt_cv_sys_lib_dlsearch_path_spec="/usr/lib /usr/lib32" \
-			--libdir=/usr/lib32
-		make -j"$(nproc)"
 		touch "$BUILD_DIR/.zoi-built"
 	]],
 		opts
 	)
 end
 
-function package(args)
-	local sub = (args and args.sub) or "main"
-
-	if sub == "main" or sub == "" then
-		cmd(
-			[[
-			make -C "libtool-$VER" DESTDIR="$ROOT" install
-		]],
-			opts
-		)
-	elseif sub == "lib32" then
-		-- Only the library, as Arch Linux. makepkg's !libtool and
-		-- !staticlibs drop the libtool archive and the static library.
-		cmd(
-			[[
-			make -C libtool32 DESTDIR="$ROOT" install-libLTLIBRARIES
-			find "$ROOT/usr/lib32" \( -name '*.la' -o -name '*.a' \) -delete
-		]],
-			opts
-		)
-	end
-
-	-- Every sub-package gets its own copy (sub-packages never share files).
+function package()
+	cmd(
+		[[
+		make -C "libtool-$VER" DESTDIR="$ROOT" install
+	]],
+		opts
+	)
 	zlicense("libtool-" .. version .. "/COPYING")
 	-- libltdl is LGPL-2.1-or-later.
 	zlicense("libtool-" .. version .. "/libltdl/COPYING.LIB")
 end
 
-function test(args)
-	local sub = (args and args.sub) or "main"
-
-	if sub == "lib32" then
-		-- A 32-bit (ELFCLASS32) libltdl.
-		cmd(
-			[[
-			test -f "$ROOT/usr/lib32/libltdl.so.7"
-			[ "$(od -An -tx1 -j4 -N1 "$ROOT/usr/lib32/libltdl.so.7" | tr -d ' ')" = 01 ]
-		]],
-			opts
-		)
-	else
-		cmd(
-			[[
-			"$ROOT/usr/bin/libtool" --version | grep -q "$VER"
-		]],
-			opts
-		)
-	end
+function test()
+	cmd(
+		[[
+		"$ROOT/usr/bin/libtool" --version | grep -q "$VER"
+	]],
+		opts
+	)
 	return true
 end
