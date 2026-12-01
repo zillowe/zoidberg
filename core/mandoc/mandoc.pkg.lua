@@ -1,0 +1,116 @@
+local version = ZOI.VERSION or "1.14.6"
+-- mandoc releases are not signed. The hash matches Gentoo's Manifest and
+-- Alpine Linux's APKBUILD; its sha256 matches Arch Linux's PKGBUILD.
+local sha512 = "54286070812a47b629f68757046d3c9a1bdd2b5d1c3b84a5c8e4cb92f1331afa745443f7238175835d8cfbe5b8dd442e00c75c3a5b5b8f8efd8d2ec8f636dad4"
+
+metadata({
+	name = "mandoc",
+	repo = "core",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "A suite of tools compiling mdoc and man",
+	website = "https://mandoc.bsd.lv",
+	license = "ISC",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "The mandoc developers",
+		website = "https://mandoc.bsd.lv",
+	},
+	bins = { "apropos", "demandoc", "makewhatis", "man", "mandoc", "msoelim", "whatis" },
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+	-- As Arch Linux: mandoc is a man implementation; man, apropos, whatis
+	-- and their pages are also man-db's.
+	conflicts = { "man-db" },
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:curl",
+					"pacman:gcc",
+					"pacman:less",
+					"pacman:make",
+					"pacman:zlib",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/glibc",
+			"zoi:@core/zlib",
+		},
+		optional = {
+			"zoi:@core/less:default pager",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+
+function prepare()
+	-- configure.local is Arch Linux's: its paths, and pages renamed where
+	-- they would conflict with man-pages and groff.
+	cmd(
+		[[
+		curl -sSfL --retry 3 --retry-all-errors \
+			"https://mandoc.bsd.lv/snapshots/mandoc-$VER.tar.gz" \
+			-o "mandoc-$VER.tar.gz"
+		echo "$SHA512  mandoc-$VER.tar.gz" | sha512sum -c -
+		tar -xf "mandoc-$VER.tar.gz"
+		cp "$PKGLUADIR/files/configure.local" "mandoc-$VER/"
+	]],
+		opts
+	)
+end
+
+function build()
+	cmd(
+		[[
+		cd "mandoc-$VER"
+		./configure
+		make
+	]],
+		opts
+	)
+end
+
+function package()
+	-- As Arch Linux, a daily timer keeps the apropos/whatis database
+	-- up to date.
+	cmd(
+		[[
+		cd "mandoc-$VER"
+		DESTDIR="$ROOT" make install
+		units="$ROOT/usr/lib/systemd/system"
+		install -D -m644 -t "$units" "$PKGLUADIR/files/mandoc.service" "$PKGLUADIR/files/mandoc.timer"
+		install -dm755 "$units/timers.target.wants"
+		ln -s ../mandoc.timer "$units/timers.target.wants/mandoc.timer"
+	]],
+		opts
+	)
+	zlicense("mandoc-" .. version .. "/LICENSE")
+end
+
+function test()
+	cmd(
+		[[
+		"$ROOT/usr/bin/mandoc" -T ascii "$ROOT/usr/share/man/man1/mandoc.1" | grep -q MANDOC
+	]],
+		opts
+	)
+	return true
+end
