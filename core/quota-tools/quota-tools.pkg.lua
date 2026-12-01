@@ -1,0 +1,117 @@
+local version = ZOI.VERSION or "4.11"
+local sha512 = "84c6b520e9c06fd069ee4ead2683cc1f89ff8b888f30d8d610a3577af2ceb9ce3982a22a4b314151767dea600d76b368146adce7bdb9a180e12f054bdaaaeb3b"
+-- Upstream publishes no signature. The hash matches Gentoo's Manifest; its
+-- sha256 matches Arch Linux's PKGBUILD.
+
+metadata({
+	name = "quota-tools",
+	repo = "core",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "Tools to manage kernel-level quotas in Linux",
+	website = "https://sourceforge.net/projects/linuxquota/",
+	license = "GPL-2.0-or-later",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "Jan Kara",
+		website = "https://sourceforge.net/projects/linuxquota/",
+	},
+	bins = { "convertquota", "edquota", "quot", "quota", "quota_nld", "quotacheck", "quotaoff", "quotaon", "quotastats", "repquota", "rpc.rquotad", "setquota", "warnquota", "xqmstats" },
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+	backup = { "${usrroot}/etc/quotagrpadmins", "${usrroot}/etc/quotatab", "${usrroot}/etc/warnquota.conf" },
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:curl",
+					"pacman:dbus",
+					"pacman:e2fsprogs",
+					"pacman:gcc",
+					"pacman:libldap",
+					"pacman:libnl",
+					"pacman:libtirpc",
+					"pacman:make",
+					"pacman:pkgconf",
+					"pacman:rpcsvc-proto",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/dbus",
+			"zoi:@core/e2fsprogs",
+			"zoi:@core/glibc",
+			"zoi:@core/libnl",
+			"zoi:@core/libtirpc",
+			"zoi:@core/openldap:libs",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "quota-" .. version } }
+
+function prepare()
+	cmd(
+		[[
+		curl -sSfL --retry 3 --retry-all-errors "https://downloads.sourceforge.net/sourceforge/linuxquota/quota-$VER.tar.gz" -o "quota-$VER.tar.gz"
+		echo "$SHA512  quota-$VER.tar.gz" | sha512sum -c -
+	]],
+		opts
+	)
+	cmd(
+		[[
+		tar -xf "quota-$VER.tar.gz"
+	]],
+		opts
+	)
+end
+
+function build()
+	cmd(
+		[[
+		cd "$TOP"
+		./configure --prefix=/usr --sysconfdir=/etc
+		make
+		# As Arch Linux: the license statement at the top of quota.c.
+		head -33 quota.c > LICENSE
+	]],
+		opts
+	)
+end
+
+function package()
+	cmd(
+		[[
+		cd "$TOP"
+		make DESTDIR="$ROOT" sbindir=/usr/bin root_sbindir=/usr/bin STRIP="" install
+		rm -r "$ROOT/usr/include"
+	]],
+		opts
+	)
+	zlicense("quota-" .. version .. "/LICENSE")
+end
+
+function test()
+	cmd(
+		[[
+		test -x "$ROOT/usr/bin/quota"
+	]],
+		opts
+	)
+	return true
+end
