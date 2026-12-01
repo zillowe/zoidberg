@@ -1,0 +1,6 @@
+[cmake]
+source = "github"
+github = "Kitware/CMake"
+use_max_tag = true
+prefix = "v"
+exclude_regex = ".*-rc.*"
