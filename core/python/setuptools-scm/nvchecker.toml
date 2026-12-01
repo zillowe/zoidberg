@@ -1,0 +1,3 @@
+[setuptools-scm]
+source = "pypi"
+pypi = "setuptools-scm"
