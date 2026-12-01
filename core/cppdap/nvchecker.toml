@@ -1,0 +1,7 @@
+[cppdap]
+source = "github"
+github = "google/cppdap"
+use_max_tag = true
+include_regex = '^dap-\d+\.\d+\.\d+-a$'
+from_pattern = '^dap-(.*)-a$'
+to_pattern = '\1'
