@@ -1,0 +1,5 @@
+[rpcsvc-proto]
+source = "github"
+github = "thkukuk/rpcsvc-proto"
+use_latest_release = true
+prefix = "v"
