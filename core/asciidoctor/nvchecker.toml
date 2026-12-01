@@ -1,0 +1,5 @@
+[asciidoctor]
+source = "github"
+github = "asciidoctor/asciidoctor"
+use_latest_release = true
+prefix = "v"
