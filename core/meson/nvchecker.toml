@@ -1,0 +1,4 @@
+[meson]
+source = "github"
+github = "mesonbuild/meson"
+use_max_tag = true
