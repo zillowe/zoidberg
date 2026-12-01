@@ -1,0 +1,4 @@
+[lzip]
+source = "regex"
+url = "https://download.savannah.gnu.org/releases/lzip/"
+regex = 'lzip-([\d.]+)\.tar\.gz'
