@@ -1,0 +1,3 @@
+[sgmls]
+source = "cpan"
+cpan = "SGMLSpm"
