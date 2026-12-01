@@ -1,0 +1,3 @@
+[semantic-version]
+source = "pypi"
+pypi = "semantic-version"
