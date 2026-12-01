@@ -1,0 +1,5 @@
+[llvm]
+source = "github"
+github = "llvm/llvm-project"
+use_latest_release = true
+prefix = "llvmorg-"
