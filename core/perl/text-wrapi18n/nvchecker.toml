@@ -1,0 +1,3 @@
+[text-wrapi18n]
+source = "cpan"
+cpan = "Text-WrapI18N"
