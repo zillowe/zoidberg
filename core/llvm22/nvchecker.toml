@@ -1,0 +1,7 @@
+# LLVM 22, the version Zig needs.
+[llvm22]
+source = "github"
+github = "llvm/llvm-project"
+use_max_tag = true
+include_regex = 'llvmorg-22\.\d+\.\d+$'
+prefix = "llvmorg-"
