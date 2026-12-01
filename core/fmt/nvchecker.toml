@@ -1,0 +1,4 @@
+[fmt]
+source = "github"
+github = "fmtlib/fmt"
+use_latest_release = true
