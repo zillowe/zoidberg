@@ -1,0 +1,5 @@
+# The 3.4 series, as Arch Linux ships; moving to 4.x is a deliberate update.
+[ruby]
+source = "regex"
+url = "https://cache.ruby-lang.org/pub/ruby/index.txt"
+regex = 'ruby-(3\.4\.\d+)\.tar\.xz'
