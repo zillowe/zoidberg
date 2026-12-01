@@ -1,0 +1,3 @@
+[markupsafe]
+source = "pypi"
+pypi = "markupsafe"
