@@ -8,7 +8,7 @@ metadata({
 	name = "gnupg",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Complete and free implementation of the OpenPGP standard",
 	website = "https://www.gnupg.org/",
@@ -62,22 +62,16 @@ dependencies({
 					"pacman:base-devel",
 					"pacman:bzip2",
 					"pacman:curl",
-					-- Arch's makedepends for the manual's figures, which
-					-- maintainer mode can regenerate.
-					"pacman:fig2dev",
 					"pacman:gcc",
 					"pacman:gnutls",
-					"pacman:imagemagick",
 					"pacman:libassuan",
 					"pacman:libgcrypt",
 					"pacman:libgpg-error",
 					"pacman:libksba",
 					"pacman:libldap",
-					"pacman:librsvg",
 					"pacman:libusb",
 					"pacman:make",
 					"pacman:npth",
-					"pacman:pcsclite",
 					"pacman:readline",
 					"pacman:sqlite",
 					"pacman:tar",
@@ -107,7 +101,9 @@ dependencies({
 			"zoi:@core/zlib",
 		},
 		-- Arch's optional pcsclite (scdaemon through PC/SC instead of its
-		-- internal CCID driver) is left out: Zoidberg has no pcsclite.
+		-- internal CCID driver) is left out, as are Arch's makedepends for
+		-- regenerating the manual's figures (fig2dev, ImageMagick, librsvg):
+		-- the release tarball ships them built, as Gentoo relies on.
 	},
 })
 
