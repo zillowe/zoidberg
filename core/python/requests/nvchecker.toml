@@ -1,0 +1,3 @@
+[requests]
+source = "pypi"
+pypi = "requests"
