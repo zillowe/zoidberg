@@ -1,0 +1,4 @@
+[bash-completion]
+source = "github"
+github = "scop/bash-completion"
+use_max_tag = true
