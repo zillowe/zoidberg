@@ -1,0 +1,6 @@
+[libxslt]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/libxslt"
+use_max_tag = true
+prefix = "v"
