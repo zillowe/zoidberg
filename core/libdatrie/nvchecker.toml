@@ -1,0 +1,5 @@
+[libdatrie]
+source = "github"
+github = "tlwg/libdatrie"
+use_latest_release = true
+prefix = "v"
