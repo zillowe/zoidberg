@@ -1,0 +1,5 @@
+[pyelftools]
+source = "github"
+github = "eliben/pyelftools"
+use_max_tag = true
+prefix = "v"
