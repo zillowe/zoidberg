@@ -1,0 +1,3 @@
+[zipremove]
+source = "pypi"
+pypi = "zipremove"
