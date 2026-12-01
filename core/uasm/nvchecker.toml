@@ -1,0 +1,7 @@
+[uasm]
+source = "github"
+github = "Terraspace/UASM"
+use_max_tag = true
+prefix = "v"
+from_pattern = 'r$'
+to_pattern = ""
