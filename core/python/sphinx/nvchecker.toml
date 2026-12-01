@@ -1,0 +1,5 @@
+[sphinx]
+source = "github"
+github = "sphinx-doc/sphinx"
+use_max_tag = true
+prefix = "v"
