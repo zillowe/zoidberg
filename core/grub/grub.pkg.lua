@@ -15,7 +15,7 @@ metadata({
 	name = "grub",
 	repo = "core",
 	version = version,
-	revision = "8",
+	revision = "9",
 	-- GRUB's modules and kernel images are loaded and relocated by GRUB
 	-- itself, which needs their symbols; only the host tools are stripped.
 	debug = {
@@ -98,7 +98,6 @@ dependencies({
 					"pacman:pkgconf",
 					"pacman:python",
 					"pacman:texinfo",
-					"pacman:ttf-dejavu",
 					"pacman:xz",
 				},
 			},
@@ -220,9 +219,10 @@ function build()
 		find . -type f \( -name "config*.h.in" -o -name "config.hin" -o -name "configh.in" -o -name "Makefile.in" \) -exec touch {} +
 		cd ..
 
-		# The fonts are named explicitly: grub-mkrescue needs unicode.pf2,
-		# and the starfield theme needs the DejaVu fonts. GRUB does not stop
-		# when a font is missing, so test() checks the fonts were built.
+		# The fonts are named explicitly: grub-mkrescue needs unicode.pf2.
+		# GRUB does not stop when a font is missing, so test() checks the
+		# fonts were built. The starfield theme (Arch Linux builds it, with
+		# DejaVu fonts) is left out: Parlex's menus are plain.
 		_configure_options=(
 			--prefix=/usr
 			--bindir=/usr/bin
@@ -237,10 +237,9 @@ function build()
 			--enable-boot-time
 			--enable-cache-stats
 			--enable-grub-mkfont
-			--enable-grub-themes
+			--disable-grub-themes
 			--enable-grub-mount
 			--with-unifont="$PWD/unifont.bdf"
-			--with-dejavufont=/usr/share/fonts/TTF/DejaVuSans.ttf
 		)
 
 		for i in i386-pc i386-efi x86_64-efi; do
@@ -312,7 +311,6 @@ function test()
 		test -s "$ROOT/usr/share/grub/ascii.pf2"
 		test -s "$ROOT/usr/share/grub/euro.pf2"
 		test -x "$ROOT/usr/bin/grub-mount"
-		test -s "$ROOT/usr/share/grub/themes/starfield/dejavu_16.pf2"
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/grub-mkimage" --version
 	]],
 		{ check = true }
