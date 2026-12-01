@@ -1,0 +1,5 @@
+[nlohmann-json]
+source = "github"
+github = "nlohmann/json"
+use_max_tag = true
+prefix = "v"
