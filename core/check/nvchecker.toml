@@ -1,0 +1,4 @@
+[check]
+source = "github"
+github = "libcheck/check"
+use_latest_release = true
