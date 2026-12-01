@@ -1,0 +1,4 @@
+[xmlto]
+source = "regex"
+url = "https://codeberg.org/xmlto/xmlto/tags"
+regex = '/xmlto/xmlto/src/tag/(\d+\.\d+\.\d+)'
