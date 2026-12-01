@@ -1,0 +1,3 @@
+[libwww]
+source = "cpan"
+cpan = "libwww-perl"
