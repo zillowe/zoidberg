@@ -1,0 +1,4 @@
+[gperf]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/gperf/"
+regex = 'gperf-([\d.]+)\.tar\.gz'
