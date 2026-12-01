@@ -1,0 +1,5 @@
+[rsync]
+source = "github"
+github = "RsyncProject/rsync"
+use_latest_release = true
+prefix = "v"
