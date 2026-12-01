@@ -9,7 +9,7 @@ metadata({
 	name = "glibc",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	-- The dynamic loader, libc and libthread_db keep their symbols and debug
 	-- info: valgrind needs the loader's symbols and gdb needs libthread_db's
 	-- to debug threads.
@@ -19,9 +19,6 @@ metadata({
 			"usr/lib/ld-linux*.so*",
 			"usr/lib/libc.so*",
 			"usr/lib/libthread_db.so*",
-			"usr/lib32/ld-linux*.so*",
-			"usr/lib32/libc.so*",
-			"usr/lib32/libthread_db.so*",
 		},
 	},
 	description = "GNU C Library for Parlex Linux",
@@ -50,15 +47,13 @@ metadata({
 	},
 	-- Binaries of sub-packages other than the ones above.
 	sub_bins = {
-		lib32 = {},
 		locales = {},
 	},
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
 	ci = {
-		-- glibc and lib32-glibc plus the locales: about 50 minutes on the
-		-- default 2-vCPU runner.
+		-- glibc plus the locales: long on the default 2-vCPU runner.
 		tags = {
 			["linux-amd64"] = "saas-linux-large-amd64",
 			linux = "saas-linux-large-amd64",
@@ -67,7 +62,8 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	zsa = false,
-	sub_packages = { "main", "lib32", "locales" },
+	-- Parlex builds no 32-bit (multilib) glibc (Arch Linux's lib32-glibc).
+	sub_packages = { "main", "locales" },
 	main_subs = { "main" },
 	backup = {
 		"${usrroot}/etc/gai.conf",
@@ -94,7 +90,6 @@ dependencies({
 					"pacman:gettext",
 					"pacman:diffutils",
 					"pacman:perl",
-					"pacman:lib32-gcc-libs",
 				},
 			},
 		},
@@ -110,11 +105,6 @@ dependencies({
 			"zoi:@core/linux-api-headers",
 		},
 		sub_packages = {
-			lib32 = {
-				required = {
-					"zoi:@core/glibc",
-				},
-			},
 			locales = {
 				required = {
 					"zoi:@core/glibc",
@@ -173,7 +163,7 @@ function prepare()
 			sysdeps/unix/sysv/linux/powerpc/configure
 		touch .zoi-prepared
 		cd ..
-		mkdir -p glibc-build lib32-glibc-build locales
+		mkdir -p glibc-build locales
 	]],
 		opts
 	)
@@ -223,28 +213,6 @@ function build()
 		make -O -j"$(nproc)"
 		make info
 		cd ..
-
-		# 32-bit build for x86_64
-		if [ "$(uname -m)" = "x86_64" ]; then
-			cd lib32-glibc-build
-			export CC="gcc -m32 -mstackrealign"
-			export CXX="g++ -m32 -mstackrealign"
-			CFLAGS="${CFLAGS/-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer/}"
-
-			echo "slibdir=/usr/lib32" >> configparms
-			echo "rtlddir=/usr/lib32" >> configparms
-			echo "sbindir=/usr/bin" >> configparms
-			echo "rootsbindir=/usr/bin" >> configparms
-
-			../glibc-$VER/configure \
-				--host=i686-pc-linux-gnu \
-				--libdir=/usr/lib32 \
-				--libexecdir=/usr/lib32 \
-				"${_configure_flags[@]}"
-
-			make -O -j"$(nproc)"
-			cd ..
-		fi
 
 		# Pregenerate locales
 		make -C "glibc-$VER/localedata" objdir="$(pwd)/glibc-build" \
@@ -320,37 +288,6 @@ function package(args)
 			"${pkgstore}/hooks/glibc-remove-iconvconfig-cache.hook.yaml"
 		)
 
-	elseif sub == "lib32" then
-		cmd(
-			[[
-			mkdir -p "$ROOT"
-
-			if [ -d lib32-glibc-build ]; then
-				make -C lib32-glibc-build DESTDIR="$ROOT" install
-				rm -rf "$ROOT"/{etc,sbin,var}
-				rm -rf "$ROOT"/usr/{bin,sbin,share}
-
-				# Keep only 32-bit specific headers
-				find "$ROOT"/usr/include -type f -not -name '*-32.h' -delete
-
-				# 32-bit dynamic linker symlink
-				mkdir -p "$ROOT/usr/lib" "$ROOT/etc/ld.so.conf.d"
-				ln -sf ../lib32/ld-linux.so.2 "$ROOT/usr/lib/ld-linux.so.2"
-				install -m644 "${PKGLUADIR}/files/lib32-glibc.conf" "$ROOT/etc/ld.so.conf.d/lib32-glibc.conf"
-
-				# Locale symlink to /usr/lib/locale
-				mkdir -p "$ROOT/usr/lib32"
-				ln -sf ../lib/locale "$ROOT/usr/lib32/locale"
-			fi
-		]],
-			opts
-		)
-
-		zcp("${pkgluadir}/hooks/lib32-iconvconfig.hook.yaml", "${pkgstore}/hooks/lib32-glibc-iconvconfig.hook.yaml")
-		zcp(
-			"${pkgluadir}/hooks/lib32-remove-iconvconfig-cache.hook.yaml",
-			"${pkgstore}/hooks/lib32-glibc-remove-iconvconfig-cache.hook.yaml"
-		)
 	elseif sub == "locales" then
 		cmd(
 			[[
