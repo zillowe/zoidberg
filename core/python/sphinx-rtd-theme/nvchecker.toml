@@ -1,0 +1,3 @@
+[sphinx-rtd-theme]
+source = "pypi"
+pypi = "sphinx-rtd-theme"
