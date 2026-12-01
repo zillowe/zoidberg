@@ -7,7 +7,7 @@ metadata({
 	name = "zsh",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A very advanced and programmable command interpreter (shell) for UNIX",
 	website = "https://www.zsh.org/",
@@ -49,8 +49,6 @@ dependencies({
 					"pacman:make",
 					"pacman:ncurses",
 					"pacman:pcre2",
-					-- Regenerates the man pages (Doc/version.yo is removed).
-					"pacman:yodl",
 				},
 			},
 		},
@@ -107,8 +105,9 @@ function prepare()
 	if not verifySignature(tarball, tarball .. ".asc", key) then
 		error("bad upstream signature on " .. tarball)
 	end
-	-- As Arch Linux: Linux paths in completions, no completions for other
-	-- systems, and the documentation regenerated with the right paths.
+	-- As Arch Linux: Linux paths in completions and no completions for
+	-- other systems. Arch also regenerates the documentation with yodl;
+	-- as Gentoo, the man pages the release ships are installed instead.
 	cmd(
 		[[
 		tar -xf "zsh-$VER.tar.xz"
@@ -123,7 +122,6 @@ function prepare()
 		done
 		rm Completion/Linux/Command/_pkgtool
 
-		rm Doc/version.yo
 		autoreconf -fi
 	]],
 		opts
