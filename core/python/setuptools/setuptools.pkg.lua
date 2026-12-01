@@ -54,7 +54,7 @@ dependencies({
 			"zoi:@core/python/jaraco.functools",
 			"zoi:@core/python/jaraco.text",
 			"zoi:@core/python/more-itertools",
-			"zoi:@core/python-packaging",
+			"zoi:@core/python/packaging",
 			"zoi:@core/python/platformdirs",
 			"zoi:@core/python/wheel",
 		},

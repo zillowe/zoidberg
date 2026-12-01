@@ -1,15 +1,18 @@
-local version = ZOI.VERSION or "2024.8.26"
-local sha512 = "62781f2ab84040a13304ce550dd1e943991df152c5f2951281906e837b1659694051a074ff49cd08d5d508e9b70009b56418a4237511c4464c4eba9bda4bccf7"
--- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest, and
--- the file matches the sha256 published by PyPI.
+local version = ZOI.VERSION or "1.17.0"
+local sha512 = "fcfa58b03877ac3ac00a4f85b5fea4fecb2a010244451aa95013637a0aa21529f3dcfe25c0a07c72da46da1fa12bc0c16b6c641c40c6ab2133e5b5cbb5a71e4b"
+-- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest.
+-- (Arch Linux builds the unsigned git tag; the sdist is the same release.)
 
 metadata({
-	name = "python-pefile",
-	repo = "core",
+	name = "six",
+	repo = "core/python",
 	version = version,
 	revision = "2",
-	description = "Python PE parsing module",
-	website = "https://github.com/erocarrera/pefile",
+	-- Moved from @core/python-six.
+	replaces = { "@core/python-six<=1.17.0" },
+	description = "Python 2 and 3 compatibility utilities",
+	website = "https://github.com/benjaminp/six",
+	git = "https://github.com/benjaminp/six",
 	license = "MIT",
 	maintainer = {
 		name = "Zillowe Foundation",
@@ -17,8 +20,8 @@ metadata({
 		email = "contact@zillowe.qzz.io",
 	},
 	author = {
-		name = "Ero Carrera",
-		website = "https://github.com/erocarrera/pefile",
+		name = "Benjamin Peterson",
+		website = "https://github.com/benjaminp/six",
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -59,14 +62,14 @@ function prepare()
 		[[
 		fetch() {
 			for base in \
-				"https://files.pythonhosted.org/packages/source/p/pefile"; do
+				"https://files.pythonhosted.org/packages/source/s/six"; do
 				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
 			done
 			return 1
 		}
-		fetch "pefile-$VER.tar.gz"
-		echo "$SHA512  pefile-$VER.tar.gz" | sha512sum -c -
-		tar -xf "pefile-$VER.tar.gz"
+		fetch "six-$VER.tar.gz"
+		echo "$SHA512  six-$VER.tar.gz" | sha512sum -c -
+		tar -xf "six-$VER.tar.gz"
 	]],
 		opts
 	)
@@ -75,7 +78,7 @@ end
 function build()
 	cmd(
 		[[
-		cd "pefile-$VER"
+		cd "six-$VER"
 		python -m build --wheel --no-isolation
 	]],
 		opts
@@ -85,21 +88,21 @@ end
 function package()
 	cmd(
 		[[
-		cd "pefile-$VER"
+		cd "six-$VER"
 		python -m installer --destdir="$ROOT" dist/*.whl
 	]],
 		opts
 	)
-	zlicense("pefile-" .. version .. "/LICENSE")
+	zlicense("six-" .. version .. "/LICENSE")
 end
 
 function test()
 	cmd(
 		[[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import pefile"
+		PYTHONPATH="$site" python -c "import six; print(six.__version__)"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

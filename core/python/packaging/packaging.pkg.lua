@@ -4,10 +4,12 @@ local sha512 = "563375fad8898080ac1afec4b9deede5bc822892101ba7029781220e0b103cce
 -- tag, as Arch Linux uses it, pinned by the hash in Arch Linux's PKGBUILD.
 
 metadata({
-	name = "python-packaging",
-	repo = "core",
+	name = "packaging",
+	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "2",
+	-- Moved from @core/python-packaging.
+	replaces = { "@core/python-packaging<=26.4" },
 	description = "Core utilities for Python packages",
 	website = "https://packaging.pypa.io",
 	git = "https://github.com/pypa/packaging",

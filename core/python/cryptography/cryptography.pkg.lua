@@ -5,10 +5,12 @@ local sha512 = "900fc42e4ab1fe5c513dba1093789a570960dfacb5714582eb2ae98db593756f
 -- sha256 published by PyPI.
 
 metadata({
-	name = "python-cryptography",
-	repo = "core",
+	name = "cryptography",
+	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "2",
+	-- Moved from @core/python-cryptography.
+	replaces = { "@core/python-cryptography<=50.0.2" },
 	debug = { sub_package = true },
 	description = "A package designed to expose cryptographic recipes and primitives to Python developers",
 	website = "https://github.com/pyca/cryptography",
@@ -61,7 +63,7 @@ dependencies({
 			"zoi:@core/glibc",
 			"zoi:@core/openssl",
 			"zoi:@core/python",
-			"zoi:@core/python-cffi",
+			"zoi:@core/python/cffi",
 		},
 	},
 })

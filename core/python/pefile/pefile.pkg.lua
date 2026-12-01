@@ -1,27 +1,26 @@
-local version = ZOI.VERSION or "7.2.2"
-local sha512 = "2de05c69d152a8582a4d8f1f02233cae5927baaa35f8797e4b0745f33e6b3c7239b9a54b719b0582b0b6c5b4bbc86d2e1e226c3e9854e4e5be9c5e349c704961"
--- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest.
--- (Arch Linux builds GitHub's archive of the release tag; the sdist is the
--- same release, without the CI and development files.)
+local version = ZOI.VERSION or "2024.8.26"
+local sha512 = "62781f2ab84040a13304ce550dd1e943991df152c5f2951281906e837b1659694051a074ff49cd08d5d508e9b70009b56418a4237511c4464c4eba9bda4bccf7"
+-- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest, and
+-- the file matches the sha256 published by PyPI.
 
 metadata({
-	name = "python-psutil",
-	repo = "core",
+	name = "pefile",
+	repo = "core/python",
 	version = version,
-	revision = "1",
-	debug = { sub_package = true },
-	description = "A cross-platform process and system utilities module for Python",
-	website = "https://github.com/giampaolo/psutil",
-	git = "https://github.com/giampaolo/psutil",
-	license = "BSD-3-Clause",
+	revision = "3",
+	-- Moved from @core/python-pefile.
+	replaces = { "@core/python-pefile<=2024.8.26" },
+	description = "Python PE parsing module",
+	website = "https://github.com/erocarrera/pefile",
+	license = "MIT",
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
 		email = "contact@zillowe.qzz.io",
 	},
 	author = {
-		name = "Giampaolo Rodola",
-		website = "https://github.com/giampaolo/psutil",
+		name = "Ero Carrera",
+		website = "https://github.com/erocarrera/pefile",
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -35,9 +34,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
 					"pacman:curl",
-					"pacman:gcc",
 					"pacman:python",
 					"pacman:python-build",
 					"pacman:python-installer",
@@ -50,7 +47,6 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/glibc",
 			"zoi:@core/python",
 		},
 	},
@@ -65,14 +61,14 @@ function prepare()
 		[[
 		fetch() {
 			for base in \
-				"https://files.pythonhosted.org/packages/source/p/psutil"; do
+				"https://files.pythonhosted.org/packages/source/p/pefile"; do
 				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
 			done
 			return 1
 		}
-		fetch "psutil-$VER.tar.gz"
-		echo "$SHA512  psutil-$VER.tar.gz" | sha512sum -c -
-		tar -xf "psutil-$VER.tar.gz"
+		fetch "pefile-$VER.tar.gz"
+		echo "$SHA512  pefile-$VER.tar.gz" | sha512sum -c -
+		tar -xf "pefile-$VER.tar.gz"
 	]],
 		opts
 	)
@@ -81,7 +77,7 @@ end
 function build()
 	cmd(
 		[[
-		cd "psutil-$VER"
+		cd "pefile-$VER"
 		python -m build --wheel --no-isolation
 	]],
 		opts
@@ -91,21 +87,21 @@ end
 function package()
 	cmd(
 		[[
-		cd "psutil-$VER"
+		cd "pefile-$VER"
 		python -m installer --destdir="$ROOT" dist/*.whl
 	]],
 		opts
 	)
-	zlicense("psutil-" .. version .. "/LICENSE")
+	zlicense("pefile-" .. version .. "/LICENSE")
 end
 
 function test()
 	cmd(
 		[[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python -c "import psutil; print(psutil.__version__, psutil.cpu_count())"
+		PYTHONPATH="$site" python3 -c "import pefile"
 	]],
-		opts
+		{ check = true }
 	)
 	return true
 end

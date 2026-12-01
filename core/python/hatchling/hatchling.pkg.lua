@@ -49,7 +49,7 @@ dependencies({
 		required = {
 			"zoi:@core/python",
 			"zoi:@core/python/editables",
-			"zoi:@core/python-packaging",
+			"zoi:@core/python/packaging",
 			"zoi:@core/python/pathspec",
 			"zoi:@core/python/pluggy",
 			"zoi:@core/python/tomlkit",

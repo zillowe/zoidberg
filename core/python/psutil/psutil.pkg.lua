@@ -1,15 +1,20 @@
-local version = ZOI.VERSION or "3.12"
-local sha512 = "59ff647f5e902b275b53e9abfad84d1791832be49800ffda82115dd12d0fa780800c163cb12109e247bc6507fa9d58a585edf46e7a614e820c8d0b4335d60a06"
--- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest, and
--- the file matches the sha256 published by PyPI.
+local version = ZOI.VERSION or "7.2.2"
+local sha512 = "2de05c69d152a8582a4d8f1f02233cae5927baaa35f8797e4b0745f33e6b3c7239b9a54b719b0582b0b6c5b4bbc86d2e1e226c3e9854e4e5be9c5e349c704961"
+-- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest.
+-- (Arch Linux builds GitHub's archive of the release tag; the sdist is the
+-- same release, without the CI and development files.)
 
 metadata({
-	name = "python-pycparser",
-	repo = "core",
+	name = "psutil",
+	repo = "core/python",
 	version = version,
 	revision = "2",
-	description = "C parser and AST generator written in Python",
-	website = "https://github.com/eliben/pycparser",
+	-- Moved from @core/python-psutil.
+	replaces = { "@core/python-psutil<=7.2.2" },
+	debug = { sub_package = true },
+	description = "A cross-platform process and system utilities module for Python",
+	website = "https://github.com/giampaolo/psutil",
+	git = "https://github.com/giampaolo/psutil",
 	license = "BSD-3-Clause",
 	maintainer = {
 		name = "Zillowe Foundation",
@@ -17,8 +22,8 @@ metadata({
 		email = "contact@zillowe.qzz.io",
 	},
 	author = {
-		name = "Eli Bendersky",
-		website = "https://github.com/eliben/pycparser",
+		name = "Giampaolo Rodola",
+		website = "https://github.com/giampaolo/psutil",
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -32,7 +37,9 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:curl",
+					"pacman:gcc",
 					"pacman:python",
 					"pacman:python-build",
 					"pacman:python-installer",
@@ -45,6 +52,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
+			"zoi:@core/glibc",
 			"zoi:@core/python",
 		},
 	},
@@ -59,14 +67,14 @@ function prepare()
 		[[
 		fetch() {
 			for base in \
-				"https://files.pythonhosted.org/packages/source/p/pycparser"; do
+				"https://files.pythonhosted.org/packages/source/p/psutil"; do
 				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
 			done
 			return 1
 		}
-		fetch "pycparser-$VER.tar.gz"
-		echo "$SHA512  pycparser-$VER.tar.gz" | sha512sum -c -
-		tar -xf "pycparser-$VER.tar.gz"
+		fetch "psutil-$VER.tar.gz"
+		echo "$SHA512  psutil-$VER.tar.gz" | sha512sum -c -
+		tar -xf "psutil-$VER.tar.gz"
 	]],
 		opts
 	)
@@ -75,7 +83,7 @@ end
 function build()
 	cmd(
 		[[
-		cd "pycparser-$VER"
+		cd "psutil-$VER"
 		python -m build --wheel --no-isolation
 	]],
 		opts
@@ -85,21 +93,21 @@ end
 function package()
 	cmd(
 		[[
-		cd "pycparser-$VER"
+		cd "psutil-$VER"
 		python -m installer --destdir="$ROOT" dist/*.whl
 	]],
 		opts
 	)
-	zlicense("pycparser-" .. version .. "/LICENSE")
+	zlicense("psutil-" .. version .. "/LICENSE")
 end
 
 function test()
 	cmd(
 		[[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import pycparser"
+		PYTHONPATH="$site" python -c "import psutil; print(psutil.__version__, psutil.cpu_count())"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

@@ -46,7 +46,7 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/python",
-			"zoi:@core/python-packaging",
+			"zoi:@core/python/packaging",
 			"zoi:@core/python/setuptools",
 			"zoi:@core/python/vcs-versioning",
 		},

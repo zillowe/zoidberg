@@ -44,7 +44,7 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/python",
-			"zoi:@core/python-packaging",
+			"zoi:@core/python/packaging",
 			"zoi:@core/python/pyproject-hooks",
 		},
 	},

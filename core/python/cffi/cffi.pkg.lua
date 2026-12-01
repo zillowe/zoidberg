@@ -4,10 +4,12 @@ local sha512 = "60299646ae72e54155a3ca220f00a2b2fee079276a01ff13e30fb6af0d19b07f
 -- the file matches the sha256 published by PyPI.
 
 metadata({
-	name = "python-cffi",
-	repo = "core",
+	name = "cffi",
+	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "2",
+	-- Moved from @core/python-cffi.
+	replaces = { "@core/python-cffi<=2.1.1" },
 	debug = { sub_package = true },
 	description = "Foreign Function Interface for Python calling C code",
 	website = "https://cffi.readthedocs.org/",
@@ -53,7 +55,7 @@ dependencies({
 			"zoi:@core/glibc",
 			"zoi:@core/libffi",
 			"zoi:@core/python",
-			"zoi:@core/python-pycparser",
+			"zoi:@core/python/pycparser",
 		},
 	},
 })

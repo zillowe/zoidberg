@@ -9,7 +9,7 @@ metadata({
 	name = "trash-cli",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Command line trashcan (recycle bin) interface",
 	website = "https://github.com/andreafrancia/trash-cli",
 	git = "https://github.com/andreafrancia/trash-cli",
@@ -63,8 +63,8 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/python",
-			"zoi:@core/python-psutil",
-			"zoi:@core/python-six",
+			"zoi:@core/python/psutil",
+			"zoi:@core/python/six",
 		},
 	},
 })

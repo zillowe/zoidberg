@@ -45,7 +45,7 @@ dependencies({
 			"zoi:@core/python",
 			"zoi:@core/python/fastjsonschema",
 			"zoi:@core/python/lark",
-			"zoi:@core/python-packaging",
+			"zoi:@core/python/packaging",
 		},
 	},
 })

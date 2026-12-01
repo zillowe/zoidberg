@@ -50,7 +50,7 @@ dependencies({
 			"zoi:@core/python",
 			"zoi:@core/python/installer",
 			"zoi:@core/python/packageurl-python",
-			"zoi:@core/python-packaging",
+			"zoi:@core/python/packaging",
 			"zoi:@core/python/zipremove",
 		},
 	},
