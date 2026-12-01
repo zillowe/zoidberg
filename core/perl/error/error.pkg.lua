@@ -4,10 +4,12 @@ local sha512 = "02db3ac45d099d182d1c3dfd83db64df4a582511128e1141315a052fdc5f2c62
 -- for the same CPAN tarball.
 
 metadata({
-	name = "perl-error",
-	repo = "core",
+	name = "error",
+	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
+	-- Moved from @core/perl-error.
+	replaces = { "@core/perl-error<=0.17031" },
 	description = "Perl/CPAN Error module - Error/exception handling in an OO-ish way",
 	website = "https://metacpan.org/release/Error",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

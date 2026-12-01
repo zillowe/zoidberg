@@ -4,10 +4,12 @@ local sha512 = "5bab5af263cbbf1483ebb210086d101ac1d4517dcb30aaba8124a2cc71e3667c
 -- for the same CPAN tarball.
 
 metadata({
-	name = "perl-mailtools",
-	repo = "core",
+	name = "mailtools",
+	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
+	-- Moved from @core/perl-mailtools.
+	replaces = { "@core/perl-mailtools<=2.22" },
 	description = "Various e-mail related modules",
 	website = "https://metacpan.org/release/MailTools",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",
@@ -44,7 +46,7 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/perl",
-			"zoi:@core/perl-timedate",
+			"zoi:@core/perl/timedate",
 		},
 	},
 })
