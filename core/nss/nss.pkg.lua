@@ -9,7 +9,7 @@ metadata({
 	name = "nss",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Network Security Services",
 	website = "https://firefox-source-docs.mozilla.org/security/nss/index.html",
@@ -52,9 +52,6 @@ dependencies({
 					"pacman:base-devel",
 					"pacman:curl",
 					"pacman:gcc",
-					"pacman:gyp",
-					-- build.sh runs gyp's ninja output.
-					"pacman:ninja",
 					"pacman:nspr",
 					"pacman:perl",
 					"pacman:pkgconf",
@@ -91,7 +88,8 @@ function prepare()
 		return
 	end
 	-- The tarball holds the nss tree (Arch Linux's Mercurial checkout) in
-	-- its nss/ directory; build.sh writes its output to the dist/ beside it.
+	-- its nss/ directory. As Gentoo: the build writes its output to the
+	-- dist/ beside nss/, and finds the dbm headers there.
 	cmd(
 		[[
 		tag="NSS_$(printf '%s' "$VER" | tr . _)_RTM"
@@ -100,6 +98,9 @@ function prepare()
 			-o "nss-$VER.tar.gz"
 		echo "$SHA512  nss-$VER.tar.gz" | sha512sum -c -
 		tar -xzf "nss-$VER.tar.gz"
+		cd "nss-$VER/nss/coreconf"
+		echo 'INCLUDES += -I$(DIST)/include/dbm' >> headers.mk
+		sed -e '/CORE_DEPTH/s:SOURCE_PREFIX.*$:SOURCE_PREFIX = $(CORE_DEPTH)/dist:' -i source.mk
 		touch "$BUILD_DIR/.zoi-prepared"
 	]],
 		opts
@@ -112,18 +113,23 @@ function build()
 	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
 		return
 	end
-	-- Options follow Arch Linux's PKGBUILD. Arch Linux's root certificate
+	-- NSS's make build, as Gentoo builds it (Arch Linux runs build.sh, which
+	-- needs gyp): optimized, 64-bit, with the system NSPR, SQLite and zlib,
+	-- libpkix (the default) and no gtests. Arch Linux's root certificate
 	-- bundle (its ca-certificates-mozilla split package) is built by
 	-- core/ca-certificates-mozilla instead.
 	cmd(
 		[[
 		cd "nss-$VER/nss"
-		./build.sh \
-			--disable-tests \
-			--enable-libpkix \
-			--opt \
-			--system-nspr \
-			--system-sqlite
+		export BUILD_OPT=1 USE_64=1 NS_USE_GCC=1 CC_IS_GCC=1
+		export NSS_USE_SYSTEM_SQLITE=1 USE_SYSTEM_ZLIB=1 ZLIB_LIBS=-lz
+		export NSS_ENABLE_WERROR=0 NSS_DISABLE_GTESTS=1 NSS_ALLOW_SSLKEYLOGFILE=1
+		export NSDISTMODE=copy FREEBL_NO_DEPEND=1 FREEBL_LOWHASH=1 NSS_SEED_ONLY_DEV_URANDOM=1
+		export NSPR_INCLUDE_DIR="$(pkg-config --variable=includedir nspr)"
+		export NSPR_LIB_DIR=/usr/lib
+		make -C coreconf
+		make
+		make -C lib/dbm
 		touch "$BUILD_DIR/.zoi-built"
 	]],
 		opts
@@ -150,7 +156,8 @@ function package()
 
 		ln -s nss.pc "$ROOT$libdir/pkgconfig/mozilla-nss.pc"
 
-		install -Dt "$ROOT$libdir" dist/Release/lib/*.so
+		obj="$(echo dist/Linux*_OPT.OBJ)"
+		install -Dt "$ROOT$libdir" "$obj"/lib/*.so
 
 		{ read vmajor; read vminor; read vpatch; } \
 			< <(awk '/#define.*NSS_V(MAJOR|MINOR|PATCH)/ {print $3}' nss/lib/nss/nss.h)
@@ -166,7 +173,7 @@ function package()
 			install -D /dev/stdin "$ROOT/usr/bin/nss-config"
 
 		install -Dt "$ROOT/usr/bin" \
-			dist/Release/bin/{*util,nss,shlibsign,signver,ssltap}
+			"$obj"/bin/{*util,shlibsign,signver,ssltap}
 
 		install -Dt "$ROOT$includedir" -m644 dist/public/nss/*.h
 
