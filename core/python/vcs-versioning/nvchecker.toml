@@ -1,0 +1,3 @@
+[vcs-versioning]
+source = "pypi"
+pypi = "vcs-versioning"
