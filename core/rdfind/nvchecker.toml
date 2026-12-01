@@ -1,0 +1,4 @@
+[rdfind]
+source = "regex"
+url = "https://rdfind.pauldreik.se/"
+regex = 'rdfind-([\d.]+)\.tar\.gz'
