@@ -1,0 +1,3 @@
+[file-sharedir]
+source = "cpan"
+cpan = "File-ShareDir"
