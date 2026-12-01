@@ -1,0 +1,9 @@
+# The upstream kernel version of the Parlex kernel (@core/linux), whose
+# sources bpf is built from.
+[bpf]
+source = "git"
+git = "https://gitlab.com/zillowe/zillowex/parlex/linux/kernel.git"
+include_regex = 'v\d+(\.\d+)*-parlex\.\d+'
+prefix = "v"
+from_pattern = '-parlex\.\d+$'
+to_pattern = ''
