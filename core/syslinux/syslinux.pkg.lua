@@ -11,7 +11,7 @@ metadata({
 	name = "syslinux",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Collection of boot loaders that boot from FAT, ext2/3/4 and btrfs filesystems, from CDs and via PXE",
 	website = "https://www.syslinux.org/",
@@ -57,12 +57,9 @@ dependencies({
 					"pacman:asciidoc",
 					"pacman:gcc",
 					"pacman:git",
-					-- efi32 is built with -m32.
-					"pacman:lib32-glibc",
 					"pacman:make",
 					"pacman:nasm",
 					"pacman:python",
-					"pacman:upx",
 				},
 			},
 		},
@@ -153,15 +150,17 @@ end
 
 function build()
 	-- As Arch Linux's PKGBUILD: no distribution compiler flags (the EFI and
-	-- com32 code does not build with them), a serial make, and the BIOS,
-	-- 64-bit EFI and 32-bit EFI targets.
+	-- com32 code does not build with them), a serial make, and the BIOS and
+	-- 64-bit EFI targets. Not the 32-bit EFI one, which needs a 32-bit glibc
+	-- Parlex does not build; and, as Gentoo, without UPX, which only packs
+	-- the DOS installer (removed below).
 	cmd(
 		[[
 		cd syslinux
 		unset CFLAGS CXXFLAGS CPPFLAGS MAKEFLAGS
 		export LDFLAGS=--no-dynamic-linker
 		export EXTRA_CFLAGS=-fno-PIE
-		make -j1 PYTHON=python bios efi64 efi32
+		make -j1 PYTHON=python UPX=false bios efi64
 	]],
 		opts
 	)
@@ -172,7 +171,7 @@ function package()
 		[[
 		cd syslinux
 		unset MAKEFLAGS
-		make -j1 bios efi64 efi32 install \
+		make -j1 UPX=false bios efi64 install \
 			INSTALLROOT="$ROOT" \
 			SBINDIR=/usr/bin \
 			MANDIR=/usr/share/man \
@@ -207,7 +206,6 @@ function test()
 		"$ROOT/usr/bin/syslinux" --version
 		test -f "$ROOT/usr/lib/syslinux/bios/ldlinux.c32"
 		test -f "$ROOT/usr/lib/syslinux/efi64/syslinux.efi"
-		test -f "$ROOT/usr/lib/syslinux/efi32/syslinux.efi"
 	]],
 		opts
 	)
