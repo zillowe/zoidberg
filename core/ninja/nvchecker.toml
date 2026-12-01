@@ -1,0 +1,5 @@
+[ninja]
+source = "github"
+github = "ninja-build/ninja"
+use_max_tag = true
+prefix = "v"

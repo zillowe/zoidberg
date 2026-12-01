@@ -1,0 +1,110 @@
+local version = ZOI.VERSION or "1.13.2"
+-- Upstream publishes no release tarball and does not sign releases: this is
+-- the GitHub archive of the v<version> tag. Its BLAKE2b checksum matches
+-- Arch Linux's PKGBUILD.
+local sha512 = "c0b401b4db91a2eea01a474ee979b2c6f1daa97b4c8d1f856871ce5f6d567c4b26d6246bc57e2a5f914329302abcd9c00ab0d4394a25f2ad502b6b00a07903d2"
+
+metadata({
+	name = "ninja",
+	repo = "core",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "Small build system with a focus on speed",
+	website = "https://ninja-build.org/",
+	git = "https://github.com/ninja-build/ninja",
+	license = "Apache-2.0",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "The Ninja authors",
+		website = "https://ninja-build.org/",
+	},
+	bins = { "ninja" },
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:curl",
+					"pacman:gcc",
+					"pacman:python",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/gcc:libgcc",
+			"zoi:@core/gcc:libstdc++",
+			"zoi:@core/glibc",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+
+function prepare()
+	cmd(
+		[[
+		curl -sSfL --retry 3 --retry-all-errors \
+			"https://github.com/ninja-build/ninja/archive/v$VER/ninja-$VER.tar.gz" \
+			-o "ninja-$VER.tar.gz"
+		echo "$SHA512  ninja-$VER.tar.gz" | sha512sum -c -
+		tar -xf "ninja-$VER.tar.gz"
+	]],
+		opts
+	)
+end
+
+function build()
+	-- Ninja's own bootstrap needs only Python and a C++ compiler, where Arch
+	-- Linux's CMake build needs CMake, which itself builds with Ninja. The
+	-- lexers are shipped pre-generated, so re2c is not needed either.
+	cmd(
+		[[
+		cd "ninja-$VER"
+		python configure.py --bootstrap --verbose
+	]],
+		opts
+	)
+end
+
+function package()
+	cmd(
+		[[
+		cd "ninja-$VER"
+		install -Dm755 ninja "$ROOT/usr/bin/ninja"
+		install -Dm644 -t "$ROOT/usr/share/doc/ninja" doc/manual.asciidoc
+		install -Dm644 -t "$ROOT/usr/share/vim/vimfiles/syntax" misc/ninja.vim
+		pyver="$(python -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
+		install -Dm644 -t "$ROOT/usr/lib/python$pyver/site-packages" misc/ninja_syntax.py
+		install -Dm644 misc/bash-completion "$ROOT/usr/share/bash-completion/completions/ninja"
+		install -Dm644 misc/zsh-completion "$ROOT/usr/share/zsh/site-functions/_ninja"
+	]],
+		opts
+	)
+	zlicense("ninja-" .. version .. "/COPYING")
+end
+
+function test()
+	cmd(
+		[[
+		test "$("$ROOT/usr/bin/ninja" --version)" = "$VER"
+	]],
+		opts
+	)
+	return true
+end
