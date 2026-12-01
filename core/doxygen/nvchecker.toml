@@ -1,0 +1,7 @@
+[doxygen]
+source = "github"
+github = "doxygen/doxygen"
+use_latest_release = true
+prefix = "Release_"
+from_pattern = "_"
+to_pattern = "."
