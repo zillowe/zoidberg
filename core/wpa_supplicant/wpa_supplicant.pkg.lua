@@ -10,7 +10,7 @@ metadata({
 	name = "wpa_supplicant",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A utility providing key negotiation for WPA wireless networks",
 	website = "https://w1.fi/wpa_supplicant/",
@@ -40,8 +40,6 @@ dependencies({
 					"pacman:base-devel",
 					"pacman:dbus",
 					-- The manual pages are generated from DocBook SGML.
-					"pacman:docbook-sgml",
-					"pacman:docbook-utils",
 					"pacman:gcc",
 					"pacman:libnl",
 					"pacman:make",
@@ -106,7 +104,6 @@ function build()
 		cd "wpa_supplicant-$VER/wpa_supplicant"
 		make BINDIR=/usr/bin LIBDIR=/usr/lib
 		make BINDIR=/usr/bin LIBDIR=/usr/lib eapol_test
-		make BINDIR=/usr/bin LIBDIR=/usr/lib -C doc/docbook man
 	]],
 		opts
 	)
@@ -128,6 +125,8 @@ function package()
 		install -Dm644 dbus/dbus-wpa_supplicant.conf \
 			"$ROOT/usr/share/dbus-1/system.d/wpa_supplicant.conf"
 
+		# The man pages the release ships, as Alpine Linux and Gentoo install
+		# them (Arch Linux regenerates them with the SGML DocBook tools).
 		install -Dm644 doc/docbook/*.5 -t "$ROOT/usr/share/man/man5"
 		install -Dm644 doc/docbook/*.8 -t "$ROOT/usr/share/man/man8"
 		# wpa_priv and wpa_gui are not built.
