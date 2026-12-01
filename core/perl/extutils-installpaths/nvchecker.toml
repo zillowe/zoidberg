@@ -1,0 +1,3 @@
+[extutils-installpaths]
+source = "cpan"
+cpan = "ExtUtils-InstallPaths"
