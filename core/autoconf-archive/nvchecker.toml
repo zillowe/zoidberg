@@ -1,0 +1,4 @@
+[autoconf-archive]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/autoconf-archive/"
+regex = 'autoconf-archive-([\d.]+)\.tar\.xz'
