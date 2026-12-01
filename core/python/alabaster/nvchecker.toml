@@ -1,0 +1,3 @@
+[alabaster]
+source = "pypi"
+pypi = "alabaster"
