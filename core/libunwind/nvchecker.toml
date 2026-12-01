@@ -1,0 +1,5 @@
+[libunwind]
+source = "github"
+github = "libunwind/libunwind"
+use_latest_release = true
+prefix = "v"
