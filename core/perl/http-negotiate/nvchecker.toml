@@ -1,0 +1,3 @@
+[http-negotiate]
+source = "cpan"
+cpan = "HTTP-Negotiate"
