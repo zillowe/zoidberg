@@ -1,0 +1,7 @@
+[lowdown]
+source = "github"
+github = "kristapsdz/lowdown"
+use_max_tag = true
+prefix = "VERSION_"
+from_pattern = "_"
+to_pattern = "."
