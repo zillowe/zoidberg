@@ -6,10 +6,12 @@ local sha512 = "01b2a4ceb2d110e143603bc63c84a59736ea735dd0ed9866286ba115d41be48d
 -- Arch's sha256) and Gentoo's rock (checked against its Manifest's sha512).
 
 metadata({
-	name = "lua51-lpeg",
-	repo = "core",
+	name = "lpeg",
+	repo = "core/lua51",
 	version = version,
-	revision = "1",
+	revision = "2",
+	-- Moved from @core/lua51-lpeg.
+	replaces = { "@core/lua51-lpeg<=1.1.0" },
 	debug = { sub_package = true },
 	description = "Parsing Expression Grammars For Lua 5.1",
 	website = "https://www.inf.puc-rio.br/~roberto/lpeg/",
