@@ -7,7 +7,7 @@ metadata({
 	name = "libxml2",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "XML C parser and toolkit",
 	website = "https://gitlab.gnome.org/GNOME/libxml2",
@@ -22,11 +22,16 @@ metadata({
 		website = "https://gitlab.gnome.org/GNOME/libxml2",
 	},
 	bins = { "xmllint", "xmlcatalog" },
+	sub_bins = { python = {} },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- The Python bindings are their own sub-package, so libxml2 does not
+	-- need Python (Arch Linux ships them in libxml2 itself).
+	sub_packages = { "main", "python" },
+	main_subs = { "main" },
 })
 
 dependencies({
@@ -40,16 +45,28 @@ dependencies({
 					"pacman:icu",
 					"pacman:meson",
 					"pacman:ninja",
+					"pacman:python",
 					"pacman:zlib",
 				},
 			},
 		},
 	},
 	runtime = {
-		required = {
-			"zoi:@core/glibc",
-			"zoi:@core/icu",
-			"zoi:@core/zlib",
+		sub_packages = {
+			main = {
+				required = {
+					"zoi:@core/glibc",
+					"zoi:@core/icu",
+					"zoi:@core/zlib",
+				},
+			},
+			python = {
+				required = {
+					"zoi:@core/glibc",
+					"zoi:@core/libxml2:main",
+					"zoi:@core/python",
+				},
+			},
 		},
 	},
 })
@@ -88,7 +105,7 @@ function build()
 			-Dicu=enabled \
 			-Dhistory=disabled \
 			-Dreadline=disabled \
-			-Dpython=disabled \
+			-Dpython=enabled \
 			-Dlegacy=enabled \
 			-Dzlib=enabled
 		meson compile -C _build
@@ -97,13 +114,44 @@ function build()
 	)
 end
 
-function package()
+function package(args)
 	cmd(
 		[[
 		cd "libxml2-$VER"
 		meson install -C _build --destdir "$ROOT"
+		if [ "$SUB" = python ]; then
+			find "$ROOT" -mindepth 1 -maxdepth 1 ! -name usr -exec rm -rf {} +
+			find "$ROOT/usr" -mindepth 1 -maxdepth 1 ! -name lib -exec rm -rf {} +
+			find "$ROOT/usr/lib" -mindepth 1 -maxdepth 1 ! -name "python3*" -exec rm -rf {} +
+		else
+			rm -rf "$ROOT"/usr/lib/python3*
+		fi
 	]],
-		opts
+		{ check = true, env = { VER = version, SUB = args.sub or "" } }
 	)
 	zlicense("libxml2-" .. version .. "/Copyright")
+end
+
+function test(args)
+	if args.sub == "python" then
+		cmd(
+			[[
+			site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+			ls "$site"/libxml2.py "$site"/libxml2mod*.so
+		]],
+			{ check = true }
+		)
+		return true
+	end
+	cmd(
+		[[
+		test -x "$ROOT/usr/bin/xmllint"
+		if ls -d "$ROOT"/usr/lib/python3* >/dev/null 2>&1; then
+			echo "Python bindings left in the main package" >&2
+			exit 1
+		fi
+	]],
+		{ check = true }
+	)
+	return true
 end
