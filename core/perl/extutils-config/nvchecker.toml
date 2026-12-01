@@ -1,0 +1,3 @@
+[extutils-config]
+source = "cpan"
+cpan = "ExtUtils-Config"

@@ -1,0 +1,97 @@
+local version = ZOI.VERSION or "0.010"
+local sha512 = "64fdbe069388c4ae080622ea06ed6b3d8bd2d71e1af91dcdb53e9a99337212071d7758f9d1a1d4e032afdf5efa26b83374919c6d6a7bbc26bde75dcb7b81046a"
+-- CPAN releases are not signed. The hash was checked against the sha256
+-- CPAN publishes for the release and Gentoo's Manifest.
+
+metadata({
+	name = "extutils-config",
+	repo = "core/perl",
+	version = version,
+	revision = "1",
+	description = "A wrapper for perl's configuration",
+	website = "https://metacpan.org/dist/ExtUtils-Config",
+	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "LEONT",
+		website = "https://metacpan.org/author/LEONT",
+	},
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:curl",
+					"pacman:make",
+					"pacman:perl",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/perl",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+
+function prepare()
+	cmd(
+		[[
+		curl -sSfL --retry 3 --retry-all-errors \
+			"https://cpan.metacpan.org/authors/id/L/LE/LEONT/ExtUtils-Config-$VER.tar.gz" \
+			-o "ExtUtils-Config-$VER.tar.gz"
+		echo "$SHA512  ExtUtils-Config-$VER.tar.gz" | sha512sum -c -
+		tar -xf "ExtUtils-Config-$VER.tar.gz"
+	]],
+		opts
+	)
+end
+
+function build()
+	cmd(
+		[[
+		cd "ExtUtils-Config-$VER"
+		PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
+		make
+	]],
+		opts
+	)
+end
+
+function package()
+	cmd(
+		[[
+		cd "ExtUtils-Config-$VER"
+		make install DESTDIR="$ROOT"
+		find "$ROOT" \( -name perllocal.pod -o -name .packlist \) -delete
+	]],
+		opts
+	)
+	zlicense("ExtUtils-Config-" .. version .. "/LICENSE")
+end
+
+function test()
+	cmd(
+		[[
+		find "$ROOT/usr" -name "*.pm" | grep -q .
+	]],
+		opts
+	)
+	return true
+end
