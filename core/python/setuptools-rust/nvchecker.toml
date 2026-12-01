@@ -1,0 +1,3 @@
+[setuptools-rust]
+source = "pypi"
+pypi = "setuptools-rust"
