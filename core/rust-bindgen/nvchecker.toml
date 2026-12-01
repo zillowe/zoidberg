@@ -1,0 +1,5 @@
+[rust-bindgen]
+source = "github"
+github = "rust-lang/rust-bindgen"
+use_latest_release = true
+prefix = "v"
