@@ -1,0 +1,5 @@
+[rhash]
+source = "github"
+github = "rhash/RHash"
+use_max_tag = true
+prefix = "v"
