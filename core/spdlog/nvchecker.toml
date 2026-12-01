@@ -1,0 +1,5 @@
+[spdlog]
+source = "github"
+github = "gabime/spdlog"
+use_latest_release = true
+prefix = "v"
