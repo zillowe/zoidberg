@@ -1,0 +1,24 @@
+# Packages retired without a successor. Zoi warns about installed ones on
+# update and offers to remove them, and refuses to install them. See
+# Zoi's "Moving, Renaming and Retiring Packages" guide.
+obsolete:
+  # Parlex builds no 32-bit (multilib) libraries.
+  - package: "@core/gcc:lib32-gcc-libs<=16.2.0"
+    reason: "Parlex no longer builds 32-bit (multilib) libraries"
+    date: "2026-12-01"
+  - package: "@core/glibc:lib32<=2.44"
+    reason: "Parlex no longer builds 32-bit (multilib) libraries"
+    date: "2026-12-01"
+  - package: "@core/libtool:lib32<=2.6.2"
+    reason: "Parlex no longer builds 32-bit (multilib) libraries"
+    date: "2026-12-01"
+  # Parlex builds no Ada or D compilers.
+  - package: "@core/gcc:gcc-ada<=16.2.0"
+    reason: "Parlex no longer builds GCC's Ada front end"
+    date: "2026-12-01"
+  - package: "@core/gcc:gcc-d<=16.2.0"
+    reason: "Parlex no longer builds GCC's D front end"
+    date: "2026-12-01"
+  - package: "@core/gcc:libgphobos<=16.2.0"
+    reason: "Parlex no longer builds GCC's D front end, whose runtime this is"
+    date: "2026-12-01"

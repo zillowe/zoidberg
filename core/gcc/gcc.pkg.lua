@@ -10,7 +10,7 @@ metadata({
 	name = "gcc",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "The GNU Compiler Collection - C and C++ frontends and runtimes",
 	website = "https://gcc.gnu.org",
@@ -52,7 +52,6 @@ metadata({
 		libtsan = {},
 		liblsan = {},
 		libhwasan = {},
-		["lib32-gcc-libs"] = {},
 		["gcc-fortran"] = { "f95", "gfortran", "x86_64-pc-linux-gnu-gfortran" },
 		libgfortran = {},
 		["gcc-go"] = {
@@ -62,21 +61,6 @@ metadata({
 			"x86_64-pc-linux-gnu-gccgo",
 		},
 		libgo = {},
-		["gcc-ada"] = {
-			"gnat",
-			"gnatbind",
-			"gnatchop",
-			"gnatclean",
-			"gnatgcc",
-			"gnatkr",
-			"gnatlink",
-			"gnatls",
-			"gnatmake",
-			"gnatname",
-			"gnatprep",
-		},
-		["gcc-d"] = { "gdc", "x86_64-pc-linux-gnu-gdc" },
-		libgphobos = {},
 		["gcc-objc"] = {},
 		libobjc = {},
 		["gcc-rust"] = { "gccrs", "x86_64-pc-linux-gnu-gccrs" },
@@ -119,14 +103,10 @@ metadata({
 		"libtsan",
 		"liblsan",
 		"libhwasan",
-		"lib32-gcc-libs",
 		"gcc-fortran",
 		"libgfortran",
 		"gcc-go",
 		"libgo",
-		"gcc-ada",
-		"gcc-d",
-		"libgphobos",
 		"gcc-objc",
 		"libobjc",
 		"gcc-rust",
@@ -151,12 +131,8 @@ dependencies({
 					"pacman:doxygen",
 					"pacman:flex",
 					"pacman:gawk",
-					"pacman:gcc-ada",
 					"pacman:curl",
-					"pacman:gcc-d",
 					"pacman:gmp",
-					"pacman:lib32-gcc-libs",
-					"pacman:lib32-glibc",
 					"pacman:libisl",
 					"pacman:libmpc",
 					"pacman:make",
@@ -221,11 +197,6 @@ dependencies({
 					"zoi:@core/gcc:libtsan",
 					"zoi:@core/gcc:liblsan",
 					"zoi:@core/gcc:libhwasan",
-				},
-			},
-			["lib32-gcc-libs"] = {
-				required = {
-					"zoi:@core/glibc:lib32",
 				},
 			},
 			libatomic = {
@@ -304,23 +275,6 @@ dependencies({
 				},
 			},
 			libgo = {
-				required = {
-					"zoi:@core/glibc",
-					"zoi:@core/gcc:libgcc",
-				},
-			},
-			["gcc-ada"] = {
-				required = {
-					"zoi:@core/gcc:main",
-				},
-			},
-			["gcc-d"] = {
-				required = {
-					"zoi:@core/gcc:main",
-					"zoi:@core/gcc:libgphobos",
-				},
-			},
-			libgphobos = {
 				required = {
 					"zoi:@core/glibc",
 					"zoi:@core/gcc:libgcc",
@@ -413,9 +367,6 @@ function prepare()
 		# Arch Linux installs x86_64 libraries into /usr/lib rather than /usr/lib64
 		sed -i '/m64=/s/lib64/lib/' gcc/config/i386/t-linux64
 
-		# Reproducible gcc-ada
-		patch -Np0 -i "$PKGLUADIR/patches/gcc-ada-repro.patch"
-
 		# Tune branch prediction cost
 		patch -Np1 -i "$PKGLUADIR/patches/tune_branch_prediction_cost.patch"
 		touch .zoi-prepared
@@ -460,7 +411,7 @@ function build()
 			--enable-libstdcxx-backtrace
 			--enable-linker-build-id
 			--enable-lto
-			--enable-multilib
+			--disable-multilib
 			--enable-plugin
 			--enable-shared
 			--enable-threads=posix
@@ -470,13 +421,15 @@ function build()
 			--disable-werror
 		)
 
+		# Arch Linux's languages and options, except that Parlex builds no
+		# Ada or D front ends and no 32-bit (multilib) libraries.
 		if [ ! -f gcc-build/gcc/xgcc ]; then
 			cd gcc-build
 			CFLAGS=${CFLAGS/-Werror=format-security/}
 			CXXFLAGS=${CXXFLAGS/-Werror=format-security/}
 
 			../gcc-$VER/configure \
-				--enable-languages=ada,c,c++,d,fortran,go,lto,m2,objc,obj-c++,rust,cobol \
+				--enable-languages=c,c++,fortran,go,lto,m2,objc,obj-c++,rust,cobol \
 				--disable-bootstrap \
 				"${_confflags[@]}"
 
@@ -530,31 +483,19 @@ function build()
 			cd "$SPLIT_ROOT"
 
 			# Internal *.so symlinks to ensure shared linking
-			for _so in libatomic.so libstdc++.so libgdruntime.so libgphobos.so; do
-				mkdir -p "$_libdir" "$_libdir/32"
-				[ -f "usr/lib/$_so" ] && ln -sf "../../$_so" "$_libdir/$_so"
-				[ -f "usr/lib32/$_so" ] && ln -sf "../../../lib32/$_so" "$_libdir/32/$_so"
+			for _so in libatomic.so libstdc++.so; do
+				mkdir -p "$_libdir"
+				if [ -f "usr/lib/$_so" ]; then
+					ln -sf "../../$_so" "$_libdir/$_so"
+				fi
 			done
 
 			# Sub-package splitting
-			_pick gcc-ada usr/bin/gnat*
-			_pick gcc-ada $_libdir/ada_target_properties $_libdir/32/ada_target_properties
-			_pick gcc-ada $_libdir/adainclude $_libdir/adalib $_libdir/32/adainclude $_libdir/32/adalib
-			_pick gcc-ada $_libdir/gnat1
-			_pick gcc-ada usr/share/info/gnat*
-
-			_pick gcc-d usr/bin/gdc usr/bin/*-gdc
-			_pick gcc-d $_libdir/d21 $_libdir/include/d
-			_pick gcc-d $_libdir/libgdruntime.so $_libdir/libgphobos.so $_libdir/32/libgdruntime.so $_libdir/32/libgphobos.so
-			_pick gcc-d usr/lib/libgdruntime.a usr/lib/libgphobos.a usr/lib32/libgdruntime.a usr/lib32/libgphobos.a
-			_pick gcc-d usr/lib/libgphobos.spec usr/lib32/libgphobos.spec
-			_pick gcc-d usr/share/info/gdc.info usr/share/man/man1/gdc.1
-
 			_pick gcc-fortran usr/bin/gfortran usr/bin/*-gfortran
-			_pick gcc-fortran $_libdir/finclude $_libdir/32/finclude
-			_pick gcc-fortran $_libdir/libcaf_shmem.a $_libdir/libcaf_single.a $_libdir/32/libcaf_shmem.a $_libdir/32/libcaf_single.a
+			_pick gcc-fortran $_libdir/finclude
+			_pick gcc-fortran $_libdir/libcaf_shmem.a $_libdir/libcaf_single.a
 			_pick gcc-fortran $_libdir/f951 $_libdir/include/ISO_Fortran_binding.h
-			_pick gcc-fortran usr/lib/libgfortran.spec usr/lib32/libgfortran.spec
+			_pick gcc-fortran usr/lib/libgfortran.spec
 			_pick gcc-fortran usr/share/info/gfortran.info usr/share/man/man1/gfortran.1
 
 			_pick gcc-gcobol usr/bin/gcobc usr/bin/gcobol usr/bin/*-gcobc usr/bin/*-gcobol
@@ -564,7 +505,7 @@ function build()
 
 			_pick gcc-go usr/bin/gccgo usr/bin/go usr/bin/gofmt usr/bin/*-gccgo
 			_pick gcc-go $_libdir/buildid $_libdir/cgo $_libdir/go1 $_libdir/test2json $_libdir/vet
-			_pick gcc-go usr/lib/go usr/lib32/go usr/lib/libgo*.a usr/lib32/libgo*.a
+			_pick gcc-go usr/lib/go usr/lib/libgo*.a
 			_pick gcc-go usr/share/info/gccgo.info usr/share/man/man1/gccgo.1 usr/share/man/man1/go.1 usr/share/man/man1/gofmt.1
 
 			_pick gcc-m2 usr/bin/gm2 usr/bin/*-gm2 $_libdir/cc1gm2 usr/share/info/m2.info usr/share/man/man1/gm2.1
@@ -573,22 +514,15 @@ function build()
 
 			_pick gcc-rust usr/bin/gccrs usr/bin/*-gccrs $_libdir/crab1
 
-			_pick lib32-gcc-libs usr/lib32/libasan.* usr/lib32/libatomic.* $_libdir/32/libatomic.so
-			_pick lib32-gcc-libs usr/lib32/libgcc_s.so* usr/lib32/libgdruntime.* usr/lib32/libgfortran.*
-			_pick lib32-gcc-libs usr/lib32/libgo.* usr/lib32/libgomp.* usr/lib32/libgphobos.*
-			_pick lib32-gcc-libs usr/lib32/libitm.* usr/lib32/libobjc.* usr/lib32/libquadmath.*
-			_pick lib32-gcc-libs usr/lib32/libstdc++.* usr/lib32/libubsan.*
-
 			_pick libasan usr/lib/libasan.*
 			_pick libatomic usr/lib/libatomic.* $_libdir/libatomic.so
 			_pick libgcc usr/lib/libgcc_s.so.*
 			_pick libgccjit usr/include/libgccjit* usr/lib/libgccjit.* usr/share/info/libgccjit.info
 			_pick libgcobol usr/lib/libgcobol.*
 			_pick libgfortran usr/lib/libgfortran.*
-			_pick libgm2 $_libdir/m2 $_libdir/32/m2 usr/lib/libm2* usr/lib32/libm2*
+			_pick libgm2 $_libdir/m2 usr/lib/libm2*
 			_pick libgo usr/lib/libgo.*
 			_pick libgomp usr/lib/libgomp.* usr/share/info/libgomp.info
-			_pick libgphobos usr/lib/libgdruntime.* usr/lib/libgphobos.*
 			_pick libhwasan usr/lib/libhwasan.*
 			_pick libitm usr/lib/libitm.* usr/share/info/libitm.info
 			_pick liblsan usr/lib/liblsan.*
@@ -601,52 +535,23 @@ function build()
 
 			# Internal library files moved into _libdir
 			mv usr/lib/libgcc_s*.so "$_libdir/" 2>/dev/null || true
-			mv usr/lib32/libgcc_s*.so "$_libdir/32/" 2>/dev/null || true
 			mv usr/lib/libatomic*.a usr/lib/libatomic_asneeded.so "$_libdir/" 2>/dev/null || true
-			mv usr/lib32/libatomic*.a usr/lib32/libatomic_asneeded.so "$_libdir/32/" 2>/dev/null || true
 			mv usr/lib/*_preinit.o "$_libdir/" 2>/dev/null || true
-			mv usr/lib32/*_preinit.o "$_libdir/32/" 2>/dev/null || true
 			mv usr/lib/*.spec "$_libdir/" 2>/dev/null || true
-			mv usr/lib32/*.spec "$_libdir/32/" 2>/dev/null || true
 			mv usr/lib/libstdc++*.a "$_libdir/" 2>/dev/null || true
-			mv usr/lib32/libstdc++*.a "$_libdir/32/" 2>/dev/null || true
 			mv usr/lib/libsupc++.a "$_libdir/" 2>/dev/null || true
-			mv usr/lib32/libsupc++.a "$_libdir/32/" 2>/dev/null || true
 		)
 
 		# Sub-package post-processing
-		# 1. gcc-ada
-		if [ -d split/gcc-ada ]; then
-			ln -sf gcc split/gcc-ada/usr/bin/gnatgcc
-			mkdir -p split/gcc-ada/usr/lib split/gcc-ada/usr/lib32
-			mv split/gcc-ada/$_libdir/adalib/libgna*-[0-9]*.so split/gcc-ada/usr/lib/ 2>/dev/null || true
-			mv split/gcc-ada/$_libdir/32/adalib/libgna*-[0-9]*.so split/gcc-ada/usr/lib32/ 2>/dev/null || true
-		fi
-
-		# 2. gcc-d
-		if [ -d split/gcc-d ]; then
-			mkdir -p "split/gcc-d/$_libdir/32"
-			mv split/gcc-d/usr/lib/libg*.a "split/gcc-d/$_libdir/" 2>/dev/null || true
-			mv split/gcc-d/usr/lib32/libg*.a "split/gcc-d/$_libdir/32/" 2>/dev/null || true
-			mv split/gcc-d/usr/lib/libgphobos.spec "split/gcc-d/$_libdir/" 2>/dev/null || true
-			mv split/gcc-d/usr/lib32/libgphobos.spec "split/gcc-d/$_libdir/32/" 2>/dev/null || true
-		fi
-
-		# 3. gcc-fortran
+		# 1. gcc-fortran
 		if [ -d split/gcc-fortran ]; then
 			ln -sf gfortran split/gcc-fortran/usr/bin/f95
 			mv split/gcc-fortran/usr/lib/libgfortran.spec "split/gcc-fortran/$_libdir/" 2>/dev/null || true
-			mv split/gcc-fortran/usr/lib32/libgfortran.spec "split/gcc-fortran/$_libdir/32/" 2>/dev/null || true
 		fi
 
-		# 4. gcc-gcobol
+		# 2. gcc-gcobol
 		if [ -d split/gcc-gcobol ]; then
 			mv split/gcc-gcobol/usr/lib/libgcobol.spec "split/gcc-gcobol/$_libdir/" 2>/dev/null || true
-		fi
-
-		# 5. lib32-gcc-libs
-		if [ -d split/lib32-gcc-libs ]; then
-			rm -f split/lib32-gcc-libs/usr/lib32/libstdc++.so.*-gdb.py
 		fi
 
 		# Remainder in SPLIT_ROOT is the main "gcc" compiler package
