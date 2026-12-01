@@ -1,0 +1,7 @@
+[lm_sensors]
+source = "github"
+github = "hramrach/lm-sensors"
+use_max_tag = true
+prefix = "V"
+from_pattern = "-"
+to_pattern = "."
