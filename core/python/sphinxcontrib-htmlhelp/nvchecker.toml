@@ -1,0 +1,3 @@
+[sphinxcontrib-htmlhelp]
+source = "pypi"
+pypi = "sphinxcontrib-htmlhelp"
