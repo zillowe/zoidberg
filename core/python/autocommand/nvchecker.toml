@@ -1,0 +1,3 @@
+[autocommand]
+source = "pypi"
+pypi = "autocommand"
