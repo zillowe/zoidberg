@@ -10,7 +10,7 @@ metadata({
 	name = "libsecret",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Library for storing and retrieving passwords and other secrets",
 	website = "https://gnome.pages.gitlab.gnome.org/libsecret/",
@@ -47,9 +47,6 @@ dependencies({
 					"pacman:gcc",
 					"pacman:glib2",
 					"pacman:glib2-devel",
-					-- The GIR data and the Vala bindings are generated at
-					-- build time only.
-					"pacman:gobject-introspection",
 					"pacman:libgcrypt",
 					"pacman:libxslt",
 					"pacman:meson",
@@ -57,7 +54,6 @@ dependencies({
 					"pacman:pkgconf",
 					"pacman:tar",
 					"pacman:tpm2-tss",
-					"pacman:vala",
 					"pacman:xz",
 				},
 			},
@@ -105,7 +101,9 @@ end
 function build()
 	-- Options follow Arch Linux's PKGBUILD (arch-meson), with TPM2 support,
 	-- except that the API reference (Arch's libsecret-docs, built with
-	-- gi-docgen) is not built: Zoidberg has no gi-docgen.
+	-- gi-docgen) is not built: Zoidberg has no gi-docgen. Nor are the GIR
+	-- data and the Vala bindings (gobject-introspection and Vala are GNOME
+	-- binding tools Parlex does not carry).
 	cmd(
 		[[
 		meson setup \
@@ -118,6 +116,8 @@ function build()
 			-D b_pie=true \
 			-D python.bytecompile=1 \
 			-D gtk_doc=false \
+			-D introspection=false \
+			-D vapi=false \
 			-D test_setup=disabled \
 			-D tpm2=true \
 			"libsecret-$VER" build
