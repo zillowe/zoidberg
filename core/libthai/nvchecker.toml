@@ -1,0 +1,5 @@
+[libthai]
+source = "github"
+github = "tlwg/libthai"
+use_latest_release = true
+prefix = "v"
