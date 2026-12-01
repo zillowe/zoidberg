@@ -8,7 +8,7 @@ metadata({
 	name = "eza",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A modern replacement for ls (community fork of exa)",
 	website = "https://eza.rocks",
@@ -41,7 +41,7 @@ dependencies({
 				required = {
 					"pacman:base-devel",
 					"pacman:libgit2",
-					"pacman:pandoc",
+					"pacman:lowdown",
 					"pacman:pkgconf",
 					"pacman:rust",
 				},
@@ -101,9 +101,13 @@ function build()
 		export CFLAGS="${CFLAGS:-} -ffat-lto-objects"
 		cd "eza-$VER"
 		cargo build --frozen --release
+		# The man pages, as upstream's justfile makes them (version filled in),
+		# with lowdown instead of pandoc (Arch Linux): it reads the same
+		# Pandoc-style title line.
 		mkdir -p target/man
 		for manpage in eza.1 eza_colors.5 eza_colors-explanation.5; do
-			pandoc --standalone -f markdown -t man "man/$manpage.md" > "target/man/$manpage"
+			sed "s/\$version/v$VER/g" "man/$manpage.md" |
+				lowdown -s -Tman -o "target/man/$manpage"
 		done
 	]],
 		opts
