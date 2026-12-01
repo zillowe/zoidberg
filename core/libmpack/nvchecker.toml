@@ -1,0 +1,4 @@
+[libmpack]
+source = "github"
+github = "libmpack/libmpack"
+use_max_tag = true
