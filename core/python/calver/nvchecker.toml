@@ -1,0 +1,3 @@
+[calver]
+source = "pypi"
+pypi = "calver"
