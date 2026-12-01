@@ -1,0 +1,4 @@
+[libmd]
+source = "regex"
+url = "https://libbsd.freedesktop.org/releases/"
+regex = 'libmd-([\d.]+)\.tar\.xz'
