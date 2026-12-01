@@ -1,0 +1,3 @@
+[extutils-helpers]
+source = "cpan"
+cpan = "ExtUtils-Helpers"
