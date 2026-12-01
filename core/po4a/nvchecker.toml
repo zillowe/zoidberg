@@ -1,0 +1,5 @@
+[po4a]
+source = "github"
+github = "mquinson/po4a"
+use_latest_release = true
+prefix = "v"

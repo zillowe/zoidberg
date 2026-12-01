@@ -1,0 +1,122 @@
+local version = ZOI.VERSION or "0.74"
+-- po4a releases are not signed. The hash matches Gentoo's Manifest and
+-- Alpine Linux's APKBUILD.
+local sha512 = "2156b95a62788694b4c47dc651f7a0571b2e15159d6d8bcee0c6b0538aecd5b81012ae76e15ef333a7662f6b1e59b717f8bbe8137126042ae2cfe614db5b6d66"
+
+metadata({
+	name = "po4a",
+	repo = "core",
+	version = version,
+	revision = "1",
+	description = "Tools for helping translation of documentation",
+	website = "https://po4a.org",
+	git = "https://github.com/mquinson/po4a",
+	license = "GPL-2.0-or-later",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "The po4a authors",
+		website = "https://po4a.org",
+	},
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"pacman:curl",
+					"pacman:docbook-xsl",
+					"pacman:gettext",
+					"pacman:libxml2",
+					"pacman:libxslt",
+					"pacman:perl",
+					"pacman:perl-locale-gettext",
+					"pacman:perl-module-build",
+					"pacman:perl-pod-parser",
+					"pacman:perl-sgmls",
+					"pacman:perl-term-readkey",
+					"pacman:perl-text-wrapi18n",
+					"pacman:perl-unicode-linebreak",
+					"pacman:perl-yaml-tiny",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/gettext",
+			"zoi:@core/perl",
+			"zoi:@core/perl/unicode-linebreak",
+			"zoi:@core/perl/yaml-tiny",
+		},
+		optional = {
+			"zoi:@core/perl/locale-gettext:translated po4a messages",
+			"zoi:@core/perl/sgmls:the SGML format",
+			"zoi:@core/perl/term-readkey:wrapping to the terminal width",
+			"zoi:@core/perl/text-wrapi18n:wrapping of wide characters",
+		},
+	},
+})
+
+-- Every shell step runs checked (`set -e`, a failure stops the build) with
+-- these variables. `$ROOT` (the staged system root) is always set by cmd().
+local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+
+function prepare()
+	cmd(
+		[[
+		curl -sSfL --retry 3 --retry-all-errors \
+			"https://github.com/mquinson/po4a/releases/download/v$VER/po4a-$VER.tar.gz" \
+			-o "po4a-$VER.tar.gz"
+		echo "$SHA512  po4a-$VER.tar.gz" | sha512sum -c -
+		tar -xf "po4a-$VER.tar.gz"
+	]],
+		opts
+	)
+end
+
+function build()
+	-- The man pages are made with DocBook XSL, the translations with msgfmt.
+	-- As Arch Linux, the commands go to Perl's vendor script directory
+	-- (/usr/bin/vendor_perl, on PATH through @core/perl's profile script).
+	cmd(
+		[[
+		cd "po4a-$VER"
+		perl Build.PL installdirs=vendor
+		LC_ALL=C.UTF-8 perl Build
+	]],
+		opts
+	)
+end
+
+function package()
+	cmd(
+		[[
+		cd "po4a-$VER"
+		perl Build destdir="$ROOT" install
+		find "$ROOT" \( -name perllocal.pod -o -name .packlist \) -delete
+	]],
+		opts
+	)
+	zlicense("po4a-" .. version .. "/COPYING")
+end
+
+function test()
+	cmd(
+		[[
+		test -x "$ROOT/usr/bin/vendor_perl/po4a"
+		ls "$ROOT"/usr/share/man/man1/po4a.1*
+	]],
+		opts
+	)
+	return true
+end
