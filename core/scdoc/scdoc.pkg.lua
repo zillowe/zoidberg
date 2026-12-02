@@ -57,9 +57,15 @@ local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
+		# Fallbacks: Gentoo's and Alpine's distfile mirrors hold the same archive,
+		# renamed. The Gentoo directory is BLAKE2b(file name)[:2]; update it on bumps.
+		for url in \
 			"https://git.sr.ht/~sircmpwn/scdoc/archive/$VER.tar.gz" \
-			-o "scdoc-$VER.tar.gz"
+			"https://distfiles.gentoo.org/distfiles/07/scdoc-$VER.tar.gz" \
+			"https://distfiles.alpinelinux.org/distfiles/edge/scdoc-$VER.tar.gz"; do
+			curl -sSfL --retry 3 --retry-all-errors "$url" -o "scdoc-$VER.tar.gz" && break
+			rm -f "scdoc-$VER.tar.gz"
+		done
 		echo "$SHA512  scdoc-$VER.tar.gz" | sha512sum -c -
 		tar -xf "scdoc-$VER.tar.gz"
 	]],
