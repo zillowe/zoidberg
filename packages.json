@@ -557,6 +557,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:gcc",
               "pacman:make"
@@ -1837,6 +1838,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:bison",
               "pacman:clang",
               "pacman:cmake",
@@ -3505,6 +3507,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:gcc",
               "pacman:make",
@@ -3701,6 +3704,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:make",
               "pacman:patch",
@@ -5977,6 +5981,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:autoconf",
               "pacman:automake",
               "pacman:curl",
@@ -6287,6 +6292,8 @@
             "packages": [
               "pacman:base-devel",
               "pacman:curl",
+              "pacman:docbook-xsl",
+              "pacman:doxygen",
               "pacman:gcc",
               "pacman:icu",
               "pacman:meson",
@@ -6324,6 +6331,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:gcc",
               "pacman:libxml2",
@@ -6827,6 +6835,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:bmake",
               "pacman:curl",
               "pacman:gcc",
@@ -6895,6 +6904,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:gcc",
               "pacman:make",
@@ -7110,6 +7120,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:gcc",
               "pacman:make"
@@ -7351,6 +7362,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:gcc",
               "pacman:less",
@@ -8469,6 +8481,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:make",
               "pacman:patch",
@@ -11213,6 +11226,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:python",
               "pacman:python-build",
@@ -11386,6 +11400,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:python",
               "pacman:python-build",
@@ -11569,6 +11584,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:python",
               "pacman:python-build",
@@ -12273,6 +12289,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:python",
               "pacman:python-build",
@@ -13113,6 +13130,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:python",
               "pacman:python-build",
@@ -13333,6 +13351,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:gcc",
               "pacman:make",
@@ -13596,6 +13615,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:clang",
               "pacman:cmake",
               "pacman:compiler-rt",
@@ -13712,6 +13732,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:gcc",
               "pacman:make"
@@ -14643,6 +14664,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:curl",
               "pacman:gcc",
               "pacman:make",
@@ -15265,6 +15287,7 @@
           {
             "type": "source",
             "packages": [
+              "pacman:base-devel",
               "pacman:clang22",
               "pacman:cmake",
               "pacman:curl",
