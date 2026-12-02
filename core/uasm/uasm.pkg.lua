@@ -36,6 +36,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:curl",
 					"pacman:gcc",
 					"pacman:make",
@@ -59,7 +60,7 @@ local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "UASM
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://github.com/Terraspace/UASM/archive/v$VERr.tar.gz" -o "uasm-$VER.tar.gz"
+		curl -sSfL --retry 3 --retry-all-errors "https://github.com/Terraspace/UASM/archive/v${VER}r.tar.gz" -o "uasm-$VER.tar.gz"
 		echo "$SHA512  uasm-$VER.tar.gz" | sha512sum -c -
 	]],
 		opts
