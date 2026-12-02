@@ -111,7 +111,16 @@ local opts = { check = true, env = { COMMIT = commit } }
 function prepare()
 	cmd(
 		[[
-		git clone https://repo.or.cz/syslinux.git syslinux
+		# Arch's source, then upstream's own server, each tried twice. The
+		# commit check below is the trust anchor, whichever one answers.
+		for url in \
+			https://repo.or.cz/syslinux.git \
+			https://git.zytor.com/syslinux/syslinux.git \
+			https://repo.or.cz/syslinux.git \
+			https://git.zytor.com/syslinux/syslinux.git; do
+			git clone "$url" syslinux && break
+			rm -rf syslinux
+		done
 		cd syslinux
 		git -c advice.detachedHead=false checkout "$COMMIT"
 		test "$(git rev-parse HEAD)" = "$COMMIT"
