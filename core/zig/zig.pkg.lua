@@ -40,6 +40,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:clang22",
 					"pacman:cmake",
 					"pacman:curl",
