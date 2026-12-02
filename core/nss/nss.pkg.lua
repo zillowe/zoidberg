@@ -88,8 +88,8 @@ function prepare()
 		return
 	end
 	-- The tarball holds the nss tree (Arch Linux's Mercurial checkout) in
-	-- its nss/ directory. As Gentoo: the build writes its output to the
-	-- dist/ beside nss/, and finds the dbm headers there.
+	-- its nss/ directory. As Gentoo: the build writes its output to
+	-- nss/dist/, and finds the dbm headers there.
 	cmd(
 		[[
 		tag="NSS_$(printf '%s' "$VER" | tr . _)_RTM"
@@ -156,7 +156,7 @@ function package()
 
 		ln -s nss.pc "$ROOT$libdir/pkgconfig/mozilla-nss.pc"
 
-		obj="$(echo dist/Linux*_OPT.OBJ)"
+		obj="$(echo nss/dist/Linux*_OPT.OBJ)"
 		install -Dt "$ROOT$libdir" "$obj"/lib/*.so
 
 		{ read vmajor; read vminor; read vpatch; } \
@@ -175,7 +175,7 @@ function package()
 		install -Dt "$ROOT/usr/bin" \
 			"$obj"/bin/{*util,shlibsign,signver,ssltap}
 
-		install -Dt "$ROOT$includedir" -m644 dist/public/nss/*.h
+		install -Dt "$ROOT$includedir" -m644 nss/dist/public/nss/*.h
 
 		install -Dt "$ROOT/usr/share/man/man1" -m644 \
 			nss/doc/nroff/{*util,signver,ssltap}.1
