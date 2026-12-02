@@ -1,8 +1,12 @@
 local version = ZOI.VERSION or "1.26"
 -- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
 local sha512 = "df99d7c9ce932486aec64fe9f9c378a9f98300deac6f6065c9543006cf35daeb52b419316d4672c182acbd0c8105388267947dfc9267965697d521259d59a0ad"
--- 1E5AEE0B18C0DEB45D64AA0325B62C9821501AA0: Antonio Diaz Diaz, lzip's author; listed as a valid key by Arch Linux.
-local signing_keys = { "1E5AEE0B18C0DEB45D64AA0325B62C9821501AA0" }
+
+-- Upstream signs releases (Antonio Diaz Diaz, lzip's author, key
+-- 1E5AEE0B18C0DEB45D64AA0325B62C9821501AA0; listed as a valid key by Arch
+-- Linux), but the key is bound only with SHA-1 self-signatures, which Zoi's
+-- verifier (Sequoia's standard policy) rejects. The pinned hash, checked as
+-- above, is the trust anchor.
 
 metadata({
 	name = "lzip",
@@ -35,6 +39,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:curl",
 					"pacman:gcc",
 					"pacman:make",
@@ -56,7 +61,6 @@ dependencies({
 local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
 
 function prepare()
-	local tarball = "lzip-" .. version .. ".tar.gz"
 	cmd(
 		[[
 		fetch() {
@@ -67,22 +71,10 @@ function prepare()
 			return 1
 		}
 		fetch "lzip-$VER.tar.gz" "lzip-$VER.tar.gz"
-		fetch "lzip-$VER.tar.gz.sig" "lzip-$VER.tar.gz.sig"
 		echo "$SHA512  lzip-$VER.tar.gz" | sha512sum -c -
 	]],
 		opts
 	)
-	local verified = false
-	for _, fpr in ipairs(signing_keys) do
-		local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. fpr .. ".asc"
-		if verifySignature(tarball, tarball .. ".sig", key) then
-			verified = true
-			break
-		end
-	end
-	if not verified then
-		error("bad upstream signature on " .. tarball)
-	end
 	cmd([[tar -xf "lzip-$VER.tar.gz"]], opts)
 end
 
