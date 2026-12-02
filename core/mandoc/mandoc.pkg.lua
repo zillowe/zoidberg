@@ -37,6 +37,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:curl",
 					"pacman:gcc",
 					"pacman:less",
@@ -66,9 +67,13 @@ function prepare()
 	-- they would conflict with man-pages and groff.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://mandoc.bsd.lv/snapshots/mandoc-$VER.tar.gz" \
-			-o "mandoc-$VER.tar.gz"
+		# mandoc.bsd.lv drops TLS handshakes with the large post-quantum key
+		# shares current curl offers, so classic curves are asked for. Plain
+		# HTTP is the fallback; the hash below checks the tarball either way.
+		curl -sSfL --retry 3 --retry-all-errors --curves X25519:P-256 \
+			"https://mandoc.bsd.lv/snapshots/mandoc-$VER.tar.gz" -o "mandoc-$VER.tar.gz" ||
+			curl -sSfL --retry 3 --retry-all-errors \
+				"http://mandoc.bsd.lv/snapshots/mandoc-$VER.tar.gz" -o "mandoc-$VER.tar.gz"
 		echo "$SHA512  mandoc-$VER.tar.gz" | sha512sum -c -
 		tar -xf "mandoc-$VER.tar.gz"
 		cp "$PKGLUADIR/files/configure.local" "mandoc-$VER/"
