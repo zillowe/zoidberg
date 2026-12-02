@@ -558,6 +558,7 @@
             "type": "source",
             "packages": [
               "pacman:base-devel",
+              "pacman:bc",
               "pacman:curl",
               "pacman:gcc",
               "pacman:make"
