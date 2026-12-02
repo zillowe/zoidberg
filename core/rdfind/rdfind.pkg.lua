@@ -39,6 +39,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:curl",
 					"pacman:gcc",
 					"pacman:make",
@@ -96,6 +97,9 @@ function build()
 	cmd(
 		[[
 		cd "$TOP"
+		# As Arch Linux (bootstrap.sh): a current configure; the release's
+		# falls back to C++11 with GCC 16, and rdfind needs C++17.
+		autoreconf -fi
 		./configure --prefix=/usr
 		make
 	]],
