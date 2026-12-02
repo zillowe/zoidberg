@@ -2,9 +2,12 @@ local version = ZOI.VERSION or "0.51.0"
 -- The hash matches Gentoo's Manifest; its sha256 matches Arch Linux's
 -- PKGBUILD.
 local sha512 = "4c93cb26592ed0b1622d3b7800b5d6622ffa36f58ac73f2ef0bddfab522565fdfb8fa73d81914b9a202f1d62bc995a08960f8adb9f62c86918e75498e85fbfdf"
--- Release signing key (Rodney Dawes), intltool's maintainer; listed as a
--- valid key by Arch Linux.
-local signing_key = "9EBD001680E8C8F9FAC61A9BE1A701D4C9DE75B5"
+
+-- Upstream signs releases (Rodney Dawes, intltool's maintainer, key
+-- 9EBD001680E8C8F9FAC61A9BE1A701D4C9DE75B5; listed as a valid key by Arch
+-- Linux), but the key has no valid binding signature from the time of the
+-- release, which Zoi's verifier (Sequoia's standard policy) rejects. The
+-- pinned hash, checked as above, is the trust anchor.
 
 metadata({
 	name = "intltool",
@@ -42,6 +45,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:curl",
 					"pacman:make",
 					"pacman:patch",
@@ -64,20 +68,14 @@ dependencies({
 local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
 
 function prepare()
-	local tarball = "intltool-" .. version .. ".tar.gz"
 	cmd(
 		[[
 		base="https://launchpad.net/intltool/trunk/$VER/+download"
 		curl -sSfL --retry 3 --retry-all-errors "$base/intltool-$VER.tar.gz" -o "intltool-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/intltool-$VER.tar.gz.asc" -o "intltool-$VER.tar.gz.asc"
 		echo "$SHA512  intltool-$VER.tar.gz" | sha512sum -c -
 	]],
 		opts
 	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Arch Linux's fixes: newer Perl, an atomic and race-free merge cache,
 	-- and distcheck.
 	cmd(
