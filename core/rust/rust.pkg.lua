@@ -1,13 +1,16 @@
 local version = ZOI.VERSION or "1.100.0"
--- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD. The
--- release is also signed; the signature is verified below.
+-- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
 local sha512 = "35b8ad7f6449d5c68de483d989043e8297fa29b37e6a448ef710d1b4e8f92bc0dd21704a1c924344cf721f1b2f8010fff2b64368d507cffc7cd2b11f2f56c12b"
--- The Rust release signing key; listed as a valid key by Arch Linux.
-local signing_key = "108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE"
 -- The LLVM sources Rust builds its profiler runtime from, as Arch Linux
 -- does: the release @core/llvm is built from (same hash as there).
 local llvm_version = "23.1.6"
 local llvm_sha512 = "03beadbaf13ec29911d3934395cfa19a7d77d6c50532e70375f5c1d43369a9b17c10f00325c08d874776df6679a3bee77ce50110408748a3f661372f1fdfbce6"
+
+-- Upstream signs releases (the Rust release signing key,
+-- 108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE; listed as a valid key by Arch
+-- Linux), but the key is bound only with SHA-1 self-signatures, which Zoi's
+-- verifier (Sequoia's standard policy) rejects. The pinned hash, checked as
+-- above, is the trust anchor.
 
 metadata({
 	name = "rust",
@@ -63,6 +66,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:clang",
 					"pacman:cmake",
 					"pacman:compiler-rt",
@@ -136,11 +140,9 @@ function prepare()
 	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-prepared") then
 		return
 	end
-	local tarball = "rustc-" .. version .. "-src.tar.xz"
 	cmd(
 		[[
 		curl -sSfL --retry 3 --retry-all-errors "https://static.rust-lang.org/dist/rustc-$VER-src.tar.xz" -o "rustc-$VER-src.tar.xz"
-		curl -sSfL --retry 3 --retry-all-errors "https://static.rust-lang.org/dist/rustc-$VER-src.tar.xz.asc" -o "rustc-$VER-src.tar.xz.asc"
 		echo "$SHA512  rustc-$VER-src.tar.xz" | sha512sum -c -
 		curl -sSfL --retry 3 --retry-all-errors \
 			"https://github.com/llvm/llvm-project/releases/download/llvmorg-$LLVM_VER/llvm-project-$LLVM_VER.src.tar.xz" \
@@ -149,10 +151,6 @@ function prepare()
 	]],
 		opts
 	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Arch Linux's patches (system stage0, LLVM targets, lld, linkers and
 	-- library directories), the LLVM sources in place of the bundled
 	-- submodule, and the build configuration.
