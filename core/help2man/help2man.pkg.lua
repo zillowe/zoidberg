@@ -1,8 +1,12 @@
 local version = ZOI.VERSION or "1.49.3"
 -- The hash matches Arch Linux's PKGBUILD and Gentoo's Manifest.
 local sha512 = "5f19fad1e38b0572b63ed8bfd146b717fc22dff3a26641e8b5c8431df13da9574679d9a3407da62790db8a29286694ea1bfd751cba168f475302ad31cce845cf"
--- 87EA44D150D89615E39A3FEEF0DC8E00B28C5995: Brendan O'Dea, help2man's author; listed as a valid key by Arch Linux.
-local signing_keys = { "87EA44D150D89615E39A3FEEF0DC8E00B28C5995" }
+
+-- Upstream signs releases (Brendan O'Dea, help2man's author, key
+-- 87EA44D150D89615E39A3FEEF0DC8E00B28C5995; listed as a valid key by Arch
+-- Linux), but the key is bound only with SHA-1 self-signatures, which Zoi's
+-- verifier (Sequoia's standard policy) rejects. The pinned hash, checked as
+-- above, is the trust anchor.
 
 metadata({
 	name = "help2man",
@@ -35,6 +39,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:curl",
 					"pacman:gcc",
 					"pacman:make",
@@ -58,7 +63,6 @@ dependencies({
 local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
 
 function prepare()
-	local tarball = "help2man-" .. version .. ".tar.xz"
 	cmd(
 		[[
 		fetch() {
@@ -70,22 +74,10 @@ function prepare()
 			return 1
 		}
 		fetch "help2man-$VER.tar.xz" "help2man-$VER.tar.xz"
-		fetch "help2man-$VER.tar.xz.sig" "help2man-$VER.tar.xz.sig"
 		echo "$SHA512  help2man-$VER.tar.xz" | sha512sum -c -
 	]],
 		opts
 	)
-	local verified = false
-	for _, fpr in ipairs(signing_keys) do
-		local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. fpr .. ".asc"
-		if verifySignature(tarball, tarball .. ".sig", key) then
-			verified = true
-			break
-		end
-	end
-	if not verified then
-		error("bad upstream signature on " .. tarball)
-	end
 	cmd([[tar -xf "help2man-$VER.tar.xz"]], opts)
 end
 
