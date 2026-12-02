@@ -63,9 +63,12 @@ local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
 function prepare()
 	cmd(
 		[[
+		# Gentoo's distfile directory is BLAKE2b(file name)[:2]; update it on bumps.
 		fetch() {
 			for base in \
-				"https://download.savannah.gnu.org/releases/lzip"; do
+				"https://download.savannah.gnu.org/releases/lzip" \
+				"https://download-mirror.savannah.gnu.org/releases/lzip" \
+				"https://distfiles.gentoo.org/distfiles/93"; do
 				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "${2:-$1}" && return 0
 			done
 			return 1
