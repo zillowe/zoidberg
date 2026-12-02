@@ -36,6 +36,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:bison",
 					"pacman:clang",
 					"pacman:cmake",
@@ -77,6 +78,8 @@ function prepare()
 			"https://doxygen.nl/files/doxygen-$VER.src.tar.gz" -o "doxygen-$VER.src.tar.gz"
 		echo "$SHA512  doxygen-$VER.src.tar.gz" | sha512sum -c -
 		tar -xf "doxygen-$VER.src.tar.gz"
+		# Around a flex 2.7.9 bug (see the patch).
+		patch -d "doxygen-$VER" -Np1 -i "$PKGLUADIR/patches/0001-scanner-avoid-eof-rule-sharing-an-action.patch"
 	]],
 		opts
 	)

@@ -1,0 +1,22 @@
+Parlex: give the <DefineEnd><<EOF>> rule its own copy of the action
+instead of sharing the next rule's with "|", which flex 2.7.9 cannot
+generate (m4: "end of file in string"; https://github.com/westes/flex/issues/906,
+fixed in later flex releases). The scanner is unchanged.
+
+--- a/src/scanner.l	2026-12-02 00:01:16.864793272 +0300
++++ b/src/scanner.l	2026-12-02 00:01:16.955447392 +0300
+@@ -3007,7 +3007,13 @@
+                                           yyextra->current->name = yytext;
+                                           BEGIN(DefineEnd);
+                                         }
+-<DefineEnd><<EOF>>                      |
++<DefineEnd><<EOF>>                      {
++                                          //printf("End define: doc=%s docFile=%s docLine=%d\n",qPrint(yyextra->current->doc),qPrint(yyextra->current->docFile),yyextra->current->docLine);
++                                          lineCount(yyscanner);
++                                          yyextra->current_root->moveToSubEntryAndRefresh(yyextra->current);
++                                          initEntry(yyscanner);
++                                          BEGIN(yyextra->lastDefineContext);
++                                        }
+ <DefineEnd>\n                           {
+                                           //printf("End define: doc=%s docFile=%s docLine=%d\n",qPrint(yyextra->current->doc),qPrint(yyextra->current->docFile),yyextra->current->docLine);
+                                           lineCount(yyscanner);
