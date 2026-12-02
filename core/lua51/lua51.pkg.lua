@@ -35,6 +35,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:curl",
 					"pacman:gcc",
 					"pacman:make",
@@ -81,7 +82,9 @@ function build()
 	cmd(
 		[[
 		cd "lua-$VER"
-		make MYCFLAGS="-O2 -fPIC" linux
+		# Arch Linux's patch takes CFLAGS from the environment, as makepkg
+		# sets it; the shared library needs position-independent code.
+		CFLAGS="-O2 -Wall -fPIC" make MYCFLAGS="-fPIC" linux
 	]],
 		opts
 	)
