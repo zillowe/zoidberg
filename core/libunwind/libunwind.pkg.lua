@@ -1,10 +1,12 @@
 local version = ZOI.VERSION or "1.8.3"
 local sha512 = "732c9b74635cf4e65bc90fd5b9a4b90fe5968c7fcce6cc704295038f0d41b848f78a59d725e813072e78df72ff8fc77001096abdfb9ef1c73e3bd82433987679"
 -- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
--- Release signing key (Stephen M. Webb, a libunwind maintainer); listed as a valid key by Arch Linux.
-local signing_keys = {
-	"42FA3D4C00D0AA116C3F45DAA4CCF616E0FF69D2", -- Stephen M. Webb, a libunwind maintainer
-}
+
+-- Upstream signs releases (Stephen M. Webb, a libunwind maintainer, key
+-- 42FA3D4C00D0AA116C3F45DAA4CCF616E0FF69D2; listed as a valid key by Arch
+-- Linux), but the key is bound only with SHA-1 self-signatures, which Zoi's
+-- verifier (Sequoia's standard policy) rejects. The pinned hash, checked as
+-- above, is the trust anchor.
 
 metadata({
 	name = "libunwind",
@@ -38,6 +40,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:autoconf",
 					"pacman:automake",
 					"pacman:curl",
@@ -65,26 +68,13 @@ dependencies({
 local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "libunwind-" .. version } }
 
 function prepare()
-	local tarball = "libunwind-" .. version .. ".tar.gz"
 	cmd(
 		[[
 		curl -sSfL --retry 3 --retry-all-errors "https://github.com/libunwind/libunwind/releases/download/v$VER/libunwind-$VER.tar.gz" -o "libunwind-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "https://github.com/libunwind/libunwind/releases/download/v$VER/libunwind-$VER.tar.gz.asc" -o "libunwind-$VER.tar.gz.asc"
 		echo "$SHA512  libunwind-$VER.tar.gz" | sha512sum -c -
 	]],
 		opts
 	)
-	local verified = false
-	for _, fpr in ipairs(signing_keys) do
-		local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. fpr .. ".asc"
-		if verifySignature(tarball, tarball .. ".asc", key) then
-			verified = true
-			break
-		end
-	end
-	if not verified then
-		error("bad upstream signature on " .. tarball)
-	end
 	cmd(
 		[[
 		tar -xf "libunwind-$VER.tar.gz"
