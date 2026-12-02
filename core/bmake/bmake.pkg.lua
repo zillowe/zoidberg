@@ -40,6 +40,8 @@ dependencies({
 			source = {
 				required = {
 					"pacman:base-devel",
+					-- The unit tests boot-strap runs (varname-dot-make-jobs) use bc.
+					"pacman:bc",
 					"pacman:curl",
 					"pacman:gcc",
 					"pacman:make",
