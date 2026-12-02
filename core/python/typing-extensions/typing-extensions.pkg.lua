@@ -32,6 +32,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:curl",
 					"pacman:python",
 					"pacman:python-build",
@@ -69,7 +70,7 @@ function build()
 	cmd(
 		[[
 		cd "typing_extensions-$VER"
-		python -m build --wheel --no-isolation
+		python -m build --wheel --no-isolation --skip-dependency-check
 	]],
 		opts
 	)
