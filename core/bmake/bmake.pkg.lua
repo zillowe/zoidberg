@@ -1,10 +1,12 @@
 local version = ZOI.VERSION or "20260912"
 local sha512 = "d85d3622478b9ff3fa68740e3e36895003b922a25a123e35993e52ad8ebf5a07ea018b786016f5f6a1a5cd0eb4a956f829b99f02485eade2cfc2918e7206791f"
 -- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
--- Release signing key (Simon J. Gerraty, bmake's maintainer); listed as a valid key by Arch Linux.
-local signing_keys = {
-	"7E228507C26D8DC164F531BFBA54C8AF755A2A99", -- Simon J. Gerraty, bmake's maintainer
-}
+
+-- Upstream signs releases (Simon J. Gerraty, bmake's maintainer, key
+-- 7E228507C26D8DC164F531BFBA54C8AF755A2A99; listed as a valid key by Arch
+-- Linux), but the signature holds a malformed MPI, which Zoi's verifier
+-- (Sequoia) refuses to parse. The pinned hash, checked as above, is the trust
+-- anchor.
 
 metadata({
 	name = "bmake",
@@ -37,6 +39,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"pacman:base-devel",
 					"pacman:curl",
 					"pacman:gcc",
 					"pacman:make",
@@ -56,26 +59,13 @@ dependencies({
 local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "bmake" } }
 
 function prepare()
-	local tarball = "bmake-" .. version .. ".tar.gz"
 	cmd(
 		[[
 		curl -sSfL --retry 3 --retry-all-errors "https://www.crufty.net/ftp/pub/sjg/bmake-$VER.tar.gz" -o "bmake-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "https://www.crufty.net/ftp/pub/sjg/bmake-$VER.tar.gz.asc" -o "bmake-$VER.tar.gz.asc"
 		echo "$SHA512  bmake-$VER.tar.gz" | sha512sum -c -
 	]],
 		opts
 	)
-	local verified = false
-	for _, fpr in ipairs(signing_keys) do
-		local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. fpr .. ".asc"
-		if verifySignature(tarball, tarball .. ".asc", key) then
-			verified = true
-			break
-		end
-	end
-	if not verified then
-		error("bad upstream signature on " .. tarball)
-	end
 	cmd(
 		[[
 		tar -xf "bmake-$VER.tar.gz"
