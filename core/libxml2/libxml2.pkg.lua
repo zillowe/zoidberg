@@ -41,6 +41,10 @@ dependencies({
 				required = {
 					"pacman:base-devel",
 					"pacman:curl",
+					-- As Arch Linux: the Python bindings are generated from
+					-- doxygen's XML output; docbook-xsl makes the man pages.
+					"pacman:docbook-xsl",
+					"pacman:doxygen",
 					"pacman:gcc",
 					"pacman:icu",
 					"pacman:meson",
