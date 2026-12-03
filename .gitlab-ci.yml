@@ -11,9 +11,6 @@ variables:
   # The Docker executor otherwise checks out with umask 0000, leaving every
   # repository file world-writable, and packages copied those modes.
   FF_DISABLE_UMASK_FOR_DOCKER_EXECUTOR: "true"
-  # Linux jobs run on Parlex Linux, built from this registry's own packages,
-  # with the Zoi it ships.
-  PARLEX_IMAGE: "registry.gitlab.com/zillowe/zillowex/parlex/linux/images:latest"
 
 .gpg_setup: &gpg_setup
   - |
@@ -36,13 +33,8 @@ variables:
     fi
 
 .common_before_script: &common_before_script
-  # TEMPORARY: the newest Zoi release, until the Parlex image ships a Zoi
-  # whose --pure builds can fetch sources (the sandbox DNS fix, released
-  # after 1.29.32). Then drop this line and the PATH export, and use the
-  # image's Zoi again.
   - curl -fsSL https://zillowe.pages.dev/scripts/zoi/install.sh | bash
   - export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"
-  - zoi --version
   - zoi sync
   - *gpg_setup
 
@@ -57,18 +49,20 @@ variables:
 
 registry-audit:
   stage: lint
-  image: $PARLEX_IMAGE
+  image: archlinux:latest
   before_script:
+    - pacman -Syu --noconfirm curl git bash gnupg coreutils
     - *common_before_script
   script:
     - zoi reg check
 
 metadata-generation:
   stage: metagen
-  image: $PARLEX_IMAGE
+  image: archlinux:latest
   rules:
     - if: "$CI_COMMIT_MESSAGE !~ /Security: Update metadata index/"
   before_script:
+    - pacman -Syu --noconfirm curl git bash gnupg coreutils
     - *common_before_script
   script:
     - |
@@ -107,10 +101,11 @@ metadata-generation:
 
 generate-child:
   stage: generate
-  image: $PARLEX_IMAGE
+  image: archlinux:latest
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   before_script:
+    - pacman -Syu --noconfirm curl git bash coreutils awk jq
     - *common_before_script
   script:
     - *detect_changes
@@ -174,7 +169,7 @@ generate-child:
             "build-$TARGET-$PKG_ID:" \
             "  stage: build" \
             "  timeout: 3h" \
-            "  image: $PARLEX_IMAGE" \
+            "  image: archlinux:latest" \
             "  tags:" \
             "    - $TAG" \
             "  variables:" \
@@ -183,11 +178,10 @@ generate-child:
             "    PKG_VERSION: \"$PKG_VERSION\"" \
             "  before_script:" \
             "    - |" \
+            "      pacman -Syu --noconfirm curl git bash gnupg zstd coreutils jq bubblewrap binutils" \
             "      git config --system --add safe.directory '*'" \
-            "      # TEMPORARY, as in .common_before_script: the newest Zoi release." \
             "      curl -fsSL https://zillowe.pages.dev/scripts/zoi/install.sh | bash" \
             '      export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"' \
-            "      zoi --version" \
             "      zoi sync" \
             '      if [ -n "$GPG_PRIVATE_KEY" ]; then mkdir -p .gnupg; export GNUPGHOME="$(pwd)/.gnupg"; chmod 700 .gnupg; echo "allow-loopback-pinentry" > .gnupg/gpg-agent.conf; echo "pinentry-mode loopback" > .gnupg/gpg.conf; echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --pinentry-mode loopback --import; gpgconf --kill gpg-agent; GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep "^sec" | cut -d: -f5 | head -n 1); echo "$GPG_KEY_ID" > gpg_key_id.txt; fi' \
             '      unset GPG_PRIVATE_KEY' \
@@ -202,10 +196,9 @@ generate-child:
             '      # to tens of thousands of lines, past the 4 MiB job log limit,' \
             '      # hiding the build error. pipefail keeps a failed build failing.' \
             '      set -o pipefail' \
-            '      # --pure: the build, prepare() included, sees only @core/base:dev' \
-            '      # and its declared zoi: dependencies, in a sysroot. --keep-zsa' \
-            '      # keeps the source bundle it made, for publishing.' \
-            '      zoi package build "$PKG_FILE" --pure --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG | sed "/^  Included fetch: /d"' \
+            '      zoi package build "$PKG_FILE" --install-deps --platform "$ZOI_BUILD_PLATFORM" --method native -o built_packages $SIGN_ARG | sed "/^  Included fetch: /d"' \
+            '      echo "Bundling .zsa for $PKG_FILE..."' \
+            '      zoi package bundle "$PKG_FILE" -o built_packages | sed "/^  Included fetch: /d"' \
             '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json)' \
             '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
             '      PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")' \
