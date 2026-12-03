@@ -16,7 +16,7 @@ metadata({
 	name = "rust",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Systems programming language focused on safety, speed and concurrency",
 	website = "https://www.rust-lang.org/",
 	git = "https://github.com/rust-lang/rust",
@@ -66,26 +66,23 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:clang",
-					"pacman:cmake",
-					"pacman:compiler-rt",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:libffi",
-					"pacman:libgit2",
-					"pacman:libssh2",
-					"pacman:lld",
-					"pacman:llvm",
-					"pacman:ninja",
-					"pacman:openssl",
-					"pacman:patch",
-					"pacman:perl",
-					"pacman:python",
-					-- Rust is built with Rust (the stage0 compiler).
-					"pacman:rust",
-					"pacman:sqlite",
-					"pacman:zlib",
+					"zoi:@core/llvm:clang",
+					"zoi:@core/cmake",
+					"zoi:@core/llvm:compiler-rt",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libffi",
+					"zoi:@core/libgit2",
+					"zoi:@core/libssh2",
+					"zoi:@core/llvm:lld",
+					"zoi:@core/llvm",
+					"zoi:@core/ninja",
+					"zoi:@core/openssl",
+					"zoi:@core/patch",
+					"zoi:@core/perl",
+					"zoi:@core/python",
+					"zoi:@core/sqlite",
+					"zoi:@core/zlib",
 				},
 			},
 		},
@@ -160,6 +157,10 @@ function prepare()
 		tar -xf "llvm-project-$LLVM_VER.src.tar.xz"
 		cd "rustc-$VER-src"
 		for p in "$PKGLUADIR"/patches/*.patch; do
+			# Only for a system stage0 compiler, see bootstrap.toml.
+			case "$p" in
+			*/0003-bootstrap-workaround-for-system-stage0.patch) continue ;;
+			esac
 			patch -Np1 -i "$p"
 		done
 		rm -rf src/llvm-project
