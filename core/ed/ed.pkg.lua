@@ -10,7 +10,7 @@ metadata({
 	name = "ed",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A POSIX-compliant line-oriented text editor",
 	website = "https://www.gnu.org/software/ed/ed.html",
