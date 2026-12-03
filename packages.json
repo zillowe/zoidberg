@@ -13595,7 +13595,7 @@
       "repo_type": "official",
       "version": "1.100.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Systems programming language focused on safety, speed and concurrency",
       "scope": "system",
       "scopes": [
