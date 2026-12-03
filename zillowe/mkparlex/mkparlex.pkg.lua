@@ -1,8 +1,8 @@
 -- mkparlex is versioned with the Parlex images it builds: each release is
 -- the vYYYY.MM.DD tag of the images repository, so the package carries the
--- profiles that built that release's ISO.
-local version = ZOI.VERSION or "2026.12.01"
-local sha512 = "462e793bb8a59999dcb42d759b00b23c014924538cc33fa33bde1381a89bd17c8d40b7b81089533baabb45a5643ab20f88aeeafe8b6a4bfb9b3af36ea513b109"
+-- profiles that built that release's images.
+local version = ZOI.VERSION or "2026.12.03"
+local sha512 = "e3fef2244cec647f725ff49bca5184d52bbd5c8d65d5436d9a04beef458b4e8ca28ba049955fec93edeb77b7c87f10a8a0835836f30dbc273c523d78be608e2d"
 local archive = "https://gitlab.com/zillowe/zillowex/parlex/linux/images/-/archive/v"
 	.. version
 	.. "/images-v"
@@ -14,7 +14,7 @@ metadata({
 	repo = "zillowe",
 	version = version,
 	revision = "1",
-	description = "Builds Parlex Linux images (the live ISO, BIOS and UEFI) from Zoidberg packages",
+	description = "Builds Parlex Linux images (the live ISO, BIOS and UEFI, and container root filesystems) from Zoidberg packages",
 	website = "https://gitlab.com/zillowe/zillowex/parlex/linux/images",
 	git = "https://gitlab.com/zillowe/zillowex/parlex/linux/images.git",
 	license = "Apache-2.0",
@@ -61,6 +61,10 @@ dependencies({
 			"zoi:@core/util-linux:main",
 			"zoi:@core/zoi:main",
 		},
+		optional = {
+			"zoi:@core/tar:main: for mkparlex rootfs",
+			"zoi:@core/zstd: for mkparlex rootfs",
+		},
 	},
 })
 
@@ -104,6 +108,7 @@ function test()
 		test "$("$ROOT/usr/bin/mkparlex" --version)" = "mkparlex $VER"
 		test -f "$ROOT/usr/share/mkparlex/profiles/live/system.lua"
 		test -f "$ROOT/usr/share/mkparlex/profiles/live/grub.cfg"
+		test -f "$ROOT/usr/share/mkparlex/profiles/container/system.lua"
 	]],
 		opts
 	)
