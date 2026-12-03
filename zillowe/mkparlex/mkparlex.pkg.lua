@@ -13,7 +13,7 @@ metadata({
 	name = "mkparlex",
 	repo = "zillowe",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Builds Parlex Linux images (the live ISO, BIOS and UEFI, and container root filesystems) from Zoidberg packages",
 	website = "https://gitlab.com/zillowe/zillowex/parlex/linux/images",
 	git = "https://gitlab.com/zillowe/zillowex/parlex/linux/images.git",
