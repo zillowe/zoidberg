@@ -64,14 +64,14 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:gcc",
-					"pacman:libpcap",
-					"pacman:libxcrypt",
-					"pacman:make",
-					"pacman:openssl",
-					"pacman:pkgconf",
-					"pacman:systemd",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libpcap",
+					"zoi:@core/libxcrypt",
+					"zoi:@core/make",
+					"zoi:@core/openssl",
+					"zoi:@core/pkgconf",
+					"zoi:@core/systemd",
 				},
 			},
 		},

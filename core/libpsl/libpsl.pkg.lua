@@ -34,13 +34,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:libidn2",
-					"pacman:libunistring",
-					"pacman:make",
-					"pacman:python",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libidn2",
+					"zoi:@core/libunistring",
+					"zoi:@core/make",
+					"zoi:@core/python",
 				},
 			},
 		},

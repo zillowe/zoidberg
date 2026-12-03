@@ -35,11 +35,11 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:meson",
-					"pacman:ninja",
-					"pacman:python",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/meson",
+					"zoi:@core/ninja",
+					"zoi:@core/python",
 				},
 			},
 		},

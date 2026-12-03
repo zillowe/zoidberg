@@ -47,14 +47,14 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:gcc",
-					"pacman:libcap",
-					"pacman:libxcrypt",
-					"pacman:make",
-					"pacman:ncurses",
-					"pacman:pam",
-					"pacman:readline",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libcap",
+					"zoi:@core/libxcrypt",
+					"zoi:@core/make",
+					"zoi:@core/ncurses",
+					"zoi:@core/pam",
+					"zoi:@core/readline",
 				},
 			},
 		},

@@ -43,10 +43,10 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:gcc",
-					"pacman:make",
-					"pacman:oniguruma",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
+					"zoi:@core/oniguruma",
 				},
 			},
 		},

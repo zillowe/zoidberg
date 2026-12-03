@@ -34,12 +34,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
 					-- The build edits generated sources with ed.
-					"pacman:ed",
-					"pacman:gcc",
-					"pacman:make",
-					"pacman:readline",
+					"zoi:@core/curl",
+					"zoi:@core/ed",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
+					"zoi:@core/readline",
 				},
 			},
 		},

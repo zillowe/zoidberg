@@ -37,9 +37,9 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:cmake",
-					"pacman:rust",
+					"zoi:@core/cmake",
+					"zoi:@core/curl",
+					"zoi:@core/rust",
 				},
 			},
 		},

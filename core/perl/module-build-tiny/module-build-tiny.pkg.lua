@@ -32,13 +32,13 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:make",
-					"pacman:perl",
-					"pacman:perl-cpan-requirements-dynamic",
-					"pacman:perl-extutils-config",
-					"pacman:perl-extutils-helpers",
-					"pacman:perl-extutils-installpaths",
+					"zoi:@core/curl",
+					"zoi:@core/make",
+					"zoi:@core/perl",
+					"zoi:@core/perl/cpan-requirements-dynamic",
+					"zoi:@core/perl/extutils-config",
+					"zoi:@core/perl/extutils-helpers",
+					"zoi:@core/perl/extutils-installpaths",
 				},
 			},
 		},

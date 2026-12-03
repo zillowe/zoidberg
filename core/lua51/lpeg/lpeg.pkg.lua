@@ -37,13 +37,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:make",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
 					-- Lua 5.1 headers; the module has the Lua 5.1 ABI that
 					-- LuaJIT loads.
-					"pacman:lua51",
+					"zoi:@core/lua51",
 				},
 			},
 		},

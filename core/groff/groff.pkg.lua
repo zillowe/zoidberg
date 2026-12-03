@@ -50,15 +50,14 @@ dependencies({
 			source = {
 				required = {
 					-- Arch packaging assumes the base-devel group
-					"pacman:base-devel",
-					"pacman:bison",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:gettext",
-					"pacman:m4",
-					"pacman:make",
-					"pacman:perl",
-					"pacman:texinfo",
+					"zoi:@core/bison",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/gettext",
+					"zoi:@core/m4",
+					"zoi:@core/make",
+					"zoi:@core/perl",
+					"zoi:@core/texinfo",
 				},
 			},
 		},

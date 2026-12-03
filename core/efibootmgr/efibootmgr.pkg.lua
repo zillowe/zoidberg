@@ -39,12 +39,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:efivar",
-					"pacman:gcc",
-					"pacman:make",
-					"pacman:pkgconf",
-					"pacman:popt",
+					"zoi:@core/curl",
+					"zoi:@core/efivar",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
+					"zoi:@core/pkgconf",
+					"zoi:@core/popt",
 				},
 			},
 		},

@@ -40,14 +40,13 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:autoconf",
-					"pacman:automake",
-					"pacman:base-devel",
-					"pacman:curl",
-					"pacman:device-mapper",
-					"pacman:gcc",
-					"pacman:make",
-					"pacman:patch",
+					"zoi:@core/autoconf",
+					"zoi:@core/automake",
+					"zoi:@core/curl",
+					"zoi:@core/device-mapper",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
+					"zoi:@core/patch",
 				},
 			},
 		},

@@ -36,9 +36,9 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:libxml2",
-					"pacman:unzip",
+					"zoi:@core/curl",
+					"zoi:@core/libxml2",
+					"zoi:@main/unzip",
 				},
 			},
 		},

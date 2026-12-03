@@ -35,12 +35,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:autoconf",
-					"pacman:automake",
-					"pacman:gcc",
-					"pacman:libedit",
-					"pacman:make",
+					"zoi:@core/autoconf",
+					"zoi:@core/automake",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libedit",
+					"zoi:@core/make",
 				},
 			},
 		},

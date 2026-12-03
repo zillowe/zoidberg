@@ -74,19 +74,18 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
 					-- Headers for kbd's dlopen()ed decompressors. Configure
 					-- enables bzip2 whenever libbz2 links, so bzlib.h must exist.
-					"pacman:bzip2",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:gzip",
-					"pacman:make",
-					"pacman:pam",
-					"pacman:pkgconf",
-					"pacman:xz",
-					"pacman:zlib",
-					"pacman:zstd",
+					"zoi:@core/bzip2",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/gzip",
+					"zoi:@core/make",
+					"zoi:@core/pam",
+					"zoi:@core/pkgconf",
+					"zoi:@core/xz",
+					"zoi:@core/zlib",
+					"zoi:@core/zstd",
 				},
 			},
 		},

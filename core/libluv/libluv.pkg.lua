@@ -38,13 +38,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:cmake",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:libuv",
-					"pacman:luajit",
-					"pacman:ninja",
+					"zoi:@core/cmake",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libuv",
+					"zoi:@core/luajit",
+					"zoi:@core/ninja",
 				},
 			},
 		},

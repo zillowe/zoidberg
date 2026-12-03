@@ -39,16 +39,15 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:liburing",
-					"pacman:meson",
-					"pacman:ninja",
-					"pacman:numactl",
-					"pacman:pkgconf",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/liburing",
+					"zoi:@core/meson",
+					"zoi:@core/ninja",
+					"zoi:@core/numactl",
+					"zoi:@core/pkgconf",
 					-- udev.pc, for the udev rules directory
-					"pacman:systemd",
+					"zoi:@core/systemd",
 				},
 			},
 		},

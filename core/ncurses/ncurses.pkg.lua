@@ -44,12 +44,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:autoconf-archive",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:make",
-					"pacman:patch",
-					"pacman:tar",
+					"zoi:@core/autoconf-archive",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
+					"zoi:@core/patch",
+					"zoi:@core/tar",
 				},
 			},
 		},

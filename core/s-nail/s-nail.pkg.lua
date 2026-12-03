@@ -42,12 +42,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:gcc",
-					"pacman:krb5",
-					"pacman:libidn2",
-					"pacman:make",
-					"pacman:openssl",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/krb5",
+					"zoi:@core/libidn2",
+					"zoi:@core/make",
+					"zoi:@core/openssl",
 				},
 			},
 		},

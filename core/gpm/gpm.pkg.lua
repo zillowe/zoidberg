@@ -48,10 +48,10 @@ dependencies({
 			source = {
 				required = {
 					-- autoconf, automake, libtool and texinfo for autogen.sh
-					"pacman:base-devel",
-					"pacman:gcc",
-					"pacman:make",
-					"pacman:ncurses",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
+					"zoi:@core/ncurses",
 				},
 			},
 		},

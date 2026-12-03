@@ -32,10 +32,10 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:python",
-					"pacman:python-build",
-					"pacman:python-installer",
+					"zoi:@core/curl",
+					"zoi:@core/python",
+					"zoi:@core/python/build",
+					"zoi:@core/python/installer",
 				},
 			},
 		},

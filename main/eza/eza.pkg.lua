@@ -39,11 +39,11 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:libgit2",
-					"pacman:lowdown",
-					"pacman:pkgconf",
-					"pacman:rust",
+					"zoi:@core/curl",
+					"zoi:@core/libgit2",
+					"zoi:@core/lowdown",
+					"zoi:@core/pkgconf",
+					"zoi:@core/rust",
 				},
 			},
 		},

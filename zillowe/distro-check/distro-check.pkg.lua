@@ -40,7 +40,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
+					"zoi:@core/curl",
 				},
 			},
 		},

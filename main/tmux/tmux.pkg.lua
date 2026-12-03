@@ -36,14 +36,14 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:gcc",
-					"pacman:libevent",
-					"pacman:libutempter",
-					"pacman:make",
-					"pacman:ncurses",
-					"pacman:pkgconf",
-					"pacman:systemd",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libevent",
+					"zoi:@core/libutempter",
+					"zoi:@core/make",
+					"zoi:@core/ncurses",
+					"zoi:@core/pkgconf",
+					"zoi:@core/systemd",
 				},
 			},
 		},

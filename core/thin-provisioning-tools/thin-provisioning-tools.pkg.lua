@@ -62,14 +62,13 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
 					-- bindgen (the devicemapper crate) needs libclang.
-					"pacman:clang",
-					"pacman:curl",
-					"pacman:device-mapper",
-					"pacman:pkgconf",
-					"pacman:rust",
-					"pacman:systemd",
+					"zoi:@core/llvm:clang",
+					"zoi:@core/curl",
+					"zoi:@core/device-mapper",
+					"zoi:@core/pkgconf",
+					"zoi:@core/rust",
+					"zoi:@core/systemd",
 				},
 			},
 		},

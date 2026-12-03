@@ -37,15 +37,14 @@ dependencies({
 			source = {
 				required = {
 					-- Arch packaging assumes the base-devel group
-					"pacman:base-devel",
-					"pacman:autoconf",
-					"pacman:automake",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:libtool",
-					"pacman:make",
-					"pacman:po4a",
-					"pacman:systemd",
+					"zoi:@core/autoconf",
+					"zoi:@core/automake",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libtool",
+					"zoi:@core/make",
+					"zoi:@core/po4a",
+					"zoi:@core/systemd",
 				},
 			},
 		},

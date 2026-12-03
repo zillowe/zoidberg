@@ -36,9 +36,9 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:clang",
-					"pacman:curl",
-					"pacman:rust",
+					"zoi:@core/llvm:clang",
+					"zoi:@core/curl",
+					"zoi:@core/rust",
 				},
 			},
 		},

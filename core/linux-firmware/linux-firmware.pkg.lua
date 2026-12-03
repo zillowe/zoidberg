@@ -64,14 +64,14 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:libarchive",
-					"pacman:make",
-					"pacman:parallel",
-					"pacman:rdfind",
-					"pacman:tar",
-					"pacman:xz",
-					"pacman:zstd",
+					"zoi:@core/curl",
+					"zoi:@core/libarchive",
+					"zoi:@core/make",
+					"zoi:@core/parallel",
+					"zoi:@core/rdfind",
+					"zoi:@core/tar",
+					"zoi:@core/xz",
+					"zoi:@core/zstd",
 				},
 			},
 		},

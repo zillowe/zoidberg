@@ -35,12 +35,11 @@ dependencies({
 			source = {
 				required = {
 					-- Arch packaging assumes the base-devel group
-					"pacman:base-devel",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:make",
-					"pacman:tar",
-					"pacman:xz",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
+					"zoi:@core/tar",
+					"zoi:@core/xz",
 				},
 			},
 		},

@@ -44,8 +44,8 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:zig",
-					"pacman:git",
+					"zoi:@core/zig",
+					"zoi:@core/git",
 				},
 			},
 		},

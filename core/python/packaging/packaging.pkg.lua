@@ -35,12 +35,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:python",
-					"pacman:python-build",
-					"pacman:python-flit-core",
-					"pacman:python-installer",
-					"pacman:tar",
+					"zoi:@core/curl",
+					"zoi:@core/python",
+					"zoi:@core/python/build",
+					"zoi:@core/python/flit-core",
+					"zoi:@core/python/installer",
+					"zoi:@core/tar",
 				},
 			},
 		},

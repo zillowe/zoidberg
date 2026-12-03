@@ -32,9 +32,9 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:asciidoc",
-					"pacman:coreutils",
-					"pacman:p11-kit",
+					"zoi:@core/asciidoc",
+					"zoi:@core/coreutils",
+					"zoi:@core/p11-kit",
 				},
 			},
 		},

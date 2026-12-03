@@ -33,12 +33,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:libthai",
-					"pacman:make",
-					"pacman:perl",
-					"pacman:perl-mime-charset",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libthai",
+					"zoi:@core/make",
+					"zoi:@core/perl",
+					"zoi:@core/perl/mime-charset",
 				},
 			},
 		},

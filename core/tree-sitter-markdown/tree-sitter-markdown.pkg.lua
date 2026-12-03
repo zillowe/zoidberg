@@ -38,13 +38,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:cmake",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:make",
+					"zoi:@core/cmake",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
 					-- Regenerates the parsers from their grammars.
-					"pacman:tree-sitter-cli",
+					"zoi:@core/tree-sitter:cli",
 				},
 			},
 		},

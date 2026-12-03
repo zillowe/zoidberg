@@ -32,9 +32,9 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:openssl",
-					"pacman:python",
+					"zoi:@core/curl",
+					"zoi:@core/openssl",
+					"zoi:@core/python",
 				},
 			},
 		},

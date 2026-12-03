@@ -51,12 +51,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:clang",
-					"pacman:cmake",
-					"pacman:gcc",
-					"pacman:make",
-					"pacman:rust",
+					"zoi:@core/llvm:clang",
+					"zoi:@core/cmake",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
+					"zoi:@core/rust",
 				},
 			},
 		},

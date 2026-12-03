@@ -59,18 +59,17 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:json-c",
-					"pacman:make",
-					"pacman:openssl",
-					"pacman:pkgconf",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/json-c",
+					"zoi:@core/make",
+					"zoi:@core/openssl",
+					"zoi:@core/pkgconf",
 					-- systemd-sysusers and systemd-tmpfiles, which make
 					-- install looks for (as Arch's makedepends).
-					"pacman:systemd",
-					"pacman:tar",
-					"pacman:util-linux-libs",
+					"zoi:@core/systemd",
+					"zoi:@core/tar",
+					"zoi:@core/util-linux:libs",
 				},
 			},
 		},

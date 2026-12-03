@@ -32,11 +32,11 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:python",
-					"pacman:python-build",
-					"pacman:python-installer",
-					"pacman:python-poetry-core",
+					"zoi:@core/curl",
+					"zoi:@core/python",
+					"zoi:@core/python/build",
+					"zoi:@core/python/installer",
+					"zoi:@core/python/poetry-core",
 				},
 			},
 		},

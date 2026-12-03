@@ -36,14 +36,14 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:gcc",
-					"pacman:libcap",
-					"pacman:libnl",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libcap",
+					"zoi:@core/libnl",
 					-- Headers only; libsensors is loaded with dlopen().
-					"pacman:lm_sensors",
-					"pacman:make",
-					"pacman:ncurses",
+					"zoi:@core/lm_sensors",
+					"zoi:@core/make",
+					"zoi:@core/ncurses",
 				},
 			},
 		},

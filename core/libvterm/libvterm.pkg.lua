@@ -38,12 +38,11 @@ dependencies({
 			source = {
 				required = {
 					-- libtool links the library.
-					"pacman:base-devel",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:make",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
 					-- Generates the character tables.
-					"pacman:perl",
+					"zoi:@core/perl",
 				},
 			},
 		},

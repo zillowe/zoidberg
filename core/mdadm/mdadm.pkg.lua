@@ -41,14 +41,13 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:make",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
 					-- The man pages are formatted with man.
-					"pacman:man-db",
-					"pacman:pkgconf",
-					"pacman:systemd",
+					"zoi:@core/man-db",
+					"zoi:@core/pkgconf",
+					"zoi:@core/systemd",
 				},
 			},
 		},

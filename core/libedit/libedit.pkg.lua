@@ -37,13 +37,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:gzip",
-					"pacman:make",
-					"pacman:ncurses",
-					"pacman:tar",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/gzip",
+					"zoi:@core/make",
+					"zoi:@core/ncurses",
+					"zoi:@core/tar",
 				},
 			},
 		},

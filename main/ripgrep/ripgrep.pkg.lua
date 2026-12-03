@@ -37,10 +37,10 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:pcre2",
-					"pacman:pkgconf",
-					"pacman:rust",
+					"zoi:@core/curl",
+					"zoi:@core/pcre2",
+					"zoi:@core/pkgconf",
+					"zoi:@core/rust",
 				},
 			},
 		},

@@ -53,13 +53,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:asciidoc",
-					"pacman:gcc",
-					"pacman:git",
-					"pacman:make",
-					"pacman:nasm",
-					"pacman:python",
+					"zoi:@core/asciidoc",
+					"zoi:@core/gcc",
+					"zoi:@core/git",
+					"zoi:@core/make",
+					"zoi:@core/nasm",
+					"zoi:@core/python",
 				},
 			},
 		},

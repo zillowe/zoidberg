@@ -39,12 +39,11 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
 					-- The unit tests boot-strap runs (varname-dot-make-jobs) use bc.
-					"pacman:bc",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:make",
+					"zoi:@core/bc",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
 				},
 			},
 		},

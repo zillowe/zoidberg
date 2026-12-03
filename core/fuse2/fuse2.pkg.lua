@@ -40,12 +40,11 @@ dependencies({
 			source = {
 				required = {
 					-- autoconf, automake, libtool and gettext for autoreconf
-					"pacman:base-devel",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:make",
-					"pacman:patch",
-					"pacman:pkgconf",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
+					"zoi:@core/patch",
+					"zoi:@core/pkgconf",
 				},
 			},
 		},

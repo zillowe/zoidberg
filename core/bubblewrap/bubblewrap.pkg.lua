@@ -33,15 +33,14 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:bash-completion",
-					"pacman:curl",
-					"pacman:docbook-xsl",
-					"pacman:gcc",
-					"pacman:libcap",
-					"pacman:libxslt",
-					"pacman:meson",
-					"pacman:ninja",
+					"zoi:@core/bash-completion",
+					"zoi:@core/curl",
+					"zoi:@core/docbook-xsl",
+					"zoi:@core/gcc",
+					"zoi:@core/libcap",
+					"zoi:@core/libxslt",
+					"zoi:@core/meson",
+					"zoi:@core/ninja",
 				},
 			},
 		},

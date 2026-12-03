@@ -100,11 +100,11 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:bison",
-					"pacman:flex",
-					"pacman:gcc",
-					"pacman:make",
+					"zoi:@core/bison",
+					"zoi:@core/curl",
+					"zoi:@core/flex",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
 				},
 			},
 		},

@@ -35,13 +35,13 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:asciidoc",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:make",
-					"pacman:perl",
-					"pacman:xmlto",
-					"pacman:zlib",
+					"zoi:@core/asciidoc",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
+					"zoi:@core/perl",
+					"zoi:@core/xmlto",
+					"zoi:@core/zlib",
 				},
 			},
 		},

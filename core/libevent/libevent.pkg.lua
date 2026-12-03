@@ -43,12 +43,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:cmake",
-					"pacman:gcc",
-					"pacman:ninja",
-					"pacman:openssl",
-					"pacman:python",
+					"zoi:@core/cmake",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/ninja",
+					"zoi:@core/openssl",
+					"zoi:@core/python",
 				},
 			},
 		},

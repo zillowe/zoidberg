@@ -39,23 +39,22 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:cmake",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:ninja",
-					"pacman:pkgconf",
+					"zoi:@core/cmake",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/ninja",
+					"zoi:@core/pkgconf",
 					-- Generates the full man page and minifies help.json.
-					"pacman:python",
+					"zoi:@core/python",
 					-- Headers for features fastfetch loads with dlopen() at
 					-- runtime; none of these becomes a hard dependency.
 					-- Graphics, image and desktop-settings features are
 					-- built out (Parlex is headless).
-					"pacman:dbus",
-					"pacman:glib2",
-					"pacman:libelf",
-					"pacman:lua",
-					"pacman:sqlite",
+					"zoi:@core/dbus",
+					"zoi:@core/glib2",
+					"zoi:@core/elfutils:libelf",
+					"zoi:@core/lua",
+					"zoi:@core/sqlite",
 				},
 			},
 		},

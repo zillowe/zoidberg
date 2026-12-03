@@ -39,10 +39,10 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:gcc",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
 					-- Go is built with Go (GOROOT_BOOTSTRAP).
-					"pacman:go",
+					"zoi:@core/go",
 				},
 			},
 		},

@@ -32,14 +32,14 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:python",
-					"pacman:python-build",
-					"pacman:python-installer",
-					"pacman:python-hatchling",
-					"pacman:python-hatch-vcs",
-					"pacman:python-hatch-fancy-pypi-readme",
-					"pacman:python-python-sbom",
+					"zoi:@core/curl",
+					"zoi:@core/python",
+					"zoi:@core/python/build",
+					"zoi:@core/python/installer",
+					"zoi:@core/python/hatchling",
+					"zoi:@core/python/hatch-vcs",
+					"zoi:@core/python/hatch-fancy-pypi-readme",
+					"zoi:@core/python/python-sbom",
 				},
 			},
 		},

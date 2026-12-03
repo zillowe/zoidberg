@@ -35,11 +35,11 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:cmake",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:ninja",
-					"pacman:unzip",
+					"zoi:@core/cmake",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/ninja",
+					"zoi:@main/unzip",
 				},
 			},
 		},

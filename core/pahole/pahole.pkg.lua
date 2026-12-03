@@ -52,14 +52,14 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:cmake",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:libelf",
-					"pacman:ninja",
-					"pacman:tar",
-					"pacman:xz",
-					"pacman:zlib",
+					"zoi:@core/cmake",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/elfutils:libelf",
+					"zoi:@core/ninja",
+					"zoi:@core/tar",
+					"zoi:@core/xz",
+					"zoi:@core/zlib",
 				},
 			},
 		},

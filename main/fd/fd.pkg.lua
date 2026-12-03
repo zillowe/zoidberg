@@ -37,9 +37,9 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:jemalloc",
-					"pacman:rust",
+					"zoi:@core/curl",
+					"zoi:@core/jemalloc",
+					"zoi:@core/rust",
 				},
 			},
 		},

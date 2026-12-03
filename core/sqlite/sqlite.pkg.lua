@@ -70,14 +70,14 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:make",
-					"pacman:patch",
-					"pacman:readline",
-					"pacman:tcl",
-					"pacman:unzip",
-					"pacman:zlib",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
+					"zoi:@core/patch",
+					"zoi:@core/readline",
+					"zoi:@core/tcl",
+					"zoi:@main/unzip",
+					"zoi:@core/zlib",
 				},
 			},
 		},

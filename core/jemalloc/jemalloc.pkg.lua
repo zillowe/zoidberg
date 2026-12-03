@@ -40,9 +40,9 @@ dependencies({
 			source = {
 				required = {
 					-- autoconf for autoreconf, as Arch Linux runs it
-					"pacman:base-devel",
-					"pacman:gcc",
-					"pacman:make",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
 				},
 			},
 		},

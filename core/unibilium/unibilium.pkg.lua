@@ -37,12 +37,11 @@ dependencies({
 			source = {
 				required = {
 					-- autoconf, automake and libtool for autoreconf
-					"pacman:base-devel",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:make",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
 					-- pod2man builds the man pages.
-					"pacman:perl",
+					"zoi:@core/perl",
 				},
 			},
 		},

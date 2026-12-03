@@ -37,13 +37,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:curl",
-					"pacman:gcc",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
 					-- Generates the btop(1) man page from manpage.md.
-					"pacman:lowdown",
-					"pacman:make",
-					"pacman:tar",
+					"zoi:@core/lowdown",
+					"zoi:@core/make",
+					"zoi:@core/tar",
 					-- Arch Linux also lists rocm-smi-lib, but its headers are
 					-- only used for a static ROCm build (RSMI_STATIC). The
 					-- default build keeps GPU support and loads NVIDIA's NVML

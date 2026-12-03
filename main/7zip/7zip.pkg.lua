@@ -39,11 +39,11 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:gcc",
-					"pacman:make",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
 					-- Assembles the x86-64 optimised codecs (MY_ASM=uasm).
-					"pacman:uasm",
+					"zoi:@core/uasm",
 				},
 			},
 		},

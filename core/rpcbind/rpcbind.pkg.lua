@@ -42,13 +42,13 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:gcc",
-					"pacman:libtirpc",
-					"pacman:make",
-					"pacman:patch",
-					"pacman:pkgconf",
-					"pacman:systemd",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libtirpc",
+					"zoi:@core/make",
+					"zoi:@core/patch",
+					"zoi:@core/pkgconf",
+					"zoi:@core/systemd",
 				},
 			},
 		},

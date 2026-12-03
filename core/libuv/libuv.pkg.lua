@@ -40,13 +40,12 @@ dependencies({
 			source = {
 				required = {
 					-- autoconf, automake and libtool for autogen.sh
-					"pacman:base-devel",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:make",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
 					-- Builds the man page.
-					"pacman:python-sphinx",
-					"pacman:python-sphinx-copybutton",
+					"zoi:@core/python/sphinx",
+					"zoi:@core/python/sphinx-copybutton",
 				},
 			},
 		},

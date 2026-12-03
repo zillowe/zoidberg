@@ -42,11 +42,11 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:git",
-					"pacman:go",
+					"zoi:@core/curl",
+					"zoi:@core/git",
+					"zoi:@core/go",
 					-- Builds the man pages (make man).
-					"pacman:asciidoctor",
+					"zoi:@core/asciidoctor",
 					-- Not Arch Linux's other makedepends: ronn made the man
 					-- pages before asciidoctor, and go-tools (goimports) is
 					-- for development.

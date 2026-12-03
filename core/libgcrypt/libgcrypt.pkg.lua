@@ -40,13 +40,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:bzip2",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:libgpg-error",
-					"pacman:make",
-					"pacman:tar",
+					"zoi:@core/bzip2",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libgpg-error",
+					"zoi:@core/make",
+					"zoi:@core/tar",
 				},
 			},
 		},

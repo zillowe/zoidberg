@@ -35,7 +35,7 @@ dependencies({
 	build = {
 		types = {
 			source = {
-				required = { "pacman:gawk" },
+				required = { "zoi:@core/curl", "zoi:@core/gawk" },
 			},
 		},
 	},

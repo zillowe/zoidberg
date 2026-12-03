@@ -42,13 +42,13 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:asciidoctor",
-					"pacman:bash-completion",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:make",
-					"pacman:pkgconf",
-					"pacman:rust",
+					"zoi:@core/asciidoctor",
+					"zoi:@core/bash-completion",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/make",
+					"zoi:@core/pkgconf",
+					"zoi:@core/rust",
 				},
 			},
 		},

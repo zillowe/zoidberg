@@ -32,13 +32,13 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:make",
-					"pacman:perl",
-					"pacman:perl-http-date",
-					"pacman:perl-http-message",
-					"pacman:perl-lwp-mediatypes",
-					"pacman:perl-module-build-tiny",
+					"zoi:@core/curl",
+					"zoi:@core/make",
+					"zoi:@core/perl",
+					"zoi:@core/perl/http-date",
+					"zoi:@core/perl/http-message",
+					"zoi:@core/perl/lwp-mediatypes",
+					"zoi:@core/perl/module-build-tiny",
 				},
 			},
 		},

@@ -42,17 +42,17 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
 					-- Its pkg-config file gives the completions directory.
-					"pacman:bash-completion",
-					"pacman:gcc",
-					"pacman:gettext",
-					"pacman:libidn2",
-					"pacman:libxcrypt",
-					"pacman:make",
+					"zoi:@core/bash-completion",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/gettext",
+					"zoi:@core/libidn2",
+					"zoi:@core/libxcrypt",
+					"zoi:@core/make",
 					-- Generates the server tables from the lists.
-					"pacman:perl",
-					"pacman:pkgconf",
+					"zoi:@core/perl",
+					"zoi:@core/pkgconf",
 				},
 			},
 		},

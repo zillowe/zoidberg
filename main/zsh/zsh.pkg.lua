@@ -42,13 +42,13 @@ dependencies({
 			source = {
 				required = {
 					-- autoconf and automake for autoreconf
-					"pacman:base-devel",
-					"pacman:gcc",
-					"pacman:gdbm",
-					"pacman:libcap",
-					"pacman:make",
-					"pacman:ncurses",
-					"pacman:pcre2",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/gdbm",
+					"zoi:@core/libcap",
+					"zoi:@core/make",
+					"zoi:@core/ncurses",
+					"zoi:@core/pcre2",
 				},
 			},
 		},

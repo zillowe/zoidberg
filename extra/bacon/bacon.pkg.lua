@@ -28,7 +28,7 @@ dependencies({
 	build = {
 		types = {
 			source = {
-				required = { "pacman:rust", "pacman:git" },
+				required = { "zoi:@core/rust", "zoi:@core/git" },
 			},
 		},
 	},

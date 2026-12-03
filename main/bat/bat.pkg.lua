@@ -37,12 +37,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:libgit2",
-					"pacman:oniguruma",
-					"pacman:pkgconf",
-					"pacman:rust",
-					"pacman:zlib",
+					"zoi:@core/curl",
+					"zoi:@core/libgit2",
+					"zoi:@core/oniguruma",
+					"zoi:@core/pkgconf",
+					"zoi:@core/rust",
+					"zoi:@core/zlib",
 				},
 			},
 		},

@@ -40,13 +40,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:clang22",
-					"pacman:cmake",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:lld22",
-					"pacman:llvm22",
+					"zoi:@core/llvm22:clang",
+					"zoi:@core/cmake",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/llvm22:lld",
+					"zoi:@core/llvm22",
 				},
 			},
 		},

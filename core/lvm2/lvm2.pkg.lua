@@ -62,19 +62,18 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:bash",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:libaio",
-					"pacman:make",
-					"pacman:pkgconf",
-					"pacman:readline",
-					"pacman:systemd",
+					"zoi:@core/bash",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libaio",
+					"zoi:@core/make",
+					"zoi:@core/pkgconf",
+					"zoi:@core/readline",
+					"zoi:@core/systemd",
 					-- configure records the paths of thin_check and
 					-- cache_check found on the build host.
-					"pacman:thin-provisioning-tools",
-					"pacman:util-linux",
+					"zoi:@core/thin-provisioning-tools",
+					"zoi:@core/util-linux",
 				},
 			},
 		},

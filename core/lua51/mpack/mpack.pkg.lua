@@ -33,10 +33,10 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:libmpack",
-					"pacman:lua51",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libmpack",
+					"zoi:@core/lua51",
 				},
 			},
 		},

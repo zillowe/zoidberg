@@ -39,18 +39,17 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:curl",
+					"zoi:@core/curl",
 					-- As Arch Linux: the Python bindings are generated from
 					-- doxygen's XML output; docbook-xsl makes the man pages.
-					"pacman:docbook-xsl",
-					"pacman:doxygen",
-					"pacman:gcc",
-					"pacman:icu",
-					"pacman:meson",
-					"pacman:ninja",
-					"pacman:python",
-					"pacman:zlib",
+					"zoi:@core/docbook-xsl",
+					"zoi:@core/doxygen",
+					"zoi:@core/gcc",
+					"zoi:@core/icu",
+					"zoi:@core/meson",
+					"zoi:@core/ninja",
+					"zoi:@core/python",
+					"zoi:@core/zlib",
 				},
 			},
 		},

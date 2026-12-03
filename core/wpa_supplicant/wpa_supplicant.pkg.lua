@@ -37,16 +37,16 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:base-devel",
-					"pacman:dbus",
+					"zoi:@core/curl",
+					"zoi:@core/dbus",
 					-- The manual pages are generated from DocBook SGML.
-					"pacman:gcc",
-					"pacman:libnl",
-					"pacman:make",
-					"pacman:openssl",
-					"pacman:perl-sgmls",
-					"pacman:pkgconf",
-					"pacman:readline",
+					"zoi:@core/gcc",
+					"zoi:@core/libnl",
+					"zoi:@core/make",
+					"zoi:@core/openssl",
+					"zoi:@core/perl/sgmls",
+					"zoi:@core/pkgconf",
+					"zoi:@core/readline",
 				},
 			},
 		},
