@@ -33,7 +33,6 @@ metadata({
 		"zfgrep",
 		"zforce",
 		"zgrep",
-		"zless",
 		"zmore",
 		"znew",
 	},
