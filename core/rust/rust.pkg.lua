@@ -16,7 +16,7 @@ metadata({
 	name = "rust",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	description = "Systems programming language focused on safety, speed and concurrency",
 	website = "https://www.rust-lang.org/",
 	git = "https://github.com/rust-lang/rust",
