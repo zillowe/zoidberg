@@ -22,7 +22,7 @@ metadata({
 		name = "Steve Grubb",
 		website = "https://people.redhat.com/sgrubb/libcap-ng/",
 	},
-	bins = { "captest", "filecap", "netcap", "pscap" },
+	bins = { "filecap", "netcap", "pscap" },
 	-- Binaries of sub-packages other than the ones above.
 	sub_bins = {
 		python = {},
