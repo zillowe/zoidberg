@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "1.29.34"
-local sha512 = "9c4e8b253903e9aec94bbb59846cf10576aecb6e7696bb1107327218168999d8dbcadf4bb4fa647ca8c8ce7518c8ef6c9477bc83ddd710c392af2a667a7f73cc"
+local version = ZOI.VERSION or "1.29.35"
+local sha512 = "f98fc47e28150e0f0f57cd4c9afebe1a2baa9229d64fc6c98f2598fb4d075c27efcc91efeeed57496132ce036409b9ffe1ba827c7da200bf63a349ee390a5cdc"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
 -- https://zillowe.pages.dev/keys/zillowe-main.asc.
@@ -60,14 +60,13 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:asciidoctor",
-					"pacman:base-devel",
-					"pacman:clang",
-					"pacman:curl",
-					"pacman:just",
-					"pacman:perl",
-					"pacman:pkgconf",
-					"pacman:rust",
+					"zoi:@core/asciidoctor",
+					"zoi:@core/llvm:clang",
+					"zoi:@core/curl",
+					"zoi:@core/just",
+					"zoi:@core/perl",
+					"zoi:@core/pkgconf",
+					"zoi:@core/rust",
 				},
 			},
 		},
