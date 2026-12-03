@@ -29,8 +29,6 @@ metadata({
 		"auditctl",
 		"auditd",
 		"augenrules",
-		"autrace",
-		"auvirt",
 	},
 	-- Binaries of sub-packages other than the ones above.
 	sub_bins = {
