@@ -15,7 +15,7 @@ metadata({
 	name = "llvm",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Compiler infrastructure",
 	website = "https://llvm.org/",
 	git = "https://github.com/llvm/llvm-project",
@@ -83,26 +83,26 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"pacman:cmake",
-					"pacman:curl",
-					"pacman:gcc",
-					"pacman:libedit",
-					"pacman:libelf",
-					"pacman:libffi",
-					"pacman:libxml2",
-					"pacman:ncurses",
-					"pacman:ninja",
-					"pacman:patch",
-					"pacman:python",
-					"pacman:python-build",
-					"pacman:python-installer",
-					"pacman:python-myst-parser",
-					"pacman:python-setuptools",
-					"pacman:python-sphinx",
-					"pacman:python-wheel",
-					"pacman:xz",
-					"pacman:zlib",
-					"pacman:zstd",
+					"zoi:@core/cmake",
+					"zoi:@core/curl",
+					"zoi:@core/gcc",
+					"zoi:@core/libedit",
+					"zoi:@core/elfutils:libelf",
+					"zoi:@core/libffi",
+					"zoi:@core/libxml2",
+					"zoi:@core/ncurses",
+					"zoi:@core/ninja",
+					"zoi:@core/patch",
+					"zoi:@core/python",
+					"zoi:@core/python/build",
+					"zoi:@core/python/installer",
+					"zoi:@core/python/myst-parser",
+					"zoi:@core/python/setuptools",
+					"zoi:@core/python/sphinx",
+					"zoi:@core/python/wheel",
+					"zoi:@core/xz",
+					"zoi:@core/zlib",
+					"zoi:@core/zstd",
 				},
 			},
 		},
@@ -228,60 +228,6 @@ function prepare()
 	)
 end
 
-function build()
-	-- build() runs again for every sub-package; the first run builds all.
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
-		return
-	end
-	-- Arch Linux's options for the projects built here, without its tests
-	-- (not run here) and the GoogleTest copy installed for them.
-	cmd(
-		[[
-		cd "llvm-project-$VER.src"
-		CFLAGS="${CFLAGS/-g /-g1 }"
-		CXXFLAGS="${CXXFLAGS/-g /-g1 }"
-		cmake -S llvm -B build -G Ninja \
-			-DCMAKE_BUILD_TYPE=Release \
-			-DCMAKE_INSTALL_DOCDIR=share/doc \
-			-DCMAKE_INSTALL_PREFIX=/usr \
-			-DCMAKE_SKIP_INSTALL_RPATH=ON \
-			-DLLVM_BINUTILS_INCDIR=/usr/include \
-			-DLLVM_BUILD_LLVM_DYLIB=ON \
-			-DLLVM_LINK_LLVM_DYLIB=ON \
-			-DLLVM_BUILD_TESTS=OFF \
-			-DLLVM_INCLUDE_TESTS=OFF \
-			-DLLVM_INCLUDE_BENCHMARKS=OFF \
-			-DLLVM_ENABLE_BINDINGS=OFF \
-			-DLLVM_ENABLE_CURL=ON \
-			-DLLVM_ENABLE_FFI=ON \
-			-DLLVM_ENABLE_RTTI=ON \
-			-DLLVM_ENABLE_PROJECTS='clang;clang-tools-extra;lld' \
-			-DLLVM_ENABLE_RUNTIMES='compiler-rt' \
-			-DLLVM_BUILD_DOCS=ON \
-			-DLLVM_ENABLE_SPHINX=ON \
-			-DSPHINX_OUTPUT_HTML=OFF \
-			-DSPHINX_OUTPUT_MAN=ON \
-			-DSPHINX_WARNINGS_AS_ERRORS=OFF \
-			-DLLVM_EXTERNAL_CLANG_TOOLS_EXTRA_SOURCE_DIR="$PWD/clang-tools-extra" \
-			-DLLVM_HOST_TRIPLE=x86_64-pc-linux-gnu \
-			-DLLVM_INSTALL_UTILS=ON \
-			-DLLVM_THIRD_PARTY_DIR="$PWD/third-party" \
-			-DLLVM_USE_PERF=ON \
-			-DPACKAGE_BUGREPORT=https://gitlab.com/zillowe/zillwen/zusty/zoidberg/-/issues \
-			-DCLANG_DEFAULT_PIE_ON_LINUX=ON \
-			-DCLANG_LINK_CLANG_DYLIB=ON \
-			-DLLD_BUILD_SHARED=ON \
-			-DENABLE_LINKER_BUILD_ID=ON \
-			-DCOMPILER_RT_INSTALL_PATH="/usr/lib/clang/${VER%%.*}"
-		ninja -C build
-		cd llvm/utils/lit
-		python -m build --wheel --no-isolation
-		touch "$BUILD_DIR/.zoi-built"
-	]],
-		opts
-	)
-end
-
 -- The install targets for each part, chosen as Arch Linux's
 -- _llvm_components, _clang_components and _lld_components choose them.
 local components = [[
@@ -332,6 +278,69 @@ install_parts() {
 	done
 }
 ]]
+
+function build()
+	-- build() runs again for every sub-package; the first run builds all.
+	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
+		return
+	end
+	-- Arch Linux's options for the projects built here, without its tests
+	-- (not run here) and the GoogleTest copy installed for them.
+	cmd(
+		components .. [[
+		cd "llvm-project-$VER.src"
+		CFLAGS="${CFLAGS/-g /-g1 }"
+		CXXFLAGS="${CXXFLAGS/-g /-g1 }"
+		cmake -S llvm -B build -G Ninja \
+			-DCMAKE_BUILD_TYPE=Release \
+			-DCMAKE_INSTALL_DOCDIR=share/doc \
+			-DCMAKE_INSTALL_PREFIX=/usr \
+			-DCMAKE_SKIP_INSTALL_RPATH=ON \
+			-DLLVM_BINUTILS_INCDIR=/usr/include \
+			-DLLVM_BUILD_LLVM_DYLIB=ON \
+			-DLLVM_LINK_LLVM_DYLIB=ON \
+			-DLLVM_BUILD_TESTS=OFF \
+			-DLLVM_INCLUDE_TESTS=OFF \
+			-DLLVM_INCLUDE_BENCHMARKS=OFF \
+			-DLLVM_ENABLE_BINDINGS=OFF \
+			-DLLVM_ENABLE_CURL=ON \
+			-DLLVM_ENABLE_FFI=ON \
+			-DLLVM_ENABLE_RTTI=ON \
+			-DLLVM_ENABLE_PROJECTS='clang;clang-tools-extra;lld' \
+			-DLLVM_ENABLE_RUNTIMES='compiler-rt' \
+			-DLLVM_BUILD_DOCS=ON \
+			-DLLVM_ENABLE_SPHINX=ON \
+			-DSPHINX_OUTPUT_HTML=OFF \
+			-DSPHINX_OUTPUT_MAN=ON \
+			-DSPHINX_WARNINGS_AS_ERRORS=OFF \
+			-DLLVM_EXTERNAL_CLANG_TOOLS_EXTRA_SOURCE_DIR="$PWD/clang-tools-extra" \
+			-DLLVM_HOST_TRIPLE=x86_64-pc-linux-gnu \
+			-DLLVM_INSTALL_UTILS=ON \
+			-DLLVM_THIRD_PARTY_DIR="$PWD/third-party" \
+			-DLLVM_USE_PERF=ON \
+			-DPACKAGE_BUGREPORT=https://gitlab.com/zillowe/zillwen/zusty/zoidberg/-/issues \
+			-DCLANG_DEFAULT_PIE_ON_LINUX=ON \
+			-DCLANG_LINK_CLANG_DYLIB=ON \
+			-DLLD_BUILD_SHARED=ON \
+			-DENABLE_LINKER_BUILD_ID=ON \
+			-DCOMPILER_RT_INSTALL_PATH="/usr/lib/clang/${VER%%.*}"
+		# As Arch Linux: configure again with the components the packages
+		# install as LLVM_DISTRIBUTION_COMPONENTS. Only then do the CMake
+		# exports (LLVMExports.cmake and Clang's) list just those; otherwise
+		# they also name static libraries that are never installed (LLVM 23's
+		# libLLVMSupportLSP.a), and find_package(LLVM) fails for everything
+		# that uses it, such as rust's compiler-rt build.
+		distribution="$({ llvm_components; clang_components; lld_components; } | sort -u | paste -sd';')"
+		cmake -S llvm -B build -DLLVM_DISTRIBUTION_COMPONENTS="$distribution"
+		ninja -C build
+		cd llvm/utils/lit
+		python -m build --wheel --no-isolation
+		touch "$BUILD_DIR/.zoi-built"
+	]],
+		opts
+	)
+end
+
 
 function package(args)
 	local sub = (args and args.sub) or "main"
