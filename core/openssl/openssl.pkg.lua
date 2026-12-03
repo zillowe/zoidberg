@@ -23,7 +23,6 @@ metadata({
 		website = "https://www.openssl.org",
 	},
 	bins = {
-		"c_rehash",
 		"openssl",
 	},
 	scope = "system",
