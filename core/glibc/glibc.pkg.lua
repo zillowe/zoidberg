@@ -42,7 +42,6 @@ metadata({
 		"locale-gen",
 		"localedef",
 		"makedb",
-		"rpcgen",
 		"sprof",
 	},
 	-- Binaries of sub-packages other than the ones above.
