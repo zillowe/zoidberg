@@ -60,13 +60,14 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/asciidoctor",
-					"zoi:@core/llvm:clang",
-					"zoi:@core/curl",
-					"zoi:@core/just",
-					"zoi:@core/perl",
-					"zoi:@core/pkgconf",
-					"zoi:@core/rust",
+					"pacman:asciidoctor",
+					"pacman:base-devel",
+					"pacman:clang",
+					"pacman:curl",
+					"pacman:just",
+					"pacman:perl",
+					"pacman:pkgconf",
+					"pacman:rust",
 				},
 			},
 		},
