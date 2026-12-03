@@ -219,8 +219,8 @@ generate-child:
             '          rm -f "$OLD_ZPA_TMP"' \
             '        done' \
             '      else echo "No previous version found, skipping delta"; fi' \
-            '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r FILE; do FILENAME=$(basename "$FILE"); echo "Uploading $FILENAME to version $PKG_VERSION..."; curl --fail --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$FILE" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PKG_VERSION}/${FILENAME}"; done' \
-            '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r FILE; do FILENAME=$(basename "$FILE"); echo "Updating latest pointer for $FILENAME..."; curl --fail --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$FILE" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/latest/${FILENAME}"; done' \
+            '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r FILE; do FILENAME=$(basename "$FILE"); echo "Uploading $FILENAME to version $PKG_VERSION..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$FILE" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PKG_VERSION}/${FILENAME}"; done' \
+            '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r FILE; do FILENAME=$(basename "$FILE"); echo "Updating latest pointer for $FILENAME..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$FILE" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/latest/${FILENAME}"; done' \
             '      echo "Pruning old versions for ${PKG_ID_UPLOAD} (keeping last 3)..."' \
             '      VERSIONS_JSON=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
             '      ALL_VERSIONS=$(echo "$VERSIONS_JSON" | jq -r ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\") | .version" | uniq)' \
@@ -311,8 +311,8 @@ generate-child:
             '          rm -f "$OLD_ZPA_TMP"' \
             '        done' \
             '      else echo "No previous version found, skipping delta"; fi' \
-            '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r FILE; do FILENAME=$(basename "$FILE"); echo "Uploading $FILENAME to version $PKG_VERSION..."; curl --fail --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$FILE" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PKG_VERSION}/${FILENAME}"; done' \
-            '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r FILE; do FILENAME=$(basename "$FILE"); echo "Updating latest pointer for $FILENAME..."; curl --fail --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$FILE" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/latest/${FILENAME}"; done' \
+            '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r FILE; do FILENAME=$(basename "$FILE"); echo "Uploading $FILENAME to version $PKG_VERSION..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$FILE" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PKG_VERSION}/${FILENAME}"; done' \
+            '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r FILE; do FILENAME=$(basename "$FILE"); echo "Updating latest pointer for $FILENAME..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$FILE" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/latest/${FILENAME}"; done' \
             '      echo "Pruning old versions for ${PKG_ID_UPLOAD} (keeping last 3)..."' \
             '      VERSIONS_JSON=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
             '      ALL_VERSIONS=$(echo "$VERSIONS_JSON" | jq -r ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\") | .version" | uniq)' \
@@ -417,9 +417,9 @@ generate-child:
             '      Get-ChildItem -Path built_packages -Filter "${PkgName}-*" | ForEach-Object {' \
             '        $FileName = $_.Name' \
             '        Write-Host "Uploading $FileName to version $env:PKG_VERSION..."' \
-            '        curl.exe --fail --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file $_.FullName "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PkgIdUpload}/${env:PKG_VERSION}/$FileName"' \
+            '        curl.exe --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file $_.FullName "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PkgIdUpload}/${env:PKG_VERSION}/$FileName"' \
             '        Write-Host "Updating latest pointer for $FileName..."' \
-            '        curl.exe --fail --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file $_.FullName "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PkgIdUpload}/latest/$FileName"' \
+            '        curl.exe --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file $_.FullName "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PkgIdUpload}/latest/$FileName"' \
             '      }' \
             '      Write-Host "Pruning old versions for $PkgIdUpload (keeping last 3)..."' \
             '      $VersionsJsonRaw2 = curl.exe --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=$PkgIdUpload&package_type=generic&per_page=100&sort=desc&order_by=created_at"' \
