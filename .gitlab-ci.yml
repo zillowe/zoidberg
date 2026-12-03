@@ -49,7 +49,11 @@ variables:
 
 .detect_changes: &detect_changes
   - |
-    if [ "$CI_COMMIT_BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+    # CHANGED_SINCE (a commit, set when running a pipeline by hand) builds what
+    # changed since then, such as the packages of a push whose pipeline failed.
+    if [ -n "${CHANGED_SINCE:-}" ]; then
+      CHANGED_FILES=$(git diff --name-only "$CHANGED_SINCE" "$CI_COMMIT_SHA" -- '*.pkg.lua')
+    elif [ "$CI_COMMIT_BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
       CHANGED_FILES=$(find . -name "*.pkg.lua" -not -path "*/.*")
     else
       CHANGED_FILES=$(git diff-tree --no-commit-id --name-only -r $CI_COMMIT_BEFORE_SHA $CI_COMMIT_SHA | grep "\.pkg\.lua$" || true)
@@ -142,6 +146,81 @@ generate-child:
         "  GIT_DEPTH: \"0\"" \
         '  FF_DISABLE_UMASK_FOR_DOCKER_EXECUTOR: "true"' \
         "" > generated/child.yml
+      # The Linux build job, written once: each package's job extends it with
+      # its runner tag and variables (a full copy per job made child.yml too
+      # large for GitLab once a push touched hundreds of packages).
+      printf '%s\n' \
+        ".linux-build:" \
+        "  stage: build" \
+        "  timeout: 3h" \
+        "  image: $PARLEX_IMAGE" \
+        "  before_script:" \
+        "    - |" \
+        "      git config --system --add safe.directory '*'" \
+        "      # TEMPORARY, as in .common_before_script: the newest Zoi release." \
+        "      curl -fsSL https://zillowe.pages.dev/scripts/zoi/install.sh | bash" \
+        '      export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"' \
+        "      zoi --version" \
+        "      zoi sync --full-history" \
+        '      if [ -n "$GPG_PRIVATE_KEY" ]; then mkdir -p .gnupg; export GNUPGHOME="$(pwd)/.gnupg"; chmod 700 .gnupg; echo "allow-loopback-pinentry" > .gnupg/gpg-agent.conf; echo "pinentry-mode loopback" > .gnupg/gpg.conf; echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --pinentry-mode loopback --import; gpgconf --kill gpg-agent; GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep "^sec" | cut -d: -f5 | head -n 1); echo "$GPG_KEY_ID" > gpg_key_id.txt; fi' \
+        '      unset GPG_PRIVATE_KEY' \
+        '      if [ -n "$GPG_PASSWORD" ]; then export GPG_PASSWORD=$(echo "$GPG_PASSWORD" | base32 -d); fi' \
+        "  script:" \
+        "    - |" \
+        '      mkdir -p built_packages' \
+        '      GPG_KEY_ID=$(cat gpg_key_id.txt 2>/dev/null || echo "")' \
+        '      SIGN_ARG=""; [ -n "$GPG_KEY_ID" ] && SIGN_ARG="--sign $GPG_KEY_ID"' \
+        '      echo "Building $PKG_FILE for $ZOI_BUILD_PLATFORM..."' \
+        '      # Zoi lists every bundled file; vendored crates and Go modules run' \
+        '      # to tens of thousands of lines, past the 4 MiB job log limit,' \
+        '      # hiding the build error. pipefail keeps a failed build failing.' \
+        '      set -o pipefail' \
+        '      # --pure: the build, prepare() included, sees only @core/base:dev' \
+        '      # and its declared zoi: dependencies, in a sysroot. --keep-zsa' \
+        '      # keeps the source bundle it made, for publishing.' \
+        '      zoi package build "$PKG_FILE" --pure --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG | sed "/^  Included fetch: /d"' \
+        '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json)' \
+        '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
+        '      PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")' \
+        '      if [ -z "$PKG_REPO" ] || [ "$PKG_REPO" = "null" ]; then PKG_ID_UPLOAD="$PKG_NAME"; else PKG_ID_UPLOAD="$(echo "$PKG_REPO" | tr "/" ".").$PKG_NAME"; fi' \
+        '      echo "Generating .zdelta for $PKG_FILE ($ZOI_BUILD_PLATFORM)..."' \
+        '      VERSIONS_JSON_TMP=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
+        '      PREV_VERSION=$(echo "$VERSIONS_JSON_TMP" | jq -r --arg V "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and .version != \$V) | .version" | head -n 1)' \
+        '      if [ -n "$PREV_VERSION" ]; then' \
+        '        find built_packages -name "${PKG_NAME}-${PKG_VERSION}-${ZOI_BUILD_PLATFORM}*.zpa" | while read -r NEW_ZPA; do' \
+        '          NEW_ZPA_NAME=$(basename "$NEW_ZPA")' \
+        '          PREV_ZPA_NAME=$(echo "$NEW_ZPA_NAME" | sed "s/${PKG_NAME}-${PKG_VERSION}-/${PKG_NAME}-${PREV_VERSION}-/")' \
+        '          DELTA_OUT="built_packages/${NEW_ZPA_NAME%.zpa}.zdelta"' \
+        '          OLD_ZPA_TMP=$(mktemp --suffix=.zpa 2>/dev/null || mktemp /tmp/old-XXXXXX.zpa)' \
+        '          if curl --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o "$OLD_ZPA_TMP" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PREV_VERSION}/${PREV_ZPA_NAME}"; then' \
+        '            DELTA_SIGN_ARG=""; [ -n "$GPG_KEY_ID" ] && DELTA_SIGN_ARG="--sign $GPG_KEY_ID"' \
+        '            zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Delta generation failed for $NEW_ZPA_NAME, continuing without .zdelta"' \
+        '          else echo "No previous archive for $PREV_ZPA_NAME, skipping delta"; fi' \
+        '          rm -f "$OLD_ZPA_TMP"' \
+        '        done' \
+        '      else echo "No previous version found, skipping delta"; fi' \
+        '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r FILE; do FILENAME=$(basename "$FILE"); echo "Uploading $FILENAME to version $PKG_VERSION..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$FILE" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PKG_VERSION}/${FILENAME}"; done' \
+        '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r FILE; do FILENAME=$(basename "$FILE"); echo "Updating latest pointer for $FILENAME..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$FILE" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/latest/${FILENAME}"; done' \
+        '      echo "Pruning old versions for ${PKG_ID_UPLOAD} (keeping last 3)..."' \
+        '      VERSIONS_JSON=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
+        '      ALL_VERSIONS=$(echo "$VERSIONS_JSON" | jq -r ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\") | .version" | uniq)' \
+        '      KEEP_VERSIONS=$(echo "$ALL_VERSIONS" | head -n 3)' \
+        '      for V in $ALL_VERSIONS; do' \
+        '        if ! echo "$KEEP_VERSIONS" | grep -q "^$V$"; then' \
+        '          echo "Deleting old version $V...";' \
+        '          PACKAGE_ID=$(echo "$VERSIONS_JSON" | jq -r ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version == \"$V\") | .id" | head -n 1);' \
+        '          curl --request DELETE --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/${PACKAGE_ID}";' \
+        '        fi;' \
+        '      done' \
+        "  artifacts:" \
+        "    paths:" \
+        "      - built_packages/*.hash" \
+        "      - built_packages/*.size" \
+        "      - built_packages/*.files" \
+        "      - built_packages/*.sig" \
+        "    expire_in: 1 day" \
+        "" >> generated/child.yml
+      JOBS=0
 
       for PKG_FILE in $CHANGED_FILES; do
         if [ ! -f "$PKG_FILE" ]; then continue; fi
@@ -171,82 +250,16 @@ generate-child:
           ARCH=${TARGET#linux-}
           CI_TAG=$(echo "$PKG_JSON" | jq -r ".ci.tags[\"$TARGET\"] // .ci.tags[\"linux\"] // empty")
           TAG="${CI_TAG:-saas-linux-small-$ARCH}"
+          JOBS=$((JOBS + 1))
           printf '%s\n' \
             "build-$TARGET-$PKG_ID:" \
-            "  stage: build" \
-            "  timeout: 3h" \
-            "  image: $PARLEX_IMAGE" \
+            "  extends: .linux-build" \
             "  tags:" \
             "    - $TAG" \
             "  variables:" \
             "    PKG_FILE: \"$PKG_FILE\"" \
             "    ZOI_BUILD_PLATFORM: \"$TARGET\"" \
             "    PKG_VERSION: \"$PKG_VERSION\"" \
-            "  before_script:" \
-            "    - |" \
-            "      git config --system --add safe.directory '*'" \
-            "      # TEMPORARY, as in .common_before_script: the newest Zoi release." \
-            "      curl -fsSL https://zillowe.pages.dev/scripts/zoi/install.sh | bash" \
-            '      export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"' \
-            "      zoi --version" \
-            "      zoi sync --full-history" \
-            '      if [ -n "$GPG_PRIVATE_KEY" ]; then mkdir -p .gnupg; export GNUPGHOME="$(pwd)/.gnupg"; chmod 700 .gnupg; echo "allow-loopback-pinentry" > .gnupg/gpg-agent.conf; echo "pinentry-mode loopback" > .gnupg/gpg.conf; echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --pinentry-mode loopback --import; gpgconf --kill gpg-agent; GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep "^sec" | cut -d: -f5 | head -n 1); echo "$GPG_KEY_ID" > gpg_key_id.txt; fi' \
-            '      unset GPG_PRIVATE_KEY' \
-            '      if [ -n "$GPG_PASSWORD" ]; then export GPG_PASSWORD=$(echo "$GPG_PASSWORD" | base32 -d); fi' \
-            "  script:" \
-            "    - |" \
-            '      mkdir -p built_packages' \
-            '      GPG_KEY_ID=$(cat gpg_key_id.txt 2>/dev/null || echo "")' \
-            '      SIGN_ARG=""; [ -n "$GPG_KEY_ID" ] && SIGN_ARG="--sign $GPG_KEY_ID"' \
-            '      echo "Building $PKG_FILE for $ZOI_BUILD_PLATFORM..."' \
-            '      # Zoi lists every bundled file; vendored crates and Go modules run' \
-            '      # to tens of thousands of lines, past the 4 MiB job log limit,' \
-            '      # hiding the build error. pipefail keeps a failed build failing.' \
-            '      set -o pipefail' \
-            '      # --pure: the build, prepare() included, sees only @core/base:dev' \
-            '      # and its declared zoi: dependencies, in a sysroot. --keep-zsa' \
-            '      # keeps the source bundle it made, for publishing.' \
-            '      zoi package build "$PKG_FILE" --pure --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG | sed "/^  Included fetch: /d"' \
-            '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json)' \
-            '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
-            '      PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")' \
-            '      if [ -z "$PKG_REPO" ] || [ "$PKG_REPO" = "null" ]; then PKG_ID_UPLOAD="$PKG_NAME"; else PKG_ID_UPLOAD="$(echo "$PKG_REPO" | tr "/" ".").$PKG_NAME"; fi' \
-            '      echo "Generating .zdelta for $PKG_FILE ($ZOI_BUILD_PLATFORM)..."' \
-            '      VERSIONS_JSON_TMP=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
-            '      PREV_VERSION=$(echo "$VERSIONS_JSON_TMP" | jq -r --arg V "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and .version != \$V) | .version" | head -n 1)' \
-            '      if [ -n "$PREV_VERSION" ]; then' \
-            '        find built_packages -name "${PKG_NAME}-${PKG_VERSION}-${ZOI_BUILD_PLATFORM}*.zpa" | while read -r NEW_ZPA; do' \
-            '          NEW_ZPA_NAME=$(basename "$NEW_ZPA")' \
-            '          PREV_ZPA_NAME=$(echo "$NEW_ZPA_NAME" | sed "s/${PKG_NAME}-${PKG_VERSION}-/${PKG_NAME}-${PREV_VERSION}-/")' \
-            '          DELTA_OUT="built_packages/${NEW_ZPA_NAME%.zpa}.zdelta"' \
-            '          OLD_ZPA_TMP=$(mktemp --suffix=.zpa 2>/dev/null || mktemp /tmp/old-XXXXXX.zpa)' \
-            '          if curl --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o "$OLD_ZPA_TMP" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PREV_VERSION}/${PREV_ZPA_NAME}"; then' \
-            '            DELTA_SIGN_ARG=""; [ -n "$GPG_KEY_ID" ] && DELTA_SIGN_ARG="--sign $GPG_KEY_ID"' \
-            '            zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Delta generation failed for $NEW_ZPA_NAME, continuing without .zdelta"' \
-            '          else echo "No previous archive for $PREV_ZPA_NAME, skipping delta"; fi' \
-            '          rm -f "$OLD_ZPA_TMP"' \
-            '        done' \
-            '      else echo "No previous version found, skipping delta"; fi' \
-            '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r FILE; do FILENAME=$(basename "$FILE"); echo "Uploading $FILENAME to version $PKG_VERSION..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$FILE" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PKG_VERSION}/${FILENAME}"; done' \
-            '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r FILE; do FILENAME=$(basename "$FILE"); echo "Updating latest pointer for $FILENAME..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$FILE" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/latest/${FILENAME}"; done' \
-            '      echo "Pruning old versions for ${PKG_ID_UPLOAD} (keeping last 3)..."' \
-            '      VERSIONS_JSON=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
-            '      ALL_VERSIONS=$(echo "$VERSIONS_JSON" | jq -r ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\") | .version" | uniq)' \
-            '      KEEP_VERSIONS=$(echo "$ALL_VERSIONS" | head -n 3)' \
-            '      for V in $ALL_VERSIONS; do' \
-            '        if ! echo "$KEEP_VERSIONS" | grep -q "^$V$"; then' \
-            '          echo "Deleting old version $V...";' \
-            '          PACKAGE_ID=$(echo "$VERSIONS_JSON" | jq -r ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version == \"$V\") | .id" | head -n 1);' \
-            '          curl --request DELETE --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/${PACKAGE_ID}";' \
-            '        fi;' \
-            '      done' \
-            "  artifacts:" \
-            "    paths:" \
-            "      - built_packages/*.hash" \
-            "      - built_packages/*.size" \
-            "      - built_packages/*.files" \
-            "      - built_packages/*.sig" \
-            "    expire_in: 1 day" \
             "" >> generated/child.yml
         done
 
@@ -267,6 +280,7 @@ generate-child:
         for TARGET in $MACOS_TARGET_LIST; do
           CI_TAG=$(echo "$PKG_JSON" | jq -r ".ci.tags[\"$TARGET\"] // .ci.tags[\"macos\"] // empty")
           TAG="${CI_TAG:-saas-macos-medium-m1}"
+          JOBS=$((JOBS + 1))
           printf '%s\n' \
             "build-$TARGET-$PKG_ID:" \
             "  stage: build" \
@@ -360,6 +374,7 @@ generate-child:
         for TARGET in $WIN_TARGET_LIST; do
           CI_TAG=$(echo "$PKG_JSON" | jq -r ".ci.tags[\"$TARGET\"] // .ci.tags[\"windows\"] // empty")
           TAG="${CI_TAG:-saas-windows-medium-amd64}"
+          JOBS=$((JOBS + 1))
           printf '%s\n' \
             "build-$TARGET-$PKG_ID:" \
             "  stage: build" \
@@ -451,7 +466,7 @@ generate-child:
             "" >> generated/child.yml
         done
       done
-      if [ "$(wc -l < generated/child.yml)" -le 8 ]; then
+      if [ "$JOBS" -eq 0 ]; then
         printf '%s\n' \
           "noop:" \
           "  stage: build" \
