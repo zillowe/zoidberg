@@ -23,7 +23,7 @@ metadata({
 		name = "Mark Nudelman",
 		website = "https://www.greenwoodsoftware.com/less/",
 	},
-	bins = { "less", "lessecho", "lesskey" },
+	bins = { "less" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
