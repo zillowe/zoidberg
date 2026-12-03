@@ -1952,7 +1952,7 @@
       "repo_type": "official",
       "version": "1.22.6",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A POSIX-compliant line-oriented text editor",
       "scope": "system",
       "scopes": [
@@ -16798,7 +16798,7 @@
       "repo_type": "official",
       "version": "2026.12.03.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Builds Parlex Linux images (the live ISO, BIOS and UEFI, and container root filesystems) from Zoidberg packages",
       "scope": "system",
       "scopes": [
