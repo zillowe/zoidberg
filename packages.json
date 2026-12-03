@@ -16796,10 +16796,10 @@
     "@zillowe/mkparlex": {
       "repo": "zillowe",
       "repo_type": "official",
-      "version": "2026.12.01",
+      "version": "2026.12.03",
       "epoch": 0,
       "revision": "1",
-      "description": "Builds Parlex Linux images (the live ISO, BIOS and UEFI) from Zoidberg packages",
+      "description": "Builds Parlex Linux images (the live ISO, BIOS and UEFI, and container root filesystems) from Zoidberg packages",
       "scope": "system",
       "scopes": [
         "system"
@@ -16816,7 +16816,9 @@
           "zoi:@core/grep",
           "zoi:@core/sed",
           "zoi:@core/util-linux:main",
-          "zoi:@core/zoi:main"
+          "zoi:@core/zoi:main",
+          "zoi:@core/tar:main: for mkparlex rootfs",
+          "zoi:@core/zstd: for mkparlex rootfs"
         ],
         "build": [
           {
