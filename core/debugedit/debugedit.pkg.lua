@@ -8,7 +8,7 @@ metadata({
 	name = "debugedit",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "Tool to mangle source locations in .debug files",
 	website = "https://sourceware.org/debugedit/",
@@ -87,13 +87,17 @@ function prepare()
 	if not verifySignature(tarball, tarball .. ".sig", key) then
 		error("bad upstream signature on " .. tarball)
 	end
-	-- The patch turns configure's hard error on a missing dwz into a
-	-- warning, so configure has to be regenerated.
+	-- The patches turn configure's hard errors on a missing dwz and a
+	-- missing gdb-add-index into warnings, so configure has to be
+	-- regenerated. Zoidberg has no gdb (Arch Linux makes debugedit depend
+	-- on it); find-debuginfo only runs gdb-add-index for --gdb-index and
+	-- reports its absence itself.
 	cmd(
 		[[
 		tar -xf "debugedit-$VER.tar.xz"
 		cd "debugedit-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/remove-dwz.patch"
+		patch -Np1 -i "$PKGLUADIR/patches/optional-gdb-add-index.patch"
 		autoreconf -fiv
 	]],
 		opts

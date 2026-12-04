@@ -1,0 +1,12 @@
+diff --git a/configure.ac b/configure.ac
+--- a/configure.ac
++++ b/configure.ac
+@@ -68,7 +68,7 @@
+ 
+ AC_CHECK_PROG([HAS_GDB_ADD_INDEX], [gdb-add-index], [yes], [no])
+ if test x$HAS_GDB_ADD_INDEX = xno; then
+-  AC_MSG_ERROR([gdb-add-index needed by find-debuginfo])
++  AC_MSG_WARN([gdb-add-index needed by find-debuginfo])
+ fi
+ 
+ AC_CHECK_PROG([HAS_EU_ELFLINT], [eu-elflint], [yes], [no])
