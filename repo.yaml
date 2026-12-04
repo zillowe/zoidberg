@@ -31,6 +31,8 @@ delta:
 pgp:
   - name: zillowe-main
     key: https://zillowe.pages.dev/keys/zillowe-main.asc
+  - name: zillowe-main-pq
+    key: https://zillowe.pages.dev/keys/zillowe-main-pq.asc
 repos:
   - name: core
     type: official
