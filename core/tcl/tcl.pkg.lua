@@ -11,7 +11,7 @@ metadata({
 	name = "tcl",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Powerful, easy-to-learn dynamic programming language",
 	website = "https://www.tcl-lang.org/",
@@ -83,7 +83,11 @@ function prepare()
 end
 
 function build()
-	-- Options as Arch. Arch builds with -j1.
+	-- Options as Arch, plus --disable-zipfs. Arch builds with -j1.
+	-- Tcl 9 otherwise installs its script library (init.tcl, encodings, ...)
+	-- only as a zip appended to libtcl9.x.so, and stripping the library
+	-- drops it, leaving a tclsh that cannot start. Without zipfs the
+	-- library is installed as files in /usr/lib/tcl<branch>.
 	cmd(
 		[[
 		cd "tcl$VER/unix"
@@ -91,7 +95,8 @@ function build()
 			--prefix=/usr \
 			--mandir=/usr/share/man \
 			--enable-threads \
-			--enable-64bit
+			--enable-64bit \
+			--disable-zipfs
 		make -j1
 	]],
 		opts
@@ -122,13 +127,15 @@ function package()
 end
 
 function test()
-	-- tclsh loads its init.tcl from /usr/lib/tcl<version>.
+	-- tclsh loads its init.tcl from /usr/lib/tcl<branch>; it has to start
+	-- and run a script with the staged library.
 	cmd(
 		[[
 		test -x "$ROOT/usr/bin/tclsh"
-		find "$ROOT/usr/lib" -name init.tcl | grep -q .
+		test -f "$ROOT/usr/lib/tcl$BRANCH/init.tcl"
+		test "$(echo 'puts [info patchlevel]' | LD_LIBRARY_PATH="$ROOT/usr/lib" TCL_LIBRARY="$ROOT/usr/lib/tcl$BRANCH" "$ROOT/usr/bin/tclsh$BRANCH")" = "$VER"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end
