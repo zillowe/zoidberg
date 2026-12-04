@@ -1456,7 +1456,7 @@
       "repo_type": "official",
       "version": "5.4",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "Tool to mangle source locations in .debug files",
       "scope": "system",
       "scopes": [
@@ -3820,7 +3820,7 @@
       "repo_type": "official",
       "version": "2.0.7",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "XML to PO and back again",
       "scope": "system",
       "scopes": [
@@ -3841,6 +3841,7 @@
             "packages": [
               "zoi:@core/curl",
               "zoi:@core/libxml2",
+              "zoi:@core/libxml2:python",
               "zoi:@core/make",
               "zoi:@core/patch",
               "zoi:@core/python"
@@ -14766,7 +14767,7 @@
       "repo_type": "official",
       "version": "9.2.1202",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Vi Improved, a highly configurable, improved version of the vi text editor",
       "scope": "system",
       "scopes": [
@@ -14784,8 +14785,7 @@
           "zoi:@core/ncurses",
           "zoi:@core/zlib",
           "zoi:@core/perl: Perl language support",
-          "zoi:@core/python: Python language support",
-          "zoi:@core/tcl: Tcl language support"
+          "zoi:@core/python: Python language support"
         ],
         "build": [
           {
@@ -14803,8 +14803,7 @@
               "zoi:@core/lua",
               "zoi:@core/perl",
               "zoi:@core/python",
-              "zoi:@core/ruby",
-              "zoi:@core/tcl"
+              "zoi:@core/ruby"
             ]
           }
         ],
