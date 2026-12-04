@@ -11,7 +11,7 @@ metadata({
 	name = "vim",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Vi Improved, a highly configurable, improved version of the vi text editor",
 	website = "https://www.vim.org",
@@ -58,7 +58,10 @@ dependencies({
 					"zoi:@core/perl",
 					"zoi:@core/python",
 					"zoi:@core/ruby",
-					"zoi:@core/tcl",
+					-- No Tcl: vim's Tcl interface does not build against
+					-- Tcl 9 (it uses _ANSI_ARGS_ and TCL_CHANNEL_VERSION_2,
+					-- both removed), and Zoidberg's Tcl is 9. Arch Linux
+					-- still ships Tcl 8.6.
 				},
 			},
 		},
@@ -75,7 +78,6 @@ dependencies({
 		optional = {
 			"zoi:@core/perl: Perl language support",
 			"zoi:@core/python: Python language support",
-			"zoi:@core/tcl: Tcl language support",
 		},
 	},
 })
@@ -129,7 +131,7 @@ function build()
 			--enable-python3interp=dynamic \
 			--enable-rubyinterp=dynamic \
 			--enable-luainterp=dynamic \
-			--enable-tclinterp=dynamic \
+			--disable-tclinterp \
 			--disable-canberra
 		make
 	]],
