@@ -166,7 +166,10 @@ generate-child:
         '      # Zoi 1.30+ signs by itself from a key file instead of through gpg; the' \
         '      # file stays outside the checkout, where build sandboxes cannot see it.' \
         '      if [ -n "$GPG_PRIVATE_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$GPG_PRIVATE_KEY" | base32 -d > "$ZOI_KEY_DIR/key.pgp"); fi' \
-        '      unset GPG_PRIVATE_KEY' \
+        '      # The post-quantum key (ML-DSA-87+Ed448, zillowe-main-pq) has its own passphrase.' \
+        '      if [ -n "$ZOI_PQ_SIGNING_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$ZOI_PQ_SIGNING_KEY" | base32 -d > "$ZOI_KEY_DIR/key-pq.pgp"); fi' \
+        '      unset GPG_PRIVATE_KEY ZOI_PQ_SIGNING_KEY' \
+        '      if [ -n "$ZOI_PQ_SIGNING_PASSWORD" ]; then export ZOI_PQ_SIGNING_PASSWORD=$(echo "$ZOI_PQ_SIGNING_PASSWORD" | base32 -d); fi' \
         '      if [ -n "$GPG_PASSWORD" ]; then export GPG_PASSWORD=$(echo "$GPG_PASSWORD" | base32 -d); fi' \
         "  script:" \
         "    - |" \
@@ -174,7 +177,10 @@ generate-child:
         '      GPG_KEY_ID=$(cat gpg_key_id.txt 2>/dev/null || echo "")' \
         '      # A Zoi with `zoi pgp generate` takes key files for --sign; an older one a gpg key ID.' \
         '      ZOI_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/key.pgp"' \
+        '      ZOI_PQ_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/key-pq.pgp"' \
         '      SIGN_KEY=""; if zoi pgp generate --help >/dev/null 2>&1 && [ -s "$ZOI_KEY_FILE" ]; then SIGN_KEY="$ZOI_KEY_FILE"; elif [ -n "$GPG_KEY_ID" ]; then SIGN_KEY="$GPG_KEY_ID"; fi' \
+        '      # Both signatures in one: older Zoi verifies the classical one, newer the post-quantum one.' \
+        '      if [ "$SIGN_KEY" = "$ZOI_KEY_FILE" ] && [ -s "$ZOI_PQ_KEY_FILE" ]; then SIGN_KEY="$ZOI_KEY_FILE,$ZOI_PQ_KEY_FILE#ZOI_PQ_SIGNING_PASSWORD"; fi' \
         '      SIGN_ARG=""; [ -n "$SIGN_KEY" ] && SIGN_ARG="--sign $SIGN_KEY"' \
         '      echo "Building $PKG_FILE for $ZOI_BUILD_PLATFORM..."' \
         '      # Zoi lists every bundled file; vendored crates and Go modules run' \
@@ -314,7 +320,10 @@ generate-child:
             '      # Zoi 1.30+ signs by itself from a key file instead of through gpg; the' \
             '      # file stays outside the checkout, where build sandboxes cannot see it.' \
             '      if [ -n "$GPG_PRIVATE_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$GPG_PRIVATE_KEY" | base32 -d > "$ZOI_KEY_DIR/key.pgp"); fi' \
-            '      unset GPG_PRIVATE_KEY' \
+            '      # The post-quantum key (ML-DSA-87+Ed448, zillowe-main-pq) has its own passphrase.' \
+            '      if [ -n "$ZOI_PQ_SIGNING_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$ZOI_PQ_SIGNING_KEY" | base32 -d > "$ZOI_KEY_DIR/key-pq.pgp"); fi' \
+            '      unset GPG_PRIVATE_KEY ZOI_PQ_SIGNING_KEY' \
+            '      if [ -n "$ZOI_PQ_SIGNING_PASSWORD" ]; then export ZOI_PQ_SIGNING_PASSWORD=$(echo "$ZOI_PQ_SIGNING_PASSWORD" | base32 -d); fi' \
             '      if [ -n "$GPG_PASSWORD" ]; then export GPG_PASSWORD=$(echo "$GPG_PASSWORD" | base32 -d); fi' \
             "  script:" \
             "    - |" \
@@ -322,7 +331,10 @@ generate-child:
             '      GPG_KEY_ID=$(cat gpg_key_id.txt 2>/dev/null || echo "")' \
             '      # A Zoi with `zoi pgp generate` takes key files for --sign; an older one a gpg key ID.' \
             '      ZOI_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/key.pgp"' \
+            '      ZOI_PQ_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/key-pq.pgp"' \
             '      SIGN_KEY=""; if zoi pgp generate --help >/dev/null 2>&1 && [ -s "$ZOI_KEY_FILE" ]; then SIGN_KEY="$ZOI_KEY_FILE"; elif [ -n "$GPG_KEY_ID" ]; then SIGN_KEY="$GPG_KEY_ID"; fi' \
+            '      # Both signatures in one: older Zoi verifies the classical one, newer the post-quantum one.' \
+            '      if [ "$SIGN_KEY" = "$ZOI_KEY_FILE" ] && [ -s "$ZOI_PQ_KEY_FILE" ]; then SIGN_KEY="$ZOI_KEY_FILE,$ZOI_PQ_KEY_FILE#ZOI_PQ_SIGNING_PASSWORD"; fi' \
             '      SIGN_ARG=""; [ -n "$SIGN_KEY" ] && SIGN_ARG="--sign $SIGN_KEY"' \
             '      echo "Building $PKG_FILE for $ZOI_BUILD_PLATFORM..."' \
             '      # Zoi lists every bundled file; vendored crates and Go modules run' \
@@ -433,6 +445,13 @@ generate-child:
             '        $ZoiKeyFile = bash -c '\''d="$HOME/.zoi-signing-$CI_JOB_ID"; mkdir -p "$d"; chmod 700 "$d"; (umask 077; echo "$GPG_PRIVATE_KEY" | base32 -d > "$d/key.pgp"); cygpath -w "$d/key.pgp"'\''' \
             '        $ZoiKeyFile | Out-File -FilePath zoi_key_path.txt -NoNewline' \
             '      }' \
+            '      if ($env:ZOI_PQ_SIGNING_KEY) {' \
+            '        $ZoiPqKeyFile = bash -c '\''d="$HOME/.zoi-signing-$CI_JOB_ID"; mkdir -p "$d"; chmod 700 "$d"; (umask 077; echo "$ZOI_PQ_SIGNING_KEY" | base32 -d > "$d/key-pq.pgp"); cygpath -w "$d/key-pq.pgp"'\''' \
+            '        $ZoiPqKeyFile | Out-File -FilePath zoi_pq_key_path.txt -NoNewline' \
+            '      }' \
+            '      if ($env:ZOI_PQ_SIGNING_PASSWORD) {' \
+            '        $env:ZOI_PQ_SIGNING_PASSWORD = bash -c "echo $env:ZOI_PQ_SIGNING_PASSWORD | base32 -d"' \
+            '      }' \
             '      if ($env:GPG_PASSWORD) {' \
             '        $env:GPG_PASSWORD = bash -c "echo $env:GPG_PASSWORD | base32 -d"' \
             '      }' \
@@ -443,6 +462,8 @@ generate-child:
             '      $ZoiKeyFile = if (Test-Path zoi_key_path.txt) { Get-Content zoi_key_path.txt } else { "" }' \
             '      zoi pgp generate --help *> $null; $TakesKeyFiles = ($LASTEXITCODE -eq 0)' \
             '      $SignKey = if ($TakesKeyFiles -and $ZoiKeyFile -and (Test-Path $ZoiKeyFile)) { $ZoiKeyFile } elseif ($GpgKeyId) { $GpgKeyId } else { "" }' \
+            '      $ZoiPqKeyFile = if (Test-Path zoi_pq_key_path.txt) { Get-Content zoi_pq_key_path.txt } else { "" }' \
+            '      if ($SignKey -eq $ZoiKeyFile -and $ZoiPqKeyFile -and (Test-Path $ZoiPqKeyFile)) { $SignKey = "$ZoiKeyFile,$ZoiPqKeyFile#ZOI_PQ_SIGNING_PASSWORD" }' \
             '      # An array, so --sign and the key reach zoi as two arguments.' \
             '      $SignArg = if ($SignKey) { @("--sign", $SignKey) } else { @() }' \
             '      Write-Host "Building $env:PKG_FILE for $env:ZOI_BUILD_PLATFORM..."' \
