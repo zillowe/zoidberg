@@ -163,13 +163,19 @@ generate-child:
         "      zoi --version" \
         "      zoi sync --full-history" \
         '      if [ -n "$GPG_PRIVATE_KEY" ]; then mkdir -p .gnupg; export GNUPGHOME="$(pwd)/.gnupg"; chmod 700 .gnupg; echo "allow-loopback-pinentry" > .gnupg/gpg-agent.conf; echo "pinentry-mode loopback" > .gnupg/gpg.conf; echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --pinentry-mode loopback --import; gpgconf --kill gpg-agent; GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep "^sec" | cut -d: -f5 | head -n 1); echo "$GPG_KEY_ID" > gpg_key_id.txt; fi' \
+        '      # Zoi 1.30+ signs by itself from a key file instead of through gpg; the' \
+        '      # file stays outside the checkout, where build sandboxes cannot see it.' \
+        '      if [ -n "$GPG_PRIVATE_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$GPG_PRIVATE_KEY" | base32 -d > "$ZOI_KEY_DIR/key.pgp"); fi' \
         '      unset GPG_PRIVATE_KEY' \
         '      if [ -n "$GPG_PASSWORD" ]; then export GPG_PASSWORD=$(echo "$GPG_PASSWORD" | base32 -d); fi' \
         "  script:" \
         "    - |" \
         '      mkdir -p built_packages' \
         '      GPG_KEY_ID=$(cat gpg_key_id.txt 2>/dev/null || echo "")' \
-        '      SIGN_ARG=""; [ -n "$GPG_KEY_ID" ] && SIGN_ARG="--sign $GPG_KEY_ID"' \
+        '      # A Zoi with `zoi pgp generate` takes key files for --sign; an older one a gpg key ID.' \
+        '      ZOI_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/key.pgp"' \
+        '      SIGN_KEY=""; if zoi pgp generate --help >/dev/null 2>&1 && [ -s "$ZOI_KEY_FILE" ]; then SIGN_KEY="$ZOI_KEY_FILE"; elif [ -n "$GPG_KEY_ID" ]; then SIGN_KEY="$GPG_KEY_ID"; fi' \
+        '      SIGN_ARG=""; [ -n "$SIGN_KEY" ] && SIGN_ARG="--sign $SIGN_KEY"' \
         '      echo "Building $PKG_FILE for $ZOI_BUILD_PLATFORM..."' \
         '      # Zoi lists every bundled file; vendored crates and Go modules run' \
         '      # to tens of thousands of lines, past the 4 MiB job log limit,' \
@@ -193,7 +199,7 @@ generate-child:
         '          DELTA_OUT="built_packages/${NEW_ZPA_NAME%.zpa}.zdelta"' \
         '          OLD_ZPA_TMP=$(mktemp --suffix=.zpa 2>/dev/null || mktemp /tmp/old-XXXXXX.zpa)' \
         '          if curl --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o "$OLD_ZPA_TMP" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PREV_VERSION}/${PREV_ZPA_NAME}"; then' \
-        '            DELTA_SIGN_ARG=""; [ -n "$GPG_KEY_ID" ] && DELTA_SIGN_ARG="--sign $GPG_KEY_ID"' \
+        '            DELTA_SIGN_ARG=""; [ -n "$SIGN_KEY" ] && DELTA_SIGN_ARG="--sign $SIGN_KEY"' \
         '            zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Delta generation failed for $NEW_ZPA_NAME, continuing without .zdelta"' \
         '          else echo "No previous archive for $PREV_ZPA_NAME, skipping delta"; fi' \
         '          rm -f "$OLD_ZPA_TMP"' \
@@ -305,13 +311,19 @@ generate-child:
             '      export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"' \
             "      zoi sync" \
             '      if [ -n "$GPG_PRIVATE_KEY" ]; then mkdir -p .gnupg; export GNUPGHOME="$(pwd)/.gnupg"; chmod 700 .gnupg; echo "allow-loopback-pinentry" > .gnupg/gpg-agent.conf; echo "pinentry-mode loopback" > .gnupg/gpg.conf; echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --pinentry-mode loopback --import; gpgconf --kill gpg-agent; GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep "^sec" | cut -d: -f5 | head -n 1); echo "$GPG_KEY_ID" > gpg_key_id.txt; fi' \
+            '      # Zoi 1.30+ signs by itself from a key file instead of through gpg; the' \
+            '      # file stays outside the checkout, where build sandboxes cannot see it.' \
+            '      if [ -n "$GPG_PRIVATE_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$GPG_PRIVATE_KEY" | base32 -d > "$ZOI_KEY_DIR/key.pgp"); fi' \
             '      unset GPG_PRIVATE_KEY' \
             '      if [ -n "$GPG_PASSWORD" ]; then export GPG_PASSWORD=$(echo "$GPG_PASSWORD" | base32 -d); fi' \
             "  script:" \
             "    - |" \
             '      mkdir -p built_packages' \
             '      GPG_KEY_ID=$(cat gpg_key_id.txt 2>/dev/null || echo "")' \
-            '      SIGN_ARG=""; [ -n "$GPG_KEY_ID" ] && SIGN_ARG="--sign $GPG_KEY_ID"' \
+            '      # A Zoi with `zoi pgp generate` takes key files for --sign; an older one a gpg key ID.' \
+            '      ZOI_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/key.pgp"' \
+            '      SIGN_KEY=""; if zoi pgp generate --help >/dev/null 2>&1 && [ -s "$ZOI_KEY_FILE" ]; then SIGN_KEY="$ZOI_KEY_FILE"; elif [ -n "$GPG_KEY_ID" ]; then SIGN_KEY="$GPG_KEY_ID"; fi' \
+            '      SIGN_ARG=""; [ -n "$SIGN_KEY" ] && SIGN_ARG="--sign $SIGN_KEY"' \
             '      echo "Building $PKG_FILE for $ZOI_BUILD_PLATFORM..."' \
             '      # Zoi lists every bundled file; vendored crates and Go modules run' \
             '      # to tens of thousands of lines, past the 4 MiB job log limit,' \
@@ -334,7 +346,7 @@ generate-child:
             '          DELTA_OUT="built_packages/${NEW_ZPA_NAME%.zpa}.zdelta"' \
             '          OLD_ZPA_TMP=$(mktemp /tmp/old-XXXXXX.zpa)' \
             '          if curl --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o "$OLD_ZPA_TMP" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PREV_VERSION}/${PREV_ZPA_NAME}"; then' \
-            '            DELTA_SIGN_ARG=""; [ -n "$GPG_KEY_ID" ] && DELTA_SIGN_ARG="--sign $GPG_KEY_ID"' \
+            '            DELTA_SIGN_ARG=""; [ -n "$SIGN_KEY" ] && DELTA_SIGN_ARG="--sign $SIGN_KEY"' \
             '            zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Delta generation failed for $NEW_ZPA_NAME, continuing without .zdelta"' \
             '          else echo "No previous archive for $PREV_ZPA_NAME, skipping delta"; fi' \
             '          rm -f "$OLD_ZPA_TMP"' \
@@ -414,6 +426,13 @@ generate-child:
             '        $GPG_KEY_ID = (gpg --list-secret-keys --with-colons | Select-String "^sec" | ForEach-Object { $_.ToString().Split(":")[4] } | Select-Object -First 1)' \
             '        $GPG_KEY_ID | Out-File -FilePath gpg_key_id.txt -NoNewline' \
             '      }' \
+            '      # Zoi 1.30+ signs by itself from a key file instead of through gpg; the file' \
+            '      # stays outside the checkout. bash writes it, since it decodes base32 and' \
+            '      # PowerShell would mangle the binary key.' \
+            '      if ($env:GPG_PRIVATE_KEY) {' \
+            '        $ZoiKeyFile = bash -c '\''d="$HOME/.zoi-signing-$CI_JOB_ID"; mkdir -p "$d"; chmod 700 "$d"; (umask 077; echo "$GPG_PRIVATE_KEY" | base32 -d > "$d/key.pgp"); cygpath -w "$d/key.pgp"'\''' \
+            '        $ZoiKeyFile | Out-File -FilePath zoi_key_path.txt -NoNewline' \
+            '      }' \
             '      if ($env:GPG_PASSWORD) {' \
             '        $env:GPG_PASSWORD = bash -c "echo $env:GPG_PASSWORD | base32 -d"' \
             '      }' \
@@ -421,9 +440,13 @@ generate-child:
             "    - |" \
             '      New-Item -ItemType Directory -Force -Path built_packages' \
             '      $GpgKeyId = if (Test-Path gpg_key_id.txt) { Get-Content gpg_key_id.txt } else { "" }' \
-            '      $SignArg = if ($GpgKeyId) { "--sign $GpgKeyId" } else { "" }' \
+            '      $ZoiKeyFile = if (Test-Path zoi_key_path.txt) { Get-Content zoi_key_path.txt } else { "" }' \
+            '      zoi pgp generate --help *> $null; $TakesKeyFiles = ($LASTEXITCODE -eq 0)' \
+            '      $SignKey = if ($TakesKeyFiles -and $ZoiKeyFile -and (Test-Path $ZoiKeyFile)) { $ZoiKeyFile } elseif ($GpgKeyId) { $GpgKeyId } else { "" }' \
+            '      # An array, so --sign and the key reach zoi as two arguments.' \
+            '      $SignArg = if ($SignKey) { @("--sign", $SignKey) } else { @() }' \
             '      Write-Host "Building $env:PKG_FILE for $env:ZOI_BUILD_PLATFORM..."' \
-            '      zoi package build "$env:PKG_FILE" --install-deps --platform "$env:ZOI_BUILD_PLATFORM" --method native -o built_packages $SignArg' \
+            '      zoi package build "$env:PKG_FILE" --install-deps --platform "$env:ZOI_BUILD_PLATFORM" --method native -o built_packages @SignArg' \
             '      Write-Host "Bundling .zsa for $env:PKG_FILE..."' \
             '      zoi package bundle "$env:PKG_FILE" -o built_packages' \
             '      $PkgJson = (zoi package inspect "$env:PKG_FILE" --json | ConvertFrom-Json)' \
@@ -444,8 +467,7 @@ generate-child:
             '          $OldUrl = "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$PkgIdUpload/$PrevVersion/$PrevZpaName"' \
             '          curl.exe --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o $OldZpaTmp $OldUrl' \
             '          if ($LASTEXITCODE -eq 0) {' \
-            '            $DeltaSignArg = if ($GpgKeyId) { "--sign $GpgKeyId" } else { "" }' \
-            '            zoi package delta $OldZpaTmp $NewZpa.FullName -o $DeltaOut $DeltaSignArg' \
+            '            zoi package delta $OldZpaTmp $NewZpa.FullName -o $DeltaOut @SignArg' \
             '            if ($LASTEXITCODE -ne 0) { Write-Host "Delta generation failed for $NewZpaName, continuing without .zdelta" }' \
             '          } else { Write-Host "No previous archive for $PrevZpaName, skipping delta" }' \
             '          Remove-Item -Force $OldZpaTmp -ErrorAction SilentlyContinue' \
