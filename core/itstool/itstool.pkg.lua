@@ -7,7 +7,7 @@ metadata({
 	name = "itstool",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "XML to PO and back again",
 	website = "https://itstool.org/",
 	git = "https://github.com/itstool/itstool",
@@ -36,6 +36,8 @@ dependencies({
 				required = {
 					"zoi:@core/curl",
 					"zoi:@core/libxml2",
+					-- configure checks for libxml2's Python module.
+					"zoi:@core/libxml2:python",
 					"zoi:@core/make",
 					"zoi:@core/patch",
 					"zoi:@core/python",
