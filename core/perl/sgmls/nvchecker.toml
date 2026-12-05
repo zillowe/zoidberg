@@ -1,3 +1,6 @@
+# MetaCPAN has no release index for SGMLSpm; its author's directory lists the
+# tarballs.
 [sgmls]
-source = "cpan"
-cpan = "SGMLSpm"
+source = "regex"
+url = "https://cpan.metacpan.org/authors/id/R/RA/RAAB/"
+regex = 'SGMLSpm-([\d.]+)\.tar\.gz'
