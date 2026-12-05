@@ -1,9 +1,13 @@
-local version = ZOI.VERSION or "1.29.36"
-local sha512 = "97204cb69b597c5cff8a33085ce001d1d40b9b0a0561f4790b110c1ee5fccefc7ddc4c5def0aa1c575c9ec976e5ad36dd7aa1e0b8dfa6b390e6bce4464bcfdc7"
+local version = ZOI.VERSION or "1.29.40"
+local sha512 = "5338686f8ebe02a76460c67a60065d410929195831f28a3550f9c4493c86c6691bd4608f96c06295d4d611b1dd39db22889f54b699f1cf31dfffa05705a85c71"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
 -- https://zillowe.pages.dev/keys/zillowe-main.asc.
 local signing_key = "B2DF6A70FAEBAF2F43D9D68B79590A44041642E9"
+-- Its post-quantum counterpart (zillowe-main-pq, ML-DSA-87+Ed448), as
+-- published at https://zillowe.pages.dev/keys/zillowe-main-pq.asc. Releases
+-- since 1.29.40 carry a .sig.pq next to every .asc.
+local signing_key_pq = "5D76A82B994A5F0E10F60060849CE790105F6CD2B3BAF6CF38BACBBDB4ED0128"
 
 -- env.toml sits next to the recipe while building. An installed archive
 -- carries only this file, and its build values are no longer needed then.
@@ -117,6 +121,7 @@ function prepare()
 		[[
 		curl -sSfL --retry 3 --retry-all-errors "$RELEASE/$TARBALL" -o "$TARBALL"
 		curl -sSfL --retry 3 --retry-all-errors "$RELEASE/$TARBALL.asc" -o "$TARBALL.asc"
+		curl -sSfL --retry 3 --retry-all-errors "$RELEASE/$TARBALL.sig.pq" -o "$TARBALL.sig.pq"
 		echo "$SHA512  $TARBALL" | sha512sum -c -
 	]],
 		{ check = true, env = { RELEASE = release, TARBALL = tarball, SHA512 = sha512 } }
@@ -124,6 +129,10 @@ function prepare()
 	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
 	if not verifySignature(tarball, tarball .. ".asc", key) then
 		error("bad release signature on " .. tarball)
+	end
+	local key_pq = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key_pq .. ".asc"
+	if not verifySignature(tarball, tarball .. ".sig.pq", key_pq) then
+		error("bad post-quantum release signature on " .. tarball)
 	end
 	cmd([[tar -xf "$TARBALL"]], { check = true, env = { TARBALL = tarball } })
 end
