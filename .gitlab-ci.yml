@@ -105,27 +105,10 @@ metadata-generation:
 
 # ── Generate child pipeline (one job per package, all platforms) ──
 
-# One-off: copy published packages to the full-version names (see
-# scripts/migrate-full-versions.sh). Run a pipeline on main with
-# MIGRATE_FULL_VERSIONS=1; such a pipeline builds nothing.
-migrate-full-versions:
-  stage: publish
-  image: $PARLEX_IMAGE
-  timeout: 6h
-  rules:
-    - if: $MIGRATE_FULL_VERSIONS == "1" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-  before_script:
-    - zoi --version
-  script:
-    - ./scripts/migrate-full-versions.sh
-
 generate-child:
   stage: generate
   image: $PARLEX_IMAGE
   rules:
-    # A manual pipeline would otherwise rebuild every recipe.
-    - if: $MIGRATE_FULL_VERSIONS == "1"
-      when: never
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   before_script:
     - *common_before_script
@@ -215,6 +198,10 @@ generate-child:
         '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
         '      PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")' \
         '      if [ -z "$PKG_REPO" ] || [ "$PKG_REPO" = "null" ]; then PKG_ID_UPLOAD="$PKG_NAME"; else PKG_ID_UPLOAD="$(echo "$PKG_REPO" | tr "/" ".").$PKG_NAME"; fi' \
+        '      # A newer Zoi names archives after the full version, [epoch_]version-revision;' \
+        '      # upload under whichever name this build has.' \
+        '      PKG_FULL_VERSION=$(echo "$PKG_JSON" | jq -r "(if (.epoch // 0) > 0 then \"\\(.epoch)_\" else \"\" end) + .version + \"-\" + (if (.revision // \"\") == \"\" then \"1\" else .revision end)")' \
+        '      if ls built_packages/"${PKG_NAME}-${PKG_FULL_VERSION}"[-.]* >/dev/null 2>&1; then PKG_VERSION="$PKG_FULL_VERSION"; fi' \
         '      echo "Generating .zdelta for $PKG_FILE ($ZOI_BUILD_PLATFORM)..."' \
         '      VERSIONS_JSON_TMP=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
         '      PREV_VERSION=$(echo "$VERSIONS_JSON_TMP" | jq -r --arg V "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and .version != \$V) | .version" | head -n 1)' \
@@ -370,6 +357,10 @@ generate-child:
             '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
             '      PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")' \
             '      if [ -z "$PKG_REPO" ] || [ "$PKG_REPO" = "null" ]; then PKG_ID_UPLOAD="$PKG_NAME"; else PKG_ID_UPLOAD="$(echo "$PKG_REPO" | tr "/" ".").$PKG_NAME"; fi' \
+            '      # A newer Zoi names archives after the full version, [epoch_]version-revision;' \
+            '      # upload under whichever name this build has.' \
+            '      PKG_FULL_VERSION=$(echo "$PKG_JSON" | jq -r "(if (.epoch // 0) > 0 then \"\\(.epoch)_\" else \"\" end) + .version + \"-\" + (if (.revision // \"\") == \"\" then \"1\" else .revision end)")' \
+            '      if ls built_packages/"${PKG_NAME}-${PKG_FULL_VERSION}"[-.]* >/dev/null 2>&1; then PKG_VERSION="$PKG_FULL_VERSION"; fi' \
             '      echo "Generating .zdelta for $PKG_FILE ($ZOI_BUILD_PLATFORM)..."' \
             '      VERSIONS_JSON_TMP=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
             '      PREV_VERSION=$(echo "$VERSIONS_JSON_TMP" | jq -r --arg V "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and .version != \$V) | .version" | head -n 1)' \
@@ -496,6 +487,10 @@ generate-child:
             '      $PkgName = $PkgJson.name' \
             '      $PkgRepo = $PkgJson.repo' \
             '      $PkgIdUpload = if ($PkgRepo -eq $null -or $PkgRepo -eq "null" -or $PkgRepo -eq "") { $PkgName } else { $PkgRepo.Replace("/", ".") + "." + $PkgName }' \
+            '      # A newer Zoi names archives after the full version, [epoch_]version-revision;' \
+            '      # upload under whichever name this build has.' \
+            '      $PkgFullVersion = $(if ($PkgJson.epoch -gt 0) { "$($PkgJson.epoch)_" } else { "" }) + $PkgJson.version + "-" + $(if ($PkgJson.revision) { $PkgJson.revision } else { "1" })' \
+            '      if (Get-ChildItem -Path built_packages -Filter "$($PkgName)-$($PkgFullVersion)*" -ErrorAction SilentlyContinue) { $env:PKG_VERSION = $PkgFullVersion }' \
             '      Write-Host "Generating .zdelta for $env:PKG_FILE ($env:ZOI_BUILD_PLATFORM)..."' \
             '      $VersionsJsonRaw = curl.exe --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=$PkgIdUpload&package_type=generic&per_page=100&sort=desc&order_by=created_at"' \
             '      $PrevVersion = @($VersionsJsonRaw | ConvertFrom-Json | Where-Object { $_.name -eq $PkgIdUpload -and $_.version -ne "latest" -and $_.version -ne $env:PKG_VERSION } | Select-Object -ExpandProperty version -Unique) | Select-Object -First 1' \
@@ -586,10 +581,6 @@ generate-child:
 
 trigger-child:
   stage: build
-  rules:
-    - if: $MIGRATE_FULL_VERSIONS == "1"
-      when: never
-    - when: on_success
   needs:
     - generate-child
   trigger:
