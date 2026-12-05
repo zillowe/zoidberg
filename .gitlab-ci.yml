@@ -248,6 +248,8 @@ generate-child:
         "" >> generated/child.yml
       JOBS=0
       LINUX_AMD64_JOBS=0
+      # repo/name of every package this pipeline builds, for the cache job.
+      CHANGED_PACKAGES=""
 
       for PKG_FILE in $CHANGED_FILES; do
         if [ ! -f "$PKG_FILE" ]; then continue; fi
@@ -256,6 +258,7 @@ generate-child:
         PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")
         PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")
         PKG_ID=$(echo "$PKG_REPO-$PKG_NAME" | tr '/' '-')
+        CHANGED_PACKAGES="$CHANGED_PACKAGES $PKG_REPO/$PKG_NAME"
         PLATFORMS=$(echo "$PKG_JSON" | jq -r '.platforms // [] | .[]')
         PKG_VERSION=$(echo "$PKG_JSON" | jq -r ".version")
 
@@ -552,6 +555,7 @@ generate-child:
           "  allow_failure: true" \
           "  variables:" \
           "    ZOI_BUILD_PLATFORM: linux-amd64" \
+          "    CHANGED_PACKAGES: \"$CHANGED_PACKAGES\"" \
           "  cache:" \
           '    key: "zoi-archives-$ZOI_BUILD_PLATFORM"' \
           "    paths:" \
@@ -567,6 +571,10 @@ generate-child:
           '      # The registry was synced on the host; an older Zoi does not look for it' \
           '      # there when installing into another root, so the root gets a copy.' \
           '      for DB in /var/lib/zoi/pkgs/db "$HOME/.local/share/zoi/pkgs/db"; do if [ -d "$DB" ]; then mkdir -p "$ROOT/var/lib/zoi/pkgs"; cp -a "$DB" "$ROOT/var/lib/zoi/pkgs/"; break; fi; done' \
+          '      # A package this pipeline rebuilds is not published yet, so installing' \
+          '      # @core/base:dev would fail on it; the next pipeline fills the cache.' \
+          '      PLANNED=$(zoi --root "$ROOT" install @core/base:dev --scope system --yes --dry-run --plan-json 2>/dev/null | sed -n "/^{/,\$p" | jq -r ".packages[] | \"\\(.repo)/\\(.name)\"" 2>/dev/null | sort -u)' \
+          '      for P in $CHANGED_PACKAGES; do if printf "%s\n" "$PLANNED" | grep -qxF "$P"; then echo "Skipping: this pipeline rebuilds $P, which @core/base:dev installs."; exit 0; fi; done' \
           '      zoi --root "$ROOT" install @core/base:dev --scope system --yes' \
           '      du -sh .zoi-cache' \
           "" >> generated/child.yml
