@@ -2,4 +2,9 @@
 source = "github"
 github = "lxml/lxml"
 use_max_tag = true
+# Final releases only: alphas and betas (lxml-7.0.0b1-1) are not marked as
+# pre-releases. A trailing -N is a re-tag of the same version.
+include_regex = '^lxml-\d+\.\d+\.\d+(-\d+)?$'
 prefix = "lxml-"
+from_pattern = '-\d+$'
+to_pattern = ""
