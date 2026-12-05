@@ -107,6 +107,8 @@ function build()
 		DEFINES='-DACORN_FTYPE_NFS -DWILD_STOP_AT_DIR -DLARGE_FILE_SUPPORT
 			-DUNICODE_SUPPORT -DUNICODE_WCHAR -DUTF8_MAYBE_NATIVE -DNO_LCHMOD
 			-DDATE_FORMAT=DF_YMD -DUSE_BZIP2 -DNOMEMCPY -DNO_WORKING_ISPRINT'
+		# One line: a newline in CF would split the Makefile's compile command.
+		DEFINES=$(echo $DEFINES)
 		make -f unix/Makefile prefix=/usr \
 			D_USE_BZ2=-DUSE_BZIP2 L_BZ2=-lbz2 \
 			LF2="${LDFLAGS:-}" CF="${CFLAGS:-} ${CPPFLAGS:-} -I. $DEFINES -std=gnu17" \
