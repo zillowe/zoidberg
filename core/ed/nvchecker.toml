@@ -1,4 +1,4 @@
 [ed]
 source = "regex"
-url = "https://mirrors.kernel.org/gnu/ed/"
+url = "https://ftp.gnu.org/gnu/ed/"
 regex = 'ed-([\d.]+)\.tar\.lz"'

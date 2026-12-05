@@ -1,4 +1,4 @@
 [elfutils]
 source = "regex"
-url = "https://mirrors.kernel.org/sourceware/elfutils/"
+url = "https://sourceware.org/pub/elfutils/"
 regex = '"(\d+\.\d+)/"'

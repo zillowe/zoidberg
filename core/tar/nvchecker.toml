@@ -1,4 +1,4 @@
 [tar]
 source = "regex"
-url = "https://mirrors.kernel.org/gnu/tar/"
+url = "https://ftp.gnu.org/gnu/tar/"
 regex = 'tar-([\d.]+)\.tar\.xz"'

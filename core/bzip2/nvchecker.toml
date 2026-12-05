@@ -1,4 +1,4 @@
 [bzip2]
 source = "regex"
-url = "https://mirrors.kernel.org/sourceware/bzip2/"
+url = "https://sourceware.org/pub/bzip2/"
 regex = 'bzip2-([\d.]+)\.tar\.gz'

@@ -1,4 +1,4 @@
 [coreutils]
 source = "regex"
-url = "https://mirrors.kernel.org/gnu/coreutils/"
+url = "https://ftp.gnu.org/gnu/coreutils/"
 regex = 'coreutils-([\d.]+)\.tar\.xz"'

@@ -1,4 +1,4 @@
 [grep]
 source = "regex"
-url = "https://mirrors.kernel.org/gnu/grep/"
+url = "https://ftp.gnu.org/gnu/grep/"
 regex = 'grep-([\d.]+)\.tar\.xz"'

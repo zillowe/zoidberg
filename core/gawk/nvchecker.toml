@@ -1,4 +1,4 @@
 [gawk]
 source = "regex"
-url = "https://mirrors.kernel.org/gnu/gawk/"
+url = "https://ftp.gnu.org/gnu/gawk/"
 regex = 'gawk-([\d.]+)\.tar\.xz"'

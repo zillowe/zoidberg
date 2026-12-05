@@ -1,4 +1,4 @@
 [sed]
 source = "regex"
-url = "https://mirrors.kernel.org/gnu/sed/"
+url = "https://ftp.gnu.org/gnu/sed/"
 regex = 'sed-([\d.]+)\.tar\.xz"'

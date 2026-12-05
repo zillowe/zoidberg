@@ -1,4 +1,4 @@
 [findutils]
 source = "regex"
-url = "https://mirrors.kernel.org/gnu/findutils/"
+url = "https://ftp.gnu.org/gnu/findutils/"
 regex = 'findutils-([\d.]+)\.tar\.xz"'

@@ -1,4 +1,4 @@
 [gzip]
 source = "regex"
-url = "https://mirrors.kernel.org/gnu/gzip/"
+url = "https://ftp.gnu.org/gnu/gzip/"
 regex = 'gzip-([\d.]+)\.tar\.xz"'
