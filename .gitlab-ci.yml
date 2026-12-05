@@ -193,7 +193,7 @@ generate-child:
         '      # --pure: the build, prepare() included, sees only @core/base:dev' \
         '      # and its declared zoi: dependencies, in a sysroot. --keep-zsa' \
         '      # keeps the source bundle it made, for publishing.' \
-        '      zoi package build "$PKG_FILE" --pure --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG | sed "/^  Included fetch: /d"' \
+        '      zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG | sed "/^  Included fetch: /d"' \
         '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json)' \
         '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
         '      PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")' \
@@ -346,7 +346,7 @@ generate-child:
             '      # to tens of thousands of lines, past the 4 MiB job log limit,' \
             '      # hiding the build error. pipefail keeps a failed build failing.' \
             '      set -o pipefail' \
-            '      zoi package build "$PKG_FILE" --install-deps --platform "$ZOI_BUILD_PLATFORM" --method native -o built_packages $SIGN_ARG | sed "/^  Included fetch: /d"' \
+            '      zoi package build "$PKG_FILE" --install-deps --test --platform "$ZOI_BUILD_PLATFORM" --method native -o built_packages $SIGN_ARG | sed "/^  Included fetch: /d"' \
             '      echo "Bundling .zsa for $PKG_FILE..."' \
             '      zoi package bundle "$PKG_FILE" -o built_packages | sed "/^  Included fetch: /d"' \
             '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json)' \
@@ -472,7 +472,7 @@ generate-child:
             '      # An array, so --sign and the key reach zoi as two arguments.' \
             '      $SignArg = if ($SignKey) { @("--sign", $SignKey) } else { @() }' \
             '      Write-Host "Building $env:PKG_FILE for $env:ZOI_BUILD_PLATFORM..."' \
-            '      zoi package build "$env:PKG_FILE" --install-deps --platform "$env:ZOI_BUILD_PLATFORM" --method native -o built_packages @SignArg' \
+            '      zoi package build "$env:PKG_FILE" --install-deps --test --platform "$env:ZOI_BUILD_PLATFORM" --method native -o built_packages @SignArg' \
             '      Write-Host "Bundling .zsa for $env:PKG_FILE..."' \
             '      zoi package bundle "$env:PKG_FILE" -o built_packages' \
             '      $PkgJson = (zoi package inspect "$env:PKG_FILE" --json | ConvertFrom-Json)' \
