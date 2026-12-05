@@ -7861,6 +7861,72 @@
         "test": []
       }
     },
+    "@core/nodejs": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "26.14.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Evented I/O for V8 javascript",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "npm",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/brotli",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/icu",
+          "zoi:@core/libffi",
+          "zoi:@core/libnghttp2",
+          "zoi:@core/libnghttp3",
+          "zoi:@core/libngtcp2",
+          "zoi:@core/libuv",
+          "zoi:@core/openssl",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/brotli",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/icu",
+              "zoi:@core/libffi",
+              "zoi:@core/libnghttp2",
+              "zoi:@core/libnghttp3",
+              "zoi:@core/libngtcp2",
+              "zoi:@core/libuv",
+              "zoi:@core/make",
+              "zoi:@core/ninja",
+              "zoi:@core/openssl",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/rust",
+              "zoi:@core/tar",
+              "zoi:@core/xz",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/npth": {
       "repo": "core",
       "repo_type": "official",
@@ -8626,6 +8692,38 @@
               "zoi:@core/patch",
               "zoi:@core/tar",
               "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/algorithm-diff": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "1.201",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Perl/CPAN Algorithm::Diff module - compute intelligent differences between two files or lists",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/make",
+              "zoi:@core/perl",
+              "zoi:@core/tar"
             ]
           }
         ],
@@ -9738,6 +9836,38 @@
               "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@core/perl/regexp-common": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "2024080801",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Perl/CPAN Regexp::Common module - provide commonly requested regular expressions",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/make",
+              "zoi:@core/perl",
+              "zoi:@core/tar"
             ]
           }
         ],
@@ -15273,6 +15403,42 @@
         "test": []
       }
     },
+    "@extra/astronvim": {
+      "repo": "extra",
+      "repo_type": "official",
+      "version": "7.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Set up AstroNvim, an aesthetic and feature-rich Neovim configuration, with astronvim-init",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/coreutils",
+          "zoi:@core/curl",
+          "zoi:@core/git",
+          "zoi:@core/tar",
+          "zoi:@main/neovim",
+          "zoi:@core/tree-sitter:cli: auto-install treesitter parsers",
+          "zoi:@main/lazygit: git user interface (<Leader>gg)",
+          "zoi:@main/ripgrep: live grep (<Leader>fw)"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/sed"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@extra/bacon": {
       "repo": "extra",
       "repo_type": "official",
@@ -15859,6 +16025,38 @@
         "test": []
       }
     },
+    "@main/glab": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.135.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The GitLab command line tool",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/git: commands that work on a local repository"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/go"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@main/htop": {
       "repo": "main",
       "repo_type": "official",
@@ -15891,6 +16089,38 @@
               "zoi:@core/lm_sensors",
               "zoi:@core/make",
               "zoi:@core/ncurses"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/hyperfine": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A command-line benchmarking tool",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/python: run the analysis scripts in /usr/lib/hyperfine/scripts"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/rust"
             ]
           }
         ],
@@ -16123,6 +16353,45 @@
               "zoi:@core/make",
               "zoi:@core/tar",
               "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@main/pnpm": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "12.26.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Fast, disk space efficient package manager",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/sqlite",
+          "zoi:@core/zstd",
+          "zoi:@core/nodejs: run package scripts and JavaScript tools"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rust",
+              "zoi:@core/sqlite",
+              "zoi:@core/zstd"
             ]
           }
         ],
