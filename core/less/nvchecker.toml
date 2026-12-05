@@ -1,4 +1,6 @@
+# greenwoodsoftware.com refuses requests from GitLab's runners (HTTP 403);
+# follows Arch Linux's less instead.
 [less]
-source = "regex"
-url = "https://www.greenwoodsoftware.com/less/download.html"
-regex = 'less-(\d+)\.tar\.gz'
+source = "archpkg"
+archpkg = "less"
+strip_release = true
