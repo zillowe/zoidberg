@@ -77,9 +77,12 @@ end
 
 function build()
 	-- Only the manual page is built (from cloc.1.pod); the syntax check
-	-- runs against the system modules.
+	-- runs against the system modules. podchecker and pod2man are in
+	-- Perl's script directory, which only login shells have on PATH
+	-- (/etc/profile.d/perlbin.sh).
 	cmd(
 		[[
+		export PATH="$PATH:/usr/bin/core_perl"
 		cd "cloc-$VER/Unix"
 		make man
 		perl -cw cloc
