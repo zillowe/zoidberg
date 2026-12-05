@@ -105,10 +105,27 @@ metadata-generation:
 
 # ── Generate child pipeline (one job per package, all platforms) ──
 
+# One-off: copy published packages to the full-version names (see
+# scripts/migrate-full-versions.sh). Run a pipeline on main with
+# MIGRATE_FULL_VERSIONS=1; such a pipeline builds nothing.
+migrate-full-versions:
+  stage: publish
+  image: $PARLEX_IMAGE
+  timeout: 6h
+  rules:
+    - if: $MIGRATE_FULL_VERSIONS == "1" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    - zoi --version
+  script:
+    - ./scripts/migrate-full-versions.sh
+
 generate-child:
   stage: generate
   image: $PARLEX_IMAGE
   rules:
+    # A manual pipeline would otherwise rebuild every recipe.
+    - if: $MIGRATE_FULL_VERSIONS == "1"
+      when: never
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   before_script:
     - *common_before_script
@@ -569,6 +586,10 @@ generate-child:
 
 trigger-child:
   stage: build
+  rules:
+    - if: $MIGRATE_FULL_VERSIONS == "1"
+      when: never
+    - when: on_success
   needs:
     - generate-child
   trigger:
