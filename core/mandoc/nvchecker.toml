@@ -1,4 +1,6 @@
+# mandoc.bsd.lv fails the TLS handshake of nvchecker's runner (a large,
+# post-quantum ClientHello); follows Arch Linux's mandoc instead.
 [mandoc]
-source = "regex"
-url = "https://mandoc.bsd.lv/snapshots/"
-regex = 'mandoc-([\d.]+)\.tar\.gz'
+source = "archpkg"
+archpkg = "mandoc"
+strip_release = true
