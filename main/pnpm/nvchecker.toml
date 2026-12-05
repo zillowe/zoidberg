@@ -1,0 +1,5 @@
+[pnpm]
+source = "github"
+github = "pnpm/pnpm"
+use_latest_release = true
+prefix = "v"
