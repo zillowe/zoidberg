@@ -186,7 +186,9 @@ function package(args)
 	zlicense(src .. "/LICENSE")
 end
 
-function test()
-	cmd([["$ROOT/usr/bin/zoi" --version]], { check = true })
+function test(args)
+	-- Each sub-package ships its own binary.
+	local bin = args.sub == "zoid" and "zoid" or "zoi"
+	cmd([["$ROOT/usr/bin/$BIN" --version]], { check = true, env = { BIN = bin } })
 	return true
 end
