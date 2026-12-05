@@ -568,6 +568,9 @@ generate-child:
           '      ln -s "$CI_PROJECT_DIR/.zoi-cache/archives" /var/cache/zoi/archives' \
           '      zoi sync --full-history' \
           '      ROOT=$(mktemp -d); mkdir -p "$ROOT/etc"; printf "ID=zoios\nID_LIKE=zoios\n" > "$ROOT/etc/os-release"' \
+          '      # The registry was synced on the host; an older Zoi does not look for it' \
+          '      # there when installing into another root, so the root gets a copy.' \
+          '      for DB in /var/lib/zoi/pkgs/db "$HOME/.local/share/zoi/pkgs/db"; do if [ -d "$DB" ]; then mkdir -p "$ROOT/var/lib/zoi/pkgs"; cp -a "$DB" "$ROOT/var/lib/zoi/pkgs/"; break; fi; done' \
           '      # A package this pipeline rebuilds is not published yet, so installing' \
           '      # @core/base:dev would fail on it; the next pipeline fills the cache.' \
           '      PLANNED=$(zoi --root "$ROOT" install @core/base:dev --scope system --yes --dry-run --plan-json 2>/dev/null | sed -n "/^{/,\$p" | jq -r ".packages[] | \"\\(.repo)/\\(.name)\"" 2>/dev/null | sort -u)' \
