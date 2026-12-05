@@ -1,0 +1,6 @@
+[glab]
+source = "gitlab"
+gitlab = "gitlab-org/cli"
+use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"
