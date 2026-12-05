@@ -2,3 +2,5 @@
 source = "github"
 github = "mesonbuild/meson"
 use_max_tag = true
+# Final releases only, not release candidates (1.13.0rc2).
+include_regex = '^\d+\.\d+\.\d+$'
