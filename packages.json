@@ -14768,6 +14768,43 @@
         "test": []
       }
     },
+    "@core/unzip": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "6.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "For extracting and viewing files in .zip archives",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/bzip2",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bzip2",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/patch",
+              "zoi:@core/sed",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/usbutils": {
       "repo": "core",
       "repo_type": "official",
