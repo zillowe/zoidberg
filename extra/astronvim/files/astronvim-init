@@ -1,0 +1,81 @@
+#!/bin/sh
+# astronvim-init: set up AstroNvim for the current user.
+#
+# Installs AstroNvim's starter configuration (github.com/AstroNvim/template)
+# as the user's Neovim configuration, the way AstroNvim's own installation
+# guide does. Neovim then installs AstroNvim and its plugins on first start.
+#
+# The template is downloaded at a fixed commit and checked against its
+# sha512 (filled in when the package is built): it carries no license, so
+# Zoidberg does not redistribute it.
+
+set -eu
+
+TEMPLATE_COMMIT="@TEMPLATE_COMMIT@"
+TEMPLATE_SHA512="@TEMPLATE_SHA512@"
+TEMPLATE_URL="https://github.com/AstroNvim/template/archive/$TEMPLATE_COMMIT.tar.gz"
+
+usage() {
+	cat <<EOF
+Usage: astronvim-init [--backup]
+
+Installs AstroNvim's starter configuration into
+${XDG_CONFIG_HOME:-$HOME/.config}/nvim. Start nvim afterwards to finish
+installing AstroNvim and its plugins.
+
+Options:
+  --backup    Move an existing Neovim configuration, and Neovim's data,
+              state and cache directories, aside first (to <dir>.bak-<time>)
+  -h, --help  Show this help
+EOF
+}
+
+die() {
+	echo "astronvim-init: $*" >&2
+	exit 1
+}
+
+backup=0
+for arg in "$@"; do
+	case "$arg" in
+	--backup) backup=1 ;;
+	-h | --help)
+		usage
+		exit 0
+		;;
+	*) die "unknown option '$arg' (see --help)" ;;
+	esac
+done
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
+data="${XDG_DATA_HOME:-$HOME/.local/share}/nvim"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/nvim"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/nvim"
+
+if [ -e "$config" ] && [ -n "$(ls -A "$config" 2>/dev/null)" ]; then
+	if [ "$backup" -ne 1 ]; then
+		die "$config already exists. Run 'astronvim-init --backup' to move it (and Neovim's data, state and cache) aside first."
+	fi
+	stamp=$(date +%Y%m%d-%H%M%S)
+	for dir in "$config" "$data" "$state" "$cache"; do
+		if [ -e "$dir" ]; then
+			mv "$dir" "$dir.bak-$stamp"
+			echo "Moved $dir to $dir.bak-$stamp"
+		fi
+	done
+fi
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+echo "Downloading AstroNvim's starter configuration..."
+curl -fsSL --retry 3 "$TEMPLATE_URL" -o "$tmp/template.tar.gz" ||
+	die "could not download $TEMPLATE_URL"
+echo "$TEMPLATE_SHA512  $tmp/template.tar.gz" | sha512sum -c - >/dev/null 2>&1 ||
+	die "the downloaded template does not match its expected sha512"
+
+mkdir -p "$config"
+tar -xzf "$tmp/template.tar.gz" --strip-components=1 -C "$config"
+
+echo "AstroNvim's starter configuration is in $config."
+echo "Start nvim to install AstroNvim and its plugins (this needs git and a network connection)."

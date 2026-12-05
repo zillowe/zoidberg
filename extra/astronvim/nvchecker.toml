@@ -1,0 +1,5 @@
+[astronvim]
+source = "github"
+github = "AstroNvim/AstroNvim"
+use_latest_release = true
+prefix = "v"
