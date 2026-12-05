@@ -1,0 +1,6 @@
+# Node.js's release index, stable versions only: GitHub's latest release
+# can be a pre-release (27.0.0-alpha).
+[nodejs]
+source = "regex"
+url = "https://nodejs.org/dist/index.json"
+regex = '"version":"v(\d+\.\d+\.\d+)"'
