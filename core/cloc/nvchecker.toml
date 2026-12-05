@@ -1,0 +1,5 @@
+[cloc]
+source = "github"
+github = "AlDanial/cloc"
+use_latest_release = true
+prefix = "v"
