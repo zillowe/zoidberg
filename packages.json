@@ -914,6 +914,7 @@
             "packages": [
               "zoi:@core/curl",
               "zoi:@core/make",
+              "zoi:@core/patch",
               "zoi:@core/perl",
               "zoi:@core/perl/algorithm-diff",
               "zoi:@core/perl/regexp-common"
