@@ -15542,6 +15542,39 @@
         "test": []
       }
     },
+    "@extra/bun": {
+      "repo": "extra",
+      "repo_type": "official",
+      "version": "1.4.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Incredibly fast JavaScript runtime, bundler, test runner, and package manager - all in one",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "pre-compiled",
+            "packages": [
+              "zoi:@core/coreutils",
+              "zoi:@core/curl",
+              "zoi:@core/gawk",
+              "zoi:@core/sed",
+              "zoi:@core/unzip"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@extra/fastfetch": {
       "repo": "extra",
       "repo_type": "official",
