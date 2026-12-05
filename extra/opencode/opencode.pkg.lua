@@ -1,7 +1,5 @@
 local version = ZOI.VERSION or "2.4.5"
--- PLACEHOLDER: replaced with the archive's real sha512 from the first CI
--- run, which UTILS.DOWNLOAD reports on the mismatch.
-local sha512 = "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+local sha512 = "8ae45f12a830a815203c98b100c9968c78ed8b8fa57dd5ef88108dfde69dd412b48be1263510d6c515c81e3ebe3d42979ead72fbea4e3229c80d4057a2c49a3c"
 -- Upstream publishes no source tarball or signature. This is GitHub's
 -- archive of the v2.4.5 tag, pinned by hash.
 
