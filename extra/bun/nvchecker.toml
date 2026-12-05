@@ -1,0 +1,5 @@
+[bun]
+source = "github"
+github = "oven-sh/bun"
+use_latest_release = true
+prefix = "bun-v"
