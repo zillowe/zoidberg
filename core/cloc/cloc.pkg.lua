@@ -40,6 +40,7 @@ dependencies({
 				required = {
 					"zoi:@core/curl",
 					"zoi:@core/make",
+					"zoi:@core/patch",
 					"zoi:@core/perl",
 					"zoi:@core/perl/algorithm-diff",
 					"zoi:@core/perl/regexp-common",
@@ -48,7 +49,8 @@ dependencies({
 		},
 	},
 	-- Arch Linux also depends on Parallel::ForkManager, which only
-	-- `--processes` uses; it is not packaged yet, and cloc runs without it.
+	-- `--processes` uses; it is not packaged yet, and with
+	-- patches/0001 cloc runs without it.
 	runtime = {
 		required = {
 			"zoi:@core/perl",
@@ -70,6 +72,10 @@ function prepare()
 			-o "cloc-$VER.tar.gz"
 		echo "$SHA512  cloc-$VER.tar.gz" | sha512sum -c -
 		tar -xf "cloc-$VER.tar.gz"
+		cd "cloc-$VER"
+		for p in "$PKGLUADIR"/patches/*.patch; do
+			patch -Np1 -i "$p"
+		done
 	]],
 		opts
 	)
