@@ -15399,7 +15399,7 @@
     "@core/zoi": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.29.42",
+      "version": "1.29.43",
       "epoch": 0,
       "revision": "1",
       "description": "Advanced Package Manager & Environment Orchestrator",
@@ -15777,6 +15777,42 @@
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/texinfo"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
+    "@extra/opencode": {
+      "repo": "extra",
+      "repo_type": "official",
+      "version": "2.4.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The open source coding agent",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/curl",
+          "zoi:@core/glibc",
+          "zoi:@core/tar",
+          "zoi:@main/ripgrep"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/git",
+              "zoi:@core/gzip",
+              "zoi:@core/tar",
+              "zoi:@extra/bun"
             ]
           }
         ],
