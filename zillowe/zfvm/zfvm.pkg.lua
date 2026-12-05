@@ -4,7 +4,7 @@ metadata({
 	name = "zfvm",
 	repo = "zillowe",
 	version = version,
-	revision = "3",
+	revision = "4",
 	description = "A Rust implementation of the ZF Versioning Method (ZFVM).",
 	website = "https://zillowe.qzz.io/docs/akuolwa/zfvm",
 	git = "https://gitlab.com/zillowe/zillowex/akuolwa/zfvm",
