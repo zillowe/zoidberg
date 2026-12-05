@@ -1,5 +1,6 @@
+# git.netfilter.org's ls-remote is unreliable; the release tarballs are listed
+# here.
 [libnetfilter_conntrack]
-source = "git"
-git = "https://git.netfilter.org/libnetfilter_conntrack"
-include_regex = '^libnetfilter_conntrack-\d+\.\d+\.\d+$'
-prefix = "libnetfilter_conntrack-"
+source = "regex"
+url = "https://www.netfilter.org/pub/libnetfilter_conntrack/"
+regex = 'libnetfilter_conntrack-([\d.]+)\.tar\.xz'

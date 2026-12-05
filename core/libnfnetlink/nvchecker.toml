@@ -1,5 +1,6 @@
+# git.netfilter.org's ls-remote is unreliable; the release tarballs are listed
+# here.
 [libnfnetlink]
-source = "git"
-git = "https://git.netfilter.org/libnfnetlink"
-include_regex = '^libnfnetlink-\d+\.\d+\.\d+$'
-prefix = "libnfnetlink-"
+source = "regex"
+url = "https://www.netfilter.org/pub/libnfnetlink/"
+regex = 'libnfnetlink-([\d.]+)\.tar\.bz2'
