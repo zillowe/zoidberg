@@ -79,7 +79,6 @@ dependencies({
 					"zoi:@core/make",
 					"zoi:@core/ninja",
 					"zoi:@core/openssl",
-					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
 					-- V8's Temporal support is written in Rust (temporal_rs,
@@ -172,10 +171,6 @@ function prepare()
 		[[
 		grep "  node-v$VER.tar.xz\$" SHASUMS256.txt | sha256sum -c -
 		tar -xf "node-v$VER.tar.xz"
-		cd "node-v$VER"
-		for p in "$PKGLUADIR"/patches/*.patch; do
-			patch -Np1 -i "$p"
-		done
 	]],
 		opts
 	)
