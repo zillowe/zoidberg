@@ -1,0 +1,5 @@
+[hyperfine]
+source = "github"
+github = "sharkdp/hyperfine"
+use_latest_release = true
+prefix = "v"
