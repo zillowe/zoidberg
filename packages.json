@@ -888,6 +888,41 @@
         "test": []
       }
     },
+    "@core/cloc": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.12",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Count lines of code: blank lines, comment lines and physical lines of source code in many languages",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/algorithm-diff",
+          "zoi:@core/perl/regexp-common"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/make",
+              "zoi:@core/perl",
+              "zoi:@core/perl/algorithm-diff",
+              "zoi:@core/perl/regexp-common"
+            ]
+          }
+        ],
+        "test": []
+      }
+    },
     "@core/cmake": {
       "repo": "core",
       "repo_type": "official",
@@ -7913,7 +7948,6 @@
               "zoi:@core/make",
               "zoi:@core/ninja",
               "zoi:@core/openssl",
-              "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@core/python",
               "zoi:@core/rust",
