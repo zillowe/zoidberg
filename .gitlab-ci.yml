@@ -134,6 +134,7 @@ generate-child:
       # Write child pipeline header
       printf '%s\n' \
         "stages:" \
+        "  - prepare" \
         "  - build" \
         "" \
         "variables:" \
@@ -149,9 +150,19 @@ generate-child:
         "  stage: build" \
         "  timeout: 3h" \
         "  image: $PARLEX_IMAGE" \
+        "  cache:" \
+        '    key: "zoi-archives-$ZOI_BUILD_PLATFORM"' \
+        "    paths:" \
+        "      - .zoi-cache/" \
+        "    policy: pull" \
         "  before_script:" \
         "    - |" \
         "      git config --system --add safe.directory '*'" \
+        "      # Zoi keeps the archives of pure builds' sysroots in /var/cache/zoi/archives;" \
+        "      # the cache, filled by the zoi-cache job, has to live inside the checkout." \
+        '      mkdir -p "$CI_PROJECT_DIR/.zoi-cache/archives" /var/cache/zoi' \
+        '      rm -rf /var/cache/zoi/archives' \
+        '      ln -s "$CI_PROJECT_DIR/.zoi-cache/archives" /var/cache/zoi/archives' \
         "      zoi --version" \
         "      zoi sync --full-history" \
         '      if [ -n "$GPG_PRIVATE_KEY" ]; then mkdir -p .gnupg; export GNUPGHOME="$(pwd)/.gnupg"; chmod 700 .gnupg; echo "allow-loopback-pinentry" > .gnupg/gpg-agent.conf; echo "pinentry-mode loopback" > .gnupg/gpg.conf; echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --pinentry-mode loopback --import; gpgconf --kill gpg-agent; GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep "^sec" | cut -d: -f5 | head -n 1); echo "$GPG_KEY_ID" > gpg_key_id.txt; fi' \
@@ -232,6 +243,7 @@ generate-child:
         "    expire_in: 1 day" \
         "" >> generated/child.yml
       JOBS=0
+      LINUX_AMD64_JOBS=0
 
       for PKG_FILE in $CHANGED_FILES; do
         if [ ! -f "$PKG_FILE" ]; then continue; fi
@@ -262,6 +274,7 @@ generate-child:
           CI_TAG=$(echo "$PKG_JSON" | jq -r ".ci.tags[\"$TARGET\"] // .ci.tags[\"linux\"] // empty")
           TAG="${CI_TAG:-saas-linux-small-$ARCH}"
           JOBS=$((JOBS + 1))
+          if [ "$TARGET" = "linux-amd64" ]; then LINUX_AMD64_JOBS=$((LINUX_AMD64_JOBS + 1)); fi
           printf '%s\n' \
             "build-$TARGET-$PKG_ID:" \
             "  extends: .linux-build" \
@@ -514,6 +527,35 @@ generate-child:
             "" >> generated/child.yml
         done
       done
+      # Fills the archive cache the Linux builds read: @core/base:dev, which
+      # every pure build installs first. It starts empty each time, so old
+      # versions do not pile up, and never blocks the builds.
+      if [ "$LINUX_AMD64_JOBS" -gt 0 ]; then
+        printf '%s\n' \
+          "zoi-cache-linux-amd64:" \
+          "  stage: prepare" \
+          "  image: $PARLEX_IMAGE" \
+          "  tags:" \
+          "    - saas-linux-small-amd64" \
+          "  allow_failure: true" \
+          "  variables:" \
+          "    ZOI_BUILD_PLATFORM: linux-amd64" \
+          "  cache:" \
+          '    key: "zoi-archives-$ZOI_BUILD_PLATFORM"' \
+          "    paths:" \
+          "      - .zoi-cache/" \
+          "    policy: push" \
+          "  script:" \
+          "    - |" \
+          '      mkdir -p "$CI_PROJECT_DIR/.zoi-cache/archives" /var/cache/zoi' \
+          '      rm -rf /var/cache/zoi/archives' \
+          '      ln -s "$CI_PROJECT_DIR/.zoi-cache/archives" /var/cache/zoi/archives' \
+          '      zoi sync --full-history' \
+          '      ROOT=$(mktemp -d); mkdir -p "$ROOT/etc"; printf "ID=zoios\nID_LIKE=zoios\n" > "$ROOT/etc/os-release"' \
+          '      zoi --root "$ROOT" install @core/base:dev --scope system --yes' \
+          '      du -sh .zoi-cache' \
+          "" >> generated/child.yml
+      fi
       if [ "$JOBS" -eq 0 ]; then
         printf '%s\n' \
           "noop:" \
