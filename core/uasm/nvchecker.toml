@@ -2,6 +2,8 @@
 source = "github"
 github = "Terraspace/UASM"
 use_max_tag = true
+# Version tags only; v213 is a stray tag above every release.
+include_regex = '^v\d+\.\d+(\.\d+)?r?$'
 prefix = "v"
 from_pattern = 'r$'
 to_pattern = ""
