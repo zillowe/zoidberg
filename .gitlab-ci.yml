@@ -191,18 +191,21 @@ generate-child:
         '      # --pure: the build, prepare() included, sees only @core/base:dev' \
         '      # and its declared zoi: dependencies, in a sysroot. --keep-zsa' \
         '      # keeps the source bundle it made, for publishing.' \
-        '      zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG | sed "/^  Included fetch: /d"' \
-        '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json)' \
+        '      # A recipe with release channels (a versions table) gets one job per' \
+        '      # channel, which builds that channel'"'"'s version.' \
+        '      OVERRIDE_ARG=""; if [ -n "${PKG_VERSION_OVERRIDE:-}" ]; then OVERRIDE_ARG="--version-override $PKG_VERSION_OVERRIDE"; fi' \
+        '      zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG | sed "/^  Included fetch: /d"' \
+        '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json $OVERRIDE_ARG)' \
         '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
         '      PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")' \
         '      if [ -z "$PKG_REPO" ] || [ "$PKG_REPO" = "null" ]; then PKG_ID_UPLOAD="$PKG_NAME"; else PKG_ID_UPLOAD="$(echo "$PKG_REPO" | tr "/" ".").$PKG_NAME"; fi' \
         '      # A newer Zoi names archives after the full version, [epoch_]version-revision;' \
         '      # upload under whichever name this build has.' \
-        '      PKG_FULL_VERSION=$(echo "$PKG_JSON" | jq -r "(if (.epoch // 0) > 0 then \"\\(.epoch)_\" else \"\" end) + .version + \"-\" + (if (.revision // \"\") == \"\" then \"1\" else .revision end)")' \
+        '      PKG_FULL_VERSION=$(echo "$PKG_JSON" | jq -r --arg v "$PKG_VERSION" "(if (.epoch // 0) > 0 then \"\\(.epoch)_\" else \"\" end) + \$v + \"-\" + (if (.revision // \"\") == \"\" then \"1\" else .revision end)")' \
         '      if ls built_packages/"${PKG_NAME}-${PKG_FULL_VERSION}"[-.]* >/dev/null 2>&1; then PKG_VERSION="$PKG_FULL_VERSION"; fi' \
         '      echo "Generating .zdelta for $PKG_FILE ($ZOI_BUILD_PLATFORM)..."' \
         '      VERSIONS_JSON_TMP=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
-        '      PREV_VERSION=$(echo "$VERSIONS_JSON_TMP" | jq -r --arg V "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and .version != \$V) | .version" | head -n 1)' \
+        '      PREV_VERSION=$(echo "$VERSIONS_JSON_TMP" | jq -r --arg V "$PKG_VERSION" --arg cur "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and .version != \$V and ((.version | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")) == ($cur | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")))) | .version" | head -n 1)' \
         '      if [ -n "$PREV_VERSION" ]; then' \
         '        find built_packages -name "${PKG_NAME}-${PKG_VERSION}-${ZOI_BUILD_PLATFORM}*.zpa" | while read -r NEW_ZPA; do' \
         '          NEW_ZPA_NAME=$(basename "$NEW_ZPA")' \
@@ -225,9 +228,11 @@ generate-child:
         '      for FILE in $(find built_packages -name "${PKG_NAME}-*" -type f ! -name "*.hash" ! -name "*.sig" ! -name "*.size" ! -name "*.files" | while read -r F; do echo "$(wc -c < "$F") $F"; done | sort -n | awk "{print \$2}"); do for DEST in "$PKG_VERSION"; do for F in "$FILE" "$FILE.hash" "$FILE.sig" "$FILE.size" "$FILE.files"; do [ -f "$F" ] || continue; FILENAME=$(basename "$F"); echo "Uploading $FILENAME to $DEST..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$F" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${DEST}/${FILENAME}"; echo "$F" >> "$UPLOADED"; done; done; done' \
         '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r F; do grep -qxF "$F" "$UPLOADED" && continue; FILENAME=$(basename "$F"); for DEST in "$PKG_VERSION"; do echo "Uploading $FILENAME to $DEST..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$F" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${DEST}/${FILENAME}"; done; done' \
         '      rm -f "$UPLOADED"' \
-        '      echo "Pruning old versions for ${PKG_ID_UPLOAD} (keeping last 3)..."' \
+        '      # Per channel: versions of the same shape (digits and revision aside),' \
+        '      # so a run of nightlies never prunes the stable builds.' \
+        '      echo "Pruning old versions for ${PKG_ID_UPLOAD} (keeping last 3 of this channel)..."' \
         '      VERSIONS_JSON=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
-        '      ALL_VERSIONS=$(echo "$VERSIONS_JSON" | jq -r ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\") | .version" | uniq)' \
+        '      ALL_VERSIONS=$(echo "$VERSIONS_JSON" | jq -r --arg cur "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and ((.version | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")) == ($cur | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")))) | .version" | uniq)' \
         '      KEEP_VERSIONS=$(echo "$ALL_VERSIONS" | head -n 3)' \
         '      for V in $ALL_VERSIONS; do' \
         '        if ! echo "$KEEP_VERSIONS" | grep -q "^$V$"; then' \
@@ -248,6 +253,14 @@ generate-child:
       LINUX_AMD64_JOBS=0
       # repo/name of every package this pipeline builds, for the cache job.
       CHANGED_PACKAGES=""
+      # Whether build $1 (an upstream version) of the recipe in PKG_JSON is
+      # already published: under its full version, [epoch_]version-revision,
+      # or under the version alone, as builds were named before (Zoi falls
+      # back to those too).
+      channel_published() {
+        FULL=$(echo "$PKG_JSON" | jq -r --arg v "$1" '(if (.epoch // 0) > 0 then "\(.epoch)_" else "" end) + $v + "-" + (if (.revision // "") == "" then "1" else .revision end)')
+        curl --silent --fail --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_type=generic&package_name=${PKG_ID_UPLOAD}&per_page=100" | jq -e --arg f "$FULL" --arg v "$1" 'any(.[]; .version == $f or .version == $v)' >/dev/null
+      }
 
       for PKG_FILE in $CHANGED_FILES; do
         if [ ! -f "$PKG_FILE" ]; then continue; fi
@@ -258,7 +271,13 @@ generate-child:
         PKG_ID=$(echo "$PKG_REPO-$PKG_NAME" | tr '/' '-')
         CHANGED_PACKAGES="$CHANGED_PACKAGES $PKG_REPO/$PKG_NAME"
         PLATFORMS=$(echo "$PKG_JSON" | jq -r '.platforms // [] | .[]')
-        PKG_VERSION=$(echo "$PKG_JSON" | jq -r ".version")
+        if [ -z "$PKG_REPO" ] || [ "$PKG_REPO" = "null" ]; then PKG_ID_UPLOAD="$PKG_NAME"; else PKG_ID_UPLOAD="$(echo "$PKG_REPO" | tr "/" ".").$PKG_NAME"; fi
+        # A recipe with release channels (versions = { stable = ..., nightly = ... })
+        # has no single version: each channel is built in its own job, and macOS
+        # and Windows build the default channel (stable, or the first).
+        PKG_VERSION=$(echo "$PKG_JSON" | jq -r '.version // .versions.stable // (.versions // {} | to_entries | first | .value) // empty')
+        CHANNELS=$(echo "$PKG_JSON" | jq -r 'if .versions then .versions | to_entries[] | "\(.key)=\(.value)" else empty end')
+        [ -n "$CHANNELS" ] || CHANNELS="-=$PKG_VERSION"
 
         # ── Linux target ──
         LINUX_TARGET_LIST=""
@@ -278,18 +297,34 @@ generate-child:
           ARCH=${TARGET#linux-}
           CI_TAG=$(echo "$PKG_JSON" | jq -r ".ci.tags[\"$TARGET\"] // .ci.tags[\"linux\"] // empty")
           TAG="${CI_TAG:-saas-linux-small-$ARCH}"
-          JOBS=$((JOBS + 1))
-          if [ "$TARGET" = "linux-amd64" ]; then LINUX_AMD64_JOBS=$((LINUX_AMD64_JOBS + 1)); fi
-          printf '%s\n' \
-            "build-$TARGET-$PKG_ID:" \
-            "  extends: .linux-build" \
-            "  tags:" \
-            "    - $TAG" \
-            "  variables:" \
-            "    PKG_FILE: \"$PKG_FILE\"" \
-            "    ZOI_BUILD_PLATFORM: \"$TARGET\"" \
-            "    PKG_VERSION: \"$PKG_VERSION\"" \
-            "" >> generated/child.yml
+          for ENTRY in $CHANNELS; do
+            CHANNEL=${ENTRY%%=*}
+            CVER=${ENTRY#*=}
+            JOB_SUFFIX=""
+            OVERRIDE=""
+            if [ "$CHANNEL" != "-" ]; then
+              JOB_SUFFIX="-$CHANNEL"
+              OVERRIDE="$CVER"
+              # Changing one channel (a new nightly) must not rebuild the others.
+              if channel_published "$CVER"; then
+                echo "Skipping $PKG_FILE @$CHANNEL ($CVER) for $TARGET: already published"
+                continue
+              fi
+            fi
+            JOBS=$((JOBS + 1))
+            if [ "$TARGET" = "linux-amd64" ]; then LINUX_AMD64_JOBS=$((LINUX_AMD64_JOBS + 1)); fi
+            printf '%s\n' \
+              "build-$TARGET-$PKG_ID$JOB_SUFFIX:" \
+              "  extends: .linux-build" \
+              "  tags:" \
+              "    - $TAG" \
+              "  variables:" \
+              "    PKG_FILE: \"$PKG_FILE\"" \
+              "    ZOI_BUILD_PLATFORM: \"$TARGET\"" \
+              "    PKG_VERSION: \"$CVER\"" \
+              "    PKG_VERSION_OVERRIDE: \"$OVERRIDE\"" \
+              "" >> generated/child.yml
+          done
         done
 
         # ── macOS target ──
