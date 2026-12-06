@@ -96,6 +96,9 @@ metadata-generation:
       git fetch origin refs/heads/$TARGET_BRANCH
       git checkout -B $TARGET_BRANCH origin/$TARGET_BRANCH
       zoi reg gen-meta
+      # Which package ships which manual page, for the website's viewer.
+      # Never blocks the metadata update.
+      sh scripts/man-index.sh || echo "man-index.sh failed, keeping the previous man-index.json"
       if [ -n "$(git status --porcelain)" ]; then
         git add .
         git commit -S -m "Security: Update metadata index [skip ci]"
