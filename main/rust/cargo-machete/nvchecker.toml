@@ -1,0 +1,3 @@
+[cargo-machete]
+source = "cratesio"
+cratesio = "cargo-machete"
