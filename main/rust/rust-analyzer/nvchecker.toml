@@ -1,0 +1,4 @@
+[rust-analyzer]
+source = "github"
+github = "rust-lang/rust-analyzer"
+use_latest_release = true
