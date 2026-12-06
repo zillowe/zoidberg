@@ -47,7 +47,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The acl developers"
+      "author": "The acl developers",
+      "compat": {
+        "libs": [
+          "libacl.so.1"
+        ],
+        "hints": {
+          "dnf": "libacl",
+          "pacman": "acl"
+        }
+      }
     },
     "@core/asciidoc": {
       "repo": "core",
@@ -104,7 +113,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The asciidoc-py authors"
+      "author": "The asciidoc-py authors",
+      "compat": {
+        "commands": [
+          "asciidoc"
+        ],
+        "hints": {
+          "dnf": "asciidoc",
+          "pacman": "asciidoc"
+        }
+      }
     },
     "@core/asciidoctor": {
       "repo": "core",
@@ -148,7 +166,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Asciidoctor Project"
+      "author": "The Asciidoctor Project",
+      "compat": {
+        "commands": [
+          "asciidoctor"
+        ],
+        "hints": {
+          "dnf": "rubygem-asciidoctor",
+          "pacman": "asciidoctor"
+        }
+      }
     },
     "@core/attr": {
       "repo": "core",
@@ -195,14 +222,23 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The attr developers"
+      "author": "The attr developers",
+      "compat": {
+        "libs": [
+          "libattr.so.1"
+        ],
+        "hints": {
+          "dnf": "libattr",
+          "pacman": "attr"
+        }
+      }
     },
     "@core/audit": {
       "repo": "core",
       "repo_type": "official",
-      "version": "4.2.1",
+      "version": "4.2.2",
       "epoch": 0,
-      "revision": "7",
+      "revision": "1",
       "description": "Userspace components of the audit framework",
       "scope": "system",
       "scopes": [
@@ -279,7 +315,36 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Linux Audit Project"
+      "author": "The Linux Audit Project",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libaudit.so.1",
+            "libauparse.so.0",
+            "libauplugin.so.1"
+          ],
+          "hints": {
+            "dnf": "audit-libs",
+            "pacman": "audit"
+          }
+        },
+        "plugins": {
+          "commands": [
+            "audisp-filter"
+          ],
+          "hints": {
+            "dnf": "audispd-plugins"
+          }
+        },
+        "plugins-zos": {
+          "commands": [
+            "audispd-zos-remote"
+          ],
+          "hints": {
+            "dnf": "audispd-plugins-zos"
+          }
+        }
+      }
     },
     "@core/autoconf": {
       "repo": "core",
@@ -336,7 +401,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "autoconf"
+        ],
+        "hints": {
+          "dnf": "autoconf",
+          "pacman": "autoconf"
+        }
+      }
     },
     "@core/autoconf-archive": {
       "repo": "core",
@@ -428,7 +502,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "automake"
+        ],
+        "hints": {
+          "dnf": "automake",
+          "pacman": "automake"
+        }
+      }
     },
     "@core/b43-fwcutter": {
       "repo": "core",
@@ -472,7 +555,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Michael Büsch and the b43 developers"
+      "author": "Michael Büsch and the b43 developers",
+      "compat": {
+        "commands": [
+          "b43-fwcutter"
+        ],
+        "hints": {
+          "dnf": "b43-fwcutter",
+          "pacman": "b43-fwcutter"
+        }
+      }
     },
     "@core/base": {
       "repo": "core",
@@ -562,12 +654,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "bash"
+        ],
+        "hints": {
+          "dnf": "bash",
+          "pacman": "bash"
+        }
+      }
     },
     "@core/bash-completion": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.18.0",
+      "version": "2.19.0",
       "epoch": 0,
       "revision": "1",
       "description": "Programmable completion functions for bash",
@@ -650,7 +751,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "bc"
+        ],
+        "hints": {
+          "dnf": "bc",
+          "pacman": "bc"
+        }
+      }
     },
     "@core/binutils": {
       "repo": "core",
@@ -726,7 +836,19 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "libs": [
+          "libctf-nobfd.so.0",
+          "libctf.so.0",
+          "libgprofng.so.0",
+          "libsframe.so.3"
+        ],
+        "hints": {
+          "dnf": "binutils binutils-gprofng",
+          "pacman": "binutils"
+        }
+      }
     },
     "@core/bison": {
       "repo": "core",
@@ -779,7 +901,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "bison"
+        ],
+        "hints": {
+          "dnf": "bison",
+          "pacman": "bison"
+        }
+      }
     },
     "@core/bmake": {
       "repo": "core",
@@ -824,7 +955,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Simon J. Gerraty"
+      "author": "Simon J. Gerraty",
+      "compat": {
+        "commands": [
+          "bmake"
+        ],
+        "hints": {
+          "dnf": "bmake",
+          "pacman": "bmake"
+        }
+      }
     },
     "@core/bpf": {
       "repo": "core",
@@ -892,7 +1032,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Linux kernel developers"
+      "author": "The Linux kernel developers",
+      "compat": {
+        "commands": [
+          "bpftool"
+        ],
+        "hints": {
+          "dnf": "bpftool",
+          "pacman": "bpf"
+        }
+      }
     },
     "@core/brotli": {
       "repo": "core",
@@ -951,7 +1100,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Google"
+      "author": "Google",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libbrotlicommon.so.1",
+            "libbrotlidec.so.1",
+            "libbrotlienc.so.1"
+          ],
+          "hints": {
+            "dnf": "libbrotli",
+            "pacman": "brotli"
+          }
+        }
+      }
     },
     "@core/btrfs-progs": {
       "repo": "core",
@@ -1028,7 +1190,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "David Sterba and the btrfs-progs contributors"
+      "author": "David Sterba and the btrfs-progs contributors",
+      "compat": {
+        "libs": [
+          "libbtrfs.so.0",
+          "libbtrfsutil.so.1"
+        ],
+        "hints": {
+          "dnf": "libbtrfs libbtrfsutil",
+          "pacman": "btrfs-progs"
+        }
+      }
     },
     "@core/bubblewrap": {
       "repo": "core",
@@ -1079,7 +1251,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Bubblewrap developers"
+      "author": "The Bubblewrap developers",
+      "compat": {
+        "commands": [
+          "bwrap"
+        ],
+        "hints": {
+          "dnf": "bubblewrap",
+          "pacman": "bubblewrap"
+        }
+      }
     },
     "@core/bzip2": {
       "repo": "core",
@@ -1131,7 +1312,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Julian Seward"
+      "author": "Julian Seward",
+      "compat": {
+        "libs": [
+          "libbz2.so.1"
+        ],
+        "hints": {
+          "dnf": "bzip2-libs",
+          "pacman": "bzip2"
+        }
+      }
     },
     "@core/ca-certificates": {
       "repo": "core",
@@ -1179,14 +1369,23 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Fedora ca-certificates contributors"
+      "author": "Fedora ca-certificates contributors",
+      "compat": {
+        "commands": [
+          "update-ca-trust"
+        ],
+        "hints": {
+          "dnf": "ca-certificates",
+          "pacman": "ca-certificates"
+        }
+      }
     },
     "@core/ca-certificates-mozilla": {
       "repo": "core",
       "repo_type": "official",
-      "version": "3.134",
+      "version": "3.135",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Mozilla's set of trusted CA certificates",
       "scope": "system",
       "scopes": [
@@ -1272,7 +1471,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Check developers"
+      "author": "The Check developers",
+      "compat": {
+        "libs": [
+          "libcheck.so.0"
+        ],
+        "hints": {
+          "dnf": "check",
+          "pacman": "check"
+        }
+      }
     },
     "@core/cloc": {
       "repo": "core",
@@ -1328,7 +1536,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Al Danial"
+      "author": "Al Danial",
+      "compat": {
+        "commands": [
+          "cloc"
+        ],
+        "hints": {
+          "dnf": "cloc",
+          "pacman": "cloc"
+        }
+      }
     },
     "@core/cmake": {
       "repo": "core",
@@ -1399,7 +1616,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Kitware"
+      "author": "Kitware",
+      "compat": {
+        "commands": [
+          "cmake"
+        ],
+        "hints": {
+          "dnf": "cmake",
+          "pacman": "cmake"
+        }
+      }
     },
     "@core/coreutils": {
       "repo": "core",
@@ -1618,7 +1844,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "cpio"
+        ],
+        "hints": {
+          "dnf": "cpio",
+          "pacman": "cpio"
+        }
+      }
     },
     "@core/cppdap": {
       "repo": "core",
@@ -1719,7 +1954,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Alec Muffett and the CrackLib contributors"
+      "author": "Alec Muffett and the CrackLib contributors",
+      "compat": {
+        "libs": [
+          "libcrack.so.2"
+        ],
+        "hints": {
+          "dnf": "cracklib",
+          "pacman": "cracklib"
+        }
+      }
     },
     "@core/cryptsetup": {
       "repo": "core",
@@ -1777,7 +2021,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Milan Broz"
+      "author": "Milan Broz",
+      "compat": {
+        "libs": [
+          "libcryptsetup.so.12"
+        ],
+        "hints": {
+          "dnf": "cryptsetup-libs",
+          "pacman": "cryptsetup"
+        }
+      }
     },
     "@core/curl": {
       "repo": "core",
@@ -1940,7 +2193,26 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Carnegie Mellon University and the Cyrus project"
+      "author": "Carnegie Mellon University and the Cyrus project",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libsasl2.so.3"
+          ],
+          "hints": {
+            "dnf": "cyrus-sasl-lib"
+          }
+        },
+        "main": {
+          "commands": [
+            "saslauthd"
+          ],
+          "hints": {
+            "dnf": "cyrus-sasl",
+            "pacman": "cyrus-sasl"
+          }
+        }
+      }
     },
     "@core/dash": {
       "repo": "core",
@@ -1988,7 +2260,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Herbert Xu and the dash contributors"
+      "author": "Herbert Xu and the dash contributors",
+      "compat": {
+        "commands": [
+          "dash"
+        ],
+        "hints": {
+          "dnf": "dash",
+          "pacman": "dash"
+        }
+      }
     },
     "@core/db": {
       "repo": "core",
@@ -2053,7 +2334,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Oracle"
+      "author": "Oracle",
+      "compat": {
+        "commands": [
+          "db_dump"
+        ],
+        "hints": {
+          "dnf": "libdb-utils",
+          "pacman": "db"
+        }
+      }
     },
     "@core/db5.3": {
       "repo": "core",
@@ -2169,7 +2459,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The D-Bus developers"
+      "author": "The D-Bus developers",
+      "compat": {
+        "libs": [
+          "libdbus-1.so.3"
+        ],
+        "hints": {
+          "dnf": "dbus-libs",
+          "pacman": "dbus"
+        }
+      }
     },
     "@core/dbus-broker": {
       "repo": "core",
@@ -2230,7 +2529,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "David Rheinsberg, Tom Gundersen and others"
+      "author": "David Rheinsberg, Tom Gundersen and others",
+      "compat": {
+        "commands": [
+          "dbus-broker"
+        ],
+        "hints": {
+          "dnf": "dbus-broker",
+          "pacman": "dbus-broker"
+        }
+      }
     },
     "@core/debugedit": {
       "repo": "core",
@@ -2290,7 +2598,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The debugedit developers"
+      "author": "The debugedit developers",
+      "compat": {
+        "commands": [
+          "debugedit"
+        ],
+        "hints": {
+          "dnf": "debugedit",
+          "pacman": "debugedit"
+        }
+      }
     },
     "@core/device-mapper": {
       "repo": "core",
@@ -2347,7 +2664,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Red Hat"
+      "author": "Red Hat",
+      "compat": {
+        "libs": [
+          "libdevmapper-event.so.1.02",
+          "libdevmapper.so.1.02"
+        ],
+        "hints": {
+          "dnf": "device-mapper-event-libs device-mapper-libs",
+          "pacman": "device-mapper"
+        }
+      }
     },
     "@core/diffutils": {
       "repo": "core",
@@ -2396,7 +2723,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "diff"
+        ],
+        "hints": {
+          "dnf": "diffutils",
+          "pacman": "diffutils"
+        }
+      }
     },
     "@core/ding-libs": {
       "repo": "core",
@@ -2441,7 +2777,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The SSSD project"
+      "author": "The SSSD project",
+      "compat": {
+        "libs": [
+          "libdhash.so.1",
+          "libini_config.so.8"
+        ],
+        "hints": {
+          "dnf": "libdhash libini_config",
+          "pacman": "ding-libs"
+        }
+      }
     },
     "@core/dmraid": {
       "repo": "core",
@@ -2491,7 +2837,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Heinz Mauelshagen"
+      "author": "Heinz Mauelshagen",
+      "compat": {
+        "libs": [
+          "libdmraid.so.1"
+        ],
+        "hints": {
+          "pacman": "dmraid"
+        }
+      }
     },
     "@core/dnssec-anchors": {
       "repo": "core",
@@ -2653,7 +3007,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "OASIS DocBook Technical Committee"
+      "author": "OASIS DocBook Technical Committee",
+      "compat": {
+        "commands": [
+          "db4-entities.pl"
+        ],
+        "hints": {
+          "dnf": "docbook5-schemas",
+          "pacman": "docbook5-xml"
+        }
+      }
     },
     "@core/dosfstools": {
       "repo": "core",
@@ -2706,7 +3069,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "dosfstools contributors"
+      "author": "dosfstools contributors",
+      "compat": {
+        "commands": [
+          "dosfsck"
+        ],
+        "hints": {
+          "dnf": "dosfstools",
+          "pacman": "dosfstools"
+        }
+      }
     },
     "@core/doxygen": {
       "repo": "core",
@@ -2767,7 +3139,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Dimitri van Heesch"
+      "author": "Dimitri van Heesch",
+      "compat": {
+        "commands": [
+          "doxygen"
+        ],
+        "hints": {
+          "dnf": "doxygen",
+          "pacman": "doxygen"
+        }
+      }
     },
     "@core/dracut": {
       "repo": "core",
@@ -2828,7 +3209,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Harald Hoyer and others"
+      "author": "Harald Hoyer and others",
+      "compat": {
+        "commands": [
+          "dracut"
+        ],
+        "hints": {
+          "dnf": "dracut",
+          "pacman": "dracut"
+        }
+      }
     },
     "@core/e2fsprogs": {
       "repo": "core",
@@ -2914,7 +3304,29 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Theodore Ts'o"
+      "author": "Theodore Ts'o",
+      "sub_compat": {
+        "fuse2fs": {
+          "commands": [
+            "fuse2fs"
+          ],
+          "hints": {
+            "dnf": "e2fsprogs"
+          }
+        },
+        "main": {
+          "libs": [
+            "libcom_err.so.2",
+            "libe2p.so.2",
+            "libext2fs.so.2",
+            "libss.so.2"
+          ],
+          "hints": {
+            "dnf": "libcom_err e2fsprogs-libs libss",
+            "pacman": "e2fsprogs"
+          }
+        }
+      }
     },
     "@core/ed": {
       "repo": "core",
@@ -2960,7 +3372,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Antonio Diaz Diaz"
+      "author": "Antonio Diaz Diaz",
+      "compat": {
+        "commands": [
+          "ed"
+        ],
+        "hints": {
+          "dnf": "ed",
+          "pacman": "ed"
+        }
+      }
     },
     "@core/efibootmgr": {
       "repo": "core",
@@ -3010,7 +3431,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Peter Jones and others"
+      "author": "Peter Jones and others",
+      "compat": {
+        "commands": [
+          "efibootmgr"
+        ],
+        "hints": {
+          "dnf": "efibootmgr",
+          "pacman": "efibootmgr"
+        }
+      }
     },
     "@core/efivar": {
       "repo": "core",
@@ -3058,7 +3488,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Peter Jones and others"
+      "author": "Peter Jones and others",
+      "compat": {
+        "libs": [
+          "libefiboot.so.1",
+          "libefisec.so.1",
+          "libefivar.so.1"
+        ],
+        "hints": {
+          "dnf": "efivar-libs",
+          "pacman": "efivar"
+        }
+      }
     },
     "@core/elfutils": {
       "repo": "core",
@@ -3145,14 +3586,44 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The elfutils developers"
+      "author": "The elfutils developers",
+      "sub_compat": {
+        "debuginfod": {
+          "commands": [
+            "debuginfod"
+          ],
+          "hints": {
+            "dnf": "elfutils-debuginfod"
+          }
+        },
+        "libelf": {
+          "libs": [
+            "libasm.so.1",
+            "libdebuginfod.so.1",
+            "libdw.so.1",
+            "libelf.so.1"
+          ],
+          "hints": {
+            "dnf": "elfutils-libs elfutils-debuginfod-client elfutils-libelf"
+          }
+        },
+        "main": {
+          "commands": [
+            "eu-ar"
+          ],
+          "hints": {
+            "dnf": "elfutils",
+            "pacman": "elfutils"
+          }
+        }
+      }
     },
     "@core/expat": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.10.0",
+      "version": "2.11.0",
       "epoch": 0,
-      "revision": "4",
+      "revision": "1",
       "description": "An XML parser library",
       "scope": "system",
       "scopes": [
@@ -3190,7 +3661,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Expat developers"
+      "author": "The Expat developers",
+      "compat": {
+        "commands": [
+          "xmlwf"
+        ],
+        "hints": {
+          "dnf": "expat",
+          "pacman": "expat"
+        }
+      }
     },
     "@core/fakeroot": {
       "repo": "core",
@@ -3244,7 +3724,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The fakeroot developers"
+      "author": "The fakeroot developers",
+      "compat": {
+        "commands": [
+          "fakeroot"
+        ],
+        "hints": {
+          "dnf": "fakeroot",
+          "pacman": "fakeroot"
+        }
+      }
     },
     "@core/file": {
       "repo": "core",
@@ -3299,7 +3788,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Ian Darwin and Christos Zoulas"
+      "author": "Ian Darwin and Christos Zoulas",
+      "compat": {
+        "libs": [
+          "libmagic.so.1"
+        ],
+        "hints": {
+          "dnf": "file-libs",
+          "pacman": "file"
+        }
+      }
     },
     "@core/filesystem": {
       "repo": "core",
@@ -3380,12 +3878,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "find"
+        ],
+        "hints": {
+          "dnf": "findutils",
+          "pacman": "findutils"
+        }
+      }
     },
     "@core/flex": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.7.9",
+      "version": "2.7.16",
       "epoch": 0,
       "revision": "1",
       "description": "A tool for generating text-scanning programs",
@@ -3432,7 +3939,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Flex Project"
+      "author": "The Flex Project",
+      "compat": {
+        "libs": [
+          "libfl.so.2"
+        ],
+        "hints": {
+          "dnf": "libfl2",
+          "pacman": "flex"
+        }
+      }
     },
     "@core/fmt": {
       "repo": "core",
@@ -3529,7 +4045,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The FreeType Project"
+      "author": "The FreeType Project",
+      "compat": {
+        "libs": [
+          "libfreetype.so.6"
+        ],
+        "hints": {
+          "dnf": "freetype",
+          "pacman": "freetype2"
+        }
+      }
     },
     "@core/fuse-common": {
       "repo": "core",
@@ -3618,7 +4143,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Miklos Szeredi, Nikolaus Rath and the libfuse contributors"
+      "author": "Miklos Szeredi, Nikolaus Rath and the libfuse contributors",
+      "compat": {
+        "libs": [
+          "libfuse.so.2",
+          "libulockmgr.so.1"
+        ],
+        "hints": {
+          "dnf": "fuse-libs",
+          "pacman": "fuse2"
+        }
+      }
     },
     "@core/fuse3": {
       "repo": "core",
@@ -3672,7 +4207,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Miklos Szeredi, Nikolaus Rath, Bernd Schubert and the libfuse contributors"
+      "author": "Miklos Szeredi, Nikolaus Rath, Bernd Schubert and the libfuse contributors",
+      "compat": {
+        "libs": [
+          "libfuse3.so.4"
+        ],
+        "hints": {
+          "dnf": "fuse3-libs",
+          "pacman": "fuse3"
+        }
+      }
     },
     "@core/gawk": {
       "repo": "core",
@@ -3724,7 +4268,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "gawk"
+        ],
+        "hints": {
+          "dnf": "gawk",
+          "pacman": "gawk"
+        }
+      }
     },
     "@core/gc": {
       "repo": "core",
@@ -3769,7 +4322,19 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Hans-J. Boehm, Ivan Maidanski and the bdwgc contributors"
+      "author": "Hans-J. Boehm, Ivan Maidanski and the bdwgc contributors",
+      "compat": {
+        "libs": [
+          "libcord.so.1",
+          "libgc.so.1",
+          "libgccpp.so.1",
+          "libgctba.so.1"
+        ],
+        "hints": {
+          "dnf": "gc",
+          "pacman": "gc"
+        }
+      }
     },
     "@core/gcc": {
       "repo": "core",
@@ -3919,6 +4484,62 @@
       "maintainer": "Zillowe Foundation",
       "author": "Free Software Foundation",
       "sub_compat": {
+        "gcc-fortran": {
+          "commands": [
+            "gfortran"
+          ],
+          "hints": {
+            "dnf": "gcc-gfortran",
+            "pacman": "gcc-fortran"
+          }
+        },
+        "gcc-gcobol": {
+          "commands": [
+            "gcobol"
+          ],
+          "hints": {
+            "dnf": "gcc-gcobol"
+          }
+        },
+        "gcc-go": {
+          "commands": [
+            "gccgo"
+          ],
+          "hints": {
+            "dnf": "gcc-go",
+            "pacman": "gcc-go"
+          }
+        },
+        "gcc-m2": {
+          "commands": [
+            "gm2"
+          ],
+          "hints": {
+            "dnf": "gcc-gm2",
+            "pacman": "gcc-m2"
+          }
+        },
+        "gcc-rust": {
+          "commands": [
+            "gccrs"
+          ]
+        },
+        "libasan": {
+          "libs": [
+            "libasan.so.8"
+          ],
+          "hints": {
+            "dnf": "libasan"
+          }
+        },
+        "libatomic": {
+          "libs": [
+            "libatomic.so.1"
+          ],
+          "hints": {
+            "dnf": "libatomic"
+          }
+        },
         "libgcc": {
           "libs": [
             "libgcc_s.so.1"
@@ -3928,6 +4549,127 @@
             "dnf": "libgcc",
             "pacman": "gcc-libs",
             "zypper": "libgcc_s1"
+          }
+        },
+        "libgccjit": {
+          "libs": [
+            "libgccjit.so.0"
+          ],
+          "hints": {
+            "dnf": "libgccjit"
+          }
+        },
+        "libgcobol": {
+          "libs": [
+            "libgcobol.so.2"
+          ],
+          "hints": {
+            "dnf": "libgcobol"
+          }
+        },
+        "libgfortran": {
+          "libs": [
+            "libgfortran.so.5"
+          ],
+          "hints": {
+            "dnf": "libgfortran"
+          }
+        },
+        "libgo": {
+          "libs": [
+            "libgo.so.25"
+          ],
+          "hints": {
+            "dnf": "libgo"
+          }
+        },
+        "libgomp": {
+          "libs": [
+            "libgomp.so.1"
+          ],
+          "hints": {
+            "dnf": "libgomp"
+          }
+        },
+        "libhwasan": {
+          "libs": [
+            "libhwasan.so.0"
+          ],
+          "hints": {
+            "dnf": "libhwasan"
+          }
+        },
+        "libitm": {
+          "libs": [
+            "libitm.so.1"
+          ],
+          "hints": {
+            "dnf": "libitm"
+          }
+        },
+        "liblsan": {
+          "libs": [
+            "liblsan.so.0"
+          ],
+          "hints": {
+            "dnf": "liblsan"
+          }
+        },
+        "libobjc": {
+          "libs": [
+            "libobjc.so.4"
+          ],
+          "hints": {
+            "dnf": "libobjc"
+          }
+        },
+        "libquadmath": {
+          "libs": [
+            "libquadmath.so.0"
+          ],
+          "hints": {
+            "dnf": "libquadmath"
+          }
+        },
+        "libstdc++": {
+          "libs": [
+            "libstdc++.so.6"
+          ],
+          "hints": {
+            "dnf": "libstdc++"
+          }
+        },
+        "libtsan": {
+          "libs": [
+            "libtsan.so.2"
+          ],
+          "hints": {
+            "dnf": "libtsan"
+          }
+        },
+        "libubsan": {
+          "libs": [
+            "libubsan.so.1"
+          ],
+          "hints": {
+            "dnf": "libubsan"
+          }
+        },
+        "lto-dump": {
+          "commands": [
+            "lto-dump"
+          ],
+          "hints": {
+            "dnf": "gcc"
+          }
+        },
+        "main": {
+          "commands": [
+            "gcc"
+          ],
+          "hints": {
+            "dnf": "gcc",
+            "pacman": "gcc"
           }
         }
       }
@@ -3978,7 +4720,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "libs": [
+          "libgdbm.so.6",
+          "libgdbm_compat.so.4"
+        ],
+        "hints": {
+          "dnf": "gdbm-libs",
+          "pacman": "gdbm"
+        }
+      }
     },
     "@core/gettext": {
       "repo": "core",
@@ -4064,7 +4816,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "libs": [
+          "libasprintf.so.0",
+          "libgettextpo.so.0",
+          "libtextstyle.so.0"
+        ],
+        "hints": {
+          "dnf": "gettext-libs libtextstyle",
+          "pacman": "gettext"
+        }
+      }
     },
     "@core/git": {
       "repo": "core",
@@ -4231,7 +4994,31 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The GLib contributors"
+      "author": "The GLib contributors",
+      "sub_compat": {
+        "devel": {
+          "commands": [
+            "gtester"
+          ],
+          "hints": {
+            "dnf": "glib2-devel"
+          }
+        },
+        "main": {
+          "libs": [
+            "libgio-2.0.so.0",
+            "libgirepository-2.0.so.0",
+            "libglib-2.0.so.0",
+            "libgmodule-2.0.so.0",
+            "libgobject-2.0.so.0",
+            "libgthread-2.0.so.0"
+          ],
+          "hints": {
+            "dnf": "glib2",
+            "pacman": "glib2"
+          }
+        }
+      }
     },
     "@core/glibc": {
       "repo": "core",
@@ -4367,7 +5154,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The GMP developers"
+      "author": "The GMP developers",
+      "compat": {
+        "libs": [
+          "libgmp.so.10",
+          "libgmpxx.so.4"
+        ],
+        "hints": {
+          "dnf": "gmp gmp-c++",
+          "pacman": "gmp"
+        }
+      }
     },
     "@core/gnulib-l10n": {
       "repo": "core",
@@ -4502,7 +5299,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The GnuPG Project"
+      "author": "The GnuPG Project",
+      "compat": {
+        "commands": [
+          "watchgnupg"
+        ],
+        "hints": {
+          "dnf": "gnupg2-utils",
+          "pacman": "gnupg"
+        }
+      }
     },
     "@core/gnutls": {
       "repo": "core",
@@ -4576,7 +5382,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The GnuTLS Project"
+      "author": "The GnuTLS Project",
+      "compat": {
+        "libs": [
+          "libgnutls-openssl.so.27",
+          "libgnutls.so.30",
+          "libgnutlsxx.so.30"
+        ],
+        "hints": {
+          "dnf": "gnutls gnutls-c++",
+          "pacman": "gnutls"
+        }
+      }
     },
     "@core/go": {
       "repo": "core",
@@ -4622,7 +5439,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Go Authors"
+      "author": "The Go Authors",
+      "compat": {
+        "commands": [
+          "go"
+        ],
+        "hints": {
+          "dnf": "gcc-go",
+          "pacman": "go"
+        }
+      }
     },
     "@core/gperf": {
       "repo": "core",
@@ -4668,7 +5494,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "gperf"
+        ],
+        "hints": {
+          "dnf": "gperf",
+          "pacman": "gperf"
+        }
+      }
     },
     "@core/gpgme": {
       "repo": "core",
@@ -4722,7 +5557,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The GnuPG Project"
+      "author": "The GnuPG Project",
+      "compat": {
+        "libs": [
+          "libgpgme.so.45"
+        ],
+        "hints": {
+          "dnf": "gpgme",
+          "pacman": "gpgme"
+        }
+      }
     },
     "@core/gpm": {
       "repo": "core",
@@ -4778,7 +5622,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Alessandro Rubini, Nico Schottelius and the gpm contributors"
+      "author": "Alessandro Rubini, Nico Schottelius and the gpm contributors",
+      "compat": {
+        "libs": [
+          "libgpm.so.2"
+        ],
+        "hints": {
+          "dnf": "gpm-libs",
+          "pacman": "gpm"
+        }
+      }
     },
     "@core/grep": {
       "repo": "core",
@@ -4829,7 +5682,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "grep"
+        ],
+        "hints": {
+          "dnf": "grep",
+          "pacman": "grep"
+        }
+      }
     },
     "@core/groff": {
       "repo": "core",
@@ -4894,7 +5756,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "groff"
+        ],
+        "hints": {
+          "dnf": "groff-base",
+          "pacman": "groff"
+        }
+      }
     },
     "@core/grub": {
       "repo": "core",
@@ -4981,7 +5852,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "grub-install"
+        ],
+        "hints": {
+          "pacman": "grub"
+        }
+      }
     },
     "@core/gssproxy": {
       "repo": "core",
@@ -5041,12 +5920,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Simo Sorce and the gssproxy contributors"
+      "author": "Simo Sorce and the gssproxy contributors",
+      "compat": {
+        "commands": [
+          "gssproxy"
+        ],
+        "hints": {
+          "dnf": "gssproxy",
+          "pacman": "gssproxy"
+        }
+      }
     },
     "@core/guile": {
       "repo": "core",
       "repo_type": "official",
-      "version": "3.0.11",
+      "version": "3.0.12",
       "epoch": 0,
       "revision": "1",
       "description": "Portable, embeddable Scheme implementation written in C",
@@ -5106,7 +5994,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "libs": [
+          "libguile-3.0.so.1"
+        ],
+        "hints": {
+          "dnf": "guile30",
+          "pacman": "guile"
+        }
+      }
     },
     "@core/gzip": {
       "repo": "core",
@@ -5165,7 +6062,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "gzip"
+        ],
+        "hints": {
+          "dnf": "gzip",
+          "pacman": "gzip"
+        }
+      }
     },
     "@core/hdparm": {
       "repo": "core",
@@ -5213,7 +6119,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Mark Lord"
+      "author": "Mark Lord",
+      "compat": {
+        "commands": [
+          "hdparm"
+        ],
+        "hints": {
+          "dnf": "hdparm",
+          "pacman": "hdparm"
+        }
+      }
     },
     "@core/help2man": {
       "repo": "core",
@@ -5261,7 +6176,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Brendan O'Dea"
+      "author": "Brendan O'Dea",
+      "compat": {
+        "commands": [
+          "help2man"
+        ],
+        "hints": {
+          "dnf": "help2man",
+          "pacman": "help2man"
+        }
+      }
     },
     "@core/hicolor-icon-theme": {
       "repo": "core",
@@ -5306,7 +6230,7 @@
     "@core/hwdata": {
       "repo": "core",
       "repo_type": "official",
-      "version": "0.413",
+      "version": "0.414",
       "epoch": 0,
       "revision": "1",
       "description": "Hardware identification databases (pci.ids, usb.ids, etc.)",
@@ -5344,7 +6268,7 @@
     "@core/iana-etc": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2026.11.28",
+      "version": "2026.12.06",
       "epoch": 0,
       "revision": "1",
       "description": "/etc/protocols and /etc/services provided by IANA",
@@ -5436,7 +6360,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Unicode, Inc."
+      "author": "Unicode, Inc.",
+      "compat": {
+        "libs": [
+          "libicudata.so.78",
+          "libicui18n.so.78",
+          "libicuio.so.78",
+          "libicutest.so.78",
+          "libicutu.so.78",
+          "libicuuc.so.78"
+        ],
+        "hints": {
+          "dnf": "libicu",
+          "pacman": "icu"
+        }
+      }
     },
     "@core/inetutils": {
       "repo": "core",
@@ -5497,7 +6435,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "ftp"
+        ],
+        "hints": {
+          "dnf": "ftp",
+          "pacman": "inetutils"
+        }
+      }
     },
     "@core/intltool": {
       "repo": "core",
@@ -5548,7 +6495,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The intltool authors"
+      "author": "The intltool authors",
+      "compat": {
+        "commands": [
+          "intltoolize"
+        ],
+        "hints": {
+          "dnf": "intltool",
+          "pacman": "intltool"
+        }
+      }
     },
     "@core/iproute2": {
       "repo": "core",
@@ -5625,7 +6581,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Stephen Hemminger and others"
+      "author": "Stephen Hemminger and others",
+      "compat": {
+        "commands": [
+          "ip"
+        ],
+        "hints": {
+          "dnf": "iproute",
+          "pacman": "iproute2"
+        }
+      }
     },
     "@core/iptables": {
       "repo": "core",
@@ -5685,7 +6650,32 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Netfilter Project"
+      "author": "The Netfilter Project",
+      "sub_compat": {
+        "legacy": {
+          "libs": [
+            "libip4tc.so.2",
+            "libip6tc.so.2",
+            "libipq.so.0",
+            "libxtables.so.12"
+          ],
+          "hints": {
+            "dnf": "iptables-legacy-libs iptables-libs"
+          }
+        },
+        "main": {
+          "libs": [
+            "libip4tc.so.2",
+            "libip6tc.so.2",
+            "libipq.so.0",
+            "libxtables.so.12"
+          ],
+          "hints": {
+            "dnf": "iptables-legacy-libs iptables-libs",
+            "pacman": "iptables"
+          }
+        }
+      }
     },
     "@core/iputils": {
       "repo": "core",
@@ -5739,7 +6729,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Petr Vorel and others"
+      "author": "Petr Vorel and others",
+      "compat": {
+        "commands": [
+          "ping"
+        ],
+        "hints": {
+          "dnf": "iputils",
+          "pacman": "iputils"
+        }
+      }
     },
     "@core/itstool": {
       "repo": "core",
@@ -5789,7 +6788,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Shaun McCance"
+      "author": "Shaun McCance",
+      "compat": {
+        "commands": [
+          "itstool"
+        ],
+        "hints": {
+          "dnf": "itstool",
+          "pacman": "itstool"
+        }
+      }
     },
     "@core/iw": {
       "repo": "core",
@@ -5837,7 +6845,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Johannes Berg and the iw contributors"
+      "author": "Johannes Berg and the iw contributors",
+      "compat": {
+        "commands": [
+          "iw"
+        ],
+        "hints": {
+          "dnf": "iw",
+          "pacman": "iw"
+        }
+      }
     },
     "@core/jansson": {
       "repo": "core",
@@ -5880,7 +6897,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Petri Lehtinen"
+      "author": "Petri Lehtinen",
+      "compat": {
+        "libs": [
+          "libjansson.so.4"
+        ],
+        "hints": {
+          "dnf": "jansson",
+          "pacman": "jansson"
+        }
+      }
     },
     "@core/jemalloc": {
       "repo": "core",
@@ -5930,7 +6956,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Jason Evans and the jemalloc contributors"
+      "author": "Jason Evans and the jemalloc contributors",
+      "compat": {
+        "libs": [
+          "libjemalloc.so.2"
+        ],
+        "hints": {
+          "dnf": "jemalloc",
+          "pacman": "jemalloc"
+        }
+      }
     },
     "@core/jfsutils": {
       "repo": "core",
@@ -5984,7 +7019,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "IBM"
+      "author": "IBM",
+      "compat": {
+        "commands": [
+          "fsck.jfs"
+        ],
+        "hints": {
+          "dnf": "jfsutils",
+          "pacman": "jfsutils"
+        }
+      }
     },
     "@core/json-c": {
       "repo": "core",
@@ -6026,7 +7070,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "json-c contributors"
+      "author": "json-c contributors",
+      "compat": {
+        "libs": [
+          "libjson-c.so.5"
+        ],
+        "hints": {
+          "dnf": "json-c",
+          "pacman": "json-c"
+        }
+      }
     },
     "@core/jsoncpp": {
       "repo": "core",
@@ -6072,7 +7125,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The JsonCpp authors"
+      "author": "The JsonCpp authors",
+      "compat": {
+        "libs": [
+          "libjsoncpp.so.27"
+        ],
+        "hints": {
+          "pacman": "jsoncpp"
+        }
+      }
     },
     "@core/just": {
       "repo": "core",
@@ -6117,7 +7178,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Casey Rodarmor"
+      "author": "Casey Rodarmor",
+      "compat": {
+        "commands": [
+          "just"
+        ],
+        "hints": {
+          "dnf": "just",
+          "pacman": "just"
+        }
+      }
     },
     "@core/kbd": {
       "repo": "core",
@@ -6205,7 +7275,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Alexey Gladkov"
+      "author": "Alexey Gladkov",
+      "compat": {
+        "commands": [
+          "kbdinfo"
+        ],
+        "hints": {
+          "dnf": "kbd",
+          "pacman": "kbd"
+        }
+      }
     },
     "@core/kexec-tools": {
       "repo": "core",
@@ -6257,7 +7336,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The kexec-tools developers"
+      "author": "The kexec-tools developers",
+      "compat": {
+        "commands": [
+          "kexec"
+        ],
+        "hints": {
+          "dnf": "kexec-tools",
+          "pacman": "kexec-tools"
+        }
+      }
     },
     "@core/keyutils": {
       "repo": "core",
@@ -6306,7 +7394,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "David Howells"
+      "author": "David Howells",
+      "compat": {
+        "libs": [
+          "libkeyutils.so.1"
+        ],
+        "hints": {
+          "dnf": "keyutils-libs",
+          "pacman": "keyutils"
+        }
+      }
     },
     "@core/kmod": {
       "repo": "core",
@@ -6368,7 +7465,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Lucas De Marchi and others"
+      "author": "Lucas De Marchi and others",
+      "compat": {
+        "libs": [
+          "libkmod.so.2"
+        ],
+        "hints": {
+          "dnf": "kmod-libs",
+          "pacman": "kmod"
+        }
+      }
     },
     "@core/krb5": {
       "repo": "core",
@@ -6452,7 +7558,26 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Massachusetts Institute of Technology"
+      "author": "Massachusetts Institute of Technology",
+      "compat": {
+        "libs": [
+          "libgssapi_krb5.so.2",
+          "libgssrpc.so.4",
+          "libk5crypto.so.3",
+          "libkadm5clnt_mit.so.12",
+          "libkadm5srv_mit.so.12",
+          "libkdb5.so.10",
+          "libkdb_ldap.so.1",
+          "libkrad.so.0",
+          "libkrb5.so.3",
+          "libkrb5support.so.0",
+          "libverto.so.0"
+        ],
+        "hints": {
+          "dnf": "krb5-libs libkadm5 krb5-server-ldap",
+          "pacman": "krb5"
+        }
+      }
     },
     "@core/ldns": {
       "repo": "core",
@@ -6527,7 +7652,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "NLnet Labs"
+      "author": "NLnet Labs",
+      "compat": {
+        "libs": [
+          "libldns.so.3"
+        ],
+        "hints": {
+          "dnf": "ldns",
+          "pacman": "ldns"
+        }
+      }
     },
     "@core/leancrypto": {
       "repo": "core",
@@ -6576,7 +7710,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Stephan Mueller"
+      "author": "Stephan Mueller",
+      "compat": {
+        "libs": [
+          "libleancrypto-fips.so.1.9",
+          "libleancrypto.so.1.9"
+        ],
+        "hints": {
+          "pacman": "leancrypto"
+        }
+      }
     },
     "@core/less": {
       "repo": "core",
@@ -6624,7 +7767,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Mark Nudelman"
+      "author": "Mark Nudelman",
+      "compat": {
+        "commands": [
+          "less"
+        ],
+        "hints": {
+          "dnf": "less",
+          "pacman": "less"
+        }
+      }
     },
     "@core/libaio": {
       "repo": "core",
@@ -6666,7 +7818,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Jeff Moyer"
+      "author": "Jeff Moyer",
+      "compat": {
+        "libs": [
+          "libaio.so.1"
+        ],
+        "hints": {
+          "dnf": "libaio",
+          "pacman": "libaio"
+        }
+      }
     },
     "@core/libarchive": {
       "repo": "core",
@@ -6731,12 +7892,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The libarchive developers"
+      "author": "The libarchive developers",
+      "compat": {
+        "libs": [
+          "libarchive.so.13"
+        ],
+        "hints": {
+          "dnf": "libarchive",
+          "pacman": "libarchive"
+        }
+      }
     },
     "@core/libassuan": {
       "repo": "core",
       "repo_type": "official",
-      "version": "3.0.0",
+      "version": "3.0.2",
       "epoch": 0,
       "revision": "1",
       "description": "IPC library used by some GnuPG related software",
@@ -6777,7 +7947,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The GnuPG Project"
+      "author": "The GnuPG Project",
+      "compat": {
+        "libs": [
+          "libassuan.so.9"
+        ],
+        "hints": {
+          "pacman": "libassuan"
+        }
+      }
     },
     "@core/libbpf": {
       "repo": "core",
@@ -6823,7 +8001,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "libbpf contributors"
+      "author": "libbpf contributors",
+      "compat": {
+        "libs": [
+          "libbpf.so.1"
+        ],
+        "hints": {
+          "dnf": "libbpf",
+          "pacman": "libbpf"
+        }
+      }
     },
     "@core/libcap": {
       "repo": "core",
@@ -6877,14 +8064,24 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Andrew G. Morgan"
+      "author": "Andrew G. Morgan",
+      "compat": {
+        "libs": [
+          "libcap.so.2",
+          "libpsx.so.2"
+        ],
+        "hints": {
+          "dnf": "libcap",
+          "pacman": "libcap"
+        }
+      }
     },
     "@core/libcap-ng": {
       "repo": "core",
       "repo_type": "official",
-      "version": "0.9.6",
+      "version": "1.0",
       "epoch": 0,
-      "revision": "5",
+      "revision": "1",
       "description": "A library for Linux that makes using posix capabilities easy",
       "scope": "system",
       "scopes": [
@@ -6937,7 +8134,19 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Steve Grubb"
+      "author": "Steve Grubb",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libcap-ng.so.0",
+            "libdrop_ambient.so.0"
+          ],
+          "hints": {
+            "dnf": "libcap-ng",
+            "pacman": "libcap-ng"
+          }
+        }
+      }
     },
     "@core/libdatrie": {
       "repo": "core",
@@ -6982,7 +8191,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Theppitak Karoonboonyanan"
+      "author": "Theppitak Karoonboonyanan",
+      "compat": {
+        "libs": [
+          "libdatrie.so.1"
+        ],
+        "hints": {
+          "dnf": "libdatrie",
+          "pacman": "libdatrie"
+        }
+      }
     },
     "@core/libedit": {
       "repo": "core",
@@ -7027,7 +8245,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Jess Thrysoee and the NetBSD Project"
+      "author": "Jess Thrysoee and the NetBSD Project",
+      "compat": {
+        "libs": [
+          "libedit.so.0"
+        ],
+        "hints": {
+          "dnf": "libedit",
+          "pacman": "libedit"
+        }
+      }
     },
     "@core/libevent": {
       "repo": "core",
@@ -7077,14 +8304,27 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Niels Provos, Nick Mathewson and the libevent contributors"
+      "author": "Niels Provos, Nick Mathewson and the libevent contributors",
+      "compat": {
+        "libs": [
+          "libevent-2.1.so.7",
+          "libevent_core-2.1.so.7",
+          "libevent_extra-2.1.so.7",
+          "libevent_openssl-2.1.so.7",
+          "libevent_pthreads-2.1.so.7"
+        ],
+        "hints": {
+          "dnf": "libevent",
+          "pacman": "libevent"
+        }
+      }
     },
     "@core/libffi": {
       "repo": "core",
       "repo_type": "official",
-      "version": "3.8.1",
+      "version": "3.8.3",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Portable foreign function interface library",
       "scope": "system",
       "scopes": [
@@ -7118,7 +8358,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Anthony Green"
+      "author": "Anthony Green",
+      "compat": {
+        "libs": [
+          "libffi.so.8"
+        ],
+        "hints": {
+          "dnf": "libffi",
+          "pacman": "libffi"
+        }
+      }
     },
     "@core/libgcrypt": {
       "repo": "core",
@@ -7168,7 +8417,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The GnuPG Project"
+      "author": "The GnuPG Project",
+      "compat": {
+        "libs": [
+          "libgcrypt.so.20"
+        ],
+        "hints": {
+          "dnf": "libgcrypt",
+          "pacman": "libgcrypt"
+        }
+      }
     },
     "@core/libgit2": {
       "repo": "core",
@@ -7227,12 +8485,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The libgit2 contributors"
+      "author": "The libgit2 contributors",
+      "compat": {
+        "libs": [
+          "libgit2.so.1.9"
+        ],
+        "hints": {
+          "dnf": "libgit2_1.9",
+          "pacman": "libgit2"
+        }
+      }
     },
     "@core/libgpg-error": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.61",
+      "version": "1.62",
       "epoch": 0,
       "revision": "1",
       "description": "Support library for libgcrypt",
@@ -7276,7 +8543,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The GnuPG Project"
+      "author": "The GnuPG Project",
+      "compat": {
+        "libs": [
+          "libgpg-error.so.0"
+        ],
+        "hints": {
+          "dnf": "libgpg-error",
+          "pacman": "libgpg-error"
+        }
+      }
     },
     "@core/libidn2": {
       "repo": "core",
@@ -7322,7 +8598,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Simon Josefsson"
+      "author": "Simon Josefsson",
+      "compat": {
+        "libs": [
+          "libidn2.so.0"
+        ],
+        "hints": {
+          "dnf": "libidn2",
+          "pacman": "libidn2"
+        }
+      }
     },
     "@core/libinih": {
       "repo": "core",
@@ -7367,7 +8652,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Ben Hoyt"
+      "author": "Ben Hoyt",
+      "compat": {
+        "libs": [
+          "libINIReader.so.0",
+          "libinih.so.0"
+        ],
+        "hints": {
+          "dnf": "inih-cpp inih",
+          "pacman": "libinih"
+        }
+      }
     },
     "@core/libisl": {
       "repo": "core",
@@ -7412,12 +8707,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Sven Verdoolaege"
+      "author": "Sven Verdoolaege",
+      "compat": {
+        "libs": [
+          "libisl.so.23"
+        ],
+        "hints": {
+          "pacman": "libisl"
+        }
+      }
     },
     "@core/libksba": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.8.1",
+      "version": "1.9.1",
       "epoch": 0,
       "revision": "1",
       "description": "Library for working with X.509 certificates, CMS data and related objects",
@@ -7458,7 +8761,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The GnuPG Project"
+      "author": "The GnuPG Project",
+      "compat": {
+        "libs": [
+          "libksba.so.8"
+        ],
+        "hints": {
+          "dnf": "libksba",
+          "pacman": "libksba"
+        }
+      }
     },
     "@core/libluv": {
       "repo": "core",
@@ -7504,7 +8816,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Luvit Authors"
+      "author": "The Luvit Authors",
+      "compat": {
+        "libs": [
+          "libluv.so.1"
+        ],
+        "hints": {
+          "dnf": "libluv",
+          "pacman": "libluv"
+        }
+      }
     },
     "@core/libmd": {
       "repo": "core",
@@ -7546,7 +8867,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Guillem Jover"
+      "author": "Guillem Jover",
+      "compat": {
+        "libs": [
+          "libmd.so.0"
+        ],
+        "hints": {
+          "dnf": "libmd",
+          "pacman": "libmd"
+        }
+      }
     },
     "@core/libmicrohttpd": {
       "repo": "core",
@@ -7592,7 +8922,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Christian Grothoff, Evgeny Grin and others"
+      "author": "Christian Grothoff, Evgeny Grin and others",
+      "compat": {
+        "libs": [
+          "libmicrohttpd.so.12"
+        ],
+        "hints": {
+          "dnf": "libmicrohttpd",
+          "pacman": "libmicrohttpd"
+        }
+      }
     },
     "@core/libmnl": {
       "repo": "core",
@@ -7633,7 +8972,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Netfilter Project"
+      "author": "The Netfilter Project",
+      "compat": {
+        "libs": [
+          "libmnl.so.0"
+        ],
+        "hints": {
+          "dnf": "libmnl",
+          "pacman": "libmnl"
+        }
+      }
     },
     "@core/libmpack": {
       "repo": "core",
@@ -7675,7 +9023,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Thiago de Arruda"
+      "author": "Thiago de Arruda",
+      "compat": {
+        "libs": [
+          "libmpack.so.0"
+        ],
+        "hints": {
+          "pacman": "libmpack"
+        }
+      }
     },
     "@core/libmpc": {
       "repo": "core",
@@ -7722,7 +9078,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The MPC developers"
+      "author": "The MPC developers",
+      "compat": {
+        "libs": [
+          "libmpc.so.3"
+        ],
+        "hints": {
+          "dnf": "libmpc",
+          "pacman": "libmpc"
+        }
+      }
     },
     "@core/libnetfilter_conntrack": {
       "repo": "core",
@@ -7770,7 +9135,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Netfilter Project"
+      "author": "The Netfilter Project",
+      "compat": {
+        "libs": [
+          "libnetfilter_conntrack.so.3"
+        ],
+        "hints": {
+          "dnf": "libnetfilter_conntrack",
+          "pacman": "libnetfilter_conntrack"
+        }
+      }
     },
     "@core/libnfnetlink": {
       "repo": "core",
@@ -7814,7 +9188,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Netfilter Project"
+      "author": "The Netfilter Project",
+      "compat": {
+        "libs": [
+          "libnfnetlink.so.0"
+        ],
+        "hints": {
+          "dnf": "libnfnetlink",
+          "pacman": "libnfnetlink"
+        }
+      }
     },
     "@core/libnftnl": {
       "repo": "core",
@@ -7860,7 +9243,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Netfilter Project"
+      "author": "The Netfilter Project",
+      "compat": {
+        "libs": [
+          "libnftnl.so.11"
+        ],
+        "hints": {
+          "dnf": "libnftnl",
+          "pacman": "libnftnl"
+        }
+      }
     },
     "@core/libnghttp2": {
       "repo": "core",
@@ -7901,7 +9293,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Tatsuhiro Tsujikawa"
+      "author": "Tatsuhiro Tsujikawa",
+      "compat": {
+        "libs": [
+          "libnghttp2.so.14"
+        ],
+        "hints": {
+          "dnf": "libnghttp2",
+          "pacman": "libnghttp2"
+        }
+      }
     },
     "@core/libnghttp3": {
       "repo": "core",
@@ -7944,7 +9345,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The ngtcp2 project"
+      "author": "The ngtcp2 project",
+      "compat": {
+        "libs": [
+          "libnghttp3.so.9"
+        ],
+        "hints": {
+          "dnf": "libnghttp3",
+          "pacman": "libnghttp3"
+        }
+      }
     },
     "@core/libngtcp2": {
       "repo": "core",
@@ -7990,7 +9400,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The ngtcp2 project"
+      "author": "The ngtcp2 project",
+      "compat": {
+        "libs": [
+          "libngtcp2.so.16",
+          "libngtcp2_crypto_ossl.so.0"
+        ],
+        "hints": {
+          "dnf": "ngtcp2 ngtcp2-crypto-ossl",
+          "pacman": "libngtcp2"
+        }
+      }
     },
     "@core/libnl": {
       "repo": "core",
@@ -8085,7 +9505,22 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Thomas Graf, Thomas Haller and the libnl contributors"
+      "author": "Thomas Graf, Thomas Haller and the libnl contributors",
+      "compat": {
+        "libs": [
+          "libnl-3.so.200",
+          "libnl-cli-3.so.200",
+          "libnl-genl-3.so.200",
+          "libnl-idiag-3.so.200",
+          "libnl-nf-3.so.200",
+          "libnl-route-3.so.200",
+          "libnl-xfrm-3.so.200"
+        ],
+        "hints": {
+          "dnf": "libnl3 libnl3-cli",
+          "pacman": "libnl"
+        }
+      }
     },
     "@core/libnsl": {
       "repo": "core",
@@ -8131,12 +9566,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Thorsten Kukuk"
+      "author": "Thorsten Kukuk",
+      "compat": {
+        "libs": [
+          "libnsl.so.3"
+        ],
+        "hints": {
+          "dnf": "libnsl2",
+          "pacman": "libnsl"
+        }
+      }
     },
     "@core/libpcap": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "epoch": 0,
       "revision": "1",
       "description": "A system-independent interface for user-level packet capture",
@@ -8183,7 +9627,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Tcpdump Group"
+      "author": "The Tcpdump Group",
+      "compat": {
+        "libs": [
+          "libpcap.so.1"
+        ],
+        "hints": {
+          "dnf": "libpcap",
+          "pacman": "libpcap"
+        }
+      }
     },
     "@core/libpipeline": {
       "repo": "core",
@@ -8224,7 +9677,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Colin Watson"
+      "author": "Colin Watson",
+      "compat": {
+        "libs": [
+          "libpipeline.so.1"
+        ],
+        "hints": {
+          "dnf": "libpipeline",
+          "pacman": "libpipeline"
+        }
+      }
     },
     "@core/libpsl": {
       "repo": "core",
@@ -8273,7 +9735,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Tim Rühsen"
+      "author": "Tim Rühsen",
+      "compat": {
+        "libs": [
+          "libpsl.so.5"
+        ],
+        "hints": {
+          "dnf": "libpsl",
+          "pacman": "libpsl"
+        }
+      }
     },
     "@core/libseccomp": {
       "repo": "core",
@@ -8332,7 +9803,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Paul Moore"
+      "author": "Paul Moore",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libseccomp.so.2"
+          ],
+          "hints": {
+            "dnf": "libseccomp",
+            "pacman": "libseccomp"
+          }
+        }
+      }
     },
     "@core/libsecret": {
       "repo": "core",
@@ -8391,7 +9873,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The libsecret contributors"
+      "author": "The libsecret contributors",
+      "compat": {
+        "libs": [
+          "libsecret-1.so.0"
+        ],
+        "hints": {
+          "dnf": "libsecret",
+          "pacman": "libsecret"
+        }
+      }
     },
     "@core/libssh2": {
       "repo": "core",
@@ -8439,7 +9930,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The libssh2 project"
+      "author": "The libssh2 project",
+      "compat": {
+        "libs": [
+          "libssh2.so.1"
+        ],
+        "hints": {
+          "dnf": "libssh2",
+          "pacman": "libssh2"
+        }
+      }
     },
     "@core/libtasn1": {
       "repo": "core",
@@ -8480,7 +9980,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "libs": [
+          "libtasn1.so.6"
+        ],
+        "hints": {
+          "dnf": "libtasn1",
+          "pacman": "libtasn1"
+        }
+      }
     },
     "@core/libthai": {
       "repo": "core",
@@ -8525,7 +10034,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Theppitak Karoonboonyanan"
+      "author": "Theppitak Karoonboonyanan",
+      "compat": {
+        "libs": [
+          "libthai.so.0"
+        ],
+        "hints": {
+          "dnf": "libthai",
+          "pacman": "libthai"
+        }
+      }
     },
     "@core/libtirpc": {
       "repo": "core",
@@ -8568,7 +10086,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "libtirpc contributors"
+      "author": "libtirpc contributors",
+      "compat": {
+        "libs": [
+          "libtirpc.so.3"
+        ],
+        "hints": {
+          "dnf": "libtirpc",
+          "pacman": "libtirpc"
+        }
+      }
     },
     "@core/libtool": {
       "repo": "core",
@@ -8618,7 +10145,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "libs": [
+          "libltdl.so.7"
+        ],
+        "hints": {
+          "dnf": "libtool-ltdl",
+          "pacman": "libtool"
+        }
+      }
     },
     "@core/libunistring": {
       "repo": "core",
@@ -8659,7 +10195,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "libs": [
+          "libunistring.so.5"
+        ],
+        "hints": {
+          "dnf": "libunistring",
+          "pacman": "libunistring"
+        }
+      }
     },
     "@core/libunwind": {
       "repo": "core",
@@ -8709,7 +10254,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The libunwind developers"
+      "author": "The libunwind developers",
+      "compat": {
+        "libs": [
+          "libunwind-coredump.so.0",
+          "libunwind-ptrace.so.0",
+          "libunwind-setjmp.so.0",
+          "libunwind-x86_64.so.8",
+          "libunwind.so.8"
+        ],
+        "hints": {
+          "dnf": "libunwind",
+          "pacman": "libunwind"
+        }
+      }
     },
     "@core/liburcu": {
       "repo": "core",
@@ -8751,7 +10309,22 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Mathieu Desnoyers"
+      "author": "Mathieu Desnoyers",
+      "compat": {
+        "libs": [
+          "liburcu-bp.so.8",
+          "liburcu-cds.so.8",
+          "liburcu-common.so.8",
+          "liburcu-mb.so.8",
+          "liburcu-memb.so.8",
+          "liburcu-qsbr.so.8",
+          "liburcu.so.8"
+        ],
+        "hints": {
+          "dnf": "userspace-rcu",
+          "pacman": "liburcu"
+        }
+      }
     },
     "@core/liburing": {
       "repo": "core",
@@ -8791,7 +10364,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Jens Axboe"
+      "author": "Jens Axboe",
+      "compat": {
+        "libs": [
+          "liburing-ffi.so.2",
+          "liburing.so.2"
+        ],
+        "hints": {
+          "dnf": "liburing",
+          "pacman": "liburing"
+        }
+      }
     },
     "@core/libusb": {
       "repo": "core",
@@ -8835,7 +10418,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The libusb contributors"
+      "author": "The libusb contributors",
+      "compat": {
+        "libs": [
+          "libusb-1.0.so.0"
+        ],
+        "hints": {
+          "dnf": "libusb1",
+          "pacman": "libusb"
+        }
+      }
     },
     "@core/libutempter": {
       "repo": "core",
@@ -8877,7 +10469,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Dmitry V. Levin"
+      "author": "Dmitry V. Levin",
+      "compat": {
+        "libs": [
+          "libutempter.so.0"
+        ],
+        "hints": {
+          "dnf": "libutempter",
+          "pacman": "libutempter"
+        }
+      }
     },
     "@core/libuv": {
       "repo": "core",
@@ -8922,7 +10523,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "libuv project contributors"
+      "author": "libuv project contributors",
+      "compat": {
+        "libs": [
+          "libuv.so.1"
+        ],
+        "hints": {
+          "dnf": "libuv",
+          "pacman": "libuv"
+        }
+      }
     },
     "@core/libverto": {
       "repo": "core",
@@ -8967,7 +10577,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Nathaniel McCallum and the libverto contributors"
+      "author": "Nathaniel McCallum and the libverto contributors",
+      "compat": {
+        "libs": [
+          "libverto-libevent.so.1",
+          "libverto.so.1"
+        ],
+        "hints": {
+          "dnf": "libverto-libevent libverto",
+          "pacman": "libverto"
+        }
+      }
     },
     "@core/libvterm": {
       "repo": "core",
@@ -9014,7 +10634,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Paul Evans"
+      "author": "Paul Evans",
+      "compat": {
+        "libs": [
+          "libvterm.so.0"
+        ],
+        "hints": {
+          "dnf": "libvterm",
+          "pacman": "libvterm"
+        }
+      }
     },
     "@core/libxcrypt": {
       "repo": "core",
@@ -9063,7 +10692,26 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Björn Esser"
+      "author": "Björn Esser",
+      "sub_compat": {
+        "compat": {
+          "libs": [
+            "libcrypt.so.1"
+          ],
+          "hints": {
+            "dnf": "libxcrypt-compat"
+          }
+        },
+        "main": {
+          "libs": [
+            "libcrypt.so.2"
+          ],
+          "hints": {
+            "dnf": "libxcrypt",
+            "pacman": "libxcrypt"
+          }
+        }
+      }
     },
     "@core/libxml2": {
       "repo": "core",
@@ -9120,7 +10768,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The GNOME Project"
+      "author": "The GNOME Project",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libxml2.so.16"
+          ],
+          "hints": {
+            "dnf": "libxml2",
+            "pacman": "libxml2"
+          }
+        }
+      }
     },
     "@core/libxslt": {
       "repo": "core",
@@ -9174,7 +10833,19 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The libxslt authors"
+      "author": "The libxslt authors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libexslt.so.0",
+            "libxslt.so.1"
+          ],
+          "hints": {
+            "dnf": "libxslt",
+            "pacman": "libxslt"
+          }
+        }
+      }
     },
     "@core/libyaml": {
       "repo": "core",
@@ -9216,7 +10887,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The LibYAML authors"
+      "author": "The LibYAML authors",
+      "compat": {
+        "libs": [
+          "libyaml-0.so.2"
+        ],
+        "hints": {
+          "dnf": "libyaml",
+          "pacman": "libyaml"
+        }
+      }
     },
     "@core/links": {
       "repo": "core",
@@ -9278,14 +10958,23 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Mikulas Patocka and the Twibright Labs links developers"
+      "author": "Mikulas Patocka and the Twibright Labs links developers",
+      "compat": {
+        "commands": [
+          "links"
+        ],
+        "hints": {
+          "dnf": "links",
+          "pacman": "links"
+        }
+      }
     },
     "@core/linux": {
       "repo": "core",
       "repo_type": "official",
-      "version": "7.3.6.parlex.1",
+      "version": "7.3.8.parlex.1",
       "epoch": 0,
-      "revision": "3",
+      "revision": "1",
       "description": "The Linux kernel and modules (Parlex Linux)",
       "scope": "system",
       "scopes": [
@@ -9501,14 +11190,22 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Fedor Indutny and the Node.js contributors"
+      "author": "Fedor Indutny and the Node.js contributors",
+      "compat": {
+        "libs": [
+          "libllhttp.so.9.3"
+        ],
+        "hints": {
+          "pacman": "llhttp"
+        }
+      }
     },
     "@core/llvm": {
       "repo": "core",
       "repo_type": "official",
-      "version": "23.1.6",
+      "version": "23.1.7",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Compiler infrastructure",
       "scope": "system",
       "scopes": [
@@ -9607,7 +11304,66 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The LLVM Project"
+      "author": "The LLVM Project",
+      "sub_compat": {
+        "clang": {
+          "commands": [
+            "clang"
+          ],
+          "hints": {
+            "dnf": "clang"
+          }
+        },
+        "clang-libs": {
+          "libs": [
+            "libclang-cpp.so.23.1",
+            "libclang.so.23.1"
+          ],
+          "hints": {
+            "dnf": "clang-libs"
+          }
+        },
+        "libs": {
+          "libs": [
+            "libLLVM.so.23.1",
+            "libLTO.so.23.1",
+            "libRemarks.so.23.1"
+          ],
+          "hints": {
+            "dnf": "llvm-libs"
+          }
+        },
+        "lit": {
+          "commands": [
+            "lit"
+          ],
+          "hints": {
+            "dnf": "python3-lit"
+          }
+        },
+        "lld": {
+          "libs": [
+            "liblldCOFF.so.23.1",
+            "liblldCommon.so.23.1",
+            "liblldELF.so.23.1",
+            "liblldMachO.so.23.1",
+            "liblldMinGW.so.23.1",
+            "liblldWasm.so.23.1"
+          ],
+          "hints": {
+            "dnf": "lld-libs"
+          }
+        },
+        "main": {
+          "commands": [
+            "llvm-ar"
+          ],
+          "hints": {
+            "dnf": "llvm",
+            "pacman": "llvm"
+          }
+        }
+      }
     },
     "@core/llvm22": {
       "repo": "core",
@@ -9667,7 +11423,48 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The LLVM Project"
+      "author": "The LLVM Project",
+      "sub_compat": {
+        "clang": {
+          "libs": [
+            "libclang-cpp.so.22.1",
+            "libclang.so.22.1"
+          ],
+          "hints": {
+            "dnf": "clang22-libs"
+          }
+        },
+        "libs": {
+          "libs": [
+            "libLLVM.so.22.1"
+          ],
+          "hints": {
+            "dnf": "llvm22-libs"
+          }
+        },
+        "lld": {
+          "libs": [
+            "liblldCOFF.so.22.1",
+            "liblldCommon.so.22.1",
+            "liblldELF.so.22.1",
+            "liblldMachO.so.22.1",
+            "liblldMinGW.so.22.1",
+            "liblldWasm.so.22.1"
+          ],
+          "hints": {
+            "dnf": "lld22-libs"
+          }
+        },
+        "main": {
+          "commands": [
+            "llc-22"
+          ],
+          "hints": {
+            "dnf": "llvm22",
+            "pacman": "llvm22"
+          }
+        }
+      }
     },
     "@core/lm_sensors": {
       "repo": "core",
@@ -9723,12 +11520,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The lm-sensors developers"
+      "author": "The lm-sensors developers",
+      "compat": {
+        "libs": [
+          "libsensors.so.5"
+        ],
+        "hints": {
+          "pacman": "lm_sensors"
+        }
+      }
     },
     "@core/lmdb": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "epoch": 0,
       "revision": "1",
       "description": "Symas Lightning Memory-Mapped Database",
@@ -9772,7 +11577,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Symas Corporation and the OpenLDAP Foundation"
+      "author": "Symas Corporation and the OpenLDAP Foundation",
+      "compat": {
+        "libs": [
+          "liblmdb.so.1"
+        ],
+        "hints": {
+          "pacman": "lmdb"
+        }
+      }
     },
     "@core/logrotate": {
       "repo": "core",
@@ -9822,7 +11635,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The logrotate contributors"
+      "author": "The logrotate contributors",
+      "compat": {
+        "commands": [
+          "logrotate"
+        ],
+        "hints": {
+          "dnf": "logrotate",
+          "pacman": "logrotate"
+        }
+      }
     },
     "@core/lowdown": {
       "repo": "core",
@@ -9870,7 +11692,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Kristaps Dzonsons"
+      "author": "Kristaps Dzonsons",
+      "compat": {
+        "libs": [
+          "liblowdown.so.5"
+        ],
+        "hints": {
+          "pacman": "lowdown"
+        }
+      }
     },
     "@core/lua": {
       "repo": "core",
@@ -9921,7 +11751,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Lua.org, PUC-Rio"
+      "author": "Lua.org, PUC-Rio",
+      "compat": {
+        "libs": [
+          "liblua++.so.5.5",
+          "liblua.so.5.5"
+        ],
+        "hints": {
+          "pacman": "lua"
+        }
+      }
     },
     "@core/lua51": {
       "repo": "core",
@@ -9970,7 +11809,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Lua.org, PUC-Rio"
+      "author": "Lua.org, PUC-Rio",
+      "compat": {
+        "libs": [
+          "liblua.so.5.1",
+          "liblua5.1.so.5.1"
+        ],
+        "hints": {
+          "pacman": "lua51"
+        }
+      }
     },
     "@core/lua51/lpeg": {
       "repo": "core/lua51",
@@ -10061,7 +11909,7 @@
     "@core/luajit": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.1.1795687819+3bfb8fa",
+      "version": "2.1.1795877850+b82d612",
       "epoch": 0,
       "revision": "1",
       "description": "Just-in-time compiler and drop-in replacement for Lua 5.1",
@@ -10102,7 +11950,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Mike Pall"
+      "author": "Mike Pall",
+      "compat": {
+        "libs": [
+          "libluajit-5.1.so.2"
+        ],
+        "hints": {
+          "dnf": "luajit",
+          "pacman": "luajit"
+        }
+      }
     },
     "@core/lvm2": {
       "repo": "core",
@@ -10178,7 +12035,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Red Hat"
+      "author": "Red Hat",
+      "compat": {
+        "libs": [
+          "libdevmapper-event-lvm2.so.2.03",
+          "liblvm2cmd.so.2.03"
+        ],
+        "hints": {
+          "dnf": "lvm2-libs",
+          "pacman": "lvm2"
+        }
+      }
     },
     "@core/lz4": {
       "repo": "core",
@@ -10226,7 +12093,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Yann Collet"
+      "author": "Yann Collet",
+      "compat": {
+        "libs": [
+          "liblz4.so.1"
+        ],
+        "hints": {
+          "dnf": "lz4-libs",
+          "pacman": "lz4"
+        }
+      }
     },
     "@core/lzip": {
       "repo": "core",
@@ -10272,7 +12148,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Antonio Diaz Diaz"
+      "author": "Antonio Diaz Diaz",
+      "compat": {
+        "commands": [
+          "lzip"
+        ],
+        "hints": {
+          "dnf": "lzip",
+          "pacman": "lzip"
+        }
+      }
     },
     "@core/lzo": {
       "repo": "core",
@@ -10313,7 +12198,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Markus F.X.J. Oberhumer"
+      "author": "Markus F.X.J. Oberhumer",
+      "compat": {
+        "libs": [
+          "liblzo2.so.2",
+          "libminilzo.so.0"
+        ],
+        "hints": {
+          "dnf": "lzo lzo-minilzo",
+          "pacman": "lzo"
+        }
+      }
     },
     "@core/m4": {
       "repo": "core",
@@ -10359,7 +12254,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "m4"
+        ],
+        "hints": {
+          "dnf": "m4",
+          "pacman": "m4"
+        }
+      }
     },
     "@core/make": {
       "repo": "core",
@@ -10405,7 +12309,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "make"
+        ],
+        "hints": {
+          "dnf": "make",
+          "pacman": "make"
+        }
+      }
     },
     "@core/man-db": {
       "repo": "core",
@@ -10465,7 +12378,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Colin Watson"
+      "author": "Colin Watson",
+      "compat": {
+        "commands": [
+          "man"
+        ],
+        "hints": {
+          "dnf": "man-db",
+          "pacman": "man-db"
+        }
+      }
     },
     "@core/man-pages": {
       "repo": "core",
@@ -10526,7 +12448,14 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Alejandro Colomar, Michael Kerrisk and the Linux man-pages contributors"
+      "author": "Alejandro Colomar, Michael Kerrisk and the Linux man-pages contributors",
+      "sub_compat": {
+        "utils": {
+          "commands": [
+            "diffman-git"
+          ]
+        }
+      }
     },
     "@core/man-pages-posix": {
       "repo": "core",
@@ -10619,7 +12548,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The mandoc developers"
+      "author": "The mandoc developers",
+      "compat": {
+        "commands": [
+          "mandoc"
+        ],
+        "hints": {
+          "dnf": "mandoc",
+          "pacman": "mandoc"
+        }
+      }
     },
     "@core/maturin": {
       "repo": "core",
@@ -10676,7 +12614,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The maturin developers"
+      "author": "The maturin developers",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "maturin"
+          ],
+          "hints": {
+            "dnf": "maturin",
+            "pacman": "maturin"
+          }
+        }
+      }
     },
     "@core/mdadm": {
       "repo": "core",
@@ -10728,7 +12677,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Neil Brown and the mdadm contributors"
+      "author": "Neil Brown and the mdadm contributors",
+      "compat": {
+        "commands": [
+          "mdadm"
+        ],
+        "hints": {
+          "dnf": "mdadm",
+          "pacman": "mdadm"
+        }
+      }
     },
     "@core/meson": {
       "repo": "core",
@@ -10778,7 +12736,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Meson development team"
+      "author": "The Meson development team",
+      "compat": {
+        "commands": [
+          "meson"
+        ],
+        "hints": {
+          "dnf": "meson",
+          "pacman": "meson"
+        }
+      }
     },
     "@core/mpdecimal": {
       "repo": "core",
@@ -10822,7 +12789,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Stefan Krah"
+      "author": "Stefan Krah",
+      "compat": {
+        "libs": [
+          "libmpdec++.so.4",
+          "libmpdec.so.4"
+        ],
+        "hints": {
+          "dnf": "mpdecimal++ mpdecimal",
+          "pacman": "mpdecimal"
+        }
+      }
     },
     "@core/mpfr": {
       "repo": "core",
@@ -10867,7 +12844,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The MPFR developers"
+      "author": "The MPFR developers",
+      "compat": {
+        "libs": [
+          "libmpfr.so.6"
+        ],
+        "hints": {
+          "dnf": "mpfr",
+          "pacman": "mpfr"
+        }
+      }
     },
     "@core/msgpack-c": {
       "repo": "core",
@@ -10910,7 +12896,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "FURUHASHI Sadayuki and the msgpack-c contributors"
+      "author": "FURUHASHI Sadayuki and the msgpack-c contributors",
+      "compat": {
+        "libs": [
+          "libmsgpack-c.so.2"
+        ],
+        "hints": {
+          "dnf": "msgpack-c",
+          "pacman": "msgpack-c"
+        }
+      }
     },
     "@core/nano": {
       "repo": "core",
@@ -10959,7 +12954,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "nano"
+        ],
+        "hints": {
+          "dnf": "nano",
+          "pacman": "nano"
+        }
+      }
     },
     "@core/nasm": {
       "repo": "core",
@@ -11010,7 +13014,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The NASM developers"
+      "author": "The NASM developers",
+      "compat": {
+        "commands": [
+          "nasm"
+        ],
+        "hints": {
+          "dnf": "nasm",
+          "pacman": "nasm"
+        }
+      }
     },
     "@core/ncurses": {
       "repo": "core",
@@ -11067,7 +13080,22 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Thomas E. Dickey"
+      "author": "Thomas E. Dickey",
+      "compat": {
+        "libs": [
+          "libformw.so.6",
+          "libmenuw.so.6",
+          "libncurses++w.so.6",
+          "libncursesw.so.6",
+          "libpanelw.so.6",
+          "libtic.so.6",
+          "libtinfo.so.6"
+        ],
+        "hints": {
+          "dnf": "ncurses-libs ncurses-c++-libs",
+          "pacman": "ncurses"
+        }
+      }
     },
     "@core/net-tools": {
       "repo": "core",
@@ -11121,7 +13149,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The net-tools contributors"
+      "author": "The net-tools contributors",
+      "compat": {
+        "commands": [
+          "arp"
+        ],
+        "hints": {
+          "dnf": "net-tools",
+          "pacman": "net-tools"
+        }
+      }
     },
     "@core/nettle": {
       "repo": "core",
@@ -11172,7 +13209,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Niels Möller"
+      "author": "Niels Möller",
+      "compat": {
+        "libs": [
+          "libhogweed.so.7",
+          "libnettle.so.9"
+        ],
+        "hints": {
+          "dnf": "nettle",
+          "pacman": "nettle"
+        }
+      }
     },
     "@core/nfs-utils": {
       "repo": "core",
@@ -11270,7 +13317,26 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Steve Dickson and the Linux NFS contributors"
+      "author": "Steve Dickson and the Linux NFS contributors",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "fsidd"
+          ],
+          "hints": {
+            "dnf": "nfs-utils",
+            "pacman": "nfs-utils"
+          }
+        },
+        "nfsidmap": {
+          "libs": [
+            "libnfsidmap.so.1"
+          ],
+          "hints": {
+            "dnf": "libnfsidmap"
+          }
+        }
+      }
     },
     "@core/nftables": {
       "repo": "core",
@@ -11329,7 +13395,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Netfilter Project"
+      "author": "The Netfilter Project",
+      "compat": {
+        "libs": [
+          "libnftables.so.1"
+        ],
+        "hints": {
+          "dnf": "nftables",
+          "pacman": "nftables"
+        }
+      }
     },
     "@core/nilfs-utils": {
       "repo": "core",
@@ -11391,7 +13466,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Ryusuke Konishi and the NILFS developers"
+      "author": "Ryusuke Konishi and the NILFS developers",
+      "compat": {
+        "libs": [
+          "libnilfs.so.3",
+          "libnilfsgc.so.3"
+        ],
+        "hints": {
+          "pacman": "nilfs-utils"
+        }
+      }
     },
     "@core/ninja": {
       "repo": "core",
@@ -11438,7 +13522,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Ninja authors"
+      "author": "The Ninja authors",
+      "compat": {
+        "commands": [
+          "ninja"
+        ],
+        "hints": {
+          "dnf": "ninja-build",
+          "pacman": "ninja"
+        }
+      }
     },
     "@core/nlohmann-json": {
       "repo": "core",
@@ -11570,7 +13663,26 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "OpenJS Foundation and Node.js contributors"
+      "author": "OpenJS Foundation and Node.js contributors",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "node"
+          ],
+          "hints": {
+            "dnf": "nodejs",
+            "pacman": "nodejs"
+          }
+        },
+        "npm": {
+          "commands": [
+            "npm"
+          ],
+          "hints": {
+            "dnf": "nodejs-npm"
+          }
+        }
+      }
     },
     "@core/npth": {
       "repo": "core",
@@ -11614,7 +13726,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The GnuPG Project"
+      "author": "The GnuPG Project",
+      "compat": {
+        "libs": [
+          "libnpth.so.0"
+        ],
+        "hints": {
+          "dnf": "npth",
+          "pacman": "npth"
+        }
+      }
     },
     "@core/nspr": {
       "repo": "core",
@@ -11665,14 +13786,23 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Mozilla Foundation"
+      "author": "Mozilla Foundation",
+      "compat": {
+        "commands": [
+          "nspr-config"
+        ],
+        "hints": {
+          "dnf": "nspr-devel",
+          "pacman": "nspr"
+        }
+      }
     },
     "@core/nss": {
       "repo": "core",
       "repo_type": "official",
-      "version": "3.134",
+      "version": "3.135",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Network Security Services",
       "scope": "system",
       "scopes": [
@@ -11732,7 +13862,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Mozilla Foundation"
+      "author": "Mozilla Foundation",
+      "compat": {
+        "commands": [
+          "nss-config"
+        ],
+        "hints": {
+          "dnf": "nss-devel",
+          "pacman": "nss"
+        }
+      }
     },
     "@core/numactl": {
       "repo": "core",
@@ -11782,7 +13921,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Andi Kleen and the numactl contributors"
+      "author": "Andi Kleen and the numactl contributors",
+      "compat": {
+        "libs": [
+          "libnuma.so.1"
+        ],
+        "hints": {
+          "dnf": "numactl-libs",
+          "pacman": "numactl"
+        }
+      }
     },
     "@core/oniguruma": {
       "repo": "core",
@@ -11827,7 +13975,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "K.Kosako"
+      "author": "K.Kosako",
+      "compat": {
+        "libs": [
+          "libonig.so.5"
+        ],
+        "hints": {
+          "dnf": "oniguruma",
+          "pacman": "oniguruma"
+        }
+      }
     },
     "@core/openldap": {
       "repo": "core",
@@ -11908,7 +14065,27 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The OpenLDAP Foundation"
+      "author": "The OpenLDAP Foundation",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "liblber.so.2",
+            "libldap.so.2"
+          ],
+          "hints": {
+            "dnf": "openldap"
+          }
+        },
+        "main": {
+          "commands": [
+            "slapd"
+          ],
+          "hints": {
+            "dnf": "openldap-servers",
+            "pacman": "openldap"
+          }
+        }
+      }
     },
     "@core/openssh": {
       "repo": "core",
@@ -11976,14 +14153,23 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The OpenSSH Project"
+      "author": "The OpenSSH Project",
+      "compat": {
+        "commands": [
+          "ssh"
+        ],
+        "hints": {
+          "dnf": "openssh-clients",
+          "pacman": "openssh"
+        }
+      }
     },
     "@core/openssl": {
       "repo": "core",
       "repo_type": "official",
-      "version": "4.1.0",
+      "version": "4.1.1",
       "epoch": 0,
-      "revision": "5",
+      "revision": "1",
       "description": "The Open Source toolkit for cryptography and Transport Layer Security (TLS/SSL)",
       "scope": "system",
       "scopes": [
@@ -12028,12 +14214,22 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The OpenSSL Project Authors"
+      "author": "The OpenSSL Project Authors",
+      "compat": {
+        "libs": [
+          "libcrypto.so.4",
+          "libssl.so.4"
+        ],
+        "hints": {
+          "dnf": "openssl-libs",
+          "pacman": "openssl"
+        }
+      }
     },
     "@core/openssl-3": {
       "repo": "core",
       "repo_type": "official",
-      "version": "3.5.9",
+      "version": "3.5.10",
       "epoch": 0,
       "revision": "1",
       "description": "The Open Source toolkit for cryptography and Transport Layer Security; Version 3.5 LTS",
@@ -12077,7 +14273,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The OpenSSL Project Authors"
+      "author": "The OpenSSL Project Authors",
+      "compat": {
+        "libs": [
+          "libcrypto.so.3",
+          "libssl.so.3"
+        ],
+        "hints": {
+          "dnf": "openssl3-libs",
+          "pacman": "openssl-3"
+        }
+      }
     },
     "@core/p11-kit": {
       "repo": "core",
@@ -12128,7 +14334,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The p11-glue project"
+      "author": "The p11-glue project",
+      "compat": {
+        "libs": [
+          "libp11-kit.so.0"
+        ],
+        "hints": {
+          "dnf": "p11-kit",
+          "pacman": "p11-kit"
+        }
+      }
     },
     "@core/pahole": {
       "repo": "core",
@@ -12191,14 +14406,25 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Arnaldo Carvalho de Melo and others"
+      "author": "Arnaldo Carvalho de Melo and others",
+      "compat": {
+        "libs": [
+          "libdwarves.so.1",
+          "libdwarves_emit.so.1",
+          "libdwarves_reorganize.so.1"
+        ],
+        "hints": {
+          "dnf": "libdwarves1",
+          "pacman": "pahole"
+        }
+      }
     },
     "@core/pam": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.7.3",
+      "version": "1.7.4",
       "epoch": 0,
-      "revision": "5",
+      "revision": "1",
       "description": "PAM (Pluggable Authentication Modules) library",
       "scope": "system",
       "scopes": [
@@ -12261,7 +14487,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Linux-PAM developers"
+      "author": "The Linux-PAM developers",
+      "compat": {
+        "libs": [
+          "libpam.so.0",
+          "libpam_misc.so.0",
+          "libpamc.so.0"
+        ],
+        "hints": {
+          "dnf": "pam-libs",
+          "pacman": "pam"
+        }
+      }
     },
     "@core/pambase": {
       "repo": "core",
@@ -12340,7 +14577,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Ole Tange"
+      "author": "Ole Tange",
+      "compat": {
+        "commands": [
+          "parallel"
+        ],
+        "hints": {
+          "dnf": "parallel",
+          "pacman": "parallel"
+        }
+      }
     },
     "@core/parlex": {
       "repo": "core",
@@ -12423,7 +14669,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "patch"
+        ],
+        "hints": {
+          "dnf": "patch",
+          "pacman": "patch"
+        }
+      }
     },
     "@core/patchelf": {
       "repo": "core",
@@ -12471,7 +14726,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Eelco Dolstra and the patchelf contributors"
+      "author": "Eelco Dolstra and the patchelf contributors",
+      "compat": {
+        "commands": [
+          "patchelf"
+        ],
+        "hints": {
+          "dnf": "patchelf",
+          "pacman": "patchelf"
+        }
+      }
     },
     "@core/pciutils": {
       "repo": "core",
@@ -12523,7 +14787,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Martin Mares"
+      "author": "Martin Mares",
+      "compat": {
+        "libs": [
+          "libpci.so.3"
+        ],
+        "hints": {
+          "dnf": "pciutils-libs",
+          "pacman": "pciutils"
+        }
+      }
     },
     "@core/pcre": {
       "repo": "core",
@@ -12583,7 +14856,19 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Philip Hazel"
+      "author": "Philip Hazel",
+      "compat": {
+        "libs": [
+          "libpcre.so.1",
+          "libpcre16.so.0",
+          "libpcre32.so.0",
+          "libpcrecpp.so.0",
+          "libpcreposix.so.0"
+        ],
+        "hints": {
+          "pacman": "pcre"
+        }
+      }
     },
     "@core/pcre2": {
       "repo": "core",
@@ -12636,7 +14921,19 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The PCRE2 Project"
+      "author": "The PCRE2 Project",
+      "compat": {
+        "libs": [
+          "libpcre2-16.so.0",
+          "libpcre2-32.so.0",
+          "libpcre2-8.so.0",
+          "libpcre2-posix.so.3"
+        ],
+        "hints": {
+          "dnf": "pcre2-utf16 pcre2-utf32 pcre2",
+          "pacman": "pcre2"
+        }
+      }
     },
     "@core/perl": {
       "repo": "core",
@@ -12685,7 +14982,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Perl Foundation"
+      "author": "The Perl Foundation",
+      "compat": {
+        "commands": [
+          "perl"
+        ],
+        "hints": {
+          "dnf": "perl-interpreter",
+          "pacman": "perl"
+        }
+      }
     },
     "@core/perl/algorithm-diff": {
       "repo": "core/perl",
@@ -14252,7 +16558,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "RAAB"
+      "author": "RAAB",
+      "compat": {
+        "commands": [
+          "sgmlspl"
+        ],
+        "hints": {
+          "dnf": "perl-SGMLSpm",
+          "pacman": "perl-sgmls"
+        }
+      }
     },
     "@core/perl/term-readkey": {
       "repo": "core/perl",
@@ -14745,7 +17060,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The GnuPG Project"
+      "author": "The GnuPG Project",
+      "compat": {
+        "commands": [
+          "pinentry"
+        ],
+        "hints": {
+          "dnf": "pinentry",
+          "pacman": "pinentry"
+        }
+      }
     },
     "@core/pkgconf": {
       "repo": "core",
@@ -14793,7 +17117,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The pkgconf developers"
+      "author": "The pkgconf developers",
+      "compat": {
+        "libs": [
+          "libpkgconf.so.8"
+        ],
+        "hints": {
+          "pacman": "pkgconf"
+        }
+      }
     },
     "@core/po4a": {
       "repo": "core",
@@ -14894,7 +17226,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The RPM Project"
+      "author": "The RPM Project",
+      "compat": {
+        "libs": [
+          "libpopt.so.0"
+        ],
+        "hints": {
+          "dnf": "popt",
+          "pacman": "popt"
+        }
+      }
     },
     "@core/ppp": {
       "repo": "core",
@@ -14957,7 +17298,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Paul Mackerras and the ppp contributors"
+      "author": "Paul Mackerras and the ppp contributors",
+      "compat": {
+        "commands": [
+          "pppd"
+        ],
+        "hints": {
+          "dnf": "ppp",
+          "pacman": "ppp"
+        }
+      }
     },
     "@core/pptpclient": {
       "repo": "core",
@@ -15007,7 +17357,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "C. Scott Ananian, James Cameron and the PPTP Client contributors"
+      "author": "C. Scott Ananian, James Cameron and the PPTP Client contributors",
+      "compat": {
+        "commands": [
+          "pptp"
+        ],
+        "hints": {
+          "dnf": "pptp",
+          "pacman": "pptpclient"
+        }
+      }
     },
     "@core/procps-ng": {
       "repo": "core",
@@ -15073,7 +17432,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Craig Small and others"
+      "author": "Craig Small and others",
+      "compat": {
+        "libs": [
+          "libproc2.so.1"
+        ],
+        "hints": {
+          "dnf": "procps-ng",
+          "pacman": "procps-ng"
+        }
+      }
     },
     "@core/psmisc": {
       "repo": "core",
@@ -15129,7 +17497,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Craig Small and others"
+      "author": "Craig Small and others",
+      "compat": {
+        "commands": [
+          "fuser"
+        ],
+        "hints": {
+          "dnf": "psmisc",
+          "pacman": "psmisc"
+        }
+      }
     },
     "@core/python": {
       "repo": "core",
@@ -15211,7 +17588,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Python Software Foundation"
+      "author": "Python Software Foundation",
+      "compat": {
+        "libs": [
+          "libpython3.14.so.1.0"
+        ],
+        "hints": {
+          "dnf": "python3.14-libs",
+          "pacman": "python"
+        }
+      }
     },
     "@core/python/alabaster": {
       "repo": "core/python",
@@ -15341,7 +17727,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The babel developers"
+      "author": "The babel developers",
+      "compat": {
+        "commands": [
+          "pybabel"
+        ],
+        "hints": {
+          "dnf": "babel",
+          "pacman": "python-babel"
+        }
+      }
     },
     "@core/python/build": {
       "repo": "core/python",
@@ -15386,7 +17781,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The build developers"
+      "author": "The build developers",
+      "compat": {
+        "commands": [
+          "pyproject-build"
+        ],
+        "hints": {
+          "dnf": "python3-build",
+          "pacman": "python-build"
+        }
+      }
     },
     "@core/python/calver": {
       "repo": "core/python",
@@ -15527,7 +17931,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Armin Rigo, Maciej Fijalkowski"
+      "author": "Armin Rigo, Maciej Fijalkowski",
+      "compat": {
+        "commands": [
+          "cffi-gen-src"
+        ],
+        "hints": {
+          "dnf": "python3-cffi",
+          "pacman": "python-cffi"
+        }
+      }
     },
     "@core/python/charset-normalizer": {
       "repo": "core/python",
@@ -15571,7 +17984,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The charset-normalizer developers"
+      "author": "The charset-normalizer developers",
+      "compat": {
+        "commands": [
+          "normalizer"
+        ],
+        "hints": {
+          "dnf": "python3-charset-normalizer",
+          "pacman": "python-charset-normalizer"
+        }
+      }
     },
     "@core/python/commonmark": {
       "repo": "core/python",
@@ -15618,14 +18040,22 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The commonmark developers"
+      "author": "The commonmark developers",
+      "compat": {
+        "commands": [
+          "cmark-py3"
+        ],
+        "hints": {
+          "pacman": "python-commonmark"
+        }
+      }
     },
     "@core/python/cryptography": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "50.0.2",
+      "version": "51.0.1",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "A package designed to expose cryptographic recipes and primitives to Python developers",
       "scope": "system",
       "scopes": [
@@ -15651,7 +18081,6 @@
               "zoi:@core/llvm:lld",
               "zoi:@core/llvm",
               "zoi:@core/openssl",
-              "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@core/python",
               "zoi:@core/python/build",
@@ -15730,12 +18159,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The cython developers"
+      "author": "The cython developers",
+      "compat": {
+        "commands": [
+          "cython"
+        ],
+        "hints": {
+          "dnf": "python3-cython",
+          "pacman": "cython"
+        }
+      }
     },
     "@core/python/docutils": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "0.23",
+      "version": "0.23.1",
       "epoch": 0,
       "revision": "1",
       "description": "Docutils -- Python Documentation Utilities",
@@ -15773,7 +18211,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The docutils developers"
+      "author": "The docutils developers",
+      "compat": {
+        "commands": [
+          "docutils"
+        ],
+        "hints": {
+          "dnf": "python3-docutils",
+          "pacman": "python-docutils"
+        }
+      }
     },
     "@core/python/editables": {
       "repo": "core/python",
@@ -15821,7 +18268,7 @@
     "@core/python/fastjsonschema": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "2.21.2",
+      "version": "2.22.3",
       "epoch": 0,
       "revision": "1",
       "description": "Fastest Python implementation of JSON schema",
@@ -15946,7 +18393,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The hatch-fancy-pypi-readme developers"
+      "author": "The hatch-fancy-pypi-readme developers",
+      "compat": {
+        "commands": [
+          "hatch-fancy-pypi-readme"
+        ],
+        "hints": {
+          "dnf": "python3-hatch-fancy-pypi-readme",
+          "pacman": "python-hatch-fancy-pypi-readme"
+        }
+      }
     },
     "@core/python/hatch-vcs": {
       "repo": "core/python",
@@ -15996,7 +18452,7 @@
     "@core/python/hatchling": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "1.32.4",
+      "version": "1.33.0",
       "epoch": 0,
       "revision": "1",
       "description": "Modern, extensible Python build backend",
@@ -16044,12 +18500,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The hatchling developers"
+      "author": "The hatchling developers",
+      "compat": {
+        "commands": [
+          "hatchling"
+        ],
+        "hints": {
+          "dnf": "python3-hatchling",
+          "pacman": "python-hatchling"
+        }
+      }
     },
     "@core/python/idna": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "3.20",
+      "version": "3.21",
       "epoch": 0,
       "revision": "1",
       "description": "Internationalized Domain Names in Applications (IDNA)",
@@ -16087,7 +18552,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The idna developers"
+      "author": "The idna developers",
+      "compat": {
+        "commands": [
+          "idna"
+        ],
+        "hints": {
+          "dnf": "python3-idna",
+          "pacman": "python-idna"
+        }
+      }
     },
     "@core/python/imagesize": {
       "repo": "core/python",
@@ -16179,7 +18653,7 @@
     "@core/python/jaraco.collections": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "5.1.0",
+      "version": "5.2.1",
       "epoch": 0,
       "revision": "1",
       "description": "Collection objects similar to those in stdlib by jaraco",
@@ -16203,6 +18677,7 @@
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
+              "zoi:@core/patch",
               "zoi:@core/python/setuptools",
               "zoi:@core/python/setuptools-scm",
               "zoi:@core/python/wheel"
@@ -16270,7 +18745,7 @@
     "@core/python/jaraco.functools": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "4.1.0",
+      "version": "4.6.0",
       "epoch": 0,
       "revision": "1",
       "description": "Functools like those found in stdlib",
@@ -16294,6 +18769,7 @@
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
+              "zoi:@core/patch",
               "zoi:@core/python/setuptools",
               "zoi:@core/python/setuptools-scm",
               "zoi:@core/python/wheel"
@@ -16316,7 +18792,7 @@
     "@core/python/jaraco.text": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "4.0.0",
+      "version": "4.3.0",
       "epoch": 0,
       "revision": "1",
       "description": "Module for text manipulation",
@@ -16330,7 +18806,6 @@
       "dependencies": {
         "runtime": [
           "zoi:@core/python",
-          "zoi:@core/python/autocommand",
           "zoi:@core/python/jaraco.context",
           "zoi:@core/python/jaraco.functools",
           "zoi:@core/python/more-itertools"
@@ -16343,6 +18818,7 @@
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
+              "zoi:@core/patch",
               "zoi:@core/python/setuptools",
               "zoi:@core/python/setuptools-scm",
               "zoi:@core/python/wheel"
@@ -16545,7 +19021,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The markdown-it-py developers"
+      "author": "The markdown-it-py developers",
+      "compat": {
+        "commands": [
+          "markdown-it"
+        ],
+        "hints": {
+          "dnf": "python3-markdown-it-py",
+          "pacman": "python-markdown-it-py"
+        }
+      }
     },
     "@core/python/markupsafe": {
       "repo": "core/python",
@@ -16726,7 +19211,7 @@
     "@core/python/myst-parser": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "5.1.0",
+      "version": "5.2.0",
       "epoch": 0,
       "revision": "1",
       "description": "An extended [CommonMark](https://spec.commonmark.org/) compliant parser,",
@@ -16770,7 +19255,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The myst-parser developers"
+      "author": "The myst-parser developers",
+      "compat": {
+        "commands": [
+          "myst-inv"
+        ],
+        "hints": {
+          "dnf": "python3-myst-parser",
+          "pacman": "python-myst-parser"
+        }
+      }
     },
     "@core/python/packageurl-python": {
       "repo": "core/python",
@@ -17220,7 +19714,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The pyelftools developers"
+      "author": "The pyelftools developers",
+      "compat": {
+        "commands": [
+          "readelf.py"
+        ],
+        "hints": {
+          "pacman": "python-pyelftools"
+        }
+      }
     },
     "@core/python/pygments": {
       "repo": "core/python",
@@ -17266,7 +19768,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The pygments developers"
+      "author": "The pygments developers",
+      "compat": {
+        "commands": [
+          "pygmentize"
+        ],
+        "hints": {
+          "dnf": "python3-pygments",
+          "pacman": "python-pygments"
+        }
+      }
     },
     "@core/python/pyproject-hooks": {
       "repo": "core/python",
@@ -17360,12 +19871,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The python-sbom developers"
+      "author": "The python-sbom developers",
+      "compat": {
+        "commands": [
+          "python-sbom"
+        ],
+        "hints": {
+          "dnf": "python3-python-sbom"
+        }
+      }
     },
     "@core/python/pytz": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "2026.1",
+      "version": "2026.6",
       "epoch": 0,
       "revision": "1",
       "description": "World timezone definitions, modern and historical",
@@ -17740,12 +20259,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The setuptools-scm developers"
+      "author": "The setuptools-scm developers",
+      "compat": {
+        "commands": [
+          "setuptools-scm"
+        ],
+        "hints": {
+          "dnf": "python3-setuptools_scm",
+          "pacman": "python-setuptools-scm"
+        }
+      }
     },
     "@core/python/shtab": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "1.14.0",
+      "version": "1.14.1",
       "epoch": 0,
       "revision": "1",
       "description": "Automagic shell tab completion for Python CLI applications",
@@ -17785,7 +20313,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The shtab developers"
+      "author": "The shtab developers",
+      "compat": {
+        "commands": [
+          "shtab"
+        ],
+        "hints": {
+          "dnf": "python3-shtab",
+          "pacman": "python-shtab"
+        }
+      }
     },
     "@core/python/six": {
       "repo": "core/python",
@@ -17836,7 +20373,7 @@
     "@core/python/snowballstemmer": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "3.1.1",
+      "version": "3.2.1",
       "epoch": 0,
       "revision": "1",
       "description": "This package provides 36 stemmers for 34 languages generated from Snowball algorithms",
@@ -17956,7 +20493,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The sphinx developers"
+      "author": "The sphinx developers",
+      "compat": {
+        "commands": [
+          "sphinx-build"
+        ],
+        "hints": {
+          "dnf": "python3-sphinx",
+          "pacman": "python-sphinx"
+        }
+      }
     },
     "@core/python/sphinx-copybutton": {
       "repo": "core/python",
@@ -18438,7 +20984,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The trove-classifiers developers"
+      "author": "The trove-classifiers developers",
+      "compat": {
+        "commands": [
+          "trove-classifiers"
+        ],
+        "hints": {
+          "dnf": "python3-trove-classifiers",
+          "pacman": "python-trove-classifiers"
+        }
+      }
     },
     "@core/python/typing-extensions": {
       "repo": "core/python",
@@ -18573,7 +21128,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The vcs-versioning developers"
+      "author": "The vcs-versioning developers",
+      "compat": {
+        "commands": [
+          "vcs-versioning"
+        ],
+        "hints": {
+          "dnf": "python3-vcs-versioning",
+          "pacman": "python-vcs-versioning"
+        }
+      }
     },
     "@core/python/wheel": {
       "repo": "core/python",
@@ -18617,7 +21181,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The wheel developers"
+      "author": "The wheel developers",
+      "compat": {
+        "commands": [
+          "wheel"
+        ],
+        "hints": {
+          "dnf": "python3-wheel",
+          "pacman": "python-wheel"
+        }
+      }
     },
     "@core/python/zipremove": {
       "repo": "core/python",
@@ -18730,7 +21303,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Jan Kara"
+      "author": "Jan Kara",
+      "compat": {
+        "commands": [
+          "quota"
+        ],
+        "hints": {
+          "dnf": "quota",
+          "pacman": "quota-tools"
+        }
+      }
     },
     "@core/rdfind": {
       "repo": "core",
@@ -18781,7 +21363,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Paul Dreik"
+      "author": "Paul Dreik",
+      "compat": {
+        "commands": [
+          "rdfind"
+        ],
+        "hints": {
+          "dnf": "rdfind",
+          "pacman": "rdfind"
+        }
+      }
     },
     "@core/readline": {
       "repo": "core",
@@ -18827,7 +21418,17 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Chet Ramey"
+      "author": "Chet Ramey",
+      "compat": {
+        "libs": [
+          "libhistory.so.8",
+          "libreadline.so.8"
+        ],
+        "hints": {
+          "dnf": "readline",
+          "pacman": "readline"
+        }
+      }
     },
     "@core/rhash": {
       "repo": "core",
@@ -18883,7 +21484,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Aleksey Kravchenko"
+      "author": "Aleksey Kravchenko",
+      "compat": {
+        "libs": [
+          "librhash.so.1"
+        ],
+        "hints": {
+          "dnf": "rhash",
+          "pacman": "rhash"
+        }
+      }
     },
     "@core/rpcbind": {
       "repo": "core",
@@ -18934,7 +21544,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Sun Microsystems and the rpcbind contributors"
+      "author": "Sun Microsystems and the rpcbind contributors",
+      "compat": {
+        "commands": [
+          "rpcbind"
+        ],
+        "hints": {
+          "dnf": "rpcbind",
+          "pacman": "rpcbind"
+        }
+      }
     },
     "@core/rpcsvc-proto": {
       "repo": "core",
@@ -18978,7 +21597,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Thorsten Kukuk"
+      "author": "Thorsten Kukuk",
+      "compat": {
+        "commands": [
+          "rpcgen"
+        ],
+        "hints": {
+          "dnf": "rpcgen",
+          "pacman": "rpcsvc-proto"
+        }
+      }
     },
     "@core/rsync": {
       "repo": "core",
@@ -19042,7 +21670,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The rsync developers"
+      "author": "The rsync developers",
+      "compat": {
+        "commands": [
+          "rsync"
+        ],
+        "hints": {
+          "dnf": "rsync",
+          "pacman": "rsync"
+        }
+      }
     },
     "@core/ruby": {
       "repo": "core",
@@ -19114,14 +21751,24 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Yukihiro Matsumoto and the Ruby core team"
+      "author": "Yukihiro Matsumoto and the Ruby core team",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libruby.so.3.4"
+          ],
+          "hints": {
+            "pacman": "ruby"
+          }
+        }
+      }
     },
     "@core/rust": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.100.0",
+      "version": "1.100.1",
       "epoch": 0,
-      "revision": "4",
+      "revision": "1",
       "description": "Systems programming language focused on safety, speed and concurrency",
       "scope": "system",
       "scopes": [
@@ -19190,7 +21837,19 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Rust Project Developers"
+      "author": "The Rust Project Developers",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "rustc"
+          ],
+          "hints": {
+            "dnf": "rust",
+            "pacman": "rust"
+          },
+          "instead": "@main/rust/rustup"
+        }
+      }
     },
     "@core/rust-bindgen": {
       "repo": "core",
@@ -19237,7 +21896,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The rust-bindgen developers"
+      "author": "The rust-bindgen developers",
+      "compat": {
+        "commands": [
+          "bindgen"
+        ],
+        "hints": {
+          "dnf": "bindgen-cli",
+          "pacman": "rust-bindgen"
+        }
+      }
     },
     "@core/s-nail": {
       "repo": "core",
@@ -19288,7 +21956,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Steffen Nurpmeso and the s-nail contributors"
+      "author": "Steffen Nurpmeso and the s-nail contributors",
+      "compat": {
+        "commands": [
+          "mail"
+        ],
+        "hints": {
+          "dnf": "s-nail",
+          "pacman": "s-nail"
+        }
+      }
     },
     "@core/scdoc": {
       "repo": "core",
@@ -19333,7 +22010,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Drew DeVault"
+      "author": "Drew DeVault",
+      "compat": {
+        "commands": [
+          "scdoc"
+        ],
+        "hints": {
+          "dnf": "scdoc",
+          "pacman": "scdoc"
+        }
+      }
     },
     "@core/sdparm": {
       "repo": "core",
@@ -19381,7 +22067,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Douglas Gilbert"
+      "author": "Douglas Gilbert",
+      "compat": {
+        "commands": [
+          "sdparm"
+        ],
+        "hints": {
+          "dnf": "sdparm",
+          "pacman": "sdparm"
+        }
+      }
     },
     "@core/sed": {
       "repo": "core",
@@ -19432,7 +22127,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "sed"
+        ],
+        "hints": {
+          "dnf": "sed",
+          "pacman": "sed"
+        }
+      }
     },
     "@core/shadow": {
       "repo": "core",
@@ -19516,7 +22220,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Shadow Maintainers"
+      "author": "Shadow Maintainers",
+      "compat": {
+        "libs": [
+          "libsubid.so.6"
+        ],
+        "hints": {
+          "dnf": "shadow-utils-subid",
+          "pacman": "shadow"
+        }
+      }
     },
     "@core/slang": {
       "repo": "core",
@@ -19563,7 +22276,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "John E. Davis"
+      "author": "John E. Davis",
+      "compat": {
+        "libs": [
+          "libslang.so.2"
+        ],
+        "hints": {
+          "dnf": "slang",
+          "pacman": "slang"
+        }
+      }
     },
     "@core/spdlog": {
       "repo": "core",
@@ -19610,7 +22332,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Gabi Melman"
+      "author": "Gabi Melman",
+      "compat": {
+        "libs": [
+          "libspdlog.so.1.17"
+        ],
+        "hints": {
+          "dnf": "spdlog",
+          "pacman": "spdlog"
+        }
+      }
     },
     "@core/sqlite": {
       "repo": "core",
@@ -19687,7 +22418,39 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The SQLite developers"
+      "author": "The SQLite developers",
+      "sub_compat": {
+        "analyzer": {
+          "commands": [
+            "sqlite3_analyzer"
+          ],
+          "hints": {
+            "dnf": "sqlite-analyzer"
+          }
+        },
+        "lemon": {
+          "commands": [
+            "lemon"
+          ],
+          "hints": {
+            "dnf": "lemon"
+          }
+        },
+        "main": {
+          "libs": [
+            "libsqlite3.so.0"
+          ],
+          "hints": {
+            "dnf": "sqlite-libs",
+            "pacman": "sqlite"
+          }
+        },
+        "tcl": {
+          "commands": [
+            "sqltclsh"
+          ]
+        }
+      }
     },
     "@core/sudo": {
       "repo": "core",
@@ -19745,7 +22508,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Todd C. Miller"
+      "author": "Todd C. Miller",
+      "compat": {
+        "commands": [
+          "sudo"
+        ],
+        "hints": {
+          "dnf": "sudo",
+          "pacman": "sudo"
+        }
+      }
     },
     "@core/swig": {
       "repo": "core",
@@ -19796,7 +22568,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The SWIG developers"
+      "author": "The SWIG developers",
+      "compat": {
+        "commands": [
+          "swig"
+        ],
+        "hints": {
+          "dnf": "swig",
+          "pacman": "swig"
+        }
+      }
     },
     "@core/syslinux": {
       "repo": "core",
@@ -19858,7 +22639,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "H. Peter Anvin and the Syslinux contributors"
+      "author": "H. Peter Anvin and the Syslinux contributors",
+      "compat": {
+        "commands": [
+          "syslinux"
+        ],
+        "hints": {
+          "dnf": "syslinux",
+          "pacman": "syslinux"
+        }
+      }
     },
     "@core/systemd": {
       "repo": "core",
@@ -20013,7 +22803,55 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Lennart Poettering, Kay Sievers, and others"
+      "author": "Lennart Poettering, Kay Sievers, and others",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libnss_myhostname.so.2",
+            "libnss_mymachines.so.2",
+            "libnss_resolve.so.2",
+            "libnss_systemd.so.2",
+            "libsystemd.so.0",
+            "libudev.so.1"
+          ],
+          "hints": {
+            "dnf": "systemd-libs systemd-container"
+          }
+        },
+        "main": {
+          "commands": [
+            "systemd-cat"
+          ],
+          "hints": {
+            "dnf": "systemd",
+            "pacman": "systemd"
+          }
+        },
+        "resolvconf": {
+          "commands": [
+            "resolvconf"
+          ],
+          "hints": {
+            "dnf": "openresolv"
+          }
+        },
+        "sysvcompat": {
+          "commands": [
+            "halt"
+          ],
+          "hints": {
+            "dnf": "systemd"
+          }
+        },
+        "ukify": {
+          "commands": [
+            "ukify"
+          ],
+          "hints": {
+            "dnf": "systemd-ukify"
+          }
+        }
+      }
     },
     "@core/tar": {
       "repo": "core",
@@ -20133,7 +22971,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Tcl Core Team"
+      "author": "The Tcl Core Team",
+      "compat": {
+        "commands": [
+          "tclsh"
+        ],
+        "hints": {
+          "dnf": "tcl",
+          "pacman": "tcl"
+        }
+      }
     },
     "@core/texinfo": {
       "repo": "core",
@@ -20193,7 +23040,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "info"
+        ],
+        "hints": {
+          "dnf": "info",
+          "pacman": "texinfo"
+        }
+      }
     },
     "@core/thin-provisioning-tools": {
       "repo": "core",
@@ -20268,12 +23124,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Joe Thornber"
+      "author": "Joe Thornber",
+      "compat": {
+        "commands": [
+          "thin_ls"
+        ],
+        "hints": {
+          "dnf": "device-mapper-persistent-data",
+          "pacman": "thin-provisioning-tools"
+        }
+      }
     },
     "@core/tpm2-tss": {
       "repo": "core",
       "repo_type": "official",
-      "version": "4.2.2",
+      "version": "4.2.3",
       "epoch": 0,
       "revision": "1",
       "description": "Implementation of the TCG Trusted Platform Module 2.0 Software Stack (TSS2)",
@@ -20319,7 +23184,31 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The tpm2-software contributors"
+      "author": "The tpm2-software contributors",
+      "compat": {
+        "libs": [
+          "libtss2-esys.so.0",
+          "libtss2-fapi.so.1",
+          "libtss2-mu.so.0",
+          "libtss2-policy.so.0",
+          "libtss2-rc.so.0",
+          "libtss2-sys.so.1",
+          "libtss2-tcti-cmd.so.0",
+          "libtss2-tcti-device.so.0",
+          "libtss2-tcti-i2c-helper.so.0",
+          "libtss2-tcti-mssim.so.0",
+          "libtss2-tcti-null.so.0",
+          "libtss2-tcti-pcap.so.0",
+          "libtss2-tcti-spi-helper.so.0",
+          "libtss2-tcti-spidev.so.0",
+          "libtss2-tcti-swtpm.so.0",
+          "libtss2-tctildr.so.0"
+        ],
+        "hints": {
+          "dnf": "tpm2-tss tpm2-tss-fapi",
+          "pacman": "tpm2-tss"
+        }
+      }
     },
     "@core/tree-sitter": {
       "repo": "core",
@@ -20374,7 +23263,26 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Max Brunsfeld and the Tree-sitter contributors"
+      "author": "Max Brunsfeld and the Tree-sitter contributors",
+      "sub_compat": {
+        "cli": {
+          "commands": [
+            "tree-sitter"
+          ],
+          "hints": {
+            "dnf": "tree-sitter-cli"
+          }
+        },
+        "main": {
+          "libs": [
+            "libtree-sitter.so.0.26"
+          ],
+          "hints": {
+            "dnf": "libtree-sitter",
+            "pacman": "tree-sitter"
+          }
+        }
+      }
     },
     "@core/tree-sitter-c": {
       "repo": "core",
@@ -20417,7 +23325,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Max Brunsfeld, Amaan Qureshi and the tree-sitter contributors"
+      "author": "Max Brunsfeld, Amaan Qureshi and the tree-sitter contributors",
+      "compat": {
+        "libs": [
+          "libtree-sitter-c.so.15"
+        ],
+        "hints": {
+          "pacman": "tree-sitter-c"
+        }
+      }
     },
     "@core/tree-sitter-lua": {
       "repo": "core",
@@ -20461,7 +23377,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Munif Tanjim, Amaan Qureshi and the tree-sitter-grammars contributors"
+      "author": "Munif Tanjim, Amaan Qureshi and the tree-sitter-grammars contributors",
+      "compat": {
+        "libs": [
+          "libtree-sitter-lua.so.15"
+        ],
+        "hints": {
+          "pacman": "tree-sitter-lua"
+        }
+      }
     },
     "@core/tree-sitter-markdown": {
       "repo": "core",
@@ -20506,7 +23430,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Matthias Deiml and the tree-sitter-grammars contributors"
+      "author": "Matthias Deiml and the tree-sitter-grammars contributors",
+      "compat": {
+        "libs": [
+          "libtree-sitter-markdown-inline.so.14.0",
+          "libtree-sitter-markdown.so.14.0"
+        ],
+        "hints": {
+          "pacman": "tree-sitter-markdown"
+        }
+      }
     },
     "@core/tree-sitter-query": {
       "repo": "core",
@@ -20549,7 +23482,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Steven Sojka, Amaan Qureshi and the tree-sitter-grammars contributors"
+      "author": "Steven Sojka, Amaan Qureshi and the tree-sitter-grammars contributors",
+      "compat": {
+        "libs": [
+          "libtree-sitter-query.so.15"
+        ],
+        "hints": {
+          "pacman": "tree-sitter-query"
+        }
+      }
     },
     "@core/tree-sitter-vim": {
       "repo": "core",
@@ -20634,7 +23575,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Justin M. Keyes and the Neovim contributors"
+      "author": "Justin M. Keyes and the Neovim contributors",
+      "compat": {
+        "libs": [
+          "libtree-sitter-vimdoc.so.4"
+        ],
+        "hints": {
+          "pacman": "tree-sitter-vimdoc"
+        }
+      }
     },
     "@core/tzdata": {
       "repo": "core",
@@ -20680,12 +23629,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Internet Assigned Numbers Authority"
+      "author": "Internet Assigned Numbers Authority",
+      "compat": {
+        "commands": [
+          "zic"
+        ],
+        "hints": {
+          "dnf": "glibc-common",
+          "pacman": "tzdata"
+        }
+      }
     },
     "@core/uasm": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.57",
+      "version": "2.60",
       "epoch": 0,
       "revision": "1",
       "description": "A free MASM-compatible assembler based on JWasm",
@@ -20707,8 +23665,7 @@
             "packages": [
               "zoi:@core/curl",
               "zoi:@core/gcc",
-              "zoi:@core/make",
-              "zoi:@core/patch"
+              "zoi:@core/make"
             ]
           }
         ],
@@ -20728,7 +23685,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The UASM developers"
+      "author": "The UASM developers",
+      "compat": {
+        "commands": [
+          "uasm"
+        ],
+        "hints": {
+          "pacman": "uasm"
+        }
+      }
     },
     "@core/unibilium": {
       "repo": "core",
@@ -20771,7 +23736,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Lukas Mai and the Neovim contributors"
+      "author": "Lukas Mai and the Neovim contributors",
+      "compat": {
+        "libs": [
+          "libunibilium.so.4"
+        ],
+        "hints": {
+          "dnf": "unibilium",
+          "pacman": "unibilium"
+        }
+      }
     },
     "@core/unixodbc": {
       "repo": "core",
@@ -20828,7 +23802,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Peter Harvey, Nick Gorham and the unixODBC contributors"
+      "author": "Peter Harvey, Nick Gorham and the unixODBC contributors",
+      "compat": {
+        "libs": [
+          "libodbc.so.2",
+          "libodbccr.so.2",
+          "libodbcinst.so.2"
+        ],
+        "hints": {
+          "dnf": "unixODBC",
+          "pacman": "unixodbc"
+        }
+      }
     },
     "@core/unzip": {
       "repo": "core",
@@ -20888,7 +23873,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Info-ZIP"
+      "author": "Info-ZIP",
+      "compat": {
+        "commands": [
+          "unzip"
+        ],
+        "hints": {
+          "dnf": "unzip",
+          "pacman": "unzip"
+        }
+      }
     },
     "@core/usbutils": {
       "repo": "core",
@@ -20943,7 +23937,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Greg Kroah-Hartman and the usbutils contributors"
+      "author": "Greg Kroah-Hartman and the usbutils contributors",
+      "compat": {
+        "commands": [
+          "lsusb"
+        ],
+        "hints": {
+          "dnf": "usbutils",
+          "pacman": "usbutils"
+        }
+      }
     },
     "@core/utf8proc": {
       "repo": "core",
@@ -20986,7 +23989,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Jan Behrens and the JuliaStrings contributors"
+      "author": "Jan Behrens and the JuliaStrings contributors",
+      "compat": {
+        "libs": [
+          "libutf8proc.so.3"
+        ],
+        "hints": {
+          "dnf": "utf8proc",
+          "pacman": "libutf8proc"
+        }
+      }
     },
     "@core/util-linux": {
       "repo": "core",
@@ -21166,7 +24178,31 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Karel Zak and others"
+      "author": "Karel Zak and others",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libblkid.so.1",
+            "libfdisk.so.1",
+            "liblastlog2.so.2",
+            "libmount.so.1",
+            "libsmartcols.so.1",
+            "libuuid.so.1"
+          ],
+          "hints": {
+            "dnf": "libblkid libfdisk liblastlog2 libmount libsmartcols libuuid"
+          }
+        },
+        "main": {
+          "commands": [
+            "su"
+          ],
+          "hints": {
+            "dnf": "util-linux",
+            "pacman": "util-linux"
+          }
+        }
+      }
     },
     "@core/vi": {
       "repo": "core",
@@ -21216,14 +24252,22 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Gunnar Ritter"
+      "author": "Gunnar Ritter",
+      "compat": {
+        "commands": [
+          "vi"
+        ],
+        "hints": {
+          "dnf": "vim-minimal"
+        }
+      }
     },
     "@core/vim": {
       "repo": "core",
       "repo_type": "official",
-      "version": "9.2.1202",
+      "version": "9.2.1453",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Vi Improved, a highly configurable, improved version of the vi text editor",
       "scope": "system",
       "scopes": [
@@ -21282,7 +24326,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Bram Moolenaar and the Vim contributors"
+      "author": "Bram Moolenaar and the Vim contributors",
+      "compat": {
+        "commands": [
+          "vim"
+        ],
+        "hints": {
+          "dnf": "vim-enhanced",
+          "pacman": "vim"
+        }
+      }
     },
     "@core/wget": {
       "repo": "core",
@@ -21345,14 +24398,23 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "wget"
+        ],
+        "hints": {
+          "dnf": "wget1-wget",
+          "pacman": "wget"
+        }
+      }
     },
     "@core/which": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.25",
+      "version": "2.26",
       "epoch": 0,
-      "revision": "4",
+      "revision": "1",
       "description": "A utility to show the full path of commands",
       "scope": "system",
       "scopes": [
@@ -21391,7 +24453,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "which"
+        ],
+        "hints": {
+          "dnf": "which",
+          "pacman": "which"
+        }
+      }
     },
     "@core/wireless-regdb": {
       "repo": "core",
@@ -21436,7 +24507,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The wireless-regdb contributors"
+      "author": "The wireless-regdb contributors",
+      "compat": {
+        "commands": [
+          "set-wireless-regdom"
+        ],
+        "hints": {
+          "pacman": "wireless-regdb"
+        }
+      }
     },
     "@core/wpa_supplicant": {
       "repo": "core",
@@ -21493,7 +24572,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Jouni Malinen and the hostap contributors"
+      "author": "Jouni Malinen and the hostap contributors",
+      "compat": {
+        "commands": [
+          "wpa_supplicant"
+        ],
+        "hints": {
+          "dnf": "wpa_supplicant",
+          "pacman": "wpa_supplicant"
+        }
+      }
     },
     "@core/xfsprogs": {
       "repo": "core",
@@ -21570,7 +24658,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The XFS developers"
+      "author": "The XFS developers",
+      "compat": {
+        "libs": [
+          "libhandle.so.1"
+        ],
+        "hints": {
+          "dnf": "xfsprogs",
+          "pacman": "xfsprogs"
+        }
+      }
     },
     "@core/xmlto": {
       "repo": "core",
@@ -21624,7 +24721,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The xmlto authors"
+      "author": "The xmlto authors",
+      "compat": {
+        "commands": [
+          "xmlto"
+        ],
+        "hints": {
+          "dnf": "xmlto",
+          "pacman": "xmlto"
+        }
+      }
     },
     "@core/xxhash": {
       "repo": "core",
@@ -21672,14 +24778,23 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Yann Collet"
+      "author": "Yann Collet",
+      "compat": {
+        "libs": [
+          "libxxhash.so.0"
+        ],
+        "hints": {
+          "dnf": "xxhash-libs",
+          "pacman": "xxhash"
+        }
+      }
     },
     "@core/xz": {
       "repo": "core",
       "repo_type": "official",
-      "version": "5.8.4",
+      "version": "5.8.5",
       "epoch": 0,
-      "revision": "5",
+      "revision": "1",
       "description": "Library and command line tools for XZ and LZMA compressed files",
       "scope": "system",
       "scopes": [
@@ -21800,7 +24915,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Zig Software Foundation"
+      "author": "The Zig Software Foundation",
+      "compat": {
+        "commands": [
+          "zig"
+        ],
+        "hints": {
+          "dnf": "zig",
+          "pacman": "zig"
+        }
+      }
     },
     "@core/zlib": {
       "repo": "core",
@@ -21853,7 +24977,26 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Jean-loup Gailly and Mark Adler"
+      "author": "Jean-loup Gailly and Mark Adler",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libz.so.1"
+          ],
+          "hints": {
+            "dnf": "zlib-ng-compat",
+            "pacman": "zlib"
+          }
+        },
+        "minizip": {
+          "libs": [
+            "libminizip.so.1"
+          ],
+          "hints": {
+            "dnf": "minizip-ng-compat"
+          }
+        }
+      }
     },
     "@core/zoi": {
       "repo": "core",
@@ -21915,7 +25058,19 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Zillowe Foundation"
+      "author": "Zillowe Foundation",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "zoi"
+          ]
+        },
+        "zoid": {
+          "commands": [
+            "zoid"
+          ]
+        }
+      }
     },
     "@core/zstd": {
       "repo": "core",
@@ -22154,9 +25309,9 @@
     "@extra/fastfetch": {
       "repo": "extra",
       "repo_type": "official",
-      "version": "2.71.0",
+      "version": "2.72.0",
       "epoch": 0,
-      "revision": "5",
+      "revision": "1",
       "description": "A feature-rich and performance oriented neofetch like system information tool",
       "scope": "system",
       "scopes": [
@@ -22211,7 +25366,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "fastfetch contributors"
+      "author": "fastfetch contributors",
+      "compat": {
+        "commands": [
+          "fastfetch"
+        ],
+        "hints": {
+          "dnf": "fastfetch",
+          "pacman": "fastfetch"
+        }
+      }
     },
     "@extra/git-cliff": {
       "repo": "extra",
@@ -22304,7 +25468,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The libburnia project"
+      "author": "The libburnia project",
+      "compat": {
+        "libs": [
+          "libburn.so.4"
+        ],
+        "hints": {
+          "dnf": "libburn",
+          "pacman": "libburn"
+        }
+      }
     },
     "@extra/libisoburn": {
       "repo": "extra",
@@ -22362,7 +25535,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The libburnia project"
+      "author": "The libburnia project",
+      "compat": {
+        "libs": [
+          "libisoburn.so.1"
+        ],
+        "hints": {
+          "dnf": "libisoburn",
+          "pacman": "libisoburn"
+        }
+      }
     },
     "@extra/libisofs": {
       "repo": "extra",
@@ -22408,7 +25590,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The libburnia project"
+      "author": "The libburnia project",
+      "compat": {
+        "libs": [
+          "libisofs.so.6"
+        ],
+        "hints": {
+          "dnf": "libisofs",
+          "pacman": "libisofs"
+        }
+      }
     },
     "@extra/mtools": {
       "repo": "extra",
@@ -22486,7 +25677,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Alain Knaff"
+      "author": "Alain Knaff",
+      "compat": {
+        "commands": [
+          "mtools"
+        ],
+        "hints": {
+          "dnf": "mtools",
+          "pacman": "mtools"
+        }
+      }
     },
     "@extra/opencode": {
       "repo": "extra",
@@ -22603,7 +25803,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Phillip Lougher"
+      "author": "Phillip Lougher",
+      "compat": {
+        "commands": [
+          "sqfscat"
+        ],
+        "hints": {
+          "dnf": "squashfs-tools",
+          "pacman": "squashfs-tools"
+        }
+      }
     },
     "@extra/superfile": {
       "repo": "extra",
@@ -22653,7 +25862,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Yorukot"
+      "author": "Yorukot",
+      "compat": {
+        "commands": [
+          "spf"
+        ],
+        "hints": {
+          "pacman": "superfile"
+        }
+      }
     },
     "@main/7zip": {
       "repo": "main",
@@ -22704,12 +25921,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Igor Pavlov"
+      "author": "Igor Pavlov",
+      "compat": {
+        "commands": [
+          "7z"
+        ],
+        "hints": {
+          "dnf": "7zip",
+          "pacman": "7zip"
+        }
+      }
     },
     "@main/bat": {
       "repo": "main",
       "repo_type": "official",
-      "version": "0.26.1",
+      "version": "0.27.0",
       "epoch": 0,
       "revision": "1",
       "description": "Cat clone with syntax highlighting and git integration",
@@ -22762,7 +25988,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "David Peter and the bat contributors"
+      "author": "David Peter and the bat contributors",
+      "compat": {
+        "commands": [
+          "bat"
+        ],
+        "hints": {
+          "dnf": "bat",
+          "pacman": "bat"
+        }
+      }
     },
     "@main/bottom": {
       "repo": "main",
@@ -22813,7 +26048,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Clement Tsang"
+      "author": "Clement Tsang",
+      "compat": {
+        "commands": [
+          "btm"
+        ],
+        "hints": {
+          "pacman": "bottom"
+        }
+      }
     },
     "@main/btop": {
       "repo": "main",
@@ -22869,7 +26112,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Jakob P. Liljenberg (aristocratos)"
+      "author": "Jakob P. Liljenberg (aristocratos)",
+      "compat": {
+        "commands": [
+          "btop"
+        ],
+        "hints": {
+          "dnf": "btop",
+          "pacman": "btop"
+        }
+      }
     },
     "@main/eza": {
       "repo": "main",
@@ -22924,7 +26176,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The eza contributors"
+      "author": "The eza contributors",
+      "compat": {
+        "commands": [
+          "eza"
+        ],
+        "hints": {
+          "dnf": "eza",
+          "pacman": "eza"
+        }
+      }
     },
     "@main/fd": {
       "repo": "main",
@@ -22977,7 +26238,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "David Peter and the fd contributors"
+      "author": "David Peter and the fd contributors",
+      "compat": {
+        "commands": [
+          "fd"
+        ],
+        "hints": {
+          "dnf": "fd-find",
+          "pacman": "fd"
+        }
+      }
     },
     "@main/fzf": {
       "repo": "main",
@@ -23030,7 +26300,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Junegunn Choi"
+      "author": "Junegunn Choi",
+      "compat": {
+        "commands": [
+          "fzf"
+        ],
+        "hints": {
+          "dnf": "fzf",
+          "pacman": "fzf"
+        }
+      }
     },
     "@main/git-lfs": {
       "repo": "main",
@@ -23081,7 +26360,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "GitHub, Inc. and Git LFS contributors"
+      "author": "GitHub, Inc. and Git LFS contributors",
+      "compat": {
+        "commands": [
+          "git-lfs"
+        ],
+        "hints": {
+          "dnf": "git-lfs",
+          "pacman": "git-lfs"
+        }
+      }
     },
     "@main/glab": {
       "repo": "main",
@@ -23133,7 +26421,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "GitLab and the glab contributors"
+      "author": "GitLab and the glab contributors",
+      "compat": {
+        "commands": [
+          "glab"
+        ],
+        "hints": {
+          "dnf": "glab",
+          "pacman": "glab"
+        }
+      }
     },
     "@main/htop": {
       "repo": "main",
@@ -23191,7 +26488,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Hisham Muhammad and the htop contributors"
+      "author": "Hisham Muhammad and the htop contributors",
+      "compat": {
+        "commands": [
+          "htop"
+        ],
+        "hints": {
+          "dnf": "htop",
+          "pacman": "htop"
+        }
+      }
     },
     "@main/hyperfine": {
       "repo": "main",
@@ -23242,7 +26548,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "David Peter and the hyperfine contributors"
+      "author": "David Peter and the hyperfine contributors",
+      "compat": {
+        "commands": [
+          "hyperfine"
+        ],
+        "hints": {
+          "dnf": "hyperfine",
+          "pacman": "hyperfine"
+        }
+      }
     },
     "@main/jq": {
       "repo": "main",
@@ -23294,12 +26609,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Stephen Dolan and the jq contributors"
+      "author": "Stephen Dolan and the jq contributors",
+      "compat": {
+        "libs": [
+          "libjq.so.1"
+        ],
+        "hints": {
+          "dnf": "jq",
+          "pacman": "jq"
+        }
+      }
     },
     "@main/lazygit": {
       "repo": "main",
       "repo_type": "official",
-      "version": "0.66.3",
+      "version": "0.67.0",
       "epoch": 0,
       "revision": "1",
       "description": "Simple terminal UI for git commands",
@@ -23345,7 +26669,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Jesse Duffield"
+      "author": "Jesse Duffield",
+      "compat": {
+        "commands": [
+          "lazygit"
+        ],
+        "hints": {
+          "dnf": "lazygit",
+          "pacman": "lazygit"
+        }
+      }
     },
     "@main/luarocks": {
       "repo": "main",
@@ -23404,7 +26737,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Hisham Muhammad and the LuaRocks contributors"
+      "author": "Hisham Muhammad and the LuaRocks contributors",
+      "compat": {
+        "commands": [
+          "luarocks"
+        ],
+        "hints": {
+          "dnf": "luarocks",
+          "pacman": "luarocks"
+        }
+      }
     },
     "@main/most": {
       "repo": "main",
@@ -23455,14 +26797,23 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "John E. Davis"
+      "author": "John E. Davis",
+      "compat": {
+        "commands": [
+          "most"
+        ],
+        "hints": {
+          "dnf": "most",
+          "pacman": "most"
+        }
+      }
     },
     "@main/neovim": {
       "repo": "main",
       "repo_type": "official",
-      "version": "0.12.6",
+      "version": "0.12.7",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Fork of Vim aiming to improve user experience, plugins, and GUIs",
       "scope": "system",
       "scopes": [
@@ -23595,7 +26946,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Jason A. Donenfeld"
+      "author": "Jason A. Donenfeld",
+      "compat": {
+        "commands": [
+          "pass"
+        ],
+        "hints": {
+          "dnf": "pass",
+          "pacman": "pass"
+        }
+      }
     },
     "@main/pnpm": {
       "repo": "main",
@@ -23657,7 +27017,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Zoltan Kochan and the pnpm contributors"
+      "author": "Zoltan Kochan and the pnpm contributors",
+      "compat": {
+        "commands": [
+          "pnpm"
+        ],
+        "hints": {
+          "dnf": "pnpm",
+          "pacman": "pnpm"
+        }
+      }
     },
     "@main/ripgrep": {
       "repo": "main",
@@ -23774,7 +27143,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The RustSec Project and the cargo-audit contributors"
+      "author": "The RustSec Project and the cargo-audit contributors",
+      "compat": {
+        "commands": [
+          "cargo-audit"
+        ],
+        "hints": {
+          "pacman": "cargo-audit"
+        }
+      }
     },
     "@main/rust/cargo-deny": {
       "repo": "main/rust",
@@ -23830,7 +27207,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Embark Studios and the cargo-deny contributors"
+      "author": "Embark Studios and the cargo-deny contributors",
+      "compat": {
+        "commands": [
+          "cargo-deny"
+        ],
+        "hints": {
+          "dnf": "cargo-deny",
+          "pacman": "cargo-deny"
+        }
+      }
     },
     "@main/rust/cargo-edit": {
       "repo": "main/rust",
@@ -23887,7 +27273,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Pascal Hertleif and the cargo-edit contributors"
+      "author": "Pascal Hertleif and the cargo-edit contributors",
+      "compat": {
+        "commands": [
+          "cargo-upgrade"
+        ],
+        "hints": {
+          "pacman": "cargo-edit"
+        }
+      }
     },
     "@main/rust/cargo-machete": {
       "repo": "main/rust",
@@ -23938,7 +27332,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Benjamin Bouvier and the cargo-machete contributors"
+      "author": "Benjamin Bouvier and the cargo-machete contributors",
+      "compat": {
+        "commands": [
+          "cargo-machete"
+        ],
+        "hints": {
+          "pacman": "cargo-machete"
+        }
+      }
     },
     "@main/rust/rust-analyzer": {
       "repo": "main/rust",
@@ -23991,7 +27393,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The rust-analyzer contributors"
+      "author": "The rust-analyzer contributors",
+      "compat": {
+        "commands": [
+          "rust-analyzer"
+        ],
+        "hints": {
+          "dnf": "rust-analyzer",
+          "pacman": "rust-analyzer"
+        }
+      }
     },
     "@main/rust/rustup": {
       "repo": "main/rust",
@@ -24110,7 +27521,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Starship contributors"
+      "author": "The Starship contributors",
+      "compat": {
+        "commands": [
+          "starship"
+        ],
+        "hints": {
+          "pacman": "starship"
+        }
+      }
     },
     "@main/tmux": {
       "repo": "main",
@@ -24170,7 +27589,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Nicholas Marriott and the tmux contributors"
+      "author": "Nicholas Marriott and the tmux contributors",
+      "compat": {
+        "commands": [
+          "tmux"
+        ],
+        "hints": {
+          "dnf": "tmux",
+          "pacman": "tmux"
+        }
+      }
     },
     "@main/trash-cli": {
       "repo": "main",
@@ -24234,7 +27662,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Andrea Francia"
+      "author": "Andrea Francia",
+      "compat": {
+        "commands": [
+          "trash"
+        ],
+        "hints": {
+          "dnf": "trash-cli",
+          "pacman": "trash-cli"
+        }
+      }
     },
     "@main/tree": {
       "repo": "main",
@@ -24279,7 +27716,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Steve Baker"
+      "author": "Steve Baker",
+      "compat": {
+        "commands": [
+          "tree"
+        ],
+        "hints": {
+          "dnf": "tree",
+          "pacman": "tree"
+        }
+      }
     },
     "@main/unzip": {
       "repo": "main",
@@ -24330,7 +27776,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Info-ZIP"
+      "author": "Info-ZIP",
+      "compat": {
+        "commands": [
+          "unzip"
+        ],
+        "hints": {
+          "dnf": "unzip",
+          "pacman": "unzip"
+        }
+      }
     },
     "@main/whois": {
       "repo": "main",
@@ -24384,7 +27839,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Marco d'Itri"
+      "author": "Marco d'Itri",
+      "compat": {
+        "commands": [
+          "whois"
+        ],
+        "hints": {
+          "dnf": "whois",
+          "pacman": "whois"
+        }
+      }
     },
     "@main/zellij": {
       "repo": "main",
@@ -24440,7 +27904,15 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Zellij contributors"
+      "author": "The Zellij contributors",
+      "compat": {
+        "commands": [
+          "zellij"
+        ],
+        "hints": {
+          "pacman": "zellij"
+        }
+      }
     },
     "@main/zip": {
       "repo": "main",
@@ -24489,12 +27961,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Info-ZIP"
+      "author": "Info-ZIP",
+      "compat": {
+        "commands": [
+          "zip"
+        ],
+        "hints": {
+          "dnf": "zip",
+          "pacman": "zip"
+        }
+      }
     },
     "@main/zoxide": {
       "repo": "main",
       "repo_type": "official",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "epoch": 0,
       "revision": "1",
       "description": "A smarter cd command for your terminal",
@@ -24541,7 +28022,16 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Ajeet D'Souza"
+      "author": "Ajeet D'Souza",
+      "compat": {
+        "commands": [
+          "zoxide"
+        ],
+        "hints": {
+          "dnf": "zoxide",
+          "pacman": "zoxide"
+        }
+      }
     },
     "@main/zsh": {
       "repo": "main",
@@ -24594,12 +28084,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Zsh Development Group"
+      "author": "The Zsh Development Group",
+      "compat": {
+        "commands": [
+          "zsh"
+        ],
+        "hints": {
+          "dnf": "zsh",
+          "pacman": "zsh"
+        }
+      }
     },
     "@zillowe/distro-check": {
       "repo": "zillowe",
       "repo_type": "official",
-      "version": "1.29.31",
+      "version": "1.29.42",
       "epoch": 0,
       "revision": "1",
       "description": "Checks a Linux distribution against freedesktop.org, FHS 3.0, POSIX.1-2024 and common practice",
@@ -24793,9 +28292,9 @@
     "@zillowe/mkparlex": {
       "repo": "zillowe",
       "repo_type": "official",
-      "version": "2026.12.03.1",
+      "version": "2026.12.05.2",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Builds Parlex Linux images (the live ISO, BIOS and UEFI, and container root filesystems) from Zoidberg packages",
       "scope": "system",
       "scopes": [
@@ -24881,9 +28380,9 @@
     "@zillowe/zbsdiff": {
       "repo": "zillowe",
       "repo_type": "official",
-      "version": "1.6.6",
+      "version": "1.6.7",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Fast and memory saving bsdiff 4.x compatible delta compressor and patcher, fork of qbsdiff.",
       "scope": "user",
       "sub_packages": [],
@@ -25056,9 +28555,9 @@
     "@zillowe/zync": {
       "repo": "zillowe",
       "repo_type": "official",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "rsync over HTTP, with bsdiff residue reduction",
       "scope": "user",
       "sub_packages": [],
