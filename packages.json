@@ -3917,7 +3917,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "sub_compat": {
+        "libgcc": {
+          "libs": [
+            "libgcc_s.so.1"
+          ],
+          "hints": {
+            "apt": "libgcc-s1",
+            "dnf": "libgcc",
+            "pacman": "gcc-libs",
+            "zypper": "libgcc_s1"
+          }
+        }
+      }
     },
     "@core/gdbm": {
       "repo": "core",
@@ -21726,7 +21739,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Lasse Collin and others"
+      "author": "Lasse Collin and others",
+      "compat": {
+        "libs": [
+          "liblzma.so.5"
+        ],
+        "hints": {
+          "apt": "liblzma5",
+          "dnf": "xz-libs",
+          "pacman": "xz",
+          "zypper": "liblzma5"
+        }
+      }
     },
     "@core/zig": {
       "repo": "core",
@@ -21950,7 +21974,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Meta Platforms"
+      "author": "Meta Platforms",
+      "compat": {
+        "libs": [
+          "libzstd.so.1"
+        ],
+        "hints": {
+          "apt": "libzstd1",
+          "dnf": "libzstd",
+          "pacman": "zstd",
+          "zypper": "libzstd1"
+        }
+      }
     },
     "@extra/astronvim": {
       "repo": "extra",
