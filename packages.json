@@ -21992,11 +21992,13 @@
       "repo_type": "official",
       "version": "7.0.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Set up AstroNvim, an aesthetic and feature-rich Neovim configuration, with astronvim-init",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -22102,7 +22104,8 @@
       "scope": "system",
       "scopes": [
         "system",
-        "user"
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -23995,11 +23998,13 @@
       "repo_type": "official",
       "version": "1.29.3",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "The Rust toolchain installer",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
