@@ -317,7 +317,7 @@ function test(args)
 	end
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/rustc" --version | grep -F "$EXPECT"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/rustc" --version | grep -F -e "$EXPECT"
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/cargo" --version | grep -F "cargo"
 	]],
 		opts
