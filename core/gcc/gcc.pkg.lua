@@ -88,11 +88,99 @@ metadata({
 	types = { "source" },
 	quiet = { "build" },
 	zoios = true,
-	-- On other systems the host's GCC runtime library stands in for libgcc.
+	-- On other systems the host's own GCC packages stand in for these
+	-- (the libraries each sub-package installs, or its compiler command).
 	sub_compat = {
+		main = {
+			commands = { "gcc" },
+			hints = { dnf = "gcc", pacman = "gcc" },
+		},
 		libgcc = {
 			libs = { "libgcc_s.so.1" },
 			hints = { dnf = "libgcc", apt = "libgcc-s1", pacman = "gcc-libs", zypper = "libgcc_s1" },
+		},
+		["libstdc++"] = {
+			libs = { "libstdc++.so.6" },
+			hints = { dnf = "libstdc++" },
+		},
+		libatomic = {
+			libs = { "libatomic.so.1" },
+			hints = { dnf = "libatomic" },
+		},
+		libgomp = {
+			libs = { "libgomp.so.1" },
+			hints = { dnf = "libgomp" },
+		},
+		libquadmath = {
+			libs = { "libquadmath.so.0" },
+			hints = { dnf = "libquadmath" },
+		},
+		libitm = {
+			libs = { "libitm.so.1" },
+			hints = { dnf = "libitm" },
+		},
+		libasan = {
+			libs = { "libasan.so.8" },
+			hints = { dnf = "libasan" },
+		},
+		libubsan = {
+			libs = { "libubsan.so.1" },
+			hints = { dnf = "libubsan" },
+		},
+		libtsan = {
+			libs = { "libtsan.so.2" },
+			hints = { dnf = "libtsan" },
+		},
+		liblsan = {
+			libs = { "liblsan.so.0" },
+			hints = { dnf = "liblsan" },
+		},
+		libhwasan = {
+			libs = { "libhwasan.so.0" },
+			hints = { dnf = "libhwasan" },
+		},
+		libgfortran = {
+			libs = { "libgfortran.so.5" },
+			hints = { dnf = "libgfortran" },
+		},
+		libgo = {
+			libs = { "libgo.so.25" },
+			hints = { dnf = "libgo" },
+		},
+		libobjc = {
+			libs = { "libobjc.so.4" },
+			hints = { dnf = "libobjc" },
+		},
+		libgcobol = {
+			libs = { "libgcobol.so.2" },
+			hints = { dnf = "libgcobol" },
+		},
+		libgccjit = {
+			libs = { "libgccjit.so.0" },
+			hints = { dnf = "libgccjit" },
+		},
+		["gcc-fortran"] = {
+			commands = { "gfortran" },
+			hints = { dnf = "gcc-gfortran", pacman = "gcc-fortran" },
+		},
+		["gcc-go"] = {
+			commands = { "gccgo" },
+			hints = { dnf = "gcc-go", pacman = "gcc-go" },
+		},
+		["gcc-rust"] = {
+			commands = { "gccrs" },
+		},
+		["gcc-m2"] = {
+			commands = { "gm2" },
+			hints = { dnf = "gcc-gm2", pacman = "gcc-m2" },
+		},
+		["gcc-gcobol"] = {
+			commands = { "gcobol" },
+			hints = { dnf = "gcc-gcobol" },
+		},
+		["lto-dump"] = {
+			commands = { "lto-dump" },
+			hints = { dnf = "gcc" },
 		},
 	},
 	zsa = false,
