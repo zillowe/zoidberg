@@ -1,0 +1,3 @@
+[cargo-deny]
+source = "cratesio"
+cratesio = "cargo-deny"
