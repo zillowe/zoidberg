@@ -132,6 +132,11 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's coreutils stand in for these.
+	compat = {
+		commands = { "ls", "install", "mktemp", "sha512sum" },
+		hints = { dnf = "coreutils", apt = "coreutils", pacman = "coreutils", zypper = "coreutils" },
+	},
 })
 
 dependencies({

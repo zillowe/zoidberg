@@ -33,6 +33,11 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's tar stands in for this one.
+	compat = {
+		commands = { "tar" },
+		hints = { dnf = "tar", apt = "tar", pacman = "tar", zypper = "tar" },
+	},
 	sub_packages = { "main", "scripts" },
 	main_subs = { "main" },
 })

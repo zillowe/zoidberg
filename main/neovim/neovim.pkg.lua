@@ -30,6 +30,11 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's Neovim stands in for this one.
+	compat = {
+		commands = { "nvim" },
+		hints = { dnf = "neovim", apt = "neovim", pacman = "neovim", zypper = "neovim" },
+	},
 	backup = {
 		"${usrroot}/etc/xdg/nvim/sysinit.vim",
 	},

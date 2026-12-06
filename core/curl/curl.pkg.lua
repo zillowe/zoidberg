@@ -36,6 +36,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's curl (command and libcurl) stands in.
+	compat = {
+		commands = { "curl" },
+		libs = { "libcurl.so.4" },
+		hints = { dnf = "curl", apt = "curl", pacman = "curl", zypper = "curl" },
+	},
 	-- compat: libcurl without versioned symbols, under the libcurl.so.3 and
 	-- older libcurl.so.4.x names, Arch's libcurl-compat.
 	-- gnutls: libcurl-gnutls.so.4, libcurl without versioned symbols linked

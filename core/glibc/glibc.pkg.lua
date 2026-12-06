@@ -60,6 +60,11 @@ metadata({
 	},
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's GNU C library stands in for this one.
+	compat = {
+		libs = { "libc.so.6", "libm.so.6", "libpthread.so.0", "libdl.so.2", "ld-linux-x86-64.so.2" },
+		hints = { dnf = "glibc", apt = "libc6", pacman = "glibc", zypper = "glibc" },
+	},
 	zsa = false,
 	-- Parlex builds no 32-bit (multilib) glibc (Arch Linux's lib32-glibc).
 	sub_packages = { "main", "locales" },

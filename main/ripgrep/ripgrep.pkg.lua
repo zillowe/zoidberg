@@ -29,6 +29,11 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's ripgrep stands in for this one.
+	compat = {
+		commands = { "rg" },
+		hints = { dnf = "ripgrep", apt = "ripgrep", pacman = "ripgrep", zypper = "ripgrep" },
+	},
 	tags = { "rust", "cli", "search", "grep" },
 })
 

@@ -38,6 +38,11 @@ metadata({
 	types = { "source" },
 	quiet = { "build" },
 	zoios = true,
+	-- On other systems the host's Git stands in for this one.
+	compat = {
+		commands = { "git" },
+		hints = { dnf = "git", apt = "git", pacman = "git", zypper = "git" },
+	},
 })
 
 dependencies({
