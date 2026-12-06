@@ -23,7 +23,7 @@ metadata({
 	name = "bun",
 	repo = "extra",
 	version = version,
-	revision = "1",
+	revision = "2",
 	-- Upstream's binary, byte for byte.
 	debug = { strip = false },
 	description = "Incredibly fast JavaScript runtime, bundler, test runner, and package manager - all in one",
@@ -43,7 +43,9 @@ metadata({
 	},
 	bins = { "bun", "bunx" },
 	scope = "system",
-	scopes = { "system" },
+	-- Upstream's portable binary also installs for one user, as Bun's own
+	-- installer does.
+	scopes = { "system", "user" },
 	platforms = { "linux-amd64" },
 	types = { "pre-compiled" },
 	-- Not ZoiOS-only: upstream's portable binary, which runs on other systems too. There,
@@ -120,18 +122,27 @@ function prepare()
 	end
 end
 
+-- Where the programs go: /usr/bin in system scope; in user (or project)
+-- scope the package's store directory, which Zoi puts shims in front of.
+local function bin_dir()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT .. "/usr/bin"
+	end
+	return LOCATION.PKGSTORE .. "/bin"
+end
+
 function package()
 	-- bunx is bun under another name, as Bun's own installer sets it up.
 	cmd(
 		[[
-		install -Dm755 bun-linux-x64-baseline/bun "$ROOT/usr/bin/bun"
-		ln -s bun "$ROOT/usr/bin/bunx"
+		install -Dm755 bun-linux-x64-baseline/bun "$BIN/bun"
+		ln -s bun "$BIN/bunx"
 		mkdir -p gen
 		cp bun.bash gen/bun
 		cp bun.zsh gen/_bun
 		cp bun.fish gen/bun.fish
 	]],
-		opts
+		{ check = true, env = { BIN = bin_dir() } }
 	)
 	zshell("gen/bun", "bash")
 	zshell("gen/_bun", "zsh")
@@ -144,10 +155,10 @@ end
 function test()
 	cmd(
 		[[
-		"$ROOT/usr/bin/bun" --version | grep -qx "$VER"
-		"$ROOT/usr/bin/bun" -e 'if (1 + 1 !== 2) process.exit(1)'
+		"$BIN/bun" --version | grep -qx "$VER"
+		"$BIN/bun" -e 'if (1 + 1 !== 2) process.exit(1)'
 	]],
-		opts
+		{ check = true, env = { VER = version, BIN = bin_dir() } }
 	)
 	return true
 end
