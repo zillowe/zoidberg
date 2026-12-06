@@ -152,12 +152,13 @@ function package(args)
 	zlicense("libcap-ng-" .. version .. "/COPYING.LIB")
 end
 
-function test()
-	cmd(
-		[[
-		test -e "$ROOT/usr/lib/libcap-ng.so.0"
-	]],
-		{ check = true }
-	)
+function test(args)
+	local sub = (args and args.sub) or "main"
+	-- The python sub-package has only the bindings, not the library.
+	if sub == "python" then
+		cmd([[ls "$ROOT"/usr/lib/python3*/site-packages/capng.py]], { check = true })
+	else
+		cmd([[test -e "$ROOT/usr/lib/libcap-ng.so.0"]], { check = true })
+	end
 	return true
 end
