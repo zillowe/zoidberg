@@ -46,7 +46,9 @@ metadata({
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
+	-- Not ZoiOS-only: the toolchains it installs are upstream's portable
+	-- ones. On other systems the host provides its libraries (the compat
+	-- tables of glibc, libgcc, xz and zstd).
 	tags = { "rust", "toolchain", "cli" },
 })
 

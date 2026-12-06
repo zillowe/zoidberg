@@ -27,6 +27,11 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's libzstd stands in for this one.
+	compat = {
+		libs = { "libzstd.so.1" },
+		hints = { dnf = "libzstd", apt = "libzstd1", pacman = "zstd", zypper = "libzstd1" },
+	},
 })
 
 dependencies({

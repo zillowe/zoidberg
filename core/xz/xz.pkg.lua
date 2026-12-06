@@ -50,6 +50,11 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's liblzma stands in for this one.
+	compat = {
+		libs = { "liblzma.so.5" },
+		hints = { dnf = "xz-libs", apt = "liblzma5", pacman = "xz", zypper = "liblzma5" },
+	},
 })
 
 dependencies({

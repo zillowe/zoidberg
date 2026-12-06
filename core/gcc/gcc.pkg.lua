@@ -88,6 +88,13 @@ metadata({
 	types = { "source" },
 	quiet = { "build" },
 	zoios = true,
+	-- On other systems the host's GCC runtime library stands in for libgcc.
+	sub_compat = {
+		libgcc = {
+			libs = { "libgcc_s.so.1" },
+			hints = { dnf = "libgcc", apt = "libgcc-s1", pacman = "gcc-libs", zypper = "libgcc_s1" },
+		},
+	},
 	zsa = false,
 	sub_packages = {
 		"main",
