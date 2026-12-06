@@ -53,7 +53,8 @@ metadata({
 	},
 	types = { "source" },
 	quiet = { "build" },
-	zoios = true,
+	-- Not ZoiOS-only: a compiled Bun program, which runs on other systems too. There,
+	-- the host provides its ZoiOS-only dependencies (their compat tables).
 	tags = { "ai", "agent", "cli", "tui", "coding" },
 })
 

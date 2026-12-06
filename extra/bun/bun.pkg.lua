@@ -46,7 +46,8 @@ metadata({
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
 	types = { "pre-compiled" },
-	zoios = true,
+	-- Not ZoiOS-only: upstream's portable binary, which runs on other systems too. There,
+	-- the host provides its ZoiOS-only dependencies (their compat tables).
 	tags = { "javascript", "typescript", "runtime", "bundler", "package-manager" },
 })
 

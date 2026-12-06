@@ -34,7 +34,8 @@ metadata({
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
+	-- Not ZoiOS-only: a shell script, which runs on other systems too. There,
+	-- the host provides its ZoiOS-only dependencies (their compat tables).
 	tags = { "neovim", "editor", "config" },
 })
 
