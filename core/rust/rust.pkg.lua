@@ -1,4 +1,12 @@
-local version = ZOI.VERSION or "1.100.0"
+-- Release channels (Zoidberg guidelines, 2.4). stable is pinned by hash;
+-- nightly (nightly-YYYY-MM-DD) is checked against the .sha256 file upstream
+-- publishes next to its source tarball (guidelines, 5.3), as a new nightly
+-- appears every day.
+local stable_version = "1.100.0"
+local nightly_version = "nightly-2026-12-06"
+local version = ZOI.VERSION or stable_version
+local nightly_date = version:match("^nightly%-(%d%d%d%d%-%d%d%-%d%d)$")
+local src_dir = nightly_date and "rustc-nightly-src" or ("rustc-" .. version .. "-src")
 -- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
 local sha512 = "35b8ad7f6449d5c68de483d989043e8297fa29b37e6a448ef710d1b4e8f92bc0dd21704a1c924344cf721f1b2f8010fff2b64368d507cffc7cd2b11f2f56c12b"
 -- The LLVM sources Rust builds its profiler runtime from, as Arch Linux
@@ -15,7 +23,7 @@ local llvm_sha512 = "03beadbaf13ec29911d3934395cfa19a7d77d6c50532e70375f5c1d4336
 metadata({
 	name = "rust",
 	repo = "core",
-	version = version,
+	versions = { stable = stable_version, nightly = nightly_version },
 	revision = "4",
 	description = "Systems programming language focused on safety, speed and concurrency",
 	website = "https://www.rust-lang.org/",
@@ -128,7 +136,16 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, SHA512 = sha512, LLVM_VER = llvm_version, LLVM_SHA512 = llvm_sha512 },
+	env = {
+		VER = version,
+		SHA512 = sha512,
+		LLVM_VER = llvm_version,
+		LLVM_SHA512 = llvm_sha512,
+		SRC = src_dir,
+		DATE = nightly_date or "",
+		-- What `rustc --version` must report.
+		EXPECT = nightly_date and "-nightly (" or ("rustc " .. version),
+	},
 }
 
 function prepare()
@@ -139,8 +156,15 @@ function prepare()
 	end
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://static.rust-lang.org/dist/rustc-$VER-src.tar.xz" -o "rustc-$VER-src.tar.xz"
-		echo "$SHA512  rustc-$VER-src.tar.xz" | sha512sum -c -
+		if [ -n "$DATE" ]; then
+			base="https://static.rust-lang.org/dist/$DATE"
+			curl -sSfL --retry 3 --retry-all-errors "$base/$SRC.tar.xz" -o "$SRC.tar.xz"
+			curl -sSfL --retry 3 --retry-all-errors "$base/$SRC.tar.xz.sha256" -o "$SRC.tar.xz.sha256"
+			sha256sum -c "$SRC.tar.xz.sha256"
+		else
+			curl -sSfL --retry 3 --retry-all-errors "https://static.rust-lang.org/dist/$SRC.tar.xz" -o "$SRC.tar.xz"
+			echo "$SHA512  $SRC.tar.xz" | sha512sum -c -
+		fi
 		curl -sSfL --retry 3 --retry-all-errors \
 			"https://github.com/llvm/llvm-project/releases/download/llvmorg-$LLVM_VER/llvm-project-$LLVM_VER.src.tar.xz" \
 			-o "llvm-project-$LLVM_VER.src.tar.xz"
@@ -153,9 +177,9 @@ function prepare()
 	-- submodule, and the build configuration.
 	cmd(
 		[[
-		tar -xf "rustc-$VER-src.tar.xz"
+		tar -xf "$SRC.tar.xz"
 		tar -xf "llvm-project-$LLVM_VER.src.tar.xz"
-		cd "rustc-$VER-src"
+		cd "$SRC"
 		for p in "$PKGLUADIR"/patches/*.patch; do
 			# Only for a system stage0 compiler, see bootstrap.toml.
 			case "$p" in
@@ -185,7 +209,7 @@ function build()
 	-- the build time.
 	cmd(
 		[[
-		cd "rustc-$VER-src"
+		cd "$SRC"
 		export LIBGIT2_NO_VENDOR=1
 		export LIBSSH2_SYS_USE_PKG_CONFIG=1
 		export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
@@ -271,7 +295,7 @@ function package(args)
 	]],
 		{ check = true, env = { SUB = sub } }
 	)
-	local src = "rustc-" .. version .. "-src"
+	local src = src_dir
 	zlicense(src .. "/COPYRIGHT")
 	zlicense(src .. "/LICENSE-MIT")
 	zlicense(src .. "/LICENSE-APACHE")
@@ -288,7 +312,7 @@ function test(args)
 	end
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/rustc" --version | grep -F "rustc $VER"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/rustc" --version | grep -F "$EXPECT"
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/cargo" --version | grep -F "cargo"
 	]],
 		opts
