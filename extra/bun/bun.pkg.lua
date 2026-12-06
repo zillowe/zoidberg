@@ -43,9 +43,9 @@ metadata({
 	},
 	bins = { "bun", "bunx" },
 	scope = "system",
-	-- Upstream's portable binary also installs for one user, as Bun's own
-	-- installer does.
-	scopes = { "system", "user" },
+	-- Upstream's portable binary also installs for one user (as Bun's own
+	-- installer does) or a project.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "pre-compiled" },
 	-- Not ZoiOS-only: upstream's portable binary, which runs on other systems too. There,

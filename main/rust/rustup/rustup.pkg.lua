@@ -12,7 +12,7 @@ metadata({
 	name = "rustup",
 	repo = "main/rust",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "The Rust toolchain installer",
 	website = "https://rust-lang.github.io/rustup/",
@@ -43,7 +43,9 @@ metadata({
 	-- Matched by package name (Zoi compares names, not @repo/name).
 	conflicts = { "rust" },
 	scope = "system",
-	scopes = { "system" },
+	-- In user and project scope it goes into the package store, behind
+	-- Zoi's shims, without the profile scripts.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	-- Not ZoiOS-only: the toolchains it installs are upstream's portable
@@ -139,33 +141,52 @@ function build()
 	)
 end
 
+-- Where the programs go: /usr/bin in system scope; in user (or project)
+-- scope the package's store directory, which Zoi puts shims in front of.
+local function bin_dir()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT .. "/usr/bin"
+	end
+	return LOCATION.PKGSTORE .. "/bin"
+end
+
 function package()
 	-- The binary is rustup-init; named rustup it acts as rustup, and named
 	-- after a toolchain command it runs that command. The completions come
 	-- from the staged binary (with a throwaway RUSTUP_HOME and CARGO_HOME).
+	local env = { VER = version, LINKS = opts.env.LINKS, BIN = bin_dir() }
 	cmd(
 		[[
 		cd "rustup-$VER"
-		install -Dm755 target/release/rustup-init "$ROOT/usr/bin/rustup"
+		install -Dm755 target/release/rustup-init "$BIN/rustup"
 		for link in $LINKS; do
-			ln -s rustup "$ROOT/usr/bin/$link"
+			ln -s rustup "$BIN/$link"
 		done
-		install -d "$ROOT/usr/lib/rustup/bin"
-		ln -s /usr/bin/rustup "$ROOT/usr/lib/rustup/bin/rust-analyzer"
-		install -Dm644 "$PKGLUADIR/files/rustup.sh" "$ROOT/etc/profile.d/rustup.sh"
-		install -Dm644 "$PKGLUADIR/files/rustup.fish" \
-			"$ROOT/usr/share/fish/vendor_conf.d/rustup.fish"
 
 		export RUSTUP_HOME="$PWD/rustup-home" CARGO_HOME="$PWD/cargo-home-completions"
 		mkdir -p gen
-		"$ROOT/usr/bin/rustup" completions bash > gen/rustup
-		"$ROOT/usr/bin/rustup" completions bash cargo > gen/cargo
-		"$ROOT/usr/bin/rustup" completions fish > gen/rustup.fish
-		"$ROOT/usr/bin/rustup" completions zsh > gen/_rustup
-		"$ROOT/usr/bin/rustup" completions zsh cargo > gen/_cargo
+		"$BIN/rustup" completions bash > gen/rustup
+		"$BIN/rustup" completions bash cargo > gen/cargo
+		"$BIN/rustup" completions fish > gen/rustup.fish
+		"$BIN/rustup" completions zsh > gen/_rustup
+		"$BIN/rustup" completions zsh cargo > gen/_cargo
 	]],
-		opts
+		{ check = true, env = env }
 	)
+	-- System scope only: rust-analyzer's link outside /usr/bin, and the
+	-- profile scripts that put its directory on PATH.
+	if ZOI.scope == "system" then
+		cmd(
+			[[
+			install -d "$ROOT/usr/lib/rustup/bin"
+			ln -s /usr/bin/rustup "$ROOT/usr/lib/rustup/bin/rust-analyzer"
+			install -Dm644 "$PKGLUADIR/files/rustup.sh" "$ROOT/etc/profile.d/rustup.sh"
+			install -Dm644 "$PKGLUADIR/files/rustup.fish" \
+				"$ROOT/usr/share/fish/vendor_conf.d/rustup.fish"
+		]],
+			{ check = true }
+		)
+	end
 	local src = "rustup-" .. version
 	zshell(src .. "/gen/rustup", "bash")
 	zshell(src .. "/gen/cargo", "bash")
@@ -181,9 +202,9 @@ function test()
 	cmd(
 		[[
 		export RUSTUP_HOME="$PWD/rustup-test-home" CARGO_HOME="$PWD/cargo-test-home"
-		"$ROOT/usr/bin/rustup" --version
+		"$BIN/rustup" --version
 	]],
-		opts
+		{ check = true, env = { BIN = bin_dir() } }
 	)
 	return true
 end

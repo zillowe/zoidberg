@@ -13,7 +13,7 @@ metadata({
 	name = "astronvim",
 	repo = "extra",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Set up AstroNvim, an aesthetic and feature-rich Neovim configuration, with astronvim-init",
 	website = "https://astronvim.com",
 	git = "https://github.com/AstroNvim/AstroNvim",
@@ -31,7 +31,8 @@ metadata({
 	},
 	bins = { "astronvim-init" },
 	scope = "system",
-	scopes = { "system" },
+	-- A shell script, which also installs for one user or a project.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	-- Not ZoiOS-only: a shell script, which runs on other systems too. There,
@@ -75,14 +76,23 @@ local opts = {
 	env = { COMMIT = template_commit, SHA512 = template_sha512 },
 }
 
+-- Where the program goes: /usr/bin in system scope; in user (or project)
+-- scope the package's store directory, which Zoi puts a shim in front of.
+local function bin_dir()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT .. "/usr/bin"
+	end
+	return LOCATION.PKGSTORE .. "/bin"
+end
+
 function package()
 	cmd(
 		[[
 		sed -e "s/@TEMPLATE_COMMIT@/$COMMIT/" -e "s/@TEMPLATE_SHA512@/$SHA512/" \
 			"$PKGLUADIR/files/astronvim-init" > astronvim-init
-		install -Dm755 astronvim-init "$ROOT/usr/bin/astronvim-init"
+		install -Dm755 astronvim-init "$BIN/astronvim-init"
 	]],
-		opts
+		{ check = true, env = { COMMIT = opts.env.COMMIT, SHA512 = opts.env.SHA512, BIN = bin_dir() } }
 	)
 	zlicense("${pkgluadir}/files/LICENSE.Apache-2.0", "LICENSE")
 end
@@ -90,10 +100,10 @@ end
 function test()
 	cmd(
 		[[
-		"$ROOT/usr/bin/astronvim-init" --help >/dev/null
-		! grep -q '@TEMPLATE_' "$ROOT/usr/bin/astronvim-init"
+		"$BIN/astronvim-init" --help >/dev/null
+		! grep -q '@TEMPLATE_' "$BIN/astronvim-init"
 	]],
-		opts
+		{ check = true, env = { BIN = bin_dir() } }
 	)
 	return true
 end
