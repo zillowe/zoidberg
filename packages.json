@@ -22062,11 +22062,12 @@
       "repo_type": "official",
       "version": "1.4.5",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Incredibly fast JavaScript runtime, bundler, test runner, and package manager - all in one",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
