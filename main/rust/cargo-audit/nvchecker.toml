@@ -1,0 +1,3 @@
+[cargo-audit]
+source = "cratesio"
+cratesio = "cargo-audit"
