@@ -205,7 +205,7 @@ generate-child:
         '      if ls built_packages/"${PKG_NAME}-${PKG_FULL_VERSION}"[-.]* >/dev/null 2>&1; then PKG_VERSION="$PKG_FULL_VERSION"; fi' \
         '      echo "Generating .zdelta for $PKG_FILE ($ZOI_BUILD_PLATFORM)..."' \
         '      VERSIONS_JSON_TMP=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
-        '      PREV_VERSION=$(echo "$VERSIONS_JSON_TMP" | jq -r --arg V "$PKG_VERSION" --arg cur "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and .version != \$V and ((.version | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")) == ($cur | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")))) | .version" | head -n 1)' \
+        '      PREV_VERSION=$(echo "$VERSIONS_JSON_TMP" | jq -r --arg V "$PKG_VERSION" --arg cur "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and .version != \$V and ((.version | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")) == (\$cur | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")))) | .version" | head -n 1)' \
         '      if [ -n "$PREV_VERSION" ]; then' \
         '        find built_packages -name "${PKG_NAME}-${PKG_VERSION}-${ZOI_BUILD_PLATFORM}*.zpa" | while read -r NEW_ZPA; do' \
         '          NEW_ZPA_NAME=$(basename "$NEW_ZPA")' \
@@ -232,7 +232,7 @@ generate-child:
         '      # so a run of nightlies never prunes the stable builds.' \
         '      echo "Pruning old versions for ${PKG_ID_UPLOAD} (keeping last 3 of this channel)..."' \
         '      VERSIONS_JSON=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
-        '      ALL_VERSIONS=$(echo "$VERSIONS_JSON" | jq -r --arg cur "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and ((.version | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")) == ($cur | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")))) | .version" | uniq)' \
+        '      ALL_VERSIONS=$(echo "$VERSIONS_JSON" | jq -r --arg cur "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and ((.version | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")) == (\$cur | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")))) | .version" | uniq)' \
         '      KEEP_VERSIONS=$(echo "$ALL_VERSIONS" | head -n 3)' \
         '      for V in $ALL_VERSIONS; do' \
         '        if ! echo "$KEEP_VERSIONS" | grep -q "^$V$"; then' \
