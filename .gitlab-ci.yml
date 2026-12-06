@@ -219,6 +219,10 @@ generate-child:
         '          rm -f "$OLD_ZPA_TMP"' \
         '        done' \
         '      else echo "No previous version found, skipping delta"; fi' \
+        '      # The manual pages, as HTML for the website'"'"'s viewer (<archive>.man.json.gz,' \
+        '      # uploaded with the archive). Never fails the build.' \
+        '      if ! command -v mandoc >/dev/null 2>&1; then zoi install @core/mandoc --scope system --yes >/dev/null 2>&1 || echo "mandoc unavailable, skipping man pages"; fi' \
+        '      if command -v mandoc >/dev/null 2>&1; then for ZPA in built_packages/${PKG_NAME}-*.zpa; do [ -f "$ZPA" ] || continue; case "$ZPA" in *.debug.zpa) continue ;; esac; sh scripts/render-man.sh "$ZPA" "$ZPA.man.json.gz" || echo "Rendering man pages failed for $ZPA, continuing"; done; fi' \
         '      # Each archive goes up directly followed by its .hash, .sig, .size and' \
         '      # .files, smallest archive first. Installs read the archive and its' \
         '      # .hash separately, so a job installing this package while it uploads' \
@@ -413,6 +417,10 @@ generate-child:
             '          rm -f "$OLD_ZPA_TMP"' \
             '        done' \
             '      else echo "No previous version found, skipping delta"; fi' \
+            '      # The manual pages, as HTML for the website'"'"'s viewer (<archive>.man.json.gz,' \
+            '      # uploaded with the archive). Never fails the build.' \
+            '      if ! command -v mandoc >/dev/null 2>&1; then zoi install @core/mandoc --scope system --yes >/dev/null 2>&1 || echo "mandoc unavailable, skipping man pages"; fi' \
+            '      if command -v mandoc >/dev/null 2>&1; then for ZPA in built_packages/${PKG_NAME}-*.zpa; do [ -f "$ZPA" ] || continue; case "$ZPA" in *.debug.zpa) continue ;; esac; sh scripts/render-man.sh "$ZPA" "$ZPA.man.json.gz" || echo "Rendering man pages failed for $ZPA, continuing"; done; fi' \
             '      # Each archive goes up directly followed by its .hash, .sig, .size and' \
             '      # .files, smallest archive first. Installs read the archive and its' \
             '      # .hash separately, so a job installing this package while it uploads' \
