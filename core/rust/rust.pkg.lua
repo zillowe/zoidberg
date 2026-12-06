@@ -198,6 +198,11 @@ function prepare()
 		sed -e "s|%description%|Parlex Linux rust $VER|g" \
 			-e "s|%clangdir%|$clangdir|g" \
 			"$PKGLUADIR/files/bootstrap.toml" > bootstrap.toml
+		# The nightly channel: nightly features, and `-nightly` in the version.
+		if [ -n "$DATE" ]; then
+			sed -i 's/^channel = "stable"$/channel = "nightly"/' bootstrap.toml
+			grep -qx 'channel = "nightly"' bootstrap.toml
+		fi
 		touch "$BUILD_DIR/.zoi-prepared"
 	]],
 		opts
