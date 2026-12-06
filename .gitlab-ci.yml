@@ -550,6 +550,7 @@ generate-child:
           "  image: $PARLEX_IMAGE" \
           "  tags:" \
           "    - saas-linux-small-amd64" \
+          "  # Never blocks the builds; exit code 3 means it skipped." \
           "  allow_failure: true" \
           "  variables:" \
           "    ZOI_BUILD_PLATFORM: linux-amd64" \
@@ -559,6 +560,9 @@ generate-child:
           "    paths:" \
           "      - .zoi-cache/" \
           "    policy: push" \
+          "    # Saved only when the job filled it: a skipped run must not" \
+          "    # replace the last good cache with its empty directory." \
+          "    when: on_success" \
           "  script:" \
           "    - |" \
           '      mkdir -p "$CI_PROJECT_DIR/.zoi-cache/archives" /var/cache/zoi' \
@@ -571,8 +575,9 @@ generate-child:
           '      for DB in /var/lib/zoi/pkgs/db "$HOME/.local/share/zoi/pkgs/db"; do if [ -d "$DB" ]; then mkdir -p "$ROOT/var/lib/zoi/pkgs"; cp -a "$DB" "$ROOT/var/lib/zoi/pkgs/"; break; fi; done' \
           '      # A package this pipeline rebuilds is not published yet, so installing' \
           '      # @core/base:dev would fail on it; the next pipeline fills the cache.' \
+          '      # Exit 3 (not success), so GitLab keeps the previous cache.' \
           '      PLANNED=$(zoi --root "$ROOT" install @core/base:dev --scope system --yes --dry-run --plan-json 2>/dev/null | sed -n "/^{/,\$p" | jq -r ".packages[] | \"\\(.repo)/\\(.name)\"" 2>/dev/null | sort -u)' \
-          '      for P in $CHANGED_PACKAGES; do if printf "%s\n" "$PLANNED" | grep -qxF "$P"; then echo "Skipping: this pipeline rebuilds $P, which @core/base:dev installs."; exit 0; fi; done' \
+          '      for P in $CHANGED_PACKAGES; do if printf "%s\n" "$PLANNED" | grep -qxF "$P"; then echo "Skipping: this pipeline rebuilds $P, which @core/base:dev installs; keeping the previous cache."; exit 3; fi; done' \
           '      zoi --root "$ROOT" install @core/base:dev --scope system --yes' \
           '      du -sh .zoi-cache' \
           "" >> generated/child.yml
