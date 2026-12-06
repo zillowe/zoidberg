@@ -1,3 +1,5 @@
+# Upstream's last release (0.06) was in 2003; follows Arch Linux's perl-text-wrapi18n.
 [text-wrapi18n]
-source = "cpan"
-cpan = "Text-WrapI18N"
+source = "archpkg"
+archpkg = "perl-text-wrapi18n"
+strip_release = true

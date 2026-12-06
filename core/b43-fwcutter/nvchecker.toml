@@ -1,5 +1,5 @@
-# Follows Arch Linux's b43-fwcutter (Alpine and Fedora supply the pinned hash).
+# Upstream releases (release page).
 [b43-fwcutter]
-source = "archpkg"
-archpkg = "b43-fwcutter"
-strip_release = true
+source = "regex"
+url = "https://bues.ch/b43/fwcutter/"
+regex = 'b43-fwcutter-(\d+)\.tar'

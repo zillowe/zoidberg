@@ -1,5 +1,5 @@
-# Follows Arch Linux's ripgrep.
+# Upstream releases (git tags).
 [ripgrep]
-source = "archpkg"
-archpkg = "ripgrep"
-strip_release = true
+source = "git"
+git = "https://github.com/BurntSushi/ripgrep.git"
+include_regex = '[\d.]+'

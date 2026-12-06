@@ -1,5 +1,6 @@
-# Follows Arch Linux's vim (Gentoo's Manifest supplies the pinned hash).
+# Upstream releases (git tags).
 [vim]
-source = "archpkg"
-archpkg = "vim"
-strip_release = true
+source = "git"
+git = "https://github.com/vim/vim.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

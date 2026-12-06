@@ -1,4 +1,4 @@
-# Info-ZIP has not released since 3.0 (2008); follows Arch Linux's zip.
+# Upstream's last release (3.0) was in 2008; follows Arch Linux's zip.
 [zip]
 source = "archpkg"
 archpkg = "zip"

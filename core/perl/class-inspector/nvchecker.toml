@@ -1,3 +1,5 @@
+# Upstream's last release (1.36) was in 2019; follows Arch Linux's perl-class-inspector.
 [class-inspector]
-source = "cpan"
-cpan = "Class-Inspector"
+source = "archpkg"
+archpkg = "perl-class-inspector"
+strip_release = true

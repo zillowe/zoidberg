@@ -1,4 +1,5 @@
+# Upstream's last release (0.51.0) was in 2015; follows Arch Linux's intltool.
 [intltool]
-source = "regex"
-url = "https://launchpad.net/intltool/+download"
-regex = 'intltool-([\d.]+)\.tar\.gz'
+source = "archpkg"
+archpkg = "intltool"
+strip_release = true

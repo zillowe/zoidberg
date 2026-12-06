@@ -1,5 +1,5 @@
-# Follows Arch Linux's jemalloc.
+# Upstream releases (git tags).
 [jemalloc]
-source = "archpkg"
-archpkg = "jemalloc"
-strip_release = true
+source = "git"
+git = "https://github.com/jemalloc/jemalloc.git"
+include_regex = '[\d.]+'

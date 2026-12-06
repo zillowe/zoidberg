@@ -1,5 +1,5 @@
-# Follows Arch Linux's libsecret.
+# Upstream releases (git tags).
 [libsecret]
-source = "archpkg"
-archpkg = "libsecret"
-strip_release = true
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/libsecret.git"
+include_regex = '[\d.]+'

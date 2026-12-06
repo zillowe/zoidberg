@@ -1,5 +1,6 @@
-# Follows Arch Linux's tree-sitter-vimdoc.
+# Upstream releases (git tags).
 [tree-sitter-vimdoc]
-source = "archpkg"
-archpkg = "tree-sitter-vimdoc"
-strip_release = true
+source = "git"
+git = "https://github.com/neovim/tree-sitter-vimdoc.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

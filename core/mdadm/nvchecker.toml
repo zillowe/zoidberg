@@ -1,5 +1,6 @@
-# Follows Arch Linux's mdadm.
+# Upstream releases (git tags).
 [mdadm]
-source = "archpkg"
-archpkg = "mdadm"
-strip_release = true
+source = "git"
+git = "https://git.kernel.org/pub/scm/utils/mdadm/mdadm.git"
+include_regex = 'mdadm-[\d.]+'
+prefix = "mdadm-"

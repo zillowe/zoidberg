@@ -1,5 +1,8 @@
-# Follows Arch Linux's libisofs.
+# Upstream releases (git tags).
 [libisofs]
-source = "archpkg"
-archpkg = "libisofs"
-strip_release = true
+source = "git"
+git = "https://dev.lovelyhq.com/libburnia/libisofs.git"
+prefix = "release-"
+include_regex = 'release-[\d.]+(\.pl\d+)?'
+from_pattern = '\.pl0*'
+to_pattern = '.'

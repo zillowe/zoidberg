@@ -1,5 +1,8 @@
-# Follows Arch Linux's icu, whose libraries packages are built against.
+# Upstream releases (git tags, release-X-Y or release-X.Y).
 [icu]
-source = "archpkg"
-archpkg = "icu"
-strip_release = true
+source = "git"
+git = "https://github.com/unicode-org/icu.git"
+include_regex = 'release-\d+([-.]\d+)*'
+prefix = "release-"
+from_pattern = '-'
+to_pattern = '.'

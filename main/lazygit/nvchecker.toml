@@ -1,5 +1,6 @@
-# Follows Arch Linux's lazygit (whose checksums confirm the pinned archive).
+# Upstream releases (git tags).
 [lazygit]
-source = "archpkg"
-archpkg = "lazygit"
-strip_release = true
+source = "git"
+git = "https://github.com/jesseduffield/lazygit.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

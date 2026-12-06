@@ -1,5 +1,5 @@
-# Follows Arch Linux's mtools.
+# Upstream releases (GNU download directory).
 [mtools]
-source = "archpkg"
-archpkg = "mtools"
-strip_release = true
+source = "regex"
+url = "https://ftp.gnu.org/gnu/mtools/"
+regex = 'mtools-([\d.]+)\.tar\.bz2'

@@ -1,5 +1,5 @@
-# Follows Arch Linux's nfs-utils.
+# Upstream releases (kernel.org download directory).
 [nfs-utils]
-source = "archpkg"
-archpkg = "nfs-utils"
-strip_release = true
+source = "regex"
+url = "https://cdn.kernel.org/pub/linux/utils/nfs-utils/"
+regex = 'href="(\d+\.\d+(?:\.\d+)?)/"'

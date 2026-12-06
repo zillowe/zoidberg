@@ -1,3 +1,5 @@
+# Upstream's last release (2.38) was in 2019; follows Arch Linux's perl-term-readkey.
 [term-readkey]
-source = "cpan"
-cpan = "TermReadKey"
+source = "archpkg"
+archpkg = "perl-term-readkey"
+strip_release = true

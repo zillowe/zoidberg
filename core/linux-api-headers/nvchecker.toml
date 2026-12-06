@@ -1,5 +1,6 @@
-# Follows Arch Linux's linux-api-headers.
+# Upstream mainline releases (git tags).
 [linux-api-headers]
-source = "archpkg"
-archpkg = "linux-api-headers"
-strip_release = true
+source = "git"
+git = "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git"
+include_regex = 'v\d+\.\d+'
+prefix = "v"

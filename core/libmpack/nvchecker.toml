@@ -1,4 +1,5 @@
+# Upstream's last release (1.0.5) was in 2017; follows Arch Linux's libmpack.
 [libmpack]
-source = "github"
-github = "libmpack/libmpack"
-use_max_tag = true
+source = "archpkg"
+archpkg = "libmpack"
+strip_release = true

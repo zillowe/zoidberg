@@ -1,5 +1,6 @@
-# Follows Arch Linux's superfile (whose checksum confirms the pinned archive).
+# Upstream releases (git tags).
 [superfile]
-source = "archpkg"
-archpkg = "superfile"
-strip_release = true
+source = "git"
+git = "https://github.com/yorukot/superfile.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

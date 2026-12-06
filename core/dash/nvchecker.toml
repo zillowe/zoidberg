@@ -1,5 +1,5 @@
-# Follows Arch Linux's dash (its PKGBUILD supplies the pinned hash).
+# Upstream releases (git tags).
 [dash]
-source = "archpkg"
-archpkg = "dash"
-strip_release = true
+source = "git"
+git = "https://git.kernel.org/pub/scm/utils/dash/dash.git"
+prefix = "v"

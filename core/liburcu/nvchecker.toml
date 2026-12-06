@@ -1,5 +1,5 @@
-# Follows Arch Linux's liburcu.
+# Upstream releases (download directory).
 [liburcu]
-source = "archpkg"
-archpkg = "liburcu"
-strip_release = true
+source = "regex"
+url = "https://lttng.org/files/urcu/"
+regex = 'userspace-rcu-([\d.]+)\.tar\.bz2'

@@ -1,5 +1,6 @@
-# Follows Arch Linux's zoxide.
+# Upstream releases (git tags).
 [zoxide]
-source = "archpkg"
-archpkg = "zoxide"
-strip_release = true
+source = "git"
+git = "https://github.com/ajeetdsouza/zoxide.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

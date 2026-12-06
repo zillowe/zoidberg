@@ -1,5 +1,6 @@
-# Follows Arch Linux's sdparm.
+# Upstream releases (git tags of the author's repository).
 [sdparm]
-source = "archpkg"
-archpkg = "sdparm"
-strip_release = true
+source = "git"
+git = "https://github.com/doug-gilbert/sdparm.git"
+prefix = "release-"
+include_regex = 'release-[\d.]+'

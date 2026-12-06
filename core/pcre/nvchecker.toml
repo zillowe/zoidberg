@@ -1,5 +1,5 @@
-# Follows Arch Linux's pcre.
+# Upstream releases of PCRE1 (SourceForge files).
 [pcre]
-source = "archpkg"
-archpkg = "pcre"
-strip_release = true
+source = "regex"
+url = "https://sourceforge.net/projects/pcre/files/pcre/"
+regex = '/projects/pcre/files/pcre/(\d+\.\d+)/'

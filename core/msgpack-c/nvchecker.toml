@@ -1,5 +1,6 @@
-# Follows Arch Linux's msgpack-c.
+# Upstream releases of the C library (git tags).
 [msgpack-c]
-source = "archpkg"
-archpkg = "msgpack-c"
-strip_release = true
+source = "git"
+git = "https://github.com/msgpack/msgpack-c.git"
+prefix = "c-"
+include_regex = 'c-\d+\.\d+\.\d+'

@@ -1,3 +1,5 @@
+# Upstream's last release (6.01) was in 2012; follows Arch Linux's perl-http-negotiate.
 [http-negotiate]
-source = "cpan"
-cpan = "HTTP-Negotiate"
+source = "archpkg"
+archpkg = "perl-http-negotiate"
+strip_release = true

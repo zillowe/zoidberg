@@ -1,5 +1,6 @@
-# Follows Arch Linux's libgit2.
+# Upstream releases (git tags).
 [libgit2]
-source = "archpkg"
-archpkg = "libgit2"
-strip_release = true
+source = "git"
+git = "https://github.com/libgit2/libgit2.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

@@ -1,5 +1,6 @@
-# Follows Arch Linux's nilfs-utils.
+# Upstream releases (git tags).
 [nilfs-utils]
-source = "archpkg"
-archpkg = "nilfs-utils"
-strip_release = true
+source = "git"
+git = "https://github.com/nilfs-dev/nilfs-utils.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

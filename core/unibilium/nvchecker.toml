@@ -1,5 +1,6 @@
-# Follows Arch Linux's unibilium.
+# Upstream releases (git tags).
 [unibilium]
-source = "archpkg"
-archpkg = "unibilium"
-strip_release = true
+source = "git"
+git = "https://github.com/neovim/unibilium.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

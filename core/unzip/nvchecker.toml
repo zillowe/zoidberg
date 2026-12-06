@@ -1,5 +1,5 @@
-# Info-ZIP has made no release since UnZip 6.0 (2009); this only reports a new one.
+# Upstream's last release (6.0) was in 2009; follows Arch Linux's unzip.
 [unzip]
-source = "regex"
-url = "https://infozip.sourceforge.net/UnZip.html"
-regex = 'UnZip ([0-9]+\.[0-9]+)'
+source = "archpkg"
+archpkg = "unzip"
+strip_release = true

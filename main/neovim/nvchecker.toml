@@ -1,5 +1,6 @@
-# Follows Arch Linux's neovim.
+# Upstream releases (git tags).
 [neovim]
-source = "archpkg"
-archpkg = "neovim"
-strip_release = true
+source = "git"
+git = "https://github.com/neovim/neovim.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

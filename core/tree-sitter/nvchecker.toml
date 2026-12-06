@@ -1,5 +1,6 @@
-# Follows Arch Linux's tree-sitter.
+# Upstream releases (git tags).
 [tree-sitter]
-source = "archpkg"
-archpkg = "tree-sitter"
-strip_release = true
+source = "git"
+git = "https://github.com/tree-sitter/tree-sitter.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

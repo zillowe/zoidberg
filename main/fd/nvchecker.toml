@@ -1,5 +1,6 @@
-# Follows Arch Linux's fd.
+# Upstream releases (git tags).
 [fd]
-source = "archpkg"
-archpkg = "fd"
-strip_release = true
+source = "git"
+git = "https://github.com/sharkdp/fd.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

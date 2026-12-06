@@ -1,5 +1,5 @@
-# Follows Arch Linux's libvterm.
+# Upstream releases (project page).
 [libvterm]
-source = "archpkg"
-archpkg = "libvterm"
-strip_release = true
+source = "regex"
+url = "https://www.leonerd.org.uk/code/libvterm/"
+regex = 'libvterm-(\d+\.\d+\.\d+)\.tar\.gz'

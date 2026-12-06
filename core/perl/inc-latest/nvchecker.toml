@@ -1,3 +1,5 @@
+# Upstream's last release (0.500) was in 2014; follows Arch Linux's perl-inc-latest.
 [inc-latest]
-source = "cpan"
-cpan = "inc-latest"
+source = "archpkg"
+archpkg = "perl-inc-latest"
+strip_release = true

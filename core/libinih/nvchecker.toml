@@ -1,5 +1,6 @@
-# Follows Arch Linux's libinih.
+# Upstream releases (git tags).
 [libinih]
-source = "archpkg"
-archpkg = "libinih"
-strip_release = true
+source = "git"
+git = "https://github.com/benhoyt/inih.git"
+prefix = "r"
+include_regex = 'r\d+'

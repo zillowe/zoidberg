@@ -1,5 +1,5 @@
-# Follows Arch Linux's guile.
+# Upstream releases (GNU download directory).
 [guile]
-source = "archpkg"
-archpkg = "guile"
-strip_release = true
+source = "regex"
+url = "https://ftp.gnu.org/gnu/guile/"
+regex = 'guile-([\d.]+)\.tar\.xz'

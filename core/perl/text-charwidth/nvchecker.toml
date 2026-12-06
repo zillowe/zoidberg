@@ -1,3 +1,5 @@
+# Upstream's last release (0.04) was in 2003; follows Arch Linux's perl-text-charwidth.
 [text-charwidth]
-source = "cpan"
-cpan = "Text-CharWidth"
+source = "archpkg"
+archpkg = "perl-text-charwidth"
+strip_release = true

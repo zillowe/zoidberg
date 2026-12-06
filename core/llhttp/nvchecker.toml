@@ -1,5 +1,6 @@
-# Follows Arch Linux's llhttp.
+# Upstream releases (git tags).
 [llhttp]
-source = "archpkg"
-archpkg = "llhttp"
-strip_release = true
+source = "git"
+git = "https://github.com/nodejs/llhttp.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

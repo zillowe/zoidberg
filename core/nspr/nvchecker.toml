@@ -1,5 +1,5 @@
-# Follows Arch Linux's nspr.
+# Upstream releases (Mozilla's release directory).
 [nspr]
-source = "archpkg"
-archpkg = "nspr"
-strip_release = true
+source = "regex"
+url = "https://archive.mozilla.org/pub/nspr/releases/"
+regex = 'href="/pub/nspr/releases/v(\d+\.\d+(?:\.\d+)?)/"'

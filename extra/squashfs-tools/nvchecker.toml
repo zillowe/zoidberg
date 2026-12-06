@@ -1,5 +1,5 @@
-# Follows Arch Linux's squashfs-tools.
+# Upstream releases (git tags).
 [squashfs-tools]
-source = "archpkg"
-archpkg = "squashfs-tools"
-strip_release = true
+source = "git"
+git = "https://github.com/plougher/squashfs-tools.git"
+include_regex = '[\d.]+'

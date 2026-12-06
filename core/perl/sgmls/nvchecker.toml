@@ -1,6 +1,5 @@
-# MetaCPAN has no release index for SGMLSpm; its author's directory lists the
-# tarballs.
+# Upstream's last release (1.1) was in 2010; follows Arch Linux's perl-sgmls.
 [sgmls]
-source = "regex"
-url = "https://cpan.metacpan.org/authors/id/R/RA/RAAB/"
-regex = 'SGMLSpm-([\d.]+)\.tar\.gz'
+source = "archpkg"
+archpkg = "perl-sgmls"
+strip_release = true

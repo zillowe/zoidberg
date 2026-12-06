@@ -1,4 +1,4 @@
-# Follows Arch Linux's jfsutils.
+# Upstream's last release (1.1.15) was in 2011; follows Arch Linux's jfsutils.
 [jfsutils]
 source = "archpkg"
 archpkg = "jfsutils"

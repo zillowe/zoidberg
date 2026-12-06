@@ -1,5 +1,6 @@
-# Follows Arch Linux's starship.
+# Upstream releases (git tags).
 [starship]
-source = "archpkg"
-archpkg = "starship"
-strip_release = true
+source = "git"
+git = "https://github.com/starship/starship.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

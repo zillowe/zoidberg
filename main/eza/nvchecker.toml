@@ -1,5 +1,6 @@
-# Follows Arch Linux's eza.
+# Upstream releases (git tags).
 [eza]
-source = "archpkg"
-archpkg = "eza"
-strip_release = true
+source = "git"
+git = "https://github.com/eza-community/eza.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

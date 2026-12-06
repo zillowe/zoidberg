@@ -1,5 +1,5 @@
-# Follows Arch Linux's iw (Gentoo's Manifest supplies the pinned hash).
+# Upstream releases (kernel.org download directory).
 [iw]
-source = "archpkg"
-archpkg = "iw"
-strip_release = true
+source = "regex"
+url = "https://cdn.kernel.org/pub/software/network/iw/"
+regex = 'iw-([\d.]+)\.tar\.xz'

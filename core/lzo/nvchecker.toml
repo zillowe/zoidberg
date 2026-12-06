@@ -1,4 +1,4 @@
-# Follows Arch Linux's lzo.
+# Upstream's last release (2.10) was in 2017; follows Arch Linux's lzo.
 [lzo]
 source = "archpkg"
 archpkg = "lzo"

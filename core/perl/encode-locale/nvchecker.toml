@@ -1,3 +1,5 @@
+# Upstream's last release (1.05) was in 2015; follows Arch Linux's perl-encode-locale.
 [encode-locale]
-source = "cpan"
-cpan = "Encode-Locale"
+source = "archpkg"
+archpkg = "perl-encode-locale"
+strip_release = true

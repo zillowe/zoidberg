@@ -1,5 +1,5 @@
-# Follows Arch Linux's hdparm.
+# Upstream releases (SourceForge).
 [hdparm]
-source = "archpkg"
-archpkg = "hdparm"
-strip_release = true
+source = "regex"
+url = "https://sourceforge.net/projects/hdparm/best_release.json"
+regex = 'hdparm-([\d.]+)\.tar'

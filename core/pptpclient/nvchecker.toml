@@ -1,4 +1,4 @@
-# Follows Arch Linux's pptpclient.
+# Upstream's last release (1.10.0) was in 2018; follows Arch Linux's pptpclient.
 [pptpclient]
 source = "archpkg"
 archpkg = "pptpclient"

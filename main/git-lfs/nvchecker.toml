@@ -1,5 +1,6 @@
-# Follows Arch Linux's git-lfs (upstream's signed hashes.asc confirms the pinned hash).
+# Upstream releases (git tags).
 [git-lfs]
-source = "archpkg"
-archpkg = "git-lfs"
-strip_release = true
+source = "git"
+git = "https://github.com/git-lfs/git-lfs.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

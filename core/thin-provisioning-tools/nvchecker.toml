@@ -1,5 +1,6 @@
-# Follows Arch Linux's thin-provisioning-tools.
+# Upstream releases (git tags).
 [thin-provisioning-tools]
-source = "archpkg"
-archpkg = "thin-provisioning-tools"
-strip_release = true
+source = "git"
+git = "https://github.com/jthornber/thin-provisioning-tools.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

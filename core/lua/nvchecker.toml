@@ -1,5 +1,5 @@
-# Follows Arch Linux's lua (the current 5.x series).
+# Upstream releases of the 5.5 series (versions page).
 [lua]
-source = "archpkg"
-archpkg = "lua"
-strip_release = true
+source = "regex"
+url = "https://www.lua.org/versions.html"
+regex = 'ftp/lua-(5\.5\.\d+)\.tar\.gz'

@@ -1,5 +1,5 @@
-# Follows Arch Linux's ding-libs.
+# Upstream releases (git tags).
 [ding-libs]
-source = "archpkg"
-archpkg = "ding-libs"
-strip_release = true
+source = "git"
+git = "https://github.com/SSSD/ding-libs.git"
+include_regex = '\d+\.\d+\.\d+'

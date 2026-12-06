@@ -1,5 +1,5 @@
-# Follows Arch Linux's gpgme.
+# Upstream releases (GnuPG download directory).
 [gpgme]
-source = "archpkg"
-archpkg = "gpgme"
-strip_release = true
+source = "regex"
+url = "https://www.gnupg.org/ftp/gcrypt/gpgme/"
+regex = 'gpgme-([\d.]+)\.tar\.bz2'

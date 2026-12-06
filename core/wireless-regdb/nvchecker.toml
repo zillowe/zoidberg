@@ -1,5 +1,5 @@
-# Follows Arch Linux's wireless-regdb (Gentoo's Manifest supplies the pinned hash).
+# Upstream releases (kernel.org download directory).
 [wireless-regdb]
-source = "archpkg"
-archpkg = "wireless-regdb"
-strip_release = true
+source = "regex"
+url = "https://cdn.kernel.org/pub/software/network/wireless-regdb/"
+regex = 'wireless-regdb-(\d{4}\.\d{2}\.\d{2})\.tar\.xz'

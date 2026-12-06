@@ -1,5 +1,6 @@
-# Follows Arch Linux's libaio.
+# Upstream releases (git tags).
 [libaio]
-source = "archpkg"
-archpkg = "libaio"
-strip_release = true
+source = "git"
+git = "https://codeberg.org/jmoyer/libaio.git"
+prefix = "libaio-"
+include_regex = 'libaio-[\d.]+'

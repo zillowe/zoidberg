@@ -1,5 +1,6 @@
-# Follows Arch Linux's leancrypto.
+# Upstream releases (git tags).
 [leancrypto]
-source = "archpkg"
-archpkg = "leancrypto"
-strip_release = true
+source = "git"
+git = "https://github.com/smuellerDD/leancrypto.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

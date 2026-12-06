@@ -1,5 +1,5 @@
-# Follows Arch Linux's rpcbind.
+# Upstream releases (SourceForge).
 [rpcbind]
-source = "archpkg"
-archpkg = "rpcbind"
-strip_release = true
+source = "regex"
+url = "https://sourceforge.net/projects/rpcbind/best_release.json"
+regex = 'rpcbind-([\d.]+)\.tar'

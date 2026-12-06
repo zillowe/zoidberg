@@ -1,5 +1,8 @@
-# Follows Arch Linux's libburn.
+# Upstream releases (git tags).
 [libburn]
-source = "archpkg"
-archpkg = "libburn"
-strip_release = true
+source = "git"
+git = "https://dev.lovelyhq.com/libburnia/libburn.git"
+prefix = "release-"
+include_regex = 'release-[\d.]+(\.pl\d+)?'
+from_pattern = '\.pl0*'
+to_pattern = '.'

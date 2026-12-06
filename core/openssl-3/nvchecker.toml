@@ -1,5 +1,6 @@
-# Follows Arch Linux's openssl-3.
+# Upstream releases of the 3.5 LTS series (git tags).
 [openssl-3]
-source = "archpkg"
-archpkg = "openssl-3"
-strip_release = true
+source = "git"
+git = "https://github.com/openssl/openssl.git"
+prefix = "openssl-"
+include_regex = 'openssl-3\.5\.\d+'

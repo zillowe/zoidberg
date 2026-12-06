@@ -1,5 +1,8 @@
-# Follows Arch Linux's nss.
+# Upstream releases (git tags, NSS_3_134_RTM becomes 3.134; point releases
+# of older series are skipped).
 [nss]
-source = "archpkg"
-archpkg = "nss"
-strip_release = true
+source = "git"
+git = "https://github.com/nss-dev/nss.git"
+include_regex = 'NSS_\d+_\d+_RTM'
+from_pattern = 'NSS_(\d+)_(\d+)_RTM'
+to_pattern = '\1.\2'

@@ -1,5 +1,6 @@
-# Follows Arch Linux's fzf (Gentoo's Manifest confirms the pinned hash).
+# Upstream releases (git tags).
 [fzf]
-source = "archpkg"
-archpkg = "fzf"
-strip_release = true
+source = "git"
+git = "https://github.com/junegunn/fzf.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

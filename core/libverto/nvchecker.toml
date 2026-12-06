@@ -1,5 +1,5 @@
-# Follows Arch Linux's libverto.
+# Upstream releases (git tags).
 [libverto]
-source = "archpkg"
-archpkg = "libverto"
-strip_release = true
+source = "git"
+git = "https://github.com/latchset/libverto.git"
+include_regex = '[\d.]+'

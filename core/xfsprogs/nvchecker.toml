@@ -1,5 +1,5 @@
-# Follows Arch Linux's xfsprogs.
+# Upstream releases (kernel.org download directory).
 [xfsprogs]
-source = "archpkg"
-archpkg = "xfsprogs"
-strip_release = true
+source = "regex"
+url = "https://cdn.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/"
+regex = 'xfsprogs-([\d.]+)\.tar\.xz'

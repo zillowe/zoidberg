@@ -1,5 +1,6 @@
-# Follows Arch Linux's unixodbc.
+# Upstream releases (git tags).
 [unixodbc]
-source = "archpkg"
-archpkg = "unixodbc"
-strip_release = true
+source = "git"
+git = "https://github.com/lurcher/unixODBC.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

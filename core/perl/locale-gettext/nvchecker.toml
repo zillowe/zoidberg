@@ -1,3 +1,5 @@
+# Upstream's last release (1.07) was in 2015; follows Arch Linux's perl-locale-gettext.
 [locale-gettext]
-source = "cpan"
-cpan = "Locale-gettext"
+source = "archpkg"
+archpkg = "perl-locale-gettext"
+strip_release = true

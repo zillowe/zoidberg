@@ -1,5 +1,5 @@
-# Follows Arch Linux's lua51-lpeg.
+# Upstream releases (project page).
 [lpeg]
-source = "archpkg"
-archpkg = "lua51-lpeg"
-strip_release = true
+source = "regex"
+url = "https://www.inf.puc-rio.br/~roberto/lpeg/"
+regex = 'lpeg-([\d.]+)\.tar\.gz'

@@ -1,5 +1,6 @@
-# libfuse 2 is in maintenance; follow Arch Linux's fuse2.
+# Upstream releases of the libfuse 2 series (git tags).
 [fuse2]
-source = "archpkg"
-archpkg = "fuse2"
-strip_release = true
+source = "git"
+git = "https://github.com/libfuse/libfuse.git"
+prefix = "fuse-"
+include_regex = 'fuse-2\.[\d.]+'

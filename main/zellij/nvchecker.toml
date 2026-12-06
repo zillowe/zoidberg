@@ -1,5 +1,6 @@
-# Follows Arch Linux's zellij.
+# Upstream releases (git tags).
 [zellij]
-source = "archpkg"
-archpkg = "zellij"
-strip_release = true
+source = "git"
+git = "https://github.com/zellij-org/zellij.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

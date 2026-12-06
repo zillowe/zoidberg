@@ -1,5 +1,6 @@
-# Follows Arch Linux's btrfs-progs.
+# Upstream releases (git tags).
 [btrfs-progs]
-source = "archpkg"
-archpkg = "btrfs-progs"
-strip_release = true
+source = "git"
+git = "https://git.kernel.org/pub/scm/linux/kernel/git/kdave/btrfs-progs.git"
+prefix = "v"
+exclude_regex = '.*-rc.*'

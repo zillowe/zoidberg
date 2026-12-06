@@ -1,5 +1,5 @@
-# Follows Arch Linux's ldns.
+# Upstream releases (download directory).
 [ldns]
-source = "archpkg"
-archpkg = "ldns"
-strip_release = true
+source = "regex"
+url = "https://nlnetlabs.nl/downloads/ldns/"
+regex = 'ldns-([\d.]+)\.tar\.gz'

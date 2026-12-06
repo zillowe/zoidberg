@@ -1,5 +1,6 @@
-# Follows Arch Linux's bat.
+# Upstream releases (git tags).
 [bat]
-source = "archpkg"
-archpkg = "bat"
-strip_release = true
+source = "git"
+git = "https://github.com/sharkdp/bat.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

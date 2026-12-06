@@ -1,5 +1,6 @@
-# Follows Arch Linux's libutf8proc.
+# Upstream releases (git tags).
 [utf8proc]
-source = "archpkg"
-archpkg = "libutf8proc"
-strip_release = true
+source = "git"
+git = "https://github.com/JuliaStrings/utf8proc.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

@@ -1,5 +1,8 @@
-# Follows Arch Linux's lvm2.
+# Upstream releases (git tags, v2_03_44 becomes 2.03.44).
 [lvm2]
-source = "archpkg"
-archpkg = "lvm2"
-strip_release = true
+source = "git"
+git = "https://gitlab.com/lvmteam/lvm2.git"
+include_regex = 'v2_\d+_\d+'
+prefix = "v"
+from_pattern = '_'
+to_pattern = '.'

@@ -1,5 +1,6 @@
-# Follows Arch Linux's net-tools (Gentoo's Manifest supplies the pinned hash).
+# Upstream releases (git tags).
 [net-tools]
-source = "archpkg"
-archpkg = "net-tools"
-strip_release = true
+source = "git"
+git = "https://github.com/ecki/net-tools.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

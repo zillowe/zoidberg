@@ -1,4 +1,5 @@
+# Upstream's last release (1.0.8) was in 2019; follows Arch Linux's bzip2.
 [bzip2]
-source = "regex"
-url = "https://sourceware.org/pub/bzip2/"
-regex = 'bzip2-([\d.]+)\.tar\.gz'
+source = "archpkg"
+archpkg = "bzip2"
+strip_release = true

@@ -1,3 +1,5 @@
+# Upstream's last release (1.303) was in 2017; follows Arch Linux's perl-mime-base32.
 [mime-base32]
-source = "cpan"
-cpan = "MIME-Base32"
+source = "archpkg"
+archpkg = "perl-mime-base32"
+strip_release = true

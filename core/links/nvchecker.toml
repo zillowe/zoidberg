@@ -1,5 +1,5 @@
-# Follows Arch Linux's links (Gentoo's Manifest supplies the pinned hash).
+# Upstream releases (download page).
 [links]
-source = "archpkg"
-archpkg = "links"
-strip_release = true
+source = "regex"
+url = "http://links.twibright.com/download.php"
+regex = 'links-([\d.]+)\.tar\.(?:bz2|gz|xz)'

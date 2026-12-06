@@ -1,5 +1,8 @@
-# Follows Arch Linux's libluv.
+# Upstream releases (git tags; 1.53.0-1 becomes 1.53.0.1).
 [libluv]
-source = "archpkg"
-archpkg = "libluv"
-strip_release = true
+source = "git"
+git = "https://github.com/luvit/luv.git"
+prefix = "v"
+include_regex = 'v?\d+\.\d+\.\d+-\d+'
+from_pattern = '-'
+to_pattern = '.'

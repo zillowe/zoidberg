@@ -1,5 +1,6 @@
-# Follows Arch Linux's ppp.
+# Upstream releases (git tags).
 [ppp]
-source = "archpkg"
-archpkg = "ppp"
-strip_release = true
+source = "git"
+git = "https://github.com/ppp-project/ppp.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

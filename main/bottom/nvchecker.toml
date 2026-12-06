@@ -1,5 +1,5 @@
-# Follows Arch Linux's bottom.
+# Upstream releases (git tags).
 [bottom]
-source = "archpkg"
-archpkg = "bottom"
-strip_release = true
+source = "git"
+git = "https://github.com/ClementTsang/bottom.git"
+include_regex = '[\d.]+'
