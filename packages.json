@@ -23685,6 +23685,340 @@
         }
       }
     },
+    "@main/rust/cargo-audit": {
+      "repo": "main/rust",
+      "repo_type": "official",
+      "version": "0.23.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Audit Cargo.lock files for crates with security vulnerabilities",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/rust"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/rust"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0 OR MIT",
+      "website": "https://rustsec.org/",
+      "git": "https://github.com/rustsec/rustsec",
+      "tags": [
+        "rust",
+        "cargo",
+        "cli",
+        "security"
+      ],
+      "bins": [
+        "cargo-audit"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The RustSec Project and the cargo-audit contributors"
+    },
+    "@main/rust/cargo-deny": {
+      "repo": "main/rust",
+      "repo_type": "official",
+      "version": "0.22.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Cargo plugin for linting your dependencies",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/git",
+          "zoi:@core/glibc",
+          "zoi:@core/rust",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rust",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT OR Apache-2.0",
+      "website": "https://embarkstudios.github.io/cargo-deny/",
+      "git": "https://github.com/EmbarkStudios/cargo-deny",
+      "tags": [
+        "rust",
+        "cargo",
+        "cli",
+        "security"
+      ],
+      "bins": [
+        "cargo-deny"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Embark Studios and the cargo-deny contributors"
+    },
+    "@main/rust/cargo-edit": {
+      "repo": "main/rust",
+      "repo_type": "official",
+      "version": "0.13.14",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Cargo subcommands to upgrade dependencies and set versions (cargo upgrade, cargo set-version)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/libssh2",
+          "zoi:@core/openssl",
+          "zoi:@core/rust"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/libssh2",
+              "zoi:@core/openssl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rust"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT OR Apache-2.0",
+      "website": "https://github.com/killercup/cargo-edit",
+      "git": "https://github.com/killercup/cargo-edit",
+      "tags": [
+        "rust",
+        "cargo",
+        "cli"
+      ],
+      "bins": [
+        "cargo-upgrade",
+        "cargo-set-version"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Pascal Hertleif and the cargo-edit contributors"
+    },
+    "@main/rust/cargo-machete": {
+      "repo": "main/rust",
+      "repo_type": "official",
+      "version": "0.10.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Remove unused Rust dependencies with this one weird trick",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/rust"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/rust"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/bnjbvr/cargo-machete",
+      "git": "https://github.com/bnjbvr/cargo-machete",
+      "tags": [
+        "rust",
+        "cargo",
+        "cli"
+      ],
+      "bins": [
+        "cargo-machete"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Benjamin Bouvier and the cargo-machete contributors"
+    },
+    "@main/rust/rust-analyzer": {
+      "repo": "main/rust",
+      "repo_type": "official",
+      "version": "2026-11-30",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Rust compiler front-end for IDEs",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/jemalloc",
+          "zoi:@core/rust:src"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/jemalloc",
+              "zoi:@core/rust"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT OR Apache-2.0",
+      "website": "https://rust-analyzer.github.io/",
+      "git": "https://github.com/rust-lang/rust-analyzer",
+      "tags": [
+        "rust",
+        "lsp",
+        "ide"
+      ],
+      "bins": [
+        "rust-analyzer"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The rust-analyzer contributors"
+    },
+    "@main/rust/rustup": {
+      "repo": "main/rust",
+      "repo_type": "official",
+      "version": "1.29.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The Rust toolchain installer",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/xz",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rust",
+              "zoi:@core/xz",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT OR Apache-2.0",
+      "website": "https://rust-lang.github.io/rustup/",
+      "git": "https://github.com/rust-lang/rustup",
+      "tags": [
+        "rust",
+        "toolchain",
+        "cli"
+      ],
+      "bins": [
+        "rustup",
+        "cargo",
+        "rustc",
+        "rustdoc",
+        "rust-gdb",
+        "rust-lldb",
+        "rustfmt",
+        "cargo-fmt",
+        "cargo-clippy",
+        "clippy-driver",
+        "cargo-miri"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Rust Project Developers"
+    },
     "@main/starship": {
       "repo": "main",
       "repo_type": "official",
