@@ -34,6 +34,20 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = {
+			"liburcu-bp.so.8",
+			"liburcu-cds.so.8",
+			"liburcu-common.so.8",
+			"liburcu-mb.so.8",
+			"liburcu-memb.so.8",
+			"liburcu-qsbr.so.8",
+			"liburcu.so.8",
+		},
+		hints = { dnf = "userspace-rcu", pacman = "liburcu" },
+	},
 })
 
 dependencies({

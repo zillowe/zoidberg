@@ -26,6 +26,18 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			libs = { "libip4tc.so.2", "libip6tc.so.2", "libipq.so.0", "libxtables.so.12" },
+			hints = { dnf = "iptables-legacy-libs iptables-libs", pacman = "iptables" },
+		},
+		legacy = {
+			libs = { "libip4tc.so.2", "libip6tc.so.2", "libipq.so.0", "libxtables.so.12" },
+			hints = { dnf = "iptables-legacy-libs iptables-libs" },
+		},
+	},
 	-- legacy: the same build with the default names pointing at the legacy
 	-- (xtables-legacy-multi) backend, Arch's iptables-legacy. As in Arch,
 	-- the two conflict: both ship /usr/bin/iptables*, the iptables-flush

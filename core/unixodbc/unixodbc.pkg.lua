@@ -37,6 +37,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libodbc.so.2", "libodbccr.so.2", "libodbcinst.so.2" },
+		hints = { dnf = "unixODBC", pacman = "unixodbc" },
+	},
 	backup = {
 		"${usrroot}/etc/odbc.ini",
 		"${usrroot}/etc/odbcinst.ini",

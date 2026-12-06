@@ -29,6 +29,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libtree-sitter-markdown-inline.so.14.0", "libtree-sitter-markdown.so.14.0" },
+		hints = { pacman = "tree-sitter-markdown" },
+	},
 })
 
 -- As Arch Linux; programs that load the parsers bring the tree-sitter

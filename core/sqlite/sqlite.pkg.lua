@@ -57,6 +57,25 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			libs = { "libsqlite3.so.0" },
+			hints = { dnf = "sqlite-libs", pacman = "sqlite" },
+		},
+		tcl = {
+			commands = { "sqltclsh" },
+		},
+		analyzer = {
+			commands = { "sqlite3_analyzer" },
+			hints = { dnf = "sqlite-analyzer" },
+		},
+		lemon = {
+			commands = { "lemon" },
+			hints = { dnf = "lemon" },
+		},
+	},
 	provides = { "sqlite3" },
 	-- tcl: the Tcl extension (TEA) and sqltclsh, Arch's sqlite-tcl.
 	-- analyzer: sqlite3_analyzer, Arch's sqlite-analyzer.

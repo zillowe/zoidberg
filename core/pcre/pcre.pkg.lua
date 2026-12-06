@@ -39,6 +39,18 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = {
+			"libpcre.so.1",
+			"libpcre16.so.0",
+			"libpcre32.so.0",
+			"libpcrecpp.so.0",
+			"libpcreposix.so.0",
+		},
+		hints = { pacman = "pcre" },
+	},
 })
 
 dependencies({

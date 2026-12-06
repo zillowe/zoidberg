@@ -43,6 +43,33 @@ metadata({
 	types = { "source" },
 	quiet = { "build" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			commands = { "llc-22" },
+			hints = { dnf = "llvm22", pacman = "llvm22" },
+		},
+		libs = {
+			libs = { "libLLVM.so.22.1" },
+			hints = { dnf = "llvm22-libs" },
+		},
+		clang = {
+			libs = { "libclang-cpp.so.22.1", "libclang.so.22.1" },
+			hints = { dnf = "clang22-libs" },
+		},
+		lld = {
+			libs = {
+				"liblldCOFF.so.22.1",
+				"liblldCommon.so.22.1",
+				"liblldELF.so.22.1",
+				"liblldMachO.so.22.1",
+				"liblldMinGW.so.22.1",
+				"liblldWasm.so.22.1",
+			},
+			hints = { dnf = "lld22-libs" },
+		},
+	},
 	-- LLVM 22 for software that needs it (Zig), as Arch Linux's llvm22,
 	-- llvm22-libs, clang22 and lld22, built here from one tree. Not built:
 	-- Arch's compiler-rt22, clang22's extra tools and its documentation.

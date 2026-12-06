@@ -26,6 +26,18 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			libs = { "libcrypt.so.2" },
+			hints = { dnf = "libxcrypt", pacman = "libxcrypt" },
+		},
+		compat = {
+			libs = { "libcrypt.so.1" },
+			hints = { dnf = "libxcrypt-compat" },
+		},
+	},
 	sub_packages = { "main", "compat" },
 	main_subs = { "main" },
 })

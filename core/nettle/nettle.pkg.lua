@@ -37,6 +37,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libhogweed.so.7", "libnettle.so.9" },
+		hints = { dnf = "nettle", pacman = "nettle" },
+	},
 })
 
 dependencies({

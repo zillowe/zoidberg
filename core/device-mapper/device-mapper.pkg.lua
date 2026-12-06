@@ -31,6 +31,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libdevmapper-event.so.1.02", "libdevmapper.so.1.02" },
+		hints = { dnf = "device-mapper-event-libs device-mapper-libs", pacman = "device-mapper" },
+	},
 })
 
 dependencies({

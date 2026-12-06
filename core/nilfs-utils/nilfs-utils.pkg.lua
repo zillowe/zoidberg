@@ -49,6 +49,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libnilfs.so.3", "libnilfsgc.so.3" },
+		hints = { pacman = "nilfs-utils" },
+	},
 	backup = {
 		"${usrroot}/etc/nilfs_cleanerd.conf",
 	},

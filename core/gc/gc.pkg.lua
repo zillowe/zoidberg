@@ -28,6 +28,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libcord.so.1", "libgc.so.1", "libgccpp.so.1", "libgctba.so.1" },
+		hints = { dnf = "gc", pacman = "gc" },
+	},
 })
 
 dependencies({

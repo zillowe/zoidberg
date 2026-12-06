@@ -41,6 +41,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libguile-3.0.so.1" },
+		hints = { dnf = "guile30", pacman = "guile" },
+	},
 })
 
 dependencies({

@@ -28,6 +28,18 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			libs = { "libz.so.1" },
+			hints = { dnf = "zlib-ng-compat", pacman = "zlib" },
+		},
+		minizip = {
+			libs = { "libminizip.so.1" },
+			hints = { dnf = "minizip-ng-compat" },
+		},
+	},
 	sub_packages = { "main", "static", "minizip" },
 	main_subs = { "main" },
 })

@@ -30,6 +30,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libngtcp2.so.16", "libngtcp2_crypto_ossl.so.0" },
+		hints = { dnf = "ngtcp2 ngtcp2-crypto-ossl", pacman = "libngtcp2" },
+	},
 })
 
 dependencies({

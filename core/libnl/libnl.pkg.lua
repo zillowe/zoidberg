@@ -89,6 +89,20 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = {
+			"libnl-3.so.200",
+			"libnl-cli-3.so.200",
+			"libnl-genl-3.so.200",
+			"libnl-idiag-3.so.200",
+			"libnl-nf-3.so.200",
+			"libnl-route-3.so.200",
+			"libnl-xfrm-3.so.200",
+		},
+		hints = { dnf = "libnl3 libnl3-cli", pacman = "libnl" },
+	},
 	backup = {
 		"${usrroot}/etc/libnl/classid",
 		"${usrroot}/etc/libnl/pktloc",

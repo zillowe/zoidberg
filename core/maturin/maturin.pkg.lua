@@ -29,6 +29,14 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			commands = { "maturin" },
+			hints = { dnf = "maturin", pacman = "maturin" },
+		},
+	},
 	-- As Arch Linux: maturin (the command) and python-maturin (its Python
 	-- build backend).
 	sub_packages = { "main", "python" },

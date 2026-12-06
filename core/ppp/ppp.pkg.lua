@@ -45,6 +45,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "pppd" },
+		hints = { dnf = "ppp", pacman = "ppp" },
+	},
 	-- As Arch Linux, without chap-secrets and pap-secrets, which ppp only
 	-- installs as examples.
 	backup = {

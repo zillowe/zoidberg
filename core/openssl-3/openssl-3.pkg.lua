@@ -34,6 +34,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libcrypto.so.3", "libssl.so.3" },
+		hints = { dnf = "openssl3-libs", pacman = "openssl-3" },
+	},
 })
 
 dependencies({

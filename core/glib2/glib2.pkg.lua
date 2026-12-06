@@ -70,6 +70,25 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			libs = {
+				"libgio-2.0.so.0",
+				"libgirepository-2.0.so.0",
+				"libglib-2.0.so.0",
+				"libgmodule-2.0.so.0",
+				"libgobject-2.0.so.0",
+				"libgthread-2.0.so.0",
+			},
+			hints = { dnf = "glib2", pacman = "glib2" },
+		},
+		devel = {
+			commands = { "gtester" },
+			hints = { dnf = "glib2-devel" },
+		},
+	},
 	sub_packages = { "main", "devel" },
 	main_subs = { "main" },
 })

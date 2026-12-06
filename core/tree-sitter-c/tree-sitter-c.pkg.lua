@@ -30,6 +30,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libtree-sitter-c.so.15" },
+		hints = { pacman = "tree-sitter-c" },
+	},
 })
 
 -- As Arch Linux, no required runtime dependencies (the parser uses no

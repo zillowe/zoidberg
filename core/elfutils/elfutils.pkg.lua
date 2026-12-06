@@ -53,6 +53,22 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			commands = { "eu-ar" },
+			hints = { dnf = "elfutils", pacman = "elfutils" },
+		},
+		libelf = {
+			libs = { "libasm.so.1", "libdebuginfod.so.1", "libdw.so.1", "libelf.so.1" },
+			hints = { dnf = "elfutils-libs elfutils-debuginfod-client elfutils-libelf" },
+		},
+		debuginfod = {
+			commands = { "debuginfod" },
+			hints = { dnf = "elfutils-debuginfod" },
+		},
+	},
 	sub_packages = { "main", "libelf", "debuginfod" },
 	main_subs = { "main" },
 })

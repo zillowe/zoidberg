@@ -35,6 +35,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libluajit-5.1.so.2" },
+		hints = { dnf = "luajit", pacman = "luajit" },
+	},
 })
 
 dependencies({

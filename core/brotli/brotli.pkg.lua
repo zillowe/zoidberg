@@ -30,6 +30,14 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			libs = { "libbrotlicommon.so.1", "libbrotlidec.so.1", "libbrotlienc.so.1" },
+			hints = { dnf = "libbrotli", pacman = "brotli" },
+		},
+	},
 	sub_packages = { "main", "python" },
 	main_subs = { "main" },
 })

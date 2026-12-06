@@ -89,6 +89,37 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			commands = { "systemd-cat" },
+			hints = { dnf = "systemd", pacman = "systemd" },
+		},
+		libs = {
+			libs = {
+				"libnss_myhostname.so.2",
+				"libnss_mymachines.so.2",
+				"libnss_resolve.so.2",
+				"libnss_systemd.so.2",
+				"libsystemd.so.0",
+				"libudev.so.1",
+			},
+			hints = { dnf = "systemd-libs systemd-container" },
+		},
+		resolvconf = {
+			commands = { "resolvconf" },
+			hints = { dnf = "openresolv" },
+		},
+		sysvcompat = {
+			commands = { "halt" },
+			hints = { dnf = "systemd" },
+		},
+		ukify = {
+			commands = { "ukify" },
+			hints = { dnf = "systemd-ukify" },
+		},
+	},
 	backup = {
 		"${usrroot}/etc/systemd/coredump.conf",
 		"${usrroot}/etc/systemd/homed.conf",

@@ -32,6 +32,14 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			libs = { "libcap-ng.so.0", "libdrop_ambient.so.0" },
+			hints = { dnf = "libcap-ng", pacman = "libcap-ng" },
+		},
+	},
 	sub_packages = { "main", "python" },
 	main_subs = { "main" },
 })

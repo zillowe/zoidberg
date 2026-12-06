@@ -30,6 +30,12 @@ metadata({
 	types = { "source" },
 	quiet = { "build" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "perl" },
+		hints = { dnf = "perl-interpreter", pacman = "perl" },
+	},
 })
 
 dependencies({

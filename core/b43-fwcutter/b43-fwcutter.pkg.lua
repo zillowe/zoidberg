@@ -27,6 +27,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "b43-fwcutter" },
+		hints = { dnf = "b43-fwcutter", pacman = "b43-fwcutter" },
+	},
 })
 
 dependencies({

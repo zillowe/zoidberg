@@ -37,6 +37,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libgnutls-openssl.so.27", "libgnutls.so.30", "libgnutlsxx.so.30" },
+		hints = { dnf = "gnutls gnutls-c++", pacman = "gnutls" },
+	},
 	backup = {
 		"${usrroot}/etc/gnutls/config",
 	},

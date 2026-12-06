@@ -54,6 +54,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "thin_ls" },
+		hints = { dnf = "device-mapper-persistent-data", pacman = "thin-provisioning-tools" },
+	},
 	tags = { "rust" },
 })
 

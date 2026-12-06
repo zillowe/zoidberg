@@ -40,6 +40,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libdbus-1.so.3" },
+		hints = { dnf = "dbus-libs", pacman = "dbus" },
+	},
 })
 
 dependencies({

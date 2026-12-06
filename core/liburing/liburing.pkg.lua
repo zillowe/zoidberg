@@ -32,6 +32,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "liburing-ffi.so.2", "liburing.so.2" },
+		hints = { dnf = "liburing", pacman = "liburing" },
+	},
 })
 
 -- As Arch Linux, no runtime dependencies: on x86_64 liburing is built

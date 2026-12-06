@@ -141,6 +141,25 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			commands = { "su" },
+			hints = { dnf = "util-linux", pacman = "util-linux" },
+		},
+		libs = {
+			libs = {
+				"libblkid.so.1",
+				"libfdisk.so.1",
+				"liblastlog2.so.2",
+				"libmount.so.1",
+				"libsmartcols.so.1",
+				"libuuid.so.1",
+			},
+			hints = { dnf = "libblkid libfdisk liblastlog2 libmount libsmartcols libuuid" },
+		},
+	},
 	sub_packages = { "main", "libs", "python" },
 	main_subs = { "main" },
 	backup = {

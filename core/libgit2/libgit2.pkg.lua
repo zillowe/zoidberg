@@ -36,6 +36,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libgit2.so.1.9" },
+		hints = { dnf = "libgit2_1.9", pacman = "libgit2" },
+	},
 })
 
 dependencies({

@@ -63,6 +63,14 @@ metadata({
 	types = { "source" },
 	quiet = { "build" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			commands = { "rustc" },
+			hints = { dnf = "rust", pacman = "rust" },
+		},
+	},
 	-- Arch Linux's rust, rust-src and rustc-dev. Arch's other targets
 	-- (rust-musl, rust-wasm, lib32-rust-libs, rust-aarch64-*) are not built.
 	sub_packages = { "main", "src", "dev" },

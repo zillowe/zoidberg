@@ -30,6 +30,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libedit.so.0" },
+		hints = { dnf = "libedit", pacman = "libedit" },
+	},
 })
 
 dependencies({

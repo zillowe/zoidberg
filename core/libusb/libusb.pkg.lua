@@ -31,6 +31,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libusb-1.0.so.0" },
+		hints = { dnf = "libusb1", pacman = "libusb" },
+	},
 })
 
 dependencies({

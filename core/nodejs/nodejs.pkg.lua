@@ -57,6 +57,18 @@ metadata({
 	types = { "source" },
 	quiet = { "build" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			commands = { "node" },
+			hints = { dnf = "nodejs", pacman = "nodejs" },
+		},
+		npm = {
+			commands = { "npm" },
+			hints = { dnf = "nodejs-npm" },
+		},
+	},
 	sub_packages = { "main", "npm", "dev" },
 	main_subs = { "main" },
 	tags = { "javascript", "runtime", "v8" },

@@ -36,6 +36,18 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			commands = { "saslauthd" },
+			hints = { dnf = "cyrus-sasl", pacman = "cyrus-sasl" },
+		},
+		libs = {
+			libs = { "libsasl2.so.3" },
+			hints = { dnf = "cyrus-sasl-lib" },
+		},
+	},
 	sub_packages = { "main", "libs" },
 	main_subs = { "main" },
 	backup = {

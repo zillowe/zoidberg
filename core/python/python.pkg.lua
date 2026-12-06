@@ -41,6 +41,12 @@ metadata({
 	types = { "source" },
 	quiet = { "build" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libpython3.14.so.1.0" },
+		hints = { dnf = "python3.14-libs", pacman = "python" },
+	},
 })
 
 dependencies({

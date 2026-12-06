@@ -28,6 +28,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libxxhash.so.0" },
+		hints = { dnf = "xxhash-libs", pacman = "xxhash" },
+	},
 })
 
 dependencies({

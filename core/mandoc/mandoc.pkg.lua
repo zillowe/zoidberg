@@ -27,6 +27,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "mandoc" },
+		hints = { dnf = "mandoc", pacman = "mandoc" },
+	},
 	-- As Arch Linux: mandoc is a man implementation; man, apropos, whatis
 	-- and their pages are also man-db's.
 	conflicts = { "man-db" },

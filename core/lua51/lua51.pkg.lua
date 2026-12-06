@@ -27,6 +27,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "liblua.so.5.1", "liblua5.1.so.5.1" },
+		hints = { pacman = "lua51" },
+	},
 	provides = { "liblua5.1.so" },
 })
 

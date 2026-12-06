@@ -45,6 +45,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libdwarves.so.1", "libdwarves_emit.so.1", "libdwarves_reorganize.so.1" },
+		hints = { dnf = "libdwarves1", pacman = "pahole" },
+	},
 })
 
 dependencies({

@@ -42,6 +42,12 @@ metadata({
 	types = { "source" },
 	quiet = { "build" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "pnpm" },
+		hints = { dnf = "pnpm", pacman = "pnpm" },
+	},
 	tags = { "rust", "javascript", "package-manager", "node" },
 })
 

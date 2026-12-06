@@ -34,6 +34,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "sudo" },
+		hints = { dnf = "sudo", pacman = "sudo" },
+	},
 	backup = {
 		"${usrroot}/etc/pam.d/sudo",
 		"${usrroot}/etc/sudo.conf",

@@ -65,6 +65,41 @@ metadata({
 	types = { "source" },
 	quiet = { "build" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			commands = { "llvm-ar" },
+			hints = { dnf = "llvm", pacman = "llvm" },
+		},
+		libs = {
+			libs = { "libLLVM.so.23.1", "libLTO.so.23.1", "libRemarks.so.23.1" },
+			hints = { dnf = "llvm-libs" },
+		},
+		lit = {
+			commands = { "lit" },
+			hints = { dnf = "python3-lit" },
+		},
+		clang = {
+			commands = { "clang" },
+			hints = { dnf = "clang" },
+		},
+		["clang-libs"] = {
+			libs = { "libclang-cpp.so.23.1", "libclang.so.23.1" },
+			hints = { dnf = "clang-libs" },
+		},
+		lld = {
+			libs = {
+				"liblldCOFF.so.23.1",
+				"liblldCommon.so.23.1",
+				"liblldELF.so.23.1",
+				"liblldMachO.so.23.1",
+				"liblldMinGW.so.23.1",
+				"liblldWasm.so.23.1",
+			},
+			hints = { dnf = "lld-libs" },
+		},
+	},
 	-- Arch Linux's split of LLVM: llvm (tools, headers), llvm-libs
 	-- (libLLVM), llvm-lit, clang (with clang-tools-extra), clang-libs
 	-- (libclang, the resource headers), compiler-rt and lld. Arch's lldb,

@@ -59,6 +59,24 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = {
+			"libgssapi_krb5.so.2",
+			"libgssrpc.so.4",
+			"libk5crypto.so.3",
+			"libkadm5clnt_mit.so.12",
+			"libkadm5srv_mit.so.12",
+			"libkdb5.so.10",
+			"libkdb_ldap.so.1",
+			"libkrad.so.0",
+			"libkrb5.so.3",
+			"libkrb5support.so.0",
+			"libverto.so.0",
+		},
+		hints = { dnf = "krb5-libs libkadm5 krb5-server-ldap", pacman = "krb5" },
+	},
 	backup = {
 		"${usrroot}/etc/krb5.conf",
 		"${usrroot}/var/lib/krb5kdc/kdc.conf",

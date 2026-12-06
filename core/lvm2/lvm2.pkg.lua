@@ -51,6 +51,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libdevmapper-event-lvm2.so.2.03", "liblvm2cmd.so.2.03" },
+		hints = { dnf = "lvm2-libs", pacman = "lvm2" },
+	},
 	backup = {
 		"${usrroot}/etc/lvm/lvm.conf",
 		"${usrroot}/etc/lvm/lvmlocal.conf",

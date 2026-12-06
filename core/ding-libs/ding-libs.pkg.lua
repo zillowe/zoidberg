@@ -30,6 +30,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libdhash.so.1", "libini_config.so.8" },
+		hints = { dnf = "libdhash libini_config", pacman = "ding-libs" },
+	},
 })
 
 dependencies({

@@ -29,6 +29,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libtree-sitter-vimdoc.so.4" },
+		hints = { pacman = "tree-sitter-vimdoc" },
+	},
 })
 
 -- As Arch Linux, no required runtime dependencies (the parser uses no

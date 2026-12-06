@@ -25,6 +25,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "hatch-fancy-pypi-readme" },
+		hints = { dnf = "python3-hatch-fancy-pypi-readme", pacman = "python-hatch-fancy-pypi-readme" },
+	},
 })
 
 dependencies({

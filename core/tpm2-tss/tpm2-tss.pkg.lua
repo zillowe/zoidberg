@@ -39,6 +39,29 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = {
+			"libtss2-esys.so.0",
+			"libtss2-fapi.so.1",
+			"libtss2-mu.so.0",
+			"libtss2-policy.so.0",
+			"libtss2-rc.so.0",
+			"libtss2-sys.so.1",
+			"libtss2-tcti-cmd.so.0",
+			"libtss2-tcti-device.so.0",
+			"libtss2-tcti-i2c-helper.so.0",
+			"libtss2-tcti-mssim.so.0",
+			"libtss2-tcti-null.so.0",
+			"libtss2-tcti-pcap.so.0",
+			"libtss2-tcti-spi-helper.so.0",
+			"libtss2-tcti-spidev.so.0",
+			"libtss2-tcti-swtpm.so.0",
+			"libtss2-tctildr.so.0",
+		},
+		hints = { dnf = "tpm2-tss tpm2-tss-fapi", pacman = "tpm2-tss" },
+	},
 	backup = {
 		"${usrroot}/etc/tpm2-tss/fapi-config.json",
 		"${usrroot}/etc/tpm2-tss/fapi-profiles/P_ECCP256SHA256-high-range.json",

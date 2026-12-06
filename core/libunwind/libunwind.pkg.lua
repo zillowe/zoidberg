@@ -32,6 +32,18 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = {
+			"libunwind-coredump.so.0",
+			"libunwind-ptrace.so.0",
+			"libunwind-setjmp.so.0",
+			"libunwind-x86_64.so.8",
+			"libunwind.so.8",
+		},
+		hints = { dnf = "libunwind", pacman = "libunwind" },
+	},
 	provides = { "libunwind.so", "libunwind-coredump.so", "libunwind-ptrace.so", "libunwind-setjmp.so", "libunwind-x86_64.so" },
 })
 

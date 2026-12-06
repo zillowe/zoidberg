@@ -32,6 +32,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "help2man" },
+		hints = { dnf = "help2man", pacman = "help2man" },
+	},
 })
 
 dependencies({

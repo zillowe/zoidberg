@@ -30,6 +30,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "go" },
+		hints = { dnf = "gcc-go", pacman = "go" },
+	},
 	-- As Arch Linux: GCC's Go front end also installs go and gofmt.
 	conflicts = { "gcc:gcc-go" },
 })

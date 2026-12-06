@@ -62,6 +62,12 @@ metadata({
 	types = { "source" },
 	quiet = { "build" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libctf-nobfd.so.0", "libctf.so.0", "libgprofng.so.0", "libsframe.so.3" },
+		hints = { dnf = "binutils binutils-gprofng", pacman = "binutils" },
+	},
 	zsa = false,
 	backup = {
 		"${usrroot}/etc/gprofng.rc",

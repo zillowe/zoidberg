@@ -29,6 +29,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "liblzo2.so.2", "libminilzo.so.0" },
+		hints = { dnf = "lzo lzo-minilzo", pacman = "lzo" },
+	},
 })
 
 dependencies({

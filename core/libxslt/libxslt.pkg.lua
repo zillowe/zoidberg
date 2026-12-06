@@ -28,6 +28,14 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			libs = { "libexslt.so.0", "libxslt.so.1" },
+			hints = { dnf = "libxslt", pacman = "libxslt" },
+		},
+	},
 	sub_packages = { "main", "docs" },
 	main_subs = { "main" },
 	provides = { "libxslt.so", "libexslt.so" },

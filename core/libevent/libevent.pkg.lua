@@ -36,6 +36,18 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = {
+			"libevent-2.1.so.7",
+			"libevent_core-2.1.so.7",
+			"libevent_extra-2.1.so.7",
+			"libevent_openssl-2.1.so.7",
+			"libevent_pthreads-2.1.so.7",
+		},
+		hints = { dnf = "libevent", pacman = "libevent" },
+	},
 })
 
 dependencies({

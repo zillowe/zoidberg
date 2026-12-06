@@ -48,6 +48,16 @@ metadata({
 	scope = "system",
 	scopes = { "system" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			commands = { "zoi" },
+		},
+		zoid = {
+			commands = { "zoid" },
+		},
+	},
 	platforms = { "linux-amd64" },
 	ci = {
 		-- A release Rust build: 28 minutes on the default 2-vCPU runner.

@@ -46,6 +46,19 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = {
+			"libicudata.so.78",
+			"libicui18n.so.78",
+			"libicuio.so.78",
+			"libicutest.so.78",
+			"libicutu.so.78",
+			"libicuuc.so.78",
+		},
+		hints = { dnf = "libicu", pacman = "icu" },
+	},
 })
 
 dependencies({

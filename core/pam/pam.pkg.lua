@@ -35,6 +35,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libpam.so.0", "libpam_misc.so.0", "libpamc.so.0" },
+		hints = { dnf = "pam-libs", pacman = "pam" },
+	},
 	backup = {
 		"${usrroot}/etc/security/access.conf",
 		"${usrroot}/etc/security/faillock.conf",

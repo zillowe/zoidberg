@@ -50,6 +50,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libsubid.so.6" },
+		hints = { dnf = "shadow-utils-subid", pacman = "shadow" },
+	},
 	backup = {
 		"${usrroot}/etc/default/useradd",
 		"${usrroot}/etc/login.defs",

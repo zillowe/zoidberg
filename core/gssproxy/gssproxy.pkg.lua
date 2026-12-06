@@ -29,6 +29,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "gssproxy" },
+		hints = { dnf = "gssproxy", pacman = "gssproxy" },
+	},
 	backup = {
 		"${usrroot}/etc/gssproxy/gssproxy.conf",
 		"${usrroot}/etc/gssproxy/24-nfs-server.conf",

@@ -36,6 +36,12 @@ metadata({
 	},
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "rust-analyzer" },
+		hints = { dnf = "rust-analyzer", pacman = "rust-analyzer" },
+	},
 	tags = { "rust", "lsp", "ide" },
 })
 

@@ -27,6 +27,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = { "libp11-kit.so.0" },
+		hints = { dnf = "p11-kit", pacman = "p11-kit" },
+	},
 })
 
 dependencies({

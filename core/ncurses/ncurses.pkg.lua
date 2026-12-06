@@ -37,6 +37,20 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		libs = {
+			"libformw.so.6",
+			"libmenuw.so.6",
+			"libncurses++w.so.6",
+			"libncursesw.so.6",
+			"libpanelw.so.6",
+			"libtic.so.6",
+			"libtinfo.so.6",
+		},
+		hints = { dnf = "ncurses-libs ncurses-c++-libs", pacman = "ncurses" },
+	},
 })
 
 dependencies({

@@ -76,6 +76,18 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			commands = { "fsidd" },
+			hints = { dnf = "nfs-utils", pacman = "nfs-utils" },
+		},
+		nfsidmap = {
+			libs = { "libnfsidmap.so.1" },
+			hints = { dnf = "libnfsidmap" },
+		},
+	},
 	sub_packages = { "main", "nfsidmap" },
 	main_subs = { "main" },
 	backup = {

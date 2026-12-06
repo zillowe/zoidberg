@@ -62,6 +62,18 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			libs = { "libcom_err.so.2", "libe2p.so.2", "libext2fs.so.2", "libss.so.2" },
+			hints = { dnf = "libcom_err e2fsprogs-libs libss", pacman = "e2fsprogs" },
+		},
+		fuse2fs = {
+			commands = { "fuse2fs" },
+			hints = { dnf = "e2fsprogs" },
+		},
+	},
 	-- fuse2fs: the ext2/3/4 FUSE driver, Arch's fuse2fs.
 	sub_packages = { "main", "fuse2fs" },
 	main_subs = { "main" },

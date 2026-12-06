@@ -48,6 +48,22 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			libs = { "libaudit.so.1", "libauparse.so.0", "libauplugin.so.1" },
+			hints = { dnf = "audit-libs", pacman = "audit" },
+		},
+		plugins = {
+			commands = { "audisp-filter" },
+			hints = { dnf = "audispd-plugins" },
+		},
+		["plugins-zos"] = {
+			commands = { "audispd-zos-remote" },
+			hints = { dnf = "audispd-plugins-zos" },
+		},
+	},
 	-- plugins / plugins-zos: the audit event dispatcher plugins and their
 	-- configs, Arch's audispd-plugins and audispd-plugins-zos.
 	sub_packages = { "main", "python", "plugins", "plugins-zos" },

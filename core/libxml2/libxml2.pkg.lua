@@ -28,6 +28,14 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			libs = { "libxml2.so.16" },
+			hints = { dnf = "libxml2", pacman = "libxml2" },
+		},
+	},
 	-- The Python bindings are their own sub-package, so libxml2 does not
 	-- need Python (Arch Linux ships them in libxml2 itself).
 	sub_packages = { "main", "python" },

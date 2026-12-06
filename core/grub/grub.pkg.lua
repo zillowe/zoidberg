@@ -69,6 +69,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "grub-install" },
+		hints = { pacman = "grub" },
+	},
 	backup = {
 		"${usrroot}/etc/default/grub",
 		"${usrroot}/etc/grub.d/40_custom",
