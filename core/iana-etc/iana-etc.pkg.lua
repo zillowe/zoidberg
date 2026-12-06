@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "2026.11.28"
-local ports_xml = "service-names-port-numbers-2026.11.25.xml"
+local version = ZOI.VERSION or "2026.12.06"
+local ports_xml = "service-names-port-numbers-2026.12.01.xml"
 local protocols_xml = "protocol-numbers-2026.10.13.xml"
 local ports_sha512 =
-	"6b3dc42cc340736a172fe8fc6a34768852800fe00add153e4314ae5e7f2b4e24947e8e1d01c0e39cdcc2a730072bd58b3b315e6e749c33573587fc7813f59f6e"
+	"c90e4343a1daa1e2a7d8e19c91839d6033e378052f22b1468ba5a4a4466ec3aebe202f1fd12209b7f61167d6326ea016ce3af31f30d18df562dab15afb5c90df"
 local protocols_sha512 =
 	"e8fcdbe8eda9ea338d5ca558f97d6b739e18b9e47e38805126adbbfab7609e02bc5f5371f3888fbd425a3d189cc34f139be80ab85934ed6d70c10a98a8fbde3e"
 
@@ -55,7 +55,7 @@ local opts = {
 function prepare()
 	cmd(
 		[[
-		base="https://gitlab.com/zillowe/zillowex/parlex/linux/iana-etc/-/releases/$VER/downloads"
+		base="https://gitlab.com/zillowe/zillowex/parlex/linux/iana-etc/-/releases/v$VER/downloads"
 		curl -sSfL --retry 3 --retry-all-errors "$base/$PORTS" -o "$PORTS"
 		curl -sSfL --retry 3 --retry-all-errors "$base/$PROTOCOLS" -o "$PROTOCOLS"
 		echo "$PORTS_SHA512  $PORTS" | sha512sum -c -

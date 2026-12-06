@@ -1,31 +1,31 @@
 -- Versioning: <upstream>.parlex.<N>. N counts Parlex patchset releases for
 -- one upstream kernel (the patch's EXTRAVERSION, -parlex.<N>, so `uname -r`
--- is 7.3.6-parlex.1) and starts again at 1 for a new upstream version.
+-- is 7.3.8-parlex.1) and starts again at 1 for a new upstream version.
 -- `revision` goes up with every change to this recipe or the patchset.
-local version = ZOI.VERSION or "7.3.6.parlex.1"
-local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.6"
+local version = ZOI.VERSION or "7.3.8.parlex.1"
+local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.8"
 local base_ver = string.match(upstream_ver, "^(%d+%.%d+)") or "7.3"
 local base_sha512 =
 	"14b99ea7cc2adc0798a183ac5f3e184587f2496c3b2d1d53b625574389891c69e8be375b5d03875fe859b09ac9314aa15da604087274ba815671135bd6a0e590"
 local patch_sha512 =
-	"770a0396e3f27d534e2f53ab210a6c57cda26ac400112e544d557588978f0f6641676311ab4001f416e53bb21706228303ae3f061330b3a972c3d5630e27ee1e"
+	"c0f77e62fbc83d6e68231b20d13c5a75eecb0f951107a96e0787ef7dc676843c0e8f2f3e7b580be1d5569ce0a9e3a36c5c5dcdf5435dd39bd88719222e5834a3"
 -- Greg Kroah-Hartman signs the kernel.org tarballs
 local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
 -- The Parlex patchset (Arch's linux-v<upstream>-arch1 patch with Parlex's
 -- EXTRAVERSION), downloaded from the release of the Parlex kernel repository
 -- (https://gitlab.com/zillowe/zillowex/parlex/linux/kernel) and checked
 -- against this hash. The release tag is the version with a "-" before
--- "parlex": 7.3.6.parlex.1 -> v7.3.6-parlex.1.
+-- "parlex": 7.3.8.parlex.1 -> v7.3.8-parlex.1.
 local parlex_tag = "v" .. string.gsub(version, "%.parlex%.", "-parlex.")
 local parlex_patch_sha512 =
-	"fbdeba194b87f8e6b392d10d83bd88e0757eafaca0ef5b53775a1382b5cae0f3cf9ee5411433aeea01ab0593f663de805fab4ed4b4cf9eed24984da2bebcd1ab"
+	"f14e43c77b71835429f5929ac4edd10078137eda13f5385030fcc33a7b8caee703b9d0cf048d9358cbc3dc543a95257f8477d64c14d46fbe45e47e7b78c0dcda"
 local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/" .. parlex_tag
 
 metadata({
 	name = "linux",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "1",
 	description = "The Linux kernel and modules (Parlex Linux)",
 	website = "https://kernel.org",
 	license = "GPL-2.0-only",
