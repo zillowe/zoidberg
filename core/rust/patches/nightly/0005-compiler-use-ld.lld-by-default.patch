@@ -1,0 +1,20 @@
+Arch Linux's 0005-compiler-Use-ld.lld-by-default.patch, for nightly, where
+TargetOptions sets its defaults as field default values instead of in
+impl Default (the stable patch no longer applies there).
+
+Change the default linker flavor to use LLD. This avoids the self-
+contained rust-lld, which can only be built when also building LLVM.
+
+See: https://gitlab.archlinux.org/archlinux/packaging/packages/rust/-/issues/8
+---
+--- a/compiler/rustc_target/src/spec/mod.rs
++++ b/compiler/rustc_target/src/spec/mod.rs
+@@ -2291,7 +2291,7 @@
+     },
+     /// Default linker flavor used if `-C linker-flavor` or `-C linker` are not passed
+     /// on the command line. Defaults to `LinkerFlavor::Gnu(Cc::Yes, Lld::No)`.
+-    pub linker_flavor: LinkerFlavor = LinkerFlavor::Gnu(Cc::Yes, Lld::No),
++    pub linker_flavor: LinkerFlavor = LinkerFlavor::Gnu(Cc::Yes, Lld::Yes),
+     linker_flavor_json: LinkerFlavorCli = LinkerFlavorCli::Gcc,
+     lld_flavor_json: LldFlavor = LldFlavor::Ld,
+     linker_is_gnu_json: bool = true,

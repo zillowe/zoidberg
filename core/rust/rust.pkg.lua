@@ -185,6 +185,11 @@ function prepare()
 			case "$p" in
 			*/0003-bootstrap-workaround-for-system-stage0.patch) continue ;;
 			esac
+			# A nightly variant where the stable patch no longer applies.
+			n="$PKGLUADIR/patches/nightly/${p##*/}"
+			if [ -n "$DATE" ] && [ -f "$n" ]; then
+				p="$n"
+			fi
 			patch -Np1 -i "$p"
 		done
 		rm -rf src/llvm-project
