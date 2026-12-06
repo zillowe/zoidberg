@@ -1557,7 +1557,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "ls",
+          "install",
+          "mktemp",
+          "sha512sum"
+        ],
+        "hints": {
+          "apt": "coreutils",
+          "dnf": "coreutils",
+          "pacman": "coreutils",
+          "zypper": "coreutils"
+        }
+      }
     },
     "@core/cpio": {
       "repo": "core",
@@ -1842,7 +1856,21 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Daniel Stenberg and contributors"
+      "author": "Daniel Stenberg and contributors",
+      "compat": {
+        "libs": [
+          "libcurl.so.4"
+        ],
+        "commands": [
+          "curl"
+        ],
+        "hints": {
+          "apt": "curl",
+          "dnf": "curl",
+          "pacman": "curl",
+          "zypper": "curl"
+        }
+      }
     },
     "@core/cyrus-sasl": {
       "repo": "core",
@@ -4092,7 +4120,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Git developers"
+      "author": "The Git developers",
+      "compat": {
+        "commands": [
+          "git"
+        ],
+        "hints": {
+          "apt": "git",
+          "dnf": "git",
+          "pacman": "git",
+          "zypper": "git"
+        }
+      }
     },
     "@core/glib2": {
       "repo": "core",
@@ -4250,7 +4289,22 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "libs": [
+          "libc.so.6",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "ld-linux-x86-64.so.2"
+        ],
+        "hints": {
+          "apt": "libc6",
+          "dnf": "glibc",
+          "pacman": "glibc",
+          "zypper": "glibc"
+        }
+      }
     },
     "@core/gmp": {
       "repo": "core",
@@ -20007,7 +20061,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Free Software Foundation"
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "tar"
+        ],
+        "hints": {
+          "apt": "tar",
+          "dnf": "tar",
+          "pacman": "tar",
+          "zypper": "tar"
+        }
+      }
     },
     "@core/tcl": {
       "repo": "core",
@@ -23429,7 +23494,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Neovim contributors"
+      "author": "The Neovim contributors",
+      "compat": {
+        "commands": [
+          "nvim"
+        ],
+        "hints": {
+          "apt": "neovim",
+          "dnf": "neovim",
+          "pacman": "neovim",
+          "zypper": "neovim"
+        }
+      }
     },
     "@main/pass": {
       "repo": "main",
@@ -23596,7 +23672,18 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Andrew Gallant"
+      "author": "Andrew Gallant",
+      "compat": {
+        "commands": [
+          "rg"
+        ],
+        "hints": {
+          "apt": "ripgrep",
+          "dnf": "ripgrep",
+          "pacman": "ripgrep",
+          "zypper": "ripgrep"
+        }
+      }
     },
     "@main/starship": {
       "repo": "main",
