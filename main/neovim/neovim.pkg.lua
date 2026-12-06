@@ -1,14 +1,14 @@
-local version = ZOI.VERSION or "0.12.6"
-local sha512 = "7baf1a6c5e46845b415f522ad17129a3af33c698356f1f7f276481a7f55e3fc994ba1399aac85e1cd1b8436cc59f733ff1fddc12cdb027c295be1abd2dd20448"
+local version = ZOI.VERSION or "0.12.7"
+local sha512 = "f792371a9ab7cb8c38be9490b8d150b289f1641236ee1a8073480bfabc22abd7103c24eb43a66e3a7bc0bd6ba012e37fc350d1f3183582ce77a32f8f4ee002a0"
 -- Upstream publishes no source tarball or signature for the tag (Arch
--- Linux builds the git tag); this is GitHub's archive of the v0.12.6 tag,
+-- Linux builds the git tag); this is GitHub's archive of the v0.12.7 tag,
 -- pinned by hash. The hash matches Gentoo's Manifest (sha512).
 
 metadata({
 	name = "neovim",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Fork of Vim aiming to improve user experience, plugins, and GUIs",
 	website = "https://neovim.io",

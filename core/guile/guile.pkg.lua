@@ -1,12 +1,11 @@
-local version = ZOI.VERSION or "3.0.11"
-local sha512 = "46066f627d1d98f32b8d30a9b95874da95c8a33f1f7a4a02d30b11b295dd58c9c0a9d3ab1a450f761c9637bb684d100ed3193055c3537f53ab59e4cb872a07a0"
--- The hash matches Gentoo's Manifest (sha512). Arch Linux builds the
--- .tar.gz of the same release; upstream signs both, and the .tar.xz is
--- smaller.
--- Release signing key (Ludovic Courtès), one of Arch Linux's validpgpkeys.
--- It has since expired; signatures are checked against the key as it was
--- when the release was signed.
-local signing_key = "3CE464558A84FDC69DB40CFB090B11993D9AEBB5"
+local version = ZOI.VERSION or "3.0.12"
+local sha512 = "05e1ffd14ac6f9119f3945f224d299367503a6a63a739cdbe7ca753120debec1330a7e49c3b981e9e40db96de7e20c6826a9ef813192322cefbf9dc95f946134"
+-- Arch Linux builds the .tar.gz of the same release; upstream signs both,
+-- and the .tar.xz is smaller.
+-- Release signing key (Olivier Dion), one of Arch Linux's validpgpkeys;
+-- 3.0.12 is signed by it. Earlier releases were signed by Ludovic Courtès
+-- (3CE464558A84FDC69DB40CFB090B11993D9AEBB5).
+local signing_key = "295C02464AC192F1FFDD7550FCC088CE07A04DAE"
 local series = version:match("^(%d+%.%d+)")
 
 metadata({

@@ -1,13 +1,13 @@
-local version = ZOI.VERSION or "2.1.1795687819+3bfb8fa"
-local commit = "3bfb8fa4ab970b36d42d108ead04e92341c49998"
-local sha512 = "939d01924706e9c7b8050ea201a45bb89d56345674d8e5ba92e724d13b69ec3d1ff156f1a2a0791c56932c1cad8afcca361ce0953f419a6af53ef99cfd849fa3"
+local version = ZOI.VERSION or "2.1.1795877850+b82d612"
+local commit = "b82d612fe6d4d9901e63cb9fb9d7ddd201b03180"
+local sha512 = "b8df2c0ce3528b8c8b9a9ab9279a6c232bbd6be2dab2e15b11db25653ea8f36274b504dfb19762c255572070e4360800359d77d19b2f3e0f94514dc102b4d07a"
 -- LuaJIT is a rolling release: the v2.1 branch is never tagged, and each
 -- commit's version is 2.1.<commit time>. As Arch Linux, this builds the
 -- commit above; the source is GitHub's archive of it, pinned by hash. The
 -- hash matches Arch's PKGBUILD (sha256 and b2), and the archive's files
 -- were checked against the commit (only .relver differs: git archive fills
 -- in the commit time there).
-local relver = string.match(version, "^%d+%.%d+%.(%d+)") or "1795687819"
+local relver = string.match(version, "^%d+%.%d+%.(%d+)") or "1795877850"
 
 metadata({
 	name = "luajit",

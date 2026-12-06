@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "1.14.0"
-local sha512 = "2eaee97d5fc6c9ba987171e9bcd5824936f4468b19093db98dcead79d46bce176f396f135090a1363ed71583cfc4fdbea056604faf0b5c05f3e0ab6ee269329a"
+local version = ZOI.VERSION or "1.14.1"
+local sha512 = "880aa9ba51c9da5acadfad5436d453e65231640582de27dab959f75e97a8e11a843e8a26160c45d5eff02dd45d93d2eec9abf2eda9e99d1cdf3fa83f848d822e"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
--- published sha256.
+-- published sha256 and Gentoo's Manifest.
 
 metadata({
 	name = "shtab",

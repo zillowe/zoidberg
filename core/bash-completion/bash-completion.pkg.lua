@@ -1,6 +1,6 @@
-local version = ZOI.VERSION or "2.18.0"
+local version = ZOI.VERSION or "2.19.0"
 -- The release is not signed. The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
-local sha512 = "82060ef5664d99ee0c35de132a2a75df31e253276f0fc7040b2c2293f9942873afaeede9428b1990007e4a6fa6452c7942d34f3884e7cedebfa9b0d24e719ebe"
+local sha512 = "d9150bf6755ec4b62e7ec50cdf19ab5ecca3d242a7374909a024dec364b4d2986b3855b9f40f431bbbbd84eaddf979d4ffe7a1cacf7e654801ea6043d7503ddd"
 
 metadata({
 	name = "bash-completion",

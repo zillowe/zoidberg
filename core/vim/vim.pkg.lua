@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "9.2.1202"
-local sha512 = "2ab35cb6bcc33e25b7e24d279e7b287f33b46abcbc74d2a43eaf4f7f0693cb195d76bc1ca7d8c763010e811ae803c7872814a9fbac448a501e01e9f5b8b5b472"
+local version = ZOI.VERSION or "9.2.1453"
+local sha512 = "9ee2c702dff8afd3b7d5f00ba71fbab05df7d351870e41338698e5d8f4320d44f830b0897169d8140fd17efbc7eb631115ee5abd712f24a87c5e840229a0794e"
 -- Upstream publishes no release tarballs, only signed git tags; this is
--- GitHub's archive of the tag, pinned by hash. The hash matches Gentoo's
--- Manifest (sha512), which may pin a few patch levels past Arch Linux.
+-- GitHub's archive of the tag, pinned by hash. Hashed from a download:
+-- Gentoo had not reached this patch level yet, and Arch builds the git tag.
 -- The runtime directory is named after the major and minor version (vim92).
 local major, minor = string.match(version, "^(%d+)%.(%d+)")
 local versiondir = (major or "9") .. (minor or "2")
@@ -11,7 +11,7 @@ metadata({
 	name = "vim",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Vi Improved, a highly configurable, improved version of the vi text editor",
 	website = "https://www.vim.org",

@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "1.7.3"
-local sha512 = "1f0946461b879886ecade76793377d97d6a3036960196e37bb4fb05d6e30552e17fe1e652c6b0e7b7b1ce159d75c00f35df1c197cfd6b0012e7e3bb1bd42f144"
+local version = ZOI.VERSION or "1.7.4"
+local sha512 = "78dc61fe8fc865ece6aa8c7d7c49447991ced6dd87b354bf5740e55ea700480cf0ece810f8f2e46854c621117516c615fae41c1c1e3b4355afff8455c48fa49f"
 -- Release signing key (Dmitry V. Levin), one of the Linux-PAM release keys
 -- listed by Arch Linux.
 local signing_key = "7BECFE3AF7B280BB52FF77F104BA4521C996DDE1"
@@ -8,7 +8,7 @@ metadata({
 	name = "pam",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "PAM (Pluggable Authentication Modules) library",
 	website = "https://github.com/linux-pam/linux-pam",

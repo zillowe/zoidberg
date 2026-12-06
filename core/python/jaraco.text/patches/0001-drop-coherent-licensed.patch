@@ -1,0 +1,17 @@
+Drop coherent.licensed from the build requirements.
+
+It only writes license metadata, and is not packaged. Arch Linux removes it
+the same way: https://github.com/coherent-oss/system/issues/22
+
+Specific to Zoidberg.
+
+--- a/pyproject.toml	2026-12-01 20:40:50.118559011 +0300
++++ b/pyproject.toml	2026-12-01 20:40:50.121558976 +0300
+@@ -3,7 +3,6 @@
+ 	"setuptools>=77",
+ 	"setuptools_scm[toml]>=3.4.1",
+ 	# jaraco/skeleton#174
+-	"coherent.licensed",
+ ]
+ build-backend = "setuptools.build_meta"
+ 

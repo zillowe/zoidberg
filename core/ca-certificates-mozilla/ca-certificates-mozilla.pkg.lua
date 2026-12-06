@@ -1,13 +1,13 @@
 -- The version is the NSS release whose root certificate list is packaged.
-local version = ZOI.VERSION or "3.134"
+local version = ZOI.VERSION or "3.135"
 local sha512 =
-	"c615b1fb7be646009c25e1a9d0d1b50833760ad7ff5b717bae58b466937351047841dd4eedb5af3956fdc4c7558276fe969bdde932a0e38869729e124e9677ee"
+	"ae1cce026c0052595b851992c012437206ad40e719b6f0b67fb6f8a74eb0aaf60dbfa9d1cbea1ed7828fa211f27edc74018b78049b40e388fe574d415edc89fd"
 
 metadata({
 	name = "ca-certificates-mozilla",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "Mozilla's set of trusted CA certificates",
 	website = "https://wiki.mozilla.org/CA",
 	license = "MPL-2.0",

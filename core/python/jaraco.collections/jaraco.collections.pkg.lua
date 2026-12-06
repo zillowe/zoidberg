@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "5.1.0"
-local sha512 = "b03b247657ad25df0b86ad125728e37c8123fdd1834adfc16c7e41fb9c31b9d4c1b168ed40614b965caafc7dd55fd14bba8c355648c8b5cca13b50736bc32883"
+local version = ZOI.VERSION or "5.2.1"
+local sha512 = "fb759a1ff684c2c1d4c23114125f9f83508f2b49701f1e7192ff0cff7db88ec933fc4d7f82bda3e311c23153056244b7d9a7b676a7e8b8831b0ee172642ff51d"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
--- published sha256.
+-- published sha256 and Gentoo's Manifest.
 
 metadata({
 	name = "jaraco.collections",
@@ -36,6 +36,7 @@ dependencies({
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
+					"zoi:@core/patch",
 					"zoi:@core/python/setuptools",
 					"zoi:@core/python/setuptools-scm",
 					"zoi:@core/python/wheel",
@@ -63,6 +64,7 @@ function prepare()
 			-o "jaraco_collections-$VER.tar.gz"
 		echo "$SHA512  jaraco_collections-$VER.tar.gz" | sha512sum -c -
 		tar -xf "jaraco_collections-$VER.tar.gz"
+		patch -d "jaraco_collections-$VER" -Np1 -i "$PKGLUADIR/patches/0001-drop-coherent-licensed.patch"
 	]],
 		opts
 	)

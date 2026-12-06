@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "50.0.2"
-local sha512 = "900fc42e4ab1fe5c513dba1093789a570960dfacb5714582eb2ae98db593756f8c1bbfbf5047cdf902a5a07dd52a857ccca44f15a9025fe9568bf4f310c6c203"
+local version = ZOI.VERSION or "51.0.1"
+local sha512 = "170ddcd3e31995203f71f6cc21adf8dbe251e9dd89d70ea823e90951af689181afbb980a0b4fa43b91c9bf29a7c79c5c87beed0fa691f893b104ca0d9c1d0bfd"
 -- PyPI sdists are not PGP-signed (upstream publishes Sigstore provenance
 -- only). The hash matches Gentoo's Manifest, and the file matches the
 -- sha256 published by PyPI.
@@ -8,7 +8,7 @@ metadata({
 	name = "cryptography",
 	repo = "core/python",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- Moved from @core/python-cryptography.
 	replaces = { "@core/python-cryptography<=50.0.2" },
 	debug = { sub_package = true },
@@ -41,7 +41,6 @@ dependencies({
 					"zoi:@core/llvm:lld",
 					"zoi:@core/llvm",
 					"zoi:@core/openssl",
-					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
@@ -85,9 +84,6 @@ function prepare()
 		echo "$SHA512  cryptography-$VER.tar.gz" | sha512sum -c -
 		tar -xf "cryptography-$VER.tar.gz"
 		cd "cryptography-$VER"
-		# Keep raising InvalidTag for failed AEAD tag checks with OpenSSL 4.1
-		# (upstream commit e83bbe58, as Arch Linux).
-		patch -Np1 -i "$PKGLUADIR/patches/openssl-4.1-invalidtag.patch"
 		# Fetch the Rust crates pinned (with checksums) in Cargo.lock now, so
 		# the build itself runs offline.
 		cargo fetch --locked

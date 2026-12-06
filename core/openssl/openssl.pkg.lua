@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "4.1.0"
-local sha512 = "bb8f3c47955735253c161b412bd916401afa713736ebe38f12419a1cac0af6ea6db3523853dbd3073b90ab1beec8e0465355801b228386f2027b4ba47adf4869"
+local version = ZOI.VERSION or "4.1.1"
+local sha512 = "2199b86eb2a40b9b033645cb15e303da3f1618d21b146d9047e727b12ad4529615bb659edeaf43079d3921936c38247c3dd89b8a01171d2b70d9ef114ff85956"
 -- Release signing key (OpenSSL <openssl@openssl.org>; signed by subkey
 -- C46ED3F2CBEFDA1FDAADA44264ED7B1DCCE71CB2), matches Arch's validpgpkeys.
 local signing_key = "B146647E45A7B33947AB226B2A2C87D161692D40"
@@ -8,7 +8,7 @@ metadata({
 	name = "openssl",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "The Open Source toolkit for cryptography and Transport Layer Security (TLS/SSL)",
 	website = "https://www.openssl.org",

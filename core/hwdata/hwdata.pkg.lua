@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "0.413"
-local sha512 = "d5a2630d929c5e2c015d3d996092d97da351c764f823c1af4c95bc01a7f20e64ccb87c0f37db2220a671397010cd6f83526282669e7f7f1a706fb021a2eca5da"
+local version = ZOI.VERSION or "0.414"
+local sha512 = "ddaf92a749dcabcae4c12c2770f27b455bc673733b0c0e0c135f4f9b2ee8426b01dc557fd73efac4c711abd816402a255154bcf6313522317049e2dae00f9941"
 -- Upstream publishes no release tarball and signs only its git tags, so the
--- source is GitHub's tag archive. The hash matches Gentoo's Manifest.
+-- source is GitHub's tag archive.
 
 metadata({
 	name = "hwdata",

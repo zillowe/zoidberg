@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "2.57"
-local sha512 = "588c158b34e0fc538f08a859822549fbd2e1f8548102bbbdea7099281ffaaf41b6d56f4f07f7333a7d714acbd6271b504dde2b24ad2e9790e93e78e6e516caa0"
--- Upstream publishes no signature; this is GitHub's archive of the v2.57r
--- tag, as Gentoo builds it. The hash matches Gentoo's Manifest. (Arch Linux
--- builds the git tag with later upstream commits cherry-picked.)
+local version = ZOI.VERSION or "2.60"
+local sha512 = "77166a06f1907b82e7b93ae2db7085d88228cf826697999ddb72a6f7a56b1ea7e7fc888af76564a3eebc580b50337b1bb283f2a06b34b73fd8b9485ab5e83659"
+-- Upstream publishes no signature; this is GitHub's archive of the v<version>
+-- tag (no "r" suffix since 2.60), as Gentoo builds it. The hash matches
+-- Gentoo's Manifest.
 
 metadata({
 	name = "uasm",
@@ -45,7 +45,6 @@ dependencies({
 					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
-					"zoi:@core/patch",
 				},
 			},
 		},
@@ -60,25 +59,21 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "UASM-" .. version .. "r" } }
+local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "UASM-" .. version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://github.com/Terraspace/UASM/archive/v${VER}r.tar.gz" -o "uasm-$VER.tar.gz"
+		curl -sSfL --retry 3 --retry-all-errors "https://github.com/Terraspace/UASM/archive/refs/tags/v${VER}.tar.gz" -o "uasm-$VER.tar.gz"
 		echo "$SHA512  uasm-$VER.tar.gz" | sha512sum -c -
 	]],
 		opts
 	)
 	cmd(
 		[[
+		# Since 2.60 the makefiles need no patches (Gentoo dropped its own) and
+		# no longer strip.
 		tar -xf "uasm-$VER.tar.gz"
-		# Gentoo's patches, from patches/.
-		patch -d "$TOP" -Np1 -i "$PKGLUADIR/patches/0001-build-fix.patch"
-		patch -d "$TOP" -Np1 -i "$PKGLUADIR/patches/0002-makefile-dep-fix.patch"
-		patch -d "$TOP" -Np1 -i "$PKGLUADIR/patches/0003-bool-fix.patch"
-		# As Gentoo: no stripping in the makefile.
-		sed -i -e 's/ -s / /g' "$TOP/Makefile-Linux-GCC-64.mak"
 	]],
 		opts
 	)
@@ -88,8 +83,8 @@ function build()
 	cmd(
 		[[
 		cd "$TOP"
-		# As Gentoo, with the flags it needs for current compilers.
-		make -f Makefile-Linux-GCC-64.mak CFLAGS="-O2 -fcommon -Wno-error=incompatible-pointer-types -std=gnu17"
+		# As Gentoo: the makefile sets the language and warning flags itself.
+		make -f Makefile-Linux-GCC-64.mak CFLAGS="-O2"
 	]],
 		opts
 	)
@@ -106,7 +101,7 @@ function package()
 	]],
 		opts
 	)
-	zlicense("UASM-" .. version .. "r/License.txt")
+	zlicense("UASM-" .. version .. "/License.txt")
 end
 
 function test()

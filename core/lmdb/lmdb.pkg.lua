@@ -1,10 +1,9 @@
-local version = ZOI.VERSION or "1.0.3"
-local sha512 = "9a055e1008827b9510e9b653834645782ebb7f92b3cd397d6a64bd43314e73856d2237dbc9b8e2d809e363fda96aef919dee4bd79cfe22261ee36bdb73c1e9a0"
+local version = ZOI.VERSION or "1.0.4"
+local sha512 = "76f59e8ce4c1491610ec3151c0dba2f2fb9b206acd0ca3767f47cb3cf9fde37f2f1ec92f926ef026cdc7f8e4dacd70de171430e19c1ca7a16f23100bfd56d116"
 -- Upstream publishes no release tarball and does not sign releases, so this
--- is the OpenLDAP GitLab archive of the LMDB_<version> tag. Gentoo has no
--- 1.0.3 entry yet; the hash was computed from the archive, which differs
--- from the 1.0.2 archive (hash matching Gentoo's Manifest) only in CHANGES,
--- lmdb.h, mdb.c and the man pages.
+-- is the OpenLDAP GitLab archive of the LMDB_<version> tag. No distribution
+-- packages 1.0.4 yet; the hash was computed from the archive (its lmdb.h
+-- says 1.0.4).
 
 metadata({
 	name = "lmdb",

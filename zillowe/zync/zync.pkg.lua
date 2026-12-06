@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "0.1.1"
+local version = ZOI.VERSION or "0.1.2"
 
 metadata({
 	name = "zync",
 	repo = "zillowe",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "rsync over HTTP, with bsdiff residue reduction",
 	website = "https://zillowe.qzz.io/docs/akuolwa/zync",
 	git = "https://gitlab.com/zillowe/zillowex/akuolwa/zync",

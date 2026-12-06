@@ -1,9 +1,7 @@
-local version = ZOI.VERSION or "2026.1"
-local sha512 = "2e8a8a55185cd54b286fed40034c8c7e0de6ba9f37828b225e107b8553a3f3863b9cb34001c9793ab194c2d34172689139e3137f31cec0b8d0be8deaa800d451"
+local version = ZOI.VERSION or "2026.6"
+local sha512 = "44e6453347143661842b605a3a02a08d007d40c1f749406d973ff919927c267de20bad69acfe558aa795f7e26eee628423533204f320b570cc535acfe32e6df5"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
--- published sha256 and Arch Linux's PKGBUILD.
--- Arch Linux's version: its system tzdata patch does not apply to newer
--- releases, whose bundled time zone data is not used here anyway.
+-- published sha256 and Gentoo's Manifest.
 
 metadata({
 	name = "pytz",

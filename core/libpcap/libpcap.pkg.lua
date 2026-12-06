@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "1.11.0"
-local sha512 = "a786a1a498aaff30c972d92e5250be269aef06fcd0879b7b9b656fae7f15fa37dd4bb314fc6aa475993065f9b02599b76e0a5cafd5edec8fd9833887d71c26c3"
+local version = ZOI.VERSION or "1.11.1"
+local sha512 = "774934d8dde29c7ea56c360de97e667b7d8ebf30438c9c20527b88c6faf21bbd242288cd75e9cb210309b2de6013c1019a71cf6515494431c0ebe521a958c71e"
 -- Release signing key (The Tcpdump Group), matches Arch's validpgpkeys.
 local signing_key = "1F166A5742ABB9E0249A8D30E089DEF1D9C15D0D"
 

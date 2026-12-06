@@ -1,6 +1,6 @@
-local version = ZOI.VERSION or "0.10.0"
-local sha512 = "faedbce388703dcf33076ef9dfe705259924ed73862568fc6fca59235da090c67ab72e97aaa523469fd8bc9a244dd9fe00f4cefc7ca3c2dbb169123c1416dca9"
--- Upstream publishes no signature. Arch Linux clones the v0.10.0 tag; this
+local version = ZOI.VERSION or "0.11.0"
+local sha512 = "a9039d91cd0e4dbe6ed0f238e076c9d22db4e40fab6564b53ca98ad45b2d6e551a4d779cdbd5a00fe915e66084b39a39db6b5ae52b7679945011731433a86e57"
+-- Upstream publishes no signature. Arch Linux clones the v0.11.0 tag; this
 -- is GitHub's archive of it, pinned by hash. The hash matches Gentoo's
 -- Manifest (sha512).
 

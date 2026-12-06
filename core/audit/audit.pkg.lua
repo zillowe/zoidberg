@@ -1,12 +1,12 @@
-local version = ZOI.VERSION or "4.2.1"
+local version = ZOI.VERSION or "4.2.2"
 local sha512 =
-	"71c4ac50b471138da866a82a0fa45970cf26181962f005ae570bdbb76e7cd15b66f8ebeba75a075bf04e52b20d039f012e2bbf8b1055f44641c36897f132894d"
+	"a6cbca4769cc08f9db3093c9c72227fe38bc4975e60b71e73a004454334849863e840b870784d331d2898ff7701a3f3ab1aada0b494c865dcc6e86a76fe1403b"
 
 metadata({
 	name = "audit",
 	repo = "core",
 	version = version,
-	revision = "7",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Userspace components of the audit framework",
 	website = "https://github.com/linux-audit/audit-userspace",

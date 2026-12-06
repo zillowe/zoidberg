@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "3.8.1"
-local sha512 = "44370f8779765ac83161d927025c8178919ae30feffaad6cdd2b9f95fd8314ca96d2c75d23d102f4af06e55787ec25ebf3cf35cec6ea6881c16e526b27bec0dc"
+local version = ZOI.VERSION or "3.8.3"
+local sha512 = "893b89cb647e2b7384fd75261513124b594637e7c9e228e9797cb9dda70f35516b8797e7240ab4d4c27c9dc64243b76bcf2287f34174572a8a9d738f1f4f0cc4"
 -- Upstream publishes release tarballs without signatures; the hash below
 -- matches the SHA-256 GitHub records for the release asset.
 
@@ -7,7 +7,7 @@ metadata({
 	name = "libffi",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Portable foreign function interface library",
 	website = "https://sourceware.org/libffi/",

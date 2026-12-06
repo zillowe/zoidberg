@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "0.26.1"
-local sha512 = "4b97c094922a750b61744fb9f54685554577d316074b52f5c9dd864fd3bfc91d9cf2fdc5fb7558aaf5c0277470fa40c551d3b284e989b46c3903442bc970b2f8"
--- Upstream publishes no signature. Arch Linux clones the v0.26.1 tag; this
--- is GitHub's archive of it, pinned by hash. The hash matches Gentoo's
--- Manifest (sha512).
+local version = ZOI.VERSION or "0.27.0"
+local sha512 = "1c90374b4a889771faf7889d3eef23ae28b76ca89981d62748bc31ca70aa8ae719b800a86f5b489ca2c7dc6d41f6e9ed06e73f0c7c6d79ba922aa25fc20fb6df"
+-- Upstream publishes no signature. Arch Linux clones the v0.27.0 tag; this
+-- is GitHub's archive of it, pinned by hash. The hash matches Alpine's
+-- APKBUILD (sha512).
 
 metadata({
 	name = "bat",

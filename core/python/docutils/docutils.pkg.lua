@@ -1,6 +1,7 @@
-local version = ZOI.VERSION or "0.23"
-local sha512 = "566edfec1a52dc16deae5dd1fd70f682a9f6ba44319a08c66280b2e1199768d52a2558f5031d35fbe2cd46d845443ff45390d1c2008ce0bc7b149cd024dc1c15"
--- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest.
+local version = ZOI.VERSION or "0.23.1"
+local sha512 = "eb536cdccc72a0ee2f837baface0ed6939b1ec24525110fb09c74676493224fbdd55b129139f73cc0d32491a9a6c846ac88c087ecd9d61173cf77026e9cf1e0d"
+-- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest, and
+-- the file matches the sha256 published by PyPI.
 
 metadata({
 	name = "docutils",

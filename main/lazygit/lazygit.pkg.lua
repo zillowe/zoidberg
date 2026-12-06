@@ -1,8 +1,9 @@
-local version = ZOI.VERSION or "0.66.3"
-local sha512 = "669561c93023c8d74ae8e01d21492dede44337b161d5409af264fdec2d5af3c47e193ba682ad48570135d9dfa0c8f7191b43d8ae808a9aa9661c07611f499b26"
+local version = ZOI.VERSION or "0.67.0"
+local sha512 = "b2055655e8adea1ebb357a74e609e97efc6369126b67d42ab0a016e8ff3b3f012c3b9e1568d8b35aaa5226cf31ebd987de110d8c61b6b9979024b86409f321f0"
 -- Upstream publishes no source tarball or signature; this is GitHub's
--- archive of the v0.66.3 tag (the source Arch Linux's PKGBUILD uses),
--- pinned by hash. The archive matches Arch's checksums (sha256 and b2).
+-- archive of the v0.67.0 tag (the source Arch Linux's PKGBUILD uses),
+-- pinned by hash. The archive matches Arch's checksums (sha256 and b2)
+-- and Alpine's APKBUILD (sha512).
 
 metadata({
 	name = "lazygit",

@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "3.0.0"
-local sha512 = "7c5c95c1b85bef2d4890c068a5a8ea8a1fe0d8def6ab09e5f34fc2746d8808bbb0fc168e3bd66d52ee5ed799dcf9f258f4125cda98c8384f6411bcad8d8b3139"
+local version = ZOI.VERSION or "3.0.2"
+local sha512 = "a591eda350ecbf4fe8568b5087f69830df31f36ec67e2a50672aacea9bee16020f374a0bface459aeac1897c048072415ab5962a97034ce6fa413100b2a427fb"
 -- Release signing key (Werner Koch, dist signing 2020), matches Arch Linux's
 -- validpgpkeys.
 local signing_key = "6DAA6E64A76D2840571B4902528897B826403ADA"

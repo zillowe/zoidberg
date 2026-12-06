@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "4.1.0"
-local sha512 = "e893533830e176a7ac0a2da3c1b3fa3c53103e7aa163f9ab7c49635040ea845e19348dbf2628252de3c2952330682f5649a8113a6242db72e05995cca6919dfd"
+local version = ZOI.VERSION or "4.6.0"
+local sha512 = "c35d786c3432177b403bba06b4b70a9f9c1f0432d155dd52bbba69dc79ed26b48ebc98cce95a4bbf004bd5e0e584c98b6c689ab4dc54f00d2187acf8e72dc0ea"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
--- published sha256.
+-- published sha256 and Gentoo's Manifest.
 
 metadata({
 	name = "jaraco.functools",
@@ -36,6 +36,7 @@ dependencies({
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
+					"zoi:@core/patch",
 					"zoi:@core/python/setuptools",
 					"zoi:@core/python/setuptools-scm",
 					"zoi:@core/python/wheel",
@@ -63,6 +64,7 @@ function prepare()
 			-o "jaraco_functools-$VER.tar.gz"
 		echo "$SHA512  jaraco_functools-$VER.tar.gz" | sha512sum -c -
 		tar -xf "jaraco_functools-$VER.tar.gz"
+		patch -d "jaraco_functools-$VER" -Np1 -i "$PKGLUADIR/patches/0001-drop-coherent-licensed.patch"
 	]],
 		opts
 	)

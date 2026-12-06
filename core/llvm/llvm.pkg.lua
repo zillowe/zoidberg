@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "23.1.6"
--- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD. The
+local version = ZOI.VERSION or "23.1.7"
+-- The hash is from Gentoo's Manifest (Alpine has not packaged this release yet). The
 -- release is also signed; the signature is verified below.
-local sha512 = "03beadbaf13ec29911d3934395cfa19a7d77d6c50532e70375f5c1d43369a9b17c10f00325c08d874776df6679a3bee77ce50110408748a3f661372f1fdfbce6"
+local sha512 = "5a77bcf1e976c572b9642fe9bbdf723dcef914bdc567947e9ee8e8f2d589bc3e207554e32ee5a5a5b11f20e1dd506428126c2fd6b0832457aea4b7d1ba61687a"
 -- LLVM's release managers, who take turns signing releases; listed as
 -- valid keys by Arch Linux.
 local signing_keys = {
@@ -15,7 +15,7 @@ metadata({
 	name = "llvm",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "Compiler infrastructure",
 	website = "https://llvm.org/",
 	git = "https://github.com/llvm/llvm-project",

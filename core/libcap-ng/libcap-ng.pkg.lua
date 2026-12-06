@@ -1,14 +1,14 @@
-local version = ZOI.VERSION or "0.9.6"
+local version = ZOI.VERSION or "1.0"
 -- Upstream publishes no release tarball or signature, so the GitHub archive
--- of the release tag is used. This hash matches Gentoo's Manifest and Arch
--- Linux's sha512sums for the same archive.
-local sha512 = "77bc255688606cbc3a9d40cc1d417ebf748d04b8d837d793708b58431857ebfaa077f00cebfcf03c58ce56985feb63f9f8eb70cce21ba304ca3418a0fe1b61d1"
+-- of the release tag is used. This hash matches Arch Linux's sha512sums for
+-- the same archive.
+local sha512 = "01c2a5dd1058af9d44663b0058d9f118f48b16a64edaad2327682a4140ef3927cf6e84ad53108ae5ce39052583de8880346264c8a3e09f8c15f872d4bbedc474"
 
 metadata({
 	name = "libcap-ng",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A library for Linux that makes using posix capabilities easy",
 	website = "https://people.redhat.com/sgrubb/libcap-ng/",

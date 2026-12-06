@@ -1,7 +1,7 @@
 -- distro-check ships in Zoi's source tree (scripts/distro-check) and is
 -- released with it, so it takes Zoi's version and release tarball.
-local version = ZOI.VERSION or "1.29.31"
-local sha512 = "d987606d7b3a46d978f38ed71aecb03bfe82738dd59a2086173d479b6a3f3026e39baa299951cb2fc283022b8ba32ad9cb47910c6b51775ec5dac1f38994a1f4"
+local version = ZOI.VERSION or "1.29.42"
+local sha512 = "9d0669eb730e4da896b5209b01b579c0d0604ee36fe01389388b892d2b3b00dc7ecf1ddb643e062819186d909a46241cf8a285f5a408a0f767151ce47918309e"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
 -- https://zillowe.pages.dev/keys/zillowe-main.asc.

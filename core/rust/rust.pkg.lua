@@ -2,17 +2,17 @@
 -- nightly (nightly-YYYY-MM-DD) is checked against the .sha256 file upstream
 -- publishes next to its source tarball (guidelines, 5.3), as a new nightly
 -- appears every day.
-local stable_version = "1.100.0"
+local stable_version = "1.100.1"
 local nightly_version = "nightly-2026-12-06"
 local version = ZOI.VERSION or stable_version
 local nightly_date = version:match("^nightly%-(%d%d%d%d%-%d%d%-%d%d)$")
 local src_dir = nightly_date and "rustc-nightly-src" or ("rustc-" .. version .. "-src")
 -- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
-local sha512 = "35b8ad7f6449d5c68de483d989043e8297fa29b37e6a448ef710d1b4e8f92bc0dd21704a1c924344cf721f1b2f8010fff2b64368d507cffc7cd2b11f2f56c12b"
+local sha512 = "5d9655dca74f5aac56221bfaf3510b23568b734b7e619114af2adaaeecec904066aa9bb11a1ccbd292cdb736a1c50e6c70761373b47e35311a25196341c86183"
 -- The LLVM sources Rust builds its profiler runtime from, as Arch Linux
 -- does: the release @core/llvm is built from (same hash as there).
-local llvm_version = "23.1.6"
-local llvm_sha512 = "03beadbaf13ec29911d3934395cfa19a7d77d6c50532e70375f5c1d43369a9b17c10f00325c08d874776df6679a3bee77ce50110408748a3f661372f1fdfbce6"
+local llvm_version = "23.1.7"
+local llvm_sha512 = "5a77bcf1e976c572b9642fe9bbdf723dcef914bdc567947e9ee8e8f2d589bc3e207554e32ee5a5a5b11f20e1dd506428126c2fd6b0832457aea4b7d1ba61687a"
 
 -- Upstream signs releases (the Rust release signing key,
 -- 108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE; listed as a valid key by Arch
@@ -24,7 +24,7 @@ metadata({
 	name = "rust",
 	repo = "core",
 	versions = { stable = stable_version, nightly = nightly_version },
-	revision = "4",
+	revision = "1",
 	description = "Systems programming language focused on safety, speed and concurrency",
 	website = "https://www.rust-lang.org/",
 	git = "https://github.com/rust-lang/rust",
@@ -69,6 +69,8 @@ metadata({
 		main = {
 			commands = { "rustc" },
 			hints = { dnf = "rust", pacman = "rust" },
+			-- Upstream's toolchains, stable or nightly, which run anywhere.
+			instead = "@main/rust/rustup",
 		},
 	},
 	-- Arch Linux's rust, rust-src and rustc-dev. Arch's other targets

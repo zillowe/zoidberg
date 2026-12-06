@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "5.8.4"
-local sha512 = "6ade85c1bcff651cdb9543d0b9e7d932c50c9a45e362ada3ef5edf173cd6fb18786f24bc73058db37440f3d92d2178a4e24448f725f4f22146c9a63ed15be432"
+local version = ZOI.VERSION or "5.8.5"
+local sha512 = "4fb7d2b086786e2d42faddc5afd48e644306a9352efed282e8c40a963e18090fdb0951f6ac0a300241001113cdae231fe1565ed8e00132b1f16afbf5d70bd598"
 -- Release signing key (Lasse Collin), from upstream's published keys.
 local signing_key = "3690C240CE51B4670D30AD1C38EE757D69184620"
 
@@ -7,7 +7,7 @@ metadata({
 	name = "xz",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Library and command line tools for XZ and LZMA compressed files",
 	website = "https://tukaani.org/xz/",

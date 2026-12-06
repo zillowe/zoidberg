@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "2.25"
-local sha512 = "0c3dfa54858bd0ff6f9567f8224e0ea2b165ab585724adcce63df042703427c813c71fc0affe45950e45c0aa280f038eb9d1a7218df8372b214f99885ba5f2aa"
+local version = ZOI.VERSION or "2.26"
+local sha512 = "067dfea41a327cacd376771168bedc3c3db6dd2f72cc7875119a2941567464f21c7f1725d15c4d734118770e3e664c3da029f71782e2d243504ec17e3fa0c144"
 -- Release signing key (Carlo Wood), listed in the GNU keyring.
 local signing_key = "8020B2666305EE2FD53E6827C155A4EEE4E527A2"
 
@@ -7,7 +7,7 @@ metadata({
 	name = "which",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A utility to show the full path of commands",
 	website = "https://savannah.gnu.org/projects/which/",

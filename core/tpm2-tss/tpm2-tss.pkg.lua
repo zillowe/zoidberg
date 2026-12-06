@@ -1,11 +1,10 @@
--- Arch Linux ships 4.2.2s, which upstream describes as "like 4.2.2 but with a
--- PGP signed git tag" (the 4.2.2 tag was unsigned, its tarball signed). Arch
--- builds that git tag; this builds the signed 4.2.2 release tarball, the same
--- code with its generated files included.
-local version = ZOI.VERSION or "4.2.2"
-local sha512 = "9a6d672d33a7a6f9baf81429f3345873c6cb1fd5410398b0bfba39426dc1ce8c98dc9d50a65fb47e578c7ce6dffd6b1d4d5c9191f2da94a1ce07dd61c0b5cb59"
--- Release signing key (Moritz Buhl), one of those Arch Linux lists.
-local signing_key = "DF46949295D2AA0F3479BF4A965B305B2BFAB54E"
+-- The signed 4.2.3 release tarball (it fixes GHSA-8fwv-r544-cjrh).
+local version = ZOI.VERSION or "4.2.3"
+local sha512 = "efd2927e0f7e8909d5b5e5dc59e159c88e48c630cdc443cc52cbed62ce48290a77c0d1478bc1c4146d6342c4abcacce3f66dae90b321a7505c63db2b84ef8444"
+-- Release signing key: Juergen Repp, who signed and published 4.2.3 (taken
+-- from keys.openpgp.org). Earlier releases were signed by Moritz Buhl
+-- (DF46949295D2AA0F3479BF4A965B305B2BFAB54E).
+local signing_key = "7A8F470DA9C8B2CACED1DBAAF1B152D9441A2563"
 
 metadata({
 	name = "tpm2-tss",
