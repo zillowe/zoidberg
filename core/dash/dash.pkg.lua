@@ -1,7 +1,9 @@
-local version = ZOI.VERSION or "0.5.13.5"
-local sha512 = "238b639dc919c786737a8e578ebe7004d0a157512abea2c8e85553ae5fdae7927ff1a3a2b2718197481064229ea2ac914e6fd3b23a632e7d8e66f4c7b6a2e5bc"
+local version = ZOI.VERSION or "0.5.13.6"
+local sha512 = "71ffe0b8cce03278dc2a4a0d94a3e0b6497eae49b36f42914b392f22bcb304a31ace97ee57253d44f1f439bffc6f1ef42086131919a4790c824d898a4a9d9d5e"
 -- Upstream publishes no signed releases; as Arch Linux, the source is
--- kernel.org's snapshot of the release tag, pinned by Arch's checksum.
+-- kernel.org's snapshot of the release tag. Hashed from a download whose
+-- files match the v0.5.13.6 tag in kernel.org's git (Arch is still on
+-- 0.5.13.5).
 
 metadata({
 	name = "dash",
