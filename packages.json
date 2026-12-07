@@ -8433,7 +8433,7 @@
       "repo_type": "official",
       "version": "1.9.7",
       "epoch": 1,
-      "revision": "1",
+      "revision": "2",
       "description": "A linkable library for Git",
       "scope": "system",
       "scopes": [
@@ -25001,7 +25001,7 @@
     "@core/zoi": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.29.44",
+      "version": "1.30.1",
       "epoch": 0,
       "revision": "1",
       "description": "Advanced Package Manager & Environment Orchestrator",
@@ -27976,7 +27976,7 @@
     "@zillowe/distro-check": {
       "repo": "zillowe",
       "repo_type": "official",
-      "version": "1.29.44",
+      "version": "1.30.1",
       "epoch": 0,
       "revision": "1",
       "description": "Checks a Linux distribution against freedesktop.org, FHS 3.0, POSIX.1-2024 and common practice",
