@@ -14,7 +14,7 @@ metadata({
 	name = "fzf",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Command-line fuzzy finder",
 	website = "https://github.com/junegunn/fzf",
@@ -31,16 +31,11 @@ metadata({
 	},
 	bins = { "fzf", "fzf-tmux" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: the host provides glibc and the like (their compat tables),
+	-- and in user or project scope it goes into the package store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "fzf" },
-		hints = { dnf = "fzf", pacman = "fzf" },
-	},
 	tags = { "go", "cli", "fuzzy-finder" },
 })
 
@@ -67,12 +62,23 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 -- GOFLAGS are Arch Linux's.
 local opts = {
 	check = true,
 	env = {
+		DEST = stage_root(),
 		VER = version,
 		SHA512 = sha512,
 		REV = revision_commit,
@@ -131,22 +137,22 @@ function package()
 	cmd(
 		[[
 		cd "fzf-$VER"
-		install -Dm644 man/man1/fzf.1 "$ROOT/usr/share/man/man1/fzf.1"
-		install -Dm644 man/man1/fzf-tmux.1 "$ROOT/usr/share/man/man1/fzf-tmux.1"
+		install -Dm644 man/man1/fzf.1 "$DEST/usr/share/man/man1/fzf.1"
+		install -Dm644 man/man1/fzf-tmux.1 "$DEST/usr/share/man/man1/fzf-tmux.1"
 
-		install -dm755 "$ROOT/usr/bin"
-		install -m755 bin/fzf-tmux "$ROOT/usr/bin/"
-		install -m755 bin/fzf "$ROOT/usr/bin/"
+		install -dm755 "$DEST/usr/bin"
+		install -m755 bin/fzf-tmux "$DEST/usr/bin/"
+		install -m755 bin/fzf "$DEST/usr/bin/"
 
-		install -dm755 "$ROOT/usr/share/fzf"
-		install -m644 shell/*.bash shell/*.zsh "$ROOT/usr/share/fzf"
-		install -m755 bin/fzf-preview.sh "$ROOT/usr/share/fzf/fzf-preview.sh"
+		install -dm755 "$DEST/usr/share/fzf"
+		install -m644 shell/*.bash shell/*.zsh "$DEST/usr/share/fzf"
+		install -m755 bin/fzf-preview.sh "$DEST/usr/share/fzf/fzf-preview.sh"
 
 		install -Dm644 shell/key-bindings.fish \
-			"$ROOT/usr/share/fish/vendor_functions.d/fzf_key_bindings.fish"
+			"$DEST/usr/share/fish/vendor_functions.d/fzf_key_bindings.fish"
 
-		install -Dm644 doc/fzf.txt "$ROOT/usr/share/vim/vimfiles/doc/fzf.txt"
-		install -Dm644 plugin/fzf.vim "$ROOT/usr/share/vim/vimfiles/plugin/fzf.vim"
+		install -Dm644 doc/fzf.txt "$DEST/usr/share/vim/vimfiles/doc/fzf.txt"
+		install -Dm644 plugin/fzf.vim "$DEST/usr/share/vim/vimfiles/plugin/fzf.vim"
 	]],
 		opts
 	)

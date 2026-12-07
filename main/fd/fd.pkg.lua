@@ -8,7 +8,7 @@ metadata({
 	name = "fd",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Simple, fast and user-friendly alternative to find",
 	website = "https://github.com/sharkdp/fd",
@@ -25,16 +25,11 @@ metadata({
 	},
 	bins = { "fd" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: the host provides glibc and the like (their compat tables),
+	-- and in user or project scope it goes into the package store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "fd" },
-		hints = { dnf = "fd-find", pacman = "fd" },
-	},
 	tags = { "rust", "cli", "search", "find" },
 })
 
@@ -59,6 +54,16 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 -- As Arch Linux: fd links the system jemalloc (libjemalloc.so) instead of
@@ -66,6 +71,7 @@ dependencies({
 local opts = {
 	check = true,
 	env = {
+		DEST = stage_root(),
 		VER = version,
 		SHA512 = sha512,
 		JEMALLOC_OVERRIDE = "/usr/lib/libjemalloc.so",
@@ -111,7 +117,7 @@ function package()
 	cmd(
 		[[
 		cd "fd-$VER"
-		install -Dm755 target/release/fd "$ROOT/usr/bin/fd"
+		install -Dm755 target/release/fd "$DEST/usr/bin/fd"
 		install -Dm644 autocomplete/fd.bash gen/fd
 	]],
 		opts

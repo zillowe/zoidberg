@@ -6,7 +6,7 @@ metadata({
 	name = "cargo-machete",
 	repo = "main/rust",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Remove unused Rust dependencies with this one weird trick",
 	website = "https://github.com/bnjbvr/cargo-machete",
@@ -23,16 +23,11 @@ metadata({
 	},
 	bins = { "cargo-machete" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: the host provides glibc and the like (their compat tables),
+	-- and in user or project scope it goes into the package store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "cargo-machete" },
-		hints = { pacman = "cargo-machete" },
-	},
 	tags = { "rust", "cargo", "cli" },
 })
 
@@ -56,11 +51,22 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
 	env = {
+		DEST = stage_root(),
 		VER = version,
 		SHA512 = sha512,
 	},
@@ -99,7 +105,7 @@ function package()
 	cmd(
 		[[
 		cd "cargo-machete-$VER"
-		install -Dm755 target/release/cargo-machete "$ROOT/usr/bin/cargo-machete"
+		install -Dm755 target/release/cargo-machete "$DEST/usr/bin/cargo-machete"
 	]],
 		opts
 	)

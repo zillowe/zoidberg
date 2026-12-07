@@ -7,7 +7,7 @@ metadata({
 	name = "hyperfine",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A command-line benchmarking tool",
 	website = "https://github.com/sharkdp/hyperfine",
@@ -24,16 +24,11 @@ metadata({
 	},
 	bins = { "hyperfine" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: the host provides glibc and the like (their compat tables),
+	-- and in user or project scope it goes into the package store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "hyperfine" },
-		hints = { dnf = "hyperfine", pacman = "hyperfine" },
-	},
 	tags = { "rust", "cli", "benchmark" },
 })
 
@@ -59,9 +54,19 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { DEST = stage_root(), VER = version, SHA512 = sha512 } }
 
 function prepare()
 	-- Crates are fetched into the build directory, so the offline build
@@ -104,8 +109,8 @@ function package()
 	cmd(
 		[[
 		cd "hyperfine-$VER"
-		install -Dm755 target/release/hyperfine "$ROOT/usr/bin/hyperfine"
-		install -Dm755 -t "$ROOT/usr/lib/hyperfine/scripts" scripts/*.py
+		install -Dm755 target/release/hyperfine "$DEST/usr/bin/hyperfine"
+		install -Dm755 -t "$DEST/usr/lib/hyperfine/scripts" scripts/*.py
 	]],
 		opts
 	)

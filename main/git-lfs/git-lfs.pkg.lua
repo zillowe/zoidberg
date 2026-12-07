@@ -13,7 +13,7 @@ metadata({
 	name = "git-lfs",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Git extension for versioning large files",
 	website = "https://git-lfs.com",
@@ -30,16 +30,11 @@ metadata({
 	},
 	bins = { "git-lfs" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: the host provides glibc and the like (their compat tables),
+	-- and in user or project scope it goes into the package store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "git-lfs" },
-		hints = { dnf = "git-lfs", pacman = "git-lfs" },
-	},
 	tags = { "go", "git", "cli" },
 })
 
@@ -67,12 +62,23 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 -- GOFLAGS are Arch Linux's.
 local opts = {
 	check = true,
 	env = {
+		DEST = stage_root(),
 		VER = version,
 		SHA512 = sha512,
 		GOFLAGS = "-buildmode=pie -trimpath -modcacherw -ldflags=-linkmode=external",
@@ -144,15 +150,15 @@ function package()
 	cmd(
 		[[
 		cd "git-lfs-$VER"
-		install -Dm755 git-lfs "$ROOT/usr/bin/git-lfs"
-		install -Dm644 -t "$ROOT/usr/share/man/man1" man/man1/*.1
-		install -Dm644 -t "$ROOT/usr/share/man/man5" man/man5/*.5
+		install -Dm755 git-lfs "$DEST/usr/bin/git-lfs"
+		install -Dm644 -t "$DEST/usr/share/man/man1" man/man1/*.1
+		install -Dm644 -t "$DEST/usr/share/man/man5" man/man5/*.5
 		./git-lfs completion bash | install -Dm644 /dev/stdin \
-			"$ROOT/usr/share/bash-completion/completions/git-lfs"
+			"$DEST/usr/share/bash-completion/completions/git-lfs"
 		./git-lfs completion fish | install -Dm644 /dev/stdin \
-			"$ROOT/usr/share/fish/vendor_completions.d/git-lfs.fish"
+			"$DEST/usr/share/fish/vendor_completions.d/git-lfs.fish"
 		./git-lfs completion zsh | install -Dm644 /dev/stdin \
-			"$ROOT/usr/share/zsh/site-functions/_git-lfs"
+			"$DEST/usr/share/zsh/site-functions/_git-lfs"
 	]],
 		opts
 	)

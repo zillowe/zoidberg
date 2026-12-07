@@ -9,7 +9,7 @@ metadata({
 	name = "lazygit",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Simple terminal UI for git commands",
 	website = "https://github.com/jesseduffield/lazygit",
@@ -26,16 +26,11 @@ metadata({
 	},
 	bins = { "lazygit" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: the host provides glibc and the like (their compat tables),
+	-- and in user or project scope it goes into the package store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "lazygit" },
-		hints = { dnf = "lazygit", pacman = "lazygit" },
-	},
 	tags = { "go", "git", "tui" },
 })
 
@@ -59,12 +54,23 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 -- GOFLAGS are Arch Linux's.
 local opts = {
 	check = true,
 	env = {
+		DEST = stage_root(),
 		VER = version,
 		SHA512 = sha512,
 		GOFLAGS = "-buildmode=pie -trimpath -mod=readonly -modcacherw -x -v",
@@ -127,9 +133,9 @@ function package()
 	cmd(
 		[[
 		cd "lazygit-$VER"
-		install -Dm755 lazygit -t "$ROOT/usr/bin"
-		install -Dm644 README*.md -t "$ROOT/usr/share/doc/lazygit"
-		cp -r docs/* -t "$ROOT/usr/share/doc/lazygit"
+		install -Dm755 lazygit -t "$DEST/usr/bin"
+		install -Dm644 README*.md -t "$DEST/usr/share/doc/lazygit"
+		cp -r docs/* -t "$DEST/usr/share/doc/lazygit"
 	]],
 		opts
 	)

@@ -8,7 +8,7 @@ metadata({
 	name = "ripgrep",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A search tool that combines the usability of ag with the raw speed of grep",
 	website = "https://github.com/BurntSushi/ripgrep",
@@ -25,15 +25,11 @@ metadata({
 	},
 	bins = { "rg" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: the host provides glibc and the like (their compat tables),
+	-- and in user or project scope it goes into the package store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's ripgrep stands in for this one.
-	compat = {
-		commands = { "rg" },
-		hints = { dnf = "ripgrep", apt = "ripgrep", pacman = "ripgrep", zypper = "ripgrep" },
-	},
 	tags = { "rust", "cli", "search", "grep" },
 })
 
@@ -59,6 +55,16 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 -- As Arch Linux: debug information (split off into the debug sub-package)
@@ -66,6 +72,7 @@ dependencies({
 local opts = {
 	check = true,
 	env = {
+		DEST = stage_root(),
 		VER = version,
 		SHA512 = sha512,
 		CARGO_PROFILE_RELEASE_DEBUG = "2",
@@ -111,7 +118,7 @@ function package()
 	cmd(
 		[[
 		cd "ripgrep-$VER"
-		install -Dm755 target/release/rg "$ROOT/usr/bin/rg"
+		install -Dm755 target/release/rg "$DEST/usr/bin/rg"
 		mkdir -p gen
 		target/release/rg --generate complete-zsh > gen/_rg
 		target/release/rg --generate complete-bash > gen/rg

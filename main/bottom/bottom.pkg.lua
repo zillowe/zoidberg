@@ -8,7 +8,7 @@ metadata({
 	name = "bottom",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A graphical process/system monitor",
 	website = "https://bottom.pages.dev/",
@@ -25,16 +25,11 @@ metadata({
 	},
 	bins = { "btm" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: the host provides glibc and the like (their compat tables),
+	-- and in user or project scope it goes into the package store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "btm" },
-		hints = { pacman = "bottom" },
-	},
 	tags = { "rust", "cli", "tui", "monitor" },
 })
 
@@ -57,6 +52,16 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 -- As Arch Linux: debug information (split off into the debug sub-package)
@@ -64,6 +69,7 @@ dependencies({
 local opts = {
 	check = true,
 	env = {
+		DEST = stage_root(),
 		VER = version,
 		SHA512 = sha512,
 		CARGO_PROFILE_RELEASE_DEBUG = "2",
@@ -115,8 +121,8 @@ function package()
 	cmd(
 		[[
 		cd "bottom-$VER"
-		install -Dm755 target/release/btm "$ROOT/usr/bin/btm"
-		doc="$ROOT/usr/share/doc/bottom"
+		install -Dm755 target/release/btm "$DEST/usr/bin/btm"
+		doc="$DEST/usr/share/doc/bottom"
 		install -Dm644 -t "$doc" ./*.md
 		cp -r docs sample_configs "$doc"
 		rm -f "$doc/docs/.gitignore"

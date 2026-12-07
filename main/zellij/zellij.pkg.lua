@@ -8,7 +8,7 @@ metadata({
 	name = "zellij",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A terminal multiplexer",
 	website = "https://zellij.dev",
@@ -25,7 +25,9 @@ metadata({
 	},
 	bins = { "zellij" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: the host provides glibc and the like (their compat tables),
+	-- and in user or project scope it goes into the package store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	ci = {
 		-- A release Rust build with thin LTO and one codegen unit; the default
@@ -36,13 +38,6 @@ metadata({
 		},
 	},
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "zellij" },
-		hints = { pacman = "zellij" },
-	},
 	tags = { "rust", "cli", "tui", "terminal", "multiplexer" },
 })
 
@@ -69,6 +64,16 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 -- As Arch Linux: debug information (split off into the debug sub-package)
@@ -76,6 +81,7 @@ dependencies({
 local opts = {
 	check = true,
 	env = {
+		DEST = stage_root(),
 		VER = version,
 		SHA512 = sha512,
 		CARGO_PROFILE_RELEASE_DEBUG = "2",
@@ -128,9 +134,9 @@ function package()
 	cmd(
 		[[
 		cd "zellij-$VER"
-		install -Dm755 target/release/zellij "$ROOT/usr/bin/zellij"
-		install -Dm644 -t "$ROOT/usr/share/applications" assets/dev.zellij.Zellij.desktop
-		install -Dm644 assets/logo.png "$ROOT/usr/share/pixmaps/dev.zellij.Zellij.png"
+		install -Dm755 target/release/zellij "$DEST/usr/bin/zellij"
+		install -Dm644 -t "$DEST/usr/share/applications" assets/dev.zellij.Zellij.desktop
+		install -Dm644 assets/logo.png "$DEST/usr/share/pixmaps/dev.zellij.Zellij.png"
 	]],
 		opts
 	)
