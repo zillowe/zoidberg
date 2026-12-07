@@ -8,7 +8,7 @@ metadata({
 	name = "gnupg",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Complete and free implementation of the OpenPGP standard",
 	website = "https://www.gnupg.org/",

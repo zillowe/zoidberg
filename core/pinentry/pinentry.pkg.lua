@@ -8,7 +8,7 @@ metadata({
 	name = "pinentry",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Collection of simple PIN or passphrase entry dialogs which utilize the Assuan protocol",
 	website = "https://gnupg.org/related_software/pinentry/",

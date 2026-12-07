@@ -12,7 +12,7 @@ metadata({
 	name = "gpgme",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "C wrapper library for GnuPG",
 	website = "https://www.gnupg.org/related_software/gpgme/",
