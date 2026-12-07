@@ -24943,7 +24943,7 @@
       }
     },
     "@core/tree-sitter": {
-      "version": "0.26.9-1",
+      "version": "0.27.2-1",
       "subs": {
         "cli": [],
         "main": []
@@ -25734,7 +25734,7 @@
       }
     },
     "@main/hyperfine": {
-      "version": "2.0.0-1",
+      "version": "2.0.0-2",
       "subs": {
         "": [
           "hyperfine.1"
@@ -25786,7 +25786,7 @@
       }
     },
     "@main/pnpm": {
-      "version": "12.26.0-1",
+      "version": "12.26.0-2",
       "subs": {
         "": []
       }
@@ -25800,13 +25800,13 @@
       }
     },
     "@main/rust/cargo-audit": {
-      "version": "0.23.0-1",
+      "version": "0.23.0-2",
       "subs": {
         "": []
       }
     },
     "@main/rust/cargo-deny": {
-      "version": "0.22.3-1",
+      "version": "0.22.3-2",
       "subs": {
         "": []
       }
@@ -25818,7 +25818,7 @@
       }
     },
     "@main/rust/cargo-machete": {
-      "version": "0.10.1-1",
+      "version": "0.10.1-2",
       "subs": {
         "": []
       }
@@ -25836,7 +25836,7 @@
       }
     },
     "@main/starship": {
-      "version": "1.27.0-1",
+      "version": "1.28.0-1",
       "subs": {
         "": []
       }
@@ -25910,7 +25910,7 @@
       }
     },
     "@main/zoxide": {
-      "version": "0.11.0-1",
+      "version": "0.11.0-2",
       "subs": {
         "": []
       }
@@ -25964,7 +25964,7 @@
       }
     },
     "@zillowe/mkparlex": {
-      "version": "2026.12.06.2-1",
+      "version": "2026.12.07-1",
       "subs": {
         "": []
       }
