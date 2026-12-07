@@ -14,6 +14,9 @@ set -eu
 
 zpa=$1
 out=$2
+# Absolute: the pages are rendered from inside a temporary man tree.
+case $zpa in /*) ;; *) zpa="$PWD/$zpa" ;; esac
+case $out in /*) ;; *) out="$PWD/$out" ;; esac
 link_format='/zds/zoidberg/man?page=%N.%S'
 
 work=$(mktemp -d)
