@@ -4419,9 +4419,13 @@
       }
     },
     "@core/guile": {
-      "version": "3.0.11-1",
+      "version": "3.0.12-1",
       "subs": {
         "": [
+          "guild.1",
+          "guile-config.1",
+          "guile-snarf.1",
+          "guile-tools.1",
           "guile.1"
         ]
       }
@@ -6929,7 +6933,7 @@
       }
     },
     "@core/llvm": {
-      "version": "23.1.6-2",
+      "version": "23.1.7-1",
       "subs": {
         "clang": [
           "clang.1",
@@ -7270,7 +7274,7 @@
       }
     },
     "@core/man-pages": {
-      "version": "6.20-1",
+      "version": "6.20-2",
       "subs": {
         "main": [
           "CIRCLEQ_EMPTY.3",
@@ -10422,7 +10426,7 @@
       }
     },
     "@core/man-pages-posix": {
-      "version": "2017a-1",
+      "version": "2017a-2",
       "subs": {
         "": [
           "FD_CLR.3p",
@@ -25982,7 +25986,7 @@
       }
     },
     "@zillowe/zeno": {
-      "version": "1.5.0-2",
+      "version": "1.6.0-1",
       "subs": {
         "": []
       }

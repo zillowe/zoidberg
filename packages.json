@@ -12394,7 +12394,7 @@
       "repo_type": "official",
       "version": "6.20",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Linux man pages",
       "scope": "system",
       "scopes": [
@@ -12462,7 +12462,7 @@
       "repo_type": "official",
       "version": "2017a",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "POSIX.1-2017 man pages (sections 0p, 1p and 3p)",
       "scope": "system",
       "scopes": [
