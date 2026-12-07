@@ -12,9 +12,7 @@ variables:
   FF_DISABLE_UMASK_FOR_DOCKER_EXECUTOR: "true"
   # Linux jobs run on Parlex Linux, built from this registry's own packages,
   # with the Zoi it ships.
-  # Pinned while gnupg is rebuilt: the 2026.12.07 image pairs libassuan 3.0.2
-  # (LIBASSUAN_2.0) with a gpg built against 3.0.0 (LIBASSUAN_1.0).
-  PARLEX_IMAGE: "registry.gitlab.com/zillowe/zillowex/parlex/linux/images:2026.12.06.2"
+  PARLEX_IMAGE: "registry.gitlab.com/zillowe/zillowex/parlex/linux/images:latest"
 
 .gpg_setup: &gpg_setup
   - |
