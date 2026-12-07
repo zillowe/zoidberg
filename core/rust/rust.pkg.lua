@@ -23,6 +23,9 @@ local llvm_sha512 = "5a77bcf1e976c572b9642fe9bbdf723dcef914bdc567947e9ee8e8f2d58
 metadata({
 	name = "rust",
 	repo = "core",
+	-- The version being built or installed (ZOI.VERSION, the stable channel
+	-- by default): installing an archive reads it from here.
+	version = version,
 	versions = { stable = stable_version, nightly = nightly_version },
 	revision = "1",
 	description = "Systems programming language focused on safety, speed and concurrency",
