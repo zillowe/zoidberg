@@ -1,5 +1,6 @@
+# Upstream releases (netfilter.org's download page; its git host is often
+# unreachable from CI runners).
 [libmnl]
-source = "git"
-git = "https://git.netfilter.org/libmnl"
-include_regex = '^libmnl-\d+\.\d+\.\d+$'
-prefix = "libmnl-"
+source = "regex"
+url = "https://www.netfilter.org/projects/libmnl/downloads.html"
+regex = 'libmnl-([\d.]+)\.tar\.bz2'
