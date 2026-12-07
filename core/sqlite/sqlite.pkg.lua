@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "3.54.1"
-local sha512 = "1c728b93da228d2c135096a5896728934d7d3eda4bdaa2dd05bb02812691ed56c8a4a9181b3b00215f5849d5cd8a191a7cbbc132f11b1fa2ebb6f8abaa92c677"
--- SQLite does not sign releases. The hash is Gentoo's (same file, same
--- size as listed on sqlite.org/download.html, whose SHA3-256 for it is
--- 877c6f4996ce7adb368686bce21638de9e3d91534832ad3d9d119037d1bc22ad), and the
--- previously pinned sha256 (387e7f6c...c71b) matches Arch's.
+local version = ZOI.VERSION or "3.55.0"
+local sha512 = "baa5202363cce1f38c90f9671487191c173e95e3dd0bcf2dacb5238cf1bc031d1846d9ad6a80f368dddbd06bf61ee7f409e284cd63fdc368d402a27145f50bf9"
+-- SQLite does not sign releases. Hashed from a download whose SHA3-256
+-- matches the one sqlite.org/download.html lists for it
+-- (1f452f4ec87773effe57e6cb21a437383b90837d4ad68873de3cecca3c193f0f);
+-- Gentoo, Alpine and Arch were still on 3.54.1.
 -- sqlite.org groups source archives by release year
 local release_year = "2026"
 
@@ -17,7 +17,7 @@ metadata({
 	name = "sqlite",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A C library that implements an SQL database engine",
 	website = "https://www.sqlite.org/",

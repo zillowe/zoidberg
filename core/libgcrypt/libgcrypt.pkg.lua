@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "1.12.4"
-local sha512 = "632bac4146ba6b3d5e4672e28b1a8b276fcc8bf17961021240b080c6ea4470e46016968a39ee943d3dcd496bda5c9617bf7704bdec75be55847b738809053d8d"
+local version = ZOI.VERSION or "1.12.5"
+local sha512 = "21be06b6c22468252e1199745270a0826df33cdd8b1a6d517baaa0c5b1ae9feeefd9a4e69757ab80626e4295865e90ab8a38fd53681f80bcebbd41760cbcdabe"
 -- Release signing key (Werner Koch, dist signing 2020), matches Arch Linux's
 -- validpgpkeys. Releases are signed by both Werner Koch and Niibe Yutaka;
 -- one valid signature from this key is required.

@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "2.12.1"
-local sha512 = "85d2dca545b725cf1b4f5a97eea911ed2285944acb22f583a4ae8e504624dd68b67f252c5ff19303dff5a6e7d10d77471c9ae3df651fdecbe00ab250fb6837f0"
+local version = ZOI.VERSION or "2.12.2"
+local sha512 = "8ec95f7cd215ab310d569fb2dc63fb822d93d24cf93dd34c829b620b313c6912f82b33228d6d377beb47e63d430b0314e220febb47b1400ec90bbe89742dd8c1"
 -- Upstream signs releases with a DSA key (Jouni Malinen,
 -- EC4AA0A991A5F2464582D52D2B6EF432EFC895FA, as listed by Arch Linux) and
 -- SHA-1 signatures, which Zoi's signature policy (Sequoia's standard policy)
--- rejects. The release is pinned by the hash instead, which Alpine Linux's
--- APKBUILD lists.
+-- rejects. The release is pinned by the hash instead, of a download whose
+-- signature gpg verified with that key (Alpine was still on 2.12.1).
 
 metadata({
 	name = "wpa_supplicant",
