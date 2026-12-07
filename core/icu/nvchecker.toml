@@ -1,8 +1,6 @@
-# Upstream releases (git tags, release-X-Y or release-X.Y).
+# Follows Arch Linux's icu, not upstream's latest, as the recipe explains:
+# packages are linked against Arch's libicu*.so.<major>.
 [icu]
-source = "git"
-git = "https://github.com/unicode-org/icu.git"
-include_regex = 'release-\d+([-.]\d+)*'
-prefix = "release-"
-from_pattern = '-'
-to_pattern = '.'
+source = "archpkg"
+archpkg = "icu"
+strip_release = true
