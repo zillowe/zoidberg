@@ -969,7 +969,7 @@
     "@core/bpf": {
       "repo": "core",
       "repo_type": "official",
-      "version": "7.3.6",
+      "version": "7.3.8",
       "epoch": 0,
       "revision": "1",
       "description": "BPF tools",
@@ -1905,7 +1905,7 @@
     "@core/cracklib": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.10.3",
+      "version": "2.10.4",
       "epoch": 0,
       "revision": "1",
       "description": "Password Checking Library",
@@ -3892,7 +3892,7 @@
     "@core/flex": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.7.16",
+      "version": "2.7.17",
       "epoch": 0,
       "revision": "1",
       "description": "A tool for generating text-scanning programs",
@@ -8612,7 +8612,7 @@
     "@core/libinih": {
       "repo": "core",
       "repo_type": "official",
-      "version": "62",
+      "version": "63",
       "epoch": 0,
       "revision": "1",
       "description": "A simple .INI file parser written in C",
@@ -11152,7 +11152,7 @@
     "@core/llhttp": {
       "repo": "core",
       "repo_type": "official",
-      "version": "9.3.1",
+      "version": "9.5.0",
       "epoch": 0,
       "revision": "1",
       "description": "Port of http_parser to llparse",
@@ -11193,7 +11193,7 @@
       "author": "Fedor Indutny and the Node.js contributors",
       "compat": {
         "libs": [
-          "libllhttp.so.9.3"
+          "libllhttp.so.9.5"
         ],
         "hints": {
           "pacman": "llhttp"
@@ -23213,7 +23213,7 @@
     "@core/tree-sitter": {
       "repo": "core",
       "repo_type": "official",
-      "version": "0.26.9",
+      "version": "0.27.2",
       "epoch": 0,
       "revision": "1",
       "description": "Incremental parsing library",
@@ -23275,7 +23275,7 @@
         },
         "main": {
           "libs": [
-            "libtree-sitter.so.0.26"
+            "libtree-sitter.so.0.27"
           ],
           "hints": {
             "dnf": "libtree-sitter",
@@ -23287,7 +23287,7 @@
     "@core/tree-sitter-c": {
       "repo": "core",
       "repo_type": "official",
-      "version": "0.24.1",
+      "version": "0.24.2",
       "epoch": 0,
       "revision": "1",
       "description": "C grammar for tree-sitter",
@@ -23390,7 +23390,7 @@
     "@core/tree-sitter-markdown": {
       "repo": "core",
       "repo_type": "official",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "epoch": 0,
       "revision": "1",
       "description": "Markdown grammar for tree-sitter",
@@ -23538,7 +23538,7 @@
     "@core/tree-sitter-vimdoc": {
       "repo": "core",
       "repo_type": "official",
-      "version": "4.1.0",
+      "version": "4.3.0",
       "epoch": 0,
       "revision": "1",
       "description": "Vim help file grammar for tree-sitter",
@@ -24265,7 +24265,7 @@
     "@core/vim": {
       "repo": "core",
       "repo_type": "official",
-      "version": "9.2.1453",
+      "version": "9.2.1479",
       "epoch": 0,
       "revision": "1",
       "description": "Vi Improved, a highly configurable, improved version of the vi text editor",
@@ -24520,9 +24520,9 @@
     "@core/wpa_supplicant": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.12",
+      "version": "2.12.1",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "A utility providing key negotiation for WPA wireless networks",
       "scope": "system",
       "scopes": [
@@ -24586,7 +24586,7 @@
     "@core/xfsprogs": {
       "repo": "core",
       "repo_type": "official",
-      "version": "7.2.1",
+      "version": "7.3.0",
       "epoch": 0,
       "revision": "1",
       "description": "XFS filesystem utilities",
@@ -25819,11 +25819,13 @@
       "repo_type": "official",
       "version": "1.6.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Pretty fancy and modern terminal file manager",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -25862,15 +25864,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Yorukot",
-      "compat": {
-        "commands": [
-          "spf"
-        ],
-        "hints": {
-          "pacman": "superfile"
-        }
-      }
+      "author": "Yorukot"
     },
     "@main/7zip": {
       "repo": "main",
@@ -26004,11 +25998,13 @@
       "repo_type": "official",
       "version": "0.15.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A graphical process/system monitor",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -26048,15 +26044,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Clement Tsang",
-      "compat": {
-        "commands": [
-          "btm"
-        ],
-        "hints": {
-          "pacman": "bottom"
-        }
-      }
+      "author": "Clement Tsang"
     },
     "@main/btop": {
       "repo": "main",
@@ -26192,11 +26180,13 @@
       "repo_type": "official",
       "version": "10.5.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Simple, fast and user-friendly alternative to find",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -26238,27 +26228,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "David Peter and the fd contributors",
-      "compat": {
-        "commands": [
-          "fd"
-        ],
-        "hints": {
-          "dnf": "fd-find",
-          "pacman": "fd"
-        }
-      }
+      "author": "David Peter and the fd contributors"
     },
     "@main/fzf": {
       "repo": "main",
       "repo_type": "official",
       "version": "0.75.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Command-line fuzzy finder",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -26300,27 +26283,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Junegunn Choi",
-      "compat": {
-        "commands": [
-          "fzf"
-        ],
-        "hints": {
-          "dnf": "fzf",
-          "pacman": "fzf"
-        }
-      }
+      "author": "Junegunn Choi"
     },
     "@main/git-lfs": {
       "repo": "main",
       "repo_type": "official",
       "version": "3.8.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Git extension for versioning large files",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -26360,27 +26336,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "GitHub, Inc. and Git LFS contributors",
-      "compat": {
-        "commands": [
-          "git-lfs"
-        ],
-        "hints": {
-          "dnf": "git-lfs",
-          "pacman": "git-lfs"
-        }
-      }
+      "author": "GitHub, Inc. and Git LFS contributors"
     },
     "@main/glab": {
       "repo": "main",
       "repo_type": "official",
       "version": "1.135.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "The GitLab command line tool",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -26421,16 +26390,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "GitLab and the glab contributors",
-      "compat": {
-        "commands": [
-          "glab"
-        ],
-        "hints": {
-          "dnf": "glab",
-          "pacman": "glab"
-        }
-      }
+      "author": "GitLab and the glab contributors"
     },
     "@main/htop": {
       "repo": "main",
@@ -26504,11 +26464,13 @@
       "repo_type": "official",
       "version": "2.0.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A command-line benchmarking tool",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -26548,27 +26510,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "David Peter and the hyperfine contributors",
-      "compat": {
-        "commands": [
-          "hyperfine"
-        ],
-        "hints": {
-          "dnf": "hyperfine",
-          "pacman": "hyperfine"
-        }
-      }
+      "author": "David Peter and the hyperfine contributors"
     },
     "@main/jq": {
       "repo": "main",
       "repo_type": "official",
       "version": "1.8.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Command-line JSON processor",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -26609,27 +26564,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Stephen Dolan and the jq contributors",
-      "compat": {
-        "libs": [
-          "libjq.so.1"
-        ],
-        "hints": {
-          "dnf": "jq",
-          "pacman": "jq"
-        }
-      }
+      "author": "Stephen Dolan and the jq contributors"
     },
     "@main/lazygit": {
       "repo": "main",
       "repo_type": "official",
       "version": "0.67.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Simple terminal UI for git commands",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -26669,16 +26617,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Jesse Duffield",
-      "compat": {
-        "commands": [
-          "lazygit"
-        ],
-        "hints": {
-          "dnf": "lazygit",
-          "pacman": "lazygit"
-        }
-      }
+      "author": "Jesse Duffield"
     },
     "@main/luarocks": {
       "repo": "main",
@@ -26962,11 +26901,13 @@
       "repo_type": "official",
       "version": "12.26.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Fast, disk space efficient package manager",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -27017,27 +26958,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Zoltan Kochan and the pnpm contributors",
-      "compat": {
-        "commands": [
-          "pnpm"
-        ],
-        "hints": {
-          "dnf": "pnpm",
-          "pacman": "pnpm"
-        }
-      }
+      "author": "Zoltan Kochan and the pnpm contributors"
     },
     "@main/ripgrep": {
       "repo": "main",
       "repo_type": "official",
       "version": "16.0.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A search tool that combines the usability of ag with the raw speed of grep",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -27080,29 +27014,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Andrew Gallant",
-      "compat": {
-        "commands": [
-          "rg"
-        ],
-        "hints": {
-          "apt": "ripgrep",
-          "dnf": "ripgrep",
-          "pacman": "ripgrep",
-          "zypper": "ripgrep"
-        }
-      }
+      "author": "Andrew Gallant"
     },
     "@main/rust/cargo-audit": {
       "repo": "main/rust",
       "repo_type": "official",
       "version": "0.23.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Audit Cargo.lock files for crates with security vulnerabilities",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -27143,26 +27068,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The RustSec Project and the cargo-audit contributors",
-      "compat": {
-        "commands": [
-          "cargo-audit"
-        ],
-        "hints": {
-          "pacman": "cargo-audit"
-        }
-      }
+      "author": "The RustSec Project and the cargo-audit contributors"
     },
     "@main/rust/cargo-deny": {
       "repo": "main/rust",
       "repo_type": "official",
       "version": "0.22.3",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Cargo plugin for linting your dependencies",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -27207,16 +27126,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Embark Studios and the cargo-deny contributors",
-      "compat": {
-        "commands": [
-          "cargo-deny"
-        ],
-        "hints": {
-          "dnf": "cargo-deny",
-          "pacman": "cargo-deny"
-        }
-      }
+      "author": "Embark Studios and the cargo-deny contributors"
     },
     "@main/rust/cargo-edit": {
       "repo": "main/rust",
@@ -27288,11 +27198,13 @@
       "repo_type": "official",
       "version": "0.10.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Remove unused Rust dependencies with this one weird trick",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -27332,15 +27244,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Benjamin Bouvier and the cargo-machete contributors",
-      "compat": {
-        "commands": [
-          "cargo-machete"
-        ],
-        "hints": {
-          "pacman": "cargo-machete"
-        }
-      }
+      "author": "Benjamin Bouvier and the cargo-machete contributors"
     },
     "@main/rust/rust-analyzer": {
       "repo": "main/rust",
@@ -27474,13 +27378,15 @@
     "@main/starship": {
       "repo": "main",
       "repo_type": "official",
-      "version": "1.27.0",
+      "version": "1.28.0",
       "epoch": 0,
       "revision": "1",
       "description": "The cross-shell prompt for astronauts",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -27521,15 +27427,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Starship contributors",
-      "compat": {
-        "commands": [
-          "starship"
-        ],
-        "hints": {
-          "pacman": "starship"
-        }
-      }
+      "author": "The Starship contributors"
     },
     "@main/tmux": {
       "repo": "main",
@@ -27678,11 +27576,13 @@
       "repo_type": "official",
       "version": "2.3.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A directory listing program displaying a depth indented list of files",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -27716,16 +27616,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Steve Baker",
-      "compat": {
-        "commands": [
-          "tree"
-        ],
-        "hints": {
-          "dnf": "tree",
-          "pacman": "tree"
-        }
-      }
+      "author": "Steve Baker"
     },
     "@main/unzip": {
       "repo": "main",
@@ -27855,11 +27746,13 @@
       "repo_type": "official",
       "version": "0.46.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A terminal multiplexer",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -27904,15 +27797,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Zellij contributors",
-      "compat": {
-        "commands": [
-          "zellij"
-        ],
-        "hints": {
-          "pacman": "zellij"
-        }
-      }
+      "author": "The Zellij contributors"
     },
     "@main/zip": {
       "repo": "main",
@@ -27977,11 +27862,13 @@
       "repo_type": "official",
       "version": "0.11.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A smarter cd command for your terminal",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -28022,16 +27909,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Ajeet D'Souza",
-      "compat": {
-        "commands": [
-          "zoxide"
-        ],
-        "hints": {
-          "dnf": "zoxide",
-          "pacman": "zoxide"
-        }
-      }
+      "author": "Ajeet D'Souza"
     },
     "@main/zsh": {
       "repo": "main",
@@ -28098,7 +27976,7 @@
     "@zillowe/distro-check": {
       "repo": "zillowe",
       "repo_type": "official",
-      "version": "1.29.42",
+      "version": "1.29.44",
       "epoch": 0,
       "revision": "1",
       "description": "Checks a Linux distribution against freedesktop.org, FHS 3.0, POSIX.1-2024 and common practice",
@@ -28292,7 +28170,7 @@
     "@zillowe/mkparlex": {
       "repo": "zillowe",
       "repo_type": "official",
-      "version": "2026.12.05.2",
+      "version": "2026.12.06.2",
       "epoch": 0,
       "revision": "1",
       "description": "Builds Parlex Linux images (the live ISO, BIOS and UEFI, and container root filesystems) from Zoidberg packages",

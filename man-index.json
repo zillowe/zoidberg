@@ -25615,7 +25615,7 @@
       }
     },
     "@extra/superfile": {
-      "version": "1.6.1-1",
+      "version": "1.6.1-2",
       "subs": {
         "": []
       }
@@ -25635,7 +25635,7 @@
       }
     },
     "@main/bottom": {
-      "version": "0.15.0-1",
+      "version": "0.15.0-2",
       "subs": {
         "": [
           "btm.1"
@@ -25661,7 +25661,7 @@
       }
     },
     "@main/fd": {
-      "version": "10.5.2-1",
+      "version": "10.5.2-2",
       "subs": {
         "": [
           "fd.1"
@@ -25669,7 +25669,7 @@
       }
     },
     "@main/fzf": {
-      "version": "0.75.0-1",
+      "version": "0.75.0-2",
       "subs": {
         "": [
           "fzf-tmux.1",
@@ -25678,7 +25678,7 @@
       }
     },
     "@main/git-lfs": {
-      "version": "3.8.1-1",
+      "version": "3.8.1-2",
       "subs": {
         "": [
           "git-lfs-checkout.1",
@@ -25742,7 +25742,7 @@
       }
     },
     "@main/jq": {
-      "version": "1.8.2-1",
+      "version": "1.8.2-2",
       "subs": {
         "": [
           "jq.1"
@@ -25792,7 +25792,7 @@
       }
     },
     "@main/ripgrep": {
-      "version": "16.0.0-1",
+      "version": "16.0.0-2",
       "subs": {
         "": [
           "rg.1"
@@ -25863,7 +25863,7 @@
       }
     },
     "@main/tree": {
-      "version": "2.3.2-1",
+      "version": "2.3.2-2",
       "subs": {
         "": [
           "tree.1"
@@ -25893,7 +25893,7 @@
       }
     },
     "@main/zellij": {
-      "version": "0.46.1-1",
+      "version": "0.46.1-2",
       "subs": {
         "": []
       }
@@ -25986,7 +25986,7 @@
       }
     },
     "@zillowe/zeno": {
-      "version": "1.6.0-1",
+      "version": "1.6.1-1",
       "subs": {
         "": []
       }
