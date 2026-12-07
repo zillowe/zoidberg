@@ -5211,7 +5211,7 @@
       "repo_type": "official",
       "version": "2.4.9",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Complete and free implementation of the OpenPGP standard",
       "scope": "system",
       "scopes": [
@@ -5510,7 +5510,7 @@
       "repo_type": "official",
       "version": "2.3.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "C wrapper library for GnuPG",
       "scope": "system",
       "scopes": [
@@ -17011,7 +17011,7 @@
       "repo_type": "official",
       "version": "1.3.3",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Collection of simple PIN or passphrase entry dialogs which utilize the Assuan protocol",
       "scope": "system",
       "scopes": [
@@ -28170,7 +28170,7 @@
     "@zillowe/mkparlex": {
       "repo": "zillowe",
       "repo_type": "official",
-      "version": "2026.12.06.2",
+      "version": "2026.12.07",
       "epoch": 0,
       "revision": "1",
       "description": "Builds Parlex Linux images (the live ISO, BIOS and UEFI, and container root filesystems) from Zoidberg packages",
