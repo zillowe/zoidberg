@@ -27,7 +27,7 @@ metadata({
 	-- by default): installing an archive reads it from here.
 	version = version,
 	versions = { stable = stable_version, nightly = nightly_version },
-	revision = "1",
+	revision = "2",
 	description = "Systems programming language focused on safety, speed and concurrency",
 	website = "https://www.rust-lang.org/",
 	git = "https://github.com/rust-lang/rust",
