@@ -94,7 +94,7 @@
       }
     },
     "@core/audit": {
-      "version": "4.2.1-7",
+      "version": "4.2.2-1",
       "subs": {
         "main": [
           "audit.rules.7",
@@ -286,7 +286,7 @@
       }
     },
     "@core/bash-completion": {
-      "version": "2.18.0-1",
+      "version": "2.19.0-1",
       "subs": {
         "": []
       }
@@ -441,7 +441,7 @@
       }
     },
     "@core/ca-certificates-mozilla": {
-      "version": "3.134-2",
+      "version": "3.135-1",
       "subs": {
         "": []
       }
@@ -1640,7 +1640,7 @@
       }
     },
     "@core/expat": {
-      "version": "2.10.0-4",
+      "version": "2.11.0-1",
       "subs": {
         "": [
           "xmlwf.1"
@@ -1682,7 +1682,7 @@
       }
     },
     "@core/flex": {
-      "version": "2.7.9-1",
+      "version": "2.7.16-1",
       "subs": {
         "": [
           "flex.1"
@@ -4467,13 +4467,13 @@
       }
     },
     "@core/hwdata": {
-      "version": "0.413-1",
+      "version": "0.414-1",
       "subs": {
         "": []
       }
     },
     "@core/iana-etc": {
-      "version": "2026.11.28-1",
+      "version": "2026.12.06-1",
       "subs": {
         "": []
       }
@@ -5593,7 +5593,7 @@
       }
     },
     "@core/libassuan": {
-      "version": "3.0.0-1",
+      "version": "3.0.2-1",
       "subs": {
         "": []
       }
@@ -5792,7 +5792,7 @@
       }
     },
     "@core/libffi": {
-      "version": "3.8.1-2",
+      "version": "3.8.3-1",
       "subs": {
         "": [
           "ffi.3",
@@ -5817,7 +5817,7 @@
       }
     },
     "@core/libgpg-error": {
-      "version": "1.61-1",
+      "version": "1.62-1",
       "subs": {
         "": [
           "gpgrt-config.1"
@@ -5843,7 +5843,7 @@
       }
     },
     "@core/libksba": {
-      "version": "1.8.1-1",
+      "version": "1.9.1-1",
       "subs": {
         "": []
       }
@@ -6060,7 +6060,7 @@
       }
     },
     "@core/libpcap": {
-      "version": "1.11.0-1",
+      "version": "1.11.1-1",
       "subs": {
         "": [
           "pcap-config.1",
@@ -7129,7 +7129,7 @@
       }
     },
     "@core/luajit": {
-      "version": "2.1.1795687819+3bfb8fa-1",
+      "version": "2.1.1795877850+b82d612-1",
       "subs": {
         "": [
           "luajit.1"
@@ -12740,7 +12740,7 @@
       }
     },
     "@core/nss": {
-      "version": "3.134-2",
+      "version": "3.135-1",
       "subs": {
         "": [
           "certutil.1",
@@ -19779,7 +19779,7 @@
       }
     },
     "@core/openssl-3": {
-      "version": "3.5.9-1",
+      "version": "3.5.10-1",
       "subs": {
         "": []
       }
@@ -19800,7 +19800,7 @@
       }
     },
     "@core/pam": {
-      "version": "1.7.3-5",
+      "version": "1.7.4-1",
       "subs": {
         "": [
           "PAM.8",
@@ -21917,7 +21917,7 @@
       }
     },
     "@core/python/cryptography": {
-      "version": "50.0.2-2",
+      "version": "51.0.1-1",
       "subs": {
         "": []
       }
@@ -21929,7 +21929,7 @@
       }
     },
     "@core/python/docutils": {
-      "version": "0.23-1",
+      "version": "0.23.1-1",
       "subs": {
         "": []
       }
@@ -21941,7 +21941,7 @@
       }
     },
     "@core/python/fastjsonschema": {
-      "version": "2.21.2-1",
+      "version": "2.22.3-1",
       "subs": {
         "": []
       }
@@ -21965,13 +21965,13 @@
       }
     },
     "@core/python/hatchling": {
-      "version": "1.32.4-1",
+      "version": "1.33.0-1",
       "subs": {
         "": []
       }
     },
     "@core/python/idna": {
-      "version": "3.20-1",
+      "version": "3.21-1",
       "subs": {
         "": []
       }
@@ -21989,7 +21989,7 @@
       }
     },
     "@core/python/jaraco.collections": {
-      "version": "5.1.0-1",
+      "version": "5.2.1-1",
       "subs": {
         "": []
       }
@@ -22001,13 +22001,13 @@
       }
     },
     "@core/python/jaraco.functools": {
-      "version": "4.1.0-1",
+      "version": "4.6.0-1",
       "subs": {
         "": []
       }
     },
     "@core/python/jaraco.text": {
-      "version": "4.0.0-1",
+      "version": "4.3.0-1",
       "subs": {
         "": []
       }
@@ -22061,7 +22061,7 @@
       }
     },
     "@core/python/myst-parser": {
-      "version": "5.1.0-1",
+      "version": "5.2.0-1",
       "subs": {
         "": []
       }
@@ -22145,7 +22145,7 @@
       }
     },
     "@core/python/pytz": {
-      "version": "2026.1-1",
+      "version": "2026.6-1",
       "subs": {
         "": []
       }
@@ -22193,7 +22193,7 @@
       }
     },
     "@core/python/shtab": {
-      "version": "1.14.0-1",
+      "version": "1.14.1-1",
       "subs": {
         "": []
       }
@@ -22205,7 +22205,7 @@
       }
     },
     "@core/python/snowballstemmer": {
-      "version": "3.1.1-1",
+      "version": "3.2.1-1",
       "subs": {
         "": []
       }
@@ -24907,7 +24907,7 @@
       }
     },
     "@core/tpm2-tss": {
-      "version": "4.2.2-1",
+      "version": "4.2.3-1",
       "subs": {
         "": [
           "Tss2_TctiLdr_Finalize.3",
@@ -24990,7 +24990,7 @@
       }
     },
     "@core/uasm": {
-      "version": "2.57-1",
+      "version": "2.60-1",
       "subs": {
         "": []
       }
@@ -25278,7 +25278,7 @@
       }
     },
     "@core/vim": {
-      "version": "9.2.1202-2",
+      "version": "9.2.1453-1",
       "subs": {
         "": [
           "rview.1",
@@ -25297,7 +25297,7 @@
       }
     },
     "@core/which": {
-      "version": "2.25-4",
+      "version": "2.26-1",
       "subs": {
         "": [
           "which.1"
@@ -25424,7 +25424,7 @@
       }
     },
     "@core/xz": {
-      "version": "5.8.4-5",
+      "version": "5.8.5-1",
       "subs": {
         "": [
           "lzcat.1",
@@ -25513,7 +25513,7 @@
       }
     },
     "@extra/fastfetch": {
-      "version": "2.71.0-5",
+      "version": "2.72.0-1",
       "subs": {
         "": [
           "fastfetch.1"
@@ -25618,7 +25618,7 @@
       }
     },
     "@main/bat": {
-      "version": "0.26.1-1",
+      "version": "0.27.0-1",
       "subs": {
         "": [
           "bat.1"
@@ -25741,7 +25741,7 @@
       }
     },
     "@main/lazygit": {
-      "version": "0.66.3-1",
+      "version": "0.67.0-1",
       "subs": {
         "": []
       }
@@ -25761,7 +25761,7 @@
       }
     },
     "@main/neovim": {
-      "version": "0.12.6-2",
+      "version": "0.12.7-1",
       "subs": {
         "": [
           "nvim.1"
@@ -25901,7 +25901,7 @@
       }
     },
     "@main/zoxide": {
-      "version": "0.10.0-1",
+      "version": "0.11.0-1",
       "subs": {
         "": []
       }
@@ -25931,7 +25931,7 @@
       }
     },
     "@zillowe/distro-check": {
-      "version": "1.29.31-1",
+      "version": "1.29.42-1",
       "subs": {
         "": []
       }
@@ -25955,7 +25955,7 @@
       }
     },
     "@zillowe/mkparlex": {
-      "version": "2026.12.03.1-2",
+      "version": "2026.12.05.2-1",
       "subs": {
         "": []
       }
@@ -25967,7 +25967,7 @@
       }
     },
     "@zillowe/zbsdiff": {
-      "version": "1.6.6-2",
+      "version": "1.6.7-1",
       "subs": {
         "": [
           "zbsdiff.1",
@@ -25998,7 +25998,7 @@
       }
     },
     "@zillowe/zync": {
-      "version": "0.1.1-2",
+      "version": "0.1.2-1",
       "subs": {
         "": [
           "zync.1",
