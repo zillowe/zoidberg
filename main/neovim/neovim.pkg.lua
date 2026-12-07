@@ -8,7 +8,7 @@ metadata({
 	name = "neovim",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Fork of Vim aiming to improve user experience, plugins, and GUIs",
 	website = "https://neovim.io",
