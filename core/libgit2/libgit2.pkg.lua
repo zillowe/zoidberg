@@ -10,7 +10,7 @@ metadata({
 	version = version,
 	-- As in Arch Linux, whose earlier libgit2 versions had a larger number.
 	epoch = 1,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A linkable library for Git",
 	website = "https://libgit2.org/",
