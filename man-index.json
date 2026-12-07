@@ -347,7 +347,7 @@
       }
     },
     "@core/bpf": {
-      "version": "7.3.6-1",
+      "version": "7.3.8-1",
       "subs": {
         "": [
           "bpftool-btf.8",
@@ -619,7 +619,7 @@
       }
     },
     "@core/cracklib": {
-      "version": "2.10.3-1",
+      "version": "2.10.4-1",
       "subs": {
         "": [
           "FascistCheck.3",
@@ -1682,7 +1682,7 @@
       }
     },
     "@core/flex": {
-      "version": "2.7.16-1",
+      "version": "2.7.17-1",
       "subs": {
         "": [
           "flex.1"
@@ -5837,7 +5837,7 @@
       }
     },
     "@core/libinih": {
-      "version": "62-1",
+      "version": "63-1",
       "subs": {
         "": []
       }
@@ -6927,7 +6927,7 @@
       }
     },
     "@core/llhttp": {
-      "version": "9.3.1-1",
+      "version": "9.5.0-1",
       "subs": {
         "": []
       }
@@ -24950,7 +24950,7 @@
       }
     },
     "@core/tree-sitter-c": {
-      "version": "0.24.1-1",
+      "version": "0.24.2-1",
       "subs": {
         "": []
       }
@@ -24962,7 +24962,7 @@
       }
     },
     "@core/tree-sitter-markdown": {
-      "version": "0.5.3-1",
+      "version": "0.5.4-1",
       "subs": {
         "": []
       }
@@ -24980,7 +24980,7 @@
       }
     },
     "@core/tree-sitter-vimdoc": {
-      "version": "4.1.0-1",
+      "version": "4.3.0-1",
       "subs": {
         "": []
       }
@@ -25287,7 +25287,7 @@
       }
     },
     "@core/vim": {
-      "version": "9.2.1453-1",
+      "version": "9.2.1479-1",
       "subs": {
         "": [
           "rview.1",
@@ -25323,7 +25323,7 @@
       }
     },
     "@core/wpa_supplicant": {
-      "version": "2.12-2",
+      "version": "2.12.1-1",
       "subs": {
         "": [
           "eapol_test.8",
@@ -25336,7 +25336,7 @@
       }
     },
     "@core/xfsprogs": {
-      "version": "7.2.1-1",
+      "version": "7.3.0-1",
       "subs": {
         "": [
           "attr_list_by_handle.3",
@@ -25720,7 +25720,7 @@
       }
     },
     "@main/glab": {
-      "version": "1.135.0-1",
+      "version": "1.135.0-2",
       "subs": {
         "": []
       }
@@ -25750,7 +25750,7 @@
       }
     },
     "@main/lazygit": {
-      "version": "0.67.0-1",
+      "version": "0.67.0-2",
       "subs": {
         "": []
       }
@@ -25940,7 +25940,7 @@
       }
     },
     "@zillowe/distro-check": {
-      "version": "1.29.42-1",
+      "version": "1.29.44-1",
       "subs": {
         "": []
       }
@@ -25964,7 +25964,7 @@
       }
     },
     "@zillowe/mkparlex": {
-      "version": "2026.12.05.2-1",
+      "version": "2026.12.06.2-1",
       "subs": {
         "": []
       }
