@@ -2217,7 +2217,7 @@
     "@core/dash": {
       "repo": "core",
       "repo_type": "official",
-      "version": "0.5.13.5",
+      "version": "0.5.13.6",
       "epoch": 0,
       "revision": "1",
       "description": "POSIX compliant shell that aims to be as small as possible",

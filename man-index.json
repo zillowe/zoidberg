@@ -25770,7 +25770,7 @@
       }
     },
     "@main/neovim": {
-      "version": "0.12.7-1",
+      "version": "0.12.7-2",
       "subs": {
         "": [
           "nvim.1"
