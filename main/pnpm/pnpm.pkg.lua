@@ -13,7 +13,7 @@ metadata({
 	name = "pnpm",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Fast, disk space efficient package manager",
 	website = "https://pnpm.io/",
@@ -30,7 +30,9 @@ metadata({
 	},
 	bins = { "pnpm", "pnpx", "pn", "pnx" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: the host provides glibc, sqlite and zstd (their compat
+	-- tables), and in user or project scope it goes into the package store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	ci = {
 		-- A release Rust build of a large workspace.
@@ -41,13 +43,6 @@ metadata({
 	},
 	types = { "source" },
 	quiet = { "build" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "pnpm" },
-		hints = { dnf = "pnpm", pacman = "pnpm" },
-	},
 	tags = { "rust", "javascript", "package-manager", "node" },
 })
 
@@ -80,6 +75,16 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 -- As Arch Linux: the system SQLite and zstd, found with pkg-config, instead
@@ -87,6 +92,7 @@ dependencies({
 local opts = {
 	check = true,
 	env = {
+		DEST = stage_root(),
 		VER = version,
 		SHA512 = sha512,
 		LIBSQLITE3_SYS_USE_PKG_CONFIG = "1",
@@ -132,22 +138,32 @@ end
 
 function package()
 	-- As Arch Linux: pnpx runs `pnpm dlx`, pn and pnx are the short names,
-	-- and the profile scripts put pnpm's global commands ($PNPM_HOME/bin)
-	-- on PATH.
+	-- and in system scope the profile scripts put pnpm's global commands
+	-- ($PNPM_HOME/bin) on PATH.
 	cmd(
 		[[
 		cd "pnpm-$VER"
-		install -Dm755 target/release/pnpm "$ROOT/usr/bin/pnpm"
-		printf '#!/bin/sh\nexec /usr/bin/pnpm dlx "$@"\n' > pnpx
-		install -Dm755 pnpx "$ROOT/usr/bin/pnpx"
-		ln -s pnpm "$ROOT/usr/bin/pn"
-		ln -s pnpx "$ROOT/usr/bin/pnx"
-		install -Dm644 "$PKGLUADIR/files/pnpm.sh" "$ROOT/etc/profile.d/pnpm.sh"
-		install -Dm644 "$PKGLUADIR/files/pnpm.fish" \
-			"$ROOT/usr/share/fish/vendor_conf.d/pnpm.fish"
+		install -Dm755 target/release/pnpm "$DEST/usr/bin/pnpm"
+		# The pnpm next to it: /usr/bin's, or the package store's.
+		printf '#!/bin/sh\nexec "$(dirname "$0")/pnpm" dlx "$@"\n' > pnpx
+		install -Dm755 pnpx "$DEST/usr/bin/pnpx"
+		ln -s pnpm "$DEST/usr/bin/pn"
+		ln -s pnpx "$DEST/usr/bin/pnx"
 	]],
 		opts
 	)
+	-- System scope only: the profile scripts putting pnpm's global commands
+	-- on PATH.
+	if ZOI.scope == "system" then
+		cmd(
+			[[
+			install -Dm644 "$PKGLUADIR/files/pnpm.sh" "$ROOT/etc/profile.d/pnpm.sh"
+			install -Dm644 "$PKGLUADIR/files/pnpm.fish" \
+				"$ROOT/usr/share/fish/vendor_conf.d/pnpm.fish"
+		]],
+			opts
+		)
+	end
 
 	local src = "pnpm-" .. version
 	zshell(src .. "/gen/pnpm", "bash")
