@@ -8,7 +8,7 @@ metadata({
 	name = "cargo-edit",
 	repo = "main/rust",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Cargo subcommands to upgrade dependencies and set versions (cargo upgrade, cargo set-version)",
 	website = "https://github.com/killercup/cargo-edit",
@@ -25,16 +25,12 @@ metadata({
 	},
 	bins = { "cargo-upgrade", "cargo-set-version" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: the host provides glibc and the GCC runtime (their compat
+	-- tables); libssh2 and OpenSSL are installed privately where they are
+	-- missing. In user or project scope it goes into the store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "cargo-upgrade" },
-		hints = { pacman = "cargo-edit" },
-	},
 	tags = { "rust", "cargo", "cli" },
 })
 
@@ -63,13 +59,29 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
+-- Where the programs find libraries Zoi installed privately, relative to
+-- them (Zoi before 1.31 does not define ZOI.PRIVATE_RPATH).
+local private_rpath = ZOI.PRIVATE_RPATH or "$ORIGIN/../lib/zoi-private"
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
 	env = {
+		DEST = stage_root(),
 		VER = version,
 		SHA512 = sha512,
+		PRIVATE_RPATH = private_rpath,
 		-- As Arch Linux: the system libssh2.
 		LIBSSH2_SYS_USE_PKG_CONFIG = "1",
 	},
@@ -97,6 +109,9 @@ function build()
 	cmd(
 		[[
 		export CARGO_HOME="$PWD/cargo-home"
+		# Cargo hands the flag to the linker without a shell, so the
+		# $ORIGIN in it arrives intact.
+		export RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=-Wl,-rpath,$PRIVATE_RPATH"
 		cd "cargo-edit-$VER"
 		cargo build --release --locked --offline
 	]],
@@ -108,7 +123,7 @@ function package()
 	cmd(
 		[[
 		cd "cargo-edit-$VER"
-		install -Dm755 -t "$ROOT/usr/bin" target/release/cargo-upgrade target/release/cargo-set-version
+		install -Dm755 -t "$DEST/usr/bin" target/release/cargo-upgrade target/release/cargo-set-version
 	]],
 		opts
 	)

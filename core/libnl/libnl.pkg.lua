@@ -102,6 +102,9 @@ metadata({
 			"libnl-xfrm-3.so.200",
 		},
 		hints = { dnf = "libnl3 libnl3-cli", pacman = "libnl" },
+		-- Where the host lacks it, Zoi (1.31+) installs only its libraries,
+		-- privately (lib/zoi-private), for the programs that need them.
+		private = true,
 	},
 	backup = {
 		"${usrroot}/etc/libnl/classid",

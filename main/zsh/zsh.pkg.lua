@@ -7,7 +7,7 @@ metadata({
 	name = "zsh",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "A very advanced and programmable command interpreter (shell) for UNIX",
 	website = "https://www.zsh.org/",
@@ -27,16 +27,13 @@ metadata({
 	},
 	bins = { "zsh" },
 	scope = "system",
+	-- Portable, in system scope only: zsh loads its modules from the
+	-- /usr/lib/zsh it was configured with, which the package store is not.
+	-- The host provides glibc, gdbm, libcap, ncurses and pcre2 (their compat
+	-- tables).
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "zsh" },
-		hints = { dnf = "zsh", pacman = "zsh" },
-	},
 	backup = {
 		"${usrroot}/etc/zsh/zprofile",
 	},

@@ -10,7 +10,7 @@ metadata({
 	name = "7zip",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "File archiver for extremely high compression",
 	website = "https://www.7-zip.org",
@@ -28,16 +28,12 @@ metadata({
 	bins = { "7z", "7za", "7zr" },
 	provides = { "p7zip" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: it needs only glibc and the GCC runtime, which the host
+	-- provides (their compat tables). In user or project scope it goes into
+	-- the store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "7z" },
-		hints = { dnf = "7zip", pacman = "7zip" },
-	},
 })
 
 dependencies({
@@ -65,9 +61,22 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, FLATVER = flatver, SHA512 = sha512 } }
+local opts = {
+	check = true,
+	env = { DEST = stage_root(), VER = version, FLATVER = flatver, SHA512 = sha512 },
+}
 
 function prepare()
 	cmd(
@@ -112,16 +121,18 @@ function package()
 	cmd(
 		[[
 		cd "7zip-$VER"
-		install -Dt "$ROOT/usr/lib/7zip" \
+		install -Dt "$DEST/usr/lib/7zip" \
 			CPP/7zip/Bundles/Alone/b/g/7za \
 			CPP/7zip/Bundles/Alone7z/b/g/7zr \
 			CPP/7zip/Bundles/Format7zF/b/g/7z.so \
 			CPP/7zip/UI/Console/b/g/7z
-		install -D CPP/7zip/Bundles/SFXCon/b/g/7zCon "$ROOT/usr/lib/7zip/7zCon.sfx"
+		install -D CPP/7zip/Bundles/SFXCon/b/g/7zCon "$DEST/usr/lib/7zip/7zCon.sfx"
 
+		# The wrappers find the programs next to themselves, in the system
+		# or in the package store.
 		for prog in 7za 7zr 7z; do
-			printf '#!/bin/sh\nexec /usr/lib/7zip/%s "$@"\n' "$prog" |
-				install -D /dev/stdin "$ROOT/usr/bin/$prog"
+			printf '#!/bin/sh\nexec "$(dirname "$(readlink -f "$0")")/../lib/7zip/%s" "$@"\n' "$prog" |
+				install -D /dev/stdin "$DEST/usr/bin/$prog"
 		done
 	]],
 		opts
@@ -142,6 +153,8 @@ function test()
 		"$ROOT/usr/lib/7zip/7z" t -bd 7z-test.7z | grep -q 'Everything is Ok'
 		"$ROOT/usr/lib/7zip/7zr" l 7z-test.7z | grep -q 'hello.txt'
 		"$ROOT/usr/lib/7zip/7za" l 7z-test.7z | grep -q 'hello.txt'
+		# The wrapper finds the program relative to itself.
+		"$ROOT/usr/bin/7z" l 7z-test.7z | grep -q 'hello.txt'
 		rm -r 7z-test 7z-test.7z
 	]],
 		opts

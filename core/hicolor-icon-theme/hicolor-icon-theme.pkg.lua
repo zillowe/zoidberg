@@ -27,6 +27,11 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	-- Only the icon theme's directories: a host without it loses nothing a
+	-- program needs to run, so every host counts as providing it.
+	compat = {
+		hints = { dnf = "hicolor-icon-theme", pacman = "hicolor-icon-theme" },
+	},
 })
 
 dependencies({
