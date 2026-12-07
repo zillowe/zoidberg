@@ -28426,7 +28426,7 @@
     "@zillowe/zeno": {
       "repo": "zillowe",
       "repo_type": "official",
-      "version": "1.6.0",
+      "version": "1.6.1",
       "epoch": 0,
       "revision": "1",
       "description": "The typography system for the Zillowe Foundation",
