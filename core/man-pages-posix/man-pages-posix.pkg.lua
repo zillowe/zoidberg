@@ -15,7 +15,7 @@ metadata({
 	name = "man-pages-posix",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "POSIX.1-2017 man pages (sections 0p, 1p and 3p)",
 	website = "https://www.kernel.org/doc/man-pages/",
 	-- Reprinted from IEEE Std 1003.1-2017 with permission (POSIX-COPYRIGHT).

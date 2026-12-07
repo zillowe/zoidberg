@@ -8,7 +8,7 @@ metadata({
 	name = "man-pages",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Linux man pages",
 	website = "https://www.kernel.org/doc/man-pages/",
 	git = "https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git",
