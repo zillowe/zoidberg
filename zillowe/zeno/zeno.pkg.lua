@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.6.0"
+local version = ZOI.VERSION or "1.6.1"
 local url = "https://registry.npmjs.org/@zillowe/zeno/-/zeno-" .. version .. ".tgz"
 local archive = "zeno-" .. version .. ".tar.gz"
 
@@ -61,14 +61,14 @@ function prepare()
 	UTILS.DOWNLOAD(
 		url,
 		archive,
-		"sha512-788863d8168c37837c490100b5114456e6ff92df7b77a1db047b1e9a943f3c4b9893d8231839c70d26f35f98169c4f29f6d234f3cb6102f1ec0446f3c54741f2"
+		"sha512-ebf3329a727bed6f80eed17edede0cea97789c7b0626ca0f2e61a989fdde1d626568f4cd9ac7191161bc5a0bdf9c321196c58bccbe2d99a469902276d91f229c"
 	)
 	UTILS.EXTRACT(archive, "source")
 end
 
 function package()
 	local font_dir = get_font_dir()
-	-- Every font in the package's dist/ (1.6.0: 46, italics included).
+	-- Every font in the package's dist/ (1.6.1: 46, italics included).
 	local fonts = {
 		"ZenoFlairDisplayItalic.ttf",
 		"ZenoFlairDisplay.ttf",
