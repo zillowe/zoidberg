@@ -21768,7 +21768,7 @@
       "repo_type": "official",
       "version": "1.100.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Systems programming language focused on safety, speed and concurrency",
       "scope": "system",
       "scopes": [
