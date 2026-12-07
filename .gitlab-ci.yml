@@ -150,6 +150,8 @@ generate-child:
         ".linux-build:" \
         "  stage: build" \
         "  timeout: 3h" \
+        "  allow_failure:" \
+        "    exit_codes: [42]" \
         "  image: $PARLEX_IMAGE" \
         "  cache:" \
         '    key: "zoi-archives-$ZOI_BUILD_PLATFORM"' \
@@ -218,6 +220,10 @@ generate-child:
         '          if curl --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o "$OLD_ZPA_TMP" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PREV_VERSION}/${PREV_ZPA_NAME}"; then' \
         '            DELTA_SIGN_ARG=""; [ -n "$SIGN_KEY" ] && DELTA_SIGN_ARG="--sign $SIGN_KEY"' \
         '            zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Delta generation failed for $NEW_ZPA_NAME, continuing without .zdelta"' \
+        '            # Libraries the previous build had that this one drops, or that lost' \
+        '            # symbol versions: programs built against them stop starting (gpg' \
+        '            # after libassuan 3.0.2). Needs a Zoi with `package abi-diff`.' \
+        '            case "$NEW_ZPA_NAME" in *.debug.zpa) ;; *) if zoi package abi-diff --help >/dev/null 2>&1; then if zoi package abi-diff "$OLD_ZPA_TMP" "$NEW_ZPA" > abi-diff.out 2>&1; then ABI_STATUS=0; else ABI_STATUS=$?; fi; cat abi-diff.out; if [ "$ABI_STATUS" = 2 ]; then grep "^  " abi-diff.out >> abi-breaks.txt; fi; fi ;; esac' \
         '          else echo "No previous archive for $PREV_ZPA_NAME, skipping delta"; fi' \
         '          rm -f "$OLD_ZPA_TMP"' \
         '        done' \
@@ -248,6 +254,9 @@ generate-child:
         '          curl --request DELETE --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/${PACKAGE_ID}";' \
         '        fi;' \
         '      done' \
+        '      # After uploading: the build is fine, but its dependents need a rebuild.' \
+        '      # Exit 42 marks the job as passed with a warning (allow_failure).' \
+        '      if [ -s abi-breaks.txt ]; then echo; echo "ABI break: programs built against the previous ${PKG_REPO}/${PKG_NAME} will not start with this build:"; sort -u abi-breaks.txt; DEPENDENTS=$(grep -rlE --include="*.pkg.lua" "@${PKG_REPO}/${PKG_NAME}([\":@]|$)" . | grep -v "^./${PKG_REPO}/${PKG_NAME}/" | sed "s|^./||; s|/[^/]*\.pkg\.lua$||" | sort -u); if [ -n "$DEPENDENTS" ]; then echo "Rebuild these (bump their revision) against it:"; echo "$DEPENDENTS" | sed "s/^/  /"; else echo "No recipe in this registry depends on it."; fi; exit 42; fi' \
         "  artifacts:" \
         "    paths:" \
         "      - built_packages/*.hash" \
