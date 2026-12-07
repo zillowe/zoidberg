@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "4.1.0"
-local sha512 = "4b20a978ddb3e4220819211135b24bf0688c3edb68200bf10557382c870ee6bc85995854e88f164f6c74ed6bf5f44bb40a0d5afdb191babe4a5ee45e0af90cf7"
+local version = ZOI.VERSION or "4.3.0"
+local sha512 = "828a7a07f49be854ad1a4f1159d147892e231ac1cb18172bc663affaafb0c0075272dbd6d0bab82d46550551fa4db18acb9ebcc884b4118b8eb7646958bfb8f5"
 -- Upstream publishes no release tarball or signature (Arch Linux builds
--- the git tag); this is GitHub's archive of the v4.1.0 tag, pinned by
--- hash. The hash matches Gentoo's Manifest (sha512).
+-- the git tag); this is GitHub's archive of the v4.3.0 tag, pinned by
+-- hash. The hash matches Alpine Linux's APKBUILD (sha512).
 
 metadata({
 	name = "tree-sitter-vimdoc",

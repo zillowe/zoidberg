@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "0.5.3"
-local sha512 = "d88fb4af8248fc2befe0bdc69d4ad8b3b4bc90e2114a7c8e597c9ccc189f02d776ad8fbf989578eb0ab73c3410dde41732bce6cff2b5614511883439cf67dda5"
+local version = ZOI.VERSION or "0.5.4"
+local sha512 = "bebb0d7c1009962d2e168e1b29dfc45a9dcb24b62b4127d010e857e08d414e441627c6f1d41347d23e32d625541dc509f9e0bc19705818292e683f5fd10ffb0c"
 -- Upstream publishes no release tarball or signature (Arch Linux builds
--- the git tag); this is GitHub's archive of the v0.5.3 tag, pinned by
--- hash. The hash matches Gentoo's Manifest (sha512).
+-- the git tag); this is GitHub's archive of the v0.5.4 tag, pinned by
+-- hash. Hashed from a download: no distribution had this version yet.
 
 metadata({
 	name = "tree-sitter-markdown",

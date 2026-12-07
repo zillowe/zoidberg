@@ -1,16 +1,16 @@
-local version = ZOI.VERSION or "2.12"
-local sha512 = "5e996323fea2a5f6fefe4f2456481b9e8409adb5bf1d7a72d4489f3db2e3a968d6d9fe5cc0959b820f5b18faa330adb1245da98aad49631009609fbd0f447901"
+local version = ZOI.VERSION or "2.12.1"
+local sha512 = "85d2dca545b725cf1b4f5a97eea911ed2285944acb22f583a4ae8e504624dd68b67f252c5ff19303dff5a6e7d10d77471c9ae3df651fdecbe00ab250fb6837f0"
 -- Upstream signs releases with a DSA key (Jouni Malinen,
 -- EC4AA0A991A5F2464582D52D2B6EF432EFC895FA, as listed by Arch Linux) and
 -- SHA-1 signatures, which Zoi's signature policy (Sequoia's standard policy)
--- rejects. The release is pinned by the hash instead, which Gentoo's
--- Manifest lists.
+-- rejects. The release is pinned by the hash instead, which Alpine Linux's
+-- APKBUILD lists.
 
 metadata({
 	name = "wpa_supplicant",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A utility providing key negotiation for WPA wireless networks",
 	website = "https://w1.fi/wpa_supplicant/",

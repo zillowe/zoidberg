@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "62"
+local version = ZOI.VERSION or "63"
 local sha512 =
-	"206ddfaa55d29396c3a44f8d1dfcf578c5ebf892e81fe875cd6b4ec2af5cccf400ca13fc6585b6d8232bd122bd8aef7522bfc83898b5609b29c20bad9390ee02"
--- Upstream publishes no signature; this is GitHub's archive of the r62 tag
--- (the commit Arch Linux builds), pinned by hash. The hash matches Gentoo's
--- Manifest and Alpine Linux's APKBUILD (sha512).
+	"0aede2f2dbb70e6ee855743045d423a0f399c6361f84813be5b912ca84b4dfe40013857b91390d9b156f8bc53067582ea66e6c7de339f4b0fb7436b10143a059"
+-- Upstream publishes no signature; this is GitHub's archive of the r63 tag,
+-- pinned by hash. Arch Linux, Gentoo and Alpine Linux were still on r62
+-- when it was recorded, so the hash is from the downloaded archive.
 
 metadata({
 	name = "libinih",

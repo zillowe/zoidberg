@@ -1,11 +1,10 @@
-local version = ZOI.VERSION or "9.3.1"
-local sha512 = "725332e20aace7215c3cb7a4973e6fe72e6ed80c451c513c4caade0f8e5a276e0725733637fe30c6e3312a68fba3dcdad50ab2f17f52d4120dbecef970fa4e70"
--- Upstream publishes no signature. Arch Linux clones the v9.3.1 tag and
+local version = ZOI.VERSION or "9.5.0"
+local sha512 = "4b804780ad37364e7c2b58b6650d63a5b501cf15dbc85276e84ad7260620d5b94ea62fa355709d1a8246ddfd97b2bef25cacd82ffe50d09e5213cec5dd3f5ec8"
+-- Upstream publishes no signature. Arch Linux clones the v<version> tag and
 -- generates the C sources with npm (`make release`). Upstream publishes that
--- same generated tree as the release/v9.3.1 tag; this is GitHub's archive of
+-- same generated tree as the release/v9.5.0 tag; this is GitHub's archive of
 -- it (no npm, nor network access while building), pinned by hash.
--- Gentoo skipped 9.3.1; the hash matches FreeBSD's www/llhttp distinfo
--- (sha256) for this archive.
+-- The hash matches Gentoo's Manifest (sha512) for this archive.
 
 metadata({
 	name = "llhttp",
@@ -35,7 +34,7 @@ metadata({
 	-- On other systems the host's own package stands in for this
 	-- one (scripts/gen-compat.py, from the published file lists).
 	compat = {
-		libs = { "libllhttp.so.9.3" },
+		libs = { "libllhttp.so.9.5" },
 		hints = { pacman = "llhttp" },
 	},
 })

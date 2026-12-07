@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "2.10.3"
-local sha512 = "5a86116b888dd324d17495c3ccefb061bfc6b31a7dcebc394324d87878dec5dec268591f9d7ef30cf60f70df9ff3bbf3d891c60efc198dba80f83cc43a08273c"
+local version = ZOI.VERSION or "2.10.4"
+local sha512 = "43546027fb3269d9641bac0d2c5ea50d70e23494e9c00fa77d1404b3e17da9ce5f6a6fb03e84534a4915cf54bbf3c9723d9360cf25ba8abb70d837f7fa9052ab"
 -- The hash matches Gentoo's Manifest (sha512). Arch Linux builds the
 -- .tar.gz of the same release; upstream signs both, and the .tar.xz is
 -- smaller.

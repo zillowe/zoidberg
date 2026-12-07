@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "2.7.16"
-local sha512 = "4d9392ad8bc8a91574c5f16132d4eade7869dc211a8ef78212bc5aaab4b35d6bfd6547fc508bb42afe1611f8eace95cf962d9956b9436228e327f23c36e9c2dd"
+local version = ZOI.VERSION or "2.7.17"
+local sha512 = "b95771794817ea6283d265e8f823738622b7b55f27808d0f686e2e19eaa64382f69ce74e8fe523cc70bd1bc3c9a51f2c8fcf79d932963738cfe8ddff6ba1e879"
 -- Release signing key (Flex Releases), published with every upstream release
 -- and in the release announcement.
 local signing_key = "56D664C70CC2364CF5164914B7DFE8BB6C241FED"

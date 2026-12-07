@@ -1,6 +1,6 @@
-local version = ZOI.VERSION or "7.2.1"
+local version = ZOI.VERSION or "7.3.0"
 local sha512 =
-	"c8d0779b50cb06df17ef24be48e878649fd5aa5e789806cc965655e93d695fe5751d0e606f288accea6f7c673bf8647b8e8f8e12f420d50cbdede84de79634fc"
+	"870bd21240d4b8d28dca57293061e6544c4261c0253b7cda66e56f55e052f08442574e0805abc49f3dc6b9a149d29e526bab0d7e1473e56ba5d47ed714a868f2"
 -- Release signing key (Andrey Albershteyn), one of those Arch Linux lists.
 local signing_key = "AE1B2A9562721A6FC4307C1F46A7EA18AC33E108"
 

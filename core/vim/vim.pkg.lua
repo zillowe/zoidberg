@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "9.2.1453"
-local sha512 = "9ee2c702dff8afd3b7d5f00ba71fbab05df7d351870e41338698e5d8f4320d44f830b0897169d8140fd17efbc7eb631115ee5abd712f24a87c5e840229a0794e"
+local version = ZOI.VERSION or "9.2.1479"
+local sha512 = "f895e9f44193989f173f817a0481d1fa59dfc4f45d3df774046a2bc9af5e20beadc02f59a9dd88dea1c1f409ea0beed7bf5253c4979e080a83f1b8365c2562fc"
 -- Upstream publishes no release tarballs, only signed git tags; this is
 -- GitHub's archive of the tag, pinned by hash. Hashed from a download:
 -- Gentoo had not reached this patch level yet, and Arch builds the git tag.

@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "0.26.9"
-local sha512 = "65ba2302c418516518bef6bffdce0cec49eea00faf178e8aa57b18b6e6158efaf9841f34e7da087520333e2409c0d392ad4b71ff2b43e05a5f56dd5c64c07ec9"
+local version = ZOI.VERSION or "0.27.2"
+local sha512 = "6df0885813d9f3e7d1e71703dec2eb223c15eb4ec360e9d8eb1458dc12d0ba582db8d164fb39d1bcadbe6c8d38ce3bb26895208afe6affe6d697640831ace333"
 -- Upstream publishes no signed release: Arch Linux lists a PGP key (Amaan
 -- Qureshi, FCC13F47A6900D64239FF13BE67890ADC4227273, expired in 2024) but
--- the v0.26.9 release commit carries no signature. This is GitHub's archive
--- of the tag, pinned by hash. Its files are identical to the tag's, whose
--- `git archive` matches Arch Linux's b2 checksum.
+-- upstream publishes no signed release. This is GitHub's archive of the
+-- v0.27.2 tag, pinned by hash (no distribution had 0.27.2 when it was
+-- recorded; Alpine Linux's 0.27.1 hash is for the same kind of archive).
 
 -- As Arch Linux's tree-sitter pkgbase: `main` is the C library
 -- (libtree-sitter, Arch's tree-sitter) and `cli` the command line tool
@@ -46,7 +46,7 @@ metadata({
 	-- one (scripts/gen-compat.py, from the published file lists).
 	sub_compat = {
 		main = {
-			libs = { "libtree-sitter.so.0.26" },
+			libs = { "libtree-sitter.so.0.27" },
 			hints = { dnf = "libtree-sitter", pacman = "tree-sitter" },
 		},
 		cli = {
