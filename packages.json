@@ -26752,7 +26752,7 @@
       "repo_type": "official",
       "version": "0.12.7",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Fork of Vim aiming to improve user experience, plugins, and GUIs",
       "scope": "system",
       "scopes": [
