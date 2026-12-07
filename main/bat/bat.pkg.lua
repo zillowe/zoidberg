@@ -8,7 +8,7 @@ metadata({
 	name = "bat",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Cat clone with syntax highlighting and git integration",
 	website = "https://github.com/sharkdp/bat",
@@ -25,16 +25,14 @@ metadata({
 	},
 	bins = { "bat" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: the host provides glibc and the like (their compat tables);
+	-- libgit2 and oniguruma, which hosts often have under other library
+	-- names, are installed privately where they are missing, and bat finds
+	-- them through its RUNPATH. In user or project scope it goes into the
+	-- package store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "bat" },
-		hints = { dnf = "bat", pacman = "bat" },
-	},
 	tags = { "rust", "cli", "cat", "syntax-highlighting" },
 })
 
@@ -64,6 +62,20 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
+-- Where bat finds libraries Zoi installed privately, relative to it (Zoi
+-- before 1.31 does not define ZOI.PRIVATE_RPATH).
+local private_rpath = ZOI.PRIVATE_RPATH or "$ORIGIN/../lib/zoi-private"
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 -- As Arch Linux: bat links the system libgit2 and oniguruma instead of the
@@ -72,8 +84,10 @@ dependencies({
 local opts = {
 	check = true,
 	env = {
+		DEST = stage_root(),
 		VER = version,
 		SHA512 = sha512,
+		PRIVATE_RPATH = private_rpath,
 		LIBGIT2_NO_VENDOR = "1",
 		RUSTONIG_DYNAMIC_LIBONIG = "1",
 	},
@@ -101,6 +115,9 @@ function build()
 	cmd(
 		[[
 		export CARGO_HOME="$PWD/cargo-home"
+		# Cargo hands the flag to the linker without a shell, so the
+		# $ORIGIN in it arrives intact.
+		export RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=-Wl,-rpath,$PRIVATE_RPATH"
 		cd "bat-$VER"
 		cargo build --frozen --release
 	]],
@@ -115,7 +132,7 @@ function package()
 	cmd(
 		[[
 		cd "bat-$VER"
-		install -Dm755 target/release/bat "$ROOT/usr/bin/bat"
+		install -Dm755 target/release/bat "$DEST/usr/bin/bat"
 		mkdir -p gen
 		find target/release/build -name bat.1 -type f -exec install -Dm644 {} gen/bat.1 \;
 		find target/release/build -name bat.bash -type f -exec install -Dm644 {} gen/bat \;

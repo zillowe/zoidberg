@@ -41,6 +41,9 @@ metadata({
 	compat = {
 		libs = { "libgit2.so.1.9" },
 		hints = { dnf = "libgit2_1.9", pacman = "libgit2" },
+		-- Where the host lacks it, Zoi (1.31+) installs only its libraries,
+		-- privately (lib/zoi-private), for the programs that need them.
+		private = true,
 	},
 })
 

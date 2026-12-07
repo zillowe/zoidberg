@@ -36,6 +36,9 @@ metadata({
 	compat = {
 		libs = { "libllhttp.so.9.5" },
 		hints = { pacman = "llhttp" },
+		-- Where the host lacks it, Zoi (1.31+) installs only its libraries,
+		-- privately (lib/zoi-private), for the programs that need them.
+		private = true,
 	},
 })
 
