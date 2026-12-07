@@ -31,6 +31,9 @@ metadata({
 	compat = {
 		libs = { "libnsl.so.3" },
 		hints = { dnf = "libnsl2", pacman = "libnsl" },
+		-- Where the host lacks it, Zoi (1.31+) installs only its libraries,
+		-- privately (lib/zoi-private), for the programs that need them.
+		private = true,
 	},
 })
 

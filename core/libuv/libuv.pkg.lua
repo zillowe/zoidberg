@@ -37,6 +37,9 @@ metadata({
 	compat = {
 		libs = { "libuv.so.1" },
 		hints = { dnf = "libuv", pacman = "libuv" },
+		-- Where the host lacks it, Zoi (1.31+) installs only its libraries,
+		-- privately (lib/zoi-private), for the programs that need them.
+		private = true,
 	},
 })
 
