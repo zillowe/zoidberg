@@ -1,9 +1,10 @@
 local version = ZOI.VERSION or "710"
 local sha512 = "e278fb1ffbfd95c801ae7f8d8e5b442ef25c7828bb7355efd9b6020b2ee3c94e61bae2291062e815c1e22efcf9c4ddc33fbc85cec38023f8cf4f03991c68a335"
 -- Upstream signs releases (key AE27252BD6846E7D6EAE1DD6F153A7C833235259, Mark Nudelman),
--- but the key is only bound with SHA-1 self-signatures, which Zoi's
--- verifier rejects. The signature was checked with gpg when this hash was
--- recorded; the pinned hash is the trust anchor.
+-- but the signatures are made with SHA-1 (and the key is bound only with
+-- SHA-1 self-signatures), which Zoi's verifier (Sequoia's standard policy)
+-- rejects. The signature was checked with gpg when this hash was recorded;
+-- the pinned hash is the trust anchor.
 
 metadata({
 	name = "less",

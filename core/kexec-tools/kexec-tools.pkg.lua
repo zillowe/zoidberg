@@ -2,6 +2,10 @@ local version = ZOI.VERSION or "2.0.32"
 local sha512 = "60f120f8e46b9fb5dcf5a5b344ee8b303878ba9f71d58a3eefa1c9f044a6a2192b285154b738970263384c6e7281a854cd48a185334c08141aa4e6cf08230654"
 -- The hash matches Gentoo's Manifest (Arch Linux builds the signed git tag;
 -- this is the release tarball, with its configure script).
+-- kernel.org signs the uncompressed tar (kexec-tools-<v>.tar.sign, key
+-- E27CD9A1F5ACC2FF4BFE7285D7CF64696A374FBE, Simon Horman), but the key is
+-- only bound with SHA-1 self-signatures, which Zoi's verifier (Sequoia's
+-- standard policy) rejects; the pinned hash is the trust anchor.
 
 metadata({
 	name = "kexec-tools",
