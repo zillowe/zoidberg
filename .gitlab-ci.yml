@@ -223,7 +223,12 @@ generate-child:
         '            # Libraries the previous build had that this one drops, or that lost' \
         '            # symbol versions: programs built against them stop starting (gpg' \
         '            # after libassuan 3.0.2). Needs a Zoi with `package abi-diff`.' \
-        '            case "$NEW_ZPA_NAME" in *.debug.zpa) ;; *) if zoi package abi-diff --help >/dev/null 2>&1; then if zoi package abi-diff "$OLD_ZPA_TMP" "$NEW_ZPA" > abi-diff.out 2>&1; then ABI_STATUS=0; else ABI_STATUS=$?; fi; cat abi-diff.out; if [ "$ABI_STATUS" = 2 ]; then grep "^  " abi-diff.out >> abi-breaks.txt; fi; fi ;; esac' \
+        '            # A rebuild of an already published version compares with that' \
+        '            # build: its dependents were built against it, not the older version.' \
+        '            ABI_OLD="$OLD_ZPA_TMP"; SAME_ZPA_TMP=$(mktemp --suffix=.zpa 2>/dev/null || mktemp /tmp/same-XXXXXX.zpa)' \
+        '            if curl --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o "$SAME_ZPA_TMP" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PKG_VERSION}/${NEW_ZPA_NAME}"; then ABI_OLD="$SAME_ZPA_TMP"; fi' \
+        '            case "$NEW_ZPA_NAME" in *.debug.zpa) ;; *) if zoi package abi-diff --help >/dev/null 2>&1; then if zoi package abi-diff "$ABI_OLD" "$NEW_ZPA" > abi-diff.out 2>&1; then ABI_STATUS=0; else ABI_STATUS=$?; fi; cat abi-diff.out; if [ "$ABI_STATUS" = 2 ]; then grep "^  " abi-diff.out >> abi-breaks.txt; fi; fi ;; esac' \
+        '            rm -f "$SAME_ZPA_TMP"' \
         '          else echo "No previous archive for $PREV_ZPA_NAME, skipping delta"; fi' \
         '          rm -f "$OLD_ZPA_TMP"' \
         '        done' \
@@ -628,7 +633,9 @@ generate-child:
           '      # A package this pipeline rebuilds is not published yet, so installing' \
           '      # @core/base:dev would fail on it; the next pipeline fills the cache.' \
           '      # Exit 3 (not success), so GitLab keeps the previous cache.' \
-          '      PLANNED=$(zoi --root "$ROOT" install @core/base:dev --scope system --yes --dry-run --plan-json 2>/dev/null | sed -n "/^{/,\$p" | jq -r ".packages[] | \"\\(.repo)/\\(.name)\"" 2>/dev/null | sort -u)' \
+          '      # A failed plan shows why (it used to exit 1 without a word).' \
+          '      if ! zoi --root "$ROOT" install @core/base:dev --scope system --yes --dry-run --plan-json > plan.out 2> plan.err; then cat plan.err; echo "Planning @core/base:dev failed"; exit 1; fi' \
+          '      PLANNED=$(sed -n "/^{/,\$p" plan.out | jq -r ".packages[] | \"\\(.repo)/\\(.name)\"" | sort -u)' \
           '      for P in $CHANGED_PACKAGES; do if printf "%s\n" "$PLANNED" | grep -qxF "$P"; then echo "Skipping: this pipeline rebuilds $P, which @core/base:dev installs; keeping the previous cache."; exit 3; fi; done' \
           '      zoi --root "$ROOT" install @core/base:dev --scope system --yes' \
           '      du -sh .zoi-cache' \
