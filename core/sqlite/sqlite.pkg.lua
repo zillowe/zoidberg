@@ -32,7 +32,6 @@ metadata({
 		website = "https://www.sqlite.org/",
 	},
 	bins = {
-		"dbdump",
 		"dbhash",
 		"dbtotxt",
 		"index_usage",
@@ -202,7 +201,7 @@ function build()
 		sed -i 's/$(B.cc) -o \$@ $(TOP)\/tool\/lemon.c/$(B.cc) $(LDFLAGS) -o $@ $(TOP)\/tool\/lemon.c/' main.mk
 		sed -i -e 's/$(LDFLAGS.libsqlite3)/ -Wl,-O1,--as-needed \0/g' main.mk
 		make -j"$(nproc)"
-		make -j"$(nproc)" dbdump dbhash dbtotxt index_usage showdb showjournal showshm \
+		make -j"$(nproc)" dbhash dbtotxt index_usage showdb showjournal showshm \
 			showstat4 showwal sqldiff sqlite3_analyzer sqlite3_expert sqlite3_rsync sqltclsh
 		touch "$BUILD_DIR/.zoi-built"
 	]],
@@ -269,7 +268,7 @@ function package(args)
 			done
 			find "$ROOT/usr/lib" -mindepth 1 -type d -empty -delete
 			cd "sqlite-src-$SRCVER"
-			install -m755 dbdump dbhash dbtotxt index_usage showdb showjournal showshm \
+			install -m755 dbhash dbtotxt index_usage showdb showjournal showshm \
 				showstat4 showwal sqldiff sqlite3_expert sqlite3_rsync "$ROOT/usr/bin/"
 			install -dm755 "$ROOT/usr/share/man/man1"
 			install -m644 sqlite3.1 "$ROOT/usr/share/man/man1/"
