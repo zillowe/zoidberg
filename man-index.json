@@ -25479,7 +25479,7 @@
       }
     },
     "@core/zoi": {
-      "version": "1.30.1-1",
+      "version": "1.31.0-1",
       "subs": {
         "main": [
           "zoi-lua.5",
@@ -25621,7 +25621,7 @@
       }
     },
     "@main/7zip": {
-      "version": "26.06-1",
+      "version": "26.06-2",
       "subs": {
         "": []
       }
@@ -25643,7 +25643,7 @@
       }
     },
     "@main/btop": {
-      "version": "1.4.8-1",
+      "version": "1.4.8-2",
       "subs": {
         "": [
           "btop.1"
@@ -25651,7 +25651,7 @@
       }
     },
     "@main/eza": {
-      "version": "0.23.5-2",
+      "version": "0.23.5-3",
       "subs": {
         "": [
           "eza.1",
@@ -25726,7 +25726,7 @@
       }
     },
     "@main/htop": {
-      "version": "3.5.3-1",
+      "version": "3.5.3-2",
       "subs": {
         "": [
           "htop.1"
@@ -25842,7 +25842,7 @@
       }
     },
     "@main/tmux": {
-      "version": "3.8-1",
+      "version": "3.8-2",
       "subs": {
         "": [
           "tmux.1"
@@ -25916,7 +25916,7 @@
       }
     },
     "@main/zsh": {
-      "version": "5.9.2-2",
+      "version": "5.9.2-3",
       "subs": {
         "": [
           "zsh.1",
@@ -25940,7 +25940,7 @@
       }
     },
     "@zillowe/distro-check": {
-      "version": "1.30.1-1",
+      "version": "1.31.0-1",
       "subs": {
         "": []
       }

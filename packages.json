@@ -6225,7 +6225,13 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "freedesktop.org"
+      "author": "freedesktop.org",
+      "compat": {
+        "hints": {
+          "dnf": "hicolor-icon-theme",
+          "pacman": "hicolor-icon-theme"
+        }
+      }
     },
     "@core/hwdata": {
       "repo": "core",
@@ -8316,7 +8322,8 @@
         "hints": {
           "dnf": "libevent",
           "pacman": "libevent"
-        }
+        },
+        "private": true
       }
     },
     "@core/libffi": {
@@ -8372,7 +8379,7 @@
     "@core/libgcrypt": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.12.4",
+      "version": "1.12.5",
       "epoch": 0,
       "revision": "1",
       "description": "General purpose cryptographic library based on the code from GnuPG",
@@ -8493,7 +8500,8 @@
         "hints": {
           "dnf": "libgit2_1.9",
           "pacman": "libgit2"
-        }
+        },
+        "private": true
       }
     },
     "@core/libgpg-error": {
@@ -8720,7 +8728,7 @@
     "@core/libksba": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.9.1",
+      "version": "1.9.2",
       "epoch": 0,
       "revision": "1",
       "description": "Library for working with X.509 certificates, CMS data and related objects",
@@ -8824,7 +8832,8 @@
         "hints": {
           "dnf": "libluv",
           "pacman": "libluv"
-        }
+        },
+        "private": true
       }
     },
     "@core/libmd": {
@@ -9519,7 +9528,8 @@
         "hints": {
           "dnf": "libnl3 libnl3-cli",
           "pacman": "libnl"
-        }
+        },
+        "private": true
       }
     },
     "@core/libnsl": {
@@ -9574,7 +9584,8 @@
         "hints": {
           "dnf": "libnsl2",
           "pacman": "libnsl"
-        }
+        },
+        "private": true
       }
     },
     "@core/libpcap": {
@@ -9938,7 +9949,8 @@
         "hints": {
           "dnf": "libssh2",
           "pacman": "libssh2"
-        }
+        },
+        "private": true
       }
     },
     "@core/libtasn1": {
@@ -10477,7 +10489,8 @@
         "hints": {
           "dnf": "libutempter",
           "pacman": "libutempter"
-        }
+        },
+        "private": true
       }
     },
     "@core/libuv": {
@@ -10531,7 +10544,8 @@
         "hints": {
           "dnf": "libuv",
           "pacman": "libuv"
-        }
+        },
+        "private": true
       }
     },
     "@core/libverto": {
@@ -11197,7 +11211,8 @@
         ],
         "hints": {
           "pacman": "llhttp"
-        }
+        },
+        "private": true
       }
     },
     "@core/llvm": {
@@ -11958,7 +11973,8 @@
         "hints": {
           "dnf": "luajit",
           "pacman": "luajit"
-        }
+        },
+        "private": true
       }
     },
     "@core/lvm2": {
@@ -13983,7 +13999,8 @@
         "hints": {
           "dnf": "oniguruma",
           "pacman": "oniguruma"
-        }
+        },
+        "private": true
       }
     },
     "@core/openldap": {
@@ -14223,7 +14240,8 @@
         "hints": {
           "dnf": "openssl-libs",
           "pacman": "openssl"
-        }
+        },
+        "private": true
       }
     },
     "@core/openssl-3": {
@@ -22346,9 +22364,9 @@
     "@core/sqlite": {
       "repo": "core",
       "repo_type": "official",
-      "version": "3.54.1",
+      "version": "3.55.0",
       "epoch": 0,
-      "revision": "6",
+      "revision": "1",
       "description": "A C library that implements an SQL database engine",
       "scope": "system",
       "scopes": [
@@ -23280,7 +23298,8 @@
           "hints": {
             "dnf": "libtree-sitter",
             "pacman": "tree-sitter"
-          }
+          },
+          "private": true
         }
       }
     },
@@ -23744,7 +23763,8 @@
         "hints": {
           "dnf": "unibilium",
           "pacman": "unibilium"
-        }
+        },
+        "private": true
       }
     },
     "@core/unixodbc": {
@@ -23997,7 +24017,8 @@
         "hints": {
           "dnf": "utf8proc",
           "pacman": "libutf8proc"
-        }
+        },
+        "private": true
       }
     },
     "@core/util-linux": {
@@ -24265,7 +24286,7 @@
     "@core/vim": {
       "repo": "core",
       "repo_type": "official",
-      "version": "9.2.1479",
+      "version": "9.2.1490",
       "epoch": 0,
       "revision": "1",
       "description": "Vi Improved, a highly configurable, improved version of the vi text editor",
@@ -24520,7 +24541,7 @@
     "@core/wpa_supplicant": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.12.1",
+      "version": "2.12.2",
       "epoch": 0,
       "revision": "1",
       "description": "A utility providing key negotiation for WPA wireless networks",
@@ -25871,11 +25892,13 @@
       "repo_type": "official",
       "version": "26.06",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "File archiver for extremely high compression",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -25915,27 +25938,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Igor Pavlov",
-      "compat": {
-        "commands": [
-          "7z"
-        ],
-        "hints": {
-          "dnf": "7zip",
-          "pacman": "7zip"
-        }
-      }
+      "author": "Igor Pavlov"
     },
     "@main/bat": {
       "repo": "main",
       "repo_type": "official",
       "version": "0.27.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Cat clone with syntax highlighting and git integration",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -25982,16 +25998,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "David Peter and the bat contributors",
-      "compat": {
-        "commands": [
-          "bat"
-        ],
-        "hints": {
-          "dnf": "bat",
-          "pacman": "bat"
-        }
-      }
+      "author": "David Peter and the bat contributors"
     },
     "@main/bottom": {
       "repo": "main",
@@ -26051,11 +26058,13 @@
       "repo_type": "official",
       "version": "1.4.8",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A monitor of system resources, bpytop ported to C++",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -26100,27 +26109,20 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Jakob P. Liljenberg (aristocratos)",
-      "compat": {
-        "commands": [
-          "btop"
-        ],
-        "hints": {
-          "dnf": "btop",
-          "pacman": "btop"
-        }
-      }
+      "author": "Jakob P. Liljenberg (aristocratos)"
     },
     "@main/eza": {
       "repo": "main",
       "repo_type": "official",
       "version": "0.23.5",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "A modern replacement for ls (community fork of exa)",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -26164,16 +26166,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The eza contributors",
-      "compat": {
-        "commands": [
-          "eza"
-        ],
-        "hints": {
-          "dnf": "eza",
-          "pacman": "eza"
-        }
-      }
+      "author": "The eza contributors"
     },
     "@main/fd": {
       "repo": "main",
@@ -26397,11 +26390,13 @@
       "repo_type": "official",
       "version": "3.5.3",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Interactive process viewer",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -26448,16 +26443,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Hisham Muhammad and the htop contributors",
-      "compat": {
-        "commands": [
-          "htop"
-        ],
-        "hints": {
-          "dnf": "htop",
-          "pacman": "htop"
-        }
-      }
+      "author": "Hisham Muhammad and the htop contributors"
     },
     "@main/hyperfine": {
       "repo": "main",
@@ -26752,11 +26738,13 @@
       "repo_type": "official",
       "version": "0.12.7",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Fork of Vim aiming to improve user experience, plugins, and GUIs",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -26766,20 +26754,12 @@
           "zoi:@core/glibc",
           "zoi:@core/gcc:libgcc",
           "zoi:@core/libluv",
+          "zoi:@core/libnsl",
           "zoi:@core/libuv",
-          "zoi:@core/libvterm",
-          "zoi:@core/lua51/lpeg",
           "zoi:@core/luajit",
-          "zoi:@core/msgpack-c",
           "zoi:@core/tree-sitter:main",
           "zoi:@core/unibilium",
-          "zoi:@core/utf8proc",
-          "zoi:@core/tree-sitter-c",
-          "zoi:@core/tree-sitter-lua",
-          "zoi:@core/tree-sitter-markdown",
-          "zoi:@core/tree-sitter-query",
-          "zoi:@core/tree-sitter-vim",
-          "zoi:@core/tree-sitter-vimdoc"
+          "zoi:@core/utf8proc"
         ],
         "build": [
           {
@@ -26823,18 +26803,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Neovim contributors",
-      "compat": {
-        "commands": [
-          "nvim"
-        ],
-        "hints": {
-          "apt": "neovim",
-          "dnf": "neovim",
-          "pacman": "neovim",
-          "zypper": "neovim"
-        }
-      }
+      "author": "The Neovim contributors"
     },
     "@main/pass": {
       "repo": "main",
@@ -27133,11 +27102,13 @@
       "repo_type": "official",
       "version": "0.13.14",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Cargo subcommands to upgrade dependencies and set versions (cargo upgrade, cargo set-version)",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -27183,15 +27154,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Pascal Hertleif and the cargo-edit contributors",
-      "compat": {
-        "commands": [
-          "cargo-upgrade"
-        ],
-        "hints": {
-          "pacman": "cargo-edit"
-        }
-      }
+      "author": "Pascal Hertleif and the cargo-edit contributors"
     },
     "@main/rust/cargo-machete": {
       "repo": "main/rust",
@@ -27249,7 +27212,7 @@
     "@main/rust/rust-analyzer": {
       "repo": "main/rust",
       "repo_type": "official",
-      "version": "2026-11-30",
+      "version": "2026-12-07",
       "epoch": 0,
       "revision": "1",
       "description": "Rust compiler front-end for IDEs",
@@ -27434,11 +27397,13 @@
       "repo_type": "official",
       "version": "3.8",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Terminal multiplexer",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -27487,16 +27452,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Nicholas Marriott and the tmux contributors",
-      "compat": {
-        "commands": [
-          "tmux"
-        ],
-        "hints": {
-          "dnf": "tmux",
-          "pacman": "tmux"
-        }
-      }
+      "author": "Nicholas Marriott and the tmux contributors"
     },
     "@main/trash-cli": {
       "repo": "main",
@@ -27916,7 +27872,7 @@
       "repo_type": "official",
       "version": "5.9.2",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "A very advanced and programmable command interpreter (shell) for UNIX",
       "scope": "system",
       "scopes": [
@@ -27962,16 +27918,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Zsh Development Group",
-      "compat": {
-        "commands": [
-          "zsh"
-        ],
-        "hints": {
-          "dnf": "zsh",
-          "pacman": "zsh"
-        }
-      }
+      "author": "The Zsh Development Group"
     },
     "@zillowe/distro-check": {
       "repo": "zillowe",
