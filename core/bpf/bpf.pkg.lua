@@ -42,6 +42,7 @@ metadata({
 		commands = { "bpftool" },
 		hints = { dnf = "bpftool", pacman = "bpf" },
 	},
+	tags = { "c", "cli", "bpf", "kernel" },
 })
 
 dependencies({

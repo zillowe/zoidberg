@@ -58,6 +58,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/nilfs_cleanerd.conf",
 	},
+	tags = { "c", "cli", "filesystem", "nilfs" },
 })
 
 dependencies({

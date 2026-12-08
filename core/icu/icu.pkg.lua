@@ -59,6 +59,7 @@ metadata({
 		},
 		hints = { dnf = "libicu", pacman = "icu" },
 	},
+	tags = { "cpp", "library", "unicode", "i18n" },
 })
 
 dependencies({

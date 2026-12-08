@@ -36,6 +36,7 @@ metadata({
 		libs = { "libefiboot.so.1", "libefisec.so.1", "libefivar.so.1" },
 		hints = { dnf = "efivar-libs", pacman = "efivar" },
 	},
+	tags = { "c", "library", "cli", "efi", "boot" },
 })
 
 dependencies({

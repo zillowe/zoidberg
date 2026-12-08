@@ -31,6 +31,7 @@ metadata({
 		commands = { "hatchling" },
 		hints = { dnf = "python3-hatchling", pacman = "python-hatchling" },
 	},
+	tags = { "python", "library", "build-tool", "packaging" },
 })
 
 dependencies({

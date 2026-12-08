@@ -32,6 +32,7 @@ metadata({
 		libs = { "libffi.so.8" },
 		hints = { dnf = "libffi", pacman = "libffi" },
 	},
+	tags = { "c", "library", "ffi" },
 })
 
 dependencies({

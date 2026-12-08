@@ -37,6 +37,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/zsh/zprofile",
 	},
+	tags = { "c", "shell", "zsh" },
 })
 
 dependencies({

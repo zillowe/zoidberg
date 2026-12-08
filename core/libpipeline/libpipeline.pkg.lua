@@ -32,6 +32,7 @@ metadata({
 		libs = { "libpipeline.so.1" },
 		hints = { dnf = "libpipeline", pacman = "libpipeline" },
 	},
+	tags = { "c", "library", "process" },
 })
 
 dependencies({

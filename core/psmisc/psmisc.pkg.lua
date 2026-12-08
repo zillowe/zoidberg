@@ -40,6 +40,7 @@ metadata({
 		commands = { "fuser" },
 		hints = { dnf = "psmisc", pacman = "psmisc" },
 	},
+	tags = { "c", "cli", "process" },
 })
 
 dependencies({

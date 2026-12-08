@@ -32,6 +32,7 @@ metadata({
 		libs = { "libunistring.so.5" },
 		hints = { dnf = "libunistring", pacman = "libunistring" },
 	},
+	tags = { "c", "library", "unicode" },
 })
 
 dependencies({

@@ -33,6 +33,7 @@ metadata({
 		commands = { "asciidoc" },
 		hints = { dnf = "asciidoc", pacman = "asciidoc" },
 	},
+	tags = { "python", "cli", "documentation", "markup" },
 })
 
 dependencies({

@@ -31,6 +31,7 @@ metadata({
 		commands = { "docutils" },
 		hints = { dnf = "python3-docutils", pacman = "python-docutils" },
 	},
+	tags = { "python", "library", "documentation" },
 })
 
 dependencies({

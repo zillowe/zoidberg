@@ -31,6 +31,7 @@ metadata({
 		commands = { "setuptools-scm" },
 		hints = { dnf = "python3-setuptools_scm", pacman = "python-setuptools-scm" },
 	},
+	tags = { "python", "library", "build-tool", "version" },
 })
 
 dependencies({

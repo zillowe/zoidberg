@@ -35,6 +35,7 @@ metadata({
 		commands = { "sqfscat" },
 		hints = { dnf = "squashfs-tools", pacman = "squashfs-tools" },
 	},
+	tags = { "c", "cli", "filesystem", "squashfs" },
 })
 
 dependencies({

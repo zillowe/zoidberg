@@ -91,6 +91,7 @@ metadata({
 	},
 	sub_packages = { "main", "devel" },
 	main_subs = { "main" },
+	tags = { "c", "library", "glib" },
 })
 
 dependencies({

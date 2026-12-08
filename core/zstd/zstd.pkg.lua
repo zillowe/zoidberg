@@ -32,6 +32,7 @@ metadata({
 		libs = { "libzstd.so.1" },
 		hints = { dnf = "libzstd", apt = "libzstd1", pacman = "zstd", zypper = "libzstd1" },
 	},
+	tags = { "c", "library", "cli", "compression" },
 })
 
 dependencies({

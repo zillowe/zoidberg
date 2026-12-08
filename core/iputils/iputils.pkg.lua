@@ -38,6 +38,7 @@ metadata({
 		commands = { "ping" },
 		hints = { dnf = "iputils", pacman = "iputils" },
 	},
+	tags = { "c", "cli", "networking" },
 })
 
 dependencies({

@@ -45,6 +45,7 @@ metadata({
 		commands = { "dosfsck" },
 		hints = { dnf = "dosfstools", pacman = "dosfstools" },
 	},
+	tags = { "c", "cli", "filesystem", "fat" },
 })
 
 dependencies({

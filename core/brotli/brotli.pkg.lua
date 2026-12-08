@@ -40,6 +40,7 @@ metadata({
 	},
 	sub_packages = { "main", "python" },
 	main_subs = { "main" },
+	tags = { "c", "library", "cli", "compression" },
 })
 
 dependencies({

@@ -35,6 +35,7 @@ metadata({
 		libs = { "libpcap.so.1" },
 		hints = { dnf = "libpcap", pacman = "libpcap" },
 	},
+	tags = { "c", "library", "packet-capture", "networking" },
 })
 
 dependencies({

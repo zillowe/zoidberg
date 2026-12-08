@@ -38,6 +38,7 @@ metadata({
 		commands = { "help2man" },
 		hints = { dnf = "help2man", pacman = "help2man" },
 	},
+	tags = { "perl", "cli", "documentation", "man" },
 })
 
 dependencies({

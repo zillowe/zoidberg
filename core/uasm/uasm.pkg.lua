@@ -35,6 +35,7 @@ metadata({
 		commands = { "uasm" },
 		hints = { pacman = "uasm" },
 	},
+	tags = { "c", "cli", "assembler" },
 })
 
 dependencies({

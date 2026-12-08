@@ -39,6 +39,7 @@ metadata({
 		commands = { "pinentry" },
 		hints = { dnf = "pinentry", pacman = "pinentry" },
 	},
+	tags = { "c", "cli", "gnupg", "password" },
 })
 
 dependencies({

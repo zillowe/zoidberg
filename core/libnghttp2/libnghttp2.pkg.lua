@@ -34,6 +34,7 @@ metadata({
 		libs = { "libnghttp2.so.14" },
 		hints = { dnf = "libnghttp2", pacman = "libnghttp2" },
 	},
+	tags = { "c", "library", "http", "networking" },
 })
 
 dependencies({

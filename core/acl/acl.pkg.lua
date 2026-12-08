@@ -34,6 +34,7 @@ metadata({
 		libs = { "libacl.so.1" },
 		hints = { dnf = "libacl", pacman = "acl" },
 	},
+	tags = { "c", "library", "cli", "filesystem", "acl" },
 })
 
 dependencies({

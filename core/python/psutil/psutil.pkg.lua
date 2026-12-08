@@ -30,6 +30,7 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	tags = { "python", "library", "process", "system-info" },
 })
 
 dependencies({

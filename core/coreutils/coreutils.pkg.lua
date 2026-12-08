@@ -137,6 +137,7 @@ metadata({
 		commands = { "ls", "install", "mktemp", "sha512sum" },
 		hints = { dnf = "coreutils", apt = "coreutils", pacman = "coreutils", zypper = "coreutils" },
 	},
+	tags = { "c", "cli", "coreutils" },
 })
 
 dependencies({

@@ -41,6 +41,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/mail.rc",
 	},
+	tags = { "c", "cli", "email" },
 })
 
 dependencies({

@@ -25,6 +25,7 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	tags = { "perl", "library", "i18n", "gettext" },
 })
 
 dependencies({

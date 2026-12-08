@@ -33,6 +33,7 @@ metadata({
 		commands = { "man" },
 		hints = { dnf = "man-db", pacman = "man-db" },
 	},
+	tags = { "c", "cli", "man", "documentation" },
 })
 
 dependencies({

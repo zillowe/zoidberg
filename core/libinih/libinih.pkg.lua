@@ -36,6 +36,7 @@ metadata({
 		libs = { "libINIReader.so.0", "libinih.so.0" },
 		hints = { dnf = "inih-cpp inih", pacman = "libinih" },
 	},
+	tags = { "c", "library", "ini", "parser" },
 })
 
 dependencies({

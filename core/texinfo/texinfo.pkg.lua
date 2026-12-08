@@ -43,6 +43,7 @@ metadata({
 		commands = { "info" },
 		hints = { dnf = "info", pacman = "texinfo" },
 	},
+	tags = { "perl", "cli", "documentation" },
 })
 
 dependencies({

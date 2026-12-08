@@ -33,6 +33,7 @@ metadata({
 		hints = { pacman = "libisl" },
 	},
 	provides = { "isl" },
+	tags = { "c", "library", "math", "compiler" },
 })
 
 dependencies({

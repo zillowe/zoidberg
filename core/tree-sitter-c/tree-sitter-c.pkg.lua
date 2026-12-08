@@ -36,6 +36,7 @@ metadata({
 		libs = { "libtree-sitter-c.so.15" },
 		hints = { pacman = "tree-sitter-c" },
 	},
+	tags = { "c", "library", "tree-sitter", "parser" },
 })
 
 -- As Arch Linux, no required runtime dependencies (the parser uses no

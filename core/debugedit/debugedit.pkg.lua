@@ -34,6 +34,7 @@ metadata({
 		commands = { "debugedit" },
 		hints = { dnf = "debugedit", pacman = "debugedit" },
 	},
+	tags = { "c", "cli", "elf", "debug" },
 })
 
 dependencies({

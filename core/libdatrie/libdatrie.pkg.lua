@@ -35,6 +35,7 @@ metadata({
 		hints = { dnf = "libdatrie", pacman = "libdatrie" },
 	},
 	provides = { "libdatrie.so" },
+	tags = { "c", "library", "trie" },
 })
 
 dependencies({

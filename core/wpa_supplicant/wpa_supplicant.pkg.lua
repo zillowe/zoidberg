@@ -36,6 +36,7 @@ metadata({
 		commands = { "wpa_supplicant" },
 		hints = { dnf = "wpa_supplicant", pacman = "wpa_supplicant" },
 	},
+	tags = { "c", "daemon", "wireless", "networking" },
 })
 
 dependencies({

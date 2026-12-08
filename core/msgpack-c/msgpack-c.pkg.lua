@@ -34,6 +34,7 @@ metadata({
 		libs = { "libmsgpack-c.so.2" },
 		hints = { dnf = "msgpack-c", pacman = "msgpack-c" },
 	},
+	tags = { "c", "library", "msgpack", "serialization" },
 })
 
 dependencies({

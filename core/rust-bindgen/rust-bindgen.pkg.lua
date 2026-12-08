@@ -35,6 +35,7 @@ metadata({
 		commands = { "bindgen" },
 		hints = { dnf = "bindgen-cli", pacman = "rust-bindgen" },
 	},
+	tags = { "rust", "cli", "build-tool", "ffi" },
 })
 
 dependencies({

@@ -31,6 +31,7 @@ metadata({
 		commands = { "shtab" },
 		hints = { dnf = "python3-shtab", pacman = "python-shtab" },
 	},
+	tags = { "python", "library", "completion" },
 })
 
 dependencies({

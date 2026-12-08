@@ -38,6 +38,7 @@ metadata({
 		libs = { "libfuse.so.2", "libulockmgr.so.1" },
 		hints = { dnf = "fuse-libs", pacman = "fuse2" },
 	},
+	tags = { "c", "library", "filesystem", "fuse" },
 })
 
 dependencies({

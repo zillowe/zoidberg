@@ -36,6 +36,7 @@ metadata({
 		libs = { "libngtcp2.so.16", "libngtcp2_crypto_ossl.so.0" },
 		hints = { dnf = "ngtcp2 ngtcp2-crypto-ossl", pacman = "libngtcp2" },
 	},
+	tags = { "c", "library", "quic", "networking" },
 })
 
 dependencies({

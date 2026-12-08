@@ -33,6 +33,7 @@ metadata({
 		commands = { "which" },
 		hints = { dnf = "which", pacman = "which" },
 	},
+	tags = { "c", "cli" },
 })
 
 dependencies({

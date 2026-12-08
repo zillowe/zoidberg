@@ -47,6 +47,7 @@ metadata({
 		libs = { "libproc2.so.1" },
 		hints = { dnf = "procps-ng", pacman = "procps-ng" },
 	},
+	tags = { "c", "cli", "process", "monitoring" },
 })
 
 dependencies({

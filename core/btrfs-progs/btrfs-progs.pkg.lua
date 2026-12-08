@@ -50,6 +50,7 @@ metadata({
 		libs = { "libbtrfs.so.0", "libbtrfsutil.so.1" },
 		hints = { dnf = "libbtrfs libbtrfsutil", pacman = "btrfs-progs" },
 	},
+	tags = { "c", "cli", "filesystem", "btrfs" },
 })
 
 dependencies({

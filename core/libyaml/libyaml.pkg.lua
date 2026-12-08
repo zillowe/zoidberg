@@ -34,6 +34,7 @@ metadata({
 		hints = { dnf = "libyaml", pacman = "libyaml" },
 	},
 	provides = { "libyaml.so" },
+	tags = { "c", "library", "yaml", "parser" },
 })
 
 dependencies({

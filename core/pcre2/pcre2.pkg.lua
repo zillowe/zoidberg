@@ -34,6 +34,7 @@ metadata({
 		libs = { "libpcre2-16.so.0", "libpcre2-32.so.0", "libpcre2-8.so.0", "libpcre2-posix.so.3" },
 		hints = { dnf = "pcre2-utf16 pcre2-utf32 pcre2", pacman = "pcre2" },
 	},
+	tags = { "c", "library", "regex" },
 })
 
 dependencies({

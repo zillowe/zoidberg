@@ -36,6 +36,7 @@ metadata({
 		commands = { "perl" },
 		hints = { dnf = "perl-interpreter", pacman = "perl" },
 	},
+	tags = { "c", "runtime", "interpreter", "perl" },
 })
 
 dependencies({

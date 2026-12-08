@@ -31,6 +31,7 @@ metadata({
 		commands = { "sgmlspl" },
 		hints = { dnf = "perl-SGMLSpm", pacman = "perl-sgmls" },
 	},
+	tags = { "perl", "library", "sgml", "parser" },
 })
 
 dependencies({

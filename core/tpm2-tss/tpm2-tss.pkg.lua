@@ -74,6 +74,7 @@ metadata({
 		"${usrroot}/etc/tpm2-tss/fapi-profiles/P_RSA2048SHA256.json",
 		"${usrroot}/etc/tpm2-tss/fapi-profiles/P_RSA3072SHA384.json",
 	},
+	tags = { "c", "library", "tpm", "security" },
 })
 
 dependencies({

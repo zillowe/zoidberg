@@ -61,6 +61,7 @@ metadata({
 	},
 	sub_packages = { "main", "cli" },
 	main_subs = { "main" },
+	tags = { "c", "library", "tree-sitter", "parser" },
 })
 
 dependencies({

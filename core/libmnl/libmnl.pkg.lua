@@ -32,6 +32,7 @@ metadata({
 		libs = { "libmnl.so.0" },
 		hints = { dnf = "libmnl", pacman = "libmnl" },
 	},
+	tags = { "c", "library", "netlink", "networking" },
 })
 
 dependencies({

@@ -34,6 +34,7 @@ metadata({
 		commands = { "xmlwf" },
 		hints = { dnf = "expat", pacman = "expat" },
 	},
+	tags = { "c", "library", "xml", "parser" },
 })
 
 dependencies({

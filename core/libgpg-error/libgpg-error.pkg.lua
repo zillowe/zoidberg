@@ -39,6 +39,7 @@ metadata({
 		libs = { "libgpg-error.so.0" },
 		hints = { dnf = "libgpg-error", pacman = "libgpg-error" },
 	},
+	tags = { "c", "library", "gnupg" },
 })
 
 dependencies({

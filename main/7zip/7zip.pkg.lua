@@ -34,6 +34,7 @@ metadata({
 	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
+	tags = { "cpp", "cli", "archive", "compression" },
 })
 
 dependencies({

@@ -43,6 +43,7 @@ metadata({
 		libs = { "libgpgme.so.45" },
 		hints = { dnf = "gpgme", pacman = "gpgme" },
 	},
+	tags = { "c", "library", "crypto", "pgp" },
 })
 
 dependencies({

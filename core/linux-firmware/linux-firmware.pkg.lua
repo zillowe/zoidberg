@@ -57,6 +57,7 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	zsa = false,
+	tags = { "firmware", "linux", "kernel" },
 })
 
 dependencies({

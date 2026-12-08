@@ -34,6 +34,7 @@ metadata({
 		libs = { "libltdl.so.7" },
 		hints = { dnf = "libtool-ltdl", pacman = "libtool" },
 	},
+	tags = { "shell", "build-tool", "autoconf" },
 })
 
 dependencies({

@@ -35,6 +35,7 @@ metadata({
 		commands = { "doxygen" },
 		hints = { dnf = "doxygen", pacman = "doxygen" },
 	},
+	tags = { "cpp", "cli", "documentation" },
 })
 
 dependencies({

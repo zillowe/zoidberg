@@ -37,6 +37,7 @@ metadata({
 		commands = { "hdparm" },
 		hints = { dnf = "hdparm", pacman = "hdparm" },
 	},
+	tags = { "c", "cli", "storage" },
 })
 
 dependencies({

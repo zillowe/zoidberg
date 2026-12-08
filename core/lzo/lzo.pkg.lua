@@ -35,6 +35,7 @@ metadata({
 		libs = { "liblzo2.so.2", "libminilzo.so.0" },
 		hints = { dnf = "lzo lzo-minilzo", pacman = "lzo" },
 	},
+	tags = { "c", "library", "compression" },
 })
 
 dependencies({

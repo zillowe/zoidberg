@@ -33,6 +33,7 @@ metadata({
 		commands = { "sed" },
 		hints = { dnf = "sed", pacman = "sed" },
 	},
+	tags = { "c", "cli", "text-processing" },
 })
 
 dependencies({

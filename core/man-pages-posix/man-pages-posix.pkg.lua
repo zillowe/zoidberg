@@ -34,6 +34,7 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	tags = { "documentation", "man", "posix" },
 })
 
 dependencies({

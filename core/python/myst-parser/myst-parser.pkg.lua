@@ -31,6 +31,7 @@ metadata({
 		commands = { "myst-inv" },
 		hints = { dnf = "python3-myst-parser", pacman = "python-myst-parser" },
 	},
+	tags = { "python", "library", "markdown", "sphinx" },
 })
 
 dependencies({

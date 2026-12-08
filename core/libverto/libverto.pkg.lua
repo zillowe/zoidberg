@@ -42,6 +42,7 @@ metadata({
 		libs = { "libverto-libevent.so.1", "libverto.so.1" },
 		hints = { dnf = "libverto-libevent libverto", pacman = "libverto" },
 	},
+	tags = { "c", "library", "event-loop" },
 })
 
 dependencies({

@@ -33,6 +33,7 @@ metadata({
 		commands = { "grep" },
 		hints = { dnf = "grep", pacman = "grep" },
 	},
+	tags = { "c", "cli", "grep", "search" },
 })
 
 dependencies({

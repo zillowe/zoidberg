@@ -40,6 +40,7 @@ metadata({
 	-- need Python (Arch Linux ships them in libxml2 itself).
 	sub_packages = { "main", "python" },
 	main_subs = { "main" },
+	tags = { "c", "library", "cli", "xml", "parser" },
 })
 
 dependencies({

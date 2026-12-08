@@ -36,6 +36,7 @@ metadata({
 		libs = { "libvterm.so.0" },
 		hints = { dnf = "libvterm", pacman = "libvterm" },
 	},
+	tags = { "c", "library", "terminal" },
 })
 
 dependencies({

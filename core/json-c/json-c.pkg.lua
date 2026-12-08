@@ -33,6 +33,7 @@ metadata({
 		libs = { "libjson-c.so.5" },
 		hints = { dnf = "json-c", pacman = "json-c" },
 	},
+	tags = { "c", "library", "json" },
 })
 
 dependencies({

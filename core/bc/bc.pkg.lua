@@ -33,6 +33,7 @@ metadata({
 		commands = { "bc" },
 		hints = { dnf = "bc", pacman = "bc" },
 	},
+	tags = { "c", "cli", "calculator" },
 })
 
 dependencies({

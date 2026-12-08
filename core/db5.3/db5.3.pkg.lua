@@ -30,6 +30,7 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	tags = { "c", "library", "database" },
 })
 
 dependencies({

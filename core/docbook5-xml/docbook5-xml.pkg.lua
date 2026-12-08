@@ -35,6 +35,7 @@ metadata({
 		commands = { "db4-entities.pl" },
 		hints = { dnf = "docbook5-schemas", pacman = "docbook5-xml" },
 	},
+	tags = { "data", "documentation", "xml" },
 })
 
 dependencies({

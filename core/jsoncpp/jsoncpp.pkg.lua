@@ -34,6 +34,7 @@ metadata({
 		hints = { pacman = "jsoncpp" },
 	},
 	provides = { "libjsoncpp.so" },
+	tags = { "cpp", "library", "json" },
 })
 
 dependencies({

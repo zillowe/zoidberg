@@ -51,6 +51,7 @@ metadata({
 		hints = { dnf = "rhash", pacman = "rhash" },
 	},
 	backup = { "${usrroot}/etc/rhashrc" },
+	tags = { "c", "library", "cli", "hash" },
 })
 
 dependencies({

@@ -35,6 +35,7 @@ metadata({
 		commands = { "find" },
 		hints = { dnf = "findutils", pacman = "findutils" },
 	},
+	tags = { "c", "cli", "find" },
 })
 
 dependencies({

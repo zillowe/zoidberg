@@ -37,6 +37,7 @@ metadata({
 		hints = { dnf = "rsync", pacman = "rsync" },
 	},
 	backup = { "${usrroot}/etc/rsyncd.conf" },
+	tags = { "c", "cli", "sync", "networking" },
 })
 
 dependencies({

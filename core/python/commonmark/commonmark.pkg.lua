@@ -32,6 +32,7 @@ metadata({
 		commands = { "cmark-py3" },
 		hints = { pacman = "python-commonmark" },
 	},
+	tags = { "python", "library", "markdown", "parser" },
 })
 
 dependencies({

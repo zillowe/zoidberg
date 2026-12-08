@@ -32,6 +32,7 @@ metadata({
 		commands = { "normalizer" },
 		hints = { dnf = "python3-charset-normalizer", pacman = "python-charset-normalizer" },
 	},
+	tags = { "python", "library", "encoding" },
 })
 
 dependencies({

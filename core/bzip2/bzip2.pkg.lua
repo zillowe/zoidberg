@@ -35,6 +35,7 @@ metadata({
 		libs = { "libbz2.so.1" },
 		hints = { dnf = "bzip2-libs", pacman = "bzip2" },
 	},
+	tags = { "c", "library", "cli", "compression" },
 })
 
 dependencies({

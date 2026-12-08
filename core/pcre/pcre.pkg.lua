@@ -51,6 +51,7 @@ metadata({
 		},
 		hints = { pacman = "pcre" },
 	},
+	tags = { "c", "library", "regex" },
 })
 
 dependencies({

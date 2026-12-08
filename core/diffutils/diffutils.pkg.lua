@@ -34,6 +34,7 @@ metadata({
 		commands = { "diff" },
 		hints = { dnf = "diffutils", pacman = "diffutils" },
 	},
+	tags = { "c", "cli", "diff" },
 })
 
 dependencies({

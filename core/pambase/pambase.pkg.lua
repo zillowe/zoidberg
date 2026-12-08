@@ -31,6 +31,7 @@ metadata({
 		"${usrroot}/etc/pam.d/system-services",
 		"${usrroot}/etc/pam.d/other",
 	},
+	tags = { "data", "config", "pam" },
 })
 
 local files = {

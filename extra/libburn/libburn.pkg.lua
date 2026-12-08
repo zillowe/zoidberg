@@ -38,6 +38,7 @@ metadata({
 		libs = { "libburn.so.4" },
 		hints = { dnf = "libburn", pacman = "libburn" },
 	},
+	tags = { "c", "library", "optical-disc" },
 })
 
 dependencies({

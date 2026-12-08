@@ -28,6 +28,7 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	provides = { "libfmt.so" },
+	tags = { "cpp", "library", "formatting" },
 })
 
 dependencies({

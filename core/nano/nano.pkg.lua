@@ -38,6 +38,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/nanorc",
 	},
+	tags = { "c", "cli", "editor" },
 })
 
 dependencies({

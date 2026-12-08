@@ -31,6 +31,7 @@ metadata({
 		commands = { "hatch-fancy-pypi-readme" },
 		hints = { dnf = "python3-hatch-fancy-pypi-readme", pacman = "python-hatch-fancy-pypi-readme" },
 	},
+	tags = { "python", "library", "build-tool", "packaging" },
 })
 
 dependencies({

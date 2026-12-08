@@ -61,6 +61,7 @@ metadata({
 	},
 	sub_packages = { "main", "utils" },
 	main_subs = { "main" },
+	tags = { "documentation", "man", "linux" },
 })
 
 dependencies({

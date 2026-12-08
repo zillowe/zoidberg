@@ -38,6 +38,7 @@ metadata({
 		libs = { "libfuse3.so.4" },
 		hints = { dnf = "fuse3-libs", pacman = "fuse3" },
 	},
+	tags = { "c", "library", "filesystem", "fuse" },
 })
 
 dependencies({

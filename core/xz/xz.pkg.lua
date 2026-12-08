@@ -55,6 +55,7 @@ metadata({
 		libs = { "liblzma.so.5" },
 		hints = { dnf = "xz-libs", apt = "liblzma5", pacman = "xz", zypper = "liblzma5" },
 	},
+	tags = { "c", "library", "cli", "compression" },
 })
 
 dependencies({

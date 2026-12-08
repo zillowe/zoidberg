@@ -36,6 +36,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/logrotate.conf",
 	},
+	tags = { "c", "cli", "logging" },
 })
 
 dependencies({

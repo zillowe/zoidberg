@@ -41,6 +41,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/whois.conf",
 	},
+	tags = { "c", "cli", "networking" },
 })
 
 dependencies({

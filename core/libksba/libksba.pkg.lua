@@ -37,6 +37,7 @@ metadata({
 		libs = { "libksba.so.8" },
 		hints = { dnf = "libksba", pacman = "libksba" },
 	},
+	tags = { "c", "library", "x509", "crypto" },
 })
 
 dependencies({

@@ -35,6 +35,7 @@ metadata({
 		hints = { dnf = "check", pacman = "check" },
 	},
 	provides = { "libcheck.so" },
+	tags = { "c", "library", "testing" },
 })
 
 dependencies({

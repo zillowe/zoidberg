@@ -37,6 +37,7 @@ metadata({
 		libs = { "libdevmapper-event.so.1.02", "libdevmapper.so.1.02" },
 		hints = { dnf = "device-mapper-event-libs device-mapper-libs", pacman = "device-mapper" },
 	},
+	tags = { "c", "library", "cli", "storage" },
 })
 
 dependencies({

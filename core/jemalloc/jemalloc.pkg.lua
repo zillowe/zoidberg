@@ -38,6 +38,7 @@ metadata({
 		libs = { "libjemalloc.so.2" },
 		hints = { dnf = "jemalloc", pacman = "jemalloc" },
 	},
+	tags = { "c", "library", "memory-allocator" },
 })
 
 dependencies({

@@ -63,6 +63,7 @@ metadata({
 		"${usrroot}/etc/iproute2/rt_scopes",
 		"${usrroot}/etc/iproute2/rt_tables",
 	},
+	tags = { "c", "cli", "networking" },
 })
 
 dependencies({

@@ -40,6 +40,7 @@ metadata({
 		commands = { "vi" },
 		hints = { dnf = "vim-minimal" },
 	},
+	tags = { "c", "cli", "editor", "vi" },
 })
 
 dependencies({

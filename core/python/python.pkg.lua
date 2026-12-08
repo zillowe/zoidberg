@@ -47,6 +47,7 @@ metadata({
 		libs = { "libpython3.14.so.1.0" },
 		hints = { dnf = "python3.14-libs", pacman = "python" },
 	},
+	tags = { "c", "runtime", "interpreter", "python" },
 })
 
 dependencies({

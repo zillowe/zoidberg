@@ -43,6 +43,7 @@ metadata({
 		libs = { "libhogweed.so.7", "libnettle.so.9" },
 		hints = { dnf = "nettle", pacman = "nettle" },
 	},
+	tags = { "c", "library", "crypto" },
 })
 
 dependencies({

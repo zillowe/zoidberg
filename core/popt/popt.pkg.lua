@@ -32,6 +32,7 @@ metadata({
 		libs = { "libpopt.so.0" },
 		hints = { dnf = "popt", pacman = "popt" },
 	},
+	tags = { "c", "library", "cli-parser" },
 })
 
 dependencies({

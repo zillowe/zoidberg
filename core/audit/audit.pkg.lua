@@ -92,6 +92,7 @@ metadata({
 			"${usrroot}/etc/audit/plugins.d/audispd-zos-remote.conf",
 		},
 	},
+	tags = { "c", "daemon", "library", "security", "audit" },
 })
 
 dependencies({

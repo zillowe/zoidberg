@@ -36,6 +36,7 @@ metadata({
 		commands = { "bison" },
 		hints = { dnf = "bison", pacman = "bison" },
 	},
+	tags = { "c", "build-tool", "parser" },
 })
 
 dependencies({

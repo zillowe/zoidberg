@@ -47,6 +47,7 @@ metadata({
 		commands = { "gzip" },
 		hints = { dnf = "gzip", pacman = "gzip" },
 	},
+	tags = { "c", "cli", "compression" },
 })
 
 dependencies({

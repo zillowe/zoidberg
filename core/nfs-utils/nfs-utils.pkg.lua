@@ -100,6 +100,7 @@ metadata({
 		-- nfsidmap
 		"${usrroot}/etc/idmapd.conf",
 	},
+	tags = { "c", "daemon", "cli", "nfs", "filesystem" },
 })
 
 dependencies({

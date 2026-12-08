@@ -50,6 +50,7 @@ metadata({
 		libs = { "libisoburn.so.1" },
 		hints = { dnf = "libisoburn", pacman = "libisoburn" },
 	},
+	tags = { "c", "library", "cli", "optical-disc", "iso" },
 })
 
 dependencies({

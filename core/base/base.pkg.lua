@@ -26,6 +26,7 @@ metadata({
 	zoios = true,
 	sub_packages = { "main", "dev", "docs" },
 	main_subs = { "main" },
+	tags = { "meta", "parlex" },
 })
 
 dependencies({

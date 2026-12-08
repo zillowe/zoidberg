@@ -33,6 +33,7 @@ metadata({
 		libs = { "libidn2.so.0" },
 		hints = { dnf = "libidn2", pacman = "libidn2" },
 	},
+	tags = { "c", "library", "idn", "unicode" },
 })
 
 dependencies({

@@ -34,6 +34,7 @@ metadata({
 		commands = { "cffi-gen-src" },
 		hints = { dnf = "python3-cffi", pacman = "python-cffi" },
 	},
+	tags = { "python", "library", "ffi" },
 })
 
 dependencies({

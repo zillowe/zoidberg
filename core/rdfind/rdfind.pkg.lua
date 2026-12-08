@@ -38,6 +38,7 @@ metadata({
 		commands = { "rdfind" },
 		hints = { dnf = "rdfind", pacman = "rdfind" },
 	},
+	tags = { "cpp", "cli", "duplicates", "filesystem" },
 })
 
 dependencies({

@@ -34,6 +34,7 @@ metadata({
 		hints = { pacman = "lua51" },
 	},
 	provides = { "liblua5.1.so" },
+	tags = { "c", "runtime", "interpreter", "lua" },
 })
 
 dependencies({

@@ -32,6 +32,7 @@ metadata({
 		libs = { "libtasn1.so.6" },
 		hints = { dnf = "libtasn1", pacman = "libtasn1" },
 	},
+	tags = { "c", "library", "asn1", "crypto" },
 })
 
 dependencies({

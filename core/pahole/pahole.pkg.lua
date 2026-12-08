@@ -51,6 +51,7 @@ metadata({
 		libs = { "libdwarves.so.1", "libdwarves_emit.so.1", "libdwarves_reorganize.so.1" },
 		hints = { dnf = "libdwarves1", pacman = "pahole" },
 	},
+	tags = { "c", "cli", "debug", "dwarf" },
 })
 
 dependencies({

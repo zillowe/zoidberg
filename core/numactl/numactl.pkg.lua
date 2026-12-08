@@ -42,6 +42,7 @@ metadata({
 		libs = { "libnuma.so.1" },
 		hints = { dnf = "numactl-libs", pacman = "numactl" },
 	},
+	tags = { "c", "library", "cli", "numa" },
 })
 
 dependencies({

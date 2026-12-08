@@ -45,6 +45,7 @@ metadata({
 		"${usrroot}/etc/skel/.bash_profile",
 		"${usrroot}/etc/skel/.bash_logout",
 	},
+	tags = { "c", "shell", "bash" },
 })
 
 dependencies({

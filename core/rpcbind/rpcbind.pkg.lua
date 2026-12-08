@@ -41,6 +41,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/conf.d/rpcbind",
 	},
+	tags = { "c", "daemon", "rpc", "networking" },
 })
 
 dependencies({

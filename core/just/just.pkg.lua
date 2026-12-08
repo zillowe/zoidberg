@@ -31,6 +31,7 @@ metadata({
 	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
+	tags = { "rust", "cli", "build-tool", "task-runner" },
 })
 
 dependencies({

@@ -32,6 +32,7 @@ metadata({
 		commands = { "cython" },
 		hints = { dnf = "python3-cython", pacman = "cython" },
 	},
+	tags = { "python", "compiler" },
 })
 
 dependencies({

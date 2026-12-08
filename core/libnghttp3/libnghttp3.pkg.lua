@@ -36,6 +36,7 @@ metadata({
 		libs = { "libnghttp3.so.9" },
 		hints = { dnf = "libnghttp3", pacman = "libnghttp3" },
 	},
+	tags = { "c", "library", "http", "networking" },
 })
 
 dependencies({

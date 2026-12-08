@@ -79,6 +79,7 @@ metadata({
 		"${usrroot}/etc/default/grub",
 		"${usrroot}/etc/grub.d/40_custom",
 	},
+	tags = { "c", "bootloader", "boot" },
 })
 
 dependencies({

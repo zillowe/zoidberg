@@ -110,6 +110,7 @@ metadata({
 		"${usrroot}/etc/libnl/classid",
 		"${usrroot}/etc/libnl/pktloc",
 	},
+	tags = { "c", "library", "netlink", "networking" },
 })
 
 dependencies({

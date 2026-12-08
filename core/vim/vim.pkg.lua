@@ -42,6 +42,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/vimrc",
 	},
+	tags = { "c", "cli", "editor", "vim" },
 })
 
 dependencies({

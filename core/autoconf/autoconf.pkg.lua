@@ -41,6 +41,7 @@ metadata({
 		commands = { "autoconf" },
 		hints = { dnf = "autoconf", pacman = "autoconf" },
 	},
+	tags = { "perl", "build-tool", "autoconf", "m4" },
 })
 
 dependencies({

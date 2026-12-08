@@ -58,6 +58,7 @@ metadata({
 		commands = { "watchgnupg" },
 		hints = { dnf = "gnupg2-utils", pacman = "gnupg" },
 	},
+	tags = { "c", "cli", "crypto", "pgp" },
 })
 
 dependencies({

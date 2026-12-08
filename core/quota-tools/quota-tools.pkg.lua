@@ -34,6 +34,7 @@ metadata({
 		hints = { dnf = "quota", pacman = "quota-tools" },
 	},
 	backup = { "${usrroot}/etc/quotagrpadmins", "${usrroot}/etc/quotatab", "${usrroot}/etc/warnquota.conf" },
+	tags = { "c", "cli", "filesystem", "quota" },
 })
 
 dependencies({

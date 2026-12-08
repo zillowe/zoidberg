@@ -31,6 +31,7 @@ metadata({
 		commands = { "vcs-versioning" },
 		hints = { dnf = "python3-vcs-versioning", pacman = "python-vcs-versioning" },
 	},
+	tags = { "python", "library", "build-tool", "version" },
 })
 
 dependencies({

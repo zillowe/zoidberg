@@ -36,6 +36,7 @@ metadata({
 		libs = { "libdhash.so.1", "libini_config.so.8" },
 		hints = { dnf = "libdhash libini_config", pacman = "ding-libs" },
 	},
+	tags = { "c", "library", "config" },
 })
 
 dependencies({

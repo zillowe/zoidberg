@@ -33,6 +33,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/fuse.conf",
 	},
+	tags = { "data", "fuse", "filesystem" },
 })
 
 dependencies({

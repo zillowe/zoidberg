@@ -36,6 +36,7 @@ metadata({
 		commands = { "cpio" },
 		hints = { dnf = "cpio", pacman = "cpio" },
 	},
+	tags = { "c", "cli", "archive" },
 })
 
 dependencies({

@@ -35,6 +35,7 @@ metadata({
 		libs = { "libmagic.so.1" },
 		hints = { dnf = "file-libs", pacman = "file" },
 	},
+	tags = { "c", "cli", "library", "file-type" },
 })
 
 dependencies({

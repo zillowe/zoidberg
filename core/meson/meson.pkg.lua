@@ -35,6 +35,7 @@ metadata({
 		commands = { "meson" },
 		hints = { dnf = "meson", pacman = "meson" },
 	},
+	tags = { "python", "build-tool", "meson" },
 })
 
 dependencies({

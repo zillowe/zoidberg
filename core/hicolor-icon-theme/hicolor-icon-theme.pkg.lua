@@ -32,6 +32,7 @@ metadata({
 	compat = {
 		hints = { dnf = "hicolor-icon-theme", pacman = "hicolor-icon-theme" },
 	},
+	tags = { "data", "icons", "theme" },
 })
 
 dependencies({

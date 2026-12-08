@@ -47,6 +47,7 @@ metadata({
 		libs = { "libcrack.so.2" },
 		hints = { dnf = "cracklib", pacman = "cracklib" },
 	},
+	tags = { "c", "library", "password", "security" },
 })
 
 dependencies({

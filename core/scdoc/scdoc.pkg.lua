@@ -34,6 +34,7 @@ metadata({
 		commands = { "scdoc" },
 		hints = { dnf = "scdoc", pacman = "scdoc" },
 	},
+	tags = { "c", "cli", "documentation", "man" },
 })
 
 dependencies({

@@ -37,6 +37,7 @@ metadata({
 		commands = { "dbus-broker" },
 		hints = { dnf = "dbus-broker", pacman = "dbus-broker" },
 	},
+	tags = { "c", "daemon", "dbus", "ipc" },
 })
 
 dependencies({

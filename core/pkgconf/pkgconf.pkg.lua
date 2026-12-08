@@ -40,6 +40,7 @@ metadata({
 		hints = { pacman = "pkgconf" },
 	},
 	provides = { "pkg-config", "pkgconfig" },
+	tags = { "c", "build-tool", "pkg-config" },
 })
 
 dependencies({

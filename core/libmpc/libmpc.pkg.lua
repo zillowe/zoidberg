@@ -32,6 +32,7 @@ metadata({
 		libs = { "libmpc.so.3" },
 		hints = { dnf = "libmpc", pacman = "libmpc" },
 	},
+	tags = { "c", "library", "math" },
 })
 
 dependencies({

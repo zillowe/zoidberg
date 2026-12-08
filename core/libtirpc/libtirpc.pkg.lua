@@ -35,6 +35,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/netconfig",
 	},
+	tags = { "c", "library", "rpc", "networking" },
 })
 
 dependencies({

@@ -33,6 +33,7 @@ metadata({
 		hints = { pacman = "libmpack" },
 	},
 	provides = { "libmpack.so" },
+	tags = { "c", "library", "msgpack", "serialization" },
 })
 
 dependencies({

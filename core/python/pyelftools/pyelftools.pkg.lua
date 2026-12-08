@@ -31,6 +31,7 @@ metadata({
 		commands = { "readelf.py" },
 		hints = { pacman = "python-pyelftools" },
 	},
+	tags = { "python", "library", "elf", "dwarf" },
 })
 
 dependencies({

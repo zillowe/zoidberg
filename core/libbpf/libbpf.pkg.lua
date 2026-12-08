@@ -32,6 +32,7 @@ metadata({
 		libs = { "libbpf.so.1" },
 		hints = { dnf = "libbpf", pacman = "libbpf" },
 	},
+	tags = { "c", "library", "bpf", "kernel" },
 })
 
 dependencies({

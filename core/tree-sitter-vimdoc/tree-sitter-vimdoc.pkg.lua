@@ -35,6 +35,7 @@ metadata({
 		libs = { "libtree-sitter-vimdoc.so.4" },
 		hints = { pacman = "tree-sitter-vimdoc" },
 	},
+	tags = { "c", "library", "tree-sitter", "parser" },
 })
 
 -- As Arch Linux, no required runtime dependencies (the parser uses no

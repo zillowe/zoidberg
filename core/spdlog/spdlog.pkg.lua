@@ -33,6 +33,7 @@ metadata({
 		hints = { dnf = "spdlog", pacman = "spdlog" },
 	},
 	provides = { "libspdlog.so" },
+	tags = { "cpp", "library", "logging" },
 })
 
 dependencies({

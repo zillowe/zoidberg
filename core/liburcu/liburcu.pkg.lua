@@ -48,6 +48,7 @@ metadata({
 		},
 		hints = { dnf = "userspace-rcu", pacman = "liburcu" },
 	},
+	tags = { "c", "library", "concurrency", "rcu" },
 })
 
 dependencies({

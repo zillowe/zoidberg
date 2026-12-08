@@ -46,6 +46,7 @@ metadata({
 		"${usrroot}/etc/pam.d/rlogin",
 		"${usrroot}/etc/pam.d/rsh",
 	},
+	tags = { "c", "cli", "networking" },
 })
 
 dependencies({

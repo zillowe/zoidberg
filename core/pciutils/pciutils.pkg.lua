@@ -37,6 +37,7 @@ metadata({
 		libs = { "libpci.so.3" },
 		hints = { dnf = "pciutils-libs", pacman = "pciutils" },
 	},
+	tags = { "c", "library", "cli", "pci", "hardware" },
 })
 
 dependencies({

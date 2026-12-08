@@ -31,6 +31,7 @@ metadata({
 		commands = { "python-sbom" },
 		hints = { dnf = "python3-python-sbom" },
 	},
+	tags = { "python", "library", "sbom", "packaging" },
 })
 
 dependencies({

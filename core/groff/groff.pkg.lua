@@ -48,6 +48,7 @@ metadata({
 		commands = { "groff" },
 		hints = { dnf = "groff-base", pacman = "groff" },
 	},
+	tags = { "cpp", "cli", "documentation", "typesetting" },
 })
 
 dependencies({

@@ -33,6 +33,7 @@ metadata({
 		commands = { "links" },
 		hints = { dnf = "links", pacman = "links" },
 	},
+	tags = { "c", "cli", "web-browser", "networking" },
 })
 
 dependencies({

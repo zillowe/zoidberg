@@ -42,6 +42,7 @@ metadata({
 		"${usrroot}/etc/gssproxy/99-network-fs-clients.conf",
 		"${usrroot}/etc/gss/mech.d/proxymech.conf",
 	},
+	tags = { "c", "daemon", "authentication", "kerberos" },
 })
 
 dependencies({

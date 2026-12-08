@@ -31,6 +31,7 @@ metadata({
 		commands = { "update-ca-trust" },
 		hints = { dnf = "ca-certificates", pacman = "ca-certificates" },
 	},
+	tags = { "shell", "certificates", "tls" },
 })
 
 dependencies({

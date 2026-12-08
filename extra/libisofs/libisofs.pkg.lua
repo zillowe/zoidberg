@@ -42,6 +42,7 @@ metadata({
 		libs = { "libisofs.so.6" },
 		hints = { dnf = "libisofs", pacman = "libisofs" },
 	},
+	tags = { "c", "library", "iso" },
 })
 
 dependencies({

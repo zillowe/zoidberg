@@ -31,6 +31,7 @@ metadata({
 		commands = { "trove-classifiers" },
 		hints = { dnf = "python3-trove-classifiers", pacman = "python-trove-classifiers" },
 	},
+	tags = { "python", "library", "packaging" },
 })
 
 dependencies({

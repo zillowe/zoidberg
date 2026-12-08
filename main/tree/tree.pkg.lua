@@ -30,6 +30,7 @@ metadata({
 	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
+	tags = { "c", "cli", "ls", "filesystem" },
 })
 
 dependencies({

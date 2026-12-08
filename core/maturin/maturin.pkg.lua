@@ -41,6 +41,7 @@ metadata({
 	-- build backend).
 	sub_packages = { "main", "python" },
 	main_subs = { "main" },
+	tags = { "rust", "build-tool", "python" },
 })
 
 dependencies({

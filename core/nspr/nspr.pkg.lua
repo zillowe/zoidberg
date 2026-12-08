@@ -35,6 +35,7 @@ metadata({
 		commands = { "nspr-config" },
 		hints = { dnf = "nspr-devel", pacman = "nspr" },
 	},
+	tags = { "c", "library", "runtime", "mozilla" },
 })
 
 dependencies({

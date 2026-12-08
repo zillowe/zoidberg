@@ -42,6 +42,7 @@ metadata({
 		"${usrroot}/etc/subgid",
 		"${usrroot}/etc/subuid",
 	},
+	tags = { "data", "parlex", "base" },
 })
 
 dependencies({

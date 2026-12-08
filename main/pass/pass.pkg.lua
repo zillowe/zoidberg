@@ -40,6 +40,7 @@ metadata({
 		commands = { "pass" },
 		hints = { dnf = "pass", pacman = "pass" },
 	},
+	tags = { "shell", "cli", "password" },
 })
 
 dependencies({

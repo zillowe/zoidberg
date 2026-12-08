@@ -46,6 +46,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/gnutls/config",
 	},
+	tags = { "c", "library", "tls", "crypto" },
 })
 
 dependencies({

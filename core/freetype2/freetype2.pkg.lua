@@ -38,6 +38,7 @@ metadata({
 	},
 	provides = { "libfreetype.so" },
 	backup = { "${usrroot}/etc/profile.d/freetype2.sh" },
+	tags = { "c", "library", "font" },
 })
 
 dependencies({

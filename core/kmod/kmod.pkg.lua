@@ -41,6 +41,7 @@ metadata({
 		libs = { "libkmod.so.2" },
 		hints = { dnf = "kmod-libs", pacman = "kmod" },
 	},
+	tags = { "c", "library", "cli", "kernel", "modules" },
 })
 
 dependencies({

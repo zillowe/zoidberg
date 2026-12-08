@@ -35,6 +35,7 @@ metadata({
 		commands = { "less" },
 		hints = { dnf = "less", pacman = "less" },
 	},
+	tags = { "c", "cli", "pager" },
 })
 
 dependencies({

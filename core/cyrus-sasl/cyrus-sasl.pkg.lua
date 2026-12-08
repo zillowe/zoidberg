@@ -53,6 +53,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/conf.d/saslauthd",
 	},
+	tags = { "c", "library", "authentication" },
 })
 
 dependencies({

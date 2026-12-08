@@ -34,6 +34,7 @@ metadata({
 		libs = { "libcord.so.1", "libgc.so.1", "libgccpp.so.1", "libgctba.so.1" },
 		hints = { dnf = "gc", pacman = "gc" },
 	},
+	tags = { "c", "library", "garbage-collector" },
 })
 
 dependencies({

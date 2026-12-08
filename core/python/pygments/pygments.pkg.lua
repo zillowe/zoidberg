@@ -31,6 +31,7 @@ metadata({
 		commands = { "pygmentize" },
 		hints = { dnf = "python3-pygments", pacman = "python-pygments" },
 	},
+	tags = { "python", "library", "syntax-highlighting" },
 })
 
 dependencies({

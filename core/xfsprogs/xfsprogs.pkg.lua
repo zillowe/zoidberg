@@ -55,6 +55,7 @@ metadata({
 		libs = { "libhandle.so.1" },
 		hints = { dnf = "xfsprogs", pacman = "xfsprogs" },
 	},
+	tags = { "c", "cli", "filesystem", "xfs" },
 })
 
 dependencies({

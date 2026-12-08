@@ -32,6 +32,7 @@ metadata({
 		libs = { "libgmp.so.10", "libgmpxx.so.4" },
 		hints = { dnf = "gmp gmp-c++", pacman = "gmp" },
 	},
+	tags = { "c", "library", "math" },
 })
 
 dependencies({

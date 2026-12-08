@@ -40,6 +40,7 @@ metadata({
 		-- privately (lib/zoi-private), for the programs that need them.
 		private = true,
 	},
+	tags = { "c", "library", "terminal", "utmp" },
 })
 
 dependencies({

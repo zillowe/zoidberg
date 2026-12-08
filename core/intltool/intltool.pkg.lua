@@ -44,6 +44,7 @@ metadata({
 		commands = { "intltoolize" },
 		hints = { dnf = "intltool", pacman = "intltool" },
 	},
+	tags = { "perl", "build-tool", "i18n" },
 })
 
 dependencies({

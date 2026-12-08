@@ -34,6 +34,7 @@ metadata({
 		commands = { "zic" },
 		hints = { dnf = "glibc-common", pacman = "tzdata" },
 	},
+	tags = { "data", "timezone" },
 })
 
 dependencies({

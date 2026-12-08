@@ -41,6 +41,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/slsh.rc",
 	},
+	tags = { "c", "library", "interpreter", "terminal" },
 })
 
 dependencies({

@@ -34,6 +34,7 @@ metadata({
 		libs = { "libassuan.so.9" },
 		hints = { pacman = "libassuan" },
 	},
+	tags = { "c", "library", "ipc", "gnupg" },
 })
 
 dependencies({

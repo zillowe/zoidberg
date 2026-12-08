@@ -33,6 +33,7 @@ metadata({
 		commands = { "patch" },
 		hints = { dnf = "patch", pacman = "patch" },
 	},
+	tags = { "c", "cli", "diff", "patch" },
 })
 
 dependencies({

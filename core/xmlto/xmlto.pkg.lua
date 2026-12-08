@@ -35,6 +35,7 @@ metadata({
 		commands = { "xmlto" },
 		hints = { dnf = "xmlto", pacman = "xmlto" },
 	},
+	tags = { "c", "cli", "xml", "documentation" },
 })
 
 dependencies({

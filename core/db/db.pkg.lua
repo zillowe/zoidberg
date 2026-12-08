@@ -49,6 +49,7 @@ metadata({
 		commands = { "db_dump" },
 		hints = { dnf = "libdb-utils", pacman = "db" },
 	},
+	tags = { "c", "library", "database" },
 })
 
 dependencies({

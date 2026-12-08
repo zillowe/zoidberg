@@ -21,6 +21,7 @@ metadata({
 	types = { "source" },
 	license = "Apache-2.0",
 	platforms = { "linux-amd64", "macos" },
+	tags = { "zillowe", "rust", "template" },
 })
 
 dependencies({

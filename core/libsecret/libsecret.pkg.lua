@@ -38,6 +38,7 @@ metadata({
 		libs = { "libsecret-1.so.0" },
 		hints = { dnf = "libsecret", pacman = "libsecret" },
 	},
+	tags = { "c", "library", "secrets", "security" },
 })
 
 dependencies({

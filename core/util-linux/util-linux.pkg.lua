@@ -172,6 +172,7 @@ metadata({
 		"${usrroot}/etc/pam.d/su",
 		"${usrroot}/etc/pam.d/su-l",
 	},
+	tags = { "c", "cli", "library", "system" },
 })
 
 dependencies({

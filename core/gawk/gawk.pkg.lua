@@ -36,6 +36,7 @@ metadata({
 		hints = { dnf = "gawk", pacman = "gawk" },
 	},
 	provides = { "awk" },
+	tags = { "c", "cli", "awk", "text-processing" },
 })
 
 dependencies({

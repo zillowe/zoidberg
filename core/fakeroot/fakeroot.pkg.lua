@@ -35,6 +35,7 @@ metadata({
 		commands = { "fakeroot" },
 		hints = { dnf = "fakeroot", pacman = "fakeroot" },
 	},
+	tags = { "c", "cli", "build-tool" },
 })
 
 dependencies({

@@ -38,6 +38,7 @@ metadata({
 		commands = { "lzip" },
 		hints = { dnf = "lzip", pacman = "lzip" },
 	},
+	tags = { "cpp", "cli", "compression" },
 })
 
 dependencies({

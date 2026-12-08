@@ -32,6 +32,7 @@ metadata({
 		commands = { "swig" },
 		hints = { dnf = "swig", pacman = "swig" },
 	},
+	tags = { "cpp", "build-tool", "ffi", "bindings" },
 })
 
 dependencies({

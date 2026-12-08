@@ -36,6 +36,7 @@ metadata({
 	},
 	provides = { "libsensors.so" },
 	backup = { "${usrroot}/etc/sensors3.conf", "${usrroot}/etc/healthd.conf" },
+	tags = { "c", "cli", "hardware", "monitoring" },
 })
 
 dependencies({

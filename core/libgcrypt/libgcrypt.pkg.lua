@@ -39,6 +39,7 @@ metadata({
 		libs = { "libgcrypt.so.20" },
 		hints = { dnf = "libgcrypt", pacman = "libgcrypt" },
 	},
+	tags = { "c", "library", "crypto" },
 })
 
 dependencies({

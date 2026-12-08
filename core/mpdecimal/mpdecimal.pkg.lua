@@ -33,6 +33,7 @@ metadata({
 		libs = { "libmpdec++.so.4", "libmpdec.so.4" },
 		hints = { dnf = "mpdecimal++ mpdecimal", pacman = "mpdecimal" },
 	},
+	tags = { "c", "library", "math" },
 })
 
 dependencies({

@@ -38,6 +38,7 @@ metadata({
 		commands = { "bmake" },
 		hints = { dnf = "bmake", pacman = "bmake" },
 	},
+	tags = { "c", "build-tool", "make" },
 })
 
 dependencies({

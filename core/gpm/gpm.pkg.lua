@@ -46,6 +46,7 @@ metadata({
 		libs = { "libgpm.so.2" },
 		hints = { dnf = "gpm-libs", pacman = "gpm" },
 	},
+	tags = { "c", "daemon", "mouse", "console" },
 })
 
 dependencies({

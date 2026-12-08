@@ -33,6 +33,7 @@ metadata({
 		commands = { "b43-fwcutter" },
 		hints = { dnf = "b43-fwcutter", pacman = "b43-fwcutter" },
 	},
+	tags = { "c", "cli", "firmware", "wireless" },
 })
 
 dependencies({

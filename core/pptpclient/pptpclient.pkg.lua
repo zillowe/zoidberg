@@ -41,6 +41,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/ppp/options.pptp",
 	},
+	tags = { "c", "cli", "vpn", "networking" },
 })
 
 dependencies({

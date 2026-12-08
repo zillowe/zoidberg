@@ -37,6 +37,7 @@ metadata({
 		commands = { "tclsh" },
 		hints = { dnf = "tcl", pacman = "tcl" },
 	},
+	tags = { "c", "runtime", "interpreter", "tcl" },
 })
 
 dependencies({

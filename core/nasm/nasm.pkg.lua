@@ -34,6 +34,7 @@ metadata({
 		commands = { "nasm" },
 		hints = { dnf = "nasm", pacman = "nasm" },
 	},
+	tags = { "c", "cli", "assembler" },
 })
 
 dependencies({

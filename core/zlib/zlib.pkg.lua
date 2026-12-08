@@ -42,6 +42,7 @@ metadata({
 	},
 	sub_packages = { "main", "static", "minizip" },
 	main_subs = { "main" },
+	tags = { "c", "library", "compression" },
 })
 
 dependencies({

@@ -38,6 +38,7 @@ metadata({
 		commands = { "ed" },
 		hints = { dnf = "ed", pacman = "ed" },
 	},
+	tags = { "c", "cli", "editor" },
 })
 
 dependencies({

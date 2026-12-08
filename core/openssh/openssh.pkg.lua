@@ -50,6 +50,7 @@ metadata({
 		"${usrroot}/etc/ssh/ssh_config",
 		"${usrroot}/etc/ssh/sshd_config",
 	},
+	tags = { "c", "cli", "daemon", "ssh", "networking" },
 })
 
 dependencies({

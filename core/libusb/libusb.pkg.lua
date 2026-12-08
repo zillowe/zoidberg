@@ -37,6 +37,7 @@ metadata({
 		libs = { "libusb-1.0.so.0" },
 		hints = { dnf = "libusb1", pacman = "libusb" },
 	},
+	tags = { "c", "library", "usb", "hardware" },
 })
 
 dependencies({

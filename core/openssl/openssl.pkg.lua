@@ -42,6 +42,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/ssl/openssl.cnf",
 	},
+	tags = { "c", "library", "cli", "crypto", "tls" },
 })
 
 dependencies({

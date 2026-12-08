@@ -35,6 +35,7 @@ metadata({
 		commands = { "lsusb" },
 		hints = { dnf = "usbutils", pacman = "usbutils" },
 	},
+	tags = { "c", "cli", "usb", "hardware" },
 })
 
 dependencies({

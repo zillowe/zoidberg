@@ -36,6 +36,7 @@ metadata({
 		hints = { pacman = "lowdown" },
 	},
 	provides = { "liblowdown.so" },
+	tags = { "c", "cli", "markdown" },
 })
 
 dependencies({

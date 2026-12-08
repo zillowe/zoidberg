@@ -57,6 +57,7 @@ metadata({
 	sub_packages = { "main", "docs" },
 	main_subs = { "main" },
 	provides = { "libruby.so" },
+	tags = { "c", "runtime", "interpreter", "ruby" },
 })
 
 dependencies({

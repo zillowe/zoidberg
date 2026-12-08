@@ -46,6 +46,7 @@ metadata({
 		libs = { "libdbus-1.so.3" },
 		hints = { dnf = "dbus-libs", pacman = "dbus" },
 	},
+	tags = { "c", "daemon", "library", "dbus", "ipc" },
 })
 
 dependencies({

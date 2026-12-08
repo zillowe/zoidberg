@@ -33,6 +33,7 @@ metadata({
 		libs = { "libmicrohttpd.so.12" },
 		hints = { dnf = "libmicrohttpd", pacman = "libmicrohttpd" },
 	},
+	tags = { "c", "library", "http", "server" },
 })
 
 dependencies({

@@ -63,6 +63,7 @@ metadata({
 		"${usrroot}/etc/pam.d/newusers",
 		"${usrroot}/etc/pam.d/passwd",
 	},
+	tags = { "c", "cli", "authentication", "users" },
 })
 
 dependencies({

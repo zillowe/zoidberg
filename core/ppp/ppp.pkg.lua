@@ -63,6 +63,7 @@ metadata({
 		"${usrroot}/etc/ppp/ipv6-up.d/00-iface-config.sh",
 		"${usrroot}/etc/ppp/options",
 	},
+	tags = { "c", "daemon", "ppp", "networking" },
 })
 
 dependencies({

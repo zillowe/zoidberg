@@ -62,6 +62,7 @@ metadata({
 		"${usrroot}/etc/iptables/ip6tables.rules",
 		"${usrroot}/etc/iptables/iptables.rules",
 	},
+	tags = { "c", "cli", "library", "firewall", "networking" },
 })
 
 dependencies({

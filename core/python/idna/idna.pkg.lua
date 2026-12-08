@@ -31,6 +31,7 @@ metadata({
 		commands = { "idna" },
 		hints = { dnf = "python3-idna", pacman = "python-idna" },
 	},
+	tags = { "python", "library", "idn", "unicode" },
 })
 
 dependencies({

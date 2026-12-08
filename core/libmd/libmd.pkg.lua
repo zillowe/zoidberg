@@ -37,6 +37,7 @@ metadata({
 		hints = { dnf = "libmd", pacman = "libmd" },
 	},
 	provides = { "libmd.so" },
+	tags = { "c", "library", "hash" },
 })
 
 dependencies({

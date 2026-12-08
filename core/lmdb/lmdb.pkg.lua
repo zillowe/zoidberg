@@ -35,6 +35,7 @@ metadata({
 		libs = { "liblmdb.so.1" },
 		hints = { pacman = "lmdb" },
 	},
+	tags = { "c", "library", "database" },
 })
 
 dependencies({

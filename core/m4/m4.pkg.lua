@@ -33,6 +33,7 @@ metadata({
 		commands = { "m4" },
 		hints = { dnf = "m4", pacman = "m4" },
 	},
+	tags = { "c", "build-tool", "macro-processor" },
 })
 
 dependencies({

@@ -45,6 +45,7 @@ metadata({
 		hints = { dnf = "libunwind", pacman = "libunwind" },
 	},
 	provides = { "libunwind.so", "libunwind-coredump.so", "libunwind-ptrace.so", "libunwind-setjmp.so", "libunwind-x86_64.so" },
+	tags = { "c", "library", "debug", "unwind" },
 })
 
 dependencies({

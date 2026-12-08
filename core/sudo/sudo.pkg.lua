@@ -46,6 +46,7 @@ metadata({
 		"${usrroot}/etc/sudo_logsrvd.conf",
 		"${usrroot}/etc/sudoers",
 	},
+	tags = { "c", "cli", "security", "privileges" },
 })
 
 dependencies({

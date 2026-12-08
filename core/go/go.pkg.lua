@@ -38,6 +38,7 @@ metadata({
 	},
 	-- As Arch Linux: GCC's Go front end also installs go and gofmt.
 	conflicts = { "gcc:gcc-go" },
+	tags = { "go", "compiler", "toolchain" },
 })
 
 dependencies({

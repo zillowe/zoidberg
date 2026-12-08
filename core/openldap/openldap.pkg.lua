@@ -80,6 +80,7 @@ metadata({
 		"${usrroot}/etc/openldap/slapd.conf",
 		"${usrroot}/etc/openldap/slapd.ldif",
 	},
+	tags = { "c", "library", "daemon", "ldap" },
 })
 
 dependencies({

@@ -38,6 +38,7 @@ metadata({
 		commands = { "efibootmgr" },
 		hints = { dnf = "efibootmgr", pacman = "efibootmgr" },
 	},
+	tags = { "c", "cli", "efi", "boot" },
 })
 
 dependencies({

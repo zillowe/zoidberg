@@ -34,6 +34,7 @@ metadata({
 		commands = { "kexec" },
 		hints = { dnf = "kexec-tools", pacman = "kexec-tools" },
 	},
+	tags = { "c", "cli", "kernel", "boot" },
 })
 
 dependencies({

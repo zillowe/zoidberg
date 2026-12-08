@@ -81,6 +81,7 @@ metadata({
 	-- lemon: the lemon parser generator, Arch's lemon.
 	sub_packages = { "main", "tcl", "analyzer", "lemon" },
 	main_subs = { "main" },
+	tags = { "c", "library", "cli", "database", "sql" },
 })
 
 dependencies({

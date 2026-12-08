@@ -41,6 +41,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/dracut.conf",
 	},
+	tags = { "shell", "cli", "initramfs", "boot" },
 })
 
 dependencies({

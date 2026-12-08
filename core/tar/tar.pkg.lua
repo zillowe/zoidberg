@@ -40,6 +40,7 @@ metadata({
 	},
 	sub_packages = { "main", "scripts" },
 	main_subs = { "main" },
+	tags = { "c", "cli", "archive" },
 })
 
 dependencies({

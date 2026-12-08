@@ -37,6 +37,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/request-key.conf",
 	},
+	tags = { "c", "library", "cli", "kernel", "keyring" },
 })
 
 dependencies({

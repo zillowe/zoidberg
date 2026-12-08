@@ -38,6 +38,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/nftables.conf",
 	},
+	tags = { "c", "cli", "firewall", "networking" },
 })
 
 dependencies({

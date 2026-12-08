@@ -33,6 +33,7 @@ metadata({
 		commands = { "itstool" },
 		hints = { dnf = "itstool", pacman = "itstool" },
 	},
+	tags = { "python", "cli", "i18n", "xml" },
 })
 
 dependencies({

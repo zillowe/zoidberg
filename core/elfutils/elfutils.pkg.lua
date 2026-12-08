@@ -71,6 +71,7 @@ metadata({
 	},
 	sub_packages = { "main", "libelf", "debuginfod" },
 	main_subs = { "main" },
+	tags = { "c", "library", "cli", "elf", "debug" },
 })
 
 dependencies({

@@ -34,6 +34,7 @@ metadata({
 		hints = { dnf = "libthai", pacman = "libthai" },
 	},
 	provides = { "libthai.so" },
+	tags = { "c", "library", "i18n", "thai" },
 })
 
 dependencies({

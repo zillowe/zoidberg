@@ -34,6 +34,7 @@ metadata({
 		libs = { "libxxhash.so.0" },
 		hints = { dnf = "xxhash-libs", pacman = "xxhash" },
 	},
+	tags = { "c", "library", "cli", "hash" },
 })
 
 dependencies({

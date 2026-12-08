@@ -36,6 +36,7 @@ metadata({
 		libs = { "libedit.so.0" },
 		hints = { dnf = "libedit", pacman = "libedit" },
 	},
+	tags = { "c", "library", "line-editing" },
 })
 
 dependencies({

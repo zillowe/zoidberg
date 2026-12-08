@@ -45,6 +45,7 @@ metadata({
 		commands = { "fsck.jfs" },
 		hints = { dnf = "jfsutils", pacman = "jfsutils" },
 	},
+	tags = { "c", "cli", "filesystem", "jfs" },
 })
 
 dependencies({

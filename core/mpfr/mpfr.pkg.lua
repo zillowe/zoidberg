@@ -32,6 +32,7 @@ metadata({
 		libs = { "libmpfr.so.6" },
 		hints = { dnf = "mpfr", pacman = "mpfr" },
 	},
+	tags = { "c", "library", "math" },
 })
 
 dependencies({

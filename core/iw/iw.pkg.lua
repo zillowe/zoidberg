@@ -35,6 +35,7 @@ metadata({
 		commands = { "iw" },
 		hints = { dnf = "iw", pacman = "iw" },
 	},
+	tags = { "c", "cli", "wireless", "networking" },
 })
 
 dependencies({

@@ -32,6 +32,7 @@ metadata({
 		commands = { "pybabel" },
 		hints = { dnf = "babel", pacman = "python-babel" },
 	},
+	tags = { "python", "library", "i18n" },
 })
 
 dependencies({

@@ -40,6 +40,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/wgetrc",
 	},
+	tags = { "c", "cli", "http", "networking" },
 })
 
 dependencies({

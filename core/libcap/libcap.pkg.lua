@@ -35,6 +35,7 @@ metadata({
 		libs = { "libcap.so.2", "libpsx.so.2" },
 		hints = { dnf = "libcap", pacman = "libcap" },
 	},
+	tags = { "c", "library", "cli", "capabilities", "security" },
 })
 
 dependencies({

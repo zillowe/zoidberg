@@ -47,6 +47,7 @@ metadata({
 		"${usrroot}/etc/odbc.ini",
 		"${usrroot}/etc/odbcinst.ini",
 	},
+	tags = { "c", "library", "database", "odbc" },
 })
 
 dependencies({

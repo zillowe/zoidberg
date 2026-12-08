@@ -35,6 +35,7 @@ metadata({
 		libs = { "libtree-sitter-lua.so.15" },
 		hints = { pacman = "tree-sitter-lua" },
 	},
+	tags = { "c", "library", "tree-sitter", "parser" },
 })
 
 -- As Arch Linux; programs that load the parser bring the tree-sitter

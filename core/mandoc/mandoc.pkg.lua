@@ -36,6 +36,7 @@ metadata({
 	-- As Arch Linux: mandoc is a man implementation; man, apropos, whatis
 	-- and their pages are also man-db's.
 	conflicts = { "man-db" },
+	tags = { "c", "cli", "man", "documentation" },
 })
 
 dependencies({

@@ -32,6 +32,7 @@ metadata({
 		libs = { "libnetfilter_conntrack.so.3" },
 		hints = { dnf = "libnetfilter_conntrack", pacman = "libnetfilter_conntrack" },
 	},
+	tags = { "c", "library", "netfilter", "networking" },
 })
 
 dependencies({

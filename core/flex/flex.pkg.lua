@@ -34,6 +34,7 @@ metadata({
 		libs = { "libfl.so.2" },
 		hints = { dnf = "libfl2", pacman = "flex" },
 	},
+	tags = { "c", "build-tool", "lexer" },
 })
 
 dependencies({

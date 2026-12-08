@@ -37,6 +37,7 @@ metadata({
 		commands = { "sdparm" },
 		hints = { dnf = "sdparm", pacman = "sdparm" },
 	},
+	tags = { "c", "cli", "storage", "scsi" },
 })
 
 dependencies({

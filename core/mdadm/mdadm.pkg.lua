@@ -40,6 +40,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/mdadm.conf",
 	},
+	tags = { "c", "cli", "storage", "raid" },
 })
 
 dependencies({

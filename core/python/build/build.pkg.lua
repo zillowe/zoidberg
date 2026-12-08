@@ -31,6 +31,7 @@ metadata({
 		commands = { "pyproject-build" },
 		hints = { dnf = "python3-build", pacman = "python-build" },
 	},
+	tags = { "python", "cli", "build-tool", "packaging" },
 })
 
 dependencies({

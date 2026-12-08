@@ -35,6 +35,7 @@ metadata({
 		commands = { "gperf" },
 		hints = { dnf = "gperf", pacman = "gperf" },
 	},
+	tags = { "cpp", "build-tool", "hash" },
 })
 
 dependencies({

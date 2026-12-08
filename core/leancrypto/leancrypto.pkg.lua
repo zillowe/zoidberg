@@ -49,6 +49,7 @@ metadata({
 		libs = { "libleancrypto-fips.so.1.9", "libleancrypto.so.1.9" },
 		hints = { pacman = "leancrypto" },
 	},
+	tags = { "c", "library", "crypto" },
 })
 
 dependencies({

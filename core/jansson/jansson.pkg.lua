@@ -35,6 +35,7 @@ metadata({
 		libs = { "libjansson.so.4" },
 		hints = { dnf = "jansson", pacman = "jansson" },
 	},
+	tags = { "c", "library", "json" },
 })
 
 dependencies({

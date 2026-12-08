@@ -138,6 +138,7 @@ metadata({
 		"${usrroot}/etc/udev/iocost.conf",
 		"${usrroot}/etc/udev/udev.conf",
 	},
+	tags = { "c", "daemon", "init", "service-manager" },
 })
 
 dependencies({

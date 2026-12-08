@@ -31,6 +31,7 @@ metadata({
 		commands = { "wheel" },
 		hints = { dnf = "python3-wheel", pacman = "python-wheel" },
 	},
+	tags = { "python", "cli", "packaging" },
 })
 
 dependencies({

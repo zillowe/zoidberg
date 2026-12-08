@@ -32,6 +32,7 @@ metadata({
 		commands = { "bwrap" },
 		hints = { dnf = "bubblewrap", pacman = "bubblewrap" },
 	},
+	tags = { "c", "cli", "sandbox", "security" },
 })
 
 dependencies({

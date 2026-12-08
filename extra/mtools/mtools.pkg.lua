@@ -72,6 +72,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/mtools.conf",
 	},
+	tags = { "c", "cli", "filesystem", "fat" },
 })
 
 dependencies({

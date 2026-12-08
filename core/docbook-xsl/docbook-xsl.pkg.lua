@@ -29,6 +29,7 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	tags = { "data", "documentation", "xml", "xslt" },
 })
 
 dependencies({

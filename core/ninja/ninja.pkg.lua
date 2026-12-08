@@ -35,6 +35,7 @@ metadata({
 		commands = { "ninja" },
 		hints = { dnf = "ninja-build", pacman = "ninja" },
 	},
+	tags = { "cpp", "build-tool", "ninja" },
 })
 
 dependencies({

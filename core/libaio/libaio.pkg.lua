@@ -36,6 +36,7 @@ metadata({
 		libs = { "libaio.so.1" },
 		hints = { dnf = "libaio", pacman = "libaio" },
 	},
+	tags = { "c", "library", "async-io" },
 })
 
 dependencies({

@@ -36,6 +36,7 @@ metadata({
 		commands = { "zip" },
 		hints = { dnf = "zip", pacman = "zip" },
 	},
+	tags = { "c", "cli", "zip", "archive" },
 })
 
 dependencies({

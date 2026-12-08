@@ -34,6 +34,7 @@ metadata({
 		libs = { "libnfnetlink.so.0" },
 		hints = { dnf = "libnfnetlink", pacman = "libnfnetlink" },
 	},
+	tags = { "c", "library", "netfilter", "networking" },
 })
 
 dependencies({

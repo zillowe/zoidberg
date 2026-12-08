@@ -33,6 +33,7 @@ metadata({
 		libs = { "libp11-kit.so.0" },
 		hints = { dnf = "p11-kit", pacman = "p11-kit" },
 	},
+	tags = { "c", "library", "cli", "pkcs11", "certificates" },
 })
 
 dependencies({

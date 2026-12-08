@@ -72,6 +72,7 @@ metadata({
 		libs = { "libldns.so.3" },
 		hints = { dnf = "ldns", pacman = "ldns" },
 	},
+	tags = { "c", "library", "dns" },
 })
 
 dependencies({

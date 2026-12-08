@@ -34,6 +34,7 @@ metadata({
 		libs = { "libcryptsetup.so.12" },
 		hints = { dnf = "cryptsetup-libs", pacman = "cryptsetup" },
 	},
+	tags = { "c", "cli", "crypto", "encryption" },
 })
 
 dependencies({

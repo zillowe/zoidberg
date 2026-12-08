@@ -36,6 +36,7 @@ metadata({
 		commands = { "dash" },
 		hints = { dnf = "dash", pacman = "dash" },
 	},
+	tags = { "c", "shell", "posix" },
 })
 
 dependencies({

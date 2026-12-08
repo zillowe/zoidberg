@@ -34,6 +34,7 @@ metadata({
 		commands = { "rpcgen" },
 		hints = { dnf = "rpcgen", pacman = "rpcsvc-proto" },
 	},
+	tags = { "c", "cli", "rpc", "headers" },
 })
 
 dependencies({

@@ -35,6 +35,7 @@ metadata({
 		libs = { "libnpth.so.0" },
 		hints = { dnf = "npth", pacman = "npth" },
 	},
+	tags = { "c", "library", "threads" },
 })
 
 dependencies({

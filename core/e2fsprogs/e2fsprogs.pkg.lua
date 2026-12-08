@@ -81,6 +81,7 @@ metadata({
 		"${usrroot}/etc/mke2fs.conf",
 		"${usrroot}/etc/e2scrub.conf",
 	},
+	tags = { "c", "cli", "filesystem", "ext4" },
 })
 
 dependencies({

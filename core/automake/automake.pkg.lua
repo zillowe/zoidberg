@@ -38,6 +38,7 @@ metadata({
 		commands = { "automake" },
 		hints = { dnf = "automake", pacman = "automake" },
 	},
+	tags = { "perl", "build-tool", "autoconf" },
 })
 
 dependencies({

@@ -25,6 +25,7 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	tags = { "data", "certificates", "tls" },
 })
 
 dependencies({

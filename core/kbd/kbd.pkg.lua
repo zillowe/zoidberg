@@ -73,6 +73,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/pam.d/vlock",
 	},
+	tags = { "c", "cli", "keyboard", "console" },
 })
 
 dependencies({

@@ -31,6 +31,7 @@ metadata({
 		commands = { "markdown-it" },
 		hints = { dnf = "python3-markdown-it-py", pacman = "python-markdown-it-py" },
 	},
+	tags = { "python", "library", "markdown", "parser" },
 })
 
 dependencies({

@@ -33,6 +33,7 @@ metadata({
 		commands = { "patchelf" },
 		hints = { dnf = "patchelf", pacman = "patchelf" },
 	},
+	tags = { "cpp", "cli", "elf" },
 })
 
 dependencies({

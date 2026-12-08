@@ -33,6 +33,7 @@ metadata({
 		libs = { "libgdbm.so.6", "libgdbm_compat.so.4" },
 		hints = { dnf = "gdbm-libs", pacman = "gdbm" },
 	},
+	tags = { "c", "library", "database" },
 })
 
 dependencies({

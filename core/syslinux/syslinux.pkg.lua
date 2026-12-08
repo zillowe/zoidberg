@@ -52,6 +52,7 @@ metadata({
 		commands = { "syslinux" },
 		hints = { dnf = "syslinux", pacman = "syslinux" },
 	},
+	tags = { "c", "bootloader", "boot" },
 })
 
 dependencies({

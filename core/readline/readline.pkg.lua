@@ -43,6 +43,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/inputrc",
 	},
+	tags = { "c", "library", "line-editing" },
 })
 
 dependencies({

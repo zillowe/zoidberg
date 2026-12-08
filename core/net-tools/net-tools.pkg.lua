@@ -45,6 +45,7 @@ metadata({
 		commands = { "arp" },
 		hints = { dnf = "net-tools", pacman = "net-tools" },
 	},
+	tags = { "c", "cli", "networking" },
 })
 
 dependencies({

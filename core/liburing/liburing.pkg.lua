@@ -38,6 +38,7 @@ metadata({
 		libs = { "liburing-ffi.so.2", "liburing.so.2" },
 		hints = { dnf = "liburing", pacman = "liburing" },
 	},
+	tags = { "c", "library", "io-uring", "async-io" },
 })
 
 -- As Arch Linux, no runtime dependencies: on x86_64 liburing is built

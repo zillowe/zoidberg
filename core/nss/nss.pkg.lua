@@ -48,6 +48,7 @@ metadata({
 		commands = { "nss-config" },
 		hints = { dnf = "nss-devel", pacman = "nss" },
 	},
+	tags = { "c", "library", "crypto", "tls" },
 })
 
 dependencies({

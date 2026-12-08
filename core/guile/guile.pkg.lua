@@ -46,6 +46,7 @@ metadata({
 		libs = { "libguile-3.0.so.1" },
 		hints = { dnf = "guile30", pacman = "guile" },
 	},
+	tags = { "c", "runtime", "interpreter", "scheme" },
 })
 
 dependencies({

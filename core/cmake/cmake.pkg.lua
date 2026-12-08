@@ -38,6 +38,7 @@ metadata({
 		commands = { "cmake" },
 		hints = { dnf = "cmake", pacman = "cmake" },
 	},
+	tags = { "cpp", "build-tool", "cmake" },
 })
 
 dependencies({

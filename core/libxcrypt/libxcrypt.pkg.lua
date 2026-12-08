@@ -40,6 +40,7 @@ metadata({
 	},
 	sub_packages = { "main", "compat" },
 	main_subs = { "main" },
+	tags = { "c", "library", "password", "crypto" },
 })
 
 dependencies({

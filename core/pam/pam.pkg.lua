@@ -53,6 +53,7 @@ metadata({
 		"${usrroot}/etc/security/time.conf",
 		"${usrroot}/etc/environment",
 	},
+	tags = { "c", "library", "authentication", "pam" },
 })
 
 dependencies({

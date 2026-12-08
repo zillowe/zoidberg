@@ -81,6 +81,7 @@ metadata({
 		"${usrroot}/etc/krb5.conf",
 		"${usrroot}/var/lib/krb5kdc/kdc.conf",
 	},
+	tags = { "c", "library", "authentication", "kerberos" },
 })
 
 dependencies({

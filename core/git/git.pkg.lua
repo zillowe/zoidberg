@@ -43,6 +43,7 @@ metadata({
 		commands = { "git" },
 		hints = { dnf = "git", apt = "git", pacman = "git", zypper = "git" },
 	},
+	tags = { "c", "cli", "git", "vcs" },
 })
 
 dependencies({

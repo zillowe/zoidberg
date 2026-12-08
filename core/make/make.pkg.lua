@@ -33,6 +33,7 @@ metadata({
 		commands = { "make" },
 		hints = { dnf = "make", pacman = "make" },
 	},
+	tags = { "c", "build-tool", "make" },
 })
 
 dependencies({

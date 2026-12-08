@@ -48,6 +48,7 @@ metadata({
 	-- against GnuTLS, Arch's libcurl-gnutls.
 	sub_packages = { "main", "compat", "gnutls" },
 	main_subs = { "main" },
+	tags = { "c", "cli", "library", "networking", "http" },
 })
 
 dependencies({

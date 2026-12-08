@@ -61,6 +61,7 @@ metadata({
 		"${usrroot}/etc/lvm/lvm.conf",
 		"${usrroot}/etc/lvm/lvmlocal.conf",
 	},
+	tags = { "c", "cli", "storage", "lvm" },
 })
 
 dependencies({

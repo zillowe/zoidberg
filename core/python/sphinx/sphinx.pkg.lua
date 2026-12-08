@@ -33,6 +33,7 @@ metadata({
 		commands = { "sphinx-build" },
 		hints = { dnf = "python3-sphinx", pacman = "python-sphinx" },
 	},
+	tags = { "python", "cli", "documentation", "sphinx" },
 })
 
 dependencies({

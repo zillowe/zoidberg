@@ -29,6 +29,7 @@ metadata({
 		"${usrroot}/etc/protocols",
 		"${usrroot}/etc/services",
 	},
+	tags = { "data", "networking" },
 })
 
 dependencies({

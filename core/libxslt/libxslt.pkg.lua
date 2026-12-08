@@ -39,6 +39,7 @@ metadata({
 	sub_packages = { "main", "docs" },
 	main_subs = { "main" },
 	provides = { "libxslt.so", "libexslt.so" },
+	tags = { "c", "library", "cli", "xml", "xslt" },
 })
 
 dependencies({

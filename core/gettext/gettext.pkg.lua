@@ -56,6 +56,7 @@ metadata({
 		libs = { "libasprintf.so.0", "libgettextpo.so.0", "libtextstyle.so.0" },
 		hints = { dnf = "gettext-libs libtextstyle", pacman = "gettext" },
 	},
+	tags = { "c", "library", "cli", "i18n" },
 })
 
 dependencies({

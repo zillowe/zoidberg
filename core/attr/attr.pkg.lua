@@ -37,6 +37,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/xattr.conf",
 	},
+	tags = { "c", "library", "cli", "filesystem" },
 })
 
 dependencies({

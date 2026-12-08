@@ -32,6 +32,7 @@ metadata({
 	sub_backup = {
 		fastfetch = { "${usrroot}/etc/xdg/fastfetch/config.jsonc" },
 	},
+	tags = { "meta", "parlex", "distribution" },
 })
 
 dependencies({

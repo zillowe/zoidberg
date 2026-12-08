@@ -32,6 +32,7 @@ metadata({
 		libs = { "libnftnl.so.11" },
 		hints = { dnf = "libnftnl", pacman = "libnftnl" },
 	},
+	tags = { "c", "library", "netfilter", "networking" },
 })
 
 dependencies({

@@ -51,6 +51,7 @@ metadata({
 		},
 		hints = { dnf = "ncurses-libs ncurses-c++-libs", pacman = "ncurses" },
 	},
+	tags = { "c", "library", "terminal", "tui" },
 })
 
 dependencies({

@@ -29,6 +29,7 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	tags = { "c", "library", "tree-sitter", "parser" },
 })
 
 -- As Arch Linux; programs that load the parser bring the tree-sitter

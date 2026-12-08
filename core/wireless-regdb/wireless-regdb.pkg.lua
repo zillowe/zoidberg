@@ -39,6 +39,7 @@ metadata({
 	backup = {
 		"${usrroot}/etc/conf.d/wireless-regdom",
 	},
+	tags = { "data", "wireless", "regulatory" },
 })
 
 dependencies({

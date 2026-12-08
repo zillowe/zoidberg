@@ -39,6 +39,7 @@ metadata({
 		libs = { "libdmraid.so.1" },
 		hints = { pacman = "dmraid" },
 	},
+	tags = { "c", "cli", "storage", "raid" },
 })
 
 dependencies({

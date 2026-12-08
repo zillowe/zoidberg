@@ -38,6 +38,7 @@ metadata({
 		commands = { "parallel" },
 		hints = { dnf = "parallel", pacman = "parallel" },
 	},
+	tags = { "perl", "cli", "parallel" },
 })
 
 dependencies({

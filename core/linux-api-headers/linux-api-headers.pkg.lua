@@ -31,6 +31,7 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	tags = { "c", "headers", "kernel", "linux" },
 })
 
 dependencies({

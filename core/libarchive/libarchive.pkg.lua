@@ -35,6 +35,7 @@ metadata({
 		libs = { "libarchive.so.13" },
 		hints = { dnf = "libarchive", pacman = "libarchive" },
 	},
+	tags = { "c", "library", "cli", "archive", "compression" },
 })
 
 dependencies({

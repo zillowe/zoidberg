@@ -33,6 +33,7 @@ metadata({
 		libs = { "libpsl.so.5" },
 		hints = { dnf = "libpsl", pacman = "libpsl" },
 	},
+	tags = { "c", "library", "dns", "networking" },
 })
 
 dependencies({

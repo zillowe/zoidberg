@@ -35,6 +35,7 @@ metadata({
 		libs = { "libtree-sitter-markdown-inline.so.14.0", "libtree-sitter-markdown.so.14.0" },
 		hints = { pacman = "tree-sitter-markdown" },
 	},
+	tags = { "c", "library", "tree-sitter", "parser" },
 })
 
 -- As Arch Linux; programs that load the parsers bring the tree-sitter

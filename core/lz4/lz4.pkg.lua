@@ -33,6 +33,7 @@ metadata({
 		libs = { "liblz4.so.1" },
 		hints = { dnf = "lz4-libs", pacman = "lz4" },
 	},
+	tags = { "c", "library", "cli", "compression" },
 })
 
 dependencies({

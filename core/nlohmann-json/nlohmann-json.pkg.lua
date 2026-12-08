@@ -27,6 +27,7 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
+	tags = { "cpp", "library", "json", "header-only" },
 })
 
 dependencies({

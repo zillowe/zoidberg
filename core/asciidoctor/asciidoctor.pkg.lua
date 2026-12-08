@@ -33,6 +33,7 @@ metadata({
 		commands = { "asciidoctor" },
 		hints = { dnf = "rubygem-asciidoctor", pacman = "asciidoctor" },
 	},
+	tags = { "ruby", "cli", "documentation", "markup" },
 })
 
 dependencies({

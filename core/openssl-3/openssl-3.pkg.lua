@@ -40,6 +40,7 @@ metadata({
 		libs = { "libcrypto.so.3", "libssl.so.3" },
 		hints = { dnf = "openssl3-libs", pacman = "openssl-3" },
 	},
+	tags = { "c", "library", "cli", "crypto", "tls" },
 })
 
 dependencies({
