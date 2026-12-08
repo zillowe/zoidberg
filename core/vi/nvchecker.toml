@@ -1,0 +1,6 @@
+# ex-vi has had no release since 070224 (2007), and no distribution
+# tracks it any more (Arch Linux dropped its vi package). Pinned, so the
+# dashboard knows it is checked.
+[vi]
+source = "manual"
+manual = "070224"

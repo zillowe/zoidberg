@@ -1,0 +1,5 @@
+# DocBook XML 4.x has had no release since 4.5 (2006); follows Arch Linux.
+[docbook-xml]
+source = "archpkg"
+archpkg = "docbook-xml"
+strip_release = true

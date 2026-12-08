@@ -1,0 +1,5 @@
+# Lua 5.1 has had no release since 5.1.5 (2012); follows Arch Linux.
+[lua51]
+source = "archpkg"
+archpkg = "lua51"
+strip_release = true

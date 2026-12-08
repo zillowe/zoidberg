@@ -1,0 +1,5 @@
+# DocBook 5 schemas have had no release since 5.1 (2016); follows Arch Linux.
+[docbook5-xml]
+source = "archpkg"
+archpkg = "docbook5-xml"
+strip_release = true

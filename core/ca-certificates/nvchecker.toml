@@ -1,0 +1,6 @@
+# Fedora's trust-management scripts (update-ca-trust), as Arch Linux
+# packages them; follows Arch Linux.
+[ca-certificates]
+source = "archpkg"
+archpkg = "ca-certificates"
+strip_release = true
