@@ -123,3 +123,18 @@ function package()
 
 	zlicense("p11-kit-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libp11-kit.so.0"
+		test -f "$ROOT/usr/include/p11-kit-1/p11-kit/p11-kit.h"
+		grep -qx "Version: $VER" "$ROOT/usr/lib/pkgconfig/p11-kit-1.pc"
+		test -x "$ROOT/usr/bin/trust"
+		test -e "$ROOT/usr/lib/pkcs11/p11-kit-trust.so"
+		nm -D --defined-only "$ROOT/usr/lib/libp11-kit.so.0" | grep -qw p11_kit_modules_load
+	]],
+		opts
+	)
+	return true
+end

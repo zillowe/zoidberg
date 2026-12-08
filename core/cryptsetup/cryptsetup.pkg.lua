@@ -137,3 +137,16 @@ function package()
 	zdoc(src .. "/docs/Keyring.txt")
 	zdoc(src .. "/docs/LUKS2-locking.txt")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libcryptsetup.so.12"
+		test -f "$ROOT/usr/include/libcryptsetup.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libcryptsetup.pc"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/cryptsetup" --version | grep -qF "cryptsetup $VER"
+	]],
+		opts
+	)
+	return true
+end

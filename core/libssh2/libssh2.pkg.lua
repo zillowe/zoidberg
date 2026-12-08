@@ -125,3 +125,17 @@ function package()
 	cmd([[make -C "libssh2-$VER" DESTDIR="$ROOT" install]], opts)
 	zlicense("libssh2-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libssh2.so.1"
+		test -e "$ROOT/usr/lib/libssh2.so"
+		test -f "$ROOT/usr/include/libssh2.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libssh2.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libssh2.so.1" | grep -qw libssh2_init
+	]],
+		opts
+	)
+	return true
+end

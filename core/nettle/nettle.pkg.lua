@@ -122,3 +122,20 @@ function package()
 	zlicense("nettle-" .. version .. "/COPYINGv3")
 	zlicense("nettle-" .. version .. "/COPYING.LESSERv3")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libnettle.so.9"
+		test -e "$ROOT/usr/lib/libhogweed.so.7"
+		test -f "$ROOT/usr/include/nettle/sha2.h"
+		test -f "$ROOT/usr/lib/pkgconfig/nettle.pc"
+		test -f "$ROOT/usr/lib/pkgconfig/hogweed.pc"
+		# SHA-256 of "abc" (FIPS 180-2 test vector).
+		printf abc | LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/nettle-hash" -a sha256 | tr -d ' ' |
+			grep -q ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+	]],
+		opts
+	)
+	return true
+end

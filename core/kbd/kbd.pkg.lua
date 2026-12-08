@@ -187,3 +187,15 @@ function package()
 
 	zlicense("kbd-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/loadkeys" --version 2>&1 | grep -qF "$VER"
+		find "$ROOT/usr/share/kbd/keymaps/i386/qwerty" -name 'us.map*' | grep -q .
+		test -d "$ROOT/usr/share/kbd/consolefonts"
+	]],
+		opts
+	)
+	return true
+end

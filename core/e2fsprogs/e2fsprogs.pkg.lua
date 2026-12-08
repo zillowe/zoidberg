@@ -232,3 +232,29 @@ function package(args)
 	end
 	zlicense("e2fsprogs-" .. version .. "/NOTICE")
 end
+
+function test(args)
+	local sub = (args and args.sub) or "main"
+	if sub == "fuse2fs" then
+		cmd([[test -x "$ROOT/usr/bin/fuse2fs" && test -f "$ROOT/usr/share/man/man1/fuse2fs.1"]], opts)
+	else
+		-- Make a small ext4 image and check it.
+		cmd(
+			[[
+			test -e "$ROOT/usr/lib/libext2fs.so.2"
+			test -f "$ROOT/usr/include/ext2fs/ext2fs.h"
+			test -f "$ROOT/usr/lib/pkgconfig/ext2fs.pc"
+			export LD_LIBRARY_PATH="$ROOT/usr/lib"
+			export MKE2FS_CONFIG="$ROOT/etc/mke2fs.conf"
+			rm -f e2fs-test.img
+			truncate -s 8M e2fs-test.img
+			"$ROOT/usr/bin/mke2fs" -q -F -t ext4 e2fs-test.img
+			"$ROOT/usr/bin/e2fsck" -fn e2fs-test.img
+			"$ROOT/usr/bin/dumpe2fs" -h e2fs-test.img | grep -q '^Filesystem features:.*extent'
+			rm e2fs-test.img
+		]],
+			opts
+		)
+	end
+	return true
+end

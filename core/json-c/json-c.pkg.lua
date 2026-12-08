@@ -107,3 +107,17 @@ function package()
 
 	zlicense("json-c-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libjson-c.so.5"
+		test -e "$ROOT/usr/lib/libjson-c.so"
+		test -f "$ROOT/usr/include/json-c/json.h"
+		test -f "$ROOT/usr/lib/pkgconfig/json-c.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libjson-c.so.5" | grep -qw json_tokener_parse
+	]],
+		opts
+	)
+	return true
+end

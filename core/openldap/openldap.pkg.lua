@@ -294,3 +294,37 @@ function package(args)
 	zlicense("openldap-" .. version .. "/LICENSE")
 	zlicense("openldap-" .. version .. "/COPYRIGHT")
 end
+
+function test(args)
+	local sub = (args and args.sub) or "main"
+	if sub == "libs" then
+		cmd(
+			[[
+			test -e "$ROOT/usr/lib/libldap.so.2"
+			test -e "$ROOT/usr/lib/liblber.so.2"
+			test -f "$ROOT/usr/include/ldap.h"
+			test -f "$ROOT/usr/lib/pkgconfig/ldap.pc"
+			test -f "$ROOT/etc/openldap/ldap.conf"
+			nm -D --defined-only "$ROOT/usr/lib/libldap.so.2" | grep -qw ldap_initialize
+		]],
+			opts
+		)
+	else
+		-- libldap and liblber are the libs sub-package; take them from the
+		-- build tree. -VV prints the version (to stderr) and exits.
+		cmd(
+			[[
+			test -x "$ROOT/usr/lib/slapd"
+			test -e "$ROOT/usr/bin/slapd"
+			test -f "$ROOT/etc/openldap/slapd.conf"
+			libs="$PWD/openldap-$VER/libraries"
+			if LD_LIBRARY_PATH="$libs/libldap/.libs:$libs/liblber/.libs" \
+				"$ROOT/usr/bin/ldapsearch" -VV 2>ldapsearch-version.txt; then :; fi
+			grep -qF "$VER" ldapsearch-version.txt
+			rm ldapsearch-version.txt
+		]],
+			opts
+		)
+	end
+	return true
+end

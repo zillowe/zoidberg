@@ -67,3 +67,8 @@ function package()
 end
 
 function uninstall() end
+
+function test()
+	cmd([["$BIN/gct" --version]], { check = true, env = { BIN = LOCATION.PKGSTORE .. "/bin" } })
+	return true
+end

@@ -71,3 +71,11 @@ function package()
 end
 
 function uninstall() end
+
+function test()
+	cmd(
+		[["$BIN/zsm" help | grep -q "ZSM (Zillowe Script Manager)"]],
+		{ check = true, env = { BIN = LOCATION.PKGSTORE .. "/bin" } }
+	)
+	return true
+end

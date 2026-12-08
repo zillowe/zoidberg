@@ -92,3 +92,17 @@ function package()
 	cmd([[make -C "nghttp3-$VER" DESTDIR="$ROOT" install]], opts)
 	zlicense("nghttp3-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libnghttp3.so.9"
+		test -e "$ROOT/usr/lib/libnghttp3.so"
+		test -f "$ROOT/usr/include/nghttp3/nghttp3.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libnghttp3.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libnghttp3.so.9" | grep -qw nghttp3_version
+	]],
+		opts
+	)
+	return true
+end

@@ -105,3 +105,17 @@ function package()
 	)
 	zlicense("libtirpc-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libtirpc.so.3"
+		test -e "$ROOT/usr/lib/libtirpc.so"
+		test -f "$ROOT/usr/include/tirpc/rpc/rpc.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libtirpc.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libtirpc.so.3" | grep -qw clnt_create
+	]],
+		opts
+	)
+	return true
+end

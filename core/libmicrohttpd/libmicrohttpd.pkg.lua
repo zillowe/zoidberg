@@ -126,3 +126,17 @@ function package()
 	zdoc("libmicrohttpd-" .. version .. "/NEWS")
 	zdoc("libmicrohttpd-" .. version .. "/README")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libmicrohttpd.so.12"
+		test -e "$ROOT/usr/lib/libmicrohttpd.so"
+		test -f "$ROOT/usr/include/microhttpd.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libmicrohttpd.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libmicrohttpd.so.12" | grep -qw MHD_start_daemon
+	]],
+		opts
+	)
+	return true
+end

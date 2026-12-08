@@ -110,3 +110,19 @@ function package()
 	cmd([[make -C "ngtcp2-$VER" DESTDIR="$ROOT" install]], opts)
 	zlicense("ngtcp2-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libngtcp2.so.16"
+		test -e "$ROOT/usr/lib/libngtcp2_crypto_ossl.so.0"
+		test -f "$ROOT/usr/include/ngtcp2/ngtcp2.h"
+		test -f "$ROOT/usr/include/ngtcp2/ngtcp2_crypto_ossl.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libngtcp2.pc"
+		test -f "$ROOT/usr/lib/pkgconfig/libngtcp2_crypto_ossl.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libngtcp2.so.16" | grep -qw ngtcp2_version
+	]],
+		opts
+	)
+	return true
+end

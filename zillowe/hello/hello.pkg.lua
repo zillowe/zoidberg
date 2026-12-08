@@ -74,3 +74,12 @@ function package()
 end
 
 function uninstall() end
+
+function test()
+	-- The greeting goes to stderr.
+	cmd(
+		[["$BIN/hello" 2>&1 | grep -qx "Hello, World!"]],
+		{ check = true, env = { BIN = LOCATION.PKGSTORE .. "/bin" } }
+	)
+	return true
+end

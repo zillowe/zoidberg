@@ -113,3 +113,16 @@ function package()
 	zdoc(src .. "/NEWS")
 	zdoc(src .. "/README")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libgdbm.so.6"
+		test -e "$ROOT/usr/lib/libgdbm_compat.so.4"
+		test -f "$ROOT/usr/include/gdbm.h"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/gdbmtool" --version | grep -qF "$VER"
+	]],
+		opts
+	)
+	return true
+end

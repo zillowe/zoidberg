@@ -99,3 +99,17 @@ function package()
 
 	zlicense("popt-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libpopt.so.0"
+		test -e "$ROOT/usr/lib/libpopt.so"
+		test -f "$ROOT/usr/include/popt.h"
+		test -f "$ROOT/usr/lib/pkgconfig/popt.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libpopt.so.0" | grep -qw poptGetContext
+	]],
+		opts
+	)
+	return true
+end

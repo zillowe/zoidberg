@@ -137,3 +137,15 @@ function package()
 	-- Keeps the index `apropos` and `whatis` read up to date.
 	zcp("${pkgluadir}/hooks/man-db.hook.yaml", "${pkgstore}/hooks/man-db.hook.yaml")
 end
+
+function test()
+	-- libman and libmandb are private, in /usr/lib/man-db.
+	cmd(
+		[[
+		test -f "$ROOT/etc/man_db.conf"
+		LD_LIBRARY_PATH="$ROOT/usr/lib/man-db" "$ROOT/usr/bin/man" --version | grep -qF "$VER"
+	]],
+		opts
+	)
+	return true
+end

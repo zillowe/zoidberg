@@ -105,3 +105,16 @@ function package()
 	zlicense(srcdir .. "/LICENSE")
 	zlicense(srcdir .. "/COPYRIGHT")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/liblmdb.so.1"
+		test -f "$ROOT/usr/include/lmdb.h"
+		test -f "$ROOT/usr/lib/pkgconfig/lmdb.pc"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/mdb_stat" -V | grep -q '^LMDB '
+	]],
+		opts
+	)
+	return true
+end

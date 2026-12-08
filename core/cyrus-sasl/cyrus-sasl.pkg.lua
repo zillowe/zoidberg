@@ -234,3 +234,31 @@ function package(args)
 
 	zlicense("cyrus-sasl-" .. version .. "/COPYING")
 end
+
+function test(args)
+	local sub = (args and args.sub) or "main"
+	if sub == "libs" then
+		cmd(
+			[[
+			test -e "$ROOT/usr/lib/libsasl2.so.3"
+			test -f "$ROOT/usr/include/sasl/sasl.h"
+			test -f "$ROOT/usr/lib/pkgconfig/libsasl2.pc"
+			test -e "$ROOT/usr/lib/sasl2/libplain.so"
+			test -x "$ROOT/usr/bin/saslpasswd2"
+			nm -D --defined-only "$ROOT/usr/lib/libsasl2.so.3" | grep -qw sasl_client_init
+		]],
+			opts
+		)
+	else
+		cmd(
+			[[
+			test -x "$ROOT/usr/bin/saslauthd"
+			test -x "$ROOT/usr/bin/testsaslauthd"
+			test -e "$ROOT/usr/lib/sasl2/libgssapiv2.so"
+			test -f "$ROOT/usr/lib/systemd/system/saslauthd.service"
+		]],
+			opts
+		)
+	end
+	return true
+end

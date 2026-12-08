@@ -114,3 +114,16 @@ function package()
 	zlicense(src .. "/COPYING.LESSERv3")
 	zlicense(src .. "/COPYING.unicode")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libidn2.so.0"
+		test -f "$ROOT/usr/include/idn2.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libidn2.pc"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/idn2" --version | grep -qF "$VER"
+	]],
+		opts
+	)
+	return true
+end

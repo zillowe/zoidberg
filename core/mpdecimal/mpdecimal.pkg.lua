@@ -101,3 +101,17 @@ function package()
 	)
 	zlicense("mpdecimal-" .. version .. "/COPYRIGHT.txt")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libmpdec.so.4"
+		test -e "$ROOT/usr/lib/libmpdec++.so.4"
+		test -f "$ROOT/usr/include/mpdecimal.h"
+		test -f "$ROOT/usr/include/decimal.hh"
+		nm -D --defined-only "$ROOT/usr/lib/libmpdec.so.4" | grep -qw mpd_qadd
+	]],
+		opts
+	)
+	return true
+end

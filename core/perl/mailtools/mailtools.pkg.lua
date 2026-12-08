@@ -111,3 +111,14 @@ function package()
 	zlicense("${pkgluadir}/files/LICENSE.Perl", "LICENSE")
 	zdoc("MailTools-" .. version .. "/README.md")
 end
+
+function test()
+	cmd(
+		[[
+		perl -I"$ROOT/usr/share/perl5/vendor_perl" -MMail::Address \
+			-e '(Mail::Address->parse("Zoi <zoi\@example.org>"))[0]->address eq "zoi\@example.org" or exit 1'
+	]],
+		opts
+	)
+	return true
+end

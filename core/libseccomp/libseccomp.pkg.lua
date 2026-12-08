@@ -161,3 +161,28 @@ function package(args)
 
 	zlicense(src .. "/LICENSE")
 end
+
+function test(args)
+	local sub = (args and args.sub) or "main"
+	if sub == "python" then
+		-- The extension links libseccomp statically.
+		cmd(
+			[[
+			sp=$(echo "$ROOT"/usr/lib/python3*/site-packages)
+			PYTHONPATH="$sp" python -c 'import seccomp'
+		]],
+			opts
+		)
+	else
+		cmd(
+			[[
+			test -e "$ROOT/usr/lib/libseccomp.so.2"
+			test -f "$ROOT/usr/include/seccomp.h"
+			test -f "$ROOT/usr/lib/pkgconfig/libseccomp.pc"
+			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/scmp_sys_resolver" -a x86_64 read | grep -qx 0
+		]],
+			opts
+		)
+	end
+	return true
+end

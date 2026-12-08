@@ -255,3 +255,20 @@ function package(args)
 	end
 	zlicense("iptables-" .. version .. "/COPYING")
 end
+
+function test(args)
+	local sub = (args and args.sub) or "main"
+	-- The legacy multi-call binary prints its version without touching the
+	-- kernel; the iptables link shows which backend the sub-package selects.
+	local backend = sub == "legacy" and "xtables-legacy-multi" or "xtables-nft-multi"
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libxtables.so.12"
+		test -f "$ROOT/usr/include/xtables.h"
+		test "$(readlink "$ROOT/usr/bin/iptables")" = "$BACKEND"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/xtables-legacy-multi" iptables -V | grep -qF "v$VER"
+	]],
+		{ check = true, env = { VER = version, BACKEND = backend } }
+	)
+	return true
+end

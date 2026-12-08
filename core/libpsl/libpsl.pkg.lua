@@ -116,3 +116,19 @@ function package()
 	local src = "libpsl-" .. version
 	zlicense(src .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libpsl.so.5"
+		test -f "$ROOT/usr/include/libpsl.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libpsl.pc"
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		"$ROOT/usr/bin/psl" --version | grep -qF "$VER"
+		# The built-in list knows co.uk is a public suffix.
+		"$ROOT/usr/bin/psl" co.uk | grep -qx 'co.uk: 1'
+	]],
+		opts
+	)
+	return true
+end

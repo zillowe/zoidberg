@@ -102,3 +102,17 @@ function package()
 	cmd([[make -C "libnfnetlink-$VER" DESTDIR="$ROOT" install]], opts)
 	zlicense("libnfnetlink-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libnfnetlink.so.0"
+		test -e "$ROOT/usr/lib/libnfnetlink.so"
+		test -f "$ROOT/usr/include/libnfnetlink/libnfnetlink.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libnfnetlink.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libnfnetlink.so.0" | grep -qw nfnl_open
+	]],
+		opts
+	)
+	return true
+end

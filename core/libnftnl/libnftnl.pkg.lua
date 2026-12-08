@@ -102,3 +102,17 @@ function package()
 	cmd([[make -C "libnftnl-$VER" DESTDIR="$ROOT" install]], opts)
 	zlicense("libnftnl-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libnftnl.so.11"
+		test -e "$ROOT/usr/lib/libnftnl.so"
+		test -f "$ROOT/usr/include/libnftnl/table.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libnftnl.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libnftnl.so.11" | grep -qw nftnl_table_alloc
+	]],
+		opts
+	)
+	return true
+end

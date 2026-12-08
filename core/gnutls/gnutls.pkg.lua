@@ -170,3 +170,16 @@ function package()
 	zlicense("gnutls-" .. version .. "/COPYING")
 	zlicense("gnutls-" .. version .. "/COPYING.LESSERv2")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libgnutls.so.30"
+		test -f "$ROOT/usr/include/gnutls/gnutls.h"
+		test -f "$ROOT/usr/lib/pkgconfig/gnutls.pc"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/certtool" --version | grep -qF "$VER"
+	]],
+		opts
+	)
+	return true
+end

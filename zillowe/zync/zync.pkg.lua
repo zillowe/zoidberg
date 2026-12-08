@@ -59,3 +59,14 @@ function package()
 end
 
 function uninstall() end
+
+function test()
+	cmd(
+		[[
+		"$BIN/zync" --version | grep -qF "$VER"
+		"$BIN/zyncmake" --version | grep -qF "$VER"
+	]],
+		{ check = true, env = { BIN = LOCATION.PKGSTORE .. "/bin", VER = version } }
+	)
+	return true
+end

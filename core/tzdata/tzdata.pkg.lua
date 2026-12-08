@@ -148,3 +148,20 @@ function package()
 
 	zlicense("tzdb-" .. version .. "/LICENSE")
 end
+
+function test()
+	cmd(
+		[[
+		z="$ROOT/usr/share/zoneinfo"
+		test -s "$z/Europe/Berlin"
+		test -s "$z/posix/America/New_York"
+		test -s "$z/right/UTC"
+		test -s "$z/zone1970.tab"
+		head -n1 "$z/tzdata.zi" | grep -qx "# version $VER"
+		test "$(TZ=":$z/Europe/Berlin" date -d @0 +%Z)" = CET
+		"$ROOT/usr/bin/zic" --version | grep -qF "$VER"
+	]],
+		opts
+	)
+	return true
+end

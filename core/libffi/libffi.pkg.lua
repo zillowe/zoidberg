@@ -106,3 +106,17 @@ function package()
 	zlicense(src .. "/LICENSE")
 	zdoc(src .. "/README.md")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libffi.so.8"
+		test -e "$ROOT/usr/lib/libffi.so"
+		test -f "$ROOT/usr/include/ffi.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libffi.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libffi.so.8" | grep -qw ffi_call
+	]],
+		opts
+	)
+	return true
+end

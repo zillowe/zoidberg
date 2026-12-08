@@ -93,3 +93,17 @@ function package()
 	cmd([[make -C "jansson-$VER" DESTDIR="$ROOT" install]], opts)
 	zlicense("jansson-" .. version .. "/LICENSE")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libjansson.so.4"
+		test -e "$ROOT/usr/lib/libjansson.so"
+		test -f "$ROOT/usr/include/jansson.h"
+		test -f "$ROOT/usr/lib/pkgconfig/jansson.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libjansson.so.4" | grep -qw json_loads
+	]],
+		opts
+	)
+	return true
+end

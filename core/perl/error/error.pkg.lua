@@ -107,3 +107,8 @@ function package()
 	zlicense("Error-" .. version .. "/LICENSE")
 	zdoc("Error-" .. version .. "/README")
 end
+
+function test()
+	cmd([[perl -I"$ROOT/usr/share/perl5/vendor_perl" -MError -e 1]], opts)
+	return true
+end

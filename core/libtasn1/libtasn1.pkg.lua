@@ -108,3 +108,17 @@ function package()
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYING.LESSERv2")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libtasn1.so.6"
+		test -e "$ROOT/usr/lib/libtasn1.so"
+		test -f "$ROOT/usr/include/libtasn1.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libtasn1.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libtasn1.so.6" | grep -qw asn1_parser2tree
+	]],
+		opts
+	)
+	return true
+end

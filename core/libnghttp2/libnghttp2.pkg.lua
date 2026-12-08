@@ -107,3 +107,17 @@ function package()
 	local src = "nghttp2-" .. version
 	zlicense(src .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libnghttp2.so.14"
+		test -e "$ROOT/usr/lib/libnghttp2.so"
+		test -f "$ROOT/usr/include/nghttp2/nghttp2.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libnghttp2.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libnghttp2.so.14" | grep -qw nghttp2_version
+	]],
+		opts
+	)
+	return true
+end

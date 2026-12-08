@@ -127,3 +127,27 @@ function package()
 end
 
 function uninstall() end
+
+function test()
+	-- Fonts in a user's home directory are not staged where the test can
+	-- look; check the system and project font directories.
+	local scope = ZOI.scope or "user"
+	local dir
+	if scope == "project" then
+		dir = LOCATION.PKGSTORE .. "/share/fonts"
+	elseif scope == "system" then
+		dir = LOCATION.ROOT .. (SYSTEM.OS == "macos" and "/Library/Fonts" or "/usr/share/fonts/TTF")
+	else
+		return true
+	end
+	-- TrueType files start with the sfnt version 0x00010000.
+	cmd(
+		[[
+		for f in ZenoSansText ZenoSerifText ZenoMonoCode ZenoFlairDisplay; do
+			test "$(od -An -tx1 -N4 "$DIR/$f.ttf" | tr -d ' \n')" = 00010000
+		done
+	]],
+		{ check = true, env = { DIR = dir } }
+	)
+	return true
+end

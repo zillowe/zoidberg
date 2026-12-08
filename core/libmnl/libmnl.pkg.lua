@@ -104,3 +104,17 @@ function package()
 
 	zlicense("libmnl-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libmnl.so.0"
+		test -e "$ROOT/usr/lib/libmnl.so"
+		test -f "$ROOT/usr/include/libmnl/libmnl.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libmnl.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libmnl.so.0" | grep -qw mnl_socket_open
+	]],
+		opts
+	)
+	return true
+end

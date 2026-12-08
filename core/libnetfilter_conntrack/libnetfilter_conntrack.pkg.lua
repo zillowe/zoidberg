@@ -104,3 +104,17 @@ function package()
 	cmd([[make -C "libnetfilter_conntrack-$VER" DESTDIR="$ROOT" install]], opts)
 	zlicense("libnetfilter_conntrack-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libnetfilter_conntrack.so.3"
+		test -e "$ROOT/usr/lib/libnetfilter_conntrack.so"
+		test -f "$ROOT/usr/include/libnetfilter_conntrack/libnetfilter_conntrack.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libnetfilter_conntrack.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libnetfilter_conntrack.so.3" | grep -qw nfct_open
+	]],
+		opts
+	)
+	return true
+end

@@ -204,3 +204,19 @@ function package()
 	)
 	zlicense("krb5-" .. version .. "/NOTICE")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libkrb5.so.3"
+		test -e "$ROOT/usr/lib/libgssapi_krb5.so.2"
+		test -f "$ROOT/usr/include/krb5.h"
+		test -f "$ROOT/usr/lib/pkgconfig/krb5.pc"
+		test -x "$ROOT/usr/bin/klist"
+		"$ROOT/usr/bin/krb5-config" --version | grep -qF "$VER"
+		nm -D --defined-only "$ROOT/usr/lib/libkrb5.so.3" | grep -qw krb5_init_context
+	]],
+		opts
+	)
+	return true
+end

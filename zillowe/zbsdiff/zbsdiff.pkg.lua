@@ -59,3 +59,20 @@ function package()
 end
 
 function uninstall() end
+
+function test()
+	-- Diff two files and patch the first back into the second.
+	cmd(
+		[[
+		"$BIN/zbsdiff" --version | grep -qF "$VER"
+		seq 1 5000 >zbs-old
+		seq 1 5200 | sed 's/7/x/' >zbs-new
+		"$BIN/zbsdiff" zbs-old zbs-new zbs-patch
+		"$BIN/zbspatch" zbs-old zbs-out zbs-patch
+		cmp zbs-new zbs-out
+		rm zbs-old zbs-new zbs-patch zbs-out
+	]],
+		{ check = true, env = { BIN = LOCATION.PKGSTORE .. "/bin", VER = version } }
+	)
+	return true
+end

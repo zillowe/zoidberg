@@ -91,3 +91,16 @@ function package()
 
 	zlicense("nss-" .. version .. "/nss/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		f="$ROOT/usr/share/ca-certificates/trust-source/mozilla.trust.p11-kit"
+		test -s "$f"
+		test "$(grep -c -- '-----BEGIN CERTIFICATE-----' "$f")" -gt 100
+		grep -q 'ISRG Root X1' "$f"
+	]],
+		opts
+	)
+	return true
+end

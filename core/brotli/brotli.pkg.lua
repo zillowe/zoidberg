@@ -138,3 +138,30 @@ function package(args)
 
 	zlicense("brotli-" .. version .. "/LICENSE")
 end
+
+function test(args)
+	local sub = (args and args.sub) or "main"
+	if sub == "python" then
+		cmd(
+			[[
+			sp=$(echo "$ROOT"/usr/lib/python3*/site-packages)
+			PYTHONPATH="$sp" python -c 'import brotli; d = b"zoi" * 100; assert brotli.decompress(brotli.compress(d)) == d'
+		]],
+			opts
+		)
+	else
+		cmd(
+			[[
+			test -e "$ROOT/usr/lib/libbrotlienc.so.1"
+			test -e "$ROOT/usr/lib/libbrotlidec.so.1"
+			test -e "$ROOT/usr/lib/libbrotlicommon.so.1"
+			test -f "$ROOT/usr/include/brotli/encode.h"
+			test -f "$ROOT/usr/lib/pkgconfig/libbrotlienc.pc"
+			echo hello | LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/brotli" -c |
+				LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/brotli" -dc | grep -qx hello
+		]],
+			opts
+		)
+	end
+	return true
+end

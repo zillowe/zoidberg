@@ -105,3 +105,16 @@ function package()
 	zlicense("keyutils-" .. version .. "/LICENCE.GPL")
 	zlicense("keyutils-" .. version .. "/LICENCE.LGPL")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libkeyutils.so.1"
+		test -f "$ROOT/usr/include/keyutils.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libkeyutils.pc"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/keyctl" --version | grep -qF "keyutils-$VER"
+	]],
+		opts
+	)
+	return true
+end

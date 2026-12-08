@@ -132,3 +132,18 @@ function package()
 	zdoc(src .. "/CONTRIBUTING.md")
 	zdoc(src .. "/README.md")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libpcap.so.1"
+		test -e "$ROOT/usr/lib/libpcap.so"
+		test -f "$ROOT/usr/include/pcap/pcap.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libpcap.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libpcap.so.1" | grep -qw pcap_create
+		"$ROOT/usr/bin/pcap-config" --libs | grep -q -- -lpcap
+	]],
+		opts
+	)
+	return true
+end

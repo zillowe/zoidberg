@@ -114,3 +114,8 @@ function package()
 	zlicense(src .. "/LICENSE")
 	zlicense(src .. "/COPYING")
 end
+
+function test()
+	cmd([["$ROOT/usr/bin/less" --version | grep -q "^less $VER "]], opts)
+	return true
+end

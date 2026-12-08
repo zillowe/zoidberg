@@ -100,3 +100,17 @@ function package()
 	zlicense(src .. "/LICENSE.LGPL-2.1-only")
 	zdoc(src .. "/README.md")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libbpf.so.1"
+		test -e "$ROOT/usr/lib/libbpf.so"
+		test -f "$ROOT/usr/include/bpf/libbpf.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libbpf.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libbpf.so.1" | grep -qw bpf_object__open
+	]],
+		opts
+	)
+	return true
+end

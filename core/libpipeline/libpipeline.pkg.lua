@@ -106,3 +106,17 @@ function package()
 	local src = "libpipeline-" .. version
 	zlicense(src .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libpipeline.so.1"
+		test -e "$ROOT/usr/lib/libpipeline.so"
+		test -f "$ROOT/usr/include/pipeline.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libpipeline.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libpipeline.so.1" | grep -qw pipeline_new
+	]],
+		opts
+	)
+	return true
+end

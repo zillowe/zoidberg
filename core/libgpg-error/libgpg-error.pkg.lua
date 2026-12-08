@@ -116,3 +116,16 @@ function package()
 	zlicense("libgpg-error-" .. version .. "/COPYING")
 	zlicense("libgpg-error-" .. version .. "/COPYING.LIB")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libgpg-error.so.0"
+		test -f "$ROOT/usr/include/gpg-error.h"
+		test -f "$ROOT/usr/lib/pkgconfig/gpg-error.pc"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/gpg-error" --version | grep -qF "$VER"
+	]],
+		opts
+	)
+	return true
+end

@@ -107,3 +107,14 @@ function package()
 	zlicense("TimeDate-" .. version .. "/LICENSE")
 	zdoc("TimeDate-" .. version .. "/README")
 end
+
+function test()
+	cmd(
+		[[
+		perl -I"$ROOT/usr/share/perl5/vendor_perl" -MDate::Parse \
+			-e 'str2time("Thu, 01 Jan 1970 00:01:00 GMT") == 60 or exit 1'
+	]],
+		opts
+	)
+	return true
+end

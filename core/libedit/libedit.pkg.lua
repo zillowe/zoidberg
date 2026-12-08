@@ -96,3 +96,17 @@ function package()
 	zlicense(src .. "/COPYING")
 	zdoc(src .. "/ChangeLog")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libedit.so.0"
+		test -e "$ROOT/usr/lib/libedit.so"
+		test -f "$ROOT/usr/include/histedit.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libedit.pc"
+		nm -D --defined-only "$ROOT/usr/lib/libedit.so.0" | grep -qw el_init
+	]],
+		opts
+	)
+	return true
+end

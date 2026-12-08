@@ -96,3 +96,14 @@ function package()
 	)
 	zlicense("gnulib-l10n-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -s "$ROOT/usr/share/locale/de/LC_MESSAGES/gnulib.mo"
+		test "$(find "$ROOT/usr/share/locale" -name gnulib.mo | wc -l)" -gt 10
+	]],
+		opts
+	)
+	return true
+end

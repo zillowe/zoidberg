@@ -139,3 +139,16 @@ function package()
 	)
 	zlicense("nftables-" .. version .. "/COPYING")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libnftables.so.1"
+		test -f "$ROOT/usr/include/nftables/libnftables.h"
+		test -f "$ROOT/usr/lib/pkgconfig/libnftables.pc"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/nft" --version | grep -qF "v$VER"
+	]],
+		opts
+	)
+	return true
+end

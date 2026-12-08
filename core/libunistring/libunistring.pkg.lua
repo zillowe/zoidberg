@@ -108,3 +108,16 @@ function package()
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYING.LIB")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/libunistring.so.5"
+		test -e "$ROOT/usr/lib/libunistring.so"
+		test -f "$ROOT/usr/include/unistr.h"
+		nm -D --defined-only "$ROOT/usr/lib/libunistring.so.5" | grep -qw u8_strlen
+	]],
+		opts
+	)
+	return true
+end

@@ -110,3 +110,18 @@ function package()
 	zlicense(src .. "/lib/LICENSE", "LICENSE.lib")
 	zlicense(src .. "/programs/COPYING", "COPYING.programs")
 end
+
+function test()
+	cmd(
+		[[
+		test -e "$ROOT/usr/lib/liblz4.so.1"
+		test -f "$ROOT/usr/include/lz4.h"
+		test -f "$ROOT/usr/lib/pkgconfig/liblz4.pc"
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		"$ROOT/usr/bin/lz4" --version 2>&1 | grep -qF "v$VER"
+		echo hello | "$ROOT/usr/bin/lz4" -c | "$ROOT/usr/bin/lz4" -dc | grep -qx hello
+	]],
+		opts
+	)
+	return true
+end
