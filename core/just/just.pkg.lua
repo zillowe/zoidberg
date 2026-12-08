@@ -8,7 +8,7 @@ metadata({
 	name = "just",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A handy way to save and run project-specific commands",
 	website = "https://just.systems",
@@ -25,16 +25,12 @@ metadata({
 	},
 	bins = { "just" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: it needs only glibc and libgcc, which every host provides
+	-- (their compat tables). In user or project scope it goes into the
+	-- package store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "just" },
-		hints = { dnf = "just", pacman = "just" },
-	},
 })
 
 dependencies({
@@ -56,9 +52,22 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = {
+	check = true,
+	env = { DEST = stage_root(), VER = version, SHA512 = sha512 },
+}
 
 function prepare()
 	cmd(
@@ -95,16 +104,23 @@ function package()
 	cmd(
 		[[
 		cd "just-$VER"
-		install -D -m755 target/release/just "$ROOT/usr/bin/just"
-		install -D -m644 man/just.1 "$ROOT/usr/share/man/man1/just.1"
-		install -D -m644 completions/just.bash "$ROOT/usr/share/bash-completion/completions/just"
-		install -D -m644 completions/just.zsh "$ROOT/usr/share/zsh/site-functions/_just"
-		install -D -m644 completions/just.fish "$ROOT/usr/share/fish/vendor_completions.d/just.fish"
-		install -D -m644 completions/just.elvish "$ROOT/usr/share/elvish/lib/just.elv"
+		install -D -m755 target/release/just "$DEST/usr/bin/just"
+		mkdir -p gen
+		cp completions/just.bash gen/just
+		cp completions/just.zsh gen/_just
+		cp completions/just.fish gen/just.fish
+		cp completions/just.elvish gen/just.elv
 	]],
 		opts
 	)
+	-- The man page and completions go where each scope's man and shells
+	-- look, under the names the shells load them by.
 	local src = "just-" .. version
+	zman(src .. "/man/just.1")
+	zshell(src .. "/gen/just", "bash")
+	zshell(src .. "/gen/_just", "zsh")
+	zshell(src .. "/gen/just.fish", "fish")
+	zshell(src .. "/gen/just.elv", "elvish")
 	zlicense(src .. "/LICENSE")
 end
 

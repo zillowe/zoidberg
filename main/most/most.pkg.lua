@@ -8,7 +8,7 @@ metadata({
 	name = "most",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A terminal pager similar to 'more' and 'less'",
 	website = "https://www.jedsoft.org/most/index.html",
@@ -24,16 +24,12 @@ metadata({
 	},
 	bins = { "most" },
 	scope = "system",
-	scopes = { "system" },
+	-- Portable: the host provides glibc (its compat table); slang is
+	-- installed privately where it is missing. In user or project scope it
+	-- goes into the package store.
+	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "most" },
-		hints = { dnf = "most", pacman = "most" },
-	},
 	tags = { "c", "cli", "pager" },
 })
 
@@ -58,9 +54,33 @@ dependencies({
 	},
 })
 
+-- Where package() stages files: the system root in system scope; in user or
+-- project scope the package's store directory (Zoi puts shims in front of
+-- the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
+-- Where most finds libraries Zoi installed privately, relative to it (Zoi
+-- before 1.31 does not define ZOI.PRIVATE_RPATH).
+local private_rpath = ZOI.PRIVATE_RPATH or "$ORIGIN/../lib/zoi-private"
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = {
+	check = true,
+	env = {
+		DEST = stage_root(),
+		VER = version,
+		SHA512 = sha512,
+		-- GNU ld writes LD_RUN_PATH into programs linked without an -rpath
+		-- of their own, so most finds privately installed libraries.
+		LD_RUN_PATH = private_rpath,
+	},
+}
 
 function prepare()
 	local tarball = "most-" .. version .. ".tar.gz"
@@ -103,8 +123,18 @@ function build()
 end
 
 function package()
-	cmd([[make -C "most-$VER" DESTDIR="$ROOT" install]], opts)
+	-- Installs into a staging directory: the program goes to $DEST, the
+	-- man page where each scope's man looks.
+	cmd(
+		[[
+		rm -rf _inst
+		make -C "most-$VER" DESTDIR="$PWD/_inst" install
+		install -Dm755 _inst/usr/bin/most "$DEST/usr/bin/most"
+	]],
+		opts
+	)
 
+	zman("_inst/usr/share/man/man1/most.1")
 	zlicense("most-" .. version .. "/COPYING")
 end
 
