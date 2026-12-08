@@ -633,8 +633,10 @@ generate-child:
           '      # A package this pipeline rebuilds is not published yet, so installing' \
           '      # @core/base:dev would fail on it; the next pipeline fills the cache.' \
           '      # Exit 3 (not success), so GitLab keeps the previous cache.' \
-          '      # A failed plan shows why (it used to exit 1 without a word).' \
-          '      if ! zoi --root "$ROOT" install @core/base:dev --scope system --yes --dry-run --plan-json > plan.out 2> plan.err; then cat plan.err; echo "Planning @core/base:dev failed"; exit 1; fi' \
+          '      # Zoi 1.31+ refuses to plan a recipe whose build is not uploaded yet:' \
+          '      # this pipeline is rebuilding it, so skip like below. Other failures' \
+          '      # show why.' \
+          '      if ! zoi --root "$ROOT" install @core/base:dev --scope system --yes --dry-run --plan-json > plan.out 2> plan.err; then cat plan.err; if grep -q "Not published yet" plan.err; then echo "Skipping: a package @core/base:dev installs is still being built; keeping the previous cache."; exit 3; fi; echo "Planning @core/base:dev failed"; exit 1; fi' \
           '      PLANNED=$(sed -n "/^{/,\$p" plan.out | jq -r ".packages[] | \"\\(.repo)/\\(.name)\"" | sort -u)' \
           '      for P in $CHANGED_PACKAGES; do if printf "%s\n" "$PLANNED" | grep -qxF "$P"; then echo "Skipping: this pipeline rebuilds $P, which @core/base:dev installs; keeping the previous cache."; exit 3; fi; done' \
           '      zoi --root "$ROOT" install @core/base:dev --scope system --yes' \
