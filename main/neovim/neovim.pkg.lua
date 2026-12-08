@@ -149,14 +149,19 @@ function build()
 			-DUSE_BUNDLED_LPEG=ON \
 			-DUSE_BUNDLED_TS_PARSERS=ON
 		cmake --build .deps
+		# GNUInstallDirs picks lib64 here (as on any system it does not
+		# know as Arch or Debian); the main build is told lib, as Arch does.
+		lpeg=$(find "$PWD/.deps/usr" -name liblpeg.a | head -n 1)
+		test -n "$lpeg"
 		cmake \
 			-B build \
 			-G Ninja \
 			-DCMAKE_BUILD_TYPE=RelWithDebInfo \
 			-DCMAKE_INSTALL_PREFIX=/usr \
+			-DCMAKE_INSTALL_LIBDIR=lib \
 			-DCMAKE_INSTALL_RPATH="$PRIVATE_RPATH" \
 			-DUSE_BUNDLED=OFF \
-			-DLPEG_LIBRARY="$PWD/.deps/usr/lib/liblpeg.a" \
+			-DLPEG_LIBRARY="$lpeg" \
 			-DENABLE_TRANSLATIONS=ON \
 			-Wno-dev
 		cmake --build build --verbose
