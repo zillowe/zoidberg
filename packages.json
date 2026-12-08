@@ -35,6 +35,13 @@
       },
       "license": "LGPL-2.1-or-later AND GPL-2.0-or-later",
       "website": "https://savannah.nongnu.org/projects/acl",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "filesystem",
+        "acl"
+      ],
       "bins": [
         "chacl",
         "getfacl",
@@ -102,6 +109,12 @@
       "license": "GPL-2.0-or-later",
       "website": "https://asciidoc.org/",
       "git": "https://github.com/asciidoc-py/asciidoc-py",
+      "tags": [
+        "python",
+        "cli",
+        "documentation",
+        "markup"
+      ],
       "bins": [
         "a2x",
         "asciidoc"
@@ -156,6 +169,12 @@
       "license": "MIT",
       "website": "https://asciidoctor.org",
       "git": "https://github.com/asciidoctor/asciidoctor",
+      "tags": [
+        "ruby",
+        "cli",
+        "documentation",
+        "markup"
+      ],
       "bins": [
         "asciidoctor"
       ],
@@ -210,6 +229,12 @@
       },
       "license": "LGPL-2.1-or-later AND GPL-2.0-or-later",
       "website": "https://savannah.nongnu.org/projects/attr",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "filesystem"
+      ],
       "bins": [
         "attr",
         "getfattr",
@@ -284,6 +309,13 @@
       },
       "license": "GPL-2.0-or-later AND LGPL-2.0-or-later",
       "website": "https://github.com/linux-audit/audit-userspace",
+      "tags": [
+        "c",
+        "daemon",
+        "library",
+        "security",
+        "audit"
+      ],
       "bins": [
         "aulast",
         "aulastlog",
@@ -385,6 +417,12 @@
       },
       "license": "GPL-2.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-3.0",
       "website": "https://www.gnu.org/software/autoconf",
+      "tags": [
+        "perl",
+        "build-tool",
+        "autoconf",
+        "m4"
+      ],
       "bins": [
         "autoconf",
         "autoheader",
@@ -443,6 +481,10 @@
       },
       "license": "GPL-3.0-or-later WITH Autoconf-exception-3.0",
       "website": "https://www.gnu.org/software/autoconf-archive/",
+      "tags": [
+        "build-tool",
+        "autoconf"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -489,6 +531,11 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://www.gnu.org/software/automake",
+      "tags": [
+        "perl",
+        "build-tool",
+        "autoconf"
+      ],
       "bins": [
         "aclocal",
         "aclocal-1.20",
@@ -545,6 +592,12 @@
       },
       "license": "GPL-2.0-only",
       "website": "https://wireless.docs.kernel.org/en/latest/en/users/drivers/b43.html",
+      "tags": [
+        "c",
+        "cli",
+        "firmware",
+        "wireless"
+      ],
       "bins": [
         "b43-fwcutter"
       ],
@@ -593,6 +646,10 @@
       },
       "license": "Apache-2.0",
       "website": "https://zillowe.qzz.io/docs/parlex/linux",
+      "tags": [
+        "meta",
+        "parlex"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -642,6 +699,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/bash/bash.html",
+      "tags": [
+        "c",
+        "shell",
+        "bash"
+      ],
       "bins": [
         "bash",
         "sh",
@@ -696,6 +758,11 @@
       },
       "license": "GPL-2.0-only",
       "website": "https://github.com/scop/bash-completion",
+      "tags": [
+        "shell",
+        "bash",
+        "completion"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -740,6 +807,11 @@
       },
       "license": "GPL-3.0-only",
       "website": "https://www.gnu.org/software/bc/",
+      "tags": [
+        "c",
+        "cli",
+        "calculator"
+      ],
       "bins": [
         "bc",
         "dc"
@@ -890,6 +962,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/bison/bison.html",
+      "tags": [
+        "c",
+        "build-tool",
+        "parser"
+      ],
       "bins": [
         "bison",
         "yacc"
@@ -945,6 +1022,11 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://www.crufty.net/help/sjg/bmake.html",
+      "tags": [
+        "c",
+        "build-tool",
+        "make"
+      ],
       "bins": [
         "bmake"
       ],
@@ -1019,6 +1101,12 @@
       "license": "GPL-2.0-only",
       "website": "https://kernel.org",
       "git": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
+      "tags": [
+        "c",
+        "cli",
+        "bpf",
+        "kernel"
+      ],
       "bins": [
         "bpf_asm",
         "bpf_dbg",
@@ -1087,6 +1175,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/google/brotli",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "compression"
+      ],
       "bins": [
         "brotli"
       ],
@@ -1171,6 +1265,12 @@
       "license": "GPL-2.0-only AND LGPL-2.1-or-later",
       "website": "https://btrfs.readthedocs.io",
       "git": "https://git.kernel.org/pub/scm/linux/kernel/git/kdave/btrfs-progs.git",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "btrfs"
+      ],
       "bins": [
         "btrfs",
         "btrfs-convert",
@@ -1241,6 +1341,12 @@
       },
       "license": "LGPL-2.1-or-later",
       "website": "https://github.com/containers/bubblewrap",
+      "tags": [
+        "c",
+        "cli",
+        "sandbox",
+        "security"
+      ],
       "bins": [
         "bwrap"
       ],
@@ -1296,6 +1402,12 @@
       },
       "license": "bzip2-1.0.6",
       "website": "https://sourceware.org/bzip2/",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "compression"
+      ],
       "bins": [
         "bzip2",
         "bunzip2",
@@ -1359,6 +1471,11 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://src.fedoraproject.org/rpms/ca-certificates",
+      "tags": [
+        "shell",
+        "certificates",
+        "tls"
+      ],
       "bins": [
         "update-ca-trust"
       ],
@@ -1410,6 +1527,11 @@
       },
       "license": "MPL-2.0",
       "website": "https://wiki.mozilla.org/CA",
+      "tags": [
+        "data",
+        "certificates",
+        "tls"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -1461,6 +1583,11 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://libcheck.github.io/check/",
       "git": "https://github.com/libcheck/check",
+      "tags": [
+        "c",
+        "library",
+        "testing"
+      ],
       "bins": [
         "checkmk"
       ],
@@ -1603,6 +1730,11 @@
       "license": "BSD-3-Clause AND MIT",
       "website": "https://cmake.org/",
       "git": "https://gitlab.kitware.com/cmake/cmake",
+      "tags": [
+        "cpp",
+        "build-tool",
+        "cmake"
+      ],
       "bins": [
         "cmake",
         "ccmake",
@@ -1674,6 +1806,11 @@
       },
       "license": "GPL-3.0-or-later AND GFDL-1.3-or-later",
       "website": "https://www.gnu.org/software/coreutils/",
+      "tags": [
+        "c",
+        "cli",
+        "coreutils"
+      ],
       "bins": [
         "b2sum",
         "base32",
@@ -1834,6 +1971,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/cpio",
+      "tags": [
+        "c",
+        "cli",
+        "archive"
+      ],
       "bins": [
         "cpio"
       ],
@@ -1893,6 +2035,11 @@
       "license": "Apache-2.0",
       "website": "https://github.com/google/cppdap",
       "git": "https://github.com/google/cppdap",
+      "tags": [
+        "cpp",
+        "library",
+        "debugger"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -1939,6 +2086,12 @@
       "license": "LGPL-2.1-only",
       "website": "https://github.com/cracklib/cracklib",
       "git": "https://github.com/cracklib/cracklib",
+      "tags": [
+        "c",
+        "library",
+        "password",
+        "security"
+      ],
       "bins": [
         "cracklib-check",
         "cracklib-format",
@@ -2009,6 +2162,12 @@
       },
       "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
       "website": "https://gitlab.com/cryptsetup/cryptsetup",
+      "tags": [
+        "c",
+        "cli",
+        "crypto",
+        "encryption"
+      ],
       "bins": [
         "cryptsetup",
         "veritysetup",
@@ -2094,6 +2253,13 @@
       },
       "license": "curl",
       "website": "https://curl.se",
+      "tags": [
+        "c",
+        "cli",
+        "library",
+        "networking",
+        "http"
+      ],
       "bins": [
         "curl",
         "curl-config"
@@ -2175,6 +2341,11 @@
       },
       "license": "BSD-3-Clause-Attribution",
       "website": "https://www.cyrusimap.org/sasl/",
+      "tags": [
+        "c",
+        "library",
+        "authentication"
+      ],
       "bins": [
         "saslauthd",
         "testsaslauthd"
@@ -2250,6 +2421,11 @@
       },
       "license": "BSD-3-Clause AND GPL-2.0-or-later",
       "website": "http://gondor.apana.org.au/~herbert/dash/",
+      "tags": [
+        "c",
+        "shell",
+        "posix"
+      ],
       "bins": [
         "dash"
       ],
@@ -2310,6 +2486,11 @@
       },
       "license": "AGPL-3.0-only",
       "website": "https://www.oracle.com/database/technologies/related/berkeleydb.html",
+      "tags": [
+        "c",
+        "library",
+        "database"
+      ],
       "bins": [
         "db_archive",
         "db_checkpoint",
@@ -2384,6 +2565,11 @@
       },
       "license": "Sleepycat",
       "website": "https://www.oracle.com/database/technologies/related/berkeleydb.html",
+      "tags": [
+        "c",
+        "library",
+        "database"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -2441,6 +2627,13 @@
       },
       "license": "AFL-2.1 OR GPL-2.0-or-later",
       "website": "https://www.freedesktop.org/wiki/Software/dbus/",
+      "tags": [
+        "c",
+        "daemon",
+        "library",
+        "dbus",
+        "ipc"
+      ],
       "bins": [
         "dbus-cleanup-sockets",
         "dbus-daemon",
@@ -2518,6 +2711,12 @@
       },
       "license": "Apache-2.0",
       "website": "https://github.com/bus1/dbus-broker/wiki",
+      "tags": [
+        "c",
+        "daemon",
+        "dbus",
+        "ipc"
+      ],
       "bins": [
         "dbus-broker",
         "dbus-broker-launch"
@@ -2586,6 +2785,12 @@
       },
       "license": "GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later",
       "website": "https://sourceware.org/debugedit/",
+      "tags": [
+        "c",
+        "cli",
+        "elf",
+        "debug"
+      ],
       "bins": [
         "debugedit",
         "find-debuginfo",
@@ -2651,6 +2856,12 @@
       },
       "license": "GPL-2.0-only AND LGPL-2.1-only",
       "website": "https://sourceware.org/dm/",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "storage"
+      ],
       "bins": [
         "dmsetup",
         "dmstats",
@@ -2710,6 +2921,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/diffutils",
+      "tags": [
+        "c",
+        "cli",
+        "diff"
+      ],
       "bins": [
         "cmp",
         "diff",
@@ -2770,6 +2986,11 @@
       "license": "GPL-3.0-or-later AND LGPL-3.0-or-later",
       "website": "https://github.com/SSSD/ding-libs",
       "git": "https://github.com/SSSD/ding-libs",
+      "tags": [
+        "c",
+        "library",
+        "config"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -2826,6 +3047,12 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://people.redhat.com/~heinzm/sw/dmraid/",
+      "tags": [
+        "c",
+        "cli",
+        "storage",
+        "raid"
+      ],
       "bins": [
         "dmraid",
         "dmevent_tool"
@@ -2875,6 +3102,11 @@
       },
       "license": "LicenseRef-scancode-public-domain",
       "website": "https://data.iana.org/root-anchors/",
+      "tags": [
+        "data",
+        "dns",
+        "dnssec"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -2916,6 +3148,11 @@
       },
       "license": "MIT",
       "website": "https://www.oasis-open.org/docbook/",
+      "tags": [
+        "data",
+        "documentation",
+        "xml"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -2958,6 +3195,12 @@
       },
       "license": "LicenseRef-docbook-XSL",
       "website": "https://docbook.org/",
+      "tags": [
+        "data",
+        "documentation",
+        "xml",
+        "xslt"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -3000,6 +3243,11 @@
       },
       "license": "LicenseRef-docbook5-xml",
       "website": "https://docbook.org/schemas/5x",
+      "tags": [
+        "data",
+        "documentation",
+        "xml"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -3050,6 +3298,12 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://github.com/dosfstools/dosfstools",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "fat"
+      ],
       "bins": [
         "fatlabel",
         "fsck.fat",
@@ -3129,6 +3383,11 @@
       "license": "GPL-2.0-or-later",
       "website": "https://www.doxygen.nl/",
       "git": "https://github.com/doxygen/doxygen",
+      "tags": [
+        "cpp",
+        "cli",
+        "documentation"
+      ],
       "bins": [
         "doxygen"
       ],
@@ -3199,6 +3458,12 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://github.com/dracut-ng/dracut-ng",
+      "tags": [
+        "shell",
+        "cli",
+        "initramfs",
+        "boot"
+      ],
       "bins": [
         "dracut"
       ],
@@ -3261,6 +3526,12 @@
       },
       "license": "GPL-2.0-only AND LGPL-2.0-only AND MIT",
       "website": "https://e2fsprogs.sourceforge.net",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "ext4"
+      ],
       "bins": [
         "badblocks",
         "chattr",
@@ -3361,6 +3632,11 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://www.gnu.org/software/ed/ed.html",
+      "tags": [
+        "c",
+        "cli",
+        "editor"
+      ],
       "bins": [
         "ed",
         "red"
@@ -3420,6 +3696,12 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://github.com/rhboot/efibootmgr",
+      "tags": [
+        "c",
+        "cli",
+        "efi",
+        "boot"
+      ],
       "bins": [
         "efibootdump",
         "efibootmgr"
@@ -3477,6 +3759,13 @@
       },
       "license": "LGPL-2.1-or-later",
       "website": "https://github.com/rhboot/efivar",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "efi",
+        "boot"
+      ],
       "bins": [
         "efisecdb",
         "efivar"
@@ -3551,6 +3840,13 @@
       },
       "license": "GPL-3.0-or-later AND (GPL-2.0-or-later OR LGPL-3.0-or-later)",
       "website": "https://sourceware.org/elfutils/",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "elf",
+        "debug"
+      ],
       "bins": [
         "eu-addr2line",
         "eu-ar",
@@ -3651,6 +3947,12 @@
       },
       "license": "MIT",
       "website": "https://libexpat.github.io/",
+      "tags": [
+        "c",
+        "library",
+        "xml",
+        "parser"
+      ],
       "bins": [
         "xmlwf"
       ],
@@ -3713,6 +4015,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://tracker.debian.org/pkg/fakeroot",
+      "tags": [
+        "c",
+        "cli",
+        "build-tool"
+      ],
       "bins": [
         "fakeroot",
         "faked"
@@ -3778,6 +4085,12 @@
       },
       "license": "BSD-2-Clause-Darwin",
       "website": "https://www.darwinsys.com/file/",
+      "tags": [
+        "c",
+        "cli",
+        "library",
+        "file-type"
+      ],
       "bins": [
         "file"
       ],
@@ -3822,6 +4135,11 @@
       },
       "license": "0BSD",
       "website": "https://zillowe.qzz.io/docs/parlex/linux",
+      "tags": [
+        "data",
+        "parlex",
+        "base"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -3867,6 +4185,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/findutils/",
+      "tags": [
+        "c",
+        "cli",
+        "find"
+      ],
       "bins": [
         "find",
         "xargs"
@@ -3927,6 +4250,11 @@
       },
       "license": "BSD-3-Clause-flex",
       "website": "https://github.com/westes/flex",
+      "tags": [
+        "c",
+        "build-tool",
+        "lexer"
+      ],
       "bins": [
         "flex",
         "flex++",
@@ -3987,6 +4315,11 @@
       "license": "MIT",
       "website": "https://fmt.dev/",
       "git": "https://github.com/fmtlib/fmt",
+      "tags": [
+        "cpp",
+        "library",
+        "formatting"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -4038,6 +4371,11 @@
       "license": "FTL OR GPL-2.0-or-later",
       "website": "https://www.freetype.org/",
       "git": "https://gitlab.freedesktop.org/freetype/freetype",
+      "tags": [
+        "c",
+        "library",
+        "font"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -4086,6 +4424,11 @@
       "license": "GPL-2.0-only",
       "website": "https://github.com/libfuse/libfuse",
       "git": "https://github.com/libfuse/libfuse",
+      "tags": [
+        "data",
+        "fuse",
+        "filesystem"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -4131,6 +4474,12 @@
       "license": "GPL-2.0-only AND LGPL-2.1-only",
       "website": "https://github.com/libfuse/libfuse",
       "git": "https://github.com/libfuse/libfuse",
+      "tags": [
+        "c",
+        "library",
+        "filesystem",
+        "fuse"
+      ],
       "bins": [
         "fusermount",
         "mount.fuse",
@@ -4196,6 +4545,12 @@
       "license": "GPL-2.0-only AND LGPL-2.1-only",
       "website": "https://github.com/libfuse/libfuse",
       "git": "https://github.com/libfuse/libfuse",
+      "tags": [
+        "c",
+        "library",
+        "filesystem",
+        "fuse"
+      ],
       "bins": [
         "fusermount3",
         "mount.fuse3"
@@ -4257,6 +4612,12 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/gawk/",
+      "tags": [
+        "c",
+        "cli",
+        "awk",
+        "text-processing"
+      ],
       "bins": [
         "gawk",
         "awk"
@@ -4315,6 +4676,11 @@
       "license": "Boehm-GC AND MIT",
       "website": "https://www.hboehm.info/gc/",
       "git": "https://github.com/bdwgc/bdwgc",
+      "tags": [
+        "c",
+        "library",
+        "garbage-collector"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -4708,6 +5074,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/gdbm/",
+      "tags": [
+        "c",
+        "library",
+        "database"
+      ],
       "bins": [
         "gdbmtool",
         "gdbm_dump",
@@ -4785,6 +5156,12 @@
       },
       "license": "GPL-3.0-or-later AND LGPL-2.1-or-later",
       "website": "https://www.gnu.org/software/gettext/",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "i18n"
+      ],
       "bins": [
         "autopoint",
         "envsubst",
@@ -4880,6 +5257,12 @@
       },
       "license": "GPL-2.0-only",
       "website": "https://git-scm.com/",
+      "tags": [
+        "c",
+        "cli",
+        "git",
+        "vcs"
+      ],
       "bins": [
         "git",
         "git-cvsserver",
@@ -4963,6 +5346,11 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://gitlab.gnome.org/GNOME/glib",
       "git": "https://gitlab.gnome.org/GNOME/glib",
+      "tags": [
+        "c",
+        "library",
+        "glib"
+      ],
       "bins": [
         "gapplication",
         "gdbus",
@@ -5147,6 +5535,11 @@
       },
       "license": "GPL-2.0-or-later OR LGPL-3.0-or-later",
       "website": "https://gmplib.org/",
+      "tags": [
+        "c",
+        "library",
+        "math"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -5197,6 +5590,10 @@
       },
       "license": "LGPL-2.0-or-later",
       "website": "https://www.gnu.org/software/gnulib/",
+      "tags": [
+        "data",
+        "i18n"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -5267,6 +5664,12 @@
       },
       "license": "BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause AND CC0-1.0 AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND (LGPL-3.0-or-later OR GPL-2.0-or-later) AND MIT AND Unicode-TOU",
       "website": "https://www.gnupg.org/",
+      "tags": [
+        "c",
+        "cli",
+        "crypto",
+        "pgp"
+      ],
       "bins": [
         "addgnupghome",
         "applygnupgdefaults",
@@ -5366,6 +5769,12 @@
       },
       "license": "GPL-3.0-or-later AND LGPL-2.1-or-later",
       "website": "https://www.gnutls.org/",
+      "tags": [
+        "c",
+        "library",
+        "tls",
+        "crypto"
+      ],
       "bins": [
         "certtool",
         "gnutls-cli",
@@ -5428,6 +5837,11 @@
       "license": "BSD-3-Clause",
       "website": "https://go.dev/",
       "git": "https://go.googlesource.com/go",
+      "tags": [
+        "go",
+        "compiler",
+        "toolchain"
+      ],
       "bins": [
         "go",
         "gofmt"
@@ -5484,6 +5898,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/gperf/",
+      "tags": [
+        "cpp",
+        "build-tool",
+        "hash"
+      ],
       "bins": [
         "gperf"
       ],
@@ -5545,6 +5964,12 @@
       },
       "license": "GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND MIT",
       "website": "https://www.gnupg.org/related_software/gpgme/",
+      "tags": [
+        "c",
+        "library",
+        "crypto",
+        "pgp"
+      ],
       "bins": [
         "gnupg-key-manage",
         "gpgme-json",
@@ -5604,6 +6029,12 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://www.nico.schottelius.org/software/gpm/",
+      "tags": [
+        "c",
+        "daemon",
+        "mouse",
+        "console"
+      ],
       "bins": [
         "gpm",
         "disable-paste",
@@ -5670,6 +6101,12 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/grep/",
+      "tags": [
+        "c",
+        "cli",
+        "grep",
+        "search"
+      ],
       "bins": [
         "grep",
         "egrep",
@@ -5733,6 +6170,12 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/groff/groff.html",
+      "tags": [
+        "cpp",
+        "cli",
+        "documentation",
+        "typesetting"
+      ],
       "bins": [
         "eqn",
         "geqn",
@@ -5815,6 +6258,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/grub/",
+      "tags": [
+        "c",
+        "bootloader",
+        "boot"
+      ],
       "bins": [
         "grub-bios-setup",
         "grub-editenv",
@@ -5910,6 +6358,12 @@
       "license": "MIT",
       "website": "https://github.com/gssapi/gssproxy",
       "git": "https://github.com/gssapi/gssproxy",
+      "tags": [
+        "c",
+        "daemon",
+        "authentication",
+        "kerberos"
+      ],
       "bins": [
         "gssproxy"
       ],
@@ -5980,6 +6434,12 @@
       },
       "license": "LGPL-3.0-or-later AND GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/guile/",
+      "tags": [
+        "c",
+        "runtime",
+        "interpreter",
+        "scheme"
+      ],
       "bins": [
         "guild",
         "guile",
@@ -6040,6 +6500,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/gzip/",
+      "tags": [
+        "c",
+        "cli",
+        "compression"
+      ],
       "bins": [
         "gunzip",
         "gzexe",
@@ -6106,6 +6571,11 @@
       },
       "license": "LicenseRef-hdparm AND GPL-3.0-or-later",
       "website": "https://sourceforge.net/projects/hdparm/",
+      "tags": [
+        "c",
+        "cli",
+        "storage"
+      ],
       "bins": [
         "hdparm",
         "idectl",
@@ -6166,6 +6636,12 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/help2man/",
+      "tags": [
+        "perl",
+        "cli",
+        "documentation",
+        "man"
+      ],
       "bins": [
         "help2man"
       ],
@@ -6218,6 +6694,11 @@
       "license": "GPL-2.0-or-later",
       "website": "https://gitlab.freedesktop.org/xdg/default-icon-theme",
       "git": "https://gitlab.freedesktop.org/xdg/default-icon-theme",
+      "tags": [
+        "data",
+        "icons",
+        "theme"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -6262,6 +6743,10 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://github.com/vcrhonek/hwdata",
+      "tags": [
+        "data",
+        "hardware"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -6301,6 +6786,10 @@
       "license": "None",
       "website": "https://www.iana.org/protocols",
       "git": "https://gitlab.com/zillowe/zillowex/parlex/linux/iana-etc.git",
+      "tags": [
+        "data",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -6346,6 +6835,12 @@
       },
       "license": "Unicode-3.0 AND BSD-2-Clause AND BSD-3-Clause AND NAIST-2003",
       "website": "https://icu.unicode.org",
+      "tags": [
+        "cpp",
+        "library",
+        "unicode",
+        "i18n"
+      ],
       "bins": [
         "derb",
         "genbrk",
@@ -6424,6 +6919,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/inetutils/",
+      "tags": [
+        "c",
+        "cli",
+        "networking"
+      ],
       "bins": [
         "dnsdomainname",
         "ftp",
@@ -6487,6 +6987,11 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://launchpad.net/intltool",
+      "tags": [
+        "perl",
+        "build-tool",
+        "i18n"
+      ],
       "bins": [
         "intltool-extract",
         "intltool-merge",
@@ -6560,6 +7065,11 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://wiki.linuxfoundation.org/networking/iproute2",
+      "tags": [
+        "c",
+        "cli",
+        "networking"
+      ],
       "bins": [
         "bridge",
         "ctstat",
@@ -6649,6 +7159,13 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://www.netfilter.org/projects/iptables/",
+      "tags": [
+        "c",
+        "cli",
+        "library",
+        "firewall",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -6722,6 +7239,11 @@
       },
       "license": "BSD-3-Clause AND GPL-2.0-or-later",
       "website": "https://github.com/iputils/iputils",
+      "tags": [
+        "c",
+        "cli",
+        "networking"
+      ],
       "bins": [
         "arping",
         "clockdiff",
@@ -6784,6 +7306,12 @@
       "license": "GPL-3.0-only",
       "website": "https://itstool.org/",
       "git": "https://github.com/itstool/itstool",
+      "tags": [
+        "python",
+        "cli",
+        "i18n",
+        "xml"
+      ],
       "bins": [
         "itstool"
       ],
@@ -6841,6 +7369,12 @@
       },
       "license": "ISC",
       "website": "https://wireless.wiki.kernel.org/en/users/documentation/iw",
+      "tags": [
+        "c",
+        "cli",
+        "wireless",
+        "networking"
+      ],
       "bins": [
         "iw"
       ],
@@ -6896,6 +7430,11 @@
       },
       "license": "MIT",
       "website": "https://www.digip.org/jansson/",
+      "tags": [
+        "c",
+        "library",
+        "json"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -6950,6 +7489,11 @@
       "license": "BSD-2-Clause",
       "website": "https://jemalloc.net/",
       "git": "https://github.com/jemalloc/jemalloc",
+      "tags": [
+        "c",
+        "library",
+        "memory-allocator"
+      ],
       "bins": [
         "jemalloc-config",
         "jemalloc.sh",
@@ -7008,6 +7552,12 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://jfs.sourceforge.net",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "jfs"
+      ],
       "bins": [
         "fsck.jfs",
         "jfs_debugfs",
@@ -7069,6 +7619,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/json-c/json-c",
+      "tags": [
+        "c",
+        "library",
+        "json"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -7124,6 +7679,11 @@
       "license": "MIT OR LicenseRef-Public-Domain",
       "website": "https://github.com/open-source-parsers/jsoncpp",
       "git": "https://github.com/open-source-parsers/jsoncpp",
+      "tags": [
+        "cpp",
+        "library",
+        "json"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -7176,6 +7736,12 @@
       "license": "CC0-1.0",
       "website": "https://just.systems",
       "git": "https://github.com/casey/just",
+      "tags": [
+        "rust",
+        "cli",
+        "build-tool",
+        "task-runner"
+      ],
       "bins": [
         "just"
       ],
@@ -7229,6 +7795,12 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://kbd-project.org",
+      "tags": [
+        "c",
+        "cli",
+        "keyboard",
+        "console"
+      ],
       "bins": [
         "chvt",
         "clrunimap",
@@ -7324,6 +7896,12 @@
       "license": "GPL-2.0-or-later",
       "website": "https://kernel.org/pub/linux/utils/kernel/kexec/",
       "git": "https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git",
+      "tags": [
+        "c",
+        "cli",
+        "kernel",
+        "boot"
+      ],
       "bins": [
         "kexec",
         "vmcore-dmesg"
@@ -7381,6 +7959,13 @@
       },
       "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
       "website": "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "kernel",
+        "keyring"
+      ],
       "bins": [
         "keyctl",
         "request-key",
@@ -7448,6 +8033,13 @@
       },
       "license": "LGPL-2.1-or-later AND GPL-2.0-or-later",
       "website": "https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "kernel",
+        "modules"
+      ],
       "bins": [
         "depmod",
         "insmod",
@@ -7521,6 +8113,12 @@
       },
       "license": "MIT AND BSD-2-Clause AND BSD-3-Clause AND ISC AND OLDAP-2.8",
       "website": "https://web.mit.edu/kerberos/",
+      "tags": [
+        "c",
+        "library",
+        "authentication",
+        "kerberos"
+      ],
       "bins": [
         "gss-client",
         "gss-server",
@@ -7615,6 +8213,11 @@
       "license": "BSD-3-Clause",
       "website": "https://www.nlnetlabs.nl/projects/ldns/",
       "git": "https://github.com/NLnetLabs/ldns",
+      "tags": [
+        "c",
+        "library",
+        "dns"
+      ],
       "bins": [
         "drill",
         "ldns-chaos",
@@ -7698,6 +8301,11 @@
       "license": "BSD-3-Clause OR GPL-2.0-only",
       "website": "https://leancrypto.org",
       "git": "https://github.com/smuellerDD/leancrypto",
+      "tags": [
+        "c",
+        "library",
+        "crypto"
+      ],
       "bins": [
         "lc_pkcs7_generator",
         "lc_x509_generator"
@@ -7756,6 +8364,11 @@
       },
       "license": "GPL-3.0-or-later OR BSD-2-Clause",
       "website": "https://www.greenwoodsoftware.com/less/",
+      "tags": [
+        "c",
+        "cli",
+        "pager"
+      ],
       "bins": [
         "less"
       ],
@@ -7810,6 +8423,11 @@
       "license": "LGPL-2.0-or-later",
       "website": "https://codeberg.org/jmoyer/libaio",
       "git": "https://codeberg.org/jmoyer/libaio",
+      "tags": [
+        "c",
+        "library",
+        "async-io"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -7878,6 +8496,13 @@
       },
       "license": "BSD-2-Clause AND BSD-4-Clause-UC AND (Apache-2.0 OR CC0-1.0 OR OpenSSL)",
       "website": "https://libarchive.org/",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "archive",
+        "compression"
+      ],
       "bins": [
         "bsdcat",
         "bsdcpio",
@@ -7939,6 +8564,12 @@
       },
       "license": "FSFULLR AND GPL-2.0-or-later AND LGPL-2.1-or-later",
       "website": "https://www.gnupg.org/related_software/libassuan/",
+      "tags": [
+        "c",
+        "library",
+        "ipc",
+        "gnupg"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -7993,6 +8624,12 @@
       },
       "license": "LGPL-2.1-only OR BSD-2-Clause",
       "website": "https://github.com/libbpf/libbpf",
+      "tags": [
+        "c",
+        "library",
+        "bpf",
+        "kernel"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -8050,6 +8687,13 @@
       },
       "license": "BSD-3-Clause OR GPL-2.0-only",
       "website": "https://sites.google.com/site/fullycapable/",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "capabilities",
+        "security"
+      ],
       "bins": [
         "capsh",
         "getcap",
@@ -8118,6 +8762,13 @@
       },
       "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
       "website": "https://people.redhat.com/sgrubb/libcap-ng/",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "capabilities",
+        "security"
+      ],
       "bins": [
         "filecap",
         "netcap",
@@ -8180,6 +8831,11 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://linux.thai.net/projects/libdatrie",
       "git": "https://github.com/tlwg/libdatrie",
+      "tags": [
+        "c",
+        "library",
+        "trie"
+      ],
       "bins": [
         "trietool"
       ],
@@ -8237,6 +8893,11 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://thrysoee.dk/editline/",
+      "tags": [
+        "c",
+        "library",
+        "line-editing"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -8293,6 +8954,12 @@
       "license": "BSD-3-Clause-Modification",
       "website": "https://libevent.org/",
       "git": "https://github.com/libevent/libevent",
+      "tags": [
+        "c",
+        "library",
+        "event-loop",
+        "networking"
+      ],
       "bins": [
         "event_rpcgen.py"
       ],
@@ -8351,6 +9018,11 @@
       },
       "license": "MIT",
       "website": "https://sourceware.org/libffi/",
+      "tags": [
+        "c",
+        "library",
+        "ffi"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -8405,6 +9077,11 @@
       },
       "license": "BSD-3-Clause AND (BSD-3-Clause OR GPL-2.0-only) AND GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND X11 AND LicenseRef-scancode-public-domain AND LicenseRef-OCB1",
       "website": "https://www.gnupg.org/related_software/libgcrypt/",
+      "tags": [
+        "c",
+        "library",
+        "crypto"
+      ],
       "bins": [
         "dumpsexp",
         "hmac256",
@@ -8475,6 +9152,11 @@
       "license": "GPL-2.0-only WITH GCC-exception-2.0",
       "website": "https://libgit2.org/",
       "git": "https://github.com/libgit2/libgit2",
+      "tags": [
+        "c",
+        "library",
+        "git"
+      ],
       "bins": [
         "git2"
       ],
@@ -8532,6 +9214,11 @@
       },
       "license": "LGPL-2.1-or-later AND (BSD-3-Clause OR LGPL-2.1-or-later) AND FSFULLR AND GPL-2.0-or-later",
       "website": "https://www.gnupg.org/related_software/libgpg-error/",
+      "tags": [
+        "c",
+        "library",
+        "gnupg"
+      ],
       "bins": [
         "gpg-error",
         "gpgrt-config",
@@ -8589,6 +9276,12 @@
       },
       "license": "(GPL-2.0-or-later OR LGPL-3.0-or-later) AND GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/libidn/#libidn2",
+      "tags": [
+        "c",
+        "library",
+        "idn",
+        "unicode"
+      ],
       "bins": [
         "idn2"
       ],
@@ -8646,6 +9339,12 @@
       "license": "BSD-3-Clause",
       "website": "https://github.com/benhoyt/inih",
       "git": "https://github.com/benhoyt/inih",
+      "tags": [
+        "c",
+        "library",
+        "ini",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -8701,6 +9400,12 @@
       },
       "license": "MIT",
       "website": "https://libisl.sourceforge.io",
+      "tags": [
+        "c",
+        "library",
+        "math",
+        "compiler"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -8755,6 +9460,12 @@
       },
       "license": "(LGPL-3.0-or-later OR GPL-2.0-or-later) AND GPL-3.0-or-later",
       "website": "https://www.gnupg.org/related_software/libksba/",
+      "tags": [
+        "c",
+        "library",
+        "x509",
+        "crypto"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -8810,6 +9521,12 @@
       "license": "Apache-2.0",
       "website": "https://github.com/luvit/luv",
       "git": "https://github.com/luvit/luv",
+      "tags": [
+        "c",
+        "library",
+        "lua",
+        "libuv"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -8862,6 +9579,11 @@
       "license": "BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND CC-PDM-1.0",
       "website": "https://www.hadrons.org/software/libmd/",
       "git": "https://git.hadrons.org/cgit/libmd.git",
+      "tags": [
+        "c",
+        "library",
+        "hash"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -8917,6 +9639,12 @@
       },
       "license": "LGPL-2.1-or-later",
       "website": "https://www.gnu.org/software/libmicrohttpd/",
+      "tags": [
+        "c",
+        "library",
+        "http",
+        "server"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -8967,6 +9695,12 @@
       },
       "license": "LGPL-2.1-or-later",
       "website": "https://www.netfilter.org/projects/libmnl/",
+      "tags": [
+        "c",
+        "library",
+        "netlink",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -9018,6 +9752,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/libmpack/libmpack",
+      "tags": [
+        "c",
+        "library",
+        "msgpack",
+        "serialization"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -9073,6 +9813,11 @@
       },
       "license": "LGPL-3.0-only",
       "website": "https://www.multiprecision.org/",
+      "tags": [
+        "c",
+        "library",
+        "math"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -9130,6 +9875,12 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://www.netfilter.org/projects/libnetfilter_conntrack/",
+      "tags": [
+        "c",
+        "library",
+        "netfilter",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -9183,6 +9934,12 @@
       },
       "license": "GPL-2.0-only",
       "website": "https://www.netfilter.org/projects/libnfnetlink/",
+      "tags": [
+        "c",
+        "library",
+        "netfilter",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -9238,6 +9995,12 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://www.netfilter.org/projects/libnftnl/",
+      "tags": [
+        "c",
+        "library",
+        "netfilter",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -9288,6 +10051,12 @@
       },
       "license": "MIT",
       "website": "https://nghttp2.org",
+      "tags": [
+        "c",
+        "library",
+        "http",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -9340,6 +10109,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/ngtcp2/nghttp3",
+      "tags": [
+        "c",
+        "library",
+        "http",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -9395,6 +10170,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/ngtcp2/ngtcp2",
+      "tags": [
+        "c",
+        "library",
+        "quic",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -9450,6 +10231,12 @@
       "license": "LGPL-2.1-only",
       "website": "https://github.com/thom311/libnl/",
       "git": "https://github.com/thom311/libnl",
+      "tags": [
+        "c",
+        "library",
+        "netlink",
+        "networking"
+      ],
       "bins": [
         "genl-ctrl-list",
         "idiag-socket-details",
@@ -9562,6 +10349,12 @@
       },
       "license": "LGPL-2.1-only",
       "website": "https://github.com/thkukuk/libnsl",
+      "tags": [
+        "c",
+        "library",
+        "nis",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -9621,6 +10414,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://www.tcpdump.org",
+      "tags": [
+        "c",
+        "library",
+        "packet-capture",
+        "networking"
+      ],
       "bins": [
         "pcap-config"
       ],
@@ -9674,6 +10473,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://libpipeline.nongnu.org/",
+      "tags": [
+        "c",
+        "library",
+        "process"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -9729,6 +10533,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/rockdaboot/libpsl",
+      "tags": [
+        "c",
+        "library",
+        "dns",
+        "networking"
+      ],
       "bins": [
         "psl"
       ],
@@ -9794,6 +10604,12 @@
       },
       "license": "LGPL-2.1-only",
       "website": "https://github.com/seccomp/libseccomp",
+      "tags": [
+        "c",
+        "library",
+        "seccomp",
+        "security"
+      ],
       "bins": [
         "scmp_sys_resolver"
       ],
@@ -9867,6 +10683,12 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://gnome.pages.gitlab.gnome.org/libsecret/",
       "git": "https://gitlab.gnome.org/GNOME/libsecret",
+      "tags": [
+        "c",
+        "library",
+        "secrets",
+        "security"
+      ],
       "bins": [
         "secret-tool"
       ],
@@ -9927,6 +10749,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://libssh2.org",
+      "tags": [
+        "c",
+        "library",
+        "ssh",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -9978,6 +10806,12 @@
       },
       "license": "GPL-3.0-or-later AND LGPL-2.1-or-later",
       "website": "https://www.gnu.org/software/libtasn1/",
+      "tags": [
+        "c",
+        "library",
+        "asn1",
+        "crypto"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -10032,6 +10866,12 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://linux.thai.net/projects/libthai",
       "git": "https://github.com/tlwg/libthai",
+      "tags": [
+        "c",
+        "library",
+        "i18n",
+        "thai"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -10084,6 +10924,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://sourceforge.net/projects/libtirpc/",
+      "tags": [
+        "c",
+        "library",
+        "rpc",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -10139,6 +10985,11 @@
       },
       "license": "GPL-2.0-or-later WITH Libtool-exception AND LGPL-2.1-or-later",
       "website": "https://www.gnu.org/software/libtool",
+      "tags": [
+        "shell",
+        "build-tool",
+        "autoconf"
+      ],
       "bins": [
         "libtool",
         "libtoolize"
@@ -10193,6 +11044,11 @@
       },
       "license": "LGPL-3.0-or-later OR GPL-2.0-or-later",
       "website": "https://www.gnu.org/software/libunistring/",
+      "tags": [
+        "c",
+        "library",
+        "unicode"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -10252,6 +11108,12 @@
       "license": "MIT",
       "website": "https://www.nongnu.org/libunwind/",
       "git": "https://github.com/libunwind/libunwind",
+      "tags": [
+        "c",
+        "library",
+        "debug",
+        "unwind"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -10307,6 +11169,12 @@
       "license": "LGPL-2.1-or-later AND MIT AND LicenseRef-Boehm-GC AND CC-BY-4.0",
       "website": "https://lttng.org/urcu",
       "git": "https://github.com/urcu/userspace-rcu",
+      "tags": [
+        "c",
+        "library",
+        "concurrency",
+        "rcu"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -10362,6 +11230,12 @@
       "license": "(GPL-2.0-only WITH Linux-syscall-note OR MIT) AND LGPL-2.0-or-later AND MIT",
       "website": "https://github.com/axboe/liburing",
       "git": "https://github.com/axboe/liburing",
+      "tags": [
+        "c",
+        "library",
+        "io-uring",
+        "async-io"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -10416,6 +11290,12 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://libusb.info/",
       "git": "https://github.com/libusb/libusb",
+      "tags": [
+        "c",
+        "library",
+        "usb",
+        "hardware"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -10467,6 +11347,12 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://github.com/altlinux/libutempter",
       "git": "https://github.com/altlinux/libutempter",
+      "tags": [
+        "c",
+        "library",
+        "terminal",
+        "utmp"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -10522,6 +11408,12 @@
       "license": "MIT AND BSD-2-Clause AND ISC AND CC-BY-4.0",
       "website": "https://libuv.org/",
       "git": "https://github.com/libuv/libuv",
+      "tags": [
+        "c",
+        "library",
+        "async-io",
+        "event-loop"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -10577,6 +11469,11 @@
       "license": "MIT",
       "website": "https://github.com/latchset/libverto",
       "git": "https://github.com/latchset/libverto",
+      "tags": [
+        "c",
+        "library",
+        "event-loop"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -10629,6 +11526,11 @@
       },
       "license": "MIT",
       "website": "https://www.leonerd.org.uk/code/libvterm/",
+      "tags": [
+        "c",
+        "library",
+        "terminal"
+      ],
       "bins": [
         "unterm",
         "vterm-ctrl",
@@ -10692,6 +11594,12 @@
       },
       "license": "LGPL-2.1-or-later",
       "website": "https://github.com/besser82/libxcrypt/",
+      "tags": [
+        "c",
+        "library",
+        "password",
+        "crypto"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -10761,6 +11669,13 @@
       },
       "license": "MIT",
       "website": "https://gitlab.gnome.org/GNOME/libxml2",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "xml",
+        "parser"
+      ],
       "bins": [
         "xmllint",
         "xmlcatalog"
@@ -10826,6 +11741,13 @@
       "license": "MIT",
       "website": "https://gitlab.gnome.org/GNOME/libxslt/-/wikis/home",
       "git": "https://gitlab.gnome.org/GNOME/libxslt",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "xml",
+        "xslt"
+      ],
       "bins": [
         "xslt-config",
         "xsltproc"
@@ -10887,6 +11809,12 @@
       "license": "MIT",
       "website": "https://pyyaml.org/wiki/LibYAML",
       "git": "https://github.com/yaml/libyaml",
+      "tags": [
+        "c",
+        "library",
+        "yaml",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -10955,6 +11883,12 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "http://links.twibright.com/",
+      "tags": [
+        "c",
+        "cli",
+        "web-browser",
+        "networking"
+      ],
       "bins": [
         "links"
       ],
@@ -11079,6 +12013,12 @@
       },
       "license": "GPL-2.0-only WITH Linux-syscall-note",
       "website": "https://www.kernel.org",
+      "tags": [
+        "c",
+        "headers",
+        "kernel",
+        "linux"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -11147,6 +12087,11 @@
       },
       "license": "Custom",
       "website": "https://gitlab.com/kernel-firmware/linux-firmware",
+      "tags": [
+        "firmware",
+        "linux",
+        "kernel"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -11190,6 +12135,12 @@
       "license": "MIT",
       "website": "https://llhttp.org",
       "git": "https://github.com/nodejs/llhttp",
+      "tags": [
+        "c",
+        "library",
+        "http",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -11511,6 +12462,12 @@
       },
       "license": "GPL-2.0-only OR LGPL-2.1-only",
       "website": "https://github.com/hramrach/lm-sensors",
+      "tags": [
+        "c",
+        "cli",
+        "hardware",
+        "monitoring"
+      ],
       "bins": [
         "fancontrol",
         "healthd",
@@ -11571,6 +12528,11 @@
       },
       "license": "OLDAP-2.8",
       "website": "https://www.symas.com/mdb",
+      "tags": [
+        "c",
+        "library",
+        "database"
+      ],
       "bins": [
         "mdb_copy",
         "mdb_drop",
@@ -11633,6 +12595,11 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://github.com/logrotate/logrotate",
+      "tags": [
+        "c",
+        "cli",
+        "logging"
+      ],
       "bins": [
         "logrotate"
       ],
@@ -11689,6 +12656,11 @@
       "license": "ISC",
       "website": "https://kristaps.bsd.lv/lowdown/",
       "git": "https://github.com/kristapsdz/lowdown",
+      "tags": [
+        "c",
+        "cli",
+        "markdown"
+      ],
       "bins": [
         "lowdown",
         "lowdown-diff"
@@ -11746,6 +12718,12 @@
       },
       "license": "MIT",
       "website": "https://www.lua.org/",
+      "tags": [
+        "c",
+        "runtime",
+        "interpreter",
+        "lua"
+      ],
       "bins": [
         "lua",
         "luac",
@@ -11806,6 +12784,12 @@
       },
       "license": "MIT",
       "website": "https://www.lua.org/",
+      "tags": [
+        "c",
+        "runtime",
+        "interpreter",
+        "lua"
+      ],
       "bins": [
         "lua5.1",
         "luac5.1"
@@ -11861,6 +12845,12 @@
       },
       "license": "MIT",
       "website": "https://www.inf.puc-rio.br/~roberto/lpeg/",
+      "tags": [
+        "c",
+        "library",
+        "lua",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -11905,6 +12895,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/libmpack/libmpack-lua",
+      "tags": [
+        "c",
+        "library",
+        "lua",
+        "msgpack"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -11948,6 +12944,12 @@
       "license": "MIT",
       "website": "https://luajit.org/",
       "git": "https://github.com/LuaJIT/LuaJIT",
+      "tags": [
+        "c",
+        "runtime",
+        "jit",
+        "lua"
+      ],
       "bins": [
         "luajit"
       ],
@@ -12016,6 +13018,12 @@
       },
       "license": "GPL-2.0-only AND LGPL-2.1-only",
       "website": "https://sourceware.org/lvm2/",
+      "tags": [
+        "c",
+        "cli",
+        "storage",
+        "lvm"
+      ],
       "bins": [
         "lvm",
         "lvmconfig",
@@ -12089,6 +13097,12 @@
       },
       "license": "BSD-2-Clause AND GPL-2.0-or-later",
       "website": "https://lz4.org",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "compression"
+      ],
       "bins": [
         "lz4",
         "lz4c",
@@ -12147,6 +13161,11 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://www.nongnu.org/lzip/lzip.html",
+      "tags": [
+        "cpp",
+        "cli",
+        "compression"
+      ],
       "bins": [
         "lzip"
       ],
@@ -12200,6 +13219,11 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://www.oberhumer.com/opensource/lzo",
+      "tags": [
+        "c",
+        "library",
+        "compression"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -12253,6 +13277,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/m4",
+      "tags": [
+        "c",
+        "build-tool",
+        "macro-processor"
+      ],
       "bins": [
         "m4"
       ],
@@ -12308,6 +13337,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/make",
+      "tags": [
+        "c",
+        "build-tool",
+        "make"
+      ],
       "bins": [
         "make"
       ],
@@ -12374,6 +13408,12 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://man-db.gitlab.io/man-db/",
+      "tags": [
+        "c",
+        "cli",
+        "man",
+        "documentation"
+      ],
       "bins": [
         "man",
         "apropos",
@@ -12435,6 +13475,11 @@
       "license": "BSD-2-Clause AND BSD-3-Clause AND BSD-4.3TAHOE AND BSD-4-Clause-UC AND GPL-1.0-or-later AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-3.0-or-later WITH LGPL-3.0-linking-exception AND LicenseRef-Public-Domain AND LicenseRef-UltraPermissive AND Linux-man-pages-1-para AND Linux-man-pages-copyleft AND Linux-man-pages-copyleft-2-para AND Linux-man-pages-copyleft-var AND MIT AND Spencer-94",
       "website": "https://www.kernel.org/doc/man-pages/",
       "git": "https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git",
+      "tags": [
+        "documentation",
+        "man",
+        "linux"
+      ],
       "sub_bins": {
         "utils": [
           "diffman-git",
@@ -12496,6 +13541,11 @@
       },
       "license": "LicenseRef-man-pages-posix",
       "website": "https://www.kernel.org/doc/man-pages/",
+      "tags": [
+        "documentation",
+        "man",
+        "posix"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -12541,6 +13591,12 @@
       },
       "license": "ISC",
       "website": "https://mandoc.bsd.lv",
+      "tags": [
+        "c",
+        "cli",
+        "man",
+        "documentation"
+      ],
       "bins": [
         "apropos",
         "demandoc",
@@ -12610,6 +13666,11 @@
       "license": "Apache-2.0 OR MIT",
       "website": "https://github.com/PyO3/maturin",
       "git": "https://github.com/PyO3/maturin",
+      "tags": [
+        "rust",
+        "build-tool",
+        "python"
+      ],
       "bins": [
         "maturin"
       ],
@@ -12674,6 +13735,12 @@
       "license": "GPL-2.0-or-later",
       "website": "https://git.kernel.org/pub/scm/utils/mdadm",
       "git": "https://git.kernel.org/pub/scm/utils/mdadm/mdadm.git",
+      "tags": [
+        "c",
+        "cli",
+        "storage",
+        "raid"
+      ],
       "bins": [
         "mdadm",
         "mdmon",
@@ -12735,6 +13802,11 @@
       "license": "Apache-2.0",
       "website": "https://mesonbuild.com/",
       "git": "https://github.com/mesonbuild/meson",
+      "tags": [
+        "python",
+        "build-tool",
+        "meson"
+      ],
       "bins": [
         "meson"
       ],
@@ -12791,6 +13863,11 @@
       },
       "license": "BSD-2-Clause",
       "website": "https://www.bytereef.org/mpdecimal/index.html",
+      "tags": [
+        "c",
+        "library",
+        "math"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -12846,6 +13923,11 @@
       },
       "license": "LGPL-3.0-or-later AND GPL-3.0-or-later",
       "website": "https://www.mpfr.org/",
+      "tags": [
+        "c",
+        "library",
+        "math"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -12898,6 +13980,12 @@
       "license": "BSL-1.0",
       "website": "https://msgpack.org/",
       "git": "https://github.com/msgpack/msgpack-c",
+      "tags": [
+        "c",
+        "library",
+        "msgpack",
+        "serialization"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -12952,6 +14040,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.nano-editor.org",
+      "tags": [
+        "c",
+        "cli",
+        "editor"
+      ],
       "bins": [
         "nano",
         "rnano"
@@ -13012,6 +14105,11 @@
       "license": "BSD-2-Clause",
       "website": "https://www.nasm.us",
       "git": "https://github.com/netwide-assembler/nasm",
+      "tags": [
+        "c",
+        "cli",
+        "assembler"
+      ],
       "bins": [
         "nasm",
         "ndisasm"
@@ -13071,6 +14169,12 @@
       },
       "license": "MIT-open-group",
       "website": "https://invisible-island.net/ncurses/ncurses.html",
+      "tags": [
+        "c",
+        "library",
+        "terminal",
+        "tui"
+      ],
       "bins": [
         "clear",
         "infocmp",
@@ -13138,6 +14242,11 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "http://net-tools.sourceforge.net/",
+      "tags": [
+        "c",
+        "cli",
+        "networking"
+      ],
       "bins": [
         "arp",
         "ifconfig",
@@ -13204,6 +14313,11 @@
       },
       "license": "LGPL-3.0-or-later OR GPL-2.0-or-later",
       "website": "https://www.lysator.liu.se/~nisse/nettle/",
+      "tags": [
+        "c",
+        "library",
+        "crypto"
+      ],
       "bins": [
         "nettle-hash",
         "nettle-lfib-stream",
@@ -13284,6 +14398,13 @@
       "license": "GPL-2.0-or-later AND BSD-3-Clause",
       "website": "https://linux-nfs.org/",
       "git": "https://git.linux-nfs.org/?p=steved/nfs-utils.git",
+      "tags": [
+        "c",
+        "daemon",
+        "cli",
+        "nfs",
+        "filesystem"
+      ],
       "bins": [
         "exportfs",
         "fsidd",
@@ -13394,6 +14515,12 @@
       },
       "license": "GPL-2.0-only",
       "website": "https://www.netfilter.org/projects/nftables/",
+      "tags": [
+        "c",
+        "cli",
+        "firewall",
+        "networking"
+      ],
       "bins": [
         "nft"
       ],
@@ -13453,6 +14580,12 @@
       "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
       "website": "https://nilfs.sourceforge.io/",
       "git": "https://github.com/nilfs-dev/nilfs-utils",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "nilfs"
+      ],
       "bins": [
         "chcp",
         "dumpseg",
@@ -13521,6 +14654,11 @@
       "license": "Apache-2.0",
       "website": "https://ninja-build.org/",
       "git": "https://github.com/ninja-build/ninja",
+      "tags": [
+        "cpp",
+        "build-tool",
+        "ninja"
+      ],
       "bins": [
         "ninja"
       ],
@@ -13575,6 +14713,12 @@
       "license": "MIT",
       "website": "https://json.nlohmann.me/",
       "git": "https://github.com/nlohmann/json",
+      "tags": [
+        "cpp",
+        "library",
+        "json",
+        "header-only"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -13728,6 +14872,11 @@
       },
       "license": "LGPL-2.1-or-later",
       "website": "https://www.gnupg.org/software/npth/index.html",
+      "tags": [
+        "c",
+        "library",
+        "threads"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -13785,6 +14934,12 @@
       "license": "MPL-2.0",
       "website": "https://firefox-source-docs.mozilla.org/nspr/",
       "git": "https://github.com/mozilla/nspr",
+      "tags": [
+        "c",
+        "library",
+        "runtime",
+        "mozilla"
+      ],
       "bins": [
         "nspr-config"
       ],
@@ -13851,6 +15006,12 @@
       "license": "MPL-2.0",
       "website": "https://firefox-source-docs.mozilla.org/security/nss/index.html",
       "git": "https://github.com/nss-dev/nss",
+      "tags": [
+        "c",
+        "library",
+        "crypto",
+        "tls"
+      ],
       "bins": [
         "certutil",
         "cmsutil",
@@ -13915,6 +15076,12 @@
       "license": "GPL-2.0-only AND LGPL-2.1-only",
       "website": "https://github.com/numactl/numactl",
       "git": "https://github.com/numactl/numactl",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "numa"
+      ],
       "bins": [
         "memhog",
         "migratepages",
@@ -13974,6 +15141,11 @@
       "license": "BSD-2-Clause",
       "website": "https://github.com/kkos/oniguruma",
       "git": "https://github.com/kkos/oniguruma",
+      "tags": [
+        "c",
+        "library",
+        "regex"
+      ],
       "bins": [
         "onig-config"
       ],
@@ -14041,6 +15213,12 @@
       },
       "license": "OLDAP-2.8",
       "website": "https://www.openldap.org/",
+      "tags": [
+        "c",
+        "library",
+        "daemon",
+        "ldap"
+      ],
       "bins": [
         "ldapadd",
         "ldapcompare",
@@ -14143,6 +15321,13 @@
       },
       "license": "SSH",
       "website": "https://www.openssh.com/portable.html",
+      "tags": [
+        "c",
+        "cli",
+        "daemon",
+        "ssh",
+        "networking"
+      ],
       "bins": [
         "findssl.sh",
         "scp",
@@ -14214,6 +15399,13 @@
       },
       "license": "Apache-2.0",
       "website": "https://www.openssl.org",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "crypto",
+        "tls"
+      ],
       "bins": [
         "openssl"
       ],
@@ -14277,6 +15469,13 @@
       },
       "license": "Apache-2.0",
       "website": "https://www.openssl.org",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "crypto",
+        "tls"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -14334,6 +15533,13 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://p11-glue.github.io/p11-glue/p11-kit.html",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "pkcs11",
+        "certificates"
+      ],
       "bins": [
         "p11-kit",
         "trust"
@@ -14396,6 +15602,12 @@
       },
       "license": "GPL-2.0-only",
       "website": "https://git.kernel.org/pub/scm/devel/pahole/pahole.git",
+      "tags": [
+        "c",
+        "cli",
+        "debug",
+        "dwarf"
+      ],
       "bins": [
         "btfdiff",
         "codiff",
@@ -14483,6 +15695,12 @@
       },
       "license": "GPL-2.0-only",
       "website": "https://github.com/linux-pam/linux-pam",
+      "tags": [
+        "c",
+        "library",
+        "authentication",
+        "pam"
+      ],
       "bins": [
         "faillock",
         "mkhomedir_helper",
@@ -14528,6 +15746,11 @@
       "dependencies": null,
       "license": "GPL-3.0-or-later",
       "website": "https://zillowe.qzz.io/docs/parlex/linux",
+      "tags": [
+        "data",
+        "config",
+        "pam"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -14571,6 +15794,11 @@
       },
       "license": "GPL-3.0-or-later AND GFDL-1.3-or-later AND CC-BY-SA-4.0",
       "website": "https://www.gnu.org/software/parallel/",
+      "tags": [
+        "perl",
+        "cli",
+        "parallel"
+      ],
       "bins": [
         "env_parallel",
         "niceload",
@@ -14625,6 +15853,11 @@
       },
       "license": "Apache-2.0",
       "website": "https://zillowe.qzz.io/docs/parlex/linux",
+      "tags": [
+        "meta",
+        "parlex",
+        "distribution"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -14670,6 +15903,12 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/patch/",
+      "tags": [
+        "c",
+        "cli",
+        "diff",
+        "patch"
+      ],
       "bins": [
         "patch"
       ],
@@ -14727,6 +15966,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://github.com/NixOS/patchelf",
+      "tags": [
+        "cpp",
+        "cli",
+        "elf"
+      ],
       "bins": [
         "patchelf"
       ],
@@ -14786,6 +16030,13 @@
       },
       "license": "GPL-2.0-only",
       "website": "https://mj.ucw.cz/sw/pciutils/",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "pci",
+        "hardware"
+      ],
       "bins": [
         "lspci",
         "setpci",
@@ -14855,6 +16106,11 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://www.pcre.org/",
+      "tags": [
+        "c",
+        "library",
+        "regex"
+      ],
       "bins": [
         "pcre-config",
         "pcregrep",
@@ -14920,6 +16176,11 @@
       },
       "license": "BSD-2-Clause AND BSD-3-Clause WITH PCRE2-exception",
       "website": "https://github.com/PCRE2Project/pcre2",
+      "tags": [
+        "c",
+        "library",
+        "regex"
+      ],
       "bins": [
         "pcre2-config",
         "pcre2grep",
@@ -14983,6 +16244,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://www.perl.org",
+      "tags": [
+        "c",
+        "runtime",
+        "interpreter",
+        "perl"
+      ],
       "bins": [
         "perl"
       ],
@@ -15037,6 +16304,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/release/Algorithm-Diff",
+      "tags": [
+        "perl",
+        "library",
+        "diff"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15078,6 +16350,11 @@
       },
       "license": "Apache-2.0",
       "website": "https://metacpan.org/dist/Capture-Tiny",
+      "tags": [
+        "perl",
+        "library",
+        "io"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15119,6 +16396,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/Class-Inspector",
+      "tags": [
+        "perl",
+        "library",
+        "introspection"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15162,6 +16444,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/Clone",
+      "tags": [
+        "perl",
+        "library",
+        "data-structures"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15205,6 +16492,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/CPAN-Requirements-Dynamic",
+      "tags": [
+        "perl",
+        "library",
+        "cpan",
+        "build-tool"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15247,6 +16540,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/Devel-CheckLib",
+      "tags": [
+        "perl",
+        "library",
+        "build-tool"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15288,6 +16586,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/Encode-Locale",
+      "tags": [
+        "perl",
+        "library",
+        "locale",
+        "encoding"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15330,6 +16634,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/release/Error",
+      "tags": [
+        "perl",
+        "library",
+        "error-handling"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15371,6 +16680,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/ExtUtils-Config",
+      "tags": [
+        "perl",
+        "library",
+        "build-tool"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15412,6 +16726,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/ExtUtils-Helpers",
+      "tags": [
+        "perl",
+        "library",
+        "build-tool"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15455,6 +16774,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/ExtUtils-InstallPaths",
+      "tags": [
+        "perl",
+        "library",
+        "build-tool"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15498,6 +16822,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/File-Listing",
+      "tags": [
+        "perl",
+        "library",
+        "parser",
+        "filesystem"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15541,6 +16871,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/File-ShareDir",
+      "tags": [
+        "perl",
+        "library",
+        "filesystem"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15582,6 +16917,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/File-ShareDir-Install",
+      "tags": [
+        "perl",
+        "library",
+        "build-tool"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15631,6 +16971,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/HTML-Parser",
+      "tags": [
+        "perl",
+        "library",
+        "html",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15672,6 +17018,11 @@
       },
       "license": "Artistic-2.0",
       "website": "https://metacpan.org/dist/HTML-Tagset",
+      "tags": [
+        "perl",
+        "library",
+        "html"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15715,6 +17066,12 @@
       },
       "license": "Apache-2.0",
       "website": "https://metacpan.org/dist/HTTP-CookieJar",
+      "tags": [
+        "perl",
+        "library",
+        "http",
+        "cookies"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15760,6 +17117,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/HTTP-Cookies",
+      "tags": [
+        "perl",
+        "library",
+        "http",
+        "cookies"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15808,6 +17171,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/HTTP-Daemon",
+      "tags": [
+        "perl",
+        "library",
+        "http",
+        "server"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15851,6 +17220,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/HTTP-Date",
+      "tags": [
+        "perl",
+        "library",
+        "http",
+        "date"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15904,6 +17279,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/HTTP-Message",
+      "tags": [
+        "perl",
+        "library",
+        "http"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15947,6 +17327,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/HTTP-Negotiate",
+      "tags": [
+        "perl",
+        "library",
+        "http"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -15988,6 +17373,11 @@
       },
       "license": "Apache-2.0",
       "website": "https://metacpan.org/dist/inc-latest",
+      "tags": [
+        "perl",
+        "library",
+        "build-tool"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16029,6 +17419,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/IO-HTML",
+      "tags": [
+        "perl",
+        "library",
+        "html",
+        "encoding"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16096,6 +17492,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/libwww-perl",
+      "tags": [
+        "perl",
+        "library",
+        "http",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16140,6 +17542,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/Locale-gettext",
+      "tags": [
+        "perl",
+        "library",
+        "i18n",
+        "gettext"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16181,6 +17589,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/LWP-MediaTypes",
+      "tags": [
+        "perl",
+        "library",
+        "mime"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16224,6 +17637,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/release/MailTools",
+      "tags": [
+        "perl",
+        "library",
+        "email"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16265,6 +17683,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/MIME-Base32",
+      "tags": [
+        "perl",
+        "library",
+        "encoding"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16306,6 +17729,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/MIME-Charset",
+      "tags": [
+        "perl",
+        "library",
+        "mime",
+        "encoding"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16349,6 +17778,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/Module-Build",
+      "tags": [
+        "perl",
+        "library",
+        "build-tool"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16397,6 +17831,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/Module-Build-Tiny",
+      "tags": [
+        "perl",
+        "library",
+        "build-tool"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16438,6 +17877,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/Net-HTTP",
+      "tags": [
+        "perl",
+        "library",
+        "http",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16479,6 +17924,12 @@
       },
       "license": "Artistic-1.0-Perl",
       "website": "https://metacpan.org/dist/Pod-Parser",
+      "tags": [
+        "perl",
+        "library",
+        "pod",
+        "documentation"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16521,6 +17972,11 @@
       },
       "license": "Artistic-1.0-Perl OR Artistic-2.0 OR BSD-3-Clause OR MIT",
       "website": "https://metacpan.org/release/Regexp-Common",
+      "tags": [
+        "perl",
+        "library",
+        "regex"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16562,6 +18018,12 @@
       },
       "license": "GPL-2.0-only",
       "website": "https://metacpan.org/dist/SGMLSpm",
+      "tags": [
+        "perl",
+        "library",
+        "sgml",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16614,6 +18076,11 @@
       },
       "license": "LicenseRef-TermReadKey OR Artistic-1.0-Perl",
       "website": "https://metacpan.org/dist/TermReadKey",
+      "tags": [
+        "perl",
+        "library",
+        "terminal"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16657,6 +18124,12 @@
       },
       "license": "GPL-1.0-or-later OR Artistic-1.0-Perl",
       "website": "https://metacpan.org/dist/Text-CharWidth",
+      "tags": [
+        "perl",
+        "library",
+        "terminal",
+        "unicode"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16700,6 +18173,12 @@
       },
       "license": "GPL-1.0-or-later OR Artistic-1.0-Perl",
       "website": "https://metacpan.org/dist/Text-WrapI18N",
+      "tags": [
+        "perl",
+        "library",
+        "text",
+        "unicode"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16742,6 +18221,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/release/TimeDate",
+      "tags": [
+        "perl",
+        "library",
+        "date"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16783,6 +18267,11 @@
       },
       "license": "MIT",
       "website": "https://metacpan.org/dist/Try-Tiny",
+      "tags": [
+        "perl",
+        "library",
+        "error-handling"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16830,6 +18319,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/Unicode-LineBreak",
+      "tags": [
+        "perl",
+        "library",
+        "unicode",
+        "text"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16873,6 +18368,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/URI",
+      "tags": [
+        "perl",
+        "library",
+        "uri"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16916,6 +18416,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/WWW-RobotRules",
+      "tags": [
+        "perl",
+        "library",
+        "http"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -16967,6 +18472,12 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/XML-Parser",
+      "tags": [
+        "perl",
+        "library",
+        "xml",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -17008,6 +18519,11 @@
       },
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "website": "https://metacpan.org/dist/YAML-Tiny",
+      "tags": [
+        "perl",
+        "library",
+        "yaml"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -17058,6 +18574,12 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://gnupg.org/related_software/pinentry/",
+      "tags": [
+        "c",
+        "cli",
+        "gnupg",
+        "password"
+      ],
       "bins": [
         "pinentry",
         "pinentry-curses",
@@ -17115,6 +18637,11 @@
       },
       "license": "ISC",
       "website": "https://github.com/pkgconf/pkgconf",
+      "tags": [
+        "c",
+        "build-tool",
+        "pkg-config"
+      ],
       "bins": [
         "pkgconf",
         "pkg-config",
@@ -17189,6 +18716,12 @@
       "license": "GPL-2.0-or-later",
       "website": "https://po4a.org",
       "git": "https://github.com/mquinson/po4a",
+      "tags": [
+        "perl",
+        "cli",
+        "i18n",
+        "documentation"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -17230,6 +18763,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/rpm-software-management/popt",
+      "tags": [
+        "c",
+        "library",
+        "cli-parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -17290,6 +18828,12 @@
       "license": "GPL-2.0-or-later AND BSD-3-Clause",
       "website": "https://www.samba.org/ppp/",
       "git": "https://github.com/ppp-project/ppp",
+      "tags": [
+        "c",
+        "daemon",
+        "ppp",
+        "networking"
+      ],
       "bins": [
         "chat",
         "lcp_rtt_dump",
@@ -17357,6 +18901,12 @@
       "license": "GPL-2.0-or-later",
       "website": "https://pptpclient.sourceforge.net/",
       "git": "https://github.com/quozl/pptp",
+      "tags": [
+        "c",
+        "cli",
+        "vpn",
+        "networking"
+      ],
       "bins": [
         "pptp",
         "pptpsetup"
@@ -17421,6 +18971,12 @@
       },
       "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
       "website": "https://gitlab.com/procps-ng/procps",
+      "tags": [
+        "c",
+        "cli",
+        "process",
+        "monitoring"
+      ],
       "bins": [
         "free",
         "pgrep",
@@ -17493,6 +19049,11 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://gitlab.com/psmisc/psmisc",
+      "tags": [
+        "c",
+        "cli",
+        "process"
+      ],
       "bins": [
         "fuser",
         "killall",
@@ -17581,6 +19142,12 @@
       },
       "license": "PSF-2.0",
       "website": "https://www.python.org/",
+      "tags": [
+        "c",
+        "runtime",
+        "interpreter",
+        "python"
+      ],
       "bins": [
         "pydoc",
         "pydoc3",
@@ -17644,6 +19211,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://alabaster.readthedocs.io/",
+      "tags": [
+        "python",
+        "library",
+        "sphinx",
+        "theme"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -17688,6 +19261,11 @@
       },
       "license": "LGPL-3.0-only",
       "website": "https://github.com/Lucretiel/autocommand",
+      "tags": [
+        "python",
+        "library",
+        "cli-parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -17731,6 +19309,11 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://babel.pocoo.org/",
+      "tags": [
+        "python",
+        "library",
+        "i18n"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -17785,6 +19368,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/pypa/build",
+      "tags": [
+        "python",
+        "cli",
+        "build-tool",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -17838,6 +19427,12 @@
       },
       "license": "Apache-2.0",
       "website": "https://github.com/di/calver",
+      "tags": [
+        "python",
+        "library",
+        "build-tool",
+        "version"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -17884,6 +19479,12 @@
       },
       "license": "MPL-2.0",
       "website": "https://github.com/certifi/python-certifi",
+      "tags": [
+        "python",
+        "library",
+        "certificates",
+        "tls"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -17935,6 +19536,11 @@
       },
       "license": "MIT-0",
       "website": "https://cffi.readthedocs.org/",
+      "tags": [
+        "python",
+        "library",
+        "ffi"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -17988,6 +19594,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/jawah/charset_normalizer",
+      "tags": [
+        "python",
+        "library",
+        "encoding"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18041,6 +19652,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://github.com/readthedocs/commonmark.py",
+      "tags": [
+        "python",
+        "library",
+        "markdown",
+        "parser"
+      ],
       "bins": [
         "cmark-py3"
       ],
@@ -18109,6 +19726,11 @@
       },
       "license": "Apache-2.0 OR BSD-3-Clause",
       "website": "https://github.com/pyca/cryptography",
+      "tags": [
+        "python",
+        "library",
+        "crypto"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18155,6 +19777,10 @@
       },
       "license": "Apache-2.0",
       "website": "https://cython.org/",
+      "tags": [
+        "python",
+        "compiler"
+      ],
       "bins": [
         "cygdb",
         "cygdb3",
@@ -18215,6 +19841,11 @@
       },
       "license": "LicenseRef-Public-Domain AND BSD-2-Clause",
       "website": "https://docutils.sourceforge.io/",
+      "tags": [
+        "python",
+        "library",
+        "documentation"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18267,6 +19898,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/pfmoore/editables",
+      "tags": [
+        "python",
+        "library",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18311,6 +19947,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://github.com/horejsek/python-fastjsonschema",
+      "tags": [
+        "python",
+        "library",
+        "json",
+        "validation"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18353,6 +19995,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://github.com/pypa/flit",
+      "tags": [
+        "python",
+        "library",
+        "build-tool",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18397,6 +20045,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/hynek/hatch-fancy-pypi-readme",
+      "tags": [
+        "python",
+        "library",
+        "build-tool",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18451,6 +20105,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/ofek/hatch-vcs",
+      "tags": [
+        "python",
+        "library",
+        "build-tool",
+        "version"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18504,6 +20164,12 @@
       },
       "license": "MIT",
       "website": "https://hatch.pypa.io/",
+      "tags": [
+        "python",
+        "library",
+        "build-tool",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18556,6 +20222,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://github.com/kjd/idna",
+      "tags": [
+        "python",
+        "library",
+        "idn",
+        "unicode"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18609,6 +20281,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/shibukawa/imagesize_py",
+      "tags": [
+        "python",
+        "library",
+        "image"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18652,6 +20329,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/pypa/installer",
+      "tags": [
+        "python",
+        "library",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18699,6 +20381,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/jaraco/jaraco.collections",
+      "tags": [
+        "python",
+        "library",
+        "data-structures"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18744,6 +20431,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/jaraco/jaraco.context",
+      "tags": [
+        "python",
+        "library",
+        "utilities"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18791,6 +20483,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/jaraco/jaraco.functools",
+      "tags": [
+        "python",
+        "library",
+        "utilities"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18840,6 +20537,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/jaraco/jaraco.text",
+      "tags": [
+        "python",
+        "library",
+        "text"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18884,6 +20586,11 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://palletsprojects.com/p/jinja/",
+      "tags": [
+        "python",
+        "library",
+        "template"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18930,6 +20637,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/lark-parser/lark",
+      "tags": [
+        "python",
+        "library",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -18981,6 +20693,12 @@
       },
       "license": "BSD-3-Clause AND MIT AND MIT-CMU AND GPL-2.0-only",
       "website": "https://lxml.de/",
+      "tags": [
+        "python",
+        "library",
+        "xml",
+        "html"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19025,6 +20743,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/executablebooks/markdown-it-py",
+      "tags": [
+        "python",
+        "library",
+        "markdown",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19080,6 +20804,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://palletsprojects.com/p/markupsafe/",
+      "tags": [
+        "python",
+        "library",
+        "html",
+        "template"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19124,6 +20854,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/executablebooks/mdit-py-plugins",
+      "tags": [
+        "python",
+        "library",
+        "markdown"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19167,6 +20902,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/executablebooks/mdurl",
+      "tags": [
+        "python",
+        "library",
+        "markdown",
+        "uri"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19210,6 +20951,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/more-itertools/more-itertools",
+      "tags": [
+        "python",
+        "library",
+        "utilities"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19259,6 +21005,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/executablebooks/MyST-Parser",
+      "tags": [
+        "python",
+        "library",
+        "markdown",
+        "sphinx"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19312,6 +21064,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/package-url/packageurl-python",
+      "tags": [
+        "python",
+        "library",
+        "purl",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19357,6 +21115,11 @@
       "license": "Apache-2.0 OR BSD-2-Clause",
       "website": "https://packaging.pypa.io",
       "git": "https://github.com/pypa/packaging",
+      "tags": [
+        "python",
+        "library",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19400,6 +21163,11 @@
       },
       "license": "MPL-2.0",
       "website": "https://github.com/cpburnz/python-pathspec",
+      "tags": [
+        "python",
+        "library",
+        "gitignore"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19445,6 +21213,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/erocarrera/pefile",
+      "tags": [
+        "python",
+        "library",
+        "pe",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19491,6 +21265,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/tox-dev/platformdirs",
+      "tags": [
+        "python",
+        "library",
+        "filesystem"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19536,6 +21315,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/pytest-dev/pluggy",
+      "tags": [
+        "python",
+        "library",
+        "plugins"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19581,6 +21365,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/python-poetry/poetry-core",
+      "tags": [
+        "python",
+        "library",
+        "build-tool",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19629,6 +21419,12 @@
       "license": "BSD-3-Clause",
       "website": "https://github.com/giampaolo/psutil",
       "git": "https://github.com/giampaolo/psutil",
+      "tags": [
+        "python",
+        "library",
+        "process",
+        "system-info"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19674,6 +21470,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://github.com/eliben/pycparser",
+      "tags": [
+        "python",
+        "library",
+        "c",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19718,6 +21520,12 @@
       },
       "license": "Unlicense",
       "website": "https://github.com/eliben/pyelftools",
+      "tags": [
+        "python",
+        "library",
+        "elf",
+        "dwarf"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19769,6 +21577,11 @@
       },
       "license": "BSD-2-Clause",
       "website": "https://pygments.org/",
+      "tags": [
+        "python",
+        "library",
+        "syntax-highlighting"
+      ],
       "bins": [
         "pygmentize"
       ],
@@ -19824,6 +21637,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/pypa/pyproject-hooks",
+      "tags": [
+        "python",
+        "library",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19875,6 +21693,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/tox-dev/python-sbom",
+      "tags": [
+        "python",
+        "library",
+        "sbom",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19928,6 +21752,11 @@
       },
       "license": "MIT",
       "website": "https://pythonhosted.org/pytz",
+      "tags": [
+        "python",
+        "library",
+        "timezone"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -19977,6 +21806,12 @@
       },
       "license": "MIT",
       "website": "https://pyyaml.org/",
+      "tags": [
+        "python",
+        "library",
+        "yaml",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20025,6 +21860,12 @@
       },
       "license": "Apache-2.0",
       "website": "https://requests.readthedocs.io/",
+      "tags": [
+        "python",
+        "library",
+        "http",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20068,6 +21909,11 @@
       },
       "license": "0BSD OR CC0-1.0",
       "website": "https://github.com/AA-Turner/roman-numerals",
+      "tags": [
+        "python",
+        "library",
+        "text"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20112,6 +21958,11 @@
       },
       "license": "BSD-2-Clause",
       "website": "https://github.com/rbarrois/python-semanticversion",
+      "tags": [
+        "python",
+        "library",
+        "version"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20168,6 +22019,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/pypa/setuptools",
+      "tags": [
+        "python",
+        "library",
+        "build-tool",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20215,6 +22072,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/PyO3/setuptools-rust",
+      "tags": [
+        "python",
+        "library",
+        "build-tool",
+        "rust"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20263,6 +22126,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/pypa/setuptools-scm",
+      "tags": [
+        "python",
+        "library",
+        "build-tool",
+        "version"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20317,6 +22186,11 @@
       },
       "license": "MPL-2.0",
       "website": "https://github.com/iterative/shtab",
+      "tags": [
+        "python",
+        "library",
+        "completion"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20372,6 +22246,11 @@
       "license": "MIT",
       "website": "https://github.com/benjaminp/six",
       "git": "https://github.com/benjaminp/six",
+      "tags": [
+        "python",
+        "library",
+        "compatibility"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20416,6 +22295,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://github.com/snowballstem/snowball",
+      "tags": [
+        "python",
+        "library",
+        "text",
+        "stemming"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20491,6 +22376,12 @@
       },
       "license": "BSD-2-Clause",
       "website": "https://www.sphinx-doc.org/",
+      "tags": [
+        "python",
+        "cli",
+        "documentation",
+        "sphinx"
+      ],
       "bins": [
         "sphinx-apidoc",
         "sphinx-autogen",
@@ -20551,6 +22442,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/executablebooks/sphinx-copybutton",
+      "tags": [
+        "python",
+        "library",
+        "sphinx",
+        "documentation"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20598,6 +22495,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/readthedocs/sphinx_rtd_theme",
+      "tags": [
+        "python",
+        "library",
+        "sphinx",
+        "theme"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20641,6 +22544,12 @@
       },
       "license": "BSD-2-Clause",
       "website": "https://github.com/sphinx-doc/sphinxcontrib-applehelp",
+      "tags": [
+        "python",
+        "library",
+        "sphinx",
+        "documentation"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20684,6 +22593,12 @@
       },
       "license": "BSD-2-Clause",
       "website": "https://github.com/sphinx-doc/sphinxcontrib-devhelp",
+      "tags": [
+        "python",
+        "library",
+        "sphinx",
+        "documentation"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20727,6 +22642,12 @@
       },
       "license": "BSD-2-Clause",
       "website": "https://github.com/sphinx-doc/sphinxcontrib-htmlhelp",
+      "tags": [
+        "python",
+        "library",
+        "sphinx",
+        "documentation"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20771,6 +22692,12 @@
       },
       "license": "0BSD AND MIT",
       "website": "https://github.com/sphinx-contrib/jquery",
+      "tags": [
+        "python",
+        "library",
+        "sphinx",
+        "documentation"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20814,6 +22741,12 @@
       },
       "license": "BSD-2-Clause",
       "website": "https://github.com/sphinx-doc/sphinxcontrib-jsmath",
+      "tags": [
+        "python",
+        "library",
+        "sphinx",
+        "documentation"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20857,6 +22790,12 @@
       },
       "license": "BSD-2-Clause",
       "website": "https://github.com/sphinx-doc/sphinxcontrib-qthelp",
+      "tags": [
+        "python",
+        "library",
+        "sphinx",
+        "documentation"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20900,6 +22839,12 @@
       },
       "license": "BSD-2-Clause",
       "website": "https://github.com/sphinx-doc/sphinxcontrib-serializinghtml",
+      "tags": [
+        "python",
+        "library",
+        "sphinx",
+        "documentation"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20943,6 +22888,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/python-poetry/tomlkit",
+      "tags": [
+        "python",
+        "library",
+        "toml",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -20988,6 +22939,11 @@
       },
       "license": "Apache-2.0",
       "website": "https://github.com/pypa/trove-classifiers",
+      "tags": [
+        "python",
+        "library",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -21040,6 +22996,11 @@
       },
       "license": "PSF-2.0",
       "website": "https://github.com/python/typing_extensions",
+      "tags": [
+        "python",
+        "library",
+        "typing"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -21085,6 +23046,12 @@
       },
       "license": "MIT",
       "website": "https://urllib3.readthedocs.io/",
+      "tags": [
+        "python",
+        "library",
+        "http",
+        "networking"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -21132,6 +23099,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/pypa/setuptools-scm",
+      "tags": [
+        "python",
+        "library",
+        "build-tool",
+        "version"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -21185,6 +23158,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/pypa/wheel",
+      "tags": [
+        "python",
+        "cli",
+        "packaging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -21238,6 +23216,12 @@
       },
       "license": "MIT",
       "website": "https://github.com/tox-dev/zipremove",
+      "tags": [
+        "python",
+        "library",
+        "zip",
+        "archive"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -21291,6 +23275,12 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://sourceforge.net/projects/linuxquota/",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "quota"
+      ],
       "bins": [
         "convertquota",
         "edquota",
@@ -21364,6 +23354,12 @@
       "license": "GPL-2.0-or-later",
       "website": "https://rdfind.pauldreik.se/",
       "git": "https://github.com/pauldreik/rdfind",
+      "tags": [
+        "cpp",
+        "cli",
+        "duplicates",
+        "filesystem"
+      ],
       "bins": [
         "rdfind"
       ],
@@ -21422,6 +23418,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://tiswww.case.edu/php/chet/readline/rltop.html",
+      "tags": [
+        "c",
+        "library",
+        "line-editing"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -21474,6 +23475,12 @@
       "license": "0BSD",
       "website": "https://rhash.sourceforge.io/",
       "git": "https://github.com/rhash/RHash",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "hash"
+      ],
       "bins": [
         "rhash",
         "sfv-hash",
@@ -21544,6 +23551,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://rpcbind.sourceforge.net/",
+      "tags": [
+        "c",
+        "daemon",
+        "rpc",
+        "networking"
+      ],
       "bins": [
         "rpcbind",
         "rpcinfo"
@@ -21598,6 +23611,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://github.com/thkukuk/rpcsvc-proto",
+      "tags": [
+        "c",
+        "cli",
+        "rpc",
+        "headers"
+      ],
       "bins": [
         "rpcgen"
       ],
@@ -21669,6 +23688,12 @@
       "license": "GPL-3.0-or-later",
       "website": "https://rsync.samba.org/",
       "git": "https://github.com/RsyncProject/rsync",
+      "tags": [
+        "c",
+        "cli",
+        "sync",
+        "networking"
+      ],
       "bins": [
         "rrsync",
         "rsync",
@@ -21737,6 +23762,12 @@
       "license": "BSD-2-Clause OR Ruby",
       "website": "https://www.ruby-lang.org/en/",
       "git": "https://github.com/ruby/ruby",
+      "tags": [
+        "c",
+        "runtime",
+        "interpreter",
+        "ruby"
+      ],
       "bins": [
         "bundle",
         "bundler",
@@ -21897,6 +23928,12 @@
       "license": "BSD-3-Clause",
       "website": "https://rust-lang.github.io/rust-bindgen",
       "git": "https://github.com/rust-lang/rust-bindgen",
+      "tags": [
+        "rust",
+        "cli",
+        "build-tool",
+        "ffi"
+      ],
       "bins": [
         "bindgen"
       ],
@@ -21956,6 +23993,11 @@
       },
       "license": "ISC AND BSD-4-Clause-UC AND BSD-3-Clause AND HPND-sell-variant",
       "website": "https://www.sdaoden.eu/code.html#s-nail",
+      "tags": [
+        "c",
+        "cli",
+        "email"
+      ],
       "bins": [
         "mail",
         "mailx"
@@ -22011,6 +24053,12 @@
       "license": "MIT",
       "website": "https://git.sr.ht/~sircmpwn/scdoc",
       "git": "https://git.sr.ht/~sircmpwn/scdoc",
+      "tags": [
+        "c",
+        "cli",
+        "documentation",
+        "man"
+      ],
       "bins": [
         "scdoc"
       ],
@@ -22066,6 +24114,12 @@
       "license": "BSD-2-Clause",
       "website": "http://sg.danny.cz/sg/sdparm.html",
       "git": "https://github.com/doug-gilbert/sdparm",
+      "tags": [
+        "c",
+        "cli",
+        "storage",
+        "scsi"
+      ],
       "bins": [
         "sdparm",
         "sas_disk_blink",
@@ -22128,6 +24182,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/sed/",
+      "tags": [
+        "c",
+        "cli",
+        "text-processing"
+      ],
       "bins": [
         "sed"
       ],
@@ -22201,6 +24260,12 @@
       },
       "license": "0BSD AND BSD-3-Clause",
       "website": "https://github.com/shadow-maint/shadow",
+      "tags": [
+        "c",
+        "cli",
+        "authentication",
+        "users"
+      ],
       "bins": [
         "chage",
         "chgpasswd",
@@ -22277,6 +24342,12 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://www.jedsoft.org/slang/",
+      "tags": [
+        "c",
+        "library",
+        "interpreter",
+        "terminal"
+      ],
       "bins": [
         "slsh"
       ],
@@ -22337,6 +24408,11 @@
       },
       "license": "MIT",
       "website": "https://github.com/gabime/spdlog",
+      "tags": [
+        "cpp",
+        "library",
+        "logging"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -22397,6 +24473,13 @@
       },
       "license": "blessing",
       "website": "https://www.sqlite.org/",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "database",
+        "sql"
+      ],
       "bins": [
         "dbhash",
         "dbtotxt",
@@ -22506,6 +24589,12 @@
       },
       "license": "ISC",
       "website": "https://www.sudo.ws/sudo/",
+      "tags": [
+        "c",
+        "cli",
+        "security",
+        "privileges"
+      ],
       "bins": [
         "cvtsudoers",
         "sudo",
@@ -22568,6 +24657,12 @@
       },
       "license": "GPL-3.0-or-later AND LicenseRef-BSD-Arizona AND LicenseRef-BSD-Chicago AND LicenseRef-BSD-Utah-California",
       "website": "https://www.swig.org/",
+      "tags": [
+        "cpp",
+        "build-tool",
+        "ffi",
+        "bindings"
+      ],
       "bins": [
         "swig",
         "ccache-swig"
@@ -22627,6 +24722,11 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://www.syslinux.org/",
+      "tags": [
+        "c",
+        "bootloader",
+        "boot"
+      ],
       "bins": [
         "extlinux",
         "gethostip",
@@ -22745,6 +24845,12 @@
       },
       "license": "LGPL-2.1-or-later AND GPL-2.0-or-later",
       "website": "https://systemd.io",
+      "tags": [
+        "c",
+        "daemon",
+        "init",
+        "service-manager"
+      ],
       "bins": [
         "bootctl",
         "busctl",
@@ -22907,6 +25013,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/tar/",
+      "tags": [
+        "c",
+        "cli",
+        "archive"
+      ],
       "bins": [
         "tar"
       ],
@@ -22972,6 +25083,12 @@
       },
       "license": "TCL",
       "website": "https://www.tcl-lang.org/",
+      "tags": [
+        "c",
+        "runtime",
+        "interpreter",
+        "tcl"
+      ],
       "bins": [
         "tclsh"
       ],
@@ -23033,6 +25150,11 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/texinfo/",
+      "tags": [
+        "perl",
+        "cli",
+        "documentation"
+      ],
       "bins": [
         "info",
         "install-info",
@@ -23188,6 +25310,12 @@
       },
       "license": "BSD-2-Clause",
       "website": "https://github.com/tpm2-software/tpm2-tss",
+      "tags": [
+        "c",
+        "library",
+        "tpm",
+        "security"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -23269,6 +25397,12 @@
       "license": "MIT",
       "website": "https://tree-sitter.github.io/tree-sitter/",
       "git": "https://github.com/tree-sitter/tree-sitter",
+      "tags": [
+        "c",
+        "library",
+        "tree-sitter",
+        "parser"
+      ],
       "sub_bins": {
         "cli": [
           "tree-sitter"
@@ -23329,6 +25463,12 @@
       "license": "MIT",
       "website": "https://github.com/tree-sitter/tree-sitter-c",
       "git": "https://github.com/tree-sitter/tree-sitter-c",
+      "tags": [
+        "c",
+        "library",
+        "tree-sitter",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -23381,6 +25521,12 @@
       "license": "MIT",
       "website": "https://github.com/tree-sitter-grammars/tree-sitter-lua",
       "git": "https://github.com/tree-sitter-grammars/tree-sitter-lua",
+      "tags": [
+        "c",
+        "library",
+        "tree-sitter",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -23434,6 +25580,12 @@
       "license": "MIT",
       "website": "https://github.com/tree-sitter-grammars/tree-sitter-markdown",
       "git": "https://github.com/tree-sitter-grammars/tree-sitter-markdown",
+      "tags": [
+        "c",
+        "library",
+        "tree-sitter",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -23486,6 +25638,12 @@
       "license": "Apache-2.0",
       "website": "https://github.com/tree-sitter-grammars/tree-sitter-query",
       "git": "https://github.com/tree-sitter-grammars/tree-sitter-query",
+      "tags": [
+        "c",
+        "library",
+        "tree-sitter",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -23537,6 +25695,12 @@
       "license": "MIT",
       "website": "https://github.com/tree-sitter-grammars/tree-sitter-vim",
       "git": "https://github.com/tree-sitter-grammars/tree-sitter-vim",
+      "tags": [
+        "c",
+        "library",
+        "tree-sitter",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -23579,6 +25743,12 @@
       "license": "Apache-2.0",
       "website": "https://github.com/neovim/tree-sitter-vimdoc",
       "git": "https://github.com/neovim/tree-sitter-vimdoc",
+      "tags": [
+        "c",
+        "library",
+        "tree-sitter",
+        "parser"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -23628,6 +25798,10 @@
       },
       "license": "LicenseRef-tz",
       "website": "https://www.iana.org/time-zones",
+      "tags": [
+        "data",
+        "timezone"
+      ],
       "bins": [
         "tzselect",
         "zdump",
@@ -23685,6 +25859,11 @@
       "license": "Watcom-1.0",
       "website": "https://www.terraspace.co.uk/uasm.html",
       "git": "https://github.com/Terraspace/UASM",
+      "tags": [
+        "c",
+        "cli",
+        "assembler"
+      ],
       "bins": [
         "uasm",
         "uasm-nocolor"
@@ -23740,6 +25919,12 @@
       "license": "LGPL-3.0-or-later",
       "website": "https://github.com/neovim/unibilium",
       "git": "https://github.com/neovim/unibilium",
+      "tags": [
+        "c",
+        "library",
+        "terminfo",
+        "terminal"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -23799,6 +25984,12 @@
       "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
       "website": "https://www.unixodbc.org/",
       "git": "https://github.com/lurcher/unixODBC",
+      "tags": [
+        "c",
+        "library",
+        "database",
+        "odbc"
+      ],
       "bins": [
         "dltest",
         "isql",
@@ -23935,6 +26126,12 @@
       },
       "license": "GPL-2.0-only AND GPL-2.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND LGPL-2.1-or-later AND MIT",
       "website": "https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usbutils.git/",
+      "tags": [
+        "c",
+        "cli",
+        "usb",
+        "hardware"
+      ],
       "bins": [
         "lsusb",
         "lsusb.py",
@@ -23994,6 +26191,11 @@
       "license": "MIT AND Unicode-DFS-2015",
       "website": "https://juliastrings.github.io/utf8proc/",
       "git": "https://github.com/JuliaStrings/utf8proc",
+      "tags": [
+        "c",
+        "library",
+        "unicode"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -24070,6 +26272,12 @@
       },
       "license": "GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-2-Clause AND BSD-3-Clause",
       "website": "https://github.com/util-linux/util-linux",
+      "tags": [
+        "c",
+        "cli",
+        "library",
+        "system"
+      ],
       "bins": [
         "addpart",
         "agetty",
@@ -24251,6 +26459,12 @@
       },
       "license": "BSD-4-Clause-UC AND Caldera-no-preamble",
       "website": "https://ex-vi.sourceforge.net/",
+      "tags": [
+        "c",
+        "cli",
+        "editor",
+        "vi"
+      ],
       "bins": [
         "vi",
         "ex",
@@ -24324,6 +26538,12 @@
       },
       "license": "Vim",
       "website": "https://www.vim.org",
+      "tags": [
+        "c",
+        "cli",
+        "editor",
+        "vim"
+      ],
       "bins": [
         "vim",
         "vimdiff",
@@ -24401,6 +26621,12 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/wget/",
+      "tags": [
+        "c",
+        "cli",
+        "http",
+        "networking"
+      ],
       "bins": [
         "wget"
       ],
@@ -24456,6 +26682,10 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://savannah.gnu.org/projects/which/",
+      "tags": [
+        "c",
+        "cli"
+      ],
       "bins": [
         "which"
       ],
@@ -24510,6 +26740,11 @@
       },
       "license": "ISC",
       "website": "https://wireless.wiki.kernel.org/en/developers/regulatory/wireless-regdb",
+      "tags": [
+        "data",
+        "wireless",
+        "regulatory"
+      ],
       "bins": [
         "set-wireless-regdom"
       ],
@@ -24572,6 +26807,12 @@
       },
       "license": "BSD-3-Clause",
       "website": "https://w1.fi/wpa_supplicant/",
+      "tags": [
+        "c",
+        "daemon",
+        "wireless",
+        "networking"
+      ],
       "bins": [
         "wpa_supplicant",
         "wpa_cli",
@@ -24644,6 +26885,12 @@
       "license": "GPL-2.0-only AND LGPL-2.1-only",
       "website": "https://xfs.wiki.kernel.org",
       "git": "https://git.kernel.org/pub/scm/fs/xfs/xfsprogs-dev.git",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "xfs"
+      ],
       "bins": [
         "fsck.xfs",
         "mkfs.xfs",
@@ -24723,6 +26970,12 @@
       "license": "GPL-2.0-or-later",
       "website": "https://codeberg.org/xmlto/xmlto",
       "git": "https://codeberg.org/xmlto/xmlto",
+      "tags": [
+        "c",
+        "cli",
+        "xml",
+        "documentation"
+      ],
       "bins": [
         "xmlif",
         "xmlto"
@@ -24777,6 +27030,12 @@
       },
       "license": "BSD-2-Clause AND GPL-2.0-or-later",
       "website": "https://cyan4973.github.io/xxHash/",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "hash"
+      ],
       "bins": [
         "xxhsum",
         "xxh32sum",
@@ -24836,6 +27095,12 @@
       },
       "license": "GPL-2.0-or-later AND 0BSD AND LicenseRef-Public-Domain AND LGPL-2.1-or-later",
       "website": "https://tukaani.org/xz/",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "compression"
+      ],
       "bins": [
         "xz",
         "unxz",
@@ -24983,6 +27248,11 @@
       },
       "license": "Zlib",
       "website": "https://www.zlib.net/",
+      "tags": [
+        "c",
+        "library",
+        "compression"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -25127,6 +27397,12 @@
       },
       "license": "BSD-3-Clause AND GPL-2.0-only",
       "website": "https://facebook.github.io/zstd/",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "compression"
+      ],
       "bins": [
         "zstd",
         "unzstd",
@@ -25464,6 +27740,11 @@
       "license": "GPL-2.0-or-later",
       "website": "https://dev.lovelyhq.com/libburnia/libburn",
       "git": "https://dev.lovelyhq.com/libburnia/libburn",
+      "tags": [
+        "c",
+        "library",
+        "optical-disc"
+      ],
       "bins": [
         "cdrskin"
       ],
@@ -25526,6 +27807,13 @@
       "license": "GPL-2.0-or-later",
       "website": "https://dev.lovelyhq.com/libburnia/libisoburn",
       "git": "https://dev.lovelyhq.com/libburnia/libisoburn",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "optical-disc",
+        "iso"
+      ],
       "bins": [
         "osirrox",
         "xorrecord",
@@ -25589,6 +27877,11 @@
       "license": "GPL-2.0-or-later",
       "website": "https://dev.lovelyhq.com/libburnia/libisofs",
       "git": "https://dev.lovelyhq.com/libburnia/libisofs",
+      "tags": [
+        "c",
+        "library",
+        "iso"
+      ],
       "platforms": [
         "linux-amd64"
       ],
@@ -25641,6 +27934,12 @@
       },
       "license": "GPL-3.0-or-later",
       "website": "https://www.gnu.org/software/mtools/",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "fat"
+      ],
       "bins": [
         "amuFormat.sh",
         "lz",
@@ -25796,6 +28095,12 @@
       "license": "GPL-2.0-or-later",
       "website": "https://github.com/plougher/squashfs-tools",
       "git": "https://github.com/plougher/squashfs-tools",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "squashfs"
+      ],
       "bins": [
         "mksquashfs",
         "sqfscat",
@@ -25911,6 +28216,12 @@
       "license": "LGPL-2.1-or-later AND LicenseRef-UnRAR AND BSD-3-Clause AND BSD-2-Clause",
       "website": "https://www.7-zip.org",
       "git": "https://github.com/ip7z/7zip",
+      "tags": [
+        "cpp",
+        "cli",
+        "archive",
+        "compression"
+      ],
       "bins": [
         "7z",
         "7za",
@@ -26818,6 +29129,11 @@
       "license": "GPL-2.0-or-later",
       "website": "https://www.passwordstore.org/",
       "git": "https://git.zx2c4.com/password-store",
+      "tags": [
+        "shell",
+        "cli",
+        "password"
+      ],
       "bins": [
         "pass",
         "passmenu"
@@ -27537,6 +29853,12 @@
       "license": "GPL-2.0-or-later",
       "website": "https://oldmanprogrammer.net/source.php?dir=projects/tree",
       "git": "https://gitlab.com/OldManProgrammer/unix-tree",
+      "tags": [
+        "c",
+        "cli",
+        "ls",
+        "filesystem"
+      ],
       "bins": [
         "tree"
       ],
@@ -27584,6 +29906,12 @@
       },
       "license": "Info-ZIP",
       "website": "https://infozip.sourceforge.net/UnZip.html",
+      "tags": [
+        "c",
+        "cli",
+        "zip",
+        "archive"
+      ],
       "bins": [
         "unzip",
         "funzip",
@@ -27650,6 +29978,11 @@
       "license": "GPL-2.0-or-later",
       "website": "https://github.com/rfc1036/whois",
       "git": "https://github.com/rfc1036/whois",
+      "tags": [
+        "c",
+        "cli",
+        "networking"
+      ],
       "bins": [
         "whois",
         "mkpasswd"
@@ -27764,6 +30097,12 @@
       },
       "license": "Info-ZIP",
       "website": "https://infozip.sourceforge.net/Zip.html",
+      "tags": [
+        "c",
+        "cli",
+        "zip",
+        "archive"
+      ],
       "bins": [
         "zip",
         "zipcloak",
@@ -27883,6 +30222,11 @@
       "license": "MIT-Modern-Variant AND GPL-2.0-or-later AND GPL-2.0-only",
       "website": "https://www.zsh.org/",
       "git": "https://sourceforge.net/p/zsh/code/ci/master/tree/",
+      "tags": [
+        "c",
+        "shell",
+        "zsh"
+      ],
       "bins": [
         "zsh"
       ],
@@ -28167,6 +30511,11 @@
       },
       "license": "Apache-2.0",
       "website": "https://zillowe.qzz.io",
+      "tags": [
+        "zillowe",
+        "rust",
+        "template"
+      ],
       "platforms": [
         "linux-amd64",
         "macos"

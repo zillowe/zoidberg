@@ -24943,7 +24943,7 @@
       }
     },
     "@core/tree-sitter": {
-      "version": "0.27.2-1",
+      "version": "0.27.2-2",
       "subs": {
         "cli": [],
         "main": []
