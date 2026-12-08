@@ -23226,12 +23226,19 @@
       "repo_type": "official",
       "version": "0.27.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Incremental parsing library",
       "scope": "system",
       "scopes": [
         "system"
       ],
+      "sub_scopes": {
+        "cli": [
+          "system",
+          "user",
+          "project"
+        ]
+      },
       "sub_packages": [
         "main",
         "cli"
@@ -23276,14 +23283,6 @@
       "maintainer": "Zillowe Foundation",
       "author": "Max Brunsfeld and the Tree-sitter contributors",
       "sub_compat": {
-        "cli": {
-          "commands": [
-            "tree-sitter"
-          ],
-          "hints": {
-            "dnf": "tree-sitter-cli"
-          }
-        },
         "main": {
           "libs": [
             "libtree-sitter.so.0.27"
