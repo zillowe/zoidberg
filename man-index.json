@@ -4833,7 +4833,7 @@
       }
     },
     "@core/just": {
-      "version": "1.59.0-1",
+      "version": "1.59.0-2",
       "subs": {
         "": [
           "just.1"
@@ -25762,7 +25762,7 @@
       }
     },
     "@main/most": {
-      "version": "5.2.0-1",
+      "version": "5.2.0-2",
       "subs": {
         "": [
           "most.1"

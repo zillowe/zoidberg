@@ -7146,11 +7146,13 @@
       "repo_type": "official",
       "version": "1.59.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A handy way to save and run project-specific commands",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -7184,16 +7186,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Casey Rodarmor",
-      "compat": {
-        "commands": [
-          "just"
-        ],
-        "hints": {
-          "dnf": "just",
-          "pacman": "just"
-        }
-      }
+      "author": "Casey Rodarmor"
     },
     "@core/kbd": {
       "repo": "core",
@@ -22302,7 +22295,8 @@
         "hints": {
           "dnf": "slang",
           "pacman": "slang"
-        }
+        },
+        "private": true
       }
     },
     "@core/spdlog": {
@@ -25331,11 +25325,13 @@
       "repo_type": "official",
       "version": "2.72.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A feature-rich and performance oriented neofetch like system information tool",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -25386,16 +25382,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "fastfetch contributors",
-      "compat": {
-        "commands": [
-          "fastfetch"
-        ],
-        "hints": {
-          "dnf": "fastfetch",
-          "pacman": "fastfetch"
-        }
-      }
+      "author": "fastfetch contributors"
     },
     "@extra/git-cliff": {
       "repo": "extra",
@@ -26674,11 +26661,13 @@
       "repo_type": "official",
       "version": "5.2.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A terminal pager similar to 'more' and 'less'",
       "scope": "system",
       "scopes": [
-        "system"
+        "system",
+        "user",
+        "project"
       ],
       "sub_packages": [],
       "main_sub_packages": [],
@@ -26718,16 +26707,7 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "John E. Davis",
-      "compat": {
-        "commands": [
-          "most"
-        ],
-        "hints": {
-          "dnf": "most",
-          "pacman": "most"
-        }
-      }
+      "author": "John E. Davis"
     },
     "@main/neovim": {
       "repo": "main",
