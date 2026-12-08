@@ -13,7 +13,7 @@ metadata({
 	name = "tree-sitter",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Incremental parsing library",
 	website = "https://tree-sitter.github.io/tree-sitter/",
@@ -41,7 +41,13 @@ metadata({
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
 	types = { "source" },
+	-- The library is ZoiOS-only (installed privately elsewhere, below). The
+	-- CLI is portable: it needs only glibc and libgcc, so it works on every
+	-- system and in every scope (Zoi 1.32+; older Zoi keeps all of
+	-- tree-sitter ZoiOS-only and system-wide).
 	zoios = true,
+	sub_zoios = { cli = "any" },
+	sub_scopes = { cli = { "system", "user", "project" } },
 	-- On other systems the host's own package stands in for this
 	-- one (scripts/gen-compat.py, from the published file lists).
 	sub_compat = {
@@ -51,10 +57,6 @@ metadata({
 			-- Where the host lacks it, Zoi (1.31+) installs only its libraries,
 			-- privately (lib/zoi-private), for the programs that need them.
 			private = true,
-		},
-		cli = {
-			commands = { "tree-sitter" },
-			hints = { dnf = "tree-sitter-cli" },
 		},
 	},
 	sub_packages = { "main", "cli" },
@@ -96,9 +98,22 @@ dependencies({
 	},
 })
 
+-- Where package() stages the CLI: the system root in system scope; in user
+-- or project scope the package's store directory (Zoi puts shims in front
+-- of the programs there).
+local function stage_root()
+	if ZOI.scope == "system" then
+		return LOCATION.ROOT
+	end
+	return LOCATION.PKGSTORE
+end
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = {
+	check = true,
+	env = { DEST = stage_root(), VER = version, SHA512 = sha512 },
+}
 
 function prepare()
 	-- Crates are fetched into the build directory, so the offline build
@@ -156,7 +171,7 @@ function package(args)
 		cmd(
 			[[
 			cd "tree-sitter-$VER"
-			install -Dm755 target/release/tree-sitter "$ROOT/usr/bin/tree-sitter"
+			install -Dm755 target/release/tree-sitter "$DEST/usr/bin/tree-sitter"
 			cd crates/cli
 			mkdir -p gen
 			cp bash-completions gen/tree-sitter
@@ -164,7 +179,7 @@ function package(args)
 			cp fish-completions gen/tree-sitter.fish
 			cp zsh-completions gen/_tree-sitter
 			install -Dm644 nushell-completions \
-				"$ROOT/usr/share/nushell/vendor/autoload/tree-sitter.nu"
+				"$DEST/usr/share/nushell/vendor/autoload/tree-sitter.nu"
 		]],
 			opts
 		)
