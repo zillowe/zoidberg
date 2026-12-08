@@ -9,6 +9,7 @@ metadata({
 	repo = "extra",
 	version = version,
 	revision = "2",
+	debug = { sub_package = true },
 	description = "A feature-rich and performance oriented neofetch like system information tool",
 	website = "https://github.com/fastfetch-cli/fastfetch",
 	git = "https://github.com/fastfetch-cli/fastfetch",

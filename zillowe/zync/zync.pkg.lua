@@ -5,6 +5,7 @@ metadata({
 	repo = "zillowe",
 	version = version,
 	revision = "1",
+	debug = { sub_package = true },
 	description = "rsync over HTTP, with bsdiff residue reduction",
 	website = "https://zillowe.qzz.io/docs/akuolwa/zync",
 	git = "https://gitlab.com/zillowe/zillowex/akuolwa/zync",

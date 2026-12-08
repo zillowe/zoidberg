@@ -5,6 +5,7 @@ metadata({
 	repo = "zillowe",
 	version = version,
 	revision = "1",
+	debug = { sub_package = true },
 	description = "Fast and memory saving bsdiff 4.x compatible delta compressor and patcher, fork of qbsdiff.",
 	website = "https://zillowe.qzz.io/docs/akuolwa/zbsdiff",
 	git = "https://gitlab.com/zillowe/zillowex/akuolwa/zbsdiff",

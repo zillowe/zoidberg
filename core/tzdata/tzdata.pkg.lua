@@ -10,6 +10,7 @@ metadata({
 	repo = "core",
 	version = version,
 	revision = "1",
+	debug = { sub_package = true },
 	description = "Sources for time zone and daylight saving time data",
 	website = "https://www.iana.org/time-zones",
 	license = "LicenseRef-tz",

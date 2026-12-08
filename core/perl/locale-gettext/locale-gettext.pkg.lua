@@ -8,6 +8,7 @@ metadata({
 	repo = "core/perl",
 	version = version,
 	revision = "1",
+	debug = { sub_package = true },
 	description = "Permits access from Perl to the gettext() family of functions",
 	website = "https://metacpan.org/dist/Locale-gettext",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

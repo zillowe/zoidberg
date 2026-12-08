@@ -15,6 +15,7 @@ metadata({
 	repo = "core",
 	version = version,
 	revision = "1",
+	debug = { sub_package = true },
 	description = "For extracting and viewing files in .zip archives",
 	website = "https://infozip.sourceforge.net/UnZip.html",
 	license = "Info-ZIP",

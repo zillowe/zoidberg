@@ -5,6 +5,7 @@ metadata({
 	repo = "extra",
 	version = version,
 	revision = "1",
+	debug = { sub_package = true },
 	description = "A background rust code checker",
 	website = "https://dystroy.org/bacon",
 	git = "https://github.com/Canop/bacon",
