@@ -5809,7 +5809,7 @@
       }
     },
     "@core/libgcrypt": {
-      "version": "1.12.4-1",
+      "version": "1.12.5-1",
       "subs": {
         "": [
           "hmac256.1"
@@ -5849,7 +5849,7 @@
       }
     },
     "@core/libksba": {
-      "version": "1.9.1-1",
+      "version": "1.9.2-1",
       "subs": {
         "": []
       }
@@ -25287,7 +25287,7 @@
       }
     },
     "@core/vim": {
-      "version": "9.2.1479-1",
+      "version": "9.2.1490-1",
       "subs": {
         "": [
           "rview.1",
@@ -25323,7 +25323,7 @@
       }
     },
     "@core/wpa_supplicant": {
-      "version": "2.12.1-1",
+      "version": "2.12.2-1",
       "subs": {
         "": [
           "eapol_test.8",
@@ -25627,7 +25627,7 @@
       }
     },
     "@main/bat": {
-      "version": "0.27.0-1",
+      "version": "0.27.0-2",
       "subs": {
         "": [
           "bat.1"
@@ -25770,7 +25770,7 @@
       }
     },
     "@main/neovim": {
-      "version": "0.12.7-2",
+      "version": "0.12.7-3",
       "subs": {
         "": [
           "nvim.1"
@@ -25812,7 +25812,7 @@
       }
     },
     "@main/rust/cargo-edit": {
-      "version": "0.13.14-1",
+      "version": "0.13.14-2",
       "subs": {
         "": []
       }
@@ -25824,7 +25824,7 @@
       }
     },
     "@main/rust/rust-analyzer": {
-      "version": "2026-11-30-1",
+      "version": "2026-12-07-1",
       "subs": {
         "": []
       }

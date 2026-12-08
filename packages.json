@@ -22404,7 +22404,6 @@
       "license": "blessing",
       "website": "https://www.sqlite.org/",
       "bins": [
-        "dbdump",
         "dbhash",
         "dbtotxt",
         "index_usage",
