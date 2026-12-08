@@ -25944,7 +25944,7 @@
       "repo_type": "official",
       "version": "0.27.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Cat clone with syntax highlighting and git integration",
       "scope": "system",
       "scopes": [
@@ -25959,16 +25959,13 @@
         "runtime": [
           "zoi:@core/gcc:libgcc",
           "zoi:@core/glibc",
-          "zoi:@core/libgit2",
-          "zoi:@core/oniguruma",
-          "zoi:@core/zlib"
+          "zoi:@core/oniguruma"
         ],
         "build": [
           {
             "type": "source",
             "packages": [
               "zoi:@core/curl",
-              "zoi:@core/libgit2",
               "zoi:@core/oniguruma",
               "zoi:@core/pkgconf",
               "zoi:@core/rust",
