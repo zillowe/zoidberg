@@ -8,7 +8,7 @@ metadata({
 	name = "bat",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Cat clone with syntax highlighting and git integration",
 	website = "https://github.com/sharkdp/bat",
@@ -26,9 +26,9 @@ metadata({
 	bins = { "bat" },
 	scope = "system",
 	-- Portable: the host provides glibc and the like (their compat tables);
-	-- libgit2 and oniguruma, which hosts often have under other library
-	-- names, are installed privately where they are missing, and bat finds
-	-- them through its RUNPATH. In user or project scope it goes into the
+	-- oniguruma, which hosts often have under another library name, is
+	-- installed privately where it is missing, and bat finds it through its
+	-- RUNPATH. Git support is gix (pure Rust) since 0.27, so no libgit2. In user or project scope it goes into the
 	-- package store.
 	scopes = { "system", "user", "project" },
 	platforms = { "linux-amd64" },
@@ -42,7 +42,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/curl",
-					"zoi:@core/libgit2",
 					"zoi:@core/oniguruma",
 					"zoi:@core/pkgconf",
 					"zoi:@core/rust",
@@ -55,9 +54,7 @@ dependencies({
 		required = {
 			"zoi:@core/gcc:libgcc",
 			"zoi:@core/glibc",
-			"zoi:@core/libgit2",
 			"zoi:@core/oniguruma",
-			"zoi:@core/zlib",
 		},
 	},
 })
@@ -78,9 +75,8 @@ local private_rpath = ZOI.PRIVATE_RPATH or "$ORIGIN/../lib/zoi-private"
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
--- As Arch Linux: bat links the system libgit2 and oniguruma instead of the
--- copies bundled in libgit2-sys and onig_sys (the build fails rather than
--- falling back to them).
+-- As Arch Linux: bat links the system oniguruma instead of the copy bundled
+-- in onig_sys.
 local opts = {
 	check = true,
 	env = {
@@ -88,7 +84,6 @@ local opts = {
 		VER = version,
 		SHA512 = sha512,
 		PRIVATE_RPATH = private_rpath,
-		LIBGIT2_NO_VENDOR = "1",
 		RUSTONIG_DYNAMIC_LIBONIG = "1",
 	},
 }
