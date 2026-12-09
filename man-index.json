@@ -300,6 +300,49 @@
         ]
       }
     },
+    "@core/bind": {
+      "version": "9.20.31-1",
+      "subs": {
+        "libs": [],
+        "main": [
+          "arpaname.1",
+          "ddns-confgen.8",
+          "dnssec-cds.1",
+          "dnssec-dsfromkey.1",
+          "dnssec-importkey.1",
+          "dnssec-keyfromlabel.1",
+          "dnssec-keygen.1",
+          "dnssec-ksr.1",
+          "dnssec-revoke.1",
+          "dnssec-settime.1",
+          "dnssec-signzone.1",
+          "dnssec-verify.1",
+          "filter-a.8",
+          "filter-aaaa.8",
+          "named-checkconf.1",
+          "named-checkzone.1",
+          "named-compilezone.1",
+          "named-journalprint.1",
+          "named-nzd2nzf.1",
+          "named-rrchecker.1",
+          "named.8",
+          "named.conf.5",
+          "nsec3hash.1",
+          "rndc-confgen.8",
+          "rndc.8",
+          "rndc.conf.5",
+          "tsig-keygen.8"
+        ],
+        "tools": [
+          "delv.1",
+          "dig.1",
+          "host.1",
+          "mdig.1",
+          "nslookup.1",
+          "nsupdate.1"
+        ]
+      }
+    },
     "@core/binutils": {
       "version": "2.47-4",
       "subs": {
@@ -1320,6 +1363,17 @@
       "version": "0.7.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@core/dmidecode": {
+      "version": "3.7-1",
+      "subs": {
+        "": [
+          "biosdecode.8",
+          "dmidecode.8",
+          "ownership.8",
+          "vpddecode.8"
+        ]
       }
     },
     "@core/dmraid": {
@@ -6114,6 +6168,20 @@
         "": []
       }
     },
+    "@core/libmspack": {
+      "version": "0.12alpha-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/libndp": {
+      "version": "1.9-1",
+      "subs": {
+        "": [
+          "ndptool.8"
+        ]
+      }
+    },
     "@core/libnetfilter_conntrack": {
       "version": "1.1.1-1",
       "subs": {
@@ -7210,6 +7278,14 @@
           "lowdown_term_new.3",
           "lowdown_term_rndr.3",
           "lowdown_tree_rndr.3"
+        ]
+      }
+    },
+    "@core/lsof": {
+      "version": "4.99.7-1",
+      "subs": {
+        "": [
+          "lsof.8"
         ]
       }
     },
@@ -22493,6 +22569,16 @@
         ]
       }
     },
+    "@core/pcsclite": {
+      "version": "2.5.5-1",
+      "subs": {
+        "": [
+          "pcsc-spy.1",
+          "pcscd.8",
+          "reader.conf.5"
+        ]
+      }
+    },
     "@core/perl": {
       "version": "5.44.0-5",
       "subs": {
@@ -24868,6 +24954,17 @@
       "subs": {
         "": [
           "slsh.1"
+        ]
+      }
+    },
+    "@core/smartmontools": {
+      "version": "7.5-1",
+      "subs": {
+        "": [
+          "smartctl.8",
+          "smartd.8",
+          "smartd.conf.5",
+          "update-smart-drivedb.8"
         ]
       }
     },
