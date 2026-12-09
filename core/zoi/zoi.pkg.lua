@@ -41,9 +41,12 @@ metadata({
 	-- Binaries of sub-packages other than the ones above.
 	sub_bins = {
 		zoid = { "zoid" },
+		installer = { "zoios-installer", "parlex-installer", "zoiosinstall", "parlexinstall" },
 	},
 	types = { "source" },
-	sub_packages = { "main", "zoid" },
+	-- installer: zoios-installer, the guided installer the live image runs
+	-- (from Zoi 1.34; 1.33 has no installer to package).
+	sub_packages = { "main", "zoid", "installer" },
 	main_subs = { "main" },
 	scope = "system",
 	scopes = { "system" },
@@ -106,6 +109,27 @@ dependencies({
 			zoid = {
 				required = {
 					"zoi:@core/zoi:main",
+				},
+			},
+			-- What the installer runs: zoi (and bubblewrap, for zoi system
+			-- distro chroot), the partitioning, encryption and mkfs tools of
+			-- the filesystems it offers, loadkeys and udevadm.
+			installer = {
+				required = {
+					"zoi:@core/zoi:main",
+					"zoi:@core/bubblewrap",
+					"zoi:@core/gcc:libgcc",
+					"zoi:@core/glibc",
+					"zoi:@core/util-linux",
+					"zoi:@core/cryptsetup",
+					"zoi:@core/dosfstools",
+					"zoi:@core/e2fsprogs",
+					"zoi:@core/btrfs-progs",
+					"zoi:@core/xfsprogs",
+					"zoi:@core/f2fs-tools",
+					"zoi:@core/kbd",
+					"zoi:@core/systemd",
+					"zoi:@core/curl",
 				},
 			},
 		},
@@ -181,6 +205,16 @@ function package(args)
 		return
 	end
 
+	if args.sub == "installer" then
+		zcp(src .. "/target/release/zoios-installer", "${usrroot}/usr/bin/zoios-installer")
+		-- The names people look for on Parlex, and archinstall-style ones.
+		for _, name in ipairs({ "parlex-installer", "zoiosinstall", "parlexinstall" }) do
+			zln("zoios-installer", "${usrroot}/usr/bin/" .. name)
+		end
+		zlicense(src .. "/LICENSE")
+		return
+	end
+
 	local bin = src .. "/target/release/zoi"
 	zcp(bin, "${usrroot}/usr/bin/zoi")
 
@@ -198,7 +232,11 @@ end
 
 function test(args)
 	-- Each sub-package ships its own binary.
-	local bin = args.sub == "zoid" and "zoid" or "zoi"
+	local bin = ({ zoid = "zoid", installer = "zoios-installer" })[args.sub] or "zoi"
 	cmd([["$ROOT/usr/bin/$BIN" --version]], { check = true, env = { BIN = bin } })
+	if args.sub == "installer" then
+		-- The symlinked names run it too.
+		cmd([["$ROOT/usr/bin/parlexinstall" --help >/dev/null]], { check = true })
+	end
 	return true
 end
