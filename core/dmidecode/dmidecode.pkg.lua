@@ -1,9 +1,6 @@
 local version = ZOI.VERSION or "3.7"
 -- The hash matches Gentoo's Manifest (sha512).
 local sha512 = "faa8f5975340241b4c4a6ae4b538bf7f88f55b2ab0e97ffeaae9a3a20c40fbf95e8310f69d06963f9fb34c7715e55ecfda039e1391a7a27a0be463ac3a1cc8fb"
--- Release signing key (Jean Delvare), the one Arch Linux lists; taken from
--- the kernel.org pgpkeys repository.
-local signing_key = "7CA69F4460F1BDC41FD2C858A5526B9BB3CD4E6A"
 
 metadata({
 	name = "dmidecode",
@@ -69,6 +66,8 @@ dependencies({
 local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
 
 function prepare()
+	-- The pinned sha512 vouches for the tarball: upstream's signing key is
+	-- bound with SHA-1, which Zoi's OpenPGP policy rejects.
 	local tarball = "dmidecode-" .. version .. ".tar.xz"
 	cmd(
 		[[
@@ -81,15 +80,10 @@ function prepare()
 			return 1
 		}
 		fetch "dmidecode-$VER.tar.xz"
-		fetch "dmidecode-$VER.tar.xz.sig"
 		echo "$SHA512  dmidecode-$VER.tar.xz" | sha512sum -c -
 	]],
 		opts
 	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	cmd([[tar -xf "dmidecode-$VER.tar.xz"]], opts)
 end
 

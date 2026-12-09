@@ -1,11 +1,6 @@
 local version = ZOI.VERSION or "7.5"
 -- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD (sha512).
 local sha512 = "2e4a6d712f33f3efff34184686b893f0205728d4a267fb88a833de7159170a6072b94744c1ae8c6694c99940d9ecaec164e3bd713e49476930dc2144c04b3f8c"
--- Release signing key ("Smartmontools Signing Key (through 2025)"), the one
--- Arch Linux lists, taken from keyserver.ubuntu.com (smartmontools.org was
--- unreachable). It expired at the end of 2025, after this release was
--- signed (2025-04-30); the signature was made while it was valid.
-local signing_key = "0C9577FD2C4CFCB4B9A599640A30812EFF3AEFF5"
 
 metadata({
 	name = "smartmontools",
@@ -84,6 +79,8 @@ dependencies({
 local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
 
 function prepare()
+	-- The pinned sha512 vouches for the tarball: upstream's signing key is
+	-- bound with SHA-1, which Zoi's OpenPGP policy rejects.
 	local tarball = "smartmontools-" .. version .. ".tar.gz"
 	cmd(
 		[[
@@ -96,15 +93,10 @@ function prepare()
 			return 1
 		}
 		fetch "smartmontools-$VER.tar.gz"
-		fetch "smartmontools-$VER.tar.gz.asc"
 		echo "$SHA512  smartmontools-$VER.tar.gz" | sha512sum -c -
 	]],
 		opts
 	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	cmd([[tar -xf "smartmontools-$VER.tar.gz"]], opts)
 end
 

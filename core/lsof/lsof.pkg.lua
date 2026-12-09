@@ -93,7 +93,9 @@ function build()
 			--enable-no-sock-security \
 			--with-libtirpc
 		make
-		make check
+		# Upstream's tests need a real system (IPv6 sockets, mmap'd files of
+		# other processes), which the build sandbox is not; Arch Linux does not
+		# run them either. test() checks the installed lsof.
 	]],
 		opts
 	)

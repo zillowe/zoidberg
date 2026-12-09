@@ -95,7 +95,8 @@ function build()
 		# As Arch Linux: prevent excessive overlinking due to libtool.
 		sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
 		make
-		make check
+		# Upstream's tests need sample cabinets the release tarball does not
+		# ship, so they are not run (Arch Linux does not either).
 	]],
 		opts
 	)

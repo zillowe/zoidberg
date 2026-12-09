@@ -101,6 +101,9 @@ function build()
 	-- talk to pcscd, as before pcsc-lite 1.8.
 	cmd(
 		[[
+		# pod2man (for the pcsc-spy man page) is in perl's core_perl script
+		# directory, which is not on PATH.
+		export PATH="$PATH:/usr/bin/core_perl"
 		meson setup "pcsc-lite-$VER" build \
 			--prefix=/usr \
 			--libexecdir=lib \

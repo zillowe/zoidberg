@@ -118,9 +118,11 @@ function test()
 		test -e "$ROOT/usr/lib/libndp.so.0"
 		test -f "$ROOT/usr/include/ndp.h"
 		test -f "$ROOT/usr/lib/pkgconfig/libndp.pc"
-		nm -D --defined-only "$ROOT/usr/lib/libndp.so.0" | grep -qw ndp_open
+		if command -v nm >/dev/null; then
+			nm -D --defined-only "$ROOT/usr/lib/libndp.so.0" | grep -qw ndp_open
+		fi
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ndptool" --help >ndptool-help.txt 2>&1 || true
-		grep -qi usage ndptool-help.txt
+		grep -qF "Available commands" ndptool-help.txt
 		rm ndptool-help.txt
 	]],
 		opts

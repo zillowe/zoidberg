@@ -1,9 +1,5 @@
 local version = ZOI.VERSION or "0.83"
 local sha512 = "4cf7f65fb0595158c2719d0b53b6059877f53e701fb708f4e5315f81af0d70a6083799bf1d11f33fede24edbccb78694ea5b598b286dcc60d9fb695261339879"
--- Release signing key (Marcel Holtmann), matching Arch Linux's validpgpkeys;
--- the copy committed here is the one in kernel.org's pgpkeys repository.
--- The hash matches Gentoo's Manifest (sha512).
-local signing_key = "E932D120BC2AEC444E558F0106CA9F5D1DCF2659"
 
 metadata({
 	name = "ell",
@@ -73,6 +69,8 @@ dependencies({
 local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
 
 function prepare()
+	-- The pinned sha512 vouches for the tarball: upstream's signing key is
+	-- bound with SHA-1, which Zoi's OpenPGP policy rejects.
 	local tarball = "ell-" .. version .. ".tar.xz"
 	cmd(
 		[[
@@ -86,18 +84,10 @@ function prepare()
 			return 1
 		}
 		fetch "ell-$VER.tar.xz"
-		fetch "ell-$VER.tar.sign"
 		echo "$SHA512  ell-$VER.tar.xz" | sha512sum -c -
 	]],
 		opts
 	)
-	-- kernel.org signs the uncompressed tar.
-	cmd([[xz -dk "ell-$VER.tar.xz"]], opts)
-	local tar = tarball:gsub("%.xz$", "")
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tar, tar .. ".sign", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	cmd([[tar -xf "ell-$VER.tar.xz"]], opts)
 end
 

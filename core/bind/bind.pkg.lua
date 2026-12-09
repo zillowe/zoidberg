@@ -384,8 +384,11 @@ function test(args)
 			script = script
 				.. [[
 			"$ROOT/usr/bin/named" -v | grep -qF "BIND $VER"
-			# The shipped configuration parses (zones are not loaded).
-			"$ROOT/usr/bin/named-checkconf" "$ROOT/etc/named.conf"
+			# The shipped configuration parses (zones are not loaded). It names
+			# /var/named, so a copy pointing into the package root is checked.
+			sed 's|"/var/named"|"'"$ROOT"'/var/named"|' "$ROOT/etc/named.conf" >named-check.conf
+			"$ROOT/usr/bin/named-checkconf" named-check.conf
+			rm named-check.conf
 			"$ROOT/usr/bin/named-checkzone" localhost "$ROOT/var/named/localhost.zone"
 		]]
 		end
