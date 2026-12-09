@@ -9,7 +9,7 @@ metadata({
 	name = "dracut",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "An event driven initramfs infrastructure",
 	website = "https://github.com/dracut-ng/dracut-ng",
@@ -125,6 +125,11 @@ function package()
 		opts
 	)
 
+	-- Early microcode, said outright (it is dracut's default).
+	zcp(
+		"${pkgluadir}/files/10-parlex-microcode.conf",
+		"${usrroot}/usr/lib/dracut/dracut.conf.d/10-parlex-microcode.conf"
+	)
 	zcp("${pkgluadir}/hooks/dracut-install.hook.yaml", "${pkgstore}/hooks/dracut-install.hook.yaml")
 	zcp("${pkgluadir}/hooks/dracut-remove.hook.yaml", "${pkgstore}/hooks/dracut-remove.hook.yaml")
 
@@ -136,6 +141,7 @@ function test()
 	cmd(
 		[[
 		test -x "$ROOT/usr/bin/dracut"
+		grep -qx 'early_microcode="yes"' "$ROOT/usr/lib/dracut/dracut.conf.d/10-parlex-microcode.conf"
 	]],
 		{ check = true }
 	)

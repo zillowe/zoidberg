@@ -8,7 +8,7 @@ metadata({
 	name = "linux-firmware",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	-- Firmware blobs can be ELF files for other processors (DSPs, Wi-Fi and
 	-- GPU microcontrollers) and must reach the device byte-for-byte.
 	debug = { strip = "none" },
@@ -263,6 +263,12 @@ function build()
 		rm -rf split
 		FW="$PWD/split/other/usr/lib/firmware"
 		ZSTD_CLEVEL=19 make -C "linux-firmware-$VER" FIRMWAREDIR="$FW" install-zst
+		# dracut copies microcode into the early initramfs byte for byte and
+		# cannot read compressed files, so AMD's microcode stays
+		# uncompressed (the kernel loads either kind).
+		for f in "$FW"/amd-ucode/*.zst; do
+			[ -e "$f" ] && zstd -dq --rm "$f"
+		done
 
 		# pick SUB PATTERN...: move matching firmware from `other` to SUB.
 		pick() {
@@ -319,6 +325,9 @@ function test()
 			test -d "split/$sub/usr/lib/firmware"
 		done
 		test -s split/amd_ucode/boot/amd-ucode.img
+		# Uncompressed, for dracut's early microcode.
+		ls split/amd_ucode/usr/lib/firmware/amd-ucode/microcode_amd*.bin >/dev/null
+		! ls split/amd_ucode/usr/lib/firmware/amd-ucode/*.zst 2>/dev/null
 	]],
 		{ check = true }
 	)
