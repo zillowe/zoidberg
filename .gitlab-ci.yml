@@ -203,6 +203,9 @@ generate-child:
         '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json $OVERRIDE_ARG)' \
         '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
         '      PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")' \
+        '      # Packaging checks on the built archives (zoi package lint): reported,' \
+        '      # not blocking yet. The recipe'"'"'s lint_ignore waives checks.' \
+        '      if zoi package lint --help >/dev/null 2>&1; then LINT_ZPAS=$(find built_packages -name "${PKG_NAME}-*.zpa" ! -name "*.debug.zpa"); if [ -n "$LINT_ZPAS" ]; then zoi package lint --recipe "$PKG_FILE" $LINT_ZPAS || echo "zoi package lint found errors (not blocking yet)"; fi; fi' \
         '      if [ -z "$PKG_REPO" ] || [ "$PKG_REPO" = "null" ]; then PKG_ID_UPLOAD="$PKG_NAME"; else PKG_ID_UPLOAD="$(echo "$PKG_REPO" | tr "/" ".").$PKG_NAME"; fi' \
         '      # A newer Zoi names archives after the full version, [epoch_]version-revision;' \
         '      # upload under whichever name this build has.' \
