@@ -7,7 +7,7 @@ metadata({
 	name = "kmod",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Linux kernel module management tools and library (modprobe, lsmod, depmod)",
 	website = "https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git",
@@ -110,8 +110,11 @@ end
 function build()
 	cmd(
 		[[
+		# The tools in /usr/bin, as Arch Linux (arch-meson) builds: /usr/sbin
+		# is a link to it (core/filesystem).
 		meson setup "kmod-$VER" build \
 			--prefix=/usr \
+			--sbindir=bin \
 			--buildtype=release \
 			-Dbuild-tests=false \
 			-Dmanpages=true \
@@ -149,6 +152,10 @@ function test()
 	cmd(
 		[[
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/kmod" --version
+		for tool in depmod insmod lsmod modinfo modprobe rmmod; do
+			test -L "$ROOT/usr/bin/$tool"
+		done
+		test ! -e "$ROOT/usr/sbin"
 	]],
 		{ check = true }
 	)
