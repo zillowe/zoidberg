@@ -834,6 +834,134 @@
         }
       }
     },
+    "@core/bind": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "9.20.31",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A complete, highly portable implementation of the DNS protocol",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "tools",
+        "libs"
+      ],
+      "main_sub_packages": [
+        "main",
+        "tools"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/jemalloc",
+              "zoi:@core/json-c",
+              "zoi:@core/krb5",
+              "zoi:@core/libcap",
+              "zoi:@core/libedit",
+              "zoi:@core/libidn2",
+              "zoi:@core/libnghttp2",
+              "zoi:@core/liburcu",
+              "zoi:@core/libuv",
+              "zoi:@core/libxml2",
+              "zoi:@core/lmdb",
+              "zoi:@core/make",
+              "zoi:@core/openssl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/tar",
+              "zoi:@core/xz",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MPL-2.0",
+      "website": "https://www.isc.org/bind/",
+      "git": "https://gitlab.isc.org/isc-projects/bind9",
+      "tags": [
+        "c",
+        "daemon",
+        "cli",
+        "dns",
+        "networking"
+      ],
+      "bins": [
+        "arpaname",
+        "ddns-confgen",
+        "dnssec-cds",
+        "dnssec-dsfromkey",
+        "dnssec-importkey",
+        "dnssec-keyfromlabel",
+        "dnssec-keygen",
+        "dnssec-ksr",
+        "dnssec-revoke",
+        "dnssec-settime",
+        "dnssec-signzone",
+        "dnssec-verify",
+        "named",
+        "named-checkconf",
+        "named-checkzone",
+        "named-compilezone",
+        "named-journalprint",
+        "named-nzd2nzf",
+        "named-rrchecker",
+        "nsec3hash",
+        "rndc",
+        "rndc-confgen",
+        "tsig-keygen"
+      ],
+      "sub_bins": {
+        "libs": [],
+        "tools": [
+          "delv",
+          "dig",
+          "host",
+          "mdig",
+          "nslookup",
+          "nsupdate"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Internet Systems Consortium",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "named"
+          ],
+          "hints": {
+            "dnf": "bind",
+            "pacman": "bind"
+          }
+        },
+        "tools": {
+          "commands": [
+            "dig"
+          ],
+          "hints": {
+            "dnf": "bind-utils",
+            "pacman": "bind"
+          }
+        }
+      }
+    },
     "@core/binutils": {
       "repo": "core",
       "repo_type": "official",
@@ -2739,6 +2867,70 @@
         }
       }
     },
+    "@core/ddrescue": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.30",
+      "epoch": 0,
+      "revision": "1",
+      "description": "GNU data recovery tool",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/lzip",
+              "zoi:@core/make",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://www.gnu.org/software/ddrescue/ddrescue.html",
+      "tags": [
+        "cpp",
+        "cli",
+        "storage",
+        "recovery"
+      ],
+      "bins": [
+        "ddrescue",
+        "ddrescuelog"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Antonio Diaz Diaz",
+      "compat": {
+        "commands": [
+          "ddrescue"
+        ],
+        "hints": {
+          "dnf": "ddrescue",
+          "pacman": "ddrescue"
+        }
+      }
+    },
     "@core/debugedit": {
       "repo": "core",
       "repo_type": "official",
@@ -3007,6 +3199,70 @@
         "hints": {
           "dnf": "libdhash libini_config",
           "pacman": "ding-libs"
+        }
+      }
+    },
+    "@core/dmidecode": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Desktop Management Interface table related utilities",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://www.nongnu.org/dmidecode/",
+      "git": "https://git.savannah.nongnu.org/git/dmidecode.git",
+      "tags": [
+        "c",
+        "cli",
+        "hardware",
+        "smbios"
+      ],
+      "bins": [
+        "biosdecode",
+        "dmidecode",
+        "ownership",
+        "vpddecode"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Alan Cox, Jean Delvare and the dmidecode contributors",
+      "compat": {
+        "commands": [
+          "dmidecode"
+        ],
+        "hints": {
+          "dnf": "dmidecode",
+          "pacman": "dmidecode"
         }
       }
     },
@@ -3914,6 +4170,205 @@
         }
       }
     },
+    "@core/ell": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.83",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Embedded Linux library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/dbus",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/procps-ng",
+              "zoi:@core/tar",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later",
+      "website": "https://git.kernel.org/pub/scm/libs/ell/ell.git/",
+      "git": "https://git.kernel.org/pub/scm/libs/ell/ell.git",
+      "tags": [
+        "c",
+        "library",
+        "linux",
+        "networking"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Intel Corporation and the ell contributors",
+      "compat": {
+        "libs": [
+          "libell.so.0"
+        ],
+        "hints": {
+          "dnf": "ell",
+          "pacman": "ell"
+        },
+        "private": true
+      }
+    },
+    "@core/ethtool": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "7.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Utility for controlling network drivers and hardware",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libmnl",
+          "zoi:@core/bash-completion: bash completion support"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/libmnl",
+              "zoi:@core/linux-api-headers",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/tar",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://www.kernel.org/pub/software/network/ethtool/",
+      "git": "https://git.kernel.org/pub/scm/network/ethtool/ethtool.git",
+      "tags": [
+        "c",
+        "cli",
+        "networking",
+        "hardware"
+      ],
+      "bins": [
+        "ethtool"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Michal Kubecek and the ethtool contributors",
+      "compat": {
+        "commands": [
+          "ethtool"
+        ],
+        "hints": {
+          "dnf": "ethtool",
+          "pacman": "ethtool"
+        }
+      }
+    },
+    "@core/exfatprogs": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.4.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "exFAT filesystem userspace utilities for the Linux Kernel exfat driver",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://github.com/exfatprogs/exfatprogs",
+      "git": "https://github.com/exfatprogs/exfatprogs",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "exfat"
+      ],
+      "bins": [
+        "chdosattr",
+        "dump.exfat",
+        "exfat2img",
+        "exfatlabel",
+        "fsck.exfat",
+        "lsdosattr",
+        "mkfs.exfat",
+        "tune.exfat"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Namjae Jeon, Hyunchul Lee and the exfatprogs contributors",
+      "compat": {
+        "commands": [
+          "mkfs.exfat"
+        ],
+        "hints": {
+          "dnf": "exfatprogs",
+          "pacman": "exfatprogs"
+        }
+      }
+    },
     "@core/expat": {
       "repo": "core",
       "repo_type": "official",
@@ -3971,6 +4426,85 @@
         "hints": {
           "dnf": "expat",
           "pacman": "expat"
+        }
+      }
+    },
+    "@core/f2fs-tools": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.17.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Tools for Flash-Friendly File System (F2FS)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/lz4",
+          "zoi:@core/util-linux:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/libtool",
+              "zoi:@core/lz4",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/util-linux:libs"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-only AND (GPL-2.0-only OR LGPL-2.1-only)",
+      "website": "https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git/about/",
+      "git": "https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "f2fs"
+      ],
+      "bins": [
+        "defrag.f2fs",
+        "dump.f2fs",
+        "f2fs_io",
+        "f2fscrypt",
+        "f2fslabel",
+        "fibmap.f2fs",
+        "fsck.f2fs",
+        "inject.f2fs",
+        "mkfs.f2fs",
+        "parse.f2fs",
+        "resize.f2fs",
+        "sload.f2fs"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Jaegeuk Kim and the f2fs-tools contributors",
+      "compat": {
+        "commands": [
+          "mkfs.f2fs"
+        ],
+        "hints": {
+          "dnf": "f2fs-tools",
+          "pacman": "f2fs-tools"
         }
       }
     },
@@ -4391,6 +4925,87 @@
         "hints": {
           "dnf": "freetype",
           "pacman": "freetype2"
+        }
+      }
+    },
+    "@core/fsarchiver": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.8.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Safe and flexible file-system backup and deployment tool",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bzip2",
+          "zoi:@core/e2fsprogs",
+          "zoi:@core/glibc",
+          "zoi:@core/libgcrypt",
+          "zoi:@core/libgpg-error",
+          "zoi:@core/lz4",
+          "zoi:@core/lzo",
+          "zoi:@core/util-linux:libs",
+          "zoi:@core/xz",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bzip2",
+              "zoi:@core/curl",
+              "zoi:@core/e2fsprogs",
+              "zoi:@core/gcc",
+              "zoi:@core/libgcrypt",
+              "zoi:@core/libgpg-error",
+              "zoi:@core/lz4",
+              "zoi:@core/lzo",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/util-linux",
+              "zoi:@core/xz",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-only",
+      "website": "https://www.fsarchiver.org/",
+      "git": "https://github.com/fdupoux/fsarchiver",
+      "tags": [
+        "c",
+        "cli",
+        "backup",
+        "filesystem"
+      ],
+      "bins": [
+        "fsarchiver"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Francois Dupoux",
+      "compat": {
+        "commands": [
+          "fsarchiver"
+        ],
+        "hints": {
+          "dnf": "fsarchiver",
+          "pacman": "fsarchiver"
         }
       }
     },
@@ -6064,6 +6679,78 @@
         }
       }
     },
+    "@core/gptfdisk": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.0.10",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A text-mode partitioning tool that works on GUID Partition Table (GPT) disks",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/ncurses",
+          "zoi:@core/popt",
+          "zoi:@core/util-linux:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/ncurses",
+              "zoi:@core/popt",
+              "zoi:@core/util-linux:libs"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-only",
+      "website": "https://www.rodsbooks.com/gdisk/",
+      "git": "https://sourceforge.net/p/gptfdisk/code",
+      "tags": [
+        "c++",
+        "cli",
+        "partitioning",
+        "gpt",
+        "disk"
+      ],
+      "bins": [
+        "cgdisk",
+        "fixparts",
+        "gdisk",
+        "sgdisk"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Roderick W. Smith",
+      "compat": {
+        "commands": [
+          "sgdisk"
+        ],
+        "hints": {
+          "dnf": "gdisk",
+          "pacman": "gptfdisk"
+        }
+      }
+    },
     "@core/grep": {
       "repo": "core",
       "repo_type": "official",
@@ -6951,6 +7638,51 @@
           "pacman": "inetutils"
         }
       }
+    },
+    "@core/intel-ucode": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "20261110",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Microcode update files for Intel CPUs",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gzip",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LicenseRef-Intel-Microcode",
+      "website": "https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files",
+      "tags": [
+        "firmware",
+        "microcode",
+        "intel",
+        "cpu"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Intel Corporation"
     },
     "@core/intltool": {
       "repo": "core",
@@ -8798,6 +9530,65 @@
         }
       }
     },
+    "@core/libcbor": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.15.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "C library for parsing and generating CBOR, the general-purpose schema-less binary data format",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/ninja"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/PJK/libcbor",
+      "git": "https://github.com/PJK/libcbor",
+      "tags": [
+        "c",
+        "library",
+        "cbor",
+        "serialization"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Pavel Kalvoda and the libcbor contributors",
+      "compat": {
+        "libs": [
+          "libcbor.so.0.15"
+        ],
+        "hints": {
+          "dnf": "libcbor",
+          "pacman": "libcbor"
+        },
+        "private": true
+      }
+    },
     "@core/libdatrie": {
       "repo": "core",
       "repo_type": "official",
@@ -8855,6 +9646,71 @@
           "dnf": "libdatrie",
           "pacman": "libdatrie"
         }
+      }
+    },
+    "@core/libdnet": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.18.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Simplified, portable interface to several low-level networking routines",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/linux-api-headers",
+              "zoi:@core/make",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/ofalk/libdnet",
+      "git": "https://github.com/ofalk/libdnet",
+      "tags": [
+        "c",
+        "library",
+        "networking"
+      ],
+      "bins": [
+        "dnet",
+        "dnet-config"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Dug Song, Oliver Falk and the libdnet contributors",
+      "compat": {
+        "libs": [
+          "libdnet.so.1"
+        ],
+        "hints": {
+          "dnf": "libdnet",
+          "pacman": "libdnet"
+        },
+        "private": true
       }
     },
     "@core/libedit": {
@@ -9242,6 +10098,74 @@
         }
       }
     },
+    "@core/libgudev": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "238",
+      "epoch": 0,
+      "revision": "1",
+      "description": "GObject bindings for libudev",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glib2",
+          "zoi:@core/glibc",
+          "zoi:@core/systemd:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/systemd:libs",
+              "zoi:@core/tar",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later",
+      "website": "https://gitlab.gnome.org/GNOME/libgudev",
+      "git": "https://gitlab.gnome.org/GNOME/libgudev",
+      "tags": [
+        "c",
+        "library",
+        "glib",
+        "udev",
+        "hardware"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The libgudev contributors",
+      "compat": {
+        "libs": [
+          "libgudev-1.0.so.0"
+        ],
+        "hints": {
+          "dnf": "libgudev",
+          "pacman": "libgudev"
+        },
+        "private": true
+      }
+    },
     "@core/libidn2": {
       "repo": "core",
       "repo_type": "official",
@@ -9546,6 +10470,80 @@
         "private": true
       }
     },
+    "@core/libmbim": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.34.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "MBIM modem protocol helper library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glib2",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash-completion",
+              "zoi:@core/bzip2",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/help2man",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later AND GPL-2.0-or-later",
+      "website": "https://www.freedesktop.org/wiki/Software/libmbim/",
+      "git": "https://gitlab.freedesktop.org/mobile-broadband/libmbim",
+      "tags": [
+        "c",
+        "library",
+        "glib",
+        "modem",
+        "mobile-broadband"
+      ],
+      "bins": [
+        "mbim-network",
+        "mbimcli"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Aleksander Morgado and the libmbim contributors",
+      "compat": {
+        "libs": [
+          "libmbim-glib.so.4"
+        ],
+        "hints": {
+          "dnf": "libmbim",
+          "pacman": "libmbim"
+        },
+        "private": true
+      }
+    },
     "@core/libmd": {
       "repo": "core",
       "repo_type": "official",
@@ -9834,6 +10832,128 @@
           "dnf": "libmpc",
           "pacman": "libmpc"
         }
+      }
+    },
+    "@core/libmspack": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.12alpha",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library for Microsoft compression formats",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/make",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-only",
+      "website": "https://www.cabextract.org.uk/libmspack/",
+      "git": "https://github.com/kyz/libmspack",
+      "tags": [
+        "c",
+        "library",
+        "compression",
+        "cab"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Stuart Caie",
+      "compat": {
+        "libs": [
+          "libmspack.so.0"
+        ],
+        "hints": {
+          "dnf": "libmspack",
+          "pacman": "libmspack"
+        },
+        "private": true
+      }
+    },
+    "@core/libndp": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library for Neighbor Discovery Protocol",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later",
+      "website": "http://libndp.org/",
+      "git": "https://github.com/jpirko/libndp",
+      "tags": [
+        "c",
+        "library",
+        "ipv6",
+        "networking"
+      ],
+      "bins": [
+        "ndptool"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Jiri Pirko",
+      "compat": {
+        "libs": [
+          "libndp.so.0"
+        ],
+        "hints": {
+          "dnf": "libndp",
+          "pacman": "libndp"
+        },
+        "private": true
       }
     },
     "@core/libnetfilter_conntrack": {
@@ -10558,6 +11678,71 @@
           "dnf": "libpsl",
           "pacman": "libpsl"
         }
+      }
+    },
+    "@core/libqrtr-glib": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.4.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Qualcomm IPC Router protocol helper library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glib2",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bzip2",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later",
+      "website": "https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib",
+      "git": "https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib",
+      "tags": [
+        "c",
+        "library",
+        "glib",
+        "modem",
+        "mobile-broadband"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Aleksander Morgado and the libqrtr-glib contributors",
+      "compat": {
+        "libs": [
+          "libqrtr-glib.so.0"
+        ],
+        "hints": {
+          "dnf": "libqrtr-glib",
+          "pacman": "libqrtr-glib"
+        },
+        "private": true
       }
     },
     "@core/libseccomp": {
@@ -12682,6 +13867,71 @@
         }
       }
     },
+    "@core/lsof": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.99.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Lists open files for running Unix processes",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libtirpc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/groff",
+              "zoi:@core/libtirpc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "lsof",
+      "website": "https://github.com/lsof-org/lsof",
+      "git": "https://github.com/lsof-org/lsof",
+      "tags": [
+        "c",
+        "cli",
+        "system",
+        "process"
+      ],
+      "bins": [
+        "lsof"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Victor A. Abell and the lsof-org contributors",
+      "compat": {
+        "commands": [
+          "lsof"
+        ],
+        "hints": {
+          "dnf": "lsof",
+          "pacman": "lsof"
+        }
+      }
+    },
     "@core/lua": {
       "repo": "core",
       "repo_type": "official",
@@ -13764,6 +15014,53 @@
         }
       }
     },
+    "@core/memtest86plus": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "9.10",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Advanced memory diagnostic tool (BIOS and UEFI images)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/binutils",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/make"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-only",
+      "website": "https://www.memtest.org",
+      "git": "https://github.com/memtest86plus/memtest86plus",
+      "tags": [
+        "boot",
+        "efi",
+        "memory",
+        "diagnostics"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Sam Demeulemeester, Martin Whitaker and the Memtest86+ contributors"
+    },
     "@core/meson": {
       "repo": "core",
       "repo_type": "official",
@@ -13827,6 +15124,58 @@
           "pacman": "meson"
         }
       }
+    },
+    "@core/mobile-broadband-provider-info": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "20261111",
+      "epoch": 0,
+      "revision": "1",
+      "description": "APN configuration presets for mobile broadband connections",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bzip2",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/libxml2",
+              "zoi:@core/libxslt",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LicenseRef-CC-PDDC",
+      "website": "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info",
+      "git": "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info",
+      "tags": [
+        "data",
+        "modem",
+        "mobile-broadband",
+        "networking"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The mobile-broadband-provider-info contributors"
     },
     "@core/mpdecimal": {
       "repo": "core",
@@ -14001,6 +15350,171 @@
         "hints": {
           "dnf": "msgpack-c",
           "pacman": "msgpack-c"
+        }
+      }
+    },
+    "@core/mtools": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.0.50",
+      "epoch": 1,
+      "revision": "1",
+      "description": "A collection of utilities to access MS-DOS disks",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/texinfo"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-or-later",
+      "website": "https://www.gnu.org/software/mtools/",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "fat"
+      ],
+      "bins": [
+        "amuFormat.sh",
+        "lz",
+        "mattrib",
+        "mbadblocks",
+        "mcat",
+        "mcd",
+        "mcheck",
+        "mcomp",
+        "mcopy",
+        "mdel",
+        "mdeltree",
+        "mdir",
+        "mdoctorfat",
+        "mdu",
+        "mformat",
+        "minfo",
+        "mkmanifest",
+        "mlabel",
+        "mmd",
+        "mmount",
+        "mmove",
+        "mpartition",
+        "mrd",
+        "mren",
+        "mshortname",
+        "mshowfat",
+        "mtools",
+        "mtoolstest",
+        "mtype",
+        "mxtar",
+        "mzip",
+        "tgz",
+        "uz"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Alain Knaff",
+      "compat": {
+        "commands": [
+          "mtools"
+        ],
+        "hints": {
+          "dnf": "mtools",
+          "pacman": "mtools"
+        }
+      }
+    },
+    "@core/mtr": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.96",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Combines the functionality of traceroute and ping into one tool (CLI version)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/jansson",
+          "zoi:@core/libcap",
+          "zoi:@core/ncurses",
+          "zoi:@core/bash-completion: bash completion support"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/jansson",
+              "zoi:@core/libcap",
+              "zoi:@core/make",
+              "zoi:@core/ncurses",
+              "zoi:@core/pkgconf",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-only",
+      "website": "https://www.bitwizard.nl/mtr/",
+      "git": "https://github.com/traviscross/mtr",
+      "tags": [
+        "c",
+        "cli",
+        "networking",
+        "diagnostics"
+      ],
+      "bins": [
+        "mtr",
+        "mtr-packet"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Matt Kimball, Roger Wolff and the mtr contributors",
+      "compat": {
+        "commands": [
+          "mtr"
+        ],
+        "hints": {
+          "dnf": "mtr",
+          "pacman": "mtr"
         }
       }
     },
@@ -14342,6 +15856,76 @@
           "dnf": "nettle",
           "pacman": "nettle"
         }
+      }
+    },
+    "@core/newt": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.52.25",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Not Erik's Windowing Toolkit - text mode windowing with slang",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/gpm",
+          "zoi:@core/popt",
+          "zoi:@core/slang"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/gpm",
+              "zoi:@core/make",
+              "zoi:@core/popt",
+              "zoi:@core/slang",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.0-only",
+      "website": "https://pagure.io/newt",
+      "git": "https://github.com/mlichvar/newt",
+      "tags": [
+        "c",
+        "library",
+        "tui",
+        "slang"
+      ],
+      "bins": [
+        "whiptail"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Red Hat, Inc. and the newt contributors",
+      "compat": {
+        "libs": [
+          "libnewt.so.0.52"
+        ],
+        "hints": {
+          "dnf": "newt",
+          "pacman": "libnewt"
+        },
+        "private": true
       }
     },
     "@core/nfs-utils": {
@@ -15043,6 +16627,128 @@
         }
       }
     },
+    "@core/ntfs-3g": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2026.11.30",
+      "epoch": 0,
+      "revision": "1",
+      "description": "NTFS filesystem driver and utilities",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "progs",
+        "libs"
+      ],
+      "main_sub_packages": [
+        "main",
+        "progs"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/fuse2",
+              "zoi:@core/gcc",
+              "zoi:@core/gnutls",
+              "zoi:@core/libgcrypt",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/util-linux:libs"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://github.com/tuxera/ntfs-3g",
+      "git": "https://github.com/tuxera/ntfs-3g",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "ntfs",
+        "fuse"
+      ],
+      "bins": [
+        "lowntfs-3g",
+        "mount.lowntfs-3g",
+        "mount.ntfs",
+        "mount.ntfs-3g",
+        "ntfs-3g",
+        "ntfs-3g.probe"
+      ],
+      "sub_bins": {
+        "libs": [],
+        "progs": [
+          "mkfs.ntfs",
+          "mkntfs",
+          "ntfscat",
+          "ntfsclone",
+          "ntfscluster",
+          "ntfscmp",
+          "ntfscp",
+          "ntfsdecrypt",
+          "ntfsfix",
+          "ntfsinfo",
+          "ntfslabel",
+          "ntfsls",
+          "ntfsrecover",
+          "ntfsresize",
+          "ntfssecaudit",
+          "ntfstruncate",
+          "ntfsundelete",
+          "ntfsusermap",
+          "ntfswipe"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Tuxera and the NTFS-3G contributors",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libntfs-3g.so.92"
+          ],
+          "hints": {
+            "dnf": "ntfs-3g-libs",
+            "pacman": "libntfs-3g"
+          }
+        },
+        "main": {
+          "commands": [
+            "ntfs-3g"
+          ],
+          "hints": {
+            "dnf": "ntfs-3g",
+            "pacman": "ntfs-3g"
+          }
+        },
+        "progs": {
+          "commands": [
+            "mkntfs"
+          ],
+          "hints": {
+            "dnf": "ntfsprogs",
+            "pacman": "ntfsprogs"
+          }
+        }
+      }
+    },
     "@core/numactl": {
       "repo": "core",
       "repo_type": "official",
@@ -15105,6 +16811,81 @@
         "hints": {
           "dnf": "numactl-libs",
           "pacman": "numactl"
+        }
+      }
+    },
+    "@core/nvme-cli": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "NVM-Express user space tooling for Linux",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/json-c",
+          "zoi:@core/keyutils",
+          "zoi:@core/kmod",
+          "zoi:@core/openssl",
+          "zoi:@core/systemd:libs",
+          "zoi:@core/libarchive:for vendor plugin log archives"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/json-c",
+              "zoi:@core/keyutils",
+              "zoi:@core/kmod",
+              "zoi:@core/libarchive",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/openssl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/systemd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later AND GPL-2.0-only AND LGPL-2.1-or-later AND MIT AND LicenseRef-Gary-S-Brown-CRC32",
+      "website": "https://github.com/linux-nvme/nvme-cli",
+      "git": "https://github.com/linux-nvme/nvme-cli",
+      "tags": [
+        "c",
+        "cli",
+        "nvme",
+        "storage"
+      ],
+      "bins": [
+        "nvme"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The linux-nvme contributors",
+      "compat": {
+        "commands": [
+          "nvme"
+        ],
+        "hints": {
+          "dnf": "nvme-cli",
+          "pacman": "nvme-cli"
         }
       }
     },
@@ -15495,6 +17276,70 @@
         }
       }
     },
+    "@core/os-prober": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.85",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Utility to detect other OSes on a set of drives",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc",
+          "zoi:@core/util-linux",
+          "zoi:@core/grub:to probe file systems with grub-mount and grub-probe"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/make"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://joeyh.name/code/os-prober/",
+      "git": "https://salsa.debian.org/installer-team/os-prober",
+      "tags": [
+        "c",
+        "shell",
+        "cli",
+        "boot"
+      ],
+      "bins": [
+        "linux-boot-prober",
+        "os-prober"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Joey Hess and the Debian Installer team",
+      "compat": {
+        "commands": [
+          "os-prober"
+        ],
+        "hints": {
+          "dnf": "os-prober",
+          "pacman": "os-prober"
+        }
+      }
+    },
     "@core/p11-kit": {
       "repo": "core",
       "repo_type": "official",
@@ -15867,6 +17712,76 @@
       "maintainer": "Zillowe Foundation",
       "author": "Zillowe Foundation"
     },
+    "@core/parted": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.8",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A program for creating, destroying, resizing, checking and copying partitions",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/device-mapper",
+          "zoi:@core/glibc",
+          "zoi:@core/ncurses",
+          "zoi:@core/readline",
+          "zoi:@core/util-linux:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/device-mapper",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/ncurses",
+              "zoi:@core/pkgconf",
+              "zoi:@core/readline",
+              "zoi:@core/util-linux:libs"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-or-later",
+      "website": "https://www.gnu.org/software/parted/",
+      "git": "https://git.savannah.gnu.org/git/parted.git",
+      "tags": [
+        "c",
+        "cli",
+        "partitioning",
+        "disk"
+      ],
+      "bins": [
+        "parted",
+        "partprobe"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The GNU Parted developers",
+      "compat": {
+        "libs": [
+          "libparted.so.2"
+        ],
+        "hints": {
+          "dnf": "parted",
+          "pacman": "parted"
+        }
+      }
+    },
     "@core/patch": {
       "repo": "core",
       "repo_type": "official",
@@ -16204,6 +18119,74 @@
         "hints": {
           "dnf": "pcre2-utf16 pcre2-utf32 pcre2",
           "pacman": "pcre2"
+        }
+      }
+    },
+    "@core/pcsclite": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.5.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "PC/SC Architecture smartcard middleware library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/systemd:libs",
+          "zoi:@core/python:for pcsc-spy, the API call trace logger"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/flex",
+              "zoi:@core/gcc",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/systemd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause AND GPL-3.0-or-later AND BSD-2-Clause AND 0BSD",
+      "website": "https://pcsclite.apdu.fr/",
+      "git": "https://github.com/LudovicRousseau/PCSC",
+      "tags": [
+        "c",
+        "library",
+        "smartcard",
+        "security"
+      ],
+      "bins": [
+        "pcsc-spy",
+        "pcscd"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Ludovic Rousseau and David Corcoran",
+      "compat": {
+        "libs": [
+          "libpcsclite.so.1"
+        ],
+        "hints": {
+          "dnf": "pcsc-lite-libs",
+          "pacman": "pcsclite"
         }
       }
     },
@@ -21228,6 +23211,67 @@
       "maintainer": "Zillowe Foundation",
       "author": "Ero Carrera"
     },
+    "@core/python/pip": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "26.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The PyPA recommended tool for installing Python packages",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/flit-core"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://pip.pypa.io/",
+      "tags": [
+        "python",
+        "cli",
+        "packaging"
+      ],
+      "bins": [
+        "pip",
+        "pip3"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The pip developers",
+      "compat": {
+        "commands": [
+          "pip3"
+        ],
+        "hints": {
+          "dnf": "python3-pip",
+          "pacman": "python-pip"
+        }
+      }
+    },
     "@core/python/platformdirs": {
       "repo": "core/python",
       "repo_type": "official",
@@ -24370,6 +26414,81 @@
         "private": true
       }
     },
+    "@core/smartmontools": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "7.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Control and monitor S.M.A.R.T. enabled ATA, SCSI and NVMe drives",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/libcap-ng",
+          "zoi:@core/systemd:libs",
+          "zoi:@core/s-nail:for smartd's mail alerts",
+          "zoi:@core/curl:for update-smart-drivedb",
+          "zoi:@core/gnupg:for update-smart-drivedb to verify the drive database"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/libcap-ng",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/systemd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://www.smartmontools.org/",
+      "git": "https://github.com/smartmontools/smartmontools",
+      "tags": [
+        "cpp",
+        "cli",
+        "storage",
+        "smart",
+        "monitoring"
+      ],
+      "bins": [
+        "smartctl",
+        "smartd",
+        "update-smart-drivedb"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Bruce Allen, Christian Franke and the smartmontools developers",
+      "compat": {
+        "commands": [
+          "smartctl",
+          "smartd"
+        ],
+        "hints": {
+          "dnf": "smartmontools",
+          "pacman": "smartmontools"
+        }
+      }
+    },
     "@core/spdlog": {
       "repo": "core",
       "repo_type": "official",
@@ -25110,6 +27229,132 @@
         }
       }
     },
+    "@core/tcpdump": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.99.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Powerful command-line packet analyzer",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libcap-ng",
+          "zoi:@core/libpcap",
+          "zoi:@core/openssl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/libcap-ng",
+              "zoi:@core/libpcap",
+              "zoi:@core/make",
+              "zoi:@core/openssl",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://www.tcpdump.org/",
+      "git": "https://github.com/the-tcpdump-group/tcpdump",
+      "tags": [
+        "c",
+        "cli",
+        "packet-capture",
+        "networking"
+      ],
+      "bins": [
+        "tcpdump"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Tcpdump Group",
+      "compat": {
+        "commands": [
+          "tcpdump"
+        ],
+        "hints": {
+          "dnf": "tcpdump",
+          "pacman": "tcpdump"
+        }
+      }
+    },
+    "@core/terminus-font": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.49.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Monospace bitmap font (console fonts)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/kbd:to load the fonts with setfont"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gzip",
+              "zoi:@core/make",
+              "zoi:@core/python"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "OFL-1.1",
+      "website": "https://terminus-font.sourceforge.net/",
+      "tags": [
+        "font",
+        "console",
+        "bitmap"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Dimitar Zhekov",
+      "compat": {
+        "files": [
+          "/usr/share/kbd/consolefonts/ter-v16n.psf.gz"
+        ],
+        "hints": {
+          "dnf": "terminus-fonts-console",
+          "pacman": "terminus-font"
+        }
+      }
+    },
     "@core/texinfo": {
       "repo": "core",
       "repo_type": "official",
@@ -25265,6 +27510,75 @@
         "hints": {
           "dnf": "device-mapper-persistent-data",
           "pacman": "thin-provisioning-tools"
+        }
+      }
+    },
+    "@core/tpm2-tools": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "5.8",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Trusted Platform Module 2.0 tools based on tpm2-tss",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/curl",
+          "zoi:@core/efivar",
+          "zoi:@core/glibc",
+          "zoi:@core/openssl",
+          "zoi:@core/tpm2-tss"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/efivar",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/openssl",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/tpm2-tss"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/tpm2-software/tpm2-tools",
+      "git": "https://github.com/tpm2-software/tpm2-tools",
+      "tags": [
+        "c",
+        "cli",
+        "tpm",
+        "security"
+      ],
+      "bins": [
+        "tpm2"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The tpm2-software contributors",
+      "compat": {
+        "commands": [
+          "tpm2"
+        ],
+        "hints": {
+          "dnf": "tpm2-tools",
+          "pacman": "tpm2-tools"
         }
       }
     },
@@ -26086,6 +28400,55 @@
           "pacman": "unzip"
         }
       }
+    },
+    "@core/usb-modeswitch-data": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "20261111",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Device database and udev rules for usb_modeswitch",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/usb_modeswitch: the program the udev rules run"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bzip2",
+              "zoi:@core/curl",
+              "zoi:@core/make",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://www.draisberghof.de/usb_modeswitch/",
+      "tags": [
+        "usb",
+        "modem",
+        "hardware",
+        "udev",
+        "mobile-broadband"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Josua Dietze"
     },
     "@core/usbutils": {
       "repo": "core",
@@ -27355,6 +29718,68 @@
         }
       }
     },
+    "@core/zram-generator": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.2.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Systemd unit generator for zram devices",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/systemd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/lowdown",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rust",
+              "zoi:@core/systemd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/systemd/zram-generator",
+      "git": "https://github.com/systemd/zram-generator",
+      "tags": [
+        "rust",
+        "systemd",
+        "zram",
+        "swap"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Zbigniew Jędrzejewski-Szmek and the zram-generator contributors",
+      "compat": {
+        "files": [
+          "/usr/lib/systemd/system-generators/zram-generator"
+        ],
+        "hints": {
+          "dnf": "zram-generator",
+          "pacman": "zram-generator"
+        }
+      }
+    },
     "@core/zstd": {
       "repo": "core",
       "repo_type": "official",
@@ -27897,99 +30322,6 @@
         "hints": {
           "dnf": "libisofs",
           "pacman": "libisofs"
-        }
-      }
-    },
-    "@extra/mtools": {
-      "repo": "extra",
-      "repo_type": "official",
-      "version": "4.0.50",
-      "epoch": 1,
-      "revision": "1",
-      "description": "A collection of utilities to access MS-DOS disks",
-      "scope": "system",
-      "scopes": [
-        "system"
-      ],
-      "sub_packages": [],
-      "main_sub_packages": [],
-      "vuln": [],
-      "dependencies": {
-        "runtime": [
-          "zoi:@core/bash",
-          "zoi:@core/glibc"
-        ],
-        "build": [
-          {
-            "type": "source",
-            "packages": [
-              "zoi:@core/curl",
-              "zoi:@core/gcc",
-              "zoi:@core/make",
-              "zoi:@core/texinfo"
-            ]
-          }
-        ],
-        "test": []
-      },
-      "license": "GPL-3.0-or-later",
-      "website": "https://www.gnu.org/software/mtools/",
-      "tags": [
-        "c",
-        "cli",
-        "filesystem",
-        "fat"
-      ],
-      "bins": [
-        "amuFormat.sh",
-        "lz",
-        "mattrib",
-        "mbadblocks",
-        "mcat",
-        "mcd",
-        "mcheck",
-        "mcomp",
-        "mcopy",
-        "mdel",
-        "mdeltree",
-        "mdir",
-        "mdoctorfat",
-        "mdu",
-        "mformat",
-        "minfo",
-        "mkmanifest",
-        "mlabel",
-        "mmd",
-        "mmount",
-        "mmove",
-        "mpartition",
-        "mrd",
-        "mren",
-        "mshortname",
-        "mshowfat",
-        "mtools",
-        "mtoolstest",
-        "mtype",
-        "mxtar",
-        "mzip",
-        "tgz",
-        "uz"
-      ],
-      "platforms": [
-        "linux-amd64"
-      ],
-      "types": [
-        "source"
-      ],
-      "maintainer": "Zillowe Foundation",
-      "author": "Alain Knaff",
-      "compat": {
-        "commands": [
-          "mtools"
-        ],
-        "hints": {
-          "dnf": "mtools",
-          "pacman": "mtools"
         }
       }
     },
@@ -29220,6 +31552,60 @@
       "maintainer": "Zillowe Foundation",
       "author": "Zoltan Kochan and the pnpm contributors"
     },
+    "@main/pv": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.12.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A terminal-based tool for monitoring the progress of data through a pipeline",
+      "scope": "system",
+      "scopes": [
+        "system",
+        "user",
+        "project"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-or-later",
+      "website": "https://www.ivarch.com/programs/pv.shtml",
+      "git": "https://codeberg.org/a-j-wood/pv",
+      "tags": [
+        "c",
+        "cli",
+        "pipeline",
+        "progress"
+      ],
+      "bins": [
+        "pv"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Andrew Wood"
+    },
     "@main/ripgrep": {
       "repo": "main",
       "repo_type": "official",
@@ -29628,6 +32014,64 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The Rust Project Developers"
+    },
+    "@main/screen": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "5.0.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Full-screen window manager that multiplexes a physical terminal",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libutempter",
+          "zoi:@core/ncurses",
+          "zoi:@core/pam"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/libutempter",
+              "zoi:@core/make",
+              "zoi:@core/ncurses",
+              "zoi:@core/pam",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-or-later",
+      "website": "https://www.gnu.org/software/screen/",
+      "git": "https://git.savannah.gnu.org/git/screen.git",
+      "tags": [
+        "c",
+        "cli",
+        "terminal",
+        "multiplexer"
+      ],
+      "bins": [
+        "screen"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The GNU Screen developers"
     },
     "@main/starship": {
       "repo": "main",
