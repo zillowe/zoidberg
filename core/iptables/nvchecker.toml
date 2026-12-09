@@ -1,5 +1,7 @@
+# git.netfilter.org resets nvchecker's connections ("Connection reset by
+# peer"), and www.netfilter.org answers its requests with 403; follows Arch
+# Linux's iptables instead (archpkg reports the version without Arch's epoch).
 [iptables]
-source = "git"
-git = "https://git.netfilter.org/iptables"
-include_regex = '^v\d+\.\d+\.\d+$'
-prefix = "v"
+source = "archpkg"
+archpkg = "iptables"
+strip_release = true
