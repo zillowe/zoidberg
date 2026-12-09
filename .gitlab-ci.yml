@@ -237,6 +237,13 @@ generate-child:
         '      # uploaded with the archive). Never fails the build.' \
         '      if ! command -v mandoc >/dev/null 2>&1; then zoi install @core/mandoc --scope system --yes >/dev/null 2>&1 || echo "mandoc unavailable, skipping man pages"; fi' \
         '      if command -v mandoc >/dev/null 2>&1; then for ZPA in built_packages/${PKG_NAME}-*.zpa; do [ -f "$ZPA" ] || continue; case "$ZPA" in *.debug.zpa) continue ;; esac; sh scripts/render-man.sh "$ZPA" "$ZPA.man.json.gz" || echo "Rendering man pages failed for $ZPA, continuing"; done; fi' \
+        '      # An ABI break is not published by accident: programs built against the' \
+        '      # previous build would stop starting. Dependents cannot be rebuilt' \
+        '      # against it in this pipeline (jobs run side by side, and it is not' \
+        '      # published yet), so publishing it is a decision: [abi-break] in the' \
+        '      # message of the commit changing the recipe, or a pipeline run with' \
+        '      # ALLOW_ABI_BREAK=1 (and CHANGED_SINCE); then bump the dependents.' \
+        '      if [ -s abi-breaks.txt ] && [ "${ALLOW_ABI_BREAK:-}" != "1" ] && ! printf "%s" "${CI_COMMIT_MESSAGE:-}" | grep -qF "[abi-break]"; then echo; echo "ABI break, not published: programs built against the previous ${PKG_REPO}/${PKG_NAME} would not start with this build:"; sort -u abi-breaks.txt; DEPENDENTS=$(grep -rlE --include="*.pkg.lua" "@${PKG_REPO}/${PKG_NAME}([\":@]|$)" . | grep -v "^./${PKG_REPO}/${PKG_NAME}/" | sed "s|^./||; s|/[^/]*\.pkg\.lua$||" | sort -u); if [ -n "$DEPENDENTS" ]; then echo "These depend on it; bump their revision in the push after it is published:"; echo "$DEPENDENTS" | sed "s/^/  /"; else echo "No recipe in this registry depends on it."; fi; echo "To publish it: run a pipeline on main with ALLOW_ABI_BREAK=1 and CHANGED_SINCE set to the commit before this push, or put [abi-break] in the message of the commit that changes this recipe."; exit 1; fi' \
         '      # Each archive goes up directly followed by its .hash, .sig, .size and' \
         '      # .files, smallest archive first. Installs read the archive and its' \
         '      # .hash separately, so a job installing this package while it uploads' \
@@ -259,8 +266,8 @@ generate-child:
         '          curl --request DELETE --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/${PACKAGE_ID}";' \
         '        fi;' \
         '      done' \
-        '      # After uploading: the build is fine, but its dependents need a rebuild.' \
-        '      # Exit 42 marks the job as passed with a warning (allow_failure).' \
+        '      # After uploading a break that was allowed: its dependents need a' \
+        '      # rebuild. Exit 42 marks the job as passed with a warning (allow_failure).' \
         '      if [ -s abi-breaks.txt ]; then echo; echo "ABI break: programs built against the previous ${PKG_REPO}/${PKG_NAME} will not start with this build:"; sort -u abi-breaks.txt; DEPENDENTS=$(grep -rlE --include="*.pkg.lua" "@${PKG_REPO}/${PKG_NAME}([\":@]|$)" . | grep -v "^./${PKG_REPO}/${PKG_NAME}/" | sed "s|^./||; s|/[^/]*\.pkg\.lua$||" | sort -u); if [ -n "$DEPENDENTS" ]; then echo "Rebuild these (bump their revision) against it:"; echo "$DEPENDENTS" | sed "s/^/  /"; else echo "No recipe in this registry depends on it."; fi; exit 42; fi' \
         "  artifacts:" \
         "    paths:" \
@@ -663,3 +670,6 @@ trigger-child:
       - artifact: generated/child.yml
         job: generate-child
     strategy: depend
+    # ALLOW_ABI_BREAK=1 on a manually run pipeline reaches the build jobs.
+    forward:
+      pipeline_variables: true
