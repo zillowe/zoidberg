@@ -1,0 +1,5 @@
+# Upstream releases (developers.yubico.com download directory).
+[libfido2]
+source = "regex"
+url = "https://developers.yubico.com/libfido2/Releases/"
+regex = 'libfido2-([\d.]+)\.tar\.gz'

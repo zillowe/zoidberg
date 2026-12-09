@@ -1,0 +1,4 @@
+[partclone]
+source = "github"
+github = "Thomas-Tsai/partclone"
+use_latest_release = true

@@ -1,0 +1,5 @@
+# Upstream releases (cgsecurity.org download page).
+[testdisk]
+source = "regex"
+url = "https://www.cgsecurity.org/wiki/TestDisk_Download"
+regex = 'testdisk-([\d.]+)\.tar\.bz2'

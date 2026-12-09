@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[limine]
+source = "github"
+github = "Limine-Bootloader/Limine"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,6 @@
+# Upstream tags releases stable-<version>.
+[open-vm-tools]
+source = "github"
+github = "vmware/open-vm-tools"
+use_latest_release = true
+prefix = "stable-"

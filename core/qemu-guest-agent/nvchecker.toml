@@ -1,0 +1,5 @@
+# QEMU releases (download server; release candidates are left out).
+[qemu-guest-agent]
+source = "regex"
+url = "https://download.qemu.org/"
+regex = 'qemu-(\d+\.\d+\.\d+)\.tar\.xz"'

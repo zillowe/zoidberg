@@ -1,0 +1,5 @@
+# Upstream releases (kernel.org download directory).
+[iwd]
+source = "regex"
+url = "https://cdn.kernel.org/pub/linux/network/wireless/"
+regex = 'iwd-([\d.]+)\.tar\.xz'

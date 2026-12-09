@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[sbctl]
+source = "github"
+github = "Foxboron/sbctl"
+use_latest_release = true
