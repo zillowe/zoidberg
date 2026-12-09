@@ -110,7 +110,7 @@ function test()
 		[[
 		test -e "$ROOT/usr/lib/libnsl.so.3"
 		test -e "$ROOT/usr/lib/libnsl.so"
-		test -f "$ROOT/usr/include/rpcsvc/nis.h"
+		test -f "$ROOT/usr/include/rpcsvc/ypclnt.h"
 		test -f "$ROOT/usr/lib/pkgconfig/libnsl.pc"
 		nm -D --defined-only "$ROOT/usr/lib/libnsl.so.3" | grep -qw yp_get_default_domain
 	]],

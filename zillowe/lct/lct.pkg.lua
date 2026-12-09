@@ -3,7 +3,8 @@ local version = ZOI.VERSION or "1.1.1"
 local function get_go_env()
 	local os = SYSTEM.OS
 	local arch = SYSTEM.ARCH
-	return "GOOS=" .. os .. " GOARCH=" .. arch
+	-- The source is not a git checkout here: no VCS stamping, or go build fails.
+	return "GOOS=" .. os .. " GOARCH=" .. arch .. " GOFLAGS=-buildvcs=false"
 end
 
 metadata({

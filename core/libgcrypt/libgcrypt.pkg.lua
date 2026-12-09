@@ -129,7 +129,9 @@ function test()
 		test -f "$ROOT/usr/include/gcrypt.h"
 		test -f "$ROOT/usr/lib/pkgconfig/libgcrypt.pc"
 		nm -D --defined-only "$ROOT/usr/lib/libgcrypt.so.20" | grep -qw gcry_check_version
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/hmac256" --version | grep -qF "$VER"
+		grep -qx "Version: $VER" "$ROOT/usr/lib/pkgconfig/libgcrypt.pc"
+		# hmac256 is built standalone: it prints "standalone", not the version.
+		"$ROOT/usr/bin/hmac256" --version >/dev/null
 	]],
 		opts
 	)

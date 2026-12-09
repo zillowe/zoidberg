@@ -9,7 +9,7 @@ metadata({
 	name = "tzdata",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Sources for time zone and daylight saving time data",
 	website = "https://www.iana.org/time-zones",
@@ -113,7 +113,9 @@ function build()
 	cmd(
 		[[
 		cd "tzdb-$VER"
-		make -j"$(nproc)"
+		# The version given: the sed on the Makefile above would make it
+		# "-dirty" in tzdata.zi and zic --version.
+		make -j"$(nproc)" VERSION="$VER"
 	]],
 		opts
 	)
@@ -125,7 +127,7 @@ function package()
 		cd "tzdb-$VER"
 		# zic, zdump, tzselect, their man pages, tzdata.zi, leapseconds and
 		# the zone tables.
-		make DESTDIR="$ROOT" install
+		make DESTDIR="$ROOT" VERSION="$VER" install
 
 		# Compiled zones, plus the posix/ and right/ (leap second) variants.
 		./zic -b fat -d "$ROOT/usr/share/zoneinfo" $ZONES

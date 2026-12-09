@@ -178,12 +178,29 @@ function package(args)
 	zlicense("zlib-" .. version .. "/LICENSE")
 end
 
-function test()
-	cmd(
-		[[
-		test -e "$ROOT/usr/lib/libz.so"
-	]],
-		{ check = true }
-	)
+function test(args)
+	local sub = (args and args.sub) or "main"
+	if sub == "static" then
+		cmd([[test -s "$ROOT/usr/lib/libz.a"]], opts)
+	elseif sub == "minizip" then
+		cmd(
+			[[
+			test -e "$ROOT/usr/lib/libminizip.so"
+			test -f "$ROOT/usr/include/minizip/zip.h"
+		]],
+			opts
+		)
+	else
+		cmd(
+			[[
+			test -e "$ROOT/usr/lib/libz.so.1"
+			test -f "$ROOT/usr/include/zlib.h"
+			test -f "$ROOT/usr/lib/pkgconfig/zlib.pc"
+			nm -D --defined-only "$ROOT/usr/lib/libz.so.1" | grep -qw deflate
+		]],
+			opts
+		)
+	end
 	return true
 end
+
