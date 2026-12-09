@@ -1702,6 +1702,12 @@
         ]
       }
     },
+    "@core/ell": {
+      "version": "0.83-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/ethtool": {
       "version": "7.2-1",
       "subs": {

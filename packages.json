@@ -8128,6 +8128,86 @@
         }
       }
     },
+    "@core/iwd": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.12",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Internet Wireless Daemon",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/dbus",
+          "zoi:@core/ell",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/readline"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/curl",
+              "zoi:@core/dbus",
+              "zoi:@core/ell",
+              "zoi:@core/libtool",
+              "zoi:@core/gcc",
+              "zoi:@core/linux-api-headers",
+              "zoi:@core/make",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/docutils",
+              "zoi:@core/readline",
+              "zoi:@core/systemd",
+              "zoi:@core/tar",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later",
+      "website": "https://iwd.wiki.kernel.org/",
+      "git": "https://git.kernel.org/pub/scm/network/wireless/iwd.git",
+      "tags": [
+        "c",
+        "daemon",
+        "wireless",
+        "networking"
+      ],
+      "bins": [
+        "iwctl",
+        "iwmon",
+        "hwsim"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Intel Corporation and the iwd contributors",
+      "compat": {
+        "commands": [
+          "iwctl"
+        ],
+        "hints": {
+          "dnf": "iwd",
+          "pacman": "iwd"
+        }
+      }
+    },
     "@core/jansson": {
       "repo": "core",
       "repo_type": "official",
@@ -9894,6 +9974,79 @@
         "hints": {
           "dnf": "libffi",
           "pacman": "libffi"
+        }
+      }
+    },
+    "@core/libfido2": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.17.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library functionality for FIDO2, including communication with a device over USB",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libcbor",
+          "zoi:@core/openssl",
+          "zoi:@core/systemd:libs",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/libcbor",
+              "zoi:@core/ninja",
+              "zoi:@core/openssl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/systemd",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-2-Clause",
+      "website": "https://developers.yubico.com/libfido2/",
+      "git": "https://github.com/Yubico/libfido2",
+      "tags": [
+        "c",
+        "library",
+        "fido2",
+        "security",
+        "authentication"
+      ],
+      "bins": [
+        "fido2-assert",
+        "fido2-cred",
+        "fido2-token"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Yubico AB",
+      "compat": {
+        "libs": [
+          "libfido2.so.1"
+        ],
+        "hints": {
+          "dnf": "libfido2",
+          "pacman": "libfido2"
         }
       }
     },
@@ -11680,6 +11833,89 @@
         }
       }
     },
+    "@core/libqmi": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.38.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "QMI modem protocol helper library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glib2",
+          "zoi:@core/glibc",
+          "zoi:@core/libgudev",
+          "zoi:@core/libmbim",
+          "zoi:@core/libqrtr-glib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash-completion",
+              "zoi:@core/bzip2",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/help2man",
+              "zoi:@core/libgudev",
+              "zoi:@core/libmbim",
+              "zoi:@core/libqrtr-glib",
+              "zoi:@core/linux-api-headers",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/systemd:libs",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later AND GPL-2.0-or-later",
+      "website": "https://www.freedesktop.org/wiki/Software/libqmi/",
+      "git": "https://gitlab.freedesktop.org/mobile-broadband/libqmi",
+      "tags": [
+        "c",
+        "library",
+        "glib",
+        "modem",
+        "mobile-broadband"
+      ],
+      "bins": [
+        "qmi-firmware-update",
+        "qmi-network",
+        "qmicli"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Aleksander Morgado and the libqmi contributors",
+      "compat": {
+        "libs": [
+          "libqmi-glib.so.5"
+        ],
+        "hints": {
+          "dnf": "libqmi",
+          "pacman": "libqmi"
+        },
+        "private": true
+      }
+    },
     "@core/libqrtr-glib": {
       "repo": "core",
       "repo_type": "official",
@@ -13015,6 +13251,72 @@
         "hints": {
           "dnf": "libyaml",
           "pacman": "libyaml"
+        }
+      }
+    },
+    "@core/limine": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "12.11.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Modern, secure, portable, multiprotocol bootloader and boot manager",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/efibootmgr:to add a UEFI boot entry for Limine"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/llvm",
+              "zoi:@core/llvm:clang",
+              "zoi:@core/llvm:lld",
+              "zoi:@core/make",
+              "zoi:@core/nasm",
+              "zoi:@core/mtools"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-2-Clause",
+      "website": "https://limine-bootloader.org",
+      "git": "https://github.com/Limine-Bootloader/Limine",
+      "tags": [
+        "c",
+        "bootloader",
+        "boot",
+        "efi"
+      ],
+      "bins": [
+        "limine"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Mintsuki and the Limine contributors",
+      "compat": {
+        "commands": [
+          "limine"
+        ],
+        "hints": {
+          "dnf": "limine",
+          "pacman": "limine"
         }
       }
     },
@@ -15858,6 +16160,118 @@
         }
       }
     },
+    "@core/networkmanager": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.58.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Network connection manager and user applications",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/audit",
+              "zoi:@core/bash-completion",
+              "zoi:@core/curl",
+              "zoi:@core/dbus",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/jansson",
+              "zoi:@core/libndp",
+              "zoi:@core/libpsl",
+              "zoi:@core/linux-api-headers",
+              "zoi:@core/meson",
+              "zoi:@core/newt",
+              "zoi:@core/ninja",
+              "zoi:@core/nspr",
+              "zoi:@core/nss",
+              "zoi:@core/patch",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/ppp",
+              "zoi:@core/python",
+              "zoi:@core/readline",
+              "zoi:@core/slang",
+              "zoi:@core/systemd",
+              "zoi:@core/systemd:libs",
+              "zoi:@core/tar",
+              "zoi:@core/util-linux",
+              "zoi:@core/util-linux:libs",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later AND GPL-2.0-or-later",
+      "website": "https://networkmanager.dev/",
+      "git": "https://gitlab.freedesktop.org/NetworkManager/NetworkManager",
+      "tags": [
+        "c",
+        "daemon",
+        "networking",
+        "wireless"
+      ],
+      "bins": [
+        "NetworkManager",
+        "nm-online",
+        "nmcli",
+        "nmtui",
+        "nmtui-connect",
+        "nmtui-edit",
+        "nmtui-hostname"
+      ],
+      "sub_bins": {
+        "libs": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The NetworkManager developers",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libnm.so.0"
+          ],
+          "hints": {
+            "dnf": "NetworkManager-libnm",
+            "pacman": "libnm"
+          }
+        },
+        "main": {
+          "commands": [
+            "nmcli"
+          ],
+          "hints": {
+            "dnf": "NetworkManager",
+            "pacman": "networkmanager"
+          }
+        }
+      }
+    },
     "@core/newt": {
       "repo": "core",
       "repo_type": "official",
@@ -16949,6 +17363,91 @@
         "private": true
       }
     },
+    "@core/open-vm-tools": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "13.1.10",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Open source implementation of VMware Tools, for VMware guests",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/fuse3",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glib2",
+          "zoi:@core/glibc",
+          "zoi:@core/iproute2",
+          "zoi:@core/libdnet",
+          "zoi:@core/libmspack",
+          "zoi:@core/libtirpc",
+          "zoi:@core/pam",
+          "zoi:@core/procps-ng",
+          "zoi:@core/which"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash",
+              "zoi:@core/curl",
+              "zoi:@core/fuse3",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/gzip",
+              "zoi:@core/libdnet",
+              "zoi:@core/libmspack",
+              "zoi:@core/libtirpc",
+              "zoi:@core/linux-api-headers",
+              "zoi:@core/make",
+              "zoi:@core/pam",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rpcsvc-proto",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-only",
+      "website": "https://github.com/vmware/open-vm-tools",
+      "git": "https://github.com/vmware/open-vm-tools",
+      "tags": [
+        "c",
+        "daemon",
+        "vmware",
+        "virtualization",
+        "guest"
+      ],
+      "bins": [
+        "vmhgfs-fuse",
+        "vmtoolsd",
+        "vmware-checkvm",
+        "vmware-hgfsclient",
+        "vmware-namespace-cmd",
+        "vmware-rpctool",
+        "vmware-toolbox-cmd",
+        "vmware-vmblock-fuse",
+        "vmware-xferlogs"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "VMware, Inc. and the open-vm-tools contributors"
+    },
     "@core/openldap": {
       "repo": "core",
       "repo_type": "official",
@@ -17711,6 +18210,108 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Zillowe Foundation"
+    },
+    "@core/partclone": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.3.56",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Utilities to save and restore the used blocks of a partition",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/e2fsprogs",
+          "zoi:@core/glibc",
+          "zoi:@core/liburcu",
+          "zoi:@core/ncurses",
+          "zoi:@core/nilfs-utils",
+          "zoi:@core/ntfs-3g:libs",
+          "zoi:@core/openssl",
+          "zoi:@core/util-linux:libs",
+          "zoi:@core/xxhash",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/curl",
+              "zoi:@core/docbook-xsl",
+              "zoi:@core/e2fsprogs",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/liburcu",
+              "zoi:@core/libtool",
+              "zoi:@core/libxslt",
+              "zoi:@core/make",
+              "zoi:@core/ncurses",
+              "zoi:@core/nilfs-utils",
+              "zoi:@core/ntfs-3g:libs",
+              "zoi:@core/openssl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/util-linux",
+              "zoi:@core/xxhash",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://partclone.org",
+      "git": "https://github.com/Thomas-Tsai/partclone",
+      "tags": [
+        "c",
+        "cli",
+        "backup",
+        "filesystem",
+        "imaging"
+      ],
+      "bins": [
+        "partclone.btrfs",
+        "partclone.chkimg",
+        "partclone.dd",
+        "partclone.exfat",
+        "partclone.extfs",
+        "partclone.f2fs",
+        "partclone.fat",
+        "partclone.hfsp",
+        "partclone.imager",
+        "partclone.info",
+        "partclone.minix",
+        "partclone.nilfs2",
+        "partclone.ntfs",
+        "partclone.restore",
+        "partclone.xfs"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Thomas Tsai, Jazz Yao-Tsung Wang and the partclone contributors",
+      "compat": {
+        "commands": [
+          "partclone.extfs"
+        ],
+        "hints": {
+          "dnf": "partclone",
+          "pacman": "partclone"
+        }
+      }
     },
     "@core/parted": {
       "repo": "core",
@@ -25275,6 +25876,77 @@
       "maintainer": "Zillowe Foundation",
       "author": "The zipremove developers"
     },
+    "@core/qemu-guest-agent": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "11.1.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "QEMU Guest Agent, for guests of QEMU/KVM virtual machines",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glib2",
+          "zoi:@core/glibc",
+          "zoi:@core/systemd:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/linux-api-headers",
+              "zoi:@core/make",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/pip",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/systemd:libs",
+              "zoi:@core/tar",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-only AND GPL-2.0-or-later AND BSD-2-Clause",
+      "website": "https://wiki.qemu.org/Features/GuestAgent",
+      "git": "https://gitlab.com/qemu-project/qemu",
+      "tags": [
+        "c",
+        "daemon",
+        "qemu",
+        "kvm",
+        "virtualization",
+        "guest"
+      ],
+      "bins": [
+        "qemu-ga"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The QEMU contributors"
+    },
     "@core/quota-tools": {
       "repo": "core",
       "repo_type": "official",
@@ -26061,6 +26733,76 @@
         "hints": {
           "dnf": "s-nail",
           "pacman": "s-nail"
+        }
+      }
+    },
+    "@core/sbctl": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.18",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Secure Boot key manager",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/binutils",
+          "zoi:@core/glibc",
+          "zoi:@core/pcsclite",
+          "zoi:@core/util-linux"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/asciidoc",
+              "zoi:@core/curl",
+              "zoi:@core/docbook-xsl",
+              "zoi:@core/gcc",
+              "zoi:@core/go",
+              "zoi:@core/libxslt",
+              "zoi:@core/make",
+              "zoi:@core/pcsclite",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/Foxboron/sbctl",
+      "git": "https://github.com/Foxboron/sbctl",
+      "tags": [
+        "go",
+        "cli",
+        "efi",
+        "secure-boot",
+        "boot"
+      ],
+      "bins": [
+        "sbctl"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Morten Linderud",
+      "compat": {
+        "commands": [
+          "sbctl"
+        ],
+        "hints": {
+          "dnf": "sbctl",
+          "pacman": "sbctl"
         }
       }
     },
@@ -27355,6 +28097,81 @@
         }
       }
     },
+    "@core/testdisk": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "7.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Checks and undeletes partitions, plus PhotoRec, a signature based file recovery tool",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/e2fsprogs",
+          "zoi:@core/glibc",
+          "zoi:@core/ncurses",
+          "zoi:@core/ntfs-3g:libs",
+          "zoi:@core/util-linux:libs",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/e2fsprogs",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/ncurses",
+              "zoi:@core/ntfs-3g:libs",
+              "zoi:@core/pkgconf",
+              "zoi:@core/util-linux",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://www.cgsecurity.org/wiki/TestDisk",
+      "git": "https://github.com/cgsecurity/testdisk",
+      "tags": [
+        "c",
+        "cli",
+        "storage",
+        "recovery",
+        "partition"
+      ],
+      "bins": [
+        "fidentify",
+        "photorec",
+        "testdisk"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Christophe Grenier",
+      "compat": {
+        "commands": [
+          "testdisk",
+          "photorec"
+        ],
+        "hints": {
+          "dnf": "testdisk",
+          "pacman": "testdisk"
+        }
+      }
+    },
     "@core/texinfo": {
       "repo": "core",
       "repo_type": "official",
@@ -28440,6 +29257,67 @@
         "hardware",
         "udev",
         "mobile-broadband"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Josua Dietze"
+    },
+    "@core/usb_modeswitch": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.6.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Mode switching tool for USB devices with multiple modes (modems that show up as storage)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc",
+          "zoi:@core/libusb",
+          "zoi:@core/systemd",
+          "zoi:@core/tcl",
+          "zoi:@core/usb-modeswitch-data"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bzip2",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/libusb",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://www.draisberghof.de/usb_modeswitch/",
+      "tags": [
+        "c",
+        "usb",
+        "modem",
+        "hardware",
+        "mobile-broadband"
+      ],
+      "bins": [
+        "usb_modeswitch",
+        "usb_modeswitch_dispatcher"
       ],
       "platforms": [
         "linux-amd64"
