@@ -7994,7 +7994,7 @@
       "repo_type": "official",
       "version": "34.4",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Linux kernel module management tools and library (modprobe, lsmod, depmod)",
       "scope": "system",
       "scopes": [
@@ -25771,7 +25771,7 @@
       "repo_type": "official",
       "version": "2026f",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Sources for time zone and daylight saving time data",
       "scope": "system",
       "scopes": [

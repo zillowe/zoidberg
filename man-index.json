@@ -4950,7 +4950,7 @@
       }
     },
     "@core/kmod": {
-      "version": "34.4-1",
+      "version": "34.4-2",
       "subs": {
         "": [
           "depmod.8",
@@ -24986,7 +24986,7 @@
       }
     },
     "@core/tzdata": {
-      "version": "2026f-1",
+      "version": "2026f-2",
       "subs": {
         "": [
           "newctime.3",
