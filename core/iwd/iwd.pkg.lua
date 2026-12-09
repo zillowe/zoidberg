@@ -166,7 +166,8 @@ function test()
 		test -f "$ROOT/usr/share/dbus-1/system.d/iwd-dbus.conf"
 		grep -q 'group="network"' "$ROOT/usr/share/dbus-1/system.d/iwd-dbus.conf"
 		"$ROOT/usr/lib/iwd/iwd" --version
-		"$ROOT/usr/bin/iwctl" --version
+		# iwctl has no --version option.
+		test -x "$ROOT/usr/bin/iwctl"
 	]],
 		opts
 	)
