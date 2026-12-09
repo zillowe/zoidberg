@@ -1,0 +1,6 @@
+# Upstream tags releases v<version> (tarballs on libndp.org).
+[libndp]
+source = "github"
+github = "jpirko/libndp"
+use_max_tag = true
+prefix = "v"

@@ -1,0 +1,5 @@
+# Upstream releases (GNU download directory).
+[screen]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/screen/"
+regex = 'screen-(\d+\.\d+\.\d+)\.tar\.gz'

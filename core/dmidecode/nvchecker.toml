@@ -1,0 +1,5 @@
+# Upstream releases (Savannah download directory).
+[dmidecode]
+source = "regex"
+url = "https://download.savannah.gnu.org/releases/dmidecode/"
+regex = 'dmidecode-([\d.]+)\.tar\.xz'

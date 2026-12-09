@@ -1,0 +1,6 @@
+# Upstream releases (git tags on Debian's Salsa).
+[os-prober]
+source = "gitlab"
+host = "salsa.debian.org"
+gitlab = "installer-team/os-prober"
+use_max_tag = true

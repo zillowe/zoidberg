@@ -1,0 +1,5 @@
+# Upstream releases (download page).
+[libmspack]
+source = "regex"
+url = "https://www.cabextract.org.uk/libmspack/"
+regex = 'libmspack-([\d.]+(?:alpha)?)\.tar\.gz'

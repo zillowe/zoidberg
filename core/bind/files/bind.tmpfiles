@@ -1,0 +1,9 @@
+d /run/named 0750 named named -
+# named reads its configuration and zones as the named group (Arch Linux
+# sets this ownership at packaging time; the named group only exists on the
+# target system).
+z /etc/named.conf 0640 root named -
+z /var/named 0770 root named -
+z /var/named/127.0.0.zone 0640 root named -
+z /var/named/localhost.zone 0640 root named -
+z /var/named/localhost.ip6.zone 0640 root named -

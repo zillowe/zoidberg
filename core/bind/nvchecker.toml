@@ -1,0 +1,6 @@
+# Upstream releases; even minor versions are stable (odd ones are
+# development releases).
+[bind]
+source = "regex"
+url = "https://downloads.isc.org/isc/bind9/"
+regex = '(9\.\d*[02468]\.\d+)/'

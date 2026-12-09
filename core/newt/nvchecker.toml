@@ -1,0 +1,8 @@
+# Upstream tags releases r<major>-<minor>-<patch>.
+[newt]
+source = "github"
+github = "mlichvar/newt"
+use_max_tag = true
+include_regex = "r\\d+-\\d+-\\d+"
+from_pattern = "r(\\d+)-(\\d+)-(\\d+)"
+to_pattern = "\\1.\\2.\\3"

@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge file list).
+[terminus-font]
+source = "regex"
+url = "https://sourceforge.net/projects/terminus-font/rss?path=/"
+regex = 'terminus-font-([\d.]+)\.tar\.gz'

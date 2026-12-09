@@ -1,0 +1,5 @@
+[intel-ucode]
+source = "github"
+github = "intel/Intel-Linux-Processor-Microcode-Data-Files"
+use_latest_release = true
+prefix = "microcode-"

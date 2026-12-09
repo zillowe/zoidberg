@@ -1,0 +1,5 @@
+# Upstream releases (download page).
+[usb-modeswitch-data]
+source = "regex"
+url = "https://www.draisberghof.de/usb_modeswitch/"
+regex = 'usb-modeswitch-data-(\d+)\.tar\.bz2'

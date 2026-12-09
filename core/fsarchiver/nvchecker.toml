@@ -1,0 +1,4 @@
+[fsarchiver]
+source = "github"
+github = "fdupoux/fsarchiver"
+use_latest_release = true

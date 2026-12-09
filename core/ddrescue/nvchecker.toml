@@ -1,0 +1,5 @@
+# Upstream releases (GNU download directory).
+[ddrescue]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/ddrescue/"
+regex = 'ddrescue-([\d.]+)\.tar\.lz'

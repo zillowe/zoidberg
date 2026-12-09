@@ -1,0 +1,4 @@
+# Upstream releases (published on crates.io, which the recipe builds).
+[zram-generator]
+source = "cratesio"
+cratesio = "zram-generator"

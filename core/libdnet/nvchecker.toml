@@ -1,0 +1,7 @@
+# Upstream tags releases libdnet-<version>.
+[libdnet]
+source = "github"
+github = "ofalk/libdnet"
+use_max_tag = true
+include_regex = 'libdnet-\d+\.\d+(\.\d+)?'
+prefix = "libdnet-"

@@ -1,0 +1,5 @@
+# Upstream releases (download directory).
+[pcsclite]
+source = "regex"
+url = "https://pcsclite.apdu.fr/files/"
+regex = 'pcsc-lite-([\d.]+)\.tar\.xz'

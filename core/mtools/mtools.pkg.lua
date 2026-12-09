@@ -5,7 +5,9 @@ local signing_key = "51A23D9D7C4DF41AA48FA893E99CF5537790B839"
 
 metadata({
 	name = "mtools",
-	repo = "extra",
+	repo = "core",
+	-- Moved from extra: the Limine bootloader needs it to build.
+	replaces = { "@extra/mtools<=4.0.50" },
 	version = version,
 	-- As in Arch Linux, whose earlier mtools versions had a larger number.
 	epoch = 1,

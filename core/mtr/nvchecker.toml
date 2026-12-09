@@ -1,0 +1,6 @@
+# Upstream tags releases v<version>.
+[mtr]
+source = "github"
+github = "traviscross/mtr"
+use_max_tag = true
+prefix = "v"

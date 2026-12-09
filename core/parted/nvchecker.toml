@@ -1,0 +1,5 @@
+# Upstream releases (GNU download directory).
+[parted]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/parted/"
+regex = 'parted-([\d.]+)\.tar\.xz'

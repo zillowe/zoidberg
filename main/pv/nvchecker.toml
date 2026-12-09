@@ -1,0 +1,5 @@
+# Upstream releases (the download page on ivarch.com).
+[pv]
+source = "regex"
+url = "https://www.ivarch.com/programs/pv.shtml"
+regex = 'pv-(\d+\.\d+\.\d+)\.tar\.gz'

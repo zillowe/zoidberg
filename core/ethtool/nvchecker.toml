@@ -1,0 +1,5 @@
+# Upstream releases (kernel.org download directory).
+[ethtool]
+source = "regex"
+url = "https://cdn.kernel.org/pub/software/network/ethtool/"
+regex = 'ethtool-([\d.]+)\.tar\.xz'

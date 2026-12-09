@@ -1,0 +1,4 @@
+[tcpdump]
+source = "regex"
+url = "https://www.tcpdump.org/release/"
+regex = 'tcpdump-(\d+\.\d+\.\d+)\.tar\.gz'

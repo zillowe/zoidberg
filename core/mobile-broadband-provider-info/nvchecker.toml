@@ -1,0 +1,6 @@
+[mobile-broadband-provider-info]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/mobile-broadband-provider-info"
+use_max_tag = true
+include_regex = '^\d{8}$'

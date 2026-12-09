@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge file list).
+[gptfdisk]
+source = "regex"
+url = "https://sourceforge.net/projects/gptfdisk/rss?path=/gptfdisk"
+regex = 'gptfdisk-([\d.]+)\.tar\.gz'

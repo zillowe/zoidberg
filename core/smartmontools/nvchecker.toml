@@ -1,0 +1,8 @@
+# Upstream tags releases RELEASE_<major>_<minor>.
+[smartmontools]
+source = "github"
+github = "smartmontools/smartmontools"
+use_max_tag = true
+include_regex = 'RELEASE_\d+_\d+'
+from_pattern = 'RELEASE_(\d+)_(\d+)'
+to_pattern = '\1.\2'

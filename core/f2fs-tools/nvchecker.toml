@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[f2fs-tools]
+source = "git"
+git = "https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git"
+include_regex = '^v?[\d.]+$'
+prefix = "v"

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[memtest86plus]
+source = "github"
+github = "memtest86plus/memtest86plus"
+use_latest_release = true
+prefix = "v"

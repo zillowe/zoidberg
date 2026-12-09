@@ -1,0 +1,5 @@
+# Upstream releases (kernel.org download directory).
+[ell]
+source = "regex"
+url = "https://cdn.kernel.org/pub/linux/libs/ell/"
+regex = 'ell-([\d.]+)\.tar\.xz'

@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[exfatprogs]
+source = "github"
+github = "exfatprogs/exfatprogs"
+use_latest_release = true
