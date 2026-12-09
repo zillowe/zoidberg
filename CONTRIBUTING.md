@@ -93,7 +93,7 @@ Make sure your MR:
 
 ### 5. Library Updates That Break the ABI
 
-CI compares every build with the previous one (`zoi package abi-diff`). When a library drops a shared object (`libfoo.so.1` becomes `libfoo.so.2`) or symbol versions, programs built against the old build stop starting, so CI **does not publish it** and lists the recipes that depend on it. Build jobs run side by side, so those can only be rebuilt against the new library once it is published:
+CI compares every build with the previous one (`zoi package abi-diff`). When a library drops a shared object (`libfoo.so.1` becomes `libfoo.so.2`) or symbol versions, programs built against the old build stop starting, so CI **does not publish it** and lists the recipes that depend on it. A library that no other recipe depends on (a package's own private libraries, like BIND's versioned `libisc-9.20.x.so`) is only noted, since nothing else needs rebuilding. Build jobs run side by side, so those can only be rebuilt against the new library once it is published:
 
 1. Publish the library on purpose: put `[abi-break]` in the message of the commit that changes its recipe, or run a pipeline on `main` with `ALLOW_ABI_BREAK=1` and `CHANGED_SINCE` set to the commit before your push.
 2. In the next push, bump the `revision` of every listed dependent, so it is rebuilt against the new library.

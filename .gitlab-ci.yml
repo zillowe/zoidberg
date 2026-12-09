@@ -240,6 +240,11 @@ generate-child:
         '      # uploaded with the archive). Never fails the build.' \
         '      if ! command -v mandoc >/dev/null 2>&1; then zoi install @core/mandoc --scope system --yes >/dev/null 2>&1 || echo "mandoc unavailable, skipping man pages"; fi' \
         '      if command -v mandoc >/dev/null 2>&1; then for ZPA in built_packages/${PKG_NAME}-*.zpa; do [ -f "$ZPA" ] || continue; case "$ZPA" in *.debug.zpa) continue ;; esac; sh scripts/render-man.sh "$ZPA" "$ZPA.man.json.gz" || echo "Rendering man pages failed for $ZPA, continuing"; done; fi' \
+        '      # A library no other recipe in this registry depends on (the package'"'"'s' \
+        '      # own private libraries, such as BIND'"'"'s versioned libisc-9.20.x.so)' \
+        '      # breaks nothing: its programs are rebuilt with it. That is noted, and' \
+        '      # not treated as an ABI break.' \
+        '      if [ -s abi-breaks.txt ]; then ABI_DEPENDENTS=$(grep -rlE --include="*.pkg.lua" "@${PKG_REPO}/${PKG_NAME}([\":@]|$)" . | grep -v "^./${PKG_REPO}/${PKG_NAME}/" | sed "s|^./||; s|/[^/]*\.pkg\.lua$||" | sort -u); if [ -z "$ABI_DEPENDENTS" ]; then echo; echo "Shared library changes in ${PKG_REPO}/${PKG_NAME}, which no other recipe in this registry depends on:"; sort -u abi-breaks.txt; : > abi-breaks.txt; fi; fi' \
         '      # An ABI break is not published by accident: programs built against the' \
         '      # previous build would stop starting. Dependents cannot be rebuilt' \
         '      # against it in this pipeline (jobs run side by side, and it is not' \
