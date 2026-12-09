@@ -1435,7 +1435,7 @@
       }
     },
     "@core/dracut": {
-      "version": "113-5",
+      "version": "113-6",
       "subs": {
         "": [
           "dracut-catimages.8",
@@ -4925,6 +4925,22 @@
         ]
       }
     },
+    "@core/iwd": {
+      "version": "3.12-1",
+      "subs": {
+        "": [
+          "ead.8",
+          "hwsim.1",
+          "iwctl.1",
+          "iwd.8",
+          "iwd.ap.5",
+          "iwd.config.5",
+          "iwd.debug.7",
+          "iwd.network.5",
+          "iwmon.1"
+        ]
+      }
+    },
     "@core/jansson": {
       "version": "2.15.1-1",
       "subs": {
@@ -7410,7 +7426,7 @@
       }
     },
     "@core/linux-firmware": {
-      "version": "20261124-1",
+      "version": "20261124-2",
       "subs": {
         "amd": [],
         "amd_ucode": [],
@@ -13200,6 +13216,32 @@
       "version": "4.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@core/networkmanager": {
+      "version": "1.58.1-1",
+      "subs": {
+        "libs": [],
+        "main": [
+          "NetworkManager-dispatcher.8",
+          "NetworkManager-wait-online.service.8",
+          "NetworkManager.8",
+          "NetworkManager.conf.5",
+          "nm-initrd-generator.8",
+          "nm-online.1",
+          "nm-openvswitch.7",
+          "nm-settings-dbus.5",
+          "nm-settings-keyfile.5",
+          "nm-settings-nmcli.5",
+          "nm-settings.5",
+          "nm-system-settings.conf.5",
+          "nmcli-examples.7",
+          "nmcli.1",
+          "nmtui-connect.1",
+          "nmtui-edit.1",
+          "nmtui-hostname.1",
+          "nmtui.1"
+        ]
       }
     },
     "@core/newt": {

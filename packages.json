@@ -3670,7 +3670,7 @@
       "repo_type": "official",
       "version": "113",
       "epoch": 0,
-      "revision": "5",
+      "revision": "6",
       "description": "An event driven initramfs infrastructure",
       "scope": "system",
       "scopes": [
@@ -13520,7 +13520,7 @@
       "repo_type": "official",
       "version": "20261124",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Firmware files for Linux",
       "scope": "system",
       "scopes": [
@@ -15478,6 +15478,94 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The mobile-broadband-provider-info contributors"
+    },
+    "@core/modemmanager": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.24.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Mobile broadband modem management service",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash-completion",
+              "zoi:@core/bzip2",
+              "zoi:@core/curl",
+              "zoi:@core/dbus",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/libgudev",
+              "zoi:@core/libmbim",
+              "zoi:@core/libqmi",
+              "zoi:@core/libqrtr-glib",
+              "zoi:@core/libxslt",
+              "zoi:@core/linux-api-headers",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/systemd",
+              "zoi:@core/systemd:libs",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "website": "https://www.freedesktop.org/wiki/Software/ModemManager/",
+      "git": "https://gitlab.freedesktop.org/mobile-broadband/ModemManager",
+      "tags": [
+        "c",
+        "daemon",
+        "modem",
+        "mobile-broadband",
+        "networking"
+      ],
+      "bins": [
+        "ModemManager",
+        "mmcli"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The ModemManager contributors",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libmm-glib.so.0"
+          ],
+          "hints": {
+            "dnf": "ModemManager-glib",
+            "pacman": "libmm-glib"
+          },
+          "private": true
+        }
+      }
     },
     "@core/mpdecimal": {
       "repo": "core",
