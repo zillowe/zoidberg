@@ -1,8 +1,8 @@
 -- mkparlex is versioned with the Parlex images it builds: each release is
 -- the vYYYY.MM.DD tag of the images repository, so the package carries the
 -- profiles that built that release's images.
-local version = ZOI.VERSION or "2026.12.10"
-local sha512 = "3f574a5ea27017989e962de18b0cd81371dd5e40d66e578138d0b3eaceb2b545669a6ac046e2d71458e79a9d06a85af8e80f86229d538a8bb69ec134e3c3066a"
+local version = ZOI.VERSION or "2026.12.10.1"
+local sha512 = "036b10bf6389a2487bd3be5db68303e5cf5326ecaf1f2e58cb8fc51d8ac222ca873dd517319587ebd3b827f3e1fc5e30ecb00c4f430198773e901ba72abf201d"
 local archive = "https://gitlab.com/zillowe/zillowex/parlex/linux/images/-/archive/v"
 	.. version
 	.. "/images-v"
