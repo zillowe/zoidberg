@@ -12167,6 +12167,16 @@
         "": []
       }
     },
+    "@core/modemmanager": {
+      "version": "1.24.2-1",
+      "subs": {
+        "libs": [],
+        "main": [
+          "ModemManager.8",
+          "mmcli.1"
+        ]
+      }
+    },
     "@core/mpdecimal": {
       "version": "4.0.1-1",
       "subs": {
