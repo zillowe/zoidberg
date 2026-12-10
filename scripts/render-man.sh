@@ -7,7 +7,10 @@
 # Writes nothing when the archive has no manual pages. The output is gzipped
 # JSON:
 #   { "pages": { "ls.1": "<html fragment>", ... },
+#     "sources": { "ls.1": "<roff>", ... },
 #     "aliases": { "dir.1": "ls.1", ... } }
+# "sources" are the pages as man(7) with includes resolved (mandoc -T man),
+# for `zoi man` to show in the system's man viewer.
 # Only English pages (share/man/man<section>/) are rendered. mandoc turns
 # references such as ls(1) into links to the viewer.
 set -eu
@@ -68,7 +71,8 @@ page_name() {
 }
 
 html="$work/html"
-mkdir -p "$html"
+src="$work/src"
+mkdir -p "$html" "$src"
 printf '{}' > "$work/aliases.json"
 cd "$tree"
 for f in man*/*; do
@@ -88,11 +92,19 @@ for f in man*/*; do
 	# A page that only includes another (.so) renders as that page.
 	mandoc -T html -O fragment,man="$link_format" "$f" > "$html/$name.html" 2>/dev/null ||
 		rm -f "$html/$name.html"
+	mandoc -T man "$f" > "$src/$name" 2>/dev/null || rm -f "$src/$name"
 done
+
+for f in "$src"/*; do
+	[ -e "$f" ] || continue
+	jq -Rs --arg n "${f##*/}" '{($n): .}' "$f"
+done | jq -s 'add // {}' > "$work/sources.json"
 
 for f in "$html"/*.html; do
 	[ -e "$f" ] || continue
 	name=${f##*/}
 	jq -Rs --arg n "${name%.html}" '{($n): .}' "$f"
 done | jq -s --slurpfile aliases "$work/aliases.json" \
-	'{ pages: (add // {}), aliases: $aliases[0] }' | gzip -9n > "$out"
+	--slurpfile sources "$work/sources.json" \
+	'{ pages: (add // {}), sources: $sources[0], aliases: $aliases[0] }' |
+	gzip -9n > "$out"
