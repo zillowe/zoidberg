@@ -28505,8 +28505,11 @@
       }
     },
     "@core/zoi": {
-      "version": "1.33.0-1",
+      "version": "1.34.0-1",
       "subs": {
+        "installer": [
+          "zoios-installer.8"
+        ],
         "main": [
           "zoi-lua.5",
           "zoi-rs.3",
@@ -28955,7 +28958,7 @@
       }
     },
     "@zillowe/distro-check": {
-      "version": "1.33.0-1",
+      "version": "1.34.0-1",
       "subs": {
         "": []
       }
