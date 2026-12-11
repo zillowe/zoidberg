@@ -33,6 +33,17 @@ metadata({
 		hints = { dnf = "libpipeline", pacman = "libpipeline" },
 	},
 	tags = { "c", "library", "process" },
+	sources = {
+		{
+			url = {
+				"https://download.savannah.nongnu.org/releases/libpipeline/libpipeline-" .. version .. ".tar.gz",
+				"https://download-mirror.savannah.gnu.org/releases/libpipeline/libpipeline-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -40,7 +51,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -56,32 +66,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "libpipeline-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://download.savannah.nongnu.org/releases/libpipeline" \
-				"https://download-mirror.savannah.gnu.org/releases/libpipeline"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libpipeline-$VER.tar.gz"
-		fetch "libpipeline-$VER.tar.gz.asc"
-		echo "$SHA512  libpipeline-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "libpipeline-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

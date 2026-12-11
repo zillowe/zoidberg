@@ -33,6 +33,12 @@ metadata({
 		hints = { dnf = "python3-charset-normalizer", pacman = "python-charset-normalizer" },
 	},
 	tags = { "python", "library", "encoding" },
+	sources = {
+		{
+			url = "https://files.pythonhosted.org/packages/source/c/charset-normalizer/charset_normalizer-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -40,7 +46,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -59,20 +64,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "charset_normalizer-" .. version } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://files.pythonhosted.org/packages/source/c/charset-normalizer/charset_normalizer-$VER.tar.gz" \
-			-o "charset_normalizer-$VER.tar.gz"
-		echo "$SHA512  charset_normalizer-$VER.tar.gz" | sha512sum -c -
-		tar -xf "charset_normalizer-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "charset_normalizer-" .. version } }
 
 function build()
 	cmd(

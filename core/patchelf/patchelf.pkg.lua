@@ -34,6 +34,13 @@ metadata({
 		hints = { dnf = "patchelf", pacman = "patchelf" },
 	},
 	tags = { "cpp", "cli", "elf" },
+	sources = {
+		{
+			url = "https://github.com/NixOS/patchelf/archive/" .. version .. ".tar.gz",
+			name = "patchelf-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +50,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -61,25 +67,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://github.com/NixOS/patchelf/archive"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "${2:-$1}" && return 0
-			done
-			return 1
-		}
-		fetch "$VER.tar.gz" "patchelf-$VER.tar.gz"
-		echo "$SHA512  patchelf-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[tar -xf "patchelf-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

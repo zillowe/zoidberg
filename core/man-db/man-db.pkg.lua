@@ -34,6 +34,17 @@ metadata({
 		hints = { dnf = "man-db", pacman = "man-db" },
 	},
 	tags = { "c", "cli", "man", "documentation" },
+	sources = {
+		{
+			url = {
+				"https://download.savannah.nongnu.org/releases/man-db/man-db-" .. version .. ".tar.xz",
+				"https://download-mirror.savannah.gnu.org/releases/man-db/man-db-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -41,7 +52,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gdbm",
 					"zoi:@core/groff",
@@ -70,32 +80,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "man-db-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://download.savannah.nongnu.org/releases/man-db" \
-				"https://download-mirror.savannah.gnu.org/releases/man-db"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "man-db-$VER.tar.xz"
-		fetch "man-db-$VER.tar.xz.asc"
-		echo "$SHA512  man-db-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "man-db-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

@@ -36,6 +36,12 @@ metadata({
 		hints = { dnf = "doxygen", pacman = "doxygen" },
 	},
 	tags = { "cpp", "cli", "documentation" },
+	sources = {
+		{
+			url = "https://doxygen.nl/files/doxygen-" .. version .. ".src.tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +52,6 @@ dependencies({
 					"zoi:@core/bison",
 					"zoi:@core/llvm:clang",
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/flex",
 					"zoi:@core/fmt",
 					"zoi:@core/gcc",
@@ -75,15 +80,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://doxygen.nl/files/doxygen-$VER.src.tar.gz" -o "doxygen-$VER.src.tar.gz"
-		echo "$SHA512  doxygen-$VER.src.tar.gz" | sha512sum -c -
-		tar -xf "doxygen-$VER.src.tar.gz"
 		# Around a flex 2.7.9 bug (see the patch).
 		patch -d "doxygen-$VER" -Np1 -i "$PKGLUADIR/patches/0001-scanner-avoid-eof-rule-sharing-an-action.patch"
 	]],

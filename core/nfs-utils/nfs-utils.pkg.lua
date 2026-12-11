@@ -101,6 +101,16 @@ metadata({
 		"${usrroot}/etc/idmapd.conf",
 	},
 	tags = { "c", "daemon", "cli", "nfs", "filesystem" },
+	sources = {
+		{
+			url = {
+				"https://cdn.kernel.org/pub/linux/utils/nfs-utils/" .. version .. "/nfs-utils-" .. version .. ".tar.xz",
+				"https://www.kernel.org/pub/linux/utils/nfs-utils/" .. version .. "/nfs-utils-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/pub/linux/utils/nfs-utils/" .. version .. "/nfs-utils-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -108,7 +118,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/device-mapper",
 					"zoi:@core/e2fsprogs",
 					"zoi:@core/gcc",
@@ -177,23 +186,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/linux/utils/nfs-utils/$VER" \
-				"https://www.kernel.org/pub/linux/utils/nfs-utils/$VER" \
-				"https://mirrors.kernel.org/pub/linux/utils/nfs-utils/$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "nfs-utils-$VER.tar.xz"
-		echo "$SHA512  nfs-utils-$VER.tar.xz" | sha512sum -c -
-		tar -xf "nfs-utils-$VER.tar.xz"
 		cd "nfs-utils-$VER"
 
 		# As Arch Linux: programs in /usr/bin instead of /sbin and libexec

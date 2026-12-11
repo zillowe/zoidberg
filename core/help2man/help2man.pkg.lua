@@ -39,6 +39,15 @@ metadata({
 		hints = { dnf = "help2man", pacman = "help2man" },
 	},
 	tags = { "perl", "cli", "documentation", "man" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/help2man/help2man-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/help2man/help2man-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +55,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/perl",
@@ -66,26 +74,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/help2man" \
-				"https://ftp.gnu.org/gnu/help2man"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "${2:-$1}" && return 0
-			done
-			return 1
-		}
-		fetch "help2man-$VER.tar.xz" "help2man-$VER.tar.xz"
-		echo "$SHA512  help2man-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[tar -xf "help2man-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

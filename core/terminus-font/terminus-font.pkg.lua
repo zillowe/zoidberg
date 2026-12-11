@@ -35,6 +35,15 @@ metadata({
 		hints = { dnf = "terminus-fonts-console", pacman = "terminus-font" },
 	},
 	tags = { "font", "console", "bitmap" },
+	sources = {
+		{
+			url = {
+				"https://downloads.sourceforge.net/project/terminus-font/terminus-font-" .. series .. "/terminus-font-" .. version .. ".tar.gz",
+				"https://sourceforge.net/projects/terminus-font/files/terminus-font-" .. series .. "/terminus-font-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +51,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gzip",
 					"zoi:@core/make",
 					"zoi:@core/python",
@@ -61,23 +69,12 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, SERIES = series, SHA512 = sha512 },
+	env = { VER = version, SERIES = series },
 }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://downloads.sourceforge.net/project/terminus-font/terminus-font-$SERIES" \
-				"https://sourceforge.net/projects/terminus-font/files/terminus-font-$SERIES"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "terminus-font-$VER.tar.gz"
-		echo "$SHA512  terminus-font-$VER.tar.gz" | sha512sum -c -
-		tar -xf "terminus-font-$VER.tar.gz"
 		# Compressed fonts without gzip's file name and time stamp, so the
 		# package builds reproducibly.
 		sed -i 's/gzip -c /gzip -n -c /' "terminus-font-$VER/Makefile"

@@ -28,6 +28,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "python", "library", "c", "parser" },
+	sources = {
+		{
+			url = "https://files.pythonhosted.org/packages/source/p/pycparser/pycparser-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -35,7 +41,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -55,25 +60,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://files.pythonhosted.org/packages/source/p/pycparser"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "pycparser-$VER.tar.gz"
-		echo "$SHA512  pycparser-$VER.tar.gz" | sha512sum -c -
-		tar -xf "pycparser-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

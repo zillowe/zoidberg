@@ -50,6 +50,12 @@ metadata({
 		hints = { dnf = "libdb-utils", pacman = "db" },
 	},
 	tags = { "c", "library", "database" },
+	sources = {
+		{
+			url = "https://download.oracle.com/berkeley-db/db-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -58,7 +64,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/autoconf",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
@@ -80,7 +85,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- Arch Linux's patch (from Gentoo, bugs 898074 and 918936) fixes the
@@ -89,11 +94,6 @@ function prepare()
 	-- script, since it changes the autoconf macros.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://download.oracle.com/berkeley-db/db-$VER.tar.gz" \
-			-o "db-$VER.tar.gz"
-		echo "$SHA512  db-$VER.tar.gz" | sha512sum -c -
-		tar -xf "db-$VER.tar.gz"
 		cd "db-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/db-4.8.30-tls-configure.patch"
 		cd dist

@@ -52,6 +52,18 @@ metadata({
 		hints = { dnf = "ncurses-libs ncurses-c++-libs", pacman = "ncurses" },
 	},
 	tags = { "c", "library", "terminal", "tui" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/ncurses/ncurses-" .. version .. ".tar.gz",
+				"https://mirrors.kernel.org/gnu/ncurses/ncurses-" .. version .. ".tar.gz",
+				"https://invisible-mirror.net/archives/ncurses/ncurses-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -60,7 +72,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/autoconf-archive",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -80,34 +91,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "ncurses-" .. version .. ".tar.gz"
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/ncurses" \
-				"https://mirrors.kernel.org/gnu/ncurses" \
-				"https://invisible-mirror.net/archives/ncurses"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "ncurses-$VER.tar.gz"
-		fetch "ncurses-$VER.tar.gz.sig"
-		echo "$SHA512  ncurses-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "ncurses-$VER.tar.gz"
 		cd "ncurses-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/ncurses-6.6-libs.patch"
 		patch -Np1 -i "$PKGLUADIR/patches/ncurses-6.6-pkgconfig.patch"

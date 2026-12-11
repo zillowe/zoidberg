@@ -38,6 +38,17 @@ metadata({
 		"${usrroot}/etc/xattr.conf",
 	},
 	tags = { "c", "library", "cli", "filesystem" },
+	sources = {
+		{
+			url = {
+				"https://download.savannah.nongnu.org/releases/attr/attr-" .. version .. ".tar.xz",
+				"https://download-mirror.savannah.gnu.org/releases/attr/attr-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +56,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/make",
@@ -60,33 +70,11 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "attr-" .. version .. ".tar.xz"
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://download.savannah.nongnu.org/releases/attr" \
-				"https://download-mirror.savannah.gnu.org/releases/attr"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "attr-$VER.tar.xz"
-		fetch "attr-$VER.tar.xz.sig"
-		echo "$SHA512  attr-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "attr-$VER.tar.xz"
 		cd "attr-$VER"
 
 		# Remove the nfs entries from /etc/xattr.conf

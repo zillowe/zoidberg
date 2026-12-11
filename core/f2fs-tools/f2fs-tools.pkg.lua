@@ -52,6 +52,12 @@ metadata({
 		hints = { dnf = "f2fs-tools", pacman = "f2fs-tools" },
 	},
 	tags = { "c", "cli", "filesystem", "f2fs" },
+	sources = {
+		{
+			url = "https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git/snapshot/f2fs-tools-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -61,7 +67,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/lz4",
@@ -83,16 +88,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git/snapshot/f2fs-tools-$VER.tar.gz" \
-			-o "f2fs-tools-$VER.tar.gz"
-		echo "$SHA512  f2fs-tools-$VER.tar.gz" | sha512sum -c -
-		tar -xf "f2fs-tools-$VER.tar.gz"
 		# The tag archive has no generated build system (as Arch Linux).
 		cd "f2fs-tools-$VER"
 		autoreconf -fi

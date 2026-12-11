@@ -37,6 +37,12 @@ metadata({
 		hints = { dnf = "unzip", pacman = "unzip" },
 	},
 	tags = { "c", "cli", "zip", "archive" },
+	sources = {
+		{
+			url = "https://downloads.sourceforge.net/infozip/unzip" .. flatver .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +51,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -64,19 +69,9 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { FLATVER = flatver, SHA512 = sha512 } }
+local opts = { check = true, env = { FLATVER = flatver } }
 
 function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://downloads.sourceforge.net/infozip/unzip$FLATVER.tar.gz" \
-			-o "unzip$FLATVER.tar.gz"
-		echo "$SHA512  unzip$FLATVER.tar.gz" | sha512sum -c -
-		tar -xf "unzip$FLATVER.tar.gz"
-	]],
-		opts
-	)
 	-- As Arch Linux: man pages under share/, and the Fedora fixes (security,
 	-- zip bombs, UTF-8 names) plus the two CVE patches Arch Linux carries,
 	-- in Arch's order (patches/, checked against Arch's sha512sums).

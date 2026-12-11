@@ -12,6 +12,8 @@ local sha512 = "1160b4faff4baaadc204a6055a028c06b84f2f2744b87ef7a27151c6f457c05f
 -- different releasers: a version update may need the signer's key added
 -- (see SHASUMS256.txt.sig).
 local signing_key = "5BE8A3F6C8A5C01D106C0AD820B1A390B168D356"
+-- The release's signed SHASUMS256.txt.
+local sums_sha512 = "6619459f7e6d529755fc06cba0e96d3c1e8e97c6317e65fbf91d45b9035aa759d45212d47f85e0a136d89b4d2f30387d3ed63bfc8ac92646bb230e142155dc77"
 
 -- As Arch Linux's nodejs, but with npm (bundled in the tarball, as Node.js
 -- itself installs it) as a sub-package, and the headers split off for
@@ -72,6 +74,19 @@ metadata({
 	sub_packages = { "main", "npm", "dev" },
 	main_subs = { "main" },
 	tags = { "javascript", "runtime", "v8" },
+	sources = {
+		{
+			url = "https://nodejs.org/dist/v" .. version .. "/node-v" .. version .. ".tar.xz",
+			sha512 = sha512,
+			keep = true,
+		},
+		{
+			url = "https://nodejs.org/dist/v" .. version .. "/SHASUMS256.txt",
+			sha512 = sums_sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -80,7 +95,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/brotli",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/icu",
 					"zoi:@core/libffi",
@@ -161,28 +175,15 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	local tarball = "node-v" .. version .. ".tar.xz"
-	cmd(
-		[[
-		base="https://nodejs.org/dist/v$VER"
-		for f in "node-v$VER.tar.xz" SHASUMS256.txt SHASUMS256.txt.sig; do
-			curl -sSfL --retry 3 --retry-all-errors "$base/$f" -o "$f"
-		done
-		echo "$SHA512  node-v$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature("SHASUMS256.txt", "SHASUMS256.txt.sig", key) then
-		error("bad upstream signature on SHASUMS256.txt")
-	end
+	-- The pinned tarball is also the one the signed SHASUMS256.txt names.
 	cmd(
 		[[
 		grep "  node-v$VER.tar.xz\$" SHASUMS256.txt | sha256sum -c -
-		tar -xf "node-v$VER.tar.xz"
+		rm "node-v$VER.tar.xz"
 	]],
 		opts
 	)

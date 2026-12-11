@@ -36,6 +36,12 @@ metadata({
 		hints = { dnf = "nspr-devel", pacman = "nspr" },
 	},
 	tags = { "c", "library", "runtime", "mozilla" },
+	sources = {
+		{
+			url = "https://archive.mozilla.org/pub/nspr/releases/v" .. version .. "/src/nspr-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +51,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -65,7 +70,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- The tarball holds the nspr tree (Arch Linux's git checkout) in its
@@ -74,11 +79,6 @@ function prepare()
 	-- is regenerated, as the second one changes configure.in.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://archive.mozilla.org/pub/nspr/releases/v$VER/src/nspr-$VER.tar.gz" \
-			-o "nspr-$VER.tar.gz"
-		echo "$SHA512  nspr-$VER.tar.gz" | sha512sum -c -
-		tar -xf "nspr-$VER.tar.gz"
 		cd "nspr-$VER/nspr"
 		for p in "$PKGLUADIR"/patches/00*.patch; do
 			patch -Np1 -i "$p"

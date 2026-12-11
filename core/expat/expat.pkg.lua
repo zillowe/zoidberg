@@ -35,6 +35,14 @@ metadata({
 		hints = { dnf = "expat", pacman = "expat" },
 	},
 	tags = { "c", "library", "xml", "parser" },
+	sources = {
+		{
+			url = "https://github.com/libexpat/libexpat/releases/download/" .. tag .. "/expat-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +51,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -59,28 +66,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TAG = tag, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "expat-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			curl -sSfL --retry 3 --retry-all-errors \
-				"https://github.com/libexpat/libexpat/releases/download/$TAG/$1" -o "$1"
-		}
-		fetch "expat-$VER.tar.xz"
-		fetch "expat-$VER.tar.xz.asc"
-		echo "$SHA512  expat-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "expat-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version, TAG = tag } }
 
 function build()
 	cmd(

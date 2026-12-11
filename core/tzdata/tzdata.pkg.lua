@@ -36,6 +36,29 @@ metadata({
 		hints = { dnf = "glibc-common", pacman = "tzdata" },
 	},
 	tags = { "data", "timezone" },
+	-- Both tarballs have no top-level directory; they unpack into one tree.
+	sources = {
+		{
+			url = {
+				"https://data.iana.org/time-zones/releases/tzcode" .. version .. ".tar.gz",
+				"https://www.iana.org/time-zones/repository/releases/tzcode" .. version .. ".tar.gz",
+			},
+			sha512 = sha512_code,
+			sig = ".asc",
+			keys = { signing_key },
+			extract = "tzdb-" .. version,
+		},
+		{
+			url = {
+				"https://data.iana.org/time-zones/releases/tzdata" .. version .. ".tar.gz",
+				"https://www.iana.org/time-zones/repository/releases/tzdata" .. version .. ".tar.gz",
+			},
+			sha512 = sha512_data,
+			sig = ".asc",
+			keys = { signing_key },
+			extract = "tzdb-" .. version,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +66,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -63,50 +85,14 @@ local opts = {
 	check = true,
 	env = {
 		VER = version,
-		SHA512_CODE = sha512_code,
-		SHA512_DATA = sha512_data,
 		-- Same zone source files Arch compiles.
 		ZONES = "africa antarctica asia australasia europe northamerica southamerica etcetera backward factory",
 	},
 }
 
 function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://data.iana.org/time-zones/releases" \
-				"https://www.iana.org/time-zones/repository/releases"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "tzcode$VER.tar.gz"
-		fetch "tzcode$VER.tar.gz.asc"
-		fetch "tzdata$VER.tar.gz"
-		fetch "tzdata$VER.tar.gz.asc"
-		echo "$SHA512_CODE  tzcode$VER.tar.gz" | sha512sum -c -
-		echo "$SHA512_DATA  tzdata$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	for _, tarball in ipairs({ "tzcode" .. version .. ".tar.gz", "tzdata" .. version .. ".tar.gz" }) do
-		if not verifySignature(tarball, tarball .. ".asc", key) then
-			error("bad upstream signature on " .. tarball)
-		end
-	end
-	-- Both tarballs have no top-level directory; unpack them into one tree.
-	cmd(
-		[[
-		mkdir "tzdb-$VER"
-		tar -xzf "tzcode$VER.tar.gz" -C "tzdb-$VER"
-		tar -xzf "tzdata$VER.tar.gz" -C "tzdb-$VER"
-		# Install zic into /usr/bin, not /usr/sbin.
-		sed -i "s:sbin:bin:g" "tzdb-$VER/Makefile"
-	]],
-		opts
-	)
+	-- Install zic into /usr/bin, not /usr/sbin.
+	cmd([[sed -i "s:sbin:bin:g" "tzdb-$VER/Makefile"]], opts)
 end
 
 function build()

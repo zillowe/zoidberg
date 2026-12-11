@@ -38,6 +38,14 @@ metadata({
 		hints = { dnf = "tpm2-tools", pacman = "tpm2-tools" },
 	},
 	tags = { "c", "cli", "tpm", "security" },
+	sources = {
+		{
+			url = "https://github.com/tpm2-software/tpm2-tools/releases/download/" .. version .. "/tpm2-tools-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +53,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/efivar",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -70,28 +77,13 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "tpm2-tools-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		base="https://github.com/tpm2-software/tpm2-tools/releases/download/$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/tpm2-tools-$VER.tar.gz" -o "tpm2-tools-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/tpm2-tools-$VER.tar.gz.asc" -o "tpm2-tools-$VER.tar.gz.asc"
-		echo "$SHA512  tpm2-tools-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- The release tarball carries its VERSION file and configure, so it
 	-- builds as a release (no -Werror) without Arch's bootstrap step.
 	cmd(
 		[[
-		tar -xf "tpm2-tools-$VER.tar.gz"
 		cd "tpm2-tools-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/0001-include-openssl-err-h.patch"
 	]],

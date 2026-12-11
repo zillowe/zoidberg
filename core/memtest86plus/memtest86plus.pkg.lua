@@ -32,6 +32,13 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "boot", "efi", "memory", "diagnostics" },
+	sources = {
+		{
+			url = "https://github.com/memtest86plus/memtest86plus/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "memtest86plus-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -40,7 +47,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/binutils",
-					"zoi:@core/curl",
 					-- Upstream requires GCC (clang lacks the computed gotos it
 					-- uses).
 					"zoi:@core/gcc",
@@ -53,20 +59,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/memtest86plus/memtest86plus/archive/refs/tags/v$VER.tar.gz" \
-			-o "memtest86plus-$VER.tar.gz"
-		echo "$SHA512  memtest86plus-$VER.tar.gz" | sha512sum -c -
-		tar -xf "memtest86plus-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- The 64-bit image only. It is one file that boots both ways: from

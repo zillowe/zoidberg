@@ -52,6 +52,17 @@ metadata({
 		hints = { pacman = "pcre" },
 	},
 	tags = { "c", "library", "regex" },
+	sources = {
+		{
+			url = {
+				"https://downloads.sourceforge.net/project/pcre/pcre/" .. version .. "/pcre-" .. version .. ".tar.bz2",
+				"https://sourceforge.net/projects/pcre/files/pcre/" .. version .. "/pcre-" .. version .. ".tar.bz2",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -62,7 +73,6 @@ dependencies({
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
@@ -89,36 +99,14 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "pcre-" .. version .. ".tar.bz2"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://downloads.sourceforge.net/project/pcre/pcre/$VER" \
-				"https://sourceforge.net/projects/pcre/files/pcre/$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "pcre-$VER.tar.bz2"
-		fetch "pcre-$VER.tar.bz2.sig"
-		echo "$SHA512  pcre-$VER.tar.bz2" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Arch Linux's patches (H.J. Lu's Intel CET support for the JIT
 	-- compiler, from PCRE2); the build system is regenerated, as the second
 	-- one changes it.
 	cmd(
 		[[
-		tar -xf "pcre-$VER.tar.bz2"
 		cd "pcre-$VER"
 		for p in "$PKGLUADIR"/patches/00*.patch; do
 			patch -Np1 -i "$p"

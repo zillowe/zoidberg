@@ -37,6 +37,13 @@ metadata({
 	provides = { "libsensors.so" },
 	backup = { "${usrroot}/etc/sensors3.conf", "${usrroot}/etc/healthd.conf" },
 	tags = { "c", "cli", "hardware", "monitoring" },
+	sources = {
+		{
+			url = "https://github.com/hramrach/lm-sensors/archive/V" .. tag .. ".tar.gz",
+			name = "lm-sensors-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +52,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bison",
-					"zoi:@core/curl",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -67,19 +73,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TAG = tag, TOP = "lm-sensors-" .. tag } }
+local opts = { check = true, env = { VER = version, TAG = tag, TOP = "lm-sensors-" .. tag } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://github.com/hramrach/lm-sensors/archive/V$TAG.tar.gz" -o "lm-sensors-$VER.tar.gz"
-		echo "$SHA512  lm-sensors-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "lm-sensors-$VER.tar.gz"
 		# As Arch Linux: Arch's configuration directory in the units.
 		sed -i 's|/etc/sysconfig|/etc/conf.d|' "$TOP"/prog/detect/sensors-detect \
 			"$TOP"/prog/init/sensord.service "$TOP"/prog/init/lm_sensors.service

@@ -62,6 +62,15 @@ metadata({
 		"${usrroot}/etc/lvm/lvmlocal.conf",
 	},
 	tags = { "c", "cli", "storage", "lvm" },
+	sources = {
+		{
+			url = {
+				"https://sourceware.org/pub/lvm2/LVM2." .. version .. ".tgz",
+				"https://mirrors.kernel.org/sourceware/lvm2/LVM2." .. version .. ".tgz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -70,7 +79,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bash",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libaio",
 					"zoi:@core/make",
@@ -103,25 +111,13 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 -- The build system requires bash
 -- (https://www.redhat.com/archives/linux-lvm/2020-January/msg00004.html).
-local opts = { check = true, env = { VER = version, SHA512 = sha512, CONFIG_SHELL = "/bin/bash" } }
+local opts = { check = true, env = { VER = version, CONFIG_SHELL = "/bin/bash" } }
 
 function prepare()
 	-- The release tarball (Arch Linux builds the signed git tag; the
 	-- tarball is the same release with its generated files included).
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://sourceware.org/pub/lvm2" \
-				"https://mirrors.kernel.org/sourceware/lvm2"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "LVM2.$VER.tgz"
-		echo "$SHA512  LVM2.$VER.tgz" | sha512sum -c -
-		tar -xf "LVM2.$VER.tgz"
-
 		# As Arch Linux: drop the [Install] section of the units that are
 		# enabled by default (through the links package() creates).
 		cd "LVM2.$VER"

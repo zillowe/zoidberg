@@ -26,6 +26,15 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "perl", "library", "regex" },
+	sources = {
+		{
+			url = {
+				"https://cpan.metacpan.org/authors/id/A/AB/ABIGAIL/Regexp-Common-" .. version .. ".tar.gz",
+				"https://www.cpan.org/authors/id/A/AB/ABIGAIL/Regexp-Common-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -33,7 +42,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/make",
 					"zoi:@core/perl",
 					"zoi:@core/tar",
@@ -54,31 +62,11 @@ local opts = {
 	check = true,
 	env = {
 		VER = version,
-		SHA512 = sha512,
 		CPAN_PATH = "A/AB/ABIGAIL",
 		PERL_MM_USE_DEFAULT = "1",
 		PERL_AUTOINSTALL = "--skipdeps",
 	},
 }
-
-function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://cpan.metacpan.org/authors/id/$CPAN_PATH" \
-				"https://www.cpan.org/authors/id/$CPAN_PATH"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "Regexp-Common-$VER.tar.gz"
-		echo "$SHA512  Regexp-Common-$VER.tar.gz" | sha512sum -c -
-		tar -xf "Regexp-Common-$VER.tar.gz"
-	]],
-		opts
-	)
-end
 
 function build()
 	cmd(

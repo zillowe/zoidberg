@@ -36,6 +36,14 @@ metadata({
 		hints = { dnf = "meson", pacman = "meson" },
 	},
 	tags = { "python", "build-tool", "meson" },
+	sources = {
+		{
+			url = "https://github.com/mesonbuild/meson/releases/download/" .. version .. "/meson-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +51,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -64,25 +71,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "meson-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		base="https://github.com/mesonbuild/meson/releases/download/$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/meson-$VER.tar.gz" -o "meson-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/meson-$VER.tar.gz.asc" -o "meson-$VER.tar.gz.asc"
-		echo "$SHA512  meson-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "meson-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Arch Linux also builds the reference manual, which needs

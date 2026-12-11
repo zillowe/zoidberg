@@ -36,6 +36,12 @@ metadata({
 		hints = { dnf = "lzo lzo-minilzo", pacman = "lzo" },
 	},
 	tags = { "c", "library", "compression" },
+	sources = {
+		{
+			url = "https://www.oberhumer.com/opensource/lzo/download/lzo-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +49,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -59,20 +64,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://www.oberhumer.com/opensource/lzo/download/lzo-$VER.tar.gz" \
-			-o "lzo-$VER.tar.gz"
-		echo "$SHA512  lzo-$VER.tar.gz" | sha512sum -c -
-		tar -xf "lzo-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux: the shared library, plus a shared build of minilzo.

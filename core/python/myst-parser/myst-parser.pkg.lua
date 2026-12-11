@@ -32,6 +32,12 @@ metadata({
 		hints = { dnf = "python3-myst-parser", pacman = "python-myst-parser" },
 	},
 	tags = { "python", "library", "markdown", "sphinx" },
+	sources = {
+		{
+			url = "https://files.pythonhosted.org/packages/source/m/myst-parser/myst_parser-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -39,7 +45,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -63,20 +68,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "myst_parser-" .. version } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://files.pythonhosted.org/packages/source/m/myst-parser/myst_parser-$VER.tar.gz" \
-			-o "myst_parser-$VER.tar.gz"
-		echo "$SHA512  myst_parser-$VER.tar.gz" | sha512sum -c -
-		tar -xf "myst_parser-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "myst_parser-" .. version } }
 
 function build()
 	cmd(

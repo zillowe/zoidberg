@@ -41,6 +41,12 @@ metadata({
 		"${usrroot}/etc/qemu/fsfreeze-hook",
 	},
 	tags = { "c", "daemon", "qemu", "kvm", "virtualization", "guest" },
+	sources = {
+		{
+			url = "https://download.qemu.org/qemu-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -53,7 +59,6 @@ dependencies({
 				-- wheel must be installed.
 				required = {
 					"zoi:@core/bash",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
 					"zoi:@core/glib2:devel",
@@ -86,19 +91,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://download.qemu.org/qemu-$VER.tar.xz" -o "qemu-$VER.tar.xz"
-		echo "$SHA512  qemu-$VER.tar.xz" | sha512sum -c -
-		tar -xf "qemu-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Gentoo's qemu-guest-agent: every optional feature off, only the

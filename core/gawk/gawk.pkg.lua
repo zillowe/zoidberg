@@ -37,6 +37,16 @@ metadata({
 	},
 	provides = { "awk" },
 	tags = { "c", "cli", "awk", "text-processing" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/gawk/gawk-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/gawk/gawk-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/gawk/gawk-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +54,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -67,27 +76,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/gawk" \
-				"https://mirrors.kernel.org/gnu/gawk" \
-				"https://ftp.gnu.org/gnu/gawk"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "gawk-$VER.tar.xz"
-		echo "$SHA512  gawk-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[tar -xf "gawk-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

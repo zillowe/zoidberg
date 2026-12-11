@@ -39,6 +39,17 @@ metadata({
 		hints = { dnf = "dmidecode", pacman = "dmidecode" },
 	},
 	tags = { "c", "cli", "hardware", "smbios" },
+	sources = {
+		-- The pinned sha512 vouches for the tarball: upstream's signing key is
+		-- bound with SHA-1, which Zoi's OpenPGP policy rejects.
+		{
+			url = {
+				"https://download.savannah.gnu.org/releases/dmidecode/dmidecode-" .. version .. ".tar.xz",
+				"https://download-mirror.savannah.gnu.org/releases/dmidecode/dmidecode-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +57,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/xz",
@@ -63,29 +73,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	-- The pinned sha512 vouches for the tarball: upstream's signing key is
-	-- bound with SHA-1, which Zoi's OpenPGP policy rejects.
-	local tarball = "dmidecode-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://download.savannah.gnu.org/releases/dmidecode" \
-				"https://download-mirror.savannah.gnu.org/releases/dmidecode"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "dmidecode-$VER.tar.xz"
-		echo "$SHA512  dmidecode-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[tar -xf "dmidecode-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux's PKGBUILD (which edits sbin to bin in the Makefile;

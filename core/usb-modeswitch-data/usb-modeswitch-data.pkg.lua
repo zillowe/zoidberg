@@ -31,6 +31,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "usb", "modem", "hardware", "udev", "mobile-broadband" },
+	sources = {
+		{
+			url = "https://www.draisberghof.de/usb_modeswitch/usb-modeswitch-data-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -39,7 +45,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/make",
 					"zoi:@core/tar",
 				},
@@ -55,20 +60,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://www.draisberghof.de/usb_modeswitch/usb-modeswitch-data-$VER.tar.bz2" \
-			-o "usb-modeswitch-data-$VER.tar.bz2"
-		echo "$SHA512  usb-modeswitch-data-$VER.tar.bz2" | sha512sum -c -
-		tar -xf "usb-modeswitch-data-$VER.tar.bz2"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function package()
 	-- As Arch Linux. The tarball ships the generated udev rules, so the

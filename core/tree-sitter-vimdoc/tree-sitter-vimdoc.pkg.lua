@@ -36,6 +36,13 @@ metadata({
 		hints = { pacman = "tree-sitter-vimdoc" },
 	},
 	tags = { "c", "library", "tree-sitter", "parser" },
+	sources = {
+		{
+			url = "https://github.com/neovim/tree-sitter-vimdoc/archive/v" .. version .. ".tar.gz",
+			name = "tree-sitter-vimdoc-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 -- As Arch Linux, no required runtime dependencies (the parser uses no
@@ -45,7 +52,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -65,23 +71,9 @@ local opts = {
 	check = true,
 	env = {
 		VER = version,
-		SHA512 = sha512,
 		URL = "https://github.com/neovim/tree-sitter-vimdoc",
 	},
 }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"$URL/archive/v$VER.tar.gz" \
-			-o "tree-sitter-vimdoc-$VER.tar.gz"
-		echo "$SHA512  tree-sitter-vimdoc-$VER.tar.gz" | sha512sum -c -
-		tar -xf "tree-sitter-vimdoc-$VER.tar.gz"
-	]],
-		opts
-	)
-end
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD, which builds the parser

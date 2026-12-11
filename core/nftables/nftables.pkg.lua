@@ -39,6 +39,14 @@ metadata({
 		"${usrroot}/etc/nftables.conf",
 	},
 	tags = { "c", "cli", "firewall", "networking" },
+	sources = {
+		{
+			url = "https://www.netfilter.org/projects/nftables/files/nftables-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -47,7 +55,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bison",
-					"zoi:@core/curl",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
 					"zoi:@core/gmp",
@@ -77,31 +84,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "nftables-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://www.netfilter.org/projects/nftables/files"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "nftables-$VER.tar.xz"
-		fetch "nftables-$VER.tar.xz.sig"
-		echo "$SHA512  nftables-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "nftables-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options as Arch (minus --disable-python, which 1.1.7's configure no

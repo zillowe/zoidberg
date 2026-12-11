@@ -36,6 +36,13 @@ metadata({
 		hints = { pacman = "tree-sitter-query" },
 	},
 	tags = { "c", "library", "tree-sitter", "parser" },
+	sources = {
+		{
+			url = "https://github.com/tree-sitter-grammars/tree-sitter-query/archive/v" .. version .. ".tar.gz",
+			name = "tree-sitter-query-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 -- As Arch Linux, no required runtime dependencies (the parser uses no
@@ -46,7 +53,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					-- Regenerates the parser from its grammar.
@@ -68,7 +74,6 @@ local opts = {
 	check = true,
 	env = {
 		VER = version,
-		SHA512 = sha512,
 		URL = "https://github.com/tree-sitter-grammars/tree-sitter-query",
 	},
 }
@@ -76,11 +81,6 @@ local opts = {
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"$URL/archive/v$VER.tar.gz" \
-			-o "tree-sitter-query-$VER.tar.gz"
-		echo "$SHA512  tree-sitter-query-$VER.tar.gz" | sha512sum -c -
-		tar -xf "tree-sitter-query-$VER.tar.gz"
 		cd "tree-sitter-query-$VER"
 		tree-sitter generate src/grammar.json
 	]],

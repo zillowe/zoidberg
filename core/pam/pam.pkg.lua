@@ -54,6 +54,14 @@ metadata({
 		"${usrroot}/etc/environment",
 	},
 	tags = { "c", "library", "authentication", "pam" },
+	sources = {
+		{
+			url = "https://github.com/linux-pam/linux-pam/releases/download/v" .. version .. "/Linux-PAM-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -62,7 +70,6 @@ dependencies({
 			source = {
 				required = {
 					-- Arch packaging assumes the base-devel group
-					"zoi:@core/curl",
 					"zoi:@core/audit",
 					"zoi:@core/docbook-xml",
 					"zoi:@core/docbook-xsl",
@@ -99,36 +106,15 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "Linux-PAM-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://github.com/linux-pam/linux-pam/releases/download/v$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "Linux-PAM-$VER.tar.xz"
-		fetch "Linux-PAM-$VER.tar.xz.asc"
-		echo "$SHA512  Linux-PAM-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- The text documentation is made by dumping HTML through w3m or elinks,
 	-- which docs=enabled requires; Parlex leaves it out (as the PDF, which
 	-- needs fop), so the browser becomes optional. The man pages and HTML
 	-- are still built.
 	cmd(
 		[[
-		tar -xf "Linux-PAM-$VER.tar.xz"
 		cd "Linux-PAM-$VER"
 		sed -i "/'elinks',/{n;s/required: feature_docs,/required: false,/}" meson.build
 		grep -A1 "'elinks'," meson.build | grep -q "required: false,"

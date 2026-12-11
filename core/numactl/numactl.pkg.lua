@@ -43,6 +43,14 @@ metadata({
 		hints = { dnf = "numactl-libs", pacman = "numactl" },
 	},
 	tags = { "c", "library", "cli", "numa" },
+	sources = {
+		-- Arch Linux builds GitHub's archive of the tag and runs autoreconf; the
+		-- release tarball already ships the generated configure script.
+		{
+			url = "https://github.com/numactl/numactl/releases/download/v" .. version .. "/numactl-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -50,7 +58,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -66,22 +73,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	-- Arch Linux builds GitHub's archive of the tag and runs autoreconf; the
-	-- release tarball already ships the generated configure script.
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/numactl/numactl/releases/download/v$VER/numactl-$VER.tar.gz" \
-			-o "numactl-$VER.tar.gz"
-		echo "$SHA512  numactl-$VER.tar.gz" | sha512sum -c -
-		tar -xf "numactl-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

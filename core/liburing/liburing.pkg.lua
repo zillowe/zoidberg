@@ -39,6 +39,12 @@ metadata({
 		hints = { dnf = "liburing", pacman = "liburing" },
 	},
 	tags = { "c", "library", "io-uring", "async-io" },
+	sources = {
+		{
+			url = "https://github.com/axboe/liburing/archive/refs/tags/liburing-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 -- As Arch Linux, no runtime dependencies: on x86_64 liburing is built
@@ -48,7 +54,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -59,20 +64,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/axboe/liburing/archive/refs/tags/liburing-$VER.tar.gz" \
-			-o "liburing-$VER.tar.gz"
-		echo "$SHA512  liburing-$VER.tar.gz" | sha512sum -c -
-		tar -xf "liburing-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD.

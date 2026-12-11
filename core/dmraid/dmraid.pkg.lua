@@ -40,6 +40,12 @@ metadata({
 		hints = { pacman = "dmraid" },
 	},
 	tags = { "c", "cli", "storage", "raid" },
+	sources = {
+		{
+			url = "https://people.redhat.com/~heinzm/sw/dmraid/src/dmraid-" .. upstream_ver .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -49,7 +55,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/device-mapper",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -68,18 +73,12 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = upstream_ver, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = upstream_ver } }
 
 function prepare()
 	-- The tarball unpacks to dmraid/<version>/dmraid.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://people.redhat.com/~heinzm/sw/dmraid/src/dmraid-$VER.tar.bz2" \
-			-o "dmraid-$VER.tar.bz2"
-		echo "$SHA512  dmraid-$VER.tar.bz2" | sha512sum -c -
-		tar -xf "dmraid-$VER.tar.bz2"
-
 		# Arch Linux's patch: constant format strings for syslog().
 		cd "dmraid/$VER/dmraid"
 		patch -Np1 -i "$PKGLUADIR/patches/dmraid-format-security.patch"

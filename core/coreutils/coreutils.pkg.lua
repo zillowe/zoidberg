@@ -138,6 +138,16 @@ metadata({
 		hints = { dnf = "coreutils", apt = "coreutils", pacman = "coreutils", zypper = "coreutils" },
 	},
 	tags = { "c", "cli", "coreutils" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/coreutils/coreutils-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/coreutils/coreutils-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/coreutils/coreutils-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -147,7 +157,6 @@ dependencies({
 				required = {
 					"zoi:@core/acl",
 					"zoi:@core/attr",
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/gmp",
@@ -174,28 +183,11 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/coreutils" \
-				"https://mirrors.kernel.org/gnu/coreutils" \
-				"https://ftp.gnu.org/gnu/coreutils"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "coreutils-$VER.tar.xz"
-		echo "$SHA512  coreutils-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "coreutils-$VER.tar.xz"
 		cd "coreutils-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/0001-env-printenv-only-quote-when-outputting-to-terminals.patch"
 	]],

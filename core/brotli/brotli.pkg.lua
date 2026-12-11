@@ -41,6 +41,13 @@ metadata({
 	sub_packages = { "main", "python" },
 	main_subs = { "main" },
 	tags = { "c", "library", "cli", "compression" },
+	sources = {
+		{
+			url = "https://github.com/google/brotli/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "brotli-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -49,7 +56,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/ninja",
@@ -82,19 +88,7 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "brotli-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://github.com/google/brotli/archive/refs/tags/v$VER.tar.gz" -o "brotli-$VER.tar.gz"
-		echo "$SHA512  brotli-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[tar -xf "brotli-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

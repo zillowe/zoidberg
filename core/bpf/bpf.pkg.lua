@@ -11,6 +11,33 @@ local patch_sha512 =
 -- Greg Kroah-Hartman signs the kernel.org tarballs.
 local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
 
+-- kernel.org's mirrors of the v<major>.x directory.
+local kernel_dir = "/pub/linux/kernel/v" .. string.match(base_ver, "^%d+") .. ".x/"
+local function kernel_org(file)
+	return {
+		"https://cdn.kernel.org" .. kernel_dir .. file,
+		"https://mirrors.edge.kernel.org" .. kernel_dir .. file,
+		"https://www.kernel.org" .. kernel_dir .. file,
+	}
+end
+local kernel_sources = {
+	{
+		url = kernel_org("linux-" .. base_ver .. ".tar.xz"),
+		sha512 = base_sha512,
+		-- kernel.org signs the uncompressed tar.
+		sig = kernel_org("linux-" .. base_ver .. ".tar.sign"),
+		sig_decompressed = true,
+		keys = { signing_key },
+	},
+}
+-- The stable patch from <base> to <upstream>, unless they are the same.
+if version ~= base_ver then
+	table.insert(kernel_sources, {
+		url = kernel_org("patch-" .. version .. ".xz"),
+		sha512 = patch_sha512,
+	})
+end
+
 metadata({
 	name = "bpf",
 	repo = "core",
@@ -43,6 +70,7 @@ metadata({
 		hints = { dnf = "bpftool", pacman = "bpf" },
 	},
 	tags = { "c", "cli", "bpf", "kernel" },
+	sources = kernel_sources,
 })
 
 dependencies({
@@ -53,7 +81,6 @@ dependencies({
 					"zoi:@core/binutils",
 					"zoi:@core/bison",
 					"zoi:@core/llvm:clang",
-					"zoi:@core/curl",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap",
@@ -88,42 +115,12 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, BASE = base_ver, BASE_SHA512 = base_sha512, PATCH_SHA512 = patch_sha512 },
+	env = { VER = version, BASE = base_ver },
 }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/linux/kernel/v${BASE%%.*}.x" \
-				"https://mirrors.edge.kernel.org/pub/linux/kernel/v${BASE%%.*}.x" \
-				"https://www.kernel.org/pub/linux/kernel/v${BASE%%.*}.x"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "linux-$BASE.tar.xz"
-		fetch "linux-$BASE.tar.sign"
-		echo "$BASE_SHA512  linux-$BASE.tar.xz" | sha512sum -c -
-		if [ "$VER" != "$BASE" ]; then
-			fetch "patch-$VER.xz"
-			echo "$PATCH_SHA512  patch-$VER.xz" | sha512sum -c -
-		fi
-		# kernel.org signs the uncompressed tar.
-		xz -dk "linux-$BASE.tar.xz"
-	]],
-		opts
-	)
-	local tar = "linux-" .. base_ver .. ".tar"
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tar, tar .. ".sign", key) then
-		error("bad upstream signature on " .. tar .. ".xz")
-	end
-	cmd(
-		[[
-		tar -xf "linux-$BASE.tar"
-		rm -f "linux-$BASE.tar"
 		if [ "$VER" != "$BASE" ]; then
 			mv "linux-$BASE" "linux-$VER"
 			xz -dc "patch-$VER.xz" | patch -d "linux-$VER" -Np1 -s

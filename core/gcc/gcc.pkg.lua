@@ -213,6 +213,16 @@ metadata({
 		"lto-dump",
 	},
 	main_subs = { "main" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/gcc/gcc-" .. version .. "/gcc-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/gcc/gcc-" .. version .. "/gcc-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/gcc/gcc-" .. version .. "/gcc-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -226,7 +236,6 @@ dependencies({
 					"zoi:@core/doxygen",
 					"zoi:@core/flex",
 					"zoi:@core/gawk",
-					"zoi:@core/curl",
 					"zoi:@core/gmp",
 					"zoi:@core/libisl",
 					"zoi:@core/libmpc",
@@ -432,7 +441,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
@@ -442,18 +451,6 @@ function prepare()
 		if [ -f "gcc-$VER/.zoi-prepared" ]; then
 			exit 0
 		fi
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/gcc/gcc-$VER" \
-				"https://mirrors.kernel.org/gnu/gcc/gcc-$VER" \
-				"https://ftp.gnu.org/gnu/gcc/gcc-$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "gcc-$VER.tar.xz"
-		echo "$SHA512  gcc-$VER.tar.xz" | sha512sum -c -
-		tar -xf "gcc-$VER.tar.xz"
 
 		cd "gcc-$VER"
 		# Fixes from the releases/gcc-16 branch made after the release

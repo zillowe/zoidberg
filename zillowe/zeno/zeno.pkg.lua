@@ -45,6 +45,14 @@ metadata({
 	scope = "system",
 	tags = { "zillowe", "zeno", "font", "ttf" },
 	platforms = { "linux-amd64", "macos" },
+	sources = {
+		{
+			url = url,
+			name = archive,
+			sha512 = "ebf3329a727bed6f80eed17edede0cea97789c7b0626ca0f2e61a989fdde1d626568f4cd9ac7191161bc5a0bdf9c321196c58bccbe2d99a469902276d91f229c",
+			extract = "source",
+		},
+	},
 })
 
 dependencies({
@@ -56,15 +64,6 @@ dependencies({
 		},
 	},
 })
-function prepare()
-	-- Verified before it is extracted; a mismatch stops the build.
-	UTILS.DOWNLOAD(
-		url,
-		archive,
-		"sha512-ebf3329a727bed6f80eed17edede0cea97789c7b0626ca0f2e61a989fdde1d626568f4cd9ac7191161bc5a0bdf9c321196c58bccbe2d99a469902276d91f229c"
-	)
-	UTILS.EXTRACT(archive, "source")
-end
 
 function package()
 	local font_dir = get_font_dir()

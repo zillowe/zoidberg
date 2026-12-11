@@ -59,6 +59,19 @@ metadata({
 		hints = { dnf = "gnupg2-utils", pacman = "gnupg" },
 	},
 	tags = { "c", "cli", "crypto", "pgp" },
+	sources = {
+		-- The release tarball (Arch Linux builds the signed git tag; the
+		-- tarball is the same release with its generated files included).
+		{
+			url = {
+				"https://www.gnupg.org/ftp/gcrypt/gnupg/gnupg-" .. version .. ".tar.bz2",
+				"https://gnupg.org/ftp/gcrypt/gnupg/gnupg-" .. version .. ".tar.bz2",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -67,7 +80,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gnutls",
 					"zoi:@core/libassuan",
@@ -115,39 +127,15 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "gnupg-" .. version .. ".tar.bz2"
-	-- The release tarball (Arch Linux builds the signed git tag; the
-	-- tarball is the same release with its generated files included).
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://www.gnupg.org/ftp/gcrypt/gnupg" \
-				"https://gnupg.org/ftp/gcrypt/gnupg"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "gnupg-$VER.tar.bz2"
-		fetch "gnupg-$VER.tar.bz2.sig"
-		echo "$SHA512  gnupg-$VER.tar.bz2" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Arch Linux's patches, in Arch's order: Debian's avoid-beta-warning,
 	-- then the FreePG project's series (gnupg-2.4.9-freepg-1). Then the
 	-- permissive licenses COPYING.other bundles, split as Arch does, and
 	-- the build system regenerated, since the patches change it.
 	cmd(
 		[[
-		tar -xf "gnupg-$VER.tar.bz2"
 		cd "gnupg-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/gnupg-2.4-avoid_beta_warning.patch"
 		for p in "$PKGLUADIR"/patches/00*.patch; do

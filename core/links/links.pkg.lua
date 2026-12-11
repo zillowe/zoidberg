@@ -34,6 +34,12 @@ metadata({
 		hints = { dnf = "links", pacman = "links" },
 	},
 	tags = { "c", "cli", "web-browser", "networking" },
+	sources = {
+		{
+			url = "http://links.twibright.com/download/links-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +51,6 @@ dependencies({
 					"zoi:@core/automake",
 					"zoi:@core/brotli",
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gpm",
 					"zoi:@core/libevent",
@@ -75,16 +80,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"http://links.twibright.com/download/links-$VER.tar.bz2" \
-			-o "links-$VER.tar.bz2"
-		echo "$SHA512  links-$VER.tar.bz2" | sha512sum -c -
-		tar -xf "links-$VER.tar.bz2"
 		cd "links-$VER"
 		# Arch Linux's patch: builds with current GCC.
 		patch -Np1 -i "$PKGLUADIR/patches/0001-fix-build-with-recent-gcc.patch"

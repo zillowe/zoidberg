@@ -31,6 +31,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "c", "cli", "ls", "filesystem" },
+	sources = {
+		{
+			url = "https://gitlab.com/OldManProgrammer/unix-tree/-/archive/" .. version .. "/unix-tree-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -38,7 +44,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -64,20 +69,7 @@ end
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { DEST = stage_root(), VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://gitlab.com/OldManProgrammer/unix-tree/-/archive/$VER/unix-tree-$VER.tar.gz" \
-			-o "unix-tree-$VER.tar.gz"
-		echo "$SHA512  unix-tree-$VER.tar.gz" | sha512sum -c -
-		tar -xf "unix-tree-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { DEST = stage_root(), VER = version } }
 
 function build()
 	-- As Arch Linux's PKGBUILD: the plain Makefile.

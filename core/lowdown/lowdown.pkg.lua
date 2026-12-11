@@ -37,6 +37,13 @@ metadata({
 	},
 	provides = { "liblowdown.so" },
 	tags = { "c", "cli", "markdown" },
+	sources = {
+		{
+			url = "https://github.com/kristapsdz/lowdown/archive/refs/tags/" .. tag .. ".tar.gz",
+			name = "lowdown-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +52,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libmd",
 				},
@@ -62,23 +68,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TAG = tag, TOP = "lowdown-" .. tag } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://github.com/kristapsdz/lowdown/archive/refs/tags/$TAG.tar.gz" -o "lowdown-$VER.tar.gz"
-		echo "$SHA512  lowdown-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "lowdown-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TAG = tag, TOP = "lowdown-" .. tag } }
 
 function build()
 	cmd(

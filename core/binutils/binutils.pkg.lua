@@ -72,6 +72,16 @@ metadata({
 	backup = {
 		"${usrroot}/etc/gprofng.rc",
 	},
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/binutils/binutils-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/binutils/binutils-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/binutils/binutils-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -80,7 +90,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bison",
-					"zoi:@core/curl",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
 					"zoi:@core/jansson",
@@ -104,23 +113,11 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/binutils" \
-				"https://mirrors.kernel.org/gnu/binutils" \
-				"https://ftp.gnu.org/gnu/binutils"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "binutils-$VER.tar.xz"
-		echo "$SHA512  binutils-$VER.tar.xz" | sha512sum -c -
-		tar -xf "binutils-$VER.tar.xz"
 		mkdir -p binutils-build
 	]],
 		opts

@@ -99,6 +99,17 @@ metadata({
 		},
 	},
 	tags = { "c", "daemon", "cli", "dns", "networking" },
+	sources = {
+		{
+			url = {
+				"https://downloads.isc.org/isc/bind9/" .. version .. "/bind-" .. version .. ".tar.xz",
+				"https://ftp.isc.org/isc/bind9/" .. version .. "/bind-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".asc",
+			keys = signing_keys,
+		},
+	},
 })
 
 dependencies({
@@ -106,7 +117,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/jemalloc",
 					"zoi:@core/json-c",
@@ -189,7 +199,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 -- The client tools, and the BIND libraries with their headers (the
 -- remaining files are the main sub-package).
@@ -215,38 +225,6 @@ local libs_files = [[
 	usr/lib/libisccfg*.so
 	usr/lib/libns*.so
 ]]
-
-function prepare()
-	local tarball = "bind-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://downloads.isc.org/isc/bind9/$VER" \
-				"https://ftp.isc.org/isc/bind9/$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "bind-$VER.tar.xz"
-		fetch "bind-$VER.tar.xz.asc"
-		echo "$SHA512  bind-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local verified = false
-	for _, fpr in ipairs(signing_keys) do
-		local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. fpr .. ".asc"
-		if verifySignature(tarball, tarball .. ".asc", key) then
-			verified = true
-			break
-		end
-	end
-	if not verified then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "bind-$VER.tar.xz"]], opts)
-end
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (which builds the git tag and so

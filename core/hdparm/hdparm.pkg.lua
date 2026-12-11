@@ -38,6 +38,12 @@ metadata({
 		hints = { dnf = "hdparm", pacman = "hdparm" },
 	},
 	tags = { "c", "cli", "storage" },
+	sources = {
+		{
+			url = "https://downloads.sourceforge.net/sourceforge/hdparm/hdparm-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +51,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -62,17 +67,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://downloads.sourceforge.net/sourceforge/hdparm/hdparm-$VER.tar.gz" \
-			-o "hdparm-$VER.tar.gz"
-		echo "$SHA512  hdparm-$VER.tar.gz" | sha512sum -c -
-		tar -xf "hdparm-$VER.tar.gz"
-
 		# Arch Linux's patch: the Makefile passes LDFLAGS (full RELRO).
 		cd "hdparm-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/pass-ldflags.patch"

@@ -39,6 +39,13 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "terminfo", "terminal" },
+	sources = {
+		{
+			url = "https://github.com/neovim/unibilium/archive/v" .. version .. ".tar.gz",
+			name = "unibilium-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -47,7 +54,6 @@ dependencies({
 			source = {
 				required = {
 					-- autoconf, automake and libtool for autoreconf
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					-- pod2man builds the man pages.
@@ -65,16 +71,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/neovim/unibilium/archive/v$VER.tar.gz" \
-			-o "unibilium-$VER.tar.gz"
-		echo "$SHA512  unibilium-$VER.tar.gz" | sha512sum -c -
-		tar -xf "unibilium-$VER.tar.gz"
 		cd "unibilium-$VER"
 		autoreconf -fi
 	]],

@@ -34,6 +34,12 @@ metadata({
 		hints = { dnf = "itstool", pacman = "itstool" },
 	},
 	tags = { "python", "cli", "i18n", "xml" },
+	sources = {
+		{
+			url = "https://files.itstool.org/itstool/itstool-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -41,7 +47,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/libxml2",
 					-- configure checks for libxml2's Python module.
 					"zoi:@core/libxml2:python",
@@ -63,7 +68,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- Arch Linux's upstream fixes: a crash, regular expression quoting, and
@@ -71,11 +76,6 @@ function prepare()
 	-- into the itstool script.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://files.itstool.org/itstool/itstool-$VER.tar.bz2" \
-			-o "itstool-$VER.tar.bz2"
-		echo "$SHA512  itstool-$VER.tar.bz2" | sha512sum -c -
-		tar -xf "itstool-$VER.tar.bz2"
 		cd "itstool-$VER"
 		for p in "$PKGLUADIR"/patches/*.patch; do
 			patch -Np1 -i "$p"

@@ -75,6 +75,14 @@ metadata({
 	-- Arch's compiler-rt22, clang22's extra tools and its documentation.
 	sub_packages = { "main", "libs", "clang", "lld" },
 	main_subs = { "main" },
+	sources = {
+		{
+			url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-" .. version .. "/llvm-project-" .. version .. ".src.tar.xz",
+			sha512 = sha512,
+			sig = ".sig",
+			keys = signing_keys,
+		},
+	},
 })
 
 dependencies({
@@ -83,7 +91,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libedit",
 					"zoi:@core/libffi",
@@ -138,39 +145,17 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-prepared") then
 		return
-	end
-	local tarball = "llvm-project-" .. version .. ".src.tar.xz"
-	cmd(
-		[[
-		base="https://github.com/llvm/llvm-project/releases/download/llvmorg-$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/llvm-project-$VER.src.tar.xz" -o "llvm-project-$VER.src.tar.xz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/llvm-project-$VER.src.tar.xz.sig" -o "llvm-project-$VER.src.tar.xz.sig"
-		echo "$SHA512  llvm-project-$VER.src.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local verified = false
-	for _, fpr in ipairs(signing_keys) do
-		local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. fpr .. ".asc"
-		if verifySignature(tarball, tarball .. ".sig", key) then
-			verified = true
-			break
-		end
-	end
-	if not verified then
-		error("bad upstream signature on " .. tarball)
 	end
 	-- Arch Linux's llvm22 fix and clang22 patches; the bundled
 	-- Findzstd.cmake removed, and lld's shared libraries (Arch's lld22 is
 	-- built with BUILD_SHARED_LIBS), which Zig links.
 	cmd(
 		[[
-		tar -xf "llvm-project-$VER.src.tar.xz"
 		cd "llvm-project-$VER.src"
 		for p in "$PKGLUADIR"/patches/*.patch; do
 			patch -Np1 -i "$p"

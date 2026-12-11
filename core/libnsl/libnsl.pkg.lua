@@ -36,6 +36,12 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "nis", "networking" },
+	sources = {
+		{
+			url = "https://github.com/thkukuk/libnsl/releases/download/v" .. version .. "/libnsl-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +49,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtirpc",
 					"zoi:@core/make",
@@ -64,20 +69,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/thkukuk/libnsl/releases/download/v$VER/libnsl-$VER.tar.xz" \
-			-o "libnsl-$VER.tar.xz"
-		echo "$SHA512  libnsl-$VER.tar.xz" | sha512sum -c -
-		tar -xf "libnsl-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

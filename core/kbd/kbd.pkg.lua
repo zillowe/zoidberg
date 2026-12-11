@@ -74,6 +74,23 @@ metadata({
 		"${usrroot}/etc/pam.d/vlock",
 	},
 	tags = { "c", "cli", "keyboard", "console" },
+	sources = {
+		{
+			url = {
+				"https://cdn.kernel.org/pub/linux/utils/kbd/kbd-" .. version .. ".tar.xz",
+				"https://www.kernel.org/pub/linux/utils/kbd/kbd-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/pub/linux/utils/kbd/kbd-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = {
+				"https://cdn.kernel.org/pub/linux/utils/kbd/kbd-" .. version .. ".tar.sign",
+				"https://www.kernel.org/pub/linux/utils/kbd/kbd-" .. version .. ".tar.sign",
+				"https://mirrors.kernel.org/pub/linux/utils/kbd/kbd-" .. version .. ".tar.sign",
+			},
+			sig_decompressed = true,
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -84,7 +101,6 @@ dependencies({
 					-- Headers for kbd's dlopen()ed decompressors. Configure
 					-- enables bzip2 whenever libbz2 links, so bzlib.h must exist.
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gzip",
 					"zoi:@core/make",
@@ -110,37 +126,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "kbd-" .. version .. ".tar.xz"
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/linux/utils/kbd" \
-				"https://www.kernel.org/pub/linux/utils/kbd" \
-				"https://mirrors.kernel.org/pub/linux/utils/kbd"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "kbd-$VER.tar.xz"
-		fetch "kbd-$VER.tar.sign"
-		echo "$SHA512  kbd-$VER.tar.xz" | sha512sum -c -
-		# kernel.org signs the uncompressed tar.
-		xz -dk "kbd-$VER.tar.xz"
-	]],
-		opts
-	)
-	local tar = tarball:gsub("%.xz$", "")
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tar, tar .. ".sign", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "kbd-$VER.tar.xz"
 		cd "kbd-$VER"
 		# Rename keymaps that share a name with another one: loadkeys loads the
 		# first match for a bare name (same renames as Arch, FS#13837).

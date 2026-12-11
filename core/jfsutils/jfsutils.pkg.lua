@@ -46,6 +46,12 @@ metadata({
 		hints = { dnf = "jfsutils", pacman = "jfsutils" },
 	},
 	tags = { "c", "cli", "filesystem", "jfs" },
+	sources = {
+		{
+			url = "https://jfs.sourceforge.net/project/pub/jfsutils-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -53,7 +59,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -74,17 +79,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://jfs.sourceforge.net/project/pub/jfsutils-$VER.tar.gz" \
-			-o "jfsutils-$VER.tar.gz"
-		echo "$SHA512  jfsutils-$VER.tar.gz" | sha512sum -c -
-		tar -xf "jfsutils-$VER.tar.gz"
-
 		# Arch Linux's patches: missing includes, <sys/sysmacros.h> for
 		# major()/minor(), GCC 10's -fno-common and constant format strings.
 		cd "jfsutils-$VER"

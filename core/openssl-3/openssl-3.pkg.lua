@@ -41,6 +41,14 @@ metadata({
 		hints = { dnf = "openssl3-libs", pacman = "openssl-3" },
 	},
 	tags = { "c", "library", "cli", "crypto", "tls" },
+	sources = {
+		{
+			url = "https://github.com/openssl/openssl/releases/download/openssl-" .. version .. "/openssl-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -49,7 +57,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/brotli",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/perl",
@@ -72,27 +79,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "openssl-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		base="https://github.com/openssl/openssl/releases/download/openssl-$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/openssl-$VER.tar.gz" \
-			-o "openssl-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/openssl-$VER.tar.gz.asc" \
-			-o "openssl-$VER.tar.gz.asc"
-		echo "$SHA512  openssl-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "openssl-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD: only the libraries and the

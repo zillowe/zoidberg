@@ -54,6 +54,14 @@ metadata({
 		"${usrroot}/etc/conf.d/saslauthd",
 	},
 	tags = { "c", "library", "authentication" },
+	sources = {
+		{
+			url = "https://github.com/cyrusimap/cyrus-sasl/releases/download/cyrus-sasl-" .. version .. "/cyrus-sasl-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -63,7 +71,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gdbm",
 					"zoi:@core/krb5",
@@ -110,35 +117,14 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "cyrus-sasl-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://github.com/cyrusimap/cyrus-sasl/releases/download/cyrus-sasl-$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "cyrus-sasl-$VER.tar.gz"
-		fetch "cyrus-sasl-$VER.tar.gz.sig"
-		echo "$SHA512  cyrus-sasl-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Upstream fixes Arch cherry-picks onto 2.1.28 (the CVE-2022-24407 fix
 	-- Arch also picks is already in the release tarball). 0001 and 0007
 	-- change configure.ac, so the build system is regenerated.
 	cmd(
 		[[
-		tar -xf "cyrus-sasl-$VER.tar.gz"
 		cd "cyrus-sasl-$VER"
 		for p in "$PKGLUADIR"/patches/0*.patch; do
 			patch -Np1 -i "$p"

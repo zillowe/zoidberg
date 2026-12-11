@@ -36,6 +36,12 @@ metadata({
 		hints = { dnf = "ninja-build", pacman = "ninja" },
 	},
 	tags = { "cpp", "build-tool", "ninja" },
+	sources = {
+		{
+			url = "https://github.com/ninja-build/ninja/archive/v" .. version .. "/ninja-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +49,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/python",
 				},
@@ -61,20 +66,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/ninja-build/ninja/archive/v$VER/ninja-$VER.tar.gz" \
-			-o "ninja-$VER.tar.gz"
-		echo "$SHA512  ninja-$VER.tar.gz" | sha512sum -c -
-		tar -xf "ninja-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Ninja's own bootstrap needs only Python and a C++ compiler, where Arch

@@ -35,6 +35,15 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "documentation", "man", "posix" },
+	sources = {
+		{
+			url = {
+				"https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-" .. tarver .. ".tar.xz",
+				"https://mirrors.edge.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-" .. tarver .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +51,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/make",
 					"zoi:@core/xz",
 				},
@@ -53,26 +61,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { TARVER = tarver, YEAR = year, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix" \
-				"https://mirrors.edge.kernel.org/pub/linux/docs/man-pages/man-pages-posix"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "man-pages-posix-$TARVER.tar.xz"
-		echo "$SHA512  man-pages-posix-$TARVER.tar.xz" | sha512sum -c -
-		tar -xf "man-pages-posix-$TARVER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { TARVER = tarver, YEAR = year } }
 
 function build()
 	-- Nothing to build: the pages are installed as they are.

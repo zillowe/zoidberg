@@ -39,6 +39,14 @@ metadata({
 		hints = { dnf = "iputils", pacman = "iputils" },
 	},
 	tags = { "c", "cli", "networking" },
+	sources = {
+		{
+			url = "https://github.com/iputils/iputils/releases/download/" .. version .. "/iputils-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +54,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap",
@@ -69,28 +76,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "iputils-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			curl -sSfL --retry 3 --retry-all-errors \
-				"https://github.com/iputils/iputils/releases/download/$VER/$1" -o "$1"
-		}
-		fetch "iputils-$VER.tar.xz"
-		fetch "iputils-$VER.tar.xz.asc"
-		echo "$SHA512  iputils-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "iputils-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

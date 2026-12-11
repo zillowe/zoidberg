@@ -39,6 +39,12 @@ metadata({
 		hints = { pacman = "lua" },
 	},
 	tags = { "c", "runtime", "interpreter", "lua" },
+	sources = {
+		{
+			url = "https://www.lua.org/ftp/lua-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +52,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -71,20 +76,10 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, MAJORVER = majorver, FLATMAJOR = flatmajor, SHA512 = sha512 },
+	env = { VER = version, MAJORVER = majorver, FLATMAJOR = flatmajor },
 }
 
 function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://www.lua.org/ftp/lua-$VER.tar.gz" \
-			-o "lua-$VER.tar.gz"
-		echo "$SHA512  lua-$VER.tar.gz" | sha512sum -c -
-		tar -xf "lua-$VER.tar.gz"
-	]],
-		opts
-	)
 	-- As Arch Linux: a shared liblua (liblua.so.patch), /usr in the module
 	-- search paths next to /usr/local (paths.patch), and a second copy of
 	-- the tree built as C++ (liblua++, errors as C++ exceptions).

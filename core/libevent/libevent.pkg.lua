@@ -52,6 +52,14 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "event-loop", "networking" },
+	sources = {
+		{
+			url = "https://github.com/libevent/libevent/releases/download/release-" .. version .. "-stable/libevent-" .. version .. "-stable.tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -60,7 +68,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
 					"zoi:@core/openssl",
@@ -82,29 +89,14 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "libevent-" .. version .. "-stable.tar.gz"
-	cmd(
-		[[
-		base="https://github.com/libevent/libevent/releases/download/release-$VER-stable"
-		curl -sSfL --retry 3 --retry-all-errors "$base/libevent-$VER-stable.tar.gz" -o "libevent-$VER-stable.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/libevent-$VER-stable.tar.gz.asc" -o "libevent-$VER-stable.tar.gz.asc"
-		echo "$SHA512  libevent-$VER-stable.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Upstream commit f5ad737, which Arch Linux applies: the CMake build
 	-- defines EVENT__SIZEOF_TIME_T in event-config.h, as autotools does
 	-- (needed by programs such as Thunderbird built against it).
 	cmd(
 		[[
-		tar -xf "libevent-$VER-stable.tar.gz"
 		patch -d "libevent-$VER-stable" -Np1 -i "$PKGLUADIR/patches/0001-EVENT__SIZEOF_TIME_T.patch"
 	]],
 		opts

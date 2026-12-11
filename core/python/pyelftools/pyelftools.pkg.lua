@@ -32,6 +32,13 @@ metadata({
 		hints = { pacman = "python-pyelftools" },
 	},
 	tags = { "python", "library", "elf", "dwarf" },
+	sources = {
+		{
+			url = "https://github.com/eliben/pyelftools/archive/v" .. version .. ".tar.gz",
+			name = "pyelftools-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -39,7 +46,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -58,20 +64,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "pyelftools-" .. version } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/eliben/pyelftools/archive/v$VER.tar.gz" \
-			-o "pyelftools-$VER.tar.gz"
-		echo "$SHA512  pyelftools-$VER.tar.gz" | sha512sum -c -
-		tar -xf "pyelftools-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "pyelftools-" .. version } }
 
 function build()
 	cmd(

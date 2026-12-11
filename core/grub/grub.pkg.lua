@@ -80,6 +80,29 @@ metadata({
 		"${usrroot}/etc/grub.d/40_custom",
 	},
 	tags = { "c", "bootloader", "boot" },
+	sources = {
+		-- GRUB moved to freedesktop.org; releases from 2.16 on are published
+		-- there as generic package assets, no longer on ftp.gnu.org.
+		{
+			url = "https://gitlab.freedesktop.org/api/v4/projects/26558/packages/generic/source-assets/grub-"
+				.. version
+				.. "/grub-"
+				.. version
+				.. ".tar.xz",
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/unifont/unifont-" .. unifont_version .. "/unifont-" .. unifont_version .. ".bdf.gz",
+				"https://ftp.gnu.org/gnu/unifont/unifont-" .. unifont_version .. "/unifont-" .. unifont_version .. ".bdf.gz",
+			},
+			sha512 = unifont_sha512,
+			sig = ".sig",
+			keys = { unifont_signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -88,7 +111,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bison",
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/device-mapper",
 					"zoi:@core/flex",
@@ -135,60 +157,14 @@ local opts = {
 	check = true,
 	env = {
 		VER = version,
-		SHA512 = sha512,
 		UNIFONT_VER = unifont_version,
-		UNIFONT_SHA512 = unifont_sha512,
 	},
 }
 
 function prepare()
-	local tarball = "grub-" .. version .. ".tar.xz"
-	-- GRUB moved to freedesktop.org; releases from 2.16 on are published
-	-- there as generic package assets, no longer on ftp.gnu.org.
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://gitlab.freedesktop.org/api/v4/projects/26558/packages/generic/source-assets/grub-$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "grub-$VER.tar.xz"
-		fetch "grub-$VER.tar.xz.sig"
-		echo "$SHA512  grub-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	local unifont = "unifont-" .. unifont_version .. ".bdf.gz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/unifont/unifont-$UNIFONT_VER" \
-				"https://ftp.gnu.org/gnu/unifont/unifont-$UNIFONT_VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "unifont-$UNIFONT_VER.bdf.gz"
-		fetch "unifont-$UNIFONT_VER.bdf.gz.sig"
-		echo "$UNIFONT_SHA512  unifont-$UNIFONT_VER.bdf.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local unifont_key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. unifont_signing_key .. ".asc"
-	if not verifySignature(unifont, unifont .. ".sig", unifont_key) then
-		error("bad upstream signature on " .. unifont)
-	end
 	cmd([[gzip -cd "unifont-$UNIFONT_VER.bdf.gz" > unifont.bdf]], opts)
 	cmd(
 		[[
-		tar -xf "grub-$VER.tar.xz"
 		cd "grub-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/0001-00_header-add-GRUB_COLOR_-variables.patch"
 		patch -Np1 -i "$PKGLUADIR/patches/0002-10_linux-detect-parlex-initramfs.patch"

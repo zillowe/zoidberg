@@ -42,6 +42,13 @@ metadata({
 	sub_packages = { "main", "python" },
 	main_subs = { "main" },
 	tags = { "rust", "build-tool", "python" },
+	sources = {
+		{
+			url = "https://github.com/PyO3/maturin/archive/v" .. version .. ".tar.gz",
+			name = "maturin-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -84,7 +91,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- prepare() runs again for every sub-package; fetch and unpack once.
@@ -93,10 +100,6 @@ function prepare()
 	end
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/PyO3/maturin/archive/v$VER.tar.gz" -o "maturin-$VER.tar.gz"
-		echo "$SHA512  maturin-$VER.tar.gz" | sha512sum -c -
-		tar -xf "maturin-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "maturin-$VER"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

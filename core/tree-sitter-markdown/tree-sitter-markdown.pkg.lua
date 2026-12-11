@@ -36,6 +36,13 @@ metadata({
 		hints = { pacman = "tree-sitter-markdown" },
 	},
 	tags = { "c", "library", "tree-sitter", "parser" },
+	sources = {
+		{
+			url = "https://github.com/tree-sitter-grammars/tree-sitter-markdown/archive/v" .. version .. ".tar.gz",
+			name = "tree-sitter-markdown-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 -- As Arch Linux; programs that load the parsers bring the tree-sitter
@@ -46,7 +53,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					-- Regenerates the parsers from their grammars.
@@ -67,16 +73,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/tree-sitter-grammars/tree-sitter-markdown/archive/v$VER.tar.gz" \
-			-o "tree-sitter-markdown-$VER.tar.gz"
-		echo "$SHA512  tree-sitter-markdown-$VER.tar.gz" | sha512sum -c -
-		tar -xf "tree-sitter-markdown-$VER.tar.gz"
 		cd "tree-sitter-markdown-$VER/tree-sitter-markdown"
 		tree-sitter generate src/grammar.json
 		cd ../tree-sitter-markdown-inline

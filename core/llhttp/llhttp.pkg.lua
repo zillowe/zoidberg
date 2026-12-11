@@ -41,6 +41,13 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "http", "parser" },
+	sources = {
+		{
+			url = "https://github.com/nodejs/llhttp/archive/refs/tags/release/v" .. version .. ".tar.gz",
+			name = "llhttp-release-v" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -65,20 +72,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/nodejs/llhttp/archive/refs/tags/release/v$VER.tar.gz" \
-			-o "llhttp-release-v$VER.tar.gz"
-		echo "$SHA512  llhttp-release-v$VER.tar.gz" | sha512sum -c -
-		tar -xf "llhttp-release-v$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (the build type is left to the

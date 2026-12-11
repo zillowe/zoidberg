@@ -34,6 +34,13 @@ metadata({
 		hints = { dnf = "rubygem-asciidoctor", pacman = "asciidoctor" },
 	},
 	tags = { "ruby", "cli", "documentation", "markup" },
+	sources = {
+		{
+			url = "https://github.com/asciidoctor/asciidoctor/archive/v" .. version .. ".tar.gz",
+			name = "asciidoctor-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -41,7 +48,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/ruby",
 				},
 			},
@@ -56,20 +62,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/asciidoctor/asciidoctor/archive/v$VER.tar.gz" \
-			-o "asciidoctor-$VER.tar.gz"
-		echo "$SHA512  asciidoctor-$VER.tar.gz" | sha512sum -c -
-		tar -xf "asciidoctor-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

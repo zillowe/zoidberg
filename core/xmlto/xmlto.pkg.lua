@@ -36,6 +36,21 @@ metadata({
 		hints = { dnf = "xmlto", pacman = "xmlto" },
 	},
 	tags = { "c", "cli", "xml", "documentation" },
+	sources = {
+		{
+			url = {
+				"https://src.fedoraproject.org/repo/pkgs/xmlto/xmlto-"
+					.. version
+					.. ".tar.gz/sha512/"
+					.. sha512
+					.. "/xmlto-"
+					.. version
+					.. ".tar.gz",
+				"https://distfiles.alpinelinux.org/distfiles/v3.22/xmlto-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +60,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
@@ -67,19 +81,12 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- The tarball has no generated configure script.
 	cmd(
 		[[
-		for url in \
-			"https://src.fedoraproject.org/repo/pkgs/xmlto/xmlto-$VER.tar.gz/sha512/$SHA512/xmlto-$VER.tar.gz" \
-			"https://distfiles.alpinelinux.org/distfiles/v3.22/xmlto-$VER.tar.gz"; do
-			curl -sSfL --retry 3 --retry-all-errors "$url" -o "xmlto-$VER.tar.gz" && break
-		done
-		echo "$SHA512  xmlto-$VER.tar.gz" | sha512sum -c -
-		tar -xf "xmlto-$VER.tar.gz"
 		cd "xmlto-$VER"
 		autoreconf -fi
 	]],

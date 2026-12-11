@@ -35,6 +35,12 @@ metadata({
 	},
 	provides = { "libthai.so" },
 	tags = { "c", "library", "i18n", "thai" },
+	sources = {
+		{
+			url = "https://github.com/tlwg/libthai/releases/download/v" .. version .. "/libthai-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +48,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libdatrie",
 					"zoi:@core/make",
@@ -61,20 +66,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/tlwg/libthai/releases/download/v$VER/libthai-$VER.tar.xz" \
-			-o "libthai-$VER.tar.xz"
-		echo "$SHA512  libthai-$VER.tar.xz" | sha512sum -c -
-		tar -xf "libthai-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Without the Doxygen API documentation (Arch Linux builds it).

@@ -38,6 +38,14 @@ metadata({
 		hints = { dnf = "dbus-broker", pacman = "dbus-broker" },
 	},
 	tags = { "c", "daemon", "dbus", "ipc" },
+	sources = {
+		{
+			url = "https://github.com/bus1/dbus-broker/releases/download/v" .. version .. "/dbus-broker-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +54,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/audit",
-					"zoi:@core/curl",
 					"zoi:@core/expat",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap-ng",
@@ -75,34 +82,13 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "dbus-broker-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://github.com/bus1/dbus-broker/releases/download/v$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "dbus-broker-$VER.tar.xz"
-		fetch "dbus-broker-$VER.tar.xz.asc"
-		echo "$SHA512  dbus-broker-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Patches from Arch Linux: 0001 installs dbus.service as a static alias
 	-- of dbus-broker.service, 0002 fixes the test suite on newer kernels.
 	cmd(
 		[[
-		tar -xf "dbus-broker-$VER.tar.xz"
 		cd "dbus-broker-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/0001-units-Enable-statically.patch"
 		patch -Np1 -i "$PKGLUADIR/patches/0002-test-sockopt-loosen-verification-of-stale-pidfds.patch"

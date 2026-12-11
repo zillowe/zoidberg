@@ -49,6 +49,18 @@ metadata({
 		hints = { dnf = "groff-base", pacman = "groff" },
 	},
 	tags = { "cpp", "cli", "documentation", "typesetting" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/groff/groff-" .. version .. ".tar.gz",
+				"https://mirrors.kernel.org/gnu/groff/groff-" .. version .. ".tar.gz",
+				"https://ftp.gnu.org/gnu/groff/groff-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -58,7 +70,6 @@ dependencies({
 				required = {
 					-- Arch packaging assumes the base-devel group
 					"zoi:@core/bison",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/m4",
@@ -81,33 +92,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "groff-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/groff" \
-				"https://mirrors.kernel.org/gnu/groff" \
-				"https://ftp.gnu.org/gnu/groff"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "groff-$VER.tar.gz"
-		fetch "groff-$VER.tar.gz.sig"
-		echo "$SHA512  groff-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "groff-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Parlex has no X11 or uchardet, so gxditview and preconv's charset

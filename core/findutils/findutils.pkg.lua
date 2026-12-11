@@ -36,6 +36,16 @@ metadata({
 		hints = { dnf = "findutils", pacman = "findutils" },
 	},
 	tags = { "c", "cli", "find" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/findutils/findutils-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/findutils/findutils-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/findutils/findutils-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +53,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -63,28 +72,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/findutils" \
-				"https://mirrors.kernel.org/gnu/findutils" \
-				"https://ftp.gnu.org/gnu/findutils"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "findutils-$VER.tar.xz"
-		echo "$SHA512  findutils-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "findutils-$VER.tar.xz"
 		cd "findutils-$VER"
 		# Don't build or install locate (mlocate/plocate provide a secure one).
 		sed -e '/^SUBDIRS/s/locate//' -e 's/frcode locate updatedb//' -i Makefile.in

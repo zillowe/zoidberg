@@ -39,6 +39,14 @@ metadata({
 		hints = { dnf = "rdfind", pacman = "rdfind" },
 	},
 	tags = { "cpp", "cli", "duplicates", "filesystem" },
+	sources = {
+		{
+			url = "https://rdfind.pauldreik.se/rdfind-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = signing_keys,
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +54,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/nettle",
@@ -68,36 +75,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "rdfind-" .. version } }
-
-function prepare()
-	local tarball = "rdfind-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://rdfind.pauldreik.se/rdfind-$VER.tar.gz" -o "rdfind-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "https://rdfind.pauldreik.se/rdfind-$VER.tar.gz.asc" -o "rdfind-$VER.tar.gz.asc"
-		echo "$SHA512  rdfind-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local verified = false
-	for _, fpr in ipairs(signing_keys) do
-		local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. fpr .. ".asc"
-		if verifySignature(tarball, tarball .. ".asc", key) then
-			verified = true
-			break
-		end
-	end
-	if not verified then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "rdfind-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "rdfind-" .. version } }
 
 function build()
 	cmd(

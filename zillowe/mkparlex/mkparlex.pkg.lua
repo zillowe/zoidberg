@@ -35,6 +35,9 @@ metadata({
 	zoios = true,
 	platforms = { "linux-amd64" },
 	tags = { "zillowe", "parlex", "iso", "live", "linux" },
+	sources = {
+		{ url = archive, sha512 = sha512 },
+	},
 })
 
 dependencies({
@@ -42,7 +45,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/sed",
 				},
 			},
@@ -68,18 +70,7 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512, ARCHIVE = archive } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors "$ARCHIVE" -o "images-v$VER.tar.gz"
-		echo "$SHA512  images-v$VER.tar.gz" | sha512sum -c -
-		tar -xf "images-v$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Only the VERSION line: @VERSION@ is also grub.cfg's placeholder,

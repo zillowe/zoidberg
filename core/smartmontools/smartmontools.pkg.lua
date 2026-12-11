@@ -38,6 +38,21 @@ metadata({
 		"${usrroot}/etc/smartd.conf",
 	},
 	tags = { "cpp", "cli", "storage", "smart", "monitoring" },
+	sources = {
+		-- The pinned sha512 vouches for the tarball: upstream's signing key is
+		-- bound with SHA-1, which Zoi's OpenPGP policy rejects.
+		{
+			url = {
+				"https://github.com/smartmontools/smartmontools/releases/download/RELEASE_"
+					.. (version:gsub("%.", "_"))
+					.. "/smartmontools-"
+					.. version
+					.. ".tar.gz",
+				"https://downloads.sourceforge.net/sourceforge/smartmontools/smartmontools-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +60,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap-ng",
 					"zoi:@core/make",
@@ -76,29 +90,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	-- The pinned sha512 vouches for the tarball: upstream's signing key is
-	-- bound with SHA-1, which Zoi's OpenPGP policy rejects.
-	local tarball = "smartmontools-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://github.com/smartmontools/smartmontools/releases/download/RELEASE_$(echo "$VER" | tr . _)" \
-				"https://downloads.sourceforge.net/sourceforge/smartmontools"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "smartmontools-$VER.tar.gz"
-		echo "$SHA512  smartmontools-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[tar -xf "smartmontools-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD.

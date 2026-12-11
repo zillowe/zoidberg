@@ -33,6 +33,12 @@ metadata({
 		hints = { dnf = "libffi", pacman = "libffi" },
 	},
 	tags = { "c", "library", "ffi" },
+	sources = {
+		{
+			url = "https://github.com/libffi/libffi/releases/download/v" .. version .. "/libffi-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -40,7 +46,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -56,26 +61,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "libffi-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://github.com/libffi/libffi/releases/download/v$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libffi-$VER.tar.gz"
-		echo "$SHA512  libffi-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[tar -xf "libffi-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

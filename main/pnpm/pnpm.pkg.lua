@@ -44,6 +44,13 @@ metadata({
 	types = { "source" },
 	quiet = { "build" },
 	tags = { "rust", "javascript", "package-manager", "node" },
+	sources = {
+		{
+			url = "https://github.com/pnpm/pnpm/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "pnpm-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -94,7 +101,6 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		LIBSQLITE3_SYS_USE_PKG_CONFIG = "1",
 		ZSTD_SYS_USE_PKG_CONFIG = "1",
 	},
@@ -105,11 +111,6 @@ function prepare()
 	-- below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/pnpm/pnpm/archive/refs/tags/v$VER.tar.gz" \
-			-o "pnpm-$VER.tar.gz"
-		echo "$SHA512  pnpm-$VER.tar.gz" | sha512sum -c -
-		tar -xf "pnpm-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "pnpm-$VER"
 		test -s pnpm/crates/deps-restorer/src/cas-loader.mjs.inc

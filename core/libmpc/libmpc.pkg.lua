@@ -33,6 +33,18 @@ metadata({
 		hints = { dnf = "libmpc", pacman = "libmpc" },
 	},
 	tags = { "c", "library", "math" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/mpc/mpc-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/mpc/mpc-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/mpc/mpc-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -40,7 +52,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gmp",
 					"zoi:@core/make",
@@ -62,33 +73,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "mpc-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/mpc" \
-				"https://mirrors.kernel.org/gnu/mpc" \
-				"https://ftp.gnu.org/gnu/mpc"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "mpc-$VER.tar.xz"
-		fetch "mpc-$VER.tar.xz.sig"
-		echo "$SHA512  mpc-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "mpc-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

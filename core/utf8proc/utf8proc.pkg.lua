@@ -43,6 +43,12 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "unicode" },
+	sources = {
+		{
+			url = "https://github.com/JuliaStrings/utf8proc/releases/download/v" .. version .. "/utf8proc-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -51,7 +57,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -69,17 +74,12 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, SOVER = sover, SHA512 = sha512 },
+	env = { VER = version, SOVER = sover },
 }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/JuliaStrings/utf8proc/releases/download/v$VER/utf8proc-$VER.tar.gz" \
-			-o "utf8proc-$VER.tar.gz"
-		echo "$SHA512  utf8proc-$VER.tar.gz" | sha512sum -c -
-		tar -xf "utf8proc-$VER.tar.gz"
 		sed "s#@VERSION@#$VER#" "$PKGLUADIR/files/libutf8proc.pc.in" > libutf8proc.pc
 	]],
 		opts

@@ -38,6 +38,15 @@ metadata({
 		hints = { dnf = "device-mapper-event-libs device-mapper-libs", pacman = "device-mapper" },
 	},
 	tags = { "c", "library", "cli", "storage" },
+	sources = {
+		{
+			url = {
+				"https://sourceware.org/pub/lvm2/LVM2." .. version .. ".tgz",
+				"https://mirrors.kernel.org/sourceware/lvm2/LVM2." .. version .. ".tgz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -48,7 +57,6 @@ dependencies({
 				-- device-mapper and lvm2 from one configured tree.
 				required = {
 					"zoi:@core/bash",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libaio",
 					"zoi:@core/make",
@@ -75,31 +83,14 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 -- The build system requires bash
 -- (https://www.redhat.com/archives/linux-lvm/2020-January/msg00004.html).
-local opts = { check = true, env = { VER = version, SHA512 = sha512, CONFIG_SHELL = "/bin/bash" } }
+local opts = { check = true, env = { VER = version, CONFIG_SHELL = "/bin/bash" } }
 
 function prepare()
-	local tarball = "LVM2." .. version .. ".tgz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://sourceware.org/pub/lvm2" \
-				"https://mirrors.kernel.org/sourceware/lvm2"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "LVM2.$VER.tgz"
-		echo "$SHA512  LVM2.$VER.tgz" | sha512sum -c -
-	]],
-		opts
-	)
 	-- As Arch Linux: drop the [Install] section of the units that are
 	-- enabled by default (through the links package() creates here and in
 	-- core/lvm2).
 	cmd(
 		[[
-		tar -xf "LVM2.$VER.tgz"
 		cd "LVM2.$VER"
 		sed -i -e '/^\[Install\]$/,$d' \
 			scripts/dm_event_systemd_red_hat.socket.in \

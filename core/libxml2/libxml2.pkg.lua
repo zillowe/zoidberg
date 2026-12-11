@@ -41,6 +41,12 @@ metadata({
 	sub_packages = { "main", "python" },
 	main_subs = { "main" },
 	tags = { "c", "library", "cli", "xml", "parser" },
+	sources = {
+		{
+			url = "https://download.gnome.org/sources/libxml2/2.15/libxml2-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -48,7 +54,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					-- As Arch Linux: the Python bindings are generated from
 					-- doxygen's XML output; docbook-xsl makes the man pages.
 					"zoi:@core/docbook-xsl",
@@ -85,26 +90,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "libxml2-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://download.gnome.org/sources/libxml2/2.15"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libxml2-$VER.tar.xz"
-		echo "$SHA512  libxml2-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[tar -xf "libxml2-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

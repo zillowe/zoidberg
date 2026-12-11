@@ -47,6 +47,13 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "tui", "slang" },
+	sources = {
+		{
+			url = "https://github.com/mlichvar/newt/archive/refs/tags/" .. tag .. ".tar.gz",
+			name = "newt-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -55,7 +62,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/autoconf",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					-- msgfmt and xgettext, for the translations.
 					"zoi:@core/gettext",
@@ -80,16 +86,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TAG = tag, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version, TAG = tag } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/mlichvar/newt/archive/refs/tags/$TAG.tar.gz" \
-			-o "newt-$VER.tar.gz"
-		echo "$SHA512  newt-$VER.tar.gz" | sha512sum -c -
-		tar -xf "newt-$VER.tar.gz"
 		cd "newt-$TAG"
 		# The archive has no generated configure: upstream's autogen.sh
 		# (autoheader, autoconf, and the translation template), as Arch Linux.

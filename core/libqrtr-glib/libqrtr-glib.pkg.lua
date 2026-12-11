@@ -37,6 +37,12 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "glib", "modem", "mobile-broadband" },
+	sources = {
+		{
+			url = "https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib/-/archive/" .. version .. "/libqrtr-glib-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +51,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
 					"zoi:@core/meson",
@@ -66,19 +71,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		base="https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib/-/archive/$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/libqrtr-glib-$VER.tar.bz2" -o "libqrtr-glib-$VER.tar.bz2"
-		echo "$SHA512  libqrtr-glib-$VER.tar.bz2" | sha512sum -c -
-		tar -xf "libqrtr-glib-$VER.tar.bz2"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options as Arch Linux, except: no GObject introspection data (Zoidberg

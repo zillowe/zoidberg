@@ -38,6 +38,14 @@ metadata({
 	},
 	backup = { "${usrroot}/etc/rsyncd.conf" },
 	tags = { "c", "cli", "sync", "networking" },
+	sources = {
+		{
+			url = "https://download.samba.org/pub/rsync/src/rsync-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +54,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/acl",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/lz4",
 					"zoi:@core/make",
@@ -80,28 +87,13 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "rsync-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		base="https://download.samba.org/pub/rsync/src"
-		curl -sSfL --retry 3 --retry-all-errors "$base/rsync-$VER.tar.gz" -o "rsync-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/rsync-$VER.tar.gz.asc" -o "rsync-$VER.tar.gz.asc"
-		echo "$SHA512  rsync-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Arch Linux's backport (symlink permissions on systems without
 	-- lchmod), and its rename of the daemon's units to rsyncd.
 	cmd(
 		[[
-		tar -xf "rsync-$VER.tar.gz"
 		cd "rsync-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/0001-syscall-skip-unsupported-symlink-chmod.patch"
 		sed -i '/^Conflicts=/s|rsync.service|rsyncd.service|' packaging/systemd/rsync.socket

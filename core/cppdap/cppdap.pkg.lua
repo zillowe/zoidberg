@@ -28,6 +28,13 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "cpp", "library", "debugger" },
+	sources = {
+		{
+			url = "https://github.com/google/cppdap/archive/refs/tags/dap-" .. version .. "-a.tar.gz",
+			name = "cppdap-dap-" .. version .. "-a.tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -36,7 +43,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/nlohmann-json",
@@ -56,18 +62,13 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- Upstream commits after the release, as Arch Linux applies them: build
 	-- a shared library, and build with GCC 15.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/google/cppdap/archive/refs/tags/dap-$VER-a.tar.gz" \
-			-o "cppdap-dap-$VER-a.tar.gz"
-		echo "$SHA512  cppdap-dap-$VER-a.tar.gz" | sha512sum -c -
-		tar -xf "cppdap-dap-$VER-a.tar.gz"
 		cd "cppdap-dap-$VER-a"
 		patch -Np1 -i "$PKGLUADIR/patches/0001-cmake-allow-to-build-dynamic-lib.patch"
 		patch -Np1 -i "$PKGLUADIR/patches/0002-include-stdint-h-for-gcc-15.patch"

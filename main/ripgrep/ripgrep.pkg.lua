@@ -31,6 +31,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "rust", "cli", "search", "grep" },
+	sources = {
+		{
+			url = "https://github.com/BurntSushi/ripgrep/archive/" .. version .. "/ripgrep-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -74,7 +80,6 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		CARGO_PROFILE_RELEASE_DEBUG = "2",
 		CARGO_PROFILE_RELEASE_STRIP = "false",
 		CARGO_PROFILE_RELEASE_LTO = "true",
@@ -87,11 +92,6 @@ function prepare()
 	-- below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/BurntSushi/ripgrep/archive/$VER/ripgrep-$VER.tar.gz" \
-			-o "ripgrep-$VER.tar.gz"
-		echo "$SHA512  ripgrep-$VER.tar.gz" | sha512sum -c -
-		tar -xf "ripgrep-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "ripgrep-$VER"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

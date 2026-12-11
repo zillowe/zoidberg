@@ -28,6 +28,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "data", "modem", "mobile-broadband", "networking" },
+	sources = {
+		{
+			url = "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info/-/archive/" .. version .. "/mobile-broadband-provider-info-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -36,7 +42,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					-- meson's project() declares C, so it wants a compiler
 					-- even though nothing is compiled.
 					"zoi:@core/gcc",
@@ -54,21 +59,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		base="https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info/-/archive/$VER"
-		curl -sSfL --retry 3 --retry-all-errors \
-			"$base/mobile-broadband-provider-info-$VER.tar.bz2" \
-			-o "mobile-broadband-provider-info-$VER.tar.bz2"
-		echo "$SHA512  mobile-broadband-provider-info-$VER.tar.bz2" | sha512sum -c -
-		tar -xf "mobile-broadband-provider-info-$VER.tar.bz2"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (arch-meson defaults). The build

@@ -32,6 +32,12 @@ metadata({
 		hints = { dnf = "perl-SGMLSpm", pacman = "perl-sgmls" },
 	},
 	tags = { "perl", "library", "sgml", "parser" },
+	sources = {
+		{
+			url = "https://cpan.metacpan.org/authors/id/R/RA/RAAB/SGMLSpm-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -39,7 +45,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/make",
 					"zoi:@core/perl",
 				},
@@ -55,20 +60,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://cpan.metacpan.org/authors/id/R/RA/RAAB/SGMLSpm-$VER.tar.gz" \
-			-o "SGMLSpm-$VER.tar.gz"
-		echo "$SHA512  SGMLSpm-$VER.tar.gz" | sha512sum -c -
-		tar -xf "SGMLSpm-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

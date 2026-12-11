@@ -36,6 +36,15 @@ metadata({
 		hints = { pacman = "uasm" },
 	},
 	tags = { "c", "cli", "assembler" },
+	sources = {
+		{
+			-- Since 2.60 the makefiles need no patches (Gentoo dropped its own) and
+			-- no longer strip.
+			url = "https://github.com/Terraspace/UASM/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "uasm-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +52,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -60,25 +68,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "UASM-" .. version } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://github.com/Terraspace/UASM/archive/refs/tags/v${VER}.tar.gz" -o "uasm-$VER.tar.gz"
-		echo "$SHA512  uasm-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		# Since 2.60 the makefiles need no patches (Gentoo dropped its own) and
-		# no longer strip.
-		tar -xf "uasm-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "UASM-" .. version } }
 
 function build()
 	cmd(

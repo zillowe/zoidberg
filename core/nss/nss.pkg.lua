@@ -49,6 +49,16 @@ metadata({
 		hints = { dnf = "nss-devel", pacman = "nss" },
 	},
 	tags = { "c", "library", "crypto", "tls" },
+	sources = {
+		{
+			url = "https://ftp.mozilla.org/pub/security/nss/releases/NSS_"
+				.. (version:gsub("%.", "_"))
+				.. "_RTM/src/nss-"
+				.. version
+				.. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -56,7 +66,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/nspr",
 					"zoi:@core/perl",
@@ -85,7 +94,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- prepare() runs again for every sub-package in the same build
@@ -98,12 +107,6 @@ function prepare()
 	-- nss/dist/, and finds the dbm headers there.
 	cmd(
 		[[
-		tag="NSS_$(printf '%s' "$VER" | tr . _)_RTM"
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://ftp.mozilla.org/pub/security/nss/releases/$tag/src/nss-$VER.tar.gz" \
-			-o "nss-$VER.tar.gz"
-		echo "$SHA512  nss-$VER.tar.gz" | sha512sum -c -
-		tar -xzf "nss-$VER.tar.gz"
 		cd "nss-$VER/nss/coreconf"
 		echo 'INCLUDES += -I$(DIST)/include/dbm' >> headers.mk
 		sed -e '/CORE_DEPTH/s:SOURCE_PREFIX.*$:SOURCE_PREFIX = $(CORE_DEPTH)/dist:' -i source.mk

@@ -39,6 +39,15 @@ metadata({
 		hints = { dnf = "libsecret", pacman = "libsecret" },
 	},
 	tags = { "c", "library", "secrets", "security" },
+	sources = {
+		{
+			url = {
+				"https://download.gnome.org/sources/libsecret/" .. series .. "/libsecret-" .. version .. ".tar.xz",
+				"https://ftp.gnome.org/pub/GNOME/sources/libsecret/" .. series .. "/libsecret-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -47,7 +56,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bash-completion",
-					"zoi:@core/curl",
 					-- The manual page (xsltproc and the DocBook stylesheets).
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/gcc",
@@ -80,22 +88,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, SERIES = series } }
+local opts = { check = true, env = { VER = version, SERIES = series } }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://download.gnome.org/sources/libsecret/$SERIES" \
-				"https://ftp.gnome.org/pub/GNOME/sources/libsecret/$SERIES"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libsecret-$VER.tar.xz"
-		echo "$SHA512  libsecret-$VER.tar.xz" | sha512sum -c -
-		tar -xf "libsecret-$VER.tar.xz"
 		cd "libsecret-$VER"
 		# As Arch Linux: secure memory tests fail in containers.
 		sed -ri '/test-(secmem|dh-length)/d' egg/meson.build

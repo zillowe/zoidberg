@@ -21,6 +21,37 @@ local parlex_patch_sha512 =
 	"f14e43c77b71835429f5929ac4edd10078137eda13f5385030fcc33a7b8caee703b9d0cf048d9358cbc3dc543a95257f8477d64c14d46fbe45e47e7b78c0dcda"
 local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/" .. parlex_tag
 
+-- kernel.org's mirrors of the v<major>.x directory.
+local kernel_dir = "/pub/linux/kernel/v" .. string.match(base_ver, "^%d+") .. ".x/"
+local function kernel_org(file)
+	return {
+		"https://cdn.kernel.org" .. kernel_dir .. file,
+		"https://mirrors.edge.kernel.org" .. kernel_dir .. file,
+		"https://www.kernel.org" .. kernel_dir .. file,
+	}
+end
+local kernel_sources = {
+	{
+		url = kernel_org("linux-" .. base_ver .. ".tar.xz"),
+		sha512 = base_sha512,
+		-- kernel.org signs the uncompressed tar.
+		sig = kernel_org("linux-" .. base_ver .. ".tar.sign"),
+		sig_decompressed = true,
+		keys = { signing_key },
+	},
+}
+-- The stable patch from <base> to <upstream>, unless they are the same.
+if upstream_ver ~= base_ver then
+	table.insert(kernel_sources, {
+		url = kernel_org("patch-" .. upstream_ver .. ".xz"),
+		sha512 = patch_sha512,
+	})
+end
+table.insert(kernel_sources, {
+	url = parlex_release .. "/linux-" .. parlex_tag .. ".patch",
+	sha512 = parlex_patch_sha512,
+})
+
 metadata({
 	name = "linux",
 	repo = "core",
@@ -56,6 +87,7 @@ metadata({
 	-- 4 MB job log before any error; a failing step still reports its
 	-- stderr.
 	quiet = { "build", "package" },
+	sources = kernel_sources,
 })
 
 dependencies({
@@ -67,7 +99,6 @@ dependencies({
 					"zoi:@core/binutils",
 					"zoi:@core/bison",
 					"zoi:@core/cpio",
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/file",
 					"zoi:@core/flex",
@@ -136,11 +167,7 @@ local opts = {
 	env = {
 		UPSTREAM = upstream_ver,
 		BASE = base_ver,
-		BASE_SHA512 = base_sha512,
-		PATCH_SHA512 = patch_sha512,
 		PARLEX_TAG = parlex_tag,
-		PARLEX_SHA512 = parlex_patch_sha512,
-		PARLEX_RELEASE = parlex_release,
 	},
 }
 
@@ -161,39 +188,6 @@ function prepare()
 	end
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/linux/kernel/v${BASE%%.*}.x" \
-				"https://mirrors.edge.kernel.org/pub/linux/kernel/v${BASE%%.*}.x" \
-				"https://www.kernel.org/pub/linux/kernel/v${BASE%%.*}.x"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "linux-$BASE.tar.xz"
-		fetch "linux-$BASE.tar.sign"
-		echo "$BASE_SHA512  linux-$BASE.tar.xz" | sha512sum -c -
-		if [ "$UPSTREAM" != "$BASE" ]; then
-			fetch "patch-$UPSTREAM.xz"
-			echo "$PATCH_SHA512  patch-$UPSTREAM.xz" | sha512sum -c -
-		fi
-		curl -sSfL --retry 3 --retry-all-errors \
-			"$PARLEX_RELEASE/linux-$PARLEX_TAG.patch" -o "linux-$PARLEX_TAG.patch"
-		echo "$PARLEX_SHA512  linux-$PARLEX_TAG.patch" | sha512sum -c -
-		# kernel.org signs the uncompressed tar.
-		xz -dk "linux-$BASE.tar.xz"
-	]],
-		opts
-	)
-	local tar = "linux-" .. base_ver .. ".tar"
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tar, tar .. ".sign", key) then
-		error("bad upstream signature on " .. tar .. ".xz")
-	end
-	cmd(
-		[[
-		tar -xf "linux-$BASE.tar"
-		rm -f "linux-$BASE.tar"
 		if [ "$UPSTREAM" != "$BASE" ]; then
 			mv "linux-$BASE" "linux-$UPSTREAM"
 			xz -dc "patch-$UPSTREAM.xz" | patch -d "linux-$UPSTREAM" -Np1 -s

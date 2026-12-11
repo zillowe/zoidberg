@@ -27,6 +27,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "perl", "cli", "i18n", "documentation" },
+	sources = {
+		{
+			url = "https://github.com/mquinson/po4a/releases/download/v" .. version .. "/po4a-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -34,7 +40,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/gettext",
 					"zoi:@core/libxml2",
@@ -70,20 +75,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/mquinson/po4a/releases/download/v$VER/po4a-$VER.tar.gz" \
-			-o "po4a-$VER.tar.gz"
-		echo "$SHA512  po4a-$VER.tar.gz" | sha512sum -c -
-		tar -xf "po4a-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- The man pages are made with DocBook XSL, the translations with msgfmt.

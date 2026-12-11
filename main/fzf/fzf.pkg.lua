@@ -37,6 +37,13 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "go", "cli", "fuzzy-finder" },
+	sources = {
+		{
+			url = "https://github.com/junegunn/fzf/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "fzf-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -80,7 +87,6 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		REV = revision_commit,
 		GOFLAGS = "-buildmode=pie -trimpath -mod=readonly -modcacherw",
 	},
@@ -89,11 +95,6 @@ local opts = {
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/junegunn/fzf/archive/refs/tags/v$VER.tar.gz" \
-			-o "fzf-$VER.tar.gz"
-		echo "$SHA512  fzf-$VER.tar.gz" | sha512sum -c -
-		tar -xf "fzf-$VER.tar.gz"
 		# As Arch Linux: link with the system linker (and its LDFLAGS).
 		sed -i 's/-w /-w -linkmode external /' "fzf-$VER/Makefile"
 	]],

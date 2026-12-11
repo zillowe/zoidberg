@@ -25,6 +25,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "shell", "bash", "completion" },
+	sources = {
+		{
+			url = "https://github.com/scop/bash-completion/releases/download/" .. version .. "/bash-completion-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -32,7 +38,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/make",
 				},
 			},
@@ -47,25 +52,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://github.com/scop/bash-completion/releases/download/$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "${2:-$1}" && return 0
-			done
-			return 1
-		}
-		fetch "bash-completion-$VER.tar.xz" "bash-completion-$VER.tar.xz"
-		echo "$SHA512  bash-completion-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[tar -xf "bash-completion-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

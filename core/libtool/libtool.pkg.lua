@@ -35,6 +35,18 @@ metadata({
 		hints = { dnf = "libtool-ltdl", pacman = "libtool" },
 	},
 	tags = { "shell", "build-tool", "autoconf" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/libtool/libtool-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/libtool/libtool-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/libtool/libtool-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +57,6 @@ dependencies({
 					-- Arch packaging assumes the base-devel group
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/m4",
 					"zoi:@core/make",
@@ -64,7 +75,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- prepare() runs again for every sub-package in the same build
@@ -72,32 +83,9 @@ function prepare()
 	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-prepared") then
 		return
 	end
-	local tarball = "libtool-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/libtool" \
-				"https://mirrors.kernel.org/gnu/libtool" \
-				"https://ftp.gnu.org/gnu/libtool"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libtool-$VER.tar.xz"
-		fetch "libtool-$VER.tar.xz.sig"
-		echo "$SHA512  libtool-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Parlex builds no 32-bit libltdl (Arch Linux's lib32-libltdl).
 	cmd(
 		[[
-		tar -xf "libtool-$VER.tar.xz"
 		touch "$BUILD_DIR/.zoi-prepared"
 	]],
 		opts

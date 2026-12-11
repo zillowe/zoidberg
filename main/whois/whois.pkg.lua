@@ -42,6 +42,13 @@ metadata({
 		"${usrroot}/etc/whois.conf",
 	},
 	tags = { "c", "cli", "networking" },
+	sources = {
+		{
+			url = "https://github.com/rfc1036/whois/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "whois-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -51,7 +58,6 @@ dependencies({
 				required = {
 					-- Its pkg-config file gives the completions directory.
 					"zoi:@core/bash-completion",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/libidn2",
@@ -75,20 +81,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/rfc1036/whois/archive/refs/tags/v$VER.tar.gz" \
-			-o "whois-$VER.tar.gz"
-		echo "$SHA512  whois-$VER.tar.gz" | sha512sum -c -
-		tar -xf "whois-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux's PKGBUILD: /etc/whois.conf and iconv support (libidn2

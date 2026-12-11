@@ -35,6 +35,12 @@ metadata({
 		hints = { dnf = "testdisk", pacman = "testdisk" },
 	},
 	tags = { "c", "cli", "storage", "recovery", "partition" },
+	sources = {
+		{
+			url = "https://www.cgsecurity.org/testdisk-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +48,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/e2fsprogs",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -69,20 +74,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://www.cgsecurity.org/testdisk-$VER.tar.bz2" \
-			-o "testdisk-$VER.tar.bz2"
-		echo "$SHA512  testdisk-$VER.tar.bz2" | sha512sum -c -
-		tar -xf "testdisk-$VER.tar.bz2"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (NTFS through libntfs-3g, ext2/3/4

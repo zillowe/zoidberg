@@ -34,6 +34,18 @@ metadata({
 		hints = { dnf = "sed", pacman = "sed" },
 	},
 	tags = { "c", "cli", "text-processing" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/sed/sed-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/sed/sed-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/sed/sed-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +55,6 @@ dependencies({
 				required = {
 					"zoi:@core/acl",
 					"zoi:@core/attr",
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -64,33 +75,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "sed-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/sed" \
-				"https://mirrors.kernel.org/gnu/sed" \
-				"https://ftp.gnu.org/gnu/sed"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "sed-$VER.tar.xz"
-		fetch "sed-$VER.tar.xz.sig"
-		echo "$SHA512  sed-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "sed-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

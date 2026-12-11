@@ -82,6 +82,15 @@ metadata({
 		"${usrroot}/var/lib/krb5kdc/kdc.conf",
 	},
 	tags = { "c", "library", "authentication", "kerberos" },
+	sources = {
+		{
+			url = {
+				"https://kerberos.org/dist/krb5/" .. (version:match("^(%d+%.%d+)")) .. "/krb5-" .. version .. ".tar.gz",
+				"https://web.mit.edu/kerberos/dist/krb5/" .. (version:match("^(%d+%.%d+)")) .. "/krb5-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -89,7 +98,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/e2fsprogs",
 					"zoi:@core/gcc",
 					"zoi:@core/keyutils",
@@ -121,24 +129,13 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, SHA512 = sha512, SERIES = version:match("^(%d+%.%d+)") },
+	env = { VER = version, SERIES = version:match("^(%d+%.%d+)") },
 }
 
 function prepare()
 	-- The OpenSSL 4 fixes Arch carries on 1.22.2 are part of 1.22.3.
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://kerberos.org/dist/krb5/$SERIES" \
-				"https://web.mit.edu/kerberos/dist/krb5/$SERIES"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "krb5-$VER.tar.gz"
-		echo "$SHA512  krb5-$VER.tar.gz" | sha512sum -c -
-		tar -xf "krb5-$VER.tar.gz"
 		cd "krb5-$VER"
 		# FS#25384
 		sed -i "/KRB5ROOT=/s/\/local//" src/util/ac_check_krb5.m4

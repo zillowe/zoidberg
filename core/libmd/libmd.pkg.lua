@@ -38,6 +38,17 @@ metadata({
 	},
 	provides = { "libmd.so" },
 	tags = { "c", "library", "hash" },
+	sources = {
+		{
+			url = {
+				"https://libbsd.freedesktop.org/releases/libmd-" .. version .. ".tar.xz",
+				"https://archive.hadrons.org/software/libmd/libmd-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".asc",
+			keys = signing_keys,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +56,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -61,44 +71,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "libmd-" .. version } }
-
-function prepare()
-	local tarball = "libmd-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://libbsd.freedesktop.org/releases" \
-				"https://archive.hadrons.org/software/libmd"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libmd-$VER.tar.xz"
-		fetch "libmd-$VER.tar.xz.asc"
-		echo "$SHA512  libmd-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local verified = false
-	for _, fpr in ipairs(signing_keys) do
-		local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. fpr .. ".asc"
-		if verifySignature(tarball, tarball .. ".asc", key) then
-			verified = true
-			break
-		end
-	end
-	if not verified then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "libmd-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "libmd-" .. version } }
 
 function build()
 	cmd(

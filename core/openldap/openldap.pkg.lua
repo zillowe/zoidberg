@@ -81,6 +81,14 @@ metadata({
 		"${usrroot}/etc/openldap/slapd.ldif",
 	},
 	tags = { "c", "library", "daemon", "ldap" },
+	sources = {
+		{
+			url = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-" .. version .. ".tgz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -88,7 +96,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/cyrus-sasl:libs",
 					"zoi:@core/libtool",
@@ -134,36 +141,15 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 -- Extra modules from contrib/slapd-modules, as built by Arch.
 local extra_modules = "nssov autogroup lastbind lastmod passwd/sha2 passwd/pbkdf2 passwd/totp allowed noopsrch"
 opts.env.EXTRA_MODULES = extra_modules
 
 function prepare()
-	local tarball = "openldap-" .. version .. ".tgz"
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://www.openldap.org/software/download/OpenLDAP/openldap-release"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "openldap-$VER.tgz"
-		fetch "openldap-$VER.tgz.asc"
-		echo "$SHA512  openldap-$VER.tgz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "openldap-$VER.tgz"
 		cd "openldap-$VER"
 
 		# Change library permissions from 0644 to 0755

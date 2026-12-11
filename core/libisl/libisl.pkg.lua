@@ -34,6 +34,17 @@ metadata({
 	},
 	provides = { "isl" },
 	tags = { "c", "library", "math", "compiler" },
+	sources = {
+		{
+			-- libisl.sourceforge.io rejects some CI networks; fall back to the
+			-- SourceForge download mirrors.
+			url = {
+				"https://libisl.sourceforge.io/isl-" .. version .. ".tar.xz",
+				"https://downloads.sourceforge.net/project/libisl/isl-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +53,6 @@ dependencies({
 			source = {
 				required = {
 					-- Arch packaging assumes the base-devel group
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gmp",
 					"zoi:@core/make",
@@ -62,28 +72,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		# libisl.sourceforge.io rejects some CI networks; fall back to the
-		# SourceForge download mirrors
-		fetch() {
-			for base in \
-				"https://libisl.sourceforge.io" \
-				"https://downloads.sourceforge.net/project/libisl"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "isl-$VER.tar.xz"
-		echo "$SHA512  isl-$VER.tar.xz" | sha512sum -c -
-		tar -xf "isl-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

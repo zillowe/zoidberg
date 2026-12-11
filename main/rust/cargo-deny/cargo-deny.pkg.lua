@@ -29,6 +29,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "rust", "cargo", "cli", "security" },
+	sources = {
+		{
+			url = "https://static.crates.io/crates/cargo-deny/cargo-deny-" .. version .. ".crate",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -72,7 +78,6 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		-- As Arch Linux: the system zstd, not the copy zstd-sys bundles.
 		ZSTD_SYS_USE_PKG_CONFIG = "1",
 	},
@@ -83,10 +88,6 @@ function prepare()
 	-- below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://static.crates.io/crates/cargo-deny/cargo-deny-$VER.crate" \
-			-o "cargo-deny-$VER.crate"
-		echo "$SHA512  cargo-deny-$VER.crate" | sha512sum -c -
 		tar -xf "cargo-deny-$VER.crate"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "cargo-deny-$VER"

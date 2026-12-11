@@ -31,6 +31,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "c", "library", "lua", "parser" },
+	sources = {
+		{
+			url = "https://www.inf.puc-rio.br/~roberto/lpeg/lpeg-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -38,7 +44,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					-- Lua 5.1 headers; the module has the Lua 5.1 ABI that
@@ -57,20 +62,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://www.inf.puc-rio.br/~roberto/lpeg/lpeg-$VER.tar.gz" \
-			-o "lpeg-$VER.tar.gz"
-		echo "$SHA512  lpeg-$VER.tar.gz" | sha512sum -c -
-		tar -xf "lpeg-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Arch Linux builds and installs the Lua 5.1 module with LuaRocks; this

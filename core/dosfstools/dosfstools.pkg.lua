@@ -46,6 +46,14 @@ metadata({
 		hints = { dnf = "dosfstools", pacman = "dosfstools" },
 	},
 	tags = { "c", "cli", "filesystem", "fat" },
+	sources = {
+		{
+			url = "https://github.com/dosfstools/dosfstools/releases/download/v" .. version .. "/dosfstools-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -53,7 +61,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -69,28 +76,13 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "dosfstools-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		base="https://github.com/dosfstools/dosfstools/releases/download/v$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/dosfstools-$VER.tar.gz" -o "dosfstools-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/dosfstools-$VER.tar.gz.sig" -o "dosfstools-$VER.tar.gz.sig"
-		echo "$SHA512  dosfstools-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Upstream commit 8da7bc9, which Arch Linux applies: mkfs.fat output
 	-- becomes reproducible (SOURCE_DATE_EPOCH for the volume ID and times).
 	cmd(
 		[[
-		tar -xf "dosfstools-$VER.tar.gz"
 		patch -d "dosfstools-$VER" -Np1 -i "$PKGLUADIR/patches/0001-reproducible-mkfs.patch"
 	]],
 		opts

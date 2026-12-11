@@ -26,6 +26,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "perl", "library", "http", "cookies" },
+	sources = {
+		{
+			url = "https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN/HTTP-CookieJar-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -33,7 +39,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/make",
 					"zoi:@core/perl",
 					"zoi:@core/perl/http-date",
@@ -51,20 +56,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN/HTTP-CookieJar-$VER.tar.gz" \
-			-o "HTTP-CookieJar-$VER.tar.gz"
-		echo "$SHA512  HTTP-CookieJar-$VER.tar.gz" | sha512sum -c -
-		tar -xf "HTTP-CookieJar-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

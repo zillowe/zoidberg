@@ -44,6 +44,15 @@ metadata({
 		hints = { dnf = "git", apt = "git", pacman = "git", zypper = "git" },
 	},
 	tags = { "c", "cli", "git", "vcs" },
+	sources = {
+		{
+			url = {
+				"https://www.kernel.org/pub/software/scm/git/git-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/pub/software/scm/git/git-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -53,7 +62,6 @@ dependencies({
 				required = {
 					-- Arch packaging assumes the base-devel group
 					"zoi:@core/asciidoc",
-					"zoi:@core/curl",
 					"zoi:@core/expat",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -87,7 +95,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 -- Shared make invocation, prepended to the build and package steps.
 local git_make = [[
@@ -108,25 +116,6 @@ _make() {
 		"$@"
 }
 ]]
-
-function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://www.kernel.org/pub/software/scm/git" \
-				"https://mirrors.kernel.org/pub/software/scm/git"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "git-$VER.tar.xz"
-		echo "$SHA512  git-$VER.tar.xz" | sha512sum -c -
-		tar -xf "git-$VER.tar.xz"
-	]],
-		opts
-	)
-end
 
 function build()
 	-- The libsecret credential helper is not built; Parlex ships no libsecret.

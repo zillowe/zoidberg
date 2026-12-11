@@ -42,6 +42,15 @@ metadata({
 		"${usrroot}/etc/dracut.conf",
 	},
 	tags = { "shell", "cli", "initramfs", "boot" },
+	sources = {
+		{
+			url = "https://github.com/dracut-ng/dracut/archive/refs/tags/" .. version .. ".tar.gz",
+			name = "dracut-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = "https://github.com/dracut-ng/dracut/releases/download/" .. version .. "/dracut-" .. version .. ".tar.gz.sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -51,7 +60,6 @@ dependencies({
 				required = {
 					"zoi:@core/asciidoctor",
 					"zoi:@core/bash-completion",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
@@ -80,28 +88,7 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "dracut-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/dracut-ng/dracut/archive/refs/tags/$VER.tar.gz" \
-			-o "dracut-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/dracut-ng/dracut/releases/download/$VER/dracut-$VER.tar.gz.sig" \
-			-o "dracut-$VER.tar.gz.sig"
-		echo "$SHA512  dracut-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "dracut-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

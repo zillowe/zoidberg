@@ -41,6 +41,15 @@ metadata({
 	},
 	provides = { "pkg-config", "pkgconfig" },
 	tags = { "c", "build-tool", "pkg-config" },
+	sources = {
+		{
+			url = {
+				"https://distfiles.ariadne.space/pkgconf/pkgconf-" .. version .. ".tar.xz",
+				"https://github.com/pkgconf/pkgconf/releases/download/pkgconf-" .. version .. "/pkgconf-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -48,7 +57,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
@@ -65,26 +73,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://distfiles.ariadne.space/pkgconf" \
-				"https://github.com/pkgconf/pkgconf/releases/download/pkgconf-$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "pkgconf-$VER.tar.xz"
-		echo "$SHA512  pkgconf-$VER.tar.xz" | sha512sum -c -
-		tar -xf "pkgconf-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Same defaults as a distribution meson build

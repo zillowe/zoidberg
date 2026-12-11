@@ -44,6 +44,13 @@ metadata({
 		hints = { dnf = "rust-analyzer", pacman = "rust-analyzer" },
 	},
 	tags = { "rust", "lsp", "ide" },
+	sources = {
+		{
+			url = "https://github.com/rust-lang/rust-analyzer/archive/refs/tags/" .. version .. ".tar.gz",
+			name = "rust-analyzer-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -74,7 +81,6 @@ local opts = {
 	check = true,
 	env = {
 		VER = version,
-		SHA512 = sha512,
 		-- As Arch Linux: the system jemalloc, LTO and a version string.
 		JEMALLOC_OVERRIDE = "/usr/lib/libjemalloc.so",
 		CARGO_FEATURE_UNPREFIXED_MALLOC_ON_SUPPORTED_PLATFORMS = "1",
@@ -89,11 +95,6 @@ function prepare()
 	-- below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/rust-lang/rust-analyzer/archive/refs/tags/$VER.tar.gz" \
-			-o "rust-analyzer-$VER.tar.gz"
-		echo "$SHA512  rust-analyzer-$VER.tar.gz" | sha512sum -c -
-		tar -xf "rust-analyzer-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "rust-analyzer-$VER"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

@@ -37,6 +37,12 @@ metadata({
 		hints = { dnf = "ngtcp2 ngtcp2-crypto-ossl", pacman = "libngtcp2" },
 	},
 	tags = { "c", "library", "quic", "networking" },
+	sources = {
+		{
+			url = "https://github.com/ngtcp2/ngtcp2/releases/download/v" .. version .. "/ngtcp2-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -65,20 +71,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/ngtcp2/ngtcp2/releases/download/v$VER/ngtcp2-$VER.tar.xz" \
-			-o "ngtcp2-$VER.tar.xz"
-		echo "$SHA512  ngtcp2-$VER.tar.xz" | sha512sum -c -
-		tar -xf "ngtcp2-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Crypto backend: OpenSSL only (libngtcp2_crypto_ossl, using the QUIC API

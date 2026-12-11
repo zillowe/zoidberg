@@ -32,6 +32,12 @@ metadata({
 		hints = { dnf = "python3-markdown-it-py", pacman = "python-markdown-it-py" },
 	},
 	tags = { "python", "library", "markdown", "parser" },
+	sources = {
+		{
+			url = "https://files.pythonhosted.org/packages/source/m/markdown-it-py/markdown_it_py-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -39,7 +45,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -58,20 +63,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "markdown_it_py-" .. version } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://files.pythonhosted.org/packages/source/m/markdown-it-py/markdown_it_py-$VER.tar.gz" \
-			-o "markdown_it_py-$VER.tar.gz"
-		echo "$SHA512  markdown_it_py-$VER.tar.gz" | sha512sum -c -
-		tar -xf "markdown_it_py-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "markdown_it_py-" .. version } }
 
 function build()
 	cmd(

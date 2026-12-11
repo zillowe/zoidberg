@@ -7,6 +7,23 @@ local tarballs = {
 	["docbook-xsl-nons"] = "8764c4176abd9662f9005e7d76b1cfcceb18882404c11256a8c19bf3b44cbe4e5ff9c73b1902c4d6611708cc9ae483fe21e6185a19a3b9aeb2abcb9c19e73862",
 }
 
+local docbook_sources = {}
+for name, sha512 in pairs(tarballs) do
+	table.insert(docbook_sources, {
+		url = "https://github.com/docbook/xslt10-stylesheets/releases/download/release%2F"
+			.. version
+			.. "/"
+			.. name
+			.. "-"
+			.. version
+			.. ".tar.gz",
+		sha512 = sha512,
+	})
+end
+table.sort(docbook_sources, function(a, b)
+	return a.url < b.url
+end)
+
 metadata({
 	name = "docbook-xsl",
 	repo = "core",
@@ -30,6 +47,7 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "data", "documentation", "xml", "xslt" },
+	sources = docbook_sources,
 })
 
 dependencies({
@@ -37,7 +55,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/patch",
 				},
 			},
@@ -81,18 +98,13 @@ hooks({
 })
 
 function prepare()
-	for name, sha512 in pairs(tarballs) do
+	for name in pairs(tarballs) do
 		cmd(
 			[[
-			curl -sSfL --retry 3 --retry-all-errors \
-				"https://github.com/docbook/xslt10-stylesheets/releases/download/release%2F$VER/$NAME-$VER.tar.gz" \
-				-o "$NAME-$VER.tar.gz"
-			echo "$SHA512  $NAME-$VER.tar.gz" | sha512sum -c -
-			tar -xf "$NAME-$VER.tar.gz"
 			cd "$NAME-$VER"
 			patch -Np2 -i "$PKGLUADIR/patches/0001-non-recursive-string-subst.patch"
 		]],
-			{ check = true, env = { VER = version, NAME = name, SHA512 = sha512 } }
+			{ check = true, env = { VER = version, NAME = name } }
 		)
 	end
 end

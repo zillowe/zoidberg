@@ -36,6 +36,17 @@ metadata({
 		hints = { dnf = "libarchive", pacman = "libarchive" },
 	},
 	tags = { "c", "library", "cli", "archive", "compression" },
+	sources = {
+		{
+			url = {
+				"https://github.com/libarchive/libarchive/releases/download/v" .. version .. "/libarchive-" .. version .. ".tar.xz",
+				"https://libarchive.org/downloads/libarchive-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +56,6 @@ dependencies({
 				required = {
 					"zoi:@core/acl",
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libxml2",
 					"zoi:@core/lz4",
@@ -77,32 +87,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "libarchive-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://github.com/libarchive/libarchive/releases/download/v$VER" \
-				"https://libarchive.org/downloads"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libarchive-$VER.tar.xz"
-		fetch "libarchive-$VER.tar.xz.asc"
-		echo "$SHA512  libarchive-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "libarchive-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Arch's options (--without-nettle --disable-static). Every optional

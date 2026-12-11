@@ -31,6 +31,14 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "c", "cli", "pager" },
+	sources = {
+		{
+			url = "https://www.jedsoft.org/releases/most/most-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -38,7 +46,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/slang",
@@ -75,7 +82,6 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		-- GNU ld writes LD_RUN_PATH into programs linked without an -rpath
 		-- of their own, so most finds privately installed libraries.
 		LD_RUN_PATH = private_rpath,
@@ -83,26 +89,11 @@ local opts = {
 }
 
 function prepare()
-	local tarball = "most-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		base="https://www.jedsoft.org/releases/most"
-		curl -sSfL --retry 3 --retry-all-errors "$base/most-$VER.tar.gz" -o "most-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/most-$VER.tar.gz.asc" -o "most-$VER.tar.gz.asc"
-		echo "$SHA512  most-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Arch Linux's patches: install without stripping (so debug symbols
 	-- can be split off), and fix a buffer overflow in most_message
 	-- (https://gitlab.archlinux.org/archlinux/packaging/packages/most/-/issues/1).
 	cmd(
 		[[
-		tar -xf "most-$VER.tar.gz"
 		patch -d "most-$VER" -Np1 -i "$PKGLUADIR/patches/most-5.2.0-no-strip.patch"
 		patch -d "most-$VER" -Np1 -i "$PKGLUADIR/patches/most-5.2.0-most_message-buffer-overlow.patch"
 	]],

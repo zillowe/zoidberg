@@ -46,6 +46,16 @@ metadata({
 		"${usrroot}/etc/skel/.bash_logout",
 	},
 	tags = { "c", "shell", "bash" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/bash/bash-" .. basever .. ".tar.gz",
+				"https://ftp.gnu.org/gnu/bash/bash-" .. basever .. ".tar.gz",
+				"https://mirrors.kernel.org/gnu/bash/bash-" .. basever .. ".tar.gz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -54,7 +64,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bison",
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -90,26 +99,9 @@ hooks({
 	},
 })
 
-local opts = { check = true, env = { BASEVER = basever, PLEVEL = patchlevel, SHA512 = sha512 } }
+local opts = { check = true, env = { BASEVER = basever, PLEVEL = patchlevel } }
 
 function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/bash" \
-				"https://ftp.gnu.org/gnu/bash" \
-				"https://mirrors.kernel.org/gnu/bash"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "bash-$BASEVER.tar.gz"
-		echo "$SHA512  bash-$BASEVER.tar.gz" | sha512sum -c -
-		tar -xf "bash-$BASEVER.tar.gz"
-	]],
-		opts
-	)
 	cmd(
 		[[
 		cd "bash-$BASEVER"

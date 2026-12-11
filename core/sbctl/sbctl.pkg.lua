@@ -37,6 +37,14 @@ metadata({
 		hints = { dnf = "sbctl", pacman = "sbctl" },
 	},
 	tags = { "go", "cli", "efi", "secure-boot", "boot" },
+	sources = {
+		{
+			url = "https://github.com/Foxboron/sbctl/releases/download/" .. version .. "/sbctl-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -77,27 +85,11 @@ local opts = {
 	check = true,
 	env = {
 		VER = version,
-		SHA512 = sha512,
 		GOFLAGS = "-buildmode=pie -trimpath -mod=readonly -modcacherw",
 	},
 }
 
 function prepare()
-	local tarball = "sbctl-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		base="https://github.com/Foxboron/sbctl/releases/download/$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/sbctl-$VER.tar.gz" -o "sbctl-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/sbctl-$VER.tar.gz.sig" -o "sbctl-$VER.tar.gz.sig"
-		echo "$SHA512  sbctl-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "sbctl-$VER.tar.gz"]], opts)
 	-- Fetches the Go modules (pinned by go.sum) into the build directory,
 	-- so that build() needs no network.
 	cmd(

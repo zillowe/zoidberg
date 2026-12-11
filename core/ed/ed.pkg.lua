@@ -39,6 +39,16 @@ metadata({
 		hints = { dnf = "ed", pacman = "ed" },
 	},
 	tags = { "c", "cli", "editor" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/ed/ed-" .. version .. ".tar.lz",
+				"https://mirrors.kernel.org/gnu/ed/ed-" .. version .. ".tar.lz",
+				"https://ftp.gnu.org/gnu/ed/ed-" .. version .. ".tar.lz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +56,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/lzip",
 					"zoi:@core/make",
@@ -63,22 +72,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/ed" \
-				"https://mirrors.kernel.org/gnu/ed" \
-				"https://ftp.gnu.org/gnu/ed"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "ed-$VER.tar.lz"
-		echo "$SHA512  ed-$VER.tar.lz" | sha512sum -c -
 		tar --lzip -xf "ed-$VER.tar.lz"
 	]],
 		opts

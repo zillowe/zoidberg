@@ -42,6 +42,14 @@ metadata({
 		"${usrroot}/etc/slsh.rc",
 	},
 	tags = { "c", "library", "interpreter", "terminal" },
+	sources = {
+		{
+			url = "https://www.jedsoft.org/releases/slang/slang-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -49,7 +57,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/ncurses",
@@ -69,25 +76,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "slang-" .. version .. ".tar.bz2"
-	cmd(
-		[[
-		base="https://www.jedsoft.org/releases/slang"
-		curl -sSfL --retry 3 --retry-all-errors "$base/slang-$VER.tar.bz2" -o "slang-$VER.tar.bz2"
-		curl -sSfL --retry 3 --retry-all-errors "$base/slang-$VER.tar.bz2.asc" -o "slang-$VER.tar.bz2.asc"
-		echo "$SHA512  slang-$VER.tar.bz2" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "slang-$VER.tar.bz2"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD, except that the pcre module is

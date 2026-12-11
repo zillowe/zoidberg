@@ -47,6 +47,14 @@ metadata({
 		hints = { dnf = "dbus-libs", pacman = "dbus" },
 	},
 	tags = { "c", "daemon", "library", "dbus", "ipc" },
+	sources = {
+		{
+			url = "https://dbus.freedesktop.org/releases/dbus/dbus-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -55,7 +63,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/audit",
-					"zoi:@core/curl",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/expat",
 					"zoi:@core/gcc",
@@ -84,35 +91,14 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "dbus-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://dbus.freedesktop.org/releases/dbus"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "dbus-$VER.tar.xz"
-		fetch "dbus-$VER.tar.xz.asc"
-		echo "$SHA512  dbus-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- 0001: upstream commit 2cb5882d (lock the dbus system account), as Arch.
 	-- 0002: Arch's tweaks (no legacy config, no packaged runstatedir, the
 	--       message bus user gets the fixed UID 81).
 	cmd(
 		[[
-		tar -xf "dbus-$VER.tar.xz"
 		cd "dbus-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/0001-systemd-create-locked-dbus-user-if-possible.patch"
 		patch -Np1 -i "$PKGLUADIR/patches/0002-Arch-Linux-tweaks.patch"

@@ -47,6 +47,13 @@ metadata({
 		"${usrroot}/etc/nvme/nvme-fabrics.conf.sample",
 	},
 	tags = { "c", "cli", "nvme", "storage" },
+	sources = {
+		{
+			url = "https://github.com/linux-nvme/nvme-cli/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "nvme-cli-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -54,7 +61,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/json-c",
 					"zoi:@core/keyutils",
@@ -91,20 +97,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/linux-nvme/nvme-cli/archive/refs/tags/v$VER.tar.gz" \
-			-o "nvme-cli-$VER.tar.gz"
-		echo "$SHA512  nvme-cli-$VER.tar.gz" | sha512sum -c -
-		tar -xf "nvme-cli-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (prebuilt man pages, no KMIP),

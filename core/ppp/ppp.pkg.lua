@@ -64,6 +64,12 @@ metadata({
 		"${usrroot}/etc/ppp/options",
 	},
 	tags = { "c", "daemon", "ppp", "networking" },
+	sources = {
+		{
+			url = "https://download.samba.org/pub/ppp/ppp-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -71,7 +77,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libpcap",
 					"zoi:@core/libxcrypt",
@@ -98,16 +103,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://download.samba.org/pub/ppp/ppp-$VER.tar.gz" \
-			-o "ppp-$VER.tar.gz"
-		echo "$SHA512  ppp-$VER.tar.gz" | sha512sum -c -
-		tar -xf "ppp-$VER.tar.gz"
 		cd "ppp-$VER"
 		autoreconf -i
 	]],

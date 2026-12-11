@@ -92,6 +92,15 @@ metadata({
 	sub_packages = { "main", "devel" },
 	main_subs = { "main" },
 	tags = { "c", "library", "glib" },
+	sources = {
+		{
+			url = {
+				"https://download.gnome.org/sources/glib/" .. (version:match("^(%d+%.%d+)")) .. "/glib-" .. version .. ".tar.xz",
+				"https://ftp.gnome.org/pub/GNOME/sources/glib/" .. (version:match("^(%d+%.%d+)")) .. "/glib-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -99,7 +108,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/dbus",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
@@ -162,7 +170,7 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, SHA512 = sha512, SERIES = version:match("^(%d+%.%d+)") },
+	env = { VER = version, SERIES = version:match("^(%d+%.%d+)") },
 }
 
 -- The files Arch Linux moves from glib2 to glib2-devel.
@@ -188,17 +196,6 @@ local devel_files = [[
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://download.gnome.org/sources/glib/$SERIES" \
-				"https://ftp.gnome.org/pub/GNOME/sources/glib/$SERIES"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "glib-$VER.tar.xz"
-		echo "$SHA512  glib-$VER.tar.xz" | sha512sum -c -
-		tar -xf "glib-$VER.tar.xz"
 		cd "glib-$VER"
 		# Arch Linux's patches: quiet glib-compile-schemas deprecation
 		# warnings (noise in the schema hook), and ghostty and ptyxis in the

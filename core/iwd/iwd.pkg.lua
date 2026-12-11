@@ -34,6 +34,18 @@ metadata({
 		hints = { dnf = "iwd", pacman = "iwd" },
 	},
 	tags = { "c", "daemon", "wireless", "networking" },
+	sources = {
+		-- The pinned sha512 vouches for the tarball: upstream's signing key is
+		-- bound with SHA-1, which Zoi's OpenPGP policy rejects.
+		{
+			url = {
+				"https://cdn.kernel.org/pub/linux/network/wireless/iwd-" .. version .. ".tar.xz",
+				"https://www.kernel.org/pub/linux/network/wireless/iwd-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/pub/linux/network/wireless/iwd-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +55,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/dbus",
 					"zoi:@core/ell",
 					"zoi:@core/libtool",
@@ -78,31 +89,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	-- The pinned sha512 vouches for the tarball: upstream's signing key is
-	-- bound with SHA-1, which Zoi's OpenPGP policy rejects.
-	local tarball = "iwd-" .. version .. ".tar.xz"
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/linux/network/wireless" \
-				"https://www.kernel.org/pub/linux/network/wireless" \
-				"https://mirrors.kernel.org/pub/linux/network/wireless"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "iwd-$VER.tar.xz"
-		echo "$SHA512  iwd-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "iwd-$VER.tar.xz"
 		cd "iwd-$VER"
 		# Arch Linux's patches: D-Bus access for the "network" group instead
 		# of Debian's "netdev" (0001), and the fixes for the 2026-08 iwd

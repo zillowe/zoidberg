@@ -35,6 +35,20 @@ metadata({
 		hints = { dnf = "scdoc", pacman = "scdoc" },
 	},
 	tags = { "c", "cli", "documentation", "man" },
+	sources = {
+		{
+			-- Fallbacks: Gentoo's and Alpine's distfile mirrors hold the same
+			-- archive, renamed. The Gentoo directory is BLAKE2b(file name)[:2];
+			-- update it on bumps.
+			url = {
+				"https://git.sr.ht/~sircmpwn/scdoc/archive/" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/07/scdoc-" .. version .. ".tar.gz",
+				"https://distfiles.alpinelinux.org/distfiles/edge/scdoc-" .. version .. ".tar.gz",
+			},
+			name = "scdoc-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +56,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -58,26 +71,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		# Fallbacks: Gentoo's and Alpine's distfile mirrors hold the same archive,
-		# renamed. The Gentoo directory is BLAKE2b(file name)[:2]; update it on bumps.
-		for url in \
-			"https://git.sr.ht/~sircmpwn/scdoc/archive/$VER.tar.gz" \
-			"https://distfiles.gentoo.org/distfiles/07/scdoc-$VER.tar.gz" \
-			"https://distfiles.alpinelinux.org/distfiles/edge/scdoc-$VER.tar.gz"; do
-			curl -sSfL --retry 3 --retry-all-errors "$url" -o "scdoc-$VER.tar.gz" && break
-			rm -f "scdoc-$VER.tar.gz"
-		done
-		echo "$SHA512  scdoc-$VER.tar.gz" | sha512sum -c -
-		tar -xf "scdoc-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

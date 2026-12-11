@@ -34,6 +34,18 @@ metadata({
 		hints = { dnf = "libmicrohttpd", pacman = "libmicrohttpd" },
 	},
 	tags = { "c", "library", "http", "server" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/libmicrohttpd/libmicrohttpd-" .. version .. ".tar.gz",
+				"https://mirrors.kernel.org/gnu/libmicrohttpd/libmicrohttpd-" .. version .. ".tar.gz",
+				"https://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -62,35 +74,12 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "libmicrohttpd-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/libmicrohttpd" \
-				"https://mirrors.kernel.org/gnu/libmicrohttpd" \
-				"https://ftp.gnu.org/gnu/libmicrohttpd"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libmicrohttpd-$VER.tar.gz"
-		fetch "libmicrohttpd-$VER.tar.gz.sig"
-		echo "$SHA512  libmicrohttpd-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- 0001: the release header still reports 1.0.10 (Arch fixes it with sed).
 	cmd(
 		[[
-		tar -xf "libmicrohttpd-$VER.tar.gz"
 		cd "libmicrohttpd-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/0001-Set-MHD_VERSION-to-1.0.11.patch"
 	]],

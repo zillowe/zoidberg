@@ -31,6 +31,13 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "rust", "cli", "shell", "prompt" },
+	sources = {
+		{
+			url = "https://github.com/starship/starship/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "starship-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -67,7 +74,7 @@ end
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { DEST = stage_root(), VER = version, SHA512 = sha512, CARGO_TARGET_DIR = "target" },
+	env = { DEST = stage_root(), VER = version, CARGO_TARGET_DIR = "target" },
 }
 
 function prepare()
@@ -75,11 +82,6 @@ function prepare()
 	-- below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/starship/starship/archive/refs/tags/v$VER.tar.gz" \
-			-o "starship-$VER.tar.gz"
-		echo "$SHA512  starship-$VER.tar.gz" | sha512sum -c -
-		tar -xf "starship-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "starship-$VER"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

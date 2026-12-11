@@ -64,6 +64,14 @@ metadata({
 		"${usrroot}/etc/pam.d/passwd",
 	},
 	tags = { "c", "cli", "authentication", "users" },
+	sources = {
+		{
+			url = "https://github.com/shadow-maint/shadow/releases/download/" .. version .. "/shadow-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -75,7 +83,6 @@ dependencies({
 					"zoi:@core/audit",
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/gcc",
@@ -107,32 +114,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "shadow-" .. version .. ".tar.xz"
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://github.com/shadow-maint/shadow/releases/download/$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "shadow-$VER.tar.xz"
-		fetch "shadow-$VER.tar.xz.asc"
-		echo "$SHA512  shadow-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "shadow-$VER.tar.xz"
 		cd "shadow-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/shadow.patch"
 	]],

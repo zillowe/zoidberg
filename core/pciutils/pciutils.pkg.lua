@@ -38,6 +38,24 @@ metadata({
 		hints = { dnf = "pciutils-libs", pacman = "pciutils" },
 	},
 	tags = { "c", "library", "cli", "pci", "hardware" },
+	sources = {
+		-- kernel.org signs the uncompressed tar.
+		{
+			url = {
+				"https://cdn.kernel.org/pub/software/utils/pciutils/pciutils-" .. version .. ".tar.xz",
+				"https://www.kernel.org/pub/software/utils/pciutils/pciutils-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/pub/software/utils/pciutils/pciutils-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = {
+				"https://cdn.kernel.org/pub/software/utils/pciutils/pciutils-" .. version .. ".tar.sign",
+				"https://www.kernel.org/pub/software/utils/pciutils/pciutils-" .. version .. ".tar.sign",
+				"https://mirrors.kernel.org/pub/software/utils/pciutils/pciutils-" .. version .. ".tar.sign",
+			},
+			sig_decompressed = true,
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +63,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/kmod",
@@ -67,36 +84,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "pciutils-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/software/utils/pciutils" \
-				"https://www.kernel.org/pub/software/utils/pciutils" \
-				"https://mirrors.kernel.org/pub/software/utils/pciutils"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "pciutils-$VER.tar.xz"
-		fetch "pciutils-$VER.tar.sign"
-		echo "$SHA512  pciutils-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	-- kernel.org signs the uncompressed tar.
-	cmd([[xz -dk "pciutils-$VER.tar.xz"]], opts)
-	local tar = tarball:gsub("%.xz$", "")
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tar, tar .. ".sign", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "pciutils-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

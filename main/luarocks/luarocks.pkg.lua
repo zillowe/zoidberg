@@ -43,6 +43,14 @@ metadata({
 		"${usrroot}/etc/luarocks/config-5.5.lua",
 	},
 	tags = { "lua", "cli", "package-manager" },
+	sources = {
+		{
+			url = "https://luarocks.org/releases/luarocks-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -51,7 +59,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/coreutils",
-					"zoi:@core/curl",
 					"zoi:@core/lua",
 					"zoi:@core/make",
 					"zoi:@main/unzip",
@@ -79,29 +86,14 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, LUAVER = luaver } }
+local opts = { check = true, env = { VER = version, LUAVER = luaver } }
 
 function prepare()
-	local tarball = "luarocks-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		base="https://luarocks.org/releases"
-		curl -sSfL --retry 3 --retry-all-errors "$base/luarocks-$VER.tar.gz" -o "luarocks-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/luarocks-$VER.tar.gz.asc" -o "luarocks-$VER.tar.gz.asc"
-		echo "$SHA512  luarocks-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- As Arch Linux: drop the stray second tag from the rockspec
 	-- (https://github.com/luarocks/luarocks/issues/1851). Arch's sed matches
 	-- "3.12.2" without the "v", so this matches the line as it is.
 	cmd(
 		[[
-		tar -xf "luarocks-$VER.tar.gz"
 		sed -i -e '/tag = "v3.12.2"/d' "luarocks-$VER/luarocks-$VER-1.rockspec"
 	]],
 		opts

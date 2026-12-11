@@ -75,6 +75,16 @@ metadata({
 		"${usrroot}/etc/tpm2-tss/fapi-profiles/P_RSA3072SHA384.json",
 	},
 	tags = { "c", "library", "tpm", "security" },
+	sources = {
+		-- The release tarball carries its VERSION file, so configure treats it
+		-- as a release (no -Werror) without Arch's bootstrap edit.
+		{
+			url = "https://github.com/tpm2-software/tpm2-tss/releases/download/" .. version .. "/tpm2-tss-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -82,7 +92,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/json-c",
 					"zoi:@core/make",
@@ -110,27 +119,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "tpm2-tss-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		base="https://github.com/tpm2-software/tpm2-tss/releases/download/$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/tpm2-tss-$VER.tar.gz" -o "tpm2-tss-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/tpm2-tss-$VER.tar.gz.asc" -o "tpm2-tss-$VER.tar.gz.asc"
-		echo "$SHA512  tpm2-tss-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	-- The release tarball carries its VERSION file, so configure treats it
-	-- as a release (no -Werror) without Arch's bootstrap edit.
-	cmd([[tar -xf "tpm2-tss-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD, except --enable-unit and

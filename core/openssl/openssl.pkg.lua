@@ -43,6 +43,14 @@ metadata({
 		"${usrroot}/etc/ssl/openssl.cnf",
 	},
 	tags = { "c", "library", "cli", "crypto", "tls" },
+	sources = {
+		{
+			url = "https://github.com/openssl/openssl/releases/download/openssl-" .. version .. "/openssl-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -51,7 +59,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/brotli",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -74,32 +81,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "openssl-" .. version .. ".tar.gz"
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://github.com/openssl/openssl/releases/download/openssl-$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "openssl-$VER.tar.gz"
-		fetch "openssl-$VER.tar.gz.asc"
-		echo "$SHA512  openssl-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "openssl-$VER.tar.gz"
 		cd "openssl-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/ca-dir.patch"
 	]],

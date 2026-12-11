@@ -35,6 +35,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "rust", "cli", "ls" },
+	sources = {
+		{
+			url = "https://github.com/eza-community/eza/archive/refs/tags/v" .. version .. "/eza-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -84,7 +90,6 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		PRIVATE_RPATH = private_rpath,
 		CARGO_PROFILE_RELEASE_DEBUG = "2",
 		CARGO_PROFILE_RELEASE_STRIP = "false",
@@ -100,11 +105,6 @@ function prepare()
 	-- Linux sets it), so the offline build below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/eza-community/eza/archive/refs/tags/v$VER/eza-$VER.tar.gz" \
-			-o "eza-$VER.tar.gz"
-		echo "$SHA512  eza-$VER.tar.gz" | sha512sum -c -
-		tar -xf "eza-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "eza-$VER"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

@@ -34,6 +34,13 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "rust", "cli", "cat", "syntax-highlighting" },
+	sources = {
+		{
+			url = "https://github.com/sharkdp/bat/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "bat-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -82,7 +89,6 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		PRIVATE_RPATH = private_rpath,
 		RUSTONIG_DYNAMIC_LIBONIG = "1",
 	},
@@ -93,11 +99,6 @@ function prepare()
 	-- below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/sharkdp/bat/archive/refs/tags/v$VER.tar.gz" \
-			-o "bat-$VER.tar.gz"
-		echo "$SHA512  bat-$VER.tar.gz" | sha512sum -c -
-		tar -xf "bat-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "bat-$VER"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

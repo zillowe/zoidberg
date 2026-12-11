@@ -84,6 +84,12 @@ metadata({
 		},
 	},
 	tags = { "c", "cli", "filesystem", "ntfs", "fuse" },
+	sources = {
+		{
+			url = "https://download.tuxera.com/opensource/ntfs-3g_ntfsprogs-" .. version .. ".tgz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -91,7 +97,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/fuse2",
 					"zoi:@core/gcc",
 					"zoi:@core/gnutls",
@@ -135,16 +140,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://download.tuxera.com/opensource/ntfs-3g_ntfsprogs-$VER.tgz" \
-			-o "ntfs-3g_ntfsprogs-$VER.tgz"
-		echo "$SHA512  ntfs-3g_ntfsprogs-$VER.tgz" | sha512sum -c -
-		tar -xf "ntfs-3g_ntfsprogs-$VER.tgz"
 		# As Arch Linux: the mount helpers go to /usr/bin, not /sbin.
 		cd "ntfs-3g-$VER"
 		sed 's|$(DESTDIR)/sbin|$(DESTDIR)/usr/bin|' -i ntfsprogs/Makefile.in src/Makefile.in

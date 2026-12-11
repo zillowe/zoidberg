@@ -47,6 +47,13 @@ metadata({
 		hints = { dnf = "gpm-libs", pacman = "gpm" },
 	},
 	tags = { "c", "daemon", "mouse", "console" },
+	sources = {
+		{
+			url = "https://github.com/telmich/gpm/archive/" .. commit .. ".tar.gz",
+			name = "gpm-" .. commit .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -55,7 +62,6 @@ dependencies({
 			source = {
 				required = {
 					-- autoconf, automake, libtool and texinfo for autogen.sh
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/ncurses",
@@ -76,16 +82,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { COMMIT = commit, SHA512 = sha512 } }
+local opts = { check = true, env = { COMMIT = commit } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/telmich/gpm/archive/$COMMIT.tar.gz" \
-			-o "gpm-$COMMIT.tar.gz"
-		echo "$SHA512  gpm-$COMMIT.tar.gz" | sha512sum -c -
-		tar -xf "gpm-$COMMIT.tar.gz"
 		cd "gpm-$COMMIT"
 		./autogen.sh
 	]],

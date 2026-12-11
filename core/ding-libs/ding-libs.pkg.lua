@@ -37,6 +37,14 @@ metadata({
 		hints = { dnf = "libdhash libini_config", pacman = "ding-libs" },
 	},
 	tags = { "c", "library", "config" },
+	sources = {
+		{
+			url = "https://github.com/SSSD/ding-libs/releases/download/" .. version .. "/ding-libs-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +53,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/check",
-					"zoi:@core/curl",
 					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -63,25 +70,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "ding-libs-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		base="https://github.com/SSSD/ding-libs/releases/download/$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/ding-libs-$VER.tar.gz" -o "ding-libs-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/ding-libs-$VER.tar.gz.asc" -o "ding-libs-$VER.tar.gz.asc"
-		echo "$SHA512  ding-libs-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "ding-libs-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD.

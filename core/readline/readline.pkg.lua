@@ -44,6 +44,16 @@ metadata({
 		"${usrroot}/etc/inputrc",
 	},
 	tags = { "c", "library", "line-editing" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/readline/readline-" .. basever .. ".tar.gz",
+				"https://ftp.gnu.org/gnu/readline/readline-" .. basever .. ".tar.gz",
+				"https://mirrors.kernel.org/gnu/readline/readline-" .. basever .. ".tar.gz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -51,7 +61,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -72,26 +81,9 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { BASEVER = basever, PLEVEL = patchlevel, SHA512 = sha512 } }
+local opts = { check = true, env = { BASEVER = basever, PLEVEL = patchlevel } }
 
 function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/readline" \
-				"https://ftp.gnu.org/gnu/readline" \
-				"https://mirrors.kernel.org/gnu/readline"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "readline-$BASEVER.tar.gz"
-		echo "$SHA512  readline-$BASEVER.tar.gz" | sha512sum -c -
-		tar -xf "readline-$BASEVER.tar.gz"
-	]],
-		opts
-	)
 	cmd(
 		[[
 		cd "readline-$BASEVER"

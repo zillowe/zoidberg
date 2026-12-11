@@ -47,6 +47,17 @@ metadata({
 		"${usrroot}/etc/gnutls/config",
 	},
 	tags = { "c", "library", "tls", "crypto" },
+	sources = {
+		{
+			url = {
+				"https://www.gnupg.org/ftp/gcrypt/gnutls/v" .. (version:match("^(%d+%.%d+)")) .. "/gnutls-" .. version .. ".tar.xz",
+				"https://gnupg.org/ftp/gcrypt/gnutls/v" .. (version:match("^(%d+%.%d+)")) .. "/gnutls-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -55,7 +66,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/brotli",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gmp",
 					"zoi:@core/libidn2",
@@ -96,33 +106,8 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, SHA512 = sha512, SERIES = version:match("^(%d+%.%d+)") },
+	env = { VER = version, SERIES = version:match("^(%d+%.%d+)") },
 }
-
-function prepare()
-	local tarball = "gnutls-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://www.gnupg.org/ftp/gcrypt/gnutls/v$SERIES" \
-				"https://gnupg.org/ftp/gcrypt/gnutls/v$SERIES"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "gnutls-$VER.tar.xz"
-		fetch "gnutls-$VER.tar.xz.sig"
-		echo "$SHA512  gnutls-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "gnutls-$VER.tar.xz"]], opts)
-end
 
 function build()
 	-- Options follow Arch Linux, except:

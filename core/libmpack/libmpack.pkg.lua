@@ -34,6 +34,13 @@ metadata({
 	},
 	provides = { "libmpack.so" },
 	tags = { "c", "library", "msgpack", "serialization" },
+	sources = {
+		{
+			url = "https://github.com/libmpack/libmpack/archive/" .. version .. ".tar.gz",
+			name = "libmpack-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -41,7 +48,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
@@ -58,23 +64,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "libmpack-" .. version } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://github.com/libmpack/libmpack/archive/$VER.tar.gz" -o "libmpack-$VER.tar.gz"
-		echo "$SHA512  libmpack-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "libmpack-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "libmpack-" .. version } }
 
 function build()
 	cmd(

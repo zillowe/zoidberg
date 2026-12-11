@@ -51,6 +51,25 @@ metadata({
 		hints = { dnf = "libbtrfs libbtrfsutil", pacman = "btrfs-progs" },
 	},
 	tags = { "c", "cli", "filesystem", "btrfs" },
+	sources = {
+		-- The release tarball (Arch Linux builds the signed git tag; the
+		-- tarball is the same release, signed by the same key).
+		{
+			url = {
+				"https://cdn.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v" .. version .. ".tar.xz",
+				"https://mirrors.edge.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v" .. version .. ".tar.xz",
+				"https://www.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = {
+				"https://cdn.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v" .. version .. ".tar.sign",
+				"https://mirrors.edge.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v" .. version .. ".tar.sign",
+				"https://www.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v" .. version .. ".tar.sign",
+			},
+			sig_decompressed = true,
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -59,7 +78,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/asciidoc",
-					"zoi:@core/curl",
 					"zoi:@core/e2fsprogs",
 					"zoi:@core/gcc",
 					"zoi:@core/libgcrypt",
@@ -99,43 +117,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	-- The release tarball (Arch Linux builds the signed git tag; the
-	-- tarball is the same release, signed by the same key).
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs" \
-				"https://mirrors.edge.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs" \
-				"https://www.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "btrfs-progs-v$VER.tar.xz"
-		fetch "btrfs-progs-v$VER.tar.sign"
-		echo "$SHA512  btrfs-progs-v$VER.tar.xz" | sha512sum -c -
-		# kernel.org signs the uncompressed tar.
-		xz -dk "btrfs-progs-v$VER.tar.xz"
-	]],
-		opts
-	)
-	local tar = "btrfs-progs-v" .. version .. ".tar"
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tar, tar .. ".sign", key) then
-		error("bad upstream signature on " .. tar .. ".xz")
-	end
-	cmd(
-		[[
-		tar -xf "btrfs-progs-v$VER.tar"
-		rm -f "btrfs-progs-v$VER.tar"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD. The release tarball ships a

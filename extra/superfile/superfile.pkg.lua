@@ -31,6 +31,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "go", "tui", "file-manager" },
+	sources = {
+		{
+			url = "https://github.com/yorukot/superfile/archive/refs/tags/v" .. version .. "/superfile-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -71,22 +77,11 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		GOFLAGS = "-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw",
 	},
 }
 
 function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/yorukot/superfile/archive/refs/tags/v$VER/superfile-$VER.tar.gz" \
-			-o "superfile-$VER.tar.gz"
-		echo "$SHA512  superfile-$VER.tar.gz" | sha512sum -c -
-		tar -xf "superfile-$VER.tar.gz"
-	]],
-		opts
-	)
 	-- Fetches the Go modules into the build directory, so that build()
 	-- needs no network.
 	cmd(

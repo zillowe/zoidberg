@@ -50,6 +50,15 @@ metadata({
 		hints = { pacman = "leancrypto" },
 	},
 	tags = { "c", "library", "crypto" },
+	sources = {
+		-- The release tarball (Arch Linux builds GitHub's archive of the tag).
+		{
+			url = "https://leancrypto.org/leancrypto/releases/leancrypto-" .. version .. "/leancrypto-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -57,7 +66,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
@@ -76,28 +84,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "leancrypto-" .. version .. ".tar.xz"
-	-- The release tarball (Arch Linux builds GitHub's archive of the tag).
-	cmd(
-		[[
-		base="https://leancrypto.org/leancrypto/releases/leancrypto-$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/leancrypto-$VER.tar.xz" \
-			-o "leancrypto-$VER.tar.xz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/leancrypto-$VER.tar.xz.asc" \
-			-o "leancrypto-$VER.tar.xz.asc"
-		echo "$SHA512  leancrypto-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "leancrypto-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (arch-meson with upstream's

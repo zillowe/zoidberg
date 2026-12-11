@@ -36,6 +36,12 @@ metadata({
 		hints = { dnf = "squashfs-tools", pacman = "squashfs-tools" },
 	},
 	tags = { "c", "cli", "filesystem", "squashfs" },
+	sources = {
+		{
+			url = "https://github.com/plougher/squashfs-tools/archive/" .. version .. "/squashfs-tools-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +49,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/help2man",
 					"zoi:@core/lz4",
@@ -71,20 +76,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/plougher/squashfs-tools/archive/$VER/squashfs-tools-$VER.tar.gz" \
-			-o "squashfs-tools-$VER.tar.gz"
-		echo "$SHA512  squashfs-tools-$VER.tar.gz" | sha512sum -c -
-		tar -xf "squashfs-tools-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD: every compressor and extended

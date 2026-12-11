@@ -46,6 +46,12 @@ metadata({
 	},
 	provides = { "libunwind.so", "libunwind-coredump.so", "libunwind-ptrace.so", "libunwind-setjmp.so", "libunwind-x86_64.so" },
 	tags = { "c", "library", "debug", "unwind" },
+	sources = {
+		{
+			url = "https://github.com/libunwind/libunwind/releases/download/v" .. version .. "/libunwind-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -55,7 +61,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
@@ -77,19 +82,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "libunwind-" .. version } }
+local opts = { check = true, env = { VER = version, TOP = "libunwind-" .. version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://github.com/libunwind/libunwind/releases/download/v$VER/libunwind-$VER.tar.gz" -o "libunwind-$VER.tar.gz"
-		echo "$SHA512  libunwind-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "libunwind-$VER.tar.gz"
 		# Upstream patches, from patches/.
 		patch -d "$TOP" -Np1 -i "$PKGLUADIR/patches/0001-fix-build-with-gcc-15.patch"
 		(cd "$TOP" && autoreconf -fvi)

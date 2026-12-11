@@ -37,6 +37,15 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "glib", "udev", "hardware" },
+	sources = {
+		{
+			url = {
+				"https://download.gnome.org/sources/libgudev/" .. version .. "/libgudev-" .. version .. ".tar.xz",
+				"https://ftp.gnome.org/pub/GNOME/sources/libgudev/" .. version .. "/libgudev-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +53,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
 					"zoi:@core/glib2:devel",
@@ -69,26 +77,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://download.gnome.org/sources/libgudev/$VER" \
-				"https://ftp.gnome.org/pub/GNOME/sources/libgudev/$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libgudev-$VER.tar.xz"
-		echo "$SHA512  libgudev-$VER.tar.xz" | sha512sum -c -
-		tar -xf "libgudev-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options as Arch Linux, except: no GObject introspection data and no

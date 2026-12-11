@@ -41,6 +41,12 @@ metadata({
 		"${usrroot}/etc/mdadm.conf",
 	},
 	tags = { "c", "cli", "storage", "raid" },
+	sources = {
+		{
+			url = "https://git.kernel.org/pub/scm/utils/mdadm/mdadm.git/snapshot/mdadm-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -48,7 +54,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					-- The man pages are formatted with man.
@@ -72,20 +77,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://git.kernel.org/pub/scm/utils/mdadm/mdadm.git/snapshot/mdadm-$VER.tar.gz" \
-			-o "mdadm-$VER.tar.gz"
-		echo "$SHA512  mdadm-$VER.tar.gz" | sha512sum -c -
-		tar -xf "mdadm-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux. CXFLAGS replaces upstream's optimisation flags, so it

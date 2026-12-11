@@ -46,6 +46,12 @@ metadata({
 		hints = { dnf = "net-tools", pacman = "net-tools" },
 	},
 	tags = { "c", "cli", "networking" },
+	sources = {
+		{
+			url = "https://downloads.sourceforge.net/project/net-tools/net-tools-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -53,7 +59,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -69,20 +74,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://downloads.sourceforge.net/project/net-tools/net-tools-$VER.tar.xz" \
-			-o "net-tools-$VER.tar.xz"
-		echo "$SHA512  net-tools-$VER.tar.xz" | sha512sum -c -
-		tar -xf "net-tools-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux's PKGBUILD: the default configuration (every question

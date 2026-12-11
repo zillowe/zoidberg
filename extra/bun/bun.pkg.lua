@@ -18,6 +18,27 @@ local completions = {
 	["bun.zsh"] = "27efbc14d12584ffd60b1c458334f91a9fa54bbc8be861931e7f7527f0df43b4a8204455cb55b1cdfe371ed0e24f0e6221bfe77e5e4c78b1f4446aa800b34142",
 	["bun.fish"] = "a8c3bf4415530e7197c40a950b052ebff793629a0765ff1572b9040a9b90795d7e9c062ce685f9af3080642092e9cd35914d78f98f24e680487888ca4e9beaf7",
 }
+-- The release's clear-signed SHASUMS256.txt.asc. Zoi checks only detached
+-- signatures, so prepare() checks this one.
+local sums_sha512 = "ce440e37f532677a29019b0a0014232b8aef4003b3c26a27552e836bbc2ce82b6f8519108785435166470263e0f8ac69a7827e337f9587c98a1f28b7cbd0ba7e"
+
+local release = "https://github.com/oven-sh/bun/releases/download/bun-v" .. version
+local sources = {
+	-- Unpacked by prepare() with unzip, which keeps the binary's mode.
+	{ url = release .. "/bun-linux-x64-baseline.zip", sha512 = sha512, extract = false },
+	{ url = release .. "/SHASUMS256.txt.asc", sha512 = sums_sha512 },
+}
+local completion_files = {}
+for file in pairs(completions) do
+	table.insert(completion_files, file)
+end
+table.sort(completion_files)
+for _, file in ipairs(completion_files) do
+	table.insert(sources, {
+		url = "https://raw.githubusercontent.com/oven-sh/bun/bun-v" .. version .. "/completions/" .. file,
+		sha512 = completions[file],
+	})
+end
 
 metadata({
 	name = "bun",
@@ -51,6 +72,7 @@ metadata({
 	-- Not ZoiOS-only: upstream's portable binary, which runs on other systems too. There,
 	-- the host provides its ZoiOS-only dependencies (their compat tables).
 	tags = { "javascript", "typescript", "runtime", "bundler", "package-manager" },
+	sources = sources,
 })
 
 dependencies({
@@ -59,7 +81,6 @@ dependencies({
 			["pre-compiled"] = {
 				required = {
 					"zoi:@core/coreutils",
-					"zoi:@core/curl",
 					"zoi:@core/gawk",
 					"zoi:@core/sed",
 					"zoi:@core/unzip",
@@ -76,17 +97,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		base="https://github.com/oven-sh/bun/releases/download/bun-v$VER"
-		for f in bun-linux-x64-baseline.zip SHASUMS256.txt.asc; do
-			curl -sSfL --retry 3 --retry-all-errors "$base/$f" -o "$f"
-		done
-		echo "$SHA512  bun-linux-x64-baseline.zip" | sha512sum -c -
-
 		# SHASUMS256.txt.asc is clear-signed: split it into the signed text
 		# (without the final newline, which is not signed) and a detached
 		# signature, which verifySignature() checks.
@@ -108,18 +123,6 @@ function prepare()
 	]],
 		opts
 	)
-
-	for file, hash in pairs(completions) do
-		cmd(
-			[[
-			curl -sSfL --retry 3 --retry-all-errors \
-				"https://raw.githubusercontent.com/oven-sh/bun/bun-v$VER/completions/$FILE" \
-				-o "$FILE"
-			echo "$HASH  $FILE" | sha512sum -c -
-		]],
-			{ check = true, env = { VER = version, FILE = file, HASH = hash } }
-		)
-	end
 end
 
 -- Where the programs go: /usr/bin in system scope; in user (or project)

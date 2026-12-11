@@ -31,6 +31,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "c", "cli", "monitoring", "process" },
+	sources = {
+		{
+			url = "https://github.com/htop-dev/htop/releases/download/" .. version .. "/htop-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -38,7 +44,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap",
 					"zoi:@core/libnl",
@@ -82,25 +87,11 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		-- GNU ld writes LD_RUN_PATH into programs linked without an -rpath of
 		-- their own, as it is: no shell or make expands the $ORIGIN in it.
 		LD_RUN_PATH = private_rpath,
 	},
 }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/htop-dev/htop/releases/download/$VER/htop-$VER.tar.xz" \
-			-o "htop-$VER.tar.xz"
-		echo "$SHA512  htop-$VER.tar.xz" | sha512sum -c -
-		tar -xf "htop-$VER.tar.xz"
-	]],
-		opts
-	)
-end
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (which builds the git tag and so

@@ -51,6 +51,15 @@ metadata({
 		hints = { dnf = "libisoburn", pacman = "libisoburn" },
 	},
 	tags = { "c", "library", "cli", "optical-disc", "iso" },
+	sources = {
+		-- Arch Linux builds from the release-$TARVER git tag and runs
+		-- autoreconf; upstream's release tarball of that version ships the
+		-- generated build system instead.
+		{
+			url = "https://files.libburnia-project.org/releases/libisoburn-" .. tarball_version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -58,7 +67,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@extra/libburn",
 					"zoi:@extra/libisofs",
@@ -88,24 +96,8 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, BASEVER = base_version, TARVER = tarball_version, SHA512 = sha512 },
+	env = { VER = version, BASEVER = base_version, TARVER = tarball_version },
 }
-
-function prepare()
-	-- Arch Linux builds from the release-$TARVER git tag and runs
-	-- autoreconf; upstream's release tarball of that version ships the
-	-- generated build system instead.
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://files.libburnia-project.org/releases/libisoburn-$TARVER.tar.gz" \
-			-o "libisoburn-$TARVER.tar.gz"
-		echo "$SHA512  libisoburn-$TARVER.tar.gz" | sha512sum -c -
-		tar -xf "libisoburn-$TARVER.tar.gz"
-	]],
-		opts
-	)
-end
 
 function build()
 	cmd(

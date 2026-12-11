@@ -52,6 +52,13 @@ metadata({
 	-- ones. On other systems the host provides its libraries (the compat
 	-- tables of glibc, libgcc, xz and zstd).
 	tags = { "rust", "toolchain", "cli" },
+	sources = {
+		{
+			url = "https://github.com/rust-lang/rustup/archive/refs/tags/" .. version .. ".tar.gz",
+			name = "rustup-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -102,7 +109,6 @@ local opts = {
 	check = true,
 	env = {
 		VER = version,
-		SHA512 = sha512,
 		ZSTD_SYS_USE_PKG_CONFIG = "1",
 		LINKS = table.concat(links, " "),
 	},
@@ -113,11 +119,6 @@ function prepare()
 	-- below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/rust-lang/rustup/archive/refs/tags/$VER.tar.gz" \
-			-o "rustup-$VER.tar.gz"
-		echo "$SHA512  rustup-$VER.tar.gz" | sha512sum -c -
-		tar -xf "rustup-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "rustup-$VER"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

@@ -37,6 +37,14 @@ metadata({
 		hints = { dnf = "inih-cpp inih", pacman = "libinih" },
 	},
 	tags = { "c", "library", "ini", "parser" },
+	sources = {
+		-- The archive unpacks to inih-r<version>.
+		{
+			url = "https://github.com/benhoyt/inih/archive/r" .. version .. ".tar.gz",
+			name = "inih-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +52,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
@@ -63,21 +70,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	-- The archive unpacks to inih-r<version>.
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/benhoyt/inih/archive/r$VER.tar.gz" \
-			-o "inih-$VER.tar.gz"
-		echo "$SHA512  inih-$VER.tar.gz" | sha512sum -c -
-		tar -xf "inih-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD: shared libraries, installed

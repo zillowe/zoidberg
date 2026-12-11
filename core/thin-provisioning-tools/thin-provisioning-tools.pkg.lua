@@ -61,6 +61,13 @@ metadata({
 		hints = { dnf = "device-mapper-persistent-data", pacman = "thin-provisioning-tools" },
 	},
 	tags = { "rust" },
+	sources = {
+		{
+			url = "https://github.com/jthornber/thin-provisioning-tools/archive/v" .. version .. ".tar.gz",
+			name = "thin-provisioning-tools-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -95,7 +102,6 @@ local opts = {
 	check = true,
 	env = {
 		VER = version,
-		SHA512 = sha512,
 		CARGO_PROFILE_RELEASE_LTO = "true",
 		CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1",
 	},
@@ -106,11 +112,6 @@ function prepare()
 	-- below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/jthornber/thin-provisioning-tools/archive/v$VER.tar.gz" \
-			-o "thin-provisioning-tools-$VER.tar.gz"
-		echo "$SHA512  thin-provisioning-tools-$VER.tar.gz" | sha512sum -c -
-		tar -xf "thin-provisioning-tools-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "thin-provisioning-tools-$VER"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

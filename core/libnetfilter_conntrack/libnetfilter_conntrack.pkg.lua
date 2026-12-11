@@ -33,6 +33,14 @@ metadata({
 		hints = { dnf = "libnetfilter_conntrack", pacman = "libnetfilter_conntrack" },
 	},
 	tags = { "c", "library", "netfilter", "networking" },
+	sources = {
+		{
+			url = "https://www.netfilter.org/projects/libnetfilter_conntrack/files/libnetfilter_conntrack-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -40,7 +48,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libmnl",
 					"zoi:@core/libnfnetlink",
@@ -63,31 +70,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "libnetfilter_conntrack-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://www.netfilter.org/projects/libnetfilter_conntrack/files"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libnetfilter_conntrack-$VER.tar.xz"
-		fetch "libnetfilter_conntrack-$VER.tar.xz.sig"
-		echo "$SHA512  libnetfilter_conntrack-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "libnetfilter_conntrack-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

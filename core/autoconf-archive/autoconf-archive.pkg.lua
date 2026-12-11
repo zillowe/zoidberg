@@ -27,6 +27,17 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "build-tool", "autoconf" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/autoconf-archive/autoconf-archive-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/autoconf-archive/autoconf-archive-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = signing_keys,
+		},
+	},
 })
 
 dependencies({
@@ -34,7 +45,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/make",
 				},
 			},
@@ -49,39 +59,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "autoconf-archive-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/autoconf-archive" \
-				"https://ftp.gnu.org/gnu/autoconf-archive"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "${2:-$1}" && return 0
-			done
-			return 1
-		}
-		fetch "autoconf-archive-$VER.tar.xz" "autoconf-archive-$VER.tar.xz"
-		fetch "autoconf-archive-$VER.tar.xz.sig" "autoconf-archive-$VER.tar.xz.sig"
-		echo "$SHA512  autoconf-archive-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local verified = false
-	for _, fpr in ipairs(signing_keys) do
-		local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. fpr .. ".asc"
-		if verifySignature(tarball, tarball .. ".sig", key) then
-			verified = true
-			break
-		end
-	end
-	if not verified then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "autoconf-archive-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

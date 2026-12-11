@@ -36,6 +36,26 @@ metadata({
 		hints = { dnf = "iw", pacman = "iw" },
 	},
 	tags = { "c", "cli", "wireless", "networking" },
+	sources = {
+		-- The release tarball (Arch Linux builds the signed git tag; the
+		-- tarball holds the same tree).
+		-- kernel.org signs the uncompressed tar.
+		{
+			url = {
+				"https://cdn.kernel.org/pub/software/network/iw/iw-" .. version .. ".tar.xz",
+				"https://www.kernel.org/pub/software/network/iw/iw-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/pub/software/network/iw/iw-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = {
+				"https://cdn.kernel.org/pub/software/network/iw/iw-" .. version .. ".tar.sign",
+				"https://www.kernel.org/pub/software/network/iw/iw-" .. version .. ".tar.sign",
+				"https://mirrors.kernel.org/pub/software/network/iw/iw-" .. version .. ".tar.sign",
+			},
+			sig_decompressed = true,
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +63,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libnl",
 					"zoi:@core/linux-api-headers",
@@ -63,38 +82,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "iw-" .. version .. ".tar.xz"
-	-- The release tarball (Arch Linux builds the signed git tag; the
-	-- tarball holds the same tree).
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/software/network/iw" \
-				"https://www.kernel.org/pub/software/network/iw" \
-				"https://mirrors.kernel.org/pub/software/network/iw"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "iw-$VER.tar.xz"
-		fetch "iw-$VER.tar.sign"
-		echo "$SHA512  iw-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	-- kernel.org signs the uncompressed tar.
-	cmd([[xz -dk "iw-$VER.tar.xz"]], opts)
-	local tar = tarball:gsub("%.xz$", "")
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tar, tar .. ".sign", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "iw-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux's PKGBUILD.

@@ -73,6 +73,14 @@ metadata({
 		hints = { dnf = "ldns", pacman = "ldns" },
 	},
 	tags = { "c", "library", "dns" },
+	sources = {
+		{
+			url = "https://nlnetlabs.nl/downloads/ldns/ldns-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -80,7 +88,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libpcap",
 					"zoi:@core/make",
@@ -102,26 +109,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "ldns-" .. version .. ".tar.gz"
 	cmd(
 		[[
-		base="https://nlnetlabs.nl/downloads/ldns"
-		curl -sSfL --retry 3 --retry-all-errors "$base/ldns-$VER.tar.gz" -o "ldns-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/ldns-$VER.tar.gz.asc" -o "ldns-$VER.tar.gz.asc"
-		echo "$SHA512  ldns-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "ldns-$VER.tar.gz"
 		cd "ldns-$VER"
 		autoreconf -fi
 		libtoolize -c --install

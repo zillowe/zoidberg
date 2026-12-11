@@ -41,6 +41,12 @@ metadata({
 		"${usrroot}/etc/usb_modeswitch.conf",
 	},
 	tags = { "c", "usb", "modem", "hardware", "mobile-broadband" },
+	sources = {
+		{
+			url = "https://www.draisberghof.de/usb_modeswitch/usb-modeswitch-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -49,7 +55,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libusb",
 					"zoi:@core/make",
@@ -73,16 +78,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://www.draisberghof.de/usb_modeswitch/usb-modeswitch-$VER.tar.bz2" \
-			-o "usb-modeswitch-$VER.tar.bz2"
-		echo "$SHA512  usb-modeswitch-$VER.tar.bz2" | sha512sum -c -
-		tar -xf "usb-modeswitch-$VER.tar.bz2"
 		cd "usb-modeswitch-$VER"
 		# As Arch Linux: the programs live in /usr/bin (also in the systemd
 		# unit, which Arch leaves to the /usr/sbin symlink).

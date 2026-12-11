@@ -41,6 +41,19 @@ metadata({
 		hints = { dnf = "unzip", pacman = "unzip" },
 	},
 	tags = { "zip", "archive", "compression", "cli" },
+	sources = {
+		{
+			url = {
+				"https://downloads.sourceforge.net/infozip/unzip" .. (version:gsub("%.", "")) .. ".tar.gz",
+				"https://sourceforge.net/projects/infozip/files/UnZip%206.x%20%28latest%29/UnZip%20"
+					.. version
+					.. "/unzip"
+					.. (version:gsub("%.", ""))
+					.. ".tar.gz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -49,7 +62,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -73,23 +85,12 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, SHA512 = sha512, TARBALL = "unzip" .. version:gsub("%.", "") .. ".tar.gz" },
+	env = { VER = version },
 }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://downloads.sourceforge.net/infozip" \
-				"https://sourceforge.net/projects/infozip/files/UnZip%206.x%20%28latest%29/UnZip%20$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "$TARBALL"
-		echo "$SHA512  $TARBALL" | sha512sum -c -
-		tar -xf "$TARBALL"
 		cd unzip60
 		# As Arch Linux: manual pages in /usr/share/man.
 		sed -i "/MANDIR =/s#)/#)/share/#" unix/Makefile

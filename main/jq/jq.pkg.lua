@@ -37,6 +37,16 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "c", "cli", "json" },
+	sources = {
+		-- The signature is not a release asset; jq commits it to its
+		-- repository under sig/v<version>/.
+		{
+			url = "https://github.com/jqlang/jq/releases/download/jq-" .. version .. "/jq-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = "https://raw.githubusercontent.com/jqlang/jq/master/sig/v" .. version .. "/jq-" .. version .. ".tar.gz.asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +54,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/oniguruma",
@@ -72,30 +81,7 @@ end
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { DEST = stage_root(), VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "jq-" .. version .. ".tar.gz"
-	-- The signature is not a release asset; jq commits it to its
-	-- repository under sig/v<version>/.
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/jqlang/jq/releases/download/jq-$VER/jq-$VER.tar.gz" \
-			-o "jq-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://raw.githubusercontent.com/jqlang/jq/master/sig/v$VER/jq-$VER.tar.gz.asc" \
-			-o "jq-$VER.tar.gz.asc"
-		echo "$SHA512  jq-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "jq-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { DEST = stage_root(), VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (which builds the git tag and so

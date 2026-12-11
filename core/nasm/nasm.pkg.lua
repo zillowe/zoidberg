@@ -35,6 +35,12 @@ metadata({
 		hints = { dnf = "nasm", pacman = "nasm" },
 	},
 	tags = { "c", "cli", "assembler" },
+	sources = {
+		{
+			url = "https://www.nasm.us/pub/nasm/releasebuilds/" .. version .. "/nasm-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +49,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/asciidoc",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/perl",
@@ -63,23 +68,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "nasm-" .. version } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://www.nasm.us/pub/nasm/releasebuilds/$VER/nasm-$VER.tar.xz" -o "nasm-$VER.tar.xz"
-		echo "$SHA512  nasm-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "nasm-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "nasm-" .. version } }
 
 function build()
 	cmd(

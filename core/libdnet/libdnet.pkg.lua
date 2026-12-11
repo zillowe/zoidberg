@@ -42,6 +42,12 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "networking" },
+	sources = {
+		{
+			url = "https://github.com/ofalk/libdnet/archive/libdnet-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -49,7 +55,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gzip",
 					"zoi:@core/linux-api-headers",
@@ -69,17 +74,12 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 local srcdir = "libdnet-libdnet-" .. version
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/ofalk/libdnet/archive/libdnet-$VER.tar.gz" \
-			-o "libdnet-$VER.tar.gz"
-		echo "$SHA512  libdnet-$VER.tar.gz" | sha512sum -c -
-		tar -xf "libdnet-$VER.tar.gz"
 		cd "libdnet-libdnet-$VER"
 		# As Gentoo: dnet-config should not add -L/usr/lib to the flags of
 		# programs that link against the library.

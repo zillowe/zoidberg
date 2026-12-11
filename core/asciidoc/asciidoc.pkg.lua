@@ -34,6 +34,12 @@ metadata({
 		hints = { dnf = "asciidoc", pacman = "asciidoc" },
 	},
 	tags = { "python", "cli", "documentation", "markup" },
+	sources = {
+		{
+			url = "https://github.com/asciidoc-py/asciidoc-py/releases/download/" .. version .. "/asciidoc-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -68,18 +74,13 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- As Arch Linux: build a wheel and install it with installer, instead of
 	-- pip.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/asciidoc-py/asciidoc-py/releases/download/$VER/asciidoc-$VER.tar.gz" \
-			-o "asciidoc-$VER.tar.gz"
-		echo "$SHA512  asciidoc-$VER.tar.gz" | sha512sum -c -
-		tar -xf "asciidoc-$VER.tar.gz"
 		cd "asciidoc-$VER"
 		sed -i \
 			-e '/^build: /a \\tpython3 -m build -wn' \

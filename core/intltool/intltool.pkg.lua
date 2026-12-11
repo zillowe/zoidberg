@@ -45,6 +45,12 @@ metadata({
 		hints = { dnf = "intltool", pacman = "intltool" },
 	},
 	tags = { "perl", "build-tool", "i18n" },
+	sources = {
+		{
+			url = "https://launchpad.net/intltool/trunk/" .. version .. "/+download/intltool-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -52,7 +58,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/make",
 					"zoi:@core/patch",
 					"zoi:@core/perl",
@@ -71,22 +76,13 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	cmd(
-		[[
-		base="https://launchpad.net/intltool/trunk/$VER/+download"
-		curl -sSfL --retry 3 --retry-all-errors "$base/intltool-$VER.tar.gz" -o "intltool-$VER.tar.gz"
-		echo "$SHA512  intltool-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
 	-- Arch Linux's fixes: newer Perl, an atomic and race-free merge cache,
 	-- and distcheck.
 	cmd(
 		[[
-		tar -xf "intltool-$VER.tar.gz"
 		cd "intltool-$VER"
 		for p in "$PKGLUADIR"/patches/*.patch; do
 			patch -Np1 -i "$p"

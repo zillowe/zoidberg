@@ -42,6 +42,12 @@ metadata({
 		"${usrroot}/etc/ppp/options.pptp",
 	},
 	tags = { "c", "cli", "vpn", "networking" },
+	sources = {
+		{
+			url = "https://downloads.sourceforge.net/sourceforge/pptpclient/pptp-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -49,7 +55,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/perl",
@@ -69,16 +74,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://downloads.sourceforge.net/sourceforge/pptpclient/pptp-$VER.tar.gz" \
-			-o "pptp-$VER.tar.gz"
-		echo "$SHA512  pptp-$VER.tar.gz" | sha512sum -c -
-		tar -xf "pptp-$VER.tar.gz"
 		cd "pptp-$VER"
 
 		# As Arch Linux: use the build's CFLAGS and LDFLAGS

@@ -34,6 +34,12 @@ metadata({
 	zoios = true,
 	zsa = false,
 	tags = { "firmware", "microcode", "intel", "cpu" },
+	sources = {
+		{
+			url = "https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/archive/microcode-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -41,7 +47,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gzip",
 					"zoi:@core/tar",
 				},
@@ -56,23 +61,9 @@ local opts = {
 	check = true,
 	env = {
 		VER = version,
-		SHA512 = sha512,
 		SRC = "Intel-Linux-Processor-Microcode-Data-Files-microcode-" .. version,
 	},
 }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/archive/microcode-$VER.tar.gz" \
-			-o "microcode-$VER.tar.gz"
-		echo "$SHA512  microcode-$VER.tar.gz" | sha512sum -c -
-		tar -xf "microcode-$VER.tar.gz"
-	]],
-		opts
-	)
-end
 
 function package()
 	-- As Arch Linux: the files of intel-ucode/ (not its `list`, nor

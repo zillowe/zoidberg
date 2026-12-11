@@ -39,6 +39,12 @@ metadata({
 	},
 	types = { "source" },
 	tags = { "rust", "cli", "tui", "terminal", "multiplexer" },
+	sources = {
+		{
+			url = "https://github.com/zellij-org/zellij/archive/refs/tags/v" .. version .. "/zellij-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -83,7 +89,6 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		CARGO_PROFILE_RELEASE_DEBUG = "2",
 		CARGO_PROFILE_RELEASE_STRIP = "false",
 		CARGO_PROFILE_RELEASE_LTO = "thin",
@@ -97,11 +102,6 @@ function prepare()
 	-- Linux sets it), so the offline build below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/zellij-org/zellij/archive/refs/tags/v$VER/zellij-$VER.tar.gz" \
-			-o "zellij-$VER.tar.gz"
-		echo "$SHA512  zellij-$VER.tar.gz" | sha512sum -c -
-		tar -xf "zellij-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "zellij-$VER"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

@@ -39,6 +39,12 @@ metadata({
 		hints = { dnf = "kexec-tools", pacman = "kexec-tools" },
 	},
 	tags = { "c", "cli", "kernel", "boot" },
+	sources = {
+		{
+			url = "https://www.kernel.org/pub/linux/utils/kernel/kexec/kexec-tools-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +52,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/xz",
@@ -68,23 +73,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "kexec-tools-" .. version } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://www.kernel.org/pub/linux/utils/kernel/kexec/kexec-tools-$VER.tar.xz" -o "kexec-tools-$VER.tar.xz"
-		echo "$SHA512  kexec-tools-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "kexec-tools-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "kexec-tools-" .. version } }
 
 function build()
 	cmd(

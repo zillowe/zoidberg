@@ -43,6 +43,13 @@ metadata({
 		"${usrroot}/etc/vimrc",
 	},
 	tags = { "c", "cli", "editor", "vim" },
+	sources = {
+		{
+			url = "https://github.com/vim/vim/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "vim-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -51,7 +58,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/acl",
-					"zoi:@core/curl",
 					"zoi:@core/gawk",
 					"zoi:@core/gcc",
 					"zoi:@core/gpm",
@@ -93,17 +99,12 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, SHA512 = sha512, VERSIONDIR = versiondir },
+	env = { VER = version, VERSIONDIR = versiondir },
 }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/vim/vim/archive/refs/tags/v$VER.tar.gz" \
-			-o "vim-$VER.tar.gz"
-		echo "$SHA512  vim-$VER.tar.gz" | sha512sum -c -
-		tar -xf "vim-$VER.tar.gz"
 		cd "vim-$VER/src"
 		# As Arch Linux: the global vimrc is /etc/vimrc.
 		sed -E 's|^.*(#define SYS_.*VIMRC_FILE.*").*$|\1|g' -i feature.h

@@ -43,6 +43,13 @@ metadata({
 		hints = { dnf = "trash-cli", pacman = "trash-cli" },
 	},
 	tags = { "python", "cli", "trash" },
+	sources = {
+		{
+			url = "https://github.com/andreafrancia/trash-cli/archive/" .. version .. ".tar.gz",
+			name = "trash-cli-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -50,7 +57,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -77,23 +83,10 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 -- The commands Arch Linux generates completions for.
 local completion_cmds = "trash-empty trash-list trash-restore trash-put trash"
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/andreafrancia/trash-cli/archive/$VER.tar.gz" \
-			-o "trash-cli-$VER.tar.gz"
-		echo "$SHA512  trash-cli-$VER.tar.gz" | sha512sum -c -
-		tar -xf "trash-cli-$VER.tar.gz"
-	]],
-		opts
-	)
-end
 
 function build()
 	cmd(

@@ -35,6 +35,21 @@ metadata({
 		hints = { dnf = "cryptsetup-libs", pacman = "cryptsetup" },
 	},
 	tags = { "c", "cli", "crypto", "encryption" },
+	sources = {
+		{
+			url = {
+				"https://cdn.kernel.org/pub/linux/utils/cryptsetup/v2.8/cryptsetup-" .. version .. ".tar.xz",
+				"https://www.kernel.org/pub/linux/utils/cryptsetup/v2.8/cryptsetup-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = {
+				"https://cdn.kernel.org/pub/linux/utils/cryptsetup/v2.8/cryptsetup-" .. version .. ".tar.sign",
+				"https://www.kernel.org/pub/linux/utils/cryptsetup/v2.8/cryptsetup-" .. version .. ".tar.sign",
+			},
+			sig_decompressed = true,
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +58,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/asciidoctor",
-					"zoi:@core/curl",
 					"zoi:@core/device-mapper",
 					"zoi:@core/gcc",
 					"zoi:@core/json-c",
@@ -68,34 +82,7 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "cryptsetup-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/linux/utils/cryptsetup/v2.8" \
-				"https://www.kernel.org/pub/linux/utils/cryptsetup/v2.8"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "cryptsetup-$VER.tar.xz"
-		fetch "cryptsetup-$VER.tar.sign"
-		echo "$SHA512  cryptsetup-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[xz -dk "cryptsetup-$VER.tar.xz"]], opts)
-	local tar = tarball:gsub("%.xz$", "")
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tar, tar .. ".sign", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "cryptsetup-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

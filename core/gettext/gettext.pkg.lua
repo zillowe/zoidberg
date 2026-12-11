@@ -57,6 +57,18 @@ metadata({
 		hints = { dnf = "gettext-libs libtextstyle", pacman = "gettext" },
 	},
 	tags = { "c", "library", "cli", "i18n" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/gettext/gettext-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/gettext/gettext-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/gettext/gettext-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -66,7 +78,6 @@ dependencies({
 				required = {
 					"zoi:@core/acl",
 					"zoi:@core/attr",
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/json-c",
@@ -101,33 +112,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "gettext-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/gettext" \
-				"https://ftp.gnu.org/gnu/gettext" \
-				"https://mirrors.kernel.org/gnu/gettext"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "gettext-$VER.tar.xz"
-		fetch "gettext-$VER.tar.xz.sig"
-		echo "$SHA512  gettext-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "gettext-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

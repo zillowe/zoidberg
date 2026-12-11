@@ -40,6 +40,14 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "ipv6", "networking" },
+	sources = {
+		-- The release tarball (Arch Linux builds the git tag and so runs
+		-- autogen.sh; the tarball ships its configure).
+		{
+			url = "http://libndp.org/files/libndp-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -47,7 +55,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/tar",
@@ -64,22 +71,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	-- The release tarball (Arch Linux builds the git tag and so runs
-	-- autogen.sh; the tarball ships its configure).
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"http://libndp.org/files/libndp-$VER.tar.gz" \
-			-o "libndp-$VER.tar.gz"
-		echo "$SHA512  libndp-$VER.tar.gz" | sha512sum -c -
-		tar -xf "libndp-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux's PKGBUILD, with its check().

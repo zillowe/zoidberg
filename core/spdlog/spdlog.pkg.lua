@@ -34,6 +34,12 @@ metadata({
 	},
 	provides = { "libspdlog.so" },
 	tags = { "cpp", "library", "logging" },
+	sources = {
+		{
+			url = "https://github.com/gabime/spdlog/archive/v" .. version .. "/spdlog-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +48,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/fmt",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -63,19 +68,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "spdlog-" .. version } }
+local opts = { check = true, env = { VER = version, TOP = "spdlog-" .. version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://github.com/gabime/spdlog/archive/v$VER/spdlog-$VER.tar.gz" -o "spdlog-$VER.tar.gz"
-		echo "$SHA512  spdlog-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "spdlog-$VER.tar.gz"
 		# Arch Linux's patches, from patches/.
 		patch -d "$TOP" -Np1 -i "$PKGLUADIR/patches/0001-fmt-external.patch"
 	]],

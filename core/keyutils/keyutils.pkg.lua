@@ -38,6 +38,12 @@ metadata({
 		"${usrroot}/etc/request-key.conf",
 	},
 	tags = { "c", "library", "cli", "kernel", "keyring" },
+	sources = {
+		{
+			url = "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/snapshot/keyutils-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +51,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -64,16 +69,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/snapshot/keyutils-$VER.tar.gz" \
-			-o "keyutils-$VER.tar.gz"
-		echo "$SHA512  keyutils-$VER.tar.gz" | sha512sum -c -
-		tar -xf "keyutils-$VER.tar.gz"
 		cd "keyutils-$VER"
 		# From Arch Linux: fix the paths of binaries in /etc/request-key.conf
 		patch -Np0 -i "$PKGLUADIR/patches/request-key.conf.patch"

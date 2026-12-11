@@ -35,6 +35,20 @@ metadata({
 		hints = { pacman = "libassuan" },
 	},
 	tags = { "c", "library", "ipc", "gnupg" },
+	sources = {
+		-- The release tarball (Arch Linux builds the signed git tag and runs
+		-- autogen.sh; the tarball is the same release with its generated files
+		-- included).
+		{
+			url = {
+				"https://www.gnupg.org/ftp/gcrypt/libassuan/libassuan-" .. version .. ".tar.bz2",
+				"https://gnupg.org/ftp/gcrypt/libassuan/libassuan-" .. version .. ".tar.bz2",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +57,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libgpg-error",
 					"zoi:@core/make",
@@ -63,35 +76,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "libassuan-" .. version .. ".tar.bz2"
-	-- The release tarball (Arch Linux builds the signed git tag and runs
-	-- autogen.sh; the tarball is the same release with its generated files
-	-- included).
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://www.gnupg.org/ftp/gcrypt/libassuan" \
-				"https://gnupg.org/ftp/gcrypt/libassuan"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libassuan-$VER.tar.bz2"
-		fetch "libassuan-$VER.tar.bz2.sig"
-		echo "$SHA512  libassuan-$VER.tar.bz2" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "libassuan-$VER.tar.bz2"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

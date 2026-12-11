@@ -59,6 +59,15 @@ metadata({
 		"${usrroot}/etc/nilfs_cleanerd.conf",
 	},
 	tags = { "c", "cli", "filesystem", "nilfs" },
+	sources = {
+		{
+			url = "https://github.com/nilfs-dev/nilfs-utils/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "nilfs-utils-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = "https://github.com/nilfs-dev/nilfs-utils/releases/download/v" .. version .. "/v" .. version .. ".tar.gz.asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -68,7 +77,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
@@ -89,29 +97,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "nilfs-utils-" .. version .. ".tar.gz"
 	cmd(
 		[[
-		base="https://github.com/nilfs-dev/nilfs-utils"
-		curl -sSfL --retry 3 --retry-all-errors \
-			"$base/archive/refs/tags/v$VER.tar.gz" -o "nilfs-utils-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors \
-			"$base/releases/download/v$VER/v$VER.tar.gz.asc" \
-			-o "nilfs-utils-$VER.tar.gz.asc"
-		echo "$SHA512  nilfs-utils-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "nilfs-utils-$VER.tar.gz"
 		cd "nilfs-utils-$VER"
 		autoreconf -fiv
 	]],

@@ -36,6 +36,12 @@ metadata({
 		"${usrroot}/etc/netconfig",
 	},
 	tags = { "c", "library", "rpc", "networking" },
+	sources = {
+		{
+			url = "https://downloads.sourceforge.net/sourceforge/libtirpc/libtirpc-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +49,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/krb5",
 					"zoi:@core/make",
@@ -61,26 +66,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "libtirpc-" .. version .. ".tar.bz2"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://downloads.sourceforge.net/sourceforge/libtirpc"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libtirpc-$VER.tar.bz2"
-		echo "$SHA512  libtirpc-$VER.tar.bz2" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[tar -xf "libtirpc-$VER.tar.bz2"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

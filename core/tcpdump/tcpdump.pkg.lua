@@ -37,6 +37,14 @@ metadata({
 		hints = { dnf = "tcpdump", pacman = "tcpdump" },
 	},
 	tags = { "c", "cli", "packet-capture", "networking" },
+	sources = {
+		{
+			url = "https://www.tcpdump.org/release/tcpdump-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +53,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap-ng",
 					"zoi:@core/libpcap",
@@ -71,31 +78,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "tcpdump-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://www.tcpdump.org/release"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "tcpdump-$VER.tar.gz"
-		fetch "tcpdump-$VER.tar.gz.sig"
-		echo "$SHA512  tcpdump-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "tcpdump-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux's PKGBUILD (CMake; libcap-ng privilege dropping and

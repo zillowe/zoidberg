@@ -32,6 +32,12 @@ metadata({
 		hints = { dnf = "python3-pygments", pacman = "python-pygments" },
 	},
 	tags = { "python", "library", "syntax-highlighting" },
+	sources = {
+		{
+			url = "https://files.pythonhosted.org/packages/source/p/pygments/pygments-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -39,7 +45,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -57,20 +62,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "pygments-" .. version } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://files.pythonhosted.org/packages/source/p/pygments/pygments-$VER.tar.gz" \
-			-o "pygments-$VER.tar.gz"
-		echo "$SHA512  pygments-$VER.tar.gz" | sha512sum -c -
-		tar -xf "pygments-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "pygments-" .. version } }
 
 function build()
 	cmd(

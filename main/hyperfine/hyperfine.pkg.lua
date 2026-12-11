@@ -30,6 +30,13 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "rust", "cli", "benchmark" },
+	sources = {
+		{
+			url = "https://github.com/sharkdp/hyperfine/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "hyperfine-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -66,18 +73,13 @@ end
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { DEST = stage_root(), VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { DEST = stage_root(), VER = version } }
 
 function prepare()
 	-- Crates are fetched into the build directory, so the offline build
 	-- below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/sharkdp/hyperfine/archive/refs/tags/v$VER.tar.gz" \
-			-o "hyperfine-$VER.tar.gz"
-		echo "$SHA512  hyperfine-$VER.tar.gz" | sha512sum -c -
-		tar -xf "hyperfine-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "hyperfine-$VER"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

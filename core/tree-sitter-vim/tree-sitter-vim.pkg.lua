@@ -30,6 +30,13 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "c", "library", "tree-sitter", "parser" },
+	sources = {
+		{
+			url = "https://github.com/tree-sitter-grammars/tree-sitter-vim/archive/v" .. version .. ".tar.gz",
+			name = "tree-sitter-vim-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 -- As Arch Linux; programs that load the parser bring the tree-sitter
@@ -39,7 +46,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					-- Regenerates the parser from its grammar and builds it
 					-- (upstream ships no Makefile).
@@ -64,7 +70,6 @@ local opts = {
 	check = true,
 	env = {
 		VER = version,
-		SHA512 = sha512,
 		URL = "https://github.com/tree-sitter-grammars/tree-sitter-vim",
 	},
 }
@@ -72,11 +77,6 @@ local opts = {
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"$URL/archive/v$VER.tar.gz" \
-			-o "tree-sitter-vim-$VER.tar.gz"
-		echo "$SHA512  tree-sitter-vim-$VER.tar.gz" | sha512sum -c -
-		tar -xf "tree-sitter-vim-$VER.tar.gz"
 		cd "tree-sitter-vim-$VER"
 		tree-sitter generate src/grammar.json
 	]],

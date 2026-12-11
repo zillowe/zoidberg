@@ -35,6 +35,12 @@ metadata({
 	},
 	provides = { "liblua5.1.so" },
 	tags = { "c", "runtime", "interpreter", "lua" },
+	sources = {
+		{
+			url = "https://www.lua.org/ftp/lua-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +48,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/ncurses",
@@ -62,7 +67,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- Arch Linux's patches (a security fix, Arch's paths and a shared
@@ -70,9 +75,6 @@ function prepare()
 	-- installs beside other versions.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://www.lua.org/ftp/lua-$VER.tar.gz" -o "lua-$VER.tar.gz"
-		echo "$SHA512  lua-$VER.tar.gz" | sha512sum -c -
-		tar -xf "lua-$VER.tar.gz"
 		cd "lua-$VER"
 		for p in "$PKGLUADIR"/patches/*.patch; do
 			patch -p1 -i "$p"

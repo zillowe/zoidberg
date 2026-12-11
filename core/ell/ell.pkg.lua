@@ -36,6 +36,18 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "linux", "networking" },
+	sources = {
+		-- The pinned sha512 vouches for the tarball: upstream's signing key is
+		-- bound with SHA-1, which Zoi's OpenPGP policy rejects.
+		{
+			url = {
+				"https://cdn.kernel.org/pub/linux/libs/ell/ell-" .. version .. ".tar.xz",
+				"https://www.kernel.org/pub/linux/libs/ell/ell-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/pub/linux/libs/ell/ell-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +55,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					-- The test suite's D-Bus tests start a private dbus-daemon.
 					"zoi:@core/dbus",
 					"zoi:@core/gcc",
@@ -66,30 +77,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	-- The pinned sha512 vouches for the tarball: upstream's signing key is
-	-- bound with SHA-1, which Zoi's OpenPGP policy rejects.
-	local tarball = "ell-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/linux/libs/ell" \
-				"https://www.kernel.org/pub/linux/libs/ell" \
-				"https://mirrors.kernel.org/pub/linux/libs/ell"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "ell-$VER.tar.xz"
-		echo "$SHA512  ell-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[tar -xf "ell-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux's PKGBUILD, with its check() (unit tests).

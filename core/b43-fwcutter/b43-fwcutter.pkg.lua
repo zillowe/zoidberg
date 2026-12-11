@@ -34,6 +34,14 @@ metadata({
 		hints = { dnf = "b43-fwcutter", pacman = "b43-fwcutter" },
 	},
 	tags = { "c", "cli", "firmware", "wireless" },
+	sources = {
+		{
+			url = "https://bues.ch/b43/fwcutter/b43-fwcutter-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -41,7 +49,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -57,25 +64,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "b43-fwcutter-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		base="https://bues.ch/b43/fwcutter"
-		curl -sSfL --retry 3 --retry-all-errors "$base/b43-fwcutter-$VER.tar.xz" -o "b43-fwcutter-$VER.tar.xz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/b43-fwcutter-$VER.tar.xz.asc" -o "b43-fwcutter-$VER.tar.xz.asc"
-		echo "$SHA512  b43-fwcutter-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "b43-fwcutter-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux's PKGBUILD.

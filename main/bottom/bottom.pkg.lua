@@ -31,6 +31,13 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "rust", "cli", "tui", "monitor" },
+	sources = {
+		{
+			url = "https://github.com/ClementTsang/bottom/archive/refs/tags/" .. version .. ".tar.gz",
+			name = "bottom-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -71,7 +78,6 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		CARGO_PROFILE_RELEASE_DEBUG = "2",
 		CARGO_PROFILE_RELEASE_STRIP = "false",
 		CARGO_PROFILE_RELEASE_LTO = "thin",
@@ -85,11 +91,6 @@ function prepare()
 	-- Linux sets it), so the offline build below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/ClementTsang/bottom/archive/refs/tags/$VER.tar.gz" \
-			-o "bottom-$VER.tar.gz"
-		echo "$SHA512  bottom-$VER.tar.gz" | sha512sum -c -
-		tar -xf "bottom-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "bottom-$VER"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

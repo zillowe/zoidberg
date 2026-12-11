@@ -37,6 +37,16 @@ metadata({
 		hints = { dnf = "cpio", pacman = "cpio" },
 	},
 	tags = { "c", "cli", "archive" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/cpio/cpio-" .. version .. ".tar.bz2",
+				"https://mirrors.kernel.org/gnu/cpio/cpio-" .. version .. ".tar.bz2",
+				"https://ftp.gnu.org/gnu/cpio/cpio-" .. version .. ".tar.bz2",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +55,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -61,28 +70,11 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/cpio" \
-				"https://mirrors.kernel.org/gnu/cpio" \
-				"https://ftp.gnu.org/gnu/cpio"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "cpio-$VER.tar.bz2"
-		echo "$SHA512  cpio-$VER.tar.bz2" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "cpio-$VER.tar.bz2"
 		cd "cpio-$VER"
 		# C23 conformity fix from upstream commit f42137f5 (not in 2.15).
 		patch -Np1 -i "$PKGLUADIR/patches/fix-c23-conformity.patch"

@@ -35,6 +35,14 @@ metadata({
 		hints = { dnf = "gc", pacman = "gc" },
 	},
 	tags = { "c", "library", "garbage-collector" },
+	sources = {
+		-- The release tarball ships the generated configure, so Arch Linux's
+		-- autogen.sh (for its git checkout) is not needed.
+		{
+			url = "https://github.com/bdwgc/bdwgc/releases/download/v" .. version .. "/gc-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +50,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/tar",
@@ -61,22 +68,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	-- The release tarball ships the generated configure, so Arch Linux's
-	-- autogen.sh (for its git checkout) is not needed.
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/bdwgc/bdwgc/releases/download/v$VER/gc-$VER.tar.gz" \
-			-o "gc-$VER.tar.gz"
-		echo "$SHA512  gc-$VER.tar.gz" | sha512sum -c -
-		tar -xf "gc-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD; the libtool edit prevents

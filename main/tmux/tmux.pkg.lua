@@ -31,6 +31,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "c", "cli", "terminal", "multiplexer" },
+	sources = {
+		{
+			url = "https://github.com/tmux/tmux/releases/download/" .. version .. "/tmux-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -38,7 +44,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libevent",
 					"zoi:@core/libutempter",
@@ -82,25 +87,11 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		-- GNU ld writes LD_RUN_PATH into programs linked without an -rpath of
 		-- their own, as it is: no shell or make expands the $ORIGIN in it.
 		LD_RUN_PATH = private_rpath,
 	},
 }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/tmux/tmux/releases/download/$VER/tmux-$VER.tar.gz" \
-			-o "tmux-$VER.tar.gz"
-		echo "$SHA512  tmux-$VER.tar.gz" | sha512sum -c -
-		tar -xf "tmux-$VER.tar.gz"
-	]],
-		opts
-	)
-end
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (which builds the git tag and so

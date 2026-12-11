@@ -38,6 +38,12 @@ metadata({
 		hints = { dnf = "sdparm", pacman = "sdparm" },
 	},
 	tags = { "c", "cli", "storage", "scsi" },
+	sources = {
+		{
+			url = "http://sg.danny.cz/sg/p/sdparm-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +51,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -63,20 +68,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"http://sg.danny.cz/sg/p/sdparm-$VER.tar.xz" \
-			-o "sdparm-$VER.tar.xz"
-		echo "$SHA512  sdparm-$VER.tar.xz" | sha512sum -c -
-		tar -xf "sdparm-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD.

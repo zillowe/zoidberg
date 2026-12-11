@@ -37,6 +37,12 @@ metadata({
 		hints = { dnf = "dash", pacman = "dash" },
 	},
 	tags = { "c", "shell", "posix" },
+	sources = {
+		{
+			url = "https://git.kernel.org/pub/scm/utils/dash/dash.git/snapshot/dash-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +52,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libedit",
 					"zoi:@core/make",
@@ -80,16 +85,11 @@ hooks({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://git.kernel.org/pub/scm/utils/dash/dash.git/snapshot/dash-$VER.tar.gz" \
-			-o "dash-$VER.tar.gz"
-		echo "$SHA512  dash-$VER.tar.gz" | sha512sum -c -
-		tar -xf "dash-$VER.tar.gz"
 		cd "dash-$VER"
 		autoreconf -fiv
 	]],

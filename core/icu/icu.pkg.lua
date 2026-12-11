@@ -60,6 +60,14 @@ metadata({
 		hints = { dnf = "libicu", pacman = "icu" },
 	},
 	tags = { "cpp", "library", "unicode", "i18n" },
+	sources = {
+		{
+			url = "https://github.com/unicode-org/icu/releases/download/release-" .. version .. "/icu4c-" .. version .. "-sources.tgz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -67,7 +75,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/python",
@@ -88,31 +95,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "icu4c-" .. version .. "-sources.tgz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://github.com/unicode-org/icu/releases/download/release-$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "icu4c-$VER-sources.tgz"
-		fetch "icu4c-$VER-sources.tgz.asc"
-		echo "$SHA512  icu4c-$VER-sources.tgz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "icu4c-$VER-sources.tgz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options as Arch.

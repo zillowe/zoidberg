@@ -36,6 +36,23 @@ metadata({
 		hints = { dnf = "usbutils", pacman = "usbutils" },
 	},
 	tags = { "c", "cli", "usb", "hardware" },
+	sources = {
+		{
+			url = {
+				"https://cdn.kernel.org/pub/linux/utils/usb/usbutils/usbutils-" .. version .. ".tar.xz",
+				"https://www.kernel.org/pub/linux/utils/usb/usbutils/usbutils-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/pub/linux/utils/usb/usbutils/usbutils-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = {
+				"https://cdn.kernel.org/pub/linux/utils/usb/usbutils/usbutils-" .. version .. ".tar.sign",
+				"https://www.kernel.org/pub/linux/utils/usb/usbutils/usbutils-" .. version .. ".tar.sign",
+				"https://mirrors.kernel.org/pub/linux/utils/usb/usbutils/usbutils-" .. version .. ".tar.sign",
+			},
+			sig_decompressed = true,
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +60,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libusb",
 					"zoi:@core/meson",
@@ -69,35 +85,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "usbutils-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/linux/utils/usb/usbutils" \
-				"https://www.kernel.org/pub/linux/utils/usb/usbutils" \
-				"https://mirrors.kernel.org/pub/linux/utils/usb/usbutils"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "usbutils-$VER.tar.xz"
-		fetch "usbutils-$VER.tar.sign"
-		echo "$SHA512  usbutils-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[xz -dk "usbutils-$VER.tar.xz"]], opts)
-	local tar = tarball:gsub("%.xz$", "")
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tar, tar .. ".sign", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "usbutils-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (its arch-meson defaults).

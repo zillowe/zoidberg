@@ -29,6 +29,13 @@ metadata({
 	zoios = true,
 	provides = { "libfmt.so" },
 	tags = { "cpp", "library", "formatting" },
+	sources = {
+		{
+			url = "https://github.com/fmtlib/fmt/releases/download/" .. version .. "/fmt-" .. version .. ".zip",
+			sha512 = sha512,
+			extract = false,
+		},
+	},
 })
 
 dependencies({
@@ -56,16 +63,9 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "fmt-" .. version } }
+local opts = { check = true, env = { VER = version, TOP = "fmt-" .. version } }
 
 function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://github.com/fmtlib/fmt/releases/download/$VER/fmt-$VER.zip" -o "fmt-$VER.zip"
-		echo "$SHA512  fmt-$VER.zip" | sha512sum -c -
-	]],
-		opts
-	)
 	cmd(
 		[[
 		unzip -q "fmt-$VER.zip"

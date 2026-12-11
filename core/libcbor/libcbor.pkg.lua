@@ -40,6 +40,13 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "cbor", "serialization" },
+	sources = {
+		{
+			url = "https://github.com/PJK/libcbor/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "libcbor-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -48,7 +55,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
 				},
@@ -64,20 +70,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/PJK/libcbor/archive/refs/tags/v$VER.tar.gz" \
-			-o "libcbor-$VER.tar.gz"
-		echo "$SHA512  libcbor-$VER.tar.gz" | sha512sum -c -
-		tar -xf "libcbor-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD, except the unit tests: they

@@ -7,6 +7,12 @@ local zips = {
 	{ "docbook-v5.1-os.zip", "https://archive.docbook.org/xml/5.1/docbook-v5.1-os.zip", "b55f8eda4dcff9d4ebd31876bc33c244ef3884afc167da1425531266963ba64000fbe619ec7c049ae65c0aab864a5a7228caef08b53f546e2686296d97190873" },
 }
 
+-- The zips are unpacked by prepare().
+local docbook_sources = {}
+for _, z in ipairs(zips) do
+	table.insert(docbook_sources, { url = z[2], name = z[1], sha512 = z[3], extract = false })
+end
+
 metadata({
 	name = "docbook5-xml",
 	repo = "core",
@@ -36,6 +42,7 @@ metadata({
 		hints = { dnf = "docbook5-schemas", pacman = "docbook5-xml" },
 	},
 	tags = { "data", "documentation", "xml" },
+	sources = docbook_sources,
 })
 
 dependencies({
@@ -43,7 +50,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/libxml2",
 					"zoi:@main/unzip",
 				},
@@ -91,14 +97,7 @@ hooks({
 
 function prepare()
 	for _, z in ipairs(zips) do
-		cmd(
-			[[
-			curl -sSfL --retry 3 --retry-all-errors "$URL" -o "$ZIP"
-			echo "$SHA512  $ZIP" | sha512sum -c -
-			unzip -q -o "$ZIP"
-		]],
-			{ check = true, env = { ZIP = z[1], URL = z[2], SHA512 = z[3] } }
-		)
+		cmd([[unzip -q -o "$ZIP"]], { check = true, env = { ZIP = z[1] } })
 	end
 end
 

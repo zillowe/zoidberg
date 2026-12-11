@@ -32,6 +32,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "cpp", "cli", "tui", "system-monitor" },
+	sources = {
+		{
+			url = "https://github.com/aristocratos/btop/archive/v" .. version .. "/btop-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -39,7 +45,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					-- Generates the btop(1) man page from manpage.md.
 					"zoi:@core/lowdown",
@@ -76,20 +81,7 @@ end
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { DEST = stage_root(), VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/aristocratos/btop/archive/v$VER/btop-$VER.tar.gz" \
-			-o "btop-$VER.tar.gz"
-		echo "$SHA512  btop-$VER.tar.gz" | sha512sum -c -
-		tar -xf "btop-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { DEST = stage_root(), VER = version } }
 
 function build()
 	-- As Arch Linux: the default target (GPU support on x86_64).

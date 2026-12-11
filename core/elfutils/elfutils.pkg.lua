@@ -72,6 +72,17 @@ metadata({
 	sub_packages = { "main", "libelf", "debuginfod" },
 	main_subs = { "main" },
 	tags = { "c", "library", "cli", "elf", "debug" },
+	sources = {
+		{
+			url = {
+				"https://mirrors.kernel.org/sourceware/elfutils/" .. version .. "/elfutils-" .. version .. ".tar.bz2",
+				"https://sourceware.org/pub/elfutils/" .. version .. "/elfutils-" .. version .. ".tar.bz2",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -142,32 +153,7 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "elfutils-" .. version .. ".tar.bz2"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://mirrors.kernel.org/sourceware/elfutils/$VER" \
-				"https://sourceware.org/pub/elfutils/$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "elfutils-$VER.tar.bz2"
-		fetch "elfutils-$VER.tar.bz2.sig"
-		echo "$SHA512  elfutils-$VER.tar.bz2" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "elfutils-$VER.tar.bz2"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- debuginfod as Arch: the client library (libdebuginfod, curl + json-c)

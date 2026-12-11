@@ -36,6 +36,17 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "ssh", "networking" },
+	sources = {
+		{
+			url = {
+				"https://libssh2.org/download/libssh2-" .. version .. ".tar.xz",
+				"https://github.com/libssh2/libssh2/releases/download/libssh2-" .. version .. "/libssh2-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +54,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/openssl",
@@ -66,36 +76,14 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "libssh2-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://libssh2.org/download" \
-				"https://github.com/libssh2/libssh2/releases/download/libssh2-$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libssh2-$VER.tar.xz"
-		fetch "libssh2-$VER.tar.xz.asc"
-		echo "$SHA512  libssh2-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Security fixes carried by Arch Linux on top of 1.11.1 (the latest
 	-- release), applied in Arch's order. They only touch C sources, so the
 	-- shipped configure is used as is.
 	cmd(
 		[[
-		tar -xf "libssh2-$VER.tar.xz"
 		cd "libssh2-$VER"
 		for p in "$PKGLUADIR"/patches/[0-9][0-9][0-9][0-9]-*.patch; do
 			patch -Np1 -i "$p"

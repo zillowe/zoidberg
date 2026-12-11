@@ -33,6 +33,12 @@ metadata({
 		hints = { dnf = "bubblewrap", pacman = "bubblewrap" },
 	},
 	tags = { "c", "cli", "sandbox", "security" },
+	sources = {
+		{
+			url = "https://github.com/containers/bubblewrap/releases/download/v" .. version .. "/bubblewrap-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -41,7 +47,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bash-completion",
-					"zoi:@core/curl",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap",
@@ -61,20 +66,7 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/containers/bubblewrap/releases/download/v$VER/bubblewrap-$VER.tar.xz" \
-			-o "bubblewrap-$VER.tar.xz"
-		echo "$SHA512  bubblewrap-$VER.tar.xz" | sha512sum -c -
-		tar -xf "bubblewrap-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- assume_kernel: oldest kernel bwrap may run on (major.minor.0). Kept at

@@ -30,13 +30,29 @@ metadata({
 		"${usrroot}/etc/services",
 	},
 	tags = { "data", "networking" },
+	sources = {
+		{
+			url = "https://gitlab.com/zillowe/zillowex/parlex/linux/iana-etc/-/releases/v"
+				.. version
+				.. "/downloads/"
+				.. ports_xml,
+			sha512 = ports_sha512,
+		},
+		{
+			url = "https://gitlab.com/zillowe/zillowex/parlex/linux/iana-etc/-/releases/v"
+				.. version
+				.. "/downloads/"
+				.. protocols_xml,
+			sha512 = protocols_sha512,
+		},
+	},
 })
 
 dependencies({
 	build = {
 		types = {
 			source = {
-				required = { "zoi:@core/curl", "zoi:@core/gawk" },
+				required = { "zoi:@core/gawk" },
 			},
 		},
 	},
@@ -47,24 +63,9 @@ local opts = {
 	env = {
 		VER = version,
 		PORTS = ports_xml,
-		PORTS_SHA512 = ports_sha512,
 		PROTOCOLS = protocols_xml,
-		PROTOCOLS_SHA512 = protocols_sha512,
 	},
 }
-
-function prepare()
-	cmd(
-		[[
-		base="https://gitlab.com/zillowe/zillowex/parlex/linux/iana-etc/-/releases/v$VER/downloads"
-		curl -sSfL --retry 3 --retry-all-errors "$base/$PORTS" -o "$PORTS"
-		curl -sSfL --retry 3 --retry-all-errors "$base/$PROTOCOLS" -o "$PROTOCOLS"
-		echo "$PORTS_SHA512  $PORTS" | sha512sum -c -
-		echo "$PROTOCOLS_SHA512  $PROTOCOLS" | sha512sum -c -
-	]],
-		opts
-	)
-end
 
 function build()
 	cmd(

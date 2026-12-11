@@ -36,6 +36,16 @@ metadata({
 		hints = { dnf = "libcap", pacman = "libcap" },
 	},
 	tags = { "c", "library", "cli", "capabilities", "security" },
+	sources = {
+		{
+			url = {
+				"https://cdn.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-" .. version .. ".tar.xz",
+				"https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +54,6 @@ dependencies({
 			source = {
 				required = {
 					-- Arch packaging assumes the base-devel group
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/go",
 					"zoi:@core/linux-api-headers",
@@ -68,23 +77,11 @@ dependencies({
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 -- CGO_REQUIRED=1: use CGO all the way, so the Go binaries get full RELRO.
-local opts = { check = true, env = { VER = version, SHA512 = sha512, MAKE_OPTS = "CGO_REQUIRED=1" } }
+local opts = { check = true, env = { VER = version, MAKE_OPTS = "CGO_REQUIRED=1" } }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/linux/libs/security/linux-privs/libcap2" \
-				"https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2" \
-				"https://mirrors.kernel.org/pub/linux/libs/security/linux-privs/libcap2"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libcap-$VER.tar.xz"
-		echo "$SHA512  libcap-$VER.tar.xz" | sha512sum -c -
-		tar -xf "libcap-$VER.tar.xz"
 		# Provide flags to go build (sent upstream)
 		patch -Np1 -d "libcap-$VER" -i "$PKGLUADIR/patches/libcap-2.73-cgo-flags.patch"
 	]],

@@ -37,6 +37,15 @@ metadata({
 		hints = { dnf = "os-prober", pacman = "os-prober" },
 	},
 	tags = { "c", "shell", "cli", "boot" },
+	sources = {
+		{
+			url = {
+				"https://deb.debian.org/debian/pool/main/o/os-prober/os-prober_" .. version .. ".tar.xz",
+				"https://ftp.debian.org/debian/pool/main/o/os-prober/os-prober_" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +53,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -65,22 +73,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://deb.debian.org/debian/pool/main/o/os-prober" \
-				"https://ftp.debian.org/debian/pool/main/o/os-prober"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "os-prober_$VER.tar.xz"
-		echo "$SHA512  os-prober_$VER.tar.xz" | sha512sum -c -
-		tar -xf "os-prober_$VER.tar.xz"
 		cd "os-prober-$VER"
 		# As Arch Linux: look for the dynamic loader in /lib* so 64-bit
 		# distributions are detected, and build only newns (the Makefile

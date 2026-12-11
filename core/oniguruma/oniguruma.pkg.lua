@@ -39,6 +39,12 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "regex" },
+	sources = {
+		{
+			url = "https://github.com/kkos/oniguruma/releases/download/v" .. version .. "/onig-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +52,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -62,20 +67,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/kkos/oniguruma/releases/download/v$VER/onig-$VER.tar.gz" \
-			-o "onig-$VER.tar.gz"
-		echo "$SHA512  onig-$VER.tar.gz" | sha512sum -c -
-		tar -xf "onig-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD.

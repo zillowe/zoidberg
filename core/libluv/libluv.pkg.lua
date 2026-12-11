@@ -41,6 +41,12 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "lua", "libuv" },
+	sources = {
+		{
+			url = "https://github.com/luvit/luv/releases/download/" .. upver .. "/luv-" .. upver .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -49,7 +55,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libuv",
 					"zoi:@core/luajit",
@@ -68,20 +73,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { UPVER = upver, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/luvit/luv/releases/download/$UPVER/luv-$UPVER.tar.gz" \
-			-o "luv-$UPVER.tar.gz"
-		echo "$SHA512  luv-$UPVER.tar.gz" | sha512sum -c -
-		tar -xf "luv-$UPVER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { UPVER = upver } }
 
 function build()
 	-- Options follow Arch Linux's libluv: the shared library linked to the

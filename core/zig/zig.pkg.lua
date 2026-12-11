@@ -39,6 +39,12 @@ metadata({
 		commands = { "zig" },
 		hints = { dnf = "zig", pacman = "zig" },
 	},
+	sources = {
+		{
+			url = "https://ziglang.org/download/" .. version .. "/zig-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -48,7 +54,6 @@ dependencies({
 				required = {
 					"zoi:@core/llvm22:clang",
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/llvm22:lld",
 					"zoi:@core/llvm22",
@@ -67,19 +72,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://ziglang.org/download/$VER/zig-$VER.tar.xz" -o "zig-$VER.tar.xz"
-		echo "$SHA512  zig-$VER.tar.xz" | sha512sum -c -
-		tar -xf "zig-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux: against the shared LLVM 22 libraries, for a baseline

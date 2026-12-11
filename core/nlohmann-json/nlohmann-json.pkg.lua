@@ -28,6 +28,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "cpp", "library", "json", "header-only" },
+	sources = {
+		{
+			url = "https://github.com/nlohmann/json/archive/v" .. version .. "/nlohmann_json-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -36,7 +42,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -48,17 +53,12 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- Upstream fixes after the release, as Arch Linux applies them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/nlohmann/json/archive/v$VER/nlohmann_json-$VER.tar.gz" \
-			-o "nlohmann_json-$VER.tar.gz"
-		echo "$SHA512  nlohmann_json-$VER.tar.gz" | sha512sum -c -
-		tar -xf "nlohmann_json-$VER.tar.gz"
 		cd "json-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/0001-provide-fallback-for-missing-char8_t-support.patch"
 		patch -Np1 -i "$PKGLUADIR/patches/0002-fix-conversion-to-std-optional.patch"

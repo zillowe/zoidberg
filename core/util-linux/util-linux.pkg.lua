@@ -173,6 +173,24 @@ metadata({
 		"${usrroot}/etc/pam.d/su-l",
 	},
 	tags = { "c", "cli", "library", "system" },
+	sources = {
+		-- kernel.org signs the uncompressed tar.
+		{
+			url = {
+				"https://cdn.kernel.org/pub/linux/utils/util-linux/v" .. (version:match("^(%d+%.%d+)")) .. "/util-linux-" .. version .. ".tar.xz",
+				"https://www.kernel.org/pub/linux/utils/util-linux/v" .. (version:match("^(%d+%.%d+)")) .. "/util-linux-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/pub/linux/utils/util-linux/v" .. (version:match("^(%d+%.%d+)")) .. "/util-linux-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = {
+				"https://cdn.kernel.org/pub/linux/utils/util-linux/v" .. (version:match("^(%d+%.%d+)")) .. "/util-linux-" .. version .. ".tar.sign",
+				"https://www.kernel.org/pub/linux/utils/util-linux/v" .. (version:match("^(%d+%.%d+)")) .. "/util-linux-" .. version .. ".tar.sign",
+				"https://mirrors.kernel.org/pub/linux/utils/util-linux/v" .. (version:match("^(%d+%.%d+)")) .. "/util-linux-" .. version .. ".tar.sign",
+			},
+			sig_decompressed = true,
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -182,7 +200,6 @@ dependencies({
 				required = {
 					"zoi:@core/asciidoctor",
 					"zoi:@core/bison",
-					"zoi:@core/curl",
 					"zoi:@core/cryptsetup",
 					"zoi:@core/diffutils",
 					"zoi:@core/file",
@@ -251,37 +268,8 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, SHA512 = sha512, SERIES = version:match("^(%d+%.%d+)") },
+	env = { VER = version, SERIES = version:match("^(%d+%.%d+)") },
 }
-
-function prepare()
-	local tarball = "util-linux-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/linux/utils/util-linux/v$SERIES" \
-				"https://www.kernel.org/pub/linux/utils/util-linux/v$SERIES" \
-				"https://mirrors.kernel.org/pub/linux/utils/util-linux/v$SERIES"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "util-linux-$VER.tar.xz"
-		fetch "util-linux-$VER.tar.sign"
-		echo "$SHA512  util-linux-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	-- kernel.org signs the uncompressed tar.
-	cmd([[xz -dk "util-linux-$VER.tar.xz"]], opts)
-	local tar = tarball:gsub("%.xz$", "")
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tar, tar .. ".sign", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "util-linux-$VER.tar.xz"]], opts)
-end
 
 function build()
 	cmd(

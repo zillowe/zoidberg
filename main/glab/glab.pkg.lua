@@ -30,6 +30,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "go", "cli", "gitlab", "git" },
+	sources = {
+		{
+			url = "https://gitlab.com/gitlab-org/cli/-/archive/v" .. version .. "/cli-v" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -72,22 +78,11 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		GOFLAGS = "-buildmode=pie -trimpath -mod=readonly -modcacherw",
 	},
 }
 
 function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://gitlab.com/gitlab-org/cli/-/archive/v$VER/cli-v$VER.tar.gz" \
-			-o "cli-v$VER.tar.gz"
-		echo "$SHA512  cli-v$VER.tar.gz" | sha512sum -c -
-		tar -xf "cli-v$VER.tar.gz"
-	]],
-		opts
-	)
 	-- Fetches the Go modules into the build directory, so that build()
 	-- needs no network.
 	cmd(

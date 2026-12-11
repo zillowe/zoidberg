@@ -48,6 +48,12 @@ metadata({
 		hints = { dnf = "python3.14-libs", pacman = "python" },
 	},
 	tags = { "c", "runtime", "interpreter", "python" },
+	sources = {
+		{
+			url = "https://www.python.org/ftp/python/" .. version .. "/Python-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -58,7 +64,6 @@ dependencies({
 					-- No bluez-libs (Arch Linux's, for AF_BLUETOOTH sockets):
 					-- Parlex has no BlueZ.
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/expat",
 					"zoi:@core/gcc",
 					"zoi:@core/gdbm",
@@ -105,22 +110,12 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, SHA512 = sha512, PYVER = version:match("^(%d+%.%d+)") },
+	env = { VER = version, PYVER = version:match("^(%d+%.%d+)") },
 }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://www.python.org/ftp/python/$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "Python-$VER.tar.xz"
-		echo "$SHA512  Python-$VER.tar.xz" | sha512sum -c -
-		tar -xf "Python-$VER.tar.xz"
 		cd "Python-$VER"
 
 		# Use the system expat and libmpdec, not the copies in the tarball.

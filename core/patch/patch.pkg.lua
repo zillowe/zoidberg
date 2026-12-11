@@ -34,6 +34,18 @@ metadata({
 		hints = { dnf = "patch", pacman = "patch" },
 	},
 	tags = { "c", "cli", "diff", "patch" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/patch/patch-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/patch/patch-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/patch/patch-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +55,6 @@ dependencies({
 				required = {
 					-- Arch packaging assumes the base-devel group
 					"zoi:@core/attr",
-					"zoi:@core/curl",
 					"zoi:@core/ed",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
@@ -62,33 +73,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "patch-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/patch" \
-				"https://mirrors.kernel.org/gnu/patch" \
-				"https://ftp.gnu.org/gnu/patch"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "patch-$VER.tar.xz"
-		fetch "patch-$VER.tar.xz.sig"
-		echo "$SHA512  patch-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "patch-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

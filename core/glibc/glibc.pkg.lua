@@ -75,6 +75,18 @@ metadata({
 		"${usrroot}/etc/tunables.conf",
 		"${usrroot}/etc/tunables.conf.d/shstk.conf",
 	},
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/glibc/glibc-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/glibc/glibc-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/glibc/glibc-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -82,7 +94,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/patch",
 					"zoi:@core/python",
 					"zoi:@core/gcc",
@@ -120,36 +131,9 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "glibc-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		# prepare() runs again for every sub-package in the same build
-		# directory; download, unpack and patch only once.
-		if [ -f "glibc-$VER/.zoi-prepared" ]; then
-			exit 0
-		fi
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/glibc" \
-				"https://mirrors.kernel.org/gnu/glibc" \
-				"https://ftp.gnu.org/gnu/glibc"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "glibc-$VER.tar.xz"
-		fetch "glibc-$VER.tar.xz.sig"
-		echo "$SHA512  glibc-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	cmd(
 		[[
 		# prepare() runs again for every sub-package in the same build
@@ -157,7 +141,6 @@ function prepare()
 		if [ -f "glibc-$VER/.zoi-prepared" ]; then
 			exit 0
 		fi
-		tar -xf "glibc-$VER.tar.xz"
 		cd "glibc-$VER"
 		# Fixes from the release/2.44/master branch made after the release
 		patch -Np1 -i "$PKGLUADIR/patches/0001-backports-from-release-2.44-master.patch"

@@ -32,6 +32,15 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "c", "cli", "pipeline", "progress" },
+	sources = {
+		{
+			url = "https://www.ivarch.com/programs/sources/pv-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			-- Upstream publishes the detached signature as .tar.gz.txt.
+			sig = "https://www.ivarch.com/programs/sources/pv-" .. version .. ".tar.gz.txt",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -39,7 +48,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/tar",
@@ -66,32 +74,7 @@ end
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { DEST = stage_root(), VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "pv-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://www.ivarch.com/programs/sources"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$2" && return 0
-			done
-			return 1
-		}
-		fetch "pv-$VER.tar.gz" "pv-$VER.tar.gz"
-		# Upstream publishes the detached signature as .tar.gz.txt.
-		fetch "pv-$VER.tar.gz.txt" "pv-$VER.tar.gz.asc"
-		echo "$SHA512  pv-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "pv-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { DEST = stage_root(), VER = version } }
 
 function build()
 	-- As Arch Linux's PKGBUILD, plus upstream's test suite.

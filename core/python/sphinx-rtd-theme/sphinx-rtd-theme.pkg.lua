@@ -25,6 +25,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "python", "library", "sphinx", "theme" },
+	sources = {
+		{
+			url = "https://files.pythonhosted.org/packages/source/s/sphinx-rtd-theme/sphinx_rtd_theme-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -32,7 +38,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -54,16 +59,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "sphinx_rtd_theme-" .. version } }
+local opts = { check = true, env = { VER = version, TOP = "sphinx_rtd_theme-" .. version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://files.pythonhosted.org/packages/source/s/sphinx-rtd-theme/sphinx_rtd_theme-$VER.tar.gz" \
-			-o "sphinx_rtd_theme-$VER.tar.gz"
-		echo "$SHA512  sphinx_rtd_theme-$VER.tar.gz" | sha512sum -c -
-		tar -xf "sphinx_rtd_theme-$VER.tar.gz"
 		# As Arch Linux: drop the upper bound on docutils.
 		sed -i 's/docutils >0.18,<0.23/docutils >0.18/' "$TOP/setup.cfg"
 	]],

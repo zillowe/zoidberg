@@ -37,6 +37,12 @@ metadata({
 		hints = { dnf = "libvterm", pacman = "libvterm" },
 	},
 	tags = { "c", "library", "terminal" },
+	sources = {
+		{
+			url = "https://launchpad.net/libvterm/trunk/v" .. series .. "/+download/libvterm-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +51,6 @@ dependencies({
 			source = {
 				required = {
 					-- libtool links the library.
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					-- Generates the character tables.
@@ -65,21 +70,8 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, SERIES = series, SHA512 = sha512 },
+	env = { VER = version, SERIES = series },
 }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://launchpad.net/libvterm/trunk/v$SERIES/+download/libvterm-$VER.tar.gz" \
-			-o "libvterm-$VER.tar.gz"
-		echo "$SHA512  libvterm-$VER.tar.gz" | sha512sum -c -
-		tar -xf "libvterm-$VER.tar.gz"
-	]],
-		opts
-	)
-end
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD.

@@ -35,6 +35,12 @@ metadata({
 	},
 	provides = { "libjsoncpp.so" },
 	tags = { "cpp", "library", "json" },
+	sources = {
+		{
+			url = "https://github.com/open-source-parsers/jsoncpp/archive/" .. version .. "/jsoncpp-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +48,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
@@ -62,16 +67,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/open-source-parsers/jsoncpp/archive/$VER/jsoncpp-$VER.tar.gz" \
-			-o "jsoncpp-$VER.tar.gz"
-		echo "$SHA512  jsoncpp-$VER.tar.gz" | sha512sum -c -
-		tar -xf "jsoncpp-$VER.tar.gz"
 		echo "$VER" > "jsoncpp-$VER/version"
 	]],
 		opts

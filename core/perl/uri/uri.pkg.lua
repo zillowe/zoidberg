@@ -26,6 +26,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "perl", "library", "uri" },
+	sources = {
+		{
+			url = "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/URI-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -33,7 +39,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/make",
 					"zoi:@core/perl",
 					"zoi:@core/perl/mime-base32",
@@ -51,20 +56,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://cpan.metacpan.org/authors/id/O/OA/OALDERS/URI-$VER.tar.gz" \
-			-o "URI-$VER.tar.gz"
-		echo "$SHA512  URI-$VER.tar.gz" | sha512sum -c -
-		tar -xf "URI-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

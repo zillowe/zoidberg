@@ -44,6 +44,16 @@ metadata({
 	sub_packages = { "main", "static", "minizip" },
 	main_subs = { "main" },
 	tags = { "c", "library", "compression" },
+	sources = {
+		{
+			url = {
+				"https://zlib.net/zlib-" .. version .. ".tar.xz",
+				"https://zlib.net/fossils/zlib-" .. version .. ".tar.xz",
+				"https://github.com/madler/zlib/releases/download/v" .. version .. "/zlib-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -53,7 +63,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
@@ -92,24 +101,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://zlib.net" \
-				"https://zlib.net/fossils" \
-				"https://github.com/madler/zlib/releases/download/v$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "zlib-$VER.tar.xz"
-		echo "$SHA512  zlib-$VER.tar.xz" | sha512sum -c -
-		tar -xf "zlib-$VER.tar.xz"
-
 		# minizip ships only configure.ac/Makefile.am, so it is bootstrapped
 		# here; the top-level configure is a hand-written script.
 		cd "zlib-$VER/contrib/minizip"

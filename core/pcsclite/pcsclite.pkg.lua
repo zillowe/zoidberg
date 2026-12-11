@@ -42,6 +42,14 @@ metadata({
 		hints = { dnf = "pcsc-lite-libs", pacman = "pcsclite" },
 	},
 	tags = { "c", "library", "smartcard", "security" },
+	sources = {
+		{
+			url = "https://pcsclite.apdu.fr/files/pcsc-lite-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -49,7 +57,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
 					"zoi:@core/meson",
@@ -75,25 +82,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "pcsc-lite-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		base="https://pcsclite.apdu.fr/files"
-		curl -sSfL --retry 3 --retry-all-errors "$base/pcsc-lite-$VER.tar.xz" -o "pcsc-lite-$VER.tar.xz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/pcsc-lite-$VER.tar.xz.asc" -o "pcsc-lite-$VER.tar.xz.asc"
-		echo "$SHA512  pcsc-lite-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "pcsc-lite-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD, without polkit (not in Zoidberg

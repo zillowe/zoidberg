@@ -35,6 +35,12 @@ metadata({
 		hints = { dnf = "rpcgen", pacman = "rpcsvc-proto" },
 	},
 	tags = { "c", "cli", "rpc", "headers" },
+	sources = {
+		{
+			url = "https://github.com/thkukuk/rpcsvc-proto/releases/download/v" .. version .. "/rpcsvc-proto-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +48,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -58,23 +63,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "rpcsvc-proto-" .. version } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://github.com/thkukuk/rpcsvc-proto/releases/download/v$VER/rpcsvc-proto-$VER.tar.xz" -o "rpcsvc-proto-$VER.tar.xz"
-		echo "$SHA512  rpcsvc-proto-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "rpcsvc-proto-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "rpcsvc-proto-" .. version } }
 
 function build()
 	cmd(

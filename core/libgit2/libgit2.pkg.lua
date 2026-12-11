@@ -46,6 +46,12 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "git" },
+	sources = {
+		{
+			url = "https://github.com/libgit2/libgit2/archive/v" .. version .. "/libgit2-v" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -54,7 +60,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libssh2",
 					"zoi:@core/llhttp",
@@ -83,20 +88,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/libgit2/libgit2/archive/v$VER/libgit2-v$VER.tar.gz" \
-			-o "libgit2-v$VER.tar.gz"
-		echo "$SHA512  libgit2-v$VER.tar.gz" | sha512sum -c -
-		tar -xf "libgit2-v$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD: system PCRE2 for regular

@@ -33,6 +33,14 @@ metadata({
 		hints = { dnf = "libzstd", apt = "libzstd1", pacman = "zstd", zypper = "libzstd1" },
 	},
 	tags = { "c", "library", "cli", "compression" },
+	sources = {
+		{
+			url = "https://github.com/facebook/zstd/releases/download/v" .. version .. "/zstd-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -41,7 +49,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/lz4",
 					"zoi:@core/ninja",
@@ -66,32 +73,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "zstd-" .. version .. ".tar.gz"
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://github.com/facebook/zstd/releases/download/v$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "zstd-$VER.tar.gz"
-		fetch "zstd-$VER.tar.gz.sig"
-		echo "$SHA512  zstd-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "zstd-$VER.tar.gz"
 		cd "zstd-$VER"
 		# As Arch Linux: the tests link the shared library.
 		sed '/if(ZSTD_BUILD_TESTS AND NOT ZSTD_BUILD_STATIC)/,/endif()/d' \

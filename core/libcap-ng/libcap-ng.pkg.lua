@@ -43,6 +43,13 @@ metadata({
 	sub_packages = { "main", "python" },
 	main_subs = { "main" },
 	tags = { "c", "library", "cli", "capabilities", "security" },
+	sources = {
+		{
+			url = "https://github.com/stevegrubb/libcap-ng/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "libcap-ng-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -53,7 +60,6 @@ dependencies({
 					-- Arch packaging assumes the base-devel group
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
@@ -88,16 +94,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/stevegrubb/libcap-ng/archive/refs/tags/v$VER.tar.gz" \
-			-o "libcap-ng-$VER.tar.gz"
-		echo "$SHA512  libcap-ng-$VER.tar.gz" | sha512sum -c -
-		tar -xf "libcap-ng-$VER.tar.gz"
 		cd "libcap-ng-$VER"
 		# The tag archive ships no configure script; NEWS is required by automake
 		touch NEWS

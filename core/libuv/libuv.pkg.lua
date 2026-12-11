@@ -42,6 +42,14 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "async-io", "event-loop" },
+	sources = {
+		{
+			url = "https://dist.libuv.org/dist/v" .. version .. "/libuv-v" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".sign",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -50,7 +58,6 @@ dependencies({
 			source = {
 				required = {
 					-- autoconf, automake and libtool for autogen.sh
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					-- Builds the man page.
@@ -70,28 +77,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "libuv-v" .. version .. ".tar.gz"
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://dist.libuv.org/dist/v$VER/libuv-v$VER.tar.gz" \
-			-o "libuv-v$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://dist.libuv.org/dist/v$VER/libuv-v$VER.tar.gz.sign" \
-			-o "libuv-v$VER.tar.gz.sign"
-		echo "$SHA512  libuv-v$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sign", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "libuv-v$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD. (Arch also drops two tests that

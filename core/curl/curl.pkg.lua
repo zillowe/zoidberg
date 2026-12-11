@@ -49,6 +49,21 @@ metadata({
 	sub_packages = { "main", "compat", "gnutls" },
 	main_subs = { "main" },
 	tags = { "c", "cli", "library", "networking", "http" },
+	sources = {
+		{
+			url = {
+				"https://curl.se/download/curl-" .. version .. ".tar.xz",
+				"https://github.com/curl/curl/releases/download/curl-"
+					.. (version:gsub("%.", "_"))
+					.. "/curl-"
+					.. version
+					.. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -116,43 +131,7 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	-- prepare() runs again for every sub-package in the same build
-	-- directory; download, verify and unpack only once.
-	if UTILS.FS.exists(BUILD_DIR .. "/curl-" .. version .. "/.zoi-prepared") then
-		return
-	end
-	local tarball = "curl-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://curl.se/download" \
-				"https://github.com/curl/curl/releases/download/curl-$(echo "$VER" | tr . _)"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "curl-$VER.tar.xz"
-		fetch "curl-$VER.tar.xz.asc"
-		echo "$SHA512  curl-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "curl-$VER.tar.xz"
-		touch "curl-$VER/.zoi-prepared"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- build() runs again for every sub-package in the same build directory;

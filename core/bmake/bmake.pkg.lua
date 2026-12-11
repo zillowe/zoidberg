@@ -39,6 +39,12 @@ metadata({
 		hints = { dnf = "bmake", pacman = "bmake" },
 	},
 	tags = { "c", "build-tool", "make" },
+	sources = {
+		{
+			url = "https://www.crufty.net/ftp/pub/sjg/bmake-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -48,7 +54,6 @@ dependencies({
 				required = {
 					-- The unit tests boot-strap runs (varname-dot-make-jobs) use bc.
 					"zoi:@core/bc",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -64,23 +69,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "bmake" } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://www.crufty.net/ftp/pub/sjg/bmake-$VER.tar.gz" -o "bmake-$VER.tar.gz"
-		echo "$SHA512  bmake-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "bmake-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "bmake" } }
 
 function build()
 	cmd(

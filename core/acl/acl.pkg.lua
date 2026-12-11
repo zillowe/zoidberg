@@ -35,6 +35,17 @@ metadata({
 		hints = { dnf = "libacl", pacman = "acl" },
 	},
 	tags = { "c", "library", "cli", "filesystem", "acl" },
+	sources = {
+		{
+			url = {
+				"https://download.savannah.nongnu.org/releases/acl/acl-" .. version .. ".tar.xz",
+				"https://download-mirror.savannah.gnu.org/releases/acl/acl-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +54,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/attr",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/make",
@@ -58,32 +68,7 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "acl-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://download.savannah.nongnu.org/releases/acl" \
-				"https://download-mirror.savannah.gnu.org/releases/acl"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "acl-$VER.tar.xz"
-		fetch "acl-$VER.tar.xz.sig"
-		echo "$SHA512  acl-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "acl-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

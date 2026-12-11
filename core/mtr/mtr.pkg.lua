@@ -37,6 +37,13 @@ metadata({
 		hints = { dnf = "mtr", pacman = "mtr" },
 	},
 	tags = { "c", "cli", "networking", "diagnostics" },
+	sources = {
+		{
+			url = "https://github.com/traviscross/mtr/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "mtr-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +53,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/jansson",
 					"zoi:@core/libcap",
@@ -85,16 +91,11 @@ hooks({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/traviscross/mtr/archive/refs/tags/v$VER.tar.gz" \
-			-o "mtr-$VER.tar.gz"
-		echo "$SHA512  mtr-$VER.tar.gz" | sha512sum -c -
-		tar -xf "mtr-$VER.tar.gz"
 		cd "mtr-$VER"
 		# As Arch Linux: the archive has no generated configure, and the
 		# version comes from .tarball-version outside a git checkout.

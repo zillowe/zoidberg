@@ -33,6 +33,14 @@ metadata({
 		hints = { dnf = "hicolor-icon-theme", pacman = "hicolor-icon-theme" },
 	},
 	tags = { "data", "icons", "theme" },
+	sources = {
+		{
+			url = "https://icon-theme.freedesktop.org/releases/hicolor-icon-theme-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -40,7 +48,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 				},
@@ -51,27 +58,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "hicolor-icon-theme-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		base="https://icon-theme.freedesktop.org/releases"
-		curl -sSfL --retry 3 --retry-all-errors "$base/hicolor-icon-theme-$VER.tar.xz" \
-			-o "hicolor-icon-theme-$VER.tar.xz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/hicolor-icon-theme-$VER.tar.xz.asc" \
-			-o "hicolor-icon-theme-$VER.tar.xz.asc"
-		echo "$SHA512  hicolor-icon-theme-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "hicolor-icon-theme-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (arch-meson defaults).

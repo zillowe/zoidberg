@@ -37,6 +37,15 @@ metadata({
 		hints = { dnf = "perl-interpreter", pacman = "perl" },
 	},
 	tags = { "c", "runtime", "interpreter", "perl" },
+	sources = {
+		{
+			url = {
+				"https://www.cpan.org/src/5.0/perl-" .. version .. ".tar.xz",
+				"https://cpan.metacpan.org/src/5.0/perl-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +53,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libxcrypt",
 					"zoi:@core/make",
@@ -65,22 +73,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, BASEVER = baseversion, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version, BASEVER = baseversion } }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://www.cpan.org/src/5.0" \
-				"https://cpan.metacpan.org/src/5.0"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "perl-$VER.tar.xz"
-		echo "$SHA512  perl-$VER.tar.xz" | sha512sum -c -
-		tar -xf "perl-$VER.tar.xz"
 		cd "perl-$VER"
 
 		# Fix regex super-linear cache countdown before the 64-bit cleanup:

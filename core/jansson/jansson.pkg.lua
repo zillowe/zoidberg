@@ -36,6 +36,12 @@ metadata({
 		hints = { dnf = "jansson", pacman = "jansson" },
 	},
 	tags = { "c", "library", "json" },
+	sources = {
+		{
+			url = "https://github.com/akheron/jansson/releases/download/v" .. version .. "/jansson-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +50,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/tar",
@@ -61,20 +66,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/akheron/jansson/releases/download/v$VER/jansson-$VER.tar.bz2" \
-			-o "jansson-$VER.tar.bz2"
-		echo "$SHA512  jansson-$VER.tar.bz2" | sha512sum -c -
-		tar -xf "jansson-$VER.tar.bz2"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Arch keeps the static library (options=(staticlibs)) and builds it with

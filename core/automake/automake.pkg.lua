@@ -39,6 +39,18 @@ metadata({
 		hints = { dnf = "automake", pacman = "automake" },
 	},
 	tags = { "perl", "build-tool", "autoconf" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/automake/automake-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/automake/automake-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/automake/automake-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -47,7 +59,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/autoconf",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -65,34 +76,11 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "automake-" .. version .. ".tar.xz"
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/automake" \
-				"https://mirrors.kernel.org/gnu/automake" \
-				"https://ftp.gnu.org/gnu/automake"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "automake-$VER.tar.xz"
-		fetch "automake-$VER.tar.xz.sig"
-		echo "$SHA512  automake-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "automake-$VER.tar.xz"
 		cd "automake-$VER"
 
 		# Make tarballs from automake-generated `make dist` reproducible

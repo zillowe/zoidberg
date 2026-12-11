@@ -82,6 +82,23 @@ metadata({
 		"${usrroot}/etc/e2scrub.conf",
 	},
 	tags = { "c", "cli", "filesystem", "ext4" },
+	sources = {
+		{
+			url = {
+				"https://cdn.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v" .. version .. "/e2fsprogs-" .. version .. ".tar.xz",
+				"https://www.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v" .. version .. "/e2fsprogs-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v" .. version .. "/e2fsprogs-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = {
+				"https://cdn.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v" .. version .. "/e2fsprogs-" .. version .. ".tar.sign",
+				"https://www.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v" .. version .. "/e2fsprogs-" .. version .. ".tar.sign",
+				"https://mirrors.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v" .. version .. "/e2fsprogs-" .. version .. ".tar.sign",
+			},
+			sig_decompressed = true,
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -89,7 +106,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/fuse3",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -122,7 +138,7 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- prepare() runs again for every sub-package in the same build
@@ -130,33 +146,8 @@ function prepare()
 	if UTILS.FS.exists(BUILD_DIR .. "/e2fsprogs-" .. version .. "/.zoi-prepared") then
 		return
 	end
-	local tarball = "e2fsprogs-" .. version .. ".tar.xz"
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://cdn.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v$VER" \
-				"https://www.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v$VER" \
-				"https://mirrors.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "e2fsprogs-$VER.tar.xz"
-		fetch "e2fsprogs-$VER.tar.sign"
-		echo "$SHA512  e2fsprogs-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[xz -dkf "e2fsprogs-$VER.tar.xz"]], opts)
-	local tar = tarball:gsub("%.xz$", "")
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tar, tar .. ".sign", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "e2fsprogs-$VER.tar.xz"
 		cd "e2fsprogs-$VER"
 		# Remove the unnecessary init.d directory
 		sed -i '/init\.d/s|^|#|' misc/Makefile.in

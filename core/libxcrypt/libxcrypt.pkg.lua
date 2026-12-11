@@ -41,6 +41,14 @@ metadata({
 	sub_packages = { "main", "compat" },
 	main_subs = { "main" },
 	tags = { "c", "library", "password", "crypto" },
+	sources = {
+		{
+			url = "https://github.com/besser82/libxcrypt/releases/download/v" .. version .. "/libxcrypt-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -49,7 +57,6 @@ dependencies({
 			source = {
 				required = {
 					-- Arch packaging assumes the base-devel group
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/perl",
@@ -81,31 +88,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "libxcrypt-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://github.com/besser82/libxcrypt/releases/download/v$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libxcrypt-$VER.tar.xz"
-		fetch "libxcrypt-$VER.tar.xz.asc"
-		echo "$SHA512  libxcrypt-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "libxcrypt-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- GCC 16 with glibc's C23 strchr() flags -Wdiscarded-qualifiers in the

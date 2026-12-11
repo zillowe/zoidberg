@@ -35,6 +35,13 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "cpp", "cli", "archive", "compression" },
+	sources = {
+		{
+			url = "https://github.com/ip7z/7zip/releases/download/" .. version .. "/7z" .. flatver .. "-src.tar.xz",
+			sha512 = sha512,
+			extract = false,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +49,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					-- Assembles the x86-64 optimised codecs (MY_ASM=uasm).
@@ -76,16 +82,12 @@ end
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { DEST = stage_root(), VER = version, FLATVER = flatver, SHA512 = sha512 },
+	env = { DEST = stage_root(), VER = version, FLATVER = flatver },
 }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/ip7z/7zip/releases/download/$VER/7z$FLATVER-src.tar.xz" \
-			-o "7z$FLATVER-src.tar.xz"
-		echo "$SHA512  7z$FLATVER-src.tar.xz" | sha512sum -c -
 		mkdir -p "7zip-$VER"
 		tar -xf "7z$FLATVER-src.tar.xz" -C "7zip-$VER"
 	]],

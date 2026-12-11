@@ -34,6 +34,18 @@ metadata({
 		hints = { dnf = "which", pacman = "which" },
 	},
 	tags = { "c", "cli" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/which/which-" .. version .. ".tar.gz",
+				"https://mirrors.kernel.org/gnu/which/which-" .. version .. ".tar.gz",
+				"https://ftp.gnu.org/gnu/which/which-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -41,7 +53,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/tar",
@@ -59,33 +70,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "which-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/which" \
-				"https://mirrors.kernel.org/gnu/which" \
-				"https://ftp.gnu.org/gnu/which"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "which-$VER.tar.gz"
-		fetch "which-$VER.tar.gz.sig"
-		echo "$SHA512  which-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "which-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

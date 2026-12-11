@@ -43,6 +43,15 @@ metadata({
 		hints = { dnf = "libisofs", pacman = "libisofs" },
 	},
 	tags = { "c", "library", "iso" },
+	sources = {
+		-- Arch Linux builds from the release-$TARVER git tag and runs
+		-- autoreconf; upstream's release tarball of that version ships the
+		-- generated build system instead.
+		{
+			url = "https://files.libburnia-project.org/releases/libisofs-" .. tarball_version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -51,7 +60,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/acl",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/zlib",
@@ -72,24 +80,8 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, BASEVER = base_version, TARVER = tarball_version, SHA512 = sha512 },
+	env = { VER = version, BASEVER = base_version, TARVER = tarball_version },
 }
-
-function prepare()
-	-- Arch Linux builds from the release-$TARVER git tag and runs
-	-- autoreconf; upstream's release tarball of that version ships the
-	-- generated build system instead.
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://files.libburnia-project.org/releases/libisofs-$TARVER.tar.gz" \
-			-o "libisofs-$TARVER.tar.gz"
-		echo "$SHA512  libisofs-$TARVER.tar.gz" | sha512sum -c -
-		tar -xf "libisofs-$TARVER.tar.gz"
-	]],
-		opts
-	)
-end
 
 function build()
 	cmd(

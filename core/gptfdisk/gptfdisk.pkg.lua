@@ -38,6 +38,15 @@ metadata({
 		hints = { dnf = "gdisk", pacman = "gptfdisk" },
 	},
 	tags = { "c++", "cli", "partitioning", "gpt", "disk" },
+	sources = {
+		{
+			url = {
+				"https://downloads.sourceforge.net/project/gptfdisk/gptfdisk/" .. version .. "/gptfdisk-" .. version .. ".tar.gz",
+				"https://sourceforge.net/projects/gptfdisk/files/gptfdisk/" .. version .. "/gptfdisk-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +54,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/ncurses",
@@ -69,22 +77,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://downloads.sourceforge.net/project/gptfdisk/gptfdisk/$VER" \
-				"https://sourceforge.net/projects/gptfdisk/files/gptfdisk/$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "gptfdisk-$VER.tar.gz"
-		echo "$SHA512  gptfdisk-$VER.tar.gz" | sha512sum -c -
-		tar -xf "gptfdisk-$VER.tar.gz"
 		# As Arch Linux: ncurses' headers are in /usr/include, not in an
 		# ncursesw subdirectory.
 		# https://sourceforge.net/p/gptfdisk/discussion/939590/thread/bc29ca06f8/

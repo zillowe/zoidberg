@@ -8,6 +8,8 @@ local sha512 = "f7885d35c99c1c5daef845b6db80eb5246d19b1c9b6d58336ccc19abe7fdb149
 -- carlson's 88ACE9B29196305BA9947552F1BA225C0223B187 signs others; its key
 -- would then be committed instead).
 local signing_key = "86CD3297749375BCF8206715F54FE648088335A9"
+-- The release's signed checksums (hashes.asc).
+local sums_sha512 = "54a3892e1fcc7759642d898ba2c8a7cc96dec2351299e2d27bcb0419e3906c7ec98d87234b677e80d02245d3de957bc6b0531f63439b01fc403b21d9d317a420"
 
 metadata({
 	name = "git-lfs",
@@ -36,6 +38,18 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "go", "git", "cli" },
+	sources = {
+		{
+			url = "https://github.com/git-lfs/git-lfs/releases/download/v" .. version .. "/git-lfs-v" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+		-- Clear-signed; Zoi checks only detached signatures, so prepare()
+		-- checks this one.
+		{
+			url = "https://github.com/git-lfs/git-lfs/releases/download/v" .. version .. "/hashes.asc",
+			sha512 = sums_sha512,
+		},
+	},
 })
 
 dependencies({
@@ -89,10 +103,6 @@ function prepare()
 	local tarball = "git-lfs-v" .. version .. ".tar.gz"
 	cmd(
 		[[
-		base="https://github.com/git-lfs/git-lfs/releases/download/v$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/git-lfs-v$VER.tar.gz" -o "git-lfs-v$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/hashes.asc" -o hashes.asc
-		echo "$SHA512  git-lfs-v$VER.tar.gz" | sha512sum -c -
 		# Splits the cleartext-signed checksums into the signed text (without
 		# dash-escaping or the final line break) and a detached signature.
 		awk -v body=hashes.txt -v sig=hashes.txt.sig '
@@ -111,7 +121,6 @@ function prepare()
 	if not verifySignature("hashes.txt", "hashes.txt.sig", key) then
 		error("bad upstream signature on the checksums of " .. tarball)
 	end
-	cmd([[tar -xf "git-lfs-v$VER.tar.gz"]], opts)
 	-- As Arch Linux: vendors the Go modules (here, in prepare() so that
 	-- build() needs no network).
 	cmd(

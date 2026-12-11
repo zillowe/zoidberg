@@ -62,6 +62,13 @@ metadata({
 	sub_packages = { "main", "cli" },
 	main_subs = { "main" },
 	tags = { "c", "library", "tree-sitter", "parser" },
+	sources = {
+		{
+			url = "https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "tree-sitter-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -113,7 +120,7 @@ end
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { DEST = stage_root(), VER = version, SHA512 = sha512 },
+	env = { DEST = stage_root(), VER = version },
 }
 
 function prepare()
@@ -121,11 +128,6 @@ function prepare()
 	-- below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v$VER.tar.gz" \
-			-o "tree-sitter-$VER.tar.gz"
-		echo "$SHA512  tree-sitter-$VER.tar.gz" | sha512sum -c -
-		tar -xf "tree-sitter-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "tree-sitter-$VER/crates/cli"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

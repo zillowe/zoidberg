@@ -26,6 +26,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "python", "library", "template" },
+	sources = {
+		{
+			url = "https://files.pythonhosted.org/packages/source/j/jinja2/jinja2-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -33,7 +39,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -52,20 +57,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "jinja2-" .. version } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://files.pythonhosted.org/packages/source/j/jinja2/jinja2-$VER.tar.gz" \
-			-o "jinja2-$VER.tar.gz"
-		echo "$SHA512  jinja2-$VER.tar.gz" | sha512sum -c -
-		tar -xf "jinja2-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "jinja2-" .. version } }
 
 function build()
 	cmd(

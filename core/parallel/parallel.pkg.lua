@@ -39,6 +39,12 @@ metadata({
 		hints = { dnf = "parallel", pacman = "parallel" },
 	},
 	tags = { "perl", "cli", "parallel" },
+	sources = {
+		{
+			url = "https://ftpmirror.gnu.org/gnu/parallel/parallel-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +52,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/make",
 					"zoi:@core/patch",
 					"zoi:@core/perl",
@@ -64,19 +69,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "parallel-" .. version } }
+local opts = { check = true, env = { VER = version, TOP = "parallel-" .. version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://ftpmirror.gnu.org/gnu/parallel/parallel-$VER.tar.bz2" -o "parallel-$VER.tar.bz2"
-		echo "$SHA512  parallel-$VER.tar.bz2" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "parallel-$VER.tar.bz2"
 		# Arch Linux's patches, from patches/.
 		patch -d "$TOP" -Np1 -i "$PKGLUADIR/patches/0001-remove-citation-things.patch"
 	]],

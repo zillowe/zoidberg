@@ -38,6 +38,12 @@ metadata({
 		hints = { dnf = "python3-pip", pacman = "python-pip" },
 	},
 	tags = { "python", "cli", "packaging" },
+	sources = {
+		{
+			url = "https://files.pythonhosted.org/packages/source/p/pip/pip-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -63,20 +69,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://files.pythonhosted.org/packages/source/p/pip/pip-$VER.tar.gz" \
-			-o "pip-$VER.tar.gz"
-		echo "$SHA512  pip-$VER.tar.gz" | sha512sum -c -
-		tar -xf "pip-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

@@ -34,6 +34,13 @@ metadata({
 		hints = { dnf = "python3-sphinx", pacman = "python-sphinx" },
 	},
 	tags = { "python", "cli", "documentation", "sphinx" },
+	sources = {
+		{
+			url = "https://github.com/sphinx-doc/sphinx/archive/v" .. version .. ".tar.gz",
+			name = "sphinx-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -41,7 +48,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -91,16 +97,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "sphinx-" .. version } }
+local opts = { check = true, env = { VER = version, TOP = "sphinx-" .. version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/sphinx-doc/sphinx/archive/v$VER.tar.gz" \
-			-o "sphinx-$VER.tar.gz"
-		echo "$SHA512  sphinx-$VER.tar.gz" | sha512sum -c -
-		tar -xf "sphinx-$VER.tar.gz"
 		# As Gentoo: no network access while building the man pages.
 		sed -i -e 's:^intersphinx_mapping:disabled_&:' "$TOP/doc/conf.py"
 	]],

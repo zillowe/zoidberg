@@ -39,6 +39,17 @@ metadata({
 	provides = { "libfreetype.so" },
 	backup = { "${usrroot}/etc/profile.d/freetype2.sh" },
 	tags = { "c", "library", "font" },
+	sources = {
+		{
+			url = {
+				"https://download-mirror.savannah.gnu.org/releases/freetype/freetype-" .. version .. ".tar.xz",
+				"https://download.savannah.gnu.org/releases/freetype/freetype-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -48,7 +59,6 @@ dependencies({
 				required = {
 					"zoi:@core/brotli",
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
@@ -71,35 +81,13 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "freetype-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://download-mirror.savannah.gnu.org/releases/freetype" \
-				"https://download.savannah.gnu.org/releases/freetype"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "freetype-$VER.tar.xz"
-		fetch "freetype-$VER.tar.xz.sig"
-		echo "$SHA512  freetype-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Arch Linux's patches: the table validation modules, subpixel
 	-- rendering, and long PCF family names.
 	cmd(
 		[[
-		tar -xf "freetype-$VER.tar.xz"
 		cd "freetype-$VER"
 		for p in "$PKGLUADIR"/patches/*.patch; do
 			patch -Np1 -i "$p"

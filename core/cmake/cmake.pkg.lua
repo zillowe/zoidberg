@@ -1,8 +1,10 @@
 local version = ZOI.VERSION or "4.5.1"
 -- Upstream signs a SHA-256 list of the release files rather than each file;
--- the recipe checks that signature, the tarball against the list, and this
--- hash.
+-- the recipe checks that signature, the tarball against the list, and both
+-- pinned hashes.
 local sha512 = "f1c1eeece7cad3ac92632460528a0d2fb53e3a4cc2c06dfabe9e237c5e337db637463a3418567f4b0a31278f7a65c3a5f0904e2e181a2b3477205444f59e6ee0"
+-- The signed SHA-256 list of this release.
+local sums_sha512 = "40794f910ded0a5e615ca61e42e052a13036b8751e91da2922b78f4f9bd48370848aaeb74b13c8239acb2003fd06ef352a5765941465a9ea0e0cd9cfecfa407c"
 -- Release signing key (Brad King), CMake's release manager; listed as a
 -- valid key by Arch Linux.
 local signing_key = "CBA23971357C2E6590D9EFD3EC8FEF3A7BFB4EDA"
@@ -39,6 +41,19 @@ metadata({
 		hints = { dnf = "cmake", pacman = "cmake" },
 	},
 	tags = { "cpp", "build-tool", "cmake" },
+	sources = {
+		{
+			url = "https://github.com/Kitware/CMake/releases/download/v" .. version .. "/cmake-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			keep = true,
+		},
+		{
+			url = "https://github.com/Kitware/CMake/releases/download/v" .. version .. "/cmake-" .. version .. "-SHA-256.txt",
+			sha512 = sums_sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -87,28 +102,14 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local sums = "cmake-" .. version .. "-SHA-256.txt"
-	cmd(
-		[[
-		base="https://github.com/Kitware/CMake/releases/download/v$VER"
-		for f in "cmake-$VER.tar.gz" "cmake-$VER-SHA-256.txt" "cmake-$VER-SHA-256.txt.asc"; do
-			curl -sSfL --retry 3 --retry-all-errors "$base/$f" -o "$f"
-		done
-		echo "$SHA512  cmake-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(sums, sums .. ".asc", key) then
-		error("bad upstream signature on " .. sums)
-	end
+	-- The pinned tarball is also the one the signed list names.
 	cmd(
 		[[
 		grep -E "  cmake-$VER\.tar\.gz$" "cmake-$VER-SHA-256.txt" | sha256sum -c -
-		tar -xf "cmake-$VER.tar.gz"
+		rm "cmake-$VER.tar.gz"
 	]],
 		opts
 	)

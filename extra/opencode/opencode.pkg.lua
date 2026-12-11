@@ -56,6 +56,13 @@ metadata({
 	-- Not ZoiOS-only: a compiled Bun program, which runs on other systems too. There,
 	-- the host provides its ZoiOS-only dependencies (their compat tables).
 	tags = { "ai", "agent", "cli", "tui", "coding" },
+	sources = {
+		{
+			url = "https://github.com/anomalyco/opencode/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "opencode-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -97,17 +104,10 @@ local opts = {
 }
 
 function prepare()
-	local tarball = "opencode-" .. version .. ".tar.gz"
-	UTILS.DOWNLOAD(
-		"https://github.com/anomalyco/opencode/archive/refs/tags/v" .. version .. ".tar.gz",
-		tarball,
-		"sha512-" .. sha512
-	)
 	-- The npm dependencies, exactly as bun.lock pins them, without running
 	-- their install scripts (as Arch Linux).
 	cmd(
 		[[
-		tar -xf "opencode-$VER.tar.gz"
 		export BUN_INSTALL_CACHE_DIR="$PWD/bun-cache"
 		cd "opencode-$VER"
 		bun install --frozen-lockfile --ignore-scripts

@@ -26,6 +26,18 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "data", "certificates", "tls" },
+	sources = {
+		{
+			url = "https://ftp.mozilla.org/pub/security/nss/releases/NSS_"
+				.. (version:gsub("%.", "_"))
+				.. "_RTM/src/nss-"
+				.. version
+				.. ".tar.gz",
+			sha512 = sha512,
+			-- prepare() takes only the files it needs out of it.
+			extract = false,
+		},
+	},
 })
 
 dependencies({
@@ -33,7 +45,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/openssl",
 					"zoi:@core/python",
 				},
@@ -42,16 +53,11 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		tag="NSS_$(printf '%s' "$VER" | tr . _)_RTM"
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://ftp.mozilla.org/pub/security/nss/releases/$tag/src/nss-$VER.tar.gz" \
-			-o "nss-$VER.tar.gz"
-		echo "$SHA512  nss-$VER.tar.gz" | sha512sum -c -
 		# Only the root list and its version header are needed.
 		mkdir -p certs
 		tar -xzf "nss-$VER.tar.gz" -C certs --strip-components=5 \

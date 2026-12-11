@@ -48,6 +48,18 @@ metadata({
 		"${usrroot}/etc/pam.d/vmtoolsd",
 	},
 	tags = { "c", "daemon", "vmware", "virtualization", "guest" },
+	sources = {
+		{
+			url = "https://github.com/vmware/open-vm-tools/releases/download/stable-"
+				.. version
+				.. "/open-vm-tools-"
+				.. version
+				.. "-"
+				.. build_number
+				.. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -56,7 +68,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bash",
-					"zoi:@core/curl",
 					"zoi:@core/fuse3",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
@@ -101,19 +112,13 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { VER = version, BUILD = build_number, SHA512 = sha512 },
+	env = { VER = version, BUILD = build_number },
 }
 local srcdir = "open-vm-tools-" .. version .. "-" .. build_number
 
 function prepare()
 	cmd(
 		[[
-		tarball="open-vm-tools-$VER-$BUILD.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/vmware/open-vm-tools/releases/download/stable-$VER/$tarball" \
-			-o "$tarball"
-		echo "$SHA512  $tarball" | sha512sum -c -
-		tar -xf "$tarball"
 		cd "open-vm-tools-$VER-$BUILD"
 		# 0001: Arch Linux's fix for GCC 16 and C23 (const strchr() results,
 		#       GLib's g_free macro). The patch is made against the git tree,

@@ -52,6 +52,14 @@ metadata({
 	},
 	backup = { "${usrroot}/etc/rhashrc" },
 	tags = { "c", "library", "cli", "hash" },
+	sources = {
+		{
+			url = "https://github.com/rhash/RHash/archive/v" .. version .. "/rhash-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = "https://github.com/rhash/RHash/releases/download/v" .. version .. "/v" .. version .. ".tar.gz.asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -59,7 +67,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -75,28 +82,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "rhash-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/rhash/RHash/archive/v$VER/rhash-$VER.tar.gz" \
-			-o "rhash-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/rhash/RHash/releases/download/v$VER/v$VER.tar.gz.asc" \
-			-o "rhash-$VER.tar.gz.asc"
-		echo "$SHA512  rhash-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "rhash-$VER.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

@@ -63,6 +63,14 @@ metadata({
 		"${usrroot}/etc/iptables/iptables.rules",
 	},
 	tags = { "c", "cli", "library", "firewall", "networking" },
+	sources = {
+		{
+			url = "https://www.netfilter.org/projects/iptables/files/iptables-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -70,7 +78,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libmnl",
 					"zoi:@core/libnetfilter_conntrack",
@@ -109,7 +116,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- prepare() runs again for every sub-package in the same build
@@ -117,29 +124,8 @@ function prepare()
 	if UTILS.FS.exists(BUILD_DIR .. "/iptables-" .. version .. "/.zoi-prepared") then
 		return
 	end
-	local tarball = "iptables-" .. version .. ".tar.xz"
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://www.netfilter.org/projects/iptables/files"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "iptables-$VER.tar.xz"
-		fetch "iptables-$VER.tar.xz.sig"
-		echo "$SHA512  iptables-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "iptables-$VER.tar.xz"
 		cd "iptables-$VER"
 		# Use Arch Linux (and Zoidberg) paths in iptables-apply. Touches only
 		# the script and its man page source, so no autoreconf is needed.

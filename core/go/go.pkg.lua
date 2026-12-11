@@ -39,6 +39,14 @@ metadata({
 	-- As Arch Linux: GCC's Go front end also installs go and gofmt.
 	conflicts = { "gcc:gcc-go" },
 	tags = { "go", "compiler", "toolchain" },
+	sources = {
+		{
+			url = "https://go.dev/dl/go" .. version .. ".src.tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +54,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					-- Go is built with Go (GOROOT_BOOTSTRAP).
 					"zoi:@core/go",
@@ -63,24 +70,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "go" .. version .. ".src.tar.gz"
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://go.dev/dl/go$VER.src.tar.gz" -o "go$VER.src.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "https://go.dev/dl/go$VER.src.tar.gz.asc" -o "go$VER.src.tar.gz.asc"
-		echo "$SHA512  go$VER.src.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "go$VER.src.tar.gz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux.

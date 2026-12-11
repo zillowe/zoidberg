@@ -71,6 +71,12 @@ metadata({
 		},
 	},
 	tags = { "c", "daemon", "networking", "wireless" },
+	sources = {
+		{
+			url = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/releases/" .. version .. "/downloads/NetworkManager-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -80,7 +86,6 @@ dependencies({
 				required = {
 					"zoi:@core/audit",
 					"zoi:@core/bash-completion",
-					"zoi:@core/curl",
 					"zoi:@core/dbus",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
@@ -171,7 +176,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 -- The files Arch Linux moves from networkmanager to libnm.
 local libs_files = [[
@@ -186,11 +191,6 @@ local libs_files = [[
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/releases/$VER/downloads/NetworkManager-$VER.tar.xz" \
-			-o "NetworkManager-$VER.tar.xz"
-		echo "$SHA512  NetworkManager-$VER.tar.xz" | sha512sum -c -
-		tar -xf "NetworkManager-$VER.tar.xz"
 		cd "NetworkManager-$VER"
 		# Upstream's fix for the unit tests with GLib >= 2.89.3, as Arch Linux.
 		patch -Np1 -i "$PKGLUADIR/patches/0001-libnm-glib-aux-rename-_s1-variable-to-avoid-shadowing.patch"

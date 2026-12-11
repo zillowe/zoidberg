@@ -48,6 +48,14 @@ metadata({
 		hints = { dnf = "cracklib", pacman = "cracklib" },
 	},
 	tags = { "c", "library", "password", "security" },
+	sources = {
+		{
+			url = "https://github.com/cracklib/cracklib/releases/download/v" .. version .. "/cracklib-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -55,7 +63,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/tar",
@@ -75,27 +82,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "cracklib-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		base="https://github.com/cracklib/cracklib/releases/download/v$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/cracklib-$VER.tar.xz" \
-			-o "cracklib-$VER.tar.xz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/cracklib-$VER.tar.xz.asc" \
-			-o "cracklib-$VER.tar.xz.asc"
-		echo "$SHA512  cracklib-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "cracklib-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (the Python bindings are not

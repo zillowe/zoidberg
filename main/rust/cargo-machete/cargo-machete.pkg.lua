@@ -29,6 +29,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "rust", "cargo", "cli" },
+	sources = {
+		{
+			url = "https://static.crates.io/crates/cargo-machete/cargo-machete-" .. version .. ".crate",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -68,7 +74,6 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 	},
 }
 
@@ -77,10 +82,6 @@ function prepare()
 	-- below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://static.crates.io/crates/cargo-machete/cargo-machete-$VER.crate" \
-			-o "cargo-machete-$VER.crate"
-		echo "$SHA512  cargo-machete-$VER.crate" | sha512sum -c -
 		tar -xf "cargo-machete-$VER.crate"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "cargo-machete-$VER"

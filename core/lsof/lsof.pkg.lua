@@ -36,6 +36,14 @@ metadata({
 		hints = { dnf = "lsof", pacman = "lsof" },
 	},
 	tags = { "c", "cli", "system", "process" },
+	sources = {
+		-- The release tarball (Arch Linux builds GitHub's archive of the tag and
+		-- so runs autoreconf; the release tarball ships its configure).
+		{
+			url = "https://github.com/lsof-org/lsof/releases/download/" .. version .. "/lsof-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +51,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					-- soelim, for the manual page.
 					"zoi:@core/groff",
@@ -65,22 +72,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	-- The release tarball (Arch Linux builds GitHub's archive of the tag and
-	-- so runs autoreconf; the release tarball ships its configure).
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/lsof-org/lsof/releases/download/$VER/lsof-$VER.tar.gz" \
-			-o "lsof-$VER.tar.gz"
-		echo "$SHA512  lsof-$VER.tar.gz" | sha512sum -c -
-		tar -xf "lsof-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD, plus upstream's test suite.

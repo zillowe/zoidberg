@@ -45,6 +45,13 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "runtime", "jit", "lua" },
+	sources = {
+		{
+			url = "https://github.com/LuaJIT/LuaJIT/archive/" .. commit .. ".tar.gz",
+			name = "LuaJIT-" .. commit .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -52,7 +59,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -71,17 +77,12 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { COMMIT = commit, SHA512 = sha512, RELVER = relver },
+	env = { COMMIT = commit, RELVER = relver },
 }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/LuaJIT/LuaJIT/archive/$COMMIT.tar.gz" \
-			-o "LuaJIT-$COMMIT.tar.gz"
-		echo "$SHA512  LuaJIT-$COMMIT.tar.gz" | sha512sum -c -
-		tar -xf "LuaJIT-$COMMIT.tar.gz"
 		# As Arch Linux: the version must match the packaged commit.
 		test "$RELVER" = "$(cat "LuaJIT-$COMMIT/.relver")"
 	]],

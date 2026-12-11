@@ -35,6 +35,14 @@ metadata({
 		hints = { dnf = "pcre2-utf16 pcre2-utf32 pcre2", pacman = "pcre2" },
 	},
 	tags = { "c", "library", "regex" },
+	sources = {
+		{
+			url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-" .. version .. "/pcre2-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +51,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/readline",
@@ -65,32 +72,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "pcre2-" .. version .. ".tar.bz2"
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://github.com/PCRE2Project/pcre2/releases/download/pcre2-$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "pcre2-$VER.tar.bz2"
-		fetch "pcre2-$VER.tar.bz2.sig"
-		echo "$SHA512  pcre2-$VER.tar.bz2" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "pcre2-$VER.tar.bz2"
 		cd "pcre2-$VER"
 		# Extract licenses (the release tarball bundles sljit in deps/sljit)
 		cp -v deps/sljit/LICENSE ../BSD-2-Clause.txt

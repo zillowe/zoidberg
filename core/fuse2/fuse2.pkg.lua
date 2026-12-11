@@ -39,6 +39,14 @@ metadata({
 		hints = { dnf = "fuse-libs", pacman = "fuse2" },
 	},
 	tags = { "c", "library", "filesystem", "fuse" },
+	sources = {
+		{
+			url = "https://github.com/libfuse/libfuse/releases/download/fuse-" .. version .. "/fuse-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -47,7 +55,6 @@ dependencies({
 			source = {
 				required = {
 					-- autoconf, automake, libtool and gettext for autoreconf
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -66,28 +73,13 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "fuse-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		base="https://github.com/libfuse/libfuse/releases/download/fuse-$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/fuse-$VER.tar.gz" -o "fuse-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/fuse-$VER.tar.gz.asc" -o "fuse-$VER.tar.gz.asc"
-		echo "$SHA512  fuse-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Arch Linux's patches: detect glibc 2.34's closefrom() and include
 	-- <linux/types.h> in fuse_kernel.h.
 	cmd(
 		[[
-		tar -xf "fuse-$VER.tar.gz"
 		cd "fuse-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/conditionally-define-closefrom.patch"
 		patch -Np1 -i "$PKGLUADIR/patches/clean-includes.patch"

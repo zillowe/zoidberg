@@ -58,6 +58,12 @@ metadata({
 	main_subs = { "main" },
 	provides = { "libruby.so" },
 	tags = { "c", "runtime", "interpreter", "ruby" },
+	sources = {
+		{
+			url = "https://cache.ruby-lang.org/pub/ruby/" .. (version:gsub("%.[^.]*$", "")) .. "/ruby-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -65,7 +71,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gdbm",
 					"zoi:@core/gmp",
@@ -103,21 +108,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		series="${VER%.*}"
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://cache.ruby-lang.org/pub/ruby/$series/ruby-$VER.tar.xz" \
-			-o "ruby-$VER.tar.xz"
-		echo "$SHA512  ruby-$VER.tar.xz" | sha512sum -c -
-		tar -xf "ruby-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux, with YJIT (built with Rust). The RDoc/ri documentation

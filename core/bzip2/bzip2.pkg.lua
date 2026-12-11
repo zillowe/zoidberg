@@ -36,6 +36,17 @@ metadata({
 		hints = { dnf = "bzip2-libs", pacman = "bzip2" },
 	},
 	tags = { "c", "library", "cli", "compression" },
+	sources = {
+		{
+			url = {
+				"https://mirrors.kernel.org/sourceware/bzip2/bzip2-" .. version .. ".tar.gz",
+				"https://sourceware.org/pub/bzip2/bzip2-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +54,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/sed",
@@ -59,33 +69,11 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "bzip2-" .. version .. ".tar.gz"
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://mirrors.kernel.org/sourceware/bzip2" \
-				"https://sourceware.org/pub/bzip2"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "bzip2-$VER.tar.gz"
-		fetch "bzip2-$VER.tar.gz.sig"
-		echo "$SHA512  bzip2-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "bzip2-$VER.tar.gz"
 		cd "bzip2-$VER"
 		cp "$PKGLUADIR/files/bzip2.pc" bzip2.pc
 		sed "s|@VERSION@|$VER|" -i bzip2.pc

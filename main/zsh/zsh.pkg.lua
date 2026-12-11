@@ -38,6 +38,17 @@ metadata({
 		"${usrroot}/etc/zsh/zprofile",
 	},
 	tags = { "c", "shell", "zsh" },
+	sources = {
+		{
+			url = {
+				"https://www.zsh.org/pub/zsh-" .. version .. ".tar.xz",
+				"https://downloads.sourceforge.net/project/zsh/zsh/" .. version .. "/zsh-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +57,6 @@ dependencies({
 			source = {
 				required = {
 					-- autoconf and automake for autoreconf
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gdbm",
 					"zoi:@core/libcap",
@@ -85,36 +95,14 @@ hooks({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "zsh-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://www.zsh.org/pub" \
-				"https://downloads.sourceforge.net/project/zsh/zsh/$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "zsh-$VER.tar.xz"
-		fetch "zsh-$VER.tar.xz.asc"
-		echo "$SHA512  zsh-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- As Arch Linux: Linux paths in completions and no completions for
 	-- other systems. Arch also regenerates the documentation with yodl;
 	-- as Gentoo, the man pages the release ships are installed instead.
 	cmd(
 		[[
-		tar -xf "zsh-$VER.tar.xz"
 		cd "zsh-$VER"
 
 		sed -i 's#/usr/share/keymaps#/usr/share/kbd/keymaps#g' Completion/Unix/Command/_loadkeys

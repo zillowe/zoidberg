@@ -35,6 +35,12 @@ metadata({
 	},
 	backup = { "${usrroot}/etc/quotagrpadmins", "${usrroot}/etc/quotatab", "${usrroot}/etc/warnquota.conf" },
 	tags = { "c", "cli", "filesystem", "quota" },
+	sources = {
+		{
+			url = "https://downloads.sourceforge.net/sourceforge/linuxquota/quota-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +48,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/dbus",
 					"zoi:@core/e2fsprogs",
 					"zoi:@core/gcc",
@@ -70,23 +75,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "quota-" .. version } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors "https://downloads.sourceforge.net/sourceforge/linuxquota/quota-$VER.tar.gz" -o "quota-$VER.tar.gz"
-		echo "$SHA512  quota-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd(
-		[[
-		tar -xf "quota-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "quota-" .. version } }
 
 function build()
 	cmd(

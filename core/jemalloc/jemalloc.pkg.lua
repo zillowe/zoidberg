@@ -39,6 +39,12 @@ metadata({
 		hints = { dnf = "jemalloc", pacman = "jemalloc" },
 	},
 	tags = { "c", "library", "memory-allocator" },
+	sources = {
+		{
+			url = "https://github.com/jemalloc/jemalloc/releases/download/" .. version .. "/jemalloc-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -47,7 +53,6 @@ dependencies({
 			source = {
 				required = {
 					-- autoconf for autoreconf, as Arch Linux runs it
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -68,16 +73,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/jemalloc/jemalloc/releases/download/$VER/jemalloc-$VER.tar.bz2" \
-			-o "jemalloc-$VER.tar.bz2"
-		echo "$SHA512  jemalloc-$VER.tar.bz2" | sha512sum -c -
-		tar -xf "jemalloc-$VER.tar.bz2"
 		cd "jemalloc-$VER"
 		autoreconf -fi
 	]],

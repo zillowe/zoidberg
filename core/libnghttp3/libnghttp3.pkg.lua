@@ -37,6 +37,12 @@ metadata({
 		hints = { dnf = "libnghttp3", pacman = "libnghttp3" },
 	},
 	tags = { "c", "library", "http", "networking" },
+	sources = {
+		{
+			url = "https://github.com/ngtcp2/nghttp3/releases/download/v" .. version .. "/nghttp3-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +50,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/tar",
@@ -62,20 +67,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/ngtcp2/nghttp3/releases/download/v$VER/nghttp3-$VER.tar.xz" \
-			-o "nghttp3-$VER.tar.xz"
-		echo "$SHA512  nghttp3-$VER.tar.xz" | sha512sum -c -
-		tar -xf "nghttp3-$VER.tar.xz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

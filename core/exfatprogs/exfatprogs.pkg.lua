@@ -51,6 +51,14 @@ metadata({
 		hints = { dnf = "exfatprogs", pacman = "exfatprogs" },
 	},
 	tags = { "c", "cli", "filesystem", "exfat" },
+	sources = {
+		{
+			url = "https://github.com/exfatprogs/exfatprogs/releases/download/" .. version .. "/exfatprogs-" .. version .. ".tar.xz",
+			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -58,7 +66,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
@@ -75,25 +82,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "exfatprogs-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		base="https://github.com/exfatprogs/exfatprogs/releases/download/$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/exfatprogs-$VER.tar.xz" -o "exfatprogs-$VER.tar.xz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/exfatprogs-$VER.tar.xz.asc" -o "exfatprogs-$VER.tar.xz.asc"
-		echo "$SHA512  exfatprogs-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "exfatprogs-$VER.tar.xz"]], opts)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD. The release tarball ships

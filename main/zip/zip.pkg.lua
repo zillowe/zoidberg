@@ -37,6 +37,12 @@ metadata({
 		hints = { dnf = "zip", pacman = "zip" },
 	},
 	tags = { "c", "cli", "zip", "archive" },
+	sources = {
+		{
+			url = "https://downloads.sourceforge.net/infozip/zip" .. flatver .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +51,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -62,19 +67,9 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { FLATVER = flatver, SHA512 = sha512 } }
+local opts = { check = true, env = { FLATVER = flatver } }
 
 function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://downloads.sourceforge.net/infozip/zip$FLATVER.tar.gz" \
-			-o "zip$FLATVER.tar.gz"
-		echo "$SHA512  zip$FLATVER.tar.gz" | sha512sum -c -
-		tar -xf "zip$FLATVER.tar.gz"
-	]],
-		opts
-	)
 	-- As Arch Linux: the build flags reach the Makefile, the C89 code
 	-- builds as gnu89, and the Fedora and Debian fixes Arch applies
 	-- (patches/, checked against Arch's sha256sums). The linker flags are

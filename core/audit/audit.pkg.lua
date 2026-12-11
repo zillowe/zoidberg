@@ -93,6 +93,13 @@ metadata({
 		},
 	},
 	tags = { "c", "daemon", "library", "security", "audit" },
+	sources = {
+		{
+			url = "https://github.com/linux-audit/audit-userspace/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "audit-userspace-v" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -102,7 +109,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/krb5",
 					"zoi:@core/libcap-ng",
@@ -161,7 +167,7 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 -- Files Arch moves out of audit into audispd-plugins and audispd-plugins-zos
 -- (relative to the install root).
@@ -207,11 +213,6 @@ function prepare()
 	end
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/linux-audit/audit-userspace/archive/refs/tags/v$VER.tar.gz" \
-			-o "audit-userspace-v$VER.tar.gz"
-		echo "$SHA512  audit-userspace-v$VER.tar.gz" | sha512sum -c -
-		tar -xf "audit-userspace-v$VER.tar.gz"
 		cd "audit-userspace-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/audit-4.1.2-executable_paths.patch"
 		autoreconf -fiv

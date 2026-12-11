@@ -26,6 +26,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "python", "library", "timezone" },
+	sources = {
+		{
+			url = "https://files.pythonhosted.org/packages/source/p/pytz/pytz-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -33,7 +39,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -53,16 +58,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "pytz-" .. version } }
+local opts = { check = true, env = { VER = version, TOP = "pytz-" .. version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://files.pythonhosted.org/packages/source/p/pytz/pytz-$VER.tar.gz" \
-			-o "pytz-$VER.tar.gz"
-		echo "$SHA512  pytz-$VER.tar.gz" | sha512sum -c -
-		tar -xf "pytz-$VER.tar.gz"
 		patch -d "$TOP" -Np2 -i "$PKGLUADIR/patches/0001-use-the-system-zoneinfo.patch"
 		# As Arch Linux: use the system time zone data (@core/tzdata).
 		rm -r "$TOP/pytz/zoneinfo"

@@ -34,6 +34,12 @@ metadata({
 		"${usrroot}/etc/fuse.conf",
 	},
 	tags = { "data", "fuse", "filesystem" },
+	sources = {
+		{
+			url = "https://github.com/libfuse/libfuse/releases/download/fuse-" .. version .. "/fuse-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -41,7 +47,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/tar",
 				},
 			},
@@ -51,20 +56,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/libfuse/libfuse/releases/download/fuse-$VER/fuse-$VER.tar.gz" \
-			-o "fuse-$VER.tar.gz"
-		echo "$SHA512  fuse-$VER.tar.gz" | sha512sum -c -
-		tar -xf "fuse-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function package()
 	cmd(

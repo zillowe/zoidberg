@@ -36,6 +36,13 @@ metadata({
 		"${usrroot}/etc/xdg/fastfetch/config.jsonc",
 	},
 	tags = { "c", "cli", "system-info", "fetch" },
+	sources = {
+		{
+			url = "https://github.com/fastfetch-cli/fastfetch/archive/refs/tags/" .. version .. ".tar.gz",
+			name = "fastfetch-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +51,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
@@ -89,21 +95,8 @@ end
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { DEST = stage_root(), VER = version, SHA512 = sha512 },
+	env = { DEST = stage_root(), VER = version },
 }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/fastfetch-cli/fastfetch/archive/refs/tags/$VER.tar.gz" \
-			-o "fastfetch-$VER.tar.gz"
-		echo "$SHA512  fastfetch-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	cmd([[tar -xf "fastfetch-$VER.tar.gz"]], opts)
-end
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD, except that yyjson is the copy

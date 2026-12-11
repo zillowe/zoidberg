@@ -36,6 +36,15 @@ metadata({
 		hints = { dnf = "file-libs", pacman = "file" },
 	},
 	tags = { "c", "cli", "library", "file-type" },
+	sources = {
+		{
+			url = {
+				"https://astron.com/pub/file/file-" .. version .. ".tar.gz",
+				"https://ftp.astron.com/pub/file/file-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +53,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/libseccomp",
@@ -70,26 +78,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://astron.com/pub/file" \
-				"https://ftp.astron.com/pub/file"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "file-$VER.tar.gz"
-		echo "$SHA512  file-$VER.tar.gz" | sha512sum -c -
-		tar -xf "file-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

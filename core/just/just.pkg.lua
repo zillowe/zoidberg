@@ -32,6 +32,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "rust", "cli", "build-tool", "task-runner" },
+	sources = {
+		{
+			url = "https://static.crates.io/crates/just/just-" .. version .. ".crate",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -67,15 +73,12 @@ end
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { DEST = stage_root(), VER = version, SHA512 = sha512 },
+	env = { DEST = stage_root(), VER = version },
 }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://static.crates.io/crates/just/just-$VER.crate" -o "just-$VER.crate"
-		echo "$SHA512  just-$VER.crate" | sha512sum -c -
 		tar -xf "just-$VER.crate"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "just-$VER"

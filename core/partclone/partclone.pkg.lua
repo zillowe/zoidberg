@@ -53,6 +53,12 @@ metadata({
 		hints = { dnf = "partclone", pacman = "partclone" },
 	},
 	tags = { "c", "cli", "backup", "filesystem", "imaging" },
+	sources = {
+		{
+			url = "https://github.com/Thomas-Tsai/partclone/releases/download/" .. version .. "/partclone-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -62,7 +68,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/e2fsprogs",
 					"zoi:@core/gcc",
@@ -103,20 +108,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/Thomas-Tsai/partclone/releases/download/$VER/partclone-$VER.tar.gz" \
-			-o "partclone-$VER.tar.gz"
-		echo "$SHA512  partclone-$VER.tar.gz" | sha512sum -c -
-		tar -xf "partclone-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- The release tarball ships no configure script, so it is generated

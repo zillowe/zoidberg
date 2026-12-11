@@ -35,6 +35,17 @@ metadata({
 		hints = { dnf = "debugedit", pacman = "debugedit" },
 	},
 	tags = { "c", "cli", "elf", "debug" },
+	sources = {
+		{
+			url = {
+				"https://mirrors.kernel.org/sourceware/debugedit/" .. version .. "/debugedit-" .. version .. ".tar.xz",
+				"https://sourceware.org/ftp/debugedit/" .. version .. "/debugedit-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +55,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/elfutils",
 					"zoi:@core/gcc",
 					"zoi:@core/help2man",
@@ -70,30 +80,9 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "debugedit-" .. version .. ".tar.xz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://mirrors.kernel.org/sourceware/debugedit/$VER" \
-				"https://sourceware.org/ftp/debugedit/$VER"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "debugedit-$VER.tar.xz"
-		fetch "debugedit-$VER.tar.xz.sig"
-		echo "$SHA512  debugedit-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- The patches turn configure's hard errors on a missing dwz and a
 	-- missing gdb-add-index into warnings, so configure has to be
 	-- regenerated. Zoidberg has no gdb (Arch Linux makes debugedit depend
@@ -101,7 +90,6 @@ function prepare()
 	-- reports its absence itself.
 	cmd(
 		[[
-		tar -xf "debugedit-$VER.tar.xz"
 		cd "debugedit-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/remove-dwz.patch"
 		patch -Np1 -i "$PKGLUADIR/patches/optional-gdb-add-index.patch"

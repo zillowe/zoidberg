@@ -27,6 +27,13 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "c", "library", "lua", "msgpack" },
+	sources = {
+		{
+			url = "https://github.com/libmpack/libmpack-lua/archive/" .. version .. ".tar.gz",
+			name = "libmpack-lua-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -34,7 +41,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libmpack",
 					"zoi:@core/lua51",
@@ -53,19 +59,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/libmpack/libmpack-lua/archive/$VER.tar.gz" -o "libmpack-lua-$VER.tar.gz"
-		echo "$SHA512  libmpack-lua-$VER.tar.gz" | sha512sum -c -
-		tar -xf "libmpack-lua-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux's lua51-mpack: against the system libmpack.

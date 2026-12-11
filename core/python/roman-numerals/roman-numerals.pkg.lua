@@ -26,6 +26,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "python", "library", "text" },
+	sources = {
+		{
+			url = "https://files.pythonhosted.org/packages/source/r/roman-numerals/roman_numerals-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -33,7 +39,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -51,20 +56,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512, TOP = "roman_numerals-" .. version } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://files.pythonhosted.org/packages/source/r/roman-numerals/roman_numerals-$VER.tar.gz" \
-			-o "roman_numerals-$VER.tar.gz"
-		echo "$SHA512  roman_numerals-$VER.tar.gz" | sha512sum -c -
-		tar -xf "roman_numerals-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version, TOP = "roman_numerals-" .. version } }
 
 function build()
 	cmd(

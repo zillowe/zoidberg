@@ -36,6 +36,12 @@ metadata({
 		hints = { dnf = "zram-generator", pacman = "zram-generator" },
 	},
 	tags = { "rust", "systemd", "zram", "swap" },
+	sources = {
+		{
+			url = "https://static.crates.io/crates/zram-generator/zram-generator-" .. version .. ".crate",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -67,16 +73,12 @@ dependencies({
 -- NOMAN: the man pages are not made with ronn (see build()).
 local opts = {
 	check = true,
-	env = { VER = version, SHA512 = sha512, NOMAN = "1" },
+	env = { VER = version, NOMAN = "1" },
 }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://static.crates.io/crates/zram-generator/zram-generator-$VER.crate" \
-			-o "zram-generator-$VER.crate"
-		echo "$SHA512  zram-generator-$VER.crate" | sha512sum -c -
 		tar -xf "zram-generator-$VER.crate"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "zram-generator-$VER"

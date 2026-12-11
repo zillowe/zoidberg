@@ -33,6 +33,19 @@ metadata({
 		hints = { dnf = "gmp gmp-c++", pacman = "gmp" },
 	},
 	tags = { "c", "library", "math" },
+	sources = {
+		{
+			-- gmplib.org is not always reachable from CI; fall back to GNU mirrors.
+			url = {
+				"https://gmplib.org/download/gmp/gmp-" .. version .. ".tar.xz",
+				"https://ftpmirror.gnu.org/gnu/gmp/gmp-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/gmp/gmp-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +56,6 @@ dependencies({
 					-- Arch packaging assumes the base-devel group
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/m4",
@@ -66,35 +78,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	local tarball = "gmp-" .. version .. ".tar.xz"
 	cmd(
 		[[
-		# gmplib.org is not always reachable from CI; fall back to GNU mirrors
-		fetch() {
-			for base in \
-				"https://gmplib.org/download/gmp" \
-				"https://ftpmirror.gnu.org/gnu/gmp" \
-				"https://mirrors.kernel.org/gnu/gmp"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "gmp-$VER.tar.xz"
-		fetch "gmp-$VER.tar.xz.sig"
-		echo "$SHA512  gmp-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd(
-		[[
-		tar -xf "gmp-$VER.tar.xz"
 		cd "gmp-$VER"
 		# Fix build with GCC 15 (upstream changeset 8e7bb4ae7a18). It changes
 		# acinclude.m4, so configure has to be regenerated.

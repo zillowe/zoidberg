@@ -48,6 +48,12 @@ metadata({
 		"${usrroot}/etc/odbcinst.ini",
 	},
 	tags = { "c", "library", "database", "odbc" },
+	sources = {
+		{
+			url = "https://github.com/lurcher/unixODBC/releases/download/v" .. version .. "/unixODBC-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -57,7 +63,6 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
@@ -80,18 +85,13 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- As Arch Linux, the build system is regenerated with the host's
 	-- autotools.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/lurcher/unixODBC/releases/download/v$VER/unixODBC-$VER.tar.gz" \
-			-o "unixODBC-$VER.tar.gz"
-		echo "$SHA512  unixODBC-$VER.tar.gz" | sha512sum -c -
-		tar -xf "unixODBC-$VER.tar.gz"
 		cd "unixODBC-$VER"
 		autoreconf -vfi
 	]],

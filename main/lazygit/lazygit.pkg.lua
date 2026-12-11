@@ -32,6 +32,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "go", "git", "tui" },
+	sources = {
+		{
+			url = "https://github.com/jesseduffield/lazygit/archive/v" .. version .. "/lazygit-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -72,22 +78,11 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		GOFLAGS = "-buildmode=pie -trimpath -mod=readonly -modcacherw -x -v",
 	},
 }
 
 function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/jesseduffield/lazygit/archive/v$VER/lazygit-$VER.tar.gz" \
-			-o "lazygit-$VER.tar.gz"
-		echo "$SHA512  lazygit-$VER.tar.gz" | sha512sum -c -
-		tar -xf "lazygit-$VER.tar.gz"
-	]],
-		opts
-	)
 	-- Fetches the Go modules into the build directory (-mod=readonly builds
 	-- from the module cache, not the bundled vendor directory), so that
 	-- build() needs no network.

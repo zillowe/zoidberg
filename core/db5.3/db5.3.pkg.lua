@@ -31,6 +31,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "c", "library", "database" },
+	sources = {
+		{
+			url = "https://download.oracle.com/berkeley-db/db-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -39,7 +45,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/autoconf",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
@@ -61,7 +66,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- Arch Linux's patches, in Arch's order (upstream and distribution
@@ -70,11 +75,6 @@ function prepare()
 	-- upstream's script, since the patches change the autoconf macros.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://download.oracle.com/berkeley-db/db-$VER.tar.gz" \
-			-o "db-$VER.tar.gz"
-		echo "$SHA512  db-$VER.tar.gz" | sha512sum -c -
-		tar -xf "db-$VER.tar.gz"
 		cd "db-$VER"
 		cp /usr/share/autoconf/build-aux/config.guess \
 			/usr/share/autoconf/build-aux/config.sub dist/

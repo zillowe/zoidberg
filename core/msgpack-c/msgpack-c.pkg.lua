@@ -35,6 +35,13 @@ metadata({
 		hints = { dnf = "msgpack-c", pacman = "msgpack-c" },
 	},
 	tags = { "c", "library", "msgpack", "serialization" },
+	sources = {
+		{
+			url = "https://github.com/msgpack/msgpack-c/archive/c-" .. version .. ".tar.gz",
+			name = "msgpack-c-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +50,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -59,20 +65,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/msgpack/msgpack-c/archive/c-$VER.tar.gz" \
-			-o "msgpack-c-$VER.tar.gz"
-		echo "$SHA512  msgpack-c-$VER.tar.gz" | sha512sum -c -
-		tar -xf "msgpack-c-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD, except that the tests (which

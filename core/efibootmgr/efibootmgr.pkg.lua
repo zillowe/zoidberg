@@ -39,6 +39,12 @@ metadata({
 		hints = { dnf = "efibootmgr", pacman = "efibootmgr" },
 	},
 	tags = { "c", "cli", "efi", "boot" },
+	sources = {
+		{
+			url = "https://github.com/rhboot/efibootmgr/releases/download/" .. version .. "/efibootmgr-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +52,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/efivar",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -65,20 +70,7 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/rhboot/efibootmgr/releases/download/$VER/efibootmgr-$VER.tar.bz2" \
-			-o "efibootmgr-$VER.tar.bz2"
-		echo "$SHA512  efibootmgr-$VER.tar.bz2" | sha512sum -c -
-		tar -xf "efibootmgr-$VER.tar.bz2"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

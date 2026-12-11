@@ -41,6 +41,12 @@ metadata({
 		hints = { dnf = "vim-minimal" },
 	},
 	tags = { "c", "cli", "editor", "vi" },
+	sources = {
+		{
+			url = "https://sources.archlinux.org/other/vi/ex-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -48,7 +54,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/ncurses",
@@ -66,26 +71,17 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 -- The make variables Arch Linux builds and installs with.
 local make_vars = [[PREFIX=/usr LIBEXECDIR=/usr/lib/ex PRESERVEDIR=/var/lib/ex]]
 
 function prepare()
-	cmd(
-		[[
-		base="https://sources.archlinux.org/other/vi"
-		curl -sSfL --retry 3 --retry-all-errors "$base/ex-$VER.tar.xz" -o "ex-$VER.tar.xz"
-		echo "$SHA512  ex-$VER.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
 	-- Arch Linux's patches: a tube-size overflow, arrow and navigation keys,
 	-- format-string safety, line numbers (FS#70770) and the preserve
 	-- directory (FS#20653).
 	cmd(
 		[[
-		tar -xf "ex-$VER.tar.xz"
 		cd "ex-$VER"
 		for p in fix-tubesize-short-overflow navkeys format-security \
 			linenum preserve-dir; do

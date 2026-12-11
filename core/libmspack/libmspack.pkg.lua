@@ -38,6 +38,12 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "compression", "cab" },
+	sources = {
+		{
+			url = "https://www.cabextract.org.uk/libmspack/libmspack-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -45,7 +51,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gzip",
 					"zoi:@core/make",
@@ -63,16 +68,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://www.cabextract.org.uk/libmspack/libmspack-$VER.tar.gz" \
-			-o "libmspack-$VER.tar.gz"
-		echo "$SHA512  libmspack-$VER.tar.gz" | sha512sum -c -
-		tar -xf "libmspack-$VER.tar.gz"
 		# The tarball carries libtool archives left over from upstream's own
 		# build; the build makes its own.
 		rm -f "libmspack-$VER"/*.la

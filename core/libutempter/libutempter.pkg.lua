@@ -41,6 +41,13 @@ metadata({
 		private = true,
 	},
 	tags = { "c", "library", "terminal", "utmp" },
+	sources = {
+		{
+			url = "https://github.com/altlinux/libutempter/archive/refs/tags/" .. version .. "-alt1.tar.gz",
+			name = "libutempter-" .. version .. "-alt1.tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -48,7 +55,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -64,20 +70,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/altlinux/libutempter/archive/refs/tags/$VER-alt1.tar.gz" \
-			-o "libutempter-$VER-alt1.tar.gz"
-		echo "$SHA512  libutempter-$VER-alt1.tar.gz" | sha512sum -c -
-		tar -xf "libutempter-$VER-alt1.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux's PKGBUILD: upstream's plain Makefile, no options.

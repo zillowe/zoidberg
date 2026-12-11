@@ -42,6 +42,12 @@ metadata({
 		"${usrroot}/etc/conf.d/rpcbind",
 	},
 	tags = { "c", "daemon", "rpc", "networking" },
+	sources = {
+		{
+			url = "https://downloads.sourceforge.net/sourceforge/rpcbind/rpcbind-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -49,7 +55,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtirpc",
 					"zoi:@core/make",
@@ -71,16 +76,11 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://downloads.sourceforge.net/sourceforge/rpcbind/rpcbind-$VER.tar.bz2" \
-			-o "rpcbind-$VER.tar.bz2"
-		echo "$SHA512  rpcbind-$VER.tar.bz2" | sha512sum -c -
-		tar -xf "rpcbind-$VER.tar.bz2"
 		cd "rpcbind-$VER"
 
 		# Arch Linux's patches: use the IANA service name (sunrpc) for port

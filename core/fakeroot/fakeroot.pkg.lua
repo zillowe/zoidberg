@@ -36,6 +36,15 @@ metadata({
 		hints = { dnf = "fakeroot", pacman = "fakeroot" },
 	},
 	tags = { "c", "cli", "build-tool" },
+	sources = {
+		{
+			url = {
+				"https://deb.debian.org/debian/pool/main/f/fakeroot/fakeroot_" .. version .. ".orig.tar.xz",
+				"https://ftp.debian.org/debian/pool/main/f/fakeroot/fakeroot_" .. version .. ".orig.tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -46,7 +55,6 @@ dependencies({
 					-- Arch packaging assumes the base-devel group
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
@@ -69,24 +77,13 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	-- The release tarball ships no generated build files (upstream no longer
 	-- includes them), so configure has to be generated.
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://deb.debian.org/debian/pool/main/f/fakeroot" \
-				"https://ftp.debian.org/debian/pool/main/f/fakeroot"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "fakeroot_$VER.orig.tar.xz"
-		echo "$SHA512  fakeroot_$VER.orig.tar.xz" | sha512sum -c -
-		tar -xf "fakeroot_$VER.orig.tar.xz"
 		cd "fakeroot-$VER"
 		autoreconf -fi
 	]],

@@ -139,6 +139,13 @@ metadata({
 		"${usrroot}/etc/udev/udev.conf",
 	},
 	tags = { "c", "daemon", "init", "service-manager" },
+	sources = {
+		{
+			url = "https://github.com/systemd/systemd/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "systemd-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -153,7 +160,6 @@ dependencies({
 					"zoi:@core/bpf",
 					"zoi:@core/llvm:clang",
 					"zoi:@core/cryptsetup",
-					"zoi:@core/curl",
 					"zoi:@core/diffutils",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/gnutls",
@@ -319,20 +325,7 @@ hooks({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/systemd/systemd/archive/refs/tags/v$VER.tar.gz" \
-			-o "systemd-$VER.tar.gz"
-		echo "$SHA512  systemd-$VER.tar.gz" | sha512sum -c -
-		tar -xf "systemd-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Every library feature is set explicitly, so meson never picks up a

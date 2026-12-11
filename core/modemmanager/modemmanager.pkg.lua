@@ -53,6 +53,12 @@ metadata({
 	sub_packages = { "main", "libs" },
 	main_subs = { "main" },
 	tags = { "c", "daemon", "modem", "mobile-broadband", "networking" },
+	sources = {
+		{
+			url = "https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/archive/" .. version .. "/ModemManager-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -62,7 +68,6 @@ dependencies({
 				required = {
 					"zoi:@core/bash-completion",
 					"zoi:@core/bzip2",
-					"zoi:@core/curl",
 					"zoi:@core/dbus",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
@@ -124,7 +129,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 -- The files Arch Linux moves from modemmanager to libmm-glib.
 local libs_files = [[
@@ -132,18 +137,6 @@ local libs_files = [[
 	usr/lib/libmm-glib.so*
 	usr/lib/pkgconfig
 ]]
-
-function prepare()
-	cmd(
-		[[
-		base="https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/archive/$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/ModemManager-$VER.tar.bz2" -o "ModemManager-$VER.tar.bz2"
-		echo "$SHA512  ModemManager-$VER.tar.bz2" | sha512sum -c -
-		tar -xf "ModemManager-$VER.tar.bz2"
-	]],
-		opts
-	)
-end
 
 function build()
 	-- Options as Arch Linux, except: no polkit (Zoidberg has none), no

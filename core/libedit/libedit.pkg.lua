@@ -37,6 +37,12 @@ metadata({
 		hints = { dnf = "libedit", pacman = "libedit" },
 	},
 	tags = { "c", "library", "line-editing" },
+	sources = {
+		{
+			url = "https://thrysoee.dk/editline/libedit-" .. upstream_version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +50,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gzip",
 					"zoi:@core/make",
@@ -64,20 +69,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = upstream_version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://thrysoee.dk/editline/libedit-$VER.tar.gz" \
-			-o "libedit-$VER.tar.gz"
-		echo "$SHA512  libedit-$VER.tar.gz" | sha512sum -c -
-		tar -xf "libedit-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = upstream_version } }
 
 function build()
 	cmd(

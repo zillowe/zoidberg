@@ -38,6 +38,13 @@ metadata({
 		"${usrroot}/etc/xdg/nvim/sysinit.vim",
 	},
 	tags = { "editor", "vim", "terminal" },
+	sources = {
+		{
+			url = "https://github.com/neovim/neovim/archive/v" .. version .. ".tar.gz",
+			name = "neovim-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -104,17 +111,12 @@ local private_rpath = ZOI.PRIVATE_RPATH or "$ORIGIN/../lib/zoi-private"
 
 local opts = {
 	check = true,
-	env = { DEST = stage_root(), VER = version, SHA512 = sha512, PRIVATE_RPATH = private_rpath },
+	env = { DEST = stage_root(), VER = version, PRIVATE_RPATH = private_rpath },
 }
 
 function prepare()
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/neovim/neovim/archive/v$VER.tar.gz" \
-			-o "neovim-$VER.tar.gz"
-		echo "$SHA512  neovim-$VER.tar.gz" | sha512sum -c -
-		tar -xf "neovim-$VER.tar.gz"
 		# LPeg and the parsers Neovim builds in, at the URLs and SHA-256 its
 		# release pins in cmake.deps/deps.txt, where its dependency build
 		# looks for them (so it downloads nothing itself).

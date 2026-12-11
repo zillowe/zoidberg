@@ -37,6 +37,16 @@ metadata({
 		hints = { dnf = "bison", pacman = "bison" },
 	},
 	tags = { "c", "build-tool", "parser" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/bison/bison-" .. version .. ".tar.xz",
+				"https://mirrors.kernel.org/gnu/bison/bison-" .. version .. ".tar.xz",
+				"https://ftp.gnu.org/gnu/bison/bison-" .. version .. ".tar.xz",
+			},
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +54,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/m4",
@@ -66,23 +75,11 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
 		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/bison" \
-				"https://mirrors.kernel.org/gnu/bison" \
-				"https://ftp.gnu.org/gnu/bison"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "bison-$VER.tar.xz"
-		echo "$SHA512  bison-$VER.tar.xz" | sha512sum -c -
-		tar -xf "bison-$VER.tar.xz"
 		cd "bison-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/glr2.patch"
 	]],

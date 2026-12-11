@@ -32,6 +32,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "rust", "cargo", "cli" },
+	sources = {
+		{
+			url = "https://static.crates.io/crates/cargo-edit/cargo-edit-" .. version .. ".crate",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -80,7 +86,6 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		PRIVATE_RPATH = private_rpath,
 		-- As Arch Linux: the system libssh2.
 		LIBSSH2_SYS_USE_PKG_CONFIG = "1",
@@ -92,10 +97,6 @@ function prepare()
 	-- below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://static.crates.io/crates/cargo-edit/cargo-edit-$VER.crate" \
-			-o "cargo-edit-$VER.crate"
-		echo "$SHA512  cargo-edit-$VER.crate" | sha512sum -c -
 		tar -xf "cargo-edit-$VER.crate"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "cargo-edit-$VER"

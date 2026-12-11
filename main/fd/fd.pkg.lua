@@ -31,6 +31,13 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "rust", "cli", "search", "find" },
+	sources = {
+		{
+			url = "https://github.com/sharkdp/fd/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "fd-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -73,7 +80,6 @@ local opts = {
 	env = {
 		DEST = stage_root(),
 		VER = version,
-		SHA512 = sha512,
 		JEMALLOC_OVERRIDE = "/usr/lib/libjemalloc.so",
 		CARGO_FEATURE_UNPREFIXED_MALLOC_ON_SUPPORTED_PLATFORMS = "1",
 	},
@@ -84,11 +90,6 @@ function prepare()
 	-- below finds them.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/sharkdp/fd/archive/refs/tags/v$VER.tar.gz" \
-			-o "fd-$VER.tar.gz"
-		echo "$SHA512  fd-$VER.tar.gz" | sha512sum -c -
-		tar -xf "fd-$VER.tar.gz"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "fd-$VER"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"

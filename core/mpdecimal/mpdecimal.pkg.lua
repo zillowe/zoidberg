@@ -34,6 +34,12 @@ metadata({
 		hints = { dnf = "mpdecimal++ mpdecimal", pacman = "mpdecimal" },
 	},
 	tags = { "c", "library", "math" },
+	sources = {
+		{
+			url = "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -41,7 +47,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/tar",
@@ -60,25 +65,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://www.bytereef.org/software/mpdecimal/releases"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "mpdecimal-$VER.tar.gz"
-		echo "$SHA512  mpdecimal-$VER.tar.gz" | sha512sum -c -
-		tar -xf "mpdecimal-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

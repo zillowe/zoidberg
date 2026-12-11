@@ -37,6 +37,13 @@ metadata({
 		hints = { dnf = "efivar-libs", pacman = "efivar" },
 	},
 	tags = { "c", "library", "cli", "efi", "boot" },
+	sources = {
+		{
+			url = "https://github.com/rhboot/efivar/archive/refs/tags/" .. version .. ".tar.gz",
+			name = "efivar-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -44,7 +51,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/mandoc",
@@ -61,20 +67,7 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/rhboot/efivar/archive/refs/tags/$VER.tar.gz" \
-			-o "efivar-$VER.tar.gz"
-		echo "$SHA512  efivar-$VER.tar.gz" | sha512sum -c -
-		tar -xf "efivar-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- ERRORS='' drops -Werror, as Arch does.

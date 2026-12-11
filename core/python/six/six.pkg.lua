@@ -29,6 +29,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	tags = { "python", "library", "compatibility" },
+	sources = {
+		{
+			url = "https://files.pythonhosted.org/packages/source/s/six/six-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -36,7 +42,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -56,25 +61,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://files.pythonhosted.org/packages/source/s/six"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "six-$VER.tar.gz"
-		echo "$SHA512  six-$VER.tar.gz" | sha512sum -c -
-		tar -xf "six-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(

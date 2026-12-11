@@ -35,6 +35,12 @@ metadata({
 	},
 	provides = { "libyaml.so" },
 	tags = { "c", "library", "yaml", "parser" },
+	sources = {
+		{
+			url = "https://github.com/yaml/libyaml/releases/download/" .. version .. "/yaml-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -42,7 +48,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -58,20 +63,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	cmd(
-		[[
-		curl -sSfL --retry 3 --retry-all-errors \
-			"https://github.com/yaml/libyaml/releases/download/$VER/yaml-$VER.tar.gz" \
-			-o "yaml-$VER.tar.gz"
-		echo "$SHA512  yaml-$VER.tar.gz" | sha512sum -c -
-		tar -xf "yaml-$VER.tar.gz"
-	]],
-		opts
-	)
-end
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	cmd(
