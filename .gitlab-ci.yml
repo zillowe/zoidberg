@@ -99,11 +99,62 @@ metadata-generation:
       # Which package ships which manual page, for the website's viewer.
       # Never blocks the metadata update.
       sh scripts/man-index.sh || echo "man-index.sh failed, keeping the previous man-index.json"
+      # The per-platform index zoi sync reads instead of evaluating every
+      # recipe and fetching every archive's .hash/.size/.files (index/).
+      # Never blocks the metadata update.
+      sh scripts/registry-index.sh || echo "registry-index.sh failed, keeping the previous index"
       if [ -n "$(git status --porcelain)" ]; then
         git add .
         git commit -S -m "Security: Update metadata index [skip ci]"
         git push origin HEAD:$TARGET_BRANCH
       fi
+
+# After the builds: the index again, so it has the archives this pipeline
+# published (metadata-generation ran before they existed). Rebuilt packages
+# are looked up again even when their version did not change. Never fails
+# the pipeline; the next run catches up.
+registry-index:
+  stage: publish
+  image: $PARLEX_IMAGE
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: always
+  allow_failure: true
+  before_script:
+    - *common_before_script
+  script:
+    - *detect_changes
+    - |
+      git config --global user.email "contact@zillowe.qzz.io"
+      git config --global user.name "ZSA Registrar Bot"
+      if [ -n "$GPG_PRIVATE_KEY" ]; then
+        mkdir -p ~/.gnupg; chmod 700 ~/.gnupg
+        echo "allow-loopback-pinentry" > ~/.gnupg/gpg-agent.conf
+        echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --import
+        gpgconf --kill gpg-agent
+        GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep '^sec' | cut -d: -f5 | head -n 1)
+        if [ -n "$GPG_KEY_ID" ]; then git config --global user.signingkey "$GPG_KEY_ID"; fi
+        if [ -n "$GPG_PASSWORD" ]; then
+          GPG_PASS=$(echo "$GPG_PASSWORD" | base32 -d); export GPG_PASS
+          printf '#!/bin/sh\nexec gpg --batch --passphrase "$GPG_PASS" --pinentry-mode loopback "$@"\n' > /tmp/git-gpg-wrapper
+          chmod +x /tmp/git-gpg-wrapper
+          git config --global gpg.program /tmp/git-gpg-wrapper
+        fi
+      fi
+      git remote set-url origin "https://oauth2:${PROJECT_ACCESS_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+      # Pushes since this pipeline started (and their metadata commits) may
+      # have landed: retry on top of them.
+      for ATTEMPT in 1 2 3; do
+        git fetch origin "refs/heads/$CI_DEFAULT_BRANCH"
+        git checkout -B "$CI_DEFAULT_BRANCH" "origin/$CI_DEFAULT_BRANCH"
+        sh scripts/registry-index.sh $CHANGED_FILES
+        git add index
+        if git diff --cached --quiet; then echo "Registry index unchanged."; exit 0; fi
+        git commit -S -m "Security: Update metadata index [skip ci]"
+        if git push origin "HEAD:$CI_DEFAULT_BRANCH"; then exit 0; fi
+        echo "Push rejected (attempt $ATTEMPT), retrying on the new head..."
+      done
+      exit 1
 
 # ── Generate child pipeline (one job per package, all platforms) ──
 
