@@ -1,8 +1,8 @@
-# Upstream releases (git tags).
+# Upstream releases (libburnia's release directory; its git host is often
+# unreachable from CI runners).
 [libisoburn]
-source = "git"
-git = "https://dev.lovelyhq.com/libburnia/libisoburn.git"
-prefix = "release-"
-include_regex = 'release-[\d.]+(\.pl\d+)?'
+source = "regex"
+url = "https://files.libburnia-project.org/releases/"
+regex = 'libisoburn-([\d.]+(?:\.pl\d+)?)\.tar\.gz'
 from_pattern = '\.pl0*'
 to_pattern = '.'

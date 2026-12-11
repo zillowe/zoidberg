@@ -1,3 +1,6 @@
+# Upstream releases (the CPAN author directory the recipe fetches from;
+# MetaCPAN's release API has no "latest" release for YAML-Tiny).
 [yaml-tiny]
-source = "cpan"
-cpan = "YAML-Tiny"
+source = "regex"
+url = "https://cpan.metacpan.org/authors/id/E/ET/ETHER/"
+regex = 'YAML-Tiny-([\d.]+)\.tar\.gz'
