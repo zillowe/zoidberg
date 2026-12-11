@@ -148,6 +148,8 @@ registry-index:
         git fetch origin "refs/heads/$CI_DEFAULT_BRANCH"
         git checkout -B "$CI_DEFAULT_BRANCH" "origin/$CI_DEFAULT_BRANCH"
         sh scripts/registry-index.sh $CHANGED_FILES
+        # No index/ yet when the image's Zoi cannot generate one.
+        if [ ! -d index ]; then echo "No registry index to publish."; exit 0; fi
         git add index
         if git diff --cached --quiet; then echo "Registry index unchanged."; exit 0; fi
         git commit -S -m "Security: Update metadata index [skip ci]"
