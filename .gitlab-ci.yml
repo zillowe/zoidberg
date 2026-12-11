@@ -311,7 +311,7 @@ generate-child:
         '      # must not find a new archive next to an old hash for long; uploading' \
         '      # in find order put minutes between them for large packages.' \
         '      UPLOADED=$(mktemp)' \
-        '      for FILE in $(find built_packages -name "${PKG_NAME}-*" -type f ! -name "*.hash" ! -name "*.sig" ! -name "*.size" ! -name "*.files" | while read -r F; do echo "$(wc -c < "$F") $F"; done | sort -n | awk "{print \$2}"); do for DEST in "$PKG_VERSION"; do for F in "$FILE" "$FILE.hash" "$FILE.sig" "$FILE.size" "$FILE.files"; do [ -f "$F" ] || continue; FILENAME=$(basename "$F"); echo "Uploading $FILENAME to $DEST..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$F" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${DEST}/${FILENAME}"; echo "$F" >> "$UPLOADED"; done; done; done' \
+        '      for FILE in $(find built_packages -name "${PKG_NAME}-*" -type f ! -name "*.hash" ! -name "*.sig" ! -name "*.size" ! -name "*.files" ! -name "*.deps" | while read -r F; do echo "$(wc -c < "$F") $F"; done | sort -n | awk "{print \$2}"); do for DEST in "$PKG_VERSION"; do for F in "$FILE" "$FILE.hash" "$FILE.sig" "$FILE.size" "$FILE.files" "$FILE.deps"; do [ -f "$F" ] || continue; FILENAME=$(basename "$F"); echo "Uploading $FILENAME to $DEST..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$F" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${DEST}/${FILENAME}"; echo "$F" >> "$UPLOADED"; done; done; done' \
         '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r F; do grep -qxF "$F" "$UPLOADED" && continue; FILENAME=$(basename "$F"); for DEST in "$PKG_VERSION"; do echo "Uploading $FILENAME to $DEST..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$F" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${DEST}/${FILENAME}"; done; done' \
         '      rm -f "$UPLOADED"' \
         '      # Per channel: versions of the same shape (digits and revision aside),' \
@@ -335,6 +335,7 @@ generate-child:
         "      - built_packages/*.hash" \
         "      - built_packages/*.size" \
         "      - built_packages/*.files" \
+        "      - built_packages/*.deps" \
         "      - built_packages/*.sig" \
         "    expire_in: 1 day" \
         "" >> generated/child.yml
@@ -512,7 +513,7 @@ generate-child:
             '      # must not find a new archive next to an old hash for long; uploading' \
             '      # in find order put minutes between them for large packages.' \
             '      UPLOADED=$(mktemp)' \
-            '      for FILE in $(find built_packages -name "${PKG_NAME}-*" -type f ! -name "*.hash" ! -name "*.sig" ! -name "*.size" ! -name "*.files" | while read -r F; do echo "$(wc -c < "$F") $F"; done | sort -n | awk "{print \$2}"); do for DEST in "$PKG_VERSION"; do for F in "$FILE" "$FILE.hash" "$FILE.sig" "$FILE.size" "$FILE.files"; do [ -f "$F" ] || continue; FILENAME=$(basename "$F"); echo "Uploading $FILENAME to $DEST..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$F" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${DEST}/${FILENAME}"; echo "$F" >> "$UPLOADED"; done; done; done' \
+            '      for FILE in $(find built_packages -name "${PKG_NAME}-*" -type f ! -name "*.hash" ! -name "*.sig" ! -name "*.size" ! -name "*.files" ! -name "*.deps" | while read -r F; do echo "$(wc -c < "$F") $F"; done | sort -n | awk "{print \$2}"); do for DEST in "$PKG_VERSION"; do for F in "$FILE" "$FILE.hash" "$FILE.sig" "$FILE.size" "$FILE.files" "$FILE.deps"; do [ -f "$F" ] || continue; FILENAME=$(basename "$F"); echo "Uploading $FILENAME to $DEST..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$F" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${DEST}/${FILENAME}"; echo "$F" >> "$UPLOADED"; done; done; done' \
             '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r F; do grep -qxF "$F" "$UPLOADED" && continue; FILENAME=$(basename "$F"); for DEST in "$PKG_VERSION"; do echo "Uploading $FILENAME to $DEST..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$F" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${DEST}/${FILENAME}"; done; done' \
             '      rm -f "$UPLOADED"' \
             '      echo "Pruning old versions for ${PKG_ID_UPLOAD} (keeping last 3)..."' \
@@ -531,6 +532,7 @@ generate-child:
             "      - built_packages/*.hash" \
             "      - built_packages/*.size" \
             "      - built_packages/*.files" \
+        "      - built_packages/*.deps" \
             "      - built_packages/*.sig" \
             "    expire_in: 1 day" \
             "" >> generated/child.yml
@@ -643,8 +645,8 @@ generate-child:
             '      # Each archive goes up directly followed by its sidecar files, smallest' \
             '      # archive first (see the Linux job).' \
             '      $Uploaded = @{}' \
-            '      $Payloads = @(Get-ChildItem -Path built_packages -Filter "${PkgName}-*" | Where-Object { $_.Name -notmatch "\.(hash|sig|size|files)$" } | Sort-Object Length)' \
-            '      foreach ($P in $Payloads) { foreach ($Dest in @($env:PKG_VERSION)) { foreach ($Suffix in @("", ".hash", ".sig", ".size", ".files")) { $F = "$($P.FullName)$Suffix"; if (-not (Test-Path $F)) { continue }; $FileName = Split-Path $F -Leaf; Write-Host "Uploading $FileName to $Dest..."; curl.exe --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file $F "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PkgIdUpload}/$Dest/$FileName"; $Uploaded[$F] = $true } } }' \
+            '      $Payloads = @(Get-ChildItem -Path built_packages -Filter "${PkgName}-*" | Where-Object { $_.Name -notmatch "\.(hash|sig|size|files|deps)$" } | Sort-Object Length)' \
+            '      foreach ($P in $Payloads) { foreach ($Dest in @($env:PKG_VERSION)) { foreach ($Suffix in @("", ".hash", ".sig", ".size", ".files", ".deps")) { $F = "$($P.FullName)$Suffix"; if (-not (Test-Path $F)) { continue }; $FileName = Split-Path $F -Leaf; Write-Host "Uploading $FileName to $Dest..."; curl.exe --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file $F "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PkgIdUpload}/$Dest/$FileName"; $Uploaded[$F] = $true } } }' \
             '      foreach ($R in @(Get-ChildItem -Path built_packages -Filter "${PkgName}-*")) { if ($Uploaded.ContainsKey($R.FullName)) { continue }; $F = $R.FullName; $FileName = $R.Name; foreach ($Dest in @($env:PKG_VERSION)) { Write-Host "Uploading $FileName to $Dest..."; curl.exe --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file $F "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PkgIdUpload}/$Dest/$FileName" } }' \
             '      Write-Host "Pruning old versions for $PkgIdUpload (keeping last 3)..."' \
             '      $VersionsJsonRaw2 = curl.exe --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=$PkgIdUpload&package_type=generic&per_page=100&sort=desc&order_by=created_at"' \
@@ -663,6 +665,7 @@ generate-child:
             "      - built_packages/*.hash" \
             "      - built_packages/*.size" \
             "      - built_packages/*.files" \
+        "      - built_packages/*.deps" \
             "      - built_packages/*.sig" \
             "    expire_in: 1 day" \
             "" >> generated/child.yml
