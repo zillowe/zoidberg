@@ -1,0 +1,5 @@
+# Upstream's last release is 0.2.0; this follows the commit eSpeak NG's
+# build pins, which only changes with eSpeak NG. Update both together.
+[libsonic]
+source = "manual"
+manual = "0.2.0.r83.gfbf75c3"

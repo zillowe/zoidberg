@@ -1,0 +1,16 @@
+Gives the library the soname libsonic.so.0, as Debian does (its
+libsonic0 package), instead of the unversioned libsonic.so, so programs
+link against the library's ABI version rather than the development link.
+Specific to Zoidberg (Debian carries the same change).
+
+--- a/Makefile	2026-12-12 21:37:39.506872420 +0300
++++ b/Makefile	2026-12-12 21:37:39.510131951 +0300
+@@ -92,7 +92,7 @@
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -c spectrogram.c
+ 
+ $(LIB_NAME)$(LIB_TAG): $(EXTRA_OBJ) sonic.o
+-	$(CC) $(CFLAGS) $(LDFLAGS) $(SHARED_OPT) -Wl,$(SONAME)$(LIB_NAME) $(EXTRA_OBJ) sonic.o -o $(LIB_NAME)$(LIB_TAG) $(FFTLIB)
++	$(CC) $(CFLAGS) $(LDFLAGS) $(SHARED_OPT) -Wl,$(SONAME)$(LIB_NAME).0 $(EXTRA_OBJ) sonic.o -o $(LIB_NAME)$(LIB_TAG) $(FFTLIB)
+ ifneq ($(UNAME), Darwin)
+ 	ln -sf $(LIB_NAME)$(LIB_TAG) $(LIB_NAME)
+ 	ln -sf $(LIB_NAME)$(LIB_TAG) $(LIB_NAME).0
