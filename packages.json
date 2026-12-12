@@ -24,7 +24,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/attr",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/make"
@@ -159,7 +158,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/ruby"
             ]
           }
@@ -218,7 +216,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/make"
@@ -289,7 +286,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/krb5",
               "zoi:@core/libcap-ng",
@@ -404,7 +400,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/m4",
               "zoi:@core/make",
               "zoi:@core/perl",
@@ -472,7 +467,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make"
             ]
           }
@@ -518,7 +512,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/autoconf",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch",
@@ -582,7 +575,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -684,7 +676,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bison",
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -749,7 +740,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make"
             ]
           }
@@ -795,7 +785,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/ed",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -863,7 +852,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/jemalloc",
               "zoi:@core/json-c",
@@ -990,7 +978,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bison",
-              "zoi:@core/curl",
               "zoi:@core/flex",
               "zoi:@core/gcc",
               "zoi:@core/jansson",
@@ -1075,7 +1062,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/m4",
@@ -1140,7 +1126,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bc",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -1208,7 +1193,6 @@
               "zoi:@core/binutils",
               "zoi:@core/bison",
               "zoi:@core/llvm:clang",
-              "zoi:@core/curl",
               "zoi:@core/flex",
               "zoi:@core/gcc",
               "zoi:@core/libcap",
@@ -1287,7 +1271,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/ninja",
@@ -1368,7 +1351,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/asciidoc",
-              "zoi:@core/curl",
               "zoi:@core/e2fsprogs",
               "zoi:@core/gcc",
               "zoi:@core/libgcrypt",
@@ -1455,7 +1437,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bash-completion",
-              "zoi:@core/curl",
               "zoi:@core/docbook-xsl",
               "zoi:@core/gcc",
               "zoi:@core/libcap",
@@ -1518,7 +1499,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/sed",
@@ -1645,7 +1625,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/openssl",
               "zoi:@core/python"
             ]
@@ -1695,7 +1674,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gawk",
               "zoi:@core/gcc",
               "zoi:@core/libtool",
@@ -1761,7 +1739,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/patch",
               "zoi:@core/perl",
@@ -1916,7 +1893,6 @@
             "packages": [
               "zoi:@core/acl",
               "zoi:@core/attr",
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/gmp",
@@ -2087,7 +2063,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch",
@@ -2150,7 +2125,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/nlohmann-json",
@@ -2200,7 +2174,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tar",
@@ -2274,7 +2247,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/asciidoctor",
-              "zoi:@core/curl",
               "zoi:@core/device-mapper",
               "zoi:@core/gcc",
               "zoi:@core/json-c",
@@ -2448,7 +2420,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gdbm",
               "zoi:@core/krb5",
@@ -2538,7 +2509,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libedit",
               "zoi:@core/make"
@@ -2601,7 +2571,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/autoconf",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libtool",
               "zoi:@core/make",
@@ -2680,7 +2649,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/autoconf",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libtool",
               "zoi:@core/make",
@@ -2734,7 +2702,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/audit",
-              "zoi:@core/curl",
               "zoi:@core/docbook-xsl",
               "zoi:@core/expat",
               "zoi:@core/gcc",
@@ -2820,7 +2787,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/audit",
-              "zoi:@core/curl",
               "zoi:@core/expat",
               "zoi:@core/gcc",
               "zoi:@core/libcap-ng",
@@ -2891,7 +2857,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/lzip",
               "zoi:@core/make",
@@ -2960,7 +2925,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/elfutils",
               "zoi:@core/gcc",
               "zoi:@core/help2man",
@@ -3032,7 +2996,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bash",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libaio",
               "zoi:@core/make",
@@ -3101,7 +3064,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tar",
@@ -3165,7 +3127,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/check",
-              "zoi:@core/curl",
               "zoi:@core/doxygen",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -3224,7 +3185,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/xz"
@@ -3291,7 +3251,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/device-mapper",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -3394,7 +3353,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/libxml2",
               "zoi:@main/unzip"
             ]
@@ -3442,7 +3400,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/patch"
             ]
           }
@@ -3489,7 +3446,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/libxml2",
               "zoi:@main/unzip"
             ]
@@ -3544,7 +3500,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -3622,7 +3577,6 @@
               "zoi:@core/bison",
               "zoi:@core/llvm:clang",
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/flex",
               "zoi:@core/fmt",
               "zoi:@core/gcc",
@@ -3702,7 +3656,6 @@
             "packages": [
               "zoi:@core/asciidoctor",
               "zoi:@core/bash-completion",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/pkgconf",
@@ -3766,7 +3719,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/fuse3",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -3877,7 +3829,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/lzip",
               "zoi:@core/make"
@@ -3939,7 +3890,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/efivar",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -4002,7 +3952,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/mandoc",
@@ -4193,7 +4142,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/dbus",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -4258,7 +4206,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libmnl",
               "zoi:@core/linux-api-headers",
@@ -4323,7 +4270,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/pkgconf"
@@ -4392,7 +4338,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -4455,7 +4400,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libtool",
               "zoi:@core/lz4",
@@ -4536,7 +4480,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libtool",
               "zoi:@core/make",
@@ -4604,7 +4547,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/libseccomp",
@@ -4705,7 +4647,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -4770,7 +4711,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
@@ -4890,7 +4830,6 @@
             "packages": [
               "zoi:@core/brotli",
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/meson",
               "zoi:@core/ninja",
@@ -4961,7 +4900,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/e2fsprogs",
               "zoi:@core/gcc",
               "zoi:@core/libgcrypt",
@@ -5029,7 +4967,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/tar"
             ]
           }
@@ -5144,7 +5081,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/liburing",
               "zoi:@core/meson",
@@ -5213,7 +5149,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -5279,7 +5214,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tar"
@@ -5374,7 +5308,6 @@
               "zoi:@core/doxygen",
               "zoi:@core/flex",
               "zoi:@core/gawk",
-              "zoi:@core/curl",
               "zoi:@core/gmp",
               "zoi:@core/libisl",
               "zoi:@core/libmpc",
@@ -5678,7 +5611,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/readline"
@@ -5754,7 +5686,6 @@
             "packages": [
               "zoi:@core/acl",
               "zoi:@core/attr",
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/json-c",
@@ -5854,7 +5785,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/asciidoc",
-              "zoi:@core/curl",
               "zoi:@core/expat",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -5934,7 +5864,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/dbus",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
@@ -6052,7 +5981,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/patch",
               "zoi:@core/python",
               "zoi:@core/gcc",
@@ -6135,7 +6063,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libtool",
               "zoi:@core/m4",
@@ -6256,7 +6183,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gnutls",
               "zoi:@core/libassuan",
@@ -6362,7 +6288,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/brotli",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gmp",
               "zoi:@core/libidn2",
@@ -6441,7 +6366,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/go"
             ]
@@ -6565,7 +6489,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gnupg",
               "zoi:@core/libassuan",
@@ -6633,7 +6556,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/ncurses"
@@ -6706,7 +6628,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/ncurses",
@@ -6774,7 +6695,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -6843,7 +6763,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bison",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/m4",
@@ -6922,7 +6841,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bison",
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/device-mapper",
               "zoi:@core/flex",
@@ -7024,7 +6942,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/ding-libs",
               "zoi:@core/docbook-xsl",
               "zoi:@core/doxygen",
@@ -7101,7 +7018,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gc",
               "zoi:@core/gcc",
               "zoi:@core/gmp",
@@ -7174,7 +7090,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -7247,7 +7162,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch"
@@ -7311,7 +7225,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/perl",
@@ -7370,7 +7283,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/meson",
               "zoi:@core/ninja"
             ]
@@ -7421,7 +7333,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make"
             ]
           }
@@ -7463,7 +7374,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gawk"
             ]
           }
@@ -7510,7 +7420,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/python",
@@ -7591,7 +7500,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libcap",
               "zoi:@core/libxcrypt",
@@ -7659,7 +7567,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gzip",
               "zoi:@core/tar"
             ]
@@ -7707,7 +7614,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/patch",
               "zoi:@core/perl",
@@ -7778,7 +7684,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bison",
-              "zoi:@core/curl",
               "zoi:@core/patch",
               "zoi:@core/flex",
               "zoi:@core/gcc",
@@ -7873,7 +7778,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libmnl",
               "zoi:@core/libnetfilter_conntrack",
@@ -7956,7 +7860,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/docbook-xsl",
               "zoi:@core/gcc",
               "zoi:@core/libcap",
@@ -8024,7 +7927,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/libxml2",
               "zoi:@core/libxml2:python",
               "zoi:@core/make",
@@ -8088,7 +7990,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libnl",
               "zoi:@core/linux-api-headers",
@@ -8156,7 +8057,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/dbus",
               "zoi:@core/ell",
               "zoi:@core/libtool",
@@ -8231,7 +8131,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tar"
@@ -8290,7 +8189,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -8352,7 +8250,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch",
@@ -8421,7 +8318,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/ninja"
             ]
@@ -8478,7 +8374,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/meson",
               "zoi:@core/ninja",
@@ -8591,7 +8486,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gzip",
               "zoi:@core/make",
@@ -8694,7 +8588,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/xz",
@@ -8759,7 +8652,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch",
@@ -8827,7 +8719,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/meson",
@@ -8907,7 +8798,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/e2fsprogs",
               "zoi:@core/gcc",
               "zoi:@core/keyutils",
@@ -9012,7 +8902,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libpcap",
               "zoi:@core/make",
@@ -9099,7 +8988,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/meson",
               "zoi:@core/ninja",
@@ -9224,7 +9112,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -9290,7 +9177,6 @@
             "packages": [
               "zoi:@core/acl",
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libxml2",
               "zoi:@core/lz4",
@@ -9364,7 +9250,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libgpg-error",
               "zoi:@core/make",
@@ -9423,7 +9308,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/elfutils:libelf",
               "zoi:@core/make",
@@ -9483,7 +9367,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/go",
               "zoi:@core/linux-api-headers",
@@ -9560,7 +9443,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libtool",
               "zoi:@core/make",
@@ -9633,7 +9515,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/ninja"
             ]
@@ -9691,7 +9572,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -9751,7 +9631,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gzip",
               "zoi:@core/linux-api-headers",
@@ -9816,7 +9695,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gzip",
               "zoi:@core/make",
@@ -9877,7 +9755,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/ninja",
               "zoi:@core/openssl",
@@ -9944,7 +9821,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -10004,7 +9880,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libcbor",
               "zoi:@core/ninja",
@@ -10074,7 +9949,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libgpg-error",
               "zoi:@core/make",
@@ -10143,7 +10017,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libssh2",
               "zoi:@core/llhttp",
@@ -10212,7 +10085,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tar"
@@ -10275,7 +10147,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/glib2",
               "zoi:@core/glib2:devel",
@@ -10342,7 +10213,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libunistring",
               "zoi:@core/make"
@@ -10404,7 +10274,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/meson",
               "zoi:@core/ninja"
@@ -10464,7 +10333,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gmp",
               "zoi:@core/make",
@@ -10525,7 +10393,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libgpg-error",
               "zoi:@core/make",
@@ -10585,7 +10452,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libuv",
               "zoi:@core/luajit",
@@ -10649,7 +10515,6 @@
             "packages": [
               "zoi:@core/bash-completion",
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/glib2",
               "zoi:@core/glib2:devel",
@@ -10719,7 +10584,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -10892,7 +10756,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libtool",
               "zoi:@core/make"
@@ -10950,7 +10813,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gmp",
               "zoi:@core/make",
@@ -11009,7 +10871,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gzip",
               "zoi:@core/make",
@@ -11069,7 +10930,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tar"
@@ -11133,7 +10993,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libmnl",
               "zoi:@core/libnfnetlink",
@@ -11254,7 +11113,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libmnl",
               "zoi:@core/make",
@@ -11314,7 +11172,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -11370,7 +11227,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tar",
@@ -11608,7 +11464,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libtirpc",
               "zoi:@core/make",
@@ -11672,7 +11527,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bison",
-              "zoi:@core/curl",
               "zoi:@core/dbus",
               "zoi:@core/flex",
               "zoi:@core/gcc",
@@ -11736,7 +11590,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -11793,7 +11646,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libidn2",
               "zoi:@core/libunistring",
@@ -11862,7 +11714,6 @@
             "packages": [
               "zoi:@core/bash-completion",
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/glib2",
               "zoi:@core/glib2:devel",
@@ -11940,7 +11791,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/glib2",
               "zoi:@core/meson",
@@ -12008,7 +11858,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python/cython",
               "zoi:@core/gcc",
               "zoi:@core/gperf",
@@ -12083,7 +11932,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bash-completion",
-              "zoi:@core/curl",
               "zoi:@core/docbook-xsl",
               "zoi:@core/gcc",
               "zoi:@core/glib2",
@@ -12155,7 +12003,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/openssl",
@@ -12217,7 +12064,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -12274,7 +12120,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libdatrie",
               "zoi:@core/make",
@@ -12334,7 +12179,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/krb5",
               "zoi:@core/make"
@@ -12395,7 +12239,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/m4",
               "zoi:@core/make"
@@ -12455,7 +12298,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -12514,7 +12356,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libtool",
               "zoi:@core/make",
@@ -12579,7 +12420,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -12640,7 +12480,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -12699,7 +12538,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/systemd"
@@ -12757,7 +12595,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -12816,7 +12653,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/python/sphinx",
@@ -12877,7 +12713,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libevent",
               "zoi:@core/make",
@@ -12936,7 +12771,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/perl"
@@ -13002,7 +12836,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/perl",
@@ -13074,7 +12907,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/docbook-xsl",
               "zoi:@core/doxygen",
               "zoi:@core/gcc",
@@ -13149,7 +12981,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libxml2",
               "zoi:@core/make",
@@ -13219,7 +13050,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -13277,7 +13107,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/llvm",
               "zoi:@core/llvm:clang",
@@ -13354,7 +13183,6 @@
               "zoi:@core/automake",
               "zoi:@core/brotli",
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gpm",
               "zoi:@core/libevent",
@@ -13430,7 +13258,6 @@
               "zoi:@core/binutils",
               "zoi:@core/bison",
               "zoi:@core/cpio",
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/file",
               "zoi:@core/flex",
@@ -13488,7 +13315,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/rsync",
@@ -13559,7 +13385,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/libarchive",
               "zoi:@core/make",
               "zoi:@core/parallel",
@@ -13937,7 +13762,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bison",
-              "zoi:@core/curl",
               "zoi:@core/flex",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -14132,7 +13956,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libmd"
             ]
@@ -14192,7 +14015,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/groff",
               "zoi:@core/libtirpc",
@@ -14259,7 +14081,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch"
@@ -14323,7 +14144,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/ncurses",
@@ -14386,7 +14206,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/lua51"
@@ -14436,7 +14255,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libmpack",
               "zoi:@core/lua51"
@@ -14485,7 +14303,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -14554,7 +14371,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bash",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libaio",
               "zoi:@core/make",
@@ -14638,7 +14454,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/meson",
               "zoi:@core/ninja"
@@ -14703,7 +14518,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -14761,7 +14575,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -14817,7 +14630,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tar",
@@ -14877,7 +14689,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/lzip",
               "zoi:@core/make",
@@ -14944,7 +14755,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gdbm",
               "zoi:@core/groff",
@@ -15015,7 +14825,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/git",
               "zoi:@core/make",
               "zoi:@core/xz"
@@ -15083,7 +14892,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/xz"
             ]
@@ -15273,7 +15081,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/man-db",
@@ -15337,7 +15144,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/binutils",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -15387,7 +15193,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -15448,7 +15253,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libxml2",
               "zoi:@core/libxslt",
@@ -15508,7 +15312,6 @@
             "packages": [
               "zoi:@core/bash-completion",
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/dbus",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
@@ -15591,7 +15394,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tar"
@@ -15649,7 +15451,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gmp",
               "zoi:@core/make",
@@ -15708,7 +15509,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -15766,7 +15566,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/texinfo"
@@ -15864,7 +15663,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/jansson",
               "zoi:@core/libcap",
@@ -15932,7 +15730,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/file",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -15995,7 +15792,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/asciidoc",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/perl",
@@ -16061,7 +15857,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/autoconf-archive",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch",
@@ -16136,7 +15931,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -16205,7 +15999,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gmp",
               "zoi:@core/make",
@@ -16277,7 +16070,6 @@
             "packages": [
               "zoi:@core/audit",
               "zoi:@core/bash-completion",
-              "zoi:@core/curl",
               "zoi:@core/dbus",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
@@ -16386,7 +16178,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/autoconf",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/gpm",
@@ -16457,7 +16248,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/device-mapper",
               "zoi:@core/e2fsprogs",
               "zoi:@core/gcc",
@@ -16582,7 +16372,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bison",
-              "zoi:@core/curl",
               "zoi:@core/flex",
               "zoi:@core/gcc",
               "zoi:@core/gmp",
@@ -16653,7 +16442,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libtool",
               "zoi:@core/make",
@@ -16729,7 +16517,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/python"
             ]
@@ -16787,7 +16574,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch"
@@ -16855,7 +16641,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/brotli",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/icu",
               "zoi:@core/libffi",
@@ -16947,7 +16732,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tar"
@@ -17006,7 +16790,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch",
@@ -17075,7 +16858,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/nspr",
               "zoi:@core/perl",
@@ -17158,7 +16940,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/fuse2",
               "zoi:@core/gcc",
               "zoi:@core/gnutls",
@@ -17273,7 +17054,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -17345,7 +17125,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/json-c",
               "zoi:@core/keyutils",
@@ -17413,7 +17192,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -17485,7 +17263,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bash",
-              "zoi:@core/curl",
               "zoi:@core/fuse3",
               "zoi:@core/gcc",
               "zoi:@core/glib2",
@@ -17563,7 +17340,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/cyrus-sasl:libs",
               "zoi:@core/libtool",
@@ -17672,7 +17448,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/krb5",
               "zoi:@core/libedit",
@@ -17752,7 +17527,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/brotli",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch",
@@ -17823,7 +17597,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/brotli",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/perl",
@@ -17888,7 +17661,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -17951,7 +17723,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libffi",
               "zoi:@core/libtasn1",
@@ -18020,7 +17791,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/elfutils:libelf",
               "zoi:@core/ninja",
@@ -18102,7 +17872,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/audit",
               "zoi:@core/docbook-xml",
               "zoi:@core/docbook-xsl",
@@ -18215,7 +17984,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/patch",
               "zoi:@core/perl"
@@ -18333,7 +18101,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/docbook-xsl",
               "zoi:@core/e2fsprogs",
               "zoi:@core/gcc",
@@ -18427,7 +18194,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/device-mapper",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -18495,7 +18261,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/attr",
-              "zoi:@core/curl",
               "zoi:@core/ed",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
@@ -18560,7 +18325,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -18620,7 +18384,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/kmod",
@@ -18695,7 +18458,6 @@
               "zoi:@core/autoconf",
               "zoi:@core/automake",
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libtool",
               "zoi:@core/make",
@@ -18767,7 +18529,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/readline",
@@ -18835,7 +18596,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/flex",
               "zoi:@core/gcc",
               "zoi:@core/meson",
@@ -18902,7 +18662,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libxcrypt",
               "zoi:@core/make",
@@ -18965,7 +18724,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/tar"
@@ -19012,7 +18770,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -19058,7 +18815,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -19105,7 +18861,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/perl"
@@ -19153,7 +18908,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/extutils-config"
@@ -19201,7 +18955,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/capture-tiny"
@@ -19248,7 +19001,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -19295,7 +19047,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/tar"
@@ -19342,7 +19093,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -19388,7 +19138,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -19435,7 +19184,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/extutils-config"
@@ -19483,7 +19231,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/http-date"
@@ -19532,7 +19279,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/class-inspector"
@@ -19579,7 +19325,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -19629,7 +19374,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/perl",
@@ -19680,7 +19424,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -19727,7 +19470,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/http-date"
@@ -19777,7 +19519,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/http-date",
@@ -19829,7 +19570,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/http-date",
@@ -19881,7 +19621,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/timedate"
@@ -19935,7 +19674,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/clone",
@@ -19988,7 +19726,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/http-message"
@@ -20035,7 +19772,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -20081,7 +19817,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -20141,7 +19876,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/encode-locale",
@@ -20202,7 +19936,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/make",
@@ -20251,7 +19984,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -20298,7 +20030,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/tar"
@@ -20345,7 +20076,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -20391,7 +20121,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -20439,7 +20168,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/inc-latest"
@@ -20489,7 +20217,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/cpan-requirements-dynamic",
@@ -20539,7 +20266,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -20586,7 +20312,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -20633,7 +20358,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/tar"
@@ -20680,7 +20404,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -20737,7 +20460,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/perl"
@@ -20785,7 +20507,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/perl"
@@ -20834,7 +20555,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/text-charwidth"
@@ -20882,7 +20602,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/tar"
@@ -20929,7 +20648,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -20978,7 +20696,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libthai",
               "zoi:@core/make",
@@ -21029,7 +20746,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/mime-base32"
@@ -21077,7 +20793,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl",
               "zoi:@core/perl/uri"
@@ -21128,7 +20843,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/expat",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -21181,7 +20895,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/perl"
             ]
@@ -21232,7 +20945,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libassuan",
               "zoi:@core/libgpg-error",
@@ -21298,7 +21010,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/meson",
               "zoi:@core/ninja"
@@ -21366,7 +21077,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/docbook-xsl",
               "zoi:@core/gettext",
               "zoi:@core/libxml2",
@@ -21425,7 +21135,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -21484,7 +21193,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libpcap",
               "zoi:@core/libxcrypt",
@@ -21561,7 +21269,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/perl"
@@ -21625,7 +21332,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
@@ -21705,7 +21411,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
@@ -21789,7 +21494,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/expat",
               "zoi:@core/gcc",
               "zoi:@core/gdbm",
@@ -21871,7 +21575,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -21920,7 +21623,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -21969,7 +21671,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22028,7 +21729,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22086,7 +21786,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22137,7 +21836,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22191,7 +21889,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libffi",
               "zoi:@core/pkgconf",
@@ -22253,7 +21950,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22311,7 +22007,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22435,7 +22130,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22501,7 +22195,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22558,7 +22251,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22606,7 +22298,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22656,7 +22347,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer"
@@ -22705,7 +22395,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22765,7 +22454,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22820,7 +22508,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22882,7 +22569,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22940,7 +22626,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -22989,7 +22674,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23038,7 +22722,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23089,7 +22772,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23140,7 +22822,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23194,7 +22875,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23246,7 +22926,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23295,7 +22974,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23348,7 +23026,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23403,7 +23080,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23462,7 +23138,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23514,7 +23189,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23562,7 +23236,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23611,7 +23284,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23665,7 +23337,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23723,7 +23394,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23773,7 +23443,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/flit-core",
@@ -23823,7 +23492,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23871,7 +23539,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -23983,7 +23650,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24034,7 +23700,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24087,7 +23752,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer"
@@ -24136,7 +23800,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/python",
               "zoi:@core/python/build",
@@ -24189,7 +23852,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24240,7 +23902,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24298,7 +23959,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24358,7 +24018,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24410,7 +24069,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24472,7 +24130,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24523,7 +24180,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24580,7 +24236,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24630,7 +24285,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24678,7 +24332,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24734,7 +24387,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24791,7 +24443,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24845,7 +24496,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24905,7 +24555,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -24964,7 +24613,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25015,7 +24663,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25081,7 +24728,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25162,7 +24808,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25215,7 +24860,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25265,7 +24909,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25314,7 +24957,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25363,7 +25005,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25413,7 +25054,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25462,7 +25102,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25511,7 +25150,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25560,7 +25198,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25609,7 +25246,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25658,7 +25294,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25717,7 +25352,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25765,7 +25399,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25818,7 +25451,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25879,7 +25511,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25936,7 +25567,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -25990,7 +25620,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bash",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/glib2",
               "zoi:@core/glib2:devel",
@@ -26062,7 +25691,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/dbus",
               "zoi:@core/e2fsprogs",
               "zoi:@core/gcc",
@@ -26208,7 +25836,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -26268,7 +25895,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -26341,7 +25967,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libtirpc",
               "zoi:@core/make",
@@ -26405,7 +26030,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -26473,7 +26097,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/acl",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/lz4",
               "zoi:@core/make",
@@ -26546,7 +26169,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gdbm",
               "zoi:@core/gmp",
@@ -26784,7 +26406,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/krb5",
               "zoi:@core/libidn2",
@@ -26916,7 +26537,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -26977,7 +26597,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -27043,7 +26662,6 @@
             "packages": [
               "zoi:@core/acl",
               "zoi:@core/attr",
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -27113,7 +26731,6 @@
               "zoi:@core/audit",
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/docbook-xsl",
               "zoi:@core/gcc",
@@ -27204,7 +26821,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/ncurses",
@@ -27274,7 +26890,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libcap-ng",
               "zoi:@core/make",
@@ -27345,7 +26960,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/fmt",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -27407,7 +27021,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch",
@@ -27521,7 +27134,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/openldap:libs",
@@ -27594,7 +27206,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/pcre2",
@@ -27745,7 +27356,6 @@
               "zoi:@core/bpf",
               "zoi:@core/llvm:clang",
               "zoi:@core/cryptsetup",
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/docbook-xsl",
               "zoi:@core/gnutls",
@@ -27948,7 +27558,6 @@
             "packages": [
               "zoi:@core/acl",
               "zoi:@core/attr",
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -28019,7 +27628,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/sed",
@@ -28085,7 +27693,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libcap-ng",
               "zoi:@core/libpcap",
@@ -28151,7 +27758,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gzip",
               "zoi:@core/make",
               "zoi:@core/python"
@@ -28212,7 +27818,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/e2fsprogs",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -28286,7 +27891,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/ncurses",
@@ -28444,7 +28048,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/efivar",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -28513,7 +28116,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/json-c",
               "zoi:@core/make",
@@ -28670,7 +28272,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tree-sitter:cli"
@@ -28728,7 +28329,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tree-sitter:cli"
@@ -28787,7 +28387,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tree-sitter:cli"
@@ -28845,7 +28444,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tree-sitter:cli"
@@ -28903,7 +28501,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/tree-sitter:cli"
             ]
@@ -28951,7 +28548,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -29007,7 +28603,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -29067,7 +28662,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -29126,7 +28720,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/perl"
@@ -29189,7 +28782,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libtool",
               "zoi:@core/make",
@@ -29262,7 +28854,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch",
@@ -29329,7 +28920,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/make",
               "zoi:@core/tar"
             ]
@@ -29383,7 +28973,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libusb",
               "zoi:@core/make",
@@ -29442,7 +29031,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libusb",
               "zoi:@core/meson",
@@ -29509,7 +29097,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -29575,7 +29162,6 @@
             "packages": [
               "zoi:@core/asciidoctor",
               "zoi:@core/bison",
-              "zoi:@core/curl",
               "zoi:@core/cryptsetup",
               "zoi:@core/diffutils",
               "zoi:@core/file",
@@ -29777,7 +29363,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/ncurses"
@@ -29848,7 +29433,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/acl",
-              "zoi:@core/curl",
               "zoi:@core/gawk",
               "zoi:@core/gcc",
               "zoi:@core/gpm",
@@ -30000,7 +29584,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tar"
@@ -30059,7 +29642,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gzip",
               "zoi:@core/make"
             ]
@@ -30120,7 +29702,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/dbus",
               "zoi:@core/gcc",
               "zoi:@core/libnl",
@@ -30194,7 +29775,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/device-mapper",
               "zoi:@core/gcc",
               "zoi:@core/icu",
@@ -30285,7 +29865,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/docbook-xsl",
               "zoi:@core/flex",
               "zoi:@core/gcc",
@@ -30349,7 +29928,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -30412,7 +29990,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/doxygen",
               "zoi:@core/gcc",
@@ -30500,7 +30077,6 @@
             "packages": [
               "zoi:@core/llvm22:clang",
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/llvm22:lld",
               "zoi:@core/llvm22"
@@ -30563,7 +30139,6 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/curl",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/libtool",
@@ -30781,7 +30356,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/lz4",
               "zoi:@core/ninja",
@@ -30961,7 +30535,6 @@
             "type": "pre-compiled",
             "packages": [
               "zoi:@core/coreutils",
-              "zoi:@core/curl",
               "zoi:@core/gawk",
               "zoi:@core/sed",
               "zoi:@core/unzip"
@@ -31021,7 +30594,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
@@ -31127,7 +30699,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -31191,7 +30762,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@extra/libburn",
               "zoi:@extra/libisofs",
@@ -31263,7 +30833,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/acl",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/zlib"
@@ -31383,7 +30952,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/help2man",
               "zoi:@core/lz4",
@@ -31509,7 +31077,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/uasm"
@@ -31678,7 +31245,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/lowdown",
               "zoi:@core/make",
@@ -32010,7 +31576,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libcap",
               "zoi:@core/libnl",
@@ -32121,7 +31686,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/oniguruma"
@@ -32231,7 +31795,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/coreutils",
-              "zoi:@core/curl",
               "zoi:@core/lua",
               "zoi:@core/make",
               "zoi:@main/unzip",
@@ -32296,7 +31859,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/slang"
@@ -32549,7 +32111,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/tar"
@@ -33013,7 +32574,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libutempter",
               "zoi:@core/make",
@@ -33128,7 +32688,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/libevent",
               "zoi:@core/libutempter",
@@ -33186,7 +32745,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -33259,7 +32817,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -33313,7 +32870,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -33379,7 +32935,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bash-completion",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/libidn2",
@@ -33504,7 +33059,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -33624,7 +33178,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/gdbm",
               "zoi:@core/libcap",
@@ -33881,7 +33434,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/sed"
             ]
           }
