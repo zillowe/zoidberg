@@ -1556,6 +1556,7 @@
               "zoi:@core/patch",
               "zoi:@core/pcre2",
               "zoi:@core/pkgconf",
+              "zoi:@core/systemd",
               "zoi:@core/systemd:libs",
               "zoi:@core/tcl"
             ]
@@ -4668,7 +4669,7 @@
               "zoi:@core/meson",
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
-              "zoi:@core/systemd:libs"
+              "zoi:@core/systemd"
             ]
           }
         ],

@@ -1757,6 +1757,12 @@
         "": []
       }
     },
+    "@core/espeak-ng": {
+      "version": "1.52.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/ethtool": {
       "version": "7.2-1",
       "subs": {
