@@ -17,7 +17,7 @@ metadata({
 	name = "brltty",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Braille display driver for Linux/Unix",
 	website = "https://brltty.app/",
@@ -155,15 +155,17 @@ dependencies({
 	},
 })
 
+-- As Arch Linux: the BrlAPI authorization key, readable by the brlapi
+-- group (systemd-tmpfiles sets its owner and mode). Without the key brltty
+-- still drives displays (only BrlAPI clients need it), so a key that cannot
+-- be made yet (installing into another root, such as an image, before its
+-- brlapi group exists) does not fail the installation.
+local genkey = "[ ! -x /usr/bin/brltty-genkey ] || [ -e /etc/brlapi.key ] || /usr/bin/brltty-genkey "
+	.. "|| echo 'brltty: /etc/brlapi.key could not be made now; run brltty-genkey as root later'"
+
 hooks({
-	-- As Arch Linux: the BrlAPI authorization key, readable by the brlapi
-	-- group (systemd-tmpfiles sets its owner and mode).
-	post_install = {
-		"[ ! -x /usr/bin/brltty-genkey ] || [ -e /etc/brlapi.key ] || /usr/bin/brltty-genkey",
-	},
-	post_upgrade = {
-		"[ ! -x /usr/bin/brltty-genkey ] || [ -e /etc/brlapi.key ] || /usr/bin/brltty-genkey",
-	},
+	post_install = { genkey },
+	post_upgrade = { genkey },
 })
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
