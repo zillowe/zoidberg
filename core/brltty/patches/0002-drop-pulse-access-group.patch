@@ -1,0 +1,29 @@
+Do not add the brltty user to pulse-access: Zoidberg packages no PulseAudio,
+and the group would only be created for it. As the pulse-access part of
+Arch Linux's brltty-6.2-systemd_sysusers_groups.patch; its dialout-to-uucp
+change is left out, since Zoidberg's serial devices belong to dialout
+(systemd's default).
+Specific to Zoidberg.
+
+--- a/Autostart/Systemd/brltty@.service.in
++++ b/Autostart/Systemd/brltty@.service.in
+@@ -97,7 +97,7 @@
+ SupplementaryGroups=audio
+ 
+ # for playing sound via the Pulse Audio daemon
+-SupplementaryGroups=pulse-access
++# SupplementaryGroups=pulse-access
+ 
+ # for monitoring keyboard input (/dev/input/*)
+ SupplementaryGroups=input
+--- a/Autostart/Systemd/sysusers
++++ b/Autostart/Systemd/sysusers
+@@ -38,7 +38,7 @@
+ m brltty audio
+ 
+ # for playing sound via the Pulse Audio daemon
+-m brltty pulse-access
++# m brltty pulse-access
+ 
+ # for monitoring keyboard input (/dev/input/*)
+ m brltty input

@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[pcaudiolib]
+source = "github"
+github = "espeak-ng/pcaudiolib"
+use_latest_release = true

@@ -1,0 +1,15 @@
+Lock the brltty system user's password (sysusers `u!`), as Arch Linux's
+brltty-6.8-lock-brltty-user.patch does.
+Origin: https://gitlab.archlinux.org/archlinux/packaging/packages/brltty
+
+--- a/Autostart/Systemd/sysusers
++++ b/Autostart/Systemd/sysusers
+@@ -20,7 +20,7 @@
+ # keep these synchronized with brltty@.service #
+ ################################################
+ 
+-u brltty - "Braille Device Daemon" /var/lib/brltty
++u! brltty - "Braille Device Daemon" /var/lib/brltty
+ 
+ # for reading screen content (/dev/vcs*)
+ # for virtual console monitoring and control (/dev/tty<n>)

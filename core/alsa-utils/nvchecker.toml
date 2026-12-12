@@ -1,0 +1,5 @@
+# Upstream releases (ALSA download directory).
+[alsa-utils]
+source = "regex"
+url = "https://www.alsa-project.org/files/pub/utils/"
+regex = 'alsa-utils-([\d.]+)\.tar\.bz2'

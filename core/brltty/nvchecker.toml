@@ -1,0 +1,5 @@
+# Upstream releases (download directory).
+[brltty]
+source = "regex"
+url = "https://brltty.app/archive/"
+regex = 'brltty-([\d.]+)\.tar\.xz'
