@@ -105,8 +105,9 @@ dependencies({
 					"zoi:@core/patch",
 					"zoi:@core/pcre2",
 					"zoi:@core/pkgconf",
-					-- libsystemd, and systemd.pc for the unit, sysusers and
-					-- tmpfiles directories.
+					-- libsystemd, and systemd.pc (in the main package) for the
+					-- unit, sysusers and tmpfiles directories.
+					"zoi:@core/systemd",
 					"zoi:@core/systemd:libs",
 					-- tclsh runs Tools/updusbdevs, which writes the USB udev
 					-- rules (make install-udev), as on Arch Linux.
@@ -275,16 +276,23 @@ function test(args)
 	cmd(
 		[[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
-		"$ROOT/usr/bin/brltty" --version | grep -F "$VER"
-		test -e "$ROOT/usr/lib/libbrlapi.so"
-		test -f "$ROOT/usr/lib/systemd/system/brltty@.service"
-		test -f "$ROOT/usr/lib/systemd/system/brltty.path"
-		test -f "$ROOT/usr/lib/sysusers.d/brltty.conf"
-		test -f "$ROOT/usr/lib/tmpfiles.d/brltty.conf"
-		test -f "$ROOT/usr/lib/udev/rules.d/90-brltty-usb-customized.rules"
-		grep -q '^u! brltty' "$ROOT/usr/lib/sysusers.d/brltty.conf"
-		! grep -q '^SupplementaryGroups=pulse-access' \
-			"$ROOT/usr/lib/systemd/system/brltty@.service"
+		check() { "$@" || { echo "test failed: $*" >&2; exit 1; }; }
+		# --version starts brltty far enough to report its environment
+		# (missing kernel modules in a build sandbox), and its exit status
+		# says nothing about the version: only the output is checked.
+		version="$("$ROOT/usr/bin/brltty" --version 2>&1 || true)"
+		check grep -qF "$VER" <<<"$version"
+		check test -e "$ROOT/usr/lib/libbrlapi.so"
+		check test -f "$ROOT/usr/lib/systemd/system/brltty@.service"
+		check test -f "$ROOT/usr/lib/systemd/system/brltty.path"
+		check test -f "$ROOT/usr/lib/sysusers.d/brltty.conf"
+		check test -f "$ROOT/usr/lib/tmpfiles.d/brltty.conf"
+		check test -f "$ROOT/usr/lib/udev/rules.d/90-brltty-usb-customized.rules"
+		check grep -q '^u! brltty' "$ROOT/usr/lib/sysusers.d/brltty.conf"
+		if grep -q '^SupplementaryGroups=pulse-access' "$ROOT/usr/lib/systemd/system/brltty@.service"; then
+			echo "test failed: brltty@.service still asks for pulse-access" >&2
+			exit 1
+		fi
 	]],
 		opts
 	)

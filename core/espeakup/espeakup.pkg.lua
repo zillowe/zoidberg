@@ -57,8 +57,9 @@ dependencies({
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
-					-- systemd.pc, for the unit directory.
-					"zoi:@core/systemd:libs",
+					-- systemd.pc (in the main package, not :libs), for the unit
+					-- directory.
+					"zoi:@core/systemd",
 				},
 			},
 		},
