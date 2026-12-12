@@ -108,6 +108,9 @@ dependencies({
 					-- libsystemd, and systemd.pc for the unit, sysusers and
 					-- tmpfiles directories.
 					"zoi:@core/systemd:libs",
+					-- tclsh runs Tools/updusbdevs, which writes the USB udev
+					-- rules (make install-udev), as on Arch Linux.
+					"zoi:@core/tcl",
 				},
 			},
 		},
