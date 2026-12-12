@@ -64,6 +64,270 @@
         }
       }
     },
+    "@core/alsa-lib": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.2.16.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "An alternative implementation of Linux sound support",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/alsa-topology-conf",
+          "zoi:@core/alsa-ucm-conf",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/sed"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later",
+      "website": "https://www.alsa-project.org/",
+      "git": "https://github.com/alsa-project/alsa-lib",
+      "tags": [
+        "c",
+        "library",
+        "audio",
+        "alsa",
+        "sound"
+      ],
+      "bins": [
+        "aserver"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The ALSA project",
+      "compat": {
+        "libs": [
+          "libasound.so.2",
+          "libatopology.so.2"
+        ],
+        "hints": {
+          "dnf": "alsa-lib",
+          "pacman": "alsa-lib"
+        }
+      }
+    },
+    "@core/alsa-topology-conf": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.2.5.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "ALSA topology configuration files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/coreutils"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://www.alsa-project.org/",
+      "git": "https://github.com/alsa-project/alsa-topology-conf",
+      "tags": [
+        "data",
+        "audio",
+        "alsa"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The ALSA project",
+      "compat": {
+        "files": [
+          "/usr/share/alsa/topology"
+        ],
+        "hints": {
+          "dnf": "alsa-lib",
+          "pacman": "alsa-topology-conf"
+        }
+      }
+    },
+    "@core/alsa-ucm-conf": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.2.16.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "ALSA Use Case Manager configuration (and topologies)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/coreutils"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://www.alsa-project.org/",
+      "git": "https://github.com/alsa-project/alsa-ucm-conf",
+      "tags": [
+        "data",
+        "audio",
+        "alsa"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The ALSA project",
+      "compat": {
+        "files": [
+          "/usr/share/alsa/ucm2"
+        ],
+        "hints": {
+          "dnf": "alsa-ucm",
+          "pacman": "alsa-ucm-conf"
+        }
+      }
+    },
+    "@core/alsa-utils": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.2.16",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Advanced Linux Sound Architecture - Utilities",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/alsa-lib",
+          "zoi:@core/bash",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/ncurses",
+          "zoi:@core/pciutils",
+          "zoi:@core/psmisc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/alsa-lib",
+              "zoi:@core/docbook-xsl",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/make",
+              "zoi:@core/ncurses",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python/docutils",
+              "zoi:@core/sed",
+              "zoi:@core/xmlto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://www.alsa-project.org/",
+      "git": "https://github.com/alsa-project/alsa-utils",
+      "tags": [
+        "c",
+        "cli",
+        "audio",
+        "alsa",
+        "sound"
+      ],
+      "bins": [
+        "aconnect",
+        "alsa-info.sh",
+        "alsactl",
+        "alsamixer",
+        "alsatplg",
+        "alsaucm",
+        "amidi",
+        "amixer",
+        "aplay",
+        "aplaymidi",
+        "aplaymidi2",
+        "arecord",
+        "arecordmidi",
+        "arecordmidi2",
+        "aseqdump",
+        "aseqnet",
+        "aseqsend",
+        "axfer",
+        "iecset",
+        "nhlt-dmic-info",
+        "speaker-test"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The ALSA project",
+      "compat": {
+        "commands": [
+          "alsactl",
+          "amixer"
+        ],
+        "hints": {
+          "dnf": "alsa-utils",
+          "pacman": "alsa-utils"
+        }
+      }
+    },
     "@core/asciidoc": {
       "repo": "core",
       "repo_type": "official",
@@ -1240,6 +1504,118 @@
         "hints": {
           "dnf": "bpftool",
           "pacman": "bpf"
+        }
+      }
+    },
+    "@core/brltty": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "6.9.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Braille display driver for Linux/Unix",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "udev-generic"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/alsa-lib",
+          "zoi:@core/bash",
+          "zoi:@core/expat",
+          "zoi:@core/glibc",
+          "zoi:@core/gpm",
+          "zoi:@core/icu",
+          "zoi:@core/libcap",
+          "zoi:@core/ncurses",
+          "zoi:@core/pcre2",
+          "zoi:@core/systemd:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/alsa-lib",
+              "zoi:@core/expat",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/gpm",
+              "zoi:@core/icu",
+              "zoi:@core/libcap",
+              "zoi:@core/linux-api-headers",
+              "zoi:@core/make",
+              "zoi:@core/ncurses",
+              "zoi:@core/patch",
+              "zoi:@core/pcre2",
+              "zoi:@core/pkgconf",
+              "zoi:@core/systemd:libs"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later",
+      "website": "https://brltty.app/",
+      "git": "https://github.com/brltty/brltty",
+      "tags": [
+        "c",
+        "daemon",
+        "accessibility",
+        "braille",
+        "console"
+      ],
+      "bins": [
+        "brltty",
+        "brltty-atb",
+        "brltty-cldr",
+        "brltty-clip",
+        "brltty-cmdref",
+        "brltty-ctb",
+        "brltty-genkey",
+        "brltty-hid",
+        "brltty-ktb",
+        "brltty-lsinc",
+        "brltty-mkuser",
+        "brltty-morse",
+        "brltty-setcaps",
+        "brltty-term",
+        "brltty-tmux",
+        "brltty-trtxt",
+        "brltty-ttb",
+        "brltty-ttysize",
+        "brltty-tune"
+      ],
+      "sub_bins": {
+        "udev-generic": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Dave Mielke and the BRLTTY developers",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libbrlapi.so.0.8"
+          ],
+          "commands": [
+            "brltty"
+          ],
+          "hints": {
+            "dnf": "brltty",
+            "pacman": "brltty"
+          }
         }
       }
     },
@@ -11979,6 +12355,64 @@
         }
       }
     },
+    "@core/libsonic": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.2.0.r83.gfbf75c3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Simple library to speed up or slow down speech",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0",
+      "website": "https://github.com/waywardgeek/sonic",
+      "tags": [
+        "c",
+        "library",
+        "audio",
+        "speech",
+        "accessibility"
+      ],
+      "bins": [
+        "sonic"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Bill Cox",
+      "compat": {
+        "libs": [
+          "libsonic.so.0"
+        ],
+        "hints": {
+          "dnf": "sonic"
+        }
+      }
+    },
     "@core/libssh2": {
       "repo": "core",
       "repo_type": "official",
@@ -18357,6 +18791,66 @@
         "hints": {
           "dnf": "patchelf",
           "pacman": "patchelf"
+        }
+      }
+    },
+    "@core/pcaudiolib": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Portable C Audio Library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/alsa-lib",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/alsa-lib",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-or-later",
+      "website": "https://github.com/espeak-ng/pcaudiolib",
+      "git": "https://github.com/espeak-ng/pcaudiolib",
+      "tags": [
+        "c",
+        "library",
+        "audio",
+        "alsa",
+        "accessibility"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Reece H. Dunn and the eSpeak NG contributors",
+      "compat": {
+        "libs": [
+          "libpcaudio.so.0"
+        ],
+        "hints": {
+          "dnf": "pcaudiolib",
+          "pacman": "pcaudiolib"
         }
       }
     },
