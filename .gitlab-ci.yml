@@ -170,6 +170,41 @@ generate-child:
   script:
     - *detect_changes
     - |
+      # Only recipes whose epoch, version or revision changed (and new ones)
+      # are built: other changes (conflicts, descriptions, how sources are
+      # fetched) reach the registry's metadata and index now, and the
+      # archives with the next version or revision. [rebuild] in the commit
+      # message, or REBUILD=1 on a pipeline run by hand, builds every changed
+      # recipe anyway.
+      BASE="${CHANGED_SINCE:-$CI_COMMIT_BEFORE_SHA}"
+      if [ -n "$CHANGED_FILES" ] && [ "${REBUILD:-}" != "1" ] \
+        && ! printf "%s" "${CI_COMMIT_MESSAGE:-}" | grep -qF "[rebuild]" \
+        && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
+        OLD_TREE=$(mktemp -d)
+        if git worktree add --detach -q "$OLD_TREE" "$BASE"; then
+          # epoch, version (or channel versions) and revision of a recipe.
+          build_id() {
+            zoi package inspect "$1" --json 2>/dev/null \
+              | jq -c '[(.epoch // 0), (.version // .versions), (.revision // "1")]'
+          }
+          TO_BUILD=""
+          for PKG_FILE in $CHANGED_FILES; do
+            if [ -f "$PKG_FILE" ] && [ -f "$OLD_TREE/$PKG_FILE" ]; then
+              NEW_ID=$(build_id "$PKG_FILE")
+              OLD_ID=$(build_id "$OLD_TREE/$PKG_FILE")
+              if [ -n "$NEW_ID" ] && [ "$NEW_ID" = "$OLD_ID" ]; then
+                echo "Not rebuilding $PKG_FILE: same version and revision ($NEW_ID)"
+                continue
+              fi
+            fi
+            TO_BUILD="$TO_BUILD $PKG_FILE"
+          done
+          CHANGED_FILES=$(echo $TO_BUILD)
+          git worktree remove --force "$OLD_TREE"
+        else
+          echo "Could not check out $BASE: building every changed recipe."
+        fi
+      fi
       if [ -z "$CHANGED_FILES" ]; then
         echo "No packages changed."
         mkdir -p generated
