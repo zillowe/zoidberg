@@ -1556,7 +1556,8 @@
               "zoi:@core/patch",
               "zoi:@core/pcre2",
               "zoi:@core/pkgconf",
-              "zoi:@core/systemd:libs"
+              "zoi:@core/systemd:libs",
+              "zoi:@core/tcl"
             ]
           }
         ],
@@ -4556,6 +4557,153 @@
           "pacman": "ell"
         },
         "private": true
+      }
+    },
+    "@core/espeak-ng": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.52.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Multi-lingual software speech synthesizer",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/libsonic",
+          "zoi:@core/pcaudiolib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash",
+              "zoi:@core/cmake",
+              "zoi:@core/coreutils",
+              "zoi:@core/gcc",
+              "zoi:@core/libsonic",
+              "zoi:@core/ninja",
+              "zoi:@core/patch",
+              "zoi:@core/pcaudiolib",
+              "zoi:@core/which"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-or-later AND Unicode-DFS-2016",
+      "website": "https://github.com/espeak-ng/espeak-ng",
+      "git": "https://github.com/espeak-ng/espeak-ng",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "speech",
+        "tts",
+        "accessibility"
+      ],
+      "bins": [
+        "espeak-ng",
+        "espeak",
+        "speak",
+        "speak-ng"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Reece H. Dunn, Jonathan Duddington and the eSpeak NG contributors",
+      "compat": {
+        "libs": [
+          "libespeak-ng.so.1"
+        ],
+        "commands": [
+          "espeak-ng"
+        ],
+        "hints": {
+          "dnf": "espeak-ng",
+          "pacman": "espeak-ng"
+        }
+      }
+    },
+    "@core/espeakup": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.90",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A light weight connector for espeak-ng and speakup",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/alsa-lib",
+          "zoi:@core/espeak-ng",
+          "zoi:@core/glibc",
+          "zoi:@core/kmod"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/alsa-lib",
+              "zoi:@core/espeak-ng",
+              "zoi:@core/gcc",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/systemd:libs"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-or-later",
+      "website": "https://github.com/linux-speakup/espeakup",
+      "git": "https://github.com/linux-speakup/espeakup",
+      "tags": [
+        "c",
+        "daemon",
+        "accessibility",
+        "speech",
+        "console",
+        "screen-reader"
+      ],
+      "bins": [
+        "espeakup"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "William Hubbs, Chris Brannon and the Speakup developers",
+      "compat": {
+        "commands": [
+          "espeakup"
+        ],
+        "hints": {
+          "dnf": "espeakup",
+          "pacman": "espeakup"
+        }
       }
     },
     "@core/ethtool": {

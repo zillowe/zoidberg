@@ -55,6 +55,55 @@
         ]
       }
     },
+    "@core/alsa-lib": {
+      "version": "1.2.16.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/alsa-topology-conf": {
+      "version": "1.2.5.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/alsa-ucm-conf": {
+      "version": "1.2.16.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/alsa-utils": {
+      "version": "1.2.16-1",
+      "subs": {
+        "": [
+          "aconnect.1",
+          "alsa-info.sh.8",
+          "alsactl.1",
+          "alsactl_init.7",
+          "alsamixer.1",
+          "alsatplg.1",
+          "alsaucm.1",
+          "amidi.1",
+          "amixer.1",
+          "aplay.1",
+          "aplaymidi.1",
+          "aplaymidi2.1",
+          "arecord.1",
+          "arecordmidi.1",
+          "arecordmidi2.1",
+          "aseqdump.1",
+          "aseqnet.1",
+          "aseqsend.1",
+          "axfer-list.1",
+          "axfer-transfer.1",
+          "axfer.1",
+          "iecset.1",
+          "nhlt-dmic-info.1",
+          "speaker-test.1"
+        ]
+      }
+    },
     "@core/asciidoc": {
       "version": "10.2.1-1",
       "subs": {
@@ -6802,6 +6851,14 @@
       "subs": {
         "": [
           "secret-tool.1"
+        ]
+      }
+    },
+    "@core/libsonic": {
+      "version": "0.2.0.r83.gfbf75c3-1",
+      "subs": {
+        "": [
+          "sonic.1"
         ]
       }
     },
@@ -22761,6 +22818,12 @@
         "": [
           "patchelf.1"
         ]
+      }
+    },
+    "@core/pcaudiolib": {
+      "version": "1.3-1",
+      "subs": {
+        "": []
       }
     },
     "@core/pciutils": {
