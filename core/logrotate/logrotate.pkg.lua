@@ -37,14 +37,6 @@ metadata({
 		"${usrroot}/etc/logrotate.conf",
 	},
 	tags = { "c", "cli", "logging" },
-	sources = {
-		{
-			url = "https://github.com/logrotate/logrotate/releases/download/" .. version .. "/logrotate-" .. version .. ".tar.xz",
-			sha512 = sha512,
-			sig = ".asc",
-			keys = { signing_key },
-		},
-	},
 })
 
 dependencies({
@@ -53,6 +45,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/acl",
+					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/gzip",
 					"zoi:@core/make",
@@ -73,11 +66,26 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
 
 function prepare()
+	local tarball = "logrotate-" .. version .. ".tar.xz"
 	cmd(
 		[[
+		base="https://github.com/logrotate/logrotate/releases/download/$VER"
+		curl -sSfL --retry 3 --retry-all-errors "$base/logrotate-$VER.tar.xz" -o "logrotate-$VER.tar.xz"
+		curl -sSfL --retry 3 --retry-all-errors "$base/logrotate-$VER.tar.xz.asc" -o "logrotate-$VER.tar.xz.asc"
+		echo "$SHA512  logrotate-$VER.tar.xz" | sha512sum -c -
+	]],
+		opts
+	)
+	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
+	if not verifySignature(tarball, tarball .. ".asc", key) then
+		error("bad upstream signature on " .. tarball)
+	end
+	cmd(
+		[[
+		tar -xf "logrotate-$VER.tar.xz"
 		cd "logrotate-$VER"
 		# As Arch Linux: test 0110 is skipped.
 		echo '#!/bin/true' > test/test-0110.sh

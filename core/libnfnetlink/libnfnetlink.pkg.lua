@@ -35,14 +35,6 @@ metadata({
 		hints = { dnf = "libnfnetlink", pacman = "libnfnetlink" },
 	},
 	tags = { "c", "library", "netfilter", "networking" },
-	sources = {
-		{
-			url = "https://www.netfilter.org/projects/libnfnetlink/files/libnfnetlink-" .. version .. ".tar.bz2",
-			sha512 = sha512,
-			sig = ".sig",
-			keys = { signing_key },
-		},
-	},
 })
 
 dependencies({
@@ -51,6 +43,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bzip2",
+					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
@@ -68,7 +61,31 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+
+function prepare()
+	local tarball = "libnfnetlink-" .. version .. ".tar.bz2"
+	cmd(
+		[[
+		fetch() {
+			for base in \
+				"https://www.netfilter.org/projects/libnfnetlink/files"; do
+				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
+			done
+			return 1
+		}
+		fetch "libnfnetlink-$VER.tar.bz2"
+		fetch "libnfnetlink-$VER.tar.bz2.sig"
+		echo "$SHA512  libnfnetlink-$VER.tar.bz2" | sha512sum -c -
+	]],
+		opts
+	)
+	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
+	if not verifySignature(tarball, tarball .. ".sig", key) then
+		error("bad upstream signature on " .. tarball)
+	end
+	cmd([[tar -xf "libnfnetlink-$VER.tar.bz2"]], opts)
+end
 
 function build()
 	cmd(
