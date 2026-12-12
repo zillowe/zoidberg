@@ -1512,7 +1512,7 @@
       "repo_type": "official",
       "version": "6.9.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Braille display driver for Linux/Unix",
       "scope": "system",
       "scopes": [

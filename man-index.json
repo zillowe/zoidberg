@@ -1763,6 +1763,12 @@
         "": []
       }
     },
+    "@core/espeakup": {
+      "version": "0.90-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/ethtool": {
       "version": "7.2-1",
       "subs": {
