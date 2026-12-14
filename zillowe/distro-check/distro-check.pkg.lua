@@ -1,7 +1,10 @@
 -- distro-check ships in Zoi's source tree (scripts/distro-check) and is
 -- released with it, so it takes Zoi's version and release tarball.
-local version = ZOI.VERSION or "1.35.0"
-local sha512 = "a89e98301d8cb507c8fb3060027c20dfd47c2787c8f07afc84c10c2c3fab8a64177295c3c744aaaf2bc664f1c0f65ae55b7204033fa95d31391abd569462f476"
+local version = ZOI.VERSION or "1.35.2"
+local sha512 = "c8a055e53d391e12762550c8fd410453733a7e06217f5183f9fb3203e924ba42ab35d835087dfe9eaa82c5fe075d30266b305002be5223029a33a863ec3331fb"
+-- The release's checksums.txt, which lists every asset's SHA-512 (the
+-- tarball's above among them) and is the file releases sign (since 1.35.2).
+local sums_sha512 = "4e2a9d0091e641666ef7941d50f1719a7031772d0a56a359df88579d6f12237a0a72197d43482c2cde5c79ba4e5df21336fe8300acd30c2bdbf65051de41b0d0"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
 -- https://zillowe.pages.dev/keys/zillowe-main.asc.
@@ -33,6 +36,20 @@ metadata({
 	zoios = true,
 	platforms = { "linux-amd64" },
 	tags = { "zillowe", "linux", "distribution", "posix", "cli" },
+	sources = {
+		{
+			url = release .. "/zoi-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			-- Only distro-check and the license are unpacked, in prepare().
+			extract = false,
+		},
+		{
+			url = release .. "/checksums.txt",
+			sha512 = sums_sha512,
+			sig = ".asc",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -40,7 +57,9 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
+					-- prepare() unpacks the two files it needs.
+					"zoi:@core/gzip",
+					"zoi:@core/tar",
 				},
 			},
 		},
@@ -65,22 +84,14 @@ dependencies({
 })
 
 function prepare()
-	local tarball = "zoi-" .. version .. ".tar.gz"
+	-- The pinned tarball is also the one the signed checksums list.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors "$RELEASE/$TARBALL" -o "$TARBALL"
-		curl -sSfL --retry 3 --retry-all-errors "$RELEASE/$TARBALL.asc" -o "$TARBALL.asc"
-		echo "$SHA512  $TARBALL" | sha512sum -c -
+		grep -E "^[0-9a-f]{128}  (\./)?zoi-$VER\.tar\.gz$" checksums.txt \
+			| sed "s|  \./|  |" | sha512sum --check -
+		tar -xf "zoi-$VER.tar.gz" "zoi-$VER/LICENSE" "zoi-$VER/scripts/distro-check"
 	]],
-		{ check = true, env = { RELEASE = release, TARBALL = tarball, SHA512 = sha512 } }
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad release signature on " .. tarball)
-	end
-	cmd(
-		[[tar -xf "$TARBALL" "zoi-$VER/LICENSE" "zoi-$VER/scripts/distro-check"]],
-		{ check = true, env = { TARBALL = tarball, VER = version } }
+		{ check = true, env = { VER = version } }
 	)
 end
 

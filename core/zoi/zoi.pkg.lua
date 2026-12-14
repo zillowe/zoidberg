@@ -1,12 +1,16 @@
-local version = ZOI.VERSION or "1.35.0"
-local sha512 = "a89e98301d8cb507c8fb3060027c20dfd47c2787c8f07afc84c10c2c3fab8a64177295c3c744aaaf2bc664f1c0f65ae55b7204033fa95d31391abd569462f476"
+local version = ZOI.VERSION or "1.35.2"
+local sha512 = "c8a055e53d391e12762550c8fd410453733a7e06217f5183f9fb3203e924ba42ab35d835087dfe9eaa82c5fe075d30266b305002be5223029a33a863ec3331fb"
+-- The release's checksums.txt, which lists every asset's SHA-512 (the
+-- tarball's above among them) and is the file releases sign (since 1.35.2;
+-- before, each asset had its own signature).
+local sums_sha512 = "4e2a9d0091e641666ef7941d50f1719a7031772d0a56a359df88579d6f12237a0a72197d43482c2cde5c79ba4e5df21336fe8300acd30c2bdbf65051de41b0d0"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
 -- https://zillowe.pages.dev/keys/zillowe-main.asc.
 local signing_key = "B2DF6A70FAEBAF2F43D9D68B79590A44041642E9"
 -- Its post-quantum counterpart (zillowe-main-pq, ML-DSA-87+Ed448), as
 -- published at https://zillowe.pages.dev/keys/zillowe-main-pq.asc. Releases
--- since 1.29.40 carry a .sig.pq next to every .asc.
+-- sign checksums.txt with both (.asc and .sig.pq).
 local signing_key_pq = "5D76A82B994A5F0E10F60060849CE790105F6CD2B3BAF6CF38BACBBDB4ED0128"
 
 -- env.toml sits next to the recipe while building. An installed archive
@@ -69,6 +73,20 @@ metadata({
 		},
 	},
 	tags = { "zillowe", "package-manager", "cli" },
+	sources = {
+		{
+			url = release .. "/zoi-" .. version .. ".tar.gz",
+			sha512 = sha512,
+			-- Kept, to check it against the signed checksums in prepare().
+			keep = true,
+		},
+		{
+			url = release .. "/checksums.txt",
+			sha512 = sums_sha512,
+			sig = { ".asc", ".sig.pq" },
+			keys = { signing_key, signing_key_pq },
+		},
+	},
 })
 
 dependencies({
@@ -149,25 +167,15 @@ hooks({
 })
 
 function prepare()
-	local tarball = "zoi-" .. version .. ".tar.gz"
+	-- The pinned tarball is also the one the signed checksums list.
 	cmd(
 		[[
-		curl -sSfL --retry 3 --retry-all-errors "$RELEASE/$TARBALL" -o "$TARBALL"
-		curl -sSfL --retry 3 --retry-all-errors "$RELEASE/$TARBALL.asc" -o "$TARBALL.asc"
-		curl -sSfL --retry 3 --retry-all-errors "$RELEASE/$TARBALL.sig.pq" -o "$TARBALL.sig.pq"
-		echo "$SHA512  $TARBALL" | sha512sum -c -
+		grep -E "^[0-9a-f]{128}  (\./)?zoi-$VER\.tar\.gz$" checksums.txt \
+			| sed "s|  \./|  |" | sha512sum --check -
+		rm "zoi-$VER.tar.gz"
 	]],
-		{ check = true, env = { RELEASE = release, TARBALL = tarball, SHA512 = sha512 } }
+		{ check = true, env = { VER = version } }
 	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".asc", key) then
-		error("bad release signature on " .. tarball)
-	end
-	local key_pq = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key_pq .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig.pq", key_pq) then
-		error("bad post-quantum release signature on " .. tarball)
-	end
-	cmd([[tar -xf "$TARBALL"]], { check = true, env = { TARBALL = tarball } })
 end
 
 function build()
