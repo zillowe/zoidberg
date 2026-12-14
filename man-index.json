@@ -458,6 +458,17 @@
         ]
       }
     },
+    "@core/brltty": {
+      "version": "6.9.1-2",
+      "subs": {
+        "main": [
+          "brltty.1",
+          "eutp.1",
+          "vstp.1"
+        ],
+        "udev-generic": []
+      }
+    },
     "@core/brotli": {
       "version": "1.2.1-3",
       "subs": {
