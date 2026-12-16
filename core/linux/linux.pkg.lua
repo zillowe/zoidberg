@@ -1,24 +1,24 @@
 -- Versioning: <upstream>.parlex.<N>. N counts Parlex patchset releases for
 -- one upstream kernel (the patch's EXTRAVERSION, -parlex.<N>, so `uname -r`
--- is 7.3.8-parlex.1) and starts again at 1 for a new upstream version.
+-- is 7.3.9-parlex.1) and starts again at 1 for a new upstream version.
 -- `revision` goes up with every change to this recipe or the patchset.
-local version = ZOI.VERSION or "7.3.8.parlex.1"
-local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.8"
+local version = ZOI.VERSION or "7.3.9.parlex.1"
+local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.9"
 local base_ver = string.match(upstream_ver, "^(%d+%.%d+)") or "7.3"
 local base_sha512 =
 	"14b99ea7cc2adc0798a183ac5f3e184587f2496c3b2d1d53b625574389891c69e8be375b5d03875fe859b09ac9314aa15da604087274ba815671135bd6a0e590"
 local patch_sha512 =
-	"c0f77e62fbc83d6e68231b20d13c5a75eecb0f951107a96e0787ef7dc676843c0e8f2f3e7b580be1d5569ce0a9e3a36c5c5dcdf5435dd39bd88719222e5834a3"
+	"a3bdcf7d760af8aa74cdc08e47c76a112320559d65ae5f4878fe19c1fb2a4989d812d6589e844b2049290028936bb5d8b0597cb2cccab296a3eb7be44e640b41"
 -- Greg Kroah-Hartman signs the kernel.org tarballs
 local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
 -- The Parlex patchset (Arch's linux-v<upstream>-arch1 patch with Parlex's
 -- EXTRAVERSION), downloaded from the release of the Parlex kernel repository
 -- (https://gitlab.com/zillowe/zillowex/parlex/linux/kernel) and checked
 -- against this hash. The release tag is the version with a "-" before
--- "parlex": 7.3.8.parlex.1 -> v7.3.8-parlex.1.
+-- "parlex": 7.3.9.parlex.1 -> v7.3.9-parlex.1.
 local parlex_tag = "v" .. string.gsub(version, "%.parlex%.", "-parlex.")
 local parlex_patch_sha512 =
-	"f14e43c77b71835429f5929ac4edd10078137eda13f5385030fcc33a7b8caee703b9d0cf048d9358cbc3dc543a95257f8477d64c14d46fbe45e47e7b78c0dcda"
+	"442fd05ddd69eed6bf4cf101727430ce865be74d82de5ec13d4e2d6f03aeeca0b5e12ea30c95bceeee7c91a6199cf42205a94d92aec6f15199508ee53ef71231"
 local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/" .. parlex_tag
 
 -- kernel.org's mirrors of the v<major>.x directory.
@@ -195,7 +195,7 @@ function prepare()
 		cd "linux-$UPSTREAM"
 		# The Parlex patchset: Arch's linux-v<upstream>-arch1 patch (i915 eDP
 		# wake, the unprivileged_userns_clone sysctl) with Parlex's
-		# EXTRAVERSION.
+		# EXTRAVERSION, and a fix for 32-bit UEFI with memory above 4 GiB.
 		patch -Np1 -i "../linux-$PARLEX_TAG.patch"
 
 		# Arch's config.x86_64 with Parlex's hostname and panic QR-code URL.
