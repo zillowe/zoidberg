@@ -13811,7 +13811,7 @@
     "@core/linux": {
       "repo": "core",
       "repo_type": "official",
-      "version": "7.3.8.parlex.1",
+      "version": "7.3.9.parlex.1",
       "epoch": 0,
       "revision": "1",
       "description": "The Linux kernel and modules (Parlex Linux)",
