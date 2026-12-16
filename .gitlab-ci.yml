@@ -93,21 +93,25 @@ metadata-generation:
         fi
       fi
       git remote set-url origin "https://oauth2:${PROJECT_ACCESS_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
-      git fetch origin refs/heads/$TARGET_BRANCH
-      git checkout -B $TARGET_BRANCH origin/$TARGET_BRANCH
-      zoi reg gen-meta
-      # Which package ships which manual page, for the website's viewer.
-      # Never blocks the metadata update.
-      sh scripts/man-index.sh || echo "man-index.sh failed, keeping the previous man-index.json"
-      # The per-platform index zoi sync reads instead of evaluating every
-      # recipe and fetching every archive's .hash/.size/.files (index/).
-      # Never blocks the metadata update.
-      sh scripts/registry-index.sh || echo "registry-index.sh failed, keeping the previous index"
-      if [ -n "$(git status --porcelain)" ]; then
+      # Other pipelines may push their metadata meanwhile: retry on top of it.
+      for ATTEMPT in 1 2 3; do
+        git fetch origin refs/heads/$TARGET_BRANCH
+        git checkout -B $TARGET_BRANCH origin/$TARGET_BRANCH
+        zoi reg gen-meta
+        # Which package ships which manual page, for the website's viewer.
+        # Never blocks the metadata update.
+        sh scripts/man-index.sh || echo "man-index.sh failed, keeping the previous man-index.json"
+        # The per-platform index zoi sync reads instead of evaluating every
+        # recipe and fetching every archive's .hash/.size/.files (index/).
+        # Never blocks the metadata update.
+        sh scripts/registry-index.sh || echo "registry-index.sh failed, keeping the previous index"
+        if [ -z "$(git status --porcelain)" ]; then exit 0; fi
         git add .
         git commit -S -m "Security: Update metadata index [skip ci]"
-        git push origin HEAD:$TARGET_BRANCH
-      fi
+        if git push origin HEAD:$TARGET_BRANCH; then exit 0; fi
+        echo "Push rejected (attempt $ATTEMPT), retrying on the new head..."
+      done
+      exit 1
 
 # After the builds: the index again, so it has the archives this pipeline
 # published (metadata-generation ran before they existed). Rebuilt packages
