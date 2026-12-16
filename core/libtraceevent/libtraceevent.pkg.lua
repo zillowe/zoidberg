@@ -80,7 +80,8 @@ function build()
 		[[
 		cd "libtraceevent-$VER"
 		make -j1 prefix=/usr libdir_relative=lib EXTRA_CFLAGS="${CFLAGS:-}"
-		make -C Documentation man
+		# Called directly, the documentation needs the build directory (obj).
+		make -C Documentation obj="$PWD" prefix=/usr man
 	]],
 		opts
 	)
@@ -92,7 +93,7 @@ function package()
 		cd "libtraceevent-$VER"
 		make -j1 prefix=/usr libdir_relative=lib pkgconfig_dir=/usr/lib/pkgconfig \
 			EXTRA_CFLAGS="${CFLAGS:-}" DESTDIR="$ROOT" install
-		make -C Documentation prefix=/usr DESTDIR="$ROOT" install-man
+		make -C Documentation obj="$PWD" prefix=/usr DESTDIR="$ROOT" install-man
 	]],
 		opts
 	)
@@ -104,6 +105,8 @@ function test()
 		[[
 		test -L "$ROOT/usr/lib/libtraceevent.so"
 		test -f "$ROOT/usr/lib/pkgconfig/libtraceevent.pc"
+		# The documentation's Makefile ignores a failing xmlto.
+		ls "$ROOT"/usr/share/man/man3/tep_alloc.3*
 		cat > trace.c <<'C'
 #include <stdio.h>
 #include <traceevent/event-parse.h>
