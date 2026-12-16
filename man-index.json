@@ -29421,18 +29421,6 @@
         ]
       }
     },
-    "@main/unzip": {
-      "version": "6.0-1",
-      "subs": {
-        "": [
-          "funzip.1",
-          "unzip.1",
-          "unzipsfx.1",
-          "zipgrep.1",
-          "zipinfo.1"
-        ]
-      }
-    },
     "@main/whois": {
       "version": "5.6.6-1",
       "subs": {

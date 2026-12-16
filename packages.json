@@ -3732,7 +3732,7 @@
             "type": "source",
             "packages": [
               "zoi:@core/libxml2",
-              "zoi:@main/unzip"
+              "zoi:@core/unzip"
             ]
           }
         ],
@@ -3825,7 +3825,7 @@
             "type": "source",
             "packages": [
               "zoi:@core/libxml2",
-              "zoi:@main/unzip"
+              "zoi:@core/unzip"
             ]
           }
         ],
@@ -5305,7 +5305,7 @@
               "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/ninja",
-              "zoi:@main/unzip"
+              "zoi:@core/unzip"
             ]
           }
         ],
@@ -27783,7 +27783,7 @@
               "zoi:@core/patch",
               "zoi:@core/readline",
               "zoi:@core/tcl",
-              "zoi:@main/unzip",
+              "zoi:@core/unzip",
               "zoi:@core/zlib"
             ]
           }
@@ -29591,7 +29591,7 @@
       "repo_type": "official",
       "version": "6.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "For extracting and viewing files in .zip archives",
       "scope": "system",
       "scopes": [
@@ -32543,7 +32543,7 @@
           "zoi:@core/coreutils",
           "zoi:@core/curl",
           "zoi:@core/lua",
-          "zoi:@main/unzip",
+          "zoi:@core/unzip",
           "zoi:@main/zip",
           "zoi:@core/git: for fetching sources from git repositories"
         ],
@@ -32554,7 +32554,7 @@
               "zoi:@core/coreutils",
               "zoi:@core/lua",
               "zoi:@core/make",
-              "zoi:@main/unzip",
+              "zoi:@core/unzip",
               "zoi:@main/zip"
             ]
           }
@@ -33600,71 +33600,6 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Steve Baker"
-    },
-    "@main/unzip": {
-      "repo": "main",
-      "repo_type": "official",
-      "version": "6.0",
-      "epoch": 0,
-      "revision": "1",
-      "description": "For extracting and viewing files in .zip archives",
-      "scope": "system",
-      "scopes": [
-        "system"
-      ],
-      "sub_packages": [],
-      "main_sub_packages": [],
-      "vuln": [],
-      "dependencies": {
-        "runtime": [
-          "zoi:@core/bash",
-          "zoi:@core/bzip2",
-          "zoi:@core/glibc"
-        ],
-        "build": [
-          {
-            "type": "source",
-            "packages": [
-              "zoi:@core/bzip2",
-              "zoi:@core/gcc",
-              "zoi:@core/make"
-            ]
-          }
-        ],
-        "test": []
-      },
-      "license": "Info-ZIP",
-      "website": "https://infozip.sourceforge.net/UnZip.html",
-      "tags": [
-        "c",
-        "cli",
-        "zip",
-        "archive"
-      ],
-      "bins": [
-        "unzip",
-        "funzip",
-        "unzipsfx",
-        "zipgrep",
-        "zipinfo"
-      ],
-      "platforms": [
-        "linux-amd64"
-      ],
-      "types": [
-        "source"
-      ],
-      "maintainer": "Zillowe Foundation",
-      "author": "Info-ZIP",
-      "compat": {
-        "commands": [
-          "unzip"
-        ],
-        "hints": {
-          "dnf": "unzip",
-          "pacman": "unzip"
-        }
-      }
     },
     "@main/whois": {
       "repo": "main",
