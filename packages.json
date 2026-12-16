@@ -5586,22 +5586,22 @@
       "repo_type": "official",
       "version": "3.18.3",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Interface for userspace programs to export a filesystem to the Linux kernel",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "common"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
-        "runtime": [
-          "zoi:@core/fuse-common",
-          "zoi:@core/glibc",
-          "zoi:@core/liburing",
-          "zoi:@core/numactl"
-        ],
+        "runtime": [],
         "build": [
           {
             "type": "source",
@@ -5627,10 +5627,13 @@
         "filesystem",
         "fuse"
       ],
-      "bins": [
-        "fusermount3",
-        "mount.fuse3"
-      ],
+      "sub_bins": {
+        "common": [],
+        "main": [
+          "fusermount3",
+          "mount.fuse3"
+        ]
+      },
       "platforms": [
         "linux-amd64"
       ],
@@ -5639,13 +5642,15 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Miklos Szeredi, Nikolaus Rath, Bernd Schubert and the libfuse contributors",
-      "compat": {
-        "libs": [
-          "libfuse3.so.4"
-        ],
-        "hints": {
-          "dnf": "fuse3-libs",
-          "pacman": "fuse3"
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libfuse3.so.4"
+          ],
+          "hints": {
+            "dnf": "fuse3-libs",
+            "pacman": "fuse3"
+          }
         }
       }
     },
@@ -14990,25 +14995,25 @@
       "repo_type": "official",
       "version": "2.03.44",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Logical Volume Manager 2 utilities",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "device-mapper"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
         "runtime": [
           "zoi:@core/bash",
-          "zoi:@core/device-mapper",
           "zoi:@core/glibc",
-          "zoi:@core/libaio",
-          "zoi:@core/readline",
-          "zoi:@core/systemd:libs",
-          "zoi:@core/thin-provisioning-tools",
-          "zoi:@core/util-linux:libs"
+          "zoi:@core/systemd:libs"
         ],
         "build": [
           {
@@ -15036,27 +15041,35 @@
         "storage",
         "lvm"
       ],
-      "bins": [
-        "lvm",
-        "lvmconfig",
-        "lvmdevices",
-        "lvmdump",
-        "lvmpolld",
-        "lvcreate",
-        "lvdisplay",
-        "lvextend",
-        "lvremove",
-        "lvresize",
-        "lvs",
-        "pvcreate",
-        "pvdisplay",
-        "pvs",
-        "vgcreate",
-        "vgchange",
-        "vgdisplay",
-        "vgs",
-        "fsadm"
-      ],
+      "sub_bins": {
+        "device-mapper": [
+          "dmsetup",
+          "dmstats",
+          "dmeventd",
+          "blkdeactivate"
+        ],
+        "main": [
+          "lvm",
+          "lvmconfig",
+          "lvmdevices",
+          "lvmdump",
+          "lvmpolld",
+          "lvcreate",
+          "lvdisplay",
+          "lvextend",
+          "lvremove",
+          "lvresize",
+          "lvs",
+          "pvcreate",
+          "pvdisplay",
+          "pvs",
+          "vgcreate",
+          "vgchange",
+          "vgdisplay",
+          "vgs",
+          "fsadm"
+        ]
+      },
       "platforms": [
         "linux-amd64"
       ],
@@ -15065,14 +15078,26 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Red Hat",
-      "compat": {
-        "libs": [
-          "libdevmapper-event-lvm2.so.2.03",
-          "liblvm2cmd.so.2.03"
-        ],
-        "hints": {
-          "dnf": "lvm2-libs",
-          "pacman": "lvm2"
+      "sub_compat": {
+        "device-mapper": {
+          "libs": [
+            "libdevmapper-event.so.1.02",
+            "libdevmapper.so.1.02"
+          ],
+          "hints": {
+            "dnf": "device-mapper-event-libs device-mapper-libs",
+            "pacman": "device-mapper"
+          }
+        },
+        "main": {
+          "libs": [
+            "libdevmapper-event-lvm2.so.2.03",
+            "liblvm2cmd.so.2.03"
+          ],
+          "hints": {
+            "dnf": "lvm2-libs",
+            "pacman": "lvm2"
+          }
         }
       }
     },
@@ -17479,31 +17504,29 @@
       "repo_type": "official",
       "version": "3.135",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Network Security Services",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "ca-certificates"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
-        "runtime": [
-          "zoi:@core/bash",
-          "zoi:@core/gcc:libgcc",
-          "zoi:@core/gcc:libstdc++",
-          "zoi:@core/glibc",
-          "zoi:@core/nspr",
-          "zoi:@core/p11-kit",
-          "zoi:@core/sqlite"
-        ],
+        "runtime": [],
         "build": [
           {
             "type": "source",
             "packages": [
               "zoi:@core/gcc",
               "zoi:@core/nspr",
+              "zoi:@core/openssl",
               "zoi:@core/perl",
               "zoi:@core/pkgconf",
               "zoi:@core/python",
@@ -17522,7 +17545,8 @@
         "c",
         "library",
         "crypto",
-        "tls"
+        "tls",
+        "certificates"
       ],
       "bins": [
         "certutil",
@@ -17537,6 +17561,9 @@
         "ssltap",
         "symkeyutil"
       ],
+      "sub_bins": {
+        "ca-certificates": []
+      },
       "platforms": [
         "linux-amd64"
       ],
@@ -17545,13 +17572,15 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Mozilla Foundation",
-      "compat": {
-        "commands": [
-          "nss-config"
-        ],
-        "hints": {
-          "dnf": "nss-devel",
-          "pacman": "nss"
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "nss-config"
+          ],
+          "hints": {
+            "dnf": "nss-devel",
+            "pacman": "nss"
+          }
         }
       }
     },
