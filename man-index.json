@@ -780,7 +780,7 @@
       }
     },
     "@core/curl": {
-      "version": "8.23.0-6",
+      "version": "8.24.0-1",
       "subs": {
         "compat": [],
         "gnutls": [],
@@ -1863,7 +1863,7 @@
       }
     },
     "@core/flex": {
-      "version": "2.7.17-1",
+      "version": "2.7.21-1",
       "subs": {
         "": [
           "flex.1"
@@ -4457,7 +4457,7 @@
       }
     },
     "@core/go": {
-      "version": "1.27.4-1",
+      "version": "1.27.5-1",
       "subs": {
         "": []
       }
@@ -5191,7 +5191,7 @@
       }
     },
     "@core/krb5": {
-      "version": "1.22.3-1",
+      "version": "1.22.4-1",
       "subs": {
         "": [
           ".k5identity.5",
@@ -6361,7 +6361,7 @@
       }
     },
     "@core/libgit2": {
-      "version": "1_1.9.7-2",
+      "version": "1_1.9.8-1",
       "subs": {
         "": []
       }
@@ -7493,10 +7493,11 @@
       }
     },
     "@core/linux": {
-      "version": "7.3.8.parlex.1-1",
+      "version": "7.3.9.parlex.1-1",
       "subs": {
         "docs": [],
-        "headers": []
+        "headers": [],
+        "main": []
       }
     },
     "@core/linux-api-headers": {
@@ -13437,13 +13438,104 @@
       }
     },
     "@core/nodejs": {
-      "version": "26.14.0-1",
+      "version": "26.15.0-1",
       "subs": {
         "dev": [],
-        "main": [
-          "node.1"
-        ],
-        "npm": []
+        "npm": [
+          "config.7",
+          "dependency-selectors.7",
+          "developers.7",
+          "folders.5",
+          "install.5",
+          "logging.7",
+          "npm-access.1",
+          "npm-adduser.1",
+          "npm-approve-scripts.1",
+          "npm-audit.1",
+          "npm-bugs.1",
+          "npm-cache.1",
+          "npm-ci.1",
+          "npm-completion.1",
+          "npm-config.1",
+          "npm-dedupe.1",
+          "npm-deny-scripts.1",
+          "npm-deprecate.1",
+          "npm-diff.1",
+          "npm-dist-tag.1",
+          "npm-docs.1",
+          "npm-doctor.1",
+          "npm-edit.1",
+          "npm-exec.1",
+          "npm-explain.1",
+          "npm-explore.1",
+          "npm-find-dupes.1",
+          "npm-fund.1",
+          "npm-get.1",
+          "npm-global.5",
+          "npm-help-search.1",
+          "npm-help.1",
+          "npm-init.1",
+          "npm-install-ci-test.1",
+          "npm-install-scripts.1",
+          "npm-install-test.1",
+          "npm-install.1",
+          "npm-json.5",
+          "npm-link.1",
+          "npm-ll.1",
+          "npm-login.1",
+          "npm-logout.1",
+          "npm-ls.1",
+          "npm-org.1",
+          "npm-outdated.1",
+          "npm-owner.1",
+          "npm-pack.1",
+          "npm-ping.1",
+          "npm-pkg.1",
+          "npm-prefix.1",
+          "npm-profile.1",
+          "npm-prune.1",
+          "npm-publish.1",
+          "npm-query.1",
+          "npm-rebuild.1",
+          "npm-repo.1",
+          "npm-restart.1",
+          "npm-root.1",
+          "npm-run.1",
+          "npm-sbom.1",
+          "npm-search.1",
+          "npm-set.1",
+          "npm-shrinkwrap-json.5",
+          "npm-shrinkwrap.1",
+          "npm-stage.1",
+          "npm-star.1",
+          "npm-stars.1",
+          "npm-start.1",
+          "npm-stop.1",
+          "npm-team.1",
+          "npm-test.1",
+          "npm-token.1",
+          "npm-trust.1",
+          "npm-undeprecate.1",
+          "npm-uninstall.1",
+          "npm-unpublish.1",
+          "npm-unstar.1",
+          "npm-update.1",
+          "npm-version.1",
+          "npm-view.1",
+          "npm-whoami.1",
+          "npm.1",
+          "npmrc.5",
+          "npx.1",
+          "orgs.7",
+          "package-json.5",
+          "package-lock-json.5",
+          "package-spec.7",
+          "registry.7",
+          "removal.7",
+          "scope.7",
+          "scripts.7",
+          "workspaces.7"
+        ]
       }
     },
     "@core/npth": {
@@ -22973,7 +23065,7 @@
       }
     },
     "@core/pcre2": {
-      "version": "10.49-4",
+      "version": "10.50-1",
       "subs": {
         "": [
           "pcre2-config.1",
@@ -22995,13 +23087,22 @@
           "pcre2_general_context_copy.3",
           "pcre2_general_context_create.3",
           "pcre2_general_context_free.3",
+          "pcre2_get_bsr.3",
+          "pcre2_get_depth_limit.3",
           "pcre2_get_error_message.3",
+          "pcre2_get_heap_limit.3",
           "pcre2_get_mark.3",
           "pcre2_get_match_data_heapframes_size.3",
           "pcre2_get_match_data_size.3",
+          "pcre2_get_match_limit.3",
+          "pcre2_get_max_pattern_length.3",
+          "pcre2_get_newline.3",
+          "pcre2_get_offset_limit.3",
           "pcre2_get_ovector_count.3",
           "pcre2_get_ovector_pointer.3",
+          "pcre2_get_parens_nest_limit.3",
           "pcre2_get_startchar.3",
+          "pcre2_get_subject.3",
           "pcre2_jit_compile.3",
           "pcre2_jit_free_unused_memory.3",
           "pcre2_jit_match.3",
@@ -24085,7 +24186,7 @@
       }
     },
     "@core/perl/clone": {
-      "version": "0.51-1",
+      "version": "0.52-1",
       "subs": {
         "": [
           "Clone.3pm"
@@ -24118,7 +24219,7 @@
       }
     },
     "@core/perl/error": {
-      "version": "0.17031-2",
+      "version": "0.17032-1",
       "subs": {
         "": [
           "Error.3pm",
@@ -24488,7 +24589,7 @@
       }
     },
     "@core/perl/timedate": {
-      "version": "2.35-2",
+      "version": "2.38-1",
       "subs": {
         "": [
           "Date::Format.3pm",
@@ -24607,7 +24708,7 @@
       }
     },
     "@core/perl/yaml-tiny": {
-      "version": "1.76-1",
+      "version": "1.78-1",
       "subs": {
         "": [
           "YAML::Tiny.3pm"
@@ -24715,7 +24816,7 @@
       }
     },
     "@core/procps-ng": {
-      "version": "4.0.7-6",
+      "version": "4.0.8-1",
       "subs": {
         "": [
           "free.1",
@@ -24756,7 +24857,7 @@
       }
     },
     "@core/python": {
-      "version": "3.14.10-2",
+      "version": "3.14.11-1",
       "subs": {
         "": [
           "python.1",
@@ -24874,7 +24975,7 @@
       }
     },
     "@core/python/idna": {
-      "version": "3.21-1",
+      "version": "3.22-1",
       "subs": {
         "": []
       }
@@ -24994,7 +25095,7 @@
       }
     },
     "@core/python/pip": {
-      "version": "26.3-1",
+      "version": "26.3.1-1",
       "subs": {
         "": []
       }
@@ -25048,7 +25149,13 @@
       }
     },
     "@core/python/python-sbom": {
-      "version": "0.5.0-1",
+      "version": "0.6.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/python-sbom-backend": {
+      "version": "0.1.1-1",
       "subs": {
         "": []
       }
@@ -25060,7 +25167,7 @@
       }
     },
     "@core/python/pyyaml": {
-      "version": "6.0.4-1",
+      "version": "6.0.5-1",
       "subs": {
         "": []
       }
@@ -25102,7 +25209,7 @@
       }
     },
     "@core/python/shtab": {
-      "version": "1.14.1-1",
+      "version": "1.14.2-1",
       "subs": {
         "": []
       }
@@ -25204,7 +25311,7 @@
       }
     },
     "@core/python/urllib3": {
-      "version": "2.8.0-1",
+      "version": "2.8.1-1",
       "subs": {
         "": []
       }
@@ -25276,7 +25383,7 @@
       }
     },
     "@core/rhash": {
-      "version": "1.4.6-1",
+      "version": "1.4.7-1",
       "subs": {
         "": [
           "ed2k-link.1",
@@ -25434,7 +25541,7 @@
       }
     },
     "@core/shadow": {
-      "version": "4.20.4-1",
+      "version": "4.20.5-1",
       "subs": {
         "": [
           "chage.1",
@@ -28096,7 +28203,7 @@
       }
     },
     "@core/uasm": {
-      "version": "2.60-1",
+      "version": "2.62-1",
       "subs": {
         "": []
       }
@@ -28399,7 +28506,7 @@
       }
     },
     "@core/vim": {
-      "version": "9.2.1490-1",
+      "version": "9.2.1528-1",
       "subs": {
         "": [
           "rview.1",
@@ -28628,13 +28735,13 @@
       }
     },
     "@extra/astronvim": {
-      "version": "7.0.0-2",
+      "version": "7.1.2-1",
       "subs": {
         "": []
       }
     },
     "@extra/bacon": {
-      "version": "3.26.0-1",
+      "version": "3.27.0-1",
       "subs": {
         "": []
       }
@@ -28686,7 +28793,7 @@
       }
     },
     "@extra/opencode": {
-      "version": "2.4.5-1",
+      "version": "2.5.1-1",
       "subs": {
         "": []
       }
@@ -28920,7 +29027,7 @@
       }
     },
     "@main/rust/rust-analyzer": {
-      "version": "2026-12-07-1",
+      "version": "2026-12-14-1",
       "subs": {
         "": []
       }
@@ -29068,7 +29175,7 @@
       }
     },
     "@zillowe/mkparlex": {
-      "version": "2026.12.10.1-1",
+      "version": "2026.12.12-1",
       "subs": {
         "": []
       }

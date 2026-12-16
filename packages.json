@@ -24274,7 +24274,7 @@
     "@core/python/platformdirs": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "4.14.9",
+      "version": "4.15.1",
       "epoch": 0,
       "revision": "1",
       "description": "A small Python package for determining appropriate platform-specific dirs, e.g. a `user data dir`",
@@ -24299,7 +24299,8 @@
               "zoi:@core/python/hatchling",
               "zoi:@core/python/hatch-vcs",
               "zoi:@core/python/hatch-fancy-pypi-readme",
-              "zoi:@core/python/python-sbom"
+              "zoi:@core/python/python-sbom",
+              "zoi:@core/python/python-sbom-backend"
             ]
           }
         ],
