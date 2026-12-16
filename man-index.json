@@ -543,12 +543,6 @@
         ]
       }
     },
-    "@core/ca-certificates-mozilla": {
-      "version": "3.135-1",
-      "subs": {
-        "": []
-      }
-    },
     "@core/check": {
       "version": "0.15.2-1",
       "subs": {
@@ -1396,18 +1390,6 @@
         ]
       }
     },
-    "@core/device-mapper": {
-      "version": "2.03.44-3",
-      "subs": {
-        "": [
-          "blkdeactivate.8",
-          "dmeventd.8",
-          "dmsetup.8",
-          "dmstats.8",
-          "dmvdostats.8"
-        ]
-      }
-    },
     "@core/diffutils": {
       "version": "3.12-4",
       "subs": {
@@ -1890,12 +1872,6 @@
         ]
       }
     },
-    "@core/fuse-common": {
-      "version": "3.18.3-1",
-      "subs": {
-        "": []
-      }
-    },
     "@core/fuse2": {
       "version": "2.9.9-1",
       "subs": {
@@ -1907,9 +1883,10 @@
       }
     },
     "@core/fuse3": {
-      "version": "3.18.3-1",
+      "version": "3.18.3-2",
       "subs": {
-        "": [
+        "common": [],
+        "main": [
           "fusermount3.1",
           "mount.fuse3.8"
         ]
@@ -7901,9 +7878,16 @@
       }
     },
     "@core/lvm2": {
-      "version": "2.03.44-1",
+      "version": "2.03.44-2",
       "subs": {
-        "": [
+        "device-mapper": [
+          "blkdeactivate.8",
+          "dmeventd.8",
+          "dmsetup.8",
+          "dmstats.8",
+          "dmvdostats.8"
+        ],
+        "main": [
           "fsadm.8",
           "lvchange.8",
           "lvconvert.8",
@@ -13696,9 +13680,10 @@
       }
     },
     "@core/nss": {
-      "version": "3.135-1",
+      "version": "3.135-2",
       "subs": {
-        "": [
+        "ca-certificates": [],
+        "main": [
           "certutil.1",
           "cmsutil.1",
           "crlutil.1",
@@ -28429,9 +28414,15 @@
       }
     },
     "@core/unzip": {
-      "version": "6.0-1",
+      "version": "6.0-2",
       "subs": {
-        "": []
+        "": [
+          "funzip.1",
+          "unzip.1",
+          "unzipsfx.1",
+          "zipgrep.1",
+          "zipinfo.1"
+        ]
       }
     },
     "@core/usb-modeswitch-data": {

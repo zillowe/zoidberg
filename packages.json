@@ -1938,7 +1938,7 @@
       "dependencies": {
         "runtime": [
           "zoi:@core/bash",
-          "zoi:@core/ca-certificates-mozilla",
+          "zoi:@core/nss:ca-certificates",
           "zoi:@core/coreutils",
           "zoi:@core/findutils",
           "zoi:@core/p11-kit"
@@ -1982,49 +1982,6 @@
           "pacman": "ca-certificates"
         }
       }
-    },
-    "@core/ca-certificates-mozilla": {
-      "repo": "core",
-      "repo_type": "official",
-      "version": "3.135",
-      "epoch": 0,
-      "revision": "1",
-      "description": "Mozilla's set of trusted CA certificates",
-      "scope": "system",
-      "scopes": [
-        "system"
-      ],
-      "sub_packages": [],
-      "main_sub_packages": [],
-      "vuln": [],
-      "dependencies": {
-        "runtime": [],
-        "build": [
-          {
-            "type": "source",
-            "packages": [
-              "zoi:@core/openssl",
-              "zoi:@core/python"
-            ]
-          }
-        ],
-        "test": []
-      },
-      "license": "MPL-2.0",
-      "website": "https://wiki.mozilla.org/CA",
-      "tags": [
-        "data",
-        "certificates",
-        "tls"
-      ],
-      "platforms": [
-        "linux-amd64"
-      ],
-      "types": [
-        "source"
-      ],
-      "maintainer": "Zillowe Foundation",
-      "author": "Mozilla"
     },
     "@core/check": {
       "repo": "core",
@@ -2613,7 +2570,7 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/device-mapper",
+          "zoi:@core/lvm2:device-mapper",
           "zoi:@core/glibc",
           "zoi:@core/json-c",
           "zoi:@core/openssl",
@@ -2625,7 +2582,7 @@
             "type": "source",
             "packages": [
               "zoi:@core/asciidoctor",
-              "zoi:@core/device-mapper",
+              "zoi:@core/lvm2:device-mapper",
               "zoi:@core/gcc",
               "zoi:@core/json-c",
               "zoi:@core/make",
@@ -3348,78 +3305,6 @@
         }
       }
     },
-    "@core/device-mapper": {
-      "repo": "core",
-      "repo_type": "official",
-      "version": "2.03.44",
-      "epoch": 0,
-      "revision": "3",
-      "description": "Device mapper userspace library and tools",
-      "scope": "system",
-      "scopes": [
-        "system"
-      ],
-      "sub_packages": [],
-      "main_sub_packages": [],
-      "vuln": [],
-      "dependencies": {
-        "runtime": [
-          "zoi:@core/bash",
-          "zoi:@core/gcc:libgcc",
-          "zoi:@core/glibc",
-          "zoi:@core/systemd:libs"
-        ],
-        "build": [
-          {
-            "type": "source",
-            "packages": [
-              "zoi:@core/bash",
-              "zoi:@core/gcc",
-              "zoi:@core/libaio",
-              "zoi:@core/make",
-              "zoi:@core/pkgconf",
-              "zoi:@core/readline",
-              "zoi:@core/systemd",
-              "zoi:@core/thin-provisioning-tools",
-              "zoi:@core/util-linux"
-            ]
-          }
-        ],
-        "test": []
-      },
-      "license": "GPL-2.0-only AND LGPL-2.1-only",
-      "website": "https://sourceware.org/dm/",
-      "tags": [
-        "c",
-        "library",
-        "cli",
-        "storage"
-      ],
-      "bins": [
-        "dmsetup",
-        "dmstats",
-        "dmeventd",
-        "blkdeactivate"
-      ],
-      "platforms": [
-        "linux-amd64"
-      ],
-      "types": [
-        "source"
-      ],
-      "maintainer": "Zillowe Foundation",
-      "author": "Red Hat",
-      "compat": {
-        "libs": [
-          "libdevmapper-event.so.1.02",
-          "libdevmapper.so.1.02"
-        ],
-        "hints": {
-          "dnf": "device-mapper-event-libs device-mapper-libs",
-          "pacman": "device-mapper"
-        }
-      }
-    },
     "@core/diffutils": {
       "repo": "core",
       "repo_type": "official",
@@ -3620,7 +3505,7 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/device-mapper",
+          "zoi:@core/lvm2:device-mapper",
           "zoi:@core/glibc"
         ],
         "build": [
@@ -3629,7 +3514,7 @@
             "packages": [
               "zoi:@core/autoconf",
               "zoi:@core/automake",
-              "zoi:@core/device-mapper",
+              "zoi:@core/lvm2:device-mapper",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch"
@@ -5472,49 +5357,6 @@
         }
       }
     },
-    "@core/fuse-common": {
-      "repo": "core",
-      "repo_type": "official",
-      "version": "3.18.3",
-      "epoch": 0,
-      "revision": "1",
-      "description": "Common files for fuse2/3 packages",
-      "scope": "system",
-      "scopes": [
-        "system"
-      ],
-      "sub_packages": [],
-      "main_sub_packages": [],
-      "vuln": [],
-      "dependencies": {
-        "runtime": [],
-        "build": [
-          {
-            "type": "source",
-            "packages": [
-              "zoi:@core/tar"
-            ]
-          }
-        ],
-        "test": []
-      },
-      "license": "GPL-2.0-only",
-      "website": "https://github.com/libfuse/libfuse",
-      "git": "https://github.com/libfuse/libfuse",
-      "tags": [
-        "data",
-        "fuse",
-        "filesystem"
-      ],
-      "platforms": [
-        "linux-amd64"
-      ],
-      "types": [
-        "source"
-      ],
-      "maintainer": "Zillowe Foundation",
-      "author": "Miklos Szeredi, Nikolaus Rath, Bernd Schubert and the libfuse contributors"
-    },
     "@core/fuse2": {
       "repo": "core",
       "repo_type": "official",
@@ -5531,7 +5373,7 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/fuse-common",
+          "zoi:@core/fuse3:common",
           "zoi:@core/glibc"
         ],
         "build": [
@@ -7372,7 +7214,7 @@
             "packages": [
               "zoi:@core/bison",
               "zoi:@core/diffutils",
-              "zoi:@core/device-mapper",
+              "zoi:@core/lvm2:device-mapper",
               "zoi:@core/flex",
               "zoi:@core/freetype2",
               "zoi:@core/fuse3",
@@ -17079,7 +16921,7 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/device-mapper",
+              "zoi:@core/lvm2:device-mapper",
               "zoi:@core/e2fsprogs",
               "zoi:@core/gcc",
               "zoi:@core/keyutils",
@@ -19019,7 +18861,7 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/device-mapper",
+          "zoi:@core/lvm2:device-mapper",
           "zoi:@core/glibc",
           "zoi:@core/ncurses",
           "zoi:@core/readline",
@@ -19029,7 +18871,7 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/device-mapper",
+              "zoi:@core/lvm2:device-mapper",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/ncurses",
@@ -28912,7 +28754,7 @@
             "packages": [
               "zoi:@core/llvm:clang",
               "zoi:@core/curl",
-              "zoi:@core/device-mapper",
+              "zoi:@core/lvm2:device-mapper",
               "zoi:@core/pkgconf",
               "zoi:@core/rust",
               "zoi:@core/systemd"
@@ -30712,7 +30554,7 @@
       "dependencies": {
         "runtime": [
           "zoi:@core/bash",
-          "zoi:@core/device-mapper",
+          "zoi:@core/lvm2:device-mapper",
           "zoi:@core/libedit",
           "zoi:@core/libinih",
           "zoi:@core/liburcu",
@@ -30723,7 +30565,7 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/device-mapper",
+              "zoi:@core/lvm2:device-mapper",
               "zoi:@core/gcc",
               "zoi:@core/icu",
               "zoi:@core/libedit",
@@ -31136,7 +30978,7 @@
     "@core/zoi": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.35.3",
+      "version": "1.35.5",
       "epoch": 0,
       "revision": "1",
       "description": "Advanced Package Manager & Environment Orchestrator",
@@ -34094,7 +33936,7 @@
     "@zillowe/distro-check": {
       "repo": "zillowe",
       "repo_type": "official",
-      "version": "1.35.3",
+      "version": "1.35.5",
       "epoch": 0,
       "revision": "1",
       "description": "Checks a Linux distribution against freedesktop.org, FHS 3.0, POSIX.1-2024 and common practice",
