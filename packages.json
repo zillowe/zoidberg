@@ -1425,88 +1425,6 @@
         }
       }
     },
-    "@core/bpf": {
-      "repo": "core",
-      "repo_type": "official",
-      "version": "7.3.9",
-      "epoch": 0,
-      "revision": "1",
-      "description": "BPF tools",
-      "scope": "system",
-      "scopes": [
-        "system"
-      ],
-      "sub_packages": [],
-      "main_sub_packages": [],
-      "vuln": [],
-      "dependencies": {
-        "runtime": [
-          "zoi:@core/binutils",
-          "zoi:@core/elfutils:libelf",
-          "zoi:@core/glibc",
-          "zoi:@core/libcap",
-          "zoi:@core/llvm:libs",
-          "zoi:@core/readline",
-          "zoi:@core/zlib",
-          "zoi:@core/zstd"
-        ],
-        "build": [
-          {
-            "type": "source",
-            "packages": [
-              "zoi:@core/binutils",
-              "zoi:@core/bison",
-              "zoi:@core/llvm:clang",
-              "zoi:@core/flex",
-              "zoi:@core/gcc",
-              "zoi:@core/libcap",
-              "zoi:@core/elfutils:libelf",
-              "zoi:@core/llvm",
-              "zoi:@core/make",
-              "zoi:@core/patch",
-              "zoi:@core/python/docutils",
-              "zoi:@core/readline",
-              "zoi:@core/xz",
-              "zoi:@core/zlib",
-              "zoi:@core/zstd"
-            ]
-          }
-        ],
-        "test": []
-      },
-      "license": "GPL-2.0-only",
-      "website": "https://kernel.org",
-      "git": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
-      "tags": [
-        "c",
-        "cli",
-        "bpf",
-        "kernel"
-      ],
-      "bins": [
-        "bpf_asm",
-        "bpf_dbg",
-        "bpf_jit_disasm",
-        "bpftool"
-      ],
-      "platforms": [
-        "linux-amd64"
-      ],
-      "types": [
-        "source"
-      ],
-      "maintainer": "Zillowe Foundation",
-      "author": "The Linux kernel developers",
-      "compat": {
-        "commands": [
-          "bpftool"
-        ],
-        "hints": {
-          "dnf": "bpftool",
-          "pacman": "bpf"
-        }
-      }
-    },
     "@core/brltty": {
       "repo": "core",
       "repo_type": "official",
@@ -28143,7 +28061,7 @@
               "zoi:@core/audit",
               "zoi:@core/bzip2",
               "zoi:@core/bash-completion",
-              "zoi:@core/bpf",
+              "zoi:@core/linux-tools:bpf",
               "zoi:@core/llvm:clang",
               "zoi:@core/cryptsetup",
               "zoi:@core/diffutils",
