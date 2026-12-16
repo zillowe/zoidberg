@@ -81,7 +81,7 @@ end
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { DEST = stage_root(), VER = version } }
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (which builds the git tag and so
@@ -102,6 +102,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	cmd(
 		[[
 		cd "jq-$VER"

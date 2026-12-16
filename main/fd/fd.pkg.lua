@@ -78,7 +78,6 @@ end
 local opts = {
 	check = true,
 	env = {
-		DEST = stage_root(),
 		VER = version,
 		JEMALLOC_OVERRIDE = "/usr/lib/libjemalloc.so",
 		CARGO_FEATURE_UNPREFIXED_MALLOC_ON_SUPPORTED_PLATFORMS = "1",
@@ -113,6 +112,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	-- The bash completion is installed as `fd`, the name bash-completion
 	-- loads it by.
 	cmd(

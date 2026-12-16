@@ -73,7 +73,7 @@ end
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { DEST = stage_root(), VER = version },
+	env = { VER = version },
 }
 
 function prepare()
@@ -105,6 +105,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	cmd(
 		[[
 		cd "just-$VER"

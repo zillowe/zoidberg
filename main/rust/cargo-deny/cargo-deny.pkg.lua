@@ -76,7 +76,6 @@ end
 local opts = {
 	check = true,
 	env = {
-		DEST = stage_root(),
 		VER = version,
 		-- As Arch Linux: the system zstd, not the copy zstd-sys bundles.
 		ZSTD_SYS_USE_PKG_CONFIG = "1",
@@ -109,6 +108,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	cmd(
 		[[
 		cd "cargo-deny-$VER"

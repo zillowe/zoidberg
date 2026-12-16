@@ -81,7 +81,7 @@ end
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { DEST = stage_root(), VER = version } }
+local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux: the default target (GPU support on x86_64).
@@ -95,6 +95,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	-- Arch Linux also runs `make setcap` here; file capabilities do not
 	-- survive in a Zoi archive, so they are set by the hooks below.
 	cmd(

@@ -85,7 +85,6 @@ local private_rpath = ZOI.PRIVATE_RPATH or "$ORIGIN/../lib/zoi-private"
 local opts = {
 	check = true,
 	env = {
-		DEST = stage_root(),
 		VER = version,
 		-- GNU ld writes LD_RUN_PATH into programs linked without an -rpath of
 		-- their own, as it is: no shell or make expands the $ORIGIN in it.
@@ -117,6 +116,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	cmd([[make -C "htop-$VER" DESTDIR="$DEST" install]], opts)
 
 	zlicense("htop-" .. version .. "/COPYING")

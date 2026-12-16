@@ -76,7 +76,6 @@ end
 local opts = {
 	check = true,
 	env = {
-		DEST = stage_root(),
 		VER = version,
 		CARGO_PROFILE_RELEASE_DEBUG = "2",
 		CARGO_PROFILE_RELEASE_STRIP = "false",
@@ -117,6 +116,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	-- Documentation as Arch Linux ships it; the bash completion is installed
 	-- as `btm`, the name bash-completion loads it by.
 	cmd(

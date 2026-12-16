@@ -88,7 +88,6 @@ local private_rpath = ZOI.PRIVATE_RPATH or "$ORIGIN/../lib/zoi-private"
 local opts = {
 	check = true,
 	env = {
-		DEST = stage_root(),
 		VER = version,
 		PRIVATE_RPATH = private_rpath,
 		CARGO_PROFILE_RELEASE_DEBUG = "2",
@@ -137,6 +136,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	cmd(
 		[[
 		cd "eza-$VER"

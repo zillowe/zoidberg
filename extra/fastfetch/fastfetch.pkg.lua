@@ -95,7 +95,7 @@ end
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { DEST = stage_root(), VER = version },
+	env = { VER = version },
 }
 
 function build()
@@ -143,6 +143,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	-- Installs presets, shell completions and the man page into a staging
 	-- directory; the program and presets go to $DEST, the man page and
 	-- completions where each scope's man and shells look. The license it

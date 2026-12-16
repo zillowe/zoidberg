@@ -82,7 +82,7 @@ end
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {
 	check = true,
-	env = { DEST = stage_root(), VER = version, FLATVER = flatver },
+	env = { VER = version, FLATVER = flatver },
 }
 
 function prepare()
@@ -119,6 +119,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	-- As Arch Linux: the programs live in /usr/lib/7zip (7z finds 7z.so
 	-- next to itself) behind small wrappers in /usr/bin.
 	cmd(

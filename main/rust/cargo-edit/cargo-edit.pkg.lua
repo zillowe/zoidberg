@@ -84,7 +84,6 @@ local private_rpath = ZOI.PRIVATE_RPATH or "$ORIGIN/../lib/zoi-private"
 local opts = {
 	check = true,
 	env = {
-		DEST = stage_root(),
 		VER = version,
 		PRIVATE_RPATH = private_rpath,
 		-- As Arch Linux: the system libssh2.
@@ -121,6 +120,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	cmd(
 		[[
 		cd "cargo-edit-$VER"
