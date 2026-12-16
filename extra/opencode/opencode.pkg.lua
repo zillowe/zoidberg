@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "2.4.5"
-local sha512 = "8ae45f12a830a815203c98b100c9968c78ed8b8fa57dd5ef88108dfde69dd412b48be1263510d6c515c81e3ebe3d42979ead72fbea4e3229c80d4057a2c49a3c"
+local version = ZOI.VERSION or "2.5.1"
+local sha512 = "b23c7d59b0e414eef4dae9b38e995e529eefacc14d9a6661572a6915dd61670467dc43568f69a2c6ef16996e326249e51921fb32212f54883fcec58ff6f3ec39"
 -- Upstream publishes no source tarball or signature. This is GitHub's
--- archive of the v2.4.5 tag, pinned by hash.
+-- archive of the v2.5.1 tag, pinned by hash.
 
 -- A source build in the extra tier with prebuilt components (Zoidberg
 -- guidelines, 3.4), as Arch Linux builds opencode: the TypeScript (the CLI,

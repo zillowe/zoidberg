@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "0.27.2"
-local sha512 = "6df0885813d9f3e7d1e71703dec2eb223c15eb4ec360e9d8eb1458dc12d0ba582db8d164fb39d1bcadbe6c8d38ce3bb26895208afe6affe6d697640831ace333"
+local version = ZOI.VERSION or "0.27.3"
+local sha512 = "85e1c82543b34355d96fef4ebc6bd1e4063b8c16527bb96ea0391312a2f6f3204b90671d4a8ffa153b84bdb5b9294e6ca48ed5e5e89421fb7a92bee9e9257e4d"
 -- Upstream publishes no signed release: Arch Linux lists a PGP key (Amaan
 -- Qureshi, FCC13F47A6900D64239FF13BE67890ADC4227273, expired in 2024) but
 -- upstream publishes no signed release. This is GitHub's archive of the
--- v0.27.2 tag, pinned by hash (no distribution had 0.27.2 when it was
+-- v0.27.3 tag, pinned by hash (no distribution had 0.27.3 when it was
 -- recorded; Alpine Linux's 0.27.1 hash is for the same kind of archive).
 
 -- As Arch Linux's tree-sitter pkgbase: `main` is the C library
@@ -13,7 +13,7 @@ metadata({
 	name = "tree-sitter",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Incremental parsing library",
 	website = "https://tree-sitter.github.io/tree-sitter/",

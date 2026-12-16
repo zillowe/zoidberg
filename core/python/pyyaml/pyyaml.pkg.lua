@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "6.0.4"
-local sha512 = "4fc671c8e952cc5d5bb08c3123bdeca035417c30a3bdb5b8f945d6bd48029d50ddaa48d8ff1d87307a461fc706ffe0cccc048093b65c9398fd2f5ffefee9b708"
+local version = ZOI.VERSION or "6.0.5"
+local sha512 = "b8e95c16aa8071e7a8da139835b6ea4b16bff9ed2f6134b6b959435699f2e198354c37645da18616c15719b3c96542e3aa367958f02c278e80ef4a8de1c884bc"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
 -- Built with the LibYAML bindings (yaml._yaml), as Arch Linux.

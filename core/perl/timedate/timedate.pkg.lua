@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "2.35"
-local sha512 = "8c508a958e7ce98638ba9d16606b9b769da822ee61e7b8d8143e0ff5a45edb6b60710e826046510c966ecf5d3bf28f003dcf38a0b94f7319ba46c80c6e889f87"
+local version = ZOI.VERSION or "2.38"
+local sha512 = "b7eddf2fbefa4817e2b33be29b91529e2191cee413f0649a65afac10cd5d1cbdc9e04095c95eb9906903feb8d2185ec09a36155a41731f9b6c1cf37e9f8a729a"
 -- CPAN releases are not signed. The hash matches Arch Linux's sha512sums
 -- for the same CPAN tarball.
 
@@ -7,7 +7,7 @@ metadata({
 	name = "timedate",
 	repo = "core/perl",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- Moved from @core/perl-timedate.
 	replaces = { "@core/perl-timedate<=2.35" },
 	description = "Date formating subroutines",

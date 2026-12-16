@@ -1,4 +1,4 @@
 [libcap]
 source = "regex"
-url = "https://mirrors.edge.kernel.org/pub/linux/libs/security/linux-privs/libcap2/"
+url = "https://cdn.kernel.org/pub/linux/libs/security/linux-privs/libcap2/"
 regex = 'libcap-(2\.\d+)\.tar\.xz'

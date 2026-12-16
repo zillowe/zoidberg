@@ -1,7 +1,6 @@
-local version = ZOI.VERSION or "1.4.6"
--- The GitHub archive of the v<version> tag, which upstream signs. The hash
--- matches Arch Linux's PKGBUILD and Gentoo's Manifest.
-local sha512 = "c125b71ec36cce2ec31057239cac8b987555f5e3b152dacb6386b905f8cc4d449c1de5b53e5a5206a2d87975681225c9b54e5826c10ffd91b3440f8595d22b15"
+local version = ZOI.VERSION or "1.4.7"
+-- The GitHub archive of the v<version> tag, which upstream signs.
+local sha512 = "cfb5fa9ac35b991a3f17c1e45b03509112bd62b243c042d7d8e9f79a3f288ba5a66324335c86e2781ccb0426b31db846ff8f5ac6ad3b0c10c70d03e75ecab00b"
 -- Release signing key (Aleksey Kravchenko), RHash's author; listed as a
 -- valid key by Arch Linux.
 local signing_key = "2875F6B1C2D27A4F0C8AF60B2A714497E37363AE"

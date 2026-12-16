@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "10.49"
-local sha512 = "eb8351788a479cb24bcc263243d6a00d28cc7285f26901d7f6001826aba7f7171a5bb3e7c944725432df6f303c10a794fd3a398429483bf4c1104df3de159687"
+local version = ZOI.VERSION or "10.50"
+local sha512 = "7b0d892fa3a8a56a2b2dfb0cb33772d49d8f51ba0f08d522ed2b8e6f01569f3086755088719f533aa48360e42bb583c16a6eee2abc9c7c165a0e25f11905bce5"
 -- Release signing key (Nicholas Wilson), one of the PCRE2 release keys listed by
 -- Arch Linux.
 local signing_key = "A95536204A3BB489715231282A98E77EB6F24CA8"
@@ -8,7 +8,7 @@ metadata({
 	name = "pcre2",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A library that implements Perl 5-style regular expressions. 2nd version",
 	website = "https://github.com/PCRE2Project/pcre2",

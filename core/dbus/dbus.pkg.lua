@@ -1,6 +1,6 @@
-local version = ZOI.VERSION or "1.16.4"
+local version = ZOI.VERSION or "1.16.6"
 local sha512 =
-	"edcd1102184e4a81da905a7a554531bcba74d4e037240c27b3cf1af8ed308df6ae6182fd8af0c98894c56b6d24100787893d6a86e430f4077c23c8a3a5f530a2"
+	"9cba4fa22f58736e2c783b1a7b67f0515ebc2d63fab10ce11a324d5843553a9e6a19022de91e4714754377abb12be7d2c101e35a1564f964fa0e23f51e18e48c"
 -- Release signing key (Simon McVittie), matching Arch Linux's validpgpkeys.
 -- Releases are signed by its subkey 7A073AD1AE694FA25BFF62E5235C099D3EB33076.
 local signing_key = "DA98F25C0871C49A59EAFF2C4DE8FF2A63C7CC90"

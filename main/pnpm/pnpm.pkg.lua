@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "12.26.0"
-local sha512 = "af4ce1eaf0302c9d8867e8a373d5258acf64a31d639bb4df8b6b460fa4dc4ee8cba9ed8637fec237af33f831c91c273bf8a9b0d2f70f73a5cdd6e809c2ec18f5"
+local version = ZOI.VERSION or "12.29.0"
+local sha512 = "a7de66c7490e5c0e2e3e79cd2ed13e95d3eb1663c163f5e4cb621181d6d3529ef7c822ed75986329ab41f8260637067f53a9684d07f6b7ab401bc95544b0f6ce"
 -- Upstream signs its release tags (Zoltan Kochan,
 -- 7B74D1299568B586BA9962B5649E4D4AF74E7DEC, which Arch Linux checks) but
--- publishes no source tarball. This is GitHub's archive of the v12.26.0
+-- publishes no source tarball. This is GitHub's archive of the v12.29.0
 -- tag, pinned by hash.
 
 -- pnpm 12 is a Rust program. Its embedded JavaScript loader
@@ -13,7 +13,7 @@ metadata({
 	name = "pnpm",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Fast, disk space efficient package manager",
 	website = "https://pnpm.io/",

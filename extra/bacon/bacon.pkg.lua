@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "3.26.0"
+local version = ZOI.VERSION or "3.27.0"
 
 metadata({
 	name = "bacon",

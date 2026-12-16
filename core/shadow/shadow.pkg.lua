@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "4.20.4"
-local sha512 = "1796f860b229b6e2dbfeecc4bb26dcbe2558be71bddb207fe54be3665aea68dff9620bdc1eb9b749072d6f55a2535f33c0efd4fcb3e8ba3bffbecea9a17bbaec"
+local version = ZOI.VERSION or "4.20.5"
+local sha512 = "306b4c8265aac48f7168c75fd8087159b7fd012621c8bc149c6bf11f66ad2da875ec06c8edd4bdd28e127ad8398773117737b1afe53f00b7c36a8dff0c2ed2d7"
 -- Release signing key (Alejandro Colomar; signed by subkey
 -- 4BB26DF6EF466E6956003022EB89995CC290C2A9), matches Arch's validpgpkeys.
 local signing_key = "A9348594CE31283A826FBDD8D57633D441E25BB5"

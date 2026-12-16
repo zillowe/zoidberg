@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "1.27.4"
+local version = ZOI.VERSION or "1.27.5"
 -- The hash matches Gentoo's Manifest. The release is also signed; the
 -- signature is verified below.
-local sha512 = "bc5cb8bd8a92293afbb0ea2d949453fede75706ee94147dd163b336913acb4b5cf3c41c861d7f0c1a4a6373856720eb44032bf5916054f0d8fb926657fb5b754"
+local sha512 = "01f9ab35cf9860028a5f8528823658c7e4905404719e7714ea7e6978748c9817401c1361d3e025e12cc3f07b3cabdedc1910a5cc4a8adc75b3d578eb92dabace"
 -- Google's Linux package signing key, which signs Go releases; listed as a
 -- valid key by Arch Linux.
 local signing_key = "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796"

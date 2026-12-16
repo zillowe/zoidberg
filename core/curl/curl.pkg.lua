@@ -1,6 +1,6 @@
-local version = ZOI.VERSION or "8.23.0"
+local version = ZOI.VERSION or "8.24.0"
 local sha512 =
-	"69cf0feafdc79fbad007cf2fc977b777ce6ccb05d01afd17b5a42f8bedbfcc342fc3a48193faa7f3eafe6800cd7d07948916e8733db1b9de60287ed06219b840"
+	"531973c6eaaa93bb8951c8f8a9e625eead002f729fa4a9cc6dd1d57f11df1f3c4e9f24d6c494e122a876034248dce4817b67c724ac429b44707225afd30da52c"
 -- Release signing key (Daniel Stenberg), matches Arch's validpgpkeys.
 local signing_key = "27EDEAF22F3ABCEB50DB9A125CC908FDB71E12C2"
 
@@ -8,7 +8,7 @@ metadata({
 	name = "curl",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Command line tool and library for transferring data with URLs",
 	website = "https://curl.se",

@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "0.17031"
-local sha512 = "02db3ac45d099d182d1c3dfd83db64df4a582511128e1141315a052fdc5f2c626c883fc3c0567b6ed97c2fe5aa4a2a71b5086b3242c104589d3de938f3d70359"
+local version = ZOI.VERSION or "0.17032"
+local sha512 = "343c5ab63aa56509c8d735e63bdf6f622cb9d4626239b9d9d1321f9d7664a21ec6a4e569416336a87304513e45e76a3b1ee0e8b760c5cf1f1739a963bdf9aadd"
 -- CPAN releases are not signed. The hash matches Arch Linux's sha512sums
 -- for the same CPAN tarball.
 
@@ -7,7 +7,7 @@ metadata({
 	name = "error",
 	repo = "core/perl",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- Moved from @core/perl-error.
 	replaces = { "@core/perl-error<=0.17031" },
 	description = "Perl/CPAN Error module - Error/exception handling in an OO-ish way",

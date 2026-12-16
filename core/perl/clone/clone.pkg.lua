@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "0.51"
-local sha512 = "6d0366f2ec22074a84f9ee81d17156b0e5e9e17e23f9d6a47e1eaeb15e587ffc26053d69d6661979f51f9bf387ade4c38c2365c84d234cbf1af468d6bd94ccd2"
+local version = ZOI.VERSION or "0.52"
+local sha512 = "a9602b208241ad428ff16478a22ace57f5ee0fe3b21cf1ceb7c76ac4ef6dafaad6cbdf826c6ca991c06867e39c847b53971a9cabd7f483345e1a451c35b5fde4"
 -- CPAN releases are not signed. The hash was checked against the sha256
 -- CPAN publishes for the release.
 

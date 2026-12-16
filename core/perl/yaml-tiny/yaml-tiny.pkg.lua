@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "1.76"
-local sha512 = "dff7f494bd2640b1577f793e4d8a11de381e7b928db1f62a60ce2e19636b4355df7fffb5613a496dda7e98dc404d7106d1538a0610dec210a8e922d5ec5c06a1"
+local version = ZOI.VERSION or "1.78"
+local sha512 = "3afef6528e66fbdea6e4f8d68ff647a5f431864272a1cea6f8863baec1def4b6e8e613b0a7e8e19088766af6eeee4360c905008b9db4f942e5be09db382e91b6"
 -- CPAN releases are not signed. The hash was checked against the sha256
--- CPAN publishes for the release and Gentoo's Manifest.
+-- CPAN publishes for the release and Arch Linux's sha512sums.
 
 metadata({
 	name = "yaml-tiny",

@@ -1,15 +1,15 @@
-local version = ZOI.VERSION or "3.14.10"
-local sha512 = "730ea64f7e8815a5e1a4280b1205d77719875de630e6807b3140987b44e7b91215918cf75ed77250cf6feb5de98ff4175555cbba96eaf32564d2f421e723994a"
+local version = ZOI.VERSION or "3.14.11"
+local sha512 = "73312fae8029ac6c1717eac8cb56260810da3ac7820ef5f47df9feb0fba802b515e92a2fb313ba2c7aa7da44a55e7b783a88c9cb922dc1c5c92310b1264456e5"
 -- Python 3.14 releases are signed with Sigstore only (PGP signatures stopped
 -- with 3.14), which Zoi cannot verify. The hash was taken from Gentoo's
--- Manifest (which checks the .sigstore bundle) and matches Arch Linux's
--- sha512sums; the pinned hash is the trust anchor.
+-- Manifest (which checks the .sigstore bundle); the pinned hash is the trust
+-- anchor.
 
 metadata({
 	name = "python",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "The Python programming language",
 	website = "https://www.python.org/",

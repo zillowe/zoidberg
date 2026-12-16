@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "23.1.7"
--- The hash is from Gentoo's Manifest (Alpine has not packaged this release yet). The
+local version = ZOI.VERSION or "23.1.8"
+-- The hash is from Gentoo's Manifest (Alpine had not packaged this release yet). The
 -- release is also signed; the signature is verified below.
-local sha512 = "5a77bcf1e976c572b9642fe9bbdf723dcef914bdc567947e9ee8e8f2d589bc3e207554e32ee5a5a5b11f20e1dd506428126c2fd6b0832457aea4b7d1ba61687a"
+local sha512 = "373ab6cede3e9a41aed94eb49fb67ab9baf7d800ef911a78a71e81bad8baffa17f1606f3f7acacf9f2bf3d0a977d04b999530e8124527757e22356953be9ecbe"
 -- LLVM's release managers, who take turns signing releases; listed as
 -- valid keys by Arch Linux.
 local signing_keys = {

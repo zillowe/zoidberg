@@ -1,14 +1,14 @@
-local version = ZOI.VERSION or "0.12.7"
-local sha512 = "f792371a9ab7cb8c38be9490b8d150b289f1641236ee1a8073480bfabc22abd7103c24eb43a66e3a7bc0bd6ba012e37fc350d1f3183582ce77a32f8f4ee002a0"
+local version = ZOI.VERSION or "0.13.0"
+local sha512 = "a940ddd2ea3fe10904464351b9aea935488094a046dc9f434eb97d711443803571ddbaa46274ab2e4a84b6bc3d83bf49e4c92add5d1807d2ed7af9cc77f6ffe3"
 -- Upstream publishes no source tarball or signature for the tag (Arch
--- Linux builds the git tag); this is GitHub's archive of the v0.12.7 tag,
--- pinned by hash. The hash matches Gentoo's Manifest (sha512).
+-- Linux builds the git tag); this is GitHub's archive of the v0.13.0 tag,
+-- pinned by hash.
 
 metadata({
 	name = "neovim",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Fork of Vim aiming to improve user experience, plugins, and GUIs",
 	website = "https://neovim.io",
@@ -63,7 +63,6 @@ dependencies({
 					"zoi:@core/utf8proc",
 					"zoi:@core/libuv",
 					"zoi:@core/libvterm",
-					"zoi:@core/lua51/lpeg",
 					"zoi:@core/luajit",
 					"zoi:@core/msgpack-c",
 					"zoi:@core/tree-sitter",
@@ -76,9 +75,9 @@ dependencies({
 		required = {
 			"zoi:@core/glibc",
 			"zoi:@core/gcc:libgcc",
-			-- What nvim links. LPeg and the parsers for its own runtime files
-			-- and help are built in; libvterm and msgpack-c are no longer
-			-- used by it.
+			-- What nvim links. LPeg (part of Neovim's source) and the parsers
+			-- for its own runtime files and help are built in; libvterm and
+			-- msgpack-c are no longer used by it.
 			"zoi:@core/libluv",
 			"zoi:@core/libnsl",
 			"zoi:@core/libuv",
@@ -117,11 +116,11 @@ local opts = {
 function prepare()
 	cmd(
 		[[
-		# LPeg and the parsers Neovim builds in, at the URLs and SHA-256 its
+		# The parsers Neovim builds in, at the URLs and SHA-256 its
 		# release pins in cmake.deps/deps.txt, where its dependency build
 		# looks for them (so it downloads nothing itself).
 		cd "neovim-$VER"
-		for dep in LPEG TREESITTER_C TREESITTER_LUA TREESITTER_VIM \
+		for dep in TREESITTER_C TREESITTER_DIFF TREESITTER_LUA TREESITTER_VIM \
 			TREESITTER_VIMDOC TREESITTER_QUERY TREESITTER_MARKDOWN; do
 			url=$(awk -v key="${dep}_URL" '$1 == key { print $2 }' cmake.deps/deps.txt)
 			sha=$(awk -v key="${dep}_SHA256" '$1 == key { print $2 }' cmake.deps/deps.txt)
@@ -138,23 +137,19 @@ end
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD: the system's libraries
-	-- (USE_BUNDLED=OFF), with translations. LPeg (static, linked into nvim)
-	-- and the parsers come from Neovim's own dependency build instead: the
-	-- system's lpeg.so has no shared object name, so nvim recorded its full
-	-- path, which only ZoiOS has. The RUNPATH finds private libraries; CMake
-	-- sets it when installing, without a shell.
+	-- (USE_BUNDLED=OFF), with translations. The parsers come from Neovim's
+	-- own dependency build instead; LPeg is part of its source since 0.13.
+	-- The RUNPATH finds private libraries; CMake sets it when installing,
+	-- without a shell.
 	cmd(
 		[[
 		cd "neovim-$VER"
 		cmake -S cmake.deps -B .deps -G Ninja \
 			-DUSE_BUNDLED=OFF \
-			-DUSE_BUNDLED_LPEG=ON \
 			-DUSE_BUNDLED_TS_PARSERS=ON
 		cmake --build .deps
 		# GNUInstallDirs picks lib64 here (as on any system it does not
 		# know as Arch or Debian); the main build is told lib, as Arch does.
-		lpeg=$(find "$PWD/.deps/usr" -name liblpeg.a | head -n 1)
-		test -n "$lpeg"
 		cmake \
 			-B build \
 			-G Ninja \
@@ -163,7 +158,6 @@ function build()
 			-DCMAKE_INSTALL_LIBDIR=lib \
 			-DCMAKE_INSTALL_RPATH="$PRIVATE_RPATH" \
 			-DUSE_BUNDLED=OFF \
-			-DLPEG_LIBRARY="$lpeg" \
 			-DENABLE_TRANSLATIONS=ON \
 			-Wno-dev
 		cmake --build build --verbose
@@ -186,8 +180,8 @@ function package()
 		cd "neovim-$VER"
 		DESTDIR="$DEST" cmake --install build
 
-		install -Dm644 -t "$DEST/usr/share/applications" runtime/nvim.desktop
-		install -Dm644 -t "$DEST/usr/share/metainfo" runtime/nvim.appdata.xml
+		install -Dm644 -t "$DEST/usr/share/applications" runtime/org.neovim.nvim.desktop
+		install -Dm644 -t "$DEST/usr/share/metainfo" runtime/org.neovim.nvim.appdata.xml
 		install -Dm644 -t "$DEST/usr/share/pixmaps" runtime/nvim.png
 
 		install -d "$DEST/usr/share/nvim/runtime/parser"
@@ -216,7 +210,7 @@ function test()
 		"$ROOT/usr/bin/nvim" --version
 		cat > nvim-test.lua <<'LUA'
 assert(vim.lpeg.match(vim.lpeg.P("zoi"), "zoidberg") == 4)
-for _, lang in ipairs({ "c", "lua", "markdown", "markdown_inline", "query", "vim", "vimdoc" }) do
+for _, lang in ipairs({ "c", "diff", "lua", "markdown", "markdown_inline", "query", "vim", "vimdoc" }) do
 	vim.treesitter.language.add(lang)
 	vim.treesitter.language.inspect(lang)
 end

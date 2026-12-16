@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "4.0.7"
-local sha512 = "8c4cd796af9edcf027661b7f97a02f47d8c96c732b334f5943278780026e774ab490ae0a836ee67d2624f0762510f4098fec23e13f405c2263a1ee1a17edf35e"
+local version = ZOI.VERSION or "4.0.8"
+local sha512 = "782ce297428eba9310046bf1d32bf6bf7bcb8712ad4e18c4a8f0e6dbc2a367182ad6794198ede107a0eb926afdade65e80a7d4157e699e3286ba1a118b8790ea"
 -- Release signing key (Craig Small), as listed by Arch Linux.
 local signing_key = "5D2FB320B825D93904D205193938F96BDF50FEA5"
 
@@ -7,7 +7,7 @@ metadata({
 	name = "procps-ng",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Utilities for monitoring your system and its processes (ps, top, free, etc.)",
 	website = "https://gitlab.com/procps-ng/procps",

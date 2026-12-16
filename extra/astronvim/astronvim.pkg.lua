@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "7.0.0"
+local version = ZOI.VERSION or "7.1.2"
 -- AstroNvim's starter configuration (github.com/AstroNvim/template) at the
 -- commit that moved it to AstroNvim v7 ("feat: update template to AstroNvim
 -- v7"). The template has no license, so it is not redistributed:
@@ -13,7 +13,7 @@ metadata({
 	name = "astronvim",
 	repo = "extra",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "Set up AstroNvim, an aesthetic and feature-rich Neovim configuration, with astronvim-init",
 	website = "https://astronvim.com",
 	git = "https://github.com/AstroNvim/AstroNvim",

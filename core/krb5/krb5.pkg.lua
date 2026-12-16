@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "1.22.3"
-local sha512 = "0276d83dee90e76d50a506d22901e658212094c1191fc09b8510273b4bfc56195ab1dd1c80b5fd8288b4aa9323c62f0b60ab3f6227ea113b4712bc54cb144abb"
+local version = ZOI.VERSION or "1.22.4"
+local sha512 = "969021454c4bf0c0498dfe39741df95162df00245bffb60e48686f3ff49df63456639071b61e87fa8880aff706d63f21826cd71e51070b885152e985afce00e5"
 -- Upstream signs releases (key C4493CB739F4A89F9852CBC20CBA08575F8372DF,
 -- Greg Hudson, listed in Arch's validpgpkeys; it is the issuer of the
--- 1.22.3 .asc), but the key is only bound with SHA-1 self-signatures, which
+-- 1.22.4 .asc), but the key is only bound with SHA-1 self-signatures, which
 -- Zoi's verifier rejects. The hash matches the one Gentoo records for the
 -- same tarball (app-crypt/mit-krb5 Manifest); the pinned hash is the trust
 -- anchor.

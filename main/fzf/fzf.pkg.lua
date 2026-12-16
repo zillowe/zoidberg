@@ -1,20 +1,20 @@
-local version = ZOI.VERSION or "0.75.0"
-local sha512 = "f7bae3b7dfe67addd7aca810f5bb5fab3c67962904c1193b26f125e84fe6a710fde5d8569c39c898be7e0c36e65ac56682ab341d1e04058cd250cdc550264081"
+local version = ZOI.VERSION or "0.76.0"
+local sha512 = "bf857bf4949f6e9c9f999c791cc4ec3a3ac45cb89a8fd7e78ec72524c112b5db02273ccaf53e114d7a3e83f25da2c7609a29ea32965795b0797d6581f2dbc9a8"
 -- Upstream publishes no source tarball (only signed git tags, by Junegunn
 -- Choi B5FB4AB5F32EC1A0C9DE9637254BC280FEF9C627 and
 -- 23F9CCD32FBC4A8D4E822AB8D9770615D226D94C as in Arch Linux's
--- validpgpkeys), so this is GitHub's archive of the tag. The hash matches
--- the one Gentoo records for the same archive (app-shells/fzf Manifest).
+-- validpgpkeys), so this is GitHub's archive of the tag,
+-- pinned by hash.
 -- Without git, the Makefile is told the version and the revision (the
--- abbreviated commit of the v0.75.0 tag, which Arch Linux's git checkout
+-- abbreviated commit of the v0.76.0 tag, which Arch Linux's git checkout
 -- reports).
-local revision_commit = "c7bf2b8e"
+local revision_commit = "96b2a980"
 
 metadata({
 	name = "fzf",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Command-line fuzzy finder",
 	website = "https://github.com/junegunn/fzf",

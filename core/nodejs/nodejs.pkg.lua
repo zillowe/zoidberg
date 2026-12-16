@@ -1,19 +1,19 @@
-local version = ZOI.VERSION or "26.14.0"
-local sha512 = "1160b4faff4baaadc204a6055a028c06b84f2f2744b87ef7a27151c6f457c05f7241f3bca4c33cc392f8d59a338c46e7391572e8e64f4baaa40f60b5daaee5da"
+local version = ZOI.VERSION or "26.15.0"
+local sha512 = "07c2a1cbcc805622a632725ce2ad949abccdc4553c80352745a5cfd1f71c8a46f50eeefaf9c3bd695c14de42c23876b96525e594ef29c3f0bf6d518f1f148d74"
 -- Node.js publishes sha256 checksums only, in SHASUMS256.txt, signed by the
 -- releaser. The sha512 pinned here is Gentoo's (its Manifest for
--- node-v26.14.0.tar.xz); prepare() also checks the tarball against the
+-- node-v26.15.0.tar.xz); prepare() also checks the tarball against the
 -- signed SHASUMS256.txt, so both upstream's signature and the pinned hash
 -- must match.
 --
--- 26.14.0 was released (and SHASUMS256.txt signed) by Antoine du Hamel,
+-- 26.15.0 was released (and SHASUMS256.txt signed) by Antoine du Hamel,
 -- whose key is listed among the releasers in the release's README.md and
 -- was taken from github.com/nodejs/release-keys. Releases are signed by
 -- different releasers: a version update may need the signer's key added
 -- (see SHASUMS256.txt.sig).
 local signing_key = "5BE8A3F6C8A5C01D106C0AD820B1A390B168D356"
 -- The release's signed SHASUMS256.txt.
-local sums_sha512 = "6619459f7e6d529755fc06cba0e96d3c1e8e97c6317e65fbf91d45b9035aa759d45212d47f85e0a136d89b4d2f30387d3ed63bfc8ac92646bb230e142155dc77"
+local sums_sha512 = "2153fb9095718897c8c1edb17037375ab1f4a11886c655adf2c95505d30b088e0ce59ca04fd730857185ce24491622ed24af92b576536ba9e4b5e8278f742eea"
 
 -- As Arch Linux's nodejs, but with npm (bundled in the tarball, as Node.js
 -- itself installs it) as a sub-package, and the headers split off for

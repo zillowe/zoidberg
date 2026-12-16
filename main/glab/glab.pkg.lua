@@ -1,14 +1,14 @@
-local version = ZOI.VERSION or "1.135.0"
-local sha512 = "b8df4005c3699915cd57fcda97265710665507f61065425f582491bb88880c5d361cb52e92282cb7c781f2cdef52e7789b5298817917ba5fce50183cd6893f70"
+local version = ZOI.VERSION or "1.140.0"
+local sha512 = "fb7000c4f5f5d9480cd05974c3aba641f9d0e4d63cdf65d27afc4c2c011bd05ded852ca6e30315b2cd0f2caf2a3a57e24de2ecbf64de0f0c54c812656f656d22"
 -- Upstream publishes no signature or source tarball. This is GitLab's
--- archive of the v1.135.0 tag, pinned by hash; its sha256 matches Arch
+-- archive of the v1.140.0 tag, pinned by hash; its sha256 matches Arch
 -- Linux's.
 
 metadata({
 	name = "glab",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "The GitLab command line tool",
 	website = "https://gitlab.com/gitlab-org/cli",
 	git = "https://gitlab.com/gitlab-org/cli",
