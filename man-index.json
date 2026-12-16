@@ -1352,7 +1352,7 @@
       }
     },
     "@core/dbus": {
-      "version": "1.16.4-1",
+      "version": "1.16.6-1",
       "subs": {
         "": [
           "dbus-cleanup-sockets.1",
@@ -25101,7 +25101,7 @@
       }
     },
     "@core/python/platformdirs": {
-      "version": "4.14.9-1",
+      "version": "4.15.1-1",
       "subs": {
         "": []
       }
@@ -28864,7 +28864,7 @@
       }
     },
     "@main/fzf": {
-      "version": "0.75.0-2",
+      "version": "0.76.0-1",
       "subs": {
         "": [
           "fzf-tmux.1",
