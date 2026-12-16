@@ -1,7 +1,6 @@
 local version = ZOI.VERSION or "3.135"
--- The same release tarball as core/ca-certificates-mozilla, pinned by the
--- same hash. Mozilla publishes unsigned release tarballs (Arch Linux builds
--- the NSS_3_135_RTM Mercurial tag).
+-- Mozilla publishes unsigned release tarballs, so it is pinned by hash (Arch
+-- Linux builds the NSS_3_135_RTM Mercurial tag).
 local sha512 =
 	"ae1cce026c0052595b851992c012437206ad40e719b6f0b67fb6f8a74eb0aaf60dbfa9d1cbea1ed7828fa211f27edc74018b78049b40e388fe574d415edc89fd"
 
@@ -9,7 +8,7 @@ metadata({
 	name = "nss",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Network Security Services",
 	website = "https://firefox-source-docs.mozilla.org/security/nss/index.html",
@@ -24,6 +23,18 @@ metadata({
 		name = "Mozilla Foundation",
 		website = "https://www.mozilla.org",
 	},
+	-- main:            the NSS libraries and tools
+	-- ca-certificates: Mozilla's set of trusted CA certificates, which NSS
+	--                  releases carry and every TLS library uses
+	sub_packages = { "main", "ca-certificates" },
+	main_subs = { "main" },
+	-- core/ca-certificates-mozilla was a package of its own.
+	-- Zoi before 1.35.5 only knows `replaces`, and moves it to the whole
+	-- package.
+	replaces = { "@core/ca-certificates-mozilla<=3.135" },
+	sub_replaces = {
+		["ca-certificates"] = { "@core/ca-certificates-mozilla<=3.135" },
+	},
 	bins = {
 		"certutil",
 		"cmsutil",
@@ -37,6 +48,9 @@ metadata({
 		"ssltap",
 		"symkeyutil",
 	},
+	sub_bins = {
+		["ca-certificates"] = {},
+	},
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -44,11 +58,13 @@ metadata({
 	zoios = true,
 	-- On other systems the host's own package stands in for this
 	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		commands = { "nss-config" },
-		hints = { dnf = "nss-devel", pacman = "nss" },
+	sub_compat = {
+		main = {
+			commands = { "nss-config" },
+			hints = { dnf = "nss-devel", pacman = "nss" },
+		},
 	},
-	tags = { "c", "library", "crypto", "tls" },
+	tags = { "c", "library", "crypto", "tls", "certificates" },
 	sources = {
 		{
 			url = "https://ftp.mozilla.org/pub/security/nss/releases/NSS_"
@@ -68,6 +84,8 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/nspr",
+					-- the certificate bundle
+					"zoi:@core/openssl",
 					"zoi:@core/perl",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
@@ -79,15 +97,21 @@ dependencies({
 		},
 	},
 	runtime = {
-		-- As Arch Linux. libnssckbi.so links to p11-kit's trust module.
-		required = {
-			"zoi:@core/bash",
-			"zoi:@core/gcc:libgcc",
-			"zoi:@core/gcc:libstdc++",
-			"zoi:@core/glibc",
-			"zoi:@core/nspr",
-			"zoi:@core/p11-kit",
-			"zoi:@core/sqlite",
+		sub_packages = {
+			main = {
+				-- As Arch Linux. libnssckbi.so links to p11-kit's trust
+				-- module.
+				required = {
+					"zoi:@core/bash",
+					"zoi:@core/gcc:libgcc",
+					"zoi:@core/gcc:libstdc++",
+					"zoi:@core/glibc",
+					"zoi:@core/nspr",
+					"zoi:@core/p11-kit",
+					"zoi:@core/sqlite",
+				},
+			},
+			["ca-certificates"] = {},
 		},
 	},
 })
@@ -124,9 +148,9 @@ function build()
 	end
 	-- NSS's make build, as Gentoo builds it (Arch Linux runs build.sh, which
 	-- needs gyp): optimized, 64-bit, with the system NSPR, SQLite and zlib,
-	-- libpkix (the default) and no gtests. Arch Linux's root certificate
-	-- bundle (its ca-certificates-mozilla split package) is built by
-	-- core/ca-certificates-mozilla instead.
+	-- libpkix (the default) and no gtests. Then the root certificate bundle:
+	-- certdata2pem.py and bundle.sh come from Fedora's ca-certificates
+	-- packaging, by way of Arch Linux's nss package.
 	cmd(
 		[[
 		cd "nss-$VER/nss"
@@ -139,13 +163,32 @@ function build()
 		make -C coreconf
 		make
 		make -C lib/dbm
+
+		cd "$BUILD_DIR"
+		mkdir -p certs
+		cp "nss-$VER"/nss/lib/ckfw/builtins/{certdata.txt,nssckbi.h} certs/
+		(cd certs && python3 "$PKGLUADIR/files/certdata2pem.py")
+		sh "$PKGLUADIR/files/bundle.sh"
+		[ -s ca-bundle.trust.p11-kit ]
 		touch "$BUILD_DIR/.zoi-built"
 	]],
 		opts
 	)
 end
 
-function package()
+function package(args)
+	if args and args.sub == "ca-certificates" then
+		cmd(
+			[[
+			install -Dm644 ca-bundle.trust.p11-kit \
+				"$ROOT/usr/share/ca-certificates/trust-source/mozilla.trust.p11-kit"
+		]],
+			opts
+		)
+		zlicense("nss-" .. version .. "/nss/COPYING")
+		return
+	end
+
 	-- As Arch Linux's package_nss.
 	cmd(
 		[[
@@ -198,7 +241,19 @@ function package()
 	zlicense("nss-" .. version .. "/nss/COPYING")
 end
 
-function test()
+function test(args)
+	if args and args.sub == "ca-certificates" then
+		cmd(
+			[[
+			f="$ROOT/usr/share/ca-certificates/trust-source/mozilla.trust.p11-kit"
+			test -s "$f"
+			test "$(grep -c -- '-----BEGIN CERTIFICATE-----' "$f")" -gt 100
+			grep -q 'ISRG Root X1' "$f"
+		]],
+			opts
+		)
+		return true
+	end
 	-- nss-config reports the release, and certutil creates and lists a
 	-- certificate database with the built libraries (softoken and freebl).
 	cmd(

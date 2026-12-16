@@ -10,7 +10,7 @@ metadata({
 	name = "fuse3",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Interface for userspace programs to export a filesystem to the Linux kernel",
 	website = "https://github.com/libfuse/libfuse",
@@ -25,8 +25,29 @@ metadata({
 		name = "Miklos Szeredi, Nikolaus Rath, Bernd Schubert and the libfuse contributors",
 		website = "https://github.com/libfuse/libfuse",
 	},
-	bins = { "fusermount3", "mount.fuse3" },
-	provides = { "libfuse3.so" },
+	-- main:   libfuse 3 and its mount helpers
+	-- common: /etc/fuse.conf, which fuse2 reads too
+	sub_packages = { "main", "common" },
+	main_subs = { "main" },
+	sub_bins = {
+		main = { "fusermount3", "mount.fuse3" },
+		common = {},
+	},
+	sub_provides = {
+		main = { "libfuse3.so" },
+		common = {},
+	},
+	sub_backup = {
+		main = {},
+		common = { "${usrroot}/etc/fuse.conf" },
+	},
+	-- core/fuse-common was a package of its own.
+	-- Zoi before 1.35.5 only knows `replaces`, and moves it to the whole
+	-- package.
+	replaces = { "@core/fuse-common<=3.18.3" },
+	sub_replaces = {
+		common = { "@core/fuse-common<=3.18.3" },
+	},
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -34,9 +55,11 @@ metadata({
 	zoios = true,
 	-- On other systems the host's own package stands in for this
 	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		libs = { "libfuse3.so.4" },
-		hints = { dnf = "fuse3-libs", pacman = "fuse3" },
+	sub_compat = {
+		main = {
+			libs = { "libfuse3.so.4" },
+			hints = { dnf = "fuse3-libs", pacman = "fuse3" },
+		},
 	},
 	tags = { "c", "library", "filesystem", "fuse" },
 	sources = {
@@ -65,11 +88,16 @@ dependencies({
 		},
 	},
 	runtime = {
-		required = {
-			"zoi:@core/fuse-common",
-			"zoi:@core/glibc",
-			"zoi:@core/liburing",
-			"zoi:@core/numactl",
+		sub_packages = {
+			main = {
+				required = {
+					"zoi:@core/fuse3:common",
+					"zoi:@core/glibc",
+					"zoi:@core/liburing",
+					"zoi:@core/numactl",
+				},
+			},
+			common = {},
 		},
 	},
 })
@@ -79,6 +107,11 @@ dependencies({
 local opts = { check = true, env = { VER = version } }
 
 function build()
+	-- build() runs again for every sub-package in the same build directory;
+	-- the first run builds everything.
+	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
+		return
+	end
 	-- Options follow Arch Linux's PKGBUILD (arch-meson defaults), with
 	-- io_uring support through liburing and numactl. Two differences:
 	-- useroot=false, because the install script's chown/mknod need a root
@@ -97,17 +130,24 @@ function build()
 			-Db_pie=true \
 			-Duseroot=false
 		meson compile -C build -j"$(nproc)"
+		touch .zoi-built
 	]],
 		opts
 	)
 end
 
-function package()
+function package(args)
+	if args and args.sub == "common" then
+		cmd([[install -Dm644 "fuse-$VER/util/fuse.conf" -t "$ROOT/etc/"]], opts)
+		zlicense("fuse-" .. version .. "/GPL2.txt")
+		return
+	end
+
 	cmd(
 		[[
 		meson install -C build --destdir "$ROOT"
-		# As Arch Linux: no SysV init script, and /etc/fuse.conf comes from
-		# fuse-common.
+		# As Arch Linux: no SysV init script, and /etc/fuse.conf is in
+		# the common sub-package.
 		rm -r "$ROOT/etc/init.d"
 		rm "$ROOT/etc/fuse.conf"
 		# fusermount3 mounts for unprivileged users: setuid root, as the
@@ -124,7 +164,11 @@ function package()
 	zlicense("fuse-" .. version .. "/LGPL2.txt")
 end
 
-function test()
+function test(args)
+	if args and args.sub == "common" then
+		cmd([[test -s "$ROOT/etc/fuse.conf"]], opts)
+		return true
+	end
 	cmd(
 		[[
 		"$ROOT/usr/bin/fusermount3" --version

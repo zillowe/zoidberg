@@ -1,17 +1,16 @@
 local version = ZOI.VERSION or "2.03.44"
--- The same release tarball (and hash) core/device-mapper builds from.
 local sha512 =
 	"6dea4cb0d21fff65a8c84ac6cf00a1080547a19c88bab8b2203888c7fb9428447373e33f78566a7abdaf93778ee1d2459c74b545537f9c4a818bc128e4297013"
 -- Upstream signs releases (key D501A478440AE2FD130A1BE8B9112431E509039F, Marian Csontos),
 -- but every published copy of that key has expired, which Zoi's verifier
--- rejects. The signature was checked with gpg when this hash was recorded
--- for core/device-mapper; the pinned hash is the trust anchor.
+-- rejects. The signature was checked with gpg when this hash was recorded;
+-- the pinned hash is the trust anchor.
 
 metadata({
 	name = "lvm2",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Logical Volume Manager 2 utilities",
 	website = "https://sourceware.org/lvm2/",
@@ -25,26 +24,45 @@ metadata({
 		name = "Red Hat",
 		website = "https://sourceware.org/lvm2/",
 	},
-	bins = {
-		"lvm",
-		"lvmconfig",
-		"lvmdevices",
-		"lvmdump",
-		"lvmpolld",
-		"lvcreate",
-		"lvdisplay",
-		"lvextend",
-		"lvremove",
-		"lvresize",
-		"lvs",
-		"pvcreate",
-		"pvdisplay",
-		"pvs",
-		"vgcreate",
-		"vgchange",
-		"vgdisplay",
-		"vgs",
-		"fsadm",
+	-- main:          the LVM tools and liblvm2cmd
+	-- device-mapper: libdevmapper, dmsetup and dmeventd, which other
+	--                storage tools use without LVM
+	sub_packages = { "main", "device-mapper" },
+	main_subs = { "main" },
+	sub_bins = {
+		main = {
+			"lvm",
+			"lvmconfig",
+			"lvmdevices",
+			"lvmdump",
+			"lvmpolld",
+			"lvcreate",
+			"lvdisplay",
+			"lvextend",
+			"lvremove",
+			"lvresize",
+			"lvs",
+			"pvcreate",
+			"pvdisplay",
+			"pvs",
+			"vgcreate",
+			"vgchange",
+			"vgdisplay",
+			"vgs",
+			"fsadm",
+		},
+		["device-mapper"] = { "dmsetup", "dmstats", "dmeventd", "blkdeactivate" },
+	},
+	sub_provides = {
+		main = {},
+		["device-mapper"] = { "libdevmapper.so", "libdevmapper-event.so" },
+	},
+	-- core/device-mapper was a package of its own.
+	-- Zoi before 1.35.5 only knows `replaces`, and moves it to the whole
+	-- package.
+	replaces = { "@core/device-mapper<=2.03.44" },
+	sub_replaces = {
+		["device-mapper"] = { "@core/device-mapper<=2.03.44" },
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -53,13 +71,22 @@ metadata({
 	zoios = true,
 	-- On other systems the host's own package stands in for this
 	-- one (scripts/gen-compat.py, from the published file lists).
-	compat = {
-		libs = { "libdevmapper-event-lvm2.so.2.03", "liblvm2cmd.so.2.03" },
-		hints = { dnf = "lvm2-libs", pacman = "lvm2" },
+	sub_compat = {
+		main = {
+			libs = { "libdevmapper-event-lvm2.so.2.03", "liblvm2cmd.so.2.03" },
+			hints = { dnf = "lvm2-libs", pacman = "lvm2" },
+		},
+		["device-mapper"] = {
+			libs = { "libdevmapper-event.so.1.02", "libdevmapper.so.1.02" },
+			hints = { dnf = "device-mapper-event-libs device-mapper-libs", pacman = "device-mapper" },
+		},
 	},
-	backup = {
-		"${usrroot}/etc/lvm/lvm.conf",
-		"${usrroot}/etc/lvm/lvmlocal.conf",
+	sub_backup = {
+		main = {
+			"${usrroot}/etc/lvm/lvm.conf",
+			"${usrroot}/etc/lvm/lvmlocal.conf",
+		},
+		["device-mapper"] = {},
 	},
 	tags = { "c", "cli", "storage", "lvm" },
 	sources = {
@@ -96,13 +123,30 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/bash",
-			"zoi:@core/device-mapper",
 			"zoi:@core/glibc",
-			"zoi:@core/libaio",
-			"zoi:@core/readline",
 			"zoi:@core/systemd:libs",
-			"zoi:@core/thin-provisioning-tools",
-			"zoi:@core/util-linux:libs",
+		},
+		sub_packages = {
+			main = {
+				required = {
+					"zoi:@core/bash",
+					"zoi:@core/glibc",
+					"zoi:@core/libaio",
+					"zoi:@core/lvm2:device-mapper",
+					"zoi:@core/readline",
+					"zoi:@core/systemd:libs",
+					"zoi:@core/thin-provisioning-tools",
+					"zoi:@core/util-linux:libs",
+				},
+			},
+			["device-mapper"] = {
+				required = {
+					"zoi:@core/bash",
+					"zoi:@core/gcc:libgcc",
+					"zoi:@core/glibc",
+					"zoi:@core/systemd:libs",
+				},
+			},
 		},
 	},
 })
@@ -114,6 +158,10 @@ dependencies({
 local opts = { check = true, env = { VER = version, CONFIG_SHELL = "/bin/bash" } }
 
 function prepare()
+	-- prepare() runs again for every sub-package in the same build directory.
+	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-prepared") then
+		return
+	end
 	-- The release tarball (Arch Linux builds the signed git tag; the
 	-- tarball is the same release with its generated files included).
 	cmd(
@@ -125,12 +173,18 @@ function prepare()
 			scripts/dm_event_systemd_red_hat.socket.in \
 			scripts/lvm2_lvmpolld_systemd_red_hat.socket.in \
 			scripts/lvm2_monitoring_systemd_red_hat.service.in
+		touch ../.zoi-prepared
 	]],
 		opts
 	)
 end
 
 function build()
+	-- build() runs again for every sub-package in the same build directory;
+	-- the first run builds everything.
+	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
+		return
+	end
 	-- Options follow Arch Linux's PKGBUILD.
 	cmd(
 		[[
@@ -159,40 +213,78 @@ function build()
 			--with-thin=internal \
 			--with-udev-prefix=/usr
 		make -j"$(nproc)"
+		touch ../.zoi-built
 	]],
 		opts
 	)
 end
 
-function package()
-	-- What Arch Linux's package_lvm2 installs: the LVM tools, liblvm2cmd,
-	-- the dmeventd plugins, /etc/lvm, udev rules, systemd units and the
-	-- generator. libdevmapper, dmsetup, dmeventd, libdevmapper-event, the
-	-- device-mapper udev rules and the dm-event units come from
-	-- core/device-mapper, built from the same tree with the same options.
-	cmd(
-		[[
-		cd "LVM2.$VER"
-		make -j1 DESTDIR="$ROOT" install_lvm2
-		install -d "$ROOT/etc/lvm/archive" "$ROOT/etc/lvm/backup"
+function package(args)
+	local sub = (args and args.sub) or "main"
 
-		units="$ROOT/usr/lib/systemd/system"
-		make DESTDIR="$ROOT" install_systemd_units
-		rm -f "$units"/dm-*
-		install -d -m0755 "$units/sysinit.target.wants"
-		ln -sf ../lvm2-lvmpolld.socket "$units/sysinit.target.wants/lvm2-lvmpolld.socket"
-		ln -sf ../lvm2-monitor.service "$units/sysinit.target.wants/lvm2-monitor.service"
-		make DESTDIR="$ROOT" install_systemd_generators
-	]],
-		opts
-	)
+	if sub == "device-mapper" then
+		-- What Arch Linux's package_device-mapper installs: libdevmapper,
+		-- dmsetup, dmstats, dmeventd and libdevmapper-event, blkdeactivate, the
+		-- device-mapper udev rules and man pages, and the dm-event units
+		-- (socket enabled). The other units belong to main.
+		cmd(
+			[[
+			cd "LVM2.$VER"
+			make DESTDIR="$ROOT" install_device-mapper
+
+			units="$ROOT/usr/lib/systemd/system"
+			make DESTDIR="$ROOT" install_systemd_units
+			rm -f "$units/blk-availability.service" "$units"/lvm*
+			install -d -m0755 "$units/sockets.target.wants"
+			ln -sf ../dm-event.socket "$units/sockets.target.wants/dm-event.socket"
+		]],
+			opts
+		)
+	else
+		-- What Arch Linux's package_lvm2 installs: the LVM tools, liblvm2cmd,
+		-- the dmeventd plugins, /etc/lvm, udev rules, systemd units and the
+		-- generator. libdevmapper, dmsetup, dmeventd, libdevmapper-event, the
+		-- device-mapper udev rules and the dm-event units are in the
+		-- device-mapper sub-package.
+		cmd(
+			[[
+			cd "LVM2.$VER"
+			make -j1 DESTDIR="$ROOT" install_lvm2
+			install -d "$ROOT/etc/lvm/archive" "$ROOT/etc/lvm/backup"
+
+			units="$ROOT/usr/lib/systemd/system"
+			make DESTDIR="$ROOT" install_systemd_units
+			rm -f "$units"/dm-*
+			install -d -m0755 "$units/sysinit.target.wants"
+			ln -sf ../lvm2-lvmpolld.socket "$units/sysinit.target.wants/lvm2-lvmpolld.socket"
+			ln -sf ../lvm2-monitor.service "$units/sysinit.target.wants/lvm2-monitor.service"
+			make DESTDIR="$ROOT" install_systemd_generators
+		]],
+			opts
+		)
+	end
 
 	local src = "LVM2." .. version
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYING.LIB")
 end
 
-function test()
+function test(args)
+	if args and args.sub == "device-mapper" then
+		-- dmsetup asks the kernel's device mapper for its version, which a
+		-- build sandbox may not have; check the staged files instead.
+		cmd(
+			[[
+			test -x "$ROOT/usr/bin/dmsetup"
+			test -x "$ROOT/usr/bin/dmeventd"
+			test -f "$ROOT/usr/include/libdevmapper-event.h"
+			test -e "$ROOT/usr/lib/libdevmapper-event.so"
+			test -f "$ROOT/usr/lib/systemd/system/dm-event.socket"
+		]],
+			opts
+		)
+		return true
+	end
 	-- The staged liblvm2cmd and lvm.conf, not ones the build host may have
 	-- installed; printing the default configuration touches no devices.
 	cmd(
