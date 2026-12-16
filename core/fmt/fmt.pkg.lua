@@ -47,7 +47,7 @@ dependencies({
 					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
-					"zoi:@main/unzip",
+					"zoi:@core/unzip",
 				},
 			},
 		},

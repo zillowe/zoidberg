@@ -61,7 +61,7 @@ dependencies({
 					"zoi:@core/coreutils",
 					"zoi:@core/lua",
 					"zoi:@core/make",
-					"zoi:@main/unzip",
+					"zoi:@core/unzip",
 					"zoi:@main/zip",
 				},
 			},
@@ -75,7 +75,7 @@ dependencies({
 			"zoi:@core/curl",
 			"zoi:@core/lua",
 			-- unpacking and packing rocks (zip and unzip, or lua-zlib)
-			"zoi:@main/unzip",
+			"zoi:@core/unzip",
 			"zoi:@main/zip",
 		},
 		optional = {

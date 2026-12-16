@@ -51,7 +51,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/libxml2",
-					"zoi:@main/unzip",
+					"zoi:@core/unzip",
 				},
 			},
 		},

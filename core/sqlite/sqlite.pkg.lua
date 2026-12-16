@@ -105,7 +105,7 @@ dependencies({
 					"zoi:@core/patch",
 					"zoi:@core/readline",
 					"zoi:@core/tcl",
-					"zoi:@main/unzip",
+					"zoi:@core/unzip",
 					"zoi:@core/zlib",
 				},
 			},
