@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.6.1"
+local version = ZOI.VERSION or "1.7.0"
 local url = "https://registry.npmjs.org/@zillowe/zeno/-/zeno-" .. version .. ".tgz"
 local archive = "zeno-" .. version .. ".tar.gz"
 
@@ -49,7 +49,7 @@ metadata({
 		{
 			url = url,
 			name = archive,
-			sha512 = "ebf3329a727bed6f80eed17edede0cea97789c7b0626ca0f2e61a989fdde1d626568f4cd9ac7191161bc5a0bdf9c321196c58bccbe2d99a469902276d91f229c",
+			sha512 = "7d8cb38167f45be69187e924a96475bf0f5579084190ae10d14c838afbb0f7ae1ab9bbb7d3255936f69baa15bbaff70bb6dd1c6bb1c73cfb79b5b597f41a8b9d",
 			extract = "source",
 		},
 	},
@@ -67,7 +67,7 @@ dependencies({
 
 function package()
 	local font_dir = get_font_dir()
-	-- Every font in the package's dist/ (1.6.1: 46, italics included).
+	-- Every font in the package's dist/ (1.7.0: 46, italics included).
 	local fonts = {
 		"ZenoFlairDisplayItalic.ttf",
 		"ZenoFlairDisplay.ttf",
