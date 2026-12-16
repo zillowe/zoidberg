@@ -12859,6 +12859,67 @@
         }
       }
     },
+    "@core/libtraceevent": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.9.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library to parse the Linux kernel's raw trace events",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/asciidoc",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xmlto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-only AND GPL-2.0-only",
+      "website": "https://www.trace-cmd.org",
+      "git": "https://git.kernel.org/pub/scm/libs/libtrace/libtraceevent.git",
+      "tags": [
+        "c",
+        "library",
+        "kernel",
+        "tracing"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Steven Rostedt and the libtraceevent contributors",
+      "compat": {
+        "libs": [
+          "libtraceevent.so.1"
+        ],
+        "hints": {
+          "apt": "libtraceevent1",
+          "dnf": "libtraceevent",
+          "pacman": "libtraceevent"
+        },
+        "private": true
+      }
+    },
     "@core/libunistring": {
       "repo": "core",
       "repo_type": "official",
