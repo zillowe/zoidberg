@@ -157,7 +157,7 @@ dependencies({
 					"zoi:@core/audit",
 					"zoi:@core/bzip2",
 					"zoi:@core/bash-completion",
-					"zoi:@core/bpf",
+					"zoi:@core/linux-tools:bpf",
 					"zoi:@core/llvm:clang",
 					"zoi:@core/cryptsetup",
 					"zoi:@core/diffutils",
