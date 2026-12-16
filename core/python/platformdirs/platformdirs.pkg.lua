@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "4.14.9"
-local sha512 = "a421c815db36516af7cdf36bfadd46e3cffab25d81b6473bf0363fdc2360f08221d82848fb217dc4c4402eabe8ff4401a2ecbd5fdb736519d65205663d5691c2"
+local version = ZOI.VERSION or "4.15.1"
+local sha512 = "bb9f6c64b48a08221d7071016061b2ebce8f99cb10f4b332c3126a4dddd7d44fbaed623634aadf66e90d3c841e4a888f580920adce955b1223c5eadf09e5a485"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
--- published sha256 and Gentoo's Manifest.
+-- published sha256.
 
 metadata({
 	name = "platformdirs",
@@ -46,6 +46,7 @@ dependencies({
 					"zoi:@core/python/hatch-vcs",
 					"zoi:@core/python/hatch-fancy-pypi-readme",
 					"zoi:@core/python/python-sbom",
+					"zoi:@core/python/python-sbom-backend",
 				},
 			},
 		},

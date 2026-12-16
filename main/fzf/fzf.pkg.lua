@@ -85,7 +85,6 @@ end
 local opts = {
 	check = true,
 	env = {
-		DEST = stage_root(),
 		VER = version,
 		REV = revision_commit,
 		GOFLAGS = "-buildmode=pie -trimpath -mod=readonly -modcacherw",
@@ -132,6 +131,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	-- Installed as Arch Linux does: key bindings and completion scripts in
 	-- /usr/share/fzf (sourced by the user's shell configuration), the fish
 	-- key bindings as a vendor function and the vim plugin in vimfiles.

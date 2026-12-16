@@ -76,7 +76,6 @@ end
 local opts = {
 	check = true,
 	env = {
-		DEST = stage_root(),
 		VER = version,
 		GOFLAGS = "-buildmode=pie -trimpath -mod=readonly -modcacherw",
 	},
@@ -126,6 +125,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	cmd(
 		[[
 		cd "cli-v$VER"

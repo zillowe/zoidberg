@@ -99,7 +99,6 @@ end
 local opts = {
 	check = true,
 	env = {
-		DEST = stage_root(),
 		VER = version,
 		LIBSQLITE3_SYS_USE_PKG_CONFIG = "1",
 		ZSTD_SYS_USE_PKG_CONFIG = "1",
@@ -138,6 +137,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	-- As Arch Linux: pnpx runs `pnpm dlx`, pn and pnx are the short names,
 	-- and in system scope the profile scripts put pnpm's global commands
 	-- ($PNPM_HOME/bin) on PATH.

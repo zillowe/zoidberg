@@ -110,7 +110,7 @@ local private_rpath = ZOI.PRIVATE_RPATH or "$ORIGIN/../lib/zoi-private"
 
 local opts = {
 	check = true,
-	env = { DEST = stage_root(), VER = version, PRIVATE_RPATH = private_rpath },
+	env = { VER = version, PRIVATE_RPATH = private_rpath },
 }
 
 function prepare()
@@ -167,6 +167,8 @@ function build()
 end
 
 function package()
+	-- Known once there is a staging area, so not when the recipe is loaded.
+	opts.env.DEST = stage_root()
 	-- As Arch Linux: the desktop entry, AppStream data and icon, and the
 	-- system-wide config adding the Vim plugin directories
 	-- (/usr/share/vim/vimfiles) to the runtime path, through
