@@ -14062,6 +14062,168 @@
       "maintainer": "Zillowe Foundation",
       "author": "Kernel Firmware Contributors"
     },
+    "@core/linux-tools": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "7.3.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Tools from the Linux kernel sources: BPF, perf, CPU power and USB over IP",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "bpf",
+        "cpupower",
+        "perf",
+        "turbostat",
+        "usbip"
+      ],
+      "main_sub_packages": [
+        "bpf",
+        "cpupower",
+        "perf",
+        "turbostat"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/asciidoc",
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/binutils",
+              "zoi:@core/bison",
+              "zoi:@core/elfutils",
+              "zoi:@core/elfutils:libelf",
+              "zoi:@core/findutils",
+              "zoi:@core/flex",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/libcap",
+              "zoi:@core/libtool",
+              "zoi:@core/libtraceevent",
+              "zoi:@core/llvm",
+              "zoi:@core/llvm:clang",
+              "zoi:@core/make",
+              "zoi:@core/numactl",
+              "zoi:@core/openssl",
+              "zoi:@core/patch",
+              "zoi:@core/pciutils",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/docutils",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/readline",
+              "zoi:@core/slang",
+              "zoi:@core/systemd",
+              "zoi:@core/xmlto",
+              "zoi:@core/xz",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-only",
+      "website": "https://kernel.org",
+      "git": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
+      "tags": [
+        "c",
+        "cli",
+        "kernel",
+        "bpf",
+        "performance",
+        "power",
+        "usb"
+      ],
+      "sub_bins": {
+        "bpf": [
+          "bpf_asm",
+          "bpf_dbg",
+          "bpf_jit_disasm",
+          "bpftool"
+        ],
+        "cpupower": [
+          "cpupower"
+        ],
+        "perf": [
+          "perf",
+          "trace"
+        ],
+        "turbostat": [
+          "turbostat"
+        ],
+        "usbip": [
+          "usbip",
+          "usbipd"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Linux kernel developers",
+      "sub_compat": {
+        "bpf": {
+          "commands": [
+            "bpftool"
+          ],
+          "hints": {
+            "dnf": "bpftool",
+            "pacman": "bpf"
+          }
+        },
+        "cpupower": {
+          "commands": [
+            "cpupower"
+          ],
+          "hints": {
+            "dnf": "kernel-tools",
+            "pacman": "cpupower"
+          }
+        },
+        "perf": {
+          "commands": [
+            "perf"
+          ],
+          "hints": {
+            "dnf": "perf",
+            "pacman": "perf"
+          }
+        },
+        "turbostat": {
+          "commands": [
+            "turbostat"
+          ],
+          "hints": {
+            "dnf": "kernel-tools",
+            "pacman": "turbostat"
+          }
+        },
+        "usbip": {
+          "commands": [
+            "usbip"
+          ],
+          "hints": {
+            "apt": "usbip",
+            "dnf": "usbip",
+            "pacman": "usbip"
+          }
+        }
+      }
+    },
     "@core/llhttp": {
       "repo": "core",
       "repo_type": "official",
