@@ -1,10 +1,10 @@
 -- distro-check ships in Zoi's source tree (scripts/distro-check) and is
 -- released with it, so it takes Zoi's version and release tarball.
-local version = ZOI.VERSION or "1.35.3"
-local sha512 = "d949c354bda449ea27eee749227920186c4b49322cbab73ed2997f3cffb652002e940819570c8008cfbbdf7c2ff79232313a1c820ddc990965e946c326d77d7f"
+local version = ZOI.VERSION or "1.35.5"
+local sha512 = "66b53ede71554e17a8466fa78200bb736ecb52b751b05695ef7ff83f29f730a8f368e79211a8fca072470bea53117aa7e99679368ddb0fb46027c06da1d48517"
 -- The release's checksums.txt, which lists every asset's SHA-512 (the
 -- tarball's above among them) and is the file releases sign (since 1.35.2).
-local sums_sha512 = "a3f1740047c5185473a2368450e904d3eacb20424fa81974043208ad47533e04bb8f7cc2589e35d5dc2faa4f42fe71fe14e238e0289214d9e9a4eda23c864401"
+local sums_sha512 = "3de766291a7058dd79b24f76b0f6a9fd45966cc09800f4bafe2b2acb63e6dadc8dda5dc8e00a79e1edc0b20b3755d238e107a2bad9a9aeda85959bcfa4733091"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
 -- https://zillowe.pages.dev/keys/zillowe-main.asc.
