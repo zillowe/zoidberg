@@ -1,4 +1,0 @@
-[device-mapper]
-source = "regex"
-url = "https://sourceware.org/pub/lvm2/"
-regex = 'LVM2\.(\d+\.\d+\.\d+)\.tgz'

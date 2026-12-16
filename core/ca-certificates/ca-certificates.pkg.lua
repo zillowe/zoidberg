@@ -49,7 +49,7 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/bash",
-			"zoi:@core/ca-certificates-mozilla",
+			"zoi:@core/nss:ca-certificates",
 			"zoi:@core/coreutils",
 			"zoi:@core/findutils",
 			"zoi:@core/p11-kit",

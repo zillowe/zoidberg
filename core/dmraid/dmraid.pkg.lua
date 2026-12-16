@@ -55,7 +55,7 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/device-mapper",
+					"zoi:@core/lvm2:device-mapper",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -65,7 +65,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/device-mapper",
+			"zoi:@core/lvm2:device-mapper",
 			"zoi:@core/glibc",
 		},
 	},

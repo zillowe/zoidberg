@@ -82,7 +82,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/device-mapper",
+					"zoi:@core/lvm2:device-mapper",
 					"zoi:@core/gcc",
 					"zoi:@core/icu",
 					"zoi:@core/libedit",
@@ -100,7 +100,7 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/bash",
-			"zoi:@core/device-mapper",
+			"zoi:@core/lvm2:device-mapper",
 			"zoi:@core/libedit",
 			"zoi:@core/libinih",
 			"zoi:@core/liburcu",

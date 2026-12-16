@@ -55,7 +55,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/device-mapper",
+					"zoi:@core/lvm2:device-mapper",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/ncurses",
@@ -68,7 +68,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/device-mapper",
+			"zoi:@core/lvm2:device-mapper",
 			"zoi:@core/glibc",
 			"zoi:@core/ncurses",
 			"zoi:@core/readline",

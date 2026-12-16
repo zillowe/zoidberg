@@ -112,7 +112,7 @@ dependencies({
 				required = {
 					"zoi:@core/bison",
 					"zoi:@core/diffutils",
-					"zoi:@core/device-mapper",
+					"zoi:@core/lvm2:device-mapper",
 					"zoi:@core/flex",
 					"zoi:@core/freetype2",
 					"zoi:@core/fuse3",

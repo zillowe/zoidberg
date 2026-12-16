@@ -58,7 +58,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/fuse-common",
+			"zoi:@core/fuse3:common",
 			"zoi:@core/glibc",
 		},
 	},

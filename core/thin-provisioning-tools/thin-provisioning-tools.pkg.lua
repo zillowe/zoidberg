@@ -78,7 +78,7 @@ dependencies({
 					-- bindgen (the devicemapper crate) needs libclang.
 					"zoi:@core/llvm:clang",
 					"zoi:@core/curl",
-					"zoi:@core/device-mapper",
+					"zoi:@core/lvm2:device-mapper",
 					"zoi:@core/pkgconf",
 					"zoi:@core/rust",
 					"zoi:@core/systemd",

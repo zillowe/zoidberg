@@ -58,7 +58,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/asciidoctor",
-					"zoi:@core/device-mapper",
+					"zoi:@core/lvm2:device-mapper",
 					"zoi:@core/gcc",
 					"zoi:@core/json-c",
 					"zoi:@core/make",
@@ -72,7 +72,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/device-mapper",
+			"zoi:@core/lvm2:device-mapper",
 			"zoi:@core/glibc",
 			"zoi:@core/json-c",
 			"zoi:@core/openssl",

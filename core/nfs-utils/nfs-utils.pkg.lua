@@ -118,7 +118,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/device-mapper",
+					"zoi:@core/lvm2:device-mapper",
 					"zoi:@core/e2fsprogs",
 					"zoi:@core/gcc",
 					"zoi:@core/keyutils",
@@ -148,7 +148,7 @@ dependencies({
 			main = {
 				required = {
 					"zoi:@core/bash",
-					"zoi:@core/device-mapper",
+					"zoi:@core/lvm2:device-mapper",
 					"zoi:@core/e2fsprogs",
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/glibc",
