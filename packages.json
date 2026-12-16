@@ -1428,7 +1428,7 @@
     "@core/bpf": {
       "repo": "core",
       "repo_type": "official",
-      "version": "7.3.8",
+      "version": "7.3.9",
       "epoch": 0,
       "revision": "1",
       "description": "BPF tools",
