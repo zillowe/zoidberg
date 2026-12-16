@@ -1,13 +1,13 @@
 -- bpftool and the other BPF tools from the kernel sources (Arch Linux's
 -- bpf, from linux-tools). The same release and source checks as
 -- @core/linux, without its Parlex patchset.
-local version = ZOI.VERSION or "7.3.8"
+local version = ZOI.VERSION or "7.3.9"
 local base_ver = string.match(version, "^(%d+%.%d+)") or "7.3"
 -- linux-<base>.tar.xz and patch-<version>.xz, as @core/linux pins them.
 local base_sha512 =
 	"14b99ea7cc2adc0798a183ac5f3e184587f2496c3b2d1d53b625574389891c69e8be375b5d03875fe859b09ac9314aa15da604087274ba815671135bd6a0e590"
 local patch_sha512 =
-	"c0f77e62fbc83d6e68231b20d13c5a75eecb0f951107a96e0787ef7dc676843c0e8f2f3e7b580be1d5569ce0a9e3a36c5c5dcdf5435dd39bd88719222e5834a3"
+	"a3bdcf7d760af8aa74cdc08e47c76a112320559d65ae5f4878fe19c1fb2a4989d812d6589e844b2049290028936bb5d8b0597cb2cccab296a3eb7be44e640b41"
 -- Greg Kroah-Hartman signs the kernel.org tarballs.
 local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
 
