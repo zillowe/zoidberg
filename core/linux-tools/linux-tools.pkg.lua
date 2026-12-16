@@ -304,7 +304,8 @@ function build()
 		perf_make .. cpupower_make .. [[
 		cd "linux-$VER/tools"
 		(cd bpf && make -j1 -C bpftool all doc && make -W runqslower)
-		(cd perf && perf_make all man)
+		# One target each: perf's Makefile skips `all` when another is named.
+		(cd perf && perf_make all && perf_make man)
 		(cd power/cpupower && cpupower_make)
 		(cd power/x86/turbostat && make)
 		(
@@ -337,7 +338,10 @@ function package(args)
 		cmd(
 			perf_make .. [[
 			cd "linux-$VER/tools/perf"
-			perf_make DESTDIR="$ROOT" install install-python_ext
+			perf_make DESTDIR="$ROOT" install
+			# On its own: in a parallel make it does not wait for the headers
+			# it needs.
+			perf_make DESTDIR="$ROOT" install-python_ext
 			for dir in "$ROOT/etc" "$ROOT/usr/etc"; do
 				[ -f "$dir/bash_completion.d/perf" ] || continue
 				install -Dm644 "$dir/bash_completion.d/perf" \
