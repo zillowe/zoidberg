@@ -2672,9 +2672,9 @@
     "@core/curl": {
       "repo": "core",
       "repo_type": "official",
-      "version": "8.23.0",
+      "version": "8.24.0",
       "epoch": 0,
-      "revision": "6",
+      "revision": "1",
       "description": "Command line tool and library for transferring data with URLs",
       "scope": "system",
       "scopes": [
@@ -3056,7 +3056,7 @@
     "@core/dbus": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.16.4",
+      "version": "1.16.6",
       "epoch": 0,
       "revision": "1",
       "description": "Freedesktop.org message bus system",
@@ -5215,7 +5215,7 @@
     "@core/flex": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.7.17",
+      "version": "2.7.21",
       "epoch": 0,
       "revision": "1",
       "description": "A tool for generating text-scanning programs",
@@ -6872,7 +6872,7 @@
     "@core/go": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.27.4",
+      "version": "1.27.5",
       "epoch": 0,
       "revision": "1",
       "description": "Core compiler tools for the Go programming language",
@@ -9298,7 +9298,7 @@
     "@core/krb5": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.22.3",
+      "version": "1.22.4",
       "epoch": 0,
       "revision": "1",
       "description": "The Kerberos network authentication system",
@@ -10516,9 +10516,9 @@
     "@core/libgit2": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.9.7",
+      "version": "1.9.8",
       "epoch": 1,
-      "revision": "2",
+      "revision": "1",
       "description": "A linkable library for Git",
       "scope": "system",
       "scopes": [
@@ -14057,7 +14057,7 @@
     "@core/llvm": {
       "repo": "core",
       "repo_type": "official",
-      "version": "23.1.7",
+      "version": "23.1.8",
       "epoch": 0,
       "revision": "1",
       "description": "Compiler infrastructure",
@@ -17186,7 +17186,7 @@
     "@core/nodejs": {
       "repo": "core",
       "repo_type": "official",
-      "version": "26.14.0",
+      "version": "26.15.0",
       "epoch": 0,
       "revision": "1",
       "description": "Evented I/O for V8 javascript",
@@ -19149,9 +19149,9 @@
     "@core/pcre2": {
       "repo": "core",
       "repo_type": "official",
-      "version": "10.49",
+      "version": "10.50",
       "epoch": 0,
-      "revision": "4",
+      "revision": "1",
       "description": "A library that implements Perl 5-style regular expressions. 2nd version",
       "scope": "system",
       "scopes": [
@@ -19484,7 +19484,7 @@
     "@core/perl/clone": {
       "repo": "core/perl",
       "repo_type": "official",
-      "version": "0.51",
+      "version": "0.52",
       "epoch": 0,
       "revision": "1",
       "description": "Recursively copy Perl datatypes",
@@ -19671,9 +19671,9 @@
     "@core/perl/error": {
       "repo": "core/perl",
       "repo_type": "official",
-      "version": "0.17031",
+      "version": "0.17032",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Perl/CPAN Error module - Error/exception handling in an OO-ish way",
       "scope": "system",
       "scopes": [
@@ -21226,9 +21226,9 @@
     "@core/perl/timedate": {
       "repo": "core/perl",
       "repo_type": "official",
-      "version": "2.35",
+      "version": "2.38",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Date formating subroutines",
       "scope": "system",
       "scopes": [
@@ -21519,7 +21519,7 @@
     "@core/perl/yaml-tiny": {
       "repo": "core/perl",
       "repo_type": "official",
-      "version": "1.76",
+      "version": "1.78",
       "epoch": 0,
       "revision": "1",
       "description": "Read/Write YAML files with as little code as possible",
@@ -21954,9 +21954,9 @@
     "@core/procps-ng": {
       "repo": "core",
       "repo_type": "official",
-      "version": "4.0.7",
+      "version": "4.0.8",
       "epoch": 0,
-      "revision": "6",
+      "revision": "1",
       "description": "Utilities for monitoring your system and its processes (ps, top, free, etc.)",
       "scope": "system",
       "scopes": [
@@ -22103,9 +22103,9 @@
     "@core/python": {
       "repo": "core",
       "repo_type": "official",
-      "version": "3.14.10",
+      "version": "3.14.11",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "The Python programming language",
       "scope": "system",
       "scopes": [
@@ -23193,7 +23193,7 @@
     "@core/python/idna": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "3.21",
+      "version": "3.22",
       "epoch": 0,
       "revision": "1",
       "description": "Internationalized Domain Names in Applications (IDNA)",
@@ -24213,7 +24213,7 @@
     "@core/python/pip": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "26.3",
+      "version": "26.3.1",
       "epoch": 0,
       "revision": "1",
       "description": "The PyPA recommended tool for installing Python packages",
@@ -24689,7 +24689,7 @@
     "@core/python/python-sbom": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "epoch": 0,
       "revision": "1",
       "description": "SBOMs for Python distributions: write PEP 770 CycloneDX SBOMs into wheels",
@@ -24750,6 +24750,58 @@
         }
       }
     },
+    "@core/python/python-sbom-backend": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.1.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Build backend adding a software bill of materials to the wheels of an existing one",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/python-sbom"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/flit-core",
+              "zoi:@core/findutils",
+              "zoi:@core/grep",
+              "zoi:@core/sed"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/tox-dev/python-sbom",
+      "tags": [
+        "python",
+        "library",
+        "sbom",
+        "packaging"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The python-sbom developers"
+    },
     "@core/python/pytz": {
       "repo": "core/python",
       "repo_type": "official",
@@ -24802,7 +24854,7 @@
     "@core/python/pyyaml": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "6.0.4",
+      "version": "6.0.5",
       "epoch": 0,
       "revision": "1",
       "description": "YAML parser and emitter for Python",
@@ -25179,7 +25231,7 @@
     "@core/python/shtab": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "1.14.1",
+      "version": "1.14.2",
       "epoch": 0,
       "revision": "1",
       "description": "Automagic shell tab completion for Python CLI applications",
@@ -26023,7 +26075,7 @@
     "@core/python/urllib3": {
       "repo": "core/python",
       "repo_type": "official",
-      "version": "2.8.0",
+      "version": "2.8.1",
       "epoch": 0,
       "revision": "1",
       "description": "HTTP library with thread-safe connection pooling, file post, and more",
@@ -26519,7 +26571,7 @@
     "@core/rhash": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.4.6",
+      "version": "1.4.7",
       "epoch": 0,
       "revision": "1",
       "description": "Utility and library for computing and checking hash sums",
@@ -27346,7 +27398,7 @@
     "@core/shadow": {
       "repo": "core",
       "repo_type": "official",
-      "version": "4.20.4",
+      "version": "4.20.5",
       "epoch": 0,
       "revision": "1",
       "description": "Password and account management tool suite with support for shadow files and PAM",
@@ -28816,9 +28868,9 @@
     "@core/tree-sitter": {
       "repo": "core",
       "repo_type": "official",
-      "version": "0.27.2",
+      "version": "0.27.3",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Incremental parsing library",
       "scope": "system",
       "scopes": [
@@ -29285,7 +29337,7 @@
     "@core/uasm": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.60",
+      "version": "2.62",
       "epoch": 0,
       "revision": "1",
       "description": "A free MASM-compatible assembler based on JWasm",
@@ -30049,7 +30101,7 @@
     "@core/vim": {
       "repo": "core",
       "repo_type": "official",
-      "version": "9.2.1490",
+      "version": "9.2.1528",
       "epoch": 0,
       "revision": "1",
       "description": "Vi Improved, a highly configurable, improved version of the vi text editor",
@@ -31049,9 +31101,9 @@
     "@extra/astronvim": {
       "repo": "extra",
       "repo_type": "official",
-      "version": "7.0.0",
+      "version": "7.1.2",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Set up AstroNvim, an aesthetic and feature-rich Neovim configuration, with astronvim-init",
       "scope": "system",
       "scopes": [
@@ -31106,7 +31158,7 @@
     "@extra/bacon": {
       "repo": "extra",
       "repo_type": "official",
-      "version": "3.26.0",
+      "version": "3.27.0",
       "epoch": 0,
       "revision": "1",
       "description": "A background rust code checker",
@@ -31513,7 +31565,7 @@
     "@extra/opencode": {
       "repo": "extra",
       "repo_type": "official",
-      "version": "2.4.5",
+      "version": "2.5.1",
       "epoch": 0,
       "revision": "1",
       "description": "The open source coding agent",
@@ -32033,9 +32085,9 @@
     "@main/fzf": {
       "repo": "main",
       "repo_type": "official",
-      "version": "0.75.0",
+      "version": "0.76.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Command-line fuzzy finder",
       "scope": "system",
       "scopes": [
@@ -32141,9 +32193,9 @@
     "@main/glab": {
       "repo": "main",
       "repo_type": "official",
-      "version": "1.135.0",
+      "version": "1.140.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "The GitLab command line tool",
       "scope": "system",
       "scopes": [
@@ -32360,9 +32412,9 @@
     "@main/lazygit": {
       "repo": "main",
       "repo_type": "official",
-      "version": "0.67.0",
+      "version": "0.68.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Simple terminal UI for git commands",
       "scope": "system",
       "scopes": [
@@ -32532,9 +32584,9 @@
     "@main/neovim": {
       "repo": "main",
       "repo_type": "official",
-      "version": "0.12.7",
+      "version": "0.13.0",
       "epoch": 0,
-      "revision": "3",
+      "revision": "1",
       "description": "Fork of Vim aiming to improve user experience, plugins, and GUIs",
       "scope": "system",
       "scopes": [
@@ -32571,7 +32623,6 @@
               "zoi:@core/utf8proc",
               "zoi:@core/libuv",
               "zoi:@core/libvterm",
-              "zoi:@core/lua51/lpeg",
               "zoi:@core/luajit",
               "zoi:@core/msgpack-c",
               "zoi:@core/tree-sitter",
@@ -32669,9 +32720,9 @@
     "@main/pnpm": {
       "repo": "main",
       "repo_type": "official",
-      "version": "12.26.0",
+      "version": "12.29.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "1",
       "description": "Fast, disk space efficient package manager",
       "scope": "system",
       "scopes": [
@@ -33066,7 +33117,7 @@
     "@main/rust/rust-analyzer": {
       "repo": "main/rust",
       "repo_type": "official",
-      "version": "2026-12-07",
+      "version": "2026-12-14",
       "epoch": 0,
       "revision": "1",
       "description": "Rust compiler front-end for IDEs",
@@ -34050,7 +34101,7 @@
     "@zillowe/mkparlex": {
       "repo": "zillowe",
       "repo_type": "official",
-      "version": "2026.12.10.1",
+      "version": "2026.12.12",
       "epoch": 0,
       "revision": "1",
       "description": "Builds Parlex Linux images (the live ISO, BIOS and UEFI, and container root filesystems) from Zoidberg packages",
