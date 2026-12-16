@@ -4,6 +4,10 @@ local sha512 =
 -- Release signing key (Simon McVittie), matching Arch Linux's validpgpkeys.
 -- Releases are signed by its subkey 7A073AD1AE694FA25BFF62E5235C099D3EB33076.
 local signing_key = "DA98F25C0871C49A59EAFF2C4DE8FF2A63C7CC90"
+-- libdbus-1.so.3 names its private symbols' version after the release
+-- (LIBDBUS_PRIVATE_<version>). Only dbus's own programs use them, yet every
+-- update trips CI's ABI check: put [abi-break] in the update's commit message;
+-- nothing needs a rebuild.
 
 metadata({
 	name = "dbus",
