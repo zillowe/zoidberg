@@ -45,6 +45,9 @@ metadata({
 	sources = {
 		{
 			url = {
+				-- Debian's copy is the same file; SourceForge sometimes sends
+				-- a broken one.
+				"https://deb.debian.org/debian/pool/main/u/unzip/unzip_" .. version .. ".orig.tar.gz",
 				"https://downloads.sourceforge.net/infozip/unzip" .. (version:gsub("%.", "")) .. ".tar.gz",
 				"https://sourceforge.net/projects/infozip/files/UnZip%206.x%20%28latest%29/UnZip%20"
 					.. version
