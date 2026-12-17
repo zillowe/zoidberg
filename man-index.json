@@ -25296,6 +25296,12 @@
         "": []
       }
     },
+    "@core/python/jsonpatch": {
+      "version": "1.49-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/jsonpointer": {
       "version": "3.12-1",
       "subs": {
@@ -25466,6 +25472,12 @@
     },
     "@core/python/pyyaml": {
       "version": "6.0.5-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/referencing": {
+      "version": "0.37.0-1",
       "subs": {
         "": []
       }
