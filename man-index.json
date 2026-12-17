@@ -561,6 +561,16 @@
         ]
       }
     },
+    "@core/cloud-init": {
+      "version": "26.2.1-1",
+      "subs": {
+        "": [
+          "cloud-id.1",
+          "cloud-init-per.1",
+          "cloud-init.1"
+        ]
+      }
+    },
     "@core/cmake": {
       "version": "4.5.1-1",
       "subs": {
@@ -25988,7 +25998,7 @@
       }
     },
     "@core/systemd": {
-      "version": "262.2-2",
+      "version": "262.2-3",
       "subs": {
         "libs": [
           "SD_ALERT.3",
