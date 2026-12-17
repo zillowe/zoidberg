@@ -1,0 +1,25 @@
+-- Shell helpers the other modules build their commands with.
+local M = {}
+
+--- Quotes `s` as one shell word.
+function M.quote(s)
+	return "'" .. string.gsub(tostring(s), "'", "'\\''") .. "'"
+end
+
+--- Quotes each of `list` and joins them with spaces, for a command line.
+function M.words(list)
+	local out = {}
+	for _, word in ipairs(list or {}) do
+		table.insert(out, M.quote(word))
+	end
+	return table.concat(out, " ")
+end
+
+--- Runs `script` checked (`set -e`: the first failing line stops it, with a
+--- Lua error), with the variables in `env`. `$ROOT` is set in package() and
+--- test().
+function M.run(script, env)
+	return cmd(script, { check = true, env = env or {} })
+end
+
+return M
