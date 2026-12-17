@@ -86,7 +86,7 @@ function prepare()
 	once.run("prepared", function()
 		sh.run(
 			[[
-			cd "$SRC"
+			cd "$EDK2"
 			# The brotli submodule, from its own archive (as Gentoo).
 			for dir in BaseTools/Source/C/BrotliCompress/brotli MdeModulePkg/Library/BrotliCustomDecompressLib/brotli; do
 				rmdir "$dir"
@@ -99,7 +99,7 @@ function prepare()
 				sed -i '/^\[BuildOptions\]/a \  GCC:*_*_X64_CC_FLAGS = -mno-mmx -mno-sse' ShellPkg/ShellPkg.dsc
 			grep -q 'X64_CC_FLAGS = -mno-mmx -mno-sse' ShellPkg/ShellPkg.dsc
 		]],
-			{ SRC = src, BROTLI = brotli_version }
+			{ EDK2 = src, BROTLI = brotli_version }
 		)
 	end)
 end
@@ -108,7 +108,9 @@ function build()
 	once.run("built", function()
 		sh.run(
 			[[
-			cd "$SRC"
+			# (Not $SRC: make takes the environment's variables, and edk2's
+			# antlr makefile has its own SRC.)
+			cd "$EDK2"
 			# The prefix for gcc and objcopy: the system's own.
 			export GCC_BIN=""
 			make -C BaseTools -j"$(nproc)"
@@ -117,7 +119,7 @@ function build()
 			set -eu
 			build -p ShellPkg/ShellPkg.dsc -a X64 -b RELEASE -t GCC -n "$(nproc)"
 		]],
-			{ SRC = src }
+			{ EDK2 = src }
 		)
 	end)
 end
@@ -125,13 +127,13 @@ end
 function package()
 	sh.run(
 		[[
-		cd "$SRC"
+		cd "$EDK2"
 		out=Build/Shell/RELEASE_GCC/X64
 		install -Dm644 "$out/$MINIMAL" "$ROOT/usr/share/edk2-shell/x64/Shell.efi"
 		install -Dm644 "$out/$FULL" "$ROOT/usr/share/edk2-shell/x64/Shell_Full.efi"
 		install -Dm644 ReadMe.rst Maintainers.txt -t "$ROOT/usr/share/doc/edk2-shell"
 	]],
-		{ SRC = src, MINIMAL = minimal, FULL = full }
+		{ EDK2 = src, MINIMAL = minimal, FULL = full }
 	)
 	zlicense(src .. "/License.txt")
 end

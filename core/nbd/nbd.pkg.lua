@@ -143,19 +143,23 @@ function test()
 	sh.run(
 		[[
 		if ! make -C "$SRC" check >check.log 2>&1; then
-			tr '\r' '\n' <check.log | grep -v 'Requests:' | tail -n 150
+			tr '\015' '\012' <check.log | grep -v 'Requests:' | tail -n 150
 			# automake's harness: a .trs per test, its output in the .log.
 			grep -lE '^:test-result: (FAIL|ERROR)' $(find "$SRC/tests" -name '*.trs') |
 				while read -r trs; do
 					echo "==== ${trs%.trs}.log"
-					tr '\r' '\n' <"${trs%.trs}.log" | grep -v 'Requests:' | tail -n 80
+					tr '\015' '\012' <"${trs%.trs}.log" | grep -v 'Requests:' | tail -n 80
 				done
 			exit 1
 		fi
 		grep -E '^(PASS|FAIL|SKIP|XFAIL|XPASS|ERROR|# [A-Z]+:)' check.log
 		rm -f check.log
-		"$ROOT/usr/bin/nbd-server" --version 2>&1 | grep -F "$VER"
-		"$ROOT/usr/bin/nbd-client" --help 2>&1 | grep -qi usage
+		# nbd-client's usage exits with an error, so the output is checked,
+		# not the status.
+		out="$("$ROOT/usr/bin/nbd-server" --version 2>&1)"
+		case "$out" in *"$VER"*) ;; *) echo "nbd-server --version: $out"; exit 1 ;; esac
+		out="$("$ROOT/usr/bin/nbd-client" --help 2>&1 || true)"
+		case "$out" in *Usage:*) ;; *) echo "nbd-client --help: $out"; exit 1 ;; esac
 	]],
 		{ SRC = src, VER = version }
 	)
