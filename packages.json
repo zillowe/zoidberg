@@ -64,6 +64,76 @@
         }
       }
     },
+    "@core/acpica": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "20260930",
+      "epoch": 0,
+      "revision": "1",
+      "description": "ACPI tools: the iasl compiler and disassembler, acpidump, acpixtract and more",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bison",
+              "zoi:@core/flex",
+              "zoi:@core/gcc",
+              "zoi:@core/make"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause OR GPL-2.0-only",
+      "website": "https://www.intel.com/content/www/us/en/developer/topic-technology/open/acpica/overview.html",
+      "git": "https://github.com/open-acpica/acpica",
+      "tags": [
+        "c",
+        "cli",
+        "acpi",
+        "firmware",
+        "hardware"
+      ],
+      "bins": [
+        "acpibin",
+        "acpidump",
+        "acpiexec",
+        "acpihelp",
+        "acpisrc",
+        "acpixtract",
+        "iasl"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Intel Corporation and the ACPICA contributors",
+      "compat": {
+        "commands": [
+          "iasl",
+          "acpidump"
+        ],
+        "hints": {
+          "apt": "acpica-tools",
+          "dnf": "acpica-tools",
+          "pacman": "acpica"
+        }
+      }
+    },
     "@core/alsa-lib": {
       "repo": "core",
       "repo_type": "official",
@@ -2032,6 +2102,63 @@
         }
       }
     },
+    "@core/cloud-guest-utils": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.34",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Cloud guest utilities: growpart, ec2metadata and vcs-run",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/gptfdisk",
+          "zoi:@core/python",
+          "zoi:@core/util-linux"
+        ],
+        "build": [],
+        "test": []
+      },
+      "license": "GPL-3.0-only",
+      "website": "https://github.com/canonical/cloud-utils",
+      "git": "https://github.com/canonical/cloud-utils",
+      "tags": [
+        "shell",
+        "cli",
+        "cloud",
+        "storage"
+      ],
+      "bins": [
+        "ec2metadata",
+        "growpart",
+        "vcs-run"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Canonical and the cloud-utils contributors",
+      "compat": {
+        "commands": [
+          "growpart"
+        ],
+        "hints": {
+          "apt": "cloud-guest-utils",
+          "dnf": "cloud-utils-growpart",
+          "pacman": "cloud-guest-utils"
+        }
+      }
+    },
     "@core/cmake": {
       "repo": "core",
       "repo_type": "official",
@@ -2737,6 +2864,70 @@
         }
       }
     },
+    "@core/darkhttpd": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.17",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Small and secure static web server",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/gcc:libasan",
+              "zoi:@core/gcc:libubsan",
+              "zoi:@core/python"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "ISC",
+      "website": "https://unix4lyfe.org/darkhttpd/",
+      "git": "https://github.com/emikulic/darkhttpd",
+      "tags": [
+        "c",
+        "daemon",
+        "web",
+        "http",
+        "server"
+      ],
+      "bins": [
+        "darkhttpd"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Emil Mikulic",
+      "compat": {
+        "commands": [
+          "darkhttpd"
+        ],
+        "hints": {
+          "apt": "darkhttpd",
+          "dnf": "darkhttpd",
+          "pacman": "darkhttpd"
+        }
+      }
+    },
     "@core/dash": {
       "repo": "core",
       "repo_type": "official",
@@ -3223,6 +3414,72 @@
         }
       }
     },
+    "@core/dhcpcd": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "10.5.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "DHCP, IPv4LL, IPv6 router advertisement and DHCPv6 client",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc",
+          "zoi:@core/openssl",
+          "zoi:@core/systemd:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/openssl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/systemd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-2-Clause",
+      "website": "https://roy.marples.name/projects/dhcpcd/",
+      "git": "https://github.com/NetworkConfiguration/dhcpcd",
+      "tags": [
+        "c",
+        "daemon",
+        "networking",
+        "dhcp"
+      ],
+      "bins": [
+        "dhcpcd"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Roy Marples",
+      "compat": {
+        "commands": [
+          "dhcpcd"
+        ],
+        "hints": {
+          "apt": "dhcpcd-base",
+          "dnf": "dhcpcd",
+          "pacman": "dhcpcd"
+        }
+      }
+    },
     "@core/diffutils": {
       "repo": "core",
       "repo_type": "official",
@@ -3467,6 +3724,88 @@
         ],
         "hints": {
           "pacman": "dmraid"
+        }
+      }
+    },
+    "@core/dnsmasq": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.93",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Lightweight DNS forwarder and DHCP, TFTP and PXE server",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "utils"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/dbus",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/gmp",
+              "zoi:@core/libidn2",
+              "zoi:@core/libnetfilter_conntrack",
+              "zoi:@core/make",
+              "zoi:@core/nettle",
+              "zoi:@core/nftables",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-only OR GPL-3.0-only",
+      "website": "https://thekelleys.org.uk/dnsmasq/doc.html",
+      "git": "https://thekelleys.org.uk/git/dnsmasq.git",
+      "tags": [
+        "c",
+        "daemon",
+        "networking",
+        "dns",
+        "dhcp",
+        "tftp"
+      ],
+      "sub_bins": {
+        "main": [
+          "dnsmasq"
+        ],
+        "utils": [
+          "dhcp_lease_time",
+          "dhcp_release",
+          "dhcp_release6"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Simon Kelley",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "dnsmasq"
+          ],
+          "hints": {
+            "apt": "dnsmasq-base",
+            "dnf": "dnsmasq",
+            "pacman": "dnsmasq"
+          }
         }
       }
     },
@@ -4361,6 +4700,99 @@
           "pacman": "ell"
         },
         "private": true
+      }
+    },
+    "@core/erofs-utils": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.9.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Tools to make, check, inspect and mount EROFS images",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "fuse"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/fuse3",
+              "zoi:@core/gcc",
+              "zoi:@core/libtool",
+              "zoi:@core/lz4",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/util-linux",
+              "zoi:@core/xxhash",
+              "zoi:@core/xz",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-only AND GPL-2.0-or-later AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-or-later OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-2-Clause) AND MIT AND Unlicense",
+      "website": "https://erofs.docs.kernel.org/",
+      "git": "https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "erofs"
+      ],
+      "sub_bins": {
+        "fuse": [
+          "erofsfuse"
+        ],
+        "main": [
+          "dump.erofs",
+          "fsck.erofs",
+          "mkfs.erofs"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Gao Xiang and the EROFS developers",
+      "sub_compat": {
+        "fuse": {
+          "commands": [
+            "erofsfuse"
+          ],
+          "hints": {
+            "apt": "erofsfuse",
+            "dnf": "erofs-fuse",
+            "pacman": "erofsfuse"
+          }
+        },
+        "main": {
+          "commands": [
+            "mkfs.erofs"
+          ],
+          "hints": {
+            "apt": "erofs-utils",
+            "dnf": "erofs-utils",
+            "pacman": "erofs-utils"
+          }
+        }
       }
     },
     "@core/espeak-ng": {
@@ -8192,6 +8624,55 @@
           "pacman": "iputils"
         }
       }
+    },
+    "@core/ipxe": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Network boot firmware (PXE, HTTP, HTTPS, iSCSI, NFS), with a Parlex netboot image",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/binutils",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/perl",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later WITH UBDL-exception",
+      "website": "https://ipxe.org/",
+      "git": "https://github.com/ipxe/ipxe",
+      "tags": [
+        "c",
+        "firmware",
+        "networking",
+        "netboot",
+        "pxe"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Michael Brown and the iPXE contributors"
     },
     "@core/itstool": {
       "repo": "core",
@@ -16423,6 +16904,85 @@
         }
       }
     },
+    "@core/nbd": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.27.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Network Block Device: export and attach block devices over the network",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glib2",
+          "zoi:@core/glibc",
+          "zoi:@core/gnutls",
+          "zoi:@core/libnl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/autoconf-archive",
+              "zoi:@core/automake",
+              "zoi:@core/bison",
+              "zoi:@core/flex",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/gnutls",
+              "zoi:@core/libnl",
+              "zoi:@core/libtool",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-only",
+      "website": "https://nbd.sourceforge.io/",
+      "git": "https://github.com/NetworkBlockDevice/nbd",
+      "tags": [
+        "c",
+        "daemon",
+        "cli",
+        "networking",
+        "storage"
+      ],
+      "bins": [
+        "nbd-client",
+        "nbd-server",
+        "nbd-trdump",
+        "nbd-trplay"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Wouter Verhelst and the NBD contributors",
+      "compat": {
+        "commands": [
+          "nbd-client",
+          "nbd-server"
+        ],
+        "hints": {
+          "apt": "nbd-client",
+          "dnf": "nbd",
+          "pacman": "nbd"
+        }
+      }
+    },
     "@core/ncurses": {
       "repo": "core",
       "repo_type": "official",
@@ -22256,6 +22816,62 @@
       "maintainer": "Zillowe Foundation",
       "author": "The alabaster developers"
     },
+    "@core/python/attrs": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "26.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Classes without boilerplate",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/hatch-fancy-pypi-readme",
+              "zoi:@core/python/hatch-vcs",
+              "zoi:@core/python/hatchling",
+              "zoi:@core/python/installer"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://www.attrs.org/",
+      "git": "https://github.com/python-attrs/attrs",
+      "tags": [
+        "python",
+        "library"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Hynek Schlawack and the attrs contributors",
+      "compat": {
+        "hints": {
+          "apt": "python3-attrs",
+          "dnf": "python3-attrs",
+          "pacman": "python-attrs"
+        }
+      }
+    },
     "@core/python/autocommand": {
       "repo": "core/python",
       "repo_type": "official",
@@ -22697,6 +23313,62 @@
         ],
         "hints": {
           "pacman": "python-commonmark"
+        }
+      }
+    },
+    "@core/python/configobj": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "5.0.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Config file reading, writing and validation (INI files with nesting)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/DiffSK/configobj",
+      "git": "https://github.com/DiffSK/configobj",
+      "tags": [
+        "python",
+        "library",
+        "config"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Michael Foord, Nicola Larosa and the configobj contributors",
+      "compat": {
+        "hints": {
+          "apt": "python3-configobj",
+          "dnf": "python3-configobj",
+          "pacman": "python-configobj"
         }
       }
     },
@@ -23606,6 +24278,62 @@
       "maintainer": "Zillowe Foundation",
       "author": "The jinja2 developers"
     },
+    "@core/python/jsonpointer": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "3.12",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Identify specific nodes in a JSON document (RFC 6901)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/stefankoegl/python-json-pointer",
+      "git": "https://github.com/stefankoegl/python-json-pointer",
+      "tags": [
+        "python",
+        "library",
+        "json"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Stefan Kögl",
+      "compat": {
+        "hints": {
+          "apt": "python3-jsonpointer",
+          "dnf": "python3-jsonpointer",
+          "pacman": "python-jsonpointer"
+        }
+      }
+    },
     "@core/python/lark": {
       "repo": "core/python",
       "repo_type": "official",
@@ -24024,6 +24752,120 @@
         "hints": {
           "dnf": "python3-myst-parser",
           "pacman": "python-myst-parser"
+        }
+      }
+    },
+    "@core/python/netifaces": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.11.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Network interfaces' addresses, portably",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/al45tair/netifaces",
+      "git": "https://github.com/al45tair/netifaces",
+      "tags": [
+        "python",
+        "library",
+        "networking"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Alastair Houghton",
+      "compat": {
+        "hints": {
+          "apt": "python3-netifaces",
+          "dnf": "python3-netifaces",
+          "pacman": "python-netifaces"
+        }
+      }
+    },
+    "@core/python/oauthlib": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "4.0.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A generic implementation of OAuth request signing",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/oauthlib/oauthlib",
+      "git": "https://github.com/oauthlib/oauthlib",
+      "tags": [
+        "python",
+        "library",
+        "oauth"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The OAuthlib Community",
+      "compat": {
+        "hints": {
+          "apt": "python3-oauthlib",
+          "dnf": "python3-oauthlib",
+          "pacman": "python-oauthlib"
         }
       }
     },
@@ -24699,6 +25541,67 @@
       "maintainer": "Zillowe Foundation",
       "author": "The pyproject_hooks developers"
     },
+    "@core/python/pyserial": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "3.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Serial port access from Python",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/pyserial/pyserial",
+      "git": "https://github.com/pyserial/pyserial",
+      "tags": [
+        "python",
+        "library",
+        "serial",
+        "hardware"
+      ],
+      "bins": [
+        "pyserial-miniterm",
+        "pyserial-ports"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Chris Liechti",
+      "compat": {
+        "hints": {
+          "apt": "python3-pyserial",
+          "dnf": "python3-pyserial",
+          "pacman": "python-pyserial"
+        }
+      }
+    },
     "@core/python/python-sbom": {
       "repo": "core/python",
       "repo_type": "official",
@@ -25017,6 +25920,64 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The roman-numerals developers"
+    },
+    "@core/python/rpds-py": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2026.9.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python bindings to the Rust rpds crate: persistent data structures",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/maturin",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/rust"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/crate-py/rpds",
+      "git": "https://github.com/crate-py/rpds",
+      "tags": [
+        "python",
+        "library",
+        "rust"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Julian Berman",
+      "compat": {
+        "hints": {
+          "apt": "python3-rpds-py",
+          "dnf": "python3-rpds-py",
+          "pacman": "python-rpds-py"
+        }
+      }
     },
     "@core/python/semantic-version": {
       "repo": "core/python",
