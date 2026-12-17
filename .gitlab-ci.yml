@@ -291,6 +291,9 @@ generate-child:
         '      # A recipe with release channels (a versions table) gets one job per' \
         '      # channel, which builds that channel'"'"'s version.' \
         '      OVERRIDE_ARG=""; if [ -n "${PKG_VERSION_OVERRIDE:-}" ]; then OVERRIDE_ARG="--version-override $PKG_VERSION_OVERRIDE"; fi' \
+        '      # A --pure build sees only the recipe'"'"'s directory (Zoi up to 1.35.9), not the' \
+        '      # registry root: REQUIRE then finds the shared modules next to the recipe.' \
+        '      if grep -q "REQUIRE" "$PKG_FILE" && [ ! -e "$(dirname "$PKG_FILE")/lua-utils" ]; then cp -r lua-utils "$(dirname "$PKG_FILE")/lua-utils"; fi' \
         '      zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG | sed "/^  Included fetch: /d"' \
         '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json $OVERRIDE_ARG)' \
         '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
