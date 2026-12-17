@@ -6,6 +6,11 @@ local sh = REQUIRE("sh")
 -- Gentoo's Manifest. Upstream publishes no signatures.
 local sha512 =
 	"1f59215623dc9686102c18738c5cbb20d859708d49c2ea3be74cb692f414b74285671742cd9cf79706b6dccc72258e01645a2ec3ac84a9bb53f036284f165dd2"
+-- MIPI SyS-T, the submodule MdePkg's trace library builds with, at the
+-- commit edk2's tag pins (Gentoo's archive and hash).
+local mipisyst_commit = "370b5944c046bab043dd8b133727b2135af7747a"
+local mipisyst_sha512 =
+	"de6888577ceab7ab6915d792f3c48248cfa53357ccd310fc7f7eae4d25a932de8c7c23e5b898c9ebf61cf86cb538277273f2eb131a628b3bf0d46c9a3b9b6686"
 local brotli_version = "1.2.1"
 local brotli_sha512 =
 	"460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69"
@@ -55,6 +60,11 @@ metadata({
 			name = "brotli-" .. brotli_version .. ".tar.gz",
 			sha512 = brotli_sha512,
 		},
+		{
+			url = "https://github.com/MIPI-Alliance/public-mipi-sys-t/archive/" .. mipisyst_commit .. ".tar.gz",
+			name = "mipi-sys-t-" .. mipisyst_commit .. ".tar.gz",
+			sha512 = mipisyst_sha512,
+		},
 	},
 })
 
@@ -92,6 +102,10 @@ function prepare()
 				rmdir "$dir"
 				ln -sfT "$PWD/../brotli-$BROTLI" "$dir"
 			done
+			# And MIPI SyS-T, from its own archive.
+			rmdir MdePkg/Library/MipiSysTLib/mipisyst
+			ln -sfT "$PWD/../public-mipi-sys-t-$MIPISYST" MdePkg/Library/MipiSysTLib/mipisyst
+			test -d MdePkg/Library/MipiSysTLib/mipisyst/library/include
 			# As Arch Linux: warnings do not stop the build.
 			sed -e 's/ -Werror//g' -i BaseTools/Conf/*.template BaseTools/Source/C/Makefiles/*.makefile
 			# Rocky Linux's fix: no MMX or SSE in the shell.
@@ -99,7 +113,7 @@ function prepare()
 				sed -i '/^\[BuildOptions\]/a \  GCC:*_*_X64_CC_FLAGS = -mno-mmx -mno-sse' ShellPkg/ShellPkg.dsc
 			grep -q 'X64_CC_FLAGS = -mno-mmx -mno-sse' ShellPkg/ShellPkg.dsc
 		]],
-			{ EDK2 = src, BROTLI = brotli_version }
+			{ EDK2 = src, BROTLI = brotli_version, MIPISYST = mipisyst_commit }
 		)
 	end)
 end

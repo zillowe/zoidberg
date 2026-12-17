@@ -100,9 +100,12 @@ function prepare()
 			patch -Np1 -R -i "$PKGLUADIR/patches/revert-0001-reimplement-daemonize.patch"
 			patch -Np1 -i "$PKGLUADIR/patches/0002-fix-nbd-device-parsing.patch"
 			patch -Np1 -i "$PKGLUADIR/patches/0003-fix-help-parsing.patch"
+			# configure takes its version from git describe, which a release
+			# archive has no history for ("0.unknown"): the release's own.
+			printf '#!/bin/sh\necho %s\n' "$VER" > support/genver.sh
 			autoreconf -fi
 		]],
-			{ SRC = src }
+			{ SRC = src, VER = version }
 		)
 	end)
 end
