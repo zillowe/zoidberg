@@ -2159,6 +2159,98 @@
         }
       }
     },
+    "@core/cloud-init": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "26.2.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Cloud instance initialisation: users, SSH keys, packages and disks from the cloud's metadata",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/dhcpcd",
+          "zoi:@core/python",
+          "zoi:@core/python/configobj",
+          "zoi:@core/python/jinja2",
+          "zoi:@core/python/jsonpatch",
+          "zoi:@core/python/jsonschema",
+          "zoi:@core/python/netifaces",
+          "zoi:@core/python/oauthlib",
+          "zoi:@core/python/pyserial",
+          "zoi:@core/python/pyyaml",
+          "zoi:@core/python/referencing",
+          "zoi:@core/python/requests",
+          "zoi:@core/python/typing-extensions",
+          "zoi:@core/sudo",
+          "zoi:@core/systemd",
+          "zoi:@core/cloud-guest-utils: growpart, which grows the root partition to fill the disk"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash-completion",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/systemd",
+              "zoi:@core/python/configobj",
+              "zoi:@core/python/jinja2",
+              "zoi:@core/python/jsonpatch",
+              "zoi:@core/python/jsonschema",
+              "zoi:@core/python/netifaces",
+              "zoi:@core/python/oauthlib",
+              "zoi:@core/python/pyserial",
+              "zoi:@core/python/pyyaml",
+              "zoi:@core/python/requests",
+              "zoi:@core/python/typing-extensions"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-only OR Apache-2.0",
+      "website": "https://cloud-init.io/",
+      "git": "https://github.com/canonical/cloud-init",
+      "tags": [
+        "python",
+        "cloud",
+        "provisioning",
+        "systemd"
+      ],
+      "bins": [
+        "cloud-id",
+        "cloud-init",
+        "cloud-init-per"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Canonical and the cloud-init contributors",
+      "compat": {
+        "commands": [
+          "cloud-init"
+        ],
+        "hints": {
+          "apt": "cloud-init",
+          "dnf": "cloud-init",
+          "pacman": "cloud-init"
+        }
+      }
+    },
     "@core/cmake": {
       "repo": "core",
       "repo_type": "official",
