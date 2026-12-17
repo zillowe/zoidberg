@@ -57,6 +57,8 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/maturin",
+					-- the build backend (python -m build imports it)
+					"zoi:@core/maturin:python",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",

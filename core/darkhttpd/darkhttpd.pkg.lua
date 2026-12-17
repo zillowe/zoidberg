@@ -102,9 +102,15 @@ end
 
 function test()
 	-- Upstream's test suite (as Arch Linux's check), then the staged
-	-- server serves a file.
+	-- server serves a file. Its forbidden and unreadable cases expect a 403
+	-- for directories without read permission, which root reads anyway:
+	-- built as root (as on CI), they are left out.
 	sh.run(
 		[[
+		if [ "$(id -u)" = 0 ]; then
+			sed -i -E '/^\s*\["(forbidden|unreadable)",/d' "$SRC/devel/test.py"
+			! grep -Eq '^\s*\["(forbidden|unreadable)",' "$SRC/devel/test.py"
+		fi
 		make -C "$SRC" test
 		dir="$(mktemp -d)"
 		echo parlex > "$dir/index.txt"
