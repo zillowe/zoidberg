@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[cloud-init]
+source = "github"
+github = "canonical/cloud-init"
+use_max_tag = true
+include_regex = '^\d+\.\d+(\.\d+)?$'
