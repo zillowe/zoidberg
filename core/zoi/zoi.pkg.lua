@@ -1,8 +1,25 @@
 local version = ZOI.VERSION or "1.35.6"
 local sha512 = "479f68eb80add8748ff269e7d5859a8de7fff376817eafb8c8013711614199b8f16d06ee3bc6be2d9f2eab0d5fb701e9a1045cd9363ff32bde8d3a31de9626ad"
--- The release's checksums.txt, which lists every asset's SHA-512 (the
--- tarball's above among them) and is the file releases sign (since 1.35.2;
--- before, each asset had its own signature).
+-- The signed list of every release file's SHA-512: SHA512SUMS (signed
+-- SHA512SUMS.asc and SHA512SUMS.sig.pq) since 1.35.7, checksums.txt before.
+local function sums_file(v)
+	local major, minor, patch = string.match(v, "^(%d+)%.(%d+)%.(%d+)")
+	major, minor, patch = tonumber(major), tonumber(minor), tonumber(patch)
+	if not major then
+		return "SHA512SUMS"
+	end
+	if major ~= 1 then
+		return major > 1 and "SHA512SUMS" or "checksums.txt"
+	end
+	if minor ~= 35 then
+		return minor > 35 and "SHA512SUMS" or "checksums.txt"
+	end
+	return patch >= 7 and "SHA512SUMS" or "checksums.txt"
+end
+local sums = sums_file(version)
+-- Its hash: it lists every asset's SHA-512 (the tarball's above among them)
+-- and is the file releases sign (since 1.35.2; before, each asset had its
+-- own signature).
 local sums_sha512 = "39365f5555afff567421a0afb150e503de39956cac173efc26bd65f1f8e6636e5f4cea279a9193383d5921652eda1050a3b67605bb59dfc72afb0d93e4767bc6"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
@@ -10,7 +27,7 @@ local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Re
 local signing_key = "B2DF6A70FAEBAF2F43D9D68B79590A44041642E9"
 -- Its post-quantum counterpart (zillowe-main-pq, ML-DSA-87+Ed448), as
 -- published at https://zillowe.pages.dev/keys/zillowe-main-pq.asc. Releases
--- sign checksums.txt with both (.asc and .sig.pq).
+-- sign their checksum list with both (.asc and .sig.pq).
 local signing_key_pq = "5D76A82B994A5F0E10F60060849CE790105F6CD2B3BAF6CF38BACBBDB4ED0128"
 
 -- env.toml sits next to the recipe while building. An installed archive
@@ -81,7 +98,7 @@ metadata({
 			keep = true,
 		},
 		{
-			url = release .. "/checksums.txt",
+			url = release .. "/" .. sums,
 			sha512 = sums_sha512,
 			sig = { ".asc", ".sig.pq" },
 			keys = { signing_key, signing_key_pq },
@@ -170,11 +187,11 @@ function prepare()
 	-- The pinned tarball is also the one the signed checksums list.
 	cmd(
 		[[
-		grep -E "^[0-9a-f]{128}  (\./)?zoi-$VER\.tar\.gz$" checksums.txt \
+		grep -E "^[0-9a-f]{128}  (\./)?zoi-$VER\.tar\.gz$" "$SUMS" \
 			| sed "s|  \./|  |" | sha512sum --check -
 		rm "zoi-$VER.tar.gz"
 	]],
-		{ check = true, env = { VER = version } }
+		{ check = true, env = { VER = version, SUMS = sums } }
 	)
 end
 
