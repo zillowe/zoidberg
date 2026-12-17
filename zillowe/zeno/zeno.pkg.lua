@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.7.0"
+local version = ZOI.VERSION or "1.8.1"
 local url = "https://registry.npmjs.org/@zillowe/zeno/-/zeno-" .. version .. ".tgz"
 local archive = "zeno-" .. version .. ".tar.gz"
 
@@ -49,7 +49,7 @@ metadata({
 		{
 			url = url,
 			name = archive,
-			sha512 = "7d8cb38167f45be69187e924a96475bf0f5579084190ae10d14c838afbb0f7ae1ab9bbb7d3255936f69baa15bbaff70bb6dd1c6bb1c73cfb79b5b597f41a8b9d",
+			sha512 = "7f36598b1b4d967ec427016aa47440ad0cd45ac1ee0120cfd914b872aa7d482125fcd20b070b6b8d65a42f4d63c9fd6a5f7840b651ae3de1436db6be0467269c",
 			extract = "source",
 		},
 	},
@@ -67,11 +67,10 @@ dependencies({
 
 function package()
 	local font_dir = get_font_dir()
-	-- Every font in the package's dist/ (1.7.0: 46, italics included).
+	-- Every font in the package's dist/ (1.8.1: 44; Flair has no italics
+	-- since 1.8).
 	local fonts = {
-		"ZenoFlairDisplayItalic.ttf",
 		"ZenoFlairDisplay.ttf",
-		"ZenoFlairTextItalic.ttf",
 		"ZenoFlairText.ttf",
 		"ZenoMonoCodeItalic.ttf",
 		"ZenoMonoCode.ttf",
