@@ -24442,6 +24442,64 @@
         }
       }
     },
+    "@core/python/jsonschema-specifications": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2025.9.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The JSON Schema meta-schemas and vocabularies, exposed as a registry",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/referencing"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/hatch-vcs",
+              "zoi:@core/python/hatchling",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/referencing"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/python-jsonschema/jsonschema-specifications",
+      "git": "https://github.com/python-jsonschema/jsonschema-specifications",
+      "tags": [
+        "python",
+        "library",
+        "json"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Julian Berman",
+      "compat": {
+        "hints": {
+          "apt": "python3-jsonschema-specifications",
+          "dnf": "python3-jsonschema-specifications",
+          "pacman": "python-jsonschema-specifications"
+        }
+      }
+    },
     "@core/python/lark": {
       "repo": "core/python",
       "repo_type": "official",
