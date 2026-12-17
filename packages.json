@@ -4386,6 +4386,56 @@
         }
       }
     },
+    "@core/edk2-shell": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "202608",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The UEFI Shell from TianoCore EDK II",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/acpica",
+              "zoi:@core/binutils",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/nasm",
+              "zoi:@core/python",
+              "zoi:@core/util-linux"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-2-Clause-Patent",
+      "website": "https://www.tianocore.org/",
+      "git": "https://github.com/tianocore/edk2",
+      "tags": [
+        "c",
+        "firmware",
+        "uefi",
+        "shell"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "TianoCore and the EDK II contributors"
+    },
     "@core/efibootmgr": {
       "repo": "core",
       "repo_type": "official",
@@ -24278,6 +24328,64 @@
       "maintainer": "Zillowe Foundation",
       "author": "The jinja2 developers"
     },
+    "@core/python/jsonpatch": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.49",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Apply JSON Patches (RFC 6902)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/jsonpointer"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/jsonpointer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/stefankoegl/python-json-patch",
+      "git": "https://github.com/stefankoegl/python-json-patch",
+      "tags": [
+        "python",
+        "library",
+        "json"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Stefan Kögl",
+      "compat": {
+        "hints": {
+          "apt": "python3-jsonpatch",
+          "dnf": "python3-jsonpatch",
+          "pacman": "python-jsonpatch"
+        }
+      }
+    },
     "@core/python/jsonpointer": {
       "repo": "core/python",
       "repo_type": "official",
@@ -25820,6 +25928,66 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The pyyaml developers"
+    },
+    "@core/python/referencing": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.37.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "JSON reference resolution (cross-document references, $ref)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/attrs",
+          "zoi:@core/python/rpds-py"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/attrs",
+              "zoi:@core/python/build",
+              "zoi:@core/python/hatch-vcs",
+              "zoi:@core/python/hatchling",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/rpds-py"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/python-jsonschema/referencing",
+      "git": "https://github.com/python-jsonschema/referencing",
+      "tags": [
+        "python",
+        "library",
+        "json"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Julian Berman",
+      "compat": {
+        "hints": {
+          "apt": "python3-referencing",
+          "dnf": "python3-referencing",
+          "pacman": "python-referencing"
+        }
+      }
     },
     "@core/python/requests": {
       "repo": "core/python",

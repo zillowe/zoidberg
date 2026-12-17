@@ -1327,6 +1327,12 @@
         ]
       }
     },
+    "@core/darkhttpd": {
+      "version": "1.17-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/dash": {
       "version": "0.5.13.6-1",
       "subs": {
@@ -4995,6 +5001,12 @@
           "ping.8",
           "tracepath.8"
         ]
+      }
+    },
+    "@core/ipxe": {
+      "version": "2.0.0-1",
+      "subs": {
+        "": []
       }
     },
     "@core/itstool": {
@@ -25466,6 +25478,12 @@
     },
     "@core/python/roman-numerals": {
       "version": "4.1.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/rpds-py": {
+      "version": "2026.9.1-1",
       "subs": {
         "": []
       }
