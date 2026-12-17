@@ -24442,6 +24442,74 @@
         }
       }
     },
+    "@core/python/jsonschema": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "4.26.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "An implementation of JSON Schema validation",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/attrs",
+          "zoi:@core/python/jsonschema-specifications",
+          "zoi:@core/python/referencing",
+          "zoi:@core/python/rpds-py"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/attrs",
+              "zoi:@core/python/build",
+              "zoi:@core/python/hatch-fancy-pypi-readme",
+              "zoi:@core/python/hatch-vcs",
+              "zoi:@core/python/hatchling",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/jsonschema-specifications",
+              "zoi:@core/python/referencing",
+              "zoi:@core/python/rpds-py"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/python-jsonschema/jsonschema",
+      "git": "https://github.com/python-jsonschema/jsonschema",
+      "tags": [
+        "python",
+        "library",
+        "json"
+      ],
+      "bins": [
+        "jsonschema"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Julian Berman",
+      "compat": {
+        "hints": {
+          "apt": "python3-jsonschema",
+          "dnf": "python3-jsonschema",
+          "pacman": "python-jsonschema"
+        }
+      }
+    },
     "@core/python/jsonschema-specifications": {
       "repo": "core/python",
       "repo_type": "official",
