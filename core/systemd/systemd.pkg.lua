@@ -590,12 +590,28 @@ function package(args)
 	zlicense(src .. "/LICENSES")
 end
 
-function test()
-	cmd(
-		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib/systemd:$ROOT/usr/lib" "$ROOT/usr/bin/systemctl" --version
-	]],
-		{ check = true }
-	)
+-- Each sub-package is tested in its own staging root: systemctl runs from
+-- main (with TPM2 and FIDO2 compiled in), and libs has the libraries.
+function test(args)
+	local sub = (args and args.sub) or "main"
+	if sub == "main" or sub == "" then
+		cmd(
+			[[
+			out="$(LD_LIBRARY_PATH="$ROOT/usr/lib/systemd:$ROOT/usr/lib" "$ROOT/usr/bin/systemctl" --version)"
+			echo "$out"
+			case "$out" in *+TPM2*) ;; *) echo "built without TPM2"; exit 1 ;; esac
+			case "$out" in *+FIDO2*) ;; *) echo "built without FIDO2"; exit 1 ;; esac
+		]],
+			{ check = true }
+		)
+	elseif sub == "libs" then
+		cmd(
+			[[
+			test -e "$ROOT/usr/lib/libsystemd.so.0"
+			test -e "$ROOT/usr/lib/libudev.so.1"
+		]],
+			{ check = true }
+		)
+	end
 	return true
 end
