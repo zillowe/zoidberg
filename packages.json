@@ -25946,6 +25946,7 @@
             "type": "source",
             "packages": [
               "zoi:@core/maturin",
+              "zoi:@core/maturin:python",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
