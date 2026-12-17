@@ -136,11 +136,28 @@ end
 
 function test()
 	-- Upstream's tests (server and client over the network, without the
-	-- kernel's nbd module), then the staged programs run.
-	autotools.check(src)
-	sh.run([[
+	-- kernel's nbd module), one at a time: they listen on fixed ports. Their
+	-- clients print a progress counter, megabytes of it, so the output goes
+	-- to a file: the summary is shown, and on failure the tests' logs
+	-- without the counter. Then the staged programs run.
+	sh.run(
+		[[
+		if ! make -C "$SRC" check >check.log 2>&1; then
+			tr '\r' '\n' <check.log | grep -v 'Requests:' | tail -n 150
+			# automake's harness: a .trs per test, its output in the .log.
+			grep -lE '^:test-result: (FAIL|ERROR)' $(find "$SRC/tests" -name '*.trs') |
+				while read -r trs; do
+					echo "==== ${trs%.trs}.log"
+					tr '\r' '\n' <"${trs%.trs}.log" | grep -v 'Requests:' | tail -n 80
+				done
+			exit 1
+		fi
+		grep -E '^(PASS|FAIL|SKIP|XFAIL|XPASS|ERROR|# [A-Z]+:)' check.log
+		rm -f check.log
 		"$ROOT/usr/bin/nbd-server" --version 2>&1 | grep -F "$VER"
 		"$ROOT/usr/bin/nbd-client" --help 2>&1 | grep -qi usage
-	]], { VER = version })
+	]],
+		{ SRC = src, VER = version }
+	)
 	return true
 end
