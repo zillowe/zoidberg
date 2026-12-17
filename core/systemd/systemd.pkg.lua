@@ -9,7 +9,7 @@ metadata({
 	name = "systemd",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "System and service manager for Linux",
 	website = "https://systemd.io",
@@ -171,6 +171,7 @@ dependencies({
 					"zoi:@core/libarchive",
 					"zoi:@core/libbpf",
 					"zoi:@core/elfutils:libelf",
+					"zoi:@core/libfido2",
 					"zoi:@core/libgcrypt",
 					"zoi:@core/libgpg-error",
 					"zoi:@core/libidn2",
@@ -197,6 +198,7 @@ dependencies({
 					"zoi:@core/rust",
 					"zoi:@core/rust-bindgen",
 					"zoi:@core/shadow",
+					"zoi:@core/tpm2-tss",
 					"zoi:@core/util-linux",
 					"zoi:@core/xz",
 					"zoi:@core/zlib",
@@ -249,6 +251,12 @@ dependencies({
 					"zoi:@core/xz",
 					"zoi:@core/zlib",
 					"zoi:@core/zstd",
+				},
+				-- dlopen()ed when used, as Arch Linux lists them: installing
+				-- one turns its feature on.
+				optional = {
+					"zoi:@core/libfido2: unlocking LUKS volumes and signing in with FIDO2 security keys (systemd-cryptenroll, homed)",
+					"zoi:@core/tpm2-tss: unlocking LUKS volumes with the TPM2 chip, and measured boot (systemd-cryptenroll, systemd-pcrlock)",
 				},
 			},
 			libs = {
@@ -331,9 +339,9 @@ function build()
 	-- Every library feature is set explicitly, so meson never picks up a
 	-- library just because it is on the build host. Enabled: as Arch, each
 	-- with its runtime dependency declared above. Disabled: libraries
-	-- Zoidberg does not package (AppArmor, libfido2, tpm2-tss, qrencode,
-	-- libpwquality/passwdqc, libxkbcommon, polkit, SELinux, Xen); dbus and
-	-- glib are only used by the test suite.
+	-- Zoidberg does not package (AppArmor, qrencode, libpwquality/passwdqc,
+	-- libxkbcommon, polkit, SELinux, Xen); dbus and glib are only used by
+	-- the test suite. libfido2 and tpm2-tss are optional at run time.
 	cmd(
 		[[
 		meson setup "systemd-$VER" build \
@@ -373,12 +381,12 @@ function build()
 			-Dapparmor=disabled \
 			-Ddbus=disabled \
 			-Dglib=disabled \
-			-Dlibfido2=disabled \
+			-Dlibfido2=enabled \
 			-Dpasswdqc=disabled \
 			-Dpolkit=disabled \
 			-Dpwquality=disabled \
 			-Dqrencode=disabled \
-			-Dtpm2=disabled \
+			-Dtpm2=enabled \
 			-Dxkbcommon=disabled \
 			-Dbootloader=enabled \
 			-Dxenctrl=disabled \
