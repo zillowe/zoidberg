@@ -1,0 +1,3 @@
+[python-jsonschema]
+source = "pypi"
+pypi = "jsonschema"
