@@ -1,0 +1,7 @@
+# Upstream releases (GitHub).
+[ipxe]
+source = "github"
+github = "ipxe/ipxe"
+use_max_tag = true
+prefix = "v"
+include_regex = 'v[\d.]+'

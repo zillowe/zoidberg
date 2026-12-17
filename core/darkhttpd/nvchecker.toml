@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[darkhttpd]
+source = "github"
+github = "emikulic/darkhttpd"
+use_max_tag = true
+prefix = "v"

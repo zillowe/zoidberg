@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[nbd]
+source = "github"
+github = "NetworkBlockDevice/nbd"
+use_latest_release = true
+prefix = "nbd-"

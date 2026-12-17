@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[cloud-guest-utils]
+source = "github"
+github = "canonical/cloud-utils"
+use_max_tag = true

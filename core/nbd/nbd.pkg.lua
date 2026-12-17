@@ -1,0 +1,146 @@
+local version = ZOI.VERSION or "3.27.1"
+local autotools = REQUIRE("autotools")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+-- Upstream's release tarball, hashed from a download (Arch Linux builds the
+-- same tag from git). Upstream publishes no signature.
+local sha512 =
+	"f7fd3515e58261c5695877d9c44e880b95a44b792c0b229bfccf6d93d9307d77c73a02453171de5a1c0b4404b47110501929786e78c209ef441fbb89c0d19fae"
+
+-- Network Block Device: nbd-server exports files and devices, nbd-client
+-- attaches them as /dev/nbdN (mkparlex serve can boot the live system over
+-- NBD). As Arch Linux builds it: syslog support, Arch's fixes (patches/:
+-- the daemonize() rewrite reverted, and nbd-client's device and --help
+-- parsing fixed), its unit, sysusers file and sample configuration. Rocky
+-- Linux leaves it to EPEL. Without the manual pages, which need
+-- docbook2man (the SGML tools are not packaged yet).
+
+metadata({
+	name = "nbd",
+	repo = "core",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "Network Block Device: export and attach block devices over the network",
+	website = "https://nbd.sourceforge.io/",
+	git = "https://github.com/NetworkBlockDevice/nbd",
+	license = "GPL-2.0-only",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "Wouter Verhelst and the NBD contributors",
+		website = "https://github.com/NetworkBlockDevice/nbd",
+	},
+	bins = { "nbd-client", "nbd-server", "nbd-trdump", "nbd-trplay" },
+	backup = { "${usrroot}/etc/nbd-server/config" },
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	compat = {
+		commands = { "nbd-client", "nbd-server" },
+		hints = { dnf = "nbd", pacman = "nbd", apt = "nbd-client" },
+	},
+	tags = { "c", "daemon", "cli", "networking", "storage" },
+	sources = {
+		{
+			url = "https://github.com/NetworkBlockDevice/nbd/releases/download/nbd-" .. version .. "/nbd-" .. version .. ".tar.xz",
+			sha512 = sha512,
+		},
+	},
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"zoi:@core/autoconf",
+					"zoi:@core/autoconf-archive",
+					"zoi:@core/automake",
+					"zoi:@core/bison",
+					"zoi:@core/flex",
+					"zoi:@core/gcc",
+					"zoi:@core/glib2",
+					"zoi:@core/gnutls",
+					"zoi:@core/libnl",
+					"zoi:@core/libtool",
+					"zoi:@core/make",
+					"zoi:@core/pkgconf",
+					"zoi:@core/zlib",
+				},
+			},
+		},
+	},
+	runtime = {
+		required = {
+			"zoi:@core/glib2",
+			"zoi:@core/glibc",
+			"zoi:@core/gnutls",
+			"zoi:@core/libnl",
+		},
+	},
+})
+
+local src = "nbd-" .. version
+
+function prepare()
+	once.run("prepared", function()
+		-- Arch Linux's fixes; the revert touches a Makefile.am, so the
+		-- build files are regenerated (as Arch does).
+		sh.run(
+			[[
+			cd "$SRC"
+			patch -Np1 -R -i "$PKGLUADIR/patches/revert-0001-reimplement-daemonize.patch"
+			patch -Np1 -i "$PKGLUADIR/patches/0002-fix-nbd-device-parsing.patch"
+			patch -Np1 -i "$PKGLUADIR/patches/0003-fix-help-parsing.patch"
+			autoreconf -fi
+		]],
+			{ SRC = src }
+		)
+	end)
+end
+
+function build()
+	once.run("built", function()
+		autotools.configure(src, {
+			"--sbindir=/usr/bin",
+			"--sysconfdir=/etc",
+			"--enable-syslog",
+			"--disable-manpages",
+		})
+		autotools.make(src)
+	end)
+end
+
+function package()
+	autotools.install(src)
+	sh.run(
+		[[
+		install -Dm644 "$SRC/systemd/nbd@.service" "$ROOT/usr/lib/systemd/system/nbd@.service"
+		install -Dm644 "$PKGLUADIR/files/nbd.service" "$ROOT/usr/lib/systemd/system/nbd.service"
+		install -Dm644 "$PKGLUADIR/files/config" "$ROOT/etc/nbd-server/config"
+		install -Dm644 "$PKGLUADIR/files/nbd.sysusers" "$ROOT/usr/lib/sysusers.d/nbd.conf"
+		install -Dm644 "$SRC/doc/README" "$ROOT/usr/share/doc/nbd/README"
+	]],
+		{ SRC = src }
+	)
+	zlicense(src .. "/COPYING")
+end
+
+function test()
+	-- Upstream's tests (server and client over the network, without the
+	-- kernel's nbd module), then the staged programs run.
+	autotools.check(src)
+	sh.run([[
+		"$ROOT/usr/bin/nbd-server" --version 2>&1 | grep -F "$VER"
+		"$ROOT/usr/bin/nbd-client" --help 2>&1 | grep -qi usage
+	]], { VER = version })
+	return true
+end

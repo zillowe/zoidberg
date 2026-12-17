@@ -1,0 +1,10 @@
+#!ipxe
+# Boots the newest Parlex Linux release over the network: the network is
+# configured, the clock set (HTTPS checks certificates' dates), and the
+# release's iPXE script chained. On failure, iPXE's shell.
+ifconf || goto failed
+ntp pool.ntp.org || echo Could not set the clock; HTTPS may fail.
+chain https://gitlab.com/zillowe/zillowex/parlex/linux/images/-/releases/permalink/latest/downloads/parlex-amd64.ipxe || goto failed
+:failed
+echo Booting Parlex Linux over the network failed. Type "help" for iPXE's commands.
+shell

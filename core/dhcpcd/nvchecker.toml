@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[dhcpcd]
+source = "github"
+github = "NetworkConfiguration/dhcpcd"
+use_latest_release = true
+prefix = "v"

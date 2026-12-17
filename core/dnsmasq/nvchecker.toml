@@ -1,0 +1,5 @@
+# Upstream releases (the download directory).
+[dnsmasq]
+source = "regex"
+url = "https://thekelleys.org.uk/dnsmasq/"
+regex = 'dnsmasq-([\d.]+)\.tar\.xz'
