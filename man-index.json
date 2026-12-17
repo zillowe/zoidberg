@@ -1597,6 +1597,12 @@
         ]
       }
     },
+    "@core/edk2-shell": {
+      "version": "202608-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/efibootmgr": {
       "version": "18-4",
       "subs": {
@@ -12613,6 +12619,12 @@
           "nasm.1",
           "ndisasm.1"
         ]
+      }
+    },
+    "@core/nbd": {
+      "version": "3.27.1-1",
+      "subs": {
+        "": []
       }
     },
     "@core/ncurses": {
