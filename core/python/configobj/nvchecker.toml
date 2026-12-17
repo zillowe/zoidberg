@@ -1,0 +1,3 @@
+[python-configobj]
+source = "pypi"
+pypi = "configobj"
