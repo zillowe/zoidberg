@@ -1,8 +1,8 @@
 -- mkparlex is versioned with the Parlex images it builds: each release is
 -- the vYYYY.MM.DD tag of the images repository, so the package carries the
 -- profiles that built that release's images.
-local version = ZOI.VERSION or "2026.12.12"
-local sha512 = "8e21b4e186854f0bacc288ad0779138a0468cb2667627d7ad5f255267c77b3d8246ad8332d1d84b9b04f8a6b549371b85a08d8151bc5b9ebf82891fd3eea04a3"
+local version = ZOI.VERSION or "2026.12.18"
+local sha512 = "af5f94dd606a2f4e9e2e0e7b07b5337d3b4004620bc361ae387921c991f19db9b684c78e20c886b060a524e96187dd260f95a7ebb7af5044f340497849e4e444"
 local archive = "https://gitlab.com/zillowe/zillowex/parlex/linux/images/-/archive/v"
 	.. version
 	.. "/images-v"
@@ -14,7 +14,7 @@ metadata({
 	repo = "zillowe",
 	version = version,
 	revision = "1",
-	description = "Builds Parlex Linux images (the live ISO, BIOS and UEFI, and container root filesystems) from Zoidberg packages",
+	description = "Builds, tests and serves Parlex Linux images (the live ISO, VM, cloud, WSL and container images) from Zoidberg packages",
 	website = "https://gitlab.com/zillowe/zillowex/parlex/linux/images",
 	git = "https://gitlab.com/zillowe/zillowex/parlex/linux/images.git",
 	license = "Apache-2.0",
@@ -32,7 +32,8 @@ metadata({
 	types = { "source" },
 	scope = "system",
 	scopes = { "system" },
-	zoios = true,
+	-- A shell script: it runs on any Linux with its tools (on another
+	-- distribution, the host's own), so it is not ZoiOS-only.
 	platforms = { "linux-amd64" },
 	tags = { "zillowe", "parlex", "iso", "live", "linux" },
 	sources = {
@@ -59,13 +60,24 @@ dependencies({
 			"zoi:@core/coreutils",
 			"zoi:@core/findutils",
 			"zoi:@core/grep",
+			-- the images' package lists
+			"zoi:@core/python",
 			"zoi:@core/sed",
 			"zoi:@core/util-linux:main",
 			"zoi:@core/zoi:main",
 		},
+		-- mkparlex vm, test and run also need QEMU and OVMF (edk2-ovmf),
+		-- which Zoidberg does not package: the host's.
 		optional = {
-			"zoi:@core/tar:main: for mkparlex rootfs",
+			"zoi:@core/tar:main: for mkparlex rootfs and wsl",
 			"zoi:@core/zstd: for mkparlex rootfs",
+			"zoi:@core/gzip: for mkparlex wsl",
+			"zoi:@core/mtools: for mkparlex vm",
+			"zoi:@core/dosfstools: for mkparlex vm",
+			"zoi:@extra/libisoburn: xorriso, for mkparlex remaster",
+			"zoi:@core/dnsmasq: for mkparlex serve",
+			"zoi:@core/darkhttpd: for mkparlex serve",
+			"zoi:@core/ipxe: for mkparlex serve",
 		},
 	},
 })
