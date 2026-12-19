@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "1.37.0"
-local sha512 = "e0cefd0351f7f420a8a72fc740035630948b7d9d45899dc2cf0066e3b6ad37cc218e958f71b2e2c206d8dd676d12446b0cfdfb8b356a3039f17db7131d8d0fe3"
+local version = ZOI.VERSION or "1.37.4"
+local sha512 = "3b720fc9bc96b389308b01bfe90c2904b856d9672ba050d3c1532b6254a063860d86f329ad708026ba53da11183e1be8c91afa59c720e3e77d510ed45b98b853"
 -- The signed list of every release file's SHA-512: SHA512SUMS (signed
 -- SHA512SUMS.asc and SHA512SUMS.sig.pq) since 1.35.7, checksums.txt before.
 local function sums_file(v)
@@ -20,7 +20,7 @@ local sums = sums_file(version)
 -- Its hash: it lists every asset's SHA-512 (the tarball's above among them)
 -- and is the file releases sign (since 1.35.2; before, each asset had its
 -- own signature).
-local sums_sha512 = "8e0a206f629d34b97e11a296e8660325604164d10cc059380a8f208d4c8a10b1da482f368d0d31d2137ddd7196c391051bea0889ff703f7068ba7fd9d4e85149"
+local sums_sha512 = "7b22a4d0e0d027c529d534574166bdd6e8337bfb18279fed555fd47c1b0086f44c357eca39d505b8a2a304bfc1f5530d5d2a931c8cc0a24a5cffcd92f02c929a"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
 -- https://zillowe.pages.dev/keys/zillowe-main.asc.
