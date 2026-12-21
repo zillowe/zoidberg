@@ -1037,21 +1037,22 @@
       "repo_type": "official",
       "version": "5.3.20",
       "epoch": 0,
-      "revision": "5",
+      "revision": "7",
       "description": "The GNU Bourne Again shell",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
-        "runtime": [
-          "zoi:@core/glibc",
-          "zoi:@core/ncurses",
-          "zoi:@core/readline"
-        ],
+        "runtime": [],
         "build": [
           {
             "type": "source",
@@ -1076,11 +1077,15 @@
         "shell",
         "bash"
       ],
-      "bins": [
-        "bash",
-        "sh",
-        "rbash"
-      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "bash",
+          "sh",
+          "rbash",
+          "bashbug"
+        ]
+      },
       "platforms": [
         "linux-amd64"
       ],
@@ -1089,13 +1094,16 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Free Software Foundation",
-      "compat": {
-        "commands": [
-          "bash"
-        ],
-        "hints": {
-          "dnf": "bash",
-          "pacman": "bash"
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "bash"
+          ],
+          "hints": {
+            "apt": "bash",
+            "dnf": "bash",
+            "pacman": "bash"
+          }
         }
       }
     },
@@ -1423,7 +1431,7 @@
       "repo_type": "official",
       "version": "3.8.2",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "The GNU general-purpose parser generator",
       "scope": "system",
       "scopes": [
@@ -1661,7 +1669,7 @@
       "repo_type": "official",
       "version": "1.2.1",
       "epoch": 0,
-      "revision": "3",
+      "revision": "4",
       "description": "Generic-purpose lossless compression algorithm",
       "scope": "system",
       "scopes": [
@@ -1669,6 +1677,8 @@
       ],
       "sub_packages": [
         "main",
+        "libs",
+        "dev",
         "python"
       ],
       "main_sub_packages": [
@@ -1676,16 +1686,13 @@
       ],
       "vuln": [],
       "dependencies": {
-        "runtime": [
-          "zoi:@core/glibc"
-        ],
+        "runtime": [],
         "build": [
           {
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
               "zoi:@core/gcc",
-              "zoi:@core/make",
               "zoi:@core/ninja",
               "zoi:@core/python",
               "zoi:@core/python/build",
@@ -1705,10 +1712,12 @@
         "cli",
         "compression"
       ],
-      "bins": [
-        "brotli"
-      ],
       "sub_bins": {
+        "dev": [],
+        "libs": [],
+        "main": [
+          "brotli"
+        ],
         "python": []
       },
       "platforms": [
@@ -1720,14 +1729,25 @@
       "maintainer": "Zillowe Foundation",
       "author": "Google",
       "sub_compat": {
-        "main": {
+        "libs": {
           "libs": [
             "libbrotlicommon.so.1",
             "libbrotlidec.so.1",
             "libbrotlienc.so.1"
           ],
           "hints": {
+            "apt": "libbrotli1",
             "dnf": "libbrotli",
+            "pacman": "brotli"
+          }
+        },
+        "main": {
+          "commands": [
+            "brotli"
+          ],
+          "hints": {
+            "apt": "brotli",
+            "dnf": "brotli",
             "pacman": "brotli"
           }
         }
@@ -1961,7 +1981,7 @@
       "repo_type": "official",
       "version": "20240618",
       "epoch": 0,
-      "revision": "6",
+      "revision": "7",
       "description": "Common CA certificates and trust management utilities",
       "scope": "system",
       "scopes": [
@@ -2564,7 +2584,7 @@
       "repo_type": "official",
       "version": "2.15",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "A tool to copy files into or out of a cpio or tar archive",
       "scope": "system",
       "scopes": [
@@ -3624,7 +3644,7 @@
       "repo_type": "official",
       "version": "3.12",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "Utility programs used for creating patch files",
       "scope": "system",
       "scopes": [
@@ -5641,9 +5661,9 @@
     "@core/flex": {
       "repo": "core",
       "repo_type": "official",
-      "version": "2.7.21",
+      "version": "2.7.22",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A tool for generating text-scanning programs",
       "scope": "system",
       "scopes": [
@@ -6042,7 +6062,7 @@
       "repo_type": "official",
       "version": "5.4.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "GNU version of awk",
       "scope": "system",
       "scopes": [
@@ -6064,8 +6084,10 @@
             "packages": [
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
+              "zoi:@core/gmp",
               "zoi:@core/make",
               "zoi:@core/mpfr",
+              "zoi:@core/readline",
               "zoi:@core/tar",
               "zoi:@core/xz"
             ]
@@ -6108,7 +6130,7 @@
       "repo_type": "official",
       "version": "8.2.12",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A garbage collector for C and C++",
       "scope": "system",
       "scopes": [
@@ -6568,7 +6590,7 @@
       "repo_type": "official",
       "version": "1.0",
       "epoch": 0,
-      "revision": "5",
+      "revision": "6",
       "description": "GNU internationalization and localization system",
       "scope": "system",
       "scopes": [
@@ -6579,8 +6601,8 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/acl",
-          "zoi:@core/attr",
+          "zoi:@core/acl:libs",
+          "zoi:@core/attr:libs",
           "zoi:@core/bash",
           "zoi:@core/curl",
           "zoi:@core/gcc:libgcc",
@@ -6597,8 +6619,8 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/acl",
-              "zoi:@core/attr",
+              "zoi:@core/acl:dev",
+              "zoi:@core/attr:dev",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/json-c",
@@ -6955,7 +6977,7 @@
       "repo_type": "official",
       "version": "6.3.0",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "A free library for arbitrary precision arithmetic",
       "scope": "system",
       "scopes": [
@@ -7019,7 +7041,7 @@
       "repo_type": "official",
       "version": "20241231",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "The Gnulib localizations",
       "scope": "system",
       "scopes": [
@@ -7034,7 +7056,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gettext",
               "zoi:@core/make",
               "zoi:@core/tar"
@@ -7986,7 +8007,7 @@
       "repo_type": "official",
       "version": "1.15",
       "epoch": 0,
-      "revision": "6",
+      "revision": "7",
       "description": "GNU compression utility",
       "scope": "system",
       "scopes": [
@@ -8231,7 +8252,7 @@
       "repo_type": "official",
       "version": "0.414",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Hardware identification databases (pci.ids, usb.ids, etc.)",
       "scope": "system",
       "scopes": [
@@ -8246,7 +8267,8 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/make"
+              "zoi:@core/make",
+              "zoi:@core/python"
             ]
           }
         ],
@@ -8313,7 +8335,7 @@
       "repo_type": "official",
       "version": "78.3",
       "epoch": 1,
-      "revision": "1",
+      "revision": "2",
       "description": "International Components for Unicode library",
       "scope": "system",
       "scopes": [
@@ -9075,7 +9097,7 @@
       "repo_type": "official",
       "version": "2.15.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "C library for encoding, decoding and manipulating JSON data",
       "scope": "system",
       "scopes": [
@@ -9598,7 +9620,7 @@
       "repo_type": "official",
       "version": "1.6.3",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Linux Key Management Utilities",
       "scope": "system",
       "scopes": [
@@ -9935,7 +9957,7 @@
       "repo_type": "official",
       "version": "1.9.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Lean cryptographic library usable for bare-metal environments",
       "scope": "system",
       "scopes": [
@@ -10313,7 +10335,7 @@
       "repo_type": "official",
       "version": "2.78",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "POSIX 1003.1e capabilities",
       "scope": "system",
       "scopes": [
@@ -10699,7 +10721,7 @@
       "repo_type": "official",
       "version": "2.1.13",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Event notification library",
       "scope": "system",
       "scopes": [
@@ -10894,7 +10916,7 @@
       "repo_type": "official",
       "version": "1.12.5",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "General purpose cryptographic library based on the code from GnuPG",
       "scope": "system",
       "scopes": [
@@ -11030,7 +11052,7 @@
       "repo_type": "official",
       "version": "1.62",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Support library for libgcrypt",
       "scope": "system",
       "scopes": [
@@ -11048,8 +11070,12 @@
           {
             "type": "source",
             "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
               "zoi:@core/bzip2",
               "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/libtool",
               "zoi:@core/make",
               "zoi:@core/tar"
             ]
@@ -11279,7 +11305,7 @@
       "repo_type": "official",
       "version": "0.28",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "Library for manipulating sets and relations of integer points bounded by linear constraints",
       "scope": "system",
       "scopes": [
@@ -11757,7 +11783,7 @@
       "repo_type": "official",
       "version": "1.4.1",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "Library for the arithmetic of complex numbers with arbitrarily high precision",
       "scope": "system",
       "scopes": [
@@ -12173,7 +12199,7 @@
       "repo_type": "official",
       "version": "1.19.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "HTTP/3 library written in C",
       "scope": "system",
       "scopes": [
@@ -12798,7 +12824,7 @@
       "repo_type": "official",
       "version": "2.6.2",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Enhanced seccomp library",
       "scope": "system",
       "scopes": [
@@ -13061,7 +13087,7 @@
       "repo_type": "official",
       "version": "1.11.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A library implementing the SSH2 protocol as defined by Internet Drafts",
       "scope": "system",
       "scopes": [
@@ -13954,7 +13980,7 @@
       "repo_type": "official",
       "version": "4.5.2",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "Modern library for one-way hashing of passwords",
       "scope": "system",
       "scopes": [
@@ -14027,7 +14053,7 @@
       "repo_type": "official",
       "version": "2.15.4",
       "epoch": 0,
-      "revision": "3",
+      "revision": "4",
       "description": "XML C parser and toolkit",
       "scope": "system",
       "scopes": [
@@ -14051,9 +14077,11 @@
               "zoi:@core/doxygen",
               "zoi:@core/gcc",
               "zoi:@core/icu",
+              "zoi:@core/libxslt",
               "zoi:@core/meson",
               "zoi:@core/ninja",
               "zoi:@core/python",
+              "zoi:@core/readline",
               "zoi:@core/zlib"
             ]
           }
@@ -20497,7 +20525,7 @@
       "repo_type": "official",
       "version": "0.17032",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Perl/CPAN Error module - Error/exception handling in an OO-ish way",
       "scope": "system",
       "scopes": [
@@ -21479,7 +21507,7 @@
       "repo_type": "official",
       "version": "2.22",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Various e-mail related modules",
       "scope": "system",
       "scopes": [
@@ -22052,7 +22080,7 @@
       "repo_type": "official",
       "version": "2.38",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Date formating subroutines",
       "scope": "system",
       "scopes": [
@@ -28818,16 +28846,16 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/acl",
-          "zoi:@core/attr",
+          "zoi:@core/acl:libs",
+          "zoi:@core/attr:libs",
           "zoi:@core/glibc"
         ],
         "build": [
           {
             "type": "source",
             "packages": [
-              "zoi:@core/acl",
-              "zoi:@core/attr",
+              "zoi:@core/acl:dev",
+              "zoi:@core/attr:dev",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -30863,6 +30891,72 @@
         ],
         "hints": {
           "pacman": "uasm"
+        }
+      }
+    },
+    "@core/uchardet": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.0.8",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Encoding detector library ported from Mozilla",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/ninja",
+              "zoi:@core/tar",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later",
+      "website": "https://www.freedesktop.org/wiki/Software/uchardet/",
+      "git": "https://gitlab.freedesktop.org/uchardet/uchardet",
+      "tags": [
+        "c++",
+        "library",
+        "cli",
+        "encoding",
+        "text"
+      ],
+      "bins": [
+        "uchardet"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Jehan Pagès, BYVoid and the uchardet contributors",
+      "compat": {
+        "libs": [
+          "libuchardet.so.0"
+        ],
+        "hints": {
+          "apt": "libuchardet0",
+          "dnf": "uchardet",
+          "pacman": "uchardet"
         }
       }
     },
