@@ -1,0 +1,15 @@
+name: graphviz-config
+description: Configuring Graphviz plugins...
+platforms: ["linux"]
+# Arch Linux's post_install and post_upgrade (dot -c); here it runs whenever
+# a Graphviz plugin is installed, upgraded or removed.
+trigger:
+  paths:
+    - "${usrroot}/usr/lib/graphviz/libgvplugin_*.so.*"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -x /usr/bin/dot ]; then
+      /usr/bin/dot -c
+    fi
