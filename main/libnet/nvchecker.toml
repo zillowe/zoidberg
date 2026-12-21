@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[libnet]
+source = "github"
+github = "libnet/libnet"
+use_latest_release = true
+prefix = "v"

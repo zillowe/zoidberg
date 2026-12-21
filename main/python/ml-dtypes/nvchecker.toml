@@ -1,0 +1,3 @@
+[python-ml-dtypes]
+source = "pypi"
+pypi = "ml-dtypes"

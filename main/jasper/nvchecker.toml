@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags version-X.Y.Z).
+[jasper]
+source = "github"
+github = "jasper-software/jasper"
+use_max_tag = true
+prefix = "version-"

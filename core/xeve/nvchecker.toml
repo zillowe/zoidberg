@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[xeve]
+source = "github"
+github = "mpeg5/xeve"
+use_latest_release = true
+prefix = "v"

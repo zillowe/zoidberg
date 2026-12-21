@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[fwupd-efi]
+source = "github"
+github = "fwupd/fwupd-efi"
+use_latest_release = true

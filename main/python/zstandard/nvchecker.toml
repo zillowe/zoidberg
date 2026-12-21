@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-zstandard]
+source = "pypi"
+pypi = "zstandard"

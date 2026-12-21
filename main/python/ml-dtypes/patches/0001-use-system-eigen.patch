@@ -1,0 +1,20 @@
+Build against the system Eigen (@main/eigen) instead of the copy that
+upstream bundles as a git submodule in third_party/eigen (removed in
+prepare()). Zoidberg-specific; not sent upstream.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -10,11 +10,8 @@
+     COMMAND_ERROR_IS_FATAL ANY
+ )
+ 
+-# Add Eigen as a submodule. This will run Eigen's configuration step and generate headers.
+-set(EIGEN_BUILD_TESTING OFF CACHE BOOL "" FORCE)
+-set(EIGEN_BUILD_DOC OFF CACHE BOOL "" FORCE)
+-set(EIGEN_BUILD_PKGCONFIG OFF CACHE BOOL "" FORCE)
+-add_subdirectory(third_party/eigen EXCLUDE_FROM_ALL)
++# Zoidberg: build against the system Eigen instead of the bundled copy.
++find_package(Eigen3 CONFIG REQUIRED)
+ 
+ Python_add_library(_ml_dtypes_ext MODULE WITH_SOABI
+     ml_dtypes/_src/casts.cc

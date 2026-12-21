@@ -1,0 +1,7 @@
+# Upstream source snapshots (Musepack download directory), as 0.1+r<revision>.
+[libmpcdec]
+source = "regex"
+url = "https://files.musepack.net/source/"
+regex = 'musepack_src_r(\d+)\.tar\.gz'
+from_pattern = '^(\d+)$'
+to_pattern = '0.1+r\1'

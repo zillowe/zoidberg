@@ -1,0 +1,3 @@
+[python-furo]
+source = "pypi"
+pypi = "furo"

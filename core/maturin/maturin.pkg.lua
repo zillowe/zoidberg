@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "1.16.0"
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
 -- Upstream publishes no signature; this is GitHub's archive of the tag
 -- (Arch Linux builds the git tag). The hash matches Gentoo's Manifest.
 local sha512 = "38a55be72b3c9a05a02030af34288c09519ee1f36500c4bcb09348827bb24f0ada984352fac37303ac4729281864c9f29011608d9f2caae56c712c2624f0f825"
@@ -93,37 +95,35 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
 
+local src = "maturin-" .. version
+
 function prepare()
-	-- prepare() runs again for every sub-package; fetch and unpack once.
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-prepared") then
-		return
-	end
-	cmd(
-		[[
-		export CARGO_HOME="$PWD/cargo-home"
-		cd "maturin-$VER"
-		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
-		touch "$BUILD_DIR/.zoi-prepared"
-	]],
-		opts
-	)
+	-- The crates, fetched once for every sub-package's run.
+	once.run("prepared", function()
+		sh.run(
+			[[
+			export CARGO_HOME="$PWD/cargo-home"
+			cd "$SRC"
+			cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function build()
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
-		return
-	end
 	-- As Arch Linux: the wheel (setuptools-rust builds the maturin binary
 	-- into it), from the fetched crates.
-	cmd(
-		[[
-		export CARGO_HOME="$PWD/cargo-home"
-		cd "maturin-$VER"
-		MATURIN_SETUP_ARGS="--frozen" python -m build --wheel --no-isolation
-		touch "$BUILD_DIR/.zoi-built"
-	]],
-		opts
-	)
+	once.run("built", function()
+		sh.run(
+			[[
+			export CARGO_HOME="$PWD/cargo-home"
+			cd "$SRC"
+			MATURIN_SETUP_ARGS="--frozen" python -m build --wheel --no-isolation
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function package(args)
@@ -146,10 +146,41 @@ function package(args)
 end
 
 function test(args)
-	if args.sub == "python" then
-		cmd([[ls "$ROOT"/usr/lib/python3*/site-packages/maturin/__init__.py]], { check = true })
+	if args and args.sub == "python" then
+		-- The PEP 517 backend imports from the staged package.
+		sh.run([[
+			sp="$(ls -d "$ROOT"/usr/lib/python3*/site-packages)"
+			PYTHONPATH="$sp" python3 -c '
+import maturin
+for hook in ("build_wheel", "build_sdist", "get_requires_for_build_wheel", "prepare_metadata_for_build_wheel"):
+    assert callable(getattr(maturin, hook)), hook
+'
+		]])
 		return true
 	end
-	cmd([["$ROOT/usr/bin/maturin" --version | grep -F "$VER"]], opts)
+	-- maturin's unit tests, from the fetched crates (Arch Linux runs the
+	-- whole cargo suite, skipping the integration tests that need the
+	-- network or a WASI target; those build many test crates). Then the
+	-- staged maturin creates a binary project and builds it into a wheel
+	-- offline (it has no dependencies), which must carry the program.
+	sh.run(
+		[[
+		export CARGO_HOME="$PWD/cargo-home"
+		(cd "$SRC" && cargo test --frozen --lib)
+		M="$ROOT/usr/bin/maturin"
+		"$M" --version | grep -qF "maturin $VER"
+		w="$(mktemp -d "$PWD/maturin-test.XXXXXX")"
+		"$M" new -b bin "$w/zoi-hello"
+		(cd "$w/zoi-hello" && "$M" build --offline --compatibility linux -o "$w/dist")
+		python3 -c '
+import sys, zipfile, glob
+whl, = glob.glob(sys.argv[1] + "/zoi_hello-0.1.0-*.whl")
+names = zipfile.ZipFile(whl).namelist()
+assert "zoi_hello-0.1.0.data/scripts/zoi-hello" in names, names
+' "$w/dist"
+		rm -rf "$w"
+	]],
+		{ SRC = src, VER = version }
+	)
 	return true
 end

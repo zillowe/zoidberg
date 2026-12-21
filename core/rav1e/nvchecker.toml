@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[rav1e]
+source = "github"
+github = "xiph/rav1e"
+use_latest_release = true
+prefix = "v"

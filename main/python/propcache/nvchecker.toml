@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[python-propcache]
+source = "github"
+github = "aio-libs/propcache"
+use_max_tag = true
+prefix = "v"

@@ -104,10 +104,30 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite exercises every format and Arch Linux does
+	-- not run it. The staged po4a (its modules from the staged vendor
+	-- directory) extracts a text document's paragraphs into a POT file,
+	-- and with one paragraph translated in the PO, writes the translated
+	-- document.
 	cmd(
 		[[
 		test -x "$ROOT/usr/bin/vendor_perl/po4a"
 		ls "$ROOT"/usr/share/man/man1/po4a.1*
+		export PERL5LIB="$ROOT/usr/share/perl5/vendor_perl"
+		B="$ROOT/usr/bin/vendor_perl"
+		w="$(mktemp -d "$PWD/po4a-test.XXXXXX")"
+		cd "$w"
+		printf 'Hello world\n\nSecond paragraph\n' > master.txt
+		"$B/po4a-gettextize" -f text -m master.txt -M UTF-8 -p master.pot
+		grep -qx 'msgid "Hello world"' master.pot
+		grep -qx 'msgid "Second paragraph"' master.pot
+		perl -0pe 's/msgid "Hello world"\nmsgstr ""/msgid "Hello world"\nmsgstr "Hallo Welt"/; s/charset=CHARSET/charset=UTF-8/' \
+			master.pot > de.po
+		"$B/po4a-translate" -f text -m master.txt -M UTF-8 -p de.po -l de.txt -k 0
+		grep -qx 'Hallo Welt' de.txt
+		grep -qx 'Second paragraph' de.txt
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
 		opts
 	)

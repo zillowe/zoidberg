@@ -9,7 +9,7 @@ metadata({
 	name = "trash-cli",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	description = "Command line trashcan (recycle bin) interface",
 	website = "https://github.com/andreafrancia/trash-cli",
 	git = "https://github.com/andreafrancia/trash-cli",

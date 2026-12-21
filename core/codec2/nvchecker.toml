@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[codec2]
+source = "github"
+github = "drowe67/codec2"
+use_latest_release = true
