@@ -314,8 +314,20 @@ generate-child:
         "" \
         "variables:" \
         "  GIT_DEPTH: \"0\"" \
-        '  FF_DISABLE_UMASK_FOR_DOCKER_EXECUTOR: "true"' \
-        "" > generated/child.yml
+        '  FF_DISABLE_UMASK_FOR_DOCKER_EXECUTOR: "true"' > generated/child.yml
+      # A [rebuild] push (the staged rebuild) bumps revisions of recipes that
+      # other recipes in the same push build with. The builds run side by
+      # side, so those revisions are not published yet, and Zoi's fallback
+      # to the last published build only covers a new version, not a new
+      # revision of the same one. Its builds therefore resolve dependencies
+      # from main before the push, where every recipe names a published
+      # build. Not for REBUILD=1 runs: they rebuild against what is current.
+      if printf "%s" "${CI_COMMIT_MESSAGE:-}" | grep -qF "[rebuild]" \
+        && [ "${REBUILD:-}" != "1" ] \
+        && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
+        printf '  ZOI_DEPS_AT: "%s"\n' "$BASE" >> generated/child.yml
+      fi
+      echo "" >> generated/child.yml
       # The Linux build job, written once: each package's job extends it with
       # its runner tag and variables (a full copy per job made child.yml too
       # large for GitLab once a push touched hundreds of packages).
@@ -341,6 +353,9 @@ generate-child:
         '      ln -s "$CI_PROJECT_DIR/.zoi-cache/archives" /var/cache/zoi/archives' \
         "      zoi --version" \
         "      zoi sync --full-history" \
+        '      # ZOI_DEPS_AT (set by generate-child for a [rebuild] push): the registry' \
+        '      # as it was before the push, re-indexed offline from that tree.' \
+        '      if [ -n "${ZOI_DEPS_AT:-}" ]; then R=/var/lib/zoi/pkgs/db/zoidberg; git -C "$R" fetch -q origin "$ZOI_DEPS_AT" 2>/dev/null || true; git -C "$R" checkout -q --detach "$ZOI_DEPS_AT" && rm -f "$R.db" && zoi --offline sync && echo "Dependencies resolve from $ZOI_DEPS_AT, main before this push." || { echo "Could not check the registry out at $ZOI_DEPS_AT"; exit 1; }; fi' \
         '      if [ -n "$GPG_PRIVATE_KEY" ]; then mkdir -p .gnupg; export GNUPGHOME="$(pwd)/.gnupg"; chmod 700 .gnupg; echo "allow-loopback-pinentry" > .gnupg/gpg-agent.conf; echo "pinentry-mode loopback" > .gnupg/gpg.conf; echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --pinentry-mode loopback --import; gpgconf --kill gpg-agent; GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep "^sec" | cut -d: -f5 | head -n 1); echo "$GPG_KEY_ID" > gpg_key_id.txt; fi' \
         '      # Zoi 1.30+ signs by itself from a key file instead of through gpg; the' \
         '      # file stays outside the checkout, where build sandboxes cannot see it.' \
