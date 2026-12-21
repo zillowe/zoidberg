@@ -28,12 +28,17 @@ function M.install(dir)
 	)
 end
 
---- Loads each of `modules` (Foo::Bar) from the staged vendor directories.
+--- Loads each of `modules` (Foo::Bar) from the staged vendor directories:
+--- the pure-Perl one and the one for compiled (XS) modules, whose path has
+--- perl's version in it (/usr/lib/perl5/5.44/vendor_perl), as perl reports
+--- them.
 function M.test_load(modules)
 	sh.run(
 		[[
+		vendorlib="$(perl -MConfig -e 'print $Config{vendorlib}')"
+		vendorarch="$(perl -MConfig -e 'print $Config{vendorarch}')"
 		for module in $MODULES; do
-			perl -I"$ROOT/usr/share/perl5/vendor_perl" -I"$ROOT/usr/lib/perl5/vendor_perl" -M"$module" -e 1
+			perl -I"$ROOT$vendorlib" -I"$ROOT$vendorarch" -M"$module" -e 1
 		done
 	]],
 		{ MODULES = table.concat(modules, " ") }

@@ -24,7 +24,7 @@ function M.test_import(modules)
 		[[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		for module in $MODULES; do
-			PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}" python3 -c "import $module"
+			PYTHONPATH="$site" python3 -c "import $module"
 		done
 	]],
 		{ MODULES = table.concat(modules, " ") }
