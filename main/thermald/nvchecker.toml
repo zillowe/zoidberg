@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[thermald]
+source = "github"
+github = "intel/thermal_daemon"
+use_latest_release = true
+prefix = "v"
