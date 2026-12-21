@@ -6403,7 +6403,7 @@
       }
     },
     "@core/libgcrypt": {
-      "version": "1.12.5-1",
+      "version": "1.12.5-2",
       "subs": {
         "": [
           "hmac256.1"
@@ -6417,7 +6417,7 @@
       }
     },
     "@core/libgpg-error": {
-      "version": "1.62-1",
+      "version": "1.62-2",
       "subs": {
         "": [
           "gpgrt-config.1"
@@ -24515,7 +24515,7 @@
       }
     },
     "@core/perl/error": {
-      "version": "0.17032-1",
+      "version": "0.17032-2",
       "subs": {
         "": [
           "Error.3pm",
@@ -24885,7 +24885,7 @@
       }
     },
     "@core/perl/timedate": {
-      "version": "2.38-1",
+      "version": "2.38-2",
       "subs": {
         "": [
           "Date::Format.3pm",
@@ -28568,6 +28568,14 @@
       "version": "2.62-1",
       "subs": {
         "": []
+      }
+    },
+    "@core/uchardet": {
+      "version": "0.0.8-1",
+      "subs": {
+        "": [
+          "uchardet.1"
+        ]
       }
     },
     "@core/unibilium": {
