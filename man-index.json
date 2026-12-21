@@ -4715,7 +4715,7 @@
       }
     },
     "@core/iana-etc": {
-      "version": "2026.12.06-1",
+      "version": "2026.12.06-2",
       "subs": {
         "": []
       }
@@ -23475,7 +23475,7 @@
       }
     },
     "@core/perl": {
-      "version": "5.44.0-5",
+      "version": "5.44.0-6",
       "subs": {
         "": [
           "AnyDBM_File.3perl",
