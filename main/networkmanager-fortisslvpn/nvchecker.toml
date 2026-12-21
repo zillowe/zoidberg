@@ -1,0 +1,6 @@
+# Upstream releases (git tags on GNOME's GitLab).
+[networkmanager-fortisslvpn]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/NetworkManager-fortisslvpn"
+use_max_tag = true
