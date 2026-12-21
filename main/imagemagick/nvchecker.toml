@@ -1,0 +1,8 @@
+# Upstream releases (GitHub tags, 7.1.2-38 as 7.1.2.38).
+[imagemagick]
+source = "github"
+github = "ImageMagick/ImageMagick"
+use_max_tag = true
+include_regex = '7\.\d+\.\d+-\d+'
+from_pattern = '-'
+to_pattern = '.'

@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[chafa]
+source = "github"
+github = "hpjansson/chafa"
+use_latest_release = true

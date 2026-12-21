@@ -1,0 +1,5 @@
+# Upstream releases (fcitx download directory).
+[fcitx5-chinese-addons]
+source = "regex"
+url = "https://download.fcitx-im.org/fcitx5/fcitx5-chinese-addons/"
+regex = 'fcitx5-chinese-addons-([\d.]+)_dict\.tar\.zst'

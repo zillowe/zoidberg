@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[mlt]
+source = "github"
+github = "mltframework/mlt"
+use_latest_release = true
+prefix = "v"
