@@ -59,6 +59,12 @@ dependencies({
 			},
 		},
 	},
+	test = {
+		required = {
+			-- test_json_parse_cli.test writes its input bytes with xxd
+			"zoi:@core/vim",
+		},
+	},
 	runtime = {
 		required = {
 			"zoi:@core/glibc",

@@ -315,17 +315,32 @@ generate-child:
         "variables:" \
         "  GIT_DEPTH: \"0\"" \
         '  FF_DISABLE_UMASK_FOR_DOCKER_EXECUTOR: "true"' > generated/child.yml
+      # Whether the recipe in PKG_JSON is published under its full version,
+      # [epoch_]version-revision, exactly.
+      full_published() {
+        FULL=$(echo "$PKG_JSON" | jq -r '(if (.epoch // 0) > 0 then "\(.epoch)_" else "" end) + (.version // "") + "-" + (if (.revision // "") == "" then "1" else .revision end)')
+        UP=$(echo "$PKG_JSON" | jq -r 'if (.repo // "") == "" then .name else (.repo | gsub("/"; ".")) + "." + .name end')
+        curl --silent --fail --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_type=generic&package_name=${UP}&per_page=100" | jq -e --arg f "$FULL" 'any(.[]; .version == $f)' >/dev/null
+      }
       # A [rebuild] push (the staged rebuild) bumps revisions of recipes that
       # other recipes in the same push build with. The builds run side by
       # side, so those revisions are not published yet, and Zoi's fallback
       # to the last published build only covers a new version, not a new
-      # revision of the same one. Its builds therefore resolve dependencies
-      # from main before the push, where every recipe names a published
-      # build. Not for REBUILD=1 runs: they rebuild against what is current.
+      # revision of the same one. The builds therefore see the recipes of
+      # this push that are not published yet as they were before it, where
+      # they name a published build (ZOI_DEPS_REVERT, from ZOI_DEPS_AT).
+      # Not for REBUILD=1 runs: they rebuild against what is current.
       if printf "%s" "${CI_COMMIT_MESSAGE:-}" | grep -qF "[rebuild]" \
         && [ "${REBUILD:-}" != "1" ] \
         && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
+        REVERT=""
+        for F in $CHANGED_FILES; do
+          [ -f "$F" ] || continue
+          PKG_JSON=$(zoi package inspect "$F" --json 2>/dev/null) || continue
+          full_published || REVERT="$REVERT $F"
+        done
         printf '  ZOI_DEPS_AT: "%s"\n' "$BASE" >> generated/child.yml
+        printf '  ZOI_DEPS_REVERT: "%s"\n' "$(echo $REVERT)" >> generated/child.yml
       fi
       echo "" >> generated/child.yml
       # The Linux build job, written once: each package's job extends it with
@@ -355,7 +370,7 @@ generate-child:
         "      zoi sync --full-history" \
         '      # ZOI_DEPS_AT (set by generate-child for a [rebuild] push): the registry' \
         '      # as it was before the push, re-indexed offline from that tree.' \
-        '      if [ -n "${ZOI_DEPS_AT:-}" ]; then R=/var/lib/zoi/pkgs/db/zoidberg; git -C "$R" fetch -q origin "$ZOI_DEPS_AT" 2>/dev/null || true; git -C "$R" checkout -q --detach "$ZOI_DEPS_AT" && rm -f "$R.db" && zoi --offline sync && echo "Dependencies resolve from $ZOI_DEPS_AT, main before this push." || { echo "Could not check the registry out at $ZOI_DEPS_AT"; exit 1; }; fi' \
+        '      if [ -n "${ZOI_DEPS_AT:-}" ] && [ -n "${ZOI_DEPS_REVERT:-}" ]; then R=/var/lib/zoi/pkgs/db/zoidberg; for F in $ZOI_DEPS_REVERT; do if git -C "$R" cat-file -e "$ZOI_DEPS_AT:$F" 2>/dev/null; then git -C "$R" checkout -q "$ZOI_DEPS_AT" -- "$F" || exit 1; else rm -f "$R/$F"; fi; done; rm -f "$R.db"; zoi --offline sync || exit 1; echo "Not published yet, so resolved as before this push ($ZOI_DEPS_AT): $ZOI_DEPS_REVERT"; fi' \
         '      if [ -n "$GPG_PRIVATE_KEY" ]; then mkdir -p .gnupg; export GNUPGHOME="$(pwd)/.gnupg"; chmod 700 .gnupg; echo "allow-loopback-pinentry" > .gnupg/gpg-agent.conf; echo "pinentry-mode loopback" > .gnupg/gpg.conf; echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --pinentry-mode loopback --import; gpgconf --kill gpg-agent; GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep "^sec" | cut -d: -f5 | head -n 1); echo "$GPG_KEY_ID" > gpg_key_id.txt; fi' \
         '      # Zoi 1.30+ signs by itself from a key file instead of through gpg; the' \
         '      # file stays outside the checkout, where build sandboxes cannot see it.' \
@@ -541,6 +556,12 @@ generate-child:
             CVER=${ENTRY#*=}
             JOB_SUFFIX=""
             OVERRIDE=""
+            # SKIP_PUBLISHED=1 (a rerun of a push that partly failed): what
+            # the first run published is not built again.
+            if [ "$CHANNEL" = "-" ] && [ "${SKIP_PUBLISHED:-}" = "1" ] && full_published; then
+              echo "Skipping $PKG_FILE for $TARGET: $FULL is published"
+              continue
+            fi
             if [ "$CHANNEL" != "-" ]; then
               JOB_SUFFIX="-$CHANNEL"
               OVERRIDE="$CVER"
