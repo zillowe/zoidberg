@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases, tagged udisks-<version>).
+[udisks2]
+source = "github"
+github = "storaged-project/udisks"
+use_latest_release = true
+prefix = "udisks-"
