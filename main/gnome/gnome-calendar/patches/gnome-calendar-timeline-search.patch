@@ -1,0 +1,150 @@
+From e0056b13ea067e763ff4094ffa116f965a40ab1e Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Tue, 8 Dec 2026 03:56:56 +0100
+Subject: [PATCH] shell-search-provider: Fix timeline search completion
+
+Initialize the search range before subscribing to the timeline,
+and ensure that search requests are processed even when the
+filter hasn't changed.
+
+Defer completion notifications until pending event updates have
+been dispatched, and reset the completion state when updating
+calendar filters.
+
+Also fix handling of multiple search terms.
+---
+ src/core/gcal-calendar-monitor.c      |  2 ++
+ src/core/gcal-shell-search-provider.c | 26 +++++++++++++++++++++-----
+ src/core/gcal-timeline.c              | 20 ++++++++++++++++----
+ 3 files changed, 39 insertions(+), 9 deletions(-)
+
+diff --git a/src/core/gcal-calendar-monitor.c b/src/core/gcal-calendar-monitor.c
+index 5bb40f3b9..d592f086f 100644
+--- a/src/core/gcal-calendar-monitor.c
++++ b/src/core/gcal-calendar-monitor.c
+@@ -1525,6 +1525,8 @@ gcal_calendar_monitor_set_filter (GcalCalendarMonitor *self,
+ {
+   g_return_if_fail (GCAL_IS_CALENDAR_MONITOR (self));
+ 
++  set_complete (self, FALSE);
++
+   g_rw_lock_writer_lock (&self->shared.lock);
+ 
+   g_clear_pointer (&self->shared.filter, g_free);
+diff --git a/src/core/gcal-shell-search-provider.c b/src/core/gcal-shell-search-provider.c
+index ec0f0f361..8afeee405 100644
+--- a/src/core/gcal-shell-search-provider.c
++++ b/src/core/gcal-shell-search-provider.c
+@@ -144,8 +144,8 @@ execute_search (GcalShellSearchProvider *self)
+       g_autofree gchar *second_query = NULL;
+ 
+       second_query = g_strdup_printf ("(or (contains? \"summary\" \"%s\") (contains? \"description\" \"%s\"))",
+-                                      self->pending_search->terms[0],
+-                                      self->pending_search->terms[0]);
++                                      self->pending_search->terms[i],
++                                      self->pending_search->terms[i]);
+       complete_query = g_strdup_printf ("(and %s %s)", search_query, second_query);
+ 
+       g_clear_pointer (&search_query, g_free);
+@@ -463,6 +463,11 @@ gcal_shell_search_provider_finalize (GObject *object)
+   g_clear_object (&self->events);
+   g_clear_object (&self->skel);
+ 
++  g_clear_object (&self->timeline);
++
++  gcal_clear_date_time (&self->range_start);
++  gcal_clear_date_time (&self->range_end);
++
+   G_OBJECT_CLASS (gcal_shell_search_provider_parent_class)->finalize (object);
+ }
+ 
+@@ -473,14 +478,20 @@ gcal_shell_search_provider_constructed (GObject *object)
+ 
+   GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
+   GcalManager *manager = gcal_context_get_manager (context);
++  g_autoptr (GDateTime) now = NULL;
++
++  now = g_date_time_new_now (gcal_context_get_timezone (context));
++  self->range_start = g_date_time_add_weeks (now, -1);
++  self->range_end = g_date_time_add_weeks (now, 3);
+ 
+   self->timeline = g_object_new (GCAL_TYPE_TIMELINE,
+                                  "expand-recurrences", FALSE,
+                                  NULL);
+   g_signal_connect (self->timeline, "notify::complete", G_CALLBACK (on_timeline_completed_cb), self);
++  gcal_timeline_add_subscriber (self->timeline, GCAL_TIMELINE_SUBSCRIBER (self));
+ 
+-  g_signal_connect (manager, "calendar-added", G_CALLBACK (on_manager_calendar_added_cb), self);
+-  g_signal_connect (manager, "calendar-removed", G_CALLBACK (on_manager_calendar_removed_cb), self);
++  g_signal_connect_object (manager, "calendar-added", G_CALLBACK (on_manager_calendar_added_cb), self, 0);
++  g_signal_connect_object (manager, "calendar-removed", G_CALLBACK (on_manager_calendar_removed_cb), self, 0);
+ }
+ 
+ static void
+@@ -517,6 +528,8 @@ gcal_shell_search_provider_dbus_export (GcalShellSearchProvider  *self,
+                                         const gchar              *object_path,
+                                         GError                  **error)
+ {
++  gcal_timeline_add_subscriber (self->timeline, GCAL_TIMELINE_SUBSCRIBER (self));
++
+   return g_dbus_interface_skeleton_export (G_DBUS_INTERFACE_SKELETON (self->skel), connection, object_path, error);
+ }
+ 
+@@ -526,5 +539,8 @@ gcal_shell_search_provider_dbus_unexport (GcalShellSearchProvider *self,
+                                           const gchar             *object_path)
+ {
+   if (g_dbus_interface_skeleton_has_connection (G_DBUS_INTERFACE_SKELETON (self->skel), connection))
+-    g_dbus_interface_skeleton_unexport_from_connection (G_DBUS_INTERFACE_SKELETON (self->skel), connection);
++    {
++      g_dbus_interface_skeleton_unexport_from_connection (G_DBUS_INTERFACE_SKELETON (self->skel), connection);
++      gcal_timeline_remove_subscriber (self->timeline, GCAL_TIMELINE_SUBSCRIBER (self));
++    }
+ }
+diff --git a/src/core/gcal-timeline.c b/src/core/gcal-timeline.c
+index 404e92df8..25b50b8d3 100644
+--- a/src/core/gcal-timeline.c
++++ b/src/core/gcal-timeline.c
+@@ -180,6 +180,18 @@ subscriber_data_new (GcalTimeline           *self,
+  * Auxiliary methods
+  */
+ 
++static gboolean
++notify_complete_idle (gpointer user_data)
++{
++  GcalTimeline *self = GCAL_TIMELINE (user_data);
++
++  GCAL_ENTRY;
++
++  g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_COMPLETE]);
++
++  GCAL_RETURN (G_SOURCE_REMOVE);
++}
++
+ static void
+ update_completed_calendars (GcalTimeline *self)
+ {
+@@ -206,7 +218,10 @@ update_completed_calendars (GcalTimeline *self)
+       GCAL_TRACE_MSG ("Timeline %p is %s", self, is_complete ? "complete" : "incomplete");
+ 
+       self->complete = is_complete;
+-      g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_COMPLETE]);
++      g_idle_add_full (G_PRIORITY_DEFAULT_IDLE,
++                       notify_complete_idle,
++                       g_object_ref (self),
++                       g_object_unref);
+     }
+ 
+   GCAL_EXIT;
+@@ -778,9 +793,6 @@ gcal_timeline_set_filter (GcalTimeline *self,
+ 
+   GCAL_ENTRY;
+ 
+-  if (g_strcmp0 (self->filter, filter) == 0)
+-    GCAL_RETURN ();
+-
+   g_debug ("Setting timeline filter to \"%s\"", filter);
+ 
+   g_clear_pointer (&self->filter, g_free);
+-- 
+GitLab
+
