@@ -950,7 +950,7 @@
       "repo_type": "official",
       "version": "2026.11",
       "epoch": 0,
-      "revision": "8",
+      "revision": "9",
       "description": "Minimal userland for Parlex Linux and isolated (--pure) build roots",
       "scope": "system",
       "scopes": [
@@ -5495,7 +5495,7 @@
       "repo_type": "official",
       "version": "2026.11",
       "epoch": 0,
-      "revision": "8",
+      "revision": "9",
       "description": "Base Parlex Linux files",
       "scope": "system",
       "scopes": [
@@ -19232,7 +19232,7 @@
       "repo_type": "official",
       "version": "20260616",
       "epoch": 0,
-      "revision": "5",
+      "revision": "6",
       "description": "Base PAM configuration for services",
       "scope": "system",
       "scopes": [
