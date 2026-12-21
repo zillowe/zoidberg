@@ -1,0 +1,6 @@
+# Upstream releases (Qt's git tags, as v6.12.1).
+[kde-qt6-serialbus]
+source = "git"
+git = "https://code.qt.io/qt/qtserialbus.git"
+include_regex = 'v6\.\d+\.\d+'
+prefix = "v"
