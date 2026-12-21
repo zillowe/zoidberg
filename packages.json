@@ -6,24 +6,28 @@
       "repo_type": "official",
       "version": "2.4.0",
       "epoch": 0,
-      "revision": "5",
-      "description": "Access control list utilities, libraries and headers",
+      "revision": "6",
+      "description": "Access control list utilities, library and headers",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "libs",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
-        "runtime": [
-          "zoi:@core/glibc"
-        ],
+        "runtime": [],
         "build": [
           {
             "type": "source",
             "packages": [
-              "zoi:@core/attr",
+              "zoi:@core/attr:dev",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/make"
@@ -32,8 +36,9 @@
         ],
         "test": []
       },
-      "license": "LGPL-2.1-or-later AND GPL-2.0-or-later",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
       "website": "https://savannah.nongnu.org/projects/acl",
+      "git": "https://git.savannah.nongnu.org/git/acl.git",
       "tags": [
         "c",
         "library",
@@ -41,11 +46,15 @@
         "filesystem",
         "acl"
       ],
-      "bins": [
-        "chacl",
-        "getfacl",
-        "setfacl"
-      ],
+      "sub_bins": {
+        "dev": [],
+        "libs": [],
+        "main": [
+          "chacl",
+          "getfacl",
+          "setfacl"
+        ]
+      },
       "platforms": [
         "linux-amd64"
       ],
@@ -53,14 +62,27 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The acl developers",
-      "compat": {
-        "libs": [
-          "libacl.so.1"
-        ],
-        "hints": {
-          "dnf": "libacl",
-          "pacman": "acl"
+      "author": "Andreas Gruenbacher, SGI and the acl contributors",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libacl.so.1"
+          ],
+          "hints": {
+            "apt": "libacl1",
+            "dnf": "libacl",
+            "pacman": "acl"
+          }
+        },
+        "main": {
+          "commands": [
+            "getfacl"
+          ],
+          "hints": {
+            "apt": "acl",
+            "dnf": "acl",
+            "pacman": "acl"
+          }
         }
       }
     },
@@ -533,44 +555,54 @@
       "repo_type": "official",
       "version": "2.6.0",
       "epoch": 0,
-      "revision": "4",
-      "description": "Extended attribute support library for ACL support",
+      "revision": "5",
+      "description": "Extended attribute utilities, library and headers",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "libs",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
-        "runtime": [
-          "zoi:@core/glibc"
-        ],
+        "runtime": [],
         "build": [
           {
             "type": "source",
             "packages": [
               "zoi:@core/gcc",
               "zoi:@core/gettext",
-              "zoi:@core/make"
+              "zoi:@core/make",
+              "zoi:@core/perl"
             ]
           }
         ],
         "test": []
       },
-      "license": "LGPL-2.1-or-later AND GPL-2.0-or-later",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
       "website": "https://savannah.nongnu.org/projects/attr",
+      "git": "https://git.savannah.nongnu.org/git/attr.git",
       "tags": [
         "c",
         "library",
         "cli",
         "filesystem"
       ],
-      "bins": [
-        "attr",
-        "getfattr",
-        "setfattr"
-      ],
+      "sub_bins": {
+        "dev": [],
+        "libs": [],
+        "main": [
+          "attr",
+          "getfattr",
+          "setfattr"
+        ]
+      },
       "platforms": [
         "linux-amd64"
       ],
@@ -578,14 +610,27 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The attr developers",
-      "compat": {
-        "libs": [
-          "libattr.so.1"
-        ],
-        "hints": {
-          "dnf": "libattr",
-          "pacman": "attr"
+      "author": "Andreas Gruenbacher, SGI and the attr contributors",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libattr.so.1"
+          ],
+          "hints": {
+            "apt": "libattr1",
+            "dnf": "libattr",
+            "pacman": "attr"
+          }
+        },
+        "main": {
+          "commands": [
+            "getfattr"
+          ],
+          "hints": {
+            "apt": "attr",
+            "dnf": "attr",
+            "pacman": "attr"
+          }
         }
       }
     },
@@ -713,7 +758,7 @@
       "repo_type": "official",
       "version": "2.73",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "A GNU tool for automatically configuring source code",
       "scope": "system",
       "scopes": [
@@ -737,8 +782,8 @@
               "zoi:@core/m4",
               "zoi:@core/make",
               "zoi:@core/perl",
-              "zoi:@core/tar",
-              "zoi:@core/xz"
+              "zoi:@core/gcc",
+              "zoi:@core/gcc:gcc-fortran"
             ]
           }
         ],
@@ -746,6 +791,7 @@
       },
       "license": "GPL-2.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-3.0",
       "website": "https://www.gnu.org/software/autoconf",
+      "git": "https://git.savannah.gnu.org/git/autoconf.git",
       "tags": [
         "perl",
         "build-tool",
@@ -774,6 +820,7 @@
           "autoconf"
         ],
         "hints": {
+          "apt": "autoconf",
           "dnf": "autoconf",
           "pacman": "autoconf"
         }
@@ -5222,7 +5269,7 @@
       "repo_type": "official",
       "version": "2.11.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "An XML parser library",
       "scope": "system",
       "scopes": [
@@ -5241,7 +5288,8 @@
             "packages": [
               "zoi:@core/cmake",
               "zoi:@core/gcc",
-              "zoi:@core/make"
+              "zoi:@core/ninja",
+              "zoi:@core/patch"
             ]
           }
         ],
@@ -5451,6 +5499,7 @@
               "zoi:@core/bzip2",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
+              "zoi:@core/gzip",
               "zoi:@core/libseccomp",
               "zoi:@core/make",
               "zoi:@core/xz",
@@ -6457,7 +6506,7 @@
       "repo_type": "official",
       "version": "1.26",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "GNU database library",
       "scope": "system",
       "scopes": [
@@ -9213,7 +9262,7 @@
       "repo_type": "official",
       "version": "0.19",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "JSON implementation in C",
       "scope": "system",
       "scopes": [
@@ -11596,7 +11645,7 @@
       "repo_type": "official",
       "version": "1.0.5",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Minimalistic user-space library oriented to Netlink developers",
       "scope": "system",
       "scopes": [
@@ -11613,7 +11662,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -12068,7 +12116,7 @@
       "repo_type": "official",
       "version": "1.71.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Framing layer of the HTTP/2 protocol, implemented as a C library",
       "scope": "system",
       "scopes": [
@@ -12242,7 +12290,7 @@
       "repo_type": "official",
       "version": "3.12.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Library for applications dealing with netlink sockets",
       "scope": "system",
       "scopes": [
@@ -12261,7 +12309,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bison",
-              "zoi:@core/curl",
               "zoi:@core/flex",
               "zoi:@core/gcc",
               "zoi:@core/make"
@@ -12892,6 +12939,63 @@
         }
       }
     },
+    "@core/libsodium": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.0.22",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Modern, portable, easy to use crypto library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "ISC",
+      "website": "https://libsodium.org/",
+      "git": "https://github.com/jedisct1/libsodium",
+      "tags": [
+        "c",
+        "library",
+        "cryptography",
+        "security"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Frank Denis",
+      "compat": {
+        "libs": [
+          "libsodium.so.26"
+        ],
+        "hints": {
+          "apt": "libsodium23",
+          "dnf": "libsodium",
+          "pacman": "libsodium"
+        }
+      }
+    },
     "@core/libsonic": {
       "repo": "core",
       "repo_type": "official",
@@ -13132,7 +13236,7 @@
       "repo_type": "official",
       "version": "1.3.8",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Transport-independent RPC library",
       "scope": "system",
       "scopes": [
@@ -13315,7 +13419,7 @@
       "repo_type": "official",
       "version": "1.5",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Library for manipulating Unicode strings and C strings",
       "scope": "system",
       "scopes": [
@@ -13612,7 +13716,7 @@
       "repo_type": "official",
       "version": "1.2.3",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Interface for terminal emulators to record user sessions to utmp and wtmp files",
       "scope": "system",
       "scopes": [
@@ -19552,14 +19656,14 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/attr",
+          "zoi:@core/attr:libs",
           "zoi:@core/glibc"
         ],
         "build": [
           {
             "type": "source",
             "packages": [
-              "zoi:@core/attr",
+              "zoi:@core/attr:dev",
               "zoi:@core/ed",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
@@ -29618,8 +29722,8 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/acl",
-              "zoi:@core/attr",
+              "zoi:@core/acl:dev",
+              "zoi:@core/attr:dev",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/make",
@@ -30648,7 +30752,7 @@
       "repo_type": "official",
       "version": "2026f",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Sources for time zone and daylight saving time data",
       "scope": "system",
       "scopes": [
@@ -31407,7 +31511,7 @@
       "repo_type": "official",
       "version": "070224",
       "epoch": 1,
-      "revision": "1",
+      "revision": "2",
       "description": "The original ex/vi text editor",
       "scope": "system",
       "scopes": [
@@ -34147,6 +34251,60 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Zoltan Kochan and the pnpm contributors"
+    },
+    "@main/publicsuffix-list": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "20261204.1400",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Cross-vendor public domain suffix database",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/coreutils"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MPL-2.0",
+      "website": "https://publicsuffix.org/",
+      "git": "https://github.com/publicsuffix/list",
+      "tags": [
+        "data",
+        "dns",
+        "networking",
+        "web"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Mozilla and the Public Suffix List contributors",
+      "compat": {
+        "files": [
+          "/usr/share/publicsuffix/public_suffix_list.dat"
+        ],
+        "hints": {
+          "apt": "publicsuffix",
+          "dnf": "publicsuffix-list",
+          "pacman": "publicsuffix-list"
+        }
+      }
     },
     "@main/pv": {
       "repo": "main",

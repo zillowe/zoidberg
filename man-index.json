@@ -293,7 +293,7 @@
       }
     },
     "@core/autoconf": {
-      "version": "2.73-4",
+      "version": "2.73-5",
       "subs": {
         "": [
           "autoconf.1",
@@ -2919,7 +2919,7 @@
       }
     },
     "@core/gdbm": {
-      "version": "1.26-2",
+      "version": "1.26-3",
       "subs": {
         "": [
           "gdbm.3",
@@ -5087,7 +5087,7 @@
       }
     },
     "@core/json-c": {
-      "version": "0.19-2",
+      "version": "0.19-3",
       "subs": {
         "": []
       }
@@ -6596,7 +6596,7 @@
       }
     },
     "@core/libmnl": {
-      "version": "1.0.5-2",
+      "version": "1.0.5-3",
       "subs": {
         "": []
       }
@@ -6646,7 +6646,7 @@
       }
     },
     "@core/libnghttp2": {
-      "version": "1.71.0-2",
+      "version": "1.71.0-3",
       "subs": {
         "": []
       }
@@ -6664,7 +6664,7 @@
       }
     },
     "@core/libnl": {
-      "version": "3.12.0-1",
+      "version": "3.12.0-2",
       "subs": {
         "": [
           "genl-ctrl-list.8",
@@ -7135,7 +7135,7 @@
       }
     },
     "@core/libtirpc": {
-      "version": "1.3.8-2",
+      "version": "1.3.8-3",
       "subs": {
         "": [
           "bindresvport.3t",
@@ -7333,7 +7333,7 @@
       }
     },
     "@core/libunistring": {
-      "version": "1.5-2",
+      "version": "1.5-3",
       "subs": {
         "": []
       }
@@ -7591,7 +7591,7 @@
       }
     },
     "@core/libutempter": {
-      "version": "1.2.3-1",
+      "version": "1.2.3-2",
       "subs": {
         "": [
           "libutempter.3",
@@ -28540,7 +28540,7 @@
       }
     },
     "@core/tzdata": {
-      "version": "2026f-2",
+      "version": "2026f-3",
       "subs": {
         "": [
           "newctime.3",
@@ -28850,7 +28850,7 @@
       }
     },
     "@core/vi": {
-      "version": "1_070224-1",
+      "version": "1_070224-2",
       "subs": {
         "": [
           "edit.1",
