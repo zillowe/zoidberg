@@ -1,15 +1,24 @@
 local version = ZOI.VERSION or "3.8.14"
-local sha512 = "d28911cb6176ada9d90e5611f065d8a56744cc63771ca73a0544f4cf07eb4e33c6c07debd3ef471ffe8fa0fbf327ff8393a998c95c64ddae788514adc5d8f266"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"d28911cb6176ada9d90e5611f065d8a56744cc63771ca73a0544f4cf07eb4e33c6c07debd3ef471ffe8fa0fbf327ff8393a998c95c64ddae788514adc5d8f266"
 -- Release signing key (Alexander Sosedkin), matches Arch Linux's
 -- validpgpkeys. Releases are signed by its subkey
 -- A6AB53A01D237A94F9EEC4D0412748A40AFCC2FB.
 local signing_key = "E987AB7F7E89667776D05B3BB0E9DD20B29F1432"
 
+-- As Arch Linux builds it, now with leancrypto (for ML-DSA and ML-KEM, as
+-- Arch and Rocky Linux build it), and upstream's test suite. Beyond Arch
+-- Linux: libgnutls-dane and danetool (DANE/TLSA certificate checks through
+-- libunbound), as Rocky Linux's gnutls-dane. Rocky Linux
+-- ships 3.8.10; its CVE patches are the fixes of 3.8.12 and 3.8.13.
+
 metadata({
 	name = "gnutls",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "A library which provides a secure layer over a reliable transport layer",
 	website = "https://www.gnutls.org/",
@@ -25,6 +34,7 @@ metadata({
 	},
 	bins = {
 		"certtool",
+		"danetool",
 		"gnutls-cli",
 		"gnutls-cli-debug",
 		"gnutls-serv",
@@ -65,18 +75,23 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/brotli",
+					"zoi:@core/brotli:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/gmp",
+					"zoi:@core/leancrypto",
 					"zoi:@core/libidn2",
 					"zoi:@core/libtasn1",
 					"zoi:@core/libunistring",
 					"zoi:@core/make",
+					-- netstat, for the test suite's free-port lookup
+					"zoi:@core/net-tools",
 					"zoi:@core/nettle",
 					"zoi:@core/p11-kit",
 					"zoi:@core/pkgconf",
 					"zoi:@core/tar",
 					"zoi:@core/tpm2-tss",
+					-- libgnutls-dane.
+					"zoi:@core/unbound:libs",
 					"zoi:@core/xz",
 					"zoi:@core/zlib",
 					"zoi:@core/zstd",
@@ -86,85 +101,94 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/brotli",
+			-- its .pc file requires brotli's
+			"zoi:@core/brotli:dev",
+			"zoi:@core/brotli:libs",
 			"zoi:@core/gcc:libgcc",
 			"zoi:@core/gcc:libstdc++",
 			"zoi:@core/glibc",
 			"zoi:@core/gmp",
+			"zoi:@core/leancrypto",
 			"zoi:@core/libidn2",
 			"zoi:@core/libtasn1",
 			"zoi:@core/libunistring",
 			"zoi:@core/nettle",
 			"zoi:@core/p11-kit",
+			-- libunbound, linked by libgnutls-dane.
+			"zoi:@core/unbound:libs",
 			"zoi:@core/zlib",
 			"zoi:@core/zstd",
+		},
+		optional = {
+			"zoi:@core/dnssec-anchors: DNSSEC root trust anchor for DANE checks",
 		},
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = {
-	check = true,
-	env = { VER = version, SERIES = version:match("^(%d+%.%d+)") },
-}
+local src = "gnutls-" .. version
 
 function build()
-	-- Options follow Arch Linux, except:
-	-- - no --with-leancrypto: leancrypto is not packaged in Zoidberg.
-	-- - libdane (needs unbound) and TPM 1.2 (trousers) are disabled
-	--   explicitly so the build host's libraries are never picked up; Arch
-	--   builds without them as well.
-	-- zlib, brotli, zstd and tpm2-tss are dlopen()ed at runtime. tpm2-tss
-	-- is not in Zoidberg, so TPM2 wrapped keys stay unavailable until it is.
-	cmd(
-		[[
-		cd "gnutls-$VER"
-		./configure \
-			--prefix=/usr \
-			--sysconfdir=/etc \
-			--disable-static \
-			--with-idn \
-			--with-brotli \
-			--with-zstd \
-			--with-tpm2 \
-			--without-tpm \
-			--disable-libdane \
-			--enable-openssl-compatibility \
-			--with-default-trust-store-pkcs11="pkcs11:" \
-			--enable-ktls
-		sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	-- Arch Linux's options, plus libdane (beyond Arch, see above) with the
+	-- root trust anchor dnssec-anchors installs (as unbound uses it). TPM
+	-- 1.2 (trousers) is disabled explicitly so the build machine's library
+	-- is never picked up; Arch builds without it as well. zlib, brotli, zstd
+	-- and tpm2-tss are dlopen()ed at run time.
+	autotools.configure(src, {
+		"--sysconfdir=/etc",
+		"--disable-static",
+		"--with-idn",
+		"--with-brotli",
+		"--with-zstd",
+		"--with-tpm2",
+		"--without-tpm",
+		"--enable-libdane",
+		"--with-unbound-root-key-file=/etc/trusted-key.key",
+		"--enable-openssl-compatibility",
+		"--with-default-trust-store-pkcs11=pkcs11:",
+		"--enable-ktls",
+		"--with-leancrypto",
+	})
+	autotools.as_needed(src)
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "gnutls-$VER"
-		make DESTDIR="$ROOT" install
-
-		# KTLS is built in but disabled by default (as on Arch).
+	autotools.install(src)
+	sh.run([[
+		rm -f "$ROOT/usr/share/info/dir"
+		find "$ROOT/usr/lib" -name '*.la' -delete
+		# KTLS is built in but disabled by default, as Arch Linux.
 		install -Dm644 "$PKGLUADIR/files/config" "$ROOT/etc/gnutls/config"
-	]],
-		opts
-	)
-
-	zlicense("gnutls-" .. version .. "/COPYING")
-	zlicense("gnutls-" .. version .. "/COPYING.LESSERv2")
+	]])
+	zlicense(src .. "/COPYING")
+	zlicense(src .. "/COPYING.LESSERv2")
 end
 
 function test()
-	cmd(
-		[[
-		test -e "$ROOT/usr/lib/libgnutls.so.30"
-		test -f "$ROOT/usr/include/gnutls/gnutls.h"
-		test -f "$ROOT/usr/lib/pkgconfig/gnutls.pc"
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/certtool" --version | grep -qF "$VER"
-	]],
-		opts
-	)
+	-- Upstream's test suite, as Arch Linux runs it (the TPM2 tests skip
+	-- themselves without a software TPM, which Arch does not have either);
+	-- then the staged certtool makes a self-signed ML-DSA certificate, which
+	-- needs leancrypto, and an ECDSA one, and verifies the latter.
+	autotools.check(src)
+	sh.run([[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		ct="$ROOT/usr/bin/certtool"
+		"$ct" --version | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/gnutls-test.XXXXXX")"
+		cd "$w"
+		printf 'cn = "zoi test"\nca\ncert_signing_key\nexpiration_days = 1\n' > tmpl
+		"$ct" --generate-privkey --key-type ecdsa --outfile ec.key
+		"$ct" --generate-self-signed --load-privkey ec.key --template tmpl --outfile ec.crt
+		"$ct" --verify --load-ca-certificate ec.crt --infile ec.crt
+		"$ct" --generate-privkey --key-type mldsa65 --outfile ml.key
+		"$ct" --generate-self-signed --load-privkey ml.key --template tmpl --outfile ml.crt
+		"$ct" -i --infile ml.crt | grep -qi 'ML-DSA-65'
+		# libgnutls-dane, linked to libunbound.
+		readelf -d "$ROOT/usr/lib/libgnutls-dane.so.0" | grep -q 'libunbound'
+		"$ROOT/usr/bin/danetool" --version | grep -qF "$VER"
+		"$ROOT/usr/bin/danetool" --tlsa-rr --host zoi.example --load-certificate ec.crt | grep -q '_443._tcp.zoi.example'
+		cd - >/dev/null
+		rm -rf "$w"
+	]], { VER = version })
 	return true
 end
