@@ -1,0 +1,6 @@
+# Upstream releases (KDE Gear git tags, as v26.12.0).
+[kde-kmailtransport]
+source = "git"
+git = "https://invent.kde.org/pim/kmailtransport.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"
