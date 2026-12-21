@@ -43,7 +43,7 @@ local sha256 = "aa41b9b8f670bc5e898b79ea450751c4f8a6c726c5e15b5a76b0e083e88fd823
 -- --enable-man-pdfs=no). The dependencies only the full build has are
 -- wrapped in full_build_only(...), last in their lists. Set false after
 -- the first publish (history rewrite second pass).
-local first_build = true
+local first_build = false
 
 -- Its arguments, or nothing while first_build is true.
 local function full_build_only(...)
