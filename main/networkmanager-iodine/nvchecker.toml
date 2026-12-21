@@ -1,0 +1,7 @@
+# Upstream releases (git tags on GNOME's GitLab).
+[networkmanager-iodine]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/network-manager-iodine"
+use_max_tag = true
+prefix = "v"
