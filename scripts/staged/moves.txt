@@ -1,0 +1,5 @@
+core/openssl 12
+core/shadow 14
+core/pam 14
+core/util-linux 40
+core/systemd 40

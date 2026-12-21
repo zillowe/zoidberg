@@ -4,6 +4,7 @@ stages:
   - generate
   - build
   - publish
+  - staged
 
 variables:
   GIT_DEPTH: "0"
@@ -911,3 +912,42 @@ trigger-child:
     # ALLOW_ABI_BREAK=1 on a manually run pipeline reaches the build jobs.
     forward:
       pipeline_variables: true
+
+# ── Staged rebuild (temporary) ──
+#
+# Pushes the next stage of the staged rebuild once this pipeline succeeded,
+# so the rebuild runs without anyone's machine. A failed build stops it: a
+# fix pushed with [staged-continue] in its message, a successful retry of the
+# failed jobs, or a pipeline run by hand with STAGED_CONTINUE=1 goes on. To
+# pause it, set the CI/CD variable STAGED_PAUSE=1. STAGED_SHA pins what may
+# be pushed. See scripts/staged/push-next.sh.
+staged-push:
+  stage: staged
+  image: $PARLEX_IMAGE
+  resource_group: staged-push
+  rules:
+    - if: $STAGED_PAUSE == "1"
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  variables:
+    STAGED_SHA: "9be9928ed0570338006710b6faaedf853bc85cf9"
+  script:
+    - |
+      git config --global user.email "contact@zillowe.qzz.io"
+      git config --global user.name "ZSA Registrar Bot"
+      if [ -n "$GPG_PRIVATE_KEY" ]; then
+        mkdir -p ~/.gnupg; chmod 700 ~/.gnupg
+        echo "allow-loopback-pinentry" > ~/.gnupg/gpg-agent.conf
+        echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --import
+        gpgconf --kill gpg-agent
+        GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep '^sec' | cut -d: -f5 | head -n 1)
+        if [ -n "$GPG_KEY_ID" ]; then git config --global user.signingkey "$GPG_KEY_ID"; fi
+        if [ -n "$GPG_PASSWORD" ]; then
+          GPG_PASS=$(echo "$GPG_PASSWORD" | base32 -d); export GPG_PASS
+          printf '#!/bin/sh\nexec gpg --batch --passphrase "$GPG_PASS" --pinentry-mode loopback "$@"\n' > /tmp/git-gpg-wrapper
+          chmod +x /tmp/git-gpg-wrapper
+          git config --global gpg.program /tmp/git-gpg-wrapper
+        fi
+      fi
+      git remote set-url origin "https://oauth2:${PROJECT_ACCESS_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+    - bash scripts/staged/push-next.sh "$STAGED_SHA"
