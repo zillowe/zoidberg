@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-libxinerama]
+source = "regex"
+url = "https://xorg.freedesktop.org/releases/individual/lib/"
+regex = 'libXinerama-([\d.]+)\.tar\.xz'
