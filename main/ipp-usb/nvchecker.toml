@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[ipp-usb]
+source = "github"
+github = "OpenPrinting/ipp-usb"
+use_max_tag = true

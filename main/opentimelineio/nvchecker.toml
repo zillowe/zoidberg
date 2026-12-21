@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[opentimelineio]
+source = "github"
+github = "AcademySoftwareFoundation/OpenTimelineIO"
+use_latest_release = true
+prefix = "v"

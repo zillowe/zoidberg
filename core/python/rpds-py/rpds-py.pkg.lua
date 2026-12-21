@@ -10,14 +10,14 @@ local sha512 =
 -- As Arch Linux's python-rpds-py and Rocky Linux's python3-rpds-py: a
 -- wheel built from the sdist and installed with installer, the Rust
 -- crates fetched in prepare() (from Cargo.lock) and the build offline.
--- Upstream's tests need pytest, which Zoidberg does not package yet; test()
--- imports and uses the module.
+-- test() runs upstream's tests against the staged extension (beyond Arch
+-- Linux, which runs no tests; as Gentoo), then uses the module.
 
 metadata({
 	name = "rpds-py",
 	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Python bindings to the Rust rpds crate: persistent data structures",
 	website = "https://github.com/crate-py/rpds",
@@ -74,6 +74,11 @@ dependencies({
 			"zoi:@core/python",
 		},
 	},
+	test = {
+		required = {
+			"zoi:@core/python/pytest",
+		},
+	},
 })
 
 local src = "rpds_py-" .. version
@@ -111,6 +116,17 @@ function package()
 end
 
 function test()
+	-- Beyond Arch Linux (no check()): upstream's tests against the staged
+	-- extension, as Gentoo runs them.
+	sh.run(
+		[[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
+		cd "$SRC"
+		python3 -m pytest -p no:cacheprovider tests
+	]],
+		{ SRC = src }
+	)
 	python.test_import({ "rpds" })
 	-- The module works, from the staged root.
 	sh.run([[

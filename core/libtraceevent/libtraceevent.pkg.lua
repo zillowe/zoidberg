@@ -8,7 +8,7 @@ metadata({
 	name = "libtraceevent",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Library to parse the Linux kernel's raw trace events",
 	website = "https://www.trace-cmd.org",

@@ -1,14 +1,22 @@
 local version = ZOI.VERSION or "0.9.3"
-local sha512 = "c5947eb7af4944d766cf9cff196d05ffc567e5162ffde36a5adaa7d147097709071e003748d4bb6396282ff8c7436863b8fb7863aad973ac7a9cd86856f2c0e6"
+local autotools = REQUIRE("autotools")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+local sha512 =
+	"c5947eb7af4944d766cf9cff196d05ffc567e5162ffde36a5adaa7d147097709071e003748d4bb6396282ff8c7436863b8fb7863aad973ac7a9cd86856f2c0e6"
 -- Upstream publishes no signature, only a sha512 checksum file next to the
 -- release tarball; the tarball is pinned by that hash, which matches Arch
 -- Linux's PKGBUILD (sha512).
+
+-- As Arch Linux builds it (0.9.3-2), with its patch of upstream fixes and
+-- its check (test_proxymech). Upstream's full test suite needs a KDC and
+-- socket/nss wrappers, which Arch does not run either.
 
 metadata({
 	name = "gssproxy",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "GSSAPI Proxy",
 	website = "https://github.com/gssapi/gssproxy",
@@ -56,11 +64,15 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- autoreconf
+					"zoi:@core/autoconf",
+					"zoi:@core/automake",
 					"zoi:@core/ding-libs",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
 					"zoi:@core/krb5",
+					"zoi:@core/libtool",
 					"zoi:@core/libverto",
 					"zoi:@core/libxslt",
 					"zoi:@core/make",
@@ -86,71 +98,82 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "gssproxy-" .. version
 
 function prepare()
-	cmd(
-		[[
-		cd "gssproxy-$VER"
-		autoreconf -vfi
-	]],
-		opts
-	)
+	-- Arch Linux's git_fixes.patch, upstream fixes since 0.9.3 that make
+	-- NFSv4 with Kerberos work again: workers stop before shared state is
+	-- freed, a NULL name is rejected, and the systemd unit allows the
+	-- network and ptrace access the kernel's upcalls need.
+	once.run("prepared", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			patch -Np1 -i "$PKGLUADIR/patches/0001-upstream-fixes-for-nfsv4-kerberos.patch"
+			autoreconf -vfi
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD. Arch's check() runs a
-	-- `test_proxymech` make target that 0.9.3 no longer has, and the full
-	-- test suite needs a KDC and socket/nss wrappers, so no tests run here.
-	cmd(
-		[[
-		cd "gssproxy-$VER"
-		./configure --prefix=/usr \
-			--sysconfdir=/etc \
-			--with-pubconf-path=/etc/gssproxy \
-			--sbindir=/usr/bin \
-			--localstatedir=/var \
-			--without-selinux \
-			--with-initscript=systemd \
-			--with-gpp-default-behavior=REMOTE_FIRST
-		sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
-		make
-	]],
-		opts
-	)
+	-- Arch Linux's options.
+	autotools.configure(src, {
+		"--sysconfdir=/etc",
+		"--with-pubconf-path=/etc/gssproxy",
+		"--sbindir=/usr/bin",
+		"--localstatedir=/var",
+		"--without-selinux",
+		"--with-initscript=systemd",
+		"--with-gpp-default-behavior=REMOTE_FIRST",
+	})
+	autotools.as_needed(src)
+	autotools.make(src)
 end
 
 function package()
-	cmd(
+	autotools.install(src)
+	sh.run(
 		[[
-		cd "gssproxy-$VER"
-		make DESTDIR="$ROOT" install
+		cd "$SRC"
+		# Empty directories.
+		rm -rf "$ROOT/usr/include" "$ROOT/usr/share/doc"
+		find "$ROOT/usr/lib" -name '*.la' -delete
 
-		# Empty directories
-		rm -rf "$ROOT/usr/include"
-		rm -rf "$ROOT/usr/share/doc"
-
-		# Default configuration files
+		# Default configuration files, as Arch Linux.
 		install -m644 examples/gssproxy.conf "$ROOT/etc/gssproxy/gssproxy.conf"
-		# NFS services
+		# NFS services.
 		install -m644 examples/24-nfs-server.conf "$ROOT/etc/gssproxy/24-nfs-server.conf"
 		install -m644 examples/99-network-fs-clients.conf "$ROOT/etc/gssproxy/99-network-fs-clients.conf"
-		# httpd service, run as the http user (uid 33, from filesystem)
+		# httpd service, run as the http user (uid 33, from filesystem).
 		install -m644 examples/80-httpd.conf "$ROOT/etc/gssproxy/80-httpd.conf"
 		sed -i -e "s:euid = apache:euid = http:" "$ROOT/etc/gssproxy/80-httpd.conf"
 
-		# Replay cache (Arch Linux FS#51574)
+		# Replay cache (Arch Linux FS#51574).
 		install -m700 -d "$ROOT/var/lib/gssproxy/rcache"
 	]],
-		opts
+		{ SRC = src }
 	)
-
-	zlicense("gssproxy-" .. version .. "/COPYING")
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/gssproxy" --version]], opts)
+	-- Arch Linux's check: the GSSAPI mechanism module loads (dlopen with
+	-- all its symbols resolved). Then the staged daemon, its configuration
+	-- files, the mechanism's registration and the patched systemd unit.
+	sh.run([[make -C "$SRC" test_proxymech]], { SRC = src })
+	sh.run([[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		"$ROOT/usr/bin/gssproxy" --version
+		test -f "$ROOT/usr/lib/gssproxy/proxymech.so"
+		grep -q 'proxymech.so' "$ROOT/etc/gss/mech.d/proxymech.conf"
+		grep -q 'euid = http' "$ROOT/etc/gssproxy/80-httpd.conf"
+		grep -q '^\[gssproxy\]' "$ROOT/etc/gssproxy/gssproxy.conf"
+		u="$ROOT/usr/lib/systemd/system/gssproxy.service"
+		grep -q 'CAP_SYS_PTRACE' "$u"
+		if grep -q '^PrivateNetwork=yes' "$u"; then exit 1; fi
+		test -d "$ROOT/var/lib/gssproxy/rcache"
+	]])
 	return true
 end

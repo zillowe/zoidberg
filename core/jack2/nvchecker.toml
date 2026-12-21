@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[jack2]
+source = "github"
+github = "jackaudio/jack2"
+use_latest_release = true
+prefix = "v"

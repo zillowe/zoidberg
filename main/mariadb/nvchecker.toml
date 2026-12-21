@@ -1,0 +1,5 @@
+# Upstream releases (MariaDB's release archive).
+[mariadb]
+source = "regex"
+url = "https://archive.mariadb.org/"
+regex = 'mariadb-(\d+\.\d+\.\d+)/'

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[python-systemd]
+source = "github"
+github = "systemd/python-systemd"
+use_max_tag = true
+prefix = "v"

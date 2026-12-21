@@ -118,6 +118,21 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/tmux" -V | grep -qx "tmux $VER"]], opts)
+	-- The staged tmux starts a detached session on a server of its own, lists
+	-- it, runs a command in it and stops the server.
+	cmd(
+		[=[
+		T="$ROOT/usr/bin/tmux"
+		"$T" -V | grep -qx "tmux $VER"
+		# A short socket path (sockets are limited to about 108 bytes).
+		d="$(mktemp -d /tmp/zoi-tmux.XXXXXX)"
+		"$T" -S "$d/s" -f /dev/null new-session -d -s zoi 'sleep 30'
+		test "$("$T" -S "$d/s" list-sessions -F '#{session_name}')" = zoi
+		"$T" -S "$d/s" display-message -p -t zoi '#{session_windows}' | grep -qx 1
+		"$T" -S "$d/s" kill-server
+		rm -rf "$d"
+	]=],
+		opts
+	)
 	return true
 end

@@ -1,0 +1,45 @@
+Shared libraries that ONNX Runtime can link: when BUILD_SHARED_LIBS is on,
+libonnx links libonnx_proto instead of carrying a second copy of the
+generated protobuf code, exports every symbol (ONNX Runtime uses internals
+that are not marked ONNX_API; Debian drops the hidden visibility for the
+same reason, dont_hide_symbols.patch), and both libraries get the full
+ONNX version as soname (as Fedora's 0001-Build-shared-libraries.patch).
+The static build (the Python module's) is unchanged.
+Zoidberg-specific; applies on top of 0001.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -565,7 +565,14 @@
+ 
+ # Core library. Hand-written sources come from target_sources(onnx ...) in the
+ # subdirectories; the protobuf objects are pulled in from onnx_proto.
+-add_library(onnx $<TARGET_OBJECTS:onnx_proto>)
++if(BUILD_SHARED_LIBS)
++  # Zoidberg: a shared libonnx links libonnx_proto instead of carrying a
++  # second copy of the generated protobuf code.
++  add_library(onnx)
++  target_link_libraries(onnx PUBLIC onnx_proto)
++else()
++  add_library(onnx $<TARGET_OBJECTS:onnx_proto>)
++endif()
+ if(ONNX_MINIMAL_BUILD)
+     message(STATUS "Configuring ONNX minimal build")
+     # ORT's minimal/WebAssembly builds only need ONNX's type utilities and the
+@@ -584,7 +591,16 @@
+     add_subdirectory(onnx)
+ endif()
+ add_dependencies(onnx onnx_proto)
+-set_target_properties(onnx PROPERTIES CXX_VISIBILITY_PRESET hidden)
++if(BUILD_SHARED_LIBS)
++  # Zoidberg: ONNX Runtime uses ONNX internals that are not marked ONNX_API,
++  # so a shared libonnx exports every symbol (as Debian's), and both
++  # libraries get the full ONNX version as their soname (as Fedora's): ONNX
++  # promises no ABI stability between releases.
++  set_target_properties(onnx onnx_proto PROPERTIES
++    VERSION ${ONNX_VERSION} SOVERSION ${ONNX_VERSION})
++else()
++  set_target_properties(onnx PROPERTIES CXX_VISIBILITY_PRESET hidden)
++endif()
+ add_onnx_global_defines(onnx)
+ 
+ if(ONNX_BUILD_PYTHON)

@@ -131,6 +131,17 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/lsusb" --version | grep -q "$VER"]], opts)
+	-- Listing USB devices needs them (a build container may have none, or
+	-- no /sys/bus/usb). The staged tools are checked: lsusb's version,
+	-- usbreset (as Arch Linux installs it), and the usb-devices script.
+	cmd(
+		[[
+		B="$ROOT/usr/bin"
+		"$B/lsusb" --version | grep -qF "$VER"
+		test -x "$B/usbreset"
+		sh -n "$B/usb-devices"
+	]],
+		opts
+	)
 	return true
 end

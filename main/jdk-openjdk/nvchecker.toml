@@ -1,0 +1,8 @@
+# OpenJDK 25 updates (GitHub tags of jdk25u, GA builds jdk-25.0.x+N).
+[jdk-openjdk]
+source = "github"
+github = "openjdk/jdk25u"
+use_max_tag = true
+include_regex = '^jdk-25\.[\d.]+\+\d+$'
+from_pattern = '^jdk-([\d.]+)\+\d+$'
+to_pattern = '\1'

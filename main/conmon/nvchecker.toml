@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[conmon]
+source = "github"
+github = "containers/conmon"
+use_latest_release = true
+prefix = "v"

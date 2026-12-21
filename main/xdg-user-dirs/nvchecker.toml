@@ -1,0 +1,5 @@
+# Upstream releases (the download directory).
+[xdg-user-dirs]
+source = "regex"
+url = "https://user-dirs.freedesktop.org/releases/"
+regex = 'xdg-user-dirs-([\d.]+)\.tar\.xz'

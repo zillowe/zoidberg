@@ -1,0 +1,5 @@
+# Upstream releases (the fc-solve download directory, as 6.16.0).
+[freecell-solver]
+source = "regex"
+url = "https://fc-solve.shlomifish.org/downloads/fc-solve/"
+regex = 'freecell-solver-(\d+\.\d+\.\d+)\.tar\.xz'

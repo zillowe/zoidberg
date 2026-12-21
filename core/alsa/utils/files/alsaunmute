@@ -1,0 +1,10 @@
+#!/bin/sh
+# Rocky Linux's alsaunmute: sets every sound card up with alsactl init (the
+# default levels, unmuted), with alsactl's own small configuration. Paths
+# are those of this installation (Rocky Linux moves the init files to
+# /lib/alsa/init).
+
+exec /usr/bin/alsactl \
+  -E ALSA_CONFIG_PATH=/etc/alsa/alsactl.conf \
+  --initfile=/usr/share/alsa/init/00main \
+  init

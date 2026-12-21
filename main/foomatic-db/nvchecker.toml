@@ -1,0 +1,5 @@
+# OpenPrinting's dated snapshots of the database (foomatic-db-4.0-<date>).
+[foomatic-db]
+source = "regex"
+url = "https://www.openprinting.org/download/foomatic/"
+regex = 'foomatic-db-4\.0-(\d{8})\.tar\.gz'

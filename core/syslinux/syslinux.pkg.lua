@@ -11,7 +11,7 @@ metadata({
 	name = "syslinux",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Collection of boot loaders that boot from FAT, ext2/3/4 and btrfs filesystems, from CDs and via PXE",
 	website = "https://www.syslinux.org/",
@@ -71,13 +71,23 @@ dependencies({
 		},
 	},
 	runtime = {
-		-- Arch Linux's other optional dependencies are not packaged yet:
-		-- mtools (mkdiskimage, syslinux on FAT images), gptfdisk (GPT),
-		-- perl-crypt-passwdmd5 (md5pass) and perl-digest-sha1 (sha1pass).
+		-- Arch Linux's optional dependencies, except perl-digest-sha1 (for
+		-- sha1pass in Arch's list): sha1pass uses Digest::SHA, which is
+		-- part of Perl, not Digest::SHA1.
 		optional = {
+			"zoi:@core/perl/crypt-passwdmd5: For md5pass",
+			"zoi:@core/mtools: For mkdiskimage and syslinux on FAT images",
+			"zoi:@core/gptfdisk: For GPT support",
 			"zoi:@core/util-linux: For isohybrid",
 			"zoi:@core/efibootmgr: For EFI support",
 			"zoi:@core/dosfstools: For EFI support",
+		},
+	},
+	-- md5pass, run by test() (as is sha1pass)
+	test = {
+		required = {
+			"zoi:@core/perl",
+			"zoi:@core/perl/crypt-passwdmd5",
 		},
 	},
 })
@@ -221,6 +231,16 @@ function test()
 		"$ROOT/usr/bin/syslinux" --version
 		test -f "$ROOT/usr/lib/syslinux/bios/ldlinux.c32"
 		test -f "$ROOT/usr/lib/syslinux/efi64/syslinux.efi"
+		# The MBR boot code fits the 440 bytes before the partition table.
+		for m in mbr gptmbr; do
+			size="$(stat -c %s "$ROOT/usr/lib/syslinux/bios/$m.bin")"
+			test "$size" -gt 0 && test "$size" -le 440
+		done
+		test -x "$ROOT/usr/bin/extlinux"
+		bash -n "$ROOT/usr/bin/syslinux-install_update"
+		# The password hashers (md5pass with its optional Perl module).
+		perl "$ROOT/usr/bin/md5pass" zoi saltsalt | grep -q '^\$1\$saltsalt\$'
+		perl "$ROOT/usr/bin/sha1pass" zoi saltsalt | grep -q '^\$4\$saltsalt\$'
 	]],
 		opts
 	)

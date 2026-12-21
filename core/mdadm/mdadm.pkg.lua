@@ -111,6 +111,34 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/mdadm" --version]], opts)
+	-- Upstream's tests need root, loop devices and the kernel's md driver,
+	-- which a build sandbox does not offer. This checks the staged files:
+	-- the version, the udev rules and units with the install paths filled
+	-- in, and the shutdown and mdcheck scripts.
+	cmd(
+		[[
+		"$ROOT/usr/bin/mdadm" --version 2>&1 | grep -qF "mdadm - v$VER"
+		test -x "$ROOT/usr/bin/mdmon"
+		test -x "$ROOT/usr/bin/raid6check"
+		rules="$ROOT/usr/lib/udev/rules.d"
+		for r in 01-md-raid-creating 63-md-raid-arrays 64-md-raid-assembly; do
+			test -f "$rules/$r.rules"
+		done
+		units="$ROOT/usr/lib/systemd/system"
+		for u in mdmonitor.service mdmon@.service mdcheck_start.timer mdadm-last-resort@.service; do
+			test -f "$units/$u"
+		done
+		if grep -l 'BINDIR\|MISCDIR' "$rules"/*.rules "$units"/md*; then
+			echo "unsubstituted install paths" >&2
+			exit 1
+		fi
+		grep -q '/usr/bin/mdadm' "$rules/64-md-raid-assembly.rules"
+		test -x "$ROOT/usr/lib/systemd/system-shutdown/mdadm.shutdown"
+		sh -n "$ROOT/usr/lib/systemd/system-shutdown/mdadm.shutdown"
+		test -x "$ROOT/usr/share/mdadm/mdcheck"
+		test -f "$ROOT/etc/mdadm.conf"
+	]],
+		opts
+	)
 	return true
 end
