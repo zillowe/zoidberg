@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v6.33.0).
+[kde-kstatusnotifieritem]
+source = "git"
+git = "https://invent.kde.org/frameworks/kstatusnotifieritem.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"
