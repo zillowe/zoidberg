@@ -1,0 +1,14 @@
+name: gdk-pixbuf-remove-loaders-cache
+description: Removing GDK-Pixbuf loader cache...
+platforms: ["linux"]
+# Arch Linux triggers on the removal of the gdk-pixbuf2 package; here the
+# trigger is gdk-pixbuf-query-loaders, which only the main sub-package
+# installs.
+trigger:
+  paths:
+    - "${usrroot}/usr/bin/gdk-pixbuf-query-loaders"
+  operation: ["remove"]
+action:
+  when: PreTransaction
+  exec: |
+    rm -f /usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache

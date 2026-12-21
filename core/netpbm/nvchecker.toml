@@ -1,0 +1,5 @@
+# The super_stable series Arch Linux builds (SourceForge).
+[netpbm]
+source = "regex"
+url = "https://sourceforge.net/projects/netpbm/files/super_stable/"
+regex = 'super_stable/(10\.86\.\d+)/'
