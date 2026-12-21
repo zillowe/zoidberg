@@ -1,0 +1,7 @@
+# Upstream releases (git tags, as v6.8.4; x.y.80 and later are betas).
+[kde-plasma-sdk]
+source = "git"
+git = "https://invent.kde.org/plasma/plasma-sdk.git"
+include_regex = 'v\d+\.\d+\.\d+'
+exclude_regex = 'v\d+\.\d+\.(8|9)\d'
+prefix = "v"

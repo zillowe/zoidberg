@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v9.2.0).
+[kde-digikam]
+source = "git"
+git = "https://invent.kde.org/graphics/digikam.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

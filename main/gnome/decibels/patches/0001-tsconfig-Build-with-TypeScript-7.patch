@@ -1,0 +1,37 @@
+From: Zillowe Foundation <contact@zillowe.qzz.io>
+Subject: [PATCH] tsconfig: Build with TypeScript 7
+
+TypeScript 7 removed "baseUrl" and the node10 module resolution
+("moduleResolution": "node"). Resolve modules as a bundler does, and map
+the bare module names of the gi-types definitions ("gtk4", "adw1", ...),
+which the old "*" paths entry resolved against baseUrl, to their files
+with paths relative to this file. "rootDir" keeps the compiled files
+directly in the output directory (TypeScript 6 and later default it to
+the directory of tsconfig.json, which would add a src/ level).
+
+Upstream's main branch replaced gi-types with ts-for-gir's @girs npm
+packages (35361382), which cannot be used offline, so this is a
+standalone change for 49.6.1.
+---
+--- a/tsconfig.json	2026-12-18 22:34:09.183767359 +0300
++++ b/tsconfig.json	2026-12-18 22:34:09.205797554 +0300
+@@ -7,15 +7,14 @@
+     ],
+     "allowJs": true,
+     "checkJs": true,
++    "rootDir": "src",
+     "outDir": "_build/tsc-out",
+     "strict": true,
+-    "moduleResolution": "node",
+-    "baseUrl": ".",
++    "moduleResolution": "bundler",
+     "paths": {
+       "*": [
+-        "*",
+-        "types",
+-        "gi-types"
++        "./gi-types/*",
++        "./types/*"
+       ]
+     },
+     "typeRoots": [
