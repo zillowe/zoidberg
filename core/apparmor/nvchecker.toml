@@ -1,0 +1,7 @@
+# Upstream releases (git tags).
+[apparmor]
+source = "gitlab"
+gitlab = "apparmor/apparmor"
+use_max_tag = true
+prefix = "v"
+include_regex = 'v\d+\.\d+\.\d+'
