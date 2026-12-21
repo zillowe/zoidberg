@@ -64,6 +64,8 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gcc",
+					-- the test suite's UTF-8 locales
+					"zoi:@core/glibc:locales",
 					"zoi:@core/make",
 					"zoi:@core/ncurses",
 					"zoi:@core/perl",
@@ -92,6 +94,8 @@ function build()
 	cmd(
 		[[
 		cd "texinfo-$VER"
+		# xsubpp, for the Perl extension modules
+		export PATH="$PATH:/usr/bin/core_perl"
 		./configure --prefix=/usr
 		make -j"$(nproc)"
 	]],
@@ -119,7 +123,11 @@ function test()
 	-- from /usr/share/texinfo, so it is not run from the staged root.
 	cmd(
 		[[
-		make -C "texinfo-$VER" check
+		export PATH="$PATH:/usr/bin/core_perl"
+		make -C "texinfo-$VER" check || {
+			find "texinfo-$VER" -name test-suite.log -exec grep -l '^FAIL' {} + | xargs -r tail -n 150
+			exit 1
+		}
 		test -x "$ROOT/usr/bin/makeinfo"
 		test -x "$ROOT/usr/bin/install-info"
 	]],

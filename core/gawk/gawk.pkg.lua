@@ -64,6 +64,8 @@ dependencies({
 				required = {
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
+					-- the test suite's UTF-8 locales
+					"zoi:@core/glibc:locales",
 					"zoi:@core/gmp",
 					"zoi:@core/make",
 					"zoi:@core/mpfr",

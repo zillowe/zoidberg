@@ -239,7 +239,17 @@ function test(args)
 		-- differences in its output, some of them expected where locales
 		-- are missing, without failing). Then the staged shell: its
 		-- version, the paths built in, and a loadable builtin.
-		autotools.check(src)
+		-- Its output goes to a file: parts of it are not UTF-8, which Zoi
+		-- does not accept from a command.
+		sh.run(
+			[[
+			make -C "$SRC" check > check.log 2>&1 || {
+				tail -n 100 check.log | LC_ALL=C tr -cd '\11\12\40-\176'
+				exit 1
+			}
+		]],
+			{ SRC = src }
+		)
 		sh.run(
 			[[
 			b="$ROOT/usr/bin/bash"

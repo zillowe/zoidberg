@@ -43,7 +43,10 @@ metadata({
 		-- runs (as Arch Linux fetches them). The hash matches Arch's
 		-- PKGBUILD (sha512).
 		{
-			url = "https://speleotrove.com/decimal/dectest.zip",
+			url = {
+				"https://speleotrove.com/decimal/dectest.zip",
+				"https://distfiles.gentoo.org/distfiles/a5/dectest.zip",
+			},
 			sha512 = "05f9d12aec1ebfc9ca211b01705b41c5cd1bbc54d9aa6c4799b40fb3ab1835433fd1a277735d26d2530c3793c58b107b3abb1c31f64340e5e9d7856d92c821cf",
 			extract = "dectest",
 		},

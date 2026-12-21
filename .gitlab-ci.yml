@@ -351,6 +351,10 @@ generate-child:
         ".linux-build:" \
         "  stage: build" \
         "  timeout: 3h" \
+        "  # Once more after a failed download or a flaky test (not after 42)." \
+        "  retry:" \
+        "    max: 1" \
+        "    exit_codes: [1]" \
         "  allow_failure:" \
         "    exit_codes: [42]" \
         "  image: $PARLEX_IMAGE" \

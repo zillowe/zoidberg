@@ -96,7 +96,9 @@ end
 function test()
 	-- Upstream's test suite, as Arch Linux runs it; then the staged flex
 	-- (and lex) makes a scanner that counts words.
-	autotools.check(src)
+	-- yyinput_eof_c99.l uses its yywrap() before declaring it, an error
+	-- since GCC 14.
+	autotools.check(src, { "CFLAGS=-g -O2 -Wno-error=implicit-function-declaration" })
 	sh.run(
 		[[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"

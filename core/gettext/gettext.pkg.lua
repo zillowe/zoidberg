@@ -127,6 +127,7 @@ function build()
 	autotools.configure(src, {
 		"--libexecdir=/usr/lib",
 		"--enable-nls",
+		"--enable-silent-rules",
 		"--with-xz",
 		"--without-included-gettext",
 		"--without-included-libunistring",
@@ -134,7 +135,9 @@ function build()
 	for _, dir in ipairs({ "gettext-tools", "gettext-runtime", "gettext-runtime/libasprintf" }) do
 		autotools.as_needed(src .. "/" .. dir)
 	end
-	autotools.make(src)
+	-- Quiet (V=0): the full command lines run past the 4 MiB CI job log,
+	-- hiding any error.
+	autotools.make(src, { "V=0" })
 end
 
 function package()
@@ -164,7 +167,16 @@ function test()
 	-- the staged tools end to end: xgettext extracts a message from C,
 	-- msgfmt compiles a translation and msgunfmt reads it back, ngettext
 	-- picks plural forms, envsubst substitutes.
-	autotools.check(src)
+	sh.run(
+		[[
+		make -C "$SRC" -j"$(nproc)" check V=0 > check.log 2>&1 || {
+			grep -aE '^(FAIL|ERROR|make.*Error)|error:' check.log | head -n 60 | LC_ALL=C tr -cd '\11\12\40-\176'
+			find "$SRC" -name test-suite.log -exec grep -l '^FAIL' {} + | xargs -r tail -n 100 | LC_ALL=C tr -cd '\11\12\40-\176'
+			exit 1
+		}
+	]],
+		{ SRC = src }
+	)
 	sh.run([[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib" PATH="$ROOT/usr/bin:$PATH"
 		w="$(mktemp -d "$PWD/gettext-test.XXXXXX")"

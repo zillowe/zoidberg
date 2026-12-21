@@ -119,9 +119,9 @@ function package(args)
 	if sub == "python" then
 		files.keep({ "usr/lib/python3*" })
 	else
+		-- libxml.m4, the autoconf macro, is no longer in upstream's tarball:
+		-- programs find libxml2 with pkg-config.
 		files.remove({ "usr/lib/python3*" })
-		-- As Arch Linux: the autoconf macro for programs using libxml2.
-		sh.run([[install -Dm644 "$SRC/libxml.m4" -t "$ROOT/usr/share/aclocal"]], { SRC = src })
 	end
 	zlicense(src .. "/Copyright")
 end

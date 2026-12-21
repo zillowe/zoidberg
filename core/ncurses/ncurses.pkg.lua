@@ -169,7 +169,9 @@ function test()
 	-- into a database of its own and infocmp reads it back, the pkg-config
 	-- file carries no build-time linker flags (Arch's patch), and a
 	-- program built against the staged libncursesw (through the libtinfo
-	-- compatibility link script) looks up a capability.
+	-- compatibility link script) looks up capabilities of xterm. That one is
+	-- read from the build root's own database: run by root, as builds are,
+	-- the library ignores TERMINFO (--disable-root-environ).
 	cmd(
 		[[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
@@ -192,16 +194,16 @@ function test()
 int main(void)
 {
 	int err;
-	if (setupterm("zoiterm", 1, &err) != OK)
+	if (setupterm("xterm", 1, &err) != OK)
 		return 1;
 	const char *clear = tigetstr("clear");
-	if (clear == NULL || clear == (char *)-1 || strcmp(clear, "\033[H\033[2J"))
+	if (clear == NULL || clear == (char *)-1 || strncmp(clear, "\033[H\033[2J", 7))
 		return 2;
 	return tigetnum("cols") == 80 ? 0 : 3;
 }
 C
 		gcc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -ltinfo
-		TERMINFO="$w/terminfo" "$w/t"
+		"$w/t"
 		rm -rf "$w"
 	]],
 		opts

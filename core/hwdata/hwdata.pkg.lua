@@ -80,7 +80,7 @@ function test()
 		cd "$SRC"
 		python3 ./check-pci-ids.py
 		for f in pci.ids usb.ids oui.txt iab.txt pnp.ids; do
-			iconv -f UTF-8 "$f" > /dev/null
+			iconv -f UTF-8 -t UTF-8 "$f" > /dev/null
 		done
 		d="$ROOT/usr/share/hwdata"
 		for f in pci.ids usb.ids oui.txt iab.txt pnp.ids; do

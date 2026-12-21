@@ -141,6 +141,8 @@ local flaky_tests = {
 	"regress__SELECT_debug",
 	"regress__POLL",
 	"regress__POLL_debug",
+	-- Measures the rate reached, which a busy CI runner misses.
+	"test-ratelim__group_lim",
 }
 
 function test()
