@@ -1,15 +1,25 @@
 local version = ZOI.VERSION or "2.44"
-local sha512 = "963dc0275f7738653379909b64ee32e28f13cca77440f2cf9bd0ab82cb183f6cd1f7376d25cc5442de69b972713bd81bf0e38dbcca9b2a4d6649843e76fd50a5"
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+local sha512 =
+	"963dc0275f7738653379909b64ee32e28f13cca77440f2cf9bd0ab82cb183f6cd1f7376d25cc5442de69b972713bd81bf0e38dbcca9b2a4d6649843e76fd50a5"
 -- Release signing key (Andreas K. Huettel, glibc release manager), from
 -- upstream's published location https://www.akhuettel.de/key-atwork.txt (the
 -- key Gentoo's sec-keys/openpgp-keys-glibc verifies releases with).
 local signing_key = "35B17DF5752577CA0C541CEB94BFDF4484AD142F"
 
+-- As Arch Linux builds it (glibc and glibc-locales; no lib32-glibc), from
+-- the 2.44 release plus the release/2.44/master branch (patches/0001; Arch
+-- builds the same branch from git, 12 commits behind). Rocky Linux ships
+-- 2.39 with Red Hat's backports; every CVE fix it carries for 2026 is in
+-- 2.44 or in patches/0001, and its build options (bind-now, stack
+-- protector, fortify source, CET) are Arch's too.
+
 metadata({
 	name = "glibc",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	-- The dynamic loader, libc and libthread_db keep their symbols and debug
 	-- info: valgrind needs the loader's symbols and gdb needs libthread_db's
 	-- to debug threads.
@@ -66,6 +76,12 @@ metadata({
 		hints = { dnf = "glibc", apt = "libc6", pacman = "glibc", zypper = "glibc" },
 	},
 	zsa = false,
+	-- As Arch Linux: _FORTIFY_SOURCE breaks building glibc's own test
+	-- suite and is not needed for the libraries (--enable-fortify-source
+	-- builds the fortified functions).
+	build_flags = {
+		cflags = { remove = { "-Wp,-D_FORTIFY_SOURCE=3" } },
+	},
 	-- Parlex builds no 32-bit (multilib) glibc (Arch Linux's lib32-glibc).
 	sub_packages = { "main", "locales" },
 	main_subs = { "main" },
@@ -105,6 +121,8 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/diffutils",
 					"zoi:@core/perl",
+					-- hardlink, for the locales
+					"zoi:@core/util-linux",
 				},
 			},
 		},
@@ -129,169 +147,152 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "glibc-" .. version
 
 function prepare()
-	cmd(
-		[[
-		# prepare() runs again for every sub-package in the same build
-		# directory; the tree is unpacked and patched only once.
-		if [ -f "glibc-$VER/.zoi-prepared" ]; then
-			exit 0
-		fi
-		cd "glibc-$VER"
-		# Fixes from the release/2.44/master branch made after the release
-		patch -Np1 -i "$PKGLUADIR/patches/0001-backports-from-release-2.44-master.patch"
-		# The patch updates these configure scripts together with their
-		# configure.ac; keep the scripts newer so make never reruns autoconf.
-		touch sysdeps/ieee754/ldbl-opt/configure \
-			sysdeps/unix/sysv/linux/powerpc/configure
-		touch .zoi-prepared
-		cd ..
-		mkdir -p glibc-build locales
-	]],
-		opts
-	)
+	once.run("prepared", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			# Fixes from the release/2.44/master branch made after the
+			# release.
+			patch -Np1 -i "$PKGLUADIR/patches/0001-backports-from-release-2.44-master.patch"
+			# The patch updates these configure scripts together with their
+			# configure.ac; keep the scripts newer so make never reruns
+			# autoconf.
+			touch sysdeps/ieee754/ldbl-opt/configure \
+				sysdeps/unix/sysv/linux/powerpc/configure
+			cd ..
+			mkdir -p glibc-build locales
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function build()
-	-- build() runs again for every sub-package in the same build directory;
-	-- the first run builds everything, the later ones have nothing to do.
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
-		return
-	end
-	cmd(
-		[[
-		_configure_flags=(
-			--prefix=/usr
-			--with-headers=/usr/include
-			--with-bugurl=https://gitlab.com/zillowe/zillwen/zusty/zoidberg/-/work_items
-			--enable-bind-now
-			--enable-fortify-source
-			--enable-kernel=4.4
-			--enable-multi-arch
-			--enable-stack-protector=strong
-			--enable-systemtap
-			--disable-nscd
-			--disable-profile
-			--disable-werror
-			# memusagestat would link libgd/libpng, which ZoiOS does not ship.
-			--without-gd
+	-- Arch Linux's options. memusagestat is not built (--without-gd):
+	-- Zoidberg has no gd. -Wp,-D_FORTIFY_SOURCE=3 is taken out of CFLAGS by
+	-- build_flags, as Arch Linux does in build().
+	once.run("built", function()
+		sh.run(
+			[[
+			cd glibc-build
+			cat > configparms <<'EOF'
+slibdir=/usr/lib
+rtlddir=/usr/lib
+sbindir=/usr/bin
+rootsbindir=/usr/bin
+EOF
+			"../$SRC/configure" \
+				--prefix=/usr \
+				--libdir=/usr/lib \
+				--libexecdir=/usr/lib \
+				--with-headers=/usr/include \
+				--with-bugurl=https://gitlab.com/zillowe/zillwen/zusty/zoidberg/-/work_items \
+				--enable-bind-now \
+				--enable-cet \
+				--enable-fortify-source \
+				--enable-kernel=4.4 \
+				--enable-multi-arch \
+				--enable-sframe \
+				--enable-stack-protector=strong \
+				--enable-systemtap \
+				--disable-nscd \
+				--disable-profile \
+				--disable-werror \
+				--without-gd
+			make -O -j"$(nproc)"
+			# The Info manual, built here for reproducibility (as Arch Linux).
+			make info
+			cd ..
+
+			# Every supported locale, compiled here rather than at install
+			# time, for the locales sub-package (and C.UTF-8 for glibc).
+			make -C "$SRC/localedata" objdir="$PWD/glibc-build" \
+				DESTDIR="$PWD/locales" install-locale-files
+		]],
+			{ SRC = src }
 		)
-
-		CFLAGS="${CFLAGS/-Wp,-D_FORTIFY_SOURCE=3/}"
-
-		# 64-bit build
-		cd glibc-build
-		echo "slibdir=/usr/lib" >> configparms
-		echo "rtlddir=/usr/lib" >> configparms
-		echo "sbindir=/usr/bin" >> configparms
-		echo "rootsbindir=/usr/bin" >> configparms
-
-		../glibc-$VER/configure \
-			--libdir=/usr/lib \
-			--libexecdir=/usr/lib \
-			--enable-cet \
-			--enable-sframe \
-			"${_configure_flags[@]}"
-
-		make -O -j"$(nproc)"
-		make info
-		cd ..
-
-		# Pregenerate locales
-		make -C "glibc-$VER/localedata" objdir="$(pwd)/glibc-build" \
-			DESTDIR="$(pwd)/locales" install-locale-files
-		touch "$BUILD_DIR/.zoi-built"
-	]],
-		opts
-	)
+	end)
 end
 
 function package(args)
 	local sub = (args and args.sub) or "main"
 
-	if sub == "main" or sub == "" then
-		cmd(
-			[[
+	if sub == "locales" then
+		sh.run([[
 			mkdir -p "$ROOT"
-
+			cp -a locales/. "$ROOT/"
+			rm -r "$ROOT/usr/lib/locale/C.utf8"
+			# The locales share most of their files: hard links, as Arch
+			# Linux.
+			hardlink -c "$ROOT/usr/lib/locale"
+		]])
+	else
+		sh.run(
+			[[
 			make -C glibc-build DESTDIR="$ROOT" install
-			# The Info index is generated on the target, never shipped.
-			rm -f "$ROOT/usr/share/info/dir"
-			rm -f "$ROOT/etc/ld.so.cache"
+			# The Info index is generated on the target, never shipped; the
+			# loader cache is made there by the ldconfig hook.
+			rm -f "$ROOT/usr/share/info/dir" "$ROOT/etc/ld.so.cache"
+			# Shipped by tzdata.
 			rm -f "$ROOT"/usr/bin/{tzselect,zdump,zic}
 
-			mkdir -p "$ROOT/usr/lib/locale" "$ROOT/etc/tunables.conf.d" "$ROOT/usr/share/i18n" "$ROOT/usr/include/sys"
+			cd "$SRC"
+			install -dm755 "$ROOT/usr/lib/locale" "$ROOT/etc/locale.gen.d"
+			install -m644 posix/gai.conf "$ROOT/etc/gai.conf"
 
-			# Gai configuration
-			install -m644 "glibc-$VER/posix/gai.conf" "$ROOT/etc/gai.conf"
-
-			# locale-gen utility and locale.gen definition
-			install -m755 "${PKGLUADIR}/files/locale-gen" "$ROOT/usr/bin/locale-gen"
-			install -m644 "${PKGLUADIR}/files/locale.gen.txt" "$ROOT/etc/locale.gen"
+			# locale-gen and /etc/locale.gen (Arch Linux's), listing every
+			# supported locale, commented out; drop-ins go in
+			# /etc/locale.gen.d.
+			install -m755 "$PKGLUADIR/files/locale-gen" "$ROOT/usr/bin/locale-gen"
+			install -m644 "$PKGLUADIR/files/locale.gen.txt" "$ROOT/etc/locale.gen"
 			sed -e '1,3d' -e 's|/| |g' -e 's|\\| |g' -e 's|^|#|g' \
-				"glibc-$VER/localedata/SUPPORTED" >> "$ROOT/etc/locale.gen"
-
+				localedata/SUPPORTED >> "$ROOT/etc/locale.gen"
 			sed -e '1,3d' -e 's|/| |g' -e 's| \\||g' \
-				"glibc-$VER/localedata/SUPPORTED" > "$ROOT/usr/share/i18n/SUPPORTED"
+				localedata/SUPPORTED > "$ROOT/usr/share/i18n/SUPPORTED"
 
-			# Always include C.utf8
-			cp -r locales/usr/lib/locale/C.utf8 "$ROOT/usr/lib/locale/C.utf8"
+			# C.UTF-8 is always available, as Arch Linux.
+			cp -r ../locales/usr/lib/locale/C.utf8 -t "$ROOT/usr/lib/locale"
 			sed -i '/#C\.UTF-8 /d' "$ROOT/etc/locale.gen"
 
-			# SDT tracing headers
-			install -m644 "${PKGLUADIR}/files/sdt.h" "$ROOT/usr/include/sys/sdt.h"
-			install -m644 "${PKGLUADIR}/files/sdt-config.h" "$ROOT/usr/include/sys/sdt-config.h"
+			# SystemTap tracing probes (libstdc++ uses them for exceptions,
+			# which gdb's catch command reads).
+			install -Dm644 "$PKGLUADIR/files/sdt.h" "$ROOT/usr/include/sys/sdt.h"
+			install -Dm644 "$PKGLUADIR/files/sdt-config.h" "$ROOT/usr/include/sys/sdt-config.h"
 
-			# Tunables
-			install -m644 "${PKGLUADIR}/files/tunables.conf" "$ROOT/etc/tunables.conf"
-			install -m644 "${PKGLUADIR}/files/shstk.conf" "$ROOT/etc/tunables.conf.d/shstk.conf"
+			# Tunables.
+			install -Dm644 "$PKGLUADIR/files/tunables.conf" -t "$ROOT/etc/"
+			install -Dm644 "$PKGLUADIR/files/shstk.conf" -t "$ROOT/etc/tunables.conf.d/"
 
-			# No lib64/ here: @core/filesystem makes /lib64 a symlink to usr/lib,
-			# so /lib64/ld-linux-x86-64.so.2 already resolves to the real loader.
-			# Shipping lib64/ld-linux-x86-64.so.2 -> ../usr/lib/... wrote that
-			# symlink through /lib64 onto the loader itself, breaking every
-			# program in the system.
+			# No lib64/ here: @core/filesystem makes /lib64 a symlink to
+			# usr/lib, so /lib64/ld-linux-x86-64.so.2 already resolves to
+			# the real loader. Shipping lib64/ld-linux-x86-64.so.2 ->
+			# ../usr/lib/... wrote that symlink through /lib64 onto the
+			# loader itself, breaking every program in the system.
+			# (/etc/nsswitch.conf is @core/filesystem's, as Arch Linux.)
 		]],
-			opts
+			{ SRC = src }
 		)
 
-		zcp("${pkgluadir}/hooks/locale-gen.hook.yaml", "${pkgstore}/hooks/glibc-locale-gen.hook.yaml")
-		zcp(
-			"${pkgluadir}/hooks/remove-locale-archive.hook.yaml",
-			"${pkgstore}/hooks/glibc-remove-locale-archive.hook.yaml"
-		)
-		zcp("${pkgluadir}/hooks/ldconfig.hook.yaml", "${pkgstore}/hooks/glibc-ldconfig.hook.yaml")
-		zcp(
-			"${pkgluadir}/hooks/remove-ldconfig-cache.hook.yaml",
-			"${pkgstore}/hooks/glibc-remove-ldconfig-cache.hook.yaml"
-		)
-		zcp("${pkgluadir}/hooks/iconvconfig.hook.yaml", "${pkgstore}/hooks/glibc-iconvconfig.hook.yaml")
-		zcp(
-			"${pkgluadir}/hooks/remove-iconvconfig-cache.hook.yaml",
-			"${pkgstore}/hooks/glibc-remove-iconvconfig-cache.hook.yaml"
-		)
-
-	elseif sub == "locales" then
-		cmd(
-			[[
-			mkdir -p "$ROOT/usr/lib/locale"
-
-			if [ -d locales/usr/lib/locale ]; then
-				cp -r locales/usr/lib/locale/* "$ROOT/usr/lib/locale/"
-				rm -rf "$ROOT/usr/lib/locale/C.utf8"
-			fi
-		]],
-			opts
-		)
+		-- Arch Linux's pacman hooks: locale-gen when glibc or the locale
+		-- configuration changes, the loader and iconv caches, and their
+		-- removal with glibc.
+		for _, hook in ipairs({
+			"locale-gen",
+			"remove-locale-archive",
+			"ldconfig",
+			"remove-ldconfig-cache",
+			"iconvconfig",
+			"remove-iconvconfig-cache",
+		}) do
+			zcp("${pkgluadir}/hooks/" .. hook .. ".hook.yaml", "${pkgstore}/hooks/glibc-" .. hook .. ".hook.yaml")
+		end
 	end
 
 	-- Every sub-package gets its own copy (sub-packages never share files).
 	-- LICENSES holds the notices for the parts under other licenses.
-	local src = "glibc-" .. version
 	zlicense(src .. "/COPYINGv2")
 	zlicense(src .. "/COPYINGv3")
 	zlicense(src .. "/COPYING.LIB")
@@ -299,15 +300,105 @@ function package(args)
 	zlicense(src .. "/LICENSES")
 end
 
-function test()
-	-- The staged binaries would mix with the build host's glibc.
-	cmd(
+-- Tests Arch Linux skips: they need system calls its build container
+-- filters (clock, memlock, pkey) or a debugger attaching to a process, and
+-- the same holds in Zoi's build sandbox. Removed from upstream's lists, by
+-- test name and the Makefile that lists it, as Arch Linux does.
+local skipped_tests = {
+	{ "tst-ldconfig-cache", "elf/Makefile" },
+	{ "tst-pthread-gdb-attach", "nptl/Makefile" },
+	{ "tst-pthread-gdb-attach-static", "nptl/Makefile" },
+	{ "test-errno-linux", "sysdeps/unix/sysv/linux/Makefile" },
+	{ "tst-mlock2", "sysdeps/unix/sysv/linux/Makefile" },
+	{ "tst-ntp_gettime", "sysdeps/unix/sysv/linux/Makefile" },
+	{ "tst-ntp_gettimex", "sysdeps/unix/sysv/linux/Makefile" },
+	{ "tst-pkey", "sysdeps/unix/sysv/linux/Makefile" },
+	{ "tst-mseal-pkey", "sysdeps/unix/sysv/linux/Makefile" },
+	{ "tst-process_mrelease", "sysdeps/unix/sysv/linux/Makefile" },
+	{ "tst-shstk-legacy-1g", "sysdeps/x86_64/Makefile" },
+	{ "tst-adjtime", "time/Makefile" },
+}
+
+-- Tests that are run but may fail, each with the reason, written to
+-- upstream's allowed-failures.txt (make check fails on any other failure,
+-- as it does for Arch Linux). Add a test here only with the reason it
+-- fails on the build machine rather than in glibc.
+local known_test_failures = {
+	-- Compares glibc's pidfd constants with the kernel headers', and fails
+	-- when the headers (core/linux-api-headers, newer than glibc 2.44)
+	-- define new ones. Rocky Linux allows it for the same reason.
+	{ "misc/tst-pidfd-consts", "kernel headers newer than glibc" },
+}
+
+function test(args)
+	local sub = (args and args.sub) or "main"
+	if sub == "locales" then
+		-- Every supported locale is there, compiled.
+		sh.run([[
+			test -f "$ROOT/usr/lib/locale/de_DE.utf8/LC_CTYPE"
+			test -f "$ROOT/usr/lib/locale/ja_JP.utf8/LC_COLLATE"
+			test ! -e "$ROOT/usr/lib/locale/C.utf8"
+			test "$(find "$ROOT/usr/lib/locale" -mindepth 1 -maxdepth 1 -type d | wc -l)" -gt 300
+		]])
+		return true
+	end
+
+	-- Upstream's whole test suite, as Arch Linux runs it. It runs in
+	-- parallel and is expected to fit CI's three-hour job on the large
+	-- runner with the build; if it does not, run a subset of
+	-- subdirectories (make check subdirs="...") here instead. Without the
+	-- build flags that make tests fail for reasons other than glibc
+	-- (-Werror=format-security stops some tests from building, -fno-plt
+	-- fails 27 and -fexceptions one), with a long timeout for a loaded CI
+	-- machine, and without the skipped tests above. make check fails on
+	-- any failure not in known_test_failures.
+	local skips, allowed = {}, {}
+	for _, t in ipairs(skipped_tests) do
+		table.insert(skips, string.format([[sed -i "/\b%s /d" "$SRC/%s"]], t[1], t[2]))
+	end
+	for _, t in ipairs(known_test_failures) do
+		table.insert(allowed, t[1] .. " # " .. t[2])
+	end
+	sh.run(
 		[[
-		test -e "$ROOT/usr/lib/libc.so.6"
-		test -e "$ROOT/usr/lib/ld-linux-x86-64.so.2"
-		"$ROOT/usr/bin/ldd" --version
+		]] .. table.concat(skips, "\n") .. [[
+
+		printf '%s\n' "$ALLOWED" > "$SRC/allowed-failures.txt"
+		cd glibc-build
+		sed -i 's/-Werror=format-security/-Wformat-security/' config.make
+		sed -i '/CFLAGS/s/-fno-plt//' config.make
+		sed -i '/CFLAGS/s/-fexceptions//' config.make
+		export TIMEOUTFACTOR=16
+		make -O -j"$(nproc)" check
 	]],
-		{ check = true }
+		{ SRC = src, ALLOWED = table.concat(allowed, "\n") }
+	)
+
+	-- Then the staged glibc, through its own loader (never the build
+	-- machine's libraries): the version, iconv with the staged converters,
+	-- the C.UTF-8 locale, a locale compiled with the staged localedef, the
+	-- linker script and locale-gen.
+	sh.run(
+		[[
+		L="$ROOT/usr/lib"
+		run() { "$L/ld-linux-x86-64.so.2" --library-path "$L" "$@"; }
+		run --verify "$ROOT/usr/bin/getconf"
+		test "$(run "$ROOT/usr/bin/getconf" GNU_LIBC_VERSION)" = "glibc $VER"
+		run "$L/libc.so.6" | grep -qF "release version $VER"
+		grep -q '/usr/lib/libc.so.6' "$L/libc.so"
+		test "$(printf 'caf\303\251' | GCONV_PATH="$L/gconv" run "$ROOT/usr/bin/iconv" -f UTF-8 -t ISO-8859-1 | od -An -tx1 | tr -d ' \n')" = 636166e9
+		test "$(LOCPATH="$L/locale" LC_ALL=C.UTF-8 run "$ROOT/usr/bin/locale" charmap)" = UTF-8
+		w="$(mktemp -d "$PWD/glibc-test.XXXXXX")"
+		I18NPATH="$ROOT/usr/share/i18n" run "$ROOT/usr/bin/localedef" \
+			-i de_DE -f UTF-8 "$w/de_DE.UTF-8"
+		test "$(LOCPATH="$w" LC_ALL=de_DE.UTF-8 run "$ROOT/usr/bin/locale" decimal_point)" = ,
+		rm -rf "$w"
+		bash -n "$ROOT/usr/bin/locale-gen"
+		grep -q '^#de_DE.UTF-8 UTF-8' "$ROOT/etc/locale.gen"
+		test -d "$ROOT/etc/locale.gen.d"
+		test ! -e "$ROOT/lib64"
+	]],
+		{ VER = version }
 	)
 	return true
 end

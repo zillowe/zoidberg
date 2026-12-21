@@ -1,9 +1,16 @@
 local version = ZOI.VERSION or "4.11.0"
-local sha512 = "1b667c5363b599135ceabab6b4b5388dbee6de4e7fa301f5dfefc854473e442fbfe7dda93a28a70505c026987acd375d13169f76d18da49d29c1fb2e09c83fef"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"1b667c5363b599135ceabab6b4b5388dbee6de4e7fa301f5dfefc854473e442fbfe7dda93a28a70505c026987acd375d13169f76d18da49d29c1fb2e09c83fef"
 -- Upstream signs releases (key 0CF4E8D871593224842832B888DD9E08C5DDACB9, James Youngman),
 -- but the key is only bound with SHA-1 self-signatures, which Zoi's
 -- verifier rejects. The signature was checked with gpg when this hash was
 -- recorded; the pinned hash is the trust anchor.
+
+-- As Arch Linux builds it: find and xargs without locate (plocate provides
+-- a secure one), and upstream's test suite. Rocky Linux's patches add Red
+-- Hat's own options (-xautofs) or adjust its tests and warnings.
 
 metadata({
 	name = "findutils",
@@ -70,47 +77,47 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "findutils-" .. version
 
 function prepare()
-	cmd(
-		[[
-		cd "findutils-$VER"
-		# Don't build or install locate (mlocate/plocate provide a secure one).
-		sed -e '/^SUBDIRS/s/locate//' -e 's/frcode locate updatedb//' -i Makefile.in
-	]],
-		opts
+	-- No locate, frcode or updatedb (as Arch Linux).
+	sh.run(
+		[[sed -e '/^SUBDIRS/s/locate//' -e 's/frcode locate updatedb//' -i "$SRC/Makefile.in"]],
+		{ SRC = src }
 	)
 end
 
 function build()
-	cmd(
-		[[
-		cd "findutils-$VER"
-		./configure --prefix=/usr
-		# locate is not built, but the docs want this file from its directory.
-		make -C locate dblocation.texi
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	autotools.configure(src, {})
+	-- locate is not built, but the manual wants this file from its
+	-- directory.
+	sh.run([[make -C "$SRC/locate" dblocation.texi]], { SRC = src })
+	autotools.make(src)
 end
 
 function package()
-	cmd([[make -C "findutils-$VER" DESTDIR="$ROOT" install]], opts)
-
-	zlicense("findutils-" .. version .. "/COPYING")
+	autotools.install(src)
+	sh.run([[rm -f "$ROOT/usr/share/info/dir"]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
+	-- Upstream's test suite, as Arch Linux runs it; then the staged find
+	-- and xargs on a small tree.
+	autotools.check(src)
+	sh.run(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/find" --version
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/xargs" --version
+		b="$ROOT/usr/bin"
+		"$b/find" --version | grep -F "$VER"
+		w="$(mktemp -d "$PWD/find-test.XXXXXX")"
+		mkdir -p "$w/a/b"
+		touch "$w/a/one.txt" "$w/a/b/two.txt" "$w/a/b/three.log"
+		test "$("$b/find" "$w" -name '*.txt' | wc -l)" = 2
+		test "$("$b/find" "$w" -type f -print0 | "$b/xargs" -0 -n1 basename | sort | tr '\n' ' ')" = "one.txt three.log two.txt "
+		test ! -e "$b/locate"
+		rm -rf "$w"
 	]],
-		{ check = true }
+		{ VER = version }
 	)
 	return true
 end

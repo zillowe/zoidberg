@@ -1,5 +1,8 @@
 local version = ZOI.VERSION or "3.0.12"
-local sha512 = "05e1ffd14ac6f9119f3945f224d299367503a6a63a739cdbe7ca753120debec1330a7e49c3b981e9e40db96de7e20c6826a9ef813192322cefbf9dc95f946134"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"05e1ffd14ac6f9119f3945f224d299367503a6a63a739cdbe7ca753120debec1330a7e49c3b981e9e40db96de7e20c6826a9ef813192322cefbf9dc95f946134"
 -- Arch Linux builds the .tar.gz of the same release; upstream signs both,
 -- and the .tar.xz is smaller.
 -- Release signing key (Olivier Dion), one of Arch Linux's validpgpkeys;
@@ -8,11 +11,13 @@ local sha512 = "05e1ffd14ac6f9119f3945f224d299367503a6a63a739cdbe7ca753120debec1
 local signing_key = "295C02464AC192F1FFDD7550FCC088CE07A04DAE"
 local series = version:match("^(%d+%.%d+)")
 
+-- As Arch Linux builds it, with upstream's test suite.
+
 metadata({
 	name = "guile",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Portable, embeddable Scheme implementation written in C",
 	website = "https://www.gnu.org/software/guile/",
@@ -98,57 +103,50 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SERIES = series } }
+local src = "guile-" .. version
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD; the libtool edit prevents
-	-- overlinking.
-	cmd(
-		[[
-		cd "guile-$VER"
-		./configure \
-			--prefix=/usr \
-			--disable-static \
-			--disable-error-on-warning
-		sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	-- Arch Linux's options.
+	autotools.configure(src, { "--disable-static", "--disable-error-on-warning" })
+	autotools.as_needed(src)
+	autotools.make(src)
 end
 
 function package()
 	-- As Arch Linux, without the GDB helper script next to the library,
 	-- libtool archives (makepkg's !libtool) and the info directory file,
 	-- which texinfo's hook regenerates.
-	cmd(
+	autotools.install(src)
+	sh.run(
 		[[
-		make -C "guile-$VER" DESTDIR="$ROOT" install
 		rm "$ROOT"/usr/lib/libguile-$SERIES.so.*-gdb.scm
 		find "$ROOT/usr/lib" -name '*.la' -delete
 		rm -f "$ROOT/usr/share/info/dir"
 	]],
-		opts
+		{ SERIES = series }
 	)
-
-	local src = "guile-" .. version
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYING.LESSER")
 end
 
 function test()
-	-- The staged library and modules, not ones the build host may have
-	-- installed.
-	cmd(
+	-- Upstream's test suite, as Arch Linux runs it; then the staged guile
+	-- with its own library and compiled modules: arithmetic on bignums,
+	-- a module from the standard library, and the readline extension.
+	autotools.check(src)
+	sh.run(
 		[[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		export GUILE_LOAD_PATH="$ROOT/usr/share/guile/$SERIES"
 		export GUILE_LOAD_COMPILED_PATH="$ROOT/usr/lib/guile/$SERIES/ccache"
-		"$ROOT/usr/bin/guile" --no-auto-compile -c '(display (+ 1 2))' | grep -qx 3
+		export GUILE_EXTENSIONS_PATH="$ROOT/usr/lib/guile/$SERIES/extensions"
+		g() { "$ROOT/usr/bin/guile" --no-auto-compile "$@"; }
+		g --version | grep -qF "$VER"
+		test "$(g -c '(display (expt 2 100))')" = 1267650600228229401496703205376
+		test "$(g -c '(use-modules (srfi srfi-1)) (display (fold + 0 (iota 10)))')" = 45
+		g -c '(use-modules (ice-9 readline))'
 	]],
-		opts
+		{ VER = version, SERIES = series }
 	)
 	return true
 end

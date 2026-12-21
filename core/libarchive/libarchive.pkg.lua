@@ -1,15 +1,22 @@
 local version = ZOI.VERSION or "3.8.11"
-local sha512 = "7e9145c51d389ae5fa4e64c9a791dcbe4960ae064ebefa40d73d6079180af17795d7d0f9dffc939f9d050b9be2669f45115bb89a9466f43617e731edab57ccf1"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"7e9145c51d389ae5fa4e64c9a791dcbe4960ae064ebefa40d73d6079180af17795d7d0f9dffc939f9d050b9be2669f45115bb89a9466f43617e731edab57ccf1"
 -- Release signing key (Martin Matuska <mm@FreeBSD.org>), one of the two
 -- keys in Arch Linux's validpgpkeys. The hash is Gentoo's
 -- (app-arch/libarchive Manifest).
 local signing_key = "659C84C0E23EA1FA97E0B58CC040B508D63D2B36"
 
+-- As Arch Linux builds it, with its license extracts and upstream's test
+-- suite. Rocky Linux ships 3.7.7 with CVE backports; their upstream fixes
+-- (2025-25724, 2026-4424, -14164, -15028, -16517) are in 3.8.x.
+
 metadata({
 	name = "libarchive",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Multi-format archive and compression library",
 	website = "https://libarchive.org/",
@@ -54,7 +61,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/acl",
+					"zoi:@core/acl:dev",
 					"zoi:@core/bzip2",
 					"zoi:@core/gcc",
 					"zoi:@core/libxml2",
@@ -72,7 +79,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/acl",
+			"zoi:@core/acl:libs",
 			"zoi:@core/bzip2",
 			"zoi:@core/glibc",
 			"zoi:@core/libxml2",
@@ -85,56 +92,79 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libarchive-" .. version
 
 function build()
 	-- Arch's options (--without-nettle --disable-static). Every optional
-	-- library is chosen explicitly so the build host's extra libraries
-	-- (libb2, lzo, mbedtls, expat …) are never picked up: only those in the
-	-- runtime dependencies above are linked.
-	cmd(
-		[[
-		cd "libarchive-$VER"
-		./configure \
-			--prefix=/usr \
-			--disable-static \
-			--enable-acl \
-			--enable-xattr \
-			--enable-posix-regex-lib=libc \
-			--with-zlib \
-			--with-bz2lib \
-			--with-lzma \
-			--with-lz4 \
-			--with-zstd \
-			--with-openssl \
-			--with-xml2 \
-			--with-iconv \
-			--without-libb2 \
-			--without-lzo2 \
-			--without-mbedtls \
-			--without-nettle \
-			--without-expat
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	-- library is chosen explicitly so the build machine's extra libraries
+	-- (libb2, lzo, mbedtls, expat ...) are never picked up: only those in
+	-- the runtime dependencies above are linked.
+	autotools.configure(src, {
+		"--disable-static",
+		"--enable-acl",
+		"--enable-xattr",
+		"--enable-posix-regex-lib=libc",
+		"--with-zlib",
+		"--with-bz2lib",
+		"--with-lzma",
+		"--with-lz4",
+		"--with-zstd",
+		"--with-openssl",
+		"--with-xml2",
+		"--with-iconv",
+		"--without-libb2",
+		"--without-lzo2",
+		"--without-mbedtls",
+		"--without-nettle",
+		"--without-expat",
+	})
+	autotools.make(src)
 end
 
 function package()
-	cmd([[make -C "libarchive-$VER" DESTDIR="$ROOT" install]], opts)
-	zlicense("libarchive-" .. version .. "/COPYING")
-	zdoc("libarchive-" .. version .. "/NEWS")
-	zdoc("libarchive-" .. version .. "/README.md")
+	autotools.install(src)
+	-- As Arch Linux: the BSD-2-Clause text from COPYING and the
+	-- BSD-4-Clause-UC notice of the compress filter, which COPYING only
+	-- refers to (libarchive issue 2385).
+	sh.run(
+		[[
+		find "$ROOT/usr/lib" -name '*.la' -delete
+		sed -n '43,65p' "$SRC/COPYING" > BSD-2-Clause.txt
+		sed -n '33,62p' "$SRC/libarchive/archive_read_support_filter_compress.c" > BSD-4-Clause-UC.txt
+	]],
+		{ SRC = src }
+	)
+	zlicense(src .. "/COPYING")
+	zlicense("BSD-2-Clause.txt")
+	zlicense("BSD-4-Clause-UC.txt")
+	zdoc(src .. "/NEWS")
+	zdoc(src .. "/README.md")
 end
 
 function test()
-	cmd(
-		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/bsdtar" --version
-	]],
-		{ check = true }
-	)
+	-- Upstream's test suite (libarchive, bsdtar, bsdcpio, bsdcat, bsdunzip),
+	-- as Arch Linux runs it; then round trips through the staged bsdtar in
+	-- each compressed format it was built with.
+	autotools.check(src)
+	sh.run([[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		t="$ROOT/usr/bin/bsdtar"
+		"$t" --version | grep -q 'zlib.*liblzma.*bz2lib.*liblz4.*libzstd'
+		w="$(mktemp -d "$PWD/libarchive-test.XXXXXX")"
+		cd "$w"
+		mkdir in
+		seq 1 5000 > in/numbers
+		printf 'zoi\n' > in/name
+		for z in -z -j -J --lz4 --zstd; do
+			"$t" -c $z -f a -C in .
+			rm -rf out && mkdir out
+			"$t" -x -f a -C out
+			diff -r in out
+		done
+		"$t" -c --format zip -f a.zip -C in .
+		"$t" -t -f a.zip | grep -qx './numbers'
+		cd - >/dev/null
+		rm -rf "$w"
+	]])
 	return true
 end

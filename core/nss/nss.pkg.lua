@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "3.135"
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
 -- Mozilla publishes unsigned release tarballs, so it is pinned by hash (Arch
 -- Linux builds the NSS_3_135_RTM Mercurial tag).
 local sha512 =
@@ -23,9 +25,12 @@ metadata({
 		name = "Mozilla Foundation",
 		website = "https://www.mozilla.org",
 	},
-	-- main:            the NSS libraries and tools
+	-- main:            the NSS libraries and tools (Arch Linux's nss;
+	--                  networkmanager uses it)
 	-- ca-certificates: Mozilla's set of trusted CA certificates, which NSS
-	--                  releases carry and every TLS library uses
+	--                  releases carry and every TLS library uses (Arch's
+	--                  ca-certificates-mozilla; the ca-certificates package
+	--                  depends on it)
 	sub_packages = { "main", "ca-certificates" },
 	main_subs = { "main" },
 	-- core/ca-certificates-mozilla was a package of its own.
@@ -40,7 +45,6 @@ metadata({
 		"cmsutil",
 		"crlutil",
 		"modutil",
-		"nss",
 		"nss-config",
 		"pk12util",
 		"shlibsign",
@@ -120,60 +124,57 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
 
+local src = "nss-" .. version
+
 function prepare()
-	-- prepare() runs again for every sub-package in the same build
-	-- directory; download and unpack only once.
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-prepared") then
-		return
-	end
 	-- The tarball holds the nss tree (Arch Linux's Mercurial checkout) in
 	-- its nss/ directory. As Gentoo: the build writes its output to
-	-- nss/dist/, and finds the dbm headers there.
-	cmd(
-		[[
-		cd "nss-$VER/nss/coreconf"
-		echo 'INCLUDES += -I$(DIST)/include/dbm' >> headers.mk
-		sed -e '/CORE_DEPTH/s:SOURCE_PREFIX.*$:SOURCE_PREFIX = $(CORE_DEPTH)/dist:' -i source.mk
-		touch "$BUILD_DIR/.zoi-prepared"
-	]],
-		opts
-	)
+	-- nss/dist/, and finds the dbm headers there. Once, for both
+	-- sub-packages' runs.
+	once.run("prepared", function()
+		sh.run(
+			[[
+			cd "$SRC/nss/coreconf"
+			echo 'INCLUDES += -I$(DIST)/include/dbm' >> headers.mk
+			sed -e '/CORE_DEPTH/s:SOURCE_PREFIX.*$:SOURCE_PREFIX = $(CORE_DEPTH)/dist:' -i source.mk
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function build()
-	-- build() runs again for every sub-package in the same build directory;
-	-- the first run builds everything, the later ones have nothing to do.
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
-		return
-	end
 	-- NSS's make build, as Gentoo builds it (Arch Linux runs build.sh, which
 	-- needs gyp): optimized, 64-bit, with the system NSPR, SQLite and zlib,
 	-- libpkix (the default) and no gtests. Then the root certificate bundle:
 	-- certdata2pem.py and bundle.sh come from Fedora's ca-certificates
-	-- packaging, by way of Arch Linux's nss package.
-	cmd(
-		[[
-		cd "nss-$VER/nss"
-		export BUILD_OPT=1 USE_64=1 NS_USE_GCC=1 CC_IS_GCC=1
-		export NSS_USE_SYSTEM_SQLITE=1 USE_SYSTEM_ZLIB=1 ZLIB_LIBS=-lz
-		export NSS_ENABLE_WERROR=0 NSS_DISABLE_GTESTS=1 NSS_ALLOW_SSLKEYLOGFILE=1
-		export NSDISTMODE=copy FREEBL_NO_DEPEND=1 FREEBL_LOWHASH=1 NSS_SEED_ONLY_DEV_URANDOM=1
-		export NSPR_INCLUDE_DIR="$(pkg-config --variable=includedir nspr)"
-		export NSPR_LIB_DIR=/usr/lib
-		make -C coreconf
-		make
-		make -C lib/dbm
+	-- packaging, by way of Arch Linux's nss package. Once, for both
+	-- sub-packages' runs.
+	once.run("built", function()
+		sh.run(
+			[[
+			top="$PWD"
+			cd "$SRC/nss"
+			export BUILD_OPT=1 USE_64=1 NS_USE_GCC=1 CC_IS_GCC=1
+			export NSS_USE_SYSTEM_SQLITE=1 USE_SYSTEM_ZLIB=1 ZLIB_LIBS=-lz
+			export NSS_ENABLE_WERROR=0 NSS_DISABLE_GTESTS=1 NSS_ALLOW_SSLKEYLOGFILE=1
+			export NSDISTMODE=copy FREEBL_NO_DEPEND=1 FREEBL_LOWHASH=1 NSS_SEED_ONLY_DEV_URANDOM=1
+			export NSPR_INCLUDE_DIR="$(pkg-config --variable=includedir nspr)"
+			export NSPR_LIB_DIR=/usr/lib
+			make -C coreconf
+			make
+			make -C lib/dbm
 
-		cd "$BUILD_DIR"
-		mkdir -p certs
-		cp "nss-$VER"/nss/lib/ckfw/builtins/{certdata.txt,nssckbi.h} certs/
-		(cd certs && python3 "$PKGLUADIR/files/certdata2pem.py")
-		sh "$PKGLUADIR/files/bundle.sh"
-		[ -s ca-bundle.trust.p11-kit ]
-		touch "$BUILD_DIR/.zoi-built"
-	]],
-		opts
-	)
+			cd "$top"
+			mkdir -p certs
+			cp "$SRC"/nss/lib/ckfw/builtins/{certdata.txt,nssckbi.h} certs/
+			(cd certs && python3 "$PKGLUADIR/files/certdata2pem.py")
+			sh "$PKGLUADIR/files/bundle.sh"
+			[ -s ca-bundle.trust.p11-kit ]
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function package(args)
@@ -254,21 +255,36 @@ function test(args)
 		)
 		return true
 	end
-	-- nss-config reports the release, and certutil creates and lists a
-	-- certificate database with the built libraries (softoken and freebl).
+	-- nss-config reports the release. With the staged libraries (softoken
+	-- and freebl doing the cryptography), certutil creates a certificate
+	-- database and a self-signed CA in it (trusted, with its key: `u`),
+	-- which openssl reads; pk12util
+	-- exports the certificate and its key and imports them into a second
+	-- database.
 	cmd(
 		[[
 		test -f "$ROOT/usr/lib/libnss3.so"
 		test -f "$ROOT/usr/include/nss/nss.h"
 		test -L "$ROOT/usr/lib/libnssckbi.so"
 		"$ROOT/usr/bin/nss-config" --version | grep -q "^$VER"
-		db="$(mktemp -d)"
-		LD_LIBRARY_PATH="$ROOT/usr/lib" \
-			"$ROOT/usr/bin/certutil" -N -d "sql:$db" --empty-password
-		LD_LIBRARY_PATH="$ROOT/usr/lib" \
-			"$ROOT/usr/bin/certutil" -L -d "sql:$db"
-		test -f "$db/cert9.db"
-		rm -r "$db"
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		B="$ROOT/usr/bin"
+		w="$(mktemp -d "$PWD/nss-test.XXXXXX")"
+		mkdir "$w/db" "$w/db2"
+		"$B/certutil" -N -d "sql:$w/db" --empty-password
+		test -f "$w/db/cert9.db"
+		head -c 64 /dev/urandom > "$w/noise"
+		"$B/certutil" -S -x -n zoica -s 'CN=Zoi Test CA,O=Zoidberg' -t 'CT,C,C' \
+			-k rsa -g 2048 -v 12 -z "$w/noise" -d "sql:$w/db" </dev/null
+		"$B/certutil" -L -d "sql:$w/db" | grep -qE '^zoica +CTu,Cu,Cu'
+		"$B/certutil" -L -n zoica -a -d "sql:$w/db" > "$w/ca.pem"
+		openssl x509 -in "$w/ca.pem" -noout -subject | grep -qF 'CN=Zoi Test CA'
+		echo zoitest > "$w/p12pass"
+		"$B/pk12util" -o "$w/ca.p12" -n zoica -w "$w/p12pass" -d "sql:$w/db" </dev/null
+		"$B/certutil" -N -d "sql:$w/db2" --empty-password
+		"$B/pk12util" -i "$w/ca.p12" -w "$w/p12pass" -d "sql:$w/db2" </dev/null
+		"$B/certutil" -K -d "sql:$w/db2" | grep -qF zoica
+		rm -rf "$w"
 	]],
 		opts
 	)

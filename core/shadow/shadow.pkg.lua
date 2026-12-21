@@ -8,7 +8,7 @@ metadata({
 	name = "shadow",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Password and account management tool suite with support for shadow files and PAM",
 	website = "https://github.com/shadow-maint/shadow",
@@ -79,8 +79,8 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/acl",
-					"zoi:@core/audit",
+					"zoi:@core/acl:dev",
+					"zoi:@core/audit:dev",
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
 					"zoi:@core/diffutils",
@@ -102,14 +102,38 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/acl",
-			"zoi:@core/attr",
-			"zoi:@core/audit",
+			"zoi:@core/acl:libs",
+			"zoi:@core/attr:libs",
+			"zoi:@core/audit:libs",
 			"zoi:@core/glibc",
+			-- setcap, for the install hooks below
+			"zoi:@core/libcap",
 			"zoi:@core/libxcrypt",
 			"zoi:@core/pam",
 		},
 	},
+})
+
+-- newuidmap and newgidmap map a user's subordinate IDs (/etc/subuid,
+-- /etc/subgid) into user namespaces; rootless podman, toolbox, buildah and
+-- flatpak builds need them. Built --with-fcaps they are not set-user-ID and
+-- need file capabilities instead, as on Arch Linux, but file capabilities
+-- do not survive in a Zoi archive, so they are set here. Where the file
+-- system cannot hold them, the tools become set-user-ID root (as Debian
+-- ships them).
+local subid_caps = [[
+	for t in newuidmap:cap_setuid newgidmap:cap_setgid; do
+		f="/usr/bin/${t%%:*}"
+		[ -e "$f" ] || continue
+		if ! setcap "${t#*:}+ep" "$f" 2>/dev/null; then
+			echo "shadow: no file capabilities on $f, making it set-user-ID root" >&2
+			chmod 4755 "$f"
+		fi
+	done
+]]
+hooks({
+	post_install = { subid_caps },
+	post_upgrade = { subid_caps },
 })
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
@@ -199,11 +223,28 @@ function package()
 end
 
 function test()
-	-- passwd and useradd need a configured system to run.
+	-- The tools need root and a configured system to run. Their install
+	-- makes the ones users run themselves set-user-ID root (as on Arch
+	-- Linux, which keeps those modes); the tools util-linux provides are
+	-- left out; the configuration is in place.
 	cmd(
 		[[
-		test -x "$ROOT/usr/bin/passwd"
+		for t in passwd gpasswd chage expiry; do
+			test -u "$ROOT/usr/bin/$t" || { echo "$t is not set-user-ID" >&2; exit 1; }
+		done
 		test -x "$ROOT/usr/bin/useradd"
+		# The subordinate ID tools and library (rootless containers); the
+		# install hooks give the tools their capabilities.
+		test -x "$ROOT/usr/bin/newuidmap"
+		test -x "$ROOT/usr/bin/newgidmap"
+		test -f "$ROOT/usr/include/shadow/subid.h"
+		test -e "$ROOT/usr/lib/libsubid.so.6"
+		for t in chfn chsh login newgrp nologin; do
+			test ! -e "$ROOT/usr/bin/$t"
+		done
+		test -f "$ROOT/etc/login.defs"
+		test -f "$ROOT/etc/default/useradd"
+		test -f "$ROOT/etc/pam.d/passwd"
 	]],
 		{ check = true }
 	)

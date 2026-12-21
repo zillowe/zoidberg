@@ -1,0 +1,6 @@
+# Upstream releases (GitHub, tags as v0.6.1).
+[fstrm]
+source = "github"
+github = "farsightsec/fstrm"
+use_max_tag = true
+prefix = "v"
