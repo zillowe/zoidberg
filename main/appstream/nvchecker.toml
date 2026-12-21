@@ -1,0 +1,5 @@
+# Upstream releases (freedesktop.org release directory).
+[appstream]
+source = "regex"
+url = "https://www.freedesktop.org/software/appstream/releases/"
+regex = 'AppStream-([\d.]+)\.tar\.xz'
