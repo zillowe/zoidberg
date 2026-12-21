@@ -1,0 +1,42 @@
+From acb2639aacd31e0f20ddc798ed07418b3654191c Mon Sep 17 00:00:00 2001
+From: Marek Kasik <mkasik@redhat.com>
+Date: Tue, 12 May 2026 14:32:23 +0000
+Subject: [PATCH] Fix build with TypeScript 6.0
+
+Fixes: #524
+
+Assisted-by: Claude Code
+---
+ src/service/searchProvider.ts | 2 +-
+ tsconfig.json                 | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/service/searchProvider.ts b/src/service/searchProvider.ts
+index 6db15633..4fb655ce 100644
+--- a/src/service/searchProvider.ts
++++ b/src/service/searchProvider.ts
+@@ -22,7 +22,7 @@ import GWeather from 'gi://GWeather';
+ 
+ import * as Util from '../misc/util.js';
+ import {WeatherBackgroundService} from './main.js';
+-import {WorldModel} from 'src/shared/world.js';
++import {WorldModel} from '../shared/world.js';
+ 
+ type ResultMeta = {
+     name: GLib.Variant<'s'>;
+diff --git a/tsconfig.json b/tsconfig.json
+index 7fbd63b8..0b0085c4 100644
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -3,7 +3,7 @@
+         "experimentalDecorators": true,
+         "strict": true,
+         "target": "ES2022",
+-        "baseUrl": ".",
++        "rootDir": "src",
+         "moduleResolution": "bundler",
+         "module": "ES2022",
+         "lib": [
+-- 
+GitLab
+

@@ -1,0 +1,105 @@
+From d79f3a4dec3f9723321756ac4372d0fa93f00b96 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Wed, 9 Dec 2026 02:54:00 +0100
+Subject: [PATCH] Request background access through the portal
+
+Use the Background portal to request permission to run in the
+background and enable automatic startup, allowing alarms to
+sound even when the main window is closed.
+---
+ meson.build          |  1 +
+ src/application.vala | 38 ++++++++++++++++++++++++++++++++------
+ src/meson.build      |  1 +
+ 3 files changed, 34 insertions(+), 6 deletions(-)
+
+diff --git a/meson.build b/meson.build
+index d5c72505..6de5b07c 100644
+--- a/meson.build
++++ b/meson.build
+@@ -26,6 +26,7 @@ icu_i18n = dependency('icu-i18n', version: '>=60.0')
+ icu_uc = dependency('icu-uc', version: '>=60.0')
+ libgeoclue = dependency('libgeoclue-2.0', version: '>=2.4')
+ libadwaita = dependency ('libadwaita-1', version: '>=1.8.rc')
++libportal = dependency ('libportal')
+ 
+ cc = meson.get_compiler('c')
+ math = cc.find_library('m', required: false)
+diff --git a/src/application.vala b/src/application.vala
+index 6cbb1a36..af1ee663 100644
+--- a/src/application.vala
++++ b/src/application.vala
+@@ -31,6 +31,7 @@ public class Application : Adw.Application {
+         { "add-location", on_add_location_activate, "v" }
+     };
+ 
++    private Xdp.Portal portal;
+     private SearchProvider search_provider;
+     private uint search_provider_id = 0;
+     private World.ShellWorldClocks world_clocks;
+@@ -55,13 +56,8 @@ public class Application : Adw.Application {
+         add_action_entries (ACTION_ENTRIES, this);
+ 
+         search_provider = new SearchProvider ();
+-        search_provider.activate.connect ((timestamp) => {
+-            var win = ensure_window ();
+-            win.show_world ();
+-            win.present ();
+-        });
+-
+         system_notifications = new List<string> ();
++        portal = new Xdp.Portal ();
+     }
+ 
+     public override bool dbus_register (DBusConnection connection, string object_path) {
+@@ -112,6 +108,36 @@ public class Application : Adw.Application {
+         set_accels_for_action ("app.quit", { "<Control>q" });
+         set_accels_for_action ("win.navigate-backward", { "<Control><Alt>Page_Up" });
+         set_accels_for_action ("win.navigate-forward", { "<Control><Alt>Page_Down" });
++
++        request_background.begin ();
++
++        search_provider.activate.connect ((timestamp) => {
++            var win = ensure_window ();
++            win.show_world ();
++            win.present ();
++        });
++    }
++
++    private async void request_background () {
++        var commandline = new GenericArray<unowned string> ();
++        commandline.add ("gnome-clocks");
++        commandline.add ("--gapplication-service");
++
++        try {
++            bool granted = yield portal.request_background (
++                null,
++                _("Clocks needs to run in the background to sound alarms."),
++                commandline,
++                Xdp.BackgroundFlags.AUTOSTART,
++                null
++            );
++
++            if (!granted) {
++                debug ("Background access was not granted");
++            }
++        } catch (GLib.Error error) {
++            warning ("Failed to request background access: %s", error.message);
++        }
+     }
+ 
+     protected override int handle_local_options (GLib.VariantDict options) {
+diff --git a/src/meson.build b/src/meson.build
+index bf3bde79..a8235fc2 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -86,6 +86,7 @@ clocks_dependencies = [
+   geocodeglib,
+   libgeoclue,
+   libadwaita,
++  libportal,
+   clocks_c_dep,
+ ]
+ 
+-- 
+GitLab
+

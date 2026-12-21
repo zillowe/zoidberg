@@ -1,0 +1,198 @@
+From 60041a2f482d91c0fd7a12d10d82ed4367546065 Mon Sep 17 00:00:00 2001
+From: Adrien Plazas <aplazas@gnome.org>
+Date: Mon, 1 Dec 2025 12:30:18 +0100
+Subject: [PATCH] window: Don't run in the background when inactive
+
+This makes the window run in the background when closed only if any
+clock face is active, needing the app to keep running in the background.
+As clock faces are pretty conservative with what it means to be active,
+this doesn't change the behaviour in a user-visile way.
+
+Fixes https://gitlab.gnome.org/GNOME/gnome-clocks/-/issues/425
+---
+ data/ui/window.ui       |  1 -
+ src/alarm-face.vala     | 18 ++++++++++++++++++
+ src/application.vala    |  2 ++
+ src/clock.vala          |  1 +
+ src/stopwatch-face.vala |  5 +++++
+ src/timer-face.vala     |  5 +++++
+ src/window.vala         | 10 ++++++++++
+ src/world-face.vala     |  1 +
+ 8 files changed, 42 insertions(+), 1 deletion(-)
+
+diff --git a/data/ui/window.ui b/data/ui/window.ui
+index 0b58684..f5051fb 100644
+--- a/data/ui/window.ui
++++ b/data/ui/window.ui
+@@ -1,7 +1,6 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <interface>
+   <template class="ClocksWindow" parent="AdwApplicationWindow">
+-    <property name="hide-on-close">True</property>
+     <property name="width-request">360</property>
+     <property name="height-request">294</property>
+     <signal name="notify::is-active" handler="on_window_active"/>
+diff --git a/src/alarm-face.vala b/src/alarm-face.vala
+index 48a1a30..d93f872 100644
+--- a/src/alarm-face.vala
++++ b/src/alarm-face.vala
+@@ -26,6 +26,7 @@ public class Face : Adw.Bin, Clocks.Clock {
+     public ButtonMode button_mode { get; set; default = NEW; }
+     // Translators: Tooltip for the + button
+     public string? new_label { get; default = _("New Alarm"); }
++    public bool is_active { get { return get_total_active_items () != 0; } }
+ 
+     private ContentStore alarms;
+     private Gtk.SortListModel sorted_alarms;
+@@ -90,6 +91,10 @@ public class Face : Adw.Bin, Clocks.Clock {
+                 save ();
+             });
+ 
++            ((Item) item).notify["active"].connect (() => {
++                this.notify_property ("is-active");
++            });
++
+             return row;
+         });
+ 
+@@ -177,6 +182,18 @@ public class Face : Adw.Bin, Clocks.Clock {
+         window.add_toast (ring_time_toast);
+     }
+ 
++    private int get_total_active_items () {
++        var total_items = 0;
++
++        alarms.foreach ((item) => {
++            if (((Item) item).active) {
++                total_items += 1;
++            }
++        });
++
++        return total_items;
++    }
++
+     internal void edit (Item alarm) {
+         var dialog = new SetupDialog (alarm, alarms);
+ 
+@@ -197,6 +214,7 @@ public class Face : Adw.Bin, Clocks.Clock {
+ 
+     private void reset_view () {
+         stack.visible_child = alarms.get_n_items () == 0 ? empty_view : list_view;
++        notify_property ("is-active");
+     }
+ 
+     public void activate_new () {
+diff --git a/src/application.vala b/src/application.vala
+index 6cbb1a3..e828ea1 100644
+--- a/src/application.vala
++++ b/src/application.vala
+@@ -96,6 +96,8 @@ public class Application : Adw.Application {
+     protected override void activate () {
+         base.activate ();
+ 
++        set_inactivity_timeout (0);
++
+         var win = ensure_window ();
+         win.present ();
+     }
+diff --git a/src/clock.vala b/src/clock.vala
+index 1173d01..21aea12 100644
+--- a/src/clock.vala
++++ b/src/clock.vala
+@@ -28,6 +28,7 @@ public interface Clocks.Clock : GLib.Object {
+     public abstract PanelId panel_id { get; }
+     public abstract ButtonMode button_mode { get; set; }
+     public abstract string? new_label { get; }
++    public abstract bool is_active { get; }
+ 
+     public virtual void activate_new () {
+     }
+diff --git a/src/stopwatch-face.vala b/src/stopwatch-face.vala
+index 97a6323..4a3ab99 100644
+--- a/src/stopwatch-face.vala
++++ b/src/stopwatch-face.vala
+@@ -39,6 +39,7 @@ public class Face : Gtk.Box, Clocks.Clock {
+     public PanelId panel_id { get { return STOPWATCH; } }
+     public ButtonMode button_mode { get; set; default = NONE; }
+     public string? new_label { get; default = null; }
++    public bool is_active { get { return state != State.RESET; } }
+ 
+     public State state { get; private set; default = State.RESET; }
+ 
+@@ -116,6 +117,10 @@ public class Face : Gtk.Box, Clocks.Clock {
+         });
+ 
+         reset ();
++
++        notify["state"].connect (() => {
++            notify_property ("is-active");
++        });
+     }
+ 
+     [GtkCallback]
+diff --git a/src/timer-face.vala b/src/timer-face.vala
+index 0f44d10..0127ce1 100644
+--- a/src/timer-face.vala
++++ b/src/timer-face.vala
+@@ -37,6 +37,7 @@ public class Face : Adw.Bin, Clocks.Clock {
+     public bool is_running { get; set; default = false; }
+     // Translators: Tooltip for the + button
+     public string? new_label { get; default = _("New Timer"); }
++    public bool is_active { get { return is_running; } }
+ 
+     private ContentStore timers;
+     private Gtk.SortListModel sorted_timers;
+@@ -100,6 +101,10 @@ public class Face : Adw.Bin, Clocks.Clock {
+             timer.state = Item.State.RUNNING;
+         });
+         load ();
++
++        notify["is-running"].connect (() => {
++            notify_property ("is-active");
++        });
+     }
+ 
+     private int get_total_active_timers () {
+diff --git a/src/window.vala b/src/window.vala
+index a88f936..b423439 100644
+--- a/src/window.vala
++++ b/src/window.vala
+@@ -133,6 +133,12 @@ public class Window : Adw.ApplicationWindow {
+             timer_stack_page.needs_attention = timer.is_running;
+         });
+ 
++        world.notify["is-active"].connect (update_hide_on_close);
++        alarm.notify["is-active"].connect (update_hide_on_close);
++        stopwatch.notify["is-active"].connect (update_hide_on_close);
++        timer.notify["is-active"].connect (update_hide_on_close);
++        update_hide_on_close ();
++
+         if (Config.PROFILE == "Devel") {
+             add_css_class ("devel");
+         }
+@@ -156,6 +162,10 @@ public class Window : Adw.ApplicationWindow {
+         return base.close_request ();
+     }
+ 
++    private void update_hide_on_close () {
++        hide_on_close = world.is_active || alarm.is_active || stopwatch.is_active || timer.is_active;
++    }
++
+     private void load_window_state () {
+         var window_maximized = settings.get_boolean ("maximized");
+         if (window_maximized) {
+diff --git a/src/world-face.vala b/src/world-face.vala
+index b61ffa3..6885490 100644
+--- a/src/world-face.vala
++++ b/src/world-face.vala
+@@ -27,6 +27,7 @@ public class Face : Adw.Bin, Clocks.Clock {
+     public ButtonMode button_mode { get; set; default = NEW; }
+     // Translators: Tooltip for the + button
+     public string? new_label { get; default = _("Add Location"); }
++    public bool is_active { get { return false; } }
+ 
+     private ContentStore locations;
+     private Gtk.SortListModel sorted_locations;
+-- 
+2.56.1
+
