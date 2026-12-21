@@ -1,14 +1,21 @@
 -- NOTE: libtool must be rebuilt (revision bump) with each new GCC version.
 local version = ZOI.VERSION or "2.6.2"
-local sha512 = "7517648aaa704a87a35ce23c47dd6415c1ac81056aadb076960cd93c0ee31c431ab95aa85a4cc1eaaee1dcf860a90898fb6514f0bb4aa70b940757c8301260cf"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"7517648aaa704a87a35ce23c47dd6415c1ac81056aadb076960cd93c0ee31c431ab95aa85a4cc1eaaee1dcf860a90898fb6514f0bb4aa70b940757c8301260cf"
 -- Release signing key (Ileana Dumitrescu), from upstream's keyring.
 local signing_key = "FA26CA784BE188927F22B99F6570EA01146F7354"
+
+-- As Arch Linux builds it (libtool with libltdl; no 32-bit lib32-libltdl),
+-- with upstream's test suite as Arch runs it (gfortran for its Fortran
+-- tests, Arch's checkdepends).
 
 metadata({
 	name = "libtool",
 	repo = "core",
 	version = version,
-	revision = "7",
+	revision = "8",
 	debug = { sub_package = true },
 	description = "A generic library support script",
 	website = "https://www.gnu.org/software/libtool",
@@ -58,6 +65,11 @@ dependencies({
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
 					"zoi:@core/gcc",
+					-- the test suite's Fortran tests; libgfortran needs
+					-- libquadmath, which gcc's libgfortran part declares only
+					-- from gcc 16.2.0-6 on
+					"zoi:@core/gcc:gcc-fortran",
+					"zoi:@core/gcc:libquadmath",
 					"zoi:@core/m4",
 					"zoi:@core/make",
 				},
@@ -73,62 +85,48 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
-
-function prepare()
-	-- prepare() runs again for every sub-package in the same build
-	-- directory; download, verify and unpack only once.
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-prepared") then
-		return
-	end
-	-- Parlex builds no 32-bit libltdl (Arch Linux's lib32-libltdl).
-	cmd(
-		[[
-		touch "$BUILD_DIR/.zoi-prepared"
-	]],
-		opts
-	)
-end
+local src = "libtool-" .. version
 
 function build()
-	-- build() runs again for every sub-package in the same build directory;
-	-- the first run builds everything, the later ones have nothing to do.
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
-		return
-	end
-	cmd(
-		[[
-		cd "libtool-$VER"
-		./configure \
-			--prefix=/usr \
-			lt_cv_sys_lib_dlsearch_path_spec="/usr/lib /usr/lib32"
-		make -j"$(nproc)"
-		touch "$BUILD_DIR/.zoi-built"
-	]],
-		opts
-	)
+	-- As Arch Linux: the run-time search path covers /usr/lib32 too.
+	autotools.configure(src, { "lt_cv_sys_lib_dlsearch_path_spec=/usr/lib /usr/lib32" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		make -C "libtool-$VER" DESTDIR="$ROOT" install
-	]],
-		opts
-	)
-	zlicense("libtool-" .. version .. "/COPYING")
+	autotools.install(src)
+	sh.run([[
+		rm -f "$ROOT/usr/share/info/dir"
+		find "$ROOT/usr/lib" -name '*.la' -delete
+	]])
+	zlicense(src .. "/COPYING")
 	-- libltdl is LGPL-2.1-or-later.
-	zlicense("libtool-" .. version .. "/libltdl/COPYING.LIB")
+	zlicense(src .. "/libltdl/COPYING.LIB")
 end
 
 function test()
-	cmd(
+	-- Upstream's test suite (autotest), as Arch Linux runs it, in parallel;
+	-- then the staged libtool builds a shared library and a program that
+	-- links it.
+	sh.run([[make -C "$SRC" check gl_public_submodule_commit= TESTSUITEFLAGS="-j$(nproc)"]], { SRC = src })
+	sh.run(
 		[[
-		"$ROOT/usr/bin/libtool" --version | grep -q "$VER"
+		lt="$ROOT/usr/bin/libtool"
+		"$lt" --version | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/libtool-test.XXXXXX")"
+		cd "$w"
+		printf 'int twice(int x) { return 2 * x; }\n' > lib.c
+		printf 'int twice(int);\nint main(void) { return twice(21) == 42 ? 0 : 1; }\n' > main.c
+		"$lt" --tag=CC --mode=compile gcc -c lib.c
+		"$lt" --tag=CC --mode=link gcc -o libzoi.la lib.lo -rpath "$w/inst"
+		"$lt" --tag=CC --mode=compile gcc -c main.c
+		"$lt" --tag=CC --mode=link gcc -o main main.lo libzoi.la
+		"$lt" --mode=execute ./main
+		test -e .libs/libzoi.so.0
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end
