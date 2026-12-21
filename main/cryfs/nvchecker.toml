@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[cryfs]
+source = "github"
+github = "cryfs/cryfs"
+use_latest_release = true

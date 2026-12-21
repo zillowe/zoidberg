@@ -12,18 +12,19 @@ local sha512 =
 -- the live system's image as EROFS instead of SquashFS). As Rocky Linux
 -- builds it, with its options (multithreaded mkfs; LZ4, LZMA, zlib and
 -- Zstandard compression; UUIDs; xxHash) and its split, and Arch Linux's
--- 64 KiB largest block size:
+-- 64 KiB largest block size and libdeflate (DEFLATE compression and
+-- decompression; zlib stays for mkfs.erofs's gzip-wrapped tar input):
 --   main: mkfs.erofs, fsck.erofs and dump.erofs
 --   fuse: erofsfuse, which mounts an image without the kernel's driver
 --         (Rocky's erofs-fuse, Arch's erofsfuse)
--- Without libdeflate (as on Rocky 10; zlib does DEFLATE), SELinux labels
--- and the remote (S3, OCI) sources, as neither Arch nor Rocky builds them.
+-- Without SELinux labels and the remote (S3, OCI) sources, as neither Arch
+-- nor Rocky builds them.
 
 metadata({
 	name = "erofs-utils",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Tools to make, check, inspect and mount EROFS images",
 	website = "https://erofs.docs.kernel.org/",
@@ -80,6 +81,7 @@ dependencies({
 					"zoi:@core/automake",
 					"zoi:@core/fuse3",
 					"zoi:@core/gcc",
+					"zoi:@core/libdeflate",
 					"zoi:@core/libtool",
 					"zoi:@core/lz4",
 					"zoi:@core/make",
@@ -98,6 +100,7 @@ dependencies({
 			main = {
 				required = {
 					"zoi:@core/glibc",
+					"zoi:@core/libdeflate",
 					"zoi:@core/lz4",
 					"zoi:@core/util-linux:libs",
 					"zoi:@core/xxhash",
@@ -110,6 +113,7 @@ dependencies({
 				required = {
 					"zoi:@core/fuse3",
 					"zoi:@core/glibc",
+					"zoi:@core/libdeflate",
 					"zoi:@core/lz4",
 					"zoi:@core/util-linux:libs",
 					"zoi:@core/xxhash",
@@ -140,7 +144,7 @@ function build()
 			MAX_BLOCK_SIZE=65536 ./configure --prefix=/usr --sbindir=/usr/bin \
 				--enable-multithreading --enable-fuse --enable-lz4 --enable-lzma \
 				--with-uuid --with-xxhash --with-zlib --with-libzstd \
-				--without-libdeflate --without-selinux --without-qpl
+				--with-libdeflate --without-selinux --without-qpl
 		]],
 			{ SRC = src }
 		)
@@ -188,6 +192,7 @@ function test(args)
 			test "$(cat "$dir/out-$comp/sub/file")" = parlex
 		done
 		"$ROOT/usr/bin/dump.erofs" "$dir/image-zstd" | grep -qi 'filesystem'
+		readelf -d "$ROOT/usr/bin/mkfs.erofs" | grep -q 'NEEDED.*libdeflate'
 		rm -rf "$dir"
 	]])
 	return true

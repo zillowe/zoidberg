@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[rtaudio]
+source = "github"
+github = "thestk/rtaudio"
+use_latest_release = true

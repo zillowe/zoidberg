@@ -1,4 +1,5 @@
 local version = ZOI.VERSION or "2026.11.30"
+local once = REQUIRE("once")
 -- The release tarball (Arch Linux builds the git tag). Upstream does not
 -- sign it; the hash matches Gentoo's Manifest (sys-fs/ntfs3g).
 local sha512 = "059f06894f5b7a35482cd3d53cbfb63fb255114525aa3a35b63e58e6d3df66efeb933ade950511dbe78a0813165b3f10311c83976a5f47d49ceb3de0658f3bc9"
@@ -143,38 +144,43 @@ dependencies({
 local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	cmd(
-		[[
-		# As Arch Linux: the mount helpers go to /usr/bin, not /sbin.
-		cd "ntfs-3g-$VER"
-		sed 's|$(DESTDIR)/sbin|$(DESTDIR)/usr/bin|' -i ntfsprogs/Makefile.in src/Makefile.in
-	]],
-		opts
-	)
+	-- Once: every sub-package's run calls prepare() and build().
+	once.run("prepared", function()
+		cmd(
+			[[
+			# As Arch Linux: the mount helpers go to /usr/bin, not /sbin.
+			cd "ntfs-3g-$VER"
+			sed 's|$(DESTDIR)/sbin|$(DESTDIR)/usr/bin|' -i ntfsprogs/Makefile.in src/Makefile.in
+		]],
+			opts
+		)
+	end)
 end
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (with the system libfuse2). The
 	-- release tarball ships configure, so Arch's autoreconf is not needed.
-	cmd(
-		[[
-		cd "ntfs-3g-$VER"
-		./configure \
-			--prefix=/usr \
-			--exec-prefix=/usr \
-			--sbindir=/usr/bin \
-			--mandir=/usr/share/man \
-			--disable-ldconfig \
-			--disable-static \
-			--with-fuse=external \
-			--enable-xattr-mappings \
-			--enable-posix-acls \
-			--enable-extras \
-			--enable-crypto
-		make
-	]],
-		opts
-	)
+	once.run("built", function()
+		cmd(
+			[[
+			cd "ntfs-3g-$VER"
+			./configure \
+				--prefix=/usr \
+				--exec-prefix=/usr \
+				--sbindir=/usr/bin \
+				--mandir=/usr/share/man \
+				--disable-ldconfig \
+				--disable-static \
+				--with-fuse=external \
+				--enable-xattr-mappings \
+				--enable-posix-acls \
+				--enable-extras \
+				--enable-crypto
+			make
+		]],
+			opts
+		)
+	end)
 end
 
 -- Arch Linux's _install: installs one part of the tree into the staged root.

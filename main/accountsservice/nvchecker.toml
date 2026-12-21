@@ -1,0 +1,6 @@
+# Upstream releases (tags on freedesktop.org GitLab).
+[accountsservice]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "accountsservice/accountsservice"
+use_max_tag = true

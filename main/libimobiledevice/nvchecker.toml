@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[libimobiledevice]
+source = "github"
+github = "libimobiledevice/libimobiledevice"
+use_latest_release = true

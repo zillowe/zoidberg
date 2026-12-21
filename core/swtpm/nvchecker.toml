@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags).
+[swtpm]
+source = "github"
+github = "stefanberger/swtpm"
+use_max_tag = true
+prefix = "v"
+include_regex = 'v\d+\.\d+\.\d+'

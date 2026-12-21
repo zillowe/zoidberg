@@ -6,6 +6,10 @@ local base_ver = string.match(version, "^(%d+%.%d+)") or "7.3"
 -- linux-<base>.tar.xz and patch-<version>.xz, as @core/linux pins them.
 local base_sha512 =
 	"14b99ea7cc2adc0798a183ac5f3e184587f2496c3b2d1d53b625574389891c69e8be375b5d03875fe859b09ac9314aa15da604087274ba815671135bd6a0e590"
+-- The stable patch has no signature of its own; kernel.org's checksum
+-- autosigner (B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1) signs
+-- v7.x/sha256sums.asc, which lists this sha256 (as in @core/linux).
+local patch_sha256 = "de88e42186c6c93eef0a79ee6893fd3516c1094664be347a7cc04c323c66914c"
 local patch_sha512 =
 	"a3bdcf7d760af8aa74cdc08e47c76a112320559d65ae5f4878fe19c1fb2a4989d812d6589e844b2049290028936bb5d8b0597cb2cccab296a3eb7be44e640b41"
 -- Greg Kroah-Hartman signs the kernel.org tarballs.
@@ -35,6 +39,7 @@ if version ~= base_ver then
 	table.insert(kernel_sources, {
 		url = kernel_org("patch-" .. version .. ".xz"),
 		sha512 = patch_sha512,
+		sha256 = patch_sha256,
 	})
 end
 
@@ -42,9 +47,9 @@ metadata({
 	name = "linux-tools",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "4",
 	debug = { sub_package = true },
-	description = "Tools from the Linux kernel sources: BPF, perf, CPU power and USB over IP",
+	description = "Tools from the Linux kernel sources: BPF, perf, CPU power, USB over IP and Hyper-V",
 	website = "https://kernel.org",
 	git = "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
 	license = "GPL-2.0-only",
@@ -63,7 +68,10 @@ metadata({
 	-- turbostat: CPU frequency, power and temperature
 	-- usbip:     sharing USB devices over the network; it loads its kernel
 	--            modules at boot, so it is only installed when asked for
-	sub_packages = { "bpf", "cpupower", "perf", "turbostat", "usbip" },
+	-- hyperv:    the Hyper-V guest daemons (key-value pairs, volume shadow
+	--            copy, file copy; Arch Linux's hyperv), for Hyper-V guests,
+	--            so it is only installed when asked for
+	sub_packages = { "bpf", "cpupower", "perf", "turbostat", "usbip", "hyperv" },
 	main_subs = { "bpf", "cpupower", "perf", "turbostat" },
 	sub_bins = {
 		bpf = { "bpf_asm", "bpf_dbg", "bpf_jit_disasm", "bpftool" },
@@ -71,6 +79,8 @@ metadata({
 		perf = { "perf", "trace" },
 		turbostat = { "turbostat" },
 		usbip = { "usbip", "usbipd" },
+		-- hv_fcopy_uio_daemon is built for x86 only (upstream's Makefile).
+		hyperv = { "hv_fcopy_uio_daemon", "hv_kvp_daemon", "hv_vss_daemon", "lsvmbus" },
 	},
 	sub_provides = {
 		bpf = {},
@@ -78,6 +88,7 @@ metadata({
 		perf = {},
 		turbostat = {},
 		usbip = { "libusbip.so" },
+		hyperv = {},
 	},
 	sub_backup = {
 		bpf = {},
@@ -85,6 +96,7 @@ metadata({
 		perf = {},
 		turbostat = {},
 		usbip = {},
+		hyperv = {},
 	},
 	-- core/bpf was a package of its own.
 	-- Zoi before 1.35.5 only knows `replaces`, and moves it to the whole
@@ -128,8 +140,12 @@ metadata({
 			commands = { "usbip" },
 			hints = { dnf = "usbip", pacman = "usbip", apt = "usbip" },
 		},
+		hyperv = {
+			commands = { "hv_kvp_daemon" },
+			hints = { dnf = "hyperv-daemons", pacman = "hyperv", apt = "hyperv-daemons" },
+		},
 	},
-	tags = { "c", "cli", "kernel", "bpf", "performance", "power", "usb" },
+	tags = { "c", "cli", "kernel", "bpf", "performance", "power", "usb", "hyperv" },
 	quiet = { "build" },
 	sources = kernel_sources,
 })
@@ -142,6 +158,8 @@ dependencies({
 					"zoi:@core/asciidoc",
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
+					-- perf's CTF conversion (babeltrace2-ctf-writer)
+					"zoi:@core/babeltrace2:dev",
 					"zoi:@core/binutils",
 					"zoi:@core/bison",
 					"zoi:@core/elfutils",
@@ -152,6 +170,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/libcap",
 					"zoi:@core/libtool",
+					"zoi:@core/libpfm:dev",
 					"zoi:@core/libtraceevent",
 					"zoi:@core/llvm",
 					"zoi:@core/llvm:clang",
@@ -173,6 +192,8 @@ dependencies({
 					"zoi:@core/xz",
 					"zoi:@core/zlib",
 					"zoi:@core/zstd",
+					-- perf's disassembler
+					"zoi:@main/capstone",
 				},
 			},
 		},
@@ -203,6 +224,8 @@ dependencies({
 			},
 			perf = {
 				required = {
+					-- libbabeltrace2-ctf-writer, for perf data convert --to-ctf
+					"zoi:@core/babeltrace2",
 					"zoi:@core/bash",
 					-- objdump and addr2line, for annotated code
 					"zoi:@core/binutils",
@@ -210,6 +233,8 @@ dependencies({
 					"zoi:@core/elfutils:libelf",
 					"zoi:@core/glibc",
 					"zoi:@core/libcap",
+					-- libpfm4 event names (perf stat -e, perf record -e)
+					"zoi:@core/libpfm",
 					"zoi:@core/libtraceevent",
 					"zoi:@core/numactl",
 					"zoi:@core/openssl",
@@ -219,6 +244,7 @@ dependencies({
 					"zoi:@core/xz",
 					"zoi:@core/zlib",
 					"zoi:@core/zstd",
+					"zoi:@main/capstone",
 				},
 			},
 			turbostat = {
@@ -237,6 +263,14 @@ dependencies({
 					"zoi:@core/hwdata: names of USB devices",
 				},
 			},
+			hyperv = {
+				required = {
+					"zoi:@core/glibc",
+				},
+				optional = {
+					"zoi:@core/python: lsvmbus, which lists the VMBus devices",
+				},
+			},
 		},
 	},
 })
@@ -249,13 +283,16 @@ local opts = {
 }
 
 -- perf's make options, the same when building and installing, as Arch
--- Linux's: no SystemTap probes, LLVM only to build the BPF programs. GTK,
--- babeltrace2, capstone and libpfm are not in Zoidberg.
+-- Linux's: no SystemTap probes, LLVM only to build the BPF programs,
+-- Capstone (@main/capstone) for disassembly and libpfm4 (@core/libpfm) for
+-- hardware event names (LIBPFM4=1), and Babeltrace 2's CTF writer
+-- (@core/babeltrace2) for `perf data convert --to-ctf` (Arch Linux builds
+-- without it). GTK is not built in (perf's GTK UI is off in Arch too).
 local perf_make = [[
 	perf_make() {
 		make -f Makefile.perf -j"$(nproc)" prefix=/usr lib=lib/perf perfexecdir=lib/perf \
 			PYTHON=python PYTHON_CONFIG=python-config WERROR=0 \
-			NO_SDT=1 NO_LIBLLVM=1 BUILD_BPF_SKEL=1 \
+			NO_SDT=1 NO_LIBLLVM=1 BUILD_BPF_SKEL=1 LIBPFM4=1 \
 			EXTRA_CFLAGS="-Wno-error=discarded-qualifiers" "$@"
 	}
 ]]
@@ -314,6 +351,9 @@ function build()
 			./configure --prefix=/usr --sbindir=/usr/bin --disable-static
 			make
 		)
+		# As Arch Linux: the KVP daemon runs its helper scripts from
+		# /usr/lib/hypervkvpd.
+		(cd hv && CFLAGS="${CFLAGS:-} -DKVP_SCRIPTS_PATH=\\\"/usr/lib/hypervkvpd/\\\"" make)
 		touch "$OLDPWD/.zoi-built"
 	]],
 		opts
@@ -375,6 +415,29 @@ function package(args)
 		]],
 			opts
 		)
+	elseif sub == "hyperv" then
+		-- Arch Linux's install, with a unit per daemon. The units only run
+		-- on Hyper-V (ConditionVirtualization=microsoft) and when their
+		-- VMBus device is there; the udev rule starts them when the
+		-- device appears, as Fedora's hyperv-daemons does, so a guest
+		-- needs no manual enabling (Arch Linux leaves that to the user).
+		cmd(
+			[[
+			make -C "linux-$VER/tools/hv" install DESTDIR="$ROOT" sbindir=/usr/bin libexecdir=/usr/lib
+			rmdir "$ROOT/var/lib" "$ROOT/var" 2>/dev/null || true
+			for unit in hv_kvp_daemon hv_vss_daemon; do
+				install -Dm644 "$PKGLUADIR/files/$unit.service" \
+					"$ROOT/usr/lib/systemd/system/$unit.service"
+			done
+			if [ -e "$ROOT/usr/bin/hv_fcopy_uio_daemon" ]; then
+				install -Dm644 "$PKGLUADIR/files/hv_fcopy_uio_daemon.service" \
+					"$ROOT/usr/lib/systemd/system/hv_fcopy_uio_daemon.service"
+			fi
+			install -Dm644 "$PKGLUADIR/files/70-hyperv-daemons.rules" \
+				"$ROOT/usr/lib/udev/rules.d/70-hyperv-daemons.rules"
+		]],
+			opts
+		)
 	end
 
 	-- Every sub-package carries the license.
@@ -386,11 +449,12 @@ function test(args)
 	local sub = (args and args.sub) or "bpf"
 	local checks = {
 		bpf = [["$ROOT/usr/bin/bpftool" version]],
-		-- Built with what it needs to read trace events and draw its TUI.
+		-- Built with what it needs to read trace events, draw its TUI,
+		-- disassemble, name hardware events (libpfm4) and write CTF.
 		perf = [[
 			"$ROOT/usr/bin/perf" --version | grep -qF "$VER"
 			"$ROOT/usr/bin/perf" version --build-options | tee features.txt
-			for feature in libelf libtraceevent libslang; do
+			for feature in libelf libtraceevent libslang libcapstone libpfm4 babeltrace2-ctf-writer; do
 				grep -E "^ *$feature: .*\[ *on *\]" features.txt
 			done
 		]],
@@ -405,6 +469,24 @@ function test(args)
 		usbip = [[
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/usbip" version
 			test -x "$ROOT/usr/bin/usbipd"
+		]],
+		-- The daemons, the KVP helper scripts where the daemon looks for
+		-- them, and units that only run on Hyper-V.
+		hyperv = [[
+			test -x "$ROOT/usr/bin/hv_kvp_daemon"
+			test -x "$ROOT/usr/bin/hv_vss_daemon"
+			test -x "$ROOT/usr/bin/lsvmbus"
+			strings "$ROOT/usr/bin/hv_kvp_daemon" | grep -qF /usr/lib/hypervkvpd/
+			test -x "$ROOT/usr/lib/hypervkvpd/hv_get_dns_info"
+			for unit in "$ROOT"/usr/lib/systemd/system/hv_*.service; do
+				grep -q '^ConditionVirtualization=microsoft' "$unit"
+			done
+			case "$(uname -m)" in
+				x86_64 | i?86)
+					test -x "$ROOT/usr/bin/hv_fcopy_uio_daemon"
+					test -f "$ROOT/usr/lib/systemd/system/hv_fcopy_uio_daemon.service"
+					;;
+			esac
 		]],
 	}
 	cmd(checks[sub], opts)

@@ -1,0 +1,115 @@
+Build against the system's dependencies (FetchContent finds them with
+FETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS and FETCHCONTENT_FULLY_DISCONNECTED,
+as Arch Linux configures it); these are the places where onnxruntime 1.32.0
+would still not take them:
+- Abseil: do not require exactly the LTS release deps.txt pins
+  (Fedora's spec does the same with sed).
+- Boost.MP11: take it from the system Boost's headers (Arch Linux's
+  use-system-boost-mp11.patch).
+- cpuinfo: find the system cpuinfo's CMake package instead of always
+  building the pinned copy (Debian's and Fedora's system-cpuinfo.patch).
+- GSL: accept Microsoft GSL 5, whose CMake package rejects a request for
+  4.0 (Debian's system-gsl.patch; Arch Linux edits the version with sed).
+- FlatBuffers: the system FlatBuffers is a shared library only, whose
+  target is flatbuffers::flatbuffers_shared (Fedora's 0005-System-flatbuffers
+  and Arch Linux's onnxruntime-system-flatbuffers.patch).
+Zoidberg-specific, collected from those distributions' patches.
+
+--- a/cmake/external/abseil-cpp.cmake
++++ b/cmake/external/abseil-cpp.cmake
+@@ -40,7 +40,7 @@
+     URL_HASH SHA1=${DEP_SHA1_abseil_cpp}
+     EXCLUDE_FROM_ALL
+     PATCH_COMMAND ${ABSL_PATCH_COMMAND}
+-    FIND_PACKAGE_ARGS 20250814 NAMES absl
++    FIND_PACKAGE_ARGS NAMES absl
+ )
+ 
+ onnxruntime_fetchcontent_makeavailable(abseil_cpp)
+--- a/cmake/external/onnxruntime_external_deps.cmake
++++ b/cmake/external/onnxruntime_external_deps.cmake
+@@ -293,7 +293,7 @@
+ onnxruntime_fetchcontent_makeavailable(date)
+ 
+ if(NOT TARGET Boost::mp11)
+-  if(onnxruntime_USE_VCPKG)
++  if(TRUE)
+      find_package(Boost REQUIRED)
+      message(STATUS "Aliasing Boost::headers to Boost::mp11")
+      add_library(Boost::mp11 ALIAS Boost::headers)
+@@ -369,56 +369,7 @@
+     add_compile_definitions(CPUINFO_SUPPORTED)
+   endif()
+ 
+-  set(CPUINFO_BUILD_TOOLS OFF CACHE INTERNAL "")
+-  set(CPUINFO_BUILD_UNIT_TESTS OFF CACHE INTERNAL "")
+-  set(CPUINFO_BUILD_MOCK_TESTS OFF CACHE INTERNAL "")
+-  set(CPUINFO_BUILD_BENCHMARKS OFF CACHE INTERNAL "")
+-  if(onnxruntime_USE_VCPKG AND NOT APPLE)
+-    find_package(cpuinfo CONFIG REQUIRED)
+-  else()
+-    if (onnxruntime_target_platform STREQUAL "ARM64EC" OR onnxruntime_target_platform STREQUAL "ARM64")
+-      message(STATUS "Applying patches for Windows ARM64/ARM64EC in cpuinfo")
+-      onnxruntime_fetchcontent_declare(
+-        pytorch_cpuinfo
+-        URL ${DEP_URL_pytorch_cpuinfo}
+-        URL_HASH SHA1=${DEP_SHA1_pytorch_cpuinfo}
+-        EXCLUDE_FROM_ALL
+-        PATCH_COMMAND
+-          ${Patch_EXECUTABLE} -p1 < ${PROJECT_SOURCE_DIR}/patches/cpuinfo/patch_cpuinfo_h_for_arm64ec.patch &&
+-          # https://github.com/pytorch/cpuinfo/pull/324
+-          ${Patch_EXECUTABLE} -p1 < ${PROJECT_SOURCE_DIR}/patches/cpuinfo/patch_vcpkg_arm64ec_support.patch &&
+-          # https://github.com/pytorch/cpuinfo/pull/400
+-          ${Patch_EXECUTABLE} --binary --ignore-whitespace -p1 <
+-          ${PROJECT_SOURCE_DIR}/patches/cpuinfo/enable_deinit_refcounting.patch
+-      )
+-    elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+-      message(STATUS "Applying sysfs fallback patch for cpuinfo on Linux")
+-      onnxruntime_fetchcontent_declare(
+-        pytorch_cpuinfo
+-        URL ${DEP_URL_pytorch_cpuinfo}
+-        URL_HASH SHA1=${DEP_SHA1_pytorch_cpuinfo}
+-        EXCLUDE_FROM_ALL
+-        PATCH_COMMAND
+-          # https://github.com/microsoft/onnxruntime/issues/10038
+-          ${Patch_EXECUTABLE} -p1 < ${PROJECT_SOURCE_DIR}/patches/cpuinfo/fix_missing_sysfs_fallback.patch &&
+-          # https://github.com/pytorch/cpuinfo/pull/400
+-          ${Patch_EXECUTABLE} --binary --ignore-whitespace -p1 <
+-          ${PROJECT_SOURCE_DIR}/patches/cpuinfo/enable_deinit_refcounting.patch
+-      )
+-    else()
+-      onnxruntime_fetchcontent_declare(
+-        pytorch_cpuinfo
+-        URL ${DEP_URL_pytorch_cpuinfo}
+-        URL_HASH SHA1=${DEP_SHA1_pytorch_cpuinfo}
+-        EXCLUDE_FROM_ALL
+-        PATCH_COMMAND
+-          # https://github.com/pytorch/cpuinfo/pull/400
+-          ${Patch_EXECUTABLE} --binary --ignore-whitespace -p1 <
+-          ${PROJECT_SOURCE_DIR}/patches/cpuinfo/enable_deinit_refcounting.patch
+-      )
+-    endif()
+-    onnxruntime_fetchcontent_makeavailable(pytorch_cpuinfo)
+-  endif()
++  find_package(cpuinfo CONFIG REQUIRED)
+   if(TARGET cpuinfo::cpuinfo AND NOT TARGET cpuinfo)
+     message(STATUS "Aliasing cpuinfo::cpuinfo to cpuinfo")
+     add_library(cpuinfo ALIAS cpuinfo::cpuinfo)
+@@ -433,7 +384,7 @@
+   # containing microsoft/GSL#1213 (commit 543d0dd).
+   PATCH_COMMAND ${Patch_EXECUTABLE} --binary --ignore-whitespace -p1 < ${PROJECT_SOURCE_DIR}/patches/gsl/1213.patch
+   EXCLUDE_FROM_ALL
+-  FIND_PACKAGE_ARGS 4.0 NAMES Microsoft.GSL
++  FIND_PACKAGE_ARGS NAMES Microsoft.GSL
+ )
+ set(GSL_TARGET "Microsoft.GSL::GSL")
+ set(GSL_INCLUDE_DIR "$<TARGET_PROPERTY:${GSL_TARGET},INTERFACE_INCLUDE_DIRECTORIES>")
+@@ -516,6 +467,8 @@
+       target_compile_options(flatc PRIVATE /FI${CMAKE_BINARY_DIR}/gdk_cstdlib_wrapper.h)
+     endif()
+   endif()
++elseif(NOT TARGET flatbuffers::flatbuffers AND TARGET flatbuffers::flatbuffers_shared)
++  add_library(flatbuffers::flatbuffers ALIAS flatbuffers::flatbuffers_shared)
+ endif()
+ endif()
+ 

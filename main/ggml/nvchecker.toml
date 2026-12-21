@@ -1,0 +1,5 @@
+[ggml]
+source = "github"
+github = "ggml-org/ggml"
+use_max_tag = true
+prefix = "v"

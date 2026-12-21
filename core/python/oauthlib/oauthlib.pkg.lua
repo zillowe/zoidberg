@@ -9,14 +9,13 @@ local sha512 =
 
 -- As Arch Linux's python-oauthlib and Rocky Linux's python3-oauthlib: a
 -- wheel built from the sdist and installed with installer.
--- Upstream's tests need pytest, which Zoidberg does not package yet; test()
--- imports and uses the module.
+-- test() runs upstream's tests as Arch Linux does, then uses the module.
 
 metadata({
 	name = "oauthlib",
 	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "A generic implementation of OAuth request signing",
 	website = "https://github.com/oauthlib/oauthlib",
 	git = "https://github.com/oauthlib/oauthlib",
@@ -67,6 +66,20 @@ dependencies({
 		required = {
 			"zoi:@core/python",
 		},
+		-- Arch Linux's optdepends.
+		optional = {
+			"zoi:@core/python/blinker: signals support",
+			"zoi:@core/python/cryptography: RSA and signed token support",
+			"zoi:@core/python/pyjwt: signed token support",
+		},
+	},
+	test = {
+		required = {
+			"zoi:@core/python/blinker",
+			"zoi:@core/python/cryptography",
+			"zoi:@core/python/pyjwt",
+			"zoi:@core/python/pytest",
+		},
 	},
 })
 
@@ -84,6 +97,17 @@ function package()
 end
 
 function test()
+	-- Upstream's tests (Arch Linux's check, with its checkdepends, so the
+	-- signal, RSA and signed-token parts run).
+	sh.run(
+		[[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
+		cd "$SRC"
+		python3 -m pytest -p no:cacheprovider
+	]],
+		{ SRC = src }
+	)
 	python.test_import({ "oauthlib" })
 	-- The module works, from the staged root.
 	sh.run([[

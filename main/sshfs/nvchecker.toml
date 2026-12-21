@@ -1,0 +1,7 @@
+# Upstream releases (GitHub releases, as sshfs-3.7.7).
+[sshfs]
+source = "github"
+github = "libfuse/sshfs"
+use_max_tag = true
+include_regex = 'sshfs-\d+\.\d+\.\d+'
+prefix = "sshfs-"

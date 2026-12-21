@@ -1,21 +1,29 @@
 local version = ZOI.VERSION or "2.16"
-local sha512 = "a6b3fd592cc6458bb3796fb0b197ff10fed4ed746a51f50705af5761fdde235981f871bb42b831522ec5a274aa67e9c94a98383302ebd2dcf0b195d6e3126978"
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+local sha512 =
+	"a6b3fd592cc6458bb3796fb0b197ff10fed4ed746a51f50705af5761fdde235981f871bb42b831522ec5a274aa67e9c94a98383302ebd2dcf0b195d6e3126978"
 -- Release signing key (Leonardo Sandoval), GRUB release manager; listed as a
 -- valid key by Arch Linux and Gentoo.
 local signing_key = "DFB62CC1A987E6C76EBF8143916EC0708CDFDDFD"
 -- GNU Unifont, from which the build makes GRUB's fonts (unicode.pf2,
 -- ascii.pf2, euro.pf2), as Arch Linux does. grub-mkrescue needs
 -- unicode.pf2. Signed by Paul Hardy, Unifont's maintainer.
-local unifont_version = "18.0.01"
+local unifont_version = "18.0.02"
 local unifont_sha512 =
-	"d954f9bcb4df1435531942490eca03562a86693e25d501b56fd097af7245b7d688f75d31de99b1ec8b747161c091b86ad20d8e62dc31b2c181b5bce1953a9339"
+	"d76cb8348862f731c1d94d64045aa9fb56b1358b27c6190d332bb5f13df9024a6b5f2ee86a27cdc72cde85b740b9fb772e5e4beccf8003167b61a068fb13ed2b"
 local unifont_signing_key = "95D2E9AB8740D8046387FD151A09227B1F435A33"
+
+-- As Arch Linux builds it: BIOS and both EFI platforms, Arch's patches
+-- (here with Parlex's initramfs names), its backport, the fonts from
+-- Unifont, and grub-mount. Arch runs no tests; test() runs upstream's tests
+-- that work without qemu or root (see there).
 
 metadata({
 	name = "grub",
 	repo = "core",
 	version = version,
-	revision = "9",
+	revision = "10",
 	-- GRUB's modules and kernel images are loaded and relocated by GRUB
 	-- itself, which needs their symbols; only the host tools are stripped.
 	debug = {
@@ -151,113 +159,111 @@ hooks({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = {
-	check = true,
-	env = {
-		VER = version,
-		UNIFONT_VER = unifont_version,
-	},
-}
+local src = "grub-" .. version
 
 function prepare()
-	cmd([[gzip -cd "unifont-$UNIFONT_VER.bdf.gz" > unifont.bdf]], opts)
-	cmd(
-		[[
-		cd "grub-$VER"
-		patch -Np1 -i "$PKGLUADIR/patches/0001-00_header-add-GRUB_COLOR_-variables.patch"
-		patch -Np1 -i "$PKGLUADIR/patches/0002-10_linux-detect-parlex-initramfs.patch"
-		patch -Np1 -i "$PKGLUADIR/patches/0003-support-dropins-for-default-configuration.patch"
-
-		sed -i 's|GNU/Linux|Linux|' util/grub.d/10_linux.in
-	]],
-		opts
-	)
+	once.run("prepared", function()
+		sh.run(
+			[[
+			gzip -cd "unifont-$UNIFONT_VER.bdf.gz" > unifont.bdf
+			cd "$SRC"
+			# Arch Linux's patches: GRUB_COLOR_* in grub-mkconfig, Parlex's
+			# initramfs images found by 10_linux, and drop-ins for
+			# /etc/default/grub.
+			patch -Np1 -i "$PKGLUADIR/patches/0001-00_header-add-GRUB_COLOR_-variables.patch"
+			patch -Np1 -i "$PKGLUADIR/patches/0002-10_linux-detect-parlex-initramfs.patch"
+			patch -Np1 -i "$PKGLUADIR/patches/0003-support-dropins-for-default-configuration.patch"
+			# Arch Linux's backport (upstream 88eb5db3): grub-editenv finds the
+			# btrfs environment block however the default path is spelled.
+			patch -Np1 -i "$PKGLUADIR/patches/0004-grub-editenv-canonicalize-path-for-default-grubenv-probe.patch"
+			# As Arch Linux (FS#33393).
+			sed -i 's|GNU/Linux|Linux|' util/grub.d/10_linux.in
+		]],
+			{ SRC = src, UNIFONT_VER = unifont_version }
+		)
+	end)
 end
 
 function build()
-	-- build() runs again for every sub-package in the same build directory;
-	-- the first run builds everything, the later ones have nothing to do.
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
-		return
-	end
 	-- As in Arch Linux's PKGBUILD, GRUB is built once per platform, each in
 	-- its own copy of the sources: i386-pc (BIOS), i386-efi and x86_64-efi.
 	-- The target images are freestanding, so the i386 builds need no 32-bit
 	-- (multilib) libraries. Arch appends each platform's options to one
 	-- list, so later options win; the options below are the resulting ones.
-	cmd(
-		[[
-		cd "grub-$VER"
+	once.run("built", function()
+		sh.run(
+			[[
+			cd "$SRC"
 
-		# The patches only touch scripts; keep make from regenerating the
-		# shipped build system.
-		# Touch them in dependency order (inputs first) so each is newer
-		# than what it is generated from.
-		find . -type f -name aclocal.m4 -exec touch {} +
-		sleep 1
-		find . -type f -name configure -exec touch {} +
-		sleep 1
-		find . -type f \( -name "config*.h.in" -o -name "config.hin" -o -name "configh.in" -o -name "Makefile.in" \) -exec touch {} +
-		cd ..
-
-		# The fonts are named explicitly: grub-mkrescue needs unicode.pf2.
-		# GRUB does not stop when a font is missing, so test() checks the
-		# fonts were built. The starfield theme (Arch Linux builds it, with
-		# DejaVu fonts) is left out: Parlex's menus are plain.
-		_configure_options=(
-			--prefix=/usr
-			--bindir=/usr/bin
-			--sbindir=/usr/bin
-			--mandir=/usr/share/man
-			--infodir=/usr/share/info
-			--datarootdir=/usr/share
-			--sysconfdir=/etc
-			--program-prefix=""
-			--with-bootdir=boot
-			--with-grubdir=grub
-			--enable-boot-time
-			--enable-cache-stats
-			--enable-grub-mkfont
-			--disable-grub-themes
-			--enable-grub-mount
-			--with-unifont="$PWD/unifont.bdf"
-		)
-
-		for i in i386-pc i386-efi x86_64-efi; do
-			unset CFLAGS
-			# Keep the timestamps set above.
-			rm -rf "grub-$i"
-			cp -a "grub-$VER" "grub-$i"
-			cd "grub-$i"
-			case "$i" in
-				i386-pc) _platform_options=(--enable-efiemu --with-platform=pc --target=i386) ;;
-				i386-efi) _platform_options=(--disable-efiemu --with-platform=efi --target=i386) ;;
-				x86_64-efi) _platform_options=(--disable-efiemu --with-platform=efi --target=x86_64) ;;
-			esac
-			./configure "${_configure_options[@]}" "${_platform_options[@]}"
-			if [ "$i" = "x86_64-efi" ]; then
-				# Translations and documentation come from this build only;
-				# the po directory does not build in parallel.
-				make -j1 po/
-			else
-				sed -i -e 's#po docs##' Makefile
-			fi
-			make -j"$(nproc)"
+			# The patches only touch scripts and a tool; keep make from
+			# regenerating the shipped build system. Touch them in dependency
+			# order (inputs first) so each is newer than what it is generated
+			# from.
+			find . -type f -name aclocal.m4 -exec touch {} +
+			sleep 1
+			find . -type f -name configure -exec touch {} +
+			sleep 1
+			find . -type f \( -name "config*.h.in" -o -name "config.hin" -o -name "configh.in" -o -name "Makefile.in" \) -exec touch {} +
 			cd ..
-		done
-		touch "$BUILD_DIR/.zoi-built"
-	]],
-		opts
-	)
+
+			# The fonts are named explicitly: grub-mkrescue needs unicode.pf2.
+			# GRUB does not stop when a font is missing, so test() checks the
+			# fonts were built. The starfield theme (Arch Linux builds it,
+			# with DejaVu fonts) is left out: Parlex's menus are plain.
+			_configure_options=(
+				--prefix=/usr
+				--bindir=/usr/bin
+				--sbindir=/usr/bin
+				--mandir=/usr/share/man
+				--infodir=/usr/share/info
+				--datarootdir=/usr/share
+				--sysconfdir=/etc
+				--program-prefix=""
+				--with-bootdir=boot
+				--with-grubdir=grub
+				--enable-boot-time
+				--enable-cache-stats
+				--enable-grub-mkfont
+				--disable-grub-themes
+				--enable-grub-mount
+				--with-unifont="$PWD/unifont.bdf"
+			)
+
+			for i in i386-pc i386-efi x86_64-efi; do
+				# As Arch Linux: GRUB chooses its own flags for the target
+				# images.
+				unset CFLAGS
+				# Keep the timestamps set above.
+				rm -rf "grub-$i"
+				cp -a "$SRC" "grub-$i"
+				cd "grub-$i"
+				case "$i" in
+					i386-pc) _platform_options=(--enable-efiemu --with-platform=pc --target=i386) ;;
+					i386-efi) _platform_options=(--disable-efiemu --with-platform=efi --target=i386) ;;
+					x86_64-efi) _platform_options=(--disable-efiemu --with-platform=efi --target=x86_64) ;;
+				esac
+				./configure "${_configure_options[@]}" "${_platform_options[@]}"
+				if [ "$i" = "x86_64-efi" ]; then
+					# Translations and documentation come from this build
+					# only; the po directory does not build in parallel.
+					make -j1 po/
+				else
+					sed -i -e 's#po docs##' Makefile
+				fi
+				make -j"$(nproc)"
+				cd ..
+			done
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function package()
 	-- x86_64-efi is installed last, as in Arch Linux, so its host tools are
 	-- the ones shipped. The gdb debugging helpers and the unrelocated
 	-- module/kernel images are removed, as Arch Linux does.
-	cmd(
+	sh.run(
 		[[
 		mkdir -p "$ROOT"/etc/default "$ROOT"/etc/grub.d "$ROOT"/boot/grub
 		for i in i386-pc i386-efi x86_64-efi; do
@@ -272,31 +278,71 @@ function package()
 		sed -e "s/%PKGVER%/$VER/" < "${PKGLUADIR}/files/sbat.csv" > "$ROOT"/usr/share/grub/sbat.csv
 		chmod 644 "$ROOT"/usr/share/grub/sbat.csv
 	]],
-		opts
+		{ VER = version }
 	)
 
-	zlicense("grub-" .. version .. "/COPYING")
+	zlicense(src .. "/COPYING")
 	-- files/grub.default and files/sbat.csv come from Arch Linux's grub
 	-- package, distributed under 0BSD.
 	zlicense("${pkgluadir}/files/LICENSE.0BSD", "LICENSE.0BSD")
 end
 
+-- Upstream's tests that run on the build machine itself: the unit tests and
+-- the script checker's tests. The rest boot GRUB in qemu or mount file
+-- systems, which needs root; Arch Linux runs no tests at all.
+local host_tests = {
+	"example_unit_test",
+	"printf_test",
+	"date_test",
+	"priority_queue_unit_test",
+	"fdt_unit_test",
+	"loadenv_unit_test",
+	"image_unit_test",
+	"cmp_test",
+	"tpcm_unit_test",
+	"example_scripted_test",
+	"grub_script_blanklines",
+	"grub_script_final_semicolon",
+	"grub_script_dollar",
+	"grub_script_no_commands",
+}
+
 function test()
-	-- grub-mkconfig loads its library from /usr/share/grub.
-	cmd(
-		[[
-		test -x "$ROOT/usr/bin/grub-mkconfig"
-		test -f "$ROOT/usr/lib/grub/i386-pc/boot.img"
-		test -f "$ROOT/usr/lib/grub/i386-efi/normal.mod"
-		test -f "$ROOT/usr/lib/grub/x86_64-efi/normal.mod"
-		# Fonts: grub-mkrescue fails without unicode.pf2.
+	sh.run([[make -C grub-x86_64-efi check TESTS="$TESTS"]], { TESTS = table.concat(host_tests, " ") })
+
+	-- Then the staged tools and images: the fonts (grub-mkrescue fails
+	-- without unicode.pf2), BIOS and EFI boot images made with grub-mkimage
+	-- from the staged modules, an environment block, and the script checker.
+	sh.run([[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		B="$ROOT/usr/bin"
+		L="$ROOT/usr/lib/grub"
 		test -s "$ROOT/usr/share/grub/unicode.pf2"
 		test -s "$ROOT/usr/share/grub/ascii.pf2"
 		test -s "$ROOT/usr/share/grub/euro.pf2"
-		test -x "$ROOT/usr/bin/grub-mount"
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/grub-mkimage" --version
-	]],
-		{ check = true }
-	)
+		test -x "$B/grub-mount"
+		test -x "$B/grub-mkconfig"
+		test -f "$L/i386-pc/boot.img"
+		test -f "$L/i386-efi/normal.mod"
+		"$B/grub-mkimage" --version | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/grub-test.XXXXXX")"
+		cd "$w"
+		"$B/grub-mkimage" -d "$L/x86_64-efi" -O x86_64-efi -p /boot/grub -o bootx64.efi part_gpt fat normal linux
+		test "$(head -c 2 bootx64.efi)" = MZ
+		"$B/grub-mkimage" -d "$L/i386-efi" -O i386-efi -p /boot/grub -o bootia32.efi part_gpt fat normal
+		test "$(head -c 2 bootia32.efi)" = MZ
+		"$B/grub-mkimage" -d "$L/i386-pc" -O i386-pc -p /boot/grub -o core.img biosdisk part_msdos ext2
+		test -s core.img
+		"$B/grub-editenv" grubenv create
+		"$B/grub-editenv" grubenv set saved_entry=zoi
+		"$B/grub-editenv" grubenv list | grep -qx 'saved_entry=zoi'
+		test "$(stat -c %s grubenv)" = 1024
+		printf 'if [ -n "$a" ]; then\n  echo yes\nfi\n' > ok.cfg
+		"$B/grub-script-check" ok.cfg
+		printf 'if [ -n "$a" ]; then\n  echo yes\n' > bad.cfg
+		if "$B/grub-script-check" bad.cfg 2>/dev/null; then exit 1; fi
+		cd - >/dev/null
+		rm -rf "$w"
+	]], { VER = version })
 	return true
 end
