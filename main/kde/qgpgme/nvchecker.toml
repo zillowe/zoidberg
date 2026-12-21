@@ -1,0 +1,5 @@
+# Upstream releases (GnuPG's download directory).
+[kde-qgpgme]
+source = "regex"
+url = "https://gnupg.org/ftp/gcrypt/qgpgme/"
+regex = 'qgpgme-([\d.]+)\.tar\.xz'

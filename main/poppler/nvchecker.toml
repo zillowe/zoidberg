@@ -1,0 +1,5 @@
+# Upstream releases (the download page).
+[poppler]
+source = "regex"
+url = "https://poppler.freedesktop.org/releases.html"
+regex = 'poppler-([\d.]+)\.tar\.xz'
