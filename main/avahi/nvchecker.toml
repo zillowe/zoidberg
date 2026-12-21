@@ -1,0 +1,8 @@
+# Upstream releases (GitHub tags, v0.9-rc5 written 0.9rc5 as Arch Linux).
+[avahi]
+source = "github"
+github = "avahi/avahi"
+use_max_tag = true
+prefix = "v"
+from_pattern = "-(rc\\d+)"
+to_pattern = "\\1"
