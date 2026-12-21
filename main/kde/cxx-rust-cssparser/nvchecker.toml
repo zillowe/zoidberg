@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v1.1.0).
+[kde-cxx-rust-cssparser]
+source = "git"
+git = "https://invent.kde.org/libraries/cxx-rust-cssparser.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

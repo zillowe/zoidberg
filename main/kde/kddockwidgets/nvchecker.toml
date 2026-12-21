@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[kde-kddockwidgets]
+source = "github"
+github = "KDAB/KDDockWidgets"
+use_latest_release = true
+prefix = "v"

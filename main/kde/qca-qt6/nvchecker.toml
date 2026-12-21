@@ -1,0 +1,5 @@
+# Upstream releases (KDE's download directory).
+[kde-qca-qt6]
+source = "regex"
+url = "https://download.kde.org/stable/qca/"
+regex = '(\d+\.\d+\.\d+)/'

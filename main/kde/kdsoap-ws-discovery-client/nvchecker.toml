@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v0.4.0).
+[kde-kdsoap-ws-discovery-client]
+source = "git"
+git = "https://invent.kde.org/libraries/kdsoap-ws-discovery-client.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"
