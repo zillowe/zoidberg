@@ -1,0 +1,16 @@
+# kBuild settings for the Guest Additions build, from Arch Linux's
+# LocalConfig.kmk (the parts that apply to the additions).
+
+# Do not build test cases.
+VBOX_WITH_TESTCASES :=
+VBOX_WITH_TESTSUITE :=
+VBOX_WITH_VALIDATIONKIT :=
+
+# No legacy X.Org: the system's X and GL headers.
+VBOX_USE_SYSTEM_XORG_HEADERS = 1
+VBOX_USE_SYSTEM_GL_HEADERS = 1
+VBOX_NO_LEGACY_XORG_X11 = 1
+
+# Do not fail on warnings.
+VBOX_GCC_WERR =
+VBOX_GCC_WARN =

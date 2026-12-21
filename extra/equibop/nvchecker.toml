@@ -1,0 +1,5 @@
+[equibop]
+source = "github"
+github = "Equicord/Equibop"
+use_latest_release = true
+prefix = "v"
