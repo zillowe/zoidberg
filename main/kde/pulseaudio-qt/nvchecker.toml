@@ -1,0 +1,5 @@
+# Upstream releases (KDE's download directory).
+[kde-pulseaudio-qt]
+source = "regex"
+url = "https://download.kde.org/stable/pulseaudio-qt/"
+regex = 'pulseaudio-qt-([\d.]+)\.tar\.xz'

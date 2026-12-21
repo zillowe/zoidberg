@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[libportal]
+source = "github"
+github = "flatpak/libportal"
+use_latest_release = true

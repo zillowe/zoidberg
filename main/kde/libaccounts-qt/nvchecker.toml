@@ -1,0 +1,7 @@
+# Upstream releases (GitLab tags, as VERSION_1.17).
+[kde-libaccounts-qt]
+source = "gitlab"
+gitlab = "accounts-sso/libaccounts-qt"
+use_max_tag = true
+include_regex = 'VERSION_\d+\.\d+'
+prefix = "VERSION_"

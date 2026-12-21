@@ -1,0 +1,8 @@
+# Upstream releases (freedesktop.org GitLab tags).
+[libcamera]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "camera/libcamera"
+use_max_tag = true
+prefix = "v"
+include_regex = '^v\d+\.\d+\.\d+$'
