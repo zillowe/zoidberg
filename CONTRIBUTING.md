@@ -27,10 +27,13 @@ zoidberg/
 ├── community/
 ├── zillowe/
 ├── parlex/
+├── lua-utils/              (shared build helpers, loaded with REQUIRE)
 └── ...
 ```
 
 Only the recipe, `nvchecker.toml`, `env.toml` and advisories sit at the top of a package directory; see the [package directory layout](https://zillowe.qzz.io/docs/zds/zoi/zoidberg-guidelines#63-package-directory-layout) in the Zoidberg guidelines.
+
+Build steps that many recipes repeat can live in [`lua-utils/`](lua-utils/README.md), loaded with `REQUIRE("<name>")`; metadata and dependencies always stay in the recipe.
 
 Choose the repo based on the package's maturity:
 
@@ -56,6 +59,8 @@ Learn more in the [Creating Packages](https://zillowe.qzz.io/docs/zds/zoi/creati
 ### 3. Auto-Updates with `nvchecker.toml` (Recommended)
 
 To enable automatic version checks, place an `nvchecker.toml` file next to your `.pkg.lua`. This lets `nvchecker` detect new upstream releases and report them.
+
+Its section is named after the package. In a nested repository it also carries the repository's last part: `[perl-clone]` for `@core/perl/clone`, `[alsa-lib]` for `@core/alsa/lib`.
 
 **GitHub source:**
 
