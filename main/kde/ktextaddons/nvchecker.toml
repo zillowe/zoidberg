@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v2.3.0).
+[kde-ktextaddons]
+source = "git"
+git = "https://invent.kde.org/libraries/ktextaddons.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

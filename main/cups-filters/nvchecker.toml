@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[cups-filters]
+source = "github"
+github = "OpenPrinting/cups-filters"
+use_latest_release = true

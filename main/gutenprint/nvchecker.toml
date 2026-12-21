@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge).
+[gutenprint]
+source = "sourceforge"
+sourceforge = "gimp-print"
+exclude_regex = '.*(pre|rc).*'
