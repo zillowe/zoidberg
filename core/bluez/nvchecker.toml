@@ -1,0 +1,5 @@
+# Upstream releases (kernel.org's download directory).
+[bluez]
+source = "regex"
+url = "https://www.kernel.org/pub/linux/bluetooth/"
+regex = 'bluez-([\d.]+)\.tar\.xz'
