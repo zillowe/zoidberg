@@ -1,0 +1,6 @@
+# Upstream stable releases of Sysprof (git tags). Keep the version in step
+# with @core/libsysprof-capture (the same release).
+[gnome-sysprof]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/sysprof.git"
+include_regex = '^\d+\.\d+$'

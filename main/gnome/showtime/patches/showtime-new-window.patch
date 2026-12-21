@@ -1,0 +1,86 @@
+From 9eb6c4b178c4bebd3fa7ab10d6449db473383568 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Mon, 7 Dec 2026 06:16:40 +0100
+Subject: [PATCH] Always open a new window on activation
+
+Remove the --new-window option and the corresponding desktop
+action. Instead of exiting when an instance is already running,
+open a new window on every activation.
+---
+ data/org.gnome.Showtime.desktop.in |  7 +------
+ showtime/main.py                   | 29 -----------------------------
+ 2 files changed, 1 insertion(+), 35 deletions(-)
+
+diff --git a/data/org.gnome.Showtime.desktop.in b/data/org.gnome.Showtime.desktop.in
+index ce0c0fd..2f6656c 100644
+--- a/data/org.gnome.Showtime.desktop.in
++++ b/data/org.gnome.Showtime.desktop.in
+@@ -1,7 +1,7 @@
+ [Desktop Entry]
+ Name=Video Player
+ Comment=Play videos
+-Exec=@BIN_NAME@ --new-window %U
++Exec=@BIN_NAME@ %U
+ Icon=@APP_ID@
+ Terminal=false
+ Type=Application
+@@ -10,9 +10,4 @@ Keywords=Video;Movie;Film;Clip;Player;Showtime;
+ MimeType=video/3gp;video/3gpp;video/3gpp2;video/dv;video/divx;video/fli;video/flv;video/mp2t;video/mp4;video/mp4v-es;video/mpeg;video/mpeg-system;video/msvideo;video/ogg;video/quicktime;video/vivo;video/vnd.divx;video/vnd.mpegurl;video/vnd.rn-realvideo;video/vnd.vivo;video/webm;video/x-anim;video/x-avi;video/x-flc;video/x-fli;video/x-flic;video/x-flv;video/x-m4v;video/x-matroska;video/x-mjpeg;video/x-mpeg;video/x-mpeg2;video/x-ms-asf;video/x-ms-asf-plugin;video/x-ms-asx;video/x-msvideo;video/x-ms-wm;video/x-ms-wmv;video/x-ms-wvx;video/x-nsv;video/x-ogm+ogg;video/x-theora;video/x-theora+ogg;
+ StartupNotify=true
+ DBusActivatable=true
+-Actions=new-window;
+ X-Purism-FormFactor=Workstation;Mobile;
+-
+-[Desktop Action new-window]
+-Name=New Window
+-Exec=@BIN_NAME@ --new-window
+diff --git a/showtime/main.py b/showtime/main.py
+index 5e8287e..da24083 100644
+--- a/showtime/main.py
++++ b/showtime/main.py
+@@ -58,15 +58,6 @@ class Application(Adw.Application):
+         logger.debug("Python version: %s", sys.version)
+         logger.debug("GStreamer version: %s", ".".join(str(v) for v in Gst.version()))
+ 
+-        new_window = GLib.OptionEntry()
+-        new_window.long_name = "new-window"
+-        new_window.short_name = ord("n")
+-        new_window.flags = int(GLib.OptionFlags.NONE)
+-        new_window.arg = int(GLib.OptionArg.NONE)  # pyright: ignore[reportAttributeAccessIssue]
+-        new_window.arg_data = None
+-        new_window.description = "Open the app with a new window"
+-
+-        self.add_main_option_entries((new_window,))
+         self.set_option_context_parameter_string("[VIDEO FILES]")
+ 
+         if system == "Darwin" and (settings := Gtk.Settings.get_default()):
+@@ -191,26 +182,6 @@ class Application(Adw.Application):
+         for gfile in gfiles:
+             self.do_activate(gfile)
+ 
+-    def do_handle_local_options(self, options: GLib.VariantDict) -> int:
+-        """Handle local command line arguments."""
+-        try:
+-            self.register()  # This is so props.is_remote works
+-        except GLib.Error as error:
+-            logger.warning("Failed to register application on the D-Bus session bus: %s", error)
+-            return -1
+-
+-        if self.props.is_remote:
+-            if options.contains("new-window"):
+-                return -1
+-
+-            logger.warning(
+-                "Showtime is already running. "
+-                "To open a new window, run the app with --new-window."
+-            )
+-            return 0
+-
+-        return -1
+-
+     def _create_action(
+         self,
+         name: str,
+-- 
+2.56.1
+

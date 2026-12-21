@@ -1,0 +1,116 @@
+From 324e6f54e6f9d8ab793a962a8baa813df765e92b Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Mon, 7 Dec 2026 05:53:02 +0100
+Subject: [PATCH] Only autoplay when opening a single video
+
+Avoid automatically starting playback when multiple videos are
+opened at once.
+
+Reuse the active window if it doesn't already contain a video,
+and preserve the existing autoplay behavior when opening a single
+video.
+---
+ showtime/main.py           | 14 +++++++++++---
+ showtime/widgets/window.py | 15 ++++++++++++---
+ 2 files changed, 23 insertions(+), 6 deletions(-)
+
+diff --git a/showtime/main.py b/showtime/main.py
+index da24083..841c3fa 100644
+--- a/showtime/main.py
++++ b/showtime/main.py
+@@ -128,7 +128,7 @@ class Application(Adw.Application):
+         self._create_action("new-window", lambda *_: self.activate(), ("<primary>n",))
+         self._create_action("quit", lambda *_: self.quit(), ("<primary>q",))
+ 
+-    def do_activate(self, gfile: Gio.File | None = None) -> None:
++    def do_activate(self, gfile: Gio.File | None = None, autoplay: bool = True) -> None:
+         """Create a new window, set up MPRIS."""
+         win = Window(
+             application=self,  # pyright: ignore[reportAttributeAccessIssue]
+@@ -154,7 +154,7 @@ class Application(Adw.Application):
+         ]
+ 
+         if gfile:
+-            win.play_video(gfile)
++            win.play_video(gfile, autoplay)
+ 
+             tries = 0
+ 
+@@ -179,8 +179,16 @@ class Application(Adw.Application):
+ 
+     def do_open(self, gfiles: Sequence[Gio.File], _n_files: int, _hint: str) -> None:  # pyright: ignore[reportIncompatibleMethodOverride]
+         """Open the given files."""
++        is_single_file = len(gfiles) == 1
++        win = self.win
++
++        if is_single_file and win and not win.has_video:
++            win.play_video(gfiles[0])
++            win.present()
++            return
++
+         for gfile in gfiles:
+-            self.do_activate(gfile)
++            self.do_activate(gfile, is_single_file)
+ 
+     def _create_action(
+         self,
+diff --git a/showtime/widgets/window.py b/showtime/widgets/window.py
+index 1d02e88..5de960f 100644
+--- a/showtime/widgets/window.py
++++ b/showtime/widgets/window.py
+@@ -139,6 +139,7 @@ class Window(Adw.ApplicationWindow):
+     _hide_animations: dict[Gtk.Widget, Adw.Animation]
+ 
+     _playing_gfile: Gio.File | None = None
++    _autoplay: bool = True
+ 
+     _last_reveal: float = 0.0
+ 
+@@ -157,6 +158,11 @@ class Window(Adw.ApplicationWindow):
+     def mute(self, mute: bool) -> None:
+         self.play.props.mute = mute
+ 
++    @property
++    def has_video(self) -> bool:
++        """Whether a video has been opened in this window."""
++        return self._playing_gfile is not None
++
+     @GObject.Property(type=str)
+     def rate(self) -> str:
+         """Get the playback rate."""
+@@ -313,13 +319,14 @@ class Window(Adw.ApplicationWindow):
+         self.sink.props.window_width = self.get_width() * self.props.scale_factor  # pyright: ignore[reportAttributeAccessIssue]
+         self.sink.props.window_height = self.get_height() * self.props.scale_factor  # pyright: ignore[reportAttributeAccessIssue]
+ 
+-    def play_video(self, gfile: Gio.File) -> None:
++    def play_video(self, gfile: Gio.File, autoplay: bool = True) -> None:
+         """Start playing the given `GFile`."""
+         if not (app := self.props.application):
+             return
+ 
+         app.save_play_position(self)  # pyright: ignore[reportAttributeAccessIssue]
+ 
++        self._autoplay = autoplay
+         self._playing_gfile = gfile
+ 
+         try:
+@@ -569,12 +576,14 @@ class Window(Adw.ApplicationWindow):
+         self._pipeline_connection.disconnect()
+ 
+         if not (pos := self._get_previous_play_position()):
+-            self.unpause()
++            if self._autoplay:
++                self.unpause()
+             logger.debug("No previous play position")
+             return
+ 
+         if pos < MINUTE_IN_NS:
+-            self.unpause()
++            if self._autoplay:
++                self.unpause()
+             logger.debug("Previous play position before 60s")
+             return
+ 
+-- 
+2.56.1
+

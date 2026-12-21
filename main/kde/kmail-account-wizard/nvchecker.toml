@@ -1,0 +1,6 @@
+# Upstream releases (KDE Gear git tags, as v26.12.0).
+[kde-kmail-account-wizard]
+source = "git"
+git = "https://invent.kde.org/pim/kmail-account-wizard.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

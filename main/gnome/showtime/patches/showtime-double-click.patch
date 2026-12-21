@@ -1,0 +1,134 @@
+From 95682ec0e62bdc1d9399eba5908a35798f675612 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Mon, 7 Dec 2026 07:03:26 +0100
+Subject: [PATCH] window: Fix double-click handling on the video page
+
+Replace the video page's GtkWindowHandle with GtkOverlay to prevent
+double-clicks from triggering the compositor's titlebar action.
+
+This fixes an issue where double-clicking the video sometimes
+maximizes the window instead of entering fullscreen mode.
+
+Handle window dragging manually with GtkGestureDrag to preserve
+window movement.
+---
+ showtime/gtk/window.blp | 10 ++++--
+ showtime/widgets/window.py       | 56 +++++++++++++++++++++++++++++++-
+ 2 files changed, 63 insertions(+), 3 deletions(-)
+
+diff --git a/showtime/gtk/window.blp b/showtime/gtk/window.blp
+index 4ff8bc6..190cebc 100644
+--- a/showtime/gtk/window.blp
++++ b/showtime/gtk/window.blp
+@@ -106,7 +106,7 @@ template $Window: Adw.ApplicationWindow {
+           };
+         }
+ 
+-        WindowHandle video_page {
++        Overlay video_page {
+           name: "video-page";
+ 
+           child: Overlay video_overlay {
+@@ -536,11 +536,17 @@ template $Window: Adw.ApplicationWindow {
+               black-background: true;
+             };
+ 
+-            GestureClick {
++            GestureClick click_gesture {
+               button: 1;
++              pressed => $_on_primary_click_pressed();
+               released => $_on_primary_click_released();
+             }
+ 
++            GestureDrag drag_gesture {
++              button: 1;
++              drag-update => $_on_window_drag_update();
++            }
++
+             GestureClick {
+               button: 3;
+               pressed => $_on_secondary_click_pressed();
+diff --git a/showtime/widgets/window.py b/showtime/widgets/window.py
+index 2e9b0d5..db4d1e2 100644
+--- a/showtime/widgets/window.py
++++ b/showtime/widgets/window.py
+@@ -15,6 +15,7 @@ from gi.repository import (
+     Gio,
+     GLib,
+     GObject,
++    Graphene,
+     Gst,
+     GstAudio,  # pyright: ignore[reportAttributeAccessIssue]
+     GstPbutils,
+@@ -91,7 +92,9 @@ class Window(Adw.ApplicationWindow):
+     error_status_page: Adw.StatusPage = Gtk.Template.Child()
+     missing_plugin_status_page: Adw.StatusPage = Gtk.Template.Child()
+ 
+-    video_page: Gtk.WindowHandle = Gtk.Template.Child()
++    video_page: Gtk.Overlay = Gtk.Template.Child()
++    click_gesture: Gtk.GestureClick = Gtk.Template.Child()
++    drag_gesture: Gtk.GestureDrag = Gtk.Template.Child()
+     overlay_motion: Gtk.EventControllerMotion = Gtk.Template.Child()
+     picture: Gtk.Picture = Gtk.Template.Child()
+ 
+@@ -947,6 +950,57 @@ class Window(Adw.ApplicationWindow):
+         if not n % 2:
+             self.props.fullscreened = not self.props.fullscreened
+ 
++    @Gtk.Template.Callback()
++    def _on_primary_click_pressed(self, gesture: Gtk.Gesture, n: int, *_args) -> None:
++        if n > 1:
++            self.drag_gesture.set_state(Gtk.EventSequenceState.DENIED)
++
++    @Gtk.Template.Callback()
++    def _on_window_drag_update(
++        self, gesture: Gtk.GestureDrag, offset_x: float, offset_y: float
++    ) -> None:
++        success, start_x, start_y = gesture.get_start_point()
++        if not success or not self.video_page.drag_check_threshold(
++            int(start_x),
++            int(start_y),
++            int(start_x + offset_x),
++            int(start_y + offset_y),
++        ):
++            return
++
++        gesture.set_state(Gtk.EventSequenceState.CLAIMED)
++        self.click_gesture.reset()
++
++        native = self.get_native()
++        if not native:
++            return
++
++        point = Graphene.Point()
++        point.init(start_x, start_y)
++        success, point = self.video_page.compute_point(native, point)
++        if not success:
++            return
++
++        native_x, native_y = native.get_surface_transform()
++        point.x += native_x
++        point.y += native_y
++
++        if self.props.fullscreened:
++            self.unfullscreen()
++
++        surface = native.get_surface()
++        if isinstance(surface, Gdk.Toplevel):
++            surface.begin_move(
++                gesture.get_device(),
++                gesture.get_current_button(),
++                point.x,
++                point.y,
++                gesture.get_current_event_time(),
++            )
++
++        gesture.reset()
++        self.click_gesture.reset()
++
+     @Gtk.Template.Callback()
+     def _on_secondary_click_pressed(
+         self, gesture: Gtk.Gesture, _n, x: int, y: int
+-- 
+GitLab
+
