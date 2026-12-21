@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[qrencode]
+source = "github"
+github = "fukuchi/libqrencode"
+use_max_tag = true
+prefix = "v"

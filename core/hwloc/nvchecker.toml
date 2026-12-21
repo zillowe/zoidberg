@@ -1,0 +1,7 @@
+# Upstream releases (GitHub).
+[hwloc]
+source = "github"
+github = "open-mpi/hwloc"
+use_max_tag = true
+prefix = "hwloc-"
+include_regex = 'hwloc-[\d.]+'

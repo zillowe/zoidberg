@@ -1,0 +1,3 @@
+[python-pytest]
+source = "pypi"
+pypi = "pytest"

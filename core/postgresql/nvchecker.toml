@@ -1,0 +1,5 @@
+# Releases of the 18 series (the major version Arch Linux ships).
+[postgresql]
+source = "regex"
+url = "https://ftp.postgresql.org/pub/source/"
+regex = 'href="v(18\.\d+)/"'

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[rdma-core]
+source = "github"
+github = "linux-rdma/rdma-core"
+use_latest_release = true
+prefix = "v"

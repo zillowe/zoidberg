@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-font-util]
+source = "regex"
+url = "https://xorg.freedesktop.org/releases/individual/font/"
+regex = 'font-util-([\d.]+)\.tar\.xz'
