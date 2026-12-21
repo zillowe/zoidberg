@@ -1,0 +1,5 @@
+# Upstream development (commits on master; the last release, 1.1.1, is from 2020).
+[usbmuxd]
+source = "git"
+git = "https://github.com/libimobiledevice/usbmuxd.git"
+use_commit = true

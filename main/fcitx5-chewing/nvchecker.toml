@@ -1,0 +1,5 @@
+# Upstream releases (fcitx download directory).
+[fcitx5-chewing]
+source = "regex"
+url = "https://download.fcitx-im.org/fcitx5/fcitx5-chewing/"
+regex = 'fcitx5-chewing-([\d.]+)\.tar\.zst'

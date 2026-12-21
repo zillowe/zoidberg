@@ -9,14 +9,13 @@ local sha512 =
 
 -- As Arch Linux's python-jsonschema-specifications and Rocky Linux's python3-jsonschema-specifications: a
 -- wheel built from the sdist and installed with installer.
--- Upstream's tests need pytest, which Zoidberg does not package yet; test()
--- imports and uses the module.
+-- test() runs upstream's tests as Arch Linux does, then uses the module.
 
 metadata({
 	name = "jsonschema-specifications",
 	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "The JSON Schema meta-schemas and vocabularies, exposed as a registry",
 	website = "https://github.com/python-jsonschema/jsonschema-specifications",
 	git = "https://github.com/python-jsonschema/jsonschema-specifications",
@@ -70,6 +69,11 @@ dependencies({
 			"zoi:@core/python/referencing",
 		},
 	},
+	test = {
+		required = {
+			"zoi:@core/python/pytest",
+		},
+	},
 })
 
 local src = "jsonschema_specifications-" .. version
@@ -86,6 +90,16 @@ function package()
 end
 
 function test()
+	-- Upstream's tests (Arch Linux's check).
+	sh.run(
+		[[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
+		cd "$SRC"
+		python3 -m pytest -p no:cacheprovider
+	]],
+		{ SRC = src }
+	)
 	python.test_import({ "jsonschema_specifications" })
 	-- The module works, from the staged root.
 	sh.run([[

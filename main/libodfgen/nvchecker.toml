@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge's libwpd project, libodfgen directory).
+[libodfgen]
+source = "regex"
+url = "https://sourceforge.net/projects/libwpd/files/libodfgen/"
+regex = 'libodfgen-([\d.]+)/'
