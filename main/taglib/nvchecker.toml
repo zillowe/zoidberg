@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[taglib]
+source = "github"
+github = "taglib/taglib"
+use_latest_release = true
+prefix = "v"

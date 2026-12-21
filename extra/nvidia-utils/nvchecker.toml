@@ -1,0 +1,7 @@
+# NVIDIA's driver releases (the open kernel modules are tagged with the
+# same version); @core/linux's nvidia-open must follow.
+[nvidia-utils]
+source = "github"
+github = "NVIDIA/open-gpu-kernel-modules"
+use_max_tag = true
+include_regex = '^\d+\.\d+\.\d+$'

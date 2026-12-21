@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge); upstream is dormant since 1.4rc5.
+[aalib]
+source = "sourceforge"
+sourceforge = "aa-project"

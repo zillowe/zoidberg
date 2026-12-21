@@ -1,0 +1,7 @@
+# Upstream release tags (GitHub).
+[vpl-gpu-rt]
+source = "github"
+github = "intel/vpl-gpu-rt"
+use_max_tag = true
+prefix = "intel-onevpl-"
+include_regex = '^intel-onevpl-\d+\.\d+\.\d+$'

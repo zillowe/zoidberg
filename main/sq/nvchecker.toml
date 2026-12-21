@@ -1,0 +1,4 @@
+# Upstream releases (crates.io, where the source comes from).
+[sq]
+source = "cratesio"
+cratesio = "sequoia-sq"

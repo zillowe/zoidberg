@@ -1,14 +1,21 @@
 local version = ZOI.VERSION or "0.7.0"
-local sha512 = "1eae405b475c5863bffa759b7a1ed999f488eb8ca960608010b4d6b0bd15d6290d8f56fbf4e558db9eb571635088474f65a347fb9c67979a20a250b21a516624"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"1eae405b475c5863bffa759b7a1ed999f488eb8ca960608010b4d6b0bd15d6290d8f56fbf4e558db9eb571635088474f65a347fb9c67979a20a250b21a516624"
 -- The hash matches Fedora's sources (sha512) for the same release asset.
 -- Release signing key (Alexey Tikhonov), the one Arch Linux lists.
 local signing_key = "930201AAB42DD1947210B7838D7326351A726211"
+
+-- As Arch Linux builds it, with the API documentation and upstream's test
+-- suite. One package, as Arch: Rocky Linux (0.6.2) ships each library and
+-- its headers on their own.
 
 metadata({
 	name = "ding-libs",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = '"DING is not GNU" helper libraries for SSSD and FreeIPA',
 	website = "https://github.com/SSSD/ding-libs",
@@ -68,46 +75,49 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "ding-libs-" .. version
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD.
-	cmd(
-		[[
-		cd "ding-libs-$VER"
-		./configure --prefix=/usr --disable-static
-		make all docs
-		make check
-	]],
-		opts
-	)
+	autotools.configure(src, { "--disable-static" })
+	autotools.make(src, { "all", "docs" })
 end
 
 function package()
-	cmd(
-		[[
-		cd "ding-libs-$VER"
-		make DESTDIR="$ROOT" install
-	]],
-		opts
-	)
-
-	local src = "ding-libs-" .. version
+	autotools.install(src)
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYING.LESSER")
 end
 
 function test()
-	cmd(
-		[[
-		test -L "$ROOT/usr/lib/libdhash.so"
-		test -L "$ROOT/usr/lib/libini_config.so"
-		test -f "$ROOT/usr/include/dhash.h"
+	-- Upstream's test suite, as Arch Linux runs it (in its build); then a
+	-- program built against the staged dhash stores and finds a value.
+	autotools.check(src)
+	sh.run([[
 		test -f "$ROOT/usr/lib/pkgconfig/ini_config.pc"
-	]],
-		opts
-	)
+		w="$(mktemp -d "$PWD/ding-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <stdio.h>
+#include <dhash.h>
+int main(void)
+{
+	hash_table_t *t;
+	hash_key_t k = { .type = HASH_KEY_STRING, .str = "zoi" };
+	hash_value_t v = { .type = HASH_VALUE_INT, .i = 42 }, out;
+	if (hash_create(8, &t, NULL, NULL) != HASH_SUCCESS)
+		return 1;
+	if (hash_enter(t, &k, &v) != HASH_SUCCESS)
+		return 2;
+	if (hash_lookup(t, &k, &out) != HASH_SUCCESS || out.i != 42)
+		return 3;
+	hash_destroy(t);
+	return 0;
+}
+C
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -ldhash
+		LD_LIBRARY_PATH="$ROOT/usr/lib" ./t
+		cd - >/dev/null
+		rm -rf "$w"
+	]])
 	return true
 end

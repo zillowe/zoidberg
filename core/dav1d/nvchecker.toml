@@ -1,0 +1,5 @@
+# Upstream releases (git tags X.Y.Z).
+[dav1d]
+source = "git"
+git = "https://code.videolan.org/videolan/dav1d.git"
+include_regex = '^\d+\.\d+\.\d+$'

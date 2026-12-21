@@ -1,0 +1,7 @@
+# Upstream releases (GitHub). The source is Gentoo's tarball of the tag with
+# its submodules: a new version needs that tarball (and its Manifest hash).
+[shader-slang]
+source = "github"
+github = "shader-slang/slang"
+use_latest_release = true
+prefix = "v"

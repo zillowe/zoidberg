@@ -1,0 +1,7 @@
+# Upstream release tags (GitHub).
+[intel-media-driver]
+source = "github"
+github = "intel/media-driver"
+use_max_tag = true
+prefix = "intel-media-"
+include_regex = '^intel-media-\d+\.\d+\.\d+$'

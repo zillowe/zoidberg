@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[libtatsu]
+source = "github"
+github = "libimobiledevice/libtatsu"
+use_latest_release = true

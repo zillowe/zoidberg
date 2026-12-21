@@ -1,0 +1,5 @@
+# Upstream releases (the download directory).
+[movit]
+source = "regex"
+url = "https://movit.sesse.net/"
+regex = 'movit-([\d.]+)\.tar\.gz'

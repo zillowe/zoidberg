@@ -1,0 +1,5 @@
+# CUDA Toolkit releases (NVIDIA's download directory).
+[cuda]
+source = "regex"
+url = "https://developer.download.nvidia.com/compute/cuda/"
+regex = 'href=.(\d+\.\d+\.\d+)/'

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libaribcaption]
+source = "github"
+github = "xqq/libaribcaption"
+use_latest_release = true
+prefix = "v"

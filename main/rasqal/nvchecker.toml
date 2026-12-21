@@ -1,0 +1,5 @@
+# Upstream releases (librdf download directory).
+[rasqal]
+source = "regex"
+url = "https://download.librdf.org/source/"
+regex = 'rasqal-([\d.]+)\.tar\.gz'

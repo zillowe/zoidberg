@@ -1,0 +1,5 @@
+# Upstream releases (git tags).
+[libnotify]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/libnotify.git"
+include_regex = '\d+\.\d+\.\d+'

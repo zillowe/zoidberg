@@ -1,0 +1,5 @@
+# Upstream releases (the fc-solve download directory, as 1.14.0).
+[black-hole-solver]
+source = "regex"
+url = "https://fc-solve.shlomifish.org/downloads/fc-solve/"
+regex = 'black-hole-solver-(\d+\.\d+\.\d+)\.tar\.xz'

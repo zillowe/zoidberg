@@ -1,0 +1,5 @@
+# Upstream is dormant; releases are mirrored in VideoLAN's contrib directory.
+[libtiger]
+source = "regex"
+url = "https://download.videolan.org/contrib/tiger/"
+regex = 'libtiger-([\d.]+)\.tar\.gz'

@@ -1,0 +1,7 @@
+# Upstream release tags (GitHub, as ver.1.4.2).
+[opencc]
+source = "github"
+github = "BYVoid/OpenCC"
+use_max_tag = true
+include_regex = '^ver\.\d+\.\d+\.\d+$'
+prefix = "ver."

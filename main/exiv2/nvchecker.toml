@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[exiv2]
+source = "github"
+github = "Exiv2/exiv2"
+use_latest_release = true
+prefix = "v"

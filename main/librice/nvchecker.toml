@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[librice]
+source = "github"
+github = "ystreet/librice"
+use_max_tag = true
+prefix = "v"
