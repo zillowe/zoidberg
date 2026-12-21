@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-pangomm-2.48]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/pangomm"
+use_max_tag = true
+include_regex = '^2\.\d*[02468]\.\d+$'

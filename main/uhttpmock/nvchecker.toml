@@ -1,0 +1,5 @@
+[uhttpmock]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "pwithnall/uhttpmock"
+use_max_tag = true

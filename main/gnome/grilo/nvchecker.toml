@@ -1,0 +1,8 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-grilo]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/grilo"
+use_max_tag = true
+prefix = "grilo-"
+include_regex = '^grilo-\d+\.\d+\.\d+$'

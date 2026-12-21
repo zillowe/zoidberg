@@ -1,0 +1,5 @@
+# Upstream releases (the download directory).
+[strongswan]
+source = "regex"
+url = "https://download.strongswan.org/"
+regex = 'strongswan-([\d.]+)\.tar\.bz2'
