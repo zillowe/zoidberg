@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[sane-airscan]
+source = "github"
+github = "alexpevzner/sane-airscan"
+use_max_tag = true
