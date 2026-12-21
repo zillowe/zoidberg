@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[skopeo]
+source = "github"
+github = "containers/skopeo"
+use_latest_release = true
+prefix = "v"
