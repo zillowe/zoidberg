@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[libde265]
+source = "github"
+github = "strukturag/libde265"
+use_latest_release = true
+prefix = "v"
