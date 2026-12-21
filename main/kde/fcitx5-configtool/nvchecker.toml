@@ -1,0 +1,5 @@
+# Upstream releases (fcitx download directory).
+[kde-fcitx5-configtool]
+source = "regex"
+url = "https://download.fcitx-im.org/fcitx5/fcitx5-configtool/"
+regex = 'fcitx5-configtool-([\d.]+)\.tar\.zst'
