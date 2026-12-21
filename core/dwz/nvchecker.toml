@@ -1,0 +1,5 @@
+# Upstream releases (sourceware).
+[dwz]
+source = "regex"
+url = "https://sourceware.org/ftp/dwz/releases/"
+regex = 'dwz-([\d.]+)\.tar\.xz'
