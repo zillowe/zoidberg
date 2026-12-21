@@ -286,17 +286,48 @@ function test(args)
 	if sub == "lemon" then
 		cmd([[test -x "$ROOT/usr/bin/lemon" && test -f "$ROOT/usr/share/lemon/lempar.c"]], opts)
 	elseif sub == "analyzer" then
-		cmd([[test -x "$ROOT/usr/bin/sqlite3_analyzer"]], opts)
+		-- sqlite3_analyzer reports on a database made by the build tree's
+		-- sqlite3.
+		cmd([[
+			test -x "$ROOT/usr/bin/sqlite3_analyzer"
+			db="$(mktemp "$PWD/sqlite-analyze.XXXXXX")"
+			rm -f "$db"
+			echo "create table t(x); insert into t values (1), (2);" | "sqlite-src-$SRCVER/sqlite3" "$db"
+			"$ROOT/usr/bin/sqlite3_analyzer" "$db" | grep -q 'Page size in bytes'
+			rm -f "$db"
+		]], opts)
 	elseif sub == "tcl" then
 		cmd([[
 			test -x "$ROOT/usr/bin/sqltclsh"
 			find "$ROOT/usr/lib" -name pkgIndex.tcl -path '*sqlite*' | grep -q .
 		]], opts)
 	else
-		cmd([[
-			echo "select 6 * 7;" |
-				LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/sqlite3" | grep -qx 42
-		]], opts)
+		-- The staged sqlite3 and library: full-text search (FTS5), JSON,
+		-- R-tree and math functions, a write-ahead-log database, and the
+		-- compile options Arch Linux builds with.
+		cmd([=[
+			export LD_LIBRARY_PATH="$ROOT/usr/lib"
+			Q="$ROOT/usr/bin/sqlite3"
+			test "$(echo "select 6 * 7;" | "$Q")" = 42
+			w="$(mktemp -d "$PWD/sqlite-test.XXXXXX")"
+			"$Q" "$w/t.db" <<'SQL' > "$w/out"
+pragma journal_mode = wal;
+create virtual table docs using fts5(body);
+insert into docs values ('zoi installs packages'), ('berg is a ship');
+select count(*) from docs where docs match 'packages';
+select json_extract('{"zoi": {"version": "1.36"}}', '$.zoi.version');
+create virtual table boxes using rtree(id, x0, x1);
+insert into boxes values (1, 0, 10), (2, 20, 30);
+select id from boxes where x0 <= 5 and x1 >= 5;
+select cast(sqrt(1764) as integer);
+SQL
+			test "$(cat "$w/out")" = "$(printf 'wal\n1\n1.36\n1\n42')"
+			echo "select group_concat(compile_options, ' ') from pragma_compile_options;" | "$Q" "$w/t.db" > "$w/opts"
+			for o in ENABLE_COLUMN_METADATA ENABLE_FTS5 ENABLE_RTREE ENABLE_STAT4 SECURE_DELETE ENABLE_MATH_FUNCTIONS; do
+				grep -qw "$o" "$w/opts" || { echo "missing $o" >&2; exit 1; }
+			done
+			rm -rf "$w"
+		]=], opts)
 	end
 	return true
 end

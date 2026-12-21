@@ -1,17 +1,33 @@
 local version = ZOI.VERSION or "1.0.5"
-local sha512 = "16fa48e74c9da7724a85c655dfb0abd8369392627934639d65de951543e1447ac3e048d231248f1ce8861443c2ef62654a85a81feeedbbffaf2e5744f6cf4c9f"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"16fa48e74c9da7724a85c655dfb0abd8369392627934639d65de951543e1447ac3e048d231248f1ce8861443c2ef62654a85a81feeedbbffaf2e5744f6cf4c9f"
 -- Release signing key (Netfilter Core Team), from upstream's published keys.
+-- It expired after 1.0.5 was signed; the signature still verifies (zoi
+-- package doctor warns that the key is not valid today).
 local signing_key = "37D964ACC04981C75500FB9BD55D978A8A1420E4"
+
+-- As Arch Linux builds it. Upstream has no tests (Arch runs none); test()
+-- builds and parses a netlink message with the staged library.
 
 metadata({
 	name = "libmnl",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Minimalistic user-space library oriented to Netlink developers",
 	website = "https://www.netfilter.org/projects/libmnl/",
 	license = "LGPL-2.1-or-later",
+	sources = {
+		{
+			url = "https://www.netfilter.org/projects/libmnl/files/libmnl-" .. version .. ".tar.bz2",
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
@@ -40,7 +56,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -54,67 +69,52 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "libmnl-" .. version .. ".tar.bz2"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://www.netfilter.org/projects/libmnl/files"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "$1" && return 0
-			done
-			return 1
-		}
-		fetch "libmnl-$VER.tar.bz2"
-		fetch "libmnl-$VER.tar.bz2.sig"
-		echo "$SHA512  libmnl-$VER.tar.bz2" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "libmnl-$VER.tar.bz2"]], opts)
-end
+local src = "libmnl-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "libmnl-$VER"
-		./configure --prefix=/usr --disable-static
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	autotools.configure(src, { "--disable-static" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "libmnl-$VER"
-		make DESTDIR="$ROOT" install
-	]],
-		opts
-	)
-
-	zlicense("libmnl-" .. version .. "/COPYING")
+	autotools.install(src)
+	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
-		[[
-		test -e "$ROOT/usr/lib/libmnl.so.0"
-		test -e "$ROOT/usr/lib/libmnl.so"
-		test -f "$ROOT/usr/include/libmnl/libmnl.h"
+	-- No socket: a netlink message with a string attribute is built in a
+	-- buffer, then validated and parsed back.
+	sh.run([[
 		test -f "$ROOT/usr/lib/pkgconfig/libmnl.pc"
-		nm -D --defined-only "$ROOT/usr/lib/libmnl.so.0" | grep -qw mnl_socket_open
-	]],
-		opts
-	)
+		w="$(mktemp -d "$PWD/libmnl-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <string.h>
+#include <libmnl/libmnl.h>
+static int cb(const struct nlattr *a, void *data)
+{
+	if (mnl_attr_get_type(a) == 1 && mnl_attr_validate(a, MNL_TYPE_NUL_STRING) == 0)
+		*(const char **)data = mnl_attr_get_str(a);
+	return MNL_CB_OK;
+}
+int main(void)
+{
+	char buf[MNL_SOCKET_BUFFER_SIZE];
+	struct nlmsghdr *n = mnl_nlmsg_put_header(buf);
+	n->nlmsg_type = 16;
+	mnl_attr_put_strz(n, 1, "zoi");
+	if (!mnl_nlmsg_ok(n, n->nlmsg_len))
+		return 1;
+	const char *got = NULL;
+	mnl_attr_parse(n, 0, cb, &got);
+	return got && strcmp(got, "zoi") == 0 ? 0 : 2;
+}
+C
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -lmnl
+		LD_LIBRARY_PATH="$ROOT/usr/lib" ./t
+		cd - >/dev/null
+		rm -rf "$w"
+	]])
 	return true
 end

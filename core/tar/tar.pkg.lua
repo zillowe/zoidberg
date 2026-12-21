@@ -58,8 +58,8 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/acl",
-					"zoi:@core/attr",
+					"zoi:@core/acl:dev",
+					"zoi:@core/attr:dev",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -77,7 +77,7 @@ dependencies({
 		sub_packages = {
 			main = {
 				required = {
-					"zoi:@core/acl",
+					"zoi:@core/acl:libs",
 					"zoi:@core/glibc",
 				},
 			},
@@ -151,11 +151,31 @@ function package(args)
 end
 
 function test()
+	-- Upstream's test suite, as Arch Linux's check() runs it; then the
+	-- staged tar archives a tree (a symlink included), plain and through
+	-- gzip, lists it and restores it identically.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/tar" --version
+		make -C "tar-$VER" check
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		T="$ROOT/usr/bin/tar"
+		"$T" --version | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/tar-test.XXXXXX")"
+		mkdir -p "$w/src/sub" "$w/out" "$w/outz"
+		echo zoi > "$w/src/a"
+		echo berg > "$w/src/sub/b"
+		ln -s sub/b "$w/src/link"
+		"$T" -C "$w/src" -cf "$w/t.tar" .
+		"$T" -tf "$w/t.tar" | grep -qx './sub/b'
+		"$T" -C "$w/out" -xf "$w/t.tar"
+		diff -r "$w/src" "$w/out"
+		test "$(readlink "$w/out/link")" = sub/b
+		"$T" -C "$w/src" -czf "$w/t.tar.gz" .
+		"$T" -C "$w/outz" -xzf "$w/t.tar.gz"
+		diff -r "$w/src" "$w/outz"
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

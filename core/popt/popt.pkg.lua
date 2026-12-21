@@ -87,8 +87,11 @@ function package()
 end
 
 function test()
+	-- Upstream's tests (option parsing through the test programs); then
+	-- the staged library and headers.
 	cmd(
 		[[
+		make -C "popt-$VER" check
 		test -e "$ROOT/usr/lib/libpopt.so.0"
 		test -e "$ROOT/usr/lib/libpopt.so"
 		test -f "$ROOT/usr/include/popt.h"

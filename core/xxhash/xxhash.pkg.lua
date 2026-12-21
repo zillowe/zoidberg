@@ -90,11 +90,21 @@ function package()
 end
 
 function test()
+	-- The staged xxhsum hashes a known input to xxHash's reference values
+	-- (XXH64 and XXH32 of "abc"), and checks a sum file it wrote.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/xxhsum" --version
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		X="$ROOT/usr/bin/xxhsum"
+		"$X" --version 2>&1 | grep -qF "$VER"
+		printf abc > xxh-test.txt
+		"$X" -H1 xxh-test.txt | grep -q '^44bc2cf5ad770999 '
+		"$X" -H0 xxh-test.txt | grep -q '^32d153ff '
+		"$X" -H1 xxh-test.txt > xxh-test.sum
+		"$X" -c xxh-test.sum
+		rm -f xxh-test.txt xxh-test.sum
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

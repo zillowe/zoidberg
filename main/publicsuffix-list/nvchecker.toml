@@ -1,0 +1,6 @@
+# Debian's snapshots of the upstream git tree (the list has no releases;
+# the recipe builds Debian's orig tarball, whose hash its .dsc publishes).
+[publicsuffix-list]
+source = "debianpkg"
+debianpkg = "publicsuffix"
+strip_release = true
