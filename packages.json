@@ -13189,7 +13189,7 @@
       "repo_type": "official",
       "version": "2.6.2",
       "epoch": 0,
-      "revision": "7",
+      "revision": "8",
       "description": "A generic library support script",
       "scope": "system",
       "scopes": [
@@ -13211,6 +13211,7 @@
               "zoi:@core/autoconf",
               "zoi:@core/automake",
               "zoi:@core/gcc",
+              "zoi:@core/gcc:gcc-fortran",
               "zoi:@core/m4",
               "zoi:@core/make"
             ]

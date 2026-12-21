@@ -7178,7 +7178,7 @@
       }
     },
     "@core/libtool": {
-      "version": "2.6.2-7",
+      "version": "2.6.2-8",
       "subs": {
         "": [
           "libtool-next-version.1",
