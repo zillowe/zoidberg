@@ -1,0 +1,15 @@
+name: fc-cache
+description: Updating fontconfig cache...
+platforms: ["linux"]
+trigger:
+  paths:
+    - "${usrroot}/etc/fonts/conf.d/*"
+    - "${usrroot}/usr/share/fonts/*"
+    - "${usrroot}/usr/share/fontconfig/conf.avail/*"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -x /usr/bin/fc-cache ]; then
+      /usr/bin/fc-cache -s
+    fi

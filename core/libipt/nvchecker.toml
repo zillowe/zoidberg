@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[libipt]
+source = "git"
+git = "https://github.com/intel/libipt.git"
+prefix = "v"
+include_regex = 'v\d+\.\d+(\.\d+)?'

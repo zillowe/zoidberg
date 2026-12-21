@@ -1,0 +1,5 @@
+# Upstream releases (ASF release directory).
+[apache]
+source = "regex"
+url = "https://archive.apache.org/dist/httpd/"
+regex = 'httpd-(2\.4\.\d+)\.tar\.bz2'
