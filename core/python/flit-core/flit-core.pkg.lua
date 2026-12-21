@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "4.2.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "c1f9d4144499fa9e69567c54ca20439d21fc42705eb019c3dfd8e1ff08b56d52d0641dd65f7cd3fb42f8d7b994380371c2f27c0a4a8794b34ed1ad8354e2bdb5"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -53,37 +55,40 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "flit_core-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "flit_core-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "flit_core-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("flit_core-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/flit_core-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and its PEP 517 backend building a wheel for a
+	-- small project.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('flit-core') == sys.argv[1], version('flit-core')
+import os, tempfile, zipfile
+from flit_core import buildapi
+d = tempfile.mkdtemp()
+open(os.path.join(d, "pyproject.toml"), "w").write(
+    '[project]\nname = "zoitest"\nversion = "1.0"\ndescription = "test"\n')
+open(os.path.join(d, "zoitest.py"), "w").write("VALUE = 42\n")
+os.chdir(d)
+whl = buildapi.build_wheel(os.path.join(d, "dist"))
+names = zipfile.ZipFile(os.path.join(d, "dist", whl)).namelist()
+assert "zoitest.py" in names, names
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

@@ -7,7 +7,7 @@ metadata({
 	name = "io-html",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Open an HTML file with automatic charset detection",
 	website = "https://metacpan.org/dist/IO-HTML",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

@@ -1,0 +1,3 @@
+[ruby-slim]
+source = "gems"
+gems = "slim"

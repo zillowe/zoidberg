@@ -1,0 +1,5 @@
+# Upstream releases.
+[dos2unix]
+source = "regex"
+url = "https://waterlander.net/dos2unix/"
+regex = 'dos2unix-([\d.]+)\.tar\.gz'

@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "4.6.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "c35d786c3432177b403bba06b4b70a9f9c1f0432d155dd52bbba69dc79ed26b48ebc98cce95a4bbf004bd5e0e584c98b6c689ab4dc54f00d2187acf8e72dc0ea"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -61,6 +63,7 @@ dependencies({
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
+local src = "jaraco_functools-" .. version
 
 function prepare()
 	cmd(
@@ -72,32 +75,34 @@ function prepare()
 end
 
 function build()
-	cmd(
-		[[
-		cd "jaraco_functools-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "jaraco_functools-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("jaraco_functools-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/jaraco_functools-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and functions composed and called once.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('jaraco.functools') == sys.argv[1], version('jaraco.functools')
+from jaraco.functools import compose, once
+assert compose(str.upper, str.strip)("  zoi ") == "ZOI"
+calls = []
+@once
+def setup():
+    calls.append(1)
+    return "done"
+assert setup() == setup() == "done" and calls == [1]
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

@@ -7,7 +7,7 @@ metadata({
 	name = "locale-gettext",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Permits access from Perl to the gettext() family of functions",
 	website = "https://metacpan.org/dist/Locale-gettext",

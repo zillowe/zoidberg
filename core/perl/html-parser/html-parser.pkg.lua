@@ -7,7 +7,7 @@ metadata({
 	name = "html-parser",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "HTML parser class",
 	website = "https://metacpan.org/dist/HTML-Parser",

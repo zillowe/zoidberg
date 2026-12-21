@@ -1,0 +1,5 @@
+# Upstream releases (mpg123's download directory).
+[mpg123]
+source = "regex"
+url = "https://www.mpg123.de/download/"
+regex = 'mpg123-([\d.]+)\.tar\.bz2'

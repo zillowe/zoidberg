@@ -1,0 +1,5 @@
+# Upstream releases (GStreamer download directory), stable (even) series.
+[gstreamer-docs]
+source = "regex"
+url = "https://gstreamer.freedesktop.org/src/gstreamer-docs/"
+regex = 'gstreamer-docs-(1\.\d*[02468]\.\d+)\.tar\.xz'

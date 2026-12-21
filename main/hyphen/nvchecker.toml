@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[hyphen]
+source = "github"
+github = "hunspell/hyphen"
+use_latest_release = true
+prefix = "v"

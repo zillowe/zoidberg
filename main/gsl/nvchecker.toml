@@ -1,0 +1,5 @@
+# Upstream releases (GNU's download directory).
+[gsl]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/gsl/"
+regex = 'gsl-([\d.]+)\.tar\.gz"'

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[openresolv]
+source = "github"
+github = "NetworkConfiguration/openresolv"
+use_latest_release = true
+prefix = "v"

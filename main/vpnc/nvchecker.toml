@@ -1,0 +1,7 @@
+# Upstream development (commits on master; upstream has made no release
+# since 0.5.3). The vpnc-scripts commit (the script sub-package,
+# https://gitlab.com/openconnect/vpnc-scripts) is updated by hand.
+[vpnc]
+source = "git"
+git = "https://github.com/streambinder/vpnc.git"
+use_commit = true

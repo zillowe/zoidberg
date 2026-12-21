@@ -1,3 +1,3 @@
-[hatchling]
+[python-hatchling]
 source = "pypi"
 pypi = "hatchling"

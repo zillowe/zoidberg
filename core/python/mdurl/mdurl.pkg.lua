@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "0.1.2"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "9162ae2d9d4f761e03bdbba3e8720a36d87f4998f79fcf8f71a3747b0fdfd7bc4f25446f6c8002ed1bdcadebfcce0ce5efcd932fe5c9184bf1b26d3959306c23"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -54,39 +56,34 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "mdurl-" .. version } }
+local src = "mdurl-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("mdurl-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/mdurl-"$VER".dist-info/METADATA
+	-- The packaged version, and a URL parsed, encoded and decoded.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import mdurl"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('mdurl') == sys.argv[1], version('mdurl')
+import mdurl
+u = mdurl.parse("https://example.com:8080/a b?x=1#frag")
+assert (u.protocol, u.hostname, u.port, u.hash) == ("https:", "example.com", "8080", "#frag"), u
+assert mdurl.encode("/a b/ü") == "/a%20b/%C3%BC"
+assert mdurl.decode("/a%20b") == "/a b"
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

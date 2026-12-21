@@ -96,11 +96,43 @@ function package()
 end
 
 function test()
+	-- A program built against the staged library parses an HTTP request
+	-- (method, URL, a header) and rejects a malformed one.
 	cmd(
 		[[
-		test -L "$ROOT/usr/lib/libllhttp.so"
-		test -f "$ROOT/usr/include/llhttp.h"
 		test -f "$ROOT/usr/lib/pkgconfig/libllhttp.pc"
+		w="$(mktemp -d "$PWD/llhttp-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <string.h>
+#include <llhttp.h>
+static char url[64];
+static int on_url(llhttp_t *p, const char *at, size_t len)
+{
+	strncat(url, at, len < sizeof(url) - 1 ? len : sizeof(url) - 1);
+	return 0;
+}
+int main(void)
+{
+	llhttp_settings_t s;
+	llhttp_t p;
+	llhttp_settings_init(&s);
+	s.on_url = on_url;
+	llhttp_init(&p, HTTP_REQUEST, &s);
+	const char *req = "GET /zoi?x=1 HTTP/1.1\r\nHost: example.invalid\r\n\r\n";
+	if (llhttp_execute(&p, req, strlen(req)) != HPE_OK)
+		return 1;
+	if (llhttp_get_method(&p) != HTTP_GET || strcmp(url, "/zoi?x=1"))
+		return 2;
+	llhttp_init(&p, HTTP_REQUEST, &s);
+	const char *bad = "GET / HTTP/9\r\n\r\n";
+	return llhttp_execute(&p, bad, strlen(bad)) != HPE_OK ? 0 : 3;
+}
+C
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -lllhttp
+		LD_LIBRARY_PATH="$ROOT/usr/lib" ./t
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
 		opts
 	)

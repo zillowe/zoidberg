@@ -1,0 +1,6 @@
+# Upstream's release tags (cmocka-X.Y.Z).
+[cmocka]
+source = "git"
+git = "https://git.cryptomilk.org/projects/cmocka.git"
+include_regex = '^cmocka-\d+\.\d+\.\d+$'
+prefix = "cmocka-"

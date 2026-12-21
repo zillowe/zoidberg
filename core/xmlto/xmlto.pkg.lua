@@ -8,7 +8,7 @@ metadata({
 	name = "xmlto",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Convert xml to many other formats",
 	website = "https://codeberg.org/xmlto/xmlto",

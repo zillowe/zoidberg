@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[snowball]
+source = "github"
+github = "snowballstem/snowball"
+use_max_tag = true
+prefix = "v"

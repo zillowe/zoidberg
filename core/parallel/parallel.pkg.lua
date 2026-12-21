@@ -106,9 +106,22 @@ function package()
 end
 
 function test()
+	-- The staged parallel runs jobs in parallel and keeps their output in
+	-- input order (-k), substitutes arguments, and reports a failing job's
+	-- exit status.
 	cmd(
 		[[
-		"$ROOT/usr/bin/parallel" --version | grep -F "$VER"
+		P="$ROOT/usr/bin/parallel"
+		"$P" --version | grep -qF "$VER"
+		export HOME="$(mktemp -d "$PWD/parallel-home.XXXXXX")"
+		test "$("$P" -j3 -k 'sleep 0.{}; echo {}' ::: 3 1 2 | tr '\n' ' ')" = "3 1 2 "
+		test "$("$P" -k echo {.}-{/} ::: dir/a.txt dir/b.txt | tr '\n' ' ')" = "dir/a-a.txt dir/b-b.txt "
+		set +e
+		"$P" 'exit {}' ::: 0 3 >/dev/null 2>&1
+		rc=$?
+		set -e
+		test "$rc" = 1
+		rm -rf "$HOME"
 	]],
 		opts
 	)

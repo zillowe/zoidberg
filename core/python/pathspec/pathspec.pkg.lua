@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "1.1.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "e115d3828085b3fc268a14e3362f067ae38ce8317340b6e32841f05d0480cc41970dfe4ac90b05a524fa408220f40911e430ac0a468c469bd366e8a0e39e7bb6"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -54,37 +56,36 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "pathspec-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "pathspec-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "pathspec-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("pathspec-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/pathspec-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and gitignore patterns matched, a negation
+	-- included.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('pathspec') == sys.argv[1], version('pathspec')
+from pathspec import GitIgnoreSpec
+spec = GitIgnoreSpec.from_lines(["*.pyc", "build/", "!keep.pyc"])
+assert spec.match_file("a/b.pyc")
+assert spec.match_file("build/x.txt")
+assert not spec.match_file("keep.pyc")
+assert not spec.match_file("src/zoi.py")
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

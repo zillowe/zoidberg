@@ -1,0 +1,5 @@
+# Upstream releases.
+[mpage]
+source = "regex"
+url = "https://www.mesa.nl/pub/mpage/"
+regex = 'mpage-([\d.]+)\.tgz'

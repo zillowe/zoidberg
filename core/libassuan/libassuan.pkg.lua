@@ -1,14 +1,20 @@
 local version = ZOI.VERSION or "3.0.2"
-local sha512 = "a591eda350ecbf4fe8568b5087f69830df31f36ec67e2a50672aacea9bee16020f374a0bface459aeac1897c048072415ab5962a97034ce6fa413100b2a427fb"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"a591eda350ecbf4fe8568b5087f69830df31f36ec67e2a50672aacea9bee16020f374a0bface459aeac1897c048072415ab5962a97034ce6fa413100b2a427fb"
 -- Release signing key (Werner Koch, dist signing 2020), matches Arch Linux's
 -- validpgpkeys.
 local signing_key = "6DAA6E64A76D2840571B4902528897B826403ADA"
+
+-- As Arch Linux builds it (3.0.0 there), from the release tarball, with
+-- upstream's tests.
 
 metadata({
 	name = "libassuan",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "IPC library used by some GnuPG related software",
 	website = "https://www.gnupg.org/related_software/libassuan/",
@@ -74,38 +80,41 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libassuan-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "libassuan-$VER"
-		./configure \
-			--prefix=/usr \
-			--enable-maintainer-mode
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	-- Arch Linux's options.
+	autotools.configure(src, { "--enable-maintainer-mode" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
+	autotools.install(src)
+	sh.run(
 		[[
-		cd "libassuan-$VER"
-		make DESTDIR="$ROOT" install
+		find "$ROOT/usr/lib" -name '*.la' -delete
+		rm -f "$ROOT/usr/share/info/dir"
+		cd "$SRC"
 		install -Dm644 AUTHORS NEWS README ChangeLog -t "$ROOT/usr/share/doc/libassuan/"
 	]],
-		opts
+		{ SRC = src }
 	)
-
-	zlicense("libassuan-" .. version .. "/COPYING")
-	zlicense("libassuan-" .. version .. "/COPYING.LIB")
+	zlicense(src .. "/COPYING")
+	zlicense(src .. "/COPYING.LIB")
 end
 
 function test()
-	cmd([[test -e "$ROOT/usr/lib/libassuan.so.9"]], opts)
+	-- Upstream's tests (a client and server talking the Assuan protocol
+	-- over pipes and sockets), as Arch Linux runs them; then the staged
+	-- library and its pkg-config file.
+	autotools.check(src)
+	sh.run(
+		[[
+		test -e "$ROOT/usr/lib/libassuan.so.9"
+		test -f "$ROOT/usr/include/assuan.h"
+		grep -q "^Version: $VER" "$ROOT/usr/lib/pkgconfig/libassuan.pc"
+	]],
+		{ VER = version }
+	)
 	return true
 end

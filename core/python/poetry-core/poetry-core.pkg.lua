@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2.5.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "a6e2b6369ef674566d43df66a23c1ce6b9c9d20ed291742845bf95e8049ca395fccc373ef25871867ebb9ae3ec54d3a33f99e49c1c2c123ce6743653c8a27b09"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -56,37 +58,35 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "poetry_core-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "poetry_core-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "poetry_core-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("poetry_core-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/poetry_core-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and its version constraints (the caret operator)
+	-- allowing and refusing versions.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('poetry-core') == sys.argv[1], version('poetry-core')
+from poetry.core.constraints.version import Version, parse_constraint
+c = parse_constraint("^1.36")
+assert c.allows(Version.parse("1.40.2"))
+assert not c.allows(Version.parse("2.0.0"))
+import poetry.core.masonry.api
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

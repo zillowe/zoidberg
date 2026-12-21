@@ -7,7 +7,7 @@ metadata({
 	name = "regexp-common",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Perl/CPAN Regexp::Common module - provide commonly requested regular expressions",
 	website = "https://metacpan.org/release/Regexp-Common",
 	license = "Artistic-1.0-Perl OR Artistic-2.0 OR BSD-3-Clause OR MIT",

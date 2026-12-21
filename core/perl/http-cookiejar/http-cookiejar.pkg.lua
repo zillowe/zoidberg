@@ -7,7 +7,7 @@ metadata({
 	name = "http-cookiejar",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "A minimalist HTTP user agent cookie jar",
 	website = "https://metacpan.org/dist/HTTP-CookieJar",
 	license = "Apache-2.0",

@@ -1,0 +1,5 @@
+# Upstream releases (Xiph.Org download directory).
+[libogg]
+source = "regex"
+url = "https://downloads.xiph.org/releases/ogg/"
+regex = 'libogg-([\d.]+)\.tar\.xz'

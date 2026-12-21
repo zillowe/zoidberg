@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "3.2.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "e492ea5e800775e492e66b45ef1080db025db72eff149001023842e56297b317f6430ac9f7fcd9e5c24a5d966cd890c009c764d4c5b48837526ee866a9f0ab92"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -55,39 +57,33 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "snowballstemmer-" .. version } }
+local src = "snowballstemmer-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("snowballstemmer-" .. version .. "/COPYING")
+	python.install(src)
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/snowballstemmer-"$VER".dist-info/METADATA
+	-- The packaged version, and English words reduced to their stems.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import snowballstemmer"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('snowballstemmer') == sys.argv[1], version('snowballstemmer')
+import snowballstemmer
+s = snowballstemmer.stemmer("english")
+assert s.stemWord("running") == "run"
+assert s.stemWords(["packages", "connected"]) == ["packag", "connect"]
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

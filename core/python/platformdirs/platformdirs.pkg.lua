@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "4.15.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "bb9f6c64b48a08221d7071016061b2ebce8f99cb10f4b332c3126a4dddd7d44fbaed623634aadf66e90d3c841e4a888f580920adce955b1223c5eadf09e5a485"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -58,37 +60,36 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "platformdirs-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "platformdirs-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "platformdirs-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("platformdirs-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/platformdirs-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and the user directories following the XDG
+	-- variables.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('platformdirs') == sys.argv[1], version('platformdirs')
+import os
+os.environ["XDG_CONFIG_HOME"] = "/tmp/zoi-config"
+os.environ["XDG_CACHE_HOME"] = "/tmp/zoi-cache"
+from platformdirs import user_cache_dir, user_config_dir
+assert user_config_dir("zoi") == "/tmp/zoi-config/zoi", user_config_dir("zoi")
+assert user_cache_dir("zoi") == "/tmp/zoi-cache/zoi", user_cache_dir("zoi")
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

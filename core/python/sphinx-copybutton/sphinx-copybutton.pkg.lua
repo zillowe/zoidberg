@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "0.5.2"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "83f61526d8a20f70b0de63a5bad89ed4ae4f3cf5cd589f1a1e2e91f08f4d45a05acf780a4cf3703d4490ab93c9c9bb18c11d3170b8011c2254aab0334940ab2d"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -56,37 +58,35 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "sphinx-copybutton-" .. version } }
+local src = "sphinx-copybutton-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("sphinx-copybutton-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/sphinx_copybutton-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, its Sphinx extension, and the static files it
+	-- adds to pages.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('sphinx-copybutton') == sys.argv[1], version('sphinx-copybutton')
+import os
+import sphinx_copybutton as m
+assert callable(m.setup)
+files = [f for _, _, fs in os.walk(os.path.dirname(m.__file__)) for f in fs]
+assert any(f.startswith("copybutton") and f.endswith(".css") for f in files), files
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

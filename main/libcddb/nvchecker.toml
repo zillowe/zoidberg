@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge).
+[libcddb]
+source = "sourceforge"
+sourceforge = "libcddb"

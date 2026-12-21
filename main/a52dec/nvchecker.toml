@@ -1,0 +1,5 @@
+# Upstream releases (Adélie Linux distfiles).
+[a52dec]
+source = "regex"
+url = "https://distfiles.adelielinux.org/source/a52dec/"
+regex = 'a52dec-([\d.]+)\.tar\.gz'

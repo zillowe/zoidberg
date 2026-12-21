@@ -1,0 +1,5 @@
+# Upstream releases (waf.io's download directory).
+[waf]
+source = "regex"
+url = "https://waf.io/"
+regex = 'waf-([\d.]+)\.tar\.bz2'

@@ -1,13 +1,19 @@
 local version = ZOI.VERSION or "2.8"
-local sha512 = "00b33c9d712cf670f16dbefc963fed880088ff67f506df54fd02fdfc0f8c05d379faba5d602c8772c4dc4fd72e1fa8733777d5840784aa86e092eeb5d0f905f7"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"00b33c9d712cf670f16dbefc963fed880088ff67f506df54fd02fdfc0f8c05d379faba5d602c8772c4dc4fd72e1fa8733777d5840784aa86e092eeb5d0f905f7"
 -- Release signing key (Simon Josefsson), one of those Arch Linux lists.
 local signing_key = "B1D2BD1375BECB784CF4F8C4D73CF638C53C06BE"
+
+-- As Arch Linux builds it, from the release tarball (Arch bootstraps the
+-- git tag), with upstream's test suite.
 
 metadata({
 	name = "inetutils",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A collection of common network programs",
 	website = "https://www.gnu.org/software/inetutils/",
@@ -91,68 +97,62 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "inetutils-" .. version
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD: the clients and daemons Arch
 	-- ships, without the programs other packages provide (ping, logger,
 	-- syslogd, ifconfig, traceroute, whois, inetd) or that are insecure
 	-- (rexec, tftp, uucpd).
-	cmd(
+	autotools.configure(src, {
+		"--libexec=/usr/bin",
+		"--localstatedir=/var",
+		"--sysconfdir=/etc",
+		"--without-wrap",
+		"--with-pam",
+		"--enable-ftp",
+		"--enable-ftpd",
+		"--enable-telnet",
+		"--enable-telnetd",
+		"--enable-talk",
+		"--enable-talkd",
+		"--enable-rlogin",
+		"--enable-rlogind",
+		"--enable-rsh",
+		"--enable-rshd",
+		"--enable-rcp",
+		"--enable-hostname",
+		"--enable-dnsdomainname",
+		"--disable-rexec",
+		"--disable-rexecd",
+		"--disable-tftp",
+		"--disable-tftpd",
+		"--disable-ping",
+		"--disable-ping6",
+		"--disable-logger",
+		"--disable-syslogd",
+		"--disable-inetd",
+		"--disable-whois",
+		"--disable-uucpd",
+		"--disable-ifconfig",
+		"--disable-traceroute",
+	})
+	-- As Arch Linux: ncurses provides tgetent through term.h.
+	sh.run(
 		[[
-		cd "inetutils-$VER"
-		./configure \
-			--prefix=/usr \
-			--libexec=/usr/bin \
-			--localstatedir=/var \
-			--sysconfdir=/etc \
-			--without-wrap \
-			--with-pam \
-			--enable-ftp \
-			--enable-ftpd \
-			--enable-telnet \
-			--enable-telnetd \
-			--enable-talk \
-			--enable-talkd \
-			--enable-rlogin \
-			--enable-rlogind \
-			--enable-rsh \
-			--enable-rshd \
-			--enable-rcp \
-			--enable-hostname \
-			--enable-dnsdomainname \
-			--disable-rexec \
-			--disable-rexecd \
-			--disable-tftp \
-			--disable-tftpd \
-			--disable-ping \
-			--disable-ping6 \
-			--disable-logger \
-			--disable-syslogd \
-			--disable-inetd \
-			--disable-whois \
-			--disable-uucpd \
-			--disable-ifconfig \
-			--disable-traceroute
-
-		# As Arch Linux: ncurses provides tgetent through term.h.
+		cd "$SRC"
 		sed -i '/HAVE_CURSES_TGETENT/c #define HAVE_CURSES_TGETENT 1' config.h
 		sed -i '/# include <curses.h>/a # include <term.h>' telnet/telnet.c telnetd/utility.c
-
-		make
 	]],
-		opts
+		{ SRC = src }
 	)
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "inetutils-$VER"
-		make DESTDIR="$ROOT" install
-
+	autotools.install(src)
+	sh.run([[
+		rm -f "$ROOT/usr/share/info/dir"
 		# rcp, rlogin and rsh get cap_net_bind_service in post_install
 		# instead of setuid root.
 		chmod -s "$ROOT"/usr/bin/rcp "$ROOT"/usr/bin/rlogin "$ROOT"/usr/bin/rsh
@@ -166,11 +166,8 @@ function package()
 			install -Dm644 "$files/$unit" "$units/$unit"
 		done
 		install -Dm644 "$files/inetutils.sysusers" "$ROOT/usr/lib/sysusers.d/inetutils.conf"
-	]],
-		opts
-	)
-
-	zlicense("inetutils-" .. version .. "/COPYING")
+	]])
+	zlicense(src .. "/COPYING")
 end
 
 -- As Arch Linux's inetutils.install: the r-commands bind privileged ports,
@@ -195,6 +192,25 @@ hooks({
 })
 
 function test()
-	cmd([["$ROOT/usr/bin/hostname" --version]], opts)
+	-- Upstream's test suite, as Arch Linux runs it; then the staged
+	-- programs: hostname and dnsdomainname run, the daemons are there and
+	-- report their version, and the r-commands are not setuid (the install
+	-- hook gives them a capability).
+	autotools.check(src)
+	sh.run(
+		[[
+		B="$ROOT/usr/bin"
+		test "$("$B/hostname")" = "$(cat /proc/sys/kernel/hostname)"
+		"$B/dnsdomainname" >/dev/null || true
+		for p in ftp telnet talk rcp rlogin rsh ftpd telnetd talkd rlogind rshd; do
+			"$B/$p" --version | grep -qF "$VER"
+		done
+		for p in rcp rlogin rsh; do
+			test ! -u "$B/$p"
+		done
+		test -f "$ROOT/etc/pam.d/rlogin"
+	]],
+		{ VER = version }
+	)
 	return true
 end

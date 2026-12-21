@@ -1,0 +1,5 @@
+# Upstream releases (Xiph.Org download directory).
+[cdparanoia]
+source = "regex"
+url = "https://downloads.xiph.org/releases/cdparanoia/"
+regex = 'cdparanoia-III-([\d.]+)\.src\.tgz'

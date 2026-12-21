@@ -1,0 +1,5 @@
+# Upstream releases (git tags).
+[libfakekey]
+source = "git"
+git = "https://git.yoctoproject.org/libfakekey"
+include_regex = '\d+\.\d+'

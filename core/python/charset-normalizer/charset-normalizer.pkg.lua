@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "3.5.3"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "fa6f516bd5e69108b495f24431a2a32a3b9ba30adbb9bd06243f7bdbff6b6b601b1e86eefb3080dd3dbb1196439d841bacd484dc381833682b7fcda5aabdcbda"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -62,39 +64,34 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "charset_normalizer-" .. version } }
+local src = "charset_normalizer-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("charset_normalizer-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/charset_normalizer-"$VER".dist-info/METADATA
+	-- The packaged version, and UTF-8 text detected and decoded back.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import charset_normalizer"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('charset-normalizer') == sys.argv[1], version('charset-normalizer')
+from charset_normalizer import from_bytes
+text = "Zoidberg était déjà là, à côté de l'été."
+best = from_bytes(text.encode("utf-8")).best()
+assert best.encoding == "utf_8", best.encoding
+assert str(best) == text
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

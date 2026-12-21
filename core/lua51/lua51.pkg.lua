@@ -7,7 +7,7 @@ metadata({
 	name = "lua51",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A powerful light-weight programming language designed for extending applications (version 5.1)",
 	website = "https://www.lua.org/",
@@ -90,9 +90,10 @@ function build()
 	cmd(
 		[[
 		cd "lua-$VER"
-		# Arch Linux's patch takes CFLAGS from the environment, as makepkg
-		# sets it; the shared library needs position-independent code.
-		CFLAGS="-O2 -Wall -fPIC" make MYCFLAGS="-fPIC" linux
+		# As Arch Linux: the build's flags through MYCFLAGS and MYLDFLAGS
+		# (Arch's cflags patch keeps upstream's -O2 -Wall when CFLAGS is
+		# unset); the shared library needs position-independent code.
+		make MYCFLAGS="${CFLAGS:-} -fPIC" MYLDFLAGS="${LDFLAGS:-}" linux
 	]],
 		opts
 	)
@@ -126,9 +127,41 @@ function package()
 end
 
 function test()
+	-- The staged interpreter and compiler, and a program embedding the
+	-- shared liblua5.1 through its 5.1-suffixed headers and pkg-config
+	-- file.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/lua5.1" -e 'assert(_VERSION == "Lua 5.1")'
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		L="$ROOT/usr/bin/lua5.1"
+		"$L" -e 'assert(_VERSION == "Lua 5.1")'
+		"$L" -v 2>&1 | grep -qF "Lua $VER"
+		w="$(mktemp -d "$PWD/lua51-test.XXXXXX")"
+		echo 'return string.rep("z", 3)' > "$w/t.lua"
+		"$ROOT/usr/bin/luac5.1" -o "$w/t.luac" "$w/t.lua"
+		"$L" -e "assert(dofile('$w/t.luac') == 'zzz')"
+		grep -qx 'includedir=${prefix}/include/lua5.1' "$ROOT/usr/lib/pkgconfig/lua51.pc"
+		grep -q -- '-llua5.1' "$ROOT/usr/lib/pkgconfig/lua51.pc"
+		cat > "$w/t.c" <<'C'
+#include <string.h>
+#include <lua.h>
+#include <lauxlib.h>
+#include <lualib.h>
+int main(void)
+{
+	lua_State *L = luaL_newstate();
+	luaL_openlibs(L);
+	if (luaL_dostring(L, "return select(2, pcall(error, 'zoi', 0)) .. 6 * 7"))
+		return 1;
+	if (strcmp(lua_tostring(L, -1), "zoi42"))
+		return 2;
+	lua_close(L);
+	return 0;
+}
+C
+		gcc -I"$ROOT/usr/include/lua5.1" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -llua5.1 -lm
+		"$w/t"
+		rm -rf "$w"
 	]],
 		opts
 	)

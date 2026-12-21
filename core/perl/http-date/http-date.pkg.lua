@@ -7,7 +7,7 @@ metadata({
 	name = "http-date",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "HTTP::Date - date conversion routines",
 	website = "https://metacpan.org/dist/HTTP-Date",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

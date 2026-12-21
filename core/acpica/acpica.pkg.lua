@@ -16,7 +16,7 @@ metadata({
 	name = "acpica",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "ACPI tools: the iasl compiler and disassembler, acpidump, acpixtract and more",
 	website = "https://www.intel.com/content/www/us/en/developer/topic-technology/open/acpica/overview.html",

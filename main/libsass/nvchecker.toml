@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[libsass]
+source = "github"
+github = "sass/libsass"
+use_max_tag = true
+include_regex = '^\d+\.\d+\.\d+$'

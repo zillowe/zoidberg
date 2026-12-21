@@ -1,15 +1,22 @@
 local version = ZOI.VERSION or "3.3"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
 -- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
-local sha512 = "246b75b8ce7d77d6a8725cd15f1cf2e68da404812573af1d5bf32dbe6ad4228f48757baefc77bcb1f5597c2397043c04d31d8a04ab507bfa7a80f85e1ab6045f"
--- EDEB87A500CC0A211677FBFD93C08C88471097CD: Marcel Schaible, gperf's maintainer; listed as a valid key by Arch Linux.
--- E0FFBD975397F77A32AB76ECB6301D9E1BBEAC08: Bruno Haible; listed as a valid key by Arch Linux.
-local signing_keys = { "EDEB87A500CC0A211677FBFD93C08C88471097CD", "E0FFBD975397F77A32AB76ECB6301D9E1BBEAC08" }
+local sha512 =
+	"246b75b8ce7d77d6a8725cd15f1cf2e68da404812573af1d5bf32dbe6ad4228f48757baefc77bcb1f5597c2397043c04d31d8a04ab507bfa7a80f85e1ab6045f"
+-- Release signing key (Bruno Haible), which signed 3.3; listed as a valid
+-- key by Arch Linux. Arch also lists Marcel Schaible's key
+-- (EDEB87A500CC0A211677FBFD93C08C88471097CD), which is bound only with SHA-1
+-- self-signatures that Zoi's verifier rejects.
+local signing_key = "E0FFBD975397F77A32AB76ECB6301D9E1BBEAC08"
+
+-- As Arch Linux builds it, with upstream's tests.
 
 metadata({
 	name = "gperf",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Perfect hash function generator",
 	website = "https://www.gnu.org/software/gperf/",
@@ -36,6 +43,18 @@ metadata({
 		hints = { dnf = "gperf", pacman = "gperf" },
 	},
 	tags = { "cpp", "build-tool", "hash" },
+	sources = {
+		{
+			url = {
+				"https://ftpmirror.gnu.org/gnu/gperf/gperf-" .. version .. ".tar.gz",
+				"https://ftp.gnu.org/gnu/gperf/gperf-" .. version .. ".tar.gz",
+				"https://mirrors.kernel.org/gnu/gperf/gperf-" .. version .. ".tar.gz",
+			},
+			sha512 = sha512,
+			sig = ".sig",
+			keys = { signing_key },
+		},
+	},
 })
 
 dependencies({
@@ -43,7 +62,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -59,70 +77,44 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "gperf-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		fetch() {
-			for base in \
-				"https://ftpmirror.gnu.org/gnu/gperf" \
-				"https://ftp.gnu.org/gnu/gperf"; do
-				curl -sSfL --retry 3 --retry-all-errors "$base/$1" -o "${2:-$1}" && return 0
-			done
-			return 1
-		}
-		fetch "gperf-$VER.tar.gz" "gperf-$VER.tar.gz"
-		fetch "gperf-$VER.tar.gz.sig" "gperf-$VER.tar.gz.sig"
-		echo "$SHA512  gperf-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local verified = false
-	for _, fpr in ipairs(signing_keys) do
-		local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. fpr .. ".asc"
-		if verifySignature(tarball, tarball .. ".sig", key) then
-			verified = true
-			break
-		end
-	end
-	if not verified then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "gperf-$VER.tar.gz"]], opts)
-end
+local src = "gperf-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "gperf-$VER"
-		./configure --prefix=/usr --docdir=/usr/share/gperf/doc
-		make
-	]],
-		opts
-	)
+	autotools.configure(src, { "--docdir=/usr/share/gperf/doc" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "gperf-$VER"
-		make DESTDIR="$ROOT" install
-	]],
-		opts
-	)
-	zlicense("gperf-" .. version .. "/COPYING")
+	autotools.install(src)
+	sh.run([[rm -f "$ROOT/usr/share/info/dir"]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
-		[[
-		"$ROOT/usr/bin/gperf" --version | grep -F "$VER"
-	]],
-		opts
-	)
+	-- Upstream's tests, as Arch Linux runs them; then the staged gperf
+	-- generates a perfect hash for a keyword set, which is compiled and
+	-- recognises exactly those words.
+	autotools.check(src)
+	sh.run([[
+		w="$(mktemp -d "$PWD/gperf-test.XXXXXX")"
+		cd "$w"
+		printf '%%%%\nif\nelse\nwhile\nreturn\n%%%%\n' > kw.gperf
+		"$ROOT/usr/bin/gperf" --version | grep -qF "$VER"
+		{ echo '#include <string.h>'; "$ROOT/usr/bin/gperf" -L ANSI-C kw.gperf; } > kw.c
+		cat >> kw.c <<'C'
+#include <stdio.h>
+int main(int argc, char **argv)
+{
+	for (int i = 1; i < argc; i++)
+		printf("%d", in_word_set(argv[i], strlen(argv[i])) != 0);
+	printf("\n");
+	return 0;
+}
+C
+		gcc kw.c -o kw
+		test "$(./kw if while return for els)" = 11100
+		cd - >/dev/null
+		rm -rf "$w"
+	]], { VER = version })
 	return true
 end

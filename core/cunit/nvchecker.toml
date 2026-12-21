@@ -1,0 +1,8 @@
+# Upstream releases (SourceForge directories, as 2.1-3, which Zoi
+# versions as 2.1.3).
+[cunit]
+source = "regex"
+url = "https://sourceforge.net/projects/cunit/files/CUnit/"
+regex = 'CUnit/(\d+\.\d+-\d+)/'
+from_pattern = '^(\d+\.\d+)-(\d+)$'
+to_pattern = '\1.\2'

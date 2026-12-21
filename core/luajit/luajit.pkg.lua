@@ -114,11 +114,60 @@ function package()
 end
 
 function test()
+	-- The staged luajit reports its version, has the JIT compiler on and
+	-- compiles a hot loop to a trace, calls into libc through the FFI and
+	-- produces bytecode; a program embeds the shared library through
+	-- luajit.pc's headers.
 	cmd(
 		[[
 		test -e "$ROOT/usr/lib/libluajit-5.1.so"
 		test -e "$ROOT/usr/include/luajit-2.1/lua.h"
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/luajit" -v
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		J="$ROOT/usr/bin/luajit"
+		"$J" -v | grep -qF "LuaJIT 2.1.$RELVER"
+		"$J" -e '
+local jit = require("jit")
+assert(jit.status(), "JIT is off")
+local traces = 0
+local function on_trace(what)
+	if what == "stop" then
+		traces = traces + 1
+	end
+end
+jit.attach(on_trace, "trace")
+local n = 0
+for i = 1, 100000 do n = n + i % 7 end
+jit.attach(on_trace)
+assert(n == 300000, n)
+assert(traces > 0, "no trace compiled")
+local ffi = require("ffi")
+ffi.cdef("size_t strlen(const char *);")
+assert(tonumber(ffi.C.strlen("zoidberg")) == 8)
+'
+		w="$(mktemp -d "$PWD/luajit-test.XXXXXX")"
+		echo 'return 6 * 7' > "$w/t.lua"
+		"$J" -b "$w/t.lua" "$w/t.out"
+		"$J" -e "assert(dofile('$w/t.out') == 42)"
+		cat > "$w/t.c" <<'C'
+#include <lua.h>
+#include <lauxlib.h>
+#include <lualib.h>
+#include <luajit.h>
+int main(void)
+{
+	lua_State *L = luaL_newstate();
+	luaL_openlibs(L);
+	if (luaL_dostring(L, "return jit.version_num"))
+		return 1;
+	if (lua_tointeger(L, -1) != LUAJIT_VERSION_NUM)
+		return 2;
+	lua_close(L);
+	return 0;
+}
+C
+		gcc -I"$ROOT/usr/include/luajit-2.1" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lluajit-5.1
+		"$w/t"
+		rm -rf "$w"
 	]],
 		opts
 	)

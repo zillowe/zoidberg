@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[libspiro]
+source = "github"
+github = "fontforge/libspiro"
+use_latest_release = true

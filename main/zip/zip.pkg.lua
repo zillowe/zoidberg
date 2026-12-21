@@ -9,7 +9,7 @@ metadata({
 	name = "zip",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Compressor/archiver for creating and modifying zipfiles",
 	website = "https://infozip.sourceforge.net/Zip.html",

@@ -7,7 +7,7 @@ metadata({
 	name = "net-tools",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Configuration tools for Linux networking",
 	website = "http://net-tools.sourceforge.net/",

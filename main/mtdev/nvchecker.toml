@@ -1,0 +1,5 @@
+# Upstream releases (the project's download directory).
+[mtdev]
+source = "regex"
+url = "https://bitmath.org/code/mtdev/"
+regex = 'mtdev-([\d.]+)\.tar\.bz2'

@@ -1,5 +1,5 @@
 # Upstream's last release (1.1) was in 2010; follows Arch Linux's perl-sgmls.
-[sgmls]
+[perl-sgmls]
 source = "archpkg"
 archpkg = "perl-sgmls"
 strip_release = true

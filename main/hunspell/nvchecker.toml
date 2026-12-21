@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[hunspell]
+source = "github"
+github = "hunspell/hunspell"
+use_latest_release = true
+prefix = "v"

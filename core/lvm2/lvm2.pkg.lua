@@ -1,10 +1,12 @@
 local version = ZOI.VERSION or "2.03.44"
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
 local sha512 =
 	"6dea4cb0d21fff65a8c84ac6cf00a1080547a19c88bab8b2203888c7fb9428447373e33f78566a7abdaf93778ee1d2459c74b545537f9c4a818bc128e4297013"
--- Upstream signs releases (key D501A478440AE2FD130A1BE8B9112431E509039F, Marian Csontos),
--- but every published copy of that key has expired, which Zoi's verifier
--- rejects. The signature was checked with gpg when this hash was recorded;
--- the pinned hash is the trust anchor.
+-- Upstream signs releases (Marian Csontos). Arch Linux's copy of the key
+-- expired in 2022; keys.openpgp.org has it refreshed (valid until 2029),
+-- and that is the copy in keys/pgp.
+local signing_key = "D501A478440AE2FD130A1BE8B9112431E509039F"
 
 metadata({
 	name = "lvm2",
@@ -96,6 +98,8 @@ metadata({
 				"https://mirrors.kernel.org/sourceware/lvm2/LVM2." .. version .. ".tgz",
 			},
 			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
 		},
 	},
 })
@@ -157,66 +161,61 @@ dependencies({
 -- (https://www.redhat.com/archives/linux-lvm/2020-January/msg00004.html).
 local opts = { check = true, env = { VER = version, CONFIG_SHELL = "/bin/bash" } }
 
+local src = "LVM2." .. version
+
 function prepare()
-	-- prepare() runs again for every sub-package in the same build directory.
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-prepared") then
-		return
-	end
 	-- The release tarball (Arch Linux builds the signed git tag; the
 	-- tarball is the same release with its generated files included).
-	cmd(
-		[[
-		# As Arch Linux: drop the [Install] section of the units that are
-		# enabled by default (through the links package() creates).
-		cd "LVM2.$VER"
-		sed -i -e '/^\[Install\]$/,$d' \
-			scripts/dm_event_systemd_red_hat.socket.in \
-			scripts/lvm2_lvmpolld_systemd_red_hat.socket.in \
-			scripts/lvm2_monitoring_systemd_red_hat.service.in
-		touch ../.zoi-prepared
-	]],
-		opts
-	)
+	once.run("prepared", function()
+		sh.run(
+			[[
+			# As Arch Linux: drop the [Install] section of the units that
+			# are enabled by default (through the links package() creates).
+			cd "$SRC"
+			sed -i -e '/^\[Install\]$/,$d' \
+				scripts/dm_event_systemd_red_hat.socket.in \
+				scripts/lvm2_lvmpolld_systemd_red_hat.socket.in \
+				scripts/lvm2_monitoring_systemd_red_hat.service.in
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function build()
-	-- build() runs again for every sub-package in the same build directory;
-	-- the first run builds everything.
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
-		return
-	end
 	-- Options follow Arch Linux's PKGBUILD.
-	cmd(
-		[[
-		cd "LVM2.$VER"
-		./configure \
-			CONFIG_SHELL=/bin/bash \
-			--prefix=/usr \
-			--sbindir=/usr/bin \
-			--sysconfdir=/etc \
-			--localstatedir=/var \
-			--enable-cmdlib \
-			--enable-dmeventd \
-			--enable-lvmpolld \
-			--enable-pkgconfig \
-			--enable-readline \
-			--enable-udev_rules \
-			--enable-udev_sync \
-			--enable-write_install \
-			--with-cache=internal \
-			--with-default-dm-run-dir=/run \
-			--with-default-locking-dir=/run/lock/lvm \
-			--with-default-pid-dir=/run \
-			--with-default-run-dir=/run/lvm \
-			--with-libexecdir=/usr/lib/lvm2 \
-			--with-systemdsystemunitdir=/usr/lib/systemd/system \
-			--with-thin=internal \
-			--with-udev-prefix=/usr
-		make -j"$(nproc)"
-		touch ../.zoi-built
-	]],
-		opts
-	)
+	once.run("built", function()
+		cmd(
+			[[
+			cd "LVM2.$VER"
+			./configure \
+				CONFIG_SHELL=/bin/bash \
+				--prefix=/usr \
+				--sbindir=/usr/bin \
+				--sysconfdir=/etc \
+				--localstatedir=/var \
+				--enable-cmdlib \
+				--enable-dmeventd \
+				--enable-lvmpolld \
+				--enable-pkgconfig \
+				--enable-readline \
+				--enable-udev_rules \
+				--enable-udev_sync \
+				--enable-write_install \
+				--with-cache=internal \
+				--with-default-dm-run-dir=/run \
+				--with-default-locking-dir=/run/lock/lvm \
+				--with-default-pid-dir=/run \
+				--with-default-run-dir=/run/lvm \
+				--with-libexecdir=/usr/lib/lvm2 \
+				--with-systemdsystemunitdir=/usr/lib/systemd/system \
+				--with-thin=internal \
+				--with-udev-prefix=/usr
+			make -j"$(nproc)"
+		]],
+			opts
+		)
+	end)
 end
 
 function package(args)
@@ -264,15 +263,16 @@ function package(args)
 		)
 	end
 
-	local src = "LVM2." .. version
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYING.LIB")
 end
 
 function test(args)
+	-- Nothing here needs the kernel's device mapper or a block device,
+	-- which a build sandbox may not have.
 	if args and args.sub == "device-mapper" then
-		-- dmsetup asks the kernel's device mapper for its version, which a
-		-- build sandbox may not have; check the staged files instead.
+		-- The staged files, and a program built against the staged
+		-- libdevmapper that reports the library's version.
 		cmd(
 			[[
 			test -x "$ROOT/usr/bin/dmsetup"
@@ -280,17 +280,47 @@ function test(args)
 			test -f "$ROOT/usr/include/libdevmapper-event.h"
 			test -e "$ROOT/usr/lib/libdevmapper-event.so"
 			test -f "$ROOT/usr/lib/systemd/system/dm-event.socket"
+			test -L "$ROOT/usr/lib/systemd/system/sockets.target.wants/dm-event.socket"
+			test -f "$ROOT/usr/lib/udev/rules.d/10-dm.rules"
+			w="$(mktemp -d "$PWD/dm-test.XXXXXX")"
+			cat > "$w/t.c" <<'C'
+#include <stdio.h>
+#include <string.h>
+#include <libdevmapper.h>
+int main(void)
+{
+	char v[64];
+	if (!dm_get_library_version(v, sizeof(v)))
+		return 1;
+	puts(v);
+	return strncmp(v, "1.02.", 5) ? 2 : 0;
+}
+C
+			gcc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -ldevmapper
+			LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t"
+			rm -rf "$w"
 		]],
 			opts
 		)
 		return true
 	end
-	-- The staged liblvm2cmd and lvm.conf, not ones the build host may have
-	-- installed; printing the default configuration touches no devices.
+	-- The staged lvm with the staged liblvm2cmd and lvm.conf (not ones the
+	-- build host may have installed): the shipped configuration validates,
+	-- the default one prints, and the internal thin and cache segment types
+	-- are built in. These commands process no metadata and touch no
+	-- devices.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" LVM_SYSTEM_DIR="$ROOT/etc/lvm" \
-			"$ROOT/usr/bin/lvm" lvmconfig --typeconfig default >/dev/null
+		export LD_LIBRARY_PATH="$ROOT/usr/lib" LVM_SYSTEM_DIR="$ROOT/etc/lvm"
+		L="$ROOT/usr/bin/lvm"
+		"$L" lvmconfig --validate
+		"$L" lvmconfig --typeconfig default >/dev/null
+		"$L" segtypes > lvm-segtypes.txt
+		grep -qw thin lvm-segtypes.txt
+		grep -qw cache lvm-segtypes.txt
+		rm lvm-segtypes.txt
+		test -L "$ROOT/usr/lib/systemd/system/sysinit.target.wants/lvm2-monitor.service"
+		test -d "$ROOT/etc/lvm/backup"
 	]],
 		opts
 	)

@@ -1,0 +1,4 @@
+[acct]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/acct/"
+regex = 'acct-([\d.]+)\.tar\.gz"'

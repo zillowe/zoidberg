@@ -96,9 +96,24 @@ function package()
 end
 
 function test()
+	-- The staged uasm assembles a MASM-syntax procedure into an ELF64
+	-- object that exports it.
 	cmd(
 		[[
-		test -x "$ROOT/usr/bin/uasm"
+		w="$(mktemp -d "$PWD/uasm-test.XXXXXX")"
+		cat > "$w/t.asm" <<'ASM'
+.code
+zoi_answer proc
+	mov eax, 42
+	ret
+zoi_answer endp
+public zoi_answer
+end
+ASM
+		"$ROOT/usr/bin/uasm" -q -elf64 -Fo"$w/t.o" "$w/t.asm"
+		readelf -h "$w/t.o" | grep -q 'ELF64'
+		readelf -s "$w/t.o" | grep -q 'GLOBAL.*zoi_answer'
+		rm -rf "$w"
 	]],
 		opts
 	)

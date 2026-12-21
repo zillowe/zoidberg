@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[wavpack]
+source = "github"
+github = "dbry/WavPack"
+use_latest_release = true

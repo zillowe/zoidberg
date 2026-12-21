@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2025.10.20"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "7fd26bc607328ee62b4bc8f19eb356c2b5f3d604c4ed7ea7a345b48e452e4cb3c64db9100ed8087c00e03b0cb0bee7aa69b93cca0f1ed9fa1dc1150a63799743"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -55,37 +57,34 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "calver-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "calver-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "calver-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("calver-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/calver-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and its setuptools keyword (use_calver)
+	-- registered for setup() to find.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('calver') == sys.argv[1], version('calver')
+from importlib.metadata import entry_points
+eps = entry_points(group="distutils.setup_keywords")
+assert any(ep.name == "use_calver" and ep.dist.name == "calver" for ep in eps)
+import calver.integration
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

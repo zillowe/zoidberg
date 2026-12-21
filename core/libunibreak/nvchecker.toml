@@ -1,0 +1,9 @@
+# Upstream releases (GitHub tags libunibreak_X_Y).
+[libunibreak]
+source = "github"
+github = "adah1972/libunibreak"
+use_max_tag = true
+include_regex = '^libunibreak_\d+(_\d+)*$'
+prefix = "libunibreak_"
+from_pattern = '_'
+to_pattern = '.'

@@ -7,7 +7,7 @@ metadata({
 	name = "extutils-helpers",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Various portability utilities for module builders",
 	website = "https://metacpan.org/dist/ExtUtils-Helpers",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "1.7.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "945b352d9a5562764830ac7b7199d8801f4486638bf0b1630f61d7a102b466119af2c1e168cb457bcedf1212be1c5ebcb0848f05c76e91db34951f43c48ae466"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -56,37 +58,45 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "pluggy-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "pluggy-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "pluggy-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("pluggy-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/pluggy-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and a hook specification with two plugins whose
+	-- results the hook call collects.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('pluggy') == sys.argv[1], version('pluggy')
+import pluggy
+spec, impl = pluggy.HookspecMarker("zoi"), pluggy.HookimplMarker("zoi")
+class Spec:
+    @spec
+    def double(self, x): ...
+class A:
+    @impl
+    def double(self, x): return 2 * x
+class B:
+    @impl
+    def double(self, x): return x + x + 1
+pm = pluggy.PluginManager("zoi")
+pm.add_hookspecs(Spec)
+pm.register(A()); pm.register(B())
+assert sorted(pm.hook.double(x=3)) == [6, 7]
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

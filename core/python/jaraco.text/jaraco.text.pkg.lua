@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "4.3.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "7dd7a309515e249eb6978a0d5614bb2114610d3cb15f3cbb17659236fa67b4206d0baf9791b604eb679d1da3a15236891cef2ab749a937baf06402b68289c863"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -63,6 +65,7 @@ dependencies({
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
+local src = "jaraco_text-" .. version
 
 function prepare()
 	cmd(
@@ -74,32 +77,31 @@ function prepare()
 end
 
 function build()
-	cmd(
-		[[
-		cd "jaraco_text-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "jaraco_text-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("jaraco_text-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/jaraco_text-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and case-folded strings and text split into
+	-- lines.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('jaraco.text') == sys.argv[1], version('jaraco.text')
+from jaraco.text import FoldedCase, yield_lines
+assert FoldedCase("Zoidberg") == "zoidberg"
+assert "ZOI" in FoldedCase("the zoi package")
+assert list(yield_lines("one\n\n  two\n# comment\n")) == ["one", "two"]
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

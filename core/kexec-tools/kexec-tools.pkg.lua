@@ -1,5 +1,8 @@
 local version = ZOI.VERSION or "2.0.32"
-local sha512 = "60f120f8e46b9fb5dcf5a5b344ee8b303878ba9f71d58a3eefa1c9f044a6a2192b285154b738970263384c6e7281a854cd48a185334c08141aa4e6cf08230654"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"60f120f8e46b9fb5dcf5a5b344ee8b303878ba9f71d58a3eefa1c9f044a6a2192b285154b738970263384c6e7281a854cd48a185334c08141aa4e6cf08230654"
 -- The hash matches Gentoo's Manifest (Arch Linux builds the signed git tag;
 -- this is the release tarball, with its configure script).
 -- kernel.org signs the uncompressed tar (kexec-tools-<v>.tar.sign, key
@@ -7,11 +10,14 @@ local sha512 = "60f120f8e46b9fb5dcf5a5b344ee8b303878ba9f71d58a3eefa1c9f044a6a219
 -- only bound with SHA-1 self-signatures, which Zoi's verifier (Sequoia's
 -- standard policy) rejects; the pinned hash is the trust anchor.
 
+-- As Arch Linux builds it: compressed kernels through zlib and zstd, no
+-- LZMA. Upstream has no tests (Arch runs none).
+
 metadata({
 	name = "kexec-tools",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Load another kernel from the currently executing Linux kernel",
 	website = "https://kernel.org/pub/linux/utils/kernel/kexec/",
@@ -71,40 +77,34 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "kexec-tools-" .. version } }
+local src = "kexec-tools-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		# As Arch Linux.
-		./configure --prefix=/usr --sbindir=/usr/bin --without-lzma
-		make
-	]],
-		opts
-	)
+	-- Arch Linux's options.
+	autotools.configure(src, { "--sbindir=/usr/bin", "--without-lzma" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		make DESTDIR="$ROOT" install
-		install -D -m644 kexec/kexec.8 "$ROOT/usr/share/man/man8/kexec.8"
-	]],
-		opts
-	)
-	zlicense("kexec-tools-" .. version .. "/COPYING")
+	autotools.install(src)
+	sh.run([[install -Dm644 "$SRC/kexec/kexec.8" "$ROOT/usr/share/man/man8/kexec.8"]], { SRC = src })
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
+	-- Loading a kernel needs root; here the staged programs run and kexec
+	-- links zlib and zstd (for compressed kernels) but not LZMA.
+	sh.run(
 		[[
-		"$ROOT/usr/bin/kexec" --version
+		B="$ROOT/usr/bin"
+		"$B/kexec" --version | grep -qF "$VER"
+		test -x "$B/vmcore-dmesg"
+		readelf -d "$B/kexec" | grep -q 'libz\.so'
+		readelf -d "$B/kexec" | grep -q 'libzstd\.so'
+		if readelf -d "$B/kexec" | grep -q 'liblzma'; then exit 1; fi
+		test -f "$ROOT/usr/share/man/man8/kexec.8"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end

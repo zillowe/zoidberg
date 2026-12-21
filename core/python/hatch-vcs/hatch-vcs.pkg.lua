@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "0.5.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "75731f61b325ab757a681dfc4b28d78f998961b4f96ae0070209a7a1ac96a28e27beecedef41aed08e9538f4136dcac29a3cc5aa254af2d2ded921d7afb28951"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -56,37 +58,34 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "hatch_vcs-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "hatch_vcs-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "hatch_vcs-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("hatch_vcs-" .. version .. "/LICENSE.txt")
+	python.install(src)
+	zlicense(src .. "/LICENSE.txt")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/hatch_vcs-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and its hatch plugin (version source "vcs")
+	-- registered for hatchling to find.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('hatch-vcs') == sys.argv[1], version('hatch-vcs')
+from importlib.metadata import entry_points
+assert any(ep.dist.name == "hatch-vcs" or ep.dist.name == "hatch_vcs" for ep in entry_points(group="hatch"))
+from hatch_vcs.version_source import VCSVersionSource
+assert VCSVersionSource.PLUGIN_NAME == "vcs"
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

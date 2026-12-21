@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags).
+[libtpms]
+source = "github"
+github = "stefanberger/libtpms"
+use_max_tag = true
+prefix = "v"
+include_regex = 'v\d+\.\d+\.\d+'

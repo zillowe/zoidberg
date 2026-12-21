@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge files).
+[traceroute]
+source = "regex"
+url = "https://sourceforge.net/projects/traceroute/files/traceroute/"
+regex = 'traceroute-([\d.]+)/'

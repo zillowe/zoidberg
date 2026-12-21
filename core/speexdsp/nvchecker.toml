@@ -1,0 +1,5 @@
+# Upstream releases (Xiph.Org download directory).
+[speexdsp]
+source = "regex"
+url = "https://downloads.xiph.org/releases/speex/"
+regex = 'speexdsp-([\d.]+)\.tar\.gz'

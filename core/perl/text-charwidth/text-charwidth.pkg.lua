@@ -7,7 +7,7 @@ metadata({
 	name = "text-charwidth",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Get number of occupied columns of a string on terminal",
 	website = "https://metacpan.org/dist/Text-CharWidth",

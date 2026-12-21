@@ -1,16 +1,22 @@
 local version = ZOI.VERSION or "7.2"
-local sha512 = "0962786475bb18da5e24315457ace8fe9caa9fb8957c78a10348e1f8411ca7eb910301732dcd31641ef1d3ff1edd42a114700b713fea4bb53888bb77fd8146ff"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"0962786475bb18da5e24315457ace8fe9caa9fb8957c78a10348e1f8411ca7eb910301732dcd31641ef1d3ff1edd42a114700b713fea4bb53888bb77fd8146ff"
 -- Release signing key (Michal Kubecek), one of those Arch Linux lists;
 -- releases are signed by its subkey 58DDE3DDB89E566A76EA628EE77F2C1BF2D17695.
 -- The copy committed here is the one in kernel.org's pgpkeys repository.
 -- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD (sha512).
 local signing_key = "D2CB120AB45957B721CD9596F4554567B91DE934"
 
+-- As Arch Linux and Rocky Linux build it (netlink through libmnl), with
+-- upstream's checks.
+
 metadata({
 	name = "ethtool",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Utility for controlling network drivers and hardware",
 	website = "https://www.kernel.org/pub/software/network/ethtool/",
@@ -87,40 +93,33 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "ethtool-" .. version
 
 function build()
-	-- As Arch Linux's PKGBUILD, with its check().
-	cmd(
-		[[
-		cd "ethtool-$VER"
-		./configure \
-			--prefix=/usr \
-			--mandir=/usr/share/man \
-			--sbindir=/usr/bin
-		make
-		make check
-	]],
-		opts
-	)
+	autotools.configure(src, { "--mandir=/usr/share/man", "--sbindir=/usr/bin" })
+	autotools.make(src)
 end
 
 function package()
-	cmd([[make -C "ethtool-$VER" DESTDIR="$ROOT" install]], opts)
-
-	zlicense("ethtool-" .. version .. "/COPYING")
-	zdoc("ethtool-" .. version .. "/NEWS")
+	autotools.install(src)
+	zlicense(src .. "/COPYING")
+	zdoc(src .. "/NEWS")
 end
 
 function test()
-	cmd(
+	-- Upstream's checks, as Arch Linux and Rocky Linux run them (decoding
+	-- of register dumps and option parsing against canned data); then the
+	-- staged ethtool reads the loopback interface's features, which needs
+	-- no privileges.
+	autotools.check(src)
+	sh.run(
 		[[
-		"$ROOT/usr/bin/ethtool" --version
-		"$ROOT/usr/bin/ethtool" --version | grep -qF "$VER"
+		e="$ROOT/usr/bin/ethtool"
+		"$e" --version | grep -qF "$VER"
+		"$e" -k lo | grep -q '^Features for lo:'
+		test -f "$ROOT/usr/share/bash-completion/completions/ethtool"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end

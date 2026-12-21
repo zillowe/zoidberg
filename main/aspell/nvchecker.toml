@@ -1,0 +1,5 @@
+# Upstream releases (GNU's download directory).
+[aspell]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/aspell/"
+regex = 'aspell-(\d+\.\d+\.\d+(?:\.\d+)?)\.tar\.gz'

@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge files).
+[djvulibre]
+source = "regex"
+url = "https://sourceforge.net/projects/djvu/rss?path=/DjVuLibre"
+regex = 'DjVuLibre/(\d+\.\d+\.\d+(?:\.\d+)?)/'

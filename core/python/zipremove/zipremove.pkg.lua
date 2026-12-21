@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "0.10.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "d71fef5af1195df6b8b54c0c0f109cb465357b0ff625d438c071f2ea54461ecfe6c72d11420dfaf5c3bb3d4b502dec21489a73252fcf2956c7cae60639df5c7f"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -55,37 +57,30 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "zipremove-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "zipremove-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "zipremove-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("zipremove-" .. version .. "/LICENSE.txt")
+	python.install(src)
+	zlicense(src .. "/LICENSE.txt")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/zipremove-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version and the module importing.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('zipremove') == sys.argv[1], version('zipremove')
+import zipremove
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

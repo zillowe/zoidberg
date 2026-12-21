@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[libzen]
+source = "github"
+github = "MediaArea/ZenLib"
+use_max_tag = true
+prefix = "v"

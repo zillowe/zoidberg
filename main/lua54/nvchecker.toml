@@ -1,0 +1,5 @@
+# Upstream releases (lua.org downloads), the 5.4 series.
+[lua54]
+source = "regex"
+url = "https://www.lua.org/ftp/"
+regex = 'lua-(5\.4\.\d+)\.tar\.gz'

@@ -1,14 +1,21 @@
 local version = ZOI.VERSION or "2026.11.11"
+local autotools = REQUIRE("autotools")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
 -- The hash matches Alpine Linux's APKBUILD.
-local sha512 = "1d2f340c3485594da9b1feb25862a8e738eaacc6698c52514c92bd4c968554eaa6d79591dd776c4794c3580f1b3c8ef6d190b246dbd0875b96be15a564c9958f"
+local sha512 =
+	"1d2f340c3485594da9b1feb25862a8e738eaacc6698c52514c92bd4c968554eaa6d79591dd776c4794c3580f1b3c8ef6d190b246dbd0875b96be15a564c9958f"
 -- 1A4F63A13A4649B632F65EE141BC28FE99089D72: Peter Simons, the Autoconf Archive's maintainer; listed as a valid key by Arch Linux.
 local signing_keys = { "1A4F63A13A4649B632F65EE141BC28FE99089D72" }
+
+-- As Arch Linux builds it, with its test suite; as Rocky Linux, without the
+-- info directory file (the info tools keep it).
 
 metadata({
 	name = "autoconf-archive",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "A collection of freely re-usable Autoconf macros",
 	website = "https://www.gnu.org/software/autoconf-archive/",
 	license = "GPL-3.0-or-later WITH Autoconf-exception-3.0",
@@ -57,39 +64,26 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "autoconf-archive-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "autoconf-archive-$VER"
-		./configure --prefix=/usr
-		make
-	]],
-		opts
-	)
+	once.run("built", function()
+		autotools.configure(src, {})
+		autotools.make(src)
+	end)
 end
 
 function package()
-	cmd(
-		[[
-		cd "autoconf-archive-$VER"
-		make DESTDIR="$ROOT" install
-	]],
-		opts
-	)
-	zlicense("autoconf-archive-" .. version .. "/COPYING")
-	zlicense("autoconf-archive-" .. version .. "/COPYING.EXCEPTION")
+	autotools.install(src)
+	sh.run([[rm -f "$ROOT/usr/share/info/dir"]])
+	zlicense(src .. "/COPYING")
+	zlicense(src .. "/COPYING.EXCEPTION")
 end
 
 function test()
-	cmd(
-		[[
-		test -f "$ROOT/usr/share/aclocal/ax_cxx_compile_stdcxx.m4"
-	]],
-		opts
-	)
+	-- Upstream's checks (as Arch Linux), and the macros are where aclocal
+	-- looks.
+	autotools.check(src)
+	sh.run([[test -f "$ROOT/usr/share/aclocal/ax_cxx_compile_stdcxx.m4"]])
 	return true
 end

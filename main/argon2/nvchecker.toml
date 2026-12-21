@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags, dated).
+[argon2]
+source = "github"
+github = "P-H-C/phc-winner-argon2"
+use_max_tag = true

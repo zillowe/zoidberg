@@ -1,18 +1,24 @@
-local version = ZOI.VERSION or "20260912"
-local sha512 = "d85d3622478b9ff3fa68740e3e36895003b922a25a123e35993e52ad8ebf5a07ea018b786016f5f6a1a5cd0eb4a956f829b99f02485eade2cfc2918e7206791f"
--- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
+local version = ZOI.VERSION or "20261212"
+local sh = REQUIRE("sh")
+local sha512 =
+	"9e17c6eb51f7509bf3a7bd08d84ec856a4daaff96000deb0104552fde1a95f4abf839eda345ebf441cf78966cd38da0b38b8fa48499d11f481ad7026f553348a"
+-- Hashed from a download, whose signature gpg verified with the key below
+-- (no distribution had this release yet).
 
 -- Upstream signs releases (Simon J. Gerraty, bmake's maintainer, key
 -- 7E228507C26D8DC164F531BFBA54C8AF755A2A99; listed as a valid key by Arch
 -- Linux), but the signature holds a malformed MPI, which Zoi's verifier
--- (Sequoia) refuses to parse. The pinned hash, checked as above, is the trust
--- anchor.
+-- (Sequoia) refuses to parse. The pinned hash is the trust anchor.
+
+-- As Arch Linux builds it, with upstream's boot-strap script: bmake, its
+-- manual and its library of makefiles (/usr/share/mk, found by default).
+-- Rocky Linux does not ship it.
 
 metadata({
 	name = "bmake",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Portable version of the NetBSD make build tool",
 	website = "https://www.crufty.net/help/sjg/bmake.html",
@@ -67,37 +73,52 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "bmake" } }
-
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		./boot-strap --prefix=/usr op=build
-	]],
-		opts
-	)
+	-- boot-strap's build step also runs upstream's unit tests with the
+	-- new bmake, and stops when one fails (as Arch Linux builds it).
+	sh.run([[cd bmake && ./boot-strap --prefix=/usr op=build]])
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		./boot-strap --install-destdir="$ROOT" --prefix=/usr op=install
-	]],
-		opts
-	)
+	-- Installed unstripped (an empty STRIP_FLAG, read from the
+	-- environment), so its debugging information goes to the debug
+	-- package when Zoi strips it.
+	sh.run([[cd bmake && STRIP_FLAG= ./boot-strap --install-destdir="$ROOT" --prefix=/usr op=install]])
 	zlicense("bmake/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		test -x "$ROOT/usr/bin/bmake"
-	]],
-		opts
-	)
+	-- The unit tests ran in build(). The staged bmake runs a makefile with
+	-- its own syntax (.for loops, variable modifiers) and builds a program
+	-- with the staged library of makefiles (prog.mk).
+	sh.run([[
+		b="$ROOT/usr/bin/bmake"
+		mk="$ROOT/usr/share/mk"
+		test -f "$mk/sys.mk"
+		w="$(mktemp -d "$PWD/bmake-test.XXXXXX")"
+		cd "$w"
+		cat > Makefile <<'MK'
+WORDS= alpha beta gamma
+all:
+.for w in ${WORDS:Mb*:tu}
+	@echo ${w}
+.endfor
+MK
+		test "$("$b" -m "$mk")" = BETA
+		mkdir prog
+		cat > prog/hello.c <<'C'
+#include <stdio.h>
+int main(void) { puts("hello from bmake"); return 0; }
+C
+		cat > prog/Makefile <<'MK'
+PROG= hello
+MAN=
+.include <prog.mk>
+MK
+		"$b" -m "$mk" -C prog
+		test "$(prog/hello)" = "hello from bmake"
+		cd - >/dev/null
+		rm -rf "$w"
+	]])
 	return true
 end
