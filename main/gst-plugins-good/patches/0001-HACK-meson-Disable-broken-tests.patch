@@ -1,0 +1,29 @@
+Disables the tests Arch Linux's gstreamer package disables (its
+0001-HACK-meson-Disable-broken-tests.patch, by Jan Alexander Steffens,
+b2sum df25383d...), the gst-plugins-good part, with the paths of the
+gst-plugins-good release tarball.
+
+diff --git a/tests/check/elements/flvmux.c b/tests/check/elements/flvmux.c
+index 28bee56f9ecb..949c184b3793 100644
+--- a/tests/check/elements/flvmux.c
++++ b/tests/check/elements/flvmux.c
+@@ -1740,7 +1740,6 @@ flvmux_suite (void)
+ 
+   tcase_add_test (tc_chain, test_speex_streamable);
+   tcase_add_test (tc_chain, test_increasing_timestamp_when_pts_none);
+-  tcase_add_test (tc_chain, test_video_caps_late);
+   tcase_add_test (tc_chain, test_audio_caps_change_streamable);
+   tcase_add_test (tc_chain, test_video_caps_change_streamable);
+   tcase_add_test (tc_chain, test_audio_caps_change_streamable_single);
+diff --git a/tests/check/elements/mpegaudioparse.c b/tests/check/elements/mpegaudioparse.c
+index a567647024b4..1539c72b4e0d 100644
+--- a/tests/check/elements/mpegaudioparse.c
++++ b/tests/check/elements/mpegaudioparse.c
+@@ -429,7 +429,6 @@ mpegaudioparse_suite (void)
+   tcase_add_test (tc_chain, test_parse_split);
+   tcase_add_test (tc_chain, test_parse_skip_garbage);
+   tcase_add_test (tc_chain, test_parse_detect_stream);
+-  tcase_add_test (tc_chain, test_parse_gapless_and_skip_padding_samples);
+ 
+   return s;
+ }

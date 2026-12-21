@@ -1,0 +1,5 @@
+# Mozilla's Firefox releases (release channel; no betas or ESR).
+[firefox]
+source = "regex"
+url = "https://archive.mozilla.org/pub/firefox/releases/"
+regex = '"/pub/firefox/releases/(\d+\.\d+(?:\.\d+)?)/"'
