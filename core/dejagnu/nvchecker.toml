@@ -1,0 +1,4 @@
+[dejagnu]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/dejagnu/"
+regex = 'dejagnu-([\d.]+)\.tar\.gz'
