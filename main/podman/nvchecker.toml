@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[podman]
+source = "github"
+github = "containers/podman"
+use_latest_release = true
+prefix = "v"
