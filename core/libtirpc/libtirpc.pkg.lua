@@ -45,7 +45,9 @@ metadata({
 	tags = { "c", "library", "rpc", "networking" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/sourceforge/libtirpc/libtirpc-" .. version .. ".tar.bz2",
+			-- SourceForge's master server: the mirror CI was sent to served a
+			-- different file on every try
+			url = "https://master.dl.sourceforge.net/project/libtirpc/libtirpc/" .. version .. "/libtirpc-" .. version .. ".tar.bz2",
 			sha512 = sha512,
 		},
 	},
