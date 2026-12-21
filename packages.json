@@ -2835,7 +2835,7 @@
       "repo_type": "official",
       "version": "8.24.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Command line tool and library for transferring data with URLs",
       "scope": "system",
       "scopes": [
@@ -16784,7 +16784,7 @@
       "repo_type": "official",
       "version": "4.2.2",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "Multiple-precision floating-point library",
       "scope": "system",
       "scopes": [

@@ -346,11 +346,13 @@
       }
     },
     "@core/bash": {
-      "version": "5.3.20-5",
+      "version": "5.3.20-7",
       "subs": {
-        "": [
+        "dev": [],
+        "main": [
           "bash.1",
-          "bashbug.1"
+          "bashbug.1",
+          "sh.1"
         ]
       }
     },
@@ -1912,7 +1914,7 @@
       }
     },
     "@core/flex": {
-      "version": "2.7.21-1",
+      "version": "2.7.22-2",
       "subs": {
         "": [
           "flex.1"
@@ -4715,7 +4717,7 @@
       }
     },
     "@core/hwdata": {
-      "version": "0.414-1",
+      "version": "0.414-2",
       "subs": {
         "": []
       }
@@ -12558,7 +12560,7 @@
       }
     },
     "@core/mpfr": {
-      "version": "4.2.2-4",
+      "version": "4.2.2-5",
       "subs": {
         "": []
       }
