@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[ibus-hangul]
+source = "github"
+github = "libhangul/ibus-hangul"
+use_latest_release = true

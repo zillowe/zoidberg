@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[stoken]
+source = "github"
+github = "cernekee/stoken"
+use_max_tag = true
+prefix = "v"
