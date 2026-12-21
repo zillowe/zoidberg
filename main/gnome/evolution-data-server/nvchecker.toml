@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-evolution-data-server]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/evolution-data-server"
+use_max_tag = true
+include_regex = '^3\.\d*[02468]\.\d+$'
