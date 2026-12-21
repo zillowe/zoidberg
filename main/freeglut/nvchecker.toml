@@ -1,0 +1,7 @@
+# Upstream release tags (GitHub).
+[freeglut]
+source = "github"
+github = "FreeGLUTProject/freeglut"
+use_max_tag = true
+prefix = "v"
+include_regex = '^v\d+\.\d+\.\d+$'
