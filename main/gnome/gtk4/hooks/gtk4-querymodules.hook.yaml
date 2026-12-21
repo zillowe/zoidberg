@@ -1,0 +1,20 @@
+name: gtk4-querymodules
+description: Updating GTK 4 module cache...
+platforms: ["linux"]
+# Arch Linux's gtk4-querymodules: GIO's module cache of each GTK 4 module
+# directory (media backends, print backends, input methods), and empty
+# directories removed.
+trigger:
+  paths:
+    - "${usrroot}/usr/lib/gtk-4.0/4.0.0/*/*.so"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -x /usr/bin/gio-querymodules ]; then
+      for d in /usr/lib/gtk-4.0/4.0.0/*/; do
+        [ -d "$d" ] || continue
+        /usr/bin/gio-querymodules "$d"
+        rmdir --ignore-fail-on-non-empty "$d"
+      done
+    fi
