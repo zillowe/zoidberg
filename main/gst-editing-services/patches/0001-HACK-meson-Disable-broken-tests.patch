@@ -1,0 +1,17 @@
+Disables the tests Arch Linux's gstreamer package disables (its
+0001-HACK-meson-Disable-broken-tests.patch, by Jan Alexander Steffens,
+b2sum df25383d...), the gst-editing-services part, with the paths of the
+gst-editing-services release tarball.
+
+diff --git a/tests/check/meson.build b/tests/check/meson.build
+index 1348d1209343..f9a2c421a6f6 100644
+--- a/tests/check/meson.build
++++ b/tests/check/meson.build
+@@ -150,7 +150,5 @@ if build_gir
+     env.set('GST_PLUGIN_PATH_1_0', [meson.global_build_root()] + pluginsdirs)
+     env.set('GI_TYPELIB_PATH', meson.current_build_dir() / '..' / '..' / 'ges')
+ 
+-    test('pythontests', runtests, args: ['--pyunittest-dir', meson.current_source_dir(), 'pyunittest', '--dump-on-failure'],
+-         env: env)
+   endif
+ endif

@@ -1,0 +1,7 @@
+# Upstream releases of gst-plugins-rs (freedesktop.org GitLab tags).
+[gst-plugin-dav1d]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "gstreamer/gst-plugins-rs"
+use_max_tag = true
+include_regex = '^\d+\.\d+\.\d+$'
