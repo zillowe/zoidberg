@@ -1,0 +1,6 @@
+# Upstream releases (GStreamer download directory), stable (even) series,
+# in step with main/gstreamer.
+[gst-python]
+source = "regex"
+url = "https://gstreamer.freedesktop.org/src/gst-python/"
+regex = 'gst-python-(1\.\d*[02468]\.\d+)\.tar\.xz'
