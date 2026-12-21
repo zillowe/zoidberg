@@ -1,0 +1,5 @@
+# Upstream releases (SPICE download directory).
+[usbredir]
+source = "regex"
+url = "https://www.spice-space.org/download/usbredir/"
+regex = 'usbredir-(\d+\.\d+\.\d+)\.tar\.xz'

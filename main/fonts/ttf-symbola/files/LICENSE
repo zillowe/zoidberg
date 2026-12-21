@@ -1,0 +1,14 @@
+Symbola 10.24, by George Douros.
+
+The fonts carry no license file. Upstream's web site
+(http://users.teilar.gr/~g1951d/, archived at
+https://web.archive.org/web/20150625020428/http://users.teilar.gr/~g1951d/)
+stated, "in lieu of a licence":
+
+  Fonts and documents in this site are not pieces of property or
+  merchandise items; they carry no trademark, copyright, license or other
+  market tags; they are free for any use. George Douros
+
+Fedora classifies this statement as LicenseRef-Fedora-UltraPermissive.
+Later Symbola releases (11 and newer) are under a different, restrictive
+license and are not what this package ships.

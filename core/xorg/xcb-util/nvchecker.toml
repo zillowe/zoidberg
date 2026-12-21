@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-xcb-util]
+source = "regex"
+url = "https://xcb.freedesktop.org/dist/"
+regex = 'xcb-util-([\d.]+)\.tar\.xz'

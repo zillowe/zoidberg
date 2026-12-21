@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[libdicom]
+source = "github"
+github = "ImagingDataCommons/libdicom"
+use_max_tag = true
+prefix = "v"

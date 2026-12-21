@@ -1,0 +1,8 @@
+# Upstream releases (git tags; betas excluded).
+[xdg-utils]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "xdg/xdg-utils"
+use_max_tag = true
+prefix = "v"
+include_regex = 'v\d+\.\d+\.\d+'

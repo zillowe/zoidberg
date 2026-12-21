@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags, libnfs-<version>).
+[libnfs]
+source = "github"
+github = "sahlberg/libnfs"
+use_max_tag = true
+prefix = "libnfs-"

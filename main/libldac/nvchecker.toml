@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libldac]
+source = "github"
+github = "EHfive/ldacBT"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-gnome-menus]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/gnome-menus"
+use_max_tag = true
+include_regex = '^3\.\d*[02468]\.\d+$'

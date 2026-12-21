@@ -15,7 +15,7 @@ metadata({
 	name = "libisoburn",
 	repo = "extra",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Frontend for libraries libburn & libisofs",
 	website = "https://dev.lovelyhq.com/libburnia/libisoburn",
@@ -84,10 +84,10 @@ dependencies({
 			"zoi:@extra/libburn",
 			"zoi:@extra/libisofs",
 		},
-		-- Arch Linux also lists tk for the xorriso-tcltk frontend, which
-		-- Zoidberg does not package.
+		-- As Arch Linux.
 		optional = {
 			"zoi:@core/sudo: for use with xorriso-dd-target",
+			"zoi:@core/tk: for xorriso-tcltk",
 		},
 	},
 })

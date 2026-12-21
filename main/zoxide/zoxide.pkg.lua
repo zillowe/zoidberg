@@ -128,6 +128,21 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/zoxide" --version]], opts)
+	-- The staged zoxide, with a database of its own, remembers a directory and
+	-- finds it again from part of its name; its shell init is generated.
+	cmd(
+		[=[
+		Z="$ROOT/usr/bin/zoxide"
+		"$Z" --version | grep -qF "zoxide $VER"
+		w="$(mktemp -d "$PWD/zoxide-test.XXXXXX")"
+		export _ZO_DATA_DIR="$w/data"
+		mkdir -p "$w/data" "$w/projects/zoidberg"
+		"$Z" add "$w/projects/zoidberg"
+		test "$("$Z" query zoid)" = "$w/projects/zoidberg"
+		"$Z" init bash | grep -q __zoxide
+		rm -rf "$w"
+	]=],
+		opts
+	)
 	return true
 end

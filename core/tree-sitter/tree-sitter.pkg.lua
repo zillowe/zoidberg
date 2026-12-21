@@ -13,7 +13,7 @@ metadata({
 	name = "tree-sitter",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Incremental parsing library",
 	website = "https://tree-sitter.github.io/tree-sitter/",

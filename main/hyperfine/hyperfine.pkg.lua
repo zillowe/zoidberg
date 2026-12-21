@@ -129,6 +129,18 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/hyperfine" --version]], opts)
+	-- The staged hyperfine benchmarks a command (without a shell) and exports
+	-- the results as JSON.
+	cmd(
+		[=[
+		H="$ROOT/usr/bin/hyperfine"
+		"$H" --version | grep -qF "hyperfine $VER"
+		"$H" --runs 3 -N --export-json hyperfine-test.json true >/dev/null
+		grep -q '"results"' hyperfine-test.json
+		grep -q '"command": "true"' hyperfine-test.json
+		rm -f hyperfine-test.json
+	]=],
+		opts
+	)
 	return true
 end

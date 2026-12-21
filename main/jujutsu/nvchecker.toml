@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[jujutsu]
+source = "github"
+github = "jj-vcs/jj"
+use_latest_release = true
+prefix = "v"

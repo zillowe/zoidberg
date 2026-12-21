@@ -1,0 +1,7 @@
+# The words package has no upstream of its own: its version follows Arch
+# Linux's, which bumps it when the Aspell dictionaries it is made of
+# change.
+[words]
+source = "archpkg"
+archpkg = "words"
+strip_release = true

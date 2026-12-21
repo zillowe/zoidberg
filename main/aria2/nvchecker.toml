@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[aria2]
+source = "github"
+github = "aria2/aria2"
+use_latest_release = true
+prefix = "release-"

@@ -1,0 +1,6 @@
+# Upstream stable releases of the 0.56 series (git tags; Arch Linux
+# follows the same series).
+[vala]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/vala.git"
+include_regex = '^0\.56\.\d+$'

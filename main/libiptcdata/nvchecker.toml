@@ -1,0 +1,8 @@
+# Upstream releases (GitHub tags release_X_Y_Z).
+[libiptcdata]
+source = "github"
+github = "ianw/libiptcdata"
+use_max_tag = true
+prefix = "release_"
+from_pattern = "_"
+to_pattern = "."

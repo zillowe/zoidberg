@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags, as 0.31.2).
+[cmark]
+source = "github"
+github = "commonmark/cmark"
+use_max_tag = true

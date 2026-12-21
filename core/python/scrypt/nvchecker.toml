@@ -1,0 +1,3 @@
+[python-scrypt]
+source = "pypi"
+pypi = "scrypt"

@@ -1,0 +1,5 @@
+# Upstream's latest commit (no releases are tagged).
+[fonts-ttf-carlito]
+source = "git"
+git = "https://github.com/googlefonts/carlito"
+use_commit = true

@@ -9,14 +9,14 @@ local sha512 =
 
 -- As Arch Linux's python-attrs and Rocky Linux's python3-attrs: a
 -- wheel built from the sdist and installed with installer.
--- Upstream's tests need pytest, which Zoidberg does not package yet; test()
--- imports and uses the module.
+-- test() runs upstream's tests against the staged package, as Arch Linux
+-- runs them (against the installed wheel), then uses the module.
 
 metadata({
 	name = "attrs",
 	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Classes without boilerplate",
 	website = "https://www.attrs.org/",
 	git = "https://github.com/python-attrs/attrs",
@@ -69,6 +69,14 @@ dependencies({
 			"zoi:@core/python",
 		},
 	},
+	test = {
+		required = {
+			"zoi:@core/python/cloudpickle",
+			"zoi:@core/python/hypothesis",
+			"zoi:@core/python/pytest",
+			"zoi:@core/python/zope-interface",
+		},
+	},
 })
 
 local src = "attrs-" .. version
@@ -85,6 +93,16 @@ function package()
 end
 
 function test()
+	-- Upstream's tests (Arch Linux's check), against the staged package.
+	sh.run(
+		[[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
+		cd "$SRC"
+		python3 -m pytest -p no:cacheprovider
+	]],
+		{ SRC = src }
+	)
 	python.test_import({ "attrs" })
 	-- The module works, from the staged root.
 	sh.run([[

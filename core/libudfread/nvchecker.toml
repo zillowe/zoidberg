@@ -1,0 +1,5 @@
+# Upstream releases (VideoLAN's download directory).
+[libudfread]
+source = "regex"
+url = "https://download.videolan.org/pub/videolan/libudfread/"
+regex = 'libudfread-(\d+\.\d+\.\d+)\.tar\.xz'

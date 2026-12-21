@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-fido2]
+source = "pypi"
+pypi = "fido2"

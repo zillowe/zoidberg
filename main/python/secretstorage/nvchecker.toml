@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-secretstorage]
+source = "pypi"
+pypi = "SecretStorage"

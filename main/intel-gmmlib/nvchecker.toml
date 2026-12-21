@@ -1,0 +1,7 @@
+# Upstream release tags (GitHub).
+[intel-gmmlib]
+source = "github"
+github = "intel/gmmlib"
+use_max_tag = true
+prefix = "intel-gmmlib-"
+include_regex = '^intel-gmmlib-\d+\.\d+\.\d+$'

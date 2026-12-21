@@ -7,7 +7,7 @@ metadata({
 	name = "spdlog",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Very fast, header-only/compiled, C++ logging library",
 	website = "https://github.com/gabime/spdlog",
@@ -52,6 +52,8 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
+					-- upstream's tests
+					"zoi:@main/catch2",
 				},
 			},
 		},
@@ -83,9 +85,10 @@ end
 function build()
 	cmd(
 		[[
-		# As Arch Linux (with the system fmt), without the tests.
+		# As Arch Linux (with the system fmt, and the tests against the
+		# system Catch2).
 		cmake -S "$TOP" -B build -DSPDLOG_BUILD_BENCH=OFF -DSPDLOG_FMT_EXTERNAL=ON \
-			-DSPDLOG_BUILD_SHARED=ON -DSPDLOG_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=None \
+			-DSPDLOG_BUILD_SHARED=ON -DSPDLOG_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=None \
 			-DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -Wno-dev
 		cmake --build build
 	]],
@@ -104,9 +107,35 @@ function package()
 end
 
 function test()
+	-- Upstream's tests (Arch Linux's check()); then a program built against
+	-- the staged library (with the system fmt, as built) logs through a
+	-- stream sink with a pattern.
 	cmd(
 		[[
+		cmake --build build --target test
 		test -e "$ROOT/usr/lib/libspdlog.so"
+		w="$(mktemp -d "$PWD/spdlog-test.XXXXXX")"
+		cat > "$w/t.cpp" <<'CPP'
+#include <memory>
+#include <sstream>
+#include <spdlog/spdlog.h>
+#include <spdlog/sinks/ostream_sink.h>
+int main()
+{
+	std::ostringstream out;
+	auto sink = std::make_shared<spdlog::sinks::ostream_sink_mt>(out);
+	spdlog::logger log("zoi", sink);
+	log.set_pattern("%n %l %v");
+	log.info("version {}.{}", 1, 36);
+	log.debug("hidden");
+	log.flush();
+	return out.str() == "zoi info version 1.36\n" ? 0 : 1;
+}
+CPP
+		g++ -std=c++17 -DSPDLOG_COMPILED_LIB -DSPDLOG_FMT_EXTERNAL -I"$ROOT/usr/include" \
+			"$w/t.cpp" -o "$w/t" -L"$ROOT/usr/lib" -lspdlog -lfmt
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t"
+		rm -rf "$w"
 	]],
 		opts
 	)

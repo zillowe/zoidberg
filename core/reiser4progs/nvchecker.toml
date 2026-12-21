@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge's reiser4 project).
+[reiser4progs]
+source = "regex"
+url = "https://sourceforge.net/projects/reiser4/files/reiser4-utils/reiser4progs/"
+regex = 'reiser4progs-(\d+\.\d+\.\d+)\.tar\.gz'

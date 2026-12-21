@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[frozen]
+source = "github"
+github = "serge-sans-paille/frozen"
+use_max_tag = true

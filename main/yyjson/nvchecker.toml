@@ -1,0 +1,4 @@
+[yyjson]
+source = "github"
+github = "ibireme/yyjson"
+use_latest_release = true

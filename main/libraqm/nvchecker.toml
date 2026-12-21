@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[libraqm]
+source = "github"
+github = "HOST-Oman/libraqm"
+use_latest_release = true
+prefix = "v"

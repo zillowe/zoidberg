@@ -1,0 +1,5 @@
+# Unicode versions (the emoji data follows the UCD version).
+[unicode-emoji]
+source = "regex"
+url = "https://www.unicode.org/Public/"
+regex = 'href="(\d+\.\d+\.\d+)/"'

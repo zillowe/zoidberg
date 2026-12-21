@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-chardet]
+source = "pypi"
+pypi = "chardet"

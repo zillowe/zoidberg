@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-tqdm]
+source = "pypi"
+pypi = "tqdm"

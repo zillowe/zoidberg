@@ -1,4 +1,4 @@
-[rustup]
+[rust-rustup]
 source = "github"
 github = "rust-lang/rustup"
 use_max_tag = true

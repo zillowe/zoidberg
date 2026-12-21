@@ -1,0 +1,3 @@
+[ruby-nokogiri]
+source = "gems"
+gems = "nokogiri"

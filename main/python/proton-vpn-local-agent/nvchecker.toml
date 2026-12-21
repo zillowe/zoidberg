@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[python-proton-vpn-local-agent]
+source = "github"
+github = "ProtonVPN/local-agent-rs"
+use_max_tag = true

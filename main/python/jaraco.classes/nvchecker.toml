@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-jaraco.classes]
+source = "pypi"
+pypi = "jaraco.classes"

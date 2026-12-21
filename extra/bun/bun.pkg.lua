@@ -44,7 +44,7 @@ metadata({
 	name = "bun",
 	repo = "extra",
 	version = version,
-	revision = "2",
+	revision = "3",
 	-- Upstream's binary, byte for byte.
 	debug = { strip = false },
 	description = "Incredibly fast JavaScript runtime, bundler, test runner, and package manager - all in one",

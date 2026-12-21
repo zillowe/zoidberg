@@ -130,6 +130,18 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/starship" --version]], opts)
+	-- The staged starship generates its shell init and prints a prompt for a
+	-- directory, with a home of its own.
+	cmd(
+		[=[
+		S="$ROOT/usr/bin/starship"
+		"$S" --version | grep -qF "starship $VER"
+		export HOME="$(mktemp -d "$PWD/starship-home.XXXXXX")"
+		"$S" init bash | grep -q starship
+		(cd "$HOME" && "$S" prompt) | grep -q .
+		rm -rf "$HOME"
+	]=],
+		opts
+	)
 	return true
 end

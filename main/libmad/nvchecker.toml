@@ -1,0 +1,6 @@
+# Upstream releases (Codeberg tags, as 0.16.5).
+[libmad]
+source = "gitea"
+host = "codeberg.org"
+gitea = "tenacityteam/libmad"
+use_max_tag = true

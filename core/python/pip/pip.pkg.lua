@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "26.3.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "1e87b250567ed978b6c44de4908c8ad2e7672bd9c3dc3ecaf98f222b44631e8dc3c88c4546d49cbfee9b368cedd7bd2eae3098a7c523f0f8ab4b164085098b71"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 (Gentoo and Arch Linux build the GitHub tarball instead).
@@ -67,45 +69,49 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "pip-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "pip-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "pip-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("pip-" .. version .. "/LICENSE.txt")
+	python.install(src)
+	zlicense(src .. "/LICENSE.txt")
 end
 
 -- A smoke test of the staged pip (its test suite needs network access and
 -- many test-only modules), run the way QEMU's configure uses it.
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/pip-"$VER".dist-info/METADATA
+	-- The packaged version, its commands, and a small wheel (made here)
+	-- installed offline into a target directory.
+	sh.run(
+		[=[
 		test -x "$ROOT/usr/bin/pip"
 		test -x "$ROOT/usr/bin/pip3"
-		PYTHONPATH="$(echo "$ROOT"/usr/lib/python3*/site-packages)"
-		export PYTHONPATH
-		python -m pip --version | grep -F "pip $VER "
-		python -m pip list --disable-pip-version-check >/dev/null
-	]],
-		opts
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('pip') == sys.argv[1], version('pip')
+import base64, hashlib, os, subprocess, tempfile, zipfile
+out = subprocess.run([sys.executable, "-m", "pip", "--version"], capture_output=True, text=True, check=True).stdout
+assert out.startswith("pip " + sys.argv[1] + " "), out
+d = tempfile.mkdtemp()
+whl = os.path.join(d, "zoitest-1.0-py3-none-any.whl")
+body = b"VALUE = 42\n"
+digest = base64.urlsafe_b64encode(hashlib.sha256(body).digest()).rstrip(b"=").decode()
+with zipfile.ZipFile(whl, "w") as z:
+    z.writestr("zoitest.py", body)
+    z.writestr("zoitest-1.0.dist-info/METADATA", "Metadata-Version: 2.1\nName: zoitest\nVersion: 1.0\n")
+    z.writestr("zoitest-1.0.dist-info/WHEEL", "Wheel-Version: 1.0\nGenerator: zoi\nRoot-Is-Purelib: true\nTag: py3-none-any\n")
+    z.writestr("zoitest-1.0.dist-info/RECORD", f"zoitest.py,sha256={digest},{len(body)}\nzoitest-1.0.dist-info/RECORD,,\n")
+subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check", "--no-index",
+    "--no-deps", "--target", os.path.join(d, "t"), whl], check=True)
+assert os.path.isfile(os.path.join(d, "t", "zoitest.py"))
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

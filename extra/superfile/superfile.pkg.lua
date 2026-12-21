@@ -8,7 +8,7 @@ metadata({
 	name = "superfile",
 	repo = "extra",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Pretty fancy and modern terminal file manager",
 	website = "https://superfile.netlify.app/",
@@ -51,10 +51,13 @@ dependencies({
 			},
 		},
 	},
-	-- Arch Linux's optional exiftool (metadata plugin) is not in Zoidberg.
 	runtime = {
 		required = {
 			"zoi:@core/glibc",
+		},
+		-- As Arch Linux.
+		optional = {
+			"zoi:@main/exiftool: metadata plugin",
 		},
 	},
 })

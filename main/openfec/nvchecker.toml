@@ -1,0 +1,7 @@
+# The roc-streaming fork's releases (GitHub tags); the original upstream is
+# dead.
+[openfec]
+source = "github"
+github = "roc-streaming/openfec"
+use_max_tag = true
+prefix = "v"

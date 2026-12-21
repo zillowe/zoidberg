@@ -122,11 +122,35 @@ function package()
 end
 
 function test()
+	-- Arch Linux runs ctest on its git checkout; this release registers no
+	-- tests, and its test scripts need a vmlinux and clang. The staged
+	-- pahole prints the layout of a struct from an object's DWARF, encodes
+	-- BTF into the object, and reads the struct back from the BTF.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/pahole" --version
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		P="$ROOT/usr/bin/pahole"
+		"$P" --version | grep -qxF "v$VER"
+		w="$(mktemp -d "$PWD/pahole-test.XXXXXX")"
+		cat > "$w/t.c" <<'C'
+struct zoi {
+	char tag;
+	long value;
+	short count;
+};
+struct zoi zoi_instance;
+C
+		gcc -g -c "$w/t.c" -o "$w/t.o"
+		"$P" -C zoi "$w/t.o" > "$w/dwarf"
+		grep -q '^struct zoi {' "$w/dwarf"
+		grep -q 'XXX 7 bytes hole' "$w/dwarf"
+		grep -q 'size: 24' "$w/dwarf"
+		"$P" -J "$w/t.o"
+		readelf -S "$w/t.o" | grep -q '\.BTF'
+		"$P" -F btf -C zoi "$w/t.o" | grep -q 'size: 24'
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

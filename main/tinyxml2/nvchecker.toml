@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[tinyxml2]
+source = "github"
+github = "leethomason/tinyxml2"
+use_max_tag = true

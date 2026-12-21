@@ -1,0 +1,3 @@
+[rust-wit-bindgen]
+source = "cratesio"
+cratesio = "wit-bindgen-cli"

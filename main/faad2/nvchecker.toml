@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[faad2]
+source = "github"
+github = "knik0/faad2"
+use_latest_release = true

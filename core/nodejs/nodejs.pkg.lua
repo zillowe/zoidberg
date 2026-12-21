@@ -1,4 +1,5 @@
 local version = ZOI.VERSION or "26.15.0"
+local once = REQUIRE("once")
 local sha512 = "07c2a1cbcc805622a632725ce2ad949abccdc4553c80352745a5cfd1f71c8a46f50eeefaf9c3bd695c14de42c23876b96525e594ef29c3f0bf6d518f1f148d74"
 -- Node.js publishes sha256 checksums only, in SHASUMS256.txt, signed by the
 -- releaser. The sha512 pinned here is Gentoo's (its Manifest for
@@ -22,7 +23,7 @@ metadata({
 	name = "nodejs",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "Evented I/O for V8 javascript",
 	website = "https://nodejs.org/",
@@ -94,7 +95,8 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/brotli",
+					"zoi:@core/brotli:dev",
+					"zoi:@core/c-ares",
 					"zoi:@core/gcc",
 					"zoi:@core/icu",
 					"zoi:@core/libffi",
@@ -114,13 +116,17 @@ dependencies({
 					"zoi:@core/xz",
 					"zoi:@core/zlib",
 					"zoi:@core/zstd",
+					"zoi:@main/abseil-cpp:dev",
+					"zoi:@main/ada:dev",
+					"zoi:@main/simdjson:dev",
 				},
 			},
 		},
 	},
 	runtime = {
 		required = {
-			"zoi:@core/brotli",
+			"zoi:@core/brotli:libs",
+			"zoi:@core/c-ares",
 			"zoi:@core/gcc:libgcc",
 			"zoi:@core/gcc:libstdc++",
 			"zoi:@core/glibc",
@@ -133,11 +139,15 @@ dependencies({
 			"zoi:@core/openssl",
 			"zoi:@core/zlib",
 			"zoi:@core/zstd",
+			"zoi:@main/abseil-cpp",
+			"zoi:@main/ada",
+			"zoi:@main/simdjson",
 		},
 		sub_packages = {
 			main = {
 				required = {
-					"zoi:@core/brotli",
+					"zoi:@core/brotli:libs",
+					"zoi:@core/c-ares",
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
@@ -150,6 +160,9 @@ dependencies({
 					"zoi:@core/openssl",
 					"zoi:@core/zlib",
 					"zoi:@core/zstd",
+					"zoi:@main/abseil-cpp",
+					"zoi:@main/ada",
+					"zoi:@main/simdjson",
 				},
 			},
 			npm = {
@@ -180,47 +193,61 @@ local opts = { check = true, env = { VER = version } }
 function prepare()
 	local tarball = "node-v" .. version .. ".tar.xz"
 	-- The pinned tarball is also the one the signed SHASUMS256.txt names.
-	cmd(
-		[[
-		grep "  node-v$VER.tar.xz\$" SHASUMS256.txt | sha256sum -c -
-		rm "node-v$VER.tar.xz"
-	]],
-		opts
-	)
+	-- Once: the tarball is removed afterwards, and every sub-package's run
+	-- calls prepare().
+	once.run("prepared", function()
+		cmd(
+			[[
+			grep "  node-v$VER.tar.xz\$" SHASUMS256.txt | sha256sum -c -
+			rm "node-v$VER.tar.xz"
+		]],
+			opts
+		)
+	end)
 	if not UTILS.FS.exists("node-v" .. version .. "/configure") then
 		error("could not unpack " .. tarball)
 	end
 end
 
 function build()
-	-- Configured as Arch Linux does, against every library Zoi packages.
-	-- abseil, ada, c-ares and simdjson are not packaged, so the copies in
-	-- the tarball are used. No LTO (Arch uses it): it makes the build far
-	-- longer and needs much more memory. npm is kept (Arch builds
-	-- --without-npm and packages it separately).
-	cmd(
-		[[
-		cd "node-v$VER"
-		./configure \
-			--ninja \
-			--prefix=/usr \
-			--with-intl=system-icu \
-			--v8-enable-temporal-support \
-			--shared-brotli \
-			--shared-ffi \
-			--shared-libuv \
-			--shared-nghttp2 \
-			--shared-nghttp3 \
-			--shared-ngtcp2 \
-			--shared-openssl \
-			--shared-zlib \
-			--shared-zstd
-		make -j"$(nproc)"
-		# Installed once into the build directory; package() splits it.
-		make install DESTDIR="$PWD/../node-install"
-	]],
-		opts
-	)
+	-- Configured as Arch Linux does, against every library Zoi packages,
+	-- abseil included (main/abseil-cpp, the version Arch Linux builds
+	-- against), and ada and simdjson (@main/ada, @main/simdjson, as Arch
+	-- Linux; same major versions as the tarball's copies). simdutf, llhttp
+	-- and V8 stay the bundled ones, as Arch Linux (c-ares is the system's). No LTO
+	-- (Arch uses it): it makes the build far longer and needs much more
+	-- memory. npm is kept (Arch builds --without-npm and packages it
+	-- separately).
+	-- Built and installed once, for the three sub-packages' runs.
+	once.run("built", function()
+		cmd(
+			[[
+			cd "node-v$VER"
+			./configure \
+				--ninja \
+				--prefix=/usr \
+				--with-intl=system-icu \
+				--v8-enable-temporal-support \
+				--shared-abseil \
+				--shared-ada \
+				--shared-brotli \
+				--shared-cares \
+				--shared-ffi \
+				--shared-libuv \
+				--shared-nghttp2 \
+				--shared-nghttp3 \
+				--shared-ngtcp2 \
+				--shared-openssl \
+				--shared-simdjson \
+				--shared-zlib \
+				--shared-zstd
+			make -j"$(nproc)"
+			# Installed once into the build directory; package() splits it.
+			make install DESTDIR="$PWD/../node-install"
+		]],
+			opts
+		)
+	end)
 end
 
 function package(args)
@@ -288,12 +315,63 @@ function test(args)
 	elseif sub == "dev" then
 		cmd([[test -f "$ROOT/usr/include/node/node.h"]], opts)
 	else
+		-- Part of upstream's JavaScript tests, from the build tree: Arch
+		-- Linux runs make test-only (every suite, plus the C++ and addon
+		-- tests), which with this build does not fit a three-hour CI job.
+		-- These are the subsystems that use the system libraries Node.js is
+		-- built against here: crypto and tls (OpenSSL), http2 and quic
+		-- (nghttp2, ngtcp2, nghttp3), zlib (zlib, brotli, zstd), intl (ICU),
+		-- fs and child-process (libuv) and dns (libuv, c-ares). Arch's
+		-- skipped tests are skipped too (the http2 ones exercise behaviour
+		-- of a bundled nghttp2 the system one lacks). Then the staged node.
+		local skipped = table.concat({
+			"parallel/test-http-outgoing-end-cork",
+			"parallel/test-http2-client-set-priority",
+			"parallel/test-http2-client-unescaped-path",
+			"parallel/test-http2-max-invalid-frames",
+			"parallel/test-http2-misbehaving-flow-control",
+			"parallel/test-http2-misbehaving-flow-control-paused",
+			"parallel/test-http2-multi-content-length",
+			"parallel/test-http2-priority-event",
+			"parallel/test-http2-reset-flood",
+			"parallel/test-tls-ocsp-callback",
+			"parallel/test-blocklist",
+			"parallel/test-snapshot-reproducible",
+		}, ",")
 		cmd(
-			[[
-			"$ROOT/usr/bin/node" --version
-			"$ROOT/usr/bin/node" -e 'require("assert").strictEqual(1 + 1, 2); new Intl.DateTimeFormat("ar").format(0); require("crypto").createHash("sha256")'
-		]],
-			opts
+			[=[
+			(
+				cd "node-v$VER"
+				env -u TERM python3 tools/test.py -j "$(nproc)" --mode=release \
+					-p dots --flaky-tests=dontcare --skip-tests="$SKIP" \
+					crypto tls http2 quic zlib intl fs child-process dns
+			)
+			"$ROOT/usr/bin/node" --version | grep -qxF "v$VER"
+			# The system's c-ares (dns).
+			readelf -d "$ROOT/usr/bin/node" | grep -q 'libcares'
+			# The system's Abseil, ada and simdjson.
+			readelf -d "$ROOT/usr/bin/node" | grep -q 'libabsl_'
+			readelf -d "$ROOT/usr/bin/node" | grep -q 'libada'
+			readelf -d "$ROOT/usr/bin/node" | grep -q 'libsimdjson'
+			"$ROOT/usr/bin/node" -e '
+const assert = require("assert");
+assert.strictEqual(new Intl.NumberFormat("de-DE").format(1234.5), "1.234,5");
+assert.strictEqual(new URL("../c?q#f", "HTTPS://B\u00fccher.Example/a/b").href,
+	"https://xn--bcher-kva.example/c?q#f");
+const fs = require("fs"), path = require("path"), os = require("os");
+const pkg = fs.mkdtempSync(path.join(os.tmpdir(), "zoi-node-"));
+fs.writeFileSync(path.join(pkg, "package.json"), JSON.stringify({ name: "p", main: "m.js" }));
+fs.writeFileSync(path.join(pkg, "m.js"), "module.exports = 42;");
+assert.strictEqual(require(pkg), 42);
+fs.rmSync(pkg, { recursive: true });
+assert.strictEqual(require("crypto").createHash("sha256").update("abc").digest("hex"),
+	"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+const zlib = require("zlib");
+for (const [c, d] of [["gzipSync", "gunzipSync"], ["brotliCompressSync", "brotliDecompressSync"], ["zstdCompressSync", "zstdDecompressSync"]])
+	assert.strictEqual(zlib[d](zlib[c]("zoi")).toString(), "zoi");
+'
+		]=],
+			{ check = true, env = { VER = version, SKIP = skipped } }
 		)
 	end
 	return true

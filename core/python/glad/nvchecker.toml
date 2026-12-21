@@ -1,0 +1,5 @@
+[python-glad]
+source = "github"
+github = "Dav1dde/glad"
+use_latest_release = true
+prefix = "v"

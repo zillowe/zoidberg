@@ -1,0 +1,5 @@
+# Upstream's source snapshots (files.musepack.net), named by SVN revision.
+[libreplaygain]
+source = "regex"
+url = "https://files.musepack.net/source/"
+regex = "libreplaygain_r(\\d+)\\.tar\\.gz"

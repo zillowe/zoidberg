@@ -1,0 +1,5 @@
+[unittest-cpp]
+source = "github"
+github = "unittest-cpp/unittest-cpp"
+use_max_tag = true
+prefix = "v"

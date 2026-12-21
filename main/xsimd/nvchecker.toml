@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[xsimd]
+source = "github"
+github = "xtensor-stack/xsimd"
+use_latest_release = true

@@ -9,14 +9,15 @@ local sha512 =
 
 -- As Arch Linux's python-pyserial and Rocky Linux's python3-pyserial: a
 -- wheel built from the sdist and installed with installer.
--- Upstream's tests need pytest, which Zoidberg does not package yet; test()
--- imports and uses the module.
+-- test() runs upstream's tests on the loop:// port (beyond Arch Linux,
+-- which runs no tests; as Gentoo, with its fix for Python 3.13), then uses
+-- the module.
 
 metadata({
 	name = "pyserial",
 	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Serial port access from Python",
 	website = "https://github.com/pyserial/pyserial",
 	git = "https://github.com/pyserial/pyserial",
@@ -55,6 +56,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"zoi:@core/patch",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -73,6 +75,17 @@ dependencies({
 
 local src = "pyserial-" .. version
 
+function prepare()
+	-- 0001: Gentoo's fix for test/run_all_tests.py on Python 3.13
+	-- (unittest.findTestCases is gone); only the test runner changes.
+	sh.run(
+		[[
+		patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-unittest-loader.patch"
+	]],
+		{ SRC = src }
+	)
+end
+
 function build()
 	once.run("built", function()
 		python.build(src, { skip_dependency_check = true })
@@ -85,6 +98,17 @@ function package()
 end
 
 function test()
+	-- Beyond Arch Linux (no check()): upstream's unittest suite on the
+	-- loop:// port, as Gentoo runs it (the tests needing a real port skip).
+	sh.run(
+		[[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
+		cd "$SRC"
+		python3 test/run_all_tests.py loop:// -v
+	]],
+		{ SRC = src }
+	)
 	python.test_import({ "serial" })
 	-- The module works, from the staged root.
 	sh.run([[

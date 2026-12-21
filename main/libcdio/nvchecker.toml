@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[libcdio]
+source = "github"
+github = "libcdio/libcdio"
+use_latest_release = true

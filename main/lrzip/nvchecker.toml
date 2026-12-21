@@ -1,0 +1,7 @@
+# Upstream releases (GitHub releases; tags also include the older 0.6x
+# series, which sorts above 0.7).
+[lrzip]
+source = "github"
+github = "ckolivas/lrzip"
+use_latest_release = true
+prefix = "v"

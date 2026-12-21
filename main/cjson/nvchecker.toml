@@ -1,0 +1,5 @@
+[cjson]
+source = "github"
+github = "DaveGamble/cJSON"
+use_max_tag = true
+prefix = "v"

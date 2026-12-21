@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags, as v1.6.5).
+[freetds]
+source = "github"
+github = "FreeTDS/freetds"
+use_max_tag = true
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

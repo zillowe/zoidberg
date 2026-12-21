@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[openjpeg2]
+source = "github"
+github = "uclouvain/openjpeg"
+use_latest_release = true
+prefix = "v"

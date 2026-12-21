@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[libslirp]
+source = "git"
+git = "https://gitlab.freedesktop.org/slirp/libslirp.git"
+prefix = "v"
+include_regex = 'v\d+\.\d+\.\d+'

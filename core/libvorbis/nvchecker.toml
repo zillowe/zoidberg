@@ -1,0 +1,5 @@
+# Upstream releases (Xiph.Org download directory).
+[libvorbis]
+source = "regex"
+url = "https://downloads.xiph.org/releases/vorbis/"
+regex = 'libvorbis-([\d.]+)\.tar\.xz'

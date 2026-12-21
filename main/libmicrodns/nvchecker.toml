@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[libmicrodns]
+source = "github"
+github = "videolabs/libmicrodns"
+use_max_tag = true

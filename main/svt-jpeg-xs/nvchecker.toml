@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[svt-jpeg-xs]
+source = "github"
+github = "OpenVisualCloud/SVT-JPEG-XS"
+use_max_tag = true
+prefix = "v"

@@ -1,7 +1,9 @@
-local version = ZOI.VERSION or "12.11.3"
--- The release tarball. The hash matches Alpine Linux's APKBUILD (Arch Linux
--- builds the signed git tag).
-local sha512 = "fe9e43435d32af39e4922708e524cfa2d75f2493361cc9c823e0e0efe0f8da69d7e661e3860b7112a04f70b622c8fadc0589a96c302b1307c108709ac5d0abc7"
+local version = ZOI.VERSION or "12.12.0"
+local sh = REQUIRE("sh")
+-- The release tarball, also checked against its signature when building
+-- (Arch Linux builds the signed git tag).
+local sha512 =
+	"bc144c8e7f8241e82bd8edca20a62a0a7e3559588d6903c251ed5c49c40aa49e6403708fa5cc8833283207f4dac130165b55ea2619d4b6ad82d1c7445f55e85b"
 -- Release signing key (Mintsuki), one of those Arch Linux lists.
 local signing_key = "05D29860D0A0668AAEFB9D691F3C021BECA23821"
 
@@ -9,7 +11,7 @@ metadata({
 	name = "limine",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Modern, secure, portable, multiprotocol bootloader and boot manager",
 	website = "https://limine-bootloader.org",
@@ -56,6 +58,8 @@ dependencies({
 					"zoi:@core/llvm:clang",
 					"zoi:@core/llvm:lld",
 					"zoi:@core/make",
+					-- sfdisk, for test()'s disk image
+					"zoi:@core/util-linux",
 					"zoi:@core/nasm",
 					-- mformat and mcopy, for the FAT image in limine-uefi-cd.bin.
 					"zoi:@core/mtools",
@@ -114,17 +118,30 @@ end
 
 function test()
 	-- Upstream's `make check` boots test kernels in QEMU (with OVMF
-	-- firmware downloaded at test time), which the build host lacks; this
-	-- checks the host tool and the installed boot files.
-	cmd(
+	-- firmware downloaded at test time), which the build machine lacks.
+	-- Here: the host tool and boot files, the EFI loaders being PE images,
+	-- and `limine bios-install` putting its boot code into a partitioned
+	-- disk image's MBR (keeping the partition table).
+	sh.run(
 		[[
-		"$ROOT/usr/bin/limine" --version | grep -F "$VER"
+		L="$ROOT/usr/share/limine"
+		"$ROOT/usr/bin/limine" --version | grep -qF "$VER"
 		for f in limine-bios.sys limine-bios-cd.bin limine-bios-pxe.bin \
 			limine-uefi-cd.bin BOOTIA32.EFI BOOTX64.EFI; do
-			test -s "$ROOT/usr/share/limine/$f"
+			test -s "$L/$f"
 		done
+		test "$(head -c 2 "$L/BOOTX64.EFI")" = MZ
+		test "$(head -c 2 "$L/BOOTIA32.EFI")" = MZ
+		w="$(mktemp -d "$PWD/limine-test.XXXXXX")"
+		truncate -s 32M "$w/disk.img"
+		printf 'label: dos\n,,L,*\n' | sfdisk -q "$w/disk.img"
+		"$ROOT/usr/bin/limine" bios-install "$w/disk.img"
+		test "$(od -An -tx1 -j510 -N2 "$w/disk.img" | tr -d ' ')" = 55aa
+		test "$(od -An -tx1 -j446 -N1 "$w/disk.img" | tr -d ' ')" = 80
+		test -n "$(head -c 440 "$w/disk.img" | tr -d '\000')"
+		rm -rf "$w"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end

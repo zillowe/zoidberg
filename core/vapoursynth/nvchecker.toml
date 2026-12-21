@@ -1,0 +1,4 @@
+# Upstream releases (the sdists on PyPI, as R<n> tags upstream).
+[vapoursynth]
+source = "pypi"
+pypi = "vapoursynth"

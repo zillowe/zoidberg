@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[libultrahdr]
+source = "github"
+github = "google/libultrahdr"
+use_max_tag = true
+prefix = "v"

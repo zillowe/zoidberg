@@ -122,10 +122,31 @@ function package()
 end
 
 function test()
+	-- A program built against the staged library: its version, a combining
+	-- sequence normalised to NFC, and case folding.
 	cmd(
 		[[
 		test -e "$ROOT/usr/lib/libutf8proc.so"
 		test -e "$ROOT/usr/include/utf8proc.h"
+		w="$(mktemp -d "$PWD/utf8proc-test.XXXXXX")"
+		cat > "$w/t.c" <<'C'
+#include <stdlib.h>
+#include <string.h>
+#include <utf8proc.h>
+int main(int argc, char **argv)
+{
+	if (strcmp(utf8proc_version(), argv[1]))
+		return 1;
+	utf8proc_uint8_t *nfc = utf8proc_NFC((const utf8proc_uint8_t *)"e\xcc\x81");
+	if (strcmp((char *)nfc, "\xc3\xa9"))
+		return 2;
+	free(nfc);
+	return utf8proc_tolower(0x00C9) == 0x00E9 ? 0 : 3;
+}
+C
+		gcc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lutf8proc
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t" "$VER"
+		rm -rf "$w"
 	]],
 		opts
 	)

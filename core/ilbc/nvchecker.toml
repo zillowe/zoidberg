@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[ilbc]
+source = "github"
+github = "TimothyGu/libilbc"
+use_latest_release = true
+prefix = "v"

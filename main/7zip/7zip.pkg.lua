@@ -10,7 +10,7 @@ metadata({
 	name = "7zip",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "File archiver for extremely high compression",
 	website = "https://www.7-zip.org",
