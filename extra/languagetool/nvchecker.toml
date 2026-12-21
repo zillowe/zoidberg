@@ -1,0 +1,7 @@
+# Upstream's release zips (the stand-alone desktop version) on its
+# download server; later releases are only published as source and on
+# Maven Central.
+[languagetool]
+source = "regex"
+url = "https://languagetool.org/download/"
+regex = 'LanguageTool-(\d+\.\d+(?:\.\d+)?)\.zip'

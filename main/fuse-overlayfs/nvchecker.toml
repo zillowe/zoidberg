@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[fuse-overlayfs]
+source = "github"
+github = "containers/fuse-overlayfs"
+use_latest_release = true
+prefix = "v"

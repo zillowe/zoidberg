@@ -1,0 +1,54 @@
+From b37efbea3c65611db454dc515861f9ac38cf1537 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ferenc=20Pint=C3=A9r?= <pinterfer@gmail.com>
+Date: Sat, 31 Oct 2026 19:51:10 +0100
+Subject: [PATCH] Fix #531: GCC LTO build failure in SSE4.1 float mask rowprep
+
+Add __target__("sse4.1") to do_fill_chroma_row_float_sse41 and drop the
+needless AVS_FORCEINLINE from the explicitly instantiated float rowprep
+functions (SSE4.1, AVX2).
+---
+ avs_core/filters/overlay/intel/blend_common_sse.cpp       | 3 +++
+ avs_core/filters/overlay/intel/masked_rowprep_avx2.cpp    | 2 +-
+ avs_core/filters/overlay/intel/masked_rowprep_sse41.cpp   | 2 +-
+ 3 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/avs_core/filters/overlay/intel/blend_common_sse.cpp b/avs_core/filters/overlay/intel/blend_common_sse.cpp
+index 01b07b1aa..eaa9eb4d1 100644
+--- a/avs_core/filters/overlay/intel/blend_common_sse.cpp
++++ b/avs_core/filters/overlay/intel/blend_common_sse.cpp
+@@ -577,6 +577,9 @@ template void do_fill_chroma_row_sse41<uint16_t, true> (std::vector<uint16_t>&,
+ template void do_fill_chroma_row_sse41<uint16_t, false>(std::vector<uint16_t>&, const uint16_t*, int, int, MaskMode, int, int, MagicDiv);
+ 
+ template<bool full_opacity>
++#if defined(GCC) || defined(CLANG)
++__attribute__((__target__("sse4.1")))
++#endif
+ void do_fill_chroma_row_float_sse41(
+   std::vector<float>& buf, const float* luma_row,
+   int luma_pitch_pixels, int chroma_w, MaskMode mode,
+diff --git a/avs_core/filters/overlay/intel/masked_rowprep_avx2.cpp b/avs_core/filters/overlay/intel/masked_rowprep_avx2.cpp
+index c8d46682c..c1b9a63fb 100644
+--- a/avs_core/filters/overlay/intel/masked_rowprep_avx2.cpp
++++ b/avs_core/filters/overlay/intel/masked_rowprep_avx2.cpp
+@@ -963,7 +963,7 @@ template<MaskMode maskMode, bool full_opacity>
+ #if defined(GCC) || defined(CLANG)
+ __attribute__((__target__("avx2")))
+ #endif
+-AVS_FORCEINLINE const float* prepare_effective_mask_for_row_float_avx2(
++const float* prepare_effective_mask_for_row_float_avx2(
+   const float* maskp,
+   int mask_pitch,
+   int width,
+diff --git a/avs_core/filters/overlay/intel/masked_rowprep_sse41.cpp b/avs_core/filters/overlay/intel/masked_rowprep_sse41.cpp
+index d7cdaa3d4..4624dc086 100644
+--- a/avs_core/filters/overlay/intel/masked_rowprep_sse41.cpp
++++ b/avs_core/filters/overlay/intel/masked_rowprep_sse41.cpp
+@@ -898,7 +898,7 @@ template<MaskMode maskMode, bool full_opacity>
+ #if defined(GCC) || defined(CLANG)
+ __attribute__((__target__("sse4.1")))
+ #endif
+-AVS_FORCEINLINE const float* prepare_effective_mask_for_row_float_sse41(
++const float* prepare_effective_mask_for_row_float_sse41(
+   const float* maskp,
+   int mask_pitch,
+   int width,

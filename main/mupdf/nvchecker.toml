@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[mupdf]
+source = "github"
+github = "ArtifexSoftware/mupdf"
+use_max_tag = true

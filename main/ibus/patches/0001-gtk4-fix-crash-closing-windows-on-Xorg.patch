@@ -1,0 +1,46 @@
+From f738fd2dec8a4237265330167db3232ef1d40cec Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Tue, 3 Nov 2026 21:51:42 +0100
+Subject: [PATCH] client/gtk4: Check for a missing surface before translating
+ cursor coordinates
+
+When a GTK4 window is closing, gtk_native_get_surface() may return
+NULL. Passing this NULL surface to GDK_SURFACE_XID() causes a
+segmentation fault.
+
+Check that the native widget and its surface exist before accessing
+the X11 surface. This prevents a crash when closing windows while
+using IBus on X11.
+
+Closes: #2975
+Part-of: #2976
+---
+ client/gtk2/ibusimcontext.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/client/gtk2/ibusimcontext.c b/client/gtk2/ibusimcontext.c
+index b9f090504..c980a8d0d 100644
+--- a/client/gtk2/ibusimcontext.c
++++ b/client/gtk2/ibusimcontext.c
+@@ -1650,14 +1650,19 @@ _set_cursor_location_internal (IBusIMContext *ibusimcontext)
+     }
+ 
+     native = gtk_widget_get_native (ibusimcontext->client_window);
++    if (!native)
++        return G_SOURCE_REMOVE;
++
+     /* Translates from the surface coordinates into the widget coordinates. */
+     gtk_native_get_surface_transform (native, &nx, &ny);
+ 
+ #ifdef HAVE_XIM
+     display = gtk_widget_get_display (ibusimcontext->client_window);
+     if (GDK_IS_X11_DISPLAY (display)) {
+-        GdkSurface *surface = gtk_native_get_surface
+-            (gtk_widget_get_native (ibusimcontext->client_window));
++        GdkSurface *surface = gtk_native_get_surface (native);
++        if (!surface)
++            return G_SOURCE_REMOVE;
++
+         Window child;
+         int scale_factor = gtk_widget_get_scale_factor
+             (ibusimcontext->client_window);

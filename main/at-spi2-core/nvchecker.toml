@@ -1,0 +1,5 @@
+# Upstream stable releases (git tags; even minor versions).
+[at-spi2-core]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/at-spi2-core.git"
+include_regex = '2\.\d*[02468]\.\d+'

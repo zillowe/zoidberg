@@ -1,0 +1,5 @@
+# Upstream releases (freedesktop.org release directory).
+[libpackagekit-glib]
+source = "regex"
+url = "https://www.freedesktop.org/software/PackageKit/releases/"
+regex = 'PackageKit-([\d.]+)\.tar\.xz'

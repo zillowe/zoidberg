@@ -9,14 +9,14 @@ local sha512 =
 
 -- As Arch Linux's python-jsonpatch and Rocky Linux's python3-jsonpatch: a
 -- wheel built from the sdist and installed with installer.
--- Upstream's tests need pytest, which Zoidberg does not package yet; test()
--- imports and uses the module.
+-- test() runs upstream's unittest and property tests and its mypy stub
+-- checks as Arch Linux does, then uses the module.
 
 metadata({
 	name = "jsonpatch",
 	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "3",
 	description = "Apply JSON Patches (RFC 6902)",
 	website = "https://github.com/stefankoegl/python-json-patch",
 	git = "https://github.com/stefankoegl/python-json-patch",
@@ -70,6 +70,12 @@ dependencies({
 			"zoi:@core/python/jsonpointer",
 		},
 	},
+	test = {
+		required = {
+			"zoi:@core/python/hypothesis",
+			"zoi:@core/python/mypy",
+		},
+	},
 })
 
 local src = "jsonpatch-" .. version
@@ -86,6 +92,25 @@ function package()
 end
 
 function test()
+	-- Upstream's tests (Arch Linux's check: unittest discovery, the
+	-- hypothesis property tests, then mypy's stub checks against the wheel
+	-- installed into a scratch environment, as the stubs are a PEP 561
+	-- package mypy finds only in an environment's site-packages).
+	sh.run(
+		[[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		cd "$SRC"
+		PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}" python3 -m unittest discover -vs .
+		PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}" python3 property_tests.py
+		env="$(mktemp -d)/env"
+		python3 -m venv --system-site-packages --without-pip "$env"
+		"$env/bin/python" -m installer dist/*.whl
+		"$env/bin/python" -m mypy.stubtest --mypy-config-file pyproject.toml jsonpatch
+		(cd typetests && "$env/bin/python" -m mypy --config-file ../pyproject.toml --cache-dir=/dev/null usage.py)
+		rm -rf "$(dirname "$env")"
+	]],
+		{ SRC = src }
+	)
 	python.test_import({ "jsonpatch" })
 	-- The module works, from the staged root.
 	sh.run([[

@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags vX.Y.Z).
+[avisynthplus]
+source = "github"
+github = "AviSynth/AviSynthPlus"
+use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"

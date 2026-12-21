@@ -1,0 +1,5 @@
+# Upstream releases (freedesktop.org release directory).
+[cups-pk-helper]
+source = "regex"
+url = "https://www.freedesktop.org/software/cups-pk-helper/releases/"
+regex = 'cups-pk-helper-([\d.]+)\.tar\.xz'

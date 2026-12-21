@@ -1,14 +1,22 @@
 local version = ZOI.VERSION or "2.4.9"
-local sha512 = "4638016b390a0024fa0cbe14181c43a81991e4275043855397ef099b927985d175d32452fc15b06485623b9292662dd6da464b2e5def8b77b2e4e48a072ab521"
+local autotools = REQUIRE("autotools")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+local sha512 =
+	"4638016b390a0024fa0cbe14181c43a81991e4275043855397ef099b927985d175d32452fc15b06485623b9292662dd6da464b2e5def8b77b2e4e48a072ab521"
 -- Release signing key (Werner Koch, dist signing 2020), matches Arch Linux's
 -- validpgpkeys.
 local signing_key = "6DAA6E64A76D2840571B4902528897B826403ADA"
+
+-- As Arch Linux builds it (gnupg 2.4.9-4), with its patches (FreePG's
+-- series, which includes the CVE-2026-24882 tpm2daemon fix Rocky Linux
+-- backports to 2.4.5) and upstream's test suite.
 
 metadata({
 	name = "gnupg",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "Complete and free implementation of the OpenPGP standard",
 	website = "https://www.gnupg.org/",
@@ -118,60 +126,56 @@ dependencies({
 			"zoi:@core/tpm2-tss",
 			"zoi:@core/zlib",
 		},
-		-- Arch's optional pcsclite (scdaemon through PC/SC instead of its
-		-- internal CCID driver) is left out, as are Arch's makedepends for
-		-- regenerating the manual's figures (fig2dev, ImageMagick, librsvg):
-		-- the release tarball ships them built, as Gentoo relies on.
+		-- As Arch Linux. Arch's makedepends for regenerating the manual's
+		-- figures (fig2dev, ImageMagick, librsvg) are left out: the release
+		-- tarball ships them built, as Gentoo relies on.
+		optional = {
+			"zoi:@core/pcsclite: for using scdaemon not with the gnupg internal card driver",
+		},
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "gnupg-" .. version
 
 function prepare()
 	-- Arch Linux's patches, in Arch's order: Debian's avoid-beta-warning,
 	-- then the FreePG project's series (gnupg-2.4.9-freepg-1). Then the
 	-- permissive licenses COPYING.other bundles, split as Arch does, and
 	-- the build system regenerated, since the patches change it.
-	cmd(
-		[[
-		cd "gnupg-$VER"
-		patch -Np1 -i "$PKGLUADIR/patches/gnupg-2.4-avoid_beta_warning.patch"
-		for p in "$PKGLUADIR"/patches/00*.patch; do
-			patch -Np1 -i "$p"
-		done
+	once.run("prepared", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			patch -Np1 -i "$PKGLUADIR/patches/gnupg-2.4-avoid_beta_warning.patch"
+			for p in "$PKGLUADIR"/patches/00*.patch; do
+				patch -Np1 -i "$p"
+			done
 
-		sed -n '5, 28 p' COPYING.other > MIT.txt
-		sed -n '30, 60 p' COPYING.other > BSD-4-Clause.txt
-		sed -n '62, 92 p' COPYING.other > BSD-3-Clause.txt
-		sed -n '95, 125 p' COPYING.other > BSD-2-Clause.txt
-		sed -n '128, 160 p' COPYING.other > Unicode-TOU.txt
+			sed -n '5, 28 p' COPYING.other > MIT.txt
+			sed -n '30, 60 p' COPYING.other > BSD-4-Clause.txt
+			sed -n '62, 92 p' COPYING.other > BSD-3-Clause.txt
+			sed -n '95, 125 p' COPYING.other > BSD-2-Clause.txt
+			sed -n '128, 160 p' COPYING.other > Unicode-TOU.txt
 
-		./autogen.sh
-	]],
-		opts
-	)
+			./autogen.sh
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD (tpm2d is built, against
 	-- tpm2-tss; large secure memory is needed for large RSA keys).
-	cmd(
-		[[
-		cd "gnupg-$VER"
-		./configure \
-			--enable-g13 \
-			--enable-large-secmem \
-			--enable-maintainer-mode \
-			--libexecdir=/usr/lib/gnupg \
-			--prefix=/usr \
-			--sbindir=/usr/bin \
-			--sysconfdir=/etc
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	autotools.configure(src, {
+		"--enable-g13",
+		"--enable-large-secmem",
+		"--enable-maintainer-mode",
+		"--libexecdir=/usr/lib/gnupg",
+		"--sbindir=/usr/bin",
+		"--sysconfdir=/etc",
+	})
+	autotools.make(src)
 end
 
 function package()
@@ -179,10 +183,9 @@ function package()
 	-- page, and Arch's systemd units. The templated (@) units go to the
 	-- system manager; the rest are user units, whose sockets are enabled
 	-- for every user in the vendor sockets.target.wants.
-	cmd(
-		[[
-		cd "gnupg-$VER"
-		make DESTDIR="$ROOT" install
+	autotools.install(src)
+	sh.run([[
+		cd "$SRC"
 		ln -s gpg "$ROOT/usr/bin/gpg2"
 		ln -s gpgv "$ROOT/usr/bin/gpgv2"
 
@@ -207,11 +210,8 @@ function package()
 					;;
 			esac
 		done
-	]],
-		opts
-	)
+	]], { SRC = src })
 
-	local src = "gnupg-" .. version
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYING.CC0")
 	zlicense(src .. "/COPYING.GPL2")
@@ -229,10 +229,27 @@ end
 -- there is no hook.
 
 function test()
-	cmd([["$ROOT/usr/bin/gpg" --version]], opts)
-	cmd([["$ROOT/usr/bin/gpgv" --version]], opts)
-	cmd([["$ROOT/usr/bin/gpgsm" --version]], opts)
-	cmd([[test -x "$ROOT/usr/lib/gnupg/tpm2daemon"]], opts)
-	cmd([[test -x "$ROOT/usr/lib/gnupg/scdaemon"]], opts)
+	-- Upstream's test suite (OpenPGP and S/MIME), as Arch Linux runs it;
+	-- then the staged gpg makes a key in a scratch home, signs and
+	-- verifies, and encrypts and decrypts.
+	autotools.check(src)
+	sh.run([[
+		test -x "$ROOT/usr/lib/gnupg/tpm2daemon"
+		test -x "$ROOT/usr/lib/gnupg/scdaemon"
+		"$ROOT/usr/bin/gpgsm" --version >/dev/null
+		export GNUPGHOME="$(mktemp -d /tmp/gnupg-test.XXXXXX)"
+		g() { "$ROOT/usr/bin/gpg" --batch --no-tty --pinentry-mode loopback --passphrase '' --agent-program "$ROOT/usr/bin/gpg-agent" "$@"; }
+		g --version | grep -qF "gpg (GnuPG) $VER"
+		g --quick-generate-key 'Zoi Test <zoi@example.invalid>' ed25519 sign,cert never
+		g --quick-add-key "$(g --list-keys --with-colons | awk -F: '/^fpr/ { print $10; exit }')" cv25519 encr never
+		echo hello > m
+		g --clearsign -o m.asc m
+		g --verify m.asc
+		"$ROOT/usr/bin/gpgv" --keyring "$GNUPGHOME/pubring.kbx" m.asc
+		g -r zoi@example.invalid --trust-model always -e -o m.gpg m
+		test "$(g -d m.gpg 2>/dev/null)" = hello
+		"$ROOT/usr/bin/gpgconf" --homedir "$GNUPGHOME" --kill all || true
+		rm -rf "$GNUPGHOME" m m.asc m.gpg
+	]], { VER = version })
 	return true
 end

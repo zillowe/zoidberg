@@ -1,0 +1,7 @@
+# Start the Hyper-V guest daemons when their VMBus devices appear, as
+# Fedora's hyperv-daemons does (its hypervkvp.rules and hypervvss.rules).
+# The file copy device is a VMBus device (class 34d14be3-...) that the
+# daemon reaches through uio_hv_generic, not a misc device.
+SUBSYSTEM=="misc", KERNEL=="vmbus/hv_kvp", TAG+="systemd", ENV{SYSTEMD_WANTS}+="hv_kvp_daemon.service"
+SUBSYSTEM=="misc", KERNEL=="vmbus/hv_vss", TAG+="systemd", ENV{SYSTEMD_WANTS}+="hv_vss_daemon.service"
+SUBSYSTEM=="vmbus", ATTR{class_id}=="{34d14be3-dee4-41c8-9ae7-6b174977c192}", TAG+="systemd", ENV{SYSTEMD_WANTS}+="hv_fcopy_uio_daemon.service"

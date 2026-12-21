@@ -1,0 +1,9 @@
+# Upstream release tags (GitHub). Not the latest release: upstream also
+# publishes plugin execution providers and backports (v1.30.1 after v1.32.0).
+# On an update, check cmake/deps.txt: @main/onnx follows the ONNX it pins.
+[onnxruntime]
+source = "github"
+github = "microsoft/onnxruntime"
+use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"
