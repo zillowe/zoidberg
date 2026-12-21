@@ -1,0 +1,5 @@
+# Upstream releases (Open MPI's 5.0 series).
+[openmpi]
+source = "regex"
+url = "https://www.open-mpi.org/software/ompi/v5.0/"
+regex = 'openmpi-(5\.0\.\d+)\.tar\.bz2'

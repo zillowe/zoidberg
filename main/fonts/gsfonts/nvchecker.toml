@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags, dates).
+[fonts-gsfonts]
+source = "github"
+github = "ArtifexSoftware/urw-base35-fonts"
+use_max_tag = true
+include_regex = '^\d{8}$'

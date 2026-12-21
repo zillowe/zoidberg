@@ -1,0 +1,8 @@
+# Upstream releases (GitHub tags version_X_YY).
+[fonts-ttf-dejavu]
+source = "github"
+github = "dejavu-fonts/dejavu-fonts"
+use_max_tag = true
+include_regex = '^version_\d+_\d+$'
+from_pattern = '^version_(\d+)_(\d+)$'
+to_pattern = '\1.\2'

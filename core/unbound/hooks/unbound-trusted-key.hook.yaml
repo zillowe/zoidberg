@@ -1,0 +1,13 @@
+name: unbound-trusted-key
+description: Updating trusted-key.key for unbound...
+platforms: ["linux"]
+trigger:
+  paths:
+    - "${usrroot}/etc/trusted-key.key"
+  operation: ["install", "upgrade"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -d /etc/unbound ]; then
+      cp -f /etc/trusted-key.key /etc/unbound/
+    fi
