@@ -32176,7 +32176,7 @@
       "repo_type": "official",
       "version": "1.4",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Compression library implementing the deflate compression method found in gzip and PKZIP",
       "scope": "system",
       "scopes": [

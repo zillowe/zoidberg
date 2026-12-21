@@ -29044,7 +29044,7 @@
       }
     },
     "@core/zlib": {
-      "version": "1.4-1",
+      "version": "1.4-2",
       "subs": {
         "main": [
           "zlib.3"
