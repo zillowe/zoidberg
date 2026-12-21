@@ -1,4 +1,7 @@
 local version = ZOI.VERSION or "1.1.1"
+-- The commit the v<version> tag named when this version was packaged:
+-- the clone is checked against it (upstream publishes no signed archive).
+local commit = "6364ac5732489a10d70c3a5e753ca264bf06d236"
 
 -- local function get_zig_target()
 -- 	local os = SYSTEM.OS
@@ -51,7 +54,16 @@ dependencies({
 
 function prepare()
 	if BUILD_TYPE == "source" then
-		cmd("git clone --depth 1 --branch " .. "v" .. version .. " " .. PKG.git .. " source")
+		-- The tag, which must still point at the commit it named when this
+		-- version was packaged.
+		cmd(
+			[[
+			rm -rf source
+			git clone -q --depth 1 --branch "v$VER" "$URL" source
+			test "$(git -C source rev-parse HEAD)" = "$COMMIT"
+		]],
+			{ check = true, env = { VER = version, URL = PKG.git, COMMIT = commit } }
+		)
 		-- cmd("cd " .. BUILD_DIR .. "/source && zig build --release=small -Dtarget=" .. get_zig_target())
 	end
 end

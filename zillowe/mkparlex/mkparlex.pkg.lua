@@ -13,7 +13,7 @@ metadata({
 	name = "mkparlex",
 	repo = "zillowe",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Builds, tests and serves Parlex Linux images (the live ISO, VM, cloud, WSL and container images) from Zoidberg packages",
 	website = "https://gitlab.com/zillowe/zillowex/parlex/linux/images",
 	git = "https://gitlab.com/zillowe/zillowex/parlex/linux/images.git",
@@ -66,8 +66,6 @@ dependencies({
 			"zoi:@core/util-linux:main",
 			"zoi:@core/zoi:main",
 		},
-		-- mkparlex vm, test and run also need QEMU and OVMF (edk2-ovmf),
-		-- which Zoidberg does not package: the host's.
 		optional = {
 			"zoi:@core/tar:main: for mkparlex rootfs and wsl",
 			"zoi:@core/zstd: for mkparlex rootfs",
@@ -78,6 +76,8 @@ dependencies({
 			"zoi:@core/dnsmasq: for mkparlex serve",
 			"zoi:@core/darkhttpd: for mkparlex serve",
 			"zoi:@core/ipxe: for mkparlex serve",
+			"zoi:@core/qemu: for mkparlex vm, test and run",
+			"zoi:@core/edk2-ovmf: UEFI firmware for mkparlex vm, test and run",
 		},
 	},
 })
