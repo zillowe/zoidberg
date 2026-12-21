@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge).
+[gnuplot]
+source = "sourceforge"
+sourceforge = "gnuplot"

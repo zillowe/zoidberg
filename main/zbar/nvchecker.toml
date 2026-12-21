@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[zbar]
+source = "github"
+github = "mchehab/zbar"
+use_max_tag = true
