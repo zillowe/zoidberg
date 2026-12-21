@@ -13212,6 +13212,7 @@
               "zoi:@core/automake",
               "zoi:@core/gcc",
               "zoi:@core/gcc:gcc-fortran",
+              "zoi:@core/gcc:libquadmath",
               "zoi:@core/m4",
               "zoi:@core/make"
             ]
