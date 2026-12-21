@@ -8223,7 +8223,7 @@
       "repo_type": "official",
       "version": "2026.12.06",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "/etc/protocols and /etc/services provided by IANA",
       "scope": "system",
       "scopes": [
@@ -8244,7 +8244,7 @@
         ],
         "test": []
       },
-      "license": "None",
+      "license": "LicenseRef-none",
       "website": "https://www.iana.org/protocols",
       "git": "https://gitlab.com/zillowe/zillowex/parlex/linux/iana-etc.git",
       "tags": [
