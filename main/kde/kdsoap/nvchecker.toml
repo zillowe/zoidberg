@@ -1,0 +1,7 @@
+# Upstream releases (git tags, as kdsoap-2.3.0).
+[kde-kdsoap]
+source = "github"
+github = "KDAB/KDSoap"
+use_max_tag = true
+include_regex = 'kdsoap-\d+\.\d+\.\d+'
+prefix = "kdsoap-"
