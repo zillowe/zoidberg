@@ -1,0 +1,17 @@
+Disables the tests Arch Linux's gstreamer package disables (its
+0001-HACK-meson-Disable-broken-tests.patch, by Jan Alexander Steffens,
+b2sum df25383d...), the gst-libav part, with the paths of the
+gst-libav release tarball.
+
+diff --git a/tests/check/elements/avaudenc.c b/tests/check/elements/avaudenc.c
+index bed0d556a519..af2380f65cbf 100644
+--- a/tests/check/elements/avaudenc.c
++++ b/tests/check/elements/avaudenc.c
+@@ -274,7 +274,6 @@ avaudenc_suite (void)
+ 
+   suite_add_tcase (s, tc_chain);
+   tcase_add_test (tc_chain, test_audioenc_drain);
+-  tcase_add_test (tc_chain, test_audioenc_16_channels);
+   tcase_add_test (tc_chain, test_audioenc_alignment_fixup);
+ 
+   /* The timeout is the only bound on a drain that repeats, so this test needs

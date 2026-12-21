@@ -1,0 +1,5 @@
+# Upstream releases (GStreamer download directory), stable (even) series.
+[gst-libav]
+source = "regex"
+url = "https://gstreamer.freedesktop.org/src/gst-libav/"
+regex = 'gst-libav-(1\.\d*[02468]\.\d+)\.tar\.xz'

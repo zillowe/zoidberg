@@ -1,0 +1,5 @@
+[whisper-cpp]
+source = "github"
+github = "ggml-org/whisper.cpp"
+use_max_tag = true
+prefix = "v"

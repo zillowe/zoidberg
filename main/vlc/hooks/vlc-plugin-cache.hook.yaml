@@ -1,0 +1,16 @@
+name: vlc-plugin-cache
+description: Updating the VLC plugin cache...
+platforms: ["linux"]
+# Arch Linux's update-vlc-plugin-cache hook: VLC's plugin cache
+# (plugins.dat) regenerated whenever a plugin is installed, upgraded or
+# removed, so VLC finds the plugins of every installed sub-package.
+trigger:
+  paths:
+    - "${usrroot}/usr/lib/vlc/plugins/*/*.so"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -x /usr/lib/vlc/vlc-cache-gen ]; then
+      /usr/lib/vlc/vlc-cache-gen /usr/lib/vlc/plugins
+    fi
