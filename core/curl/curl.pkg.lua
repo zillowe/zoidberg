@@ -71,7 +71,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/brotli",
+					"zoi:@core/brotli:dev",
 					"zoi:@core/ca-certificates",
 					"zoi:@core/gcc",
 					"zoi:@core/gnutls",
@@ -95,7 +95,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/brotli",
+			"zoi:@core/brotli:libs",
 			"zoi:@core/ca-certificates",
 			"zoi:@core/glibc",
 			"zoi:@core/krb5",
