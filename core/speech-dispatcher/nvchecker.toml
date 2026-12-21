@@ -1,0 +1,4 @@
+[speech-dispatcher]
+source = "github"
+github = "brailcom/speechd"
+use_latest_release = true
