@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v5.1.1).
+[kde-kio-fuse]
+source = "git"
+git = "https://invent.kde.org/system/kio-fuse.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

@@ -1,0 +1,4 @@
+[gamemode]
+source = "github"
+github = "FeralInteractive/gamemode"
+use_latest_release = true

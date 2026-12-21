@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v0.90.0).
+[kde-dragon-media-backend]
+source = "git"
+git = "https://invent.kde.org/libraries/dragon-media-backend.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"
