@@ -1,0 +1,5 @@
+# Upstream releases (Thomas Dickey's download directory).
+[lynx]
+source = "regex"
+url = "https://invisible-mirror.net/archives/lynx/tarballs/"
+regex = 'lynx(\d+\.\d+\.\d+)\.tar\.bz2'

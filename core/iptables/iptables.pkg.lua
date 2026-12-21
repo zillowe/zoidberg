@@ -1,5 +1,8 @@
 local version = ZOI.VERSION or "1.8.13"
-local sha512 = "3aefd76ca60d00f46ba4d6f39cbcfdc60517d03b6714da25dcd67542f6f4eea8d82c4855bdd9124efe18b769f41951772b8340a6eda75b85f8dd52b2289b145b"
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+local sha512 =
+	"3aefd76ca60d00f46ba4d6f39cbcfdc60517d03b6714da25dcd67542f6f4eea8d82c4855bdd9124efe18b769f41951772b8340a6eda75b85f8dd52b2289b145b"
 -- Release signing key (Netfilter Core Team), from upstream's published keys.
 local signing_key = "8C5F7146A1757A65E2422A94D70D1A666ACF2B21"
 
@@ -7,7 +10,7 @@ metadata({
 	name = "iptables",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "Linux kernel packet control tool (using nft interface) and the libxtables library",
 	website = "https://www.netfilter.org/projects/iptables/",
@@ -118,22 +121,18 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
 
+local src = "iptables-" .. version
+
 function prepare()
-	-- prepare() runs again for every sub-package in the same build
-	-- directory; download, verify, unpack and patch only once.
-	if UTILS.FS.exists(BUILD_DIR .. "/iptables-" .. version .. "/.zoi-prepared") then
-		return
-	end
-	cmd(
-		[[
-		cd "iptables-$VER"
-		# Use Arch Linux (and Zoidberg) paths in iptables-apply. Touches only
-		# the script and its man page source, so no autoreconf is needed.
-		patch -Np1 -i "$PKGLUADIR/patches/0001-fix-iptables-apply-FS-75401.patch"
-		touch .zoi-prepared
-	]],
-		opts
-	)
+	-- Arch Linux's patch: Arch Linux (and Zoidberg) paths in iptables-apply.
+	-- It touches only the script and its man page source, so no autoreconf
+	-- is needed.
+	once.run("prepared", function()
+		sh.run(
+			[[cd "$SRC" && patch -Np1 -i "$PKGLUADIR/patches/0001-fix-iptables-apply-FS-75401.patch"]],
+			{ SRC = src }
+		)
+	end)
 end
 
 -- Built like Arch's `iptables` package: the nftables backend
@@ -143,33 +142,30 @@ end
 -- As in Arch, one build serves both sub-packages; they differ only in where
 -- the default names point.
 function build()
-	-- build() runs again for every sub-package in the same build directory;
-	-- the first run builds everything, the later ones have nothing to do.
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
-		return
-	end
-	cmd(
-		[[
-		cd "iptables-$VER"
-		./configure \
-			--prefix=/usr \
-			--sbindir=/usr/bin \
-			--sysconfdir=/etc \
-			--libexecdir=/usr/lib \
-			--disable-static \
-			--enable-bpf-compiler \
-			--enable-devel \
-			--enable-libipq \
-			--enable-shared \
-			--enable-nftables \
-			--enable-connlabel \
-			--disable-nfsynproxy
-		sed -e 's/ -shared / -Wl,-O1,--as-needed\0/g' -i libtool
-		make -j"$(nproc)"
-		touch "$BUILD_DIR/.zoi-built"
-	]],
-		opts
-	)
+	-- Arch Linux's options.
+	once.run("built", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			./configure \
+				--prefix=/usr \
+				--sbindir=/usr/bin \
+				--sysconfdir=/etc \
+				--libexecdir=/usr/lib \
+				--disable-static \
+				--enable-bpf-compiler \
+				--enable-devel \
+				--enable-libipq \
+				--enable-shared \
+				--enable-nftables \
+				--enable-connlabel \
+				--disable-nfsynproxy
+			sed -e 's/ -shared / -Wl,-O1,--as-needed\0/g' -i libtool
+			make -j"$(nproc)"
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function package(args)
@@ -244,17 +240,33 @@ end
 
 function test(args)
 	local sub = (args and args.sub) or "main"
-	-- The legacy multi-call binary prints its version without touching the
-	-- kernel; the iptables link shows which backend the sub-package selects.
+	-- Upstream's tests load rules into the kernel, which needs root (Arch
+	-- runs none). Here: the library and headers, the backend the default
+	-- names select, the version, and what works without the kernel:
+	-- translating a rule to nft syntax (main) and converting a saved rule
+	-- set to XML.
 	local backend = sub == "legacy" and "xtables-legacy-multi" or "xtables-nft-multi"
-	cmd(
+	sh.run(
 		[[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		B="$ROOT/usr/bin"
 		test -e "$ROOT/usr/lib/libxtables.so.12"
 		test -f "$ROOT/usr/include/xtables.h"
-		test "$(readlink "$ROOT/usr/bin/iptables")" = "$BACKEND"
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/xtables-legacy-multi" iptables -V | grep -qF "v$VER"
+		test "$(readlink "$B/iptables")" = "$BACKEND"
+		"$B/xtables-legacy-multi" iptables -V | grep -qF "v$VER"
+		printf '*filter\n:INPUT ACCEPT [0:0]\n-A INPUT -p tcp --dport 22 -j ACCEPT\nCOMMIT\n' > iptables-test.rules
+		"$B/xtables-legacy-multi" iptables-xml iptables-test.rules > iptables-test.xml
+		grep -q '<rule' iptables-test.xml
+		grep -q 'dport' iptables-test.xml
+		grep -q 'ACCEPT' iptables-test.xml
+		rm iptables-test.xml
+		rm iptables-test.rules
+		if [ "$BACKEND" = xtables-nft-multi ]; then
+			test "$("$B/iptables-translate" -A INPUT -p tcp --dport 22 -j ACCEPT)" = \
+				"nft 'add rule ip filter INPUT tcp dport 22 counter accept'"
+		fi
 	]],
-		{ check = true, env = { VER = version, BACKEND = backend } }
+		{ VER = version, BACKEND = backend }
 	)
 	return true
 end

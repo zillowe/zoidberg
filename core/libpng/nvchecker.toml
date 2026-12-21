@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags).
+[libpng]
+source = "github"
+github = "pnggroup/libpng"
+use_max_tag = true
+include_regex = '^v1\.6\.\d+$'
+prefix = "v"

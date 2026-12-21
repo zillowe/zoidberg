@@ -1,0 +1,7 @@
+# Upstream release tags (GitHub).
+[directx-headers]
+source = "github"
+github = "microsoft/DirectX-Headers"
+use_max_tag = true
+prefix = "v"
+include_regex = '^v\d+\.\d+\.\d+$'

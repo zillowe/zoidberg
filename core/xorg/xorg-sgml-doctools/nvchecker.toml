@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-xorg-sgml-doctools]
+source = "regex"
+url = "https://xorg.freedesktop.org/releases/individual/doc/"
+regex = 'xorg-sgml-doctools-([\d.]+)\.tar\.xz'

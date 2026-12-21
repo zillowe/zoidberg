@@ -1,0 +1,3 @@
+[python-diagnostic]
+source = "pypi"
+pypi = "diagnostic"

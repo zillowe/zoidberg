@@ -1,0 +1,5 @@
+# GHC 9.12 releases (the series @main/pandoc's Stackage snapshot uses).
+[ghc]
+source = "regex"
+url = "https://downloads.haskell.org/ghc/"
+regex = 'href="(9\.12\.\d+)/"'

@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as libpwquality-1.4.5).
+[libpwquality]
+source = "github"
+github = "libpwquality/libpwquality"
+use_max_tag = true
+prefix = "libpwquality-"

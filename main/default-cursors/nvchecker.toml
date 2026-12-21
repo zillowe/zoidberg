@@ -1,0 +1,6 @@
+# Arch Linux's own package (no upstream releases); its version is
+# Arch's pkgver.
+[default-cursors]
+source = "regex"
+url = "https://gitlab.archlinux.org/archlinux/packaging/packages/default-cursors/-/raw/main/PKGBUILD"
+regex = 'pkgver=(\d+)'

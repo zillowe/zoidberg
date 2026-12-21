@@ -1,0 +1,3 @@
+[python-pbr]
+source = "pypi"
+pypi = "pbr"

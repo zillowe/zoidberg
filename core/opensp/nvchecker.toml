@@ -1,0 +1,5 @@
+# Upstream's last release (1.5.2) was in 2005; follows Arch Linux.
+[opensp]
+source = "archpkg"
+archpkg = "opensp"
+strip_release = true

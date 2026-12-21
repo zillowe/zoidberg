@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[libpaper]
+source = "github"
+github = "rrthomas/libpaper"
+use_latest_release = true
+prefix = "v"

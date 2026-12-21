@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-argcomplete]
+source = "pypi"
+pypi = "argcomplete"

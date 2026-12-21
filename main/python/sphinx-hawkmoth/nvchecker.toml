@@ -1,0 +1,3 @@
+[python-sphinx-hawkmoth]
+source = "pypi"
+pypi = "hawkmoth"

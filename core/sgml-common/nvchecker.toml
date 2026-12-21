@@ -1,0 +1,5 @@
+# Upstream's last release (0.6.3) was in 2001; follows Arch Linux.
+[sgml-common]
+source = "archpkg"
+archpkg = "sgml-common"
+strip_release = true

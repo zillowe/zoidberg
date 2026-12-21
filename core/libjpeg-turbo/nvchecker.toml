@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[libjpeg-turbo]
+source = "github"
+github = "libjpeg-turbo/libjpeg-turbo"
+use_latest_release = true
