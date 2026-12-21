@@ -1,0 +1,5 @@
+# Upstream releases (hypothesis-python-X.Y.Z tags; the recipe builds
+# the tag archive).
+[python-hypothesis]
+source = "pypi"
+pypi = "hypothesis"

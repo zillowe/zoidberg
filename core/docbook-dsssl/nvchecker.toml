@@ -1,0 +1,5 @@
+# Upstream's last release (1.79) was in 2004; follows Arch Linux.
+[docbook-dsssl]
+source = "archpkg"
+archpkg = "docbook-dsssl"
+strip_release = true

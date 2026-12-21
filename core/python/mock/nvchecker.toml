@@ -1,0 +1,3 @@
+[python-mock]
+source = "pypi"
+pypi = "mock"

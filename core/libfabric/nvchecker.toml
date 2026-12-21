@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libfabric]
+source = "github"
+github = "ofiwg/libfabric"
+use_latest_release = true
+prefix = "v"

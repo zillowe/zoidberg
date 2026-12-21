@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-xorgproto]
+source = "regex"
+url = "https://xorg.freedesktop.org/releases/individual/proto/"
+regex = 'xorgproto-([\d.]+)\.tar\.xz'
