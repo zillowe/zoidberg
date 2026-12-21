@@ -1,5 +1,8 @@
 local version = ZOI.VERSION or "1.19.0"
-local sha512 = "fc8a65ccc2119a020bc76f356fe0f7adb553ead0c4d28b7c6de008045b025e5a1c57ac6f3acb095ce42e15a9283c6e943cb9a6415c9d9433971528b592eea4f7"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"fc8a65ccc2119a020bc76f356fe0f7adb553ead0c4d28b7c6de008045b025e5a1c57ac6f3acb095ce42e15a9283c6e943cb9a6415c9d9433971528b592eea4f7"
 -- Upstream signs releases (subkey 516B622918D15C478AB1EA3A5339A2BE82E07DEC of
 -- key F4F3B91474D1EB29889BD0EF7E8403D5D673C366, Tatsuhiro Tsujikawa, Arch's
 -- validpgpkeys), but the subkey is only bound with a SHA-1 signature, which
@@ -7,11 +10,14 @@ local sha512 = "fc8a65ccc2119a020bc76f356fe0f7adb553ead0c4d28b7c6de008045b025e5a
 -- was recorded, and the hash matches Gentoo's Manifest; the pinned hash is
 -- the trust anchor.
 
+-- As Arch Linux builds it, with upstream's tests (the release tarball
+-- bundles munit).
+
 metadata({
 	name = "libnghttp3",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "HTTP/3 library written in C",
 	website = "https://github.com/ngtcp2/nghttp3",
@@ -65,36 +71,35 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "nghttp3-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "nghttp3-$VER"
-		./configure --prefix=/usr --disable-static
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	autotools.configure(src, { "--disable-static" })
+	autotools.make(src)
 end
 
 function package()
-	cmd([[make -C "nghttp3-$VER" DESTDIR="$ROOT" install]], opts)
-	zlicense("nghttp3-" .. version .. "/COPYING")
+	autotools.install(src)
+	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
+	-- Upstream's tests (HTTP/3 framing, QPACK and stream state), as Arch
+	-- Linux runs them; then the staged library reports its version.
+	autotools.check(src)
+	sh.run(
 		[[
-		test -e "$ROOT/usr/lib/libnghttp3.so.9"
-		test -e "$ROOT/usr/lib/libnghttp3.so"
-		test -f "$ROOT/usr/include/nghttp3/nghttp3.h"
 		test -f "$ROOT/usr/lib/pkgconfig/libnghttp3.pc"
-		nm -D --defined-only "$ROOT/usr/lib/libnghttp3.so.9" | grep -qw nghttp3_version
+		w="$(mktemp -d "$PWD/nghttp3-test.XXXXXX")"
+		cd "$w"
+		printf '#include <stdio.h>\n#include <nghttp3/nghttp3.h>\nint main(void) { puts(nghttp3_version(0)->version_str); return 0; }\n' > t.c
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -lnghttp3
+		test "$(LD_LIBRARY_PATH="$ROOT/usr/lib" ./t)" = "$VER"
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end

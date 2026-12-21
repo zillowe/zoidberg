@@ -8,7 +8,7 @@ metadata({
 	name = "openssl",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "The Open Source toolkit for cryptography and Transport Layer Security (TLS/SSL)",
 	website = "https://www.openssl.org",
@@ -58,7 +58,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/brotli",
+					"zoi:@core/brotli:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -72,6 +72,8 @@ dependencies({
 	},
 	runtime = {
 		required = {
+			-- certificate compression (enable-brotli), as Arch Linux
+			"zoi:@core/brotli:libs",
 			"zoi:@core/glibc",
 			"zoi:@core/zlib",
 			"zoi:@core/zstd",
@@ -94,6 +96,9 @@ function prepare()
 end
 
 function build()
+	-- As Arch Linux (brotli, zlib and zstd for certificate compression,
+	-- kernel TLS). Rocky Linux's patches (crypto-policies, FIPS mode) are
+	-- distribution integration and are not taken.
 	cmd(
 		[[
 		cd "openssl-$VER"
@@ -102,7 +107,7 @@ function build()
 			--prefix=/usr \
 			--openssldir=/etc/ssl \
 			--libdir=lib \
-			shared enable-ktls enable-zlib enable-zstd \
+			shared enable-ktls enable-brotli enable-zlib enable-zstd \
 			enable-ec_nistp_64_gcc_128 linux-x86_64
 
 		make -j"$(nproc)"
@@ -126,11 +131,39 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite, as Arch Linux's check() runs it: with the
+	-- CA directory patch reverted (its tests write below the configured
+	-- directory), then re-applied and CA.pl regenerated. Then the staged
+	-- library and tool: the configured directory, brotli, zlib and zstd
+	-- linked in, the default provider, and a self-signed certificate made
+	-- and verified.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/openssl" version
+		(
+			cd "openssl-$VER"
+			patch -Rp1 -i "$PKGLUADIR/patches/ca-dir.patch"
+			make HARNESS_JOBS="$(nproc)" test
+			patch -Np1 -i "$PKGLUADIR/patches/ca-dir.patch"
+			make apps/CA.pl
+		)
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		O="$ROOT/usr/bin/openssl"
+		"$O" version | grep -qF "OpenSSL $VER"
+		"$O" version -d | grep -qxF 'OPENSSLDIR: "/etc/ssl"'
+		needed="$(readelf -d "$ROOT"/usr/lib/libcrypto.so.* | grep NEEDED)"
+		for lib in libbrotlienc libbrotlidec libz libzstd; do
+			printf '%s\n' "$needed" | grep -qF "[$lib.so"
+		done
+		"$O" list -providers | grep -qi default
+		w="$(mktemp -d "$PWD/openssl-test.XXXXXX")"
+		"$O" req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes \
+			-subj /CN=zoi.test -days 1 -keyout "$w/key.pem" -out "$w/cert.pem" 2>/dev/null
+		"$O" verify -CAfile "$w/cert.pem" "$w/cert.pem" | grep -qF ': OK'
+		echo zoi | "$O" dgst -sha256 -sign "$w/key.pem" -out "$w/sig"
+		echo zoi | "$O" dgst -sha256 -verify <("$O" x509 -in "$w/cert.pem" -pubkey -noout) -signature "$w/sig"
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

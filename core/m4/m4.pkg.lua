@@ -93,11 +93,15 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite, as Arch Linux's check() runs it; then the
+	-- staged m4 expands a macro with arithmetic.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/m4" --version
+		make -C "m4-$VER" check
+		"$ROOT/usr/bin/m4" --version | grep -qF "$VER"
+		printf 'define(`zoi'"'"', `$1-eval($2 * 7)'"'"')zoi(`x'"'"', 6)\n' | "$ROOT/usr/bin/m4" | grep -qx 'x-42'
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

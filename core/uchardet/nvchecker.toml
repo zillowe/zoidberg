@@ -1,0 +1,6 @@
+# Upstream releases (git tags vX.Y.Z).
+[uchardet]
+source = "git"
+git = "https://gitlab.freedesktop.org/uchardet/uchardet.git"
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"

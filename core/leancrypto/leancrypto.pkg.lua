@@ -1,19 +1,24 @@
 local version = ZOI.VERSION or "1.9.1"
+local meson = REQUIRE("meson")
+local sh = REQUIRE("sh")
 -- No distribution publishes a sha512 of this tarball (Arch Linux pins the
 -- GitHub tag archive by sha256 only; Gentoo stops at 1.8.0). The hash was
 -- taken from upstream's tarball after its signature checked out with the key
 -- below; the build checks both.
-local sha512 = "5daf398a5cdab67802da8e93e36c8a8917abdbc18e9ba9f4f83c7282d4dd7f59bfb9b53e3e07a27b5959631479ec686032e6c4a8a54771add77cf0ed4ca7eef7"
+local sha512 =
+	"5daf398a5cdab67802da8e93e36c8a8917abdbc18e9ba9f4f83c7282d4dd7f59bfb9b53e3e07a27b5959631479ec686032e6c4a8a54771add77cf0ed4ca7eef7"
 -- Release signing key (Stephan Mueller, leancrypto 2024), from upstream's
 -- https://leancrypto.org/about/smuellerDD-2024.asc; the same key Gentoo's
 -- sec-keys/openpgp-keys-leancrypto pins. Arch Linux verifies no signature.
 local signing_key = "342C4E3A39EA5F19909BE38AAE5D0DA3FD092353"
 
+-- As Arch Linux builds it, with upstream's test suite as Arch runs it.
+
 metadata({
 	name = "leancrypto",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Lean cryptographic library usable for bare-metal environments",
 	website = "https://leancrypto.org",
@@ -82,52 +87,34 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "leancrypto-" .. version
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD (arch-meson with upstream's
-	-- defaults).
-	cmd(
-		[[
-		meson setup \
-			--prefix /usr \
-			--libexecdir lib \
-			--sbindir bin \
-			--buildtype plain \
-			--auto-features enabled \
-			--wrap-mode nodownload \
-			-D b_pie=true \
-			-D python.bytecompile=1 \
-			"leancrypto-$VER" build
-		meson compile -C build
-	]],
-		opts
-	)
+	-- Arch Linux's options (arch-meson with upstream's defaults).
+	meson.setup(src, "build")
+	meson.compile("build")
 end
 
 function package()
-	cmd([[meson install -C build --no-rebuild --destdir "$ROOT"]], opts)
-
-	local src = "leancrypto-" .. version
+	meson.install("build")
 	zlicense(src .. "/LICENSE")
 	zlicense(src .. "/LICENSE.bsd")
 	zlicense(src .. "/LICENSE.gplv2")
 end
 
 function test()
-	-- The staged library, not one the build host may have installed.
-	cmd(
-		[[
+	-- Upstream's test suite (known-answer and self tests of every
+	-- algorithm, ML-KEM and ML-DSA included), as Arch Linux runs it, with
+	-- longer timeouts for a loaded CI machine; then the staged sha256sum
+	-- tool on the FIPS 180 "abc" vector.
+	meson.test("build", { "--timeout-multiplier", "4" })
+	sh.run([[
 		test -f "$ROOT/usr/lib/pkgconfig/leancrypto.pc"
-		input="$(mktemp)"
+		input="$(mktemp "$PWD/leancrypto-test.XXXXXX")"
 		printf 'abc' > "$input"
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/lib/leancrypto/sha256sum" "$input" \
 			| grep -q '^ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
 		rm -f "$input"
-	]],
-		opts
-	)
+	]])
 	return true
 end

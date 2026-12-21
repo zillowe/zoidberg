@@ -39,6 +39,14 @@ metadata({
 			url = "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-" .. version .. ".tar.gz",
 			sha512 = sha512,
 		},
+		-- IBM's decimal arithmetic test cases, which upstream's check
+		-- runs (as Arch Linux fetches them). The hash matches Arch's
+		-- PKGBUILD (sha512).
+		{
+			url = "https://speleotrove.com/decimal/dectest.zip",
+			sha512 = "05f9d12aec1ebfc9ca211b01705b41c5cd1bbc54d9aa6c4799b40fb3ab1835433fd1a277735d26d2530c3793c58b107b3abb1c31f64340e5e9d7856d92c821cf",
+			extract = "dectest",
+		},
 	},
 })
 
@@ -67,6 +75,16 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
 
+function prepare()
+	cmd(
+		[[
+		mkdir -p "mpdecimal-$VER/tests/testdata"
+		cp -f dectest/*.decTest "mpdecimal-$VER/tests/testdata/"
+	]],
+		opts
+	)
+end
+
 function build()
 	cmd(
 		[[
@@ -90,8 +108,11 @@ function package()
 end
 
 function test()
+	-- Upstream's checks, as Arch Linux's check() runs them: libmpdec and
+	-- libmpdec++ against IBM's decimal test cases. Then the staged files.
 	cmd(
 		[[
+		LDXXFLAGS="${LDFLAGS:-}" make -C "mpdecimal-$VER" check
 		test -e "$ROOT/usr/lib/libmpdec.so.4"
 		test -e "$ROOT/usr/lib/libmpdec++.so.4"
 		test -f "$ROOT/usr/include/mpdecimal.h"

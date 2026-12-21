@@ -9,7 +9,7 @@ metadata({
 	name = "libcap",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "POSIX 1003.1e capabilities",
 	website = "https://sites.google.com/site/fullycapable/",

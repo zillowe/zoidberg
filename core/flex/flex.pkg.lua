@@ -1,14 +1,20 @@
-local version = ZOI.VERSION or "2.7.21"
-local sha512 = "bfb75debd4423bcf50aa9188d454913243ac705c8d1372ac1f6b26acfacd963ffc03a06e4c42703354e35a04e8c414c881446c643650c6cdeae588aa0d16b0f8"
+local version = ZOI.VERSION or "2.7.22"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"1e9f592fa84fa688cd19eb1a874bb871dba15b24a7f171cd17333843fdb60ea390a2acb72341f86419cc67b617edcb6abe493ba31af64a47be6a725fc9a2ea20"
 -- Release signing key (Flex Releases), published with every upstream release
 -- and in the release announcement.
 local signing_key = "56D664C70CC2364CF5164914B7DFE8BB6C241FED"
+
+-- As Arch Linux builds it: --as-needed linking, lex as a link to flex, and
+-- upstream's test suite. Rocky Linux's patch is for 2.6.4.
 
 metadata({
 	name = "flex",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A tool for generating text-scanning programs",
 	website = "https://github.com/westes/flex",
@@ -69,41 +75,52 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "flex-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "flex-$VER"
-		./configure --prefix=/usr
-		# Prevent excessive overlinking due to libtool
-		sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	autotools.configure(src, {})
+	autotools.as_needed(src)
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		make -C "flex-$VER" DESTDIR="$ROOT" install
+	autotools.install(src)
+	sh.run([[
 		ln -sf flex "$ROOT/usr/bin/lex"
-	]],
-		opts
-	)
-
-	zlicense("flex-" .. version .. "/COPYING", "license.txt")
+		rm -f "$ROOT/usr/share/info/dir"
+		find "$ROOT/usr/lib" -name '*.la' -delete
+	]])
+	zlicense(src .. "/COPYING", "license.txt")
 end
 
 function test()
-	cmd(
+	-- Upstream's test suite, as Arch Linux runs it; then the staged flex
+	-- (and lex) makes a scanner that counts words.
+	autotools.check(src)
+	sh.run(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/flex" --version
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		"$ROOT/usr/bin/flex" --version | grep -F "$VER"
+		w="$(mktemp -d "$PWD/flex-test.XXXXXX")"
+		cd "$w"
+		cat > words.l <<'L'
+%option noyywrap
+%{
+int words = 0;
+%}
+%%
+[A-Za-z]+ { words++; }
+.|\n ;
+%%
+int main(void) { yylex(); printf("%d\n", words); return 0; }
+L
+		"$ROOT/usr/bin/lex" -o words.c words.l
+		gcc words.c -o words
+		test "$(printf 'zoi builds flex, twice.\n' | ./words)" = 4
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
-		{ check = true }
+		{ VER = version }
 	)
 	return true
 end

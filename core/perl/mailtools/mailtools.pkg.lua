@@ -7,7 +7,7 @@ metadata({
 	name = "mailtools",
 	repo = "core/perl",
 	version = version,
-	revision = "2",
+	revision = "3",
 	-- Moved from @core/perl-mailtools.
 	replaces = { "@core/perl-mailtools<=2.22" },
 	description = "Various e-mail related modules",

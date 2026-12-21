@@ -114,13 +114,16 @@ function package()
 end
 
 function test()
-	-- makeinfo loads its Perl modules from /usr/share/texinfo.
+	-- Upstream's test suite, as Arch Linux's check() runs it (makeinfo and
+	-- info from the build tree). The staged makeinfo loads its Perl modules
+	-- from /usr/share/texinfo, so it is not run from the staged root.
 	cmd(
 		[[
+		make -C "texinfo-$VER" check
 		test -x "$ROOT/usr/bin/makeinfo"
 		test -x "$ROOT/usr/bin/install-info"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

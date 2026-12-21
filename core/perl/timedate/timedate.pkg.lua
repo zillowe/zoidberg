@@ -7,7 +7,7 @@ metadata({
 	name = "timedate",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	-- Moved from @core/perl-timedate.
 	replaces = { "@core/perl-timedate<=2.35" },
 	description = "Date formating subroutines",

@@ -164,11 +164,47 @@ function package()
 end
 
 function test()
+	-- The staged terminfo database and tools: xterm's entry has the
+	-- backspace key Arch Linux configures (kbs=DEL), tic compiles an entry
+	-- into a database of its own and infocmp reads it back, the pkg-config
+	-- file carries no build-time linker flags (Arch's patch), and a
+	-- program built against the staged libncursesw (through the libtinfo
+	-- compatibility link script) looks up a capability.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/tic" -V
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		B="$ROOT/usr/bin"
+		"$B/tic" -V | grep -qF "ncurses $VER"
+		test -f "$ROOT/usr/share/terminfo/x/xterm"
+		"$B/infocmp" -A "$ROOT/usr/share/terminfo" -1 xterm | grep -qF 'kbs=^?,'
+		w="$(mktemp -d "$PWD/ncurses-test.XXXXXX")"
+		printf 'zoiterm|Zoidberg test terminal,\n\tcols#80, lines#24,\n\tclear=\\E[H\\E[2J, bel=^G,\n' > "$w/zoi.ti"
+		"$B/tic" -x -o "$w/terminfo" "$w/zoi.ti"
+		"$B/infocmp" -A "$w/terminfo" -1 zoiterm | grep -qF 'cols#80,'
+		if grep -q -- '-Wl,' "$ROOT/usr/lib/pkgconfig/ncursesw.pc"; then
+			echo "build-time linker flags in ncursesw.pc" >&2
+			exit 1
+		fi
+		cat > "$w/t.c" <<'C'
+#include <string.h>
+#include <curses.h>
+#include <term.h>
+int main(void)
+{
+	int err;
+	if (setupterm("zoiterm", 1, &err) != OK)
+		return 1;
+	const char *clear = tigetstr("clear");
+	if (clear == NULL || clear == (char *)-1 || strcmp(clear, "\033[H\033[2J"))
+		return 2;
+	return tigetnum("cols") == 80 ? 0 : 3;
+}
+C
+		gcc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -ltinfo
+		TERMINFO="$w/terminfo" "$w/t"
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

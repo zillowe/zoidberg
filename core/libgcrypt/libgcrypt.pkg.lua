@@ -1,15 +1,20 @@
 local version = ZOI.VERSION or "1.12.5"
-local sha512 = "21be06b6c22468252e1199745270a0826df33cdd8b1a6d517baaa0c5b1ae9feeefd9a4e69757ab80626e4295865e90ab8a38fd53681f80bcebbd41760cbcdabe"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"21be06b6c22468252e1199745270a0826df33cdd8b1a6d517baaa0c5b1ae9feeefd9a4e69757ab80626e4295865e90ab8a38fd53681f80bcebbd41760cbcdabe"
 -- Release signing key (Werner Koch, dist signing 2020), matches Arch Linux's
 -- validpgpkeys. Releases are signed by both Werner Koch and Niibe Yutaka;
 -- one valid signature from this key is required.
 local signing_key = "6DAA6E64A76D2840571B4902528897B826403ADA"
 
+-- As Arch Linux builds it, with upstream's test suite as Arch runs it.
+
 metadata({
 	name = "libgcrypt",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "General purpose cryptographic library based on the code from GnuPG",
 	website = "https://www.gnupg.org/related_software/libgcrypt/",
@@ -75,50 +80,61 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libgcrypt-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "libgcrypt-$VER"
-		./configure \
-			--prefix=/usr \
-			--disable-static \
-			--disable-padlock-support
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	-- Arch Linux's options.
+	autotools.configure(src, { "--disable-static", "--disable-padlock-support" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "libgcrypt-$VER"
-		make DESTDIR="$ROOT" install
-	]],
-		opts
-	)
-
-	zlicense("libgcrypt-" .. version .. "/COPYING")
-	zlicense("libgcrypt-" .. version .. "/COPYING.LIB")
-	zlicense("libgcrypt-" .. version .. "/LICENSES")
+	autotools.install(src)
+	sh.run([[
+		find "$ROOT/usr/lib" -name '*.la' -delete
+		rm -f "$ROOT/usr/share/info/dir"
+	]])
+	zlicense(src .. "/COPYING")
+	zlicense(src .. "/COPYING.LIB")
+	zlicense(src .. "/LICENSES")
 end
 
+-- Tests Arch Linux leaves out: they lock secure memory (mlock), which
+-- build containers' seccomp filters refuse.
+local skipped_tests = { "t-secmem", "t-sexp" }
+
 function test()
-	cmd(
+	-- Upstream's test suite (known-answer tests of every algorithm, the
+	-- FIPS self tests, the benchmarks in check mode), as Arch Linux runs
+	-- it, without the skipped tests above (Arch edits them out of
+	-- Makefile.am; here the list is passed to make). Then the staged
+	-- library's version.
+	sh.run(
+		[[
+		cd "$SRC/tests"
+		all="$(printf 'print-tests:\n\t@echo $(TESTS)\n' | make -s -f Makefile -f - print-tests)"
+		keep=""
+		for t in $all; do
+			case " $SKIP " in *" ${t%%.*} "*|*" ${t%%\$*} "*) continue ;; esac
+			keep="$keep $t"
+		done
+		test -n "$keep"
+		make -j"$(nproc)" check TESTS="$keep"
+	]],
+		{ SRC = src, SKIP = table.concat(skipped_tests, " ") }
+	)
+	sh.run(
 		[[
 		test -e "$ROOT/usr/lib/libgcrypt.so.20"
 		test -f "$ROOT/usr/include/gcrypt.h"
-		test -f "$ROOT/usr/lib/pkgconfig/libgcrypt.pc"
-		nm -D --defined-only "$ROOT/usr/lib/libgcrypt.so.20" | grep -qw gcry_check_version
 		grep -qx "Version: $VER" "$ROOT/usr/lib/pkgconfig/libgcrypt.pc"
-		# hmac256 is built standalone: it prints "standalone", not the version.
+		# hmac256 is built standalone: it prints "standalone", not the
+		# version.
 		"$ROOT/usr/bin/hmac256" --version >/dev/null
+		test "$(printf 'abc' | "$ROOT/usr/bin/hmac256" key | cut -d' ' -f1)" = \
+			9c196e32dc0175f86f4b1cb89289d6619de6bee699e4c378e68309ed97a1a6ab
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end

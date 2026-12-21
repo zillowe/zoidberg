@@ -129,11 +129,37 @@ function package()
 end
 
 function test()
+	-- A program built against the staged headers and library: the library's
+	-- version, and lines added to the history and read back (the history
+	-- API needs no terminal).
 	cmd(
 		[[
 		test -e "$ROOT/usr/lib/libreadline.so"
+		test -e "$ROOT/usr/lib/libhistory.so"
+		w="$(mktemp -d "$PWD/readline-test.XXXXXX")"
+		cat > "$w/t.c" <<'C'
+#include <stdio.h>
+#include <string.h>
+#include <readline/readline.h>
+#include <readline/history.h>
+int main(int argc, char **argv)
+{
+	if (strcmp(rl_library_version, argv[1]))
+		return 1;
+	using_history();
+	add_history("zoi");
+	add_history("berg");
+	HIST_ENTRY *h = history_get(history_base + 1);
+	if (!h || strcmp(h->line, "berg") || history_length != 2)
+		return 2;
+	return 0;
+}
+C
+		gcc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lreadline
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t" "$BASEVER"
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

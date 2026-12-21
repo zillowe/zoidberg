@@ -1,13 +1,21 @@
 local version = ZOI.VERSION or "2.15.4"
-local sha512 = "e162ed16ad6fb6c6ef1c40c6bed66a5f76db177fc24410cc261c9ddc6b19e9b003315db67f67cbcadaf08e546f0672de87bf6f297014af50fe544a781647f584"
+local files = REQUIRE("files")
+local meson = REQUIRE("meson")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+local sha512 =
+	"e162ed16ad6fb6c6ef1c40c6bed66a5f76db177fc24410cc261c9ddc6b19e9b003315db67f67cbcadaf08e546f0672de87bf6f297014af50fe544a781647f584"
 -- GNOME publishes release tarballs with SHA-256 checksums but no
 -- signatures; the hash below was checked against it.
+
+-- As Arch Linux builds it (libxml2 and its Python bindings; Arch's
+-- libxml2-docs is not split out), with upstream's tests.
 
 metadata({
 	name = "libxml2",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "XML C parser and toolkit",
 	website = "https://gitlab.gnome.org/GNOME/libxml2",
@@ -60,9 +68,12 @@ dependencies({
 					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
 					"zoi:@core/icu",
+					-- xsltproc, for the manual pages
+					"zoi:@core/libxslt",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/python",
+					"zoi:@core/readline",
 					"zoi:@core/zlib",
 				},
 			},
@@ -74,6 +85,8 @@ dependencies({
 				required = {
 					"zoi:@core/glibc",
 					"zoi:@core/icu",
+					-- xmllint --shell's line editing and history, as Arch
+					"zoi:@core/readline",
 					"zoi:@core/zlib",
 				},
 			},
@@ -88,68 +101,71 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libxml2-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "libxml2-$VER"
-		meson setup _build \
-			--prefix=/usr \
-			--buildtype=plain \
-			-Ddefault_library=shared \
-			-Dicu=enabled \
-			-Dhistory=disabled \
-			-Dreadline=disabled \
-			-Dpython=enabled \
-			-Dlegacy=enabled \
-			-Dzlib=enabled
-		meson compile -C _build
-	]],
-		opts
-	)
+	-- Arch Linux's options (arch-meson: every feature on, ICU and the legacy
+	-- API asked for), built once for both sub-packages. Until now history
+	-- and readline were off; Arch builds xmllint with them.
+	once.run("built", function()
+		meson.setup(src, "build", { "-Dicu=enabled", "-Dlegacy=enabled" })
+		meson.compile("build")
+	end)
 end
 
 function package(args)
-	cmd(
-		[[
-		cd "libxml2-$VER"
-		meson install -C _build --destdir "$ROOT"
-		if [ "$SUB" = python ]; then
-			find "$ROOT" -mindepth 1 -maxdepth 1 ! -name usr -exec rm -rf {} +
-			find "$ROOT/usr" -mindepth 1 -maxdepth 1 ! -name lib -exec rm -rf {} +
-			find "$ROOT/usr/lib" -mindepth 1 -maxdepth 1 ! -name "python3*" -exec rm -rf {} +
-		else
-			rm -rf "$ROOT"/usr/lib/python3*
-		fi
-	]],
-		{ check = true, env = { VER = version, SUB = args.sub or "" } }
-	)
-	zlicense("libxml2-" .. version .. "/Copyright")
+	local sub = (args and args.sub) or "main"
+	meson.install("build")
+	if sub == "python" then
+		files.keep({ "usr/lib/python3*" })
+	else
+		files.remove({ "usr/lib/python3*" })
+		-- As Arch Linux: the autoconf macro for programs using libxml2.
+		sh.run([[install -Dm644 "$SRC/libxml.m4" -t "$ROOT/usr/share/aclocal"]], { SRC = src })
+	end
+	zlicense(src .. "/Copyright")
 end
 
 function test(args)
-	if args.sub == "python" then
-		cmd(
-			[[
-			site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-			ls "$site"/libxml2.py "$site"/libxml2mod*.so
-		]],
-			{ check = true }
-		)
+	local sub = (args and args.sub) or "main"
+	if sub == "python" then
+		-- The bindings parse a document with the build's library.
+		sh.run([[
+			sp="$(ls -d "$ROOT"/usr/lib/python3*/site-packages)"
+			PYTHONPATH="$sp" LD_LIBRARY_PATH="$PWD/build" python3 -c '
+import libxml2
+doc = libxml2.parseDoc("<a><b>zoi</b></a>")
+assert doc.xpathEval("string(/a/b)") == "zoi"
+doc.freeDoc()
+'
+		]])
 		return true
 	end
-	cmd(
-		[[
-		test -x "$ROOT/usr/bin/xmllint"
+	-- Upstream's tests (the W3C and OASIS conformance suites in the
+	-- tarball, the API tests, fuzz regressions), as Arch Linux runs them;
+	-- then the staged xmllint validating, querying and reformatting.
+	meson.test("build")
+	sh.run([[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		x="$ROOT/usr/bin/xmllint"
+		"$x" --version 2>&1 | grep -q 'ICU'
+		w="$(mktemp -d "$PWD/libxml2-test.XXXXXX")"
+		cd "$w"
+		cat > t.xml <<'XML'
+<?xml version="1.0"?>
+<!DOCTYPE list [<!ELEMENT list (item+)><!ELEMENT item (#PCDATA)>]>
+<list><item>one</item><item>two</item></list>
+XML
+		"$x" --noout --valid t.xml
+		test "$("$x" --xpath 'count(//item)' t.xml)" = 2
+		printf '<list><bad></list>' > bad.xml
+		if "$x" --noout bad.xml 2>/dev/null; then exit 1; fi
+		cd - >/dev/null
+		rm -rf "$w"
 		if ls -d "$ROOT"/usr/lib/python3* >/dev/null 2>&1; then
 			echo "Python bindings left in the main package" >&2
 			exit 1
 		fi
-	]],
-		{ check = true }
-	)
+	]])
 	return true
 end

@@ -98,11 +98,38 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite and its check that the library exports only
+	-- mpfr_ symbols, as Arch Linux's check() runs them; then a program
+	-- built against the staged library computes pi to 200 bits.
 	cmd(
 		[[
+		make -C "mpfr-$VER" check
+		make -C "mpfr-$VER" check-exported-symbols
 		test -e "$ROOT/usr/lib/libmpfr.so"
+		w="$(mktemp -d "$PWD/mpfr-test.XXXXXX")"
+		cat > "$w/t.c" <<'C'
+#include <stdio.h>
+#include <string.h>
+#include <mpfr.h>
+int main(void)
+{
+	char buf[64];
+	mpfr_t pi;
+	mpfr_init2(pi, 200);
+	mpfr_const_pi(pi, MPFR_RNDN);
+	mpfr_snprintf(buf, sizeof(buf), "%.40Rf", pi);
+	mpfr_clear(pi);
+	puts(buf);
+	if (strcmp(buf, "3.1415926535897932384626433832795028841972"))
+		return 1;
+	return strcmp(mpfr_get_version(), MPFR_VERSION_STRING) ? 2 : 0;
+}
+C
+		gcc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lmpfr -lgmp
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t"
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end
