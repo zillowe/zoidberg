@@ -1,0 +1,6 @@
+# Upstream has published no snapshot since 121130 (2012) and its tarball
+# directory cannot be listed; Arch Linux, Gentoo and Fedora build the same
+# one. Pinned, so the dashboard knows it is checked.
+[gts]
+source = "manual"
+manual = "0.7.6.121130"
