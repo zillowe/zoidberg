@@ -4,7 +4,7 @@ metadata({
 	name = "pambase",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	description = "Base PAM configuration for services",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	license = "GPL-3.0-or-later",
