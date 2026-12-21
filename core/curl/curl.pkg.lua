@@ -8,7 +8,7 @@ metadata({
 	name = "curl",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Command line tool and library for transferring data with URLs",
 	website = "https://curl.se",
@@ -248,7 +248,14 @@ function package(args)
 	local sub = (args and args.sub) or "main"
 
 	if sub == "main" or sub == "" then
-		cmd([[make -C "curl-$VER" DESTDIR="$ROOT" install]], opts)
+		cmd(
+			[[
+			make -C "curl-$VER" DESTDIR="$ROOT" install
+			# It names the .la files of libraries that no longer ship theirs.
+			rm -f "$ROOT/usr/lib/libcurl.la"
+		]],
+			opts
+		)
 	elseif sub == "compat" then
 		cmd(
 			[[

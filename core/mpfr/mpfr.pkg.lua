@@ -7,7 +7,7 @@ metadata({
 	name = "mpfr",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "Multiple-precision floating-point library",
 	website = "https://www.mpfr.org/",
@@ -89,7 +89,14 @@ function build()
 end
 
 function package()
-	cmd([[make -C "mpfr-$VER" DESTDIR="$ROOT" install]], opts)
+	cmd(
+		[[
+		make -C "mpfr-$VER" DESTDIR="$ROOT" install
+		# It names libgmp.la, which gmp no longer ships.
+		rm -f "$ROOT/usr/lib/libmpfr.la"
+	]],
+		opts
+	)
 
 	-- The library is LGPL-3.0-or-later; COPYING (GPL-3.0) is the text it
 	-- builds on.
