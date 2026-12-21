@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-gvfs]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/gvfs"
+use_max_tag = true
+include_regex = '^1\.\d*[02468]\.\d+$'
