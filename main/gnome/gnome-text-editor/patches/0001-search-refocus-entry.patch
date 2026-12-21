@@ -1,0 +1,26 @@
+From 5d146cb30cf9d3c7c768b044547c8cd422529887 Mon Sep 17 00:00:00 2001
+From: Christian Hergert <christian@sourceandstack.com>
+Date: Wed, 18 Nov 2026 20:08:02 +0100
+Subject: [PATCH] search: refocus entry
+
+Ctrl+F should return focus to the search entry when the search bar is
+already open.
+---
+ src/editor-page.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/editor-page.c b/src/editor-page.c
+index 1d605b5..b79f185 100644
+--- a/src/editor-page.c
++++ b/src/editor-page.c
+@@ -1586,6 +1586,7 @@ _editor_page_begin_search (EditorPage *self)
+   g_return_if_fail (EDITOR_IS_PAGE (self));
+ 
+   _editor_page_set_search_visible (self, TRUE, EDITOR_SEARCH_BAR_MODE_SEARCH);
++  _editor_search_bar_grab_focus (self->search_bar);
+ }
+ 
+ void
+-- 
+2.56.1
+

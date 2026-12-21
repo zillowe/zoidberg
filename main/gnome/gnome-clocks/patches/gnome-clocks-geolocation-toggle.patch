@@ -1,0 +1,46 @@
+From ee477caf36f6ab6bfecf56fd0681789a1648883e Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Wed, 1 Jan 2025 16:31:14 +0100
+Subject: [PATCH] Add geolocation toggle to primary menu
+
+This allows users to enable or disable automatic location directly
+from the application menu.
+---
+ data/ui/header-bar.ui | 6 ++++++
+ src/window.vala       | 3 +++
+ 2 files changed, 9 insertions(+)
+
+diff --git a/data/ui/header-bar.ui b/data/ui/header-bar.ui
+index 5eead188..70ffc04b 100644
+--- a/data/ui/header-bar.ui
++++ b/data/ui/header-bar.ui
+@@ -1,6 +1,12 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <interface>
+   <menu id="primary-menu">
++    <section>
++      <item>
++        <attribute name="label" translatable="yes">Automatic _Location</attribute>
++        <attribute name="action">win.geolocation</attribute>
++      </item>
++    </section>
+     <section>
+       <item>
+         <attribute name="label" translatable="yes">_Keyboard Shortcuts</attribute>
+diff --git a/src/window.vala b/src/window.vala
+index a88f9366..5ee6e3d5 100644
+--- a/src/window.vala
++++ b/src/window.vala
+@@ -85,6 +85,9 @@ public class Window : Adw.ApplicationWindow {
+ 
+         add_action_entries (ACTION_ENTRIES, this);
+ 
++        settings = new Settings ("org.gnome.clocks");
++        this.add_action (settings.create_action ("geolocation"));
++
+         settings = new Settings ("org.gnome.clocks.state.window");
+         settings.delay ();
+ 
+-- 
+GitLab
+
