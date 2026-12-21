@@ -1,14 +1,19 @@
 local version = ZOI.VERSION or "0.19"
-local sha512 = "e373559ab029deada3a3b350f626d8975ef6ebb7b40d50a8b4d0284323368b13f6976d3611f52e34d0a824134ea6d0519d56041140e5d1911c0fbc1b84167f37"
+local cmake = REQUIRE("cmake")
+local sh = REQUIRE("sh")
+local sha512 =
+	"e373559ab029deada3a3b350f626d8975ef6ebb7b40d50a8b4d0284323368b13f6976d3611f52e34d0a824134ea6d0519d56041140e5d1911c0fbc1b84167f37"
 -- Upstream publishes the release tarball without a signature or checksum;
 -- its contents were compared with the json-c-0.19-20260627 tag when this
 -- hash was recorded.
+
+-- As Arch Linux builds it, with upstream's tests.
 
 metadata({
 	name = "json-c",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "JSON implementation in C",
 	website = "https://github.com/json-c/json-c",
@@ -61,49 +66,45 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "json-c-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "json-c-$VER"
-		cmake -S . -B _build -G Ninja \
-			-DCMAKE_BUILD_TYPE=None \
-			-DCMAKE_INSTALL_PREFIX=/usr \
-			-DCMAKE_INSTALL_LIBDIR=lib \
-			-DBUILD_STATIC_LIBS=OFF \
-			-DENABLE_RDRAND=OFF \
-			-DENABLE_THREADING=ON
-		cmake --build _build
-	]],
-		opts
-	)
+	-- Arch Linux's options (no static library, no RDRAND-seeded hashing,
+	-- thread-safe reference counts).
+	cmake.configure(src, "build", { "-DBUILD_STATIC_LIBS=OFF", "-DENABLE_RDRAND=OFF", "-DENABLE_THREADING=ON" })
+	cmake.build("build")
 end
 
 function package()
-	cmd(
-		[[
-		cd "json-c-$VER"
-		DESTDIR="$ROOT" cmake --install _build
-	]],
-		opts
-	)
-
-	zlicense("json-c-" .. version .. "/COPYING")
+	cmake.install("build")
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
-		[[
-		test -e "$ROOT/usr/lib/libjson-c.so.5"
-		test -e "$ROOT/usr/lib/libjson-c.so"
-		test -f "$ROOT/usr/include/json-c/json.h"
-		test -f "$ROOT/usr/lib/pkgconfig/json-c.pc"
-		nm -D --defined-only "$ROOT/usr/lib/libjson-c.so.5" | grep -qw json_tokener_parse
-	]],
-		opts
-	)
+	-- Upstream's tests, as Arch Linux runs them; then a program built
+	-- against the staged library parses, edits and serialises JSON.
+	cmake.test("build", { "--stop-on-failure" })
+	sh.run([[
+		w="$(mktemp -d "$PWD/json-c-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <stdio.h>
+#include <json-c/json.h>
+int main(void)
+{
+	json_object *j = json_tokener_parse("{\"a\": [1, 2, 3]}");
+	if (!j)
+		return 1;
+	json_object_object_add(j, "b", json_object_new_string("zoi"));
+	puts(json_object_to_json_string_ext(j, JSON_C_TO_STRING_PLAIN));
+	json_object_put(j);
+	return json_tokener_parse("{bad") == NULL ? 0 : 1;
+}
+C
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -ljson-c
+		test "$(LD_LIBRARY_PATH="$ROOT/usr/lib" ./t)" = '{"a":[1,2,3],"b":"zoi"}'
+		cd - >/dev/null
+		rm -rf "$w"
+	]])
 	return true
 end

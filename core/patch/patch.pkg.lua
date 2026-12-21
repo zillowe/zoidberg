@@ -54,7 +54,7 @@ dependencies({
 			source = {
 				required = {
 					-- Arch packaging assumes the base-devel group
-					"zoi:@core/attr",
+					"zoi:@core/attr:dev",
 					"zoi:@core/ed",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
@@ -65,7 +65,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/attr",
+			"zoi:@core/attr:libs",
 			"zoi:@core/glibc",
 		},
 	},
@@ -98,11 +98,34 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite, as Arch Linux's check() runs it; then the
+	-- staged patch applies a unified diff, reverses it, and rejects a hunk
+	-- that does not match.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/patch" --version
+		make -C "patch-$VER" check
+		P="$ROOT/usr/bin/patch"
+		"$P" --version | grep -qF "GNU patch $VER"
+		w="$(mktemp -d "$PWD/patch-test.XXXXXX")"
+		cd "$w"
+		printf 'one\ntwo\nthree\n' > a
+		printf 'one\n2\nthree\n' > b
+		diff -u a b > d || true
+		cp a work
+		"$P" -s work d
+		cmp work b
+		"$P" -s -R work d
+		cmp work a
+		printf 'other\n' > bad
+		if "$P" -s -f bad d >/dev/null 2>&1; then
+			echo "patch applied a hunk that does not match" >&2
+			exit 1
+		fi
+		test -f bad.rej
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

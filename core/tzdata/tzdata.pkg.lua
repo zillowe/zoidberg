@@ -9,7 +9,7 @@ metadata({
 	name = "tzdata",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Sources for time zone and daylight saving time data",
 	website = "https://www.iana.org/time-zones",

@@ -1,10 +1,15 @@
 local version = ZOI.VERSION or "1.22.6"
-local sha512 = "50917800c9a27cc3eb131b79f3833b0090ff99fe9cf78f639d706db4bb1eb6568517c04911576a6f1f23e9b1fa5364af1bf2ca50091b7a84d15daa6f30249191"
+local sh = REQUIRE("sh")
+local sha512 =
+	"50917800c9a27cc3eb131b79f3833b0090ff99fe9cf78f639d706db4bb1eb6568517c04911576a6f1f23e9b1fa5364af1bf2ca50091b7a84d15daa6f30249191"
 -- Upstream signs releases with SHA-1 signatures, which Zoi's signature
 -- policy (Sequoia's standard policy) rejects. The release is pinned by the
 -- hash instead, which matches Arch Linux's checksum; the signature was
 -- checked with GnuPG against Antonio Diaz Diaz's key
 -- (1E5AEE0B18C0DEB45D64AA0325B62C9821501AA0) when the hash was pinned.
+
+-- As Arch Linux builds it, with upstream's checks. Rocky Linux (1.20) builds
+-- it without patches too.
 
 metadata({
 	name = "ed",
@@ -70,46 +75,55 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "ed-" .. version
 
 function prepare()
-	cmd(
-		[[
-		tar --lzip -xf "ed-$VER.tar.lz"
-	]],
-		opts
-	)
+	-- Zoi does not unpack lzip tarballs.
+	sh.run([[tar --lzip -xf "$SRC.tar.lz"]], { SRC = src })
 end
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD.
-	cmd(
+	-- Arch Linux's options: the hand-written configure script only takes
+	-- the build's flags as arguments.
+	sh.run(
 		[[
-		cd "ed-$VER"
+		cd "$SRC"
 		./configure \
 			--prefix=/ \
 			--bindir=/usr/bin \
 			--mandir=/usr/share/man \
 			--infodir=/usr/share/info \
-			"CPPFLAGS=$CPPFLAGS" \
-			"CFLAGS=$CFLAGS" \
-			"LDFLAGS=$LDFLAGS"
-		make
-		make check
+			"CPPFLAGS=${CPPFLAGS:-}" \
+			"CFLAGS=${CFLAGS:-}" \
+			"LDFLAGS=${LDFLAGS:-}"
+		make -j"$(nproc)"
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
 function package()
-	cmd([[make -C "ed-$VER" DESTDIR="$ROOT" install]], opts)
-
-	zlicense("ed-" .. version .. "/COPYING")
+	sh.run(
+		[[
+		make -C "$SRC" DESTDIR="$ROOT" install
+		rm -f "$ROOT/usr/share/info/dir"
+	]],
+		{ SRC = src }
+	)
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd([[printf 'a\nhello\n.\np\nq\n' | "$ROOT/usr/bin/ed" -s | grep -qx hello]], opts)
+	-- Upstream's checks, as Arch Linux runs them; then the staged ed and
+	-- red edit a file with a script.
+	sh.run([[make -C "$SRC" check]], { SRC = src })
+	sh.run([[
+		printf 'a\nhello\n.\np\nq\n' | "$ROOT/usr/bin/ed" -s | grep -qx hello
+		printf 'one\ntwo\nthree\n' > ed-test.txt
+		printf '2d\n,s/one/ONE/\nw\nq\n' | "$ROOT/usr/bin/ed" -s ed-test.txt
+		test "$(cat ed-test.txt)" = "$(printf 'ONE\nthree')"
+		printf ',p\nq\n' | "$ROOT/usr/bin/red" -s ed-test.txt | grep -qx three
+		rm ed-test.txt
+	]])
 	return true
 end

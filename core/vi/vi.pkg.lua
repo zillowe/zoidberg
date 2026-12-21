@@ -14,7 +14,7 @@ metadata({
 	version = version,
 	-- As in Arch Linux, whose earlier vi releases had larger version numbers.
 	epoch = 1,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "The original ex/vi text editor",
 	website = "https://ex-vi.sourceforge.net/",

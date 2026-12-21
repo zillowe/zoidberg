@@ -11,7 +11,7 @@ metadata({
 	name = "libutempter",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Interface for terminal emulators to record user sessions to utmp and wtmp files",
 	website = "https://github.com/altlinux/libutempter",

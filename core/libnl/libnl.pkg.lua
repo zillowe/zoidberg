@@ -1,16 +1,25 @@
 local version = ZOI.VERSION or "3.12.0"
-local sha512 = "6230b8cab608355346030cf32f37c43983b1d1b632cb7677ae383d4f2369b4a3773b35d2d51007d3b9c16f333aaf351682c4602b3d229cd602eec5ad53efd6f3"
--- Release signing key (Thomas Haller), one of those Arch Linux lists. The
--- hash matches Gentoo's Manifest (sha512).
-local signing_key = "67DA3FAEBAE276BA58FC6CE314F18A98993AECD5"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"6230b8cab608355346030cf32f37c43983b1d1b632cb7677ae383d4f2369b4a3773b35d2d51007d3b9c16f333aaf351682c4602b3d229cd602eec5ad53efd6f3"
+-- Upstream signs releases (Thomas Haller, key
+-- 67DA3FAEBAE276BA58FC6CE314F18A98993AECD5, one of those Arch Linux lists),
+-- but its subkeys are bound with SHA-1, which Zoi's source verifier
+-- rejects. Earlier revisions of this recipe verified that signature in
+-- prepare() against this same hash, which matches Gentoo's Manifest
+-- (sha512); the pinned hash is the trust anchor.
 -- Upstream tags releases as libnl<major>_<minor>_<patch>.
 local tag = "libnl" .. string.gsub(version, "%.", "_")
+
+-- As Arch Linux builds it, with upstream's tests (moved from build() to
+-- test()).
 
 metadata({
 	name = "libnl",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Library for applications dealing with netlink sockets",
 	website = "https://github.com/thom311/libnl/",
@@ -111,6 +120,12 @@ metadata({
 		"${usrroot}/etc/libnl/pktloc",
 	},
 	tags = { "c", "library", "netlink", "networking" },
+	sources = {
+		{
+			url = "https://github.com/thom311/libnl/releases/download/" .. tag .. "/libnl-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
 })
 
 dependencies({
@@ -119,7 +134,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bison",
-					"zoi:@core/curl",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -135,68 +149,31 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TAG = tag, SHA512 = sha512 } }
-
-function prepare()
-	local tarball = "libnl-" .. version .. ".tar.gz"
-	cmd(
-		[[
-		base="https://github.com/thom311/libnl/releases/download/$TAG"
-		curl -sSfL --retry 3 --retry-all-errors "$base/libnl-$VER.tar.gz" -o "libnl-$VER.tar.gz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/libnl-$VER.tar.gz.sig" -o "libnl-$VER.tar.gz.sig"
-		echo "$SHA512  libnl-$VER.tar.gz" | sha512sum -c -
-	]],
-		opts
-	)
-	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature(tarball, tarball .. ".sig", key) then
-		error("bad upstream signature on " .. tarball)
-	end
-	cmd([[tar -xf "libnl-$VER.tar.gz"]], opts)
-end
+local src = "libnl-" .. version
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD (which builds the signed git tag
-	-- and so runs autogen.sh first; the release tarball ships its configure).
-	cmd(
-		[[
-		cd "libnl-$VER"
-		./configure \
-			--prefix=/usr \
-			--sysconfdir=/etc \
-			--sbindir=/usr/bin \
-			--disable-static
-		make
-		make check
-	]],
-		opts
-	)
+	-- Arch Linux's options (Arch builds the signed git tag and so runs
+	-- autogen.sh first; the release tarball ships its configure).
+	autotools.configure(src, { "--sysconfdir=/etc", "--sbindir=/usr/bin", "--disable-static" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		make -C "libnl-$VER" DESTDIR="$ROOT" install
-		# Libtool archives are not shipped (as with Arch's !libtool).
-		find "$ROOT/usr/lib" -name '*.la' -delete
-	]],
-		opts
-	)
-
-	zlicense("libnl-" .. version .. "/COPYING")
+	autotools.install(src)
+	-- Libtool archives are not shipped (as with Arch's !libtool).
+	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
-		[[
+	-- Upstream's tests, as Arch Linux runs them; then the staged libraries
+	-- and a tool that reads the library's caches without the kernel.
+	autotools.check(src)
+	sh.run([[
 		for lib in libnl-3 libnl-cli-3 libnl-genl-3 libnl-idiag-3 libnl-nf-3 libnl-route-3 libnl-xfrm-3; do
 			test -e "$ROOT/usr/lib/$lib.so"
 		done
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/nl-list-caches" >/dev/null
-	]],
-		opts
-	)
+	]])
 	return true
 end

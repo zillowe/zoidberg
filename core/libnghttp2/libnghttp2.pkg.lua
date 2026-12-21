@@ -1,15 +1,21 @@
 local version = ZOI.VERSION or "1.71.0"
-local sha512 = "3e8702d86ce7fd85e578bf04fcf1283a090d369e9d6530144212726c07c70a5efc53afde16bac877ffc7e8ea7eabc65868e9156e67ce7c424ab5849f4f79cac0"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"3e8702d86ce7fd85e578bf04fcf1283a090d369e9d6530144212726c07c70a5efc53afde16bac877ffc7e8ea7eabc65868e9156e67ce7c424ab5849f4f79cac0"
 -- Upstream signs releases (key F4F3B91474D1EB29889BD0EF7E8403D5D673C366, Tatsuhiro Tsujikawa),
 -- but the key is only bound with SHA-1 self-signatures, which Zoi's
 -- verifier rejects. The signature was checked with gpg when this hash was
 -- recorded; the pinned hash is the trust anchor.
 
+-- As Arch Linux builds it: the library only, with upstream's tests (the
+-- release tarball bundles munit, which Arch fetches as a submodule).
+
 metadata({
 	name = "libnghttp2",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Framing layer of the HTTP/2 protocol, implemented as a C library",
 	website = "https://nghttp2.org",
@@ -61,49 +67,78 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "nghttp2-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "nghttp2-$VER"
-		./configure \
-			--prefix=/usr \
-			--disable-static \
-			--disable-examples \
-			--disable-python-bindings \
-			--enable-lib-only
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	-- Arch Linux's options.
+	autotools.configure(src, {
+		"--disable-static",
+		"--disable-examples",
+		"--disable-python-bindings",
+		"--enable-lib-only",
+	})
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "nghttp2-$VER"
-		make -C lib DESTDIR="$ROOT" install
-	]],
-		opts
-	)
-
-	local src = "nghttp2-" .. version
+	autotools.install(src .. "/lib")
+	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
 	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
+	-- Upstream's tests (framing, HPACK and session state machines), as
+	-- Arch Linux runs them; then a program built against the staged
+	-- library compresses headers with HPACK and inflates them back.
+	autotools.check(src)
+	sh.run(
 		[[
-		test -e "$ROOT/usr/lib/libnghttp2.so.14"
-		test -e "$ROOT/usr/lib/libnghttp2.so"
-		test -f "$ROOT/usr/include/nghttp2/nghttp2.h"
-		test -f "$ROOT/usr/lib/pkgconfig/libnghttp2.pc"
-		nm -D --defined-only "$ROOT/usr/lib/libnghttp2.so.14" | grep -qw nghttp2_version
+		w="$(mktemp -d "$PWD/nghttp2-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <stdio.h>
+#include <string.h>
+#include <nghttp2/nghttp2.h>
+#define NV(n, v) { (uint8_t *)n, (uint8_t *)v, sizeof(n) - 1, sizeof(v) - 1, NGHTTP2_NV_FLAG_NONE }
+int main(void)
+{
+	if (strcmp(nghttp2_version(0)->version_str, VER))
+		return 1;
+	nghttp2_nv nva[] = { NV(":method", "GET"), NV("user-agent", "zoi") };
+	nghttp2_hd_deflater *d;
+	nghttp2_hd_inflater *in;
+	nghttp2_hd_deflate_new(&d, 4096);
+	nghttp2_hd_inflate_new(&in);
+	uint8_t buf[256];
+	ssize_t len = nghttp2_hd_deflate_hd(d, buf, sizeof(buf), nva, 2);
+	if (len <= 0)
+		return 2;
+	int found = 0;
+	uint8_t *p = buf;
+	for (;;) {
+		nghttp2_nv nv;
+		int flags;
+		ssize_t r = nghttp2_hd_inflate_hd2(in, &nv, &flags, p, (size_t)len, 1);
+		if (r < 0)
+			return 3;
+		p += r;
+		len -= r;
+		if ((flags & NGHTTP2_HD_INFLATE_EMIT) && nv.valuelen == 3 && !memcmp(nv.value, "zoi", 3))
+			found = 1;
+		if (flags & NGHTTP2_HD_INFLATE_FINAL)
+			break;
+	}
+	nghttp2_hd_deflate_del(d);
+	nghttp2_hd_inflate_del(in);
+	return found ? 0 : 4;
+}
+C
+		gcc -DVER="\"$VER\"" -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -lnghttp2
+		LD_LIBRARY_PATH="$ROOT/usr/lib" ./t
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end
