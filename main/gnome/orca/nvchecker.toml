@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-orca]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/orca"
+use_max_tag = true
+include_regex = '^\d+\.\d+$'

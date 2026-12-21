@@ -1,0 +1,5 @@
+# Upstream releases (FFmpeg's download directory).
+[ffmpeg]
+source = "regex"
+url = "https://ffmpeg.org/releases/"
+regex = 'ffmpeg-([\d.]+)\.tar\.xz'

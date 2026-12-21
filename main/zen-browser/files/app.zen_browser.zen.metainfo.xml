@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- After Terra's app.zen_browser.zen.metainfo.xml, with the fields its
+     appstream helper fills in written out. -->
+<component type="desktop-application">
+  <id>app.zen_browser.zen</id>
+  <launchable type="desktop-id">app.zen_browser.zen.desktop</launchable>
+  <provides>
+    <binary>zen</binary>
+    <binary>zen-browser</binary>
+    <mediatype>application/json</mediatype>
+    <mediatype>application/pdf</mediatype>
+    <mediatype>application/rdf+xml</mediatype>
+    <mediatype>application/rss+xml</mediatype>
+    <mediatype>application/x-xpinstall</mediatype>
+    <mediatype>application/xhtml+xml</mediatype>
+    <mediatype>application/xml</mediatype>
+    <mediatype>audio/flac</mediatype>
+    <mediatype>audio/ogg</mediatype>
+    <mediatype>audio/webm</mediatype>
+    <mediatype>image/avif</mediatype>
+    <mediatype>image/gif</mediatype>
+    <mediatype>image/jpeg</mediatype>
+    <mediatype>image/png</mediatype>
+    <mediatype>image/svg+xml</mediatype>
+    <mediatype>image/webp</mediatype>
+    <mediatype>text/html</mediatype>
+    <mediatype>text/xml</mediatype>
+    <mediatype>video/ogg</mediatype>
+    <mediatype>video/webm</mediatype>
+    <mediatype>x-scheme-handler/chrome</mediatype>
+    <mediatype>x-scheme-handler/http</mediatype>
+    <mediatype>x-scheme-handler/https</mediatype>
+    <mediatype>x-scheme-handler/mailto</mediatype>
+  </provides>
+  <name>Zen Browser</name>
+  <developer id="app.zen_browser">
+    <name>Zen OSS Team</name>
+    <url>https://zen-browser.app</url>
+  </developer>
+  <summary>Calm and private web browser that is built on Firefox</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MPL-2.0</project_license>
+  <description>
+    <p>
+      Zen Browser is a web browser that is built on the Firefox platform.
+      It gives you a calm interface, a workspace-based layout, and vertical
+      tabs, so that you can keep many tasks apart.
+    </p>
+    <p>
+      This package is built from the Zen Browser release source. The build
+      removes the telemetry reporting of Mozilla and the internal updater;
+      the package manager keeps the browser up to date.
+    </p>
+  </description>
+  <icon type="stock">app.zen_browser.zen</icon>
+  <categories>
+    <category>Network</category>
+    <category>WebBrowser</category>
+  </categories>
+  <keywords>
+    <keyword>internet</keyword>
+    <keyword>web</keyword>
+    <keyword>browser</keyword>
+  </keywords>
+  <content_rating type="oars-1.1" />
+  <url type="homepage">https://zen-browser.app</url>
+  <url type="bugtracker">https://github.com/zen-browser/desktop/issues</url>
+  <url type="help">https://docs.zen-browser.app</url>
+  <url type="vcs-browser">https://github.com/zen-browser/desktop</url>
+</component>
