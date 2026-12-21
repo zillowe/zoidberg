@@ -1,0 +1,48 @@
+From: Zoidberg (specific to @extra/t3code)
+Subject: Pinned Electron and a lockfile-checked stage install
+
+The packaging script installs the staged app's production dependencies
+without a lockfile, from the registry, and lets electron-builder download
+Electron and rebuild native modules. With ZOI_T3CODE_STAGE_DIR set it
+installs the stage offline from the lockfile the recipe resolved and checked
+against pnpm-lock.yaml in prepare(); with ZOI_T3CODE_ELECTRON_DIST set it
+packages that Electron and skips the rebuild. Unset, nothing changes.
+
+--- a/scripts/build-desktop-artifact.ts
++++ b/scripts/build-desktop-artifact.ts
+@@ -3122,6 +3122,15 @@
+     };
+   }
+ 
++  // Zoidberg: package the Electron release the recipe pins (checked against Electron's
++  // SHASUMS256.txt) instead of downloading one, and keep the staged native modules as the
++  // stage install built them (node-pty against that Electron's headers).
++  const zoiElectronDist = process.env.ZOI_T3CODE_ELECTRON_DIST;
++  if (zoiElectronDist) {
++    buildConfig.electronDist = zoiElectronDist;
++    buildConfig.npmRebuild = false;
++  }
++
+   if (platform === "win") {
+     buildConfig.npmRebuild = false;
+     buildConfig.nsis = {
+@@ -4252,7 +4261,18 @@
+   }
+ 
+   yield* Effect.log("[desktop-artifact] Installing staged production dependencies...");
+-  const installCommand = yield* resolveSpawnCommand("vp", [...STAGE_INSTALL_ARGS]);
++  // Zoidberg: install the stage from the lockfile the recipe resolved and checked against
++  // pnpm-lock.yaml in prepare(), offline, instead of resolving it afresh from the registry.
++  const zoiStageDir = process.env.ZOI_T3CODE_STAGE_DIR;
++  if (zoiStageDir) {
++    yield* fs.copyFile(
++      path.join(zoiStageDir, "pnpm-lock.yaml"),
++      path.join(stageAppDir, "pnpm-lock.yaml"),
++    );
++  }
++  const installCommand = zoiStageDir
++    ? yield* resolveSpawnCommand("pnpm", ["install", "--prod", "--frozen-lockfile", "--offline"])
++    : yield* resolveSpawnCommand("vp", [...STAGE_INSTALL_ARGS]);
+   yield* runCommand(
+     ChildProcess.make(installCommand.command, installCommand.args, {
+       cwd: stageAppDir,

@@ -1,0 +1,5 @@
+# Upstream releases (the m17n project's Savannah downloads).
+[m17n-lib]
+source = "regex"
+url = "https://download.savannah.gnu.org/releases/m17n/"
+regex = 'm17n-lib-([\d.]+)\.tar\.gz'
