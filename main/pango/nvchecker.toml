@@ -1,0 +1,6 @@
+# Upstream releases (git tags; even minor versions are stable, and 1.90
+# and later are the unstable Pango 2 series).
+[pango]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/pango.git"
+include_regex = '1\.[1-8]?[02468]\.\d+'

@@ -1,14 +1,22 @@
 local version = ZOI.VERSION or "5.4"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
 local sha512 =
 	"a5813796779f7a09c4845b4d995296692d88ab8fe889c7c97b1f868dec4b6f9c426bcb18dd051a6f49e2275d553374103460c1b700e78c4db7dc7eafd4c55342"
 -- Release signing key (Mark J. Wielaard), listed in Arch Linux's validpgpkeys.
 local signing_key = "28FF4B30A88D5523A7E2CBA20376A15C6FFC11CD"
 
+-- As Rocky Linux builds it: with dwz (@core/dwz, find-debuginfo's
+-- --run-dwz; Arch Linux patches configure to do without it) and gdb
+-- (gdb-add-index, for find-debuginfo's --gdb-index) as dependencies, and
+-- upstream's whole test suite. Rocky's one patch (skipping --check-elf
+-- tests where eu-elflint fails) is in 5.4.
+
 metadata({
 	name = "debugedit",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "7",
 	debug = { sub_package = true },
 	description = "Tool to mangle source locations in .debug files",
 	website = "https://sourceware.org/debugedit/",
@@ -53,14 +61,14 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/autoconf",
-					"zoi:@core/automake",
+					-- configure requires dwz (find-debuginfo --run-dwz)
+					"zoi:@core/dwz",
 					"zoi:@core/elfutils",
 					"zoi:@core/gcc",
+					-- configure requires gdb-add-index
+					"zoi:@core/gdb",
 					"zoi:@core/help2man",
-					"zoi:@core/libtool",
 					"zoi:@core/make",
-					"zoi:@core/patch",
 					"zoi:@core/tar",
 					"zoi:@core/xxhash",
 					"zoi:@core/xz",
@@ -72,64 +80,55 @@ dependencies({
 		required = {
 			"zoi:@core/bash",
 			"zoi:@core/cpio",
+			-- find-debuginfo --run-dwz
+			"zoi:@core/dwz",
 			"zoi:@core/elfutils",
 			"zoi:@core/elfutils:libelf",
+			-- gdb-add-index, which find-debuginfo --gdb-index runs
+			"zoi:@core/gdb",
 			"zoi:@core/glibc",
 			"zoi:@core/xxhash",
 		},
 	},
 })
 
-local opts = { check = true, env = { VER = version } }
-
-function prepare()
-	-- The patches turn configure's hard errors on a missing dwz and a
-	-- missing gdb-add-index into warnings, so configure has to be
-	-- regenerated. Zoidberg has no gdb (Arch Linux makes debugedit depend
-	-- on it); find-debuginfo only runs gdb-add-index for --gdb-index and
-	-- reports its absence itself.
-	cmd(
-		[[
-		cd "debugedit-$VER"
-		patch -Np1 -i "$PKGLUADIR/patches/remove-dwz.patch"
-		patch -Np1 -i "$PKGLUADIR/patches/optional-gdb-add-index.patch"
-		autoreconf -fiv
-	]],
-		opts
-	)
-end
+local src = "debugedit-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "debugedit-$VER"
-		./configure --prefix=/usr
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	autotools.configure(src, {})
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		make -C "debugedit-$VER" DESTDIR="$ROOT" install
-	]],
-		opts
-	)
-
-	local src = "debugedit-" .. version
+	autotools.install(src)
 	zlicense(src .. "/COPYING3")
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYING.LIB")
 end
 
 function test()
-	cmd(
+	-- Upstream's test suite, as Rocky Linux runs it (which expects no
+	-- failures), with find-debuginfo's --gdb-index (gdb-add-index) and
+	-- --run-dwz (dwz) tests. Then the staged
+	-- debugedit lists the source files of a program built with debugging
+	-- information.
+	autotools.check(src)
+	sh.run(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/debugedit" --version
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		"$ROOT/usr/bin/debugedit" --version | grep -F "$VER"
+		grep -q 'gdb-add-index' "$ROOT/usr/bin/find-debuginfo"
+		grep -q 'dwz' "$ROOT/usr/bin/find-debuginfo"
+		w="$(mktemp -d "$PWD/debugedit-test.XXXXXX")"
+		cd "$w"
+		printf 'int main(void) { return 0; }\n' > zoi-prog.c
+		gcc -g -O0 zoi-prog.c -o zoi-prog
+		"$ROOT/usr/bin/debugedit" -l sources.list zoi-prog
+		tr '\0' '\n' < sources.list | grep -q 'zoi-prog\.c$'
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
-		{ check = true }
+		{ VER = version }
 	)
 	return true
 end
