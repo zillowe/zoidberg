@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags).
+[libxkbcommon]
+source = "github"
+github = "xkbcommon/libxkbcommon"
+use_max_tag = true
+include_regex = '^xkbcommon-\d+\.\d+\.\d+$'
+prefix = "xkbcommon-"
