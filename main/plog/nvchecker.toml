@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[plog]
+source = "github"
+github = "SergiusTheBest/plog"
+use_max_tag = true

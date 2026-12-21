@@ -1,0 +1,26 @@
+Install the `ld` link for gcc -B into /usr/lib/mold (next to
+mold-wrapper.so) instead of /usr/libexec/mold. From Arch Linux's mold
+package (no-libexec.patch, sha512
+e064ff28a7c42fa04482e213f49f077b99da6114384722e644e1774c3fc3c23921bb74da328584bd0d5135d72fd0306d58be93da91edb5ef93b3a82b31094577).
+
+--- a/install-mold.sh
++++ b/install-mold.sh
+@@ -16,16 +16,15 @@ fi
+ 
+ bindir="$DESTDIR$PREFIX/bin"
+ libdir="$DESTDIR$MOLD_LIBDIR/mold"
+-libexecdir="$DESTDIR$PREFIX/libexec/mold"
+ mandir="$DESTDIR$PREFIX/share/man/man1"
+ docdir="$DESTDIR$PREFIX/share/doc/mold"
+ 
+-install -d "$bindir" "$libdir" "$libexecdir" "$mandir" "$docdir"
++install -d "$bindir" "$libdir" "$mandir" "$docdir"
+ install -m 755 "$artifact_dir/mold" "$bindir"
+ install -m 755 "$artifact_dir/mold-wrapper.so" "$libdir"
+ install -m 644 "$srcdir/docs/mold.1" "$mandir"
+ install -m 644 "$srcdir/LICENSE" "$docdir"
+ 
+ ln -sf mold "$bindir/ld.mold"
+-ln -sf ../../bin/mold "$libexecdir/ld"
++ln -sf ../../bin/mold "$libdir/ld"
+ ln -sf mold.1 "$mandir/ld.mold.1"

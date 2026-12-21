@@ -1,0 +1,7 @@
+# The Droid fonts are retired upstream (Android replaced them with Roboto
+# and Noto): the snapshot does not change. Arch Linux's package is watched
+# for a new snapshot.
+[fonts-ttf-droid]
+source = "archpkg"
+archpkg = "ttf-droid"
+strip_release = true

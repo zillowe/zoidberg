@@ -1,0 +1,5 @@
+[utfcpp]
+source = "github"
+github = "nemtrif/utfcpp"
+use_max_tag = true
+prefix = "v"

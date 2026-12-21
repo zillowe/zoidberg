@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-filelock]
+source = "pypi"
+pypi = "filelock"

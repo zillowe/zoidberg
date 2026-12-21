@@ -1,0 +1,5 @@
+# Mozilla's Firefox ESR 140 releases (SpiderMonkey 140 ships in them).
+[gnome-js140]
+source = "regex"
+url = "https://archive.mozilla.org/pub/firefox/releases/"
+regex = '(140\.\d+\.\d+)esr/'

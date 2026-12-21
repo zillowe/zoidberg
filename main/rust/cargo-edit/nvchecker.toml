@@ -1,3 +1,3 @@
-[cargo-edit]
+[rust-cargo-edit]
 source = "cratesio"
 cratesio = "cargo-edit"

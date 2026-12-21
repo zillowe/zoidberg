@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[openpace]
+source = "github"
+github = "frankmorgner/openpace"
+use_latest_release = true

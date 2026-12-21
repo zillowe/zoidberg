@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[snappy]
+source = "github"
+github = "google/snappy"
+use_latest_release = true

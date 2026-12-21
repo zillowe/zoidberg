@@ -1,0 +1,8 @@
+# Upstream releases (GitHub; the 2.11.9x development releases are marked
+# as pre-releases, which Fedora and Alpine Linux ship).
+[libpinyin]
+source = "github"
+github = "libpinyin/libpinyin"
+use_max_tag = true
+include_regex = '^v?\d+\.\d+\.\d+$'
+prefix = "v"

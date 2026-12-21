@@ -1,0 +1,6 @@
+# Pinned at 10.24, the last release that is free for any use (later
+# releases are free for personal use only, and the author's site is gone).
+# Pinned, so the dashboard knows it is checked.
+[fonts-ttf-symbola]
+source = "manual"
+manual = "10.24"

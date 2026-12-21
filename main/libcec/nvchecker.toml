@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags, as libcec-8.1.7).
+[libcec]
+source = "github"
+github = "Pulse-Eight/libcec"
+use_max_tag = true
+prefix = "libcec-"

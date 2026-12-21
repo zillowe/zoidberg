@@ -8,7 +8,7 @@ metadata({
 	name = "lowdown",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A simple markdown translator",
 	website = "https://kristaps.bsd.lv/lowdown/",
@@ -54,6 +54,8 @@ dependencies({
 					"zoi:@core/bmake",
 					"zoi:@core/gcc",
 					"zoi:@core/libmd",
+					-- configure asks make for CC, AR and CFLAGS.
+					"zoi:@core/make",
 				},
 			},
 		},
@@ -74,8 +76,11 @@ function build()
 	cmd(
 		[[
 		cd "$TOP"
-		# As Arch Linux, with BSD make.
-		./configure PREFIX=/usr MANDIR=/usr/share/man
+		# As Arch Linux, with BSD make. configure takes CFLAGS from the
+		# environment but CPPFLAGS and LDFLAGS only as arguments (Arch
+		# edits LDFLAGS into Makefile.configure afterwards).
+		./configure PREFIX=/usr MANDIR=/usr/share/man \
+			CPPFLAGS="${CPPFLAGS:-}" LDFLAGS="${LDFLAGS:-}"
 		bmake
 	]],
 		opts
@@ -96,9 +101,38 @@ function package()
 end
 
 function test()
+	-- Upstream's regression suite (each output format against its expected
+	-- file), as Arch Linux's check() runs it; then the staged lowdown and a
+	-- program built against the staged library.
 	cmd(
 		[[
-		printf '# Hi\n' | LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/lowdown" -Tman -s | grep -q '^\.SH'
+		bmake -C "$TOP" regress
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		printf '# Hi\n' | "$ROOT/usr/bin/lowdown" -Tman -s | grep -q '^\.SH'
+		printf '*zoi*\n' | "$ROOT/usr/bin/lowdown" -Thtml | grep -qF '<em>zoi</em>'
+		test -f "$ROOT/usr/lib/pkgconfig/lowdown.pc"
+		w="$(mktemp -d "$PWD/lowdown-test.XXXXXX")"
+		cat > "$w/t.c" <<'C'
+#include <sys/queue.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <lowdown.h>
+int main(void)
+{
+	struct lowdown_opts opts;
+	char *out = NULL;
+	size_t outsz = 0;
+	memset(&opts, 0, sizeof(opts));
+	opts.type = LOWDOWN_HTML;
+	if (!lowdown_buf(&opts, "**zoi**", 7, &out, &outsz, NULL))
+		return 1;
+	return strstr(out, "<strong>zoi</strong>") ? 0 : 2;
+}
+C
+		gcc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -llowdown -lm
+		"$w/t"
+		rm -rf "$w"
 	]],
 		opts
 	)

@@ -135,6 +135,20 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/fd" --version]], opts)
+	-- The staged fd finds files by extension in a tree of its own, leaving
+	-- out what an .ignore file lists.
+	cmd(
+		[=[
+		F="$ROOT/usr/bin/fd"
+		"$F" --version | grep -qF "fd $VER"
+		w="$(mktemp -d "$PWD/fd-test.XXXXXX")"
+		mkdir -p "$w/sub"
+		touch "$w/zoi.rs" "$w/sub/berg.rs" "$w/notes.txt" "$w/skip.rs"
+		echo skip.rs > "$w/.ignore"
+		test "$("$F" -e rs . "$w" | sort)" = "$(printf '%s\n' "$w/sub/berg.rs" "$w/zoi.rs" | sort)"
+		rm -rf "$w"
+	]=],
+		opts
+	)
 	return true
 end

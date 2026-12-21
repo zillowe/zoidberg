@@ -129,6 +129,17 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/rust-analyzer" --version]], opts)
+	-- The staged rust-analyzer parses Rust source into its syntax tree.
+	cmd(
+		[=[
+		R="$ROOT/usr/bin/rust-analyzer"
+		"$R" --version | grep -q 'rust-analyzer'
+		printf 'fn zoi() -> u8 { 42 }\n' | "$R" parse > ra-test.txt
+		grep -q '^SOURCE_FILE' ra-test.txt
+		grep -q 'FN' ra-test.txt
+		rm -f ra-test.txt
+	]=],
+		opts
+	)
 	return true
 end

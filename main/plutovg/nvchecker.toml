@@ -1,0 +1,6 @@
+# Upstream releases (GitHub, tags as v1.3.3).
+[plutovg]
+source = "github"
+github = "sammycage/plutovg"
+use_latest_release = true
+prefix = "v"

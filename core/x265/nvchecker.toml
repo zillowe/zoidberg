@@ -1,0 +1,5 @@
+# Upstream releases (Bitbucket's git tags X.Y).
+[x265]
+source = "git"
+git = "https://bitbucket.org/multicoreware/x265_git.git"
+include_regex = '^\d+\.\d+(\.\d+)?$'

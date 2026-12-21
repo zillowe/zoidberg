@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[mold]
+source = "github"
+github = "rui314/mold"
+use_latest_release = true
+prefix = "v"

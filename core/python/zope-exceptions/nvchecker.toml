@@ -1,0 +1,3 @@
+[python-zope-exceptions]
+source = "pypi"
+pypi = "zope.exceptions"

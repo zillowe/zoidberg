@@ -1,0 +1,5 @@
+# Upstream releases (kernel.org's download directory).
+[pacrunner]
+source = "regex"
+url = "https://mirrors.edge.kernel.org/pub/linux/network/connman/"
+regex = 'pacrunner-([\d.]+)\.tar\.xz'

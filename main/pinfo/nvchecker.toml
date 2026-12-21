@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[pinfo]
+source = "git"
+git = "https://github.com/baszoetekouw/pinfo.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

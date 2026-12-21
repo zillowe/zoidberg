@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[openh264]
+source = "github"
+github = "cisco/openh264"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags, as v1.6.0).
+[recastnavigation]
+source = "github"
+github = "recastnavigation/recastnavigation"
+use_max_tag = true
+prefix = "v"
+include_regex = '^v\d+\.\d+\.\d+$'

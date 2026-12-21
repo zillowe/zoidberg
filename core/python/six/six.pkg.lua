@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "1.17.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "fcfa58b03877ac3ac00a4f85b5fea4fecb2a010244451aa95013637a0aa21529f3dcfe25c0a07c72da46da1fa12bc0c16b6c641c40c6ab2133e5b5cbb5a71e4b"
 -- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest.
 -- (Arch Linux builds the unsigned git tag; the sdist is the same release.)
@@ -59,38 +61,34 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "six-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "six-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "six-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("six-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
+	-- The packaged version, and its compatibility helpers and moved modules.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python -c "import six; print(six.__version__)"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('six') == sys.argv[1], version('six')
+import six
+from six.moves.urllib.parse import quote
+assert six.PY3
+assert quote("a b") == "a%20b"
+assert six.ensure_str(b"zoi") == "zoi" and six.ensure_binary("zoi") == b"zoi"
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

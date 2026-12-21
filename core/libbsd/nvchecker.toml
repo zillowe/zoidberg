@@ -1,0 +1,5 @@
+# Upstream releases (freedesktop.org's release directory).
+[libbsd]
+source = "regex"
+url = "https://libbsd.freedesktop.org/releases/"
+regex = 'libbsd-([\d.]+)\.tar\.xz'

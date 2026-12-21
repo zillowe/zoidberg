@@ -9,14 +9,14 @@ local sha512 =
 
 -- As Arch Linux's python-configobj and Rocky Linux's python3-configobj: a
 -- wheel built from the sdist and installed with installer.
--- Upstream's tests need pytest, which Zoidberg does not package yet; test()
--- imports and uses the module.
+-- test() runs upstream's tests as Arch Linux does (src/tests, against the
+-- staged package), then uses the module.
 
 metadata({
 	name = "configobj",
 	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Config file reading, writing and validation (INI files with nesting)",
 	website = "https://github.com/DiffSK/configobj",
 	git = "https://github.com/DiffSK/configobj",
@@ -68,6 +68,11 @@ dependencies({
 			"zoi:@core/python",
 		},
 	},
+	test = {
+		required = {
+			"zoi:@core/python/pytest",
+		},
+	},
 })
 
 local src = "configobj-" .. version
@@ -84,6 +89,16 @@ function package()
 end
 
 function test()
+	-- Upstream's tests (Arch Linux's check), against the staged package.
+	sh.run(
+		[[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
+		cd "$SRC"
+		python3 -m pytest -p no:cacheprovider src/tests
+	]],
+		{ SRC = src }
+	)
 	python.test_import({ "configobj" })
 	-- The module works, from the staged root.
 	sh.run([[

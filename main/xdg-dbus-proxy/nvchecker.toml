@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[xdg-dbus-proxy]
+source = "github"
+github = "flatpak/xdg-dbus-proxy"
+use_latest_release = true

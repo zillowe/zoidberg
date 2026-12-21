@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-jeepney]
+source = "pypi"
+pypi = "jeepney"

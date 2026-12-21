@@ -27,7 +27,7 @@ metadata({
 	name = "edk2-shell",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "The UEFI Shell from TianoCore EDK II",
 	website = "https://www.tianocore.org/",
 	git = "https://github.com/tianocore/edk2",

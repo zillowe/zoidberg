@@ -1,0 +1,13 @@
+name: update-desktop-database
+description: Updating the desktop file MIME type cache...
+platforms: ["linux"]
+trigger:
+  paths:
+    - "${usrroot}/usr/share/applications/*.desktop"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -x /usr/bin/update-desktop-database ]; then
+      /usr/bin/update-desktop-database --quiet
+    fi

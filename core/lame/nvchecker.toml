@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge).
+[lame]
+source = "sourceforge"
+sourceforge = "lame"

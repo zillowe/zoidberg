@@ -1,0 +1,6 @@
+# Upstream tags rarely (3.101 is the last tag): follow the repository's
+# latest commit, as Fedora does.
+[fonts-ttf-comfortaa]
+source = "git"
+git = "https://github.com/googlefonts/comfortaa"
+use_commit = true

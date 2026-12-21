@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[range-v3]
+source = "github"
+github = "ericniebler/range-v3"
+use_latest_release = true

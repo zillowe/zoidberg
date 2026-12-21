@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[cpputest]
+source = "github"
+github = "cpputest/cpputest"
+use_max_tag = true
+prefix = "v"

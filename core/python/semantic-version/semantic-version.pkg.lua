@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2.10.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "869a3901d4fc12acb285c94175011ed03dc00b35ab687c67dda458cffab5666cea21bc1b4bf75ef4edeb83b8080452a1c1470248eee54bbd269614a8cab132dc"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -55,39 +57,35 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "semantic_version-" .. version } }
+local src = "semantic_version-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("semantic_version-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/semantic_version-"$VER".dist-info/METADATA
+	-- The packaged version, and SemVer versions compared and matched against
+	-- a specification.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import semantic_version"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('semantic-version') == sys.argv[1], version('semantic-version')
+from semantic_version import SimpleSpec, Version
+assert Version("1.10.0") > Version("1.9.9")
+assert Version("1.0.0-rc.1") < Version("1.0.0")
+spec = SimpleSpec(">=1.36,<2")
+assert spec.match(Version("1.40.0")) and not spec.match(Version("2.0.0"))
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

@@ -1,0 +1,5 @@
+# Upstream releases (git tags).
+[gumbo-parser]
+source = "git"
+git = "https://codeberg.org/gumbo-parser/gumbo-parser.git"
+include_regex = '[\d.]+'

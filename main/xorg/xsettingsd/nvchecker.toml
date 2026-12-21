@@ -1,0 +1,7 @@
+# Upstream releases (Codeberg tags).
+[xorg-xsettingsd]
+source = "gitea"
+host = "codeberg.org"
+gitea = "derat/xsettingsd"
+use_max_tag = true
+prefix = "v"

@@ -8,7 +8,7 @@ metadata({
 	name = "squashfs-tools",
 	repo = "extra",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Tools for squashfs, a highly compressed read-only filesystem for Linux",
 	website = "https://github.com/plougher/squashfs-tools",

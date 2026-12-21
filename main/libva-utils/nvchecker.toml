@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[libva-utils]
+source = "github"
+github = "intel/libva-utils"
+use_latest_release = true

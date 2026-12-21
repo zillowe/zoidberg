@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-totem-pl-parser]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/totem-pl-parser"
+use_max_tag = true
+include_regex = '^\d+\.\d+\.\d+$'

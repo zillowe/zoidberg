@@ -1,0 +1,7 @@
+# x264 has no releases: the stable branch's commits (API.revision is set by
+# hand from version.sh).
+[x264]
+source = "git"
+git = "https://code.videolan.org/videolan/x264.git"
+branch = "stable"
+use_commit = true

@@ -1,0 +1,5 @@
+# Upstream releases (the m17n project's Savannah downloads).
+[libotf]
+source = "regex"
+url = "https://download.savannah.gnu.org/releases/m17n/"
+regex = 'libotf-([\d.]+)\.tar\.gz'

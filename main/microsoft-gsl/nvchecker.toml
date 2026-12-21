@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[microsoft-gsl]
+source = "github"
+github = "microsoft/GSL"
+use_latest_release = true
+prefix = "v"

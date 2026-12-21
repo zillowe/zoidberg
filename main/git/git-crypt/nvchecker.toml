@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags; upstream's tarballs are named after them).
+[git-git-crypt]
+source = "github"
+github = "AGWA/git-crypt"
+use_max_tag = true
+include_regex = '^\d+\.\d+\.\d+$'

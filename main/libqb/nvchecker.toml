@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[libqb]
+source = "github"
+github = "ClusterLabs/libqb"
+use_latest_release = true
+prefix = "v"

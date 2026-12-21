@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[highway]
+source = "github"
+github = "google/highway"
+use_latest_release = true

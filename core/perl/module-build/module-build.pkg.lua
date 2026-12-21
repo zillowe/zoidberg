@@ -7,7 +7,7 @@ metadata({
 	name = "module-build",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Build and install Perl modules",
 	website = "https://metacpan.org/dist/Module-Build",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

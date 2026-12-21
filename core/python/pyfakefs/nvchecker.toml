@@ -1,0 +1,3 @@
+[python-pyfakefs]
+source = "pypi"
+pypi = "pyfakefs"

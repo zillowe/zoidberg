@@ -1,0 +1,4 @@
+# Upstream releases (crates.io, where the source comes from).
+[git-delta]
+source = "cratesio"
+cratesio = "git-delta"

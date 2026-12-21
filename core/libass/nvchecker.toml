@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[libass]
+source = "github"
+github = "libass/libass"
+use_latest_release = true

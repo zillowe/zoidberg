@@ -1,0 +1,3 @@
+[python-jsonpath-ng]
+source = "pypi"
+pypi = "jsonpath-ng"

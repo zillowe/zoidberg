@@ -1,0 +1,5 @@
+# Unicode versions (the UCD directory listing).
+[unicode-character-database]
+source = "regex"
+url = "https://www.unicode.org/Public/"
+regex = 'href="(\d+\.\d+\.\d+)/"'

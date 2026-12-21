@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-scour]
+source = "pypi"
+pypi = "scour"

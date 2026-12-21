@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[sassc]
+source = "github"
+github = "sass/sassc"
+use_max_tag = true
+include_regex = '^\d+\.\d+\.\d+$'

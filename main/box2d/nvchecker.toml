@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[box2d]
+source = "github"
+github = "erincatto/box2d"
+use_max_tag = true
+prefix = "v"

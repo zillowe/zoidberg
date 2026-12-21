@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libtomcrypt]
+source = "github"
+github = "libtom/libtomcrypt"
+use_latest_release = true
+prefix = "v"

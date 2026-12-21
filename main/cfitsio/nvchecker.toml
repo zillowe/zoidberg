@@ -1,0 +1,7 @@
+# Upstream releases (git tags, as cfitsio-4.7.0).
+[cfitsio]
+source = "github"
+github = "HEASARC/cfitsio"
+use_max_tag = true
+include_regex = 'cfitsio-\d+\.\d+\.\d+'
+prefix = "cfitsio-"

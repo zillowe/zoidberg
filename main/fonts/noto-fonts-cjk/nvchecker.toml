@@ -1,0 +1,8 @@
+# Upstream's Noto Sans CJK releases (GitHub tags SansX.YYY); Noto Serif CJK
+# (SerifX.YYY, serif_version in the recipe) is released on its own.
+[fonts-noto-fonts-cjk]
+source = "github"
+github = "notofonts/noto-cjk"
+use_max_tag = true
+prefix = "Sans"
+include_regex = '^Sans\d+\.\d+$'

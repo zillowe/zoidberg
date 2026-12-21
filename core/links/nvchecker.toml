@@ -1,5 +1,5 @@
 # Upstream releases (download page).
 [links]
 source = "regex"
-url = "http://links.twibright.com/download.php"
+url = "https://links.twibright.com/download.php"
 regex = 'links-([\d.]+)\.tar\.(?:bz2|gz|xz)'

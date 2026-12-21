@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[cargo-c]
+source = "github"
+github = "lu-zero/cargo-c"
+use_latest_release = true
+prefix = "v"

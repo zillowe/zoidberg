@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[assimp]
+source = "github"
+github = "assimp/assimp"
+use_latest_release = true
+prefix = "v"

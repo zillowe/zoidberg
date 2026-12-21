@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[fonts-ttf-liberation]
+source = "github"
+github = "liberationfonts/liberation-fonts"
+use_latest_release = true

@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags, v<version>).
+[net-snmp]
+source = "github"
+github = "net-snmp/net-snmp"
+use_max_tag = true
+prefix = "v"
+exclude_regex = ".*(pre|rc).*"

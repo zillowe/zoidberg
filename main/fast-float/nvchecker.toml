@@ -1,0 +1,5 @@
+[fast-float]
+source = "github"
+github = "fastfloat/fast_float"
+use_latest_release = true
+prefix = "v"

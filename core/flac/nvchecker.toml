@@ -1,0 +1,5 @@
+# Upstream releases (Xiph.Org download directory).
+[flac]
+source = "regex"
+url = "https://downloads.xiph.org/releases/flac/"
+regex = 'flac-([\d.]+)\.tar\.xz'

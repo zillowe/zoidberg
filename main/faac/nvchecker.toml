@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags faac-X.Y).
+[faac]
+source = "github"
+github = "FreewareAdvancedAudio/faac"
+use_max_tag = true
+prefix = "faac-"

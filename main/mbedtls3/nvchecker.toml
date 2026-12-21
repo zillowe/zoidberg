@@ -1,0 +1,7 @@
+# Upstream releases on the 3.6 long-term support branch.
+[mbedtls3]
+source = "github"
+github = "Mbed-TLS/mbedtls"
+use_max_tag = true
+prefix = "mbedtls-"
+include_regex = 'mbedtls-3\.6\.\d+'

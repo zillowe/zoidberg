@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-mkfontscale]
+source = "regex"
+url = "https://xorg.freedesktop.org/archive/individual/app/"
+regex = 'mkfontscale-([\d.]+)\.tar\.xz'

@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags, as 0.29.0.gfm.14).
+[cmark-gfm]
+source = "github"
+github = "github/cmark-gfm"
+use_max_tag = true

@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "7.2.2"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "2de05c69d152a8582a4d8f1f02233cae5927baaa35f8797e4b0745f33e6b3c7239b9a54b719b0582b0b6c5b4bbc86d2e1e226c3e9854e4e5be9c5e349c704961"
 -- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest.
 -- (Arch Linux builds GitHub's archive of the release tag; the sdist is the
@@ -63,38 +65,37 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "psutil-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "psutil-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "psutil-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("psutil-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
+	-- The packaged version, and its compiled module reading this process and
+	-- the machine from /proc.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python -c "import psutil; print(psutil.__version__, psutil.cpu_count())"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('psutil') == sys.argv[1], version('psutil')
+import os
+import psutil
+p = psutil.Process(os.getpid())
+assert p.pid == os.getpid() and p.name()
+assert psutil.cpu_count() >= 1
+assert psutil.virtual_memory().total > 0
+assert os.getpid() in psutil.pids()
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

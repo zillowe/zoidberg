@@ -1,16 +1,23 @@
 local version = ZOI.VERSION or "1.53.0.1"
-local sha512 = "28885604d0be3567bdd49eae522a83d6b1b610e3880d5563211fa7f25cb30f111f7d15503a29bcba5868f287cdb2df28d1cfc31415dc0465249c4fdaa4f6dc91"
+local cmake = REQUIRE("cmake")
+local sh = REQUIRE("sh")
+local sha512 =
+	"28885604d0be3567bdd49eae522a83d6b1b610e3880d5563211fa7f25cb30f111f7d15503a29bcba5868f287cdb2df28d1cfc31415dc0465249c4fdaa4f6dc91"
 -- Upstream publishes no signatures. The release tarball (it bundles the
 -- lua-compat-5.3 headers luv builds with) is pinned by hash, which matches
 -- Arch Linux's PKGBUILD (sha256). Upstream versions are 1.53.0-1, written
 -- 1.53.0.1 here as in Arch.
 local upver = string.gsub(version, "%.(%d+)$", "-%1")
 
+-- As Arch Linux's libluv. Arch's Lua module packages from the same source
+-- (lua-luv, lua51-luv, ...) are not built. Upstream's tests need the Lua
+-- module (Arch runs none); test() embeds the staged library in LuaJIT.
+
 metadata({
 	name = "libluv",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Bare libuv bindings for Lua",
 	website = "https://github.com/luvit/luv",
@@ -59,6 +66,8 @@ dependencies({
 					"zoi:@core/libuv",
 					"zoi:@core/luajit",
 					"zoi:@core/ninja",
+					-- test() finds LuaJIT's flags with it
+					"zoi:@core/pkgconf",
 				},
 			},
 		},
@@ -71,48 +80,62 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { UPVER = upver } }
+local src = "luv-" .. upver
 
 function build()
-	-- Options follow Arch Linux's libluv: the shared library linked to the
-	-- system libuv and LuaJIT. Arch's Lua module packages from the same
-	-- source (lua-luv, lua51-luv...) are not built.
-	cmd(
-		[[
-		cmake -G Ninja \
-			-B build \
-			-DWITH_SHARED_LIBUV=ON \
-			-DLUA_BUILD_TYPE=System \
-			-DBUILD_MODULE=OFF \
-			-DBUILD_SHARED_LIBS=ON \
-			-DCMAKE_INSTALL_PREFIX=/usr \
-			"luv-$UPVER"
-		ninja -C build
-	]],
-		opts
-	)
+	-- Arch Linux's options: the shared library linked to the system libuv
+	-- and LuaJIT.
+	cmake.configure(src, "build", {
+		"-DWITH_SHARED_LIBUV=ON",
+		"-DLUA_BUILD_TYPE=System",
+		"-DBUILD_MODULE=OFF",
+		"-DBUILD_SHARED_LIBS=ON",
+	})
+	cmake.build("build")
 end
 
 function package()
-	cmd(
-		[[
-		DESTDIR="$ROOT" ninja -C build install
-	]],
-		opts
-	)
-
-	zlicense("luv-" .. upver .. "/LICENSE.txt")
+	cmake.install("build")
+	zlicense(src .. "/LICENSE.txt")
 end
 
 function test()
-	cmd(
-		[[
-		test -e "$ROOT/usr/lib/libluv.so"
-		test -e "$ROOT/usr/include/luv/luv.h"
-	]],
-		opts
-	)
+	-- A C program opens luv in a LuaJIT state; Lua code then runs a libuv
+	-- timer through it.
+	sh.run([[
+		test -f "$ROOT/usr/include/luv/luv.h"
+		w="$(mktemp -d "$PWD/luv-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <stdio.h>
+#include <lauxlib.h>
+#include <lualib.h>
+#include <luv/luv.h>
+int main(void)
+{
+	lua_State *L = luaL_newstate();
+	luaL_openlibs(L);
+	luaopen_luv(L);
+	lua_setglobal(L, "uv");
+	const char *code =
+		"local fired = false\n"
+		"local t = uv.new_timer()\n"
+		"t:start(10, 0, function() fired = true; t:close() end)\n"
+		"uv.run()\n"
+		"assert(fired)\n";
+	if (luaL_dostring(L, code)) {
+		fprintf(stderr, "%s\n", lua_tostring(L, -1));
+		return 1;
+	}
+	lua_close(L);
+	return 0;
+}
+C
+		gcc t.c -o t -I"$ROOT/usr/include" $(pkg-config --cflags luajit) \
+			-L"$ROOT/usr/lib" -lluv $(pkg-config --libs luajit) -luv
+		LD_LIBRARY_PATH="$ROOT/usr/lib" ./t
+		cd - >/dev/null
+		rm -rf "$w"
+	]])
 	return true
 end

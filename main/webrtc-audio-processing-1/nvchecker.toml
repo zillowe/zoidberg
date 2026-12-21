@@ -1,0 +1,5 @@
+# Upstream releases (freedesktop.org download directory), the 1.x series.
+[webrtc-audio-processing-1]
+source = "regex"
+url = "https://freedesktop.org/software/pulseaudio/webrtc-audio-processing/"
+regex = 'webrtc-audio-processing-(1\.[\d.]+)\.tar\.xz'

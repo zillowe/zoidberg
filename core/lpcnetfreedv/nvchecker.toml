@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[lpcnetfreedv]
+source = "github"
+github = "drowe67/LPCNet"
+use_max_tag = true
+prefix = "v"

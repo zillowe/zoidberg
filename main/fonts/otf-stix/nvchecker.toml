@@ -1,0 +1,6 @@
+# Upstream releases (GitHub, tags as v2.13b171).
+[fonts-otf-stix]
+source = "github"
+github = "stipub/stixfonts"
+use_max_tag = true
+prefix = "v"

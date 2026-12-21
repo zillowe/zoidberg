@@ -136,7 +136,24 @@ function package()
 end
 
 function test()
-	-- As Cargo runs it (`cargo upgrade`), with the staged binary first on PATH.
-	cmd([[PATH="$ROOT/usr/bin:$PATH" cargo upgrade --version]], opts)
+	-- As Cargo runs it, with the staged binaries first on PATH: in a crate of
+	-- its own, set-version bumps the version in Cargo.toml.
+	cmd(
+		[=[
+		export CARGO_HOME="$(mktemp -d "$PWD/cargo-home.XXXXXX")"
+		w="$(mktemp -d "$PWD/crate-test.XXXXXX")"
+		mkdir -p "$w/zoi/src"
+		printf '[package]\nname = "zoi"\nversion = "0.1.0"\nedition = "2021"\n' > "$w/zoi/Cargo.toml"
+		printf 'fn main() {}\n' > "$w/zoi/src/main.rs"
+		cd "$w/zoi"
+		export PATH="$ROOT/usr/bin:$PATH"
+		cargo upgrade --version | grep -qF "$VER"
+		cargo set-version 0.2.0
+		grep -qx 'version = "0.2.0"' Cargo.toml
+		cd - >/dev/null
+		rm -rf "$w" "$CARGO_HOME"
+	]=],
+		opts
+	)
 	return true
 end

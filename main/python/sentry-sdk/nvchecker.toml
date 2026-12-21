@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-sentry-sdk]
+source = "pypi"
+pypi = "sentry-sdk"

@@ -1,3 +1,3 @@
-[commonmark]
+[python-commonmark]
 source = "pypi"
 pypi = "commonmark"

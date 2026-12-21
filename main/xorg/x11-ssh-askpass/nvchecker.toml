@@ -1,0 +1,5 @@
+# Upstream releases (dormant since 2001).
+[xorg-x11-ssh-askpass]
+source = "regex"
+url = "https://www.jmknoble.net/software/x11-ssh-askpass/"
+regex = 'x11-ssh-askpass-([\d.]+)\.tar\.gz'

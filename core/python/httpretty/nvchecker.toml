@@ -1,0 +1,3 @@
+[python-httpretty]
+source = "pypi"
+pypi = "httpretty"

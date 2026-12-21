@@ -1,0 +1,6 @@
+# Upstream's monthly releases (GitHub tags noto-monthly-release-YYYY.MM.DD).
+[fonts-noto-fonts]
+source = "github"
+github = "notofonts/notofonts.github.io"
+use_max_tag = true
+prefix = "noto-monthly-release-"

@@ -1,0 +1,3 @@
+[python-networkx]
+source = "pypi"
+pypi = "networkx"

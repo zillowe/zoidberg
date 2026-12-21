@@ -1,0 +1,6 @@
+# Upstream development (commits on master; Alpine Linux and Debian build a
+# snapshot).
+[foma]
+source = "git"
+git = "https://github.com/mhulden/foma.git"
+use_commit = true

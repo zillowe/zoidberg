@@ -1,0 +1,6 @@
+# Upstream's release tags (libssh-X.Y.Z).
+[libssh]
+source = "git"
+git = "https://git.libssh.org/projects/libssh.git"
+include_regex = '^libssh-\d+\.\d+\.\d+$'
+prefix = "libssh-"

@@ -1,0 +1,5 @@
+# Upstream's latest commit (the 2020 re-release is not tagged).
+[fonts-ttf-caladea]
+source = "git"
+git = "https://github.com/huertatipografica/Caladea"
+use_commit = true
