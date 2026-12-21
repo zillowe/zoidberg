@@ -1,0 +1,23 @@
+Arch Linux's patch for xmlsec 1.3.13 in VGAuth's SAML code: include
+xmlsec/dl.h and pass an xmlChar string to xmlSecCryptoDLLoadLibrary().
+Origin: https://gitlab.archlinux.org/archlinux/packaging/packages/open-vm-tools/-/blob/main/open-vm-tools-xmlsec-1.3.13.patch
+
+--- open-vm-tools/open-vm-tools/vgauth/serviceImpl/saml-xmlsec1.c	2026-11-04 19:44:07.000000000 +0100
++++ open-vm-tools/open-vm-tools/vgauth/serviceImpl/saml-xmlsec1.c.new	2026-11-04 20:02:39.861307211 +0100
+@@ -39,6 +39,7 @@
+ #include <xmlsec/templates.h>
+ #include <xmlsec/crypto.h>
+ #include <xmlsec/errors.h>
++#include <xmlsec/dl.h>
+ 
+ #include <glib.h>
+ 
+@@ -413,7 +414,7 @@
+      * Load the openssl crypto engine if we are supporting dynamic
+      * loading for xmlsec-crypto libraries.
+      */
+-    if(xmlSecCryptoDLLoadLibrary("openssl") < 0) {
++    if(xmlSecCryptoDLLoadLibrary(BAD_CAST "openssl") < 0) {
+         g_warning("Error: unable to load openssl xmlsec-crypto library.\n "
+                   "Make sure that you have xmlsec1-openssl installed and\n"
+                   "check shared libraries path\n"

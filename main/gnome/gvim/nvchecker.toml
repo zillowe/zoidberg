@@ -1,0 +1,6 @@
+# Upstream releases (git tags); keep in step with @core/vim.
+[gnome-gvim]
+source = "git"
+git = "https://github.com/vim/vim.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[libayatana-appindicator]
+source = "github"
+github = "AyatanaIndicators/libayatana-appindicator"
+use_max_tag = true
