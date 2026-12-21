@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[libheif]
+source = "github"
+github = "strukturag/libheif"
+use_latest_release = true
+prefix = "v"

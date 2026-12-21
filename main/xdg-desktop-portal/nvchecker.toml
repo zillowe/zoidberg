@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[xdg-desktop-portal]
+source = "github"
+github = "flatpak/xdg-desktop-portal"
+use_latest_release = true
