@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[ibus-typing-booster]
+source = "github"
+github = "mike-fabian/ibus-typing-booster"
+use_latest_release = true

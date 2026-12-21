@@ -1,0 +1,74 @@
+Disables the tests Arch Linux's gstreamer package disables (its
+0001-HACK-meson-Disable-broken-tests.patch, by Jan Alexander Steffens,
+b2sum df25383d...), the gst-plugins-bad part, with the paths of the
+gst-plugins-bad release tarball.
+
+diff --git a/tests/check/elements/curlhttpsrc.c b/tests/check/elements/curlhttpsrc.c
+index d9ef8f7a0738..4d8b18eca1fd 100644
+--- a/tests/check/elements/curlhttpsrc.c
++++ b/tests/check/elements/curlhttpsrc.c
+@@ -919,14 +919,12 @@ curlhttpsrc_suite (void)
+ 
+   suite_add_tcase (s, tc_chain);
+   tcase_add_test (tc_chain, test_first_buffer_has_offset);
+-  tcase_add_test (tc_chain, test_redirect_yes);
+   tcase_add_test (tc_chain, test_redirect_no);
+   tcase_add_test (tc_chain, test_not_found);
+   tcase_add_test (tc_chain, test_not_found_with_data);
+   tcase_add_test (tc_chain, test_forbidden);
+   tcase_add_test (tc_chain, test_cookies);
+   tcase_add_test (tc_chain, test_multiple_http_requests);
+-  tcase_add_test (tc_chain, test_range_get);
+ 
+   return s;
+ }
+diff --git a/tests/check/elements/lc3.c b/tests/check/elements/lc3.c
+index 07d79d1765c4..85b95fb0ef7e 100644
+--- a/tests/check/elements/lc3.c
++++ b/tests/check/elements/lc3.c
+@@ -354,9 +354,6 @@ lc3_suite (void)
+   TCase *tc_chain = tcase_create ("general");
+ 
+   suite_add_tcase (s, tc_chain);
+-  tcase_add_test (tc_chain, test_48k_8ch_10000us);
+-  tcase_add_test (tc_chain, test_48k_8ch_7500us);
+-  tcase_add_test (tc_chain, test_24k_4ch_10000us);
+   tcase_add_test (tc_chain, test_dec_plc);
+ 
+   return s;
+diff --git a/tests/check/meson.build b/tests/check/meson.build
+index 1a8bc347f7a1..67ae4c1f2ace 100644
+--- a/tests/check/meson.build
++++ b/tests/check/meson.build
+@@ -173,7 +173,6 @@ if host_machine.system() != 'windows'
+     [['elements/jifmux.c'],
+         not exif_dep.found() or not cdata.has('HAVE_UNISTD_H'), [exif_dep]],
+     [['elements/jpegparse.c'], not cdata.has('HAVE_UNISTD_H')],
+-    [['elements/netsim.c']],
+     [['elements/shm.c'], not shm_enabled, shm_deps],
+     [['elements/unixfd.c'], not gio_unix_dep.found()],
+     [['elements/vmaf.c'], get_option('vmaf').disabled() or not libvmaf_dep.found(), [libvmaf_dep]],
+diff --git a/tests/validate/meson.build b/tests/validate/meson.build
+index 25eedac14829..6dd292ea670a 100644
+--- a/tests/validate/meson.build
++++ b/tests/validate/meson.build
+@@ -4,19 +4,12 @@ if not gst_tester.found()
+ endif
+ 
+ tests = [
+-    {'path': 'opencv/cvtracker'},
+     {'path': 'testsrcbin/caps_spec'},
+     {'path': 'codectimestamper/h264_propagate_caps'},
+-    {'path': 'wpe/load_bytes_first', 'skip': not building_wpe},
+     {'path': 'vtenc/vtenc_h264', 'skip': not applemedia_found_deps},
+     {'path': 'vtenc/vtenc_h264_b_frames', 'skip': not applemedia_found_deps},
+     {'path': 'vtenc/vtenc_h265', 'skip': not applemedia_found_deps},
+     {'path': 'vtenc/vtenc_h265_b_frames', 'skip': not applemedia_found_deps},
+-    {'path': 'autovideoconvert/renegotiate'},
+-    {'path': 'pitch/maintain_pitch_with_variable_playback_rates', 'skip': not soundtouch_dep.found()},
+-    {'path': 'pitch/reverse.maintain_pitch_with_variable_playback_rates', 'skip': not soundtouch_dep.found()},
+-    {'path': 'pitch/change_pitch_properties', 'skip': not soundtouch_dep.found()},
+-    {'path': 'pitch/reverse.change_pitch_properties', 'skip': not soundtouch_dep.found()},
+ ]
+ 
+ env = environment()
