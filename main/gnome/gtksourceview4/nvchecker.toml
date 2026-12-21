@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags): the 4.8 series (API 4).
+[gnome-gtksourceview4]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/gtksourceview"
+use_max_tag = true
+include_regex = '^4\.8\.\d+$'
