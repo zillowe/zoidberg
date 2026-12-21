@@ -1,0 +1,6 @@
+# Upstream releases (GitLab tags).
+[libosinfo]
+source = "gitlab"
+gitlab = "libosinfo/libosinfo"
+use_max_tag = true
+prefix = "v"
