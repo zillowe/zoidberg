@@ -1,0 +1,5 @@
+# GNU releases.
+[source-highlight]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/src-highlite/"
+regex = 'source-highlight-([\d.]+)\.tar\.gz'
