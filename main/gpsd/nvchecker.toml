@@ -1,0 +1,5 @@
+# Upstream releases (the Savannah download directory).
+[gpsd]
+source = "regex"
+url = "https://download-mirror.savannah.gnu.org/releases/gpsd/"
+regex = 'gpsd-([\d.]+)\.tar\.gz'
