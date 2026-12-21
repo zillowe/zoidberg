@@ -10,7 +10,7 @@ metadata({
 	name = "zlib",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Compression library implementing the deflate compression method found in gzip and PKZIP",
 	website = "https://www.zlib.net/",
