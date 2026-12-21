@@ -137,10 +137,9 @@
       }
     },
     "@core/attr": {
-      "version": "2.6.0-4",
+      "version": "2.6.0-5",
       "subs": {
-        "": [
-          "attr.1",
+        "dev": [
           "attr_get.3",
           "attr_getf.3",
           "attr_list.3",
@@ -150,7 +149,11 @@
           "attr_remove.3",
           "attr_removef.3",
           "attr_set.3",
-          "attr_setf.3",
+          "attr_setf.3"
+        ],
+        "libs": [],
+        "main": [
+          "attr.1",
           "getfattr.1",
           "setfattr.1"
         ]
@@ -1847,7 +1850,7 @@
       }
     },
     "@core/expat": {
-      "version": "2.11.0-1",
+      "version": "2.11.0-2",
       "subs": {
         "": [
           "xmlwf.1"
@@ -6919,6 +6922,12 @@
         "": [
           "secret-tool.1"
         ]
+      }
+    },
+    "@core/libsodium": {
+      "version": "1.0.22-1",
+      "subs": {
+        "": []
       }
     },
     "@core/libsonic": {
@@ -29678,6 +29687,12 @@
     },
     "@main/pnpm": {
       "version": "12.29.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/publicsuffix-list": {
+      "version": "20261204.1400-1",
       "subs": {
         "": []
       }

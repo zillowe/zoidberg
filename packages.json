@@ -9285,7 +9285,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/vim"
+        ]
       },
       "license": "MIT",
       "website": "https://github.com/json-c/json-c",
