@@ -45,8 +45,11 @@ variables:
   - |
     # CHANGED_SINCE (a commit, set when running a pipeline by hand) builds what
     # changed since then, such as the packages of a push whose pipeline failed.
+    # CHANGED_UNTIL (a later commit, optional) ends that range early: only the
+    # recipes changed between the two are built, from the current tree (a
+    # rebuild in parts that each fit the job limit).
     if [ -n "${CHANGED_SINCE:-}" ]; then
-      CHANGED_FILES=$(git diff --name-only "$CHANGED_SINCE" "$CI_COMMIT_SHA" -- '*.pkg.lua')
+      CHANGED_FILES=$(git diff --name-only "$CHANGED_SINCE" "${CHANGED_UNTIL:-$CI_COMMIT_SHA}" -- '*.pkg.lua')
     elif [ "$CI_COMMIT_BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
       CHANGED_FILES=$(find . -name "*.pkg.lua" -not -path "*/.*")
     else
@@ -156,6 +159,84 @@ registry-index:
         if [ ! -d index ]; then echo "No registry index to publish."; exit 0; fi
         git add index
         if git diff --cached --quiet; then echo "Registry index unchanged."; exit 0; fi
+        git commit -S -m "Security: Update metadata index [skip ci]"
+        if git push origin "HEAD:$CI_DEFAULT_BRANCH"; then exit 0; fi
+        echo "Push rejected (attempt $ATTEMPT), retrying on the new head..."
+      done
+      exit 1
+
+# ── AppStream catalog ──
+#
+# What GNOME Software and KDE Discover show of this registry: AppStream
+# catalog data (names, summaries, icons, screenshots, categories) for every
+# application, font, codec and add-on its packages ship MetaInfo for.
+# scripts/appstream-catalog.sh composes it with `appstreamcli
+# compose` (main/appstream's compose sub-package) from the unpacked
+# linux-amd64 archives, origin "zoidberg" (the registry's handle, which Zoi
+# requires), each component's <pkgname> being the package as zoid's
+# PackageKit backend names it: the package name, or name:sub when the files
+# are in a sub-package's archive. Only archives whose hash changed since the
+# last catalog are composed again (appstream/catalog.json records which
+# archive each package's components came from); the rest are reused.
+#
+# The catalog (<origin>-<digest>.xml.gz) and its icons
+# (<origin>-icons-<digest>.tar.gz, <size>/<file>.png) are uploaded as
+# generic package zoi-appstream/<digest>/; appstream/catalog.json, committed
+# here like index/, names them with their SHA-512 and size, so the registry's
+# signature covers them. `zoi sync` (run as root, or by zoid) installs them
+# as /var/lib/swcatalog/xml/zoi-zoidberg.xml.gz and
+# /var/lib/swcatalog/icons/zoidberg/ and refreshes AppStream's cache. See
+# docs/repositories.mdx in Zoi.
+#
+# Runs after registry-index, whose index (archive hashes, file lists) it
+# reads. Never fails the pipeline; the next run catches up. Composing every
+# application from scratch (no previous catalog, or REFRESH_APPSTREAM=1 on
+# a pipeline run by hand) downloads every such archive, hence the timeout.
+appstream-catalog:
+  stage: publish
+  image: $PARLEX_IMAGE
+  needs:
+    - job: registry-index
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: always
+  allow_failure: true
+  timeout: 3h
+  before_script:
+    - *common_before_script
+  script:
+    - |
+      git config --global user.email "contact@zillowe.qzz.io"
+      git config --global user.name "ZSA Registrar Bot"
+      if [ -n "$GPG_PRIVATE_KEY" ]; then
+        mkdir -p ~/.gnupg; chmod 700 ~/.gnupg
+        echo "allow-loopback-pinentry" > ~/.gnupg/gpg-agent.conf
+        echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --import
+        gpgconf --kill gpg-agent
+        GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep '^sec' | cut -d: -f5 | head -n 1)
+        if [ -n "$GPG_KEY_ID" ]; then git config --global user.signingkey "$GPG_KEY_ID"; fi
+        if [ -n "$GPG_PASSWORD" ]; then
+          GPG_PASS=$(echo "$GPG_PASSWORD" | base32 -d); export GPG_PASS
+          printf '#!/bin/sh\nexec gpg --batch --passphrase "$GPG_PASS" --pinentry-mode loopback "$@"\n' > /tmp/git-gpg-wrapper
+          chmod +x /tmp/git-gpg-wrapper
+          git config --global gpg.program /tmp/git-gpg-wrapper
+        fi
+      fi
+      git remote set-url origin "https://oauth2:${PROJECT_ACCESS_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+      # The index registry-index just pushed.
+      git fetch origin "refs/heads/$CI_DEFAULT_BRANCH"
+      git checkout -f -B "$CI_DEFAULT_BRANCH" "origin/$CI_DEFAULT_BRANCH"
+      if [ "${REFRESH_APPSTREAM:-}" = "1" ]; then rm -f appstream/catalog.json; fi
+      sh scripts/appstream-catalog.sh
+      if [ ! -f appstream/catalog.json ]; then echo "No AppStream catalog to publish."; exit 0; fi
+      # Composed once; a rejected push only commits it again on the new head.
+      POINTER=$(mktemp); cp appstream/catalog.json "$POINTER"
+      for ATTEMPT in 1 2 3; do
+        git fetch origin "refs/heads/$CI_DEFAULT_BRANCH"
+        git checkout -f -B "$CI_DEFAULT_BRANCH" "origin/$CI_DEFAULT_BRANCH"
+        mkdir -p appstream; cp "$POINTER" appstream/catalog.json
+        git add appstream
+        if git diff --cached --quiet; then echo "AppStream catalog unchanged."; exit 0; fi
         git commit -S -m "Security: Update metadata index [skip ci]"
         if git push origin "HEAD:$CI_DEFAULT_BRANCH"; then exit 0; fi
         echo "Push rejected (attempt $ATTEMPT), retrying on the new head..."
@@ -398,6 +479,13 @@ generate-child:
         if [ ! -f "$PKG_FILE" ]; then continue; fi
 
         PKG_JSON=$(zoi package inspect "$PKG_FILE" --json)
+        # Recipe-only packages (zpa = false, e.g. a licence that forbids
+        # redistributing them) are never built or published: zoi install
+        # builds them on the user's machine.
+        if [ "$(echo "$PKG_JSON" | jq -r '.zpa == false')" = true ]; then
+          echo "Skipping $PKG_FILE: built locally by zoi install, never published"
+          continue
+        fi
         PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")
         PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")
         PKG_ID=$(echo "$PKG_REPO-$PKG_NAME" | tr '/' '-')
@@ -429,6 +517,10 @@ generate-child:
           ARCH=${TARGET#linux-}
           CI_TAG=$(echo "$PKG_JSON" | jq -r ".ci.tags[\"$TARGET\"] // .ci.tags[\"linux\"] // empty")
           TAG="${CI_TAG:-saas-linux-small-$ARCH}"
+          # A recipe's ci.timeout ("4h") for builds longer than .linux-build's
+          # (the runner's own maximum still applies). Only GitLab duration
+          # characters are let through into the YAML.
+          CI_TIMEOUT=$(echo "$PKG_JSON" | jq -r '.ci.timeout // empty' | tr -cd '0-9a-z ')
           for ENTRY in $CHANNELS; do
             CHANNEL=${ENTRY%%=*}
             CVER=${ENTRY#*=}
@@ -455,7 +547,11 @@ generate-child:
               "    ZOI_BUILD_PLATFORM: \"$TARGET\"" \
               "    PKG_VERSION: \"$CVER\"" \
               "    PKG_VERSION_OVERRIDE: \"$OVERRIDE\"" \
-              "" >> generated/child.yml
+              >> generated/child.yml
+            if [ -n "$CI_TIMEOUT" ]; then
+              printf '  timeout: %s\n' "$CI_TIMEOUT" >> generated/child.yml
+            fi
+            printf '\n' >> generated/child.yml
           done
         done
 
