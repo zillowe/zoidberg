@@ -1,0 +1,5 @@
+# Upstream releases (git tags; even minor versions are stable).
+[gupnp-igd]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/gupnp-igd.git"
+include_regex = '\d+\.\d*[02468]\.\d+'
