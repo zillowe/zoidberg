@@ -1,0 +1,5 @@
+# Upstream releases (linuxtv.org's download directory).
+[v4l-utils]
+source = "regex"
+url = "https://linuxtv.org/downloads/v4l-utils/"
+regex = 'v4l-utils-([\d.]+)\.tar\.xz'

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[kde-qcoro]
+source = "github"
+github = "danvratil/qcoro"
+use_latest_release = true
+prefix = "v"

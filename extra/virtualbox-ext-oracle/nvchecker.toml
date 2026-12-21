@@ -1,0 +1,6 @@
+# Oracle's releases (the latest stable release VirtualBox names); the
+# Extension Pack follows @extra/virtualbox's version.
+[virtualbox-ext-oracle]
+source = "regex"
+url = "https://download.virtualbox.org/virtualbox/LATEST-STABLE.TXT"
+regex = '(\d+\.\d+\.\d+)'
