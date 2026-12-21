@@ -9,7 +9,7 @@ metadata({
 	name = "tpm2-tools",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Trusted Platform Module 2.0 tools based on tpm2-tss",
 	website = "https://github.com/tpm2-software/tpm2-tools",
@@ -60,6 +60,16 @@ dependencies({
 					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/tpm2-tss",
+					-- what configure requires for --enable-unit (Arch
+					-- Linux's checkdepends): CMocka, expect, ss, swtpm,
+					-- tpm2-abrmd, libuuid and xxd
+					"zoi:@core/cmocka",
+					"zoi:@core/expect",
+					"zoi:@core/iproute2",
+					"zoi:@core/swtpm",
+					"zoi:@core/util-linux:libs",
+					"zoi:@core/vim",
+					"zoi:@main/tpm2-abrmd",
 				},
 			},
 		},
@@ -86,6 +96,9 @@ function prepare()
 		[[
 		cd "tpm2-tools-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/0001-include-openssl-err-h.patch"
+		# As Arch Linux: two FAPI tests that fail upstream
+		# (tpm2-software/tpm2-tools#3606).
+		rm -f test/integration/fapi/fapi-sign-verify.sh test/integration/fapi/fapi-sign-verify_ecc.sh
 	]],
 		opts
 	)
@@ -93,13 +106,12 @@ end
 
 function build()
 	-- As Arch Linux's PKGBUILD (efivar made required, for tpm2_eventlog's
-	-- UEFI variable printing), except --enable-unit: the unit tests need
-	-- CMocka and the integration tests a software TPM (swtpm, tpm2-abrmd),
-	-- which Zoidberg lacks. Arch also disables LTO for those tests.
+	-- UEFI variable printing), with the unit and integration tests
+	-- (--enable-unit), which run against swtpm through tpm2-abrmd.
 	cmd(
 		[[
 		cd "tpm2-tools-$VER"
-		./configure --prefix=/usr --with-efivar=yes
+		./configure --prefix=/usr --with-efivar=yes --enable-unit
 		make
 	]],
 		opts
@@ -113,9 +125,11 @@ function package()
 end
 
 function test()
-	-- Talking to a TPM needs one; the version and the links do not.
+	-- Upstream's unit and integration tests (Arch Linux's check(), on
+	-- swtpm); then the staged version and links.
 	cmd(
 		[[
+		make -k -C "tpm2-tools-$VER" check || { cat "tpm2-tools-$VER"/test-suite.log; exit 1; }
 		"$ROOT/usr/bin/tpm2" --version | grep -F "$VER"
 		for tool in tpm2_getrandom tpm2_pcrread tpm2_createprimary tpm2_eventlog; do
 			test -L "$ROOT/usr/bin/$tool"

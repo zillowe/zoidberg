@@ -1,0 +1,8 @@
+# Upstream's stable releases (GitHub tags release-2.<even>.N; odd minor
+# versions are development snapshots).
+[sdl2-compat]
+source = "github"
+github = "libsdl-org/sdl2-compat"
+use_max_tag = true
+include_regex = '^release-2\.\d*[02468]\.\d+$'
+prefix = "release-"

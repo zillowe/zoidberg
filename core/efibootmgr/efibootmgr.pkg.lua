@@ -1,15 +1,20 @@
 local version = ZOI.VERSION or "18"
+local sh = REQUIRE("sh")
 local sha512 =
 	"59112a3da3bad782ae893e1390f5a371474392f9779a2769a9d56335760b611b5330fe57b46e8d858d237786230162a0947261769c02c960549be6c1f6a5f4a6"
 -- Upstream signs its git tags but not the release tarball. Its contents were
 -- checked to be identical to the tag archive (verified against Gentoo's
 -- Manifest), apart from the generated efibootmgr.spec.
 
+-- As Arch Linux builds it, with Parlex's EFI directory name (EFIDIR, the
+-- default loader path's \EFI\<name>). Upstream has no test suite, and
+-- efibootmgr needs EFI variables to run.
+
 metadata({
 	name = "efibootmgr",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "Linux user-space application to modify the EFI Boot Manager",
 	website = "https://github.com/rhboot/efibootmgr",
@@ -70,26 +75,20 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version } }
+local src = "efibootmgr-" .. version
 
 function build()
-	cmd(
-		[[
-		make libdir=/usr/lib sbindir=/usr/bin EFIDIR=parlex -C "efibootmgr-$VER" -j"$(nproc)"
-	]],
-		opts
+	sh.run(
+		[[make -C "$SRC" -j"$(nproc)" libdir=/usr/lib sbindir=/usr/bin EFIDIR=parlex]],
+		{ SRC = src }
 	)
 end
 
 function package()
-	cmd(
-		[[
-		make DESTDIR="$ROOT" libdir=/usr/lib sbindir=/usr/bin EFIDIR=parlex install -C "efibootmgr-$VER"
-	]],
-		opts
+	sh.run(
+		[[make -C "$SRC" DESTDIR="$ROOT" libdir=/usr/lib sbindir=/usr/bin EFIDIR=parlex install]],
+		{ SRC = src }
 	)
-
-	local src = "efibootmgr-" .. version
 	zlicense(src .. "/COPYING")
 	zdoc(src .. "/AUTHORS")
 	zdoc(src .. "/README")
@@ -98,12 +97,17 @@ function package()
 end
 
 function test()
-	-- efibootmgr needs EFI variables to run.
-	cmd(
+	-- efibootmgr needs EFI variables to run: its version, its EFI
+	-- directory built in, and its manual pages.
+	sh.run(
 		[[
-		test -x "$ROOT/usr/bin/efibootmgr"
+		b="$ROOT/usr/bin/efibootmgr"
+		"$b" --version | grep -F "version $VER"
+		strings "$b" | grep -qF '\EFI\parlex\grub.efi'
+		test -f "$ROOT/usr/share/man/man8/efibootmgr.8"
+		test -x "$ROOT/usr/bin/efibootdump"
 	]],
-		{ check = true }
+		{ VER = version }
 	)
 	return true
 end
