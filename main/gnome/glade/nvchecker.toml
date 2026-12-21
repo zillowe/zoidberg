@@ -1,0 +1,10 @@
+# Upstream releases (GNOME GitLab tags, GLADE_3_40_0 style; even minor
+# versions are stable). The project is archived.
+[gnome-glade]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "Archive/glade"
+use_max_tag = true
+include_regex = '^GLADE_\d+_\d*[02468]_\d+$'
+from_pattern = 'GLADE_(\d+)_(\d+)_(\d+)'
+to_pattern = '\1.\2.\3'
