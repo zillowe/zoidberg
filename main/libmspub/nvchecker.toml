@@ -1,0 +1,5 @@
+# Upstream releases (The Document Foundation's source directory).
+[libmspub]
+source = "regex"
+url = "https://dev-www.libreoffice.org/src/libmspub/"
+regex = 'libmspub-([\d.]+)\.tar\.xz'

@@ -1,0 +1,5 @@
+# Upstream releases (freedesktop.org release directory).
+[colord]
+source = "regex"
+url = "https://www.freedesktop.org/software/colord/releases/"
+regex = 'colord-([\d.]+)\.tar\.xz'

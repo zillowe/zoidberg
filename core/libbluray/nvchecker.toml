@@ -1,0 +1,5 @@
+# Upstream releases (VideoLAN's download directory).
+[libbluray]
+source = "regex"
+url = "https://download.videolan.org/pub/videolan/libbluray/"
+regex = '(\d+\.\d+\.\d+)/'

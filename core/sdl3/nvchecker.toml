@@ -1,0 +1,8 @@
+# Upstream's stable releases (GitHub tags release-3.<even>.N; odd minor
+# versions are development snapshots).
+[sdl3]
+source = "github"
+github = "libsdl-org/SDL"
+use_max_tag = true
+include_regex = '^release-3\.\d*[02468]\.\d+$'
+prefix = "release-"

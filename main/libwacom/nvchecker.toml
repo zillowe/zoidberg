@@ -1,0 +1,6 @@
+# Upstream releases (GitHub, tagged libwacom-X.Y).
+[libwacom]
+source = "github"
+github = "linuxwacom/libwacom"
+use_max_tag = true
+prefix = "libwacom-"
