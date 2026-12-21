@@ -125,11 +125,23 @@ function package()
 end
 
 function test()
+	-- Upstream's tests, as Arch Linux's check() runs them; then the staged
+	-- xz compresses and restores data in the .xz and .lzma formats and
+	-- tests the integrity of the result.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/xz" --version
+		make -C "xz-$VER" check
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		X="$ROOT/usr/bin/xz"
+		"$X" --version | grep -qF "$VER"
+		seq 1 20000 > xz-test.txt
+		"$X" -9 -k -c xz-test.txt > xz-test.txt.xz
+		"$X" -t xz-test.txt.xz
+		"$X" -dc xz-test.txt.xz | cmp - xz-test.txt
+		"$X" --format=lzma -c xz-test.txt | "$X" --format=lzma -dc | cmp - xz-test.txt
+		rm -f xz-test.txt xz-test.txt.xz
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end
