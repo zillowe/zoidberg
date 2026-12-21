@@ -2,10 +2,9 @@
   "version": 1,
   "packages": {
     "@core/acl": {
-      "version": "2.4.0-5",
+      "version": "2.4.0-6",
       "subs": {
-        "": [
-          "acl.5",
+        "dev": [
           "acl_add_perm.3",
           "acl_calc_mask.3",
           "acl_check.3",
@@ -48,7 +47,11 @@
           "acl_size.3",
           "acl_to_any_text.3",
           "acl_to_text.3",
-          "acl_valid.3",
+          "acl_valid.3"
+        ],
+        "libs": [],
+        "main": [
+          "acl.5",
           "chacl.1",
           "getfacl.1",
           "setfacl.1"
