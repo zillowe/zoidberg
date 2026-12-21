@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge files, 1.3.x series).
+[graphicsmagick]
+source = "sourceforge"
+sourceforge = "graphicsmagick"

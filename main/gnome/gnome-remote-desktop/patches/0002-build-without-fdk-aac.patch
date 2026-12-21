@@ -1,0 +1,252 @@
+From: Zillowe Foundation <contact@zillowe.qzz.io>
+Subject: [PATCH] Build without the FDK AAC encoder
+
+fdk-aac is not free software and is not packaged. Drop the dependency,
+stub the AAC encoder out and stop offering AAC to RDP clients, so audio
+playback negotiates Opus or PCM instead.
+---
+diff --git a/meson.build b/meson.build
+--- a/meson.build
++++ b/meson.build
+@@ -51,7 +51,6 @@
+   dl_dep = cc.find_library('dl', required: true)
+ 
+   cuda_dep = dependency('ffnvcodec', version: cuda_req)
+-  fdk_aac_dep = dependency('fdk-aac')
+   freerdp_dep = dependency('freerdp3', version: freerdp_req)
+   freerdp_client_dep = dependency('freerdp-client3', version: freerdp_req)
+   freerdp_server_dep = dependency('freerdp-server3', version: freerdp_req)
+diff --git a/src/grd-rdp-dsp.c b/src/grd-rdp-dsp.c
+--- a/src/grd-rdp-dsp.c
++++ b/src/grd-rdp-dsp.c
+@@ -21,7 +21,6 @@
+ 
+ #include "grd-rdp-dsp.h"
+ 
+-#include <fdk-aac/aacenc_lib.h>
+ #include <gio/gio.h>
+ #include <opus/opus.h>
+ 
+@@ -36,7 +35,6 @@
+   GrdRdpDspCreateFlag create_flags;
+   uint32_t n_channels;
+ 
+-  HANDLE_AACENCODER aac_encoder;
+   uint32_t aac_frame_length;
+ 
+   OpusEncoder *opus_encoder;
+@@ -92,52 +90,11 @@
+             uint8_t   **output_data,
+             uint32_t   *output_size)
+ {
+-  AACENC_BufferIdentifier ident_in;
+-  AACENC_BufferIdentifier ident_out;
+-  AACENC_BufDesc buffer_descriptor_in = {};
+-  AACENC_BufDesc buffer_descriptor_out = {};
+-  AACENC_InArgs args_in = {};
+-  AACENC_OutArgs args_out = {};
+-  int output_allocation_size;
+-  int output_elem_size;
+-  AACENC_ERROR aac_error;
+-
++  /* Built without the (non-free) FDK AAC encoder: AAC is never offered. */
++  *output_data = NULL;
+   *output_size = 0;
+ 
+-  ident_in = IN_AUDIO_DATA;
+-
+-  buffer_descriptor_in.numBufs = 1;
+-  buffer_descriptor_in.bufs = (void **) &input_data;
+-  buffer_descriptor_in.bufferIdentifiers = (int *) &ident_in;
+-  buffer_descriptor_in.bufSizes = &input_size;
+-  buffer_descriptor_in.bufElSizes = &input_elem_size;
+-
+-  ident_out = OUT_BITSTREAM_DATA;
+-  output_elem_size = sizeof (uint8_t);
+-
+-  output_allocation_size = input_size;
+-  *output_data = g_malloc0 (output_allocation_size);
+-
+-  buffer_descriptor_out.numBufs = 1;
+-  buffer_descriptor_out.bufs = (void **) output_data;
+-  buffer_descriptor_out.bufferIdentifiers = (int *) &ident_out;
+-  buffer_descriptor_out.bufSizes = &output_allocation_size;
+-  buffer_descriptor_out.bufElSizes = &output_elem_size;
+-
+-  args_in.numInSamples = input_size / input_elem_size;
+-
+-  aac_error = aacEncEncode (rdp_dsp->aac_encoder, &buffer_descriptor_in,
+-                            &buffer_descriptor_out, &args_in, &args_out);
+-  if (aac_error != AACENC_OK)
+-    {
+-      g_warning ("[RDP.DSP] Failed to AAC encode samples");
+-      g_clear_pointer (output_data, g_free);
+-      return FALSE;
+-    }
+-
+-  *output_size = args_out.numOutBytes;
+-
+-  return TRUE;
++  return FALSE;
+ }
+ 
+ static gboolean
+@@ -285,115 +242,8 @@
+                     uint32_t    bitrate,
+                     GError    **error)
+ {
+-  AACENC_InfoStruct info = {};
+-  AACENC_ERROR aac_error;
+-
+-  /*
+-   * Assert n_channels == 2 due to (currently) hardcoded
+-   * AACENC_CHANNELMODE setting
+-   */
+-  g_assert (n_channels == 2);
+-
+-  aac_error = aacEncOpen (&rdp_dsp->aac_encoder, 0, n_channels);
+-  if (aac_error != AACENC_OK)
+-    {
+-      g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+-                   "Failed to create AAC encoder. AAC error %i", aac_error);
+-      return FALSE;
+-    }
+-
+-  aac_error = aacEncoder_SetParam (rdp_dsp->aac_encoder, AACENC_AOT,
+-                                   AOT_AAC_LC);
+-  if (aac_error != AACENC_OK)
+-    {
+-      g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+-                   "Failed to set AAC encoder param AACENC_AOT. "
+-                   "AAC error %i", aac_error);
+-      return FALSE;
+-    }
+-
+-  aac_error = aacEncoder_SetParam (rdp_dsp->aac_encoder, AACENC_BITRATE,
+-                                   bitrate);
+-  if (aac_error != AACENC_OK)
+-    {
+-      g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+-                   "Failed to set AAC encoder param AACENC_BITRATE. "
+-                   "AAC error %i", aac_error);
+-      return FALSE;
+-    }
+-
+-  aac_error = aacEncoder_SetParam (rdp_dsp->aac_encoder, AACENC_SAMPLERATE,
+-                                   n_samples_per_sec);
+-  if (aac_error != AACENC_OK)
+-    {
+-      g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+-                   "Failed to set AAC encoder param AACENC_SAMPLERATE. "
+-                   "AAC error %i", aac_error);
+-      return FALSE;
+-    }
+-
+-  aac_error = aacEncoder_SetParam (rdp_dsp->aac_encoder, AACENC_CHANNELMODE,
+-                                   MODE_2);
+-  if (aac_error != AACENC_OK)
+-    {
+-      g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+-                   "Failed to set AAC encoder param AACENC_CHANNELMODE. "
+-                   "AAC error %i", aac_error);
+-      return FALSE;
+-    }
+-
+-  aac_error = aacEncoder_SetParam (rdp_dsp->aac_encoder, AACENC_CHANNELORDER,
+-                                   1);
+-  if (aac_error != AACENC_OK)
+-    {
+-      g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+-                   "Failed to set AAC encoder param AACENC_CHANNELORDER. "
+-                   "AAC error %i", aac_error);
+-      return FALSE;
+-    }
+-
+-  aac_error = aacEncoder_SetParam (rdp_dsp->aac_encoder, AACENC_TRANSMUX,
+-                                   TT_MP4_RAW);
+-  if (aac_error != AACENC_OK)
+-    {
+-      g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+-                   "Failed to set AAC encoder param AACENC_TRANSMUX. "
+-                   "AAC error %i", aac_error);
+-      return FALSE;
+-    }
+-
+-  aac_error = aacEncoder_SetParam (rdp_dsp->aac_encoder, AACENC_AFTERBURNER, 1);
+-  if (aac_error != AACENC_OK)
+-    {
+-      g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+-                   "Failed to set AAC encoder param AACENC_AFTERBURNER. "
+-                   "AAC error %i", aac_error);
+-      return FALSE;
+-    }
+-
+-  aac_error = aacEncEncode (rdp_dsp->aac_encoder, NULL, NULL, NULL, NULL);
+-  if (aac_error != AACENC_OK)
+-    {
+-      g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+-                   "Failed to initialize AAC encoder. AAC error %i", aac_error);
+-      return FALSE;
+-    }
+-
+-  aac_error = aacEncInfo (rdp_dsp->aac_encoder, &info);
+-  if (aac_error != AACENC_OK)
+-    {
+-      g_set_error (error, G_IO_ERROR, G_IO_ERROR_FAILED,
+-                   "Failed to acquire AAC encoder info. AAC error %i",
+-                   aac_error);
+-      return FALSE;
+-    }
+-  rdp_dsp->aac_frame_length = info.frameLength;
+-
+-  g_debug ("[RDP.DSP] AAC encoder: maxOutBufBytes: %u, maxAncBytes: %u, "
+-           "inBufFillLevel: %u, inputChannels: %u, frameLength: %u, "
+-           "nDelay: %u, nDelayCore: %u",
+-           info.maxOutBufBytes, info.maxAncBytes, info.inBufFillLevel,
+-           info.inputChannels, info.frameLength, info.nDelay, info.nDelayCore);
++  /* Built without the (non-free) FDK AAC encoder: AAC is never offered. */
++  rdp_dsp->aac_frame_length = 1024;
+ 
+   return TRUE;
+ }
+@@ -480,8 +330,6 @@
+ 
+   g_clear_pointer (&rdp_dsp->opus_encoder, opus_encoder_destroy);
+ 
+-  aacEncClose (&rdp_dsp->aac_encoder);
+-
+   G_OBJECT_CLASS (grd_rdp_dsp_parent_class)->dispose (object);
+ }
+ 
+diff --git a/src/grd-rdp-dvc-audio-playback.c b/src/grd-rdp-dvc-audio-playback.c
+--- a/src/grd-rdp-dvc-audio-playback.c
++++ b/src/grd-rdp-dvc-audio-playback.c
+@@ -530,7 +530,6 @@
+ 
+ static AUDIO_FORMAT server_formats[] =
+ {
+-  audio_format_aac,
+   audio_format_opus,
+   audio_format_pcm,
+ };
+@@ -628,9 +627,6 @@
+     {
+       AUDIO_FORMAT *audio_format = &rdpsnd_context->client_formats[i];
+ 
+-      if (audio_playback->aac_client_format_idx < 0 &&
+-          are_audio_formats_equal (audio_format, &audio_format_aac))
+-        audio_playback->aac_client_format_idx = i;
+       if (audio_playback->opus_client_format_idx < 0 &&
+           are_audio_formats_equal (audio_format, &audio_format_opus))
+         audio_playback->opus_client_format_idx = i;
+diff --git a/src/meson.build b/src/meson.build
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -275,7 +275,6 @@
+   deps += [
+     cuda_dep,
+     dl_dep,
+-    fdk_aac_dep,
+     freerdp_dep,
+     freerdp_server_dep,
+     fuse_dep,

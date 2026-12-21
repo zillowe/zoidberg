@@ -1,0 +1,5 @@
+# Upstream releases (git tags; betas and release candidates excluded).
+[glycin]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/glycin.git"
+include_regex = '\d+\.\d+(\.\d+)?'

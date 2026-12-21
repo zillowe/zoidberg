@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[gd]
+source = "github"
+github = "libgd/libgd"
+use_latest_release = true
+prefix = "gd-"

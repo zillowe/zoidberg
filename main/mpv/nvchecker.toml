@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[mpv]
+source = "github"
+github = "mpv-player/mpv"
+use_latest_release = true
+prefix = "v"
