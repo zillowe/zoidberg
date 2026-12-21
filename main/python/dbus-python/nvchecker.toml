@@ -1,0 +1,5 @@
+# Upstream releases (freedesktop.org release directory).
+[python-dbus-python]
+source = "regex"
+url = "https://dbus.freedesktop.org/releases/dbus-python/"
+regex = 'dbus_python-([\d.]+)\.tar\.gz'
