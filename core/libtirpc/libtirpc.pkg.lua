@@ -45,9 +45,15 @@ metadata({
 	tags = { "c", "library", "rpc", "networking" },
 	sources = {
 		{
-			-- SourceForge's master server: the mirror CI was sent to served a
-			-- different file on every try
-			url = "https://master.dl.sourceforge.net/project/libtirpc/libtirpc/" .. version .. "/libtirpc-" .. version .. ".tar.bz2",
+			-- SourceForge answers CI's runners with a different file on every
+			-- try (its mirrors and master server alike); Gentoo's distfiles
+			-- mirror keeps upstream's tarball as released
+			-- (88/: the first two hex digits of BLAKE2b("libtirpc-<version>.tar.bz2");
+			-- recompute it for a new version)
+			url = {
+				"https://distfiles.gentoo.org/distfiles/88/libtirpc-" .. version .. ".tar.bz2",
+				"https://downloads.sourceforge.net/project/libtirpc/libtirpc/" .. version .. "/libtirpc-" .. version .. ".tar.bz2",
+			},
 			sha512 = sha512,
 		},
 	},
