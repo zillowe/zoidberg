@@ -1,4 +1,5 @@
 local version = ZOI.VERSION or "2.42.4"
+local once = REQUIRE("once")
 local sha512 = "3aea9ebd835b353e0c73356f0e4543ba4c3ad448e4f50a386c35cfaac81cbf45425b1a6c7552ed5673580acf2b58f8af2792f5b3019ffe478edd77c7ebf444dc"
 -- Release signing key (Karel Zak), from upstream's published keys.
 local signing_key = "B0C64D14301CC6EFAEDF60E4E4B71D5EEC39C284"
@@ -7,7 +8,7 @@ metadata({
 	name = "util-linux",
 	repo = "core",
 	version = version,
-	revision = "11",
+	revision = "12",
 	debug = { sub_package = true },
 	description = "Miscellaneous system utilities for Linux",
 	website = "https://github.com/util-linux/util-linux",
@@ -200,12 +201,15 @@ dependencies({
 				required = {
 					"zoi:@core/asciidoctor",
 					"zoi:@core/bison",
-					"zoi:@core/cryptsetup",
+					"zoi:@core/cryptsetup:dev",
 					"zoi:@core/diffutils",
 					"zoi:@core/file",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap-ng",
+					"zoi:@core/libeconf",
+					"zoi:@core/libuser",
+					"zoi:@core/libutempter",
 					"zoi:@core/libxcrypt",
 					"zoi:@core/meson",
 					"zoi:@core/ncurses",
@@ -233,6 +237,12 @@ dependencies({
 					"zoi:@core/file",
 					"zoi:@core/glibc",
 					"zoi:@core/libcap-ng",
+					-- login, su, runuser, newgrp, ... (login.defs)
+					"zoi:@core/libeconf",
+					-- chfn, chsh
+					"zoi:@core/libuser",
+					-- script
+					"zoi:@core/libutempter",
 					"zoi:@core/libxcrypt",
 					"zoi:@core/ncurses",
 					"zoi:@core/pam",
@@ -272,31 +282,42 @@ local opts = {
 }
 
 function build()
-	cmd(
-		[[
-		meson setup "util-linux-$VER" build \
-			--prefix=/usr \
-			--buildtype=release \
-			-Dfs-search-path=/usr/bin:/usr/local/bin \
-			-Dlibuser=disabled \
-			-Dlibutempter=disabled \
-			-Dncurses=disabled \
-			-Dncursesw=enabled \
-			-Deconf=disabled \
-			-Dcryptsetup=enabled \
-			-Dcryptsetup-dlopen=enabled \
-			-Dbuild-chfn-chsh=enabled \
-			-Dbuild-line=disabled \
-			-Dbuild-mesg=enabled \
-			-Dbuild-newgrp=enabled \
-			-Dbuild-vipw=disabled \
-			-Dbuild-write=enabled \
-			-Dbuild-python=enabled
+	-- Built once, for the three sub-packages' runs (a second meson setup
+	-- of the same directory fails).
+	--
+	-- Arch's options, except three libraries Arch leaves out, as Fedora
+	-- builds them: libeconf (login.defs and its drop-ins for login, su,
+	-- runuser, newgrp, ...), libuser (chfn and chsh change accounts through
+	-- it, and ask for the password) and libutempter (script records its
+	-- sessions in utmp). libuser builds against glib2, which builds against
+	-- util-linux:libs: a build cycle that the published packages resolve.
+	once.run("built", function()
+		cmd(
+			[[
+			meson setup "util-linux-$VER" build \
+				--prefix=/usr \
+				--buildtype=release \
+				-Dfs-search-path=/usr/bin:/usr/local/bin \
+				-Dlibuser=enabled \
+				-Dlibutempter=enabled \
+				-Dncurses=disabled \
+				-Dncursesw=enabled \
+				-Deconf=enabled \
+				-Dcryptsetup=enabled \
+				-Dcryptsetup-dlopen=enabled \
+				-Dbuild-chfn-chsh=enabled \
+				-Dbuild-line=disabled \
+				-Dbuild-mesg=enabled \
+				-Dbuild-newgrp=enabled \
+				-Dbuild-vipw=disabled \
+				-Dbuild-write=enabled \
+				-Dbuild-python=enabled
 
-		meson compile -C build -j"$(nproc)"
-	]],
-		opts
-	)
+			meson compile -C build -j"$(nproc)"
+		]],
+			opts
+		)
+	end)
 end
 
 function package(args)
@@ -385,11 +406,25 @@ function package(args)
 end
 
 function test()
+	-- Upstream's test suite from the build directory, as Arch Linux's
+	-- check() runs it (tests that need root or devices skip themselves);
+	-- then the libraries Arch leaves out are linked, and a few staged tools
+	-- run on known input.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/lsblk" --version
+		(cd build && "../util-linux-$VER/tests/run.sh" --show-diff)
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		B="$ROOT/usr/bin"
+		"$B/lsblk" --version | grep -qF "$VER"
+		readelf -d "$B/login" | grep -F 'libeconf.so'
+		readelf -d "$B/chfn" | grep -F 'libuser.so'
+		readelf -d "$B/script" | grep -F 'libutempter.so'
+		"$B/uuidgen" | grep -Eqx '[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'
+		test "$("$B/getopt" -o ab: -l zoi: -- -a -b x --zoi berg rest)" = " -a -b 'x' --zoi 'berg' -- 'rest'"
+		test "$(printf 'a bb\nccc d\n' | "$B/column" -t)" = "$(printf 'a    bb\nccc  d')"
+		test "$(printf 'zoi' | "$B/hexdump" -v -e '1/1 "%02x"')" = 7a6f69
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end
