@@ -1,0 +1,4 @@
+# PyQt5 5.15 is the last PyQt5 series.
+[python-pyqt5]
+source = "pypi"
+pypi = "PyQt5"

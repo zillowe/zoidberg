@@ -1,0 +1,7 @@
+# Upstream releases of the 3.x series (projectM 4 changed the API VLC 3 uses).
+[projectm]
+source = "github"
+github = "projectM-visualizer/projectm"
+use_max_tag = true
+prefix = "v"
+include_regex = '^v3\.'
