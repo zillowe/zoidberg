@@ -65,8 +65,11 @@ dependencies({
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
 					"zoi:@core/gcc",
-					-- the test suite's Fortran tests
+					-- the test suite's Fortran tests; libgfortran needs
+					-- libquadmath, which gcc's libgfortran part declares only
+					-- from gcc 16.2.0-6 on
 					"zoi:@core/gcc:gcc-fortran",
+					"zoi:@core/gcc:libquadmath",
 					"zoi:@core/m4",
 					"zoi:@core/make",
 				},
