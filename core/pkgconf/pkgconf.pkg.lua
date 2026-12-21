@@ -116,11 +116,51 @@ function package()
 end
 
 function test()
+	-- Upstream's tests (the library's API and the command-line test
+	-- cases), as Arch Linux's check() runs them; then the staged pkgconf
+	-- (and its pkg-config link) resolves two .pc files of its own: flags
+	-- through Requires, version constraints, and private libraries with
+	-- --static.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/pkgconf" --version
+		meson test -C build --print-errorlogs
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		P="$ROOT/usr/bin/pkg-config"
+		"$P" --version | grep -qxF "$VER"
+		w="$(mktemp -d "$PWD/pkgconf-test.XXXXXX")"
+		cat > "$w/zoibase.pc" <<'EOF'
+prefix=/opt/zoi
+libdir=${prefix}/lib
+includedir=${prefix}/include
+Name: zoibase
+Description: base
+Version: 1.2.0
+Cflags: -I${includedir}/base
+Libs: -L${libdir} -lzoibase
+Libs.private: -lm
+EOF
+		cat > "$w/zoi.pc" <<'EOF'
+prefix=/opt/zoi
+Name: zoi
+Description: top
+Version: 1.36.1
+Requires: zoibase >= 1.0
+Cflags: -I${prefix}/include/zoi -DZOI
+Libs: -L${prefix}/lib -lzoi
+EOF
+		export PKG_CONFIG_PATH="$w" PKG_CONFIG_LIBDIR="$w"
+		test "$("$P" --cflags zoi)" = '-I/opt/zoi/include/zoi -DZOI -I/opt/zoi/include/base'
+		test "$("$P" --libs zoi)" = '-L/opt/zoi/lib -lzoi -lzoibase'
+		"$P" --static --libs zoi | grep -q -- '-lm'
+		test "$("$P" --modversion zoi)" = 1.36.1
+		"$P" --exists 'zoi >= 1.36' 'zoibase < 2'
+		if "$P" --exists 'zoi >= 2'; then
+			echo "pkgconf accepted an unmet version constraint" >&2
+			exit 1
+		fi
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

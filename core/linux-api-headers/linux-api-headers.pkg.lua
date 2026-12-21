@@ -85,10 +85,35 @@ function package()
 end
 
 function test()
+	-- The staged headers: the version they describe, and a program that
+	-- includes a spread of them (netlink, io_uring, BPF, input, file
+	-- systems) compiling with them ahead of the build machine's.
 	cmd(
 		[[
-		test -f "$ROOT/usr/include/linux/version.h"
-		test -f "$ROOT/usr/include/asm/unistd.h"
+		I="$ROOT/usr/include"
+		major="${VER%%.*}"
+		minor="${VER#*.}"
+		minor="${minor%%.*}"
+		w="$(mktemp -d "$PWD/lah-test.XXXXXX")"
+		cat > "$w/t.c" <<'C'
+#include <stdio.h>
+#include <linux/version.h>
+#include <linux/netlink.h>
+#include <linux/rtnetlink.h>
+#include <linux/io_uring.h>
+#include <linux/bpf.h>
+#include <linux/input.h>
+#include <linux/fs.h>
+#include <asm/unistd.h>
+int main(void)
+{
+	printf("%d.%d\n", LINUX_VERSION_CODE >> 16, (LINUX_VERSION_CODE >> 8) & 0xff);
+	return __NR_read == 0 && NETLINK_ROUTE == 0 && BPF_PROG_LOAD > 0 ? 0 : 1;
+}
+C
+		gcc -I"$I" "$w/t.c" -o "$w/t"
+		test "$("$w/t")" = "$major.$minor"
+		rm -rf "$w"
 	]],
 		opts
 	)

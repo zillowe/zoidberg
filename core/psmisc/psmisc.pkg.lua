@@ -99,11 +99,33 @@ function package()
 end
 
 function test()
+	-- On a process of its own (a copy of sleep with a name nothing else
+	-- has): fuser finds it holding a file open, pstree shows it under this
+	-- shell, and killall ends it by name.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/pstree" -V
+		B="$ROOT/usr/bin"
+		"$B/pstree" -V 2>&1 | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/psmisc-test.XXXXXX")"
+		cp "$(command -v sleep)" "$w/zoisleeper"
+		"$w/zoisleeper" 60 3>"$w/held" &
+		pid=$!
+		n=0
+		while [ ! -e "/proc/$pid/fd/3" ] && [ "$n" -lt 50 ]; do
+			sleep 0.1
+			n=$((n + 1))
+		done
+		"$B/fuser" "$w/held" 2>/dev/null | grep -qw "$pid"
+		"$B/pstree" -p $$ | grep -qF "zoisleeper($pid)"
+		"$B/killall" zoisleeper
+		set +e
+		wait "$pid"
+		rc=$?
+		set -e
+		test "$rc" = 143
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

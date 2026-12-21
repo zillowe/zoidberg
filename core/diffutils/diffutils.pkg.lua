@@ -1,14 +1,21 @@
 local version = ZOI.VERSION or "3.12"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
 local sha512 =
 	"10b17cf1dcdfa9ca0e5db91d62c4a079ebe9fd7eafa3aaebd4eb7e6206e4d753f348496622aa281e1bd7f7fcde65ce4a886dcc4acbb59332ef980f224197b4e4"
 -- Release signing key (Jim Meyering), listed in the GNU keyring.
 local signing_key = "155D3FC500C834486D1EEA677FD9FCCB000BEEEE"
 
+-- As Arch Linux builds it (from the release tarball, which carries the
+-- translations Arch adds by hand), with upstream's test suite. Rocky
+-- Linux's patches are for 3.10: its i18n patch (multibyte handling in
+-- diff's options) is Red Hat's own, its fixes are upstream by 3.12.
+
 metadata({
 	name = "diffutils",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "Utility programs used for creating patch files",
 	website = "https://www.gnu.org/software/diffutils",
@@ -69,33 +76,46 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version } }
+local src = "diffutils-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "diffutils-$VER"
-		./configure \
-			--prefix=/usr \
-			--disable-gcc-warnings
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	-- No -Werror for the gnulib code (as Arch Linux).
+	autotools.configure(src, { "--disable-gcc-warnings" })
+	autotools.make(src)
 end
 
 function package()
-	cmd([[make -C "diffutils-$VER" DESTDIR="$ROOT" install]], opts)
-
-	zlicense("diffutils-" .. version .. "/COPYING")
+	autotools.install(src)
+	sh.run([[rm -f "$ROOT/usr/share/info/dir"]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
+	-- Upstream's test suite, as Arch Linux runs it; then the staged diff,
+	-- cmp, sdiff and diff3 on small files.
+	autotools.check(src)
+	sh.run(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/diff" --version
+		b="$ROOT/usr/bin"
+		"$b/diff" --version | grep -F "$VER"
+		w="$(mktemp -d "$PWD/diffutils-test.XXXXXX")"
+		cd "$w"
+		printf 'a\nb\nc\nd\ne\n' > one
+		printf 'a\nB\nc\nd\ne\n' > two
+		printf 'a\nb\nc\nd\nE\n' > three
+		status=0
+		"$b/diff" -u one two > patch || status=$?
+		test "$status" = 1
+		grep -qx -- '-b' patch && grep -qx '+B' patch
+		"$b/diff" -q one one
+		if "$b/cmp" -s one two; then exit 1; fi
+		"$b/cmp" one one
+		"$b/diff3" -m two one three > merged
+		test "$(cat merged)" = "$(printf 'a\nB\nc\nd\nE')"
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
-		{ check = true }
+		{ VER = version }
 	)
 	return true
 end

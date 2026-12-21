@@ -7,7 +7,7 @@ metadata({
 	name = "error",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	-- Moved from @core/perl-error.
 	replaces = { "@core/perl-error<=0.17031" },
 	description = "Perl/CPAN Error module - Error/exception handling in an OO-ish way",

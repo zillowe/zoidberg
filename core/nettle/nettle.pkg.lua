@@ -109,8 +109,12 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite (every hash, cipher, MAC and public-key
+	-- algorithm against its reference vectors), as Arch Linux's check()
+	-- runs it; then the staged nettle-hash.
 	cmd(
 		[[
+		make -C "nettle-$VER" check
 		test -e "$ROOT/usr/lib/libnettle.so.9"
 		test -e "$ROOT/usr/lib/libhogweed.so.7"
 		test -f "$ROOT/usr/include/nettle/sha2.h"

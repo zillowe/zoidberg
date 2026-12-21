@@ -1,14 +1,21 @@
 local version = ZOI.VERSION or "1.6.3"
-local sha512 = "f65965b8566037078b8eeffa66c6fdbe121c8c2bea7fa5bce04cf7ba5ccc50d5b48e51f4a67ca91e4d5d9a12469e7e3eb3036c920ab25e3feba6e93b4c149cf9"
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+local sha512 =
+	"f65965b8566037078b8eeffa66c6fdbe121c8c2bea7fa5bce04cf7ba5ccc50d5b48e51f4a67ca91e4d5d9a12469e7e3eb3036c920ab25e3feba6e93b4c149cf9"
 -- Upstream publishes no release tarball (only signed git tags), so this is
 -- git.kernel.org's snapshot of the v<version> tag. The hash matches the one
 -- Gentoo records for the same archive (sys-apps/keyutils Manifest).
+
+-- As Arch Linux builds it, with its two patches. Upstream's tests use the
+-- kernel's keyrings, which build containers commonly block (Docker's
+-- seccomp profile denies keyctl); Arch runs none.
 
 metadata({
 	name = "keyutils",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Linux Key Management Utilities",
 	website = "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git",
@@ -67,54 +74,57 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "keyutils-" .. version
 
 function prepare()
-	cmd(
-		[[
-		cd "keyutils-$VER"
-		# From Arch Linux: fix the paths of binaries in /etc/request-key.conf
-		patch -Np0 -i "$PKGLUADIR/patches/request-key.conf.patch"
-		# From Arch Linux: make the build reproducible
-		patch -Np1 -i "$PKGLUADIR/patches/reproducible.patch"
-	]],
-		opts
-	)
+	once.run("prepared", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			# Arch Linux's patches: the binaries' /usr/bin paths in
+			# /etc/request-key.conf, and a reproducible build.
+			patch -Np0 -i "$PKGLUADIR/patches/request-key.conf.patch"
+			patch -Np1 -i "$PKGLUADIR/patches/reproducible.patch"
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function build()
-	cmd(
-		[[
-		cd "keyutils-$VER"
-		make CFLAGS="${CFLAGS:--O2 -pipe}" LDFLAGS="${LDFLAGS:-}" SBINDIR=/usr/bin BINDIR=/usr/bin
-	]],
-		opts
+	sh.run(
+		[[make -C "$SRC" CFLAGS="${CFLAGS:--O2 -pipe}" LDFLAGS="${LDFLAGS:-}" SBINDIR=/usr/bin BINDIR=/usr/bin]],
+		{ SRC = src }
 	)
 end
 
 function package()
-	cmd(
-		[[
-		cd "keyutils-$VER"
-		make DESTDIR="$ROOT" SBINDIR=/usr/bin BINDIR=/usr/bin LIBDIR=/usr/lib USRLIBDIR=/usr/lib install
-	]],
-		opts
+	sh.run(
+		[[make -C "$SRC" DESTDIR="$ROOT" SBINDIR=/usr/bin BINDIR=/usr/bin LIBDIR=/usr/lib USRLIBDIR=/usr/lib install]],
+		{ SRC = src }
 	)
-	zlicense("keyutils-" .. version .. "/LICENCE.GPL")
-	zlicense("keyutils-" .. version .. "/LICENCE.LGPL")
+	zlicense(src .. "/LICENCE.GPL")
+	zlicense(src .. "/LICENCE.LGPL")
 end
 
 function test()
-	cmd(
+	-- The staged library, headers and keyctl, and request-key.conf calling
+	-- programs that exist in the package (Arch's path patch).
+	sh.run(
 		[[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		test -e "$ROOT/usr/lib/libkeyutils.so.1"
 		test -f "$ROOT/usr/include/keyutils.h"
 		test -f "$ROOT/usr/lib/pkgconfig/libkeyutils.pc"
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/keyctl" --version | grep -qF "keyutils-$VER"
+		"$ROOT/usr/bin/keyctl" --version | grep -qF "keyutils-$VER"
+		conf="$ROOT/etc/request-key.conf"
+		if grep -E '^[a-z]' "$conf" | grep -qE ' /s?bin/'; then exit 1; fi
+		for prog in $(grep -E '^[a-z]' "$conf" | grep -oE '/usr/(s?bin|share)/[^ ]+' | sort -u); do
+			case "$prog" in /usr/bin/cat) continue ;; esac
+			test -x "$ROOT$prog"
+		done
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end

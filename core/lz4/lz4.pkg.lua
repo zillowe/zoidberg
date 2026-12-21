@@ -98,14 +98,42 @@ function package()
 end
 
 function test()
+	-- As Arch Linux's check(), a file round-trips through the staged lz4
+	-- (here its own binary); the frame passes lz4's integrity test; and a
+	-- program built against the staged liblz4 round-trips a buffer.
 	cmd(
 		[[
 		test -e "$ROOT/usr/lib/liblz4.so.1"
 		test -f "$ROOT/usr/include/lz4.h"
 		test -f "$ROOT/usr/lib/pkgconfig/liblz4.pc"
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
-		"$ROOT/usr/bin/lz4" --version 2>&1 | grep -qF "v$VER"
-		echo hello | "$ROOT/usr/bin/lz4" -c | "$ROOT/usr/bin/lz4" -dc | grep -qx hello
+		Z="$ROOT/usr/bin/lz4"
+		"$Z" --version 2>&1 | grep -qF "v$VER"
+		echo hello | "$Z" -c | "$Z" -dc | grep -qx hello
+		w="$(mktemp -d "$PWD/lz4-test.XXXXXX")"
+		"$Z" -q -9 "$Z" "$w/bin.lz4"
+		"$Z" -q -t "$w/bin.lz4"
+		"$Z" -q -d "$w/bin.lz4" "$w/bin"
+		cmp "$Z" "$w/bin"
+		cat > "$w/t.c" <<'C'
+#include <string.h>
+#include <lz4.h>
+int main(void)
+{
+	char src[4096], dst[LZ4_COMPRESSBOUND(4096)], out[4096];
+	for (int i = 0; i < 4096; i++)
+		src[i] = "zoidberg"[i % 8];
+	int n = LZ4_compress_default(src, dst, sizeof(src), sizeof(dst));
+	if (n <= 0 || n >= 4096)
+		return 1;
+	if (LZ4_decompress_safe(dst, out, n, sizeof(out)) != 4096)
+		return 2;
+	return memcmp(src, out, sizeof(src)) ? 3 : 0;
+}
+C
+		gcc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -llz4
+		"$w/t"
+		rm -rf "$w"
 	]],
 		opts
 	)

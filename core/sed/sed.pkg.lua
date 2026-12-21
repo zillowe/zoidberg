@@ -53,8 +53,8 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/acl",
-					"zoi:@core/attr",
+					"zoi:@core/acl:dev",
+					"zoi:@core/attr:dev",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
@@ -66,8 +66,8 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/acl",
-			"zoi:@core/attr",
+			"zoi:@core/acl:libs",
+			"zoi:@core/attr:libs",
 			"zoi:@core/glibc",
 		},
 	},
@@ -96,11 +96,21 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite, as Arch Linux's check() runs it; then the
+	-- staged sed substitutes with an extended expression and edits a file
+	-- in place.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/sed" --version
+		make -C "sed-$VER" check
+		S="$ROOT/usr/bin/sed"
+		"$S" --version | grep -qF "$VER"
+		test "$(echo 'zoi 1.36' | "$S" -E 's/([a-z]+) ([0-9.]+)/\2-\1/')" = '1.36-zoi'
+		printf 'one\ntwo\n' > sed-test.txt
+		"$S" -i '2s/two/2/' sed-test.txt
+		test "$(cat sed-test.txt)" = "$(printf 'one\n2')"
+		rm -f sed-test.txt
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

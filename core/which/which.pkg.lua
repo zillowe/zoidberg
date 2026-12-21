@@ -90,11 +90,26 @@ function package()
 end
 
 function test()
+	-- The staged which finds programs on a PATH of its own, all of them
+	-- with -a, and fails for a missing one.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/which" sh
+		W="$ROOT/usr/bin/which"
+		"$W" --version | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/which-test.XXXXXX")"
+		mkdir "$w/a" "$w/b"
+		printf '#!/bin/sh\n' > "$w/a/zoitool"
+		cp "$w/a/zoitool" "$w/b/zoitool"
+		chmod +x "$w/a/zoitool" "$w/b/zoitool"
+		test "$(PATH="$w/a:$w/b" "$W" zoitool)" = "$w/a/zoitool"
+		test "$(PATH="$w/a:$w/b" "$W" -a zoitool | wc -l)" = 2
+		if PATH="$w/a" "$W" zoi-missing 2>/dev/null; then
+			echo "which found a missing program" >&2
+			exit 1
+		fi
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

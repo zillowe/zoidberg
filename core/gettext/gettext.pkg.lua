@@ -1,13 +1,21 @@
 local version = ZOI.VERSION or "1.0"
-local sha512 = "fa657faf5685dae7121a9b0293d3308a3910a72b90943a7a493b88cf88e95f29c5758e1573320169fe9beac6f101ef76f4165a279a7f3294155d7a773e2fa09f"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"fa657faf5685dae7121a9b0293d3308a3910a72b90943a7a493b88cf88e95f29c5758e1573320169fe9beac6f101ef76f4165a279a7f3294155d7a773e2fa09f"
 -- Release signing key (Bruno Haible), from the GNU keyring.
 local signing_key = "E0FFBD975397F77A32AB76ECB6301D9E1BBEAC08"
+
+-- As Arch Linux builds it, with the system libunistring, --as-needed
+-- linking and upstream's test suite. Not built: C# support (Arch's
+-- --enable-csharp needs Mono) and the Emacs PO mode (Arch's emacs
+-- makedepend). Rocky Linux ships 0.22, with patches for it.
 
 metadata({
 	name = "gettext",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "GNU internationalization and localization system",
 	website = "https://www.gnu.org/software/gettext/",
@@ -76,8 +84,8 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/acl",
-					"zoi:@core/attr",
+					"zoi:@core/acl:dev",
+					"zoi:@core/attr:dev",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/json-c",
@@ -93,8 +101,8 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/acl",
-			"zoi:@core/attr",
+			"zoi:@core/acl:libs",
+			"zoi:@core/attr:libs",
 			"zoi:@core/bash",
 			"zoi:@core/curl",
 			"zoi:@core/gcc:libgcc",
@@ -110,58 +118,86 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "gettext-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "gettext-$VER"
-
-		touch -c aclocal.m4 configure Makefile.in
-
-		./configure \
-			--prefix=/usr \
-			--libexecdir=/usr/lib \
-			--enable-nls \
-			--with-xz \
-			--without-included-gettext
-
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	-- Keeps make from regenerating the build system (the tarball's
+	-- timestamps can make it look out of date after unpacking).
+	sh.run([[cd "$SRC" && touch -c aclocal.m4 configure Makefile.in]], { SRC = src })
+	autotools.configure(src, {
+		"--libexecdir=/usr/lib",
+		"--enable-nls",
+		"--with-xz",
+		"--without-included-gettext",
+		"--without-included-libunistring",
+	})
+	for _, dir in ipairs({ "gettext-tools", "gettext-runtime", "gettext-runtime/libasprintf" }) do
+		autotools.as_needed(src .. "/" .. dir)
+	end
+	autotools.make(src)
 end
 
 function package()
-	cmd(
+	autotools.install(src)
+	sh.run(
 		[[
-		make -C "gettext-$VER" DESTDIR="$ROOT" install
-
+		rm -f "$ROOT/usr/share/info/dir"
+		find "$ROOT/usr/lib" -name '*.la' -delete
 		# Licenses of the tree-sitter parsers built into xgettext, gathered
 		# under distinct names.
 		rm -rf licenses-tree-sitter
 		mkdir licenses-tree-sitter
-		for d in "gettext-$VER"/gettext-tools/tree-sitter-*/; do
+		for d in "$SRC"/gettext-tools/tree-sitter-*/; do
 			name="$(basename "$d")"
 			install -m644 "$d/LICENSE" "licenses-tree-sitter/LICENSE.$name"
 		done
 	]],
-		opts
+		{ SRC = src }
 	)
-
-	zlicense("gettext-" .. version .. "/COPYING")
-	zlicense("gettext-" .. version .. "/gettext-runtime/intl/COPYING.LIB")
+	zlicense(src .. "/COPYING")
+	zlicense(src .. "/gettext-runtime/intl/COPYING.LIB")
 	zlicense("licenses-tree-sitter")
 end
 
 function test()
-	cmd(
-		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/gettext" --version
-	]],
-		{ check = true }
-	)
+	-- Upstream's test suite, as Arch Linux and Rocky Linux run it; then
+	-- the staged tools end to end: xgettext extracts a message from C,
+	-- msgfmt compiles a translation and msgunfmt reads it back, ngettext
+	-- picks plural forms, envsubst substitutes.
+	autotools.check(src)
+	sh.run([[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib" PATH="$ROOT/usr/bin:$PATH"
+		w="$(mktemp -d "$PWD/gettext-test.XXXXXX")"
+		cd "$w"
+		printf '#include <libintl.h>\nconst char *s(void) { return gettext("Hello"); }\n' > t.c
+		xgettext -k_ -kgettext -o t.pot t.c
+		grep -qx 'msgid "Hello"' t.pot
+		cat > de.po <<'PO'
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Hello"
+msgstr "Hallo"
+
+msgid "file"
+msgid_plural "files"
+msgstr[0] "Datei"
+msgstr[1] "Dateien"
+PO
+		mkdir -p loc/de/LC_MESSAGES
+		msgfmt --check-format -o loc/de/LC_MESSAGES/t.mo de.po
+		msgunfmt loc/de/LC_MESSAGES/t.mo > back.po
+		grep -qx 'msgstr "Hallo"' back.po
+		grep -qx 'msgstr\[1\] "Dateien"' back.po
+		# Untranslated lookups (the build root has no German locale for a
+		# translated one): the plural form follows n.
+		test "$(ngettext -d t file files 3)" = files
+		test "$(ngettext -d t file files 1)" = file
+		test "$(echo 'hi $NAME' | NAME=Zoi envsubst)" = 'hi Zoi'
+		cd - >/dev/null
+		rm -rf "$w"
+	]])
 	return true
 end

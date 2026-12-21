@@ -2,11 +2,16 @@
 -- on Arch, so packages linking ICU (libxml2, ...) are built against Arch's
 -- libicu*.so.<major>, which this package has to provide.
 local version = ZOI.VERSION or "78.3"
-local sha512 = "04a49455e1489030c520a4bfd2664fa2171e7938d08f2acdbbcb1fda976639fd8b1f0704f2eec89ba59a7b6d118ceaab6ec5a096e40d9085a0895d91ce225245"
+local sh = REQUIRE("sh")
+local sha512 =
+	"04a49455e1489030c520a4bfd2664fa2171e7938d08f2acdbbcb1fda976639fd8b1f0704f2eec89ba59a7b6d118ceaab6ec5a096e40d9085a0895d91ce225245"
 -- Release signing key (ICU Release Robot), matching Arch Linux's
 -- validpgpkeys. The hash is upstream's, from the release's SHASUM512.txt,
 -- whose signature by this key was checked when it was recorded.
 local signing_key = "E52F07877A5805F9AF4AB0ACD46C5610D06E7001"
+
+-- As Arch Linux builds it, with upstream's test suite. (Arch's ICU-22132
+-- patch for Thunderbird is commented out in its PKGBUILD; not applied.)
 
 metadata({
 	name = "icu",
@@ -14,7 +19,7 @@ metadata({
 	version = version,
 	-- 79.1 was published before ICU was aligned with Arch.
 	epoch = 1,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "International Components for Unicode library",
 	website = "https://icu.unicode.org",
@@ -93,17 +98,13 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+-- ICU's makefiles use $(TARGET); a TARGET in the environment (CI sets one)
+-- would replace it and break the build, so every step unsets it.
+local unset_target = "unset TARGET\n"
 
 function build()
-	-- Options as Arch.
-	cmd(
-		[[
-		# ICU's makefiles use $(TARGET); a TARGET in the environment (CI
-		# sets one) would replace it and break the build.
-		unset TARGET
+	-- Arch Linux's options.
+	sh.run(unset_target .. [[
 		cd icu/source
 		./configure \
 			--prefix=/usr \
@@ -111,28 +112,30 @@ function build()
 			--mandir=/usr/share/man \
 			--sbindir=/usr/bin
 		make -j"$(nproc)"
-	]],
-		opts
-	)
+	]])
 end
 
 function package()
-	cmd(
-		[[
-		unset TARGET
-		make -C icu/source DESTDIR="$ROOT" install
-	]],
-		opts
-	)
+	sh.run(unset_target .. [[make -C icu/source DESTDIR="$ROOT" install]])
 	zlicense("icu/LICENSE")
 end
 
 function test()
-	cmd(
+	-- Upstream's test suite (the C and C++ API tests, the data tests and
+	-- the tools' tests), as Arch Linux runs it; then the staged tools:
+	-- converting between encodings, transliterating, and the version
+	-- icuinfo reports.
+	sh.run(unset_target .. [[make -C icu/source -j"$(nproc)" check]])
+	sh.run(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/uconv" --version
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		B="$ROOT/usr/bin"
+		"$B/icuinfo" | grep -qF "\"version\">$VER"
+		test "$(printf 'caf\303\251' | "$B/uconv" -f UTF-8 -t ISO-8859-1 | od -An -tx1 | tr -d ' \n')" = 636166e9
+		test "$(printf '\316\261\316\262\316\263' | "$B/uconv" -x 'Greek-Latin')" = abg
+		test "$(printf 'Stra\303\237e' | "$B/uconv" -x 'Upper')" = STRASSE
 	]],
-		{ check = true }
+		{ VER = version }
 	)
 	return true
 end

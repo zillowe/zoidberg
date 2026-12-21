@@ -23,3 +23,9 @@ fi
 if [[ -r /usr/share/bash-completion/bash_completion ]]; then
   . /usr/share/bash-completion/bash_completion
 fi
+
+# A missing command names the package that provides it, and offers to
+# install it (Zoi's command-not-found handler).
+if [[ -r /usr/share/zoi/command-not-found.bash ]]; then
+  . /usr/share/zoi/command-not-found.bash
+fi

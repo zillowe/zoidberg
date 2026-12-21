@@ -123,11 +123,18 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite (8-, 16- and 32-bit libraries, JIT), as Arch
+	-- Linux's check() runs it, serially; then the staged tools: JIT
+	-- support compiled in, and pcre2grep matching.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/pcre2test" -C >/dev/null
+		make -C "pcre2-$VER" -j1 check
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		# -C jit prints 1 with JIT support, and exits with that value too.
+		test "$("$ROOT/usr/bin/pcre2test" -C jit || true)" = 1
+		printf 'zoi 1.36\n' | "$ROOT/usr/bin/pcre2grep" -o '\d+\.\d+' | grep -qx '1.36'
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

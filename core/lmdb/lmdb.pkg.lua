@@ -107,12 +107,54 @@ function package()
 end
 
 function test()
+	-- Upstream's check, as Arch Linux runs it (mtest writes, deletes and
+	-- reads back records, then mdb_stat reads the database); then the
+	-- staged tools dump a database and load it into another, and a
+	-- program built against the staged library reads a record back.
 	cmd(
 		[[
-		test -e "$ROOT/usr/lib/liblmdb.so.1"
-		test -f "$ROOT/usr/include/lmdb.h"
-		test -f "$ROOT/usr/lib/pkgconfig/lmdb.pc"
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/mdb_stat" -V | grep -q '^LMDB '
+		cd "openldap-LMDB_$VER/libraries/liblmdb"
+		make OPT="${CFLAGS:--O2 -pipe}" CPPFLAGS="${CPPFLAGS:-}" LDFLAGS="${LDFLAGS:-} -pthread" prefix=/usr test
+		cd - >/dev/null
+		test -f "$ROOT/usr/share/man/man1/mdb_stat.1"
+		grep -qx "Version: $VER" "$ROOT/usr/lib/pkgconfig/lmdb.pc"
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		B="$ROOT/usr/bin"
+		"$B/mdb_stat" -V | grep -q "^LMDB $VER"
+		w="$(mktemp -d "$PWD/lmdb-test.XXXXXX")"
+		cd "$w"
+		mkdir db copy
+		printf 'VERSION=3\nformat=print\ntype=btree\nHEADER=END\n zoi\n ok\n key2\n value2\nDATA=END\n' > in.txt
+		"$B/mdb_load" -f in.txt db
+		"$B/mdb_dump" -p db > out.txt
+		grep -qx ' zoi' out.txt
+		grep -qx ' value2' out.txt
+		"$B/mdb_copy" db copy
+		"$B/mdb_stat" copy | grep -q 'Entries: 2'
+		cat > t.c <<'C'
+#include <string.h>
+#include <lmdb.h>
+int main(void)
+{
+	MDB_env *env;
+	MDB_txn *txn;
+	MDB_dbi dbi;
+	MDB_val k = { 3, "zoi" }, v;
+	if (mdb_env_create(&env) || mdb_env_open(env, "copy", MDB_RDONLY, 0644))
+		return 1;
+	if (mdb_txn_begin(env, NULL, MDB_RDONLY, &txn) || mdb_dbi_open(txn, NULL, 0, &dbi))
+		return 2;
+	if (mdb_get(txn, dbi, &k, &v) || v.mv_size != 2 || memcmp(v.mv_data, "ok", 2))
+		return 3;
+	mdb_txn_abort(txn);
+	mdb_env_close(env);
+	return 0;
+}
+C
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -llmdb
+		./t
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
 		opts
 	)

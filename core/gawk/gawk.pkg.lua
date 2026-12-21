@@ -1,15 +1,23 @@
 local version = ZOI.VERSION or "5.4.2"
-local sha512 = "2d51e9788d1e39b3b6528a5c15d14282582c6c54bcf2678d0c57936556e65da6eed903bad03c8ddbde33322af5754710ea7dcaaa451a225b6f4271f10fb810ae"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"2d51e9788d1e39b3b6528a5c15d14282582c6c54bcf2678d0c57936556e65da6eed903bad03c8ddbde33322af5754710ea7dcaaa451a225b6f4271f10fb810ae"
 -- Upstream signs releases (key D1967C63788713177D861ED7DF597815937EC0D2, Arnold Robbins),
 -- but the key is only bound with SHA-1 self-signatures, which Zoi's
 -- verifier rejects. The signature was checked with gpg when this hash was
 -- recorded; the pinned hash is the trust anchor.
 
+-- As Arch Linux builds it: arbitrary precision with MPFR, readline for the
+-- debugger, no libsigsegv, and upstream's test suite. Rocky Linux's
+-- patches are CVE fixes backported to 5.3 (upstream since 5.4) and a
+-- disabled persistent-memory test.
+
 metadata({
 	name = "gawk",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "GNU version of awk",
 	website = "https://www.gnu.org/software/gawk/",
@@ -56,8 +64,10 @@ dependencies({
 				required = {
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
+					"zoi:@core/gmp",
 					"zoi:@core/make",
 					"zoi:@core/mpfr",
+					"zoi:@core/readline",
 					"zoi:@core/tar",
 					"zoi:@core/xz",
 				},
@@ -74,37 +84,37 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "gawk-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "gawk-$VER"
-		./configure \
-			--prefix=/usr \
-			--libexecdir=/usr/lib \
-			--sysconfdir=/etc \
-			--without-libsigsegv
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	autotools.configure(src, { "--libexecdir=/usr/lib", "--sysconfdir=/etc", "--without-libsigsegv" })
+	autotools.make(src)
 end
 
 function package()
-	cmd([[make -C "gawk-$VER" DESTDIR="$ROOT" install]], opts)
-
-	zlicense("gawk-" .. version .. "/COPYING")
+	autotools.install(src)
+	sh.run([[
+		rm -f "$ROOT/usr/share/info/dir"
+		find "$ROOT/usr/lib" -name '*.la' -delete
+	]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
+	-- Upstream's test suite, as Arch Linux runs it; then the staged gawk,
+	-- with its arbitrary precision (-M) and a loadable extension.
+	autotools.check(src)
+	sh.run(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/gawk" --version
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		g="$ROOT/usr/bin/gawk"
+		"$g" --version | grep -F "GNU Awk $VER"
+		"$g" --version | grep -q 'MPFR'
+		test "$(printf 'a 1\nb 2\nc 3\n' | "$g" '{ s += $2 } END { print s }')" = 6
+		test "$("$g" -M 'BEGIN { print 2^100 }')" = 1267650600228229401496703205376
+		test "$(AWKLIBPATH="$ROOT/usr/lib/gawk" "$g" -l ordchr 'BEGIN { print ord("A") }')" = 65
 	]],
-		{ check = true }
+		{ VER = version }
 	)
 	return true
 end
