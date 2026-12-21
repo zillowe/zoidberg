@@ -64,6 +64,8 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/diffutils",
+					-- upstream's test suite, run by test()
+					"zoi:@core/dejagnu",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/make",
@@ -120,11 +122,25 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite (DejaGnu), as Arch Linux's check() runs it;
+	-- then the staged tools, with the staged libproc2, on this machine's
+	-- /proc: ps finds this shell, pgrep a process by its command line,
+	-- and free and uptime read the system's counters.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ps" --version
+		make -C "procps-ng-$VER" check
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		B="$ROOT/usr/bin"
+		"$B/ps" --version | grep -qF "$VER"
+		test "$("$B/ps" -o pid= -p $$ | tr -d ' ')" = "$$"
+		sleep 30 &
+		pid=$!
+		"$B/pgrep" -x sleep | grep -qx "$pid"
+		kill "$pid"
+		"$B/free" -b | grep -q '^Mem: '
+		"$B/uptime" | grep -q 'load average'
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

@@ -1,0 +1,5 @@
+# Upstream releases (OSGeo's download directory).
+[libtiff]
+source = "regex"
+url = "https://download.osgeo.org/libtiff/"
+regex = 'tiff-([\d.]+)\.tar\.gz'
