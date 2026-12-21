@@ -1,0 +1,5 @@
+# Upstream releases (The Document Foundation's source directory).
+[libetonyek]
+source = "regex"
+url = "https://dev-www.libreoffice.org/src/libetonyek/"
+regex = 'libetonyek-([\d.]+)\.tar\.xz'

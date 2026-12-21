@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge's libebook project).
+[libe-book]
+source = "regex"
+url = "https://sourceforge.net/projects/libebook/files/"
+regex = 'libe-book-([\d.]+)/'

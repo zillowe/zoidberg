@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[libdatachannel]
+source = "github"
+github = "paullouisageneau/libdatachannel"
+use_max_tag = true
+prefix = "v"

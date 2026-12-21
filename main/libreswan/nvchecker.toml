@@ -1,0 +1,5 @@
+# Upstream releases (the download directory).
+[libreswan]
+source = "regex"
+url = "https://download.libreswan.org/"
+regex = 'libreswan-([\d.]+)\.tar\.gz'

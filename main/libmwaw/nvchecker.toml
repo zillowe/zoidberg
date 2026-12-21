@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge's libmwaw project, libmwaw directory).
+[libmwaw]
+source = "regex"
+url = "https://sourceforge.net/projects/libmwaw/files/libmwaw/"
+regex = 'libmwaw-([\d.]+)/'

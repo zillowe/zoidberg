@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[libblake3]
+source = "github"
+github = "BLAKE3-team/BLAKE3"
+use_latest_release = true

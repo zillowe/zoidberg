@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "7.3"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
 local sha512 =
 	"27d54320db97388721709bf359e0bbe18b22551f3839696725d474a8b8e55c3081024c2be1965e5b42a2cb149ac7b78743ded4b774a2b30e98b42df8932c72f8"
 -- Release signing key (David Sterba), as listed by Arch Linux. The key file
@@ -6,11 +8,16 @@ local sha512 =
 -- expired in 2024, before this release was signed.
 local signing_key = "F2B41200C54EFB30380C1756C565D5F9D76D583B"
 
+-- As Arch Linux builds it: libgcrypt for checksums, the Python bindings of
+-- libbtrfsutil, bash completion, its mkinitcpio hooks and monthly scrub
+-- timer (files/), and its run of upstream's tests that need no root. Rocky
+-- Linux does not ship btrfs-progs.
+
 metadata({
 	name = "btrfs-progs",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Btrfs filesystem utilities",
 	website = "https://btrfs.readthedocs.io",
@@ -79,6 +86,8 @@ dependencies({
 				required = {
 					"zoi:@core/asciidoc",
 					"zoi:@core/e2fsprogs",
+					-- one of upstream's tests (mkswapfile)
+					"zoi:@core/file",
 					"zoi:@core/gcc",
 					"zoi:@core/libgcrypt",
 					"zoi:@core/lzo",
@@ -115,52 +124,74 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "btrfs-progs-v" .. version
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD. The release tarball ships a
-	-- generated configure; autogen.sh runs only when it does not. Arch
-	-- Linux's test suite run is left out: it needs ripgrep, liburing and
-	-- libaio on the build host, and most of it needs real root.
-	cmd(
-		[[
-		cd "btrfs-progs-v$VER"
-		[ -x configure ] || ./autogen.sh
-		./configure --prefix=/usr --with-crypto=libgcrypt
-		make
-	]],
-		opts
-	)
+	-- The release tarball ships a generated configure; autogen.sh runs
+	-- only when it does not.
+	sh.run([[cd "$SRC" && { [ -x configure ] || ./autogen.sh; }]], { SRC = src })
+	autotools.configure(src, { "--with-crypto=libgcrypt" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
+	autotools.install(src, { "install_python" })
+	sh.run(
 		[[
-		cd "btrfs-progs-v$VER"
-		make DESTDIR="$ROOT" install install_python
-
-		install -Dm644 btrfs-completion "$ROOT/usr/share/bash-completion/completions/btrfs"
-
+		install -Dm644 "$SRC/btrfs-completion" "$ROOT/usr/share/bash-completion/completions/btrfs"
 		files="$PKGLUADIR/files"
 		install -Dm644 "$files/initcpio-install-btrfs" "$ROOT/usr/lib/initcpio/install/btrfs"
 		install -Dm644 "$files/initcpio-hook-btrfs" "$ROOT/usr/lib/initcpio/hooks/btrfs"
 		install -Dm644 "$files/btrfs-scrub@.service" "$ROOT/usr/lib/systemd/system/btrfs-scrub@.service"
 		install -Dm644 "$files/btrfs-scrub@.timer" "$ROOT/usr/lib/systemd/system/btrfs-scrub@.timer"
 	]],
-		opts
+		{ SRC = src }
 	)
 
 	-- Arch Linux's btrfs-progs.install only prints notices for upgrades
 	-- from 2012-2016 releases, which never existed in Zoidberg.
-	local src = "btrfs-progs-v" .. version
 	zdoc(src .. "/README.md")
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/libbtrfsutil/COPYING", "COPYING.libbtrfsutil")
 end
 
 function test()
-	cmd([[LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/btrfs" --version]], opts)
+	-- Upstream's tests as Arch Linux runs them: every test that needs root
+	-- (one using the sudo helper, mounting or preparing a device) is
+	-- removed, and the rest run in order (fsck, in both modes, mkfs, misc,
+	-- cli and fuzz suites). Arch finds them with ripgrep; grep here.
+	sh.run(
+		[[
+		cd "$SRC"
+		grep -rlE --include='*.sh' -e SUDO_HELPER -e mount -e prepare_test tests |
+			xargs -n1 dirname | grep 'tests/' | sort -u | xargs rm -r
+		make -j1 -C tests test
+	]],
+		{ SRC = src }
+	)
+	-- Then the staged tools, unprivileged on an image file: mkfs.btrfs makes
+	-- a file system holding a directory, btrfs check finds it consistent,
+	-- and btrfs restore reads the directory back out of it.
+	sh.run(
+		[[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		b="$ROOT/usr/bin"
+		"$b/btrfs" --version | grep -F "v$VER"
+		w="$(mktemp -d "$PWD/btrfs-test.XXXXXX")"
+		mkdir -p "$w/in/sub"
+		printf 'zoi\n' > "$w/in/a.txt"
+		seq 1 10000 > "$w/in/sub/numbers"
+		truncate -s 256M "$w/fs.img"
+		"$b/mkfs.btrfs" -q -L zoi-test --rootdir "$w/in" "$w/fs.img"
+		"$b/btrfs" check "$w/fs.img"
+		"$b/btrfs" inspect-internal dump-super "$w/fs.img" |
+			awk '$1 == "label" && $2 == "zoi-test" { ok = 1 } END { exit !ok }'
+		mkdir "$w/out"
+		"$b/btrfs" restore "$w/fs.img" "$w/out"
+		diff -r "$w/in" "$w/out"
+		rm -rf "$w"
+	]],
+		{ VER = version }
+	)
 	return true
 end

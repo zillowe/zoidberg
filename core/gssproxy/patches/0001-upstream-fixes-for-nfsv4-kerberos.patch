@@ -1,0 +1,87 @@
+diff --git a/src/gssproxy.c b/src/gssproxy.c
+index 3f9402070..d73573545 100644
+--- a/src/gssproxy.c
++++ b/src/gssproxy.c
+@@ -212,11 +212,13 @@ int main(int argc, const char *argv[])
+     }
+ 
+     verto_run(gpctx->vctx);
++    /* Stop workers first, before releasing any shared resources */
++    gp_workers_free(gpctx->workers);
++    gpctx->workers = NULL;
++
+     gp_keytab_loaders_fini(gpctx);
+     verto_free(gpctx->vctx);
+ 
+-    gp_workers_free(gpctx->workers);
+-
+     fini_server();
+ 
+     ret = 0;
+diff --git a/src/gp_conv.c b/src/gp_conv.c
+index 82f3e3f16..b51a5bc02 100644
+--- a/src/gp_conv.c
++++ b/src/gp_conv.c
+@@ -449,6 +449,11 @@ uint32_t gp_conv_gssx_to_name(uint32_t *min, gssx_name *in, gss_name_t *out)
+     uint32_t ret_min;
+     int ret;
+ 
++    if (in == NULL) {
++        *min = EINVAL;
++        return GSS_S_CALL_INACCESSIBLE_READ;
++    }
++
+     if (in->display_name.octet_string_len != 0) {
+         /* ok we have a display name.
+          * In this case always import and canonicalize it so we can
+diff --git a/systemd/gssproxy.service.in b/systemd/gssproxy.service.in
+index 9b8c45a2e..8912a0dcd 100644
+--- a/systemd/gssproxy.service.in
++++ b/systemd/gssproxy.service.in
+@@ -6,7 +6,7 @@ Before=rpc-gssd.service
+ [Service]
+ ConfigurationDirectory=gssproxy
+ StateDirectory=gssproxy gssproxy/clients gssproxy/rcache
+-StateDirectoryMode=0700
++StateDirectoryMode=0711
+ Environment=KRB5RCACHEDIR=/var/lib/gssproxy/rcache
+ ExecStart=@sbindir@/gssproxy -i
+ # This can be changed to notify-reload and ExecReload= can be removed once
+@@ -16,7 +16,6 @@ ExecReload=/bin/kill -HUP $MAINPID
+ 
+ ProtectSystem=strict
+ PrivateDevices=yes
+-PrivateNetwork=yes
+ PrivateIPC=yes
+ # Blocks access to /home which may hold ccaches, also breaks euid mappings
+ PrivateUsers=no
+@@ -42,7 +41,6 @@ ProtectProc=default
+ ProtectKernelModules=yes
+ ProtectKernelLogs=yes
+ ProtectControlGroups=yes
+-RestrictAddressFamilies=AF_UNIX AF_LOCAL
+ RestrictNamespaces=yes
+ LockPersonality=yes
+ MemoryDenyWriteExecute=yes
+@@ -56,7 +54,6 @@ SystemCallErrorNumber=EPERM
+ SystemCallArchitectures=native
+ NoNewPrivileges=yes
+ CapabilityBoundingSet=CAP_DAC_OVERRIDE
+-IPAddressDeny=any
+ UMask=0177
+ 
+ [Install]
+diff --git a/systemd/gssproxy.service.in b/systemd/gssproxy.service.in
+index 8912a0dcd..756a5ce26 100644
+--- a/systemd/gssproxy.service.in
++++ b/systemd/gssproxy.service.in
+@@ -53,7 +53,7 @@ SystemCallFilter=@system-service
+ SystemCallErrorNumber=EPERM
+ SystemCallArchitectures=native
+ NoNewPrivileges=yes
+-CapabilityBoundingSet=CAP_DAC_OVERRIDE
++CapabilityBoundingSet=CAP_DAC_OVERRIDE CAP_SYS_PTRACE
+ UMask=0177
+ 
+ [Install]
+

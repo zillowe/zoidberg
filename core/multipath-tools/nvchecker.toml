@@ -1,0 +1,5 @@
+[multipath-tools]
+source = "github"
+github = "opensvc/multipath-tools"
+use_max_tag = true
+include_regex = '^\d+\.\d+\.\d+$'

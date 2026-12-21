@@ -1,0 +1,5 @@
+# Upstream releases (Debian's debianutils).
+[run-parts]
+source = "regex"
+url = "https://deb.debian.org/debian/pool/main/d/debianutils/"
+regex = 'debianutils_([\d.]+)\.tar\.xz'

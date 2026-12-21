@@ -1,0 +1,8 @@
+# Upstream releases (GitHub tags, libmtp-1-1-22).
+[libmtp]
+source = "github"
+github = "libmtp/libmtp"
+use_max_tag = true
+prefix = "libmtp-"
+from_pattern = "-"
+to_pattern = "."

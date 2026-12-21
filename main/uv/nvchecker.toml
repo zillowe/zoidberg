@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[uv]
+source = "github"
+github = "astral-sh/uv"
+use_latest_release = true

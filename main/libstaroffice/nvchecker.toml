@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[libstaroffice]
+source = "github"
+github = "fosnola/libstaroffice"
+use_latest_release = true

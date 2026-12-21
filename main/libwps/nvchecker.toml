@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge's libwps project, libwps directory).
+[libwps]
+source = "regex"
+url = "https://sourceforge.net/projects/libwps/files/libwps/"
+regex = 'libwps-([\d.]+)/'
