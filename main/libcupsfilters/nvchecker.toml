@@ -1,0 +1,5 @@
+# Follows the snapshot Arch Linux packages (master; releases lag behind).
+[libcupsfilters]
+source = "archpkg"
+archpkg = "libcupsfilters"
+strip_release = true

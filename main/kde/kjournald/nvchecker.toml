@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v26.12.0).
+[kde-kjournald]
+source = "git"
+git = "https://invent.kde.org/system/kjournald.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"
