@@ -9,7 +9,7 @@ metadata({
 	name = "pv",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A terminal-based tool for monitoring the progress of data through a pipeline",
 	website = "https://www.ivarch.com/programs/pv.shtml",

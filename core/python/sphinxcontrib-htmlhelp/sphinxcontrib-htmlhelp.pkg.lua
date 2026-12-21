@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2.1.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "9aa2650ed27712a94de6ea16954db952db9c4a0c5f509aba42e33c69ba46f7069e9ee01c09a31e531fd096882c0248cf72334404d717a9f35aafc22e3976530e"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -54,39 +56,37 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "sphinxcontrib_htmlhelp-" .. version } }
+local src = "sphinxcontrib_htmlhelp-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("sphinxcontrib_htmlhelp-" .. version .. "/LICENCE.rst")
+	python.install(src)
+	zlicense(src .. "/LICENCE.rst")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/sphinxcontrib_htmlhelp-"$VER".dist-info/METADATA
+	-- The packaged version, and the extension installed in the sphinxcontrib
+	-- namespace. Sphinx depends on it, so it may be missing here: setup() is
+	-- only called when Sphinx can be imported.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import sphinxcontrib.htmlhelp"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('sphinxcontrib-htmlhelp') == sys.argv[1], version('sphinxcontrib-htmlhelp')
+import importlib.util, os
+s = importlib.util.find_spec("sphinxcontrib.htmlhelp")
+assert s is not None and os.path.isfile(s.origin), s
+if importlib.util.find_spec("sphinx"):
+    import sphinxcontrib.htmlhelp as m
+    assert callable(m.setup)
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

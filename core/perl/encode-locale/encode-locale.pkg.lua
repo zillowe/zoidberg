@@ -7,7 +7,7 @@ metadata({
 	name = "encode-locale",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Determine the locale encoding",
 	website = "https://metacpan.org/dist/Encode-Locale",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2.6.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "dcae42cc2daa2918096c100d17dd2a9de7f83e79db98194bbc7ed4508dc9f90ab2ac26d8164f8ae0cd0b69ef0879e12d243b479ebe15338ad4ea872d4182a0d2"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -64,37 +66,30 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "vcs_versioning-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "vcs_versioning-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "vcs_versioning-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("vcs_versioning-" .. version .. "/LICENSE.txt")
+	python.install(src)
+	zlicense(src .. "/LICENSE.txt")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/vcs_versioning-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version and the module importing.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('vcs-versioning') == sys.argv[1], version('vcs-versioning')
+import vcs_versioning
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

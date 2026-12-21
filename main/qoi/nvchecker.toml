@@ -1,0 +1,5 @@
+# QOI has no releases: the latest commit (Fedora packages dated snapshots).
+[qoi]
+source = "git"
+git = "https://github.com/phoboslab/qoi.git"
+use_commit = true

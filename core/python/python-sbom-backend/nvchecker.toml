@@ -1,3 +1,3 @@
-[python-sbom-backend]
+[python-python-sbom-backend]
 source = "pypi"
 pypi = "python-sbom-backend"

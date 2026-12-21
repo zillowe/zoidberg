@@ -7,7 +7,7 @@ metadata({
 	name = "html-tagset",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Data tables useful in parsing HTML",
 	website = "https://metacpan.org/dist/HTML-Tagset",
 	license = "Artistic-2.0",

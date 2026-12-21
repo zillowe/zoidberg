@@ -80,7 +80,6 @@ function build()
 			--disable-static \
 			--enable-binary-compatible-posix-api=yes
 		make
-		make all-test
 	]],
 		opts
 	)
@@ -102,10 +101,46 @@ function package()
 end
 
 function test()
+	-- Upstream's tests, as Arch Linux's check() runs them (moved here from
+	-- build()); then a program built against the staged library matches
+	-- a pattern with a named group.
 	cmd(
 		[[
+		make -C "onig-$VER" all-test
 		test -e "$ROOT/usr/lib/libonig.so"
 		"$ROOT/usr/bin/onig-config" --version | grep -qx "$VER"
+		w="$(mktemp -d "$PWD/onig-test.XXXXXX")"
+		cat > "$w/t.c" <<'C'
+#include <string.h>
+#include <oniguruma.h>
+int main(void)
+{
+	OnigEncoding enc = ONIG_ENCODING_UTF8;
+	OnigRegex reg;
+	OnigErrorInfo einfo;
+	OnigRegion *region = onig_region_new();
+	const UChar *pat = (const UChar *)"(?<ver>\\d+\\.\\d+)";
+	const UChar *str = (const UChar *)"zoi 1.36 ok";
+	if (onig_initialize(&enc, 1) != ONIG_NORMAL)
+		return 1;
+	if (onig_new(&reg, pat, pat + strlen((const char *)pat), ONIG_OPTION_DEFAULT,
+		     enc, ONIG_SYNTAX_DEFAULT, &einfo) != ONIG_NORMAL)
+		return 2;
+	const UChar *end = str + strlen((const char *)str);
+	if (onig_search(reg, str, end, str, end, region, ONIG_OPTION_NONE) != 4)
+		return 3;
+	int n = onig_name_to_backref_number(reg, (const UChar *)"ver", (const UChar *)"ver" + 3, region);
+	if (region->end[n] - region->beg[n] != 4)
+		return 4;
+	onig_region_free(region, 1);
+	onig_free(reg);
+	onig_end();
+	return 0;
+}
+C
+		gcc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lonig
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t"
+		rm -rf "$w"
 	]],
 		opts
 	)

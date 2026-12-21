@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge; 3.10.22 has been the last since 2005).
+[arj]
+source = "sourceforge"
+sourceforge = "arj"

@@ -1,0 +1,5 @@
+# Upstream releases.
+[lrzsz]
+source = "regex"
+url = "https://www.ohse.de/uwe/releases/"
+regex = 'lrzsz-([\d.]+)\.tar\.gz'

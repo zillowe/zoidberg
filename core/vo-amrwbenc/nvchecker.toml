@@ -1,0 +1,6 @@
+# Upstream releases (the vo-amrwbenc folder of the opencore-amr
+# SourceForge project).
+[vo-amrwbenc]
+source = "regex"
+url = "https://sourceforge.net/projects/opencore-amr/files/vo-amrwbenc/"
+regex = 'vo-amrwbenc-([\d.]+)\.tar\.gz'

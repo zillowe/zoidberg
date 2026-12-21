@@ -114,9 +114,16 @@ function package()
 end
 
 function test()
+	-- Upstream's tests of the tool and the library, as Arch Linux's check()
+	-- runs them; then the staged rhash hashes a known input.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/rhash" --version | grep -F "$VER"
+		make -C "RHash-$VER" test test-lib
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		"$ROOT/usr/bin/rhash" --version | grep -qF "$VER"
+		printf abc > rhash-test.txt
+		"$ROOT/usr/bin/rhash" --sha256 rhash-test.txt | grep -q '^ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad '
+		rm -f rhash-test.txt
 	]],
 		opts
 	)

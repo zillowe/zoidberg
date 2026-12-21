@@ -99,9 +99,43 @@ function package()
 end
 
 function test()
+	-- Arch Linux runs ninja's unit tests, which need GoogleTest (Zoidberg
+	-- has none). Here the staged ninja runs a build that only copies and
+	-- joins files: outputs in dependency order, nothing to do on a second
+	-- run, and only the affected output rebuilt after an input changes.
 	cmd(
 		[[
-		test "$("$ROOT/usr/bin/ninja" --version)" = "$VER"
+		N="$ROOT/usr/bin/ninja"
+		test "$("$N" --version)" = "$VER"
+		w="$(mktemp -d "$PWD/ninja-test.XXXXXX")"
+		cd "$w"
+		echo a > a.in
+		echo b > b.in
+		cat > build.ninja <<'EOF'
+rule copy
+  command = cp $in $out
+rule join
+  command = cat $in > $out
+build a.out: copy a.in
+build b.out: copy b.in
+build all.txt: join a.out b.out
+default all.txt
+EOF
+		"$N" -j2 >/dev/null
+		test "$(cat all.txt)" = "$(printf 'a\nb')"
+		"$N" | grep -qF 'no work to do'
+		sleep 1
+		echo c > b.in
+		"$N" -v > log
+		grep -qF 'cp b.in b.out' log
+		if grep -qF 'cp a.in a.out' log; then
+			echo "ninja rebuilt an up-to-date output" >&2
+			exit 1
+		fi
+		test "$(cat all.txt)" = "$(printf 'a\nc')"
+		"$N" -t targets all | grep -q '^all.txt: join'
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
 		opts
 	)

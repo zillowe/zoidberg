@@ -115,9 +115,51 @@ function package()
 end
 
 function test()
+	-- The build machine has no sensors of its own, so libsensors reads a
+	-- made-up hwmon tree (SENSORS_SYSFS_ROOT): the staged sensors reports
+	-- its temperature with the shipped sensors3.conf, and a program built
+	-- against the staged library parses that configuration (the library's
+	-- bison/flex parser) and a chip name. The Perl tools compile.
 	cmd(
 		[[
-		test -x "$ROOT/usr/bin/sensors"
+		test -f "$ROOT/etc/sensors3.conf"
+		test -f "$ROOT/usr/lib/systemd/system/lm_sensors.service"
+		grep -q 'EnvironmentFile=-/etc/conf.d/lm_sensors' "$ROOT/usr/lib/systemd/system/lm_sensors.service"
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		"$ROOT/usr/bin/sensors" -v | grep -qF "$VER"
+		perl -c "$ROOT/usr/bin/sensors-detect"
+		perl -c "$ROOT/usr/bin/sensors-conf-convert"
+		w="$(mktemp -d "$PWD/lm_sensors-test.XXXXXX")"
+		mkdir -p "$w/sys/class/hwmon/hwmon0"
+		echo zoitemp > "$w/sys/class/hwmon/hwmon0/name"
+		echo 42000 > "$w/sys/class/hwmon/hwmon0/temp1_input"
+		export SENSORS_SYSFS_ROOT="$w/sys"
+		"$ROOT/usr/bin/sensors" -c "$ROOT/etc/sensors3.conf" -u > "$w/out" 2>/dev/null
+		grep -qx 'zoitemp-virtual-0' "$w/out"
+		grep -qE '^  temp1_input: 42\.0+$' "$w/out"
+		cat > "$w/t.c" <<'C'
+#include <stdio.h>
+#include <string.h>
+#include <sensors/sensors.h>
+int main(int argc, char **argv)
+{
+	FILE *f = fopen(argv[1], "r");
+	sensors_chip_name chip;
+	if (!f || sensors_init(f))
+		return 1;
+	fclose(f);
+	if (sensors_parse_chip_name("coretemp-isa-0000", &chip))
+		return 2;
+	if (strcmp(chip.prefix, "coretemp") || chip.bus.type != SENSORS_BUS_TYPE_ISA)
+		return 3;
+	sensors_free_chip_name(&chip);
+	sensors_cleanup();
+	return 0;
+}
+C
+		gcc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lsensors
+		"$w/t" "$ROOT/etc/sensors3.conf"
+		rm -rf "$w"
 	]],
 		opts
 	)

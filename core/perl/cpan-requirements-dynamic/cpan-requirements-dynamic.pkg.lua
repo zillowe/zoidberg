@@ -7,7 +7,7 @@ metadata({
 	name = "cpan-requirements-dynamic",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Dynamic prerequisites in meta files",
 	website = "https://metacpan.org/dist/CPAN-Requirements-Dynamic",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

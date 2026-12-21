@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge's opencore-amr project, fdk-aac directory).
+[libfdk-aac]
+source = "regex"
+url = "https://sourceforge.net/projects/opencore-amr/files/fdk-aac/"
+regex = 'fdk-aac-([\d.]+)\.tar\.gz'

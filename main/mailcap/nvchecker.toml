@@ -1,0 +1,5 @@
+# Upstream releases.
+[mailcap]
+source = "regex"
+url = "https://pagure.io/releases/mailcap/"
+regex = 'mailcap-([\d.]+)\.tar\.xz'

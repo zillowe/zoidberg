@@ -1,0 +1,3 @@
+[ruby-rouge]
+source = "gems"
+gems = "rouge"

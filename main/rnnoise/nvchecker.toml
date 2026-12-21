@@ -1,0 +1,7 @@
+# Upstream releases (tags on Xiph's GitLab, as v0.2).
+[rnnoise]
+source = "gitlab"
+host = "gitlab.xiph.org"
+gitlab = "xiph/rnnoise"
+use_max_tag = true
+prefix = "v"

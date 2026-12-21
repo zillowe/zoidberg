@@ -1,0 +1,5 @@
+[simdjson]
+source = "github"
+github = "simdjson/simdjson"
+use_latest_release = true
+prefix = "v"

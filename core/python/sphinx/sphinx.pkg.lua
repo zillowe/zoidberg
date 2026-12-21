@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "9.2.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "12f0339ca56893e2eb66c18816cb38e52eb5631053ce45693b8d9ee03e9d1249bf3a19c92cb3b4c3826615338582445600721755a2c449d85c78905073d7e14e"
 -- Upstream does not sign releases. The hash matches Gentoo's Manifest
 -- for the same GitHub archive.
@@ -98,6 +100,7 @@ dependencies({
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version, TOP = "sphinx-" .. version } }
+local src = "sphinx-" .. version
 
 function prepare()
 	cmd(
@@ -110,37 +113,48 @@ function prepare()
 end
 
 function build()
-	cmd(
+	python.build(src, { skip_dependency_check = true })
+	-- The man pages, as Arch Linux builds them, with the new Sphinx.
+	sh.run(
 		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-		# The man pages, as Arch Linux builds them, with the new Sphinx.
+		cd "$SRC"
 		mkdir -p tempinstall
 		python -m zipfile -e dist/*.whl tempinstall
 		PYTHONPATH="$PWD/tempinstall" python -m sphinx -M man doc doc/_build
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-		install -D -m644 -t "$ROOT/usr/share/man/man1" doc/_build/man/sphinx-*.1
-	]],
-		opts
-	)
-	zlicense("sphinx-" .. version .. "/LICENSE.rst")
+	python.install(src)
+	sh.run([[install -D -m644 -t "$ROOT/usr/share/man/man1" "$SRC"/doc/_build/man/sphinx-*.1]], { SRC = src })
+	zlicense(src .. "/LICENSE.rst")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/sphinx-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, its man pages, and a small project built to HTML.
+	sh.run(
+		[=[
+		test -f "$ROOT/usr/share/man/man1/sphinx-build.1"
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('sphinx') == sys.argv[1], version('sphinx')
+import os, tempfile
+from sphinx.cmd.build import build_main
+d = tempfile.mkdtemp()
+src, out = os.path.join(d, "src"), os.path.join(d, "out")
+os.makedirs(src)
+open(os.path.join(src, "conf.py"), "w").write('project = "zoi"\n')
+open(os.path.join(src, "index.rst"), "w").write("Zoi\n===\n\nSome *berg* text.\n")
+assert build_main(["-q", "-b", "html", src, out]) == 0
+html = open(os.path.join(out, "index.html")).read()
+assert "<em>berg</em>" in html
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

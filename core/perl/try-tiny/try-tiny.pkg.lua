@@ -7,7 +7,7 @@ metadata({
 	name = "try-tiny",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Minimal try/catch with proper preservation of $@",
 	website = "https://metacpan.org/dist/Try-Tiny",
 	license = "MIT",

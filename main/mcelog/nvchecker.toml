@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[mcelog]
+source = "git"
+git = "https://github.com/andikleen/mcelog.git"
+prefix = "v"
+include_regex = 'v\d+'

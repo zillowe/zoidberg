@@ -40,6 +40,8 @@ metadata({
 	tags = { "c", "cli", "storage", "scsi" },
 	sources = {
 		{
+			-- Plain http: the site's https certificate has expired. The tarball is
+			-- pinned by hash.
 			url = "http://sg.danny.cz/sg/p/sdparm-" .. version .. ".tar.xz",
 			sha512 = sha512,
 		},
@@ -77,7 +79,6 @@ function build()
 		cd "sdparm-$VER"
 		./configure --prefix=/usr
 		make
-		make check
 	]],
 		opts
 	)
@@ -92,6 +93,13 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/sdparm" --version]], opts)
+	-- Upstream's tests (moved here from build()), then the staged sdparm.
+	cmd(
+		[[
+		make -C "sdparm-$VER" check
+		"$ROOT/usr/bin/sdparm" --version 2>&1 | grep -qF "$VER"
+	]],
+		opts
+	)
 	return true
 end

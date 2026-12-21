@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[aribb24]
+source = "github"
+github = "nkoriyama/aribb24"
+use_max_tag = true
+prefix = "v"

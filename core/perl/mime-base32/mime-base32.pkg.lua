@@ -7,7 +7,7 @@ metadata({
 	name = "mime-base32",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Base32 encoder and decoder",
 	website = "https://metacpan.org/dist/MIME-Base32",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

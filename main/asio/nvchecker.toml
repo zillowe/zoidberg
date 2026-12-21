@@ -1,0 +1,9 @@
+# Upstream releases (git tags asio-X-Y-Z). A new release needs a hash
+# published for its SourceForge tarball (Gentoo's Manifest).
+[asio]
+source = "github"
+github = "chriskohlhoff/asio"
+use_max_tag = true
+include_regex = 'asio-\d+-\d+-\d+'
+from_pattern = 'asio-(\d+)-(\d+)-(\d+)'
+to_pattern = '\1.\2.\3'

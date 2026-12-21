@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "7.1.2"
+local version = ZOI.VERSION or "7.1.3"
 -- AstroNvim's starter configuration (github.com/AstroNvim/template) at the
 -- commit that moved it to AstroNvim v7 ("feat: update template to AstroNvim
 -- v7"). The template has no license, so it is not redistributed:
@@ -101,9 +101,14 @@ function test()
 	cmd(
 		[[
 		"$BIN/astronvim-init" --help >/dev/null
-		! grep -q '@TEMPLATE_' "$BIN/astronvim-init"
+		# (`! grep` would not stop a set -e script.)
+		if grep -q '@TEMPLATE_' "$BIN/astronvim-init"; then
+			echo "astronvim-init still has placeholders" >&2
+			exit 1
+		fi
+		grep -qF "$COMMIT" "$BIN/astronvim-init"
 	]],
-		{ check = true, env = { BIN = bin_dir() } }
+		{ check = true, env = { BIN = bin_dir(), COMMIT = opts.env.COMMIT } }
 	)
 	return true
 end

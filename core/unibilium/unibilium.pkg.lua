@@ -109,10 +109,39 @@ function package()
 end
 
 function test()
+	-- A program built against the staged library makes a terminfo entry
+	-- in memory, dumps it in the compiled format and reads it back.
 	cmd(
 		[[
 		test -e "$ROOT/usr/lib/libunibilium.so"
 		test -e "$ROOT/usr/include/unibilium.h"
+		w="$(mktemp -d "$PWD/unibilium-test.XXXXXX")"
+		cat > "$w/t.c" <<'C'
+#include <string.h>
+#include <unibilium.h>
+int main(void)
+{
+	char buf[4096];
+	unibi_term *t = unibi_dummy();
+	unibi_set_name(t, "zoiterm");
+	unibi_set_num(t, unibi_columns, 80);
+	unibi_set_str(t, unibi_clear_screen, "\033[H\033[2J");
+	size_t n = unibi_dump(t, buf, sizeof(buf));
+	if (n == 0 || n > sizeof(buf))
+		return 1;
+	unibi_term *u = unibi_from_mem(buf, n);
+	if (!u || unibi_get_num(u, unibi_columns) != 80)
+		return 2;
+	if (strcmp(unibi_get_str(u, unibi_clear_screen), "\033[H\033[2J"))
+		return 3;
+	unibi_destroy(u);
+	unibi_destroy(t);
+	return 0;
+}
+C
+		gcc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lunibilium
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t"
+		rm -rf "$w"
 	]],
 		opts
 	)

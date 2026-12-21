@@ -1,0 +1,5 @@
+# Upstream's release directory (libev-<version>.tar.gz).
+[libev]
+source = "regex"
+url = "https://dist.schmorp.de/libev/Attic/"
+regex = 'libev-([\d.]+)\.tar\.gz'

@@ -9,7 +9,7 @@ metadata({
 	name = "nano",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Pico editor clone with enhancements",
 	website = "https://www.nano-editor.org",

@@ -101,11 +101,42 @@ function package()
 end
 
 function test()
+	-- Upstream's checks, as Arch Linux's check() runs them (make test is
+	-- the larger one); then a program built against the staged liblzo2
+	-- and libminilzo round-trips a buffer through each.
 	cmd(
 		[[
+		make -C "lzo-$VER" test
+		make -C "lzo-$VER" check
 		test -f "$ROOT/usr/include/lzo/lzo1x.h"
 		test -e "$ROOT/usr/lib/liblzo2.so.2"
 		test -e "$ROOT/usr/lib/libminilzo.so.0"
+		w="$(mktemp -d "$PWD/lzo-test.XXXXXX")"
+		cat > "$w/t.c" <<'C'
+#include <string.h>
+#include LZO_HEADER
+static unsigned char src[8192], dst[8192 + 8192 / 16 + 64 + 3], out[8192];
+static lzo_align_t wrk[(LZO1X_1_MEM_COMPRESS + sizeof(lzo_align_t) - 1) / sizeof(lzo_align_t)];
+int main(void)
+{
+	lzo_uint n = sizeof(dst), m = sizeof(out);
+	if (lzo_init() != LZO_E_OK)
+		return 1;
+	for (int i = 0; i < 8192; i++)
+		src[i] = (unsigned char)"zoidberg"[i % 8];
+	if (lzo1x_1_compress(src, sizeof(src), dst, &n, wrk) != LZO_E_OK || n >= sizeof(src))
+		return 2;
+	if (lzo1x_decompress_safe(dst, n, out, &m, NULL) != LZO_E_OK || m != sizeof(src))
+		return 3;
+	return memcmp(src, out, sizeof(src)) ? 4 : 0;
+}
+C
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		gcc -I"$ROOT/usr/include" -DLZO_HEADER='<lzo/lzo1x.h>' "$w/t.c" -o "$w/lzo2" -L"$ROOT/usr/lib" -llzo2
+		"$w/lzo2"
+		gcc -I"$ROOT/usr/include/lzo" -DLZO_HEADER='<minilzo.h>' "$w/t.c" -o "$w/mini" -L"$ROOT/usr/lib" -lminilzo
+		"$w/mini"
+		rm -rf "$w"
 	]],
 		opts
 	)

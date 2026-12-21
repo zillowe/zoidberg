@@ -8,7 +8,7 @@ metadata({
 	name = "wireless-regdb",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Central Regulatory Domain Database",
 	website = "https://wireless.wiki.kernel.org/en/developers/regulatory/wireless-regdb",
 	-- The LICENSE file is the ISC license (Arch lists a custom license).

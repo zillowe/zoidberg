@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "9.10"
+local version = ZOI.VERSION or "9.20"
 -- Upstream publishes no source tarball (only prebuilt images and git tags),
--- so this is GitHub's archive of the tag. The hash matches the one Gentoo
--- records for the same archive (sys-apps/memtest86+ Manifest).
-local sha512 = "d520a1d50f83eeaad1e4b4cdc0f294b66c66a462a36c8201f19dd8886ceb0a6c855bf882f5b8d9c6e406648824fc06da08c2d896b3aefe25f6d2b4ac7b43b624"
+-- so this is GitHub's archive of the tag, pinned by hash. Hashed from a
+-- download: no distribution had 9.20 yet.
+local sha512 = "6150f116911284bd35dd62893402106fda23e3c3eed3f931c7eb61f7ecbc71c96aa1855f94c06c6f5b87debb47fa4d4ea5e5e5175f318cc175f055bc613ccff2"
 
 metadata({
 	-- Upstream's own spelling of "memtest86+" (its repository and download

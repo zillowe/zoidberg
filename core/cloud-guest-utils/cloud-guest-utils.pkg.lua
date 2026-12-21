@@ -8,9 +8,9 @@ local sha512 =
 -- The guest side of Canonical's cloud-utils, as Arch Linux's
 -- cloud-guest-utils: growpart (grows a partition to fill its disk;
 -- cloud-init's growpart module runs it on a cloud image's first boot, as
--- Rocky Linux's cloud-utils-growpart), ec2metadata and vcs-run. Arch's
--- cloud-image-utils (cloud-localds and the image tools) needs qemu-img,
--- cdrtools and wget, which Zoidberg does not package yet.
+-- Rocky Linux's cloud-utils-growpart), ec2metadata and vcs-run. The image
+-- tools (cloud-localds and the rest) are @core/cloud-image-utils, as Arch
+-- splits them.
 
 metadata({
 	name = "cloud-guest-utils",

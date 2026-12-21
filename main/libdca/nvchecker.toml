@@ -1,0 +1,5 @@
+# Upstream releases (VideoLAN download directory).
+[libdca]
+source = "regex"
+url = "https://download.videolan.org/pub/videolan/libdca/"
+regex = '([\d.]+)/'

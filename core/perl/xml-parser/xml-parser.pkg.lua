@@ -7,7 +7,7 @@ metadata({
 	name = "xml-parser",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A perl module for parsing XML documents",
 	website = "https://metacpan.org/dist/XML-Parser",

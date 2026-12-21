@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags vX.Y).
+[zxcvbn-c]
+source = "github"
+github = "tsyrogit/zxcvbn-c"
+use_max_tag = true
+prefix = "v"

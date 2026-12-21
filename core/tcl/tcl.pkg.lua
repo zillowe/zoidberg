@@ -131,10 +131,12 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite, as Arch Linux's check() runs it (serially).
 	-- tclsh loads its init.tcl from /usr/lib/tcl<branch>; it has to start
 	-- and run a script with the staged library.
 	cmd(
 		[[
+		make -C "tcl$VER/unix" -j1 test
 		test -x "$ROOT/usr/bin/tclsh"
 		test -f "$ROOT/usr/lib/tcl$BRANCH/init.tcl"
 		test "$(echo 'puts [info patchlevel]' | LD_LIBRARY_PATH="$ROOT/usr/lib" TCL_LIBRARY="$ROOT/usr/lib/tcl$BRANCH" "$ROOT/usr/bin/tclsh$BRANCH")" = "$VER"

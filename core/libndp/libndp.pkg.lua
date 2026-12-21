@@ -1,14 +1,22 @@
 local version = ZOI.VERSION or "1.9"
-local sha512 = "30e58bd448ee71a792aa6999b4d3ae50ed510be86ecc0a05ae8e9e75bef51b0cfad0335099524a22ac9adc90d5b7c8c34d646f483d3cd5f2026e870d3147ef5f"
--- Upstream publishes unsigned release tarballs, over plain HTTP only (the
--- site's TLS certificate does not cover libndp.org); the tarball is pinned
--- by hash, which matches Gentoo's Manifest (sha512).
+local autotools = REQUIRE("autotools")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+local sha512 =
+	"f1494e8413c022ed8ac93022c3fc3155622f1e7fd5a1d9a1a91986852565a5e620308fe525e1ba0fa549e677384d00f49efbad35a6b53765e52ec7cee13d1fd5"
+-- Upstream publishes no signatures. Its release tarballs were served over
+-- plain HTTP from libndp.org, which no longer resolves; this is GitHub's
+-- archive of the v1.9 tag, which Arch Linux builds, pinned by hash. Its
+-- sources are those of the 1.9 release tarball (compared when this hash
+-- was recorded), without the generated build system.
+
+-- As Arch Linux builds it, with its check (moved from build() to test()).
 
 metadata({
 	name = "libndp",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Library for Neighbor Discovery Protocol",
 	website = "http://libndp.org/",
@@ -41,10 +49,10 @@ metadata({
 	},
 	tags = { "c", "library", "ipv6", "networking" },
 	sources = {
-		-- The release tarball (Arch Linux builds the git tag and so runs
-		-- autogen.sh; the tarball ships its configure).
+		-- GitHub's archive of the tag, as Arch Linux builds it (prepare()
+		-- runs autogen.sh, as Arch does).
 		{
-			url = "http://libndp.org/files/libndp-" .. version .. ".tar.gz",
+			url = "https://github.com/jpirko/libndp/archive/refs/tags/v" .. version .. ".tar.gz",
 			sha512 = sha512,
 		},
 	},
@@ -55,7 +63,11 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- autogen.sh (autoreconf), as Arch Linux runs it
+					"zoi:@core/autoconf",
+					"zoi:@core/automake",
 					"zoi:@core/gcc",
+					"zoi:@core/libtool",
 					"zoi:@core/make",
 					"zoi:@core/tar",
 				},
@@ -69,55 +81,41 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libndp-" .. version
+
+function prepare()
+	-- The tag archive has no generated build system; as Arch Linux.
+	once.run("prepared", function()
+		sh.run([[cd "$SRC" && ./autogen.sh]], { SRC = src })
+	end)
+end
 
 function build()
-	-- As Arch Linux's PKGBUILD, with its check().
-	cmd(
-		[[
-		cd "libndp-$VER"
-		./configure \
-			--prefix=/usr \
-			--sysconfdir=/etc \
-			--localstatedir=/var \
-			--libexecdir=/usr/lib \
-			--disable-static
-		make
-		make check
-	]],
-		opts
-	)
+	-- Arch Linux's options.
+	autotools.configure(src, {
+		"--sysconfdir=/etc",
+		"--localstatedir=/var",
+		"--libexecdir=/usr/lib",
+		"--disable-static",
+	})
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		make -C "libndp-$VER" DESTDIR="$ROOT" install
-		# Libtool archives are not shipped (as with Arch's !libtool).
-		find "$ROOT/usr/lib" -name '*.la' -delete
-	]],
-		opts
-	)
-
-	zlicense("libndp-" .. version .. "/COPYING")
+	autotools.install(src)
+	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
-		[[
+	-- Upstream's check, as Arch Linux runs it; then the staged library and
+	-- ndptool (which needs a network interface and privileges to send).
+	autotools.check(src)
+	sh.run([[
 		test -e "$ROOT/usr/lib/libndp.so.0"
 		test -f "$ROOT/usr/include/ndp.h"
 		test -f "$ROOT/usr/lib/pkgconfig/libndp.pc"
-		if command -v nm >/dev/null; then
-			nm -D --defined-only "$ROOT/usr/lib/libndp.so.0" | grep -qw ndp_open
-		fi
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ndptool" --help >ndptool-help.txt 2>&1 || true
-		grep -qF "Available commands" ndptool-help.txt
-		rm ndptool-help.txt
-	]],
-		opts
-	)
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ndptool" --help 2>&1 | grep -qF "Available commands"
+	]])
 	return true
 end

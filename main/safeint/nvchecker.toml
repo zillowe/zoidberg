@@ -1,0 +1,6 @@
+# Upstream release tags (GitHub, no "v" prefix; 3.0.28a was a re-tag).
+[safeint]
+source = "github"
+github = "dcleblanc/SafeInt"
+use_max_tag = true
+include_regex = '^\d+\.\d+\.\d+$'

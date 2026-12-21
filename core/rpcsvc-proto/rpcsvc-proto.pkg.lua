@@ -88,9 +88,32 @@ function package()
 end
 
 function test()
+	-- The protocol definitions, and the staged rpcgen generating a header
+	-- and the XDR routines from an interface definition of its own.
 	cmd(
 		[[
 		test -f "$ROOT/usr/include/rpcsvc/rquota.x"
+		test -f "$ROOT/usr/include/rpcsvc/rquota.h"
+		w="$(mktemp -d "$PWD/rpcgen-test.XXXXXX")"
+		cat > "$w/zoi.x" <<'X'
+struct pkg {
+	string name<64>;
+	int revision;
+};
+program ZOIPROG {
+	version ZOIVERS {
+		int ZOI_REVISION(pkg) = 1;
+	} = 1;
+} = 0x20001234;
+X
+		cd "$w"
+		"$ROOT/usr/bin/rpcgen" -h -o zoi.h zoi.x
+		grep -q 'struct pkg {' zoi.h
+		grep -q 'zoi_revision_1' zoi.h
+		"$ROOT/usr/bin/rpcgen" -c -o zoi_xdr.c zoi.x
+		grep -q 'xdr_pkg' zoi_xdr.c
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
 		opts
 	)

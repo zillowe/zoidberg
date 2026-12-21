@@ -1,0 +1,5 @@
+# CLDR releases (the release directory).
+[unicode-cldr]
+source = "regex"
+url = "https://unicode.org/Public/cldr/"
+regex = 'href="(\d+)/"'

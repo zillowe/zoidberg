@@ -1,13 +1,18 @@
 local version = ZOI.VERSION or "0.2.7"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
 -- LibYAML releases are not signed. The hash matches Gentoo's Manifest and
 -- Alpine Linux's APKBUILD.
-local sha512 = "788f2fa2b98b1903f8395318e7de87136b65a4d51a70f5c9e9a16b3d81247cd24191ac8fd98f6dafb53bb40aa3b865f5278c7d40a838180f9cc0c4bdf10f92d9"
+local sha512 =
+	"788f2fa2b98b1903f8395318e7de87136b65a4d51a70f5c9e9a16b3d81247cd24191ac8fd98f6dafb53bb40aa3b865f5278c7d40a838180f9cc0c4bdf10f92d9"
 
+-- As Arch Linux builds it (0.2.5 there). Arch runs no tests; test() runs
+-- upstream's make check.
 metadata({
 	name = "libyaml",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "YAML 1.1 library",
 	website = "https://pyyaml.org/wiki/LibYAML",
@@ -61,41 +66,53 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "yaml-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "yaml-$VER"
-		./configure --prefix=/usr --disable-static
-		make
-	]],
-		opts
-	)
+	autotools.configure(src, { "--disable-static" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "yaml-$VER"
-		make DESTDIR="$ROOT" install
-		rm -f "$ROOT"/usr/lib/*.la
-	]],
-		opts
-	)
-	zlicense("yaml-" .. version .. "/License")
+	autotools.install(src)
+	sh.run([[rm -f "$ROOT"/usr/lib/*.la]])
+	zlicense(src .. "/License")
 end
 
 function test()
-	cmd(
-		[[
-		test -f "$ROOT/usr/include/yaml.h"
-		test -e "$ROOT/usr/lib/libyaml.so"
+	-- Upstream's tests (reader, emitter and the API); then a program built
+	-- against the staged library parses a document and counts its scalars.
+	autotools.check(src)
+	sh.run([[
 		test -f "$ROOT/usr/lib/pkgconfig/yaml-0.1.pc"
-	]],
-		opts
-	)
+		w="$(mktemp -d "$PWD/libyaml-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <string.h>
+#include <yaml.h>
+int main(void)
+{
+	const char *doc = "name: zoi\nlist: [a, b]\n";
+	yaml_parser_t p;
+	yaml_event_t e;
+	int scalars = 0, done = 0;
+	yaml_parser_initialize(&p);
+	yaml_parser_set_input_string(&p, (const unsigned char *)doc, strlen(doc));
+	while (!done) {
+		if (!yaml_parser_parse(&p, &e))
+			return 1;
+		scalars += e.type == YAML_SCALAR_EVENT;
+		done = e.type == YAML_STREAM_END_EVENT;
+		yaml_event_delete(&e);
+	}
+	yaml_parser_delete(&p);
+	return scalars == 5 ? 0 : 2;
+}
+C
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -lyaml
+		LD_LIBRARY_PATH="$ROOT/usr/lib" ./t
+		cd - >/dev/null
+		rm -rf "$w"
+	]])
 	return true
 end

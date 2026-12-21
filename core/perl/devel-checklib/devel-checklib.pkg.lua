@@ -7,7 +7,7 @@ metadata({
 	name = "devel-checklib",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Check that a library is available",
 	website = "https://metacpan.org/dist/Devel-CheckLib",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

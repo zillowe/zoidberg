@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[libbytesize]
+source = "github"
+github = "storaged-project/libbytesize"
+use_latest_release = true

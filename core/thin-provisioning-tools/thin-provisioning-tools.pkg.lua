@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "1.3.4"
+local version = ZOI.VERSION or "1.3.5"
 local sha512 =
-	"a63b3ae880c7de502e2cae28e2be2c04296e013cd2c3eaaa7654bf2c0c788fe369b93804d570a0669031794efa758e08f353deb0a7ca0f78c6e5195a82835d55"
+	"c6aaf866ea66923057b595816d0cc69b691d241678a99d8663b0c9c765393e4d18d05f96eb479f9b5f34097a73cc6de73ac69e6fb96f276d6a58ae95e0a97073"
 -- Upstream publishes no signature (Arch Linux builds the unsigned git tag);
--- this is GitHub's archive of the v1.3.4 tag, pinned by hash. The hash
--- matches Gentoo's Manifest and Alpine Linux's APKBUILD (sha512).
+-- this is GitHub's archive of the tag, pinned by hash. Hashed from a
+-- download: Gentoo and Alpine Linux had not reached 1.3.5 yet.
 
 metadata({
 	name = "thin-provisioning-tools",
@@ -153,6 +153,31 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/thin_check" -V]], opts)
+	-- Upstream's tests, as Arch Linux's check() runs them; then the staged
+	-- tools on a metadata image file (no device mapper needed): thin_restore
+	-- writes metadata from an XML description, thin_check finds it
+	-- consistent, and thin_dump reads it back.
+	cmd(
+		[[
+		(
+			export CARGO_HOME="$PWD/cargo-home"
+			cd "thin-provisioning-tools-$VER"
+			cargo test --frozen --all-features
+		)
+		B="$ROOT/usr/bin"
+		"$B/thin_check" -V | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/thin-test.XXXXXX")"
+		cat > "$w/meta.xml" <<'XML'
+<superblock uuid="" time="0" transaction="1" data_block_size="128" nr_data_blocks="1024">
+</superblock>
+XML
+		truncate -s 8M "$w/meta.bin"
+		"$B/thin_restore" -i "$w/meta.xml" -o "$w/meta.bin"
+		"$B/thin_check" "$w/meta.bin"
+		"$B/thin_dump" "$w/meta.bin" | grep -q 'data_block_size="128"'
+		rm -rf "$w"
+	]],
+		opts
+	)
 	return true
 end

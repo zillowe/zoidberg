@@ -56,10 +56,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/brotli",
+					"zoi:@core/brotli:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/perl",
+					-- test() builds a program through the pkg-config files
+					"zoi:@core/pkgconf",
 					"zoi:@core/tar",
 					"zoi:@core/zlib",
 					"zoi:@core/zstd",
@@ -69,7 +71,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/brotli",
+			"zoi:@core/brotli:libs",
 			"zoi:@core/glibc",
 			"zoi:@core/zlib",
 			"zoi:@core/zstd",
@@ -132,6 +134,11 @@ function package()
 end
 
 function test()
+	-- Arch Linux runs no tests for openssl-3 (only the libraries are built;
+	-- core/openssl runs upstream's suite). The staged layout, then a
+	-- program built through the openssl-3 pkg-config file: it must get
+	-- 3.5's headers and libcrypto.so.3, compute SHA-256, and load the
+	-- legacy provider from the staged modules directory for MD4.
 	cmd(
 		[[
 		test -f "$ROOT/usr/lib/libcrypto.so.3"
@@ -139,6 +146,43 @@ function test()
 		test -f "$ROOT/usr/lib/openssl-3/ossl-modules/legacy.so"
 		test -f "$ROOT/usr/include/openssl-3/openssl/opensslv.h"
 		grep -q '/include/openssl-3' "$ROOT/usr/lib/openssl-3/pkgconfig/libcrypto.pc"
+		w="$(mktemp -d "$PWD/openssl3-test.XXXXXX")"
+		cat > "$w/t.c" <<'C'
+#include <string.h>
+#include <openssl/crypto.h>
+#include <openssl/evp.h>
+#include <openssl/provider.h>
+static int digest(const char *name, const char *hex)
+{
+	unsigned char md[EVP_MAX_MD_SIZE];
+	unsigned int len, i;
+	char out[2 * EVP_MAX_MD_SIZE + 1];
+	EVP_MD *m = EVP_MD_fetch(NULL, name, NULL);
+	if (!m || !EVP_Digest("abc", 3, md, &len, m, NULL))
+		return 0;
+	for (i = 0; i < len; i++)
+		sprintf(out + 2 * i, "%02x", md[i]);
+	EVP_MD_free(m);
+	return strcmp(out, hex) == 0;
+}
+int main(void)
+{
+	if (OPENSSL_version_major() != 3 || OPENSSL_version_minor() != 5)
+		return 1;
+	if (!digest("SHA256", "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"))
+		return 2;
+	if (!OSSL_PROVIDER_load(NULL, "default") || !OSSL_PROVIDER_load(NULL, "legacy"))
+		return 3;
+	return digest("MD4", "a448017aaf21d8525fc10ae87aa6729d") ? 0 : 4;
+}
+C
+		# A copy of the pkg-config files, pointed at the staged root.
+		cp -r "$ROOT/usr/lib/openssl-3/pkgconfig" "$w/pc"
+		sed -i "s|^prefix=/usr|prefix=$ROOT/usr|" "$w"/pc/*.pc
+		gcc "$w/t.c" -o "$w/t" $(PKG_CONFIG_PATH="$w/pc" pkg-config --cflags --libs libcrypto)
+		readelf -d "$w/t" | grep -qF '[libcrypto.so.3]'
+		LD_LIBRARY_PATH="$ROOT/usr/lib" OPENSSL_MODULES="$ROOT/usr/lib/openssl-3/ossl-modules" "$w/t"
+		rm -rf "$w"
 	]],
 		opts
 	)

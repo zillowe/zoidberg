@@ -1,13 +1,23 @@
 local version = ZOI.VERSION or "0.15.2"
-local sha512 = "cf81ca63142f33779df2e3542e049b9034d30bc502a663a4379bbfe85c7ee8fd80ce382583e781651d99fe830895122dab5b6793f87425b571c3927f0ba3b60e"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"cf81ca63142f33779df2e3542e049b9034d30bc502a663a4379bbfe85c7ee8fd80ce382583e781651d99fe830895122dab5b6793f87425b571c3927f0ba3b60e"
 -- Upstream publishes no signature; this is GitHub's archive of the tag. The
 -- hash matches Gentoo's Manifest.
+
+-- The autotools build (as Rocky Linux's library, Arch Linux's info manual
+-- and aclocal macro) with the texinfo 7.2 fix Arch applies (patches/), no
+-- static library, and upstream's test suite as Rocky Linux runs it. Not
+-- built: Arch's and Rocky's extra CMake build, which only adds CMake
+-- package files (dependents find check with pkg-config), and the Doxygen
+-- reference.
 
 metadata({
 	name = "check",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A unit testing framework for C",
 	website = "https://libcheck.github.io/check/",
@@ -72,51 +82,68 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "check-" .. version } }
+local src = "check-" .. version
 
 function prepare()
-	cmd(
+	sh.run(
 		[[
-		# Arch Linux's patches, from patches/.
-		patch -d "$TOP" -Np1 -i "$PKGLUADIR/patches/0001-fix-texinfo-errors-and-warnings.patch"
-		(cd "$TOP" && autoreconf -fvi)
+		cd "$SRC"
+		patch -Np1 -i "$PKGLUADIR/patches/0001-fix-texinfo-errors-and-warnings.patch"
+		autoreconf -fvi
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		# As Arch Linux's autotools build, without the Doxygen API reference.
-		./configure --prefix=/usr --disable-timeout-tests --disable-static
-		make
-	]],
-		opts
-	)
+	-- The timeout tests depend on the build machine's speed (Arch Linux and
+	-- Rocky Linux leave them out too).
+	autotools.configure(src, { "--disable-timeout-tests", "--disable-static" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		make DESTDIR="$ROOT" install
-		rm -f "$ROOT"/usr/lib/*.la "$ROOT/usr/share/info/dir"
-	]],
-		opts
-	)
-	zlicense("check-" .. version .. "/COPYING.LESSER")
+	autotools.install(src)
+	sh.run([[rm -f "$ROOT"/usr/lib/*.la "$ROOT/usr/share/info/dir"]])
+	zlicense(src .. "/COPYING.LESSER")
 end
 
 function test()
-	cmd(
+	-- Upstream's test suite, as Rocky Linux runs it (check tests itself in
+	-- every mode: fork, no fork, and the checkmk translator). Then a suite
+	-- built against the staged header and library, with one passing and
+	-- one failing test, reports both.
+	autotools.check(src)
+	sh.run(
 		[[
-		test -e "$ROOT/usr/lib/libcheck.so" && test -f "$ROOT/usr/include/check.h"
-	]],
-		opts
+		w="$(mktemp -d "$PWD/check-test.XXXXXX")"
+		cd "$w"
+		cat > suite.c <<'C'
+#include <stdlib.h>
+#include <check.h>
+START_TEST(passes) { ck_assert_int_eq(2 + 2, 4); }
+END_TEST
+START_TEST(fails) { ck_assert_str_eq("zoi", "ioz"); }
+END_TEST
+int main(void)
+{
+	Suite *s = suite_create("zoi");
+	TCase *tc = tcase_create("core");
+	tcase_add_test(tc, passes);
+	tcase_add_test(tc, fails);
+	suite_add_tcase(s, tc);
+	SRunner *sr = srunner_create(s);
+	srunner_run_all(sr, CK_NORMAL);
+	int failed = srunner_ntests_failed(sr);
+	srunner_free(sr);
+	return failed == 1 ? EXIT_SUCCESS : EXIT_FAILURE;
+}
+C
+		gcc -I"$ROOT/usr/include" suite.c -o suite -L"$ROOT/usr/lib" -lcheck
+		LD_LIBRARY_PATH="$ROOT/usr/lib" ./suite | grep -F '50%: Checks: 2, Failures: 1, Errors: 0'
+		cd - >/dev/null
+		rm -rf "$w"
+	]]
 	)
 	return true
 end

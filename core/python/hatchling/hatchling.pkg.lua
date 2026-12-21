@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "1.33.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "e5bf8b63b80cb49776571a5e3a5161017035dfbc66dac4cc8c4a6b5854ca76aeca84536318dc76484b1e625e048ffaa4f4d3f17c6157c79bf56ef515b971a116"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -70,37 +72,41 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "hatchling-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "hatchling-$VER"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "hatchling-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("hatchling-" .. version .. "/LICENSE.txt")
+	python.install(src)
+	zlicense(src .. "/LICENSE.txt")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/hatchling-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and its PEP 517 backend building a wheel for a
+	-- small package, with the version in its metadata.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('hatchling') == sys.argv[1], version('hatchling')
+import os, tempfile, zipfile
+d = tempfile.mkdtemp()
+open(os.path.join(d, "pyproject.toml"), "w").write(
+    '[project]\nname = "zoitest"\nversion = "1.2.3"\n')
+os.makedirs(os.path.join(d, "zoitest"))
+open(os.path.join(d, "zoitest", "__init__.py"), "w").write("VALUE = 42\n")
+os.chdir(d)
+from hatchling.build import build_wheel
+whl = zipfile.ZipFile(os.path.join(d, "dist", build_wheel(os.path.join(d, "dist"))))
+assert "zoitest/__init__.py" in whl.namelist()
+assert "Version: 1.2.3" in whl.read("zoitest-1.2.3.dist-info/METADATA").decode()
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

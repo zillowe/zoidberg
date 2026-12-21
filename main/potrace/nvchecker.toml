@@ -1,0 +1,5 @@
+# Upstream releases (the download page).
+[potrace]
+source = "regex"
+url = "https://potrace.sourceforge.net/"
+regex = 'potrace-([\d.]+)\.tar\.gz'

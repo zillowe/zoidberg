@@ -1,0 +1,3 @@
+[ruby-coderay]
+source = "gems"
+gems = "coderay"

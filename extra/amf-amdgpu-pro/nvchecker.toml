@@ -1,0 +1,6 @@
+# AMD's AMDGPU repository releases (repo.radeon.com/amdgpu/<release>/);
+# a new release means new package versions in its pool.
+[amf-amdgpu-pro]
+source = "regex"
+url = "https://repo.radeon.com/amdgpu/"
+regex = 'href="(\d+\.\d+(?:\.\d+)?)/"'

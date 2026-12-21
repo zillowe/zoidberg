@@ -7,7 +7,7 @@ metadata({
 	name = "uri",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Uniform Resource Identifiers (absolute and relative)",
 	website = "https://metacpan.org/dist/URI",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

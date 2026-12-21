@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge); follows Arch Linux's sshpass.
+[sshpass]
+source = "archpkg"
+archpkg = "sshpass"
+strip_release = true

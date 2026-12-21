@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[neon]
+source = "github"
+github = "notroj/neon"
+use_max_tag = true

@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[libmaxminddb]
+source = "github"
+github = "maxmind/libmaxminddb"
+use_latest_release = true

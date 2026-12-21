@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[libexif]
+source = "github"
+github = "libexif/libexif"
+use_latest_release = true
+prefix = "v"

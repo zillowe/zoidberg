@@ -108,6 +108,22 @@ function test()
 		rm lsof-version.txt
 		# Lists this shell's own open files.
 		"$ROOT/usr/bin/lsof" -p $$ >/dev/null
+		# Finds the process holding a file open, with the descriptor and
+		# access mode, in its field output.
+		f="$(mktemp "$PWD/lsof-test.XXXXXX")"
+		sleep 30 3>>"$f" &
+		pid=$!
+		n=0
+		while [ ! -e "/proc/$pid/fd/3" ] && [ "$n" -lt 50 ]; do
+			sleep 0.1
+			n=$((n + 1))
+		done
+		out="$("$ROOT/usr/bin/lsof" -w -F pfa -- "$f")"
+		kill "$pid"
+		rm -f "$f"
+		printf '%s\n' "$out" | grep -qx "p$pid"
+		printf '%s\n' "$out" | grep -qx 'f3'
+		printf '%s\n' "$out" | grep -qx 'aw'
 	]],
 		opts
 	)

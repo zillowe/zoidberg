@@ -1,16 +1,23 @@
 local version = ZOI.VERSION or "1.17.0"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
 -- Upstream publishes no release tarball (only signed git tags, by Jaegeuk
 -- Kim D3452A79D8C2B4EAC656F4224014A87E824850D2 as in Arch Linux's
 -- validpgpkeys), so this is kernel.org's cgit archive of the tag. The hash
 -- matches the one Gentoo records for the same archive (sys-fs/f2fs-tools
 -- Manifest).
-local sha512 = "9f1fd3c8f98fa947ce250a8284335126d6a5d96521084caa700344ea2a3b9a398be98a653da92ddec65fc282b34a6ceb03074c3def677e022643f637fbaf5e9a"
+local sha512 =
+	"9f1fd3c8f98fa947ce250a8284335126d6a5d96521084caa700344ea2a3b9a398be98a653da92ddec65fc282b34a6ceb03074c3def677e022643f637fbaf5e9a"
+
+-- As Arch Linux builds it, with lz4 compression. Upstream has no test
+-- suite that runs without a kernel and root. Rocky Linux does not ship
+-- f2fs-tools.
 
 metadata({
 	name = "f2fs-tools",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Tools for Flash-Friendly File System (F2FS)",
 	website = "https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git/about/",
@@ -86,66 +93,47 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "f2fs-tools-" .. version
 
 function prepare()
-	cmd(
-		[[
-		# The tag archive has no generated build system (as Arch Linux).
-		cd "f2fs-tools-$VER"
-		autoreconf -fi
-	]],
-		opts
-	)
+	-- The tag archive has no generated build system (as Arch Linux).
+	sh.run([[cd "$SRC" && autoreconf -fi]], { SRC = src })
 end
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD. lz4 (compression) and libuuid
-	-- and libblkid are found by configure; SELinux and LZO are not used.
-	cmd(
-		[[
-		cd "f2fs-tools-$VER"
-		./configure \
-			--prefix=/usr \
-			--sbindir=/usr/bin \
-			--disable-static \
-			--with-lz4 \
-			--without-lzo2 \
-			--without-selinux
-		make
-	]],
-		opts
-	)
+	-- Arch Linux's options, with the libraries asked for by name: lz4 for
+	-- compression (libuuid and libblkid are found by configure), and
+	-- neither SELinux nor LZO.
+	autotools.configure(src, {
+		"--sbindir=/usr/bin",
+		"--disable-static",
+		"--with-lz4",
+		"--without-lzo2",
+		"--without-selinux",
+	})
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		make -C "f2fs-tools-$VER" DESTDIR="$ROOT" sbindir=/usr/bin install
-		# Libtool archives are not shipped (as with Arch's !libtool).
-		find "$ROOT/usr/lib" -name '*.la' -delete
-	]],
-		opts
-	)
-
-	zlicense("f2fs-tools-" .. version .. "/COPYING")
+	autotools.install(src, { "sbindir=/usr/bin" })
+	-- Libtool archives are not shipped (as with Arch's !libtool).
+	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	-- Upstream has no test suite that runs without a kernel and root; this
-	-- formats and checks an image file.
-	cmd(
-		[[
+	-- The staged tools, unprivileged on an image file: mkfs.f2fs formats
+	-- it with a label, fsck.f2fs checks it, and dump.f2fs reads the label
+	-- back from the superblock.
+	sh.run([[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
-		truncate -s 256M f2fs-test.img
-		"$ROOT/usr/bin/mkfs.f2fs" -f -l ZOITEST f2fs-test.img
-		"$ROOT/usr/bin/fsck.f2fs" f2fs-test.img
-		"$ROOT/usr/bin/dump.f2fs" f2fs-test.img >/dev/null
-		rm -f f2fs-test.img
-	]],
-		opts
-	)
+		b="$ROOT/usr/bin"
+		w="$(mktemp -d "$PWD/f2fs-test.XXXXXX")"
+		truncate -s 256M "$w/fs.img"
+		"$b/mkfs.f2fs" -f -l ZOITEST "$w/fs.img"
+		"$b/fsck.f2fs" "$w/fs.img"
+		"$b/dump.f2fs" -d 1 "$w/fs.img" 2>&1 | grep -q 'volum_name.*ZOITEST'
+		rm -rf "$w"
+	]])
 	return true
 end

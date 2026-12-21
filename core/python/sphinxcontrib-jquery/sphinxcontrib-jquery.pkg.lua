@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "4.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "a686f59b973276e10bf6ece507d2c2f7ff26d46c3a4aef0884f359cb86a9b033bf0d5f1d1e22e0f7e4790dfb99be5ad7ffd8469193180b9ebe348c7ff3ed981c"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -55,37 +57,35 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "sphinxcontrib-jquery-" .. version } }
+local src = "sphinxcontrib-jquery-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("sphinxcontrib-jquery-" .. version .. "/LICENCE")
+	python.install(src)
+	zlicense(src .. "/LICENCE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/sphinxcontrib_jquery-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, its Sphinx extension, and the jQuery files it
+	-- ships.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('sphinxcontrib-jquery') == sys.argv[1], version('sphinxcontrib-jquery')
+import os
+import sphinxcontrib.jquery as m
+assert callable(m.setup)
+files = [f for _, _, fs in os.walk(os.path.dirname(m.__file__)) for f in fs]
+assert any(f.startswith("jquery") and f.endswith(".js") for f in files), files
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

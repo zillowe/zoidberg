@@ -7,7 +7,7 @@ metadata({
 	name = "file-sharedir",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Locate per-dist and per-module shared files",
 	website = "https://metacpan.org/dist/File-ShareDir",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

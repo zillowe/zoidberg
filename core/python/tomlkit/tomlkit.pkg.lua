@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "0.15.3"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "11d2733cb451927d11d1ae4b62628f234999b0fee73576a4650805e6aebe2aef78ccd83e972584966bd93db7325d4de148ecae77cbdfd550281998f3656aafcb"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -54,37 +56,35 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "tomlkit-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "tomlkit-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "tomlkit-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("tomlkit-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/tomlkit-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and a TOML document edited with its comments and
+	-- layout kept.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('tomlkit') == sys.argv[1], version('tomlkit')
+import tomlkit
+doc = tomlkit.parse('# packages\n[zoi]\nversion = "1.36.0" # current\n')
+doc["zoi"]["version"] = "1.36.1"
+out = tomlkit.dumps(doc)
+assert out == '# packages\n[zoi]\nversion = "1.36.1" # current\n', out
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

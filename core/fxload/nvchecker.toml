@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge; the last was 2008).
+[fxload]
+source = "regex"
+url = "https://sourceforge.net/projects/linux-hotplug/files/fxload/"
+regex = 'fxload/(\d{4}_\d{2}_\d{2})/'

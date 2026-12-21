@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2.19.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "65568b166b0c2e9fc61f79498ca4e3e26b6d6b959765d32560ef4c28dd8e7e1f857a4685b0c474c9352036161aa24e9b04877d18b81d858ae3bd0e97e4a516d6"
 -- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest.
 -- The sdist carries the compiled CLDR locale data, which Arch Linux
@@ -61,39 +63,37 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "babel-" .. version } }
+local src = "babel-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("babel-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/babel-"$VER".dist-info/METADATA
+	-- The packaged version, and the CLDR locale data in use: numbers, dates
+	-- and locale names.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import babel"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('babel') == sys.argv[1], version('babel')
+import datetime
+from babel import Locale
+from babel.dates import format_date
+from babel.numbers import format_decimal
+assert format_decimal(1234.5, locale="de_DE") == "1.234,5"
+assert format_date(datetime.date(2026, 12, 18), format="long", locale="en_US") == "December 18, 2026"
+assert Locale.parse("fr_FR").get_display_name("en") == "French (France)"
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

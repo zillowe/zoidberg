@@ -7,7 +7,7 @@ metadata({
 	name = "extutils-config",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "A wrapper for perl's configuration",
 	website = "https://metacpan.org/dist/ExtUtils-Config",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

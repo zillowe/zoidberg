@@ -1,0 +1,5 @@
+# Upstream releases (the author's download directory).
+[liblzf]
+source = "regex"
+url = "https://dist.schmorp.de/liblzf/"
+regex = 'liblzf-([\d.]+)\.tar\.gz'

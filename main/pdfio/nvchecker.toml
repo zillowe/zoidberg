@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[pdfio]
+source = "github"
+github = "michaelrsweet/pdfio"
+use_latest_release = true
+prefix = "v"

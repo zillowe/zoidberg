@@ -7,7 +7,7 @@ metadata({
 	name = "http-message",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "HTTP style message (base class)",
 	website = "https://metacpan.org/dist/HTTP-Message",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

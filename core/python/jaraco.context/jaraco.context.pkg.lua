@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "6.1.2"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "2aac4b3263685e73121b2f4bb2a059a8175544c71fdda0a28e26565090ced8c4e0b3e238e6aed32caa21512f228a06b4b576ec6d8335f71629800be149248d82"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -59,6 +61,7 @@ dependencies({
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
+local src = "jaraco_context-" .. version
 
 function prepare()
 	cmd(
@@ -70,32 +73,33 @@ function prepare()
 end
 
 function build()
-	cmd(
-		[[
-		cd "jaraco_context-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "jaraco_context-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("jaraco_context-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/jaraco_context-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and an ExceptionTrap catching an exception.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('jaraco.context') == sys.argv[1], version('jaraco.context')
+from jaraco.context import ExceptionTrap
+with ExceptionTrap(ValueError) as trap:
+    raise ValueError("zoi")
+assert trap and trap.type is ValueError
+with ExceptionTrap(ValueError) as quiet:
+    pass
+assert not quiet
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

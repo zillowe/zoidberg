@@ -1,0 +1,3 @@
+[ruby-temple]
+source = "gems"
+gems = "temple"

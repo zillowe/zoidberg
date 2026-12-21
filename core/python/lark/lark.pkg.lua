@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "1.3.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "aee4ec6a6dd2e25801c66688861d0b25b68b7b916492764b3f8621dd70c33a93b364cb70d84ccac645cb7156892b90b503d6c79dedb9f656830c70a9b43549d0"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -57,37 +59,40 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "lark-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "lark-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "lark-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("lark-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/lark-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and a small grammar parsing an expression into a
+	-- tree (LALR).
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('lark') == sys.argv[1], version('lark')
+from lark import Lark
+parser = Lark(r"""
+    ?sum: product | sum "+" product -> add
+    ?product: NUMBER
+    %import common.NUMBER
+    %ignore " "
+""", start="sum", parser="lalr")
+tree = parser.parse("1 + 2 + 3")
+assert tree.data == "add", tree
+assert [t.value for t in tree.scan_values(lambda v: True)] == ["1", "2", "3"]
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

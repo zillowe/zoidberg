@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[duktape]
+source = "github"
+github = "svaarala/duktape"
+use_max_tag = true
+prefix = "v"

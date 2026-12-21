@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2026.11.20"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "2bd6c6d7594d0f854a8385f90fa8c233f1fdf0de1f35147b1abe2687215ade19c693dd298e1f11f2803777417f7d53bb1db02c2f0ca7a4131f341645f8ca7b28"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -60,6 +62,7 @@ dependencies({
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version, TOP = "certifi-" .. version } }
+local src = "certifi-" .. version
 
 function prepare()
 	cmd(
@@ -73,34 +76,36 @@ function prepare()
 end
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
+	python.install(src)
+	-- As Arch Linux: the system CA bundle instead of the bundled copy.
+	sh.run([[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		ln -sf /etc/ssl/certs/ca-certificates.crt "$site/certifi/cacert.pem"
-	]],
-		opts
-	)
-	zlicense("certifi-" .. version .. "/LICENSE")
+	]])
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/certifi-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and certifi pointing at the system CA bundle (as
+	-- Arch Linux), not a bundled copy.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('certifi') == sys.argv[1], version('certifi')
+import os
+import certifi
+assert os.path.islink(certifi.where()), certifi.where()
+assert os.readlink(certifi.where()) == "/etc/ssl/certs/ca-certificates.crt"
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

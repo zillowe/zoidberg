@@ -12,7 +12,7 @@ metadata({
 	name = "lzip",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A lossless data compressor based on the LZMA algorithm",
 	website = "https://www.nongnu.org/lzip/lzip.html",
@@ -81,7 +81,12 @@ function build()
 	cmd(
 		[[
 		cd "lzip-$VER"
-		./configure --prefix=/usr
+		# configure ignores the environment's flags and takes them only as
+		# arguments, as Arch Linux passes them.
+		./configure --prefix=/usr \
+			CPPFLAGS="${CPPFLAGS:-}" \
+			CXXFLAGS="${CXXFLAGS:--Wall -W -O2}" \
+			LDFLAGS="${LDFLAGS:-}"
 		make
 	]],
 		opts
@@ -100,9 +105,14 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite (compressing, decompressing and checking its
+	-- sample files, and rejecting damaged ones); then the staged lzip.
 	cmd(
 		[[
-		"$ROOT/usr/bin/lzip" --version | grep -F "$VER"
+		make -C "lzip-$VER" check
+		L="$ROOT/usr/bin/lzip"
+		"$L" --version | grep -qF "$VER"
+		printf 'zoi\n' | "$L" -c | "$L" -dc | grep -qx zoi
 	]],
 		opts
 	)

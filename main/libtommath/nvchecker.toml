@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libtommath]
+source = "github"
+github = "libtom/libtommath"
+use_latest_release = true
+prefix = "v"

@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "0.15.7"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
 local sha512 =
 	"d5c0496fc2cd74c7fdf1b4ccbcd72012436bfbcb87ba167de42a9a8080ec0c01ee9c4f03948b13c6400b32fd3c4e3aaf62d6c35f7f223e7e0eb180608baf54d8"
 -- Release signing key (Mathieu Desnoyers), as listed by Arch Linux. The
@@ -7,11 +9,14 @@ local sha512 =
 -- predates this release's signature.
 local signing_key = "2A0B4ED915F2D3FA45F5B16217280A9781186ACF"
 
+-- As Arch Linux builds it. Arch runs no tests; test() runs upstream's
+-- `make check` (unit tests and the short regression tests).
+
 metadata({
 	name = "liburcu",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "LGPLv2.1 userspace RCU (read-copy-update) library",
 	website = "https://lttng.org/urcu",
@@ -77,26 +82,16 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "userspace-rcu-" .. version
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD.
-	cmd(
-		[[
-		cd "userspace-rcu-$VER"
-		./configure --prefix=/usr
-		make
-	]],
-		opts
-	)
+	autotools.configure(src)
+	autotools.make(src)
 end
 
 function package()
-	cmd([[make -C "userspace-rcu-$VER" DESTDIR="$ROOT" install]], opts)
-
-	local src = "userspace-rcu-" .. version
+	autotools.install(src)
+	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
 	zlicense(src .. "/LICENSE.md")
 	zlicense(src .. "/LICENSES/LGPL-2.1-or-later.txt")
 	zlicense(src .. "/LICENSES/MIT.txt")
@@ -105,13 +100,15 @@ function package()
 end
 
 function test()
-	cmd(
-		[[
+	-- Upstream's unit tests and short regression tests (every flavour's
+	-- read-side and grace-period primitives, the lock-free data structures);
+	-- then the staged headers and libraries.
+	autotools.check(src)
+	sh.run([[
 		test -f "$ROOT/usr/include/urcu.h"
 		test -e "$ROOT/usr/lib/liburcu.so.8"
 		test -e "$ROOT/usr/lib/liburcu-cds.so.8"
-	]],
-		opts
-	)
+		test -f "$ROOT/usr/lib/pkgconfig/liburcu.pc"
+	]])
 	return true
 end

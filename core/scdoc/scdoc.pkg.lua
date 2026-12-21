@@ -95,8 +95,11 @@ function package()
 end
 
 function test()
+	-- Upstream's tests, as Arch Linux's check() runs them; then the staged
+	-- scdoc turns a page into roff.
 	cmd(
 		[[
+		make -C "scdoc-$VER" check
 		printf 'test(1)\n\n# NAME\n\ntest - a test\n' | "$ROOT/usr/bin/scdoc" | grep -q '^\.TH'
 	]],
 		opts
