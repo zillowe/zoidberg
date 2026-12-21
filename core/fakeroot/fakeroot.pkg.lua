@@ -1,15 +1,23 @@
 local version = ZOI.VERSION or "2.1.4"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
 -- Upstream (the Debian maintainer) publishes no tarballs of its own; the
 -- release is distributed as Debian's orig tarball, generated from the
 -- `upstream/<version>` tag. The hash matches the signed Debian .dsc, and the
 -- contents match the salsa.debian.org tag archive.
-local sha512 = "533becbe83709c98d55c1fad9995a3dc970c9c47de87c352f67dfd2bf1e3635568a2a08492cade00ec1567083e9c5360c75b8476a3b1049203ae98296b5f6775"
+local sha512 =
+	"533becbe83709c98d55c1fad9995a3dc970c9c47de87c352f67dfd2bf1e3635568a2a08492cade00ec1567083e9c5360c75b8476a3b1049203ae98296b5f6775"
+
+-- As Arch Linux builds it: SysV IPC between libfakeroot and faked, the
+-- library in its own directory (found through ld.so.conf.d), translated
+-- manual pages (po4a), and upstream's test suite as Arch runs it. Rocky
+-- Linux does not ship fakeroot.
 
 metadata({
 	name = "fakeroot",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Tool for simulating superuser privileges",
 	website = "https://tracker.debian.org/pkg/fakeroot",
@@ -75,63 +83,63 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "fakeroot-" .. version
 
 function prepare()
-	-- The release tarball ships no generated build files (upstream no longer
-	-- includes them), so configure has to be generated.
-	cmd(
-		[[
-		cd "fakeroot-$VER"
-		autoreconf -fi
-	]],
-		opts
-	)
+	-- The release tarball ships no generated build files (upstream no
+	-- longer includes them), so configure has to be generated.
+	sh.run([[cd "$SRC" && autoreconf -fi]], { SRC = src })
 end
 
 function build()
-	-- Perl distributions install po4a into the vendor_perl script dir.
-	-- configure looks for po4a, and make then builds the translated man pages.
-	cmd(
+	-- Perl distributions install po4a into the vendor_perl script dir:
+	-- configure looks for po4a, and make then builds the translated manual
+	-- pages.
+	sh.run(
 		[[
 		export PATH="$PATH:/usr/bin/vendor_perl"
-		cd "fakeroot-$VER"
-		./configure \
-			--prefix=/usr \
-			--libdir=/usr/lib/libfakeroot \
-			--disable-static \
-			--with-ipc=sysv
+		cd "$SRC"
+		./configure --prefix=/usr --libdir=/usr/lib/libfakeroot --disable-static --with-ipc=sysv
 		make -j"$(nproc)"
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
 function package()
-	cmd(
+	sh.run(
 		[[
 		export PATH="$PATH:/usr/bin/vendor_perl"
-		make -C "fakeroot-$VER" DESTDIR="$ROOT" install
-
+		make -C "$SRC" DESTDIR="$ROOT" install
 		install -dm755 "$ROOT/usr/lib/ld.so.conf.d/"
 		echo '/usr/lib/libfakeroot' > "$ROOT/usr/lib/ld.so.conf.d/fakeroot.conf"
+		find "$ROOT/usr/lib" -name '*.la' -delete
 	]],
-		opts
+		{ SRC = src }
 	)
-
-	zlicense("fakeroot-" .. version .. "/COPYING")
+	zlicense(src .. "/COPYING")
 	-- README for sysv/tcp usage
-	zdoc("fakeroot-" .. version .. "/README")
+	zdoc(src .. "/README")
 end
 
 function test()
-	cmd(
+	-- Upstream's test suite, as Arch Linux runs it; then the staged
+	-- fakeroot, with its staged library and daemon, makes a command
+	-- believe it is root and keeps a faked owner for a file.
+	sh.run([[make -C "$SRC" VERBOSE=1 check]], { SRC = src })
+	sh.run(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/fakeroot" --version
+		lib="$ROOT/usr/lib/libfakeroot/libfakeroot-sysv.so"
+		test -f "$lib"
+		"$ROOT/usr/bin/fakeroot" --version | grep -F "$VER"
+		w="$(mktemp -d "$PWD/fakeroot-test.XXXXXX")"
+		out="$("$ROOT/usr/bin/fakeroot" -l "$lib" -f "$ROOT/usr/bin/faked-sysv" -- \
+			sh -c 'touch "$1/f" && chown 1234:4321 "$1/f" && echo "$(id -u) $(stat -c %u:%g "$1/f")"' _ "$w")"
+		test "$out" = "0 1234:4321"
+		test "$(stat -c %u "$w/f")" = "$(id -u)"
+		rm -rf "$w"
 	]],
-		{ check = true }
+		{ VER = version }
 	)
 	return true
 end

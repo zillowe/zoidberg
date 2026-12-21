@@ -1,13 +1,20 @@
 local version = ZOI.VERSION or "20250605"
-local sha512 = "1f3df2a4ea0a3f95bb9657d9ee36ed929fa841c9442dfd04e5d7f55ef533b0cac3182c2172b627c7ad7f366afdc1d232f2618d701bd1c601feadbfc754059cae"
+local meson = REQUIRE("meson")
+local sh = REQUIRE("sh")
+local sha512 =
+	"1f3df2a4ea0a3f95bb9657d9ee36ed929fa841c9442dfd04e5d7f55ef533b0cac3182c2172b627c7ad7f366afdc1d232f2618d701bd1c601feadbfc754059cae"
 -- Release signing key (Petr Vorel), matching Arch Linux's validpgpkeys.
 local signing_key = "2016FEA4858B1C36B32E833AC0DEC2EE72F33A5F"
+
+-- As Arch Linux builds it (arch-meson defaults: IDN and the manual pages).
+-- ping needs no capability: systemd opens unprivileged ICMP sockets to
+-- every group (net.ipv4.ping_group_range), as on Arch Linux.
 
 metadata({
 	name = "iputils",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "7",
 	debug = { sub_package = true },
 	description = "Network monitoring tools, including ping, arping, and tracepath",
 	website = "https://github.com/iputils/iputils",
@@ -56,6 +63,8 @@ dependencies({
 				required = {
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/gcc",
+					-- translations (USE_GETTEXT, on by default)
+					"zoi:@core/gettext",
 					"zoi:@core/libcap",
 					"zoi:@core/libidn2",
 					"zoi:@core/meson",
@@ -74,46 +83,38 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "iputils-" .. version
 
 function build()
-	cmd(
-		[[
-		meson setup "iputils-$VER" build \
-			--prefix=/usr \
-			--buildtype=release \
-			-DUSE_IDN=true \
-			-DBUILD_MANS=true
-
-		meson compile -C build -j"$(nproc)"
-	]],
-		opts
-	)
+	-- The meson module's plain build type, as arch-meson (the recipe used
+	-- meson's release type, whose -O3 replaced the registry's flags).
+	meson.setup(src, "build", { "-DUSE_IDN=true", "-DBUILD_MANS=true" })
+	meson.compile("build")
 end
 
 function package()
-	cmd(
-		[[
-		DESTDIR="$ROOT" meson install -C build --quiet
-	]],
-		opts
-	)
-
+	meson.install("build")
 	-- LICENSE maps each tool to its license; the texts are in Documentation/.
-	local src = "iputils-" .. version
 	zlicense(src .. "/LICENSE")
 	zlicense(src .. "/Documentation/LICENSE.BSD3")
 	zlicense(src .. "/Documentation/LICENSE.GPL2")
 end
 
 function test()
-	cmd(
+	-- Sending packets needs ICMP sockets the build sandbox may not allow
+	-- (Arch runs no tests); here, every staged tool reports its version
+	-- and its IDN support, and the manual pages are there.
+	sh.run(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ping" -V
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		for t in ping arping tracepath clockdiff; do
+			"$ROOT/usr/bin/$t" -V | grep -qF "$VER"
+		done
+		"$ROOT/usr/bin/ping" -V | grep -q 'IDN: yes'
+		"$ROOT/usr/bin/ping" -V | grep -q 'NLS: yes'
+		test -f "$ROOT/usr/share/man/man8/ping.8"
 	]],
-		{ check = true }
+		{ VER = version }
 	)
 	return true
 end

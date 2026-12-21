@@ -1,15 +1,48 @@
 local version = ZOI.VERSION or "4.2.2"
+local autotools = REQUIRE("autotools")
+local files = REQUIRE("files")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+-- GitHub's archive of the tag, as Arch Linux and Rocky Linux build it; matches
+-- Arch's sha512sums. Upstream publishes no signature.
 local sha512 =
 	"a6cbca4769cc08f9db3093c9c72227fe38bc4975e60b71e73a004454334849863e840b870784d331d2898ff7701a3f3ab1aada0b494c865dcc6e86a76fe1403b"
+
+-- Built as Arch Linux and Rocky Linux build it: GSSAPI (Kerberos) and TLS
+-- remote logging, io_uring, the z/OS remote plugin (LDAP) and the Python
+-- bindings, programs in /usr/bin (Arch's patch for the paths in the units,
+-- patches/0001), and Rocky's aureport fix (patches/0002). Without the
+-- unfinished ids plugin (as Rocky) and the SysV legacy actions (as Arch).
+-- AppArmor's event types are known (--with-apparmor, as Arch); that only
+-- adds them to libaudit's tables, so libapparmor is neither linked nor
+-- needed to build.
+-- Split as Rocky Linux splits audit:
+--   main:        auditd, ausearch, aureport, aulast, aulastlog, ausyscall,
+--                auditd.conf and the auditd unit
+--   libs:        libaudit, libauparse and libauplugin, and libaudit.conf
+--   dev:         their headers, .so links, pkg-config files, m4 macro and
+--                manual pages
+--   python:      the Python bindings (Rocky's python3-audit)
+--   rules:       auditctl, augenrules, the audit-rules unit and the sample
+--                rule sets in /usr/share/audit-rules (no rules are loaded
+--                until some are put in /etc/audit/rules.d)
+--   plugins:     the dispatcher plugins: remote logging, syslog, af_unix,
+--                statsd and filter (audispd-plugins)
+--   plugins-zos: the z/OS remote plugin (audispd-plugins-zos)
+-- As Arch Linux, each sub-package's configuration is also kept in
+-- /usr/share/factory, and its tmpfiles rules (files/) restore missing files
+-- from there.
 
 metadata({
 	name = "audit",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "3",
 	debug = { sub_package = true },
-	description = "Userspace components of the audit framework",
-	website = "https://github.com/linux-audit/audit-userspace",
+	description = "Userspace components of the Linux audit framework",
+	website = "https://people.redhat.com/sgrubb/audit/",
+	git = "https://github.com/linux-audit/audit-userspace",
+	-- As Rocky Linux: the programs GPL, the libraries LGPL.
 	license = "GPL-2.0-or-later AND LGPL-2.0-or-later",
 	maintainer = {
 		name = "Zillowe Foundation",
@@ -17,66 +50,37 @@ metadata({
 		email = "contact@zillowe.qzz.io",
 	},
 	author = {
-		name = "The Linux Audit Project",
+		name = "Steve Grubb and the Linux Audit Project",
 		website = "https://github.com/linux-audit/audit-userspace",
 	},
-	bins = {
-		"aulast",
-		"aulastlog",
-		"aureport",
-		"ausearch",
-		"ausyscall",
-		"auditctl",
-		"auditd",
-		"augenrules",
-	},
-	-- Binaries of sub-packages other than the ones above.
+	sub_packages = { "main", "libs", "dev", "python", "rules", "plugins", "plugins-zos" },
+	main_subs = { "main", "rules" },
 	sub_bins = {
+		main = { "aulast", "aulastlog", "aureport", "auditd", "ausearch", "ausyscall" },
+		libs = {},
+		dev = {},
 		python = {},
-		plugins = {
-			"audisp-af_unix",
-			"audisp-filter",
-			"audisp-ids",
-			"audisp-remote",
-			"audisp-statsd",
-			"audisp-syslog",
-		},
+		rules = { "auditctl", "augenrules" },
+		plugins = { "audisp-af_unix", "audisp-filter", "audisp-remote", "audisp-statsd", "audisp-syslog" },
 		["plugins-zos"] = { "audispd-zos-remote" },
 	},
-	scope = "system",
-	scopes = { "system" },
-	platforms = { "linux-amd64" },
-	types = { "source" },
-	zoios = true,
-	-- On other systems the host's own package stands in for this
-	-- one (scripts/gen-compat.py, from the published file lists).
-	sub_compat = {
-		main = {
-			libs = { "libaudit.so.1", "libauparse.so.0", "libauplugin.so.1" },
-			hints = { dnf = "audit-libs", pacman = "audit" },
-		},
-		plugins = {
-			commands = { "audisp-filter" },
-			hints = { dnf = "audispd-plugins" },
-		},
-		["plugins-zos"] = {
-			commands = { "audispd-zos-remote" },
-			hints = { dnf = "audispd-plugins-zos" },
-		},
-	},
-	-- plugins / plugins-zos: the audit event dispatcher plugins and their
-	-- configs, Arch's audispd-plugins and audispd-plugins-zos.
-	sub_packages = { "main", "python", "plugins", "plugins-zos" },
-	main_subs = { "main" },
-	-- main's configuration; each other sub-package lists its own, so
-	-- removing one leaves the others' files alone.
-	backup = {
-		"${usrroot}/etc/libaudit.conf",
-		"${usrroot}/etc/audit/audit-stop.rules",
-		"${usrroot}/etc/audit/auditd.conf",
-	},
-	sub_backup = {
+	sub_provides = {
+		main = {},
+		libs = { "libaudit.so", "libauparse.so", "libauplugin.so" },
+		dev = {},
 		python = {},
+		rules = {},
+		plugins = {},
+		["plugins-zos"] = {},
+	},
+	-- Each sub-package lists its own configuration, so removing one leaves
+	-- the others' files alone.
+	sub_backup = {
+		main = { "${usrroot}/etc/audit/auditd.conf" },
+		libs = { "${usrroot}/etc/libaudit.conf" },
+		dev = {},
+		python = {},
+		rules = { "${usrroot}/etc/audit/audit-stop.rules" },
 		plugins = {
 			"${usrroot}/etc/audit/audisp-filter.conf",
 			"${usrroot}/etc/audit/audisp-remote.conf",
@@ -90,6 +94,35 @@ metadata({
 		["plugins-zos"] = {
 			"${usrroot}/etc/audit/zos-remote.conf",
 			"${usrroot}/etc/audit/plugins.d/audispd-zos-remote.conf",
+		},
+	},
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			commands = { "auditd", "ausearch" },
+			hints = { dnf = "audit", pacman = "audit", apt = "auditd" },
+		},
+		libs = {
+			libs = { "libaudit.so.1", "libauparse.so.0", "libauplugin.so.1" },
+			hints = { dnf = "audit-libs", pacman = "audit", apt = "libaudit1" },
+		},
+		rules = {
+			commands = { "auditctl" },
+			hints = { dnf = "audit-rules", pacman = "audit", apt = "auditd" },
+		},
+		plugins = {
+			commands = { "audisp-remote" },
+			hints = { dnf = "audispd-plugins", pacman = "audit", apt = "audispd-plugins" },
+		},
+		["plugins-zos"] = {
+			commands = { "audispd-zos-remote" },
+			hints = { dnf = "audispd-plugins-zos", pacman = "audit" },
 		},
 	},
 	tags = { "c", "daemon", "library", "security", "audit" },
@@ -112,80 +145,124 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/krb5",
 					"zoi:@core/libcap-ng",
-					"zoi:@core/openldap:libs",
+					"zoi:@core/liburing",
 					"zoi:@core/libtool",
 					"zoi:@core/linux-api-headers",
 					"zoi:@core/make",
-					"zoi:@core/patch",
+					"zoi:@core/openldap:libs",
+					"zoi:@core/openssl",
 					"zoi:@core/python",
 					"zoi:@core/swig",
 					"zoi:@core/systemd",
-					"zoi:@core/tar",
 				},
 			},
 		},
 	},
 	runtime = {
-		required = {
-			"zoi:@core/glibc",
-		},
 		sub_packages = {
-			-- libldap is only used by audispd-zos-remote, now in plugins-zos
-			-- (as Arch).
 			main = {
 				required = {
+					"zoi:@core/audit:libs",
 					"zoi:@core/bash",
 					"zoi:@core/glibc",
 					"zoi:@core/krb5",
 					"zoi:@core/libcap-ng",
+					"zoi:@core/liburing",
+					"zoi:@core/openssl",
+				},
+			},
+			libs = {
+				required = {
+					"zoi:@core/glibc",
+					"zoi:@core/libcap-ng",
+				},
+			},
+			dev = {
+				required = {
+					"zoi:@core/audit:libs",
+				},
+			},
+			python = {
+				required = {
+					"zoi:@core/audit:libs",
+					"zoi:@core/glibc",
+					"zoi:@core/python",
+				},
+			},
+			rules = {
+				required = {
+					"zoi:@core/audit:libs",
+					"zoi:@core/bash",
+					"zoi:@core/glibc",
 				},
 			},
 			plugins = {
 				required = {
 					"zoi:@core/audit",
+					"zoi:@core/audit:libs",
 					"zoi:@core/glibc",
 					"zoi:@core/krb5",
 					"zoi:@core/libcap-ng",
+					"zoi:@core/openssl",
 				},
 			},
+			-- libldap is used only by audispd-zos-remote.
 			["plugins-zos"] = {
 				required = {
 					"zoi:@core/audit",
+					"zoi:@core/audit:libs",
 					"zoi:@core/glibc",
 					"zoi:@core/libcap-ng",
 					"zoi:@core/openldap:libs",
-				},
-			},
-			python = {
-				required = {
-					"zoi:@core/audit",
-					"zoi:@core/glibc",
-					"zoi:@core/python",
 				},
 			},
 		},
 	},
 })
 
-local opts = { check = true, env = { VER = version } }
+local src = "audit-userspace-" .. version
 
--- Files Arch moves out of audit into audispd-plugins and audispd-plugins-zos
--- (relative to the install root).
-local plugin_files = {
+-- Each sub-package's files but main's (relative to the staged root).
+local parts = {
+	libs = {
+		"etc/libaudit.conf",
+		"usr/lib/libaudit.so.*",
+		"usr/lib/libauparse.so.*",
+		"usr/lib/libauplugin.so.*",
+		"usr/share/man/man5/libaudit.conf.5",
+	},
+	dev = {
+		"usr/include",
+		"usr/lib/libaudit.so",
+		"usr/lib/libauparse.so",
+		"usr/lib/libauplugin.so",
+		"usr/lib/pkgconfig",
+		"usr/share/aclocal",
+		"usr/share/man/man3",
+		"usr/share/man/man5/ausearch-expression.5",
+	},
+	python = { "usr/lib/python3*" },
+	rules = {
+		"etc/audit/audit-stop.rules",
+		"usr/bin/auditctl",
+		"usr/bin/augenrules",
+		"usr/lib/systemd/system/audit-rules.service",
+		"usr/share/audit-rules",
+		"usr/share/man/man7/audit.rules.7",
+		"usr/share/man/man8/auditctl.8",
+		"usr/share/man/man8/augenrules.8",
+	},
 	plugins = {
 		"etc/audit/audisp-filter.conf",
 		"etc/audit/audisp-remote.conf",
 		"etc/audit/audisp-statsd.conf",
-		"etc/audit/ids.conf",
 		"etc/audit/plugins.d/af_unix.conf",
 		"etc/audit/plugins.d/au-remote.conf",
 		"etc/audit/plugins.d/au-statsd.conf",
-		"etc/audit/plugins.d/audisp-ids.conf",
 		"etc/audit/plugins.d/filter.conf",
 		"etc/audit/plugins.d/syslog.conf",
 		"usr/bin/audisp-af_unix",
 		"usr/bin/audisp-filter",
-		"usr/bin/audisp-ids",
 		"usr/bin/audisp-remote",
 		"usr/bin/audisp-statsd",
 		"usr/bin/audisp-syslog",
@@ -205,129 +282,95 @@ local plugin_files = {
 	},
 }
 
+-- Each sub-package's tmpfiles rules (files/<name>.tmpfiles).
+local tmpfiles = {
+	main = "audit",
+	libs = "libaudit",
+	rules = "audit-rules",
+	plugins = "audispd-plugins",
+	["plugins-zos"] = "audispd-plugins-zos",
+}
+
 function prepare()
-	-- prepare() runs again for every sub-package in the same build
-	-- directory; download, unpack and patch only once.
-	if UTILS.FS.exists(BUILD_DIR .. "/audit-userspace-" .. version .. "/.zoi-prepared") then
-		return
-	end
-	cmd(
-		[[
-		cd "audit-userspace-$VER"
-		patch -Np1 -i "$PKGLUADIR/patches/audit-4.1.2-executable_paths.patch"
-		autoreconf -fiv
-		touch .zoi-prepared
-	]],
-		opts
-	)
+	once.run("prepared", function()
+		-- The patches, and (as Rocky Linux) no ids plugin.
+		sh.run(
+			[[
+			cd "$SRC"
+			for p in "$PKGLUADIR"/patches/*.patch; do
+				patch -Np1 -i "$p"
+			done
+			sed -i 's/ ids / /' audisp/plugins/Makefile.am
+			autoreconf -fi
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function build()
-	-- build() runs again for every sub-package in the same build directory;
-	-- the first run builds everything, the later ones have nothing to do.
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
-		return
-	end
-	-- As in Arch: GSSAPI (krb5) remote logging, the z/OS remote plugin
-	-- (libldap) and the python bindings are enabled. Parlex ships no apparmor
-	-- or liburing, so those stay disabled instead of linking build host
-	-- copies.
-	cmd(
-		[[
-		cd "audit-userspace-$VER"
-		./configure \
-			--enable-experimental \
-			--enable-gssapi-krb5=yes \
-			--enable-systemd=yes \
-			--enable-zos-remote \
-			--libexecdir=/usr/lib/audit \
-			--prefix=/usr \
-			--runstatedir=/run \
-			--sbindir=/usr/bin \
-			--sysconfdir=/etc \
-			--with-aarch64 \
-			--with-apparmor=no \
-			--with-arm \
-			--with-io_uring=no \
-			--with-libcap-ng=yes \
-			--with-nftables \
-			--with-python3=yes
-		sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
-		make -j"$(nproc)"
-		touch "$BUILD_DIR/.zoi-built"
-	]],
-		opts
-	)
+	once.run("built", function()
+		autotools.configure(src, {
+			"--sbindir=/usr/bin",
+			"--sysconfdir=/etc",
+			"--libexecdir=/usr/lib/audit",
+			"--runstatedir=/run",
+			"--disable-static",
+			"--enable-experimental",
+			"--enable-gssapi-krb5=yes",
+			"--enable-systemd=yes",
+			"--enable-tls",
+			"--enable-zos-remote",
+			"--with-aarch64",
+			"--with-arm",
+			"--with-riscv",
+			"--with-apparmor=yes",
+			"--with-io_uring=yes",
+			"--with-libcap-ng=yes",
+			"--with-nftables",
+			"--with-python3=yes",
+			"--without-golang",
+		})
+		autotools.as_needed(src)
+		autotools.make(src)
+	end)
 end
 
 function package(args)
 	local sub = (args and args.sub) or "main"
-	local src = "audit-userspace-" .. version
 
-	if sub == "main" or sub == "" then
-		local moved = table.concat(plugin_files.plugins, " ") .. " " .. table.concat(plugin_files["plugins-zos"], " ")
-		cmd(
-			[[
-			mkdir -p "$ROOT"
-			make -C "audit-userspace-$VER" DESTDIR="$ROOT" install
-
-			install -vDm644 "$PKGLUADIR/files/audit.tmpfiles" "$ROOT/usr/lib/tmpfiles.d/audit.conf"
-			rm -rf "$ROOT/usr/lib/audit"
-
-			# The python bindings go to the python sub-package
-			rm -rf "$ROOT"/usr/lib/python*
-
-			# The dispatcher plugins go to the plugins and plugins-zos
-			# sub-packages
-			cd "$ROOT"
-			for f in $MOVED; do
-				rm -v "$f"
-				rmdir -p --ignore-fail-on-non-empty "$(dirname "$f")"
-			done
-			cd - >/dev/null
-
-			# Factory defaults, restored by the tmpfiles rules when missing
-			install -vdm755 "$ROOT/usr/share/factory/"
-			cp -av "$ROOT/etc" "$ROOT/usr/share/factory/"
-		]],
-			{ check = true, env = { VER = version, MOVED = moved } }
+	-- Installed whole, then each sub-package keeps its files (as Rocky
+	-- Linux's %files lists them). No libtool archives or SysV actions, and
+	-- upstream's tmpfiles rules replaced by each sub-package's own.
+	autotools.install(src)
+	files.remove({ "usr/lib/audit", "usr/lib/tmpfiles.d/audit.conf" })
+	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
+	if parts[sub] then
+		files.keep(parts[sub])
+	else
+		local others = {}
+		for _, paths in pairs(parts) do
+			for _, path in ipairs(paths) do
+				table.insert(others, path)
+			end
+		end
+		files.remove(others)
+		sh.run(
+			[[install -Dm644 -t "$ROOT/usr/share/doc/audit" "$SRC/README.md" "$SRC/SECURITY.md" "$SRC/ChangeLog"]],
+			{ SRC = src }
 		)
-		zdoc(src .. "/README.md")
-		zdoc(src .. "/SECURITY.md")
-		zdoc(src .. "/ChangeLog")
-	elseif sub == "python" then
-		cmd(
+	end
+	if tmpfiles[sub] then
+		sh.run(
 			[[
-			# Install into a scratch root and keep only the python bindings, so
-			# this does not depend on the main sub-package having been built.
-			TMP_DIR="$(mktemp -d)"
-			make -C "audit-userspace-$VER" DESTDIR="$TMP_DIR" install
-			mkdir -p "$ROOT/usr/lib"
-			cp -a "$TMP_DIR"/usr/lib/python* "$ROOT/usr/lib/"
-			rm -rf "$TMP_DIR"
+			install -Dm644 "$PKGLUADIR/files/$NAME.tmpfiles" "$ROOT/usr/lib/tmpfiles.d/$NAME.conf"
+			# Factory defaults, restored by the tmpfiles rules when missing.
+			if [ -d "$ROOT/etc" ]; then
+				install -d "$ROOT/usr/share/factory"
+				cp -a "$ROOT/etc" "$ROOT/usr/share/factory/"
+			fi
 		]],
-			opts
-		)
-	elseif plugin_files[sub] then
-		cmd(
-			[[
-			# Install into a scratch root and keep only this sub-package's
-			# files (moved out of main as Arch's _pick does).
-			TMP_DIR="$(mktemp -d)"
-			make -C "audit-userspace-$VER" DESTDIR="$TMP_DIR" install
-			for f in $FILES; do
-				install -d "$ROOT/$(dirname "$f")"
-				cp -a "$TMP_DIR/$f" "$ROOT/$f"
-			done
-			rm -rf "$TMP_DIR"
-
-			install -vDm644 "$PKGLUADIR/files/audispd-$SUB.tmpfiles" "$ROOT/usr/lib/tmpfiles.d/audispd-$SUB.conf"
-
-			# Factory defaults, restored by the tmpfiles rules when missing
-			install -vdm755 "$ROOT/usr/share/factory/"
-			cp -av "$ROOT/etc" "$ROOT/usr/share/factory/"
-		]],
-			{ check = true, env = { VER = version, SUB = sub, FILES = table.concat(plugin_files[sub], " ") } }
+			{ NAME = tmpfiles[sub] }
 		)
 	end
 
@@ -335,17 +378,35 @@ function package(args)
 	zlicense(src .. "/COPYING.LIB")
 end
 
--- Runs the staged tools (auditctl -v only prints the version).
 function test(args)
 	local sub = (args and args.sub) or "main"
-	if sub == "plugins" then
-		cmd([[test -x "$ROOT/usr/bin/audisp-remote"]], opts)
-	elseif sub == "plugins-zos" then
-		cmd([[test -x "$ROOT/usr/bin/audispd-zos-remote"]], opts)
-	elseif sub == "python" then
-		cmd([[find "$ROOT"/usr/lib/python* -path "*site-packages/*audit*" | grep -q .]], opts)
-	else
-		cmd([[LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/auditctl" -v]], opts)
-	end
+	local checks = {
+		-- Upstream's test suite (as Rocky Linux's check), once.
+		libs = [[
+			make -C "$SRC" -j"$(nproc)" check
+			ls "$ROOT"/usr/lib/libaudit.so.1 "$ROOT"/usr/lib/libauparse.so.0 "$ROOT"/usr/lib/libauplugin.so.1 >/dev/null
+			grep -qa APPARMOR_DENIED "$ROOT"/usr/lib/libaudit.so.1
+		]],
+		main = [[
+			LD_LIBRARY_PATH="$SRC/lib/.libs:$SRC/auparse/.libs" "$ROOT/usr/bin/ausyscall" --dump | grep -qw openat
+			test -f "$ROOT/usr/lib/systemd/system/auditd.service"
+			test -f "$ROOT/usr/share/factory/etc/audit/auditd.conf"
+		]],
+		rules = [[
+			LD_LIBRARY_PATH="$SRC/lib/.libs" "$ROOT/usr/bin/auditctl" -v
+			test -f "$ROOT/usr/share/audit-rules/10-base-config.rules"
+		]],
+		dev = [[
+			test -f "$ROOT/usr/include/libaudit.h"
+			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" audit auparse
+		]],
+		python = [[
+			site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+			LD_LIBRARY_PATH="$SRC/lib/.libs:$SRC/auparse/.libs" PYTHONPATH="$site" python3 -c 'import audit, auparse'
+		]],
+		plugins = [[test -x "$ROOT/usr/bin/audisp-remote" && test ! -e "$ROOT/usr/bin/audisp-ids"]],
+		["plugins-zos"] = [[test -x "$ROOT/usr/bin/audispd-zos-remote"]],
+	}
+	sh.run(checks[sub], { SRC = src })
 	return true
 end

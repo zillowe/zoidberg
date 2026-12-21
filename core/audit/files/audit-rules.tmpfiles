@@ -1,0 +1,11 @@
+# Create configuration files from factory defaults if they do not exist.
+C /etc/audit/audit-stop.rules - - - - -
+
+# Create directories if they do not exist.
+d /etc/audit 750 root root - -
+d /etc/audit/rules.d 750 root root - -
+
+# Apply custom permissions to existing files and directories.
+z /etc/audit 750 root root - -
+z /etc/audit/audit-stop.rules 640 root root - -
+z /etc/audit/rules.d 750 root root - -
