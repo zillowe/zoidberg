@@ -1,0 +1,5 @@
+# Upstream releases (the DRI download directory).
+[libdrm]
+source = "regex"
+url = "https://dri.freedesktop.org/libdrm/"
+regex = 'libdrm-([\d.]+)\.tar\.xz'

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[python-pycairo]
+source = "github"
+github = "pygobject/pycairo"
+use_max_tag = true
+prefix = "v"
