@@ -107,7 +107,7 @@ function build()
 			-DZSTD_BUILD_CONTRIB=ON \
 			-DZSTD_BUILD_STATIC=OFF \
 			-DZSTD_BUILD_SHARED=ON \
-			-DZSTD_BUILD_TESTS=OFF \
+			-DZSTD_BUILD_TESTS=ON \
 			-DZSTD_PROGRAMS_LINK_SHARED=ON
 
 		cmake --build build
@@ -132,11 +132,27 @@ function package()
 end
 
 function test()
+	-- Upstream's tests (built, not installed), as Arch Linux's check() runs
+	-- them; then the staged zstd round-trips data in its own format with
+	-- an integrity test, and through the gzip, xz and lz4 formats it is
+	-- built to handle.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/zstd" --version
+		LD_LIBRARY_PATH="$PWD/zstd-$VER/build/lib" ctest -VV --test-dir "zstd-$VER/build"
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		Z="$ROOT/usr/bin/zstd"
+		"$Z" --version | grep -qF "v$VER"
+		w="$(mktemp -d "$PWD/zstd-test.XXXXXX")"
+		seq 1 50000 > "$w/data"
+		"$Z" -q -19 "$w/data" -o "$w/data.zst"
+		"$Z" -q -t "$w/data.zst"
+		"$Z" -q -dc "$w/data.zst" | cmp - "$w/data"
+		for f in gzip xz lz4; do
+			"$Z" -q --format="$f" -c "$w/data" | "$Z" -q -d --format="$f" -c | cmp - "$w/data"
+		done
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

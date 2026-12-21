@@ -1,4 +1,5 @@
 local version = ZOI.VERSION or "2026.12.06"
+local sh = REQUIRE("sh")
 local ports_xml = "service-names-port-numbers-2026.12.01.xml"
 local protocols_xml = "protocol-numbers-2026.10.13.xml"
 local ports_sha512 =
@@ -10,11 +11,13 @@ metadata({
 	name = "iana-etc",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "/etc/protocols and /etc/services provided by IANA",
 	website = "https://www.iana.org/protocols",
 	git = "https://gitlab.com/zillowe/zillowex/parlex/linux/iana-etc.git",
-	license = "None",
+	-- As Arch Linux (custom:none): IANA states the data is ineligible for
+	-- copyright (files/license-from-upstream).
+	license = "LicenseRef-none",
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
@@ -103,12 +106,21 @@ function package()
 end
 
 function test()
-	cmd(
-		[[
-		grep -Eq '^tcp +6 TCP$' protocols
-		grep -Eq '^ssh +22/tcp$' services
-	]],
-		opts
-	)
+	-- The staged files: well-known entries in both, as glibc's getent
+	-- reads them (name, number[/protocol]), and the full IANA data.
+	sh.run([[
+		p="$ROOT/etc/protocols"
+		s="$ROOT/etc/services"
+		grep -Eq '^tcp +6 TCP$' "$p"
+		grep -Eq '^udp +17 UDP$' "$p"
+		grep -Eq '^ssh +22/tcp$' "$s"
+		grep -Eq '^https +443/udp$' "$s"
+		test "$(grep -c '/tcp$' "$s")" -gt 5000
+		if awk '!/^#/ && NF && $2 !~ /^[0-9]+\/(tcp|udp|sctp|dccp)$/ { bad = 1 } END { exit !bad }' "$s"; then
+			echo "malformed line in services" >&2
+			exit 1
+		fi
+		grep -q '<registry' "$ROOT/usr/share/iana-etc/port-numbers.iana"
+	]])
 	return true
 end
