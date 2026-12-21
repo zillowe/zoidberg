@@ -1,0 +1,9 @@
+# Upstream releases (GitHub releases of ghostpdl-downloads, gs10081 for
+# 10.08.1).
+[ghostscript]
+source = "github"
+github = "ArtifexSoftware/ghostpdl-downloads"
+use_latest_release = true
+prefix = "gs"
+from_pattern = '(\d\d)(\d\d)(\d)'
+to_pattern = '\1.\2.\3'
