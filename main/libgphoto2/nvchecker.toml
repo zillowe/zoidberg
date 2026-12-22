@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags, v<version>).
+[libgphoto2]
+source = "github"
+github = "gphoto/libgphoto2"
+use_max_tag = true
+prefix = "v"
