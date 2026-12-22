@@ -1,0 +1,13 @@
+name: graphviz-remove-config
+description: Removing Graphviz plugin configuration...
+platforms: ["linux"]
+# Arch Linux's pre_remove; here the trigger is dot, which only the main
+# sub-package installs.
+trigger:
+  paths:
+    - "${usrroot}/usr/bin/dot"
+  operation: ["remove"]
+action:
+  when: PreTransaction
+  exec: |
+    rm -f /usr/lib/graphviz/config /usr/lib/graphviz/config6 /usr/lib/graphviz/config8
