@@ -1,0 +1,7 @@
+# Upstream releases (git tags; Qt WebEngine is versioned on its own,
+# 6.<Chromium major>.N, since Chromium 140).
+[kde-qt6-webengine]
+source = "git"
+git = "https://code.qt.io/qt/qtwebengine.git"
+prefix = "v"
+include_regex = 'v6\.\d+\.\d+'

@@ -1,0 +1,5 @@
+# Upstream releases (OpenAL Soft download directory).
+[openal]
+source = "regex"
+url = "https://openal-soft.org/openal-releases/"
+regex = 'openal-soft-([\d.]+)\.tar\.bz2'

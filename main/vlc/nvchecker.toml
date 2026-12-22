@@ -1,0 +1,5 @@
+# Upstream releases of the 3.0 series (VideoLAN download directory).
+[vlc]
+source = "regex"
+url = "https://download.videolan.org/pub/videolan/vlc/"
+regex = '(3\.0\.\d+)/'
