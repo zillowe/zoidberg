@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v26.12.0).
+[kde-k3b]
+source = "git"
+git = "https://invent.kde.org/multimedia/k3b.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

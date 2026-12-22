@@ -1,0 +1,367 @@
+From 798f04e40499acfe6bc7ca8dd555400986e996e3 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Tue, 8 Dec 2026 18:52:06 +0100
+Subject: [PATCH] Move alarm handling out of the window
+
+Move alarm management into a separate class so alarms can be
+handled without creating an application window.
+
+This allows alarm notifications to work in service mode while
+keeping the application running as long as active alarms exist.
+---
+ src/alarm-face.vala    |  65 +++----------------
+ src/alarm-manager.vala | 139 +++++++++++++++++++++++++++++++++++++++++
+ src/application.vala   |   5 ++
+ src/meson.build        |   1 +
+ src/window.vala        |   8 +--
+ 5 files changed, 156 insertions(+), 62 deletions(-)
+ create mode 100644 src/alarm-manager.vala
+
+diff --git a/src/alarm-face.vala b/src/alarm-face.vala
+index 48a1a30e..527778c0 100644
+--- a/src/alarm-face.vala
++++ b/src/alarm-face.vala
+@@ -29,7 +29,7 @@ public class Face : Adw.Bin, Clocks.Clock {
+ 
+     private ContentStore alarms;
+     private Gtk.SortListModel sorted_alarms;
+-    private GLib.Settings settings;
++    private Manager manager;
+     [GtkChild]
+     private unowned Gtk.Widget empty_view;
+     [GtkChild]
+@@ -42,43 +42,21 @@ public class Face : Adw.Bin, Clocks.Clock {
+     private Alarm.Item? ring_time_toast_alarm;
+ 
+     construct {
+-        alarms = new ContentStore ();
+-        settings = new GLib.Settings ("org.gnome.clocks");
++        manager = ((Application) GLib.Application.get_default ()).alarm_manager;
++        alarms = manager.alarms;
+ 
+         sorted_alarms = new Gtk.SortListModel (
+             alarms,
+             new Gtk.CustomSorter ((a, b) => Item.compare ((Item) a, (Item) b))
+         );
+ 
+-        var app = (!) GLib.Application.get_default ();
+-        var action = (GLib.SimpleAction) app.lookup_action ("stop-alarm");
+-        action.activate.connect ((action, param) => {
+-            var a = alarms.find ((a) => {
+-                return ((Item) a).id == (string) param;
+-            });
+-
+-            if (a != null) {
+-                ((Item) a).stop ();
+-            }
+-        });
+-
+-        action = (GLib.SimpleAction) app.lookup_action ("snooze-alarm");
+-        action.activate.connect ((action, param) => {
+-            var a = alarms.find ((a) => {
+-                return ((Item) a).id == (string) param;
+-            });
+-
+-            if (a != null) {
+-                ((Item) a).snooze ();
+-            }
+-        });
++        alarms.foreach (item => connect_item ((Item) item));
+ 
+         listbox.bind_model (sorted_alarms, (item) => {
+             var row = new Row ((Item) item);
+ 
+             item.notify["ring-time"].connect (() => {
+                 show_ring_time_toast ((Item) item);
+-                save ();
+             });
+ 
+             row.remove_alarm.connect (() => {
+@@ -87,7 +65,6 @@ public class Face : Adw.Bin, Clocks.Clock {
+                     ring_time_toast_alarm = null;
+                     ring_time_toast.dismiss ();
+                 }
+-                save ();
+             });
+ 
+             return row;
+@@ -98,46 +75,19 @@ public class Face : Adw.Bin, Clocks.Clock {
+             this.edit (alarm);
+         });
+ 
+-        load ();
+-
+         alarms.items_changed.connect ((position, removed, added) => {
+-            save ();
+             reset_view ();
+         });
+ 
+         reset_view ();
+-
+-        // Start ticking...
+-        Utils.WallClock.get_default ().tick.connect (() => {
+-            alarms.foreach ((i) => {
+-                var a = (Item)i;
+-                if (a.tick ()) {
+-                    if (a.state == Item.State.RINGING) {
+-                        ring (a);
+-                    }
+-                }
+-            });
+-        });
+     }
+ 
+-    internal signal void ring (Item item);
+-
+     private void connect_item (Item item) {
+         item.notify["time"].connect (() => {
+             sorted_alarms.sorter.changed (DIFFERENT);
+         });
+     }
+ 
+-    private void load () {
+-        alarms.deserialize (settings.get_value ("alarms"), Item.deserialize);
+-
+-        alarms.foreach (item => connect_item ((Item) item));
+-    }
+-
+-    private void save () {
+-        settings.set_value ("alarms", alarms.serialize ());
+-    }
+-
+     private void show_ring_time_toast (Item alarm) {
+         if (alarm.ring_time == null) {
+             return;
+@@ -185,10 +135,9 @@ public class Face : Adw.Bin, Clocks.Clock {
+                 ((SetupDialog) dialog).apply_to_alarm (alarm);
+                 // Activate the alarm after editing it
+                 alarm.active = true;
+-                save ();
++                manager.save ();
+             } else if (response == DELETE_ALARM) {
+                 alarms.remove (alarm);
+-                save ();
+             }
+             dialog.close ();
+         });
+@@ -205,11 +154,11 @@ public class Face : Adw.Bin, Clocks.Clock {
+             if (response == SetupDialog.Response.ADD) {
+                 var alarm = new Item ();
+                 ((SetupDialog) dialog).apply_to_alarm (alarm);
+-                alarms.add (alarm);
++                manager.watch_alarm (alarm);
+                 connect_item (alarm);
++                alarms.add (alarm);
+                 // We need to send the toast manually since the ring time doesn't change
+                 show_ring_time_toast (alarm);
+-                save ();
+             }
+             dialog.close ();
+         });
+diff --git a/src/alarm-manager.vala b/src/alarm-manager.vala
+new file mode 100644
+index 00000000..25025d38
+--- /dev/null
++++ b/src/alarm-manager.vala
+@@ -0,0 +1,139 @@
++/*
++ * Copyright (C) 2026  The GNOME Project
++ *
++ * This program is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU General Public License as
++ * published by the Free Software Foundation; either version 2
++ * of the License, or (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
++ */
++
++namespace Clocks {
++namespace Alarm {
++
++public class Manager : Object {
++    public ContentStore alarms { get; private set; }
++
++    private unowned Application app;
++    private GLib.Settings settings;
++    private bool started = false;
++    private bool held = false;
++
++    public Manager (Application app) {
++        this.app = app;
++        settings = new GLib.Settings ("org.gnome.clocks");
++        alarms = new ContentStore ();
++        alarms.deserialize (settings.get_value ("alarms"), Item.deserialize);
++        alarms.foreach ((item) => watch_alarm ((Item) item));
++
++        alarms.items_changed.connect (() => {
++            save ();
++            update_hold ();
++        });
++
++        var action = (GLib.SimpleAction) app.lookup_action ("stop-alarm");
++        action.activate.connect ((action, parameter) => {
++            if (parameter == null) {
++                return;
++            }
++
++            var alarm = alarms.find ((item) => ((Item) item).id == parameter.get_string ());
++            if (alarm != null) {
++                ((Item) alarm).stop ();
++            }
++        });
++
++        action = (GLib.SimpleAction) app.lookup_action ("snooze-alarm");
++        action.activate.connect ((action, parameter) => {
++            if (parameter == null) {
++                return;
++            }
++
++            var alarm = alarms.find ((item) => ((Item) item).id == parameter.get_string ());
++            if (alarm != null) {
++                ((Item) alarm).snooze ();
++            }
++        });
++
++        Utils.WallClock.get_default ().tick.connect (tick);
++    }
++
++    internal signal void ring (Item item);
++
++    public void start () {
++        if (started) {
++            return;
++        }
++
++        started = true;
++        update_hold ();
++        tick ();
++    }
++
++    public void save () {
++        settings.set_value ("alarms", alarms.serialize ());
++    }
++
++    public void replay_ringing () {
++        alarms.foreach ((item) => {
++            var alarm = (Item) item;
++            if (alarm.state == Item.State.RINGING) {
++                ring (alarm);
++            }
++        });
++    }
++
++    internal void watch_alarm (Item alarm) {
++        alarm.notify["ring-time"].connect (() => save ());
++        alarm.notify["active"].connect (() => update_hold ());
++    }
++
++    private void tick () {
++        if (!started) {
++            return;
++        }
++
++        alarms.foreach ((item) => {
++            var alarm = (Item) item;
++            if (alarm.tick () && alarm.state == Item.State.RINGING) {
++                ring (alarm);
++            }
++        });
++    }
++
++    private void update_hold () {
++        if (!started) {
++            return;
++        }
++
++        bool has_active_alarm = false;
++        alarms.foreach ((item) => {
++            if (((Item) item).active) {
++                has_active_alarm = true;
++            }
++        });
++
++        if (has_active_alarm == held) {
++            return;
++        }
++
++        if (has_active_alarm) {
++            app.hold ();
++        } else {
++            app.release ();
++        }
++
++        held = has_active_alarm;
++    }
++}
++
++} // namespace Alarm
++} // namespace Clocks
+diff --git a/src/application.vala b/src/application.vala
+index 6cbb1a36..1c53ddc4 100644
+--- a/src/application.vala
++++ b/src/application.vala
+@@ -38,6 +38,8 @@ public class Application : Adw.Application {
+     private Window? window;
+     private List<string> system_notifications;
+ 
++    public Alarm.Manager alarm_manager { get; private set; }
++
+     private Window ensure_window () ensures (window != null) {
+         if (window == null) {
+             window = new Window (this);
+@@ -106,6 +108,9 @@ public class Application : Adw.Application {
+         if ((get_flags () & ApplicationFlags.IS_SERVICE) != 0)
+             set_inactivity_timeout (10000);
+ 
++        alarm_manager = new Alarm.Manager (this);
++        alarm_manager.start ();
++
+         set_accels_for_action ("win.new", { "<Control>n" });
+         set_accels_for_action ("win.help", { "F1" });
+         set_accels_for_action ("window.close", { "<Control>w" });
+diff --git a/src/meson.build b/src/meson.build
+index bf3bde79..a4535bc0 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -24,6 +24,7 @@ vapi_sources = files('config.vapi')
+ clocks_vala_sources = files(
+   'alarm-day-picker-row.vala',
+   'alarm-face.vala',
++  'alarm-manager.vala',
+   'alarm-item.vala',
+   'alarm-ringing-panel.vala',
+   'alarm-row.vala',
+diff --git a/src/window.vala b/src/window.vala
+index a88f9366..f376f383 100644
+--- a/src/window.vala
++++ b/src/window.vala
+@@ -107,15 +107,15 @@ public class Window : Adw.ApplicationWindow {
+             Utils.WallClock.get_default ().seconds_precision = false;
+         });
+ 
+-        alarm.ring.connect ((w, a) => {
++        app.alarm_manager.ring.connect ((a) => {
+             close_standalone ();
+-            stack.visible_child = w;
++            stack.visible_child = alarm;
+             alarm_ringing_panel.alarm = a;
+             navigation_view.push (alarm_subpage);
+         });
+ 
+-        // Immediately check if we need to notify the user about alarms
+-        Utils.WallClock.get_default ().tick ();
++        // Show alarms that started ringing before the window was created.
++        app.alarm_manager.replay_ringing ();
+ 
+         stopwatch.notify["state"].connect ((w) => {
+             var stopwatch_stack_page = stack.get_page (stopwatch);
+-- 
+GitLab
+

@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-yelp]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/yelp"
+use_max_tag = true
+include_regex = '^\d+\.\d+$'
