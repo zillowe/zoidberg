@@ -1,13 +1,23 @@
 local version = ZOI.VERSION or "1.25.0"
-local sha512 = "a99dc11ff2398c13a2b644dca42b128e59e1ddb6ff73bfabd720953c785f85eda09a76d2ce92bc850365a658334af862c22d4ea00e1136616c50695eaa2b1e63"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"a99dc11ff2398c13a2b644dca42b128e59e1ddb6ff73bfabd720953c785f85eda09a76d2ce92bc850365a658334af862c22d4ea00e1136616c50695eaa2b1e63"
 -- Release signing key (G. Branden Robinson), listed in Arch Linux's validpgpkeys.
 local signing_key = "8773D61D68E30E072B10DC1AD19E9C7D71266DCE"
+
+-- As Arch Linux builds it (1.24.2 there; 1.25.0 here), with its site.tmac
+-- and upstream's test suite and gxditview (the X11 previewer; libXaw is
+-- optional, as in Arch). Beyond Arch, preconv detects the input's charset
+-- with uchardet. Netpbm (@core/netpbm) is a build dependency, as Arch,
+-- and optional at run time: pre-grohtml converts images with its tools
+-- (pnmcut, pnmcrop, pnmtopng), with Ghostscript (see build()).
 
 metadata({
 	name = "groff",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "GNU troff text-formatting system",
 	website = "https://www.gnu.org/software/groff/groff.html",
@@ -74,8 +84,19 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/m4",
 					"zoi:@core/make",
+					-- configure looks for its image tools, as Arch Linux
+					"zoi:@core/netpbm",
 					"zoi:@core/perl",
 					"zoi:@core/texinfo",
+					-- preconv's charset detection
+					"zoi:@core/uchardet",
+					-- gxditview
+					"zoi:@core/pkgconf",
+					"zoi:@core/xorg/libx11:dev",
+					"zoi:@core/xorg/libxaw:dev",
+					"zoi:@core/xorg/libxmu:dev",
+					"zoi:@core/xorg/libxt:dev",
+					"zoi:@core/xorg/xorgproto",
 				},
 			},
 		},
@@ -86,60 +107,59 @@ dependencies({
 			"zoi:@core/gcc:libstdc++",
 			"zoi:@core/glibc",
 			"zoi:@core/perl",
+			-- preconv
+			"zoi:@core/uchardet",
+		},
+		-- As Arch Linux: only gxditview needs X11.
+		optional = {
+			"zoi:@core/netpbm: images in HTML output (grohtml, man -H)",
+			"zoi:@core/xorg/libxaw: gxditview, the X11 previewer",
 		},
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "groff-" .. version
 
 function build()
-	-- Parlex has no X11 or uchardet, so gxditview and preconv's charset
-	-- detection are disabled rather than linked against the build host.
+	-- gxditview with its X resources where Arch Linux puts them, and
+	-- preconv with uchardet, both named explicitly. Ghostscript is not
+	-- looked for (as Gentoo without its postscript feature): it only makes
+	-- the images of the HTML and PDF documentation, which is not shipped
+	-- (as Arch's !docs); netpbm's tools are found.
 	-- Serial make: groff's build is not reliably parallel.
-	-- As Gentoo without its postscript feature: no Ghostscript or netpbm,
-	-- whose only use here is images for the HTML and PDF documentation.
-	cmd(
+	sh.run(
 		[[
-		cd "groff-$VER"
+		cd "$SRC"
 		export ac_cv_prog_XPMTOPPM=missing GHOSTSCRIPT=missing ac_cv_prog_ac_ct_GHOSTSCRIPT=missing
-		export ac_cv_prog_pamcut=missing ac_cv_prog_pnmcrop=missing
-		export ac_cv_prog_pnmtopng=missing ac_cv_prog_pnmtops=missing
-		./configure \
-			--prefix=/usr \
-			--without-x \
-			--without-uchardet
+		./configure --prefix=/usr --with-x \
+			--with-appresdir=/usr/share/X11/app-defaults --with-uchardet
 		make
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
 function package()
-	cmd(
-		[[
-		make -C "groff-$VER" DESTDIR="$ROOT" install
-
-		# Compatibility symlinks
+	autotools.install(src)
+	sh.run([[
+		# Compatibility links, as Arch Linux.
 		ln -sf eqn "$ROOT/usr/bin/geqn"
 		ln -sf tbl "$ROOT/usr/bin/gtbl"
 		ln -sf soelim "$ROOT/usr/bin/zsoelim"
 
+		# Arch Linux's site.tmac: plain ASCII quotes and dashes in manual
+		# pages rendered for terminals.
 		cat "$PKGLUADIR/files/site.tmac" >> "$ROOT/usr/share/groff/site-tmac/man.local"
 		cat "$PKGLUADIR/files/site.tmac" >> "$ROOT/usr/share/groff/site-tmac/mdoc.local"
 
-		# No docs, no empty directories
-		rm -rf "$ROOT/usr/share/doc"
+		# No docs, no empty directories.
+		rm -rf "$ROOT/usr/share/doc" "$ROOT/usr/share/info/dir"
 		find "$ROOT" -type d -empty -delete
-	]],
-		opts
-	)
+	]])
 
 	-- GPL-3.0-or-later overall; the man pages are also under the FDL, two
 	-- libgroff files under the LGPLv3. LICENSES lists which file is under
 	-- what, including the public-domain and BSD-style parts.
-	local src = "groff-" .. version
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/FDL")
 	zlicense(src .. "/LGPLv3")
@@ -147,11 +167,36 @@ function package()
 end
 
 function test()
-	cmd(
-		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/groff" --version
-	]],
-		{ check = true }
-	)
+	-- Upstream's test suite, as Arch Linux runs it (serially, like the
+	-- build); then the staged groff renders a manual page with a table to
+	-- text and to PostScript.
+	sh.run([[make -C "$SRC" check]], { SRC = src })
+	sh.run([[
+		export PATH="$ROOT/usr/bin:$PATH" GROFF_FONT_PATH="$ROOT/usr/share/groff/current/font" GROFF_TMAC_PATH="$ROOT/usr/share/groff/current/tmac:$ROOT/usr/share/groff/site-tmac"
+		groff --version | grep -qF "$VER"
+		grep -q 'pnmcrop' "$SRC/config.log"
+		test -x "$ROOT/usr/bin/gxditview"
+		readelf -d "$ROOT/usr/bin/gxditview" | grep -q 'NEEDED.*libXaw'
+		readelf -d "$ROOT/usr/bin/preconv" | grep -q 'NEEDED.*libuchardet'
+		w="$(mktemp -d "$PWD/groff-test.XXXXXX")"
+		cd "$w"
+		cat > t.1 <<'MAN'
+.TH ZOI 1
+.SH NAME
+zoi \- test page
+.SH TABLE
+.TS
+l l.
+alpha	one
+beta	two
+.TE
+MAN
+		groff -t -man -Tutf8 t.1 > t.txt
+		grep -q 'NAME' t.txt
+		grep -q 'beta.*two' t.txt
+		groff -t -man -Tps t.1 | head -1 | grep -q '^%!PS'
+		cd - >/dev/null
+		rm -rf "$w"
+	]], { VER = version, SRC = src })
 	return true
 end
