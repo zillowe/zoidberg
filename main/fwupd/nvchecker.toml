@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[fwupd]
+source = "github"
+github = "fwupd/fwupd"
+use_latest_release = true

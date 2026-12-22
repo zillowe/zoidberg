@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[timg]
+source = "github"
+github = "hzeller/timg"
+use_latest_release = true
+prefix = "v"

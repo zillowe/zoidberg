@@ -1,0 +1,10 @@
+# Upstream releases (GNOME GitLab tags, GEGL_0_4_72 style).
+[gegl]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/gegl"
+use_max_tag = true
+include_regex = '^GEGL_\d+_\d+_\d+$'
+prefix = "GEGL_"
+from_pattern = "_"
+to_pattern = "."
