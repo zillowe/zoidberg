@@ -1,0 +1,5 @@
+# Upstream releases (git tags; the tarballs are GitLab generic packages).
+[fontconfig]
+source = "git"
+git = "https://gitlab.freedesktop.org/fontconfig/fontconfig.git"
+include_regex = '^\d+\.\d+\.\d+$'

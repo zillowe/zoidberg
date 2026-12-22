@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-libxdmcp]
+source = "regex"
+url = "https://xorg.freedesktop.org/releases/individual/lib/"
+regex = 'libXdmcp-([\d.]+)\.tar\.xz'

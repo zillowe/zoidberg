@@ -1,0 +1,7 @@
+# LLVM's releases (libclc is part of the LLVM monorepo and follows
+# @core/llvm's version).
+[libclc]
+source = "github"
+github = "llvm/llvm-project"
+use_latest_release = true
+prefix = "llvmorg-"

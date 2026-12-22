@@ -1,0 +1,8 @@
+# Upstream releases (GitLab tags).
+[xkeyboard-config]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "xkeyboard-config/xkeyboard-config"
+use_max_tag = true
+include_regex = '^xkeyboard-config-\d+\.\d+$'
+prefix = "xkeyboard-config-"
