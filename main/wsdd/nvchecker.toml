@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[wsdd]
+source = "github"
+github = "christgau/wsdd"
+use_latest_release = true
+prefix = "v"
