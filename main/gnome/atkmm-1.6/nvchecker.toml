@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags): the 2.28 series (API 1.6).
+[gnome-atkmm-1.6]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/atkmm"
+use_max_tag = true
+include_regex = '^2\.28\.\d+$'
