@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-libxkbfile]
+source = "regex"
+url = "https://xorg.freedesktop.org/releases/individual/lib/"
+regex = 'libxkbfile-([\d.]+)\.tar\.xz'
