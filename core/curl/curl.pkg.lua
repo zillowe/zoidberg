@@ -21,7 +21,7 @@ metadata({
 	name = "curl",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "Command line tool and library for transferring data with URLs",
 	website = "https://curl.se",
@@ -112,6 +112,8 @@ dependencies({
 	},
 	runtime = {
 		required = {
+			-- libcurl.pc requires brotli's .pc files.
+			"zoi:@core/brotli:dev",
 			"zoi:@core/brotli:libs",
 			"zoi:@core/ca-certificates",
 			"zoi:@core/glibc",

@@ -383,7 +383,10 @@ function test(args)
 	local checks = {
 		-- Upstream's test suite (as Rocky Linux's check), once.
 		libs = [[
-			make -C "$SRC" -j"$(nproc)" check
+			make -C "$SRC" -j"$(nproc)" check || {
+				cat "$SRC/src/test/test-suite.log" >&2
+				exit 1
+			}
 			ls "$ROOT"/usr/lib/libaudit.so.1 "$ROOT"/usr/lib/libauparse.so.0 "$ROOT"/usr/lib/libauplugin.so.1 >/dev/null
 			grep -qa APPARMOR_DENIED "$ROOT"/usr/lib/libaudit.so.1
 		]],

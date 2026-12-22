@@ -66,6 +66,8 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
+					-- the test suite's uudecode
+					"zoi:@core/perl",
 					"zoi:@core/po4a",
 					"zoi:@core/systemd",
 				},
@@ -125,8 +127,24 @@ end
 function test()
 	-- Upstream's test suite, as Arch Linux runs it; then the staged
 	-- fakeroot, with its staged library and daemon, makes a command
-	-- believe it is root and keeps a faked owner for a file.
-	sh.run([[make -C "$SRC" VERBOSE=1 check]], { SRC = src })
+	-- believe it is root and keeps a faked owner for a file. The suite
+	-- unpacks a uuencoded archive, and sharutils (uudecode) is not packaged.
+	sh.run(
+		[[
+		mkdir -p tools
+		cat >tools/uudecode <<'PERL'
+#!/usr/bin/perl
+while (<>) {
+	if (!$out && /^begin [0-7]+ (\S+)/) { open($out, ">", $1) or die; binmode $out; next }
+	last if /^end/;
+	print $out unpack("u", $_) if $out;
+}
+PERL
+		chmod +x tools/uudecode
+		PATH="$PWD/tools:$PATH" make -C "$SRC" VERBOSE=1 check
+	]],
+		{ SRC = src }
+	)
 	sh.run(
 		[[
 		lib="$ROOT/usr/lib/libfakeroot/libfakeroot-sysv.so"
