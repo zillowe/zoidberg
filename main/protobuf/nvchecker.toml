@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[protobuf]
+source = "github"
+github = "protocolbuffers/protobuf"
+use_latest_release = true
+prefix = "v"

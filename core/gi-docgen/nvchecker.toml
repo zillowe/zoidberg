@@ -1,0 +1,5 @@
+# Upstream releases (git tags, YYYY.N).
+[gi-docgen]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/gi-docgen.git"
+include_regex = '^\d{4}\.\d+$'

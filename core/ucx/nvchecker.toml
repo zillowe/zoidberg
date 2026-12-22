@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[ucx]
+source = "github"
+github = "openucx/ucx"
+use_latest_release = true
+prefix = "v"

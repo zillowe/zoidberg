@@ -1,0 +1,8 @@
+# Upstream releases (GitHub).
+[openpmix]
+source = "github"
+github = "openpmix/openpmix"
+use_max_tag = true
+prefix = "v"
+# The 5.x series, which Open MPI 5.0 is tested with.
+include_regex = 'v5\.[\d.]+'

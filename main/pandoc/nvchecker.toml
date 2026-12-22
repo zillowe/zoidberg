@@ -1,0 +1,5 @@
+# pandoc-cli on Hackage. An update moves the whole Hackage set (see the
+# recipe), so take the version a Stackage snapshot carries.
+[pandoc]
+source = "hackage"
+hackage = "pandoc-cli"

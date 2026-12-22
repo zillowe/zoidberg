@@ -1,0 +1,7 @@
+# Upstream release tags; the major version must stay @core/llvm's.
+[spirv-llvm-translator]
+source = "github"
+github = "KhronosGroup/SPIRV-LLVM-Translator"
+use_max_tag = true
+prefix = "v"
+include_regex = '^v23\.\d+\.\d+$'
