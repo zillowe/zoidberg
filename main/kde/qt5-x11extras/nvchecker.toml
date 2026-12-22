@@ -1,0 +1,6 @@
+# Qt 5.15's last open-source release; Qt publishes no newer open-source
+# 5.15 tarballs (KDE's patch collection follows the kde/5.15 branch).
+[kde-qt5-x11extras]
+source = "regex"
+url = "https://download.qt.io/archive/qt/5.15/"
+regex = '(5\.15\.\d+)/'
