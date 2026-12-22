@@ -17,7 +17,7 @@ metadata({
 	name = "fakeroot",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Tool for simulating superuser privileges",
 	website = "https://tracker.debian.org/pkg/fakeroot",
@@ -61,6 +61,8 @@ dependencies({
 			source = {
 				required = {
 					-- Arch packaging assumes the base-devel group
+					-- without its header, fakeroot fakes no ACLs
+					"zoi:@core/acl:dev",
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
 					"zoi:@core/gcc",
