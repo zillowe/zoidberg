@@ -1,0 +1,5 @@
+# Upstream releases (samba.org's download directory).
+[cifs-utils]
+source = "regex"
+url = "https://download.samba.org/pub/linux-cifs/cifs-utils/"
+regex = 'cifs-utils-([\d.]+)\.tar\.bz2'
