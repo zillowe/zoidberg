@@ -1,0 +1,36 @@
+From 11155d6187f823c091e67d388bf049401069aef0 Mon Sep 17 00:00:00 2001
+From: Christian Ehrlicher <ch.ehrlicher@gmx.de>
+Date: Sat, 7 Nov 2026 16:47:04 +0100
+Subject: QWidgetLineEditControl: fix after removing QT_KEYPAD_NAVIGATION
+
+Removed an ifndef QT_KEYPAD_NAVIGATION by accident with
+197d7e8a2471a45f67b769eb95a2576a0a78a8c8
+
+Fixes: QTBUG-151991
+Change-Id: I65d922ea946babd976edebda323bb629c65be168
+Reviewed-by: Samuel Gaist <samuel.gaist@idiap.ch>
+(cherry picked from commit d5beace71b1ff18e32648cae1fefb917a7a21bc0)
+Reviewed-by: Qt Cherry-pick Bot <cherrypick_bot@qt-project.org>
+---
+ src/widgets/widgets/qwidgetlinecontrol.cpp | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/src/widgets/widgets/qwidgetlinecontrol.cpp b/src/widgets/widgets/qwidgetlinecontrol.cpp
+index e1ee4d1fe5a..6279b2d3ee2 100644
+--- a/src/widgets/widgets/qwidgetlinecontrol.cpp
++++ b/src/widgets/widgets/qwidgetlinecontrol.cpp
+@@ -1463,6 +1463,11 @@ void QWidgetLineControl::complete(int key)
+         if (!advanceToEnabledItem(n))
+             return;
+     } else {
++        if (text.isEmpty()) {
++            if (auto *popup = QCompleterPrivate::get(m_completer)->popup)
++                popup->hide();
++            return;
++        }
+         m_completer->setCompletionPrefix(text);
+     }
+ 
+-- 
+cgit v1.2.3
+
