@@ -88,7 +88,16 @@ end
 function test()
 	-- Upstream's tests (merging, parsing and writing configuration files),
 	-- then econftool reading a vendor file with an admin drop-in.
-	meson.test("build")
+	-- The econftool scripts look for their data relative to the build tree
+	-- unless told where it is.
+	sh.run(
+		[[
+		export ECONFTOOL_TEST_DATA_DIR="$PWD/$SRC/tests/tst-econftool-data"
+		test -d "$ECONFTOOL_TEST_DATA_DIR"
+		meson test -C build --print-errorlogs
+	]],
+		{ SRC = src }
+	)
 	sh.run([[
 		pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" libeconf
 		w="$(mktemp -d "$PWD/econf-test.XXXXXX")"

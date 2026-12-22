@@ -146,7 +146,13 @@ function test()
 	-- Upstream's test suite, as Arch Linux runs it (in a fake root with
 	-- its system calls intercepted, so nothing reaches the kernel); then
 	-- the staged tools: the links to kmod, and modinfo reading a module.
-	meson.test("build")
+	-- The tests build their modules against the kernel headers in the build
+	-- environment, not those of the kernel the build machine runs.
+	sh.run([[
+		KDIR="$(ls -d /usr/lib/modules/*/build | head -1)"
+		export KDIR
+		meson test -C build --print-errorlogs
+	]])
 	sh.run([[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		"$ROOT/usr/bin/kmod" --version | grep -q '+ZSTD +XZ +ZLIB +LIBCRYPTO'

@@ -102,6 +102,7 @@ function test()
 #include <stdio.h>
 #include <string.h>
 #include <rpcsvc/ypclnt.h>
+#include <rpcsvc/yp_prot.h>
 int main(void)
 {
 	/* A lookup would try to reach ypbind and wait for its timeout. */

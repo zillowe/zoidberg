@@ -170,13 +170,23 @@ function prepare()
 	end)
 end
 
+-- A job's log on GitLab ends after 4 MiB, which glibc's compiler commands
+-- fill long before the tests: `quietly LOG COMMAND...` writes them to a file
+-- and shows its end only when the command fails.
+local quietly = [[
+		quietly() {
+			log="$1"; shift
+			"$@" > "$log" 2>&1 || { tail -n 200 "$log" >&2; return 1; }
+		}
+]]
+
 function build()
 	-- Arch Linux's options. memusagestat is not built (--without-gd):
 	-- Zoidberg has no gd. -Wp,-D_FORTIFY_SOURCE=3 is taken out of CFLAGS by
 	-- build_flags, as Arch Linux does in build().
 	once.run("built", function()
 		sh.run(
-			[[
+			quietly .. [[
 			cd glibc-build
 			cat > configparms <<'EOF'
 slibdir=/usr/lib
@@ -202,14 +212,14 @@ EOF
 				--disable-profile \
 				--disable-werror \
 				--without-gd
-			make -O -j"$(nproc)"
+			quietly ../build.log make -O -j"$(nproc)"
 			# The Info manual, built here for reproducibility (as Arch Linux).
-			make info
+			quietly ../info.log make info
 			cd ..
 
 			# Every supported locale, compiled here rather than at install
 			# time, for the locales sub-package (and C.UTF-8 for glibc).
-			make -C "$SRC/localedata" objdir="$PWD/glibc-build" \
+			quietly locales.log make -C "$SRC/localedata" objdir="$PWD/glibc-build" \
 				DESTDIR="$PWD/locales" install-locale-files
 		]],
 			{ SRC = src }
@@ -231,8 +241,8 @@ function package(args)
 		]])
 	else
 		sh.run(
-			[[
-			make -C glibc-build DESTDIR="$ROOT" install
+			quietly .. [[
+			quietly install.log make -C glibc-build DESTDIR="$ROOT" install
 			# The Info index is generated on the target, never shipped; the
 			# loader cache is made there by the ldconfig hook.
 			rm -f "$ROOT/usr/share/info/dir" "$ROOT/etc/ld.so.cache"
@@ -369,7 +379,18 @@ function test(args)
 		sed -i '/CFLAGS/s/-fno-plt//' config.make
 		sed -i '/CFLAGS/s/-fexceptions//' config.make
 		export TIMEOUTFACTOR=16
-		make -O -j"$(nproc)" check
+		if ! make -O -j"$(nproc)" check > ../check.log 2>&1; then
+			# What failed, then the end of each failed test's output.
+			tail -n 60 ../check.log >&2
+			if [ -f tests.sum ]; then
+				grep -E '^(FAIL|ERROR|XPASS|UNRESOLVED):' tests.sum >&2 || true
+				for t in $(sed -n 's/^FAIL: //p' tests.sum | head -n 60); do
+					echo "--- $t" >&2
+					tail -n 25 "$t.out" >&2 || true
+				done
+			fi
+			exit 1
+		fi
 	]],
 		{ SRC = src, ALLOWED = table.concat(allowed, "\n") }
 	)

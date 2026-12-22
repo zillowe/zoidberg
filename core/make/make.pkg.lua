@@ -107,9 +107,23 @@ function test()
 	-- needs make), so it runs where the build machine has Perl. Then the
 	-- staged make runs a makefile with a pattern rule, a function and two
 	-- parallel jobs.
+	--
+	-- Two adjustments for the build machine: the tests of an unwritable
+	-- TMPDIR use /proc, because the build's root can write to a directory
+	-- with mode 0500; and Guile gets a fresh copy of its compiled modules,
+	-- which it ignores when they are older than their sources (it would
+	-- recompile itself for minutes, and the tests time out).
 	cmd(
 		[[
+		cp -r /usr/lib/guile/3.0/ccache guile-ccache
+		export GUILE_LOAD_COMPILED_PATH="$PWD/guile-ccache"
 		if command -v perl >/dev/null; then
+			sed -i "s|'test_tmp_dir'|'/proc'|" \
+				"make-$VER/tests/scripts/features/output-sync" \
+				"make-$VER/tests/scripts/features/temp_stdin"
+			sed -i "s|'LD_LIBRARY_PATH'|'GUILE_LOAD_COMPILED_PATH', &|" \
+				"make-$VER/tests/test_driver.pl"
+			grep -q 'GUILE_LOAD_COMPILED_PATH' "make-$VER/tests/test_driver.pl"
 			make -C "make-$VER" check
 		else
 			echo "make: no perl on the build machine, test suite not run" >&2
