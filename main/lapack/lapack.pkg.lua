@@ -205,13 +205,14 @@ function test(args)
 			test -f "$ROOT/usr/include/cblas.h"
 		]],
 		-- A dot product through CBLAS and a 2x2 system solved through
-		-- LAPACKE, linked against the build's libraries.
+		-- LAPACKE, linked against the build's libraries (liblapacke needs
+		-- libtmglib, which the linker looks for).
 		lapacke = [[
 			test -e "$ROOT/usr/lib/liblapacke.so.3"
 			test -f "$ROOT/usr/include/lapacke.h"
 			printf '%s\n' "$PROBE" > probe.c
 			cc probe.c -I"$SRC/CBLAS/include" -Ibuild/include -I"$SRC/LAPACKE/include" \
-				-Lbuild/lib -llapacke -llapack -lcblas -lblas -o probe
+				-Lbuild/lib -Wl,-rpath-link,build/lib -llapacke -llapack -lcblas -lblas -o probe
 			LD_LIBRARY_PATH="$PWD/build/lib" ./probe
 		]],
 	}
