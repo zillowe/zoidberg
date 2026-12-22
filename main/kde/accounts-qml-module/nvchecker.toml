@@ -1,0 +1,6 @@
+# Follows the git snapshot Arch Linux packages (this recipe's version is
+# Arch Linux's plus the commit; update the commit and hash with it).
+[kde-accounts-qml-module]
+source = "archpkg"
+archpkg = "accounts-qml-module"
+strip_release = true
