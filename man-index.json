@@ -3011,6 +3011,22 @@
         ]
       }
     },
+    "@core/giflib": {
+      "version": "6.1.3-1",
+      "subs": {
+        "dev": [
+          "giflib.7"
+        ],
+        "main": [],
+        "utils": [
+          "gifbuild.1",
+          "gifclrmp.1",
+          "giffix.1",
+          "giftext.1",
+          "giftool.1"
+        ]
+      }
+    },
     "@core/git": {
       "version": "2.56.1-3",
       "subs": {
@@ -25884,6 +25900,12 @@
         "": []
       }
     },
+    "@core/python/pexpect": {
+      "version": "4.9.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/pip": {
       "version": "26.3.1-1",
       "subs": {
@@ -29359,6 +29381,24 @@
         "python": []
       }
     },
+    "@core/valgrind": {
+      "version": "3.28.1-2",
+      "subs": {
+        "dev": [],
+        "main": [
+          "callgrind_annotate.1",
+          "callgrind_control.1",
+          "cg_annotate.1",
+          "cg_diff.1",
+          "cg_merge.1",
+          "ms_print.1",
+          "valgrind-di-server.1",
+          "valgrind-listener.1",
+          "valgrind.1",
+          "vgdb.1"
+        ]
+      }
+    },
     "@core/vi": {
       "version": "1_070224-2",
       "subs": {
@@ -29805,6 +29845,16 @@
         ]
       }
     },
+    "@main/ghc": {
+      "version": "9.12.5-1",
+      "subs": {
+        "docs": [],
+        "main": [
+          "ghc.1"
+        ],
+        "prof": []
+      }
+    },
     "@main/git-lfs": {
       "version": "3.8.1-2",
       "subs": {
@@ -30199,6 +30249,13 @@
         "": []
       }
     },
+    "@main/graphite": {
+      "version": "1.3.15-2",
+      "subs": {
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/hiredis": {
       "version": "1.4.1-1",
       "subs": {
@@ -30254,6 +30311,16 @@
       "version": "0.3.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/libpaper": {
+      "version": "2.2.8-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "paper.1",
+          "paperspecs.5"
+        ]
       }
     },
     "@main/luarocks": {
@@ -30314,6 +30381,12 @@
     },
     "@main/python/argcomplete": {
       "version": "3.9.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/beautifulsoup4": {
+      "version": "4.15.0-1",
       "subs": {
         "": []
       }
