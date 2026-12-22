@@ -71,7 +71,7 @@ local sha256 = "22862dae9706c1383a4a91a5c1e2e2b00deadea61faaeb84cd199b43177ecc5b
 -- dependencies only the full build has are wrapped in full_build_only(...),
 -- last in their lists. Set false after the first publish (history rewrite
 -- second pass).
-local first_build = true
+local first_build = false
 
 -- Its arguments, or nothing while first_build is true.
 local function full_build_only(...)
