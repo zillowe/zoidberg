@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Equibop
+GenericName=Internet Messenger
+Comment=A snappy Discord desktop client
+Keywords=discord;vencord;equicord;electron;chat;equibop;
+Exec=/usr/bin/equibop %U
+Icon=org.equicord.equibop
+Terminal=false
+Type=Application
+Categories=Network;InstantMessaging;Chat;
+MimeType=x-scheme-handler/discord;
+StartupWMClass=equibop
+StartupNotify=true

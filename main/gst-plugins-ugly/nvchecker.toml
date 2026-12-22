@@ -1,0 +1,5 @@
+# Upstream releases (GStreamer download directory), stable (even) series.
+[gst-plugins-ugly]
+source = "regex"
+url = "https://gstreamer.freedesktop.org/src/gst-plugins-ugly/"
+regex = 'gst-plugins-ugly-(1\.\d*[02468]\.\d+)\.tar\.xz'
