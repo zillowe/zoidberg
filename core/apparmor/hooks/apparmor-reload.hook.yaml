@@ -1,0 +1,22 @@
+name: apparmor-reload
+description: Reloading AppArmor profiles...
+platforms: ["linux"]
+trigger:
+  dirs:
+    - "${usrroot}/etc/apparmor.d"
+    - "${usrroot}/usr/share/apparmor"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    # apparmor.service's reload loads every profile in /etc/apparmor.d
+    # again (skipping disabled ones and recompiling only those whose cache
+    # is stale), so changed abstractions and tunables reach the profiles
+    # that include them. Nothing happens in a chroot, on a system not
+    # booted with systemd, or when the service is not running (AppArmor
+    # off in the kernel): the profiles load when the system boots. A
+    # removed profile stays loaded until the next boot (or aa-teardown);
+    # aa-remove-unknown would also drop profiles loaded by other programs.
+    if [ -x /usr/lib/systemd/systemd-hook ]; then
+      /usr/lib/systemd/systemd-hook reload apparmor.service
+    fi
