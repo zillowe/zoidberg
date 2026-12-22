@@ -1,4 +1,7 @@
 local version = ZOI.VERSION or "0.1.0"
+-- The commit the v<version> tag named when this version was packaged:
+-- the clone is checked against it (upstream publishes no signed archive).
+local commit = "9a3714277ea674bed928ab03e62595924702673a"
 
 metadata({
 	name = "zfvm",
@@ -37,7 +40,16 @@ dependencies({
 })
 
 function prepare()
-	cmd("git clone --depth 1 --branch " .. "v" .. version .. " " .. PKG.git .. " source")
+	-- The tag, which must still point at the commit it named when this
+	-- version was packaged.
+	cmd(
+		[[
+		rm -rf source
+		git clone -q --depth 1 --branch "v$VER" "$URL" source
+		test "$(git -C source rev-parse HEAD)" = "$COMMIT"
+	]],
+		{ check = true, env = { VER = version, URL = PKG.git, COMMIT = commit } }
+	)
 	cmd("cd source")
 	cmd("cargo fetch --locked")
 end
