@@ -1,5 +1,8 @@
 local version = ZOI.VERSION or "2.3.1"
-local sha512 = "8af9de2977422b223b4b596bd70f790d6c5a1f41b2c19ff0717356b82e0b449f1bf601d0f7b7d9d65186ba182acfb57cf34975461db6feb5e1c4e29bbe858d66"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"8af9de2977422b223b4b596bd70f790d6c5a1f41b2c19ff0717356b82e0b449f1bf601d0f7b7d9d65186ba182acfb57cf34975461db6feb5e1c4e29bbe858d66"
 -- The hash matches Gentoo's Manifest (sha512).
 -- Release signing key (Werner Koch, dist signing 2020), matches Arch Linux's
 -- validpgpkeys.
@@ -7,12 +10,13 @@ local signing_key = "6DAA6E64A76D2840571B4902528897B826403ADA"
 
 -- As Arch Linux's gpgme, only the C library and its tools: Arch Linux
 -- builds the C++ (gpgmepp), Qt (qgpgme) and Python (python-gpg) bindings
--- as separate packages from their own sources.
+-- as separate packages from their own sources. Upstream's tests run, as
+-- in Arch Linux.
 metadata({
 	name = "gpgme",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "C wrapper library for GnuPG",
 	website = "https://www.gnupg.org/related_software/gpgme/",
@@ -86,54 +90,55 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "gpgme-" .. version
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD; the libtool edit prevents
-	-- overlinking.
-	cmd(
-		[[
-		cd "gpgme-$VER"
-		./configure \
-			--prefix=/usr \
-			--disable-fd-passing \
-			--disable-static \
-			--disable-gpgsm-test
-		sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	-- Arch Linux's options.
+	autotools.configure(src, { "--disable-fd-passing", "--disable-static", "--disable-gpgsm-test" })
+	autotools.as_needed(src)
+	autotools.make(src)
 end
 
 function package()
 	-- As Arch Linux, without the GLib pkg-config file nothing uses.
-	cmd(
-		[[
-		cd "gpgme-$VER"
-		make DESTDIR="$ROOT" install
+	autotools.install(src)
+	sh.run([[
 		rm "$ROOT/usr/lib/pkgconfig/gpgme-glib.pc"
-	]],
-		opts
-	)
-
-	local src = "gpgme-" .. version
+		rm -f "$ROOT/usr/share/info/dir"
+		find "$ROOT/usr/lib" -name '*.la' -delete
+	]])
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYING.LESSER")
 	zlicense(src .. "/LICENSES", "MIT.txt")
 end
 
 function test()
-	cmd(
-		[[
-		test -L "$ROOT/usr/lib/libgpgme.so"
-		test -f "$ROOT/usr/include/gpgme.h"
-		test -f "$ROOT/usr/lib/pkgconfig/gpgme.pc"
+	-- Upstream's tests (against the build machine's gnupg), as Arch Linux
+	-- runs them, without the JSON secret-key listing test that fails with
+	-- current gnupg (Arch Linux's FS#66572); then a program built against
+	-- the staged library reports its version and finds the OpenPGP engine.
+	sh.run([[sed -i 's#"t-keylist-secret",##' "$SRC/tests/json/t-json.c"]], { SRC = src })
+	autotools.check(src)
+	sh.run([[
 		test -x "$ROOT/usr/bin/gpgme-tool"
-	]],
-		opts
-	)
+		w="$(mktemp -d "$PWD/gpgme-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <stdio.h>
+#include <gpgme.h>
+int main(void)
+{
+	const char *v = gpgme_check_version(NULL);
+	if (!v || gpgme_engine_check_version(GPGME_PROTOCOL_OpenPGP))
+		return 1;
+	printf("%s\n", v);
+	return 0;
+}
+C
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -lgpgme
+		test "$(LD_LIBRARY_PATH="$ROOT/usr/lib" ./t)" = "$VER"
+		cd - >/dev/null
+		rm -rf "$w"
+	]], { VER = version })
 	return true
 end

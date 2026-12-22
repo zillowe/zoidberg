@@ -10,7 +10,7 @@ metadata({
 	name = "sbctl",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Secure Boot key manager",
 	website = "https://github.com/Foxboron/sbctl",

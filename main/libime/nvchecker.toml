@@ -1,0 +1,5 @@
+# Upstream releases (fcitx download directory).
+[libime]
+source = "regex"
+url = "https://download.fcitx-im.org/fcitx5/libime/"
+regex = 'libime-([\d.]+)_dict\.tar\.zst'

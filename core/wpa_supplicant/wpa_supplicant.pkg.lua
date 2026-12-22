@@ -10,7 +10,7 @@ metadata({
 	name = "wpa_supplicant",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "A utility providing key negotiation for WPA wireless networks",
 	website = "https://w1.fi/wpa_supplicant/",
@@ -51,11 +51,15 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/dbus",
-					-- The manual pages are generated from DocBook SGML.
+					-- The manual pages are generated from DocBook SGML
+					-- (docbook2man, the DocBook DTD and sgmlspl).
+					"zoi:@core/docbook-sgml",
+					"zoi:@core/docbook-utils",
 					"zoi:@core/gcc",
 					"zoi:@core/libnl",
 					"zoi:@core/make",
 					"zoi:@core/openssl",
+					"zoi:@core/pcsclite",
 					"zoi:@core/perl/sgmls",
 					"zoi:@core/pkgconf",
 					"zoi:@core/readline",
@@ -69,6 +73,7 @@ dependencies({
 			"zoi:@core/glibc",
 			"zoi:@core/libnl",
 			"zoi:@core/openssl",
+			"zoi:@core/pcsclite",
 			"zoi:@core/readline",
 		},
 	},
@@ -95,11 +100,9 @@ function prepare()
 			patch -Np1 -i "$p"
 		done
 
-		# Arch Linux's build configuration, without PC/SC smartcard support:
-		# pcsclite is not packaged (EAP-SIM/AKA remain, through an external
-		# SIM over the control interface).
+		# Arch Linux's build configuration, with PC/SC smartcard support
+		# (EAP-SIM/AKA through a SIM card reader).
 		cp "$PKGLUADIR/files/wpa_supplicant_config" wpa_supplicant/.config
-		sed -i 's/^CONFIG_PCSC=y$/#CONFIG_PCSC=y/' wpa_supplicant/.config
 	]],
 		opts
 	)
@@ -111,6 +114,11 @@ function build()
 		cd "wpa_supplicant-$VER/wpa_supplicant"
 		make BINDIR=/usr/bin LIBDIR=/usr/lib
 		make BINDIR=/usr/bin LIBDIR=/usr/lib eapol_test
+		# The manual pages, regenerated from the DocBook SGML sources as
+		# Arch Linux does (docbook2man writes over the release's copies).
+		# No central SGML catalog is registered (see sgml-common): jw,
+		# behind docbook2man, uses every catalog under /usr/share/sgml.
+		make -C doc/docbook man
 	]],
 		opts
 	)
@@ -132,8 +140,7 @@ function package()
 		install -Dm644 dbus/dbus-wpa_supplicant.conf \
 			"$ROOT/usr/share/dbus-1/system.d/wpa_supplicant.conf"
 
-		# The man pages the release ships, as Alpine Linux and Gentoo install
-		# them (Arch Linux regenerates them with the SGML DocBook tools).
+		# The manual pages made in build().
 		install -Dm644 doc/docbook/*.5 -t "$ROOT/usr/share/man/man5"
 		install -Dm644 doc/docbook/*.8 -t "$ROOT/usr/share/man/man8"
 		# wpa_priv and wpa_gui are not built.
@@ -149,6 +156,22 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/wpa_supplicant" -v]], opts)
+	-- Associating needs a wireless device. The staged wpa_passphrase derives
+	-- the WPA pre-shared key for a network (PBKDF2, checked against a value
+	-- computed elsewhere); wpa_cli and eapol_test are installed.
+	cmd(
+		[[
+		B="$ROOT/usr/bin"
+		"$B/wpa_supplicant" -v | grep -qF "v$VER"
+		"$B/wpa_passphrase" zoinet zoidberg123 > wpa-test.conf
+		grep -qx '	psk=5a808d5282a73559c1f9578c0ba144eacb95bda8f1284efa2a32200ca908927c' wpa-test.conf
+		test -x "$B/wpa_cli"
+		test -x "$B/eapol_test"
+		test -s "$ROOT/usr/share/man/man8/wpa_supplicant.8"
+		test -s "$ROOT/usr/share/man/man5/wpa_supplicant.conf.5"
+		rm -f wpa-test.conf
+	]],
+		opts
+	)
 	return true
 end
