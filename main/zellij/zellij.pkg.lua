@@ -153,6 +153,20 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/zellij" --version]], opts)
+	-- zellij is interactive; the staged zellij prints its default
+	-- configuration, and the completions its build generated are there.
+	cmd(
+		[=[
+		export HOME="$(mktemp -d "$PWD/zellij-home.XXXXXX")"
+		Z="$ROOT/usr/bin/zellij"
+		"$Z" --version | grep -qF "zellij $VER"
+		"$Z" setup --dump-config | grep -q keybinds
+		for f in zellij _zellij zellij.fish; do
+			test -s "zellij-$VER/gen/$f"
+		done
+		rm -rf "$HOME"
+	]=],
+		opts
+	)
 	return true
 end

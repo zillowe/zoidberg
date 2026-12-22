@@ -131,6 +131,35 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/just" --version | grep -F "$VER"]], opts)
+	-- Arch Linux's check only type-checks the crate; here the staged just
+	-- runs a justfile: recipe dependencies, variables, arguments, a
+	-- failing recipe, and listing.
+	cmd(
+		[[
+		j="$ROOT/usr/bin/just"
+		"$j" --version | grep -qF "just $VER"
+		w="$(mktemp -d "$PWD/just-test.XXXXXX")"
+		cd "$w"
+		cat > justfile <<'JUST'
+name := "zoi"
+
+greet who=name: setup
+	@echo "hello {{who}}"
+
+setup:
+	@echo setup
+
+fail:
+	@exit 3
+JUST
+		test "$("$j" greet)" = "$(printf 'setup\nhello zoi')"
+		test "$("$j" greet world)" = "$(printf 'setup\nhello world')"
+		if "$j" fail 2>/dev/null; then exit 1; fi
+		"$j" --list | grep -q 'greet who=.*'
+		cd - >/dev/null
+		rm -rf "$w"
+	]],
+		opts
+	)
 	return true
 end

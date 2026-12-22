@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[golangci-lint]
+source = "github"
+github = "golangci/golangci-lint"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,5 @@
+# Upstream releases (EfficiOS' download directory).
+[babeltrace2]
+source = "regex"
+url = "https://www.efficios.com/files/babeltrace/"
+regex = 'babeltrace2-([\d.]+)\.tar\.bz2'

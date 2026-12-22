@@ -9,7 +9,7 @@ metadata({
 	name = "lpeg",
 	repo = "core/lua51",
 	version = version,
-	revision = "2",
+	revision = "3",
 	-- Moved from @core/lua51-lpeg.
 	replaces = { "@core/lua51-lpeg<=1.1.0" },
 	debug = { sub_package = true },

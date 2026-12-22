@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[par2cmdline]
+source = "github"
+github = "Parchive/par2cmdline"
+use_latest_release = true
+prefix = "v"

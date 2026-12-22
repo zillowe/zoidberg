@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[fonts-ttf-nerd-fonts-symbols]
+source = "github"
+github = "ryanoasis/nerd-fonts"
+use_latest_release = true
+prefix = "v"

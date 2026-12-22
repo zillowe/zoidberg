@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[libjuice]
+source = "github"
+github = "paullouisageneau/libjuice"
+use_max_tag = true
+prefix = "v"

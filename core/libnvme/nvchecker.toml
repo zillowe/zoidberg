@@ -1,0 +1,8 @@
+# Upstream releases (git tags; libnvme 1.x, which upstream merged into
+# nvme-cli for 3.0, so this repository only gets 1.x maintenance releases).
+[libnvme]
+source = "github"
+github = "linux-nvme/libnvme"
+use_max_tag = true
+prefix = "v"
+include_regex = 'v1\.[\d.]+'

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[robin-map]
+source = "github"
+github = "Tessil/robin-map"
+use_latest_release = true
+prefix = "v"

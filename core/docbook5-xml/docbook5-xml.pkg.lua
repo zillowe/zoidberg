@@ -1,4 +1,5 @@
 local version = ZOI.VERSION or "5.1"
+local sh = REQUIRE("sh")
 -- DocBook 5.0 and 5.1 schemas (DTD, RELAX NG, Schematron, W3C XML Schema),
 -- as Arch Linux ships them. OASIS does not sign them; the hashes match
 -- Arch Linux's PKGBUILD and Fedora's sources file.
@@ -192,13 +193,21 @@ function package()
 end
 
 function test()
-	cmd(
-		[[
-		test -f "$ROOT/usr/share/xml/docbook/schema/rng/5.0/docbookxi.rng"
+	-- A DocBook 5 document validates against the staged RELAX NG schema,
+	-- which the staged catalog maps from the schema's URI.
+	sh.run([[
+		rng="$ROOT/usr/share/xml/docbook/schema/rng/5.0/docbook.rng"
+		test -f "$rng"
 		xmlcatalog "$ROOT/usr/share/xml/docbook/schema/rng/5.0/catalog.xml" \
 			http://docbook.org/xml/5.0/rng/docbookxi.rng | grep -q docbookxi.rng
-	]],
-		{ check = true }
-	)
+		cat > docbook5-test.xml <<'XML'
+<?xml version="1.0"?>
+<article xmlns="http://docbook.org/ns/docbook" version="5.0">
+  <title>Zoi</title>
+  <para>A paragraph.</para>
+</article>
+XML
+		xmllint --nonet --noout --relaxng "$rng" docbook5-test.xml
+	]])
 	return true
 end

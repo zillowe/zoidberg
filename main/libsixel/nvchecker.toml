@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases of the maintained fork).
+[libsixel]
+source = "github"
+github = "libsixel/libsixel"
+use_latest_release = true
+prefix = "v"

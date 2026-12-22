@@ -1,5 +1,9 @@
 local version = ZOI.VERSION or "1.8.3"
-local sha512 = "732c9b74635cf4e65bc90fd5b9a4b90fe5968c7fcce6cc704295038f0d41b848f78a59d725e813072e78df72ff8fc77001096abdfb9ef1c73e3bd82433987679"
+local autotools = REQUIRE("autotools")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+local sha512 =
+	"732c9b74635cf4e65bc90fd5b9a4b90fe5968c7fcce6cc704295038f0d41b848f78a59d725e813072e78df72ff8fc77001096abdfb9ef1c73e3bd82433987679"
 -- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
 
 -- Upstream signs releases (Stephen M. Webb, a libunwind maintainer, key
@@ -8,11 +12,13 @@ local sha512 = "732c9b74635cf4e65bc90fd5b9a4b90fe5968c7fcce6cc704295038f0d41b848
 -- verifier (Sequoia's standard policy) rejects. The pinned hash, checked as
 -- above, is the trust anchor.
 
+-- As Arch Linux builds it, with its GCC 15 fix and upstream's test suite.
+
 metadata({
 	name = "libunwind",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Portable and efficient C programming interface (API) to determine the call-chain of a program",
 	website = "https://www.nongnu.org/libunwind/",
@@ -62,6 +68,8 @@ dependencies({
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
 					"zoi:@core/gcc",
+					-- The man pages are written in LaTeX and converted by it.
+					"zoi:@core/latex2man",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
 					"zoi:@core/patch",
@@ -80,53 +88,76 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "libunwind-" .. version } }
+local src = "libunwind-" .. version
 
 function prepare()
-	cmd(
-		[[
-		# Upstream patches, from patches/.
-		patch -d "$TOP" -Np1 -i "$PKGLUADIR/patches/0001-fix-build-with-gcc-15.patch"
-		(cd "$TOP" && autoreconf -fvi)
-	]],
-		opts
-	)
+	-- Arch Linux's patch (upstream commit b67d508a): builds with GCC 15.
+	once.run("prepared", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			patch -Np1 -i "$PKGLUADIR/patches/0001-fix-build-with-gcc-15.patch"
+			autoreconf -fvi
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		# As Arch Linux, without the LaTeX-made documentation.
-		./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-documentation --disable-static
-		sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
-		make
-	]],
-		opts
-	)
+	-- Arch Linux's options, with the man pages (made with latex2man).
+	autotools.configure(src, {
+		"--sysconfdir=/etc",
+		"--localstatedir=/var",
+		"--disable-static",
+	})
+	autotools.as_needed(src)
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		make DESTDIR="$ROOT" install
+	autotools.install(src)
+	-- As Arch Linux: no installed test programs.
+	sh.run([[
 		rm -rf "$ROOT/usr/libexec"
 		rm -f "$ROOT"/usr/lib/*.la
-	]],
-		opts
-	)
-	zlicense("libunwind-" .. version .. "/COPYING")
+	]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
-		[[
-		test -e "$ROOT/usr/lib/libunwind.so"
-	]],
-		opts
-	)
+	-- Upstream's test suite (local and remote unwinding, signal frames,
+	-- ptrace), as Arch Linux runs it; then a program built against the
+	-- staged library unwinds its own stack through two named frames.
+	autotools.check(src)
+	sh.run([[
+		ls "$ROOT"/usr/share/man/man3/libunwind.3* >/dev/null
+		w="$(mktemp -d "$PWD/libunwind-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#define UNW_LOCAL_ONLY
+#include <string.h>
+#include <libunwind.h>
+static int seen;
+__attribute__((noinline)) static void inner(void)
+{
+	unw_context_t ctx;
+	unw_cursor_t c;
+	char name[64];
+	unw_word_t off;
+	unw_getcontext(&ctx);
+	unw_init_local(&c, &ctx);
+	while (unw_step(&c) > 0)
+		if (!unw_get_proc_name(&c, name, sizeof(name), &off) && !strcmp(name, "outer"))
+			seen = 1;
+}
+__attribute__((noinline)) void outer(void) { inner(); }
+int main(void) { outer(); return seen ? 0 : 1; }
+C
+		gcc -O0 -g -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -lunwind
+		LD_LIBRARY_PATH="$ROOT/usr/lib" ./t
+		cd - >/dev/null
+		rm -rf "$w"
+	]])
 	return true
 end

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[fonts-ttf-hack]
+source = "github"
+github = "source-foundry/Hack"
+use_latest_release = true
+prefix = "v"

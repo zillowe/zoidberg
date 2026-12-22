@@ -1,0 +1,3 @@
+[python-mypy-extensions]
+source = "pypi"
+pypi = "mypy-extensions"

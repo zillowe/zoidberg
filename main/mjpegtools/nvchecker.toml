@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge).
+[mjpegtools]
+source = "sourceforge"
+sourceforge = "mjpeg"

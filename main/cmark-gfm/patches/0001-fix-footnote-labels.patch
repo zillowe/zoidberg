@@ -1,0 +1,115 @@
+Footnote references: look up a footnote by its full raw label, including
+non-text inlines, instead of only a leading text node.
+
+From Arch Linux's cmark-gfm packaging (fix-footnote-labels.patch,
+0.29.0.gfm.14-1):
+https://gitlab.archlinux.org/archlinux/packaging/packages/cmark-gfm
+
+diff --git a/src/inlines.c b/src/inlines.c
+index d6f3ebb..26ab41a 100644
+--- a/src/inlines.c
++++ b/src/inlines.c
+@@ -1234,76 +1234,35 @@ static cmark_node *handle_close_bracket(cmark_parser *parser, subject *subj) {
+   }
+ 
+ noMatch:
+-  // If we fall through to here, it means we didn't match a link.
+-  // What if we're a footnote link?
+-  if (parser->options & CMARK_OPT_FOOTNOTES &&
+-      opener->inl_text->next &&
+-      opener->inl_text->next->type == CMARK_NODE_TEXT) {
+-
+-    cmark_chunk *literal = &opener->inl_text->next->as.literal;
+-
+-    // look back to the opening '[', and skip ahead to the next character
+-    // if we're looking at a '[^' sequence, and there is other text or nodes
+-    // after the ^, let's call it a footnote reference.
+-    if ((literal->len > 0 && literal->data[0] == '^') && (literal->len > 1 || opener->inl_text->next->next)) {
+-
+-      // Before we got this far, the `handle_close_bracket` function may have
+-      // advanced the current state beyond our footnote's actual closing
+-      // bracket, ie if it went looking for a `link_label`.
+-      // Let's just rewind the subject's position:
+-      subj->pos = initial_pos;
+-
+-      cmark_node *fnref = make_simple(subj->mem, CMARK_NODE_FOOTNOTE_REFERENCE);
+-
+-      // Sometimes, the footnote reference text gets parsed into multiple nodes
+-      // (see longer comment below). Therefore, we iterate through the nodes,
+-      // copying the text fragments into a new string buffer named `fnref_buf`.
+-      cmark_strbuf fnref_buf = CMARK_BUF_INIT(subj->mem);
+-      cmark_node *current_node = opener->inl_text->next;
+-      fnref->start_line = current_node->start_line;
+-      fnref->start_column = current_node->start_column;
+-      // Don't copy the first character, which is '^'.
+-      cmark_strbuf_put(&fnref_buf, literal->data + 1, literal->len - 1);
+-      cmark_node *next_node = current_node->next;
+-      while (next_node && next_node->type == CMARK_NODE_TEXT) {
+-        current_node = next_node;
+-        cmark_strbuf_put(&fnref_buf, current_node->as.literal.data, current_node->as.literal.len);
+-        next_node = current_node->next;
+-      }
+-      fnref->end_line = current_node->end_line;
+-      fnref->end_column = current_node->end_column;
+-      fnref->as.literal = cmark_chunk_buf_detach(&fnref_buf);
+-
+-      // we then replace the opener with this new fnref node, the net effect
+-      // being replacing the opening '[' text node with a `^footnote-ref]` node.
+-      cmark_node_insert_before(opener->inl_text, fnref);
+-
+-      process_emphasis(parser, subj, opener->position);
+-      // sometimes, the footnote reference text gets parsed into multiple nodes
+-      // i.e. '[^example]' parsed into '[', '^exam', 'ple]'.
+-      // this happens for ex with the autolink extension. when the autolinker
+-      // finds the 'w' character, it will split the text into multiple nodes
+-      // in hopes of being able to match a 'www.' substring.
+-      //
+-      // because this function is called one character at a time via the
+-      // `parse_inlines` function, and the current subj->pos is pointing at the
+-      // closing ] brace, and because we copy all the text between the [ ]
+-      // braces, we should be able to safely ignore and delete any nodes after
+-      // the opener->inl_text->next.
+-      //
+-      // therefore, here we walk thru the list and free them all up
+-      current_node = opener->inl_text->next;
+-      while(current_node) {
+-        next_node = current_node->next;
+-        cmark_node_free(current_node);
+-        current_node = next_node;
+-      }
+-
+-      cmark_node_free(opener->inl_text);
++  if ((parser->options & CMARK_OPT_FOOTNOTES) &&
++      initial_pos - opener->position > 2 &&
++      subj->input.data[opener->position] == '^') {
++    // Definitions use the raw label. Slice between the caret and the closing
++    // bracket so inline parsing cannot change the label or drop parts of it.
++    raw_label = cmark_chunk_dup(&subj->input, opener->position + 1,
++                                initial_pos - opener->position - 2);
++    subj->pos = initial_pos;
+ 
+-      pop_bracket(subj);
+-      return NULL;
++    cmark_node *fnref = make_simple(subj->mem, CMARK_NODE_FOOTNOTE_REFERENCE);
++    fnref->as.literal = chunk_clone(subj->mem, &raw_label);
++    fnref->start_line = opener->inl_text->start_line;
++    fnref->start_column = opener->inl_text->start_column;
++    fnref->end_line = subj->line;
++    fnref->end_column = subj->pos + subj->column_offset + subj->block_offset;
++    cmark_node_insert_before(opener->inl_text, fnref);
++
++    process_emphasis(parser, subj, opener->position);
++    // The reference replaces the bracket and all the inlines in its label.
++    tmp = opener->inl_text->next;
++    while (tmp) {
++      tmpnext = tmp->next;
++      cmark_node_free(tmp);
++      tmp = tmpnext;
+     }
++    cmark_node_free(opener->inl_text);
++
++    pop_bracket(subj);
++    return NULL;
+   }
+ 
+   pop_bracket(subj); // remove this opener from delimiter list

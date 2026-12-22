@@ -1,0 +1,4 @@
+# Follows @main/protobuf: Python 7.X.Y is Protocol Buffers X.Y.
+[python-protobuf]
+source = "pypi"
+pypi = "protobuf"

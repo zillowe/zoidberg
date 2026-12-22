@@ -1,0 +1,5 @@
+[liblouis]
+source = "github"
+github = "liblouis/liblouis"
+use_latest_release = true
+prefix = "v"

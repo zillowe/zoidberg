@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libcmis]
+source = "github"
+github = "tdf/libcmis"
+use_latest_release = true
+prefix = "v"

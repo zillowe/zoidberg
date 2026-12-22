@@ -1,0 +1,6 @@
+# Upstream releases (GitHub, tags as v2.4.0).
+[sdbus-cpp]
+source = "github"
+github = "Kistler-Group/sdbus-cpp"
+use_latest_release = true
+prefix = "v"

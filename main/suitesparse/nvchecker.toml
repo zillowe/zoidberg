@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[suitesparse]
+source = "github"
+github = "DrTimothyAldenDavis/SuiteSparse"
+use_latest_release = true
+prefix = "v"

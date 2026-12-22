@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[age]
+source = "github"
+github = "FiloSottile/age"
+use_latest_release = true
+prefix = "v"

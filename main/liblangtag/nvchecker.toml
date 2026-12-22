@@ -1,0 +1,5 @@
+# Upstream releases (GitLab tags).
+[liblangtag]
+source = "gitlab"
+gitlab = "tagoh/liblangtag"
+use_max_tag = true

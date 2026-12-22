@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[wildmidi]
+source = "github"
+github = "Mindwerks/wildmidi"
+use_max_tag = true
+prefix = "wildmidi-"

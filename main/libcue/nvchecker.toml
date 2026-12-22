@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[libcue]
+source = "github"
+github = "lipnitsk/libcue"
+use_max_tag = true
+prefix = "v"

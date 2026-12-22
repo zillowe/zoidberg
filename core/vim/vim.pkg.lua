@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "9.2.1528"
-local sha512 = "3a941435952be4be8fc4bc453bc4493ca82de4b25408da070ab8265c79a6d36932affb9ffc777c401dffd649db263c5684d934fb32f2aaa467e33bf89830e87b"
+local version = ZOI.VERSION or "9.2.1531"
+local sha512 = "24a130b4f3ed384730f88a7675ef9f88ea5c8e53ee07bb133ea087016988cf3a22161f7bad3761d16e7c55a764e57f31a85e02ec2e4fb37a8030e2f57d933d43"
 -- Upstream publishes no release tarballs, only signed git tags; this is
 -- GitHub's archive of the tag, pinned by hash. Hashed from a download:
 -- Gentoo had not reached this patch level yet, and Arch builds the git tag.
@@ -57,7 +57,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/acl",
+					"zoi:@core/acl:dev",
 					"zoi:@core/gawk",
 					"zoi:@core/gcc",
 					"zoi:@core/gpm",
@@ -81,7 +81,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/acl",
+			"zoi:@core/acl:libs",
 			"zoi:@core/glibc",
 			"zoi:@core/gpm",
 			"zoi:@core/libgcrypt",
@@ -117,7 +117,7 @@ end
 
 function build()
 	-- Options follow Arch Linux's terminal vim, credited to Zoidberg. Arch's
-	-- GUI build (gvim) needs GTK and is not packaged.
+	-- GUI build (gvim) is its own recipe, @main/gnome/gvim.
 	cmd(
 		[[
 		cd "vim-$VER"
@@ -175,6 +175,20 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/vim" --version | head -n 1 | grep -q 'VIM - Vi IMproved']], opts)
+	-- Upstream's test suite, as Arch Linux's check() runs it (TERM=xterm,
+	-- serially); then the staged vim edits a file in Ex mode, without any
+	-- configuration.
+	cmd(
+		[[
+		TERM=xterm make -C "vim-$VER" -j1 test
+		V="$ROOT/usr/bin/vim"
+		"$V" --version | head -n 1 | grep -q 'VIM - Vi IMproved'
+		printf 'zoi one\nzoi two\n' > vim-test.txt
+		"$V" -Nes -u NONE -i NONE -c '%s/zoi/berg/g' -c 'wq' vim-test.txt
+		test "$(cat vim-test.txt)" = "$(printf 'berg one\nberg two')"
+		rm -f vim-test.txt
+	]],
+		opts
+	)
 	return true
 end

@@ -175,6 +175,16 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/pnpm" --version]], opts)
+	-- The staged pnpm reports its version, and the completions its build
+	-- generated are there.
+	cmd(
+		[=[
+		"$ROOT/usr/bin/pnpm" --version | grep -qF "$VER"
+		for f in pnpm _pnpm pnpm.fish; do
+			test -s "pnpm-$VER/gen/$f"
+		done
+	]=],
+		opts
+	)
 	return true
 end

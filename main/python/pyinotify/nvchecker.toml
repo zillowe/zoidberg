@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[python-pyinotify]
+source = "github"
+github = "seb-m/pyinotify"
+use_max_tag = true

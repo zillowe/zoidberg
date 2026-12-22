@@ -8,7 +8,7 @@ metadata({
 	name = "mobile-broadband-provider-info",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "APN configuration presets for mobile broadband connections",
 	website = "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info",
 	git = "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info",

@@ -1,0 +1,7 @@
+# Upstream releases (GitHub).
+[libupnp]
+source = "github"
+github = "pupnp/pupnp"
+use_max_tag = true
+prefix = "release-"
+include_regex = '^release-1\.14\.'

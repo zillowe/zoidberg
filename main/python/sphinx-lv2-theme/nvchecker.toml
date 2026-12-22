@@ -1,0 +1,5 @@
+[python-sphinx-lv2-theme]
+source = "gitlab"
+gitlab = "lv2/sphinx_lv2_theme"
+use_max_tag = true
+prefix = "v"

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libvpl]
+source = "github"
+github = "intel/libvpl"
+use_latest_release = true
+prefix = "v"

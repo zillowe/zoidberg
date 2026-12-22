@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-defusedxml]
+source = "pypi"
+pypi = "defusedxml"

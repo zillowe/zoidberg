@@ -1,0 +1,5 @@
+# The repository has no releases: its latest commit on master.
+[mbrola-voices]
+source = "git"
+git = "https://github.com/numediart/MBROLA-voices.git"
+use_commit = true

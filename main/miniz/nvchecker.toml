@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[miniz]
+source = "github"
+github = "richgel999/miniz"
+use_latest_release = true

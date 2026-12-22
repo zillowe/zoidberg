@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "0.33"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "9bd46b2f302599d3c86bd0f221bc3f527f8e5964dc35679e6f1af0106654d073bdaf099fbfa4189288166a06114cff05305a031fbb9ac71c94e81d7b1231c2e3"
 -- Upstream does not sign releases. The hash matches Gentoo's Manifest
 -- for the same GitHub archive.
@@ -62,39 +64,37 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "pyelftools-" .. version } }
+local src = "pyelftools-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("pyelftools-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/pyelftools-"$VER".dist-info/METADATA
+	-- The packaged version, and the Python interpreter's own ELF file read:
+	-- its header, sections and dynamic segment.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import elftools"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('pyelftools') == sys.argv[1], version('pyelftools')
+import os
+from elftools.elf.elffile import ELFFile
+with open(os.path.realpath(sys.executable), "rb") as f:
+    elf = ELFFile(f)
+    assert elf.header["e_machine"] == "EM_X86_64"
+    assert elf.get_section_by_name(".text") is not None
+    assert any(s.name == ".dynamic" for s in elf.iter_sections())
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

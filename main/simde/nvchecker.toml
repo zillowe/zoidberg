@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[simde]
+source = "github"
+github = "simd-everywhere/simde"
+use_latest_release = true
+prefix = "v"

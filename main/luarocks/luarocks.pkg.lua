@@ -10,7 +10,7 @@ metadata({
 	name = "luarocks",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Deployment and management system for Lua modules",
 	website = "https://luarocks.org/",
 	git = "https://github.com/luarocks/luarocks",

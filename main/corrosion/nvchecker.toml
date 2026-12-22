@@ -1,0 +1,7 @@
+# Upstream release tags (GitHub, as v0.6.1).
+[corrosion]
+source = "github"
+github = "corrosion-rs/corrosion"
+use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"

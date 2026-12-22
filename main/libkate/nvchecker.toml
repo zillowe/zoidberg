@@ -1,0 +1,7 @@
+# Upstream releases (Xiph GitLab tags).
+[libkate]
+source = "gitlab"
+host = "gitlab.xiph.org"
+gitlab = "xiph/kate"
+use_max_tag = true
+prefix = "kate-"

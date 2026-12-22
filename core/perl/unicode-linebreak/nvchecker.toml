@@ -1,5 +1,5 @@
 # Upstream's last release (2019.001) was in 2018; follows Arch Linux's perl-unicode-linebreak.
-[unicode-linebreak]
+[perl-unicode-linebreak]
 source = "archpkg"
 archpkg = "perl-unicode-linebreak"
 strip_release = true

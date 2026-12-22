@@ -1,0 +1,5 @@
+# Upstream releases (kernel.org download directory).
+[i2c-tools]
+source = "regex"
+url = "https://www.kernel.org/pub/software/utils/i2c-tools/"
+regex = 'i2c-tools-([\d.]+)\.tar\.xz'

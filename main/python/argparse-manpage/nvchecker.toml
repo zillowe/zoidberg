@@ -1,0 +1,3 @@
+[python-argparse-manpage]
+source = "pypi"
+pypi = "argparse-manpage"

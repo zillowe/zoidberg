@@ -1,0 +1,3 @@
+[python-pyjwt]
+source = "pypi"
+pypi = "pyjwt"

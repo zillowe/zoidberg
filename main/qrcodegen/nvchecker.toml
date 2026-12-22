@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags). A new version also needs a matching
+# EasyCoding/qrcodegen-cmake tag (cmake_version in the recipe).
+[qrcodegen]
+source = "github"
+github = "nayuki/QR-Code-generator"
+use_max_tag = true
+prefix = "v"

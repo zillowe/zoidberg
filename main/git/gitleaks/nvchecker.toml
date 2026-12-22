@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[git-gitleaks]
+source = "github"
+github = "gitleaks/gitleaks"
+use_latest_release = true
+prefix = "v"

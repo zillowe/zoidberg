@@ -1,4 +1,9 @@
 local version = ZOI.VERSION or "3.27.0"
+-- Upstream publishes no signature, and no distribution pins an archive of
+-- this release (Arch Linux builds the git tag). The tag is cloned and must
+-- point at the commit it named when this version was packaged (v3.27.0 is
+-- a lightweight tag).
+local commit = "adf0297c2e68709fa837a09a187e411ced06e49e"
 
 metadata({
 	name = "bacon",
@@ -44,32 +49,64 @@ dependencies({
 	},
 })
 
+-- Every shell step runs checked, with the crates in the build directory.
+local opts = { check = true, env = { VER = version, COMMIT = commit, URL = "https://github.com/Canop/bacon" } }
+local src = "bacon-" .. version
+
 function prepare()
-	cmd("git clone --depth 1 --branch " .. "v" .. version .. " " .. PKG.git .. " source")
-	cmd("cd source")
-	cmd("cargo fetch --locked")
+	-- The pinned tag, then the crates Cargo.lock names, so the build runs
+	-- offline.
+	cmd(
+		[[
+		rm -rf "bacon-$VER"
+		git clone -q --depth 1 --branch "v$VER" "$URL" "bacon-$VER"
+		test "$(git -C "bacon-$VER" rev-parse HEAD)" = "$COMMIT"
+		export CARGO_HOME="$PWD/cargo-home"
+		cd "bacon-$VER"
+		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+	]],
+		opts
+	)
 end
 
 function build()
-	cmd("cd source")
-	cmd("cargo build --release --locked")
+	cmd(
+		[[
+		export CARGO_HOME="$PWD/cargo-home"
+		cd "bacon-$VER"
+		cargo build --release --frozen
+	]],
+		opts
+	)
 end
 
 function package()
-	local build_bin = "source/target/release/bacon"
+	local build_bin = src .. "/target/release/bacon"
 	zcp(build_bin, "${pkgstore}/bin/bacon")
 
-	zdoc("source/README.md")
-	zdoc("source/CHANGELOG.md")
+	zdoc(src .. "/README.md")
+	zdoc(src .. "/CHANGELOG.md")
 
-	zlicense("source/LICENSE")
+	zlicense(src .. "/LICENSE")
 end
 
 function uninstall() end
 
 function test()
+	-- bacon is interactive; the staged bacon reports its version and, in a
+	-- crate of the test's own, writes its default configuration.
 	cmd(
-		[["$BIN/bacon" --version | grep -qF "$VER"]],
+		[[
+		B="$BIN/bacon"
+		"$B" --version | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/bacon-test.XXXXXX")"
+		mkdir -p "$w/src"
+		printf '[package]\nname = "zoi"\nversion = "0.1.0"\nedition = "2021"\n' > "$w/Cargo.toml"
+		printf 'fn main() {}\n' > "$w/src/main.rs"
+		(cd "$w" && "$B" --init)
+		grep -q '^\[jobs' "$w/bacon.toml"
+		rm -rf "$w"
+	]],
 		{ check = true, env = { BIN = LOCATION.PKGSTORE .. "/bin", VER = version } }
 	)
 	return true

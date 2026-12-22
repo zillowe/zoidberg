@@ -1,0 +1,7 @@
+# Upstream releases (tags on Jülich's GitLab).
+[libcerf]
+source = "gitlab"
+host = "jugit.fz-juelich.de"
+gitlab = "mlz/lib/cerf"
+use_max_tag = true
+prefix = "v"

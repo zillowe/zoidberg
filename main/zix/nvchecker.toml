@@ -1,0 +1,5 @@
+# Upstream releases (David Robillard's download directory).
+[zix]
+source = "regex"
+url = "https://download.drobilla.net/"
+regex = 'zix-([\d.]+)\.tar\.xz'

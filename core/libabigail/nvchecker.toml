@@ -1,0 +1,5 @@
+# Upstream releases (sourceware).
+[libabigail]
+source = "regex"
+url = "https://sourceware.org/pub/libabigail/"
+regex = 'libabigail-([\d.]+)\.tar\.xz'

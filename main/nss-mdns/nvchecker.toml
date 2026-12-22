@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[nss-mdns]
+source = "github"
+github = "avahi/nss-mdns"
+use_latest_release = true
+prefix = "v"

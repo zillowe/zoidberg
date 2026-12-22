@@ -1,0 +1,10 @@
+# Upstream releases (GNOME GitLab tags, LIBGSF_X_Y_Z).
+[libgsf]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/libgsf"
+use_max_tag = true
+prefix = "LIBGSF_"
+include_regex = '^LIBGSF_\d+_\d+_\d+$'
+from_pattern = '^(\d+)_(\d+)_(\d+)$'
+to_pattern = "\\1.\\2.\\3"

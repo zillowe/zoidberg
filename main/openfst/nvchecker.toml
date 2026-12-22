@@ -1,0 +1,5 @@
+# Upstream releases (the download page lists the tarballs).
+[openfst]
+source = "regex"
+url = "https://www.openfst.org/twiki/bin/view/FST/FstDownload"
+regex = 'openfst-([\d.]+)\.tar\.gz'

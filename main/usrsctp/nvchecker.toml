@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[usrsctp]
+source = "github"
+github = "sctplab/usrsctp"
+use_max_tag = true

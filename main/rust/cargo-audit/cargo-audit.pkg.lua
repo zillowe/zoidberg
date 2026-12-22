@@ -118,7 +118,15 @@ function package()
 end
 
 function test()
-	-- As Cargo runs it (`cargo audit`), with the staged binary first on PATH.
-	cmd([[PATH="$ROOT/usr/bin:$PATH" cargo audit --version]], opts)
+	-- As Cargo runs it, with the staged binary first on PATH. Auditing needs
+	-- the advisory database from the network, so this checks the version and
+	-- that it runs.
+	cmd(
+		[=[
+		PATH="$ROOT/usr/bin:$PATH" cargo audit --version | grep -qF "$VER"
+		PATH="$ROOT/usr/bin:$PATH" cargo audit --help >/dev/null
+	]=],
+		opts
+	)
 	return true
 end

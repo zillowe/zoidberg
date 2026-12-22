@@ -1,0 +1,4 @@
+[capstone]
+source = "github"
+github = "capstone-engine/capstone"
+use_latest_release = true

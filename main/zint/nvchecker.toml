@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[zint]
+source = "github"
+github = "zint/zint"
+use_max_tag = true

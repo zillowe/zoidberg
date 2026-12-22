@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-pygdbmi]
+source = "pypi"
+pypi = "pygdbmi"

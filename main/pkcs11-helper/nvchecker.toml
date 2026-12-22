@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags, as pkcs11-helper-1.31.0).
+[pkcs11-helper]
+source = "github"
+github = "OpenSC/pkcs11-helper"
+use_max_tag = true
+include_regex = 'pkcs11-helper-\d+\.\d+\.\d+'
+prefix = "pkcs11-helper-"

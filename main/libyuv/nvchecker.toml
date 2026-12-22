@@ -1,0 +1,5 @@
+# Debian's orig tarballs of upstream's tree (libyuv has no releases).
+[libyuv]
+source = "regex"
+url = "https://deb.debian.org/debian/pool/main/liby/libyuv/"
+regex = 'libyuv_(0\.0\.\d+\.\d{8})\.orig\.tar\.xz'

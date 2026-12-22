@@ -11,7 +11,7 @@ metadata({
 	name = "jq",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Command-line JSON processor",
 	website = "https://jqlang.github.io/jq/",

@@ -124,7 +124,24 @@ function package()
 end
 
 function test()
-	-- As Cargo runs it (`cargo deny`), with the staged binary first on PATH.
-	cmd([[PATH="$ROOT/usr/bin:$PATH" cargo deny --version]], opts)
+	-- As Cargo runs it (`cargo deny`), with the staged binary first on PATH:
+	-- in a crate of its own, init writes its configuration file.
+	cmd(
+		[=[
+		export CARGO_HOME="$(mktemp -d "$PWD/cargo-home.XXXXXX")"
+		w="$(mktemp -d "$PWD/crate-test.XXXXXX")"
+		mkdir -p "$w/zoi/src"
+		printf '[package]\nname = "zoi"\nversion = "0.1.0"\nedition = "2021"\n' > "$w/zoi/Cargo.toml"
+		printf 'fn main() {}\n' > "$w/zoi/src/main.rs"
+		cd "$w/zoi"
+		export PATH="$ROOT/usr/bin:$PATH"
+		cargo deny --version | grep -qF "$VER"
+		cargo deny init
+		grep -q '^\[licenses\]' deny.toml
+		cd - >/dev/null
+		rm -rf "$w" "$CARGO_HOME"
+	]=],
+		opts
+	)
 	return true
 end

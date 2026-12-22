@@ -117,7 +117,29 @@ function package()
 end
 
 function test()
-	-- As Cargo runs it (`cargo machete`), with the staged binary first on PATH.
-	cmd([[PATH="$ROOT/usr/bin:$PATH" cargo machete --version]], opts)
+	-- As Cargo runs it, with the staged binary first on PATH: in a crate of
+	-- its own that declares a dependency its code never uses, machete reports
+	-- it (machete only reads the sources, nothing is downloaded).
+	cmd(
+		[=[
+		export CARGO_HOME="$(mktemp -d "$PWD/cargo-home.XXXXXX")"
+		w="$(mktemp -d "$PWD/crate-test.XXXXXX")"
+		mkdir -p "$w/zoi/src"
+		printf '[package]\nname = "zoi"\nversion = "0.1.0"\nedition = "2021"\n' > "$w/zoi/Cargo.toml"
+		printf 'fn main() {}\n' > "$w/zoi/src/main.rs"
+		cd "$w/zoi"
+		export PATH="$ROOT/usr/bin:$PATH"
+		cargo machete --version | grep -qF "$VER"
+		printf '\n[dependencies]\nzoi-unused = "1"\n' >> Cargo.toml
+		if cargo machete > machete.txt 2>&1; then
+			echo "cargo machete found no unused dependency" >&2
+			exit 1
+		fi
+		grep -q zoi-unused machete.txt
+		cd - >/dev/null
+		rm -rf "$w" "$CARGO_HOME"
+	]=],
+		opts
+	)
 	return true
 end

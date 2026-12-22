@@ -1,0 +1,7 @@
+# Upstream release tags (GitHub; some releases carry dated suffixes).
+[flatbuffers]
+source = "github"
+github = "google/flatbuffers"
+use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"

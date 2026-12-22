@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[openapv]
+source = "github"
+github = "AcademySoftwareFoundation/openapv"
+use_latest_release = true
+prefix = "v"

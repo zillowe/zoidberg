@@ -1,0 +1,7 @@
+# Upstream releases (GitHub).
+[libebml]
+source = "github"
+github = "Matroska-Org/libebml"
+use_max_tag = true
+prefix = "release-"
+include_regex = '^release-1\.'

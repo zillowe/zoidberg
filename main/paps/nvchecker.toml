@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[paps]
+source = "github"
+github = "dov/paps"
+use_latest_release = true
+prefix = "v"

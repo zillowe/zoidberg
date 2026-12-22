@@ -149,6 +149,23 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/bat" --version]], opts)
+	-- The staged bat: plain output passes text through, Rust is among its
+	-- languages and gets highlighted, and the man page and completions its
+	-- build generated are there.
+	cmd(
+		[=[
+		export HOME="$(mktemp -d "$PWD/bat-home.XXXXXX")"
+		B="$ROOT/usr/bin/bat"
+		"$B" --version | grep -qF "bat $VER"
+		test "$(printf 'zoi\n' | "$B" -pp)" = zoi
+		"$B" --list-languages | grep -q '^Rust:'
+		printf 'fn main() {}\n' | "$B" --color=always -pp -l rust | grep -q "$(printf '\033')"
+		for f in bat.1 bat _bat bat.fish; do
+			test -s "bat-$VER/gen/$f"
+		done
+		rm -rf "$HOME"
+	]=],
+		opts
+	)
 	return true
 end

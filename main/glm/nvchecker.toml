@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[glm]
+source = "github"
+github = "g-truc/glm"
+use_latest_release = true

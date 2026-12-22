@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[elvish]
+source = "github"
+github = "elves/elvish"
+use_latest_release = true
+prefix = "v"

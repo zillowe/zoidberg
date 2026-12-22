@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[librsync]
+source = "github"
+github = "librsync/librsync"
+use_latest_release = true
+prefix = "v"

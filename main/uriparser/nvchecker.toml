@@ -1,0 +1,6 @@
+# Upstream releases (GitHub, tags as uriparser-1.0.3).
+[uriparser]
+source = "github"
+github = "uriparser/uriparser"
+use_latest_release = true
+prefix = "uriparser-"

@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags, as release-5.1.0).
+[libmusicbrainz5]
+source = "github"
+github = "metabrainz/libmusicbrainz"
+use_max_tag = true
+include_regex = '^release-5\.\d+\.\d+$'
+prefix = "release-"

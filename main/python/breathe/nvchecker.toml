@@ -1,0 +1,3 @@
+[python-breathe]
+source = "pypi"
+pypi = "breathe"

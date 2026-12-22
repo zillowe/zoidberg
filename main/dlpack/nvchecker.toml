@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[dlpack]
+source = "github"
+github = "dmlc/dlpack"
+use_latest_release = true
+prefix = "v"

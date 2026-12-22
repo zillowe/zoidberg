@@ -1,0 +1,5 @@
+# Upstream releases (the download page).
+[hspell]
+source = "regex"
+url = "http://hspell.ivrix.org.il/download.html"
+regex = 'hspell-([\d.]+)\.tar\.gz'

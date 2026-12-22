@@ -1,0 +1,5 @@
+# Upstream releases (KDE's download directory).
+[kde-plasma-wayland-protocols]
+source = "regex"
+url = "https://download.kde.org/stable/plasma-wayland-protocols/"
+regex = 'plasma-wayland-protocols-([\d.]+)\.tar\.xz'

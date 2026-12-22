@@ -1,13 +1,19 @@
 local version = ZOI.VERSION or "1.5.8"
-local sha512 = "0ae94df4bd508f0e664fa5430687d64904c60d69d9565c18cacb70251f8653cb7c571325d1406c859fdd149048adce8c4b3bf028573064496d7da3436e27b9b0"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"0ae94df4bd508f0e664fa5430687d64904c60d69d9565c18cacb70251f8653cb7c571325d1406c859fdd149048adce8c4b3bf028573064496d7da3436e27b9b0"
 -- Release signing key (Colin Watson), from upstream's published keys.
 local signing_key = "AC0A4FF12611B6FCCF01C111393587D97D86500B"
+
+-- As Arch Linux builds it, with upstream's tests (Check, found through
+-- pkg-config; without it configure quietly skips them).
 
 metadata({
 	name = "libpipeline",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "A C library for manipulating pipelines of subprocesses",
 	website = "https://libpipeline.nongnu.org/",
@@ -51,8 +57,11 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- the test suite
+					"zoi:@core/check",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
+					"zoi:@core/pkgconf",
 				},
 			},
 		},
@@ -64,44 +73,52 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libpipeline-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "libpipeline-$VER"
-		./configure --prefix=/usr --disable-static
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	autotools.configure(src, { "--disable-static" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "libpipeline-$VER"
-		make DESTDIR="$ROOT" install
-	]],
-		opts
-	)
-
-	local src = "libpipeline-" .. version
+	autotools.install(src)
+	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
 	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
+	-- Upstream's tests, as Arch Linux runs them (they must have run: a
+	-- missing Check would skip them silently); then a program built
+	-- against the staged library runs a two-command pipeline.
+	autotools.check(src)
+	sh.run(
 		[[
-		test -e "$ROOT/usr/lib/libpipeline.so.1"
-		test -e "$ROOT/usr/lib/libpipeline.so"
-		test -f "$ROOT/usr/include/pipeline.h"
-		test -f "$ROOT/usr/lib/pkgconfig/libpipeline.pc"
-		nm -D --defined-only "$ROOT/usr/lib/libpipeline.so.1" | grep -qw pipeline_new
+		ls "$SRC"/tests/*.log >/dev/null
+		w="$(mktemp -d "$PWD/libpipeline-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <stdio.h>
+#include <string.h>
+#include <pipeline.h>
+int main(void)
+{
+	pipeline *p = pipeline_new_commands(
+		pipecmd_new_args("printf", "b\na\n", NULL),
+		pipecmd_new_args("sort", NULL), NULL);
+	pipeline_want_out(p, -1);
+	pipeline_start(p);
+	size_t len = 4;
+	const char *out = pipeline_read(p, &len);
+	int ok = out && len == 4 && strncmp(out, "a\nb\n", 4) == 0;
+	return pipeline_wait(p) == 0 && ok ? 0 : 1;
+}
+C
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -lpipeline
+		LD_LIBRARY_PATH="$ROOT/usr/lib" ./t
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
-		opts
+		{ SRC = src }
 	)
 	return true
 end

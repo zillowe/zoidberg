@@ -1,0 +1,3 @@
+[python-sip]
+source = "pypi"
+pypi = "sip"

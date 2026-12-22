@@ -1,0 +1,6 @@
+# Upstream tags no releases: follow the repository's latest commit (the
+# version is the font version in the sources, as Arch Linux's pkgver()).
+[fonts-ttf-opensans]
+source = "git"
+git = "https://github.com/googlefonts/opensans"
+use_commit = true

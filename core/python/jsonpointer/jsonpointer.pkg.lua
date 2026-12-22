@@ -9,14 +9,14 @@ local sha512 =
 
 -- As Arch Linux's python-jsonpointer and Rocky Linux's python3-jsonpointer: a
 -- wheel built from the sdist and installed with installer.
--- Upstream's tests need pytest, which Zoidberg does not package yet; test()
--- imports and uses the module.
+-- test() runs upstream's unittest suite as Arch Linux does, then uses the
+-- module.
 
 metadata({
 	name = "jsonpointer",
 	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Identify specific nodes in a JSON document (RFC 6901)",
 	website = "https://github.com/stefankoegl/python-json-pointer",
 	git = "https://github.com/stefankoegl/python-json-pointer",
@@ -84,6 +84,16 @@ function package()
 end
 
 function test()
+	-- Upstream's tests (Arch Linux's check: unittest discovery).
+	sh.run(
+		[[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
+		cd "$SRC"
+		python3 -m unittest -v
+	]],
+		{ SRC = src }
+	)
 	python.test_import({ "jsonpointer" })
 	-- The module works, from the staged root.
 	sh.run([[

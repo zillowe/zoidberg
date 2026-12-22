@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags, as v0.9.1).
+[immer]
+source = "github"
+github = "arximboldi/immer"
+use_max_tag = true
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

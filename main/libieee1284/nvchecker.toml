@@ -1,0 +1,8 @@
+# Upstream releases (GitHub tags, V0_2_11).
+[libieee1284]
+source = "github"
+github = "twaugh/libieee1284"
+use_max_tag = true
+prefix = "V"
+from_pattern = "_"
+to_pattern = "."

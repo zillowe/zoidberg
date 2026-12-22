@@ -1,0 +1,5 @@
+# Upstream releases.
+[nmap]
+source = "regex"
+url = "https://nmap.org/dist/"
+regex = 'nmap-([\d.]+)\.tar\.bz2"'

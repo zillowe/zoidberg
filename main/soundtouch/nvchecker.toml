@@ -1,0 +1,5 @@
+# Upstream releases (SoundTouch download page).
+[soundtouch]
+source = "regex"
+url = "https://www.surina.net/soundtouch/sourcecode.html"
+regex = 'soundtouch-([\d.]+)\.tar\.gz'

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[woff2]
+source = "github"
+github = "google/woff2"
+use_max_tag = true
+prefix = "v"

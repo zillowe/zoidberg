@@ -1,0 +1,5 @@
+[openblas]
+source = "github"
+github = "OpenMathLib/OpenBLAS"
+use_max_tag = true
+prefix = "v"

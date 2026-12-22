@@ -1,0 +1,5 @@
+# Upstream releases (librdf download directory).
+[raptor]
+source = "regex"
+url = "https://librdf.org/dist/source/"
+regex = 'raptor2-([\d.]+)\.tar\.gz'

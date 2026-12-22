@@ -163,6 +163,15 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/fzf" --version]], opts)
+	-- The staged fzf in filter mode (no terminal): a fuzzy query picks the
+	-- matching line.
+	cmd(
+		[=[
+		Z="$ROOT/usr/bin/fzf"
+		"$Z" --version | grep -qF "$VER"
+		test "$(printf 'apple\nzoidberg\nbanana\n' | "$Z" --filter zbg)" = zoidberg
+	]=],
+		opts
+	)
 	return true
 end

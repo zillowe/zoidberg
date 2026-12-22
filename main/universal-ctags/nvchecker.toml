@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[universal-ctags]
+source = "github"
+github = "universal-ctags/ctags"
+use_latest_release = true
+prefix = "v"

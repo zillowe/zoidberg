@@ -1,0 +1,5 @@
+# Upstream releases (SPICE download directory).
+[spice-protocol]
+source = "regex"
+url = "https://www.spice-space.org/download/releases/"
+regex = 'spice-protocol-(\d+\.\d+\.\d+)\.tar\.xz'

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags; v0.2.2dev is an old development tag).
+[websocketpp]
+source = "github"
+github = "zaphoyd/websocketpp"
+use_max_tag = true
+exclude_regex = '.*dev.*'

@@ -1,0 +1,5 @@
+# Upstream releases (git tags).
+[virglrenderer]
+source = "git"
+git = "https://gitlab.freedesktop.org/virgl/virglrenderer.git"
+include_regex = '\d+\.\d+\.\d+'

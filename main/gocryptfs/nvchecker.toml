@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[gocryptfs]
+source = "github"
+github = "rfjakob/gocryptfs"
+use_latest_release = true
+prefix = "v"

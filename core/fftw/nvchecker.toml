@@ -1,0 +1,5 @@
+# Upstream releases (FFTW download page).
+[fftw]
+source = "regex"
+url = "https://www.fftw.org/download.html"
+regex = 'fftw-(3\.[\d.]+)\.tar\.gz'

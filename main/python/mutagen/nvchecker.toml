@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-mutagen]
+source = "pypi"
+pypi = "mutagen"

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libavtp]
+source = "github"
+github = "Avnu/libavtp"
+use_max_tag = true
+prefix = "v"

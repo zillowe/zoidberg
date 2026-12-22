@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge).
+[libmng]
+source = "sourceforge"
+sourceforge = "libmng"

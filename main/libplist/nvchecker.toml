@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[libplist]
+source = "github"
+github = "libimobiledevice/libplist"
+use_latest_release = true

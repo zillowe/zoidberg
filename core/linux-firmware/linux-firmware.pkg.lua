@@ -1,4 +1,5 @@
 local version = ZOI.VERSION or "20261124"
+local sh = REQUIRE("sh")
 local sha512 = "27afc319dc1b6fd27d7c86dfc234fe1ce453c327a6676200f68aafbe56cd859c4fdf09570e8e509d849b8de2a47ea592b34d162d77b00a82c4f3682a925b68e5"
 -- Release signing key (Josh Boyer), from kernel.org's pgpkeys repository
 -- (keys/A31B6BD72486CFD6.asc), listed in Arch Linux's validpgpkeys.
@@ -8,13 +9,14 @@ metadata({
 	name = "linux-firmware",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	-- Firmware blobs can be ELF files for other processors (DSPs, Wi-Fi and
 	-- GPU microcontrollers) and must reach the device byte-for-byte.
 	debug = { strip = "none" },
 	description = "Firmware files for Linux",
 	website = "https://gitlab.com/kernel-firmware/linux-firmware",
-	license = "Custom",
+	-- As Arch Linux: each file's license is named in WHENCE.
+	license = "LicenseRef-WHENCE",
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
@@ -307,18 +309,47 @@ function package(args)
 	end
 end
 
-function test()
-	cmd(
+function test(args)
+	local sub = (args and args.sub) or "main"
+	-- Each sub-package's staged files: main and whence ship no firmware;
+	-- every vendor sub-package does, compressed with zstd (AMD's CPU
+	-- microcode excepted: dracut copies it into the early initramfs as is),
+	-- and the links `make dedup` made resolve inside the sub-package.
+	sh.run(
 		[[
-		for sub in amdgpu intel other; do
-			test -d "split/$sub/usr/lib/firmware"
-		done
-		test -s split/amd_ucode/boot/amd-ucode.img
-		# Uncompressed, for dracut's early microcode.
-		ls split/amd_ucode/usr/lib/firmware/amd-ucode/microcode_amd*.bin >/dev/null
-		! ls split/amd_ucode/usr/lib/firmware/amd-ucode/*.zst 2>/dev/null
+		F="$ROOT/usr/lib/firmware"
+		case "$SUB" in
+		main|"")
+			test ! -e "$F"
+			exit 0
+			;;
+		whence)
+			test ! -e "$F"
+			test -n "$(find "$ROOT" -name WHENCE | head -1)"
+			exit 0
+			;;
+		esac
+		test -n "$(find "$F" -type f | head -1)"
+		if [ "$SUB" = amd_ucode ]; then
+			ls "$F"/amd-ucode/microcode_amd*.bin >/dev/null
+			if ls "$F"/amd-ucode/*.zst >/dev/null 2>&1; then exit 1; fi
+			test -s "$ROOT/boot/amd-ucode.img"
+			bsdtar -tf "$ROOT/boot/amd-ucode.img" | grep -qx 'kernel/x86/microcode/AuthenticAMD.bin'
+		else
+			bad="$(find "$F" -type f ! -name '*.zst' | head -5)"
+			if [ -n "$bad" ]; then
+				echo "uncompressed firmware in $SUB: $bad" >&2
+				exit 1
+			fi
+			zstd -tq $(find "$F" -type f -name '*.zst' | head -20)
+		fi
+		broken="$(find -L "$F" -type l | head -5)"
+		if [ -n "$broken" ]; then
+			echo "dangling links in $SUB: $broken" >&2
+			exit 1
+		fi
 	]],
-		{ check = true }
+		{ SUB = sub }
 	)
 	return true
 end

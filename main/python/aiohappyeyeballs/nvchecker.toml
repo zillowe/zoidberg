@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-aiohappyeyeballs]
+source = "pypi"
+pypi = "aiohappyeyeballs"

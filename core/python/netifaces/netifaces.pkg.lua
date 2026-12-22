@@ -9,14 +9,14 @@ local sha512 =
 
 -- As Arch Linux's python-netifaces and Rocky Linux's python3-netifaces: a
 -- wheel built from the sdist and installed with installer.
--- Upstream's tests need pytest, which Zoidberg does not package yet; test()
--- imports and uses the module.
+-- test() runs upstream's test.py (beyond Arch Linux, which runs no tests;
+-- as Gentoo), then uses the module.
 
 metadata({
 	name = "netifaces",
 	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Network interfaces' addresses, portably",
 	website = "https://github.com/al45tair/netifaces",
@@ -87,6 +87,17 @@ function package()
 end
 
 function test()
+	-- Beyond Arch Linux (no check()): upstream's test.py, as Gentoo runs it,
+	-- which lists every interface's addresses and the gateways.
+	sh.run(
+		[[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
+		cd "$SRC"
+		python3 test.py
+	]],
+		{ SRC = src }
+	)
 	python.test_import({ "netifaces" })
 	-- The module works, from the staged root.
 	sh.run([[

@@ -12,7 +12,7 @@ metadata({
 	name = "rustup",
 	repo = "main/rust",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "The Rust toolchain installer",
 	website = "https://rust-lang.github.io/rustup/",
