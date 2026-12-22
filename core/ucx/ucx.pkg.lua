@@ -127,6 +127,9 @@ function build()
 	once.run("built", function()
 		-- As Rocky Linux: a release build (no logging, assertions or
 		-- parameter checks); as Arch Linux: its transports and threads.
+		-- OpenMP 5.1's name for it: GCC 16 warns about the old one, and
+		-- warnings are errors here.
+		sh.run([[sed -i 's/pragma omp master/pragma omp masked/' "$SRC"/src/tools/perf/perftest*.c]], { SRC = src })
 		autotools.configure(src, {
 			"--sysconfdir=/etc",
 			"--disable-static",

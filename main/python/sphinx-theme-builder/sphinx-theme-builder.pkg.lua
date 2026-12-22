@@ -79,12 +79,25 @@ dependencies({
 			"zoi:@main/python/rich",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/packaging",
+			"zoi:@core/python/pyproject-metadata",
+			"zoi:@core/python/setuptools",
+			"zoi:@main/python/diagnostic",
+			"zoi:@main/python/nodeenv",
+			"zoi:@main/python/rich",
+		},
+	},
 })
 
 local src = "sphinx_theme_builder-" .. version
 
 function build()
-	python.build(src)
+	-- (flit_core 4 builds it too; the project asks for an older one.)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()

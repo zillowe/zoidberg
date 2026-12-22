@@ -418,6 +418,9 @@ function build()
 					mv "$top/$id.cabal" "$top/hackage/"
 				fi
 			done
+			# vector also has a public library of benchmarks, whose own
+			# dependencies the solver would ask for.
+			sed -i '/^library benchmarks-O2/,$d' "$top"/hackage/vector-0*.cabal
 			mkdir -p "$CABAL_DIR"
 			cat > "$CABAL_DIR/config" <<EOF
 repository zoi-hackage
@@ -447,8 +450,10 @@ EOF
 			ghc --version
 			cabal --version
 			cd "$top/pandoc-project"
-			cabal build --offline exe:pandoc
-			cp "$(cabal list-bin --offline exe:pandoc)" "$top/pandoc"
+			# (Not --offline, which refuses a local repository's packages too;
+			# the configuration above names no other.)
+			cabal build exe:pandoc
+			cp "$(cabal list-bin exe:pandoc)" "$top/pandoc"
 			"$top/pandoc" --version
 			"$top/pandoc" --bash-completion > "$top/pandoc.bash"
 			cd "$top"

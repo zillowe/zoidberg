@@ -70,6 +70,7 @@ dependencies({
 	},
 	test = {
 		required = {
+			"zoi:@core/python/smartypants",
 			"zoi:@core/python/pytest",
 		},
 	},

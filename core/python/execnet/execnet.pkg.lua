@@ -104,13 +104,17 @@ assert version('execnet') == VER, version('execnet')]==]
 
 function test()
 	-- Upstream's tests against the staged package (its sources are under
-	-- src/); then a subprocess gateway runs code.
+	-- src/), its bytecode kept out of it; then a subprocess gateway runs
+	-- code. test_remote_exec_module_is_removed imports a file that its
+	-- previous run deleted (fixed after this release).
 	sh.run(
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
 		cd "$SRC"
-		PYTHONDONTWRITEBYTECODE=1 python3 -P -m pytest -p no:cacheprovider testing
+		export PYTHONPYCACHEPREFIX="$(mktemp -d)"
+		python3 -P -m pytest -p no:cacheprovider testing \
+			-k 'not test_remote_exec_module_is_removed'
 		python3 -c "VER = '$VER'
 $CHECK"
 	]=],

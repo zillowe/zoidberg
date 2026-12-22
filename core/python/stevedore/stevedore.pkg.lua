@@ -110,7 +110,7 @@ function test()
 		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
 		cd "$SRC"
 		PYTHONDONTWRITEBYTECODE=1 python3 -P -m pytest -p no:cacheprovider --pyargs stevedore.tests \
-			--ignore-glob='*test_sphinxext.py'
+			--ignore-glob="$site/*test_sphinxext.py"
 		python3 -c "VER = '$VER'
 $CHECK"
 	]=],

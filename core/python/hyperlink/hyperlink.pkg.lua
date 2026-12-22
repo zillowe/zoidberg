@@ -71,6 +71,7 @@ dependencies({
 	},
 	test = {
 		required = {
+			"zoi:@core/python/idna",
 			"zoi:@core/python/pytest",
 		},
 	},

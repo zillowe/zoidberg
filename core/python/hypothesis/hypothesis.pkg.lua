@@ -79,6 +79,7 @@ dependencies({
 	},
 	test = {
 		required = {
+			"zoi:@core/python/sortedcontainers",
 			"zoi:@core/python/pytest",
 		},
 	},

@@ -938,7 +938,7 @@ staged-push:
       when: never
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   variables:
-    STAGED_SHA: "6ebf0a8d8a45e9d3112a7c7f165354611662ca4a"
+    STAGED_SHA: "243176b553708ba00764b6ec6995d860e01670aa"
   script:
     - |
       git config --global user.email "contact@zillowe.qzz.io"

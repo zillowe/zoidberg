@@ -89,15 +89,20 @@ function package()
 end
 
 function test()
-	-- Upstream's tests, imported from the staged package, without writing
-	-- bytecode into it.
+	-- Upstream's tests, which are only in its sources, next to a copy of the
+	-- staged package (they import themselves as mock.tests).
 	sh.run(
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
-		cd "$SRC"
-		PYTHONDONTWRITEBYTECODE=1 python3 -P -m pytest -p no:cacheprovider --pyargs mock.tests \
+		w="$(mktemp -d)"
+		cp -r "$site/mock" "$w/"
+		cp -r "$SRC/mock/tests" "$w/mock/"
+		cp "$SRC/setup.cfg" "$w/"
+		cd "$w"
+		PYTHONPATH="$w" python3 -P -m pytest -p no:cacheprovider mock/tests \
 			-k 'not test_bool_not_called'
+		cd - >/dev/null
+		rm -rf "$w"
 	]=],
 		{ SRC = src, VER = version }
 	)

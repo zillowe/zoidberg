@@ -166,8 +166,10 @@ function test(args)
 				[ -e "$f" ] && readelf -d "$f"
 			done | grep -F 'libmunge.so'
 		]],
+		-- (Its messages are the libs sub-package's, so read from the sources.)
 		main = [[
-			LD_LIBRARY_PATH="$PWD/$SRC/src/.libs" "$ROOT/usr/bin/pmix_info" --version | grep -F "$VER"
+			PMIX_PKGDATADIR="$PWD/$SRC/src/tools/pmix_info" LD_LIBRARY_PATH="$PWD/$SRC/src/.libs" \
+				"$ROOT/usr/bin/pmix_info" | grep -F "$VER"
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/pmix.h"
