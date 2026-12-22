@@ -1,0 +1,217 @@
+local version = ZOI.VERSION or "1.46"
+local cmake = REQUIRE("cmake")
+local files = REQUIRE("files")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+-- GitHub's archive of the release tag and of RenderDoc's modified SWIG
+-- (which builds the Python bindings); both hashes match Fedora's sources
+-- file (SHA512). Arch Linux builds 1.47 from the signed git tag, for which
+-- no tarball hash is published yet. Upstream signs the tag archive, but
+-- Baldur Karlsson's key (1B039DB9A4718A2D699DE031AC612C3120C34695) is
+-- bound only with SHA-1, which Zoi rejects: pinned by hash.
+local sha512 =
+	"e03407f935c9a4d2e117023c0f65d3f1fb219f2b659860cdfe5d4f786f2f0be89c08fddac6143445900726b5f735589a43281505a64ca3f29c6e62cb333019f6"
+local swig = "swig-modified-7.tar.gz"
+local swig_sha512 =
+	"5285a65924c069cfb9f73104ad8a95251badac4001293a1757b97ebead5953730c03289159741f82da4c5afe4f61f7c826b105eaf82df044ed2fa21810242c86"
+
+-- As Arch Linux builds it: the capture library (OpenGL, OpenGL ES/EGL and
+-- Vulkan, for Xlib and XCB windows), its implicit Vulkan layer in
+-- /etc/vulkan/implicit_layer.d, renderdoccmd and the qrenderdoc UI (Qt 5,
+-- as Arch Linux and Fedora build it, with the embedded Python 3 and its
+-- bindings, generated with RenderDoc's SWIG, which the build compiles
+-- against PCRE), a stable release build, without LTO (Arch Linux: RenderDoc
+-- crashes when built with it). The experimental Wayland support stays off,
+-- as upstream's default and Arch Linux. Upstream has no test suite to run:
+-- test() checks the staged command and library.
+-- Split as Fedora splits it, so Qt 6 can take the in-application API
+-- header without the rest:
+--   main: the library, the Vulkan layer, the commands, desktop file,
+--         MIME type and thumbnailer
+--   dev:  renderdoc_app.h (Qt's QGraphicsFrameCapture,
+--         @main/kde/qt6-base, builds with it)
+
+metadata({
+	name = "renderdoc",
+	repo = "main",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "OpenGL and Vulkan graphics debugger",
+	website = "https://renderdoc.org/",
+	git = "https://github.com/baldurk/renderdoc",
+	license = "MIT",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "Baldur Karlsson and the RenderDoc contributors",
+		website = "https://renderdoc.org/",
+	},
+	sub_packages = { "main", "dev" },
+	main_subs = { "main" },
+	sub_bins = {
+		main = { "qrenderdoc", "renderdoccmd" },
+		dev = {},
+	},
+	sub_provides = {
+		main = { "librenderdoc.so" },
+		dev = {},
+	},
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	ci = {
+		-- The capture library, the Qt UI and the generated Python bindings.
+		tags = {
+			["linux-amd64"] = "saas-linux-2xlarge-amd64",
+			linux = "saas-linux-2xlarge-amd64",
+		},
+		timeout = "5h",
+	},
+	types = { "source" },
+	quiet = { "build" },
+	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			commands = { "renderdoccmd", "qrenderdoc" },
+			hints = { dnf = "renderdoc", pacman = "renderdoc", apt = "renderdoc" },
+		},
+		dev = {
+			files = { "/usr/include/renderdoc_app.h" },
+			hints = { dnf = "renderdoc-devel", pacman = "renderdoc" },
+		},
+	},
+	tags = { "c++", "graphics", "debugger", "vulkan", "opengl", "gui", "cli" },
+	sources = {
+		{
+			url = "https://github.com/baldurk/renderdoc/archive/v" .. version .. "/renderdoc-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+		{
+			url = "https://github.com/baldurk/swig/archive/renderdoc-modified-7/" .. swig,
+			sha512 = swig_sha512,
+			extract = false,
+		},
+	},
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"zoi:@core/autoconf",
+					"zoi:@core/automake",
+					"zoi:@core/bison",
+					"zoi:@core/cmake",
+					"zoi:@core/gcc",
+					"zoi:@core/harfbuzz",
+					"zoi:@core/make",
+					"zoi:@core/ninja",
+					"zoi:@core/pcre",
+					"zoi:@core/pkgconf",
+					"zoi:@core/python",
+					"zoi:@core/xorg/libx11:dev",
+					"zoi:@core/xorg/libxcb:dev",
+					"zoi:@core/xorg/xcb-util-keysyms:dev",
+					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5-svg:dev",
+					"zoi:@main/kde/qt5-x11extras:dev",
+					"zoi:@main/libglvnd",
+					"zoi:@main/mesa",
+				},
+			},
+		},
+	},
+	runtime = {
+		sub_packages = {
+			main = {
+				required = {
+					"zoi:@core/gcc:libgcc",
+					"zoi:@core/gcc:libstdc++",
+					"zoi:@core/glibc",
+					"zoi:@core/harfbuzz",
+					"zoi:@core/hicolor-icon-theme",
+					"zoi:@core/python",
+					"zoi:@core/xorg/libx11",
+					"zoi:@core/xorg/libxcb",
+					"zoi:@core/xorg/xcb-util-keysyms",
+					"zoi:@main/kde/qt5-base",
+					"zoi:@main/kde/qt5-svg",
+					"zoi:@main/kde/qt5-x11extras",
+					"zoi:@main/libglvnd",
+					"zoi:@main/mesa",
+				},
+			},
+			dev = {
+				required = {
+					"zoi:@main/renderdoc",
+				},
+			},
+		},
+	},
+})
+
+local src = "renderdoc-" .. version
+local dev_files = { "usr/include" }
+
+function build()
+	once.run("built", function()
+		cmake.configure(src, "build", {
+			"-DCMAKE_BUILD_TYPE=Release",
+			"-DBUILD_VERSION_STABLE=ON",
+			"-DBUILD_VERSION_DIST_NAME=Zoi",
+			"-DBUILD_VERSION_DIST_VER=" .. version,
+			"-DBUILD_VERSION_DIST_CONTACT=https://gitlab.com/zillowe/zillwen/zusty/zoidberg",
+			-- The SWIG tarball, unpacked and built by RenderDoc's CMake.
+			"-DRENDERDOC_SWIG_PACKAGE=" .. BUILD_DIR .. "/" .. swig,
+			"-DVULKAN_LAYER_FOLDER=/etc/vulkan/implicit_layer.d",
+		})
+		cmake.build("build")
+	end)
+end
+
+function package(args)
+	local sub = (args and args.sub) or "main"
+
+	cmake.install("build")
+	if sub == "main" then
+		files.remove(dev_files)
+	elseif sub == "dev" then
+		files.keep(dev_files)
+	end
+
+	zlicense(src .. "/LICENSE.md")
+end
+
+function test(args)
+	local sub = (args and args.sub) or "main"
+	local checks = {
+		-- The staged renderdoccmd reports the release; the Vulkan layer
+		-- names the installed library; qrenderdoc links Qt 5 and Python.
+		main = [[
+			export LD_LIBRARY_PATH="$ROOT/usr/lib"
+			"$ROOT/usr/bin/renderdoccmd" version | grep -q "v$VER"
+			test -e "$ROOT/usr/lib/librenderdoc.so"
+			nm -D "$ROOT/usr/lib/librenderdoc.so" | grep -q ' T RENDERDOC_GetAPI$'
+			grep -q 'librenderdoc.so' "$ROOT/etc/vulkan/implicit_layer.d/renderdoc_capture.json"
+			q="$ROOT/usr/bin/qrenderdoc"
+			readelf -d "$q" | grep -q 'libQt5Widgets'
+			readelf -d "$q" | grep -q 'libpython3'
+			test -f "$ROOT/usr/share/applications/renderdoc.desktop"
+			test ! -e "$ROOT/usr/include"
+		]],
+		dev = [[
+			grep -q 'eRENDERDOC_API_Version_1_6_0' "$ROOT/usr/include/renderdoc_app.h"
+		]],
+	}
+	if checks[sub] then
+		sh.run(checks[sub], { VER = version })
+	end
+	return true
+end

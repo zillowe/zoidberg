@@ -1,0 +1,7 @@
+# Upstream releases (git tags on GNOME's GitLab).
+[networkmanager-sstp]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/network-manager-sstp"
+use_max_tag = true
+prefix = "release-"

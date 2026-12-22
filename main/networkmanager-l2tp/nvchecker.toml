@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[networkmanager-l2tp]
+source = "github"
+github = "nm-l2tp/NetworkManager-l2tp"
+use_latest_release = true
