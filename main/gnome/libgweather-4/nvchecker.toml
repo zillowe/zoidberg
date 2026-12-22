@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-libgweather-4]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/libgweather"
+use_max_tag = true
+include_regex = '^4\.\d+\.\d+$'

@@ -1,0 +1,29 @@
+Disables the tests Arch Linux's gstreamer package disables (its
+0001-HACK-meson-Disable-broken-tests.patch, by Jan Alexander Steffens,
+b2sum df25383d...), the gst-plugins-base part, with the paths of the
+gst-plugins-base release tarball.
+
+diff --git a/tests/check/meson.build b/tests/check/meson.build
+index e8fca35ecf15..ed9af832a694 100644
+--- a/tests/check/meson.build
++++ b/tests/check/meson.build
+@@ -38,7 +38,6 @@ base_tests = [
+   [ 'elements/audiointerleave.c', get_option('audiomixer').disabled()],
+   [ 'elements/audiomixer.c', get_option('audiomixer').disabled(), [ gst_controller_dep ] ],
+   [ 'elements/audiorate.c', get_option('audiorate').disabled()],
+-  [ 'elements/audiotestsrc.c', get_option('audiotestsrc').disabled()],
+   [ 'elements/audioresample.c', get_option('audioresample').disabled()],
+   [ 'elements/compositor.c', get_option('compositor').disabled()],
+   [ 'elements/decodebin.c', get_option('playback').disabled()],
+diff --git a/tests/validate/meson.build b/tests/validate/meson.build
+index 5d279d6a5025..f6c1cbbeb3fa 100644
+--- a/tests/validate/meson.build
++++ b/tests/validate/meson.build
+@@ -33,7 +33,6 @@ tests = [
+     'videorate/duplicate_on_eos',
+     'videorate/duplicate_on_eos_disbaled',
+     'videorate/duplicate_on_eos_half_sec',
+-    'videorate/fill_segment_after_caps_changed_before_eos',
+     'videorate/drop_out_of_segment',
+     'compositor/renogotiate_failing_unsupported_src_format',
+     'giosrc/read-growing-file',

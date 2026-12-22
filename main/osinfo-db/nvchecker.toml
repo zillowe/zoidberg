@@ -1,0 +1,6 @@
+# Upstream releases (GitLab tags, dated).
+[osinfo-db]
+source = "gitlab"
+gitlab = "libosinfo/osinfo-db"
+use_max_tag = true
+prefix = "v"
