@@ -193,7 +193,8 @@ function test(args)
 			LD_LIBRARY_PATH="$PWD/build/lib" ctest --test-dir build --output-on-failure -j"$(nproc)"
 			test -e "$ROOT/usr/lib/liblapack.so.3"
 			test ! -e "$ROOT/usr/lib/libblas.so.3"
-			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion lapack)" = "$VER"
+			# Upstream's 3.12.1 still calls itself 3.12.0 there.
+			grep -q "^Version: ${VER%.*}\." "$ROOT/usr/lib/pkgconfig/lapack.pc"
 		]],
 		blas = [[
 			test -e "$ROOT/usr/lib/libblas.so.3"

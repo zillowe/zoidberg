@@ -214,9 +214,9 @@ function test(args)
 		ctest --test-dir build --output-on-failure -j"$(nproc)" -E '^(padauk|charis|anna|scher|awami)cmp[0-9]+$'
 		test -e "$ROOT/usr/lib/libgraphite2.so.3"
 		test -f "$ROOT/usr/include/graphite2/Font.h"
-		test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion graphite2)" = "$VER"
-	]],
-		{ VER = version }
+		# Its version there is the library's, not the release's.
+		pkg-config --print-errors --with-path="$ROOT/usr/lib/pkgconfig" --exists graphite2
+	]]
 	)
 	return true
 end

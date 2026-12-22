@@ -313,6 +313,7 @@ function build()
 	once.run("built", function()
 		sh.run(
 			[[
+			export LC_ALL=C.UTF-8
 			top="$PWD"
 			# The bootstrap compiler: this package's previous build when
 			# installed, else upstream's binary distribution from the sources
@@ -402,6 +403,8 @@ function package(args)
 	local sub = (args and args.sub) or "main"
 	sh.run(
 		[[
+		# Hadrian reads the manuals' logs, which are UTF-8.
+		export LC_ALL=C.UTF-8
 		hadrian="$PWD/hadrian-bootstrap/_build/bin/hadrian"
 		(
 			cd "$SRC"

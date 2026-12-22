@@ -181,7 +181,7 @@ function test(args)
 		main = [[
 			# A program runs under it without errors (as Arch Linux checks).
 			"$SRC/vg-in-place" --error-exitcode=1 /bin/true
-			"$ROOT/usr/bin/valgrind" --version | grep -F "$VER"
+			VALGRIND_LIB="$ROOT/usr/lib/valgrind" "$ROOT/usr/bin/valgrind" --version | grep -F "$VER"
 			if [ "$FIRST_BUILD" = 0 ]; then
 				test -e "$ROOT/usr/lib/valgrind/libmpiwrap-amd64-linux.so"
 			fi

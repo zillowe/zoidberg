@@ -66,7 +66,13 @@ metadata({
 	tags = { "c", "library", "cli", "graphics", "image", "gif" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/sourceforge/giflib/giflib-" .. version .. ".tar.gz",
+			-- SourceForge gives CI another file now and then: the same one
+			-- from Debian and Void Linux first (the sha512 is checked).
+			url = {
+				"https://deb.debian.org/debian/pool/main/g/giflib/giflib_" .. version .. ".orig.tar.gz",
+				"https://sources.voidlinux.org/giflib-" .. version .. "/giflib-" .. version .. ".tar.gz",
+				"https://downloads.sourceforge.net/sourceforge/giflib/giflib-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},
