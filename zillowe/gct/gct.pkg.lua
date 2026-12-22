@@ -1,4 +1,7 @@
 local version = ZOI.VERSION or "1.5.0"
+-- The commit the v<version> tag named when this version was packaged:
+-- the clone is checked against it (upstream publishes no signed archive).
+local commit = "7a153289aef85b702db8ddbf968349441bef5f43"
 
 local function get_go_env()
 	local os = SYSTEM.OS
@@ -49,7 +52,16 @@ dependencies({
 
 function prepare()
 	if BUILD_TYPE == "source" then
-		cmd("git clone --branch " .. "v" .. version .. " " .. PKG.git .. " source")
+		-- The tag, which must still point at the commit it named when this
+		-- version was packaged.
+		cmd(
+			[[
+			rm -rf source
+			git clone -q --branch "v$VER" "$URL" source
+			test "$(git -C source rev-parse HEAD)" = "$COMMIT"
+		]],
+			{ check = true, env = { VER = version, URL = PKG.git, COMMIT = commit } }
+		)
 	end
 end
 
