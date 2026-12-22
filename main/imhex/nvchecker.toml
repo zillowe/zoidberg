@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases; a nightly pre-release is listed too).
+[imhex]
+source = "github"
+github = "WerWolv/ImHex"
+use_latest_release = true
+prefix = "v"

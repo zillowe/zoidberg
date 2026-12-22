@@ -1,0 +1,7 @@
+# Upstream releases (GitHub releases, as 4.13.0). OpenCV 5 is a separate
+# series: stay on 4.x until digiKam and the hashes published for it move.
+[opencv]
+source = "github"
+github = "opencv/opencv"
+use_max_tag = true
+include_regex = '^4\.\d+\.\d+$'

@@ -1,0 +1,1790 @@
+From Fedora's imhex package (0002-feat-Add-Nettle-support-as-an-alternative-to-MbedTLS.patch):
+upstream's Nettle crypto backend (ImHex PR 2849, CRYPTO_BACKEND=nettle),
+backported to 1.38.1 by Fedora.
+
+From a7a09c2d536ae28946626e10528dbddbc3b2cd57 Mon Sep 17 00:00:00 2001
+From: Connor Cihula <connor.cihula@arm.com>
+Date: Tue, 11 Aug 2026 23:56:42 -0500
+Subject: [PATCH 2/2] feat: Add Nettle support as an alternative to MbedTLS
+
+---
+ .github/workflows/tests.yml                   |  15 +-
+ CMakeLists.txt                                |  15 +-
+ cmake/build_helpers.cmake                     |   6 +-
+ cmake/modules/FindNettle.cmake                |  39 ++
+ lib/libimhex/CMakeLists.txt                   |  19 +-
+ lib/libimhex/include/hex/helpers/crypto.hpp   |   4 +
+ lib/libimhex/source/helpers/crypto.cpp        | 415 +----------------
+ .../source/helpers/crypto_mbedtls.cpp         | 417 ++++++++++++++++++
+ lib/libimhex/source/helpers/crypto_nettle.cpp | 334 ++++++++++++++
+ lib/third_party/yara/CMakeLists.txt           |  24 +-
+ lib/third_party/yara/crypto.h                 |  33 ++
+ .../data_processor_nodes/decode_nodes.cpp     |  17 +-
+ .../source/content/views/view_about.cpp       |  49 +-
+ tests/algorithms/CMakeLists.txt               |   3 +
+ tests/algorithms/source/aes.cpp               |  87 +++-
+ tests/algorithms/source/crypto.cpp            |   8 +
+ 16 files changed, 1025 insertions(+), 460 deletions(-)
+ create mode 100644 cmake/modules/FindNettle.cmake
+ create mode 100644 lib/libimhex/source/helpers/crypto_mbedtls.cpp
+ create mode 100644 lib/libimhex/source/helpers/crypto_nettle.cpp
+
+diff --git a/.github/workflows/tests.yml b/.github/workflows/tests.yml
+index 5a3a45a08..486377e41 100644
+--- a/.github/workflows/tests.yml
++++ b/.github/workflows/tests.yml
+@@ -15,8 +15,13 @@ on:
+ 
+ jobs:
+   tests:
+-    name: 🧪 Unit Tests
++    needs: ci-gate
++    name: 🧪 Unit Tests (${{ matrix.crypto_backend }})
+     runs-on: ubuntu-24.04
++    strategy:
++      fail-fast: false
++      matrix:
++        crypto_backend: [mbedtls, nettle]
+     permissions:
+       actions: read
+       contents: read
+@@ -31,14 +36,17 @@ jobs:
+     - name: 📜 Setup ccache
+       uses: hendrikmuhs/ccache-action@v1
+       with:
+-        key: ${{ runner.os }}-tests-build-${{ github.run_id }}
+-        restore-keys: ${{ runner.os }}-tests-build
++        key: ${{ runner.os }}-tests-${{ matrix.crypto_backend }}-build-${{ github.run_id }}
++        restore-keys: ${{ runner.os }}-tests-${{ matrix.crypto_backend }}-build
+         max-size: 50M
+ 
+     - name: ⬇️ Install dependencies
+       run: |
+         sudo apt update
+         sudo bash dist/get_deps_debian.sh
++        if [ "${{ matrix.crypto_backend }}" = "nettle" ]; then
++          sudo apt install -y nettle-dev
++        fi
+ 
+     - name: 🛠️ Build
+       run: |
+@@ -49,6 +57,7 @@ jobs:
+           -DCMAKE_BUILD_TYPE=Debug                                                                                 \
+           -DIMHEX_ENABLE_UNIT_TESTS=ON                                                                             \
+           -DIMHEX_ENABLE_PLUGIN_TESTS=ON                                                                           \
++          -DCRYPTO_BACKEND=${{ matrix.crypto_backend }}                                                            \
+           -DCMAKE_C_COMPILER_LAUNCHER=ccache                                                                       \
+           -DCMAKE_CXX_COMPILER_LAUNCHER=ccache                                                                     \
+           -DCMAKE_C_FLAGS="-fuse-ld=lld -fsanitize=address,leak,undefined -fno-sanitize-recover=all --coverage"    \
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 02b03fa35..6bc6a68ad 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -23,11 +23,16 @@ option(IMHEX_ENABLE_UNIT_TESTS          "Enable building unit tests"
+ option(IMHEX_ENABLE_IMGUI_TEST_ENGINE   "Enable the ImGui Test Engine"                                                          OFF)
+ option(IMHEX_ENABLE_STD_ASSERTS         "Enable debug asserts in the C++ std library. (Breaks Plugin ABI!)"                     OFF)
+ ## Debug info
+-option(IMHEX_COMPRESS_DEBUG_INFO        "Compress debug information"                                                            ON )
+-option(IMHEX_GENERATE_PDBS              "Enable generating PDB files in non-debug builds (Windows only)"                        OFF)
+-option(IMHEX_REPLACE_DWARF_WITH_PDB     "Remove DWARF information from binaries when generating PDBS (Windows only)"            OFF)
+-option(IMHEX_STRICT_WARNINGS            "Enable most available warnings and treat them as errors"                               ON )
+-option(IMHEX_DISABLE_STACKTRACE         "Disables support for printing stack traces"                                            OFF)
++option(IMHEX_COMPRESS_DEBUG_INFO        "Compress debug information"                                                                    ON )
++option(IMHEX_GENERATE_PDBS              "Enable generating PDB files in non-debug builds (Windows only)"                                OFF)
++option(IMHEX_REPLACE_DWARF_WITH_PDB     "Remove DWARF information from binaries when generating PDBS (Windows only)"                    OFF)
++option(IMHEX_STRICT_WARNINGS            "Enable most available warnings and treat them as errors"                                       ON )
++option(IMHEX_DISABLE_STACKTRACE         "Disables support for printing stack traces"                                                    OFF)
++set   (CRYPTO_BACKEND                   "mbedtls" CACHE STRING "Crypto backend to use (mbedtls or nettle)"                                 )
++set_property(CACHE CRYPTO_BACKEND PROPERTY STRINGS mbedtls nettle)
++if (NOT CRYPTO_BACKEND STREQUAL "mbedtls" AND NOT CRYPTO_BACKEND STREQUAL "nettle")
++    message(FATAL_ERROR "Invalid CRYPTO_BACKEND '${CRYPTO_BACKEND}': expected 'mbedtls' or 'nettle'")
++endif ()
+ ## Plugins
+ option(IMHEX_STATIC_LINK_PLUGINS        "Statically link all plugins into the main executable"                                  OFF)
+ option(IMHEX_ENABLE_PLUGIN_TESTS        "Enable building plugin tests"                                                          ON )
+diff --git a/cmake/build_helpers.cmake b/cmake/build_helpers.cmake
+index bebb74593..b4892bae1 100644
+--- a/cmake/build_helpers.cmake
++++ b/cmake/build_helpers.cmake
+@@ -968,7 +968,11 @@ macro(addBundledLibraries)
+     endif()
+     enableUnityBuild(libpl)
+ 
+-    find_package(mbedTLS 3.4.0 REQUIRED)
++    if (CRYPTO_BACKEND STREQUAL "mbedtls")
++        find_package(mbedTLS 3.4.0 REQUIRED)
++    else ()
++        find_package(Nettle 3.4 REQUIRED)
++    endif ()
+     find_package(Magic 5.39 REQUIRED)
+ endmacro()
+ 
+diff --git a/cmake/modules/FindNettle.cmake b/cmake/modules/FindNettle.cmake
+new file mode 100644
+index 000000000..b70d52614
+--- /dev/null
++++ b/cmake/modules/FindNettle.cmake
+@@ -0,0 +1,39 @@
++# Find Nettle
++#
++# This module defines:
++#  Nettle_FOUND
++#  Nettle_VERSION
++#  Nettle_INCLUDE_DIR
++#  Nettle_LIBRARY
++#  Nettle::Nettle
++
++find_path(Nettle_INCLUDE_DIR NAMES nettle/version.h)
++find_library(Nettle_LIBRARY NAMES nettle libnettle)
++
++if (Nettle_INCLUDE_DIR)
++    file(STRINGS "${Nettle_INCLUDE_DIR}/nettle/version.h" Nettle_VERSION_MAJOR_LINE
++        REGEX "^#define[ \t]+NETTLE_VERSION_MAJOR[ \t]+[0-9]+")
++    file(STRINGS "${Nettle_INCLUDE_DIR}/nettle/version.h" Nettle_VERSION_MINOR_LINE
++        REGEX "^#define[ \t]+NETTLE_VERSION_MINOR[ \t]+[0-9]+")
++    string(REGEX REPLACE ".*NETTLE_VERSION_MAJOR[ \t]+([0-9]+).*" "\\1" Nettle_VERSION_MAJOR "${Nettle_VERSION_MAJOR_LINE}")
++    string(REGEX REPLACE ".*NETTLE_VERSION_MINOR[ \t]+([0-9]+).*" "\\1" Nettle_VERSION_MINOR "${Nettle_VERSION_MINOR_LINE}")
++    if (Nettle_VERSION_MAJOR MATCHES "^[0-9]+$" AND Nettle_VERSION_MINOR MATCHES "^[0-9]+$")
++        set(Nettle_VERSION "${Nettle_VERSION_MAJOR}.${Nettle_VERSION_MINOR}")
++    endif ()
++endif ()
++
++include(FindPackageHandleStandardArgs)
++find_package_handle_standard_args(Nettle
++    REQUIRED_VARS Nettle_LIBRARY Nettle_INCLUDE_DIR
++    VERSION_VAR Nettle_VERSION
++)
++
++if (Nettle_FOUND AND NOT TARGET Nettle::Nettle)
++    add_library(Nettle::Nettle UNKNOWN IMPORTED)
++    set_target_properties(Nettle::Nettle PROPERTIES
++        IMPORTED_LOCATION "${Nettle_LIBRARY}"
++        INTERFACE_INCLUDE_DIRECTORIES "${Nettle_INCLUDE_DIR}"
++    )
++endif ()
++
++mark_as_advanced(Nettle_INCLUDE_DIR Nettle_LIBRARY)
+diff --git a/lib/libimhex/CMakeLists.txt b/lib/libimhex/CMakeLists.txt
+index 1977cf830..41b215b5e 100644
+--- a/lib/libimhex/CMakeLists.txt
++++ b/lib/libimhex/CMakeLists.txt
+@@ -60,6 +60,12 @@ set(LIBIMHEX_SOURCES
+         source/subcommands/subcommands.cpp
+ )
+ 
++if (CRYPTO_BACKEND STREQUAL "mbedtls")
++    list(APPEND LIBIMHEX_SOURCES source/helpers/crypto_mbedtls.cpp)
++else ()
++    list(APPEND LIBIMHEX_SOURCES source/helpers/crypto_nettle.cpp)
++endif ()
++
+ if (APPLE)
+     set(LIBIMHEX_SOURCES ${LIBIMHEX_SOURCES}
+             source/helpers/utils_macos.m
+@@ -167,9 +173,16 @@ if (NOT IMHEX_EXTERNAL_PLUGIN_BUILD)
+         target_link_libraries(libimhex ${LIBIMHEX_LIBRARY_TYPE} CURL::libcurl)
+     endif()
+ 
+-    target_include_directories(libimhex ${LIBIMHEX_LIBRARY_TYPE} ${MBEDTLS_INCLUDE_DIR} ${LIBBACKTRACE_INCLUDE_DIRS} ${MAGIC_INCLUDE_DIRS})
+-    target_link_libraries(libimhex ${LIBIMHEX_LIBRARY_TYPE} ${MBEDTLS_LIBRARIES})
+-    target_link_directories(libimhex ${LIBIMHEX_LIBRARY_TYPE} ${MBEDTLS_LIBRARY_DIR} ${MAGIC_LIBRARY_DIRS})
++    target_include_directories(libimhex ${LIBIMHEX_LIBRARY_TYPE} ${LIBBACKTRACE_INCLUDE_DIRS} ${MAGIC_INCLUDE_DIRS})
++    target_link_directories(libimhex ${LIBIMHEX_LIBRARY_TYPE} ${MAGIC_LIBRARY_DIRS})
++
++    if (CRYPTO_BACKEND STREQUAL "mbedtls")
++        target_include_directories(libimhex ${LIBIMHEX_LIBRARY_TYPE} ${MBEDTLS_INCLUDE_DIR})
++        target_link_libraries(libimhex ${LIBIMHEX_LIBRARY_TYPE} ${MBEDTLS_LIBRARIES})
++        target_link_directories(libimhex ${LIBIMHEX_LIBRARY_TYPE} ${MBEDTLS_LIBRARY_DIR})
++    else ()
++        target_link_libraries(libimhex ${LIBIMHEX_LIBRARY_TYPE} Nettle::Nettle)
++    endif ()
+ 
+     precompileHeaders(libimhex "${CMAKE_CURRENT_SOURCE_DIR}/include")
+ endif()
+diff --git a/lib/libimhex/include/hex/helpers/crypto.hpp b/lib/libimhex/include/hex/helpers/crypto.hpp
+index d98744f8c..71ea161e8 100644
+--- a/lib/libimhex/include/hex/helpers/crypto.hpp
++++ b/lib/libimhex/include/hex/helpers/crypto.hpp
+@@ -10,6 +10,9 @@
+ 
+ #define CRYPTO_ERROR_INVALID_KEY_LENGTH (-1)
+ #define CRYPTO_ERROR_INVALID_MODE (-2)
++#define CRYPTO_ERROR_INVALID_INPUT (-3)
++#define CRYPTO_ERROR_UNSUPPORTED_MODE (-4)
++#define CRYPTO_ERROR_AUTHENTICATION_FAILED (-5)
+ 
+ namespace hex::prv {
+     class Provider;
+@@ -42,6 +45,7 @@ namespace hex::crypt {
+     std::vector<u8> encode64(const std::vector<u8> &input);
+     std::vector<u8> decode16(const std::string &input);
+     std::string encode16(const std::vector<u8> &input);
++    std::string getErrorString(int error);
+ 
+     i128 decodeSleb128(const std::vector<u8> &bytes);
+     u128 decodeUleb128(const std::vector<u8> &bytes);
+diff --git a/lib/libimhex/source/helpers/crypto.cpp b/lib/libimhex/source/helpers/crypto.cpp
+index 908988219..0556c6778 100644
+--- a/lib/libimhex/source/helpers/crypto.cpp
++++ b/lib/libimhex/source/helpers/crypto.cpp
+@@ -3,30 +3,6 @@
+ 
+ #include <hex/providers/provider.hpp>
+ 
+-#include <wolv/utils/guards.hpp>
+-#include <wolv/utils/expected.hpp>
+-
+-#include <mbedtls/version.h>
+-#include <mbedtls/base64.h>
+-
+-#if MBEDTLS_VERSION_MAJOR >= 4
+-    // TODO: We'll need to migrate to the new <psa/crypto.h> eventually. For now, just include the old stuff again
+-    #define MBEDTLS_DECLARE_PRIVATE_IDENTIFIERS
+-    #include <mbedtls/private/bignum.h>
+-    #include <mbedtls/private/md5.h>
+-    #include <mbedtls/private/sha1.h>
+-    #include <mbedtls/private/sha256.h>
+-    #include <mbedtls/private/sha512.h>
+-    #include <mbedtls/private/cipher.h>
+-#else
+-    #include <mbedtls/bignum.h>
+-    #include <mbedtls/md5.h>
+-    #include <mbedtls/sha1.h>
+-    #include <mbedtls/sha256.h>
+-    #include <mbedtls/sha512.h>
+-    #include <mbedtls/cipher.h>
+-#endif
+-
+ #include <array>
+ #include <functional>
+ #include <cstddef>
+@@ -162,244 +138,28 @@ namespace hex::crypt {
+     }
+ 
+ 
+-    std::array<u8, 16> md5(prv::Provider *&data, u64 offset, size_t size) {
+-        std::array<u8, 16> result = { 0 };
+-
+-        mbedtls_md5_context ctx;
+-        mbedtls_md5_init(&ctx);
+-
+-        mbedtls_md5_starts(&ctx);
+-
+-        processDataByChunks(data, offset, size, std::bind(mbedtls_md5_update, &ctx, _1, _2));
+-
+-        mbedtls_md5_finish(&ctx, result.data());
+-
+-        mbedtls_md5_free(&ctx);
+-
+-        return result;
+-    }
+-
+-    std::array<u8, 16> md5(const std::vector<u8> &data) {
+-        std::array<u8, 16> result = { 0 };
+-
+-        mbedtls_md5_context ctx;
+-        mbedtls_md5_init(&ctx);
+-
+-        mbedtls_md5_starts(&ctx);
+-        mbedtls_md5_update(&ctx, data.data(), data.size());
+-        mbedtls_md5_finish(&ctx, result.data());
+-
+-        mbedtls_md5_free(&ctx);
+-
+-        return result;
+-    }
+-
+-    std::array<u8, 20> sha1(prv::Provider *&data, u64 offset, size_t size) {
+-        std::array<u8, 20> result = { 0 };
+-
+-        mbedtls_sha1_context ctx;
+-        mbedtls_sha1_init(&ctx);
+-
+-        mbedtls_sha1_starts(&ctx);
+-
+-        processDataByChunks(data, offset, size, std::bind(mbedtls_sha1_update, &ctx, _1, _2));
+-
+-        mbedtls_sha1_finish(&ctx, result.data());
+-
+-        mbedtls_sha1_free(&ctx);
+-
+-        return result;
+-    }
+-
+-    std::array<u8, 20> sha1(const std::vector<u8> &data) {
+-        std::array<u8, 20> result = { 0 };
+-
+-        mbedtls_sha1_context ctx;
+-        mbedtls_sha1_init(&ctx);
+-
+-        mbedtls_sha1_starts(&ctx);
+-        mbedtls_sha1_update(&ctx, data.data(), data.size());
+-        mbedtls_sha1_finish(&ctx, result.data());
+-
+-        mbedtls_sha1_free(&ctx);
+-
+-        return result;
+-    }
+-
+-    std::array<u8, 28> sha224(prv::Provider *&data, u64 offset, size_t size) {
+-        std::array<u8, 28> result = { 0 };
+-
+-        mbedtls_sha256_context ctx;
+-        mbedtls_sha256_init(&ctx);
+-
+-        mbedtls_sha256_starts(&ctx, true);
+-
+-        processDataByChunks(data, offset, size, std::bind(mbedtls_sha256_update, &ctx, _1, _2));
+-
+-        mbedtls_sha256_finish(&ctx, result.data());
+-
+-        mbedtls_sha256_free(&ctx);
+-
+-        return result;
+-    }
+-
+-    std::array<u8, 28> sha224(const std::vector<u8> &data) {
+-        std::array<u8, 28> result = { 0 };
+-
+-        mbedtls_sha256_context ctx;
+-        mbedtls_sha256_init(&ctx);
+-
+-        mbedtls_sha256_starts(&ctx, true);
+-        mbedtls_sha256_update(&ctx, data.data(), data.size());
+-        mbedtls_sha256_finish(&ctx, result.data());
+-
+-        mbedtls_sha256_free(&ctx);
+-
+-        return result;
+-    }
+-
+-    std::array<u8, 32> sha256(prv::Provider *&data, u64 offset, size_t size) {
+-        std::array<u8, 32> result = { 0 };
+-
+-        mbedtls_sha256_context ctx;
+-        mbedtls_sha256_init(&ctx);
+-
+-        mbedtls_sha256_starts(&ctx, false);
+-
+-        processDataByChunks(data, offset, size, std::bind(mbedtls_sha256_update, &ctx, _1, _2));
+-
+-        mbedtls_sha256_finish(&ctx, result.data());
+-
+-        mbedtls_sha256_free(&ctx);
+-
+-        return result;
+-    }
+-
+-    std::array<u8, 32> sha256(const std::vector<u8> &data) {
+-        std::array<u8, 32> result = { 0 };
+-
+-        mbedtls_sha256_context ctx;
+-        mbedtls_sha256_init(&ctx);
+-
+-        mbedtls_sha256_starts(&ctx, false);
+-        mbedtls_sha256_update(&ctx, data.data(), data.size());
+-        mbedtls_sha256_finish(&ctx, result.data());
+-
+-        mbedtls_sha256_free(&ctx);
+-
+-        return result;
+-    }
+-
+-    std::array<u8, 48> sha384(prv::Provider *&data, u64 offset, size_t size) {
+-        std::array<u8, 48> result = { 0 };
+-
+-        mbedtls_sha512_context ctx;
+-        mbedtls_sha512_init(&ctx);
+-
+-        mbedtls_sha512_starts(&ctx, true);
+-
+-        processDataByChunks(data, offset, size, std::bind(mbedtls_sha512_update, &ctx, _1, _2));
+-
+-        mbedtls_sha512_finish(&ctx, result.data());
+-
+-        mbedtls_sha512_free(&ctx);
+-
+-        return result;
+-    }
+-
+-    std::array<u8, 48> sha384(const std::vector<u8> &data) {
+-        std::array<u8, 48> result = { 0 };
+-
+-        mbedtls_sha512_context ctx;
+-        mbedtls_sha512_init(&ctx);
+-
+-        mbedtls_sha512_starts(&ctx, true);
+-        mbedtls_sha512_update(&ctx, data.data(), data.size());
+-        mbedtls_sha512_finish(&ctx, result.data());
+-
+-        mbedtls_sha512_free(&ctx);
+-
+-        return result;
+-    }
+-
+-    std::array<u8, 64> sha512(prv::Provider *&data, u64 offset, size_t size) {
+-        std::array<u8, 64> result = { 0 };
+-
+-        mbedtls_sha512_context ctx;
+-        mbedtls_sha512_init(&ctx);
+-
+-        mbedtls_sha512_starts(&ctx, false);
+-
+-        processDataByChunks(data, offset, size, std::bind(mbedtls_sha512_update, &ctx, _1, _2));
+-
+-        mbedtls_sha512_finish(&ctx, result.data());
+-
+-        mbedtls_sha512_free(&ctx);
+-
+-        return result;
+-    }
+-
+-    std::array<u8, 64> sha512(const std::vector<u8> &data) {
+-        std::array<u8, 64> result = { 0 };
+-
+-        mbedtls_sha512_context ctx;
+-        mbedtls_sha512_init(&ctx);
+-
+-        mbedtls_sha512_starts(&ctx, false);
+-        mbedtls_sha512_update(&ctx, data.data(), data.size());
+-        mbedtls_sha512_finish(&ctx, result.data());
+-
+-        mbedtls_sha512_free(&ctx);
+-
+-        return result;
+-    }
+-
+-
+-    std::vector<u8> decode64(const std::vector<u8> &input) {
+-
+-        size_t written = 0;
+-        mbedtls_base64_decode(nullptr, 0, &written, input.data(), input.size());
+-        std::vector<u8> output(written, 0x00);
+-        if (mbedtls_base64_decode(output.data(), output.size(), &written, input.data(), input.size()))
+-            return {};
+-
+-        output.resize(written);
+-
+-        return output;
+-    }
+-
+-    std::vector<u8> encode64(const std::vector<u8> &input) {
+-
+-        size_t written = 0;
+-        mbedtls_base64_encode(nullptr, 0, &written, input.data(), input.size());
+-
+-        std::vector<u8> output(written, 0x00);
+-        if (mbedtls_base64_encode(output.data(), output.size(), &written, input.data(), input.size()))
+-            return {};
+-
+-        output.resize(written);
+-
+-        return output;
+-    }
+-
+     std::vector<u8> decode16(const std::string &input) {
+-        std::vector<u8> output(input.length() / 2, 0x00);
+-
+-
+-        mbedtls_mpi ctx;
+-        mbedtls_mpi_init(&ctx);
+-
+-        ON_SCOPE_EXIT { mbedtls_mpi_free(&ctx); };
++        if ((input.size() % 2) != 0)
++            return {};
+ 
+-        // Read buffered
+-        constexpr static auto BufferSize = 0x100;
+-        for (size_t offset = 0; offset < input.size(); offset += BufferSize) {
+-            std::string inputPart = input.substr(offset, std::min<size_t>(BufferSize, input.size() - offset));
+-            if (mbedtls_mpi_read_string(&ctx, 16, inputPart.c_str()))
++        const auto decodeNibble = [](char value) -> int {
++            if (value >= '0' && value <= '9')
++                return value - '0';
++            if (value >= 'a' && value <= 'f')
++                return value - 'a' + 10;
++            if (value >= 'A' && value <= 'F')
++                return value - 'A' + 10;
++            return -1;
++        };
++
++        std::vector<u8> output(input.size() / 2);
++        for (size_t index = 0; index < output.size(); ++index) {
++            const auto high = decodeNibble(input[index * 2]);
++            const auto low = decodeNibble(input[index * 2 + 1]);
++            if (high < 0 || low < 0)
+                 return {};
+ 
+-            if (mbedtls_mpi_write_binary(&ctx, output.data() + offset / 2, inputPart.size() / 2))
+-                return {};
++            output[index] = static_cast<u8>((high << 4) | low);
+         }
+ 
+         return output;
+@@ -491,143 +251,4 @@ namespace hex::crypt {
+         return encodeLeb128<i128>(value);
+     }
+ 
+-    static wolv::util::Expected<std::vector<u8>, int> aes(mbedtls_cipher_type_t type, mbedtls_operation_t operation, const std::vector<u8> &key,
+-                   const std::vector<u8> &nonce, const std::vector<u8> &iv, const std::vector<u8> &input, const std::vector<u8> &tag, const std::vector<u8> &aad) {
+-        mbedtls_cipher_context_t ctx;
+-        mbedtls_cipher_init(&ctx);
+-        ON_SCOPE_EXIT { mbedtls_cipher_free(&ctx); };
+-
+-        auto cipherInfo = mbedtls_cipher_info_from_type(type);
+-
+-        if (cipherInfo == nullptr)
+-            return wolv::util::Unexpected(MBEDTLS_ERR_CIPHER_FEATURE_UNAVAILABLE);
+-
+-        int setupResult = mbedtls_cipher_setup(&ctx, cipherInfo);
+-        if (setupResult != 0)
+-            return wolv::util::Unexpected(setupResult);
+-
+-        int setKeyResult = mbedtls_cipher_setkey(&ctx, key.data(), key.size() * 8, operation);
+-        if (setKeyResult != 0)
+-            return wolv::util::Unexpected(setKeyResult);
+-
+-        auto mode = mbedtls_cipher_get_cipher_mode(&ctx);
+-
+-        if (mode == MBEDTLS_MODE_CBC) {
+-            int paddingResult = mbedtls_cipher_set_padding_mode(&ctx, MBEDTLS_PADDING_NONE);
+-            if (paddingResult != 0) {
+-                return wolv::util::Unexpected(paddingResult);
+-            }
+-        }
+-
+-        if (mode == MBEDTLS_MODE_GCM || mode == MBEDTLS_MODE_CCM) {
+-            const auto &aeadIv = mode == MBEDTLS_MODE_GCM ? iv : nonce;
+-            std::vector<u8> authenticatedInput;
+-            authenticatedInput.reserve(input.size() + tag.size());
+-            authenticatedInput.insert(authenticatedInput.end(), input.begin(), input.end());
+-            authenticatedInput.insert(authenticatedInput.end(), tag.begin(), tag.end());
+-
+-            size_t outputSize = input.size();
+-            std::vector<u8> output(outputSize, 0x00);
+-            const auto cryptResult = mbedtls_cipher_auth_decrypt_ext(
+-                &ctx,
+-                aeadIv.data(), aeadIv.size(),
+-                aad.data(), aad.size(),
+-                authenticatedInput.data(), authenticatedInput.size(),
+-                output.data(), output.size(),
+-                &outputSize, tag.size());
+-
+-            if (cryptResult != 0)
+-                return wolv::util::Unexpected(cryptResult);
+-
+-            output.resize(outputSize);
+-            return output;
+-        }
+-
+-        if (input.empty())
+-            return {};
+-
+-        size_t outputSize = input.size() + mbedtls_cipher_get_block_size(&ctx);
+-        std::vector<u8> output(outputSize, 0x00);
+-
+-        int cryptResult = 0;
+-        if (mode == MBEDTLS_MODE_ECB) {
+-            const auto blockSize = static_cast<size_t>(mbedtls_cipher_get_block_size(&ctx));
+-            outputSize = 0;
+-
+-            for (size_t inputOffset = 0; inputOffset < input.size(); inputOffset += blockSize) {
+-                const auto inputSize = std::min(blockSize, input.size() - inputOffset);
+-                size_t blockOutputSize = 0;
+-
+-                cryptResult = mbedtls_cipher_crypt(&ctx, nullptr, 0, input.data() + inputOffset, inputSize, output.data() + outputSize, &blockOutputSize);
+-                if (cryptResult != 0)
+-                    break;
+-
+-                outputSize += blockOutputSize;
+-            }
+-        } else {
+-            cryptResult = mbedtls_cipher_crypt(&ctx, iv.data(), iv.size(), input.data(), input.size(), output.data(), &outputSize);
+-        }
+-
+-        if (cryptResult != 0) {
+-            return wolv::util::Unexpected(cryptResult);
+-        }
+-
+-        output.resize(outputSize);
+-
+-        return output;
+-    }
+-
+-    wolv::util::Expected<std::vector<u8>, int> aesDecrypt(AESMode mode, KeyLength keyLength, const std::vector<u8> &key, const std::vector<u8> &nonce, const std::vector<u8> &iv, const std::vector<u8> &input, const std::vector<u8> &tag, const std::vector<u8> &aad) {
+-        switch (keyLength) {
+-            case KeyLength::Key128Bits:
+-                if (key.size() != 128 / 8)
+-                    return wolv::util::Unexpected(CRYPTO_ERROR_INVALID_KEY_LENGTH);
+-                break;
+-            case KeyLength::Key192Bits:
+-                if (key.size() != 192 / 8)
+-                    return wolv::util::Unexpected(CRYPTO_ERROR_INVALID_KEY_LENGTH);
+-                break;
+-            case KeyLength::Key256Bits:
+-                if (key.size() != 256 / 8)
+-                    return wolv::util::Unexpected(CRYPTO_ERROR_INVALID_KEY_LENGTH);
+-                break;
+-            default:
+-                return wolv::util::Unexpected(CRYPTO_ERROR_INVALID_KEY_LENGTH);
+-        }
+-
+-        mbedtls_cipher_type_t type;
+-        switch (mode) {
+-            case AESMode::ECB:
+-                type = MBEDTLS_CIPHER_AES_128_ECB;
+-                break;
+-            case AESMode::CBC:
+-                type = MBEDTLS_CIPHER_AES_128_CBC;
+-                break;
+-            case AESMode::CFB128:
+-                type = MBEDTLS_CIPHER_AES_128_CFB128;
+-                break;
+-            case AESMode::CTR:
+-                type = MBEDTLS_CIPHER_AES_128_CTR;
+-                break;
+-            case AESMode::GCM:
+-                type = MBEDTLS_CIPHER_AES_128_GCM;
+-                break;
+-            case AESMode::CCM:
+-                type = MBEDTLS_CIPHER_AES_128_CCM;
+-                break;
+-            case AESMode::OFB:
+-                type = MBEDTLS_CIPHER_AES_128_OFB;
+-                break;
+-            case AESMode::XTS:
+-                type = MBEDTLS_CIPHER_AES_128_XTS;
+-                break;
+-            default:
+-                return wolv::util::Unexpected(CRYPTO_ERROR_INVALID_MODE);
+-        }
+-
+-        type = mbedtls_cipher_type_t(type + u8(keyLength));
+-
+-        return aes(type, MBEDTLS_DECRYPT, key, nonce, iv, input, tag, aad);
+-    }
+-
+ }
+diff --git a/lib/libimhex/source/helpers/crypto_mbedtls.cpp b/lib/libimhex/source/helpers/crypto_mbedtls.cpp
+new file mode 100644
+index 000000000..f27498e76
+--- /dev/null
++++ b/lib/libimhex/source/helpers/crypto_mbedtls.cpp
+@@ -0,0 +1,417 @@
++#include <algorithm>
++#include <hex/helpers/crypto.hpp>
++
++#include <hex/providers/provider.hpp>
++
++#include <wolv/utils/guards.hpp>
++#include <wolv/utils/expected.hpp>
++
++#include <mbedtls/version.h>
++#include <mbedtls/base64.h>
++#include <mbedtls/error.h>
++
++#if MBEDTLS_VERSION_MAJOR >= 4
++    // TODO: We'll need to migrate to the new <psa/crypto.h> eventually. For now, just include the old stuff again
++    #define MBEDTLS_DECLARE_PRIVATE_IDENTIFIERS
++    #include <mbedtls/private/md5.h>
++    #include <mbedtls/private/sha1.h>
++    #include <mbedtls/private/sha256.h>
++    #include <mbedtls/private/sha512.h>
++    #include <mbedtls/private/cipher.h>
++#else
++    #include <mbedtls/md5.h>
++    #include <mbedtls/sha1.h>
++    #include <mbedtls/sha256.h>
++    #include <mbedtls/sha512.h>
++    #include <mbedtls/cipher.h>
++#endif
++
++#include <array>
++#include <cstddef>
++
++namespace hex::crypt {
++
++    template<std::invocable<unsigned char *, size_t> Func>
++    void processDataByChunks(prv::Provider *data, u64 offset, size_t size, Func func) {
++        std::array<u8, 512> buffer = { 0 };
++        for (size_t bufferOffset = 0; bufferOffset < size; bufferOffset += buffer.size()) {
++            const auto readSize = std::min(buffer.size(), size - bufferOffset);
++            data->read(offset + bufferOffset, buffer.data(), readSize);
++            func(buffer.data(), readSize);
++        }
++    }
++
++    std::array<u8, 16> md5(prv::Provider *&data, u64 offset, size_t size) {
++        std::array<u8, 16> result = { 0 };
++
++        mbedtls_md5_context ctx;
++        mbedtls_md5_init(&ctx);
++
++        mbedtls_md5_starts(&ctx);
++
++        processDataByChunks(data, offset, size, [&ctx](auto && data, auto && size) { return mbedtls_md5_update(&ctx, data, size); });
++
++        mbedtls_md5_finish(&ctx, result.data());
++
++        mbedtls_md5_free(&ctx);
++
++        return result;
++    }
++
++    std::array<u8, 16> md5(const std::vector<u8> &data) {
++        std::array<u8, 16> result = { 0 };
++
++        mbedtls_md5_context ctx;
++        mbedtls_md5_init(&ctx);
++
++        mbedtls_md5_starts(&ctx);
++        mbedtls_md5_update(&ctx, data.data(), data.size());
++        mbedtls_md5_finish(&ctx, result.data());
++
++        mbedtls_md5_free(&ctx);
++
++        return result;
++    }
++
++    std::array<u8, 20> sha1(prv::Provider *&data, u64 offset, size_t size) {
++        std::array<u8, 20> result = { 0 };
++
++        mbedtls_sha1_context ctx;
++        mbedtls_sha1_init(&ctx);
++
++        mbedtls_sha1_starts(&ctx);
++
++        processDataByChunks(data, offset, size, [&ctx](auto && data, auto && size) { return mbedtls_sha1_update(&ctx, data, size); });
++
++        mbedtls_sha1_finish(&ctx, result.data());
++
++        mbedtls_sha1_free(&ctx);
++
++        return result;
++    }
++
++    std::array<u8, 20> sha1(const std::vector<u8> &data) {
++        std::array<u8, 20> result = { 0 };
++
++        mbedtls_sha1_context ctx;
++        mbedtls_sha1_init(&ctx);
++
++        mbedtls_sha1_starts(&ctx);
++        mbedtls_sha1_update(&ctx, data.data(), data.size());
++        mbedtls_sha1_finish(&ctx, result.data());
++
++        mbedtls_sha1_free(&ctx);
++
++        return result;
++    }
++
++    std::array<u8, 28> sha224(prv::Provider *&data, u64 offset, size_t size) {
++        std::array<u8, 28> result = { 0 };
++
++        mbedtls_sha256_context ctx;
++        mbedtls_sha256_init(&ctx);
++
++        mbedtls_sha256_starts(&ctx, true);
++
++        processDataByChunks(data, offset, size, [&ctx](auto && data, auto && size) { return mbedtls_sha256_update(&ctx, data, size); });
++
++        mbedtls_sha256_finish(&ctx, result.data());
++
++        mbedtls_sha256_free(&ctx);
++
++        return result;
++    }
++
++    std::array<u8, 28> sha224(const std::vector<u8> &data) {
++        std::array<u8, 28> result = { 0 };
++
++        mbedtls_sha256_context ctx;
++        mbedtls_sha256_init(&ctx);
++
++        mbedtls_sha256_starts(&ctx, true);
++        mbedtls_sha256_update(&ctx, data.data(), data.size());
++        mbedtls_sha256_finish(&ctx, result.data());
++
++        mbedtls_sha256_free(&ctx);
++
++        return result;
++    }
++
++    std::array<u8, 32> sha256(prv::Provider *&data, u64 offset, size_t size) {
++        std::array<u8, 32> result = { 0 };
++
++        mbedtls_sha256_context ctx;
++        mbedtls_sha256_init(&ctx);
++
++        mbedtls_sha256_starts(&ctx, false);
++
++        processDataByChunks(data, offset, size, [&ctx](auto && data, auto && size) { return mbedtls_sha256_update(&ctx, data, size); });
++
++        mbedtls_sha256_finish(&ctx, result.data());
++
++        mbedtls_sha256_free(&ctx);
++
++        return result;
++    }
++
++    std::array<u8, 32> sha256(const std::vector<u8> &data) {
++        std::array<u8, 32> result = { 0 };
++
++        mbedtls_sha256_context ctx;
++        mbedtls_sha256_init(&ctx);
++
++        mbedtls_sha256_starts(&ctx, false);
++        mbedtls_sha256_update(&ctx, data.data(), data.size());
++        mbedtls_sha256_finish(&ctx, result.data());
++
++        mbedtls_sha256_free(&ctx);
++
++        return result;
++    }
++
++    std::array<u8, 48> sha384(prv::Provider *&data, u64 offset, size_t size) {
++        std::array<u8, 48> result = { 0 };
++
++        mbedtls_sha512_context ctx;
++        mbedtls_sha512_init(&ctx);
++
++        mbedtls_sha512_starts(&ctx, true);
++
++        processDataByChunks(data, offset, size, [&ctx](auto && data, auto && size) { return mbedtls_sha512_update(&ctx, data, size); });
++
++        mbedtls_sha512_finish(&ctx, result.data());
++
++        mbedtls_sha512_free(&ctx);
++
++        return result;
++    }
++
++    std::array<u8, 48> sha384(const std::vector<u8> &data) {
++        std::array<u8, 48> result = { 0 };
++
++        mbedtls_sha512_context ctx;
++        mbedtls_sha512_init(&ctx);
++
++        mbedtls_sha512_starts(&ctx, true);
++        mbedtls_sha512_update(&ctx, data.data(), data.size());
++        mbedtls_sha512_finish(&ctx, result.data());
++
++        mbedtls_sha512_free(&ctx);
++
++        return result;
++    }
++
++    std::array<u8, 64> sha512(prv::Provider *&data, u64 offset, size_t size) {
++        std::array<u8, 64> result = { 0 };
++
++        mbedtls_sha512_context ctx;
++        mbedtls_sha512_init(&ctx);
++
++        mbedtls_sha512_starts(&ctx, false);
++
++        processDataByChunks(data, offset, size, [&ctx](auto && data, auto && size) { return mbedtls_sha512_update(&ctx, data, size); });
++
++        mbedtls_sha512_finish(&ctx, result.data());
++
++        mbedtls_sha512_free(&ctx);
++
++        return result;
++    }
++
++    std::array<u8, 64> sha512(const std::vector<u8> &data) {
++        std::array<u8, 64> result = { 0 };
++
++        mbedtls_sha512_context ctx;
++        mbedtls_sha512_init(&ctx);
++
++        mbedtls_sha512_starts(&ctx, false);
++        mbedtls_sha512_update(&ctx, data.data(), data.size());
++        mbedtls_sha512_finish(&ctx, result.data());
++
++        mbedtls_sha512_free(&ctx);
++
++        return result;
++    }
++
++
++    std::vector<u8> decode64(const std::vector<u8> &input) {
++
++        size_t written = 0;
++        mbedtls_base64_decode(nullptr, 0, &written, input.data(), input.size());
++        std::vector<u8> output(written, 0x00);
++        if (mbedtls_base64_decode(output.data(), output.size(), &written, input.data(), input.size()))
++            return {};
++
++        output.resize(written);
++
++        return output;
++    }
++
++    std::vector<u8> encode64(const std::vector<u8> &input) {
++
++        size_t written = 0;
++        mbedtls_base64_encode(nullptr, 0, &written, input.data(), input.size());
++
++        std::vector<u8> output(written, 0x00);
++        if (mbedtls_base64_encode(output.data(), output.size(), &written, input.data(), input.size()))
++            return {};
++
++        output.resize(written);
++
++        return output;
++    }
++
++    std::string getErrorString(int error) {
++        switch (error) {
++            case CRYPTO_ERROR_INVALID_KEY_LENGTH:
++                return "Invalid key length";
++            case CRYPTO_ERROR_INVALID_MODE:
++                return "Invalid mode";
++            default: {
++                std::array<char, 128> buffer = { 0 };
++                mbedtls_strerror(error, buffer.data(), buffer.size());
++                return buffer.data();
++            }
++        }
++    }
++
++    static wolv::util::Expected<std::vector<u8>, int> aes(mbedtls_cipher_type_t type, mbedtls_operation_t operation, const std::vector<u8> &key,
++                   const std::vector<u8> &nonce, const std::vector<u8> &iv, const std::vector<u8> &input, const std::vector<u8> &tag, const std::vector<u8> &aad) {
++        mbedtls_cipher_context_t ctx;
++        mbedtls_cipher_init(&ctx);
++        ON_SCOPE_EXIT { mbedtls_cipher_free(&ctx); };
++
++        auto cipherInfo = mbedtls_cipher_info_from_type(type);
++
++        if (cipherInfo == nullptr)
++            return wolv::util::Unexpected(MBEDTLS_ERR_CIPHER_FEATURE_UNAVAILABLE);
++
++        int setupResult = mbedtls_cipher_setup(&ctx, cipherInfo);
++        if (setupResult != 0)
++            return wolv::util::Unexpected(setupResult);
++
++        int setKeyResult = mbedtls_cipher_setkey(&ctx, key.data(), key.size() * 8, operation);
++        if (setKeyResult != 0)
++            return wolv::util::Unexpected(setKeyResult);
++
++        auto mode = mbedtls_cipher_get_cipher_mode(&ctx);
++
++        if (mode == MBEDTLS_MODE_CBC) {
++            int paddingResult = mbedtls_cipher_set_padding_mode(&ctx, MBEDTLS_PADDING_NONE);
++            if (paddingResult != 0) {
++                return wolv::util::Unexpected(paddingResult);
++            }
++        }
++
++        if (mode == MBEDTLS_MODE_GCM || mode == MBEDTLS_MODE_CCM) {
++            const auto &aeadIv = mode == MBEDTLS_MODE_GCM ? iv : nonce;
++            std::vector<u8> authenticatedInput;
++            authenticatedInput.reserve(input.size() + tag.size());
++            authenticatedInput.insert(authenticatedInput.end(), input.begin(), input.end());
++            authenticatedInput.insert(authenticatedInput.end(), tag.begin(), tag.end());
++
++            size_t outputSize = input.size();
++            std::vector<u8> output(outputSize, 0x00);
++            const auto cryptResult = mbedtls_cipher_auth_decrypt_ext(
++                &ctx,
++                aeadIv.data(), aeadIv.size(),
++                aad.data(), aad.size(),
++                authenticatedInput.data(), authenticatedInput.size(),
++                output.data(), output.size(),
++                &outputSize, tag.size());
++
++            if (cryptResult != 0)
++                return wolv::util::Unexpected(cryptResult);
++
++            output.resize(outputSize);
++            return output;
++        }
++
++        if (input.empty())
++            return {};
++
++        size_t outputSize = input.size() + mbedtls_cipher_get_block_size(&ctx);
++        std::vector<u8> output(outputSize, 0x00);
++
++        int cryptResult = 0;
++        if (mode == MBEDTLS_MODE_ECB) {
++            const auto blockSize = static_cast<size_t>(mbedtls_cipher_get_block_size(&ctx));
++            outputSize = 0;
++
++            for (size_t inputOffset = 0; inputOffset < input.size(); inputOffset += blockSize) {
++                const auto inputSize = std::min(blockSize, input.size() - inputOffset);
++                size_t blockOutputSize = 0;
++
++                cryptResult = mbedtls_cipher_crypt(&ctx, nullptr, 0, input.data() + inputOffset, inputSize, output.data() + outputSize, &blockOutputSize);
++                if (cryptResult != 0)
++                    break;
++
++                outputSize += blockOutputSize;
++            }
++        } else {
++            cryptResult = mbedtls_cipher_crypt(&ctx, iv.data(), iv.size(), input.data(), input.size(), output.data(), &outputSize);
++        }
++
++        if (cryptResult != 0) {
++            return wolv::util::Unexpected(cryptResult);
++        }
++
++        output.resize(outputSize);
++
++        return output;
++    }
++
++    wolv::util::Expected<std::vector<u8>, int> aesDecrypt(AESMode mode, KeyLength keyLength, const std::vector<u8> &key, const std::vector<u8> &nonce, const std::vector<u8> &iv, const std::vector<u8> &input, const std::vector<u8> &tag, const std::vector<u8> &aad) {
++        switch (keyLength) {
++            case KeyLength::Key128Bits:
++                if (key.size() != 128 / 8)
++                    return wolv::util::Unexpected(CRYPTO_ERROR_INVALID_KEY_LENGTH);
++                break;
++            case KeyLength::Key192Bits:
++                if (key.size() != 192 / 8)
++                    return wolv::util::Unexpected(CRYPTO_ERROR_INVALID_KEY_LENGTH);
++                break;
++            case KeyLength::Key256Bits:
++                if (key.size() != 256 / 8)
++                    return wolv::util::Unexpected(CRYPTO_ERROR_INVALID_KEY_LENGTH);
++                break;
++            default:
++                return wolv::util::Unexpected(CRYPTO_ERROR_INVALID_KEY_LENGTH);
++        }
++
++        mbedtls_cipher_type_t type;
++        switch (mode) {
++            case AESMode::ECB:
++                type = MBEDTLS_CIPHER_AES_128_ECB;
++                break;
++            case AESMode::CBC:
++                type = MBEDTLS_CIPHER_AES_128_CBC;
++                break;
++            case AESMode::CFB128:
++                type = MBEDTLS_CIPHER_AES_128_CFB128;
++                break;
++            case AESMode::CTR:
++                type = MBEDTLS_CIPHER_AES_128_CTR;
++                break;
++            case AESMode::GCM:
++                type = MBEDTLS_CIPHER_AES_128_GCM;
++                break;
++            case AESMode::CCM:
++                type = MBEDTLS_CIPHER_AES_128_CCM;
++                break;
++            case AESMode::OFB:
++                type = MBEDTLS_CIPHER_AES_128_OFB;
++                break;
++            case AESMode::XTS:
++                type = MBEDTLS_CIPHER_AES_128_XTS;
++                break;
++            default:
++                return wolv::util::Unexpected(CRYPTO_ERROR_INVALID_MODE);
++        }
++
++        type = mbedtls_cipher_type_t(type + u8(keyLength));
++
++        return aes(type, MBEDTLS_DECRYPT, key, nonce, iv, input, tag, aad);
++    }
++
++}
+diff --git a/lib/libimhex/source/helpers/crypto_nettle.cpp b/lib/libimhex/source/helpers/crypto_nettle.cpp
+new file mode 100644
+index 000000000..766a2ff0e
+--- /dev/null
++++ b/lib/libimhex/source/helpers/crypto_nettle.cpp
+@@ -0,0 +1,334 @@
++#include <hex/helpers/crypto.hpp>
++
++#include <hex/providers/provider.hpp>
++
++#include <nettle/aes.h>
++#include <nettle/base64.h>
++#include <nettle/cbc.h>
++#include <nettle/ccm.h>
++#include <nettle/cfb.h>
++#include <nettle/ctr.h>
++#include <nettle/gcm.h>
++#include <nettle/md5.h>
++#include <nettle/memops.h>
++#include <nettle/sha1.h>
++#include <nettle/sha2.h>
++#include <nettle/version.h>
++
++#include <algorithm>
++#include <array>
++#include <concepts>
++
++namespace hex::crypt {
++
++    template<std::invocable<unsigned char *, size_t> Func>
++    void processHashDataByChunks(prv::Provider *data, u64 offset, size_t size, Func func) {
++        std::array<u8, 512> buffer = { 0 };
++        for (size_t bufferOffset = 0; bufferOffset < size; bufferOffset += buffer.size()) {
++            const auto readSize = std::min(buffer.size(), size - bufferOffset);
++            data->read(offset + bufferOffset, buffer.data(), readSize);
++            func(buffer.data(), readSize);
++        }
++    }
++
++    template<size_t ResultSize, typename Context, auto Init, auto Update, auto Digest>
++    std::array<u8, ResultSize> hashProvider(prv::Provider *data, u64 offset, size_t size) {
++        std::array<u8, ResultSize> result = { 0 };
++        Context context;
++        Init(&context);
++        processHashDataByChunks(data, offset, size, [&](const auto *buffer, auto bufferSize) {
++            Update(&context, bufferSize, buffer);
++        });
++#if NETTLE_VERSION_MAJOR >= 4
++        Digest(&context, result.data());
++#else
++        Digest(&context, result.size(), result.data());
++#endif
++        return result;
++    }
++
++    template<size_t ResultSize, typename Context, auto Init, auto Update, auto Digest>
++    std::array<u8, ResultSize> hashVector(const std::vector<u8> &data) {
++        std::array<u8, ResultSize> result = { 0 };
++        Context context;
++        Init(&context);
++        if (!data.empty())
++            Update(&context, data.size(), data.data());
++#if NETTLE_VERSION_MAJOR >= 4
++        Digest(&context, result.data());
++#else
++        Digest(&context, result.size(), result.data());
++#endif
++        return result;
++    }
++
++    std::array<u8, 16> md5(prv::Provider *&data, u64 offset, size_t size) {
++        return hashProvider<16, md5_ctx, md5_init, md5_update, md5_digest>(data, offset, size);
++    }
++
++    std::array<u8, 16> md5(const std::vector<u8> &data) {
++        return hashVector<16, md5_ctx, md5_init, md5_update, md5_digest>(data);
++    }
++
++    std::array<u8, 20> sha1(prv::Provider *&data, u64 offset, size_t size) {
++        return hashProvider<20, sha1_ctx, sha1_init, sha1_update, sha1_digest>(data, offset, size);
++    }
++
++    std::array<u8, 20> sha1(const std::vector<u8> &data) {
++        return hashVector<20, sha1_ctx, sha1_init, sha1_update, sha1_digest>(data);
++    }
++
++    std::array<u8, 28> sha224(prv::Provider *&data, u64 offset, size_t size) {
++        return hashProvider<28, sha224_ctx, sha224_init, sha224_update, sha224_digest>(data, offset, size);
++    }
++
++    std::array<u8, 28> sha224(const std::vector<u8> &data) {
++        return hashVector<28, sha224_ctx, sha224_init, sha224_update, sha224_digest>(data);
++    }
++
++    std::array<u8, 32> sha256(prv::Provider *&data, u64 offset, size_t size) {
++        return hashProvider<32, sha256_ctx, sha256_init, sha256_update, sha256_digest>(data, offset, size);
++    }
++
++    std::array<u8, 32> sha256(const std::vector<u8> &data) {
++        return hashVector<32, sha256_ctx, sha256_init, sha256_update, sha256_digest>(data);
++    }
++
++    std::array<u8, 48> sha384(prv::Provider *&data, u64 offset, size_t size) {
++        return hashProvider<48, sha384_ctx, sha384_init, sha384_update, sha384_digest>(data, offset, size);
++    }
++
++    std::array<u8, 48> sha384(const std::vector<u8> &data) {
++        return hashVector<48, sha384_ctx, sha384_init, sha384_update, sha384_digest>(data);
++    }
++
++    std::array<u8, 64> sha512(prv::Provider *&data, u64 offset, size_t size) {
++        return hashProvider<64, sha512_ctx, sha512_init, sha512_update, sha512_digest>(data, offset, size);
++    }
++
++    std::array<u8, 64> sha512(const std::vector<u8> &data) {
++        return hashVector<64, sha512_ctx, sha512_init, sha512_update, sha512_digest>(data);
++    }
++
++    std::vector<u8> decode64(const std::vector<u8> &input) {
++        if (input.empty())
++            return {};
++
++        base64_decode_ctx context;
++        base64_decode_init(&context);
++
++        std::vector<u8> output(BASE64_DECODE_LENGTH(input.size()));
++        size_t outputSize = output.size();
++        if (base64_decode_update(&context, &outputSize, output.data(), input.size(), reinterpret_cast<const char *>(input.data())) == 0 ||
++            base64_decode_final(&context) == 0)
++            return {};
++
++        output.resize(outputSize);
++        return output;
++    }
++
++    std::vector<u8> encode64(const std::vector<u8> &input) {
++        std::vector<u8> output(BASE64_ENCODE_RAW_LENGTH(input.size()));
++        if (!input.empty())
++            base64_encode_raw(reinterpret_cast<char *>(output.data()), input.size(), input.data());
++        return output;
++    }
++
++    std::string getErrorString(int error) {
++        switch (error) {
++            case CRYPTO_ERROR_INVALID_KEY_LENGTH:       return "Invalid key length";
++            case CRYPTO_ERROR_INVALID_MODE:             return "Invalid mode";
++            case CRYPTO_ERROR_INVALID_INPUT:            return "Invalid input";
++            case CRYPTO_ERROR_UNSUPPORTED_MODE:         return "Unsupported mode";
++            case CRYPTO_ERROR_AUTHENTICATION_FAILED:    return "Authentication failed";
++            default:                                    return "Unknown crypto error";
++        }
++    }
++
++    static bool isValidCcmMessageLength(size_t nonceSize, size_t inputSize) {
++        const auto lengthSize = 15 - nonceSize;
++        if (lengthSize >= sizeof(size_t))
++            return true;
++
++        return inputSize < (size_t(1) << (lengthSize * 8));
++    }
++
++    static int validateAesParameters(AESMode mode, KeyLength keyLength, const std::vector<u8> &key,
++                                     const std::vector<u8> &nonce, const std::vector<u8> &iv,
++                                     const std::vector<u8> &input, const std::vector<u8> &tag) {
++        size_t expectedKeySize = 0;
++        switch (keyLength) {
++            case KeyLength::Key128Bits: expectedKeySize = 16; break;
++            case KeyLength::Key192Bits: expectedKeySize = 24; break;
++            case KeyLength::Key256Bits: expectedKeySize = 32; break;
++            default: return CRYPTO_ERROR_INVALID_KEY_LENGTH;
++        }
++
++        if (key.size() != expectedKeySize)
++            return CRYPTO_ERROR_INVALID_KEY_LENGTH;
++
++        switch (mode) {
++            case AESMode::ECB:
++                if ((input.size() % AES_BLOCK_SIZE) != 0)
++                    return CRYPTO_ERROR_INVALID_INPUT;
++                break;
++            case AESMode::CBC:
++                if (iv.size() != AES_BLOCK_SIZE || (input.size() % AES_BLOCK_SIZE) != 0)
++                    return CRYPTO_ERROR_INVALID_INPUT;
++                break;
++            case AESMode::CFB128:
++            case AESMode::CTR:
++            case AESMode::OFB:
++                if (iv.size() != AES_BLOCK_SIZE)
++                    return CRYPTO_ERROR_INVALID_INPUT;
++                break;
++            case AESMode::GCM:
++                if (iv.empty() || tag.size() < 4 || tag.size() > GCM_DIGEST_SIZE)
++                    return CRYPTO_ERROR_INVALID_INPUT;
++                break;
++            case AESMode::CCM:
++                if (nonce.size() < 7 || nonce.size() > 13 || tag.size() < 4 || tag.size() > CCM_DIGEST_SIZE ||
++                    (tag.size() % 2) != 0 || !isValidCcmMessageLength(nonce.size(), input.size()))
++                    return CRYPTO_ERROR_INVALID_INPUT;
++                break;
++            case AESMode::XTS:
++                return CRYPTO_ERROR_UNSUPPORTED_MODE;
++            default:
++                return CRYPTO_ERROR_INVALID_MODE;
++        }
++
++        return 0;
++    }
++
++    template<typename Context, auto SetKey, auto SetIv, auto Update, auto Decrypt, auto Digest>
++    static wolv::util::Expected<std::vector<u8>, int> decryptGcm(const std::vector<u8> &key, const std::vector<u8> &iv,
++                                                                 const std::vector<u8> &input, const std::vector<u8> &tag,
++                                                                 const std::vector<u8> &aad) {
++        Context context;
++        SetKey(&context, key.data());
++        SetIv(&context, iv.size(), iv.data());
++        if (!aad.empty())
++            Update(&context, aad.size(), aad.data());
++
++        std::vector<u8> output(input.size());
++        if (!input.empty())
++            Decrypt(&context, input.size(), output.data(), input.data());
++
++        std::array<u8, GCM_DIGEST_SIZE> actualTag = { 0 };
++#if NETTLE_VERSION_MAJOR >= 4
++        Digest(&context, actualTag.data());
++#else
++        Digest(&context, tag.size(), actualTag.data());
++#endif
++        if (memeql_sec(actualTag.data(), tag.data(), tag.size()) == 0)
++            return wolv::util::Unexpected(CRYPTO_ERROR_AUTHENTICATION_FAILED);
++
++        return output;
++    }
++
++    template<typename Context, auto SetEncryptKey, auto Encrypt>
++    static wolv::util::Expected<std::vector<u8>, int> decryptCcm(const std::vector<u8> &key, const std::vector<u8> &nonce,
++                                                                 const std::vector<u8> &input, const std::vector<u8> &tag,
++                                                                 const std::vector<u8> &aad) {
++        Context context;
++        SetEncryptKey(&context, key.data());
++
++        std::vector<u8> authenticatedInput;
++        authenticatedInput.reserve(input.size() + tag.size());
++        authenticatedInput.insert(authenticatedInput.end(), input.begin(), input.end());
++        authenticatedInput.insert(authenticatedInput.end(), tag.begin(), tag.end());
++
++        std::vector<u8> output(input.size());
++        const auto result = ccm_decrypt_message(
++            &context, reinterpret_cast<nettle_cipher_func *>(Encrypt),
++            nonce.size(), nonce.data(),
++            aad.size(), aad.data(),
++            tag.size(), input.size(), output.data(), authenticatedInput.data());
++        if (result == 0)
++            return wolv::util::Unexpected(CRYPTO_ERROR_AUTHENTICATION_FAILED);
++
++        return output;
++    }
++
++    template<typename Context, auto SetEncryptKey, auto SetDecryptKey, auto Encrypt, auto Decrypt>
++    static wolv::util::Expected<std::vector<u8>, int> decryptAes(AESMode mode, const std::vector<u8> &key,
++                                                                 const std::vector<u8> &nonce, const std::vector<u8> &iv,
++                                                                 const std::vector<u8> &input, const std::vector<u8> &tag,
++                                                                 const std::vector<u8> &aad) {
++        if (mode == AESMode::GCM) {
++            if constexpr (std::same_as<Context, aes128_ctx>)
++                return decryptGcm<gcm_aes128_ctx, gcm_aes128_set_key, gcm_aes128_set_iv, gcm_aes128_update, gcm_aes128_decrypt, gcm_aes128_digest>(key, iv, input, tag, aad);
++            else if constexpr (std::same_as<Context, aes192_ctx>)
++                return decryptGcm<gcm_aes192_ctx, gcm_aes192_set_key, gcm_aes192_set_iv, gcm_aes192_update, gcm_aes192_decrypt, gcm_aes192_digest>(key, iv, input, tag, aad);
++            else
++                return decryptGcm<gcm_aes256_ctx, gcm_aes256_set_key, gcm_aes256_set_iv, gcm_aes256_update, gcm_aes256_decrypt, gcm_aes256_digest>(key, iv, input, tag, aad);
++        }
++
++        if (mode == AESMode::CCM)
++            return decryptCcm<Context, SetEncryptKey, Encrypt>(key, nonce, input, tag, aad);
++
++        Context context;
++        std::vector<u8> output(input.size());
++
++        if (mode == AESMode::ECB) {
++            SetDecryptKey(&context, key.data());
++            if (!input.empty())
++                Decrypt(&context, input.size(), output.data(), input.data());
++            return output;
++        }
++
++        SetEncryptKey(&context, key.data());
++        auto mutableIv = std::array<u8, AES_BLOCK_SIZE>();
++        std::copy(iv.begin(), iv.end(), mutableIv.begin());
++
++        auto *encryptFunction = reinterpret_cast<nettle_cipher_func *>(Encrypt);
++        switch (mode) {
++            case AESMode::CBC:
++                SetDecryptKey(&context, key.data());
++                if (!input.empty())
++                    cbc_decrypt(&context, reinterpret_cast<nettle_cipher_func *>(Decrypt), AES_BLOCK_SIZE, mutableIv.data(), input.size(), output.data(), input.data());
++                break;
++            case AESMode::CFB128:
++                if (!input.empty())
++                    cfb_decrypt(&context, encryptFunction, AES_BLOCK_SIZE, mutableIv.data(), input.size(), output.data(), input.data());
++                break;
++            case AESMode::CTR:
++                if (!input.empty())
++                    ctr_crypt(&context, encryptFunction, AES_BLOCK_SIZE, mutableIv.data(), input.size(), output.data(), input.data());
++                break;
++            case AESMode::OFB: {
++                std::array<u8, AES_BLOCK_SIZE> feedback = mutableIv;
++                std::array<u8, AES_BLOCK_SIZE> stream = { 0 };
++                for (size_t offset = 0; offset < input.size(); offset += AES_BLOCK_SIZE) {
++                    Encrypt(&context, AES_BLOCK_SIZE, stream.data(), feedback.data());
++                    feedback = stream;
++                    const auto blockSize = std::min<size_t>(AES_BLOCK_SIZE, input.size() - offset);
++                    for (size_t index = 0; index < blockSize; ++index)
++                        output[offset + index] = input[offset + index] ^ stream[index];
++                }
++                break;
++            }
++            default:
++                return wolv::util::Unexpected(CRYPTO_ERROR_INVALID_MODE);
++        }
++
++        return output;
++    }
++
++    wolv::util::Expected<std::vector<u8>, int> aesDecrypt(AESMode mode, KeyLength keyLength, const std::vector<u8> &key, const std::vector<u8> &nonce, const std::vector<u8> &iv, const std::vector<u8> &input, const std::vector<u8> &tag, const std::vector<u8> &aad) {
++        if (const auto validationResult = validateAesParameters(mode, keyLength, key, nonce, iv, input, tag); validationResult != 0)
++            return wolv::util::Unexpected(validationResult);
++
++        switch (keyLength) {
++            case KeyLength::Key128Bits:
++                return decryptAes<aes128_ctx, aes128_set_encrypt_key, aes128_set_decrypt_key, aes128_encrypt, aes128_decrypt>(mode, key, nonce, iv, input, tag, aad);
++            case KeyLength::Key192Bits:
++                return decryptAes<aes192_ctx, aes192_set_encrypt_key, aes192_set_decrypt_key, aes192_encrypt, aes192_decrypt>(mode, key, nonce, iv, input, tag, aad);
++            case KeyLength::Key256Bits:
++                return decryptAes<aes256_ctx, aes256_set_encrypt_key, aes256_set_decrypt_key, aes256_encrypt, aes256_decrypt>(mode, key, nonce, iv, input, tag, aad);
++            default:
++                return wolv::util::Unexpected(CRYPTO_ERROR_INVALID_KEY_LENGTH);
++        }
++    }
++
++}
+diff --git a/lib/third_party/yara/CMakeLists.txt b/lib/third_party/yara/CMakeLists.txt
+index cb70e7f29..623c0ad18 100644
+--- a/lib/third_party/yara/CMakeLists.txt
++++ b/lib/third_party/yara/CMakeLists.txt
+@@ -33,7 +33,7 @@ set(LIBYARA_INCLUDES
+         ${LIBYARA_SOURCE_PATH}/include/yara/threading.h
+         ${LIBYARA_SOURCE_PATH}/include/yara/types.h
+         ${LIBYARA_SOURCE_PATH}/include/yara/utils.h
+-        ${LIBYARA_SOURCE_PATH}/crypto.h
++        ${CMAKE_CURRENT_SOURCE_DIR}/crypto.h
+         ${LIBYARA_SOURCE_PATH}/tlshc/tlsh_impl.h
+         ${LIBYARA_SOURCE_PATH}/tlshc/tlsh_util.h
+         )
+@@ -102,17 +102,23 @@ set(LIBYARA_MODULES
+         ${LIBYARA_SOURCE_PATH}/modules/time/time.c
+ )
+ 
+-find_package(mbedTLS 2.26.0 REQUIRED)
+-
+ add_library(libyara STATIC ${LIBYARA_SOURCE} ${LIBYARA_INCLUDES} ${LIBYARA_MODULES})
+ 
+-# Add mbedtls crypto wrappers
+ target_compile_definitions(libyara PRIVATE
+-        HAVE_MBEDTLS
+         USE_NO_PROC BUCKETS_256 CHECKSUM_3B
+         HASH_MODULE DOTNET_MODULE MAGIC_MODULE MACHO_MODULE DEX_MODULE
+ )
+ 
++if (CRYPTO_BACKEND STREQUAL "mbedtls")
++    target_compile_definitions(libyara PRIVATE HAVE_MBEDTLS)
++    target_include_directories(libyara PRIVATE ${MBEDTLS_INCLUDE_DIR})
++    target_link_directories(libyara PRIVATE ${MBEDTLS_LIBRARY_DIR})
++    set(LIBYARA_CRYPTO_LIBRARY ${MBEDTLS_LIBRARIES})
++else ()
++    target_compile_definitions(libyara PRIVATE HAVE_NETTLE)
++    set(LIBYARA_CRYPTO_LIBRARY Nettle::Nettle)
++endif ()
++
+ if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+     target_compile_options(libyara PRIVATE -Wno-shift-count-overflow -Wno-stringop-overflow)
+ elseif (CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+@@ -124,15 +130,13 @@ endif ()
+ target_include_directories(
+         libyara
+         PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/yara> $<BUILD_INTERFACE:${LIBYARA_SOURCE_PATH}/include>
+-        PRIVATE ${LIBYARA_SOURCE_PATH} ${MBEDTLS_INCLUDE_DIR}
++        PRIVATE ${LIBYARA_SOURCE_PATH}
+ )
+ 
+-target_link_directories(libyara PRIVATE ${MBEDTLS_LIBRARY_DIR})
+-
+ if (UNIX)
+-    target_link_libraries(libyara PRIVATE magic ${MBEDTLS_LIBRARIES} pthread)
++    target_link_libraries(libyara PRIVATE magic ${LIBYARA_CRYPTO_LIBRARY} pthread)
+ else ()
+-    target_link_libraries(libyara PRIVATE magic ${MBEDTLS_LIBRARIES})
++    target_link_libraries(libyara PRIVATE magic ${LIBYARA_CRYPTO_LIBRARY})
+ endif ()
+ 
+ include(GNUInstallDirs)
+diff --git a/lib/third_party/yara/crypto.h b/lib/third_party/yara/crypto.h
+index 4d2992029..ef9256593 100644
+--- a/lib/third_party/yara/crypto.h
++++ b/lib/third_party/yara/crypto.h
+@@ -163,6 +163,39 @@ typedef mbedtls_sha256_context yr_sha256_ctx;
+ 
+ #endif
+ 
++#define HAVE_COMMONCRYPTO_COMMONCRYPTO_H
++#elif defined(HAVE_NETTLE)
++
++#include <nettle/md5.h>
++#include <nettle/sha1.h>
++#include <nettle/sha2.h>
++#include <nettle/version.h>
++
++typedef struct md5_ctx yr_md5_ctx;
++typedef struct sha1_ctx yr_sha1_ctx;
++typedef struct sha256_ctx yr_sha256_ctx;
++
++#define yr_md5_init(ctx)                    md5_init(ctx)
++#define yr_md5_update(ctx, data, len)       md5_update(ctx, len, data)
++#define yr_sha1_init(ctx)                   sha1_init(ctx)
++#define yr_sha1_update(ctx, data, len)      sha1_update(ctx, len, data)
++#define yr_sha256_init(ctx)                 sha256_init(ctx)
++#define yr_sha256_update(ctx, data, len)    sha256_update(ctx, len, data)
++
++#if NETTLE_VERSION_MAJOR >= 4
++
++#define yr_md5_final(digest, ctx)           md5_digest(ctx, digest)
++#define yr_sha1_final(digest, ctx)          sha1_digest(ctx, digest)
++#define yr_sha256_final(digest, ctx)        sha256_digest(ctx, digest)
++
++#else
++
++#define yr_md5_final(digest, ctx)           md5_digest(ctx, YR_MD5_LEN, digest)
++#define yr_sha1_final(digest, ctx)          sha1_digest(ctx, YR_SHA1_LEN, digest)
++#define yr_sha256_final(digest, ctx)        sha256_digest(ctx, YR_SHA256_LEN, digest)
++
++#endif
++
+ #define HAVE_COMMONCRYPTO_COMMONCRYPTO_H
+ #endif
+ 
+diff --git a/plugins/builtin/source/content/data_processor_nodes/decode_nodes.cpp b/plugins/builtin/source/content/data_processor_nodes/decode_nodes.cpp
+index 0f7082f89..12ff747c4 100644
+--- a/plugins/builtin/source/content/data_processor_nodes/decode_nodes.cpp
++++ b/plugins/builtin/source/content/data_processor_nodes/decode_nodes.cpp
+@@ -4,7 +4,6 @@
+ #include <hex/helpers/scaling.hpp>
+ #include <hex/helpers/crypto.hpp>
+ #include <hex/data_processor/node.hpp>
+-#include <mbedtls/error.h>
+ 
+ #include <nlohmann/json.hpp>
+ 
+@@ -64,20 +63,8 @@ namespace hex::plugin::builtin {
+                 : empty;
+ 
+             auto output = crypt::aesDecrypt(mode, keyLength, key, nonce, iv, input, tag, aad);
+-            if (!output) {
+-                switch (output.error()) {
+-                    case CRYPTO_ERROR_INVALID_KEY_LENGTH:
+-                        throwNodeError("Invalid key length");
+-                    case CRYPTO_ERROR_INVALID_MODE:
+-                        throwNodeError("Invalid mode");
+-                    default: {
+-                        std::array<char, 128> errorBuffer = { 0 };
+-                        mbedtls_strerror(output.error(), errorBuffer.data(), errorBuffer.size());
+-
+-                        throwNodeError(std::string(errorBuffer.data()));
+-                    }
+-                }
+-            }
++            if (!output)
++                throwNodeError(crypt::getErrorString(output.error()));
+ 
+             this->setBufferOnOutput(4, output.value());
+         }
+diff --git a/plugins/builtin/source/content/views/view_about.cpp b/plugins/builtin/source/content/views/view_about.cpp
+index 7fd31c660..d90a6290e 100644
+--- a/plugins/builtin/source/content/views/view_about.cpp
++++ b/plugins/builtin/source/content/views/view_about.cpp
+@@ -344,30 +344,31 @@ namespace hex::plugin::builtin {
+         };
+ 
+         constexpr static std::array ThirdPartyLibraries = {
+-            ExternalResource { "json", "nlohmann", "https://github.com/nlohmann/json" },
+-            ExternalResource { "fmt", "fmtlib", "https://github.com/fmtlib/fmt" },
+-            ExternalResource { "nativefiledialog-extended", "btzy", "https://github.com/btzy/nativefiledialog-extended" },
+-            ExternalResource { "xdgpp", "danyspin97", "https://sr.ht/~danyspin97/xdgpp" },
+-            ExternalResource { "capstone", "aquynh", "https://github.com/aquynh/capstone" },
+-            ExternalResource { "microtar", "rxi", "https://github.com/rxi/microtar" },
+-            ExternalResource { "yara", "VirusTotal", "https://github.com/VirusTotal/yara" },
+-            ExternalResource { "edlib", "Martinsos", "https://github.com/Martinsos/edlib" },
+-            ExternalResource { "HashLibPlus", "ron4fun", "https://github.com/ron4fun/HashLibPlus" },
+-            ExternalResource { "miniaudio", "mackron", "https://github.com/mackron/miniaudio" },
+-            ExternalResource { "freetype", "freetype", "https://gitlab.freedesktop.org/freetype/freetype" },
+-            ExternalResource { "mbedTLS", "ARMmbed", "https://github.com/ARMmbed/mbedtls" },
+-            ExternalResource { "curl", "curl", "https://github.com/curl/curl" },
+-            ExternalResource { "file", "file", "https://github.com/file/file" },
+-            ExternalResource { "glfw", "glfw", "https://github.com/glfw/glfw" },
+-            ExternalResource { "llvm", "LLVM Maintainers", "https://github.com/llvm/llvm-project" },
+-            ExternalResource { "Boost.Regex", "John Maddock", "https://github.com/boostorg/regex" },
+-            ExternalResource { "md4c", "mity", "https://github.com/mity/md4c" },
+-            ExternalResource { "lunasvg", "sammycage", "https://github.com/sammycage/lunasvg" },
+-            ExternalResource { "zlib", "madler", "https://github.com/madler/zlib" },
+-            ExternalResource { "bzip2", "federicomenaquintero", "https://gitlab.com/federicomenaquintero/bzip2" },
+-            ExternalResource { "liblzma", "tukaani", "https://github.com/tukaani-project/xz" },
+-            ExternalResource { "zstd", "Facebook", "https://github.com/facebook/zstd" },
+-            ExternalResource { "libssh2", "libssh2 Maintainers", "https://github.com/libssh2/libssh2" },
++            ExternalResource { .name="json", .author="nlohmann", .link="https://github.com/nlohmann/json" },
++            ExternalResource { .name="fmt", .author="fmtlib", .link="https://github.com/fmtlib/fmt" },
++            ExternalResource { .name="nativefiledialog-extended", .author="btzy", .link="https://github.com/btzy/nativefiledialog-extended" },
++            ExternalResource { .name="xdgpp", .author="danyspin97", .link="https://sr.ht/~danyspin97/xdgpp" },
++            ExternalResource { .name="capstone", .author="aquynh", .link="https://github.com/aquynh/capstone" },
++            ExternalResource { .name="microtar", .author="rxi", .link="https://github.com/rxi/microtar" },
++            ExternalResource { .name="yara", .author="VirusTotal", .link="https://github.com/VirusTotal/yara" },
++            ExternalResource { .name="edlib", .author="Martinsos", .link="https://github.com/Martinsos/edlib" },
++            ExternalResource { .name="HashLibPlus", .author="ron4fun", .link="https://github.com/ron4fun/HashLibPlus" },
++            ExternalResource { .name="miniaudio", .author="mackron", .link="https://github.com/mackron/miniaudio" },
++            ExternalResource { .name="freetype", .author="freetype", .link="https://gitlab.freedesktop.org/freetype/freetype" },
++            ExternalResource { .name="mbedTLS", .author="ARMmbed", .link="https://github.com/ARMmbed/mbedtls" },
++            ExternalResource { .name="Nettle", .author="Nettle developers", .link="https://www.lysator.liu.se/~nisse/nettle/" },
++            ExternalResource { .name="curl", .author="curl", .link="https://github.com/curl/curl" },
++            ExternalResource { .name="file", .author="file", .link="https://github.com/file/file" },
++            ExternalResource { .name="glfw", .author="glfw", .link="https://github.com/glfw/glfw" },
++            ExternalResource { .name="llvm", .author="LLVM Maintainers", .link="https://github.com/llvm/llvm-project" },
++            ExternalResource { .name="Boost.Regex", .author="John Maddock", .link="https://github.com/boostorg/regex" },
++            ExternalResource { .name="md4c", .author="mity", .link="https://github.com/mity/md4c" },
++            ExternalResource { .name="lunasvg", .author="sammycage", .link="https://github.com/sammycage/lunasvg" },
++            ExternalResource { .name="zlib", .author="madler", .link="https://github.com/madler/zlib" },
++            ExternalResource { .name="bzip2", .author="federicomenaquintero", .link="https://gitlab.com/federicomenaquintero/bzip2" },
++            ExternalResource { .name="liblzma", .author="tukaani", .link="https://github.com/tukaani-project/xz" },
++            ExternalResource { .name="zstd", .author="Facebook", .link="https://github.com/facebook/zstd" },
++            ExternalResource { .name="libssh2", .author="libssh2 Maintainers", .link="https://github.com/libssh2/libssh2" },
+         };
+ 
+         constexpr static std::array ThirdPartyResources {
+diff --git a/tests/algorithms/CMakeLists.txt b/tests/algorithms/CMakeLists.txt
+index 65580200e..39ade301a 100644
+--- a/tests/algorithms/CMakeLists.txt
++++ b/tests/algorithms/CMakeLists.txt
+@@ -40,6 +40,9 @@ add_executable(${PROJECT_NAME}
+ 
+ target_include_directories(${PROJECT_NAME} PRIVATE include)
+ target_link_libraries(${PROJECT_NAME} PRIVATE libimhex tests_common ${FMT_LIBRARIES})
++if (CRYPTO_BACKEND STREQUAL "mbedtls")
++    target_compile_definitions(${PROJECT_NAME} PRIVATE IMHEX_CRYPTO_BACKEND_MBEDTLS)
++endif ()
+ 
+ set_target_properties(${PROJECT_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
+ 
+diff --git a/tests/algorithms/source/aes.cpp b/tests/algorithms/source/aes.cpp
+index 81e41bac2..205249790 100644
+--- a/tests/algorithms/source/aes.cpp
++++ b/tests/algorithms/source/aes.cpp
+@@ -1,6 +1,13 @@
+ #include <hex/helpers/crypto.hpp>
+ #include <hex/test/tests.hpp>
+ 
++#if defined(IMHEX_CRYPTO_BACKEND_MBEDTLS)
++    #include <mbedtls/ccm.h>
++    #include <mbedtls/cipher.h>
++    #include <mbedtls/error.h>
++    #include <mbedtls/gcm.h>
++#endif
++
+ #include <array>
+ #include <cstdlib>
+ #include <string_view>
+@@ -394,7 +401,7 @@ TEST_SEQUENCE("AESDecrypt") {
+         if (vector->mode == hex::crypt::AESMode::GCM || vector->mode == hex::crypt::AESMode::CCM) {
+             auto alteredTag = vector->tag;
+             alteredTag.front() ^= 0x01;
+-            TEST_ASSERT(!hex::crypt::aesDecrypt(
++            const auto alteredTagResult = hex::crypt::aesDecrypt(
+                 vector->mode,
+                 vector->keyLength,
+                 vector->key,
+@@ -402,7 +409,13 @@ TEST_SEQUENCE("AESDecrypt") {
+                 vector->iv,
+                 vector->input,
+                 alteredTag,
+-                vector->aad).has_value());
++                vector->aad);
++            TEST_ASSERT(!alteredTagResult.has_value());
++#if defined(IMHEX_CRYPTO_BACKEND_MBEDTLS)
++            TEST_ASSERT(alteredTagResult.error() == MBEDTLS_ERR_CIPHER_AUTH_FAILED);
++#else
++            TEST_ASSERT(alteredTagResult.error() == CRYPTO_ERROR_AUTHENTICATION_FAILED);
++#endif
+ 
+             TEST_ASSERT(!hex::crypt::aesDecrypt(
+                 vector->mode,
+@@ -432,5 +445,75 @@ TEST_SEQUENCE("AESDecrypt") {
+         }
+     }
+ 
++    const auto invalidKey = hex::crypt::aesDecrypt(
++        hex::crypt::AESMode::ECB, hex::crypt::KeyLength::Key128Bits,
++        { 0x00 }, { }, { }, std::vector<u8>(16), { }, { });
++    TEST_ASSERT(!invalidKey.has_value());
++    TEST_ASSERT(invalidKey.error() == CRYPTO_ERROR_INVALID_KEY_LENGTH);
++
++    const auto invalidMode = hex::crypt::aesDecrypt(
++        static_cast<hex::crypt::AESMode>(0xFF), hex::crypt::KeyLength::Key128Bits,
++        std::vector<u8>(16), { }, { }, std::vector<u8>(16), { }, { });
++    TEST_ASSERT(!invalidMode.has_value());
++    TEST_ASSERT(invalidMode.error() == CRYPTO_ERROR_INVALID_MODE);
++
++    const auto invalidBlockLength = hex::crypt::aesDecrypt(
++        hex::crypt::AESMode::ECB, hex::crypt::KeyLength::Key128Bits,
++        std::vector<u8>(16), { }, { }, std::vector<u8>(15), { }, { });
++    TEST_ASSERT(!invalidBlockLength.has_value());
++#if defined(IMHEX_CRYPTO_BACKEND_MBEDTLS)
++    TEST_ASSERT(invalidBlockLength.error() == MBEDTLS_ERR_CIPHER_FULL_BLOCK_EXPECTED);
++#else
++    TEST_ASSERT(invalidBlockLength.error() == CRYPTO_ERROR_INVALID_INPUT);
++#endif
++
++    const auto invalidIvLength = hex::crypt::aesDecrypt(
++        hex::crypt::AESMode::CTR, hex::crypt::KeyLength::Key128Bits,
++        std::vector<u8>(16), { }, std::vector<u8>(15), std::vector<u8>(16), { }, { });
++    TEST_ASSERT(!invalidIvLength.has_value());
++#if defined(IMHEX_CRYPTO_BACKEND_MBEDTLS)
++    TEST_ASSERT(invalidIvLength.error() == MBEDTLS_ERR_CIPHER_BAD_INPUT_DATA);
++#else
++    TEST_ASSERT(invalidIvLength.error() == CRYPTO_ERROR_INVALID_INPUT);
++#endif
++
++    const auto invalidTagLength = hex::crypt::aesDecrypt(
++        hex::crypt::AESMode::GCM, hex::crypt::KeyLength::Key128Bits,
++        std::vector<u8>(16), { }, std::vector<u8>(12), std::vector<u8>(16), std::vector<u8>(3), { });
++    TEST_ASSERT(!invalidTagLength.has_value());
++#if defined(IMHEX_CRYPTO_BACKEND_MBEDTLS)
++    TEST_ASSERT(invalidTagLength.error() == MBEDTLS_ERR_GCM_BAD_INPUT);
++#else
++    TEST_ASSERT(invalidTagLength.error() == CRYPTO_ERROR_INVALID_INPUT);
++#endif
++
++    const auto invalidNonceLength = hex::crypt::aesDecrypt(
++        hex::crypt::AESMode::CCM, hex::crypt::KeyLength::Key128Bits,
++        std::vector<u8>(16), std::vector<u8>(6), { }, std::vector<u8>(16), std::vector<u8>(4), { });
++    TEST_ASSERT(!invalidNonceLength.has_value());
++#if defined(IMHEX_CRYPTO_BACKEND_MBEDTLS)
++    TEST_ASSERT(invalidNonceLength.error() == MBEDTLS_ERR_CCM_BAD_INPUT);
++#else
++    TEST_ASSERT(invalidNonceLength.error() == CRYPTO_ERROR_INVALID_INPUT);
++#endif
++
++    const auto xtsResult = hex::crypt::aesDecrypt(
++        hex::crypt::AESMode::XTS, hex::crypt::KeyLength::Key128Bits,
++        std::vector<u8>(16), { }, std::vector<u8>(16), std::vector<u8>(16), { }, { });
++    TEST_ASSERT(!xtsResult.has_value());
++    TEST_ASSERT(!hex::crypt::getErrorString(xtsResult.error()).empty());
++
++    TEST_ASSERT(hex::crypt::getErrorString(CRYPTO_ERROR_INVALID_KEY_LENGTH) == "Invalid key length");
++    TEST_ASSERT(hex::crypt::getErrorString(CRYPTO_ERROR_INVALID_MODE) == "Invalid mode");
++#if defined(IMHEX_CRYPTO_BACKEND_MBEDTLS)
++    std::array<char, 128> errorBuffer = { 0 };
++    mbedtls_strerror(CRYPTO_ERROR_INVALID_INPUT, errorBuffer.data(), errorBuffer.size());
++    TEST_ASSERT(hex::crypt::getErrorString(CRYPTO_ERROR_INVALID_INPUT) == errorBuffer.data());
++#else
++    TEST_ASSERT(hex::crypt::getErrorString(CRYPTO_ERROR_INVALID_INPUT) == "Invalid input");
++    TEST_ASSERT(hex::crypt::getErrorString(CRYPTO_ERROR_UNSUPPORTED_MODE) == "Unsupported mode");
++    TEST_ASSERT(hex::crypt::getErrorString(CRYPTO_ERROR_AUTHENTICATION_FAILED) == "Authentication failed");
++#endif
++
+     TEST_SUCCESS();
+ };
+diff --git a/tests/algorithms/source/crypto.cpp b/tests/algorithms/source/crypto.cpp
+index 55da31412..1236b337c 100644
+--- a/tests/algorithms/source/crypto.cpp
++++ b/tests/algorithms/source/crypto.cpp
+@@ -33,6 +33,10 @@ TEST_SEQUENCE("EncodeDecode16") {
+         TEST_ASSERT((vec = hex::crypt::decode16(i.string)) == i.vec, "vec: {} i.vec: {} from: '{}'", vec, i.vec, i.string);
+     }
+ 
++    TEST_ASSERT(hex::crypt::decode16("0").empty());
++    TEST_ASSERT(hex::crypt::decode16("0G").empty());
++    TEST_ASSERT(hex::crypt::decode16("GG").empty());
++
+     std::random_device rd;
+     std::mt19937 gen(rd());
+     std::uniform_int_distribution dataLen(0, 1024);
+@@ -83,6 +87,10 @@ TEST_SEQUENCE("EncodeDecode64") {
+         TEST_ASSERT((vec = hex::crypt::decode64(stringToVector(i.string))) == i.vec, "vec: {} i.vec: {} from: '{}'", vec, i.vec, i.string);
+     }
+ 
++    TEST_ASSERT(hex::crypt::decode64(stringToVector("A")).empty());
++    TEST_ASSERT(hex::crypt::decode64(stringToVector("AA=A")).empty());
++    TEST_ASSERT(hex::crypt::decode64(stringToVector("!!!!")).empty());
++
+     std::random_device rd;
+     std::mt19937 gen(rd());
+     std::uniform_int_distribution dataLen(0, 1024);
+-- 
+2.55.0
+

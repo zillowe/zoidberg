@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[chromaprint]
+source = "github"
+github = "acoustid/chromaprint"
+use_latest_release = true
+prefix = "v"
