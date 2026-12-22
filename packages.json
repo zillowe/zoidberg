@@ -4432,15 +4432,25 @@
           {
             "type": "source",
             "packages": [
+              "zoi:@core/docbook-dsssl",
+              "zoi:@core/docbook-sgml31",
               "zoi:@core/make",
+              "zoi:@core/openjade",
+              "zoi:@core/opensp",
               "zoi:@core/patch",
               "zoi:@core/perl/sgmls",
+              "zoi:@core/sgml-common",
               "zoi:@core/tar",
               "zoi:@core/xz"
             ]
           }
         ],
         "test": [
+          "zoi:@core/docbook-dsssl",
+          "zoi:@core/docbook-sgml31",
+          "zoi:@core/openjade",
+          "zoi:@core/opensp",
+          "zoi:@core/sgml-common",
           "zoi:@core/docbook-sgml",
           "zoi:@core/lynx",
           "zoi:@core/perl/sgmls"
@@ -27259,6 +27269,7 @@
           }
         ],
         "test": [
+          "zoi:@core/python/idna",
           "zoi:@core/python/pytest"
         ]
       },
@@ -27321,6 +27332,7 @@
           }
         ],
         "test": [
+          "zoi:@core/python/sortedcontainers",
           "zoi:@core/python/pytest"
         ]
       },
@@ -31805,6 +31817,7 @@
           }
         ],
         "test": [
+          "zoi:@core/python/smartypants",
           "zoi:@core/python/pytest"
         ]
       },
@@ -41724,7 +41737,14 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/pyproject-metadata",
+          "zoi:@core/python/setuptools",
+          "zoi:@main/python/diagnostic",
+          "zoi:@main/python/nodeenv",
+          "zoi:@main/python/rich"
+        ]
       },
       "license": "MIT",
       "website": "https://sphinx-theme-builder.readthedocs.io/",
