@@ -293,6 +293,8 @@ function build()
 					export CXXFLAGS="${CXXFLAGS:-} -ffat-lto-objects"
 					;;
 			esac
+			# prove, for the TAP tests.
+			export PATH="$PATH:/usr/bin/core_perl"
 			mkdir -p build
 			cd build
 			"../$SRC/configure" \

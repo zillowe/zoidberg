@@ -103,7 +103,7 @@ function test()
 		test -e "$ROOT/usr/lib/libevdev.so.2"
 		test -f "$ROOT/usr/include/libevdev-1.0/libevdev/libevdev.h"
 		test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libevdev)" = "$VER"
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/libevdev-tweak-device" --help 2>&1 | grep -qi 'usage'
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/libevdev-tweak-device" --help | grep -q -- '--resolution'
 		ls "$ROOT"/usr/share/man/man1/libevdev-tweak-device.1* >/dev/null
 	]],
 		{ VER = version }

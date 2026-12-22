@@ -99,7 +99,7 @@ function test()
 		cd "$w"
 		cat > t.bdf <<'BDF'
 STARTFONT 2.1
-FONT -misc-test-medium-r-normal--8-80-75-75-c-80-iso10646-1
+FONT -misc-test-medium-r-normal--8-80-75-75-c-80-ISO10646-1
 SIZE 8 75 75
 FONTBOUNDINGBOX 8 8 0 0
 STARTPROPERTIES 2

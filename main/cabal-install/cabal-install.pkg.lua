@@ -29,7 +29,7 @@ local sh = REQUIRE("sh")
 -- Installed as Arch Linux installs it: the program, its bash completion,
 -- and (new here) the manual page `cabal man --raw` writes. Upstream's test
 -- suites need the network and a Hackage index; test() runs the staged
--- program offline instead: it builds and runs a package against a local
+-- program without them instead: it builds and runs a package against a local
 -- no-index repository.
 
 local tag = "cabal-install-v" .. version
@@ -265,7 +265,9 @@ end
 function test()
 	-- The staged program, offline: its version, then a package (a library
 	-- and an executable using it) built against a local no-index
-	-- repository holding one dependency, and run.
+	-- repository holding one dependency, and run. Not with --offline: cabal
+	-- counts any repository's package as a download, a local one's too. The
+	-- local repository is the only one configured, so nothing is fetched.
 	sh.run(
 		[[
 		cabal="$ROOT/usr/bin/cabal"
@@ -304,8 +306,8 @@ EOF
 		printf 'import qualified Data.Map as M\nimport Dep\nmain :: IO ()\nmain = print (M.lookup 1 (M.fromList [(1 :: Int, twice 21)]))\n' > "$w/app/Main.hs"
 		printf 'packages: .\nactive-repositories: local\n' > "$w/app/cabal.project"
 		cd "$w/app"
-		"$cabal" build --offline
-		test "$("$cabal" run --offline -v0 app)" = "Just 42"
+		"$cabal" build
+		test "$("$cabal" run -v0 app)" = "Just 42"
 		cd - >/dev/null
 		test -f "$ROOT/usr/share/man/man1/cabal.1"
 		grep -q '^\.TH' "$ROOT/usr/share/man/man1/cabal.1"

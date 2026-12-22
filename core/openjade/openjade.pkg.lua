@@ -148,13 +148,20 @@ end
 
 function test()
 	-- The staged openjade transforms a document with a DSSSL style sheet
-	-- (its SGML backend, the DSSSL DTDs found through its own catalog).
+	-- (its SGML backend, the DSSSL DTDs found through its own catalog). The
+	-- installed path of builtins.dsl is compiled in, so a copy of the
+	-- library reads it from the test's folder.
 	sh.run(
 		[[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		export SGML_CATALOG_FILES="$ROOT/usr/share/sgml/openjade-$VER/catalog"
 		w="$(mktemp -d "$PWD/openjade-test.XXXXXX")"
 		cd "$w"
+		cp "$ROOT/usr/share/sgml/openjade-$VER/builtins.dsl" .
+		for lib in "$ROOT"/usr/lib/libostyle.so.*; do
+			perl -0pe 's{/usr/share/sgml/openjade-\Q$ENV{VER}\E/(?=builtins\.dsl)}{("./" x int(length($&) / 2)) . ("/" x (length($&) % 2))}ge' "$lib" > "$(basename "$lib")"
+		done
+		export LD_LIBRARY_PATH="$w:$LD_LIBRARY_PATH"
 		cat > doc.sgml <<'SGML'
 <!DOCTYPE doc [
 <!ELEMENT doc - - (#PCDATA)>

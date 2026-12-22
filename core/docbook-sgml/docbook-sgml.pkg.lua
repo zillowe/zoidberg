@@ -42,7 +42,10 @@ metadata({
 	tags = { "sgml", "docbook", "documentation" },
 	sources = {
 		{
-			url = "https://www.docbook.org/sgml/" .. version .. "/docbook-" .. version .. ".zip",
+			url = {
+				"https://archive.docbook.org/sgml/" .. version .. "/docbook-" .. version .. ".zip",
+				"https://www.oasis-open.org/docbook/sgml/" .. version .. "/docbook-" .. version .. ".zip",
+			},
 			sha256 = sha256,
 			extract = "docbook-" .. version,
 		},

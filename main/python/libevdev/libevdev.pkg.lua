@@ -61,6 +61,11 @@ dependencies({
 			"zoi:@main/libevdev",
 		},
 	},
+	test = {
+		required = {
+			"zoi:@main/libevdev",
+		},
+	},
 })
 
 local src = "libevdev-" .. version

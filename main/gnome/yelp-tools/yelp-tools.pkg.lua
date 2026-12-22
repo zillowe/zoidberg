@@ -105,7 +105,8 @@ end
 
 function test()
 	-- Upstream's tests, as Arch Linux runs them, then the staged tools
-	-- building and validating a Mallard page.
+	-- building a Mallard page and checking its links. Validating it would
+	-- need the schema from projectmallard.org.
 	sh.run([=[
 		meson test -C build --print-errorlogs
 		w="$(mktemp -d "$PWD/yelp-tools-test.XXXXXX")"
@@ -115,7 +116,7 @@ function test()
   <p>A paragraph.</p>
 </page>
 EOF
-		"$ROOT/usr/bin/yelp-check" validate "$w/index.page"
+		"$ROOT/usr/bin/yelp-check" links "$w/index.page"
 		"$ROOT/usr/bin/yelp-build" html -o "$w/" "$w/index.page"
 		grep -q 'Zoi Help' "$w/index.html"
 		rm -rf "$w"
