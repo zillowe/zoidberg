@@ -2875,7 +2875,7 @@
       "repo_type": "official",
       "version": "8.24.0",
       "epoch": 0,
-      "revision": "3",
+      "revision": "4",
       "description": "Command line tool and library for transferring data with URLs",
       "scope": "system",
       "scopes": [
@@ -2892,6 +2892,7 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
+          "zoi:@core/brotli:dev",
           "zoi:@core/brotli:libs",
           "zoi:@core/ca-certificates",
           "zoi:@core/glibc",
@@ -5499,6 +5500,7 @@
               "zoi:@core/gcc",
               "zoi:@core/libtool",
               "zoi:@core/make",
+              "zoi:@core/perl",
               "zoi:@core/po4a",
               "zoi:@core/systemd"
             ]
