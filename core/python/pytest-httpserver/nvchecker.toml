@@ -1,0 +1,4 @@
+[python-pytest-httpserver]
+source = "github"
+github = "csernazs/pytest-httpserver"
+use_max_tag = true

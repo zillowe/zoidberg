@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-tinycss2]
+source = "pypi"
+pypi = "tinycss2"
