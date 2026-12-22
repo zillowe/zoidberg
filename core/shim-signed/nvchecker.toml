@@ -1,0 +1,5 @@
+# Upstream releases (GitHub). A new one is of use once Debian ships it signed.
+[shim-signed]
+source = "github"
+github = "rhboot/shim"
+use_latest_release = true
