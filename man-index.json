@@ -1552,7 +1552,7 @@
       }
     },
     "@core/e2fsprogs": {
-      "version": "1.47.4-2",
+      "version": "1.47.4-3",
       "subs": {
         "fuse2fs": [
           "fuse2fs.1"
@@ -1659,7 +1659,7 @@
       }
     },
     "@core/elfutils": {
-      "version": "0.197-5",
+      "version": "0.197-6",
       "subs": {
         "debuginfod": [
           "debuginfod-client-config.7",
@@ -1880,7 +1880,7 @@
       }
     },
     "@core/fakeroot": {
-      "version": "2.1.4-1",
+      "version": "2.1.4-2",
       "subs": {
         "": [
           "faked.1",
@@ -5017,7 +5017,7 @@
       }
     },
     "@core/iputils": {
-      "version": "20250605-6",
+      "version": "20250605-7",
       "subs": {
         "": [
           "arping.8",
@@ -6697,7 +6697,7 @@
       }
     },
     "@core/libnetfilter_conntrack": {
-      "version": "1.1.1-1",
+      "version": "1.1.1-2",
       "subs": {
         "": []
       }
@@ -16063,7 +16063,7 @@
       }
     },
     "@core/openldap": {
-      "version": "2.7.2-2",
+      "version": "2.7.2-4",
       "subs": {
         "libs": [
           "ber_alloc_t.3",

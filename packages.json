@@ -639,26 +639,28 @@
       "repo_type": "official",
       "version": "4.2.2",
       "epoch": 0,
-      "revision": "1",
-      "description": "Userspace components of the audit framework",
+      "revision": "3",
+      "description": "Userspace components of the Linux audit framework",
       "scope": "system",
       "scopes": [
         "system"
       ],
       "sub_packages": [
         "main",
+        "libs",
+        "dev",
         "python",
+        "rules",
         "plugins",
         "plugins-zos"
       ],
       "main_sub_packages": [
-        "main"
+        "main",
+        "rules"
       ],
       "vuln": [],
       "dependencies": {
-        "runtime": [
-          "zoi:@core/glibc"
-        ],
+        "runtime": [],
         "build": [
           {
             "type": "source",
@@ -668,22 +670,23 @@
               "zoi:@core/gcc",
               "zoi:@core/krb5",
               "zoi:@core/libcap-ng",
-              "zoi:@core/openldap:libs",
+              "zoi:@core/liburing",
               "zoi:@core/libtool",
               "zoi:@core/linux-api-headers",
               "zoi:@core/make",
-              "zoi:@core/patch",
+              "zoi:@core/openldap:libs",
+              "zoi:@core/openssl",
               "zoi:@core/python",
               "zoi:@core/swig",
-              "zoi:@core/systemd",
-              "zoi:@core/tar"
+              "zoi:@core/systemd"
             ]
           }
         ],
         "test": []
       },
       "license": "GPL-2.0-or-later AND LGPL-2.0-or-later",
-      "website": "https://github.com/linux-audit/audit-userspace",
+      "website": "https://people.redhat.com/sgrubb/audit/",
+      "git": "https://github.com/linux-audit/audit-userspace",
       "tags": [
         "c",
         "daemon",
@@ -691,21 +694,20 @@
         "security",
         "audit"
       ],
-      "bins": [
-        "aulast",
-        "aulastlog",
-        "aureport",
-        "ausearch",
-        "ausyscall",
-        "auditctl",
-        "auditd",
-        "augenrules"
-      ],
       "sub_bins": {
+        "dev": [],
+        "libs": [],
+        "main": [
+          "aulast",
+          "aulastlog",
+          "aureport",
+          "auditd",
+          "ausearch",
+          "ausyscall"
+        ],
         "plugins": [
           "audisp-af_unix",
           "audisp-filter",
-          "audisp-ids",
           "audisp-remote",
           "audisp-statsd",
           "audisp-syslog"
@@ -713,7 +715,11 @@
         "plugins-zos": [
           "audispd-zos-remote"
         ],
-        "python": []
+        "python": [],
+        "rules": [
+          "auditctl",
+          "augenrules"
+        ]
       },
       "platforms": [
         "linux-amd64"
@@ -722,25 +728,39 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "The Linux Audit Project",
+      "author": "Steve Grubb and the Linux Audit Project",
       "sub_compat": {
-        "main": {
+        "libs": {
           "libs": [
             "libaudit.so.1",
             "libauparse.so.0",
             "libauplugin.so.1"
           ],
           "hints": {
+            "apt": "libaudit1",
             "dnf": "audit-libs",
+            "pacman": "audit"
+          }
+        },
+        "main": {
+          "commands": [
+            "auditd",
+            "ausearch"
+          ],
+          "hints": {
+            "apt": "auditd",
+            "dnf": "audit",
             "pacman": "audit"
           }
         },
         "plugins": {
           "commands": [
-            "audisp-filter"
+            "audisp-remote"
           ],
           "hints": {
-            "dnf": "audispd-plugins"
+            "apt": "audispd-plugins",
+            "dnf": "audispd-plugins",
+            "pacman": "audit"
           }
         },
         "plugins-zos": {
@@ -748,7 +768,18 @@
             "audispd-zos-remote"
           ],
           "hints": {
-            "dnf": "audispd-plugins-zos"
+            "dnf": "audispd-plugins-zos",
+            "pacman": "audit"
+          }
+        },
+        "rules": {
+          "commands": [
+            "auditctl"
+          ],
+          "hints": {
+            "apt": "auditd",
+            "dnf": "audit-rules",
+            "pacman": "audit"
           }
         }
       }
@@ -4391,7 +4422,7 @@
       "repo_type": "official",
       "version": "1.47.4",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Ext2/3/4 filesystem utilities",
       "scope": "system",
       "scopes": [
@@ -4742,7 +4773,7 @@
       "repo_type": "official",
       "version": "0.197",
       "epoch": 0,
-      "revision": "5",
+      "revision": "6",
       "description": "Handle ELF object files and DWARF debugging information",
       "scope": "system",
       "scopes": [
@@ -4765,6 +4796,8 @@
           {
             "type": "source",
             "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
               "zoi:@core/bison",
               "zoi:@core/bzip2",
               "zoi:@core/curl",
@@ -5440,7 +5473,7 @@
       "repo_type": "official",
       "version": "2.1.4",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Tool for simulating superuser privileges",
       "scope": "system",
       "scopes": [
@@ -8800,7 +8833,7 @@
       "repo_type": "official",
       "version": "20250605",
       "epoch": 0,
-      "revision": "6",
+      "revision": "7",
       "description": "Network monitoring tools, including ping, arping, and tracepath",
       "scope": "system",
       "scopes": [
@@ -8821,6 +8854,7 @@
             "packages": [
               "zoi:@core/docbook-xsl",
               "zoi:@core/gcc",
+              "zoi:@core/gettext",
               "zoi:@core/libcap",
               "zoi:@core/libidn2",
               "zoi:@core/meson",
@@ -12052,7 +12086,7 @@
       "repo_type": "official",
       "version": "1.1.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Library providing an API to the in-kernel connection tracking state table",
       "scope": "system",
       "scopes": [
@@ -17952,6 +17986,7 @@
               "zoi:@core/pkgconf",
               "zoi:@core/readline",
               "zoi:@core/tar",
+              "zoi:@core/util-linux",
               "zoi:@core/xz"
             ]
           }
@@ -18891,7 +18926,7 @@
       "repo_type": "official",
       "version": "2.7.2",
       "epoch": 0,
-      "revision": "2",
+      "revision": "4",
       "description": "Lightweight Directory Access Protocol (LDAP) client and server",
       "scope": "system",
       "scopes": [
@@ -18915,6 +18950,7 @@
             "packages": [
               "zoi:@core/gcc",
               "zoi:@core/cyrus-sasl:libs",
+              "zoi:@core/libsodium",
               "zoi:@core/libtool",
               "zoi:@core/libxcrypt",
               "zoi:@core/make",
