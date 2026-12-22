@@ -17372,6 +17372,21 @@
         ]
       }
     },
+    "@core/openpmix": {
+      "version": "5.0.12-2",
+      "subs": {
+        "dev": [
+          "PMIx_Abort.3",
+          "PMIx_Finalize.3",
+          "PMIx_Init.3"
+        ],
+        "libs": [],
+        "main": [
+          "openpmix.5",
+          "pmix_info.1"
+        ]
+      }
+    },
     "@core/opensp": {
       "version": "1.5.2-1",
       "subs": {
@@ -26748,6 +26763,12 @@
         "": []
       }
     },
+    "@core/python/execnet": {
+      "version": "2.1.2-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/fastjsonschema": {
       "version": "2.22.3-1",
       "subs": {
@@ -26774,6 +26795,18 @@
     },
     "@core/python/hatchling": {
       "version": "1.33.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/hyperlink": {
+      "version": "21.0.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/hypothesis": {
+      "version": "6.151.12-1",
       "subs": {
         "": []
       }
@@ -26900,6 +26933,12 @@
     },
     "@core/python/mdurl": {
       "version": "0.1.2-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/mock": {
+      "version": "5.2.0-1",
       "subs": {
         "": []
       }
@@ -27222,6 +27261,12 @@
         "": []
       }
     },
+    "@core/python/stevedore": {
+      "version": "5.7.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/tomlkit": {
       "version": "0.15.3-1",
       "subs": {
@@ -27236,6 +27281,12 @@
     },
     "@core/python/typing-extensions": {
       "version": "4.16.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/typogrify": {
+      "version": "2.1.0-1",
       "subs": {
         "": []
       }
@@ -30698,6 +30749,14 @@
         "": [
           "uchardet.1"
         ]
+      }
+    },
+    "@core/ucx": {
+      "version": "1.20.1-1",
+      "subs": {
+        "dev": [],
+        "libs": [],
+        "main": []
       }
     },
     "@core/unibilium": {

@@ -7299,7 +7299,14 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/jinja2",
+          "zoi:@core/python/markdown",
+          "zoi:@core/python/markupsafe",
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/pygments",
+          "zoi:@core/python/typogrify"
+        ]
       },
       "license": "Apache-2.0 OR GPL-3.0-or-later",
       "website": "https://gnome.pages.gitlab.gnome.org/gi-docgen/",
@@ -26831,7 +26838,10 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/decorator",
+          "zoi:@core/python/stevedore"
+        ]
       },
       "license": "MIT",
       "website": "https://dogpilecache.sqlalchemy.org/",
@@ -29994,7 +30004,11 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/execnet",
+          "zoi:@core/python/pluggy",
+          "zoi:@core/python/pytest"
+        ]
       },
       "license": "MIT",
       "website": "https://pytest-xdist.readthedocs.io/",
@@ -31699,7 +31713,14 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/attrs",
+          "zoi:@core/python/automat",
+          "zoi:@core/python/constantly",
+          "zoi:@core/python/hyperlink",
+          "zoi:@core/python/typing-extensions",
+          "zoi:@core/python/zope-interface"
+        ]
       },
       "license": "MIT",
       "website": "https://twisted.org/",
@@ -40758,8 +40779,10 @@
             "type": "source",
             "packages": [
               "zoi:@core/gcc",
+              "zoi:@core/gzip",
               "zoi:@core/pkgconf",
               "zoi:@core/python",
+              "zoi:@core/tar",
               "zoi:@core/zlib",
               "zoi:@main/cabal-install",
               "zoi:@main/ghc"
