@@ -794,7 +794,7 @@
       }
     },
     "@core/curl": {
-      "version": "8.24.0-3",
+      "version": "8.24.0-4",
       "subs": {
         "compat": [],
         "gnutls": [],
