@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Parlex Linux desktops' default firewalld zone (@main/parlex-desktop).
+  Unlike Fedora Workstation's, which leaves every port above 1024 open, only
+  what a desktop offers other computers is let in, besides replies to
+  outgoing connections. Anything else, such as hosting a game or sharing
+  media, needs its service or port added.
+-->
+<zone>
+  <short>Parlex Desktop</short>
+  <description>For desktop and laptop computers. Unsolicited incoming connections are rejected, except those to KDE Connect, for finding devices on the local network, and for remote login where it is turned on. Outgoing connections are allowed.</description>
+  <service name="dhcpv6-client"/>
+  <service name="kdeconnect"/>
+  <service name="mdns"/>
+  <service name="samba-client"/>
+  <service name="ssh"/>
+  <forward/>
+</zone>
