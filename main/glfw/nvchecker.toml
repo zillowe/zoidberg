@@ -1,0 +1,4 @@
+[glfw]
+source = "github"
+github = "glfw/glfw"
+use_latest_release = true
