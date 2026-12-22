@@ -1,0 +1,5 @@
+# Upstream releases (git tags; upstream publishes no tarballs).
+[bup]
+source = "git"
+git = "https://github.com/bup/bup.git"
+include_regex = '\d+\.\d+(\.\d+)?'
