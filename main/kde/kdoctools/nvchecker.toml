@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v6.33.0).
+[kde-kdoctools]
+source = "git"
+git = "https://invent.kde.org/frameworks/kdoctools.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"
