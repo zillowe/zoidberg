@@ -1,0 +1,10 @@
+# Upstream releases (GNOME GitLab tags, LIBDMAPSHARING_X_Y_Z).
+[gnome-libdmapsharing]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/libdmapsharing"
+use_max_tag = true
+prefix = "LIBDMAPSHARING_"
+include_regex = '^LIBDMAPSHARING_\d+_\d+_\d+$'
+to_pattern = "\\1.\\2.\\3"
+from_pattern = '^(\d+)_(\d+)_(\d+)$'

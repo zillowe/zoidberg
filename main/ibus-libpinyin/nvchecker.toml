@@ -1,0 +1,6 @@
+# Upstream releases (GitHub, tags with or without a v prefix).
+[ibus-libpinyin]
+source = "github"
+github = "libpinyin/ibus-libpinyin"
+use_latest_release = true
+prefix = "v"

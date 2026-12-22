@@ -1,0 +1,5 @@
+[opentabletdriver]
+source = "github"
+github = "OpenTabletDriver/OpenTabletDriver"
+use_latest_release = true
+prefix = "v"

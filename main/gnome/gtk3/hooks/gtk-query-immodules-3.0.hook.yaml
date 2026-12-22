@@ -1,0 +1,13 @@
+name: gtk-query-immodules-3.0
+description: Updating GTK 3 input method module cache...
+platforms: ["linux"]
+trigger:
+  paths:
+    - "${usrroot}/usr/lib/gtk-3.0/3.0.0/immodules/*.so"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -x /usr/bin/gtk-query-immodules-3.0 ]; then
+      /usr/bin/gtk-query-immodules-3.0 --update-cache
+    fi
