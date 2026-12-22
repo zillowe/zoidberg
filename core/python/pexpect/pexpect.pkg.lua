@@ -76,6 +76,7 @@ dependencies({
 	test = {
 		required = {
 			"zoi:@core/bash",
+			"zoi:@core/python/ptyprocess",
 		},
 	},
 })

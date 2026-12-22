@@ -62,6 +62,7 @@ dependencies({
 					"zoi:@core/gzip",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
+					"zoi:@core/python/hatch-vcs",
 					"zoi:@core/python/installer",
 					"zoi:@core/python/setuptools",
 					"zoi:@core/python/setuptools-scm",

@@ -90,7 +90,11 @@ function test()
 		make -C "$SRC" check
 		test -f "$ROOT/usr/share/xcb/xproto.xml"
 		test "$(pkg-config --with-path="$ROOT/usr/share/pkgconfig" --modversion xcb-proto)" = "$VER"
-		PYTHONPATH="$(echo "$ROOT"/usr/lib/python3*/site-packages)" python3 -c 'import xcbgen.xtypes, xcbgen.state'
+		PYTHONPATH="$(echo "$ROOT"/usr/lib/python3*/site-packages)" python3 -c '
+from collections import defaultdict
+# What the generator that uses xcbgen defines.
+output = defaultdict(lambda: None)
+import xcbgen.xtypes, xcbgen.state'
 	]],
 		{ SRC = src, VER = version }
 	)

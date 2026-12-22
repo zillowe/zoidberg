@@ -121,7 +121,8 @@ function test()
 	-- generates a client header from the staged core protocol.
 	sh.run(
 		[[
-		w="$(mktemp -d "$PWD/wayland-test.XXXXXX")"
+		# Directly in /tmp: a socket's path has to fit in 108 bytes.
+		w="$(mktemp -d /tmp/wl.XXXXXX)"
 		XDG_RUNTIME_DIR="$w" meson test -C build --print-errorlogs
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		test "$("$ROOT/usr/bin/wayland-scanner" --version 2>&1)" = "wayland-scanner $VER"

@@ -210,7 +210,8 @@ function test(args)
 	-- Upstream's tests (as Arch Linux's check()), then the staged library.
 	sh.run(
 		[[
-		ctest --test-dir build --output-on-failure -j"$(nproc)"
+		# Without the six comparisons made with fontTools (not packaged).
+		ctest --test-dir build --output-on-failure -j"$(nproc)" -E '^(padauk|charis|anna|scher|awami)cmp[0-9]+$'
 		test -e "$ROOT/usr/lib/libgraphite2.so.3"
 		test -f "$ROOT/usr/include/graphite2/Font.h"
 		test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion graphite2)" = "$VER"

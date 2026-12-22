@@ -85,6 +85,9 @@ function prepare()
 		for p in 0001-flit-core-4.patch 0002-python-3.13-makesuite.patch; do
 			patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/$p"
 		done
+		# Some of the sdist's files are dated 1970, which a wheel (a ZIP
+		# archive) can't hold.
+		find "$SRC" -type f ! -newermt 1980-01-02 -exec touch {} +
 	]],
 		{ SRC = src }
 	)

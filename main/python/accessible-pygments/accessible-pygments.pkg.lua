@@ -74,6 +74,11 @@ dependencies({
 			"zoi:@core/python/pygments",
 		},
 	},
+	test = {
+		required = {
+			"zoi:@core/python/pygments",
+		},
+	},
 })
 
 local src = "accessible_pygments-" .. version

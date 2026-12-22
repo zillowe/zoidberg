@@ -73,6 +73,12 @@ dependencies({
 			"zoi:@main/python/soupsieve",
 		},
 	},
+	test = {
+		required = {
+			"zoi:@core/python/typing-extensions",
+			"zoi:@main/python/soupsieve",
+		},
+	},
 })
 
 local src = "beautifulsoup4-" .. version

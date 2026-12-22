@@ -101,6 +101,9 @@ function build()
 	-- curl, so no remote_io plugin (it only reads option files over HTTP).
 	cmake.configure(src, "build", {
 		"-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+		-- Upstream adds -Werror unless this is set, and OpenSSL 4.1
+		-- deprecates functions it uses.
+		"-DCMAKE_COMPILE_WARNING_AS_ERROR=OFF",
 		"-DINSTALL_LIBDIR=lib",
 		"-DINSTALL_INCLUDEDIR=include/mysql",
 		"-DINSTALL_MANDIR=share/man",

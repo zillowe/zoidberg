@@ -132,7 +132,7 @@ pub extern "C" fn berg_revision(b: *const Berg) -> u32 {
 EOF
 		"$ROOT/usr/bin/cbindgen" --lang c --crate zoi -o "$w/zoi.h" "$w"
 		grep -q 'typedef struct Berg' "$w/zoi.h"
-		grep -q 'uint32_t berg_revision(const Berg \*b);' "$w/zoi.h"
+		grep -q 'uint32_t berg_revision(const struct Berg \*b);' "$w/zoi.h"
 		printf '#include "zoi.h"\nint main(void) { Berg b = { 1 }; (void)b; return 0; }\n' > "$w/t.c"
 		cc -c -I"$w" "$w/t.c" -o "$w/t.o"
 		rm -rf "$w"

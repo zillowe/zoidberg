@@ -96,6 +96,8 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
 					"zoi:@core/gcc:gcc-fortran",
+					-- gfortran links it.
+					"zoi:@core/gcc:libquadmath",
 					"zoi:@core/ninja",
 					"zoi:@core/python",
 				},

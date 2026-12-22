@@ -71,6 +71,14 @@ dependencies({
 			"zoi:@core/python/sphinx",
 		},
 	},
+	test = {
+		required = {
+			"zoi:@core/llvm:clang",
+			"zoi:@core/llvm:clang-libs",
+			"zoi:@core/python/docutils",
+			"zoi:@core/python/sphinx",
+		},
+	},
 })
 
 local src = "hawkmoth-" .. version

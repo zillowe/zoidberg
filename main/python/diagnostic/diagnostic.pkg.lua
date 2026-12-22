@@ -73,12 +73,20 @@ dependencies({
 			"zoi:@main/python/rich",
 		},
 	},
+	test = {
+		required = {
+			"zoi:@core/python/docutils",
+			"zoi:@core/python/markdown-it-py",
+			"zoi:@main/python/rich",
+		},
+	},
 })
 
 local src = "diagnostic-" .. version
 
 function build()
-	python.build(src)
+	-- Its flit_core <4 pin is stricter than needed (we have 4).
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()

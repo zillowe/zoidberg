@@ -7,7 +7,9 @@ local sha256 = "ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646
 
 -- As Arch Linux's python-soupsieve: CSS selectors for Beautiful Soup, a
 -- wheel built with hatchling. Its tests need Beautiful Soup, which needs
--- this package (a cycle); test() compiles a selector.
+-- this package, and so does importing it (a cycle): test() checks the
+-- version and that the files compile. Beautiful Soup's test() selects with
+-- it.
 
 metadata({
 	name = "soupsieve",
@@ -91,9 +93,12 @@ function test()
 import sys
 from importlib.metadata import version
 assert version('soupsieve') == sys.argv[1], version('soupsieve')
-import soupsieve
-pattern = soupsieve.compile("div > p.x")
-assert pattern.pattern == "div > p.x"
+from importlib.util import find_spec
+from pathlib import Path
+files = list(Path(find_spec('soupsieve').origin).parent.glob('*.py'))
+assert len(files) > 5, files
+for f in files:
+    compile(f.read_text(encoding='utf-8'), str(f), 'exec')
 PY
 	]=],
 		{ VER = version }

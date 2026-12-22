@@ -155,7 +155,10 @@ function test(args)
 			{ printf 'P4\n16 4\n'; printf '\377\000\000\377\252\125\125\252'; } > jbig-test.pbm
 			"$ROOT/usr/bin/pbmtojbg" jbig-test.pbm jbig-test.jbg
 			"$ROOT/usr/bin/jbgtopbm" jbig-test.jbg jbig-test-out.pbm
-			cmp jbig-test.pbm jbig-test-out.pbm
+			# The headers differ (jbgtopbm pads the size): the pixels don't.
+			tail -c 8 jbig-test.pbm > jbig-in.raw
+			tail -c 8 jbig-test-out.pbm > jbig-out.raw
+			cmp jbig-in.raw jbig-out.raw
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/jbig.h"

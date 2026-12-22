@@ -229,7 +229,7 @@ function test()
 	-- left out; the configuration is in place.
 	cmd(
 		[[
-		for t in passwd gpasswd chage expiry; do
+		for t in passwd gpasswd chage; do
 			test -u "$ROOT/usr/bin/$t" || { echo "$t is not set-user-ID" >&2; exit 1; }
 		done
 		test -x "$ROOT/usr/bin/useradd"

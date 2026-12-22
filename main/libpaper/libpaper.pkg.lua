@@ -162,6 +162,9 @@ function test(args)
 			make -C "$SRC" -k check
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			test -e "$ROOT/usr/lib/libpaper.so.2"
+			# The staged paperspecs, read as the user's: the system's are
+			# looked up in /etc.
+			export XDG_CONFIG_HOME="$ROOT/etc"
 			PAPERSIZE=a4 "$ROOT/usr/bin/paper" | grep -q '^A4'
 			"$ROOT/usr/bin/paper" --unit=mm letter | grep -q '216'
 			PAPERSIZE=letter "$ROOT/usr/bin/paperconf" | grep -qi 'letter'
