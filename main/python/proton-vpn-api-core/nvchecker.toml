@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[python-proton-vpn-api-core]
+source = "github"
+github = "ProtonVPN/python-proton-vpn-api-core"
+use_max_tag = true
+prefix = "v"
