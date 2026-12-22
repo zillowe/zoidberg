@@ -114,7 +114,7 @@ import sys
 from importlib.metadata import version
 assert version('sphinx-theme-builder') == sys.argv[1], version('sphinx-theme-builder')
 import sphinx_theme_builder
-for hook in ("build_wheel", "build_sdist", "get_requires_for_build_wheel"):
+for hook in ("build_wheel", "build_sdist", "build_editable"):
     assert callable(getattr(sphinx_theme_builder, hook)), hook
 from sphinx_theme_builder._internal.nodejs import _NODEENV_DIR
 assert _NODEENV_DIR == ".nodeenv"

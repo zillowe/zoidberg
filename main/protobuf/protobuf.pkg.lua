@@ -192,7 +192,10 @@ function test(args)
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/google/protobuf/message.h"
-			pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --exists protobuf protobuf-lite
+			# One at a time: they conflict with each other.
+			for l in protobuf protobuf-lite; do
+				pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --exists --print-errors "$l"
+			done
 			test -f "$ROOT/usr/lib/cmake/protobuf/protobuf-config.cmake"
 		]],
 		editors = [[

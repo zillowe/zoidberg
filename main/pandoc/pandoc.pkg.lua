@@ -31,7 +31,8 @@ local sha256 = "2cfb349edcb37acc77818d252de5e591fd47c0cac3b4907ccdbcffbd99ed3108
 --     has tested yet;
 --   * the packages are pandoc-cli's dependency closure in that snapshot
 --     (the library and executable stanzas with the flags used here and
---     their defaults, on Linux), less GHC's own libraries (@main/ghc);
+--     their defaults, on Linux), less GHC's own libraries (@main/ghc),
+--     and the tools they are built with (alex, happy, hsc2hs);
 --   * each tarball is pinned by the sha256 of Hackage's index and the
 --     sha512 all-cabal-hashes records for it; where the snapshot uses a
 --     Hackage revision of the .cabal file, that revision is a source too,
@@ -58,6 +59,7 @@ local sha256 = "2cfb349edcb37acc77818d252de5e591fd47c0cac3b4907ccdbcffbd99ed3108
 local hackage = {
 	{ "aeson", "2.2.5.1", 0, "b45913ca7f955916428f63586b7972d6b19639d8143976caeb476930dbc5dfd20c21f8d7402e70f43fc59a50aa3cbdc711c23201874588e1498848ca375b099a", "ea82d650c0bbd8877dbf13a03b9baae3be7ed4a65f4e8cfe5b4eacb4f5beae75", nil },
 	{ "aeson-pretty", "0.8.11", 0, "bb8ac1ae06e3f3f6f5cb99602d69aca82be9f5808e9d75f92f15734701c0ff3b149e9b1a22abbe8938c9e971e71a7a4ed06d0f767ba9d15329ae76137a8ab691", "d25ce5aa8e447d64dce5b721dfc3f9563ab534cb4388e959645bcf03e23b156e", nil },
+	{ "alex", "3.5.4.2", 0, "a70c2781b5635f32563b3fb0cdbcf18af82ee9cb091c1e2c4d931bf99285f85b0f28a16371b813bc37e566001e536ff83b90394e659bc5d67e924972d6cacf52", "df481dc960e2c59a30395f7335031fd4ef8773b8a42894a4f2320e00ff474418", nil },
 	{ "ansi-terminal", "1.1.5", 0, "d9eb833fc5e876dd0dc07aef47cacb4c05d1847ddc36fc01881c0370aa7efdb9d973de7963b77faec8979faafa403a9cc2c10298a23f46d4b9eca4d08098e3c9", "9cf083cef2e2ba88a425f132c8a82bfa931eb4b0c38232b2017f8fcea2e23073", nil },
 	{ "ansi-terminal-types", "1.1.3", 0, "94710b60b34c21bfd448e0be6c0d500ac6425f72c8e818f174f1dfda091002c300be4ab35790d4170a5894e7712572b820c91a96d06f7dc9161caea89b350199", "9fc9ce2157f1889bd99a4d22c9f1c64589590be0f797c3efe71c8fa17a11a689", nil },
 	{ "appar", "0.1.8", 0, "6954f4e966685fc47d91b34c527c524bdea29d2c8eba14f4c4ed1d268ee812926d23d2daf1b63c92b72d99be83b536f7ebc498f5981f8f4cd5c3c1e7769f0290", "c4ceeddc26525b58d82c41b6d3e32141371a200a6794aae185b6266ccc81631f", nil },
@@ -134,8 +136,11 @@ local hackage = {
 	{ "gridtables", "0.1.1.1", 0, "8c0a666b369f0c7261771a4db027e9b31fc9d1546eaddc69c97e8ee01c9c8792104c6515336d8e042a6a507279620d17b215750846acae8ea49475b75b5e81cc", "e93c9823e98b882dde82037e68029c519cd8efb4c604c53b3e1496777b2d5233", nil },
 	{ "haddock-library", "1.11.0", 6, "85d34d60545fb01e9be1c74f47ec8e250337a283406120f7a47cb0f0c2dd339a0ab95bcd88ab86fef1282f019368b826b5f94c5f9d06d97370d1a6e454b6d5d8", "7c075ec9a378b0a2d9d605e72135201e6c7ff316564f2c974113582f43bea20a", "8408b091e106e4af06059a9d0a4a9a7a659c95dea0e7c03d86e590e6eef3a656" },
 	{ "half", "0.3.4", 0, "57db7874b894ae4dab466ce733da413f2f081ab37ae3ec8211bf3f8479195649892c6211e7b6f1d5d546dd9623d8ea76c5f6f738eb4a82e3702550fe5635560d", "7c7a3009dbc559d9b26b435e01c23fb722211c9c3c0f886477967f9dc2f10103", nil },
+	{ "happy", "2.1.7", 0, "3579fd3217f28b8269afcb21b46d74ce160a2ddbe3e6edc7018e945851be8c573c77d7e0884a47ea90e1320bcec9d3f9be8fc284143c4477428f7f65560cd308", "9e390f0ab082d11d46598f6215b2f6e8253059721860f81082409091532d7e2a", nil },
+	{ "happy-lib", "2.1.7", 0, "2cb7fe7ecc4270cadf75a871016106514e385601d0d77261ffb8965d82f2930f7036da78515cfaeea8803f532ace431bb4e0a60ee5188f950d5a778b886d5b4e", "f625b2c4a3f2b5fafa3c560fa8757502cc8de83d9a84c2692fc943380900f269", nil },
 	{ "hashable", "1.5.1.0", 0, "7ab5ec0919d58a0ecc30895b635d6cf31563cf5a0058ef3ed40de79a9152e281828e4767158457c303372911bb63a242762b3b46cbe12ae31b85ba927135cebf", "ed0b7c10ce92c9ffe45420dadc38c6d39db486ff3633ff13567cc9f75f79b112", nil },
 	{ "hpke", "0.4.0", 1, "91ae0840f83dcb488119b1bfaecea181606d892d0bacece01cbcf8e811f4e6fed91bfb8e6c307680cd13c6fdb00774d1228bd08f1139dc505165f52bc08eaf1d", "b6368ec36e0923d53bd9b054df0ae15f0d5b9499e5c23eaa205f5cc0ae34f18f", "cb67e334dc43ac548a7a537e49bd13ed12cf4574dd05e8bc946365e37e5638e7" },
+	{ "hsc2hs", "0.68.10", 5, "efcaf77e352474e4b4d5c28d71c39a71b05f9a62e0e047d14e5070ad816b99bbc8b64e40dda73f31f35738dc40bd88064ab5f9f18ac58459fd050bfb92f093db", "6f4e34d788fe2ca7091ee0a10307ee8a7c060a1ba890f2bffad16a7d4d5cef76", "39b25fd929b02b01a3fe59fec7ca8b2da6f0f9e282276b7a84e63a4702c4d725" },
 	{ "hslua", "2.5.0", 0, "3caca827b637898de38dfc1eb54f6160a10cbbf0cab819577c259a6941888f5d6216c40074f68880e970b9f918b139d06e57de4160a34e8239e718dcb5d49071", "9dab58aa948a6208a9ed2ca43c3e1381ef8c9f4bafb5e451b2f39b055b41928f", nil },
 	{ "hslua-aeson", "2.3.2.1", 0, "b3b92a0706756e0d1529daf62e07ec3bf22f1c542749d98cbd3df8b9231e35bf63c457e4af4221bc72ce26c8a788a1ff6961d6e8af0f56b6899620253c1834cb", "3c2319353e0294a8a8879d55421b40013141a1a8e33c5920d8040d4102e5dc30", nil },
 	{ "hslua-classes", "2.3.2", 0, "3a556844754a827bca09b7b198007936ed1e6a848825df7c911968cdec84d750d4ea51329084a547f0b71e2411ca1a885c1ac59d603df29b53a95ea7353f922d", "fbb0449a9fededd73e48c01088bd76e9cdebfe438511576c0e5cfc17ebd6867a", nil },
@@ -361,8 +366,10 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gcc",
+					"zoi:@core/gzip",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
+					"zoi:@core/tar",
 					"zoi:@core/zlib",
 					"zoi:@main/cabal-install",
 					"zoi:@main/ghc",
@@ -421,6 +428,10 @@ function build()
 			# vector also has a public library of benchmarks, whose own
 			# dependencies the solver would ask for.
 			sed -i '/^library benchmarks-O2/,$d' "$top"/hackage/vector-0*.cabal
+			# asciidoc: the same for its program.
+			tar -xzOf "$top"/hackage/asciidoc-*.tar.gz --wildcards '*/asciidoc.cabal' \
+				| sed '/^executable hasciidoc/,/^test-suite/{/^test-suite/!d}' > asciidoc.cabal
+			mv asciidoc.cabal "$(echo "$top"/hackage/asciidoc-*.tar.gz | sed 's/\.tar\.gz$/.cabal/')"
 			mkdir -p "$CABAL_DIR"
 			cat > "$CABAL_DIR/config" <<EOF
 repository zoi-hackage
@@ -440,6 +451,7 @@ constraints:
   zlib +pkg-config -bundled-c-zlib,
   digest +pkg-config,
   lua -system-lua,
+  aeson-pretty +lib-only,
   hashable -arch-native,
   QuickCheck -old-random
 executable-stripping: False
@@ -481,15 +493,18 @@ import json, os, re, sys, tarfile
 plan, repo, dest = sys.argv[1:4]
 units = json.load(open(plan))["install-plan"]
 ids = sorted({u["pkg-name"] + "-" + u["pkg-version"] for u in units
-              if u.get("pkg-src", {}).get("type") == "repo-tar"})
+              if u.get("pkg-src", {}).get("type") == "repo-tar"
+              and u["pkg-name"] not in ("alex", "happy", "happy-lib", "hsc2hs")})
 if len(ids) < 100:
     sys.exit("unexpected build plan: %d Hackage packages" % len(ids))
 pat = re.compile(r"^[^/]+/(LICEN[CS]E|COPYING|COPYRIGHT)[^/]*$", re.I)
 for i in ids:
     with tarfile.open(os.path.join(repo, i + ".tar.gz")) as t:
         members = [m for m in t.getmembers() if m.isfile() and pat.match(m.name)]
+        if not members:  # (erf: its .cabal file names the license)
+            members = [m for m in t.getmembers() if m.isfile() and m.name.endswith(".cabal")]
         if not members:
-            sys.exit("no license file in " + i)
+            sys.exit("no license in " + i)
         out = os.path.join(dest, i)
         os.makedirs(out, exist_ok=True)
         for m in members:

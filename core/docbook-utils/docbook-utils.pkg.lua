@@ -141,6 +141,16 @@ function prepare()
 end
 
 function build()
+	-- The makefiles read the centralized catalog, which Zoi's packages do not
+	-- have (see sgml-common): each package's own instead, as jw does.
+	sh.run(
+		[[
+		catalogs="$(find /usr/share/sgml -name catalog | sort | tr '\n' ':')"
+		sed -i "s|SGML_CATALOG_FILES=/etc/sgml/catalog|SGML_CATALOG_FILES=${catalogs%:}|" \
+			"$SRC"/doc/HTML/Makefile.in "$SRC"/doc/man/Makefile.in
+	]],
+		{ SRC = src }
+	)
 	autotools.configure(src, { "--sysconfdir=/etc", "--mandir=/usr/share/man" })
 	autotools.make(src)
 end
