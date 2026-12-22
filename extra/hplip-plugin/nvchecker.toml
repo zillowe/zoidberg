@@ -1,0 +1,4 @@
+# Upstream releases; follows @main/hplip (HP publishes the plug-in with each release).
+[hplip-plugin]
+source = "sourceforge"
+sourceforge = "hplip"

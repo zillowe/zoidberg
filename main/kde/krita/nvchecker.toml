@@ -1,0 +1,7 @@
+# Upstream releases (Krita's git tags, as v6.0.5.1; betas and release
+# candidates excluded).
+[kde-krita]
+source = "git"
+git = "https://invent.kde.org/graphics/krita.git"
+include_regex = 'v\d+\.\d+\.\d+(\.\d+)?'
+prefix = "v"

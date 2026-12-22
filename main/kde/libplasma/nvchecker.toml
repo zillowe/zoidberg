@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v6.8.4).
+[kde-libplasma]
+source = "git"
+git = "https://invent.kde.org/plasma/libplasma.git"
+include_regex = 'v6\.\d+\.\d+'
+prefix = "v"

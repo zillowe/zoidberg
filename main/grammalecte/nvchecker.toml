@@ -1,0 +1,6 @@
+# Upstream releases (the generated packages on grammalecte.net, named after
+# the release tags).
+[grammalecte]
+source = "regex"
+url = "https://grammalecte.net/zip/"
+regex = 'Grammalecte-fr-v(\d+\.\d+(?:\.\d+)?)\.zip'

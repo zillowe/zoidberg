@@ -1,0 +1,10 @@
+# Upstream releases (GNOME GitLab tags, GIMP_3_2_8 style): stable series.
+[gimp]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/gimp"
+use_max_tag = true
+include_regex = '^GIMP_3_\d*[02468]_\d+$'
+prefix = "GIMP_"
+from_pattern = "_"
+to_pattern = "."
