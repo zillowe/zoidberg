@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=T3 Code
+Comment=Desktop GUI for coding agents
+Exec=/usr/bin/t3code %U
+Icon=t3code
+Terminal=false
+Type=Application
+Categories=Development;
+MimeType=x-scheme-handler/t3code;x-scheme-handler/t3code-dev;
+StartupWMClass=com.t3tools.T3Code
+StartupNotify=true
