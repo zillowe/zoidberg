@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[intel-lpmd]
+source = "git"
+git = "https://github.com/intel/intel-lpmd.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

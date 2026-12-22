@@ -1,0 +1,5 @@
+# Upstream releases (lv2plug.in spec directory).
+[lv2]
+source = "regex"
+url = "https://lv2plug.in/spec/"
+regex = 'lv2-([\d.]+)\.tar\.xz'

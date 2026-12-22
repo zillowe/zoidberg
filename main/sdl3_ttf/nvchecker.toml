@@ -1,0 +1,7 @@
+# Upstream releases (GitHub releases).
+[sdl3_ttf]
+source = "github"
+github = "libsdl-org/SDL_ttf"
+use_max_tag = true
+prefix = "release-"
+include_regex = '^release-3\.\d+\.\d+$'
