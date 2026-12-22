@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v6.8.4).
+[kde-polkit-kde-agent]
+source = "git"
+git = "https://invent.kde.org/plasma/polkit-kde-agent-1.git"
+include_regex = 'v6\.\d+\.\d+'
+prefix = "v"

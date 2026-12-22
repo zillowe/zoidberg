@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-python-gnupg]
+source = "pypi"
+pypi = "python-gnupg"
