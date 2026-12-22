@@ -1,0 +1,8 @@
+# Upstream releases (GitLab tags, INKSCAPE_1_4_4 style).
+[inkscape]
+source = "gitlab"
+gitlab = "inkscape/inkscape"
+use_max_tag = true
+include_regex = '^INKSCAPE_\d+_\d+(_\d+)?$'
+from_pattern = '^INKSCAPE_(\d+)_(\d+)(?:_(\d+))?$'
+to_pattern = '\1.\2.\3'

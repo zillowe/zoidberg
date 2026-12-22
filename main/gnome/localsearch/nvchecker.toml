@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-localsearch]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/localsearch"
+use_max_tag = true
+include_regex = '^3\.\d*[02468]\.\d+$'

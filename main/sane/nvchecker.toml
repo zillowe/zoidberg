@@ -1,0 +1,6 @@
+# Upstream releases (tags on GitLab).
+[sane]
+source = "gitlab"
+gitlab = "sane-project/backends"
+use_max_tag = true
+exclude_regex = ".*(RELEASE|rc|pre).*"

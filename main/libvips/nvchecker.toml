@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libvips]
+source = "github"
+github = "libvips/libvips"
+use_latest_release = true
+prefix = "v"
