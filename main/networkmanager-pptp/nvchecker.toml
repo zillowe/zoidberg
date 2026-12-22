@@ -1,0 +1,6 @@
+# Upstream releases (git tags on GNOME's GitLab).
+[networkmanager-pptp]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/NetworkManager-pptp"
+use_max_tag = true

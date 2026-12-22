@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[networkmanager-ssh]
+source = "github"
+github = "danfruehauf/NetworkManager-ssh"
+use_max_tag = true

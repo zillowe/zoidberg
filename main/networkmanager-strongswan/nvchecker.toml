@@ -1,0 +1,5 @@
+# Upstream releases (the download directory).
+[networkmanager-strongswan]
+source = "regex"
+url = "https://download.strongswan.org/NetworkManager/"
+regex = 'NetworkManager-strongswan-([\d.]+)\.tar\.bz2'

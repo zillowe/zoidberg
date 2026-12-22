@@ -1,0 +1,6 @@
+# Upstream releases (git tags on GNOME's GitLab).
+[networkmanager-openvpn]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/NetworkManager-openvpn"
+use_max_tag = true

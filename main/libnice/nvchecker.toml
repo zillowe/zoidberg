@@ -1,0 +1,5 @@
+# Upstream releases (libnice download directory).
+[libnice]
+source = "regex"
+url = "https://libnice.freedesktop.org/releases/"
+regex = 'libnice-([\d.]+)\.tar\.gz'
