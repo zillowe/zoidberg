@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v3.0.1).
+[kde-kdiagram]
+source = "git"
+git = "https://invent.kde.org/graphics/kdiagram.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

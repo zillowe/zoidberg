@@ -1,0 +1,46 @@
+# kBuild settings for the VirtualBox host build, Arch Linux's LocalConfig.kmk
+# without its Java and gSOAP settings (neither is built here), and with the
+# Guest Additions left out (as Gentoo's): @extra/virtualbox-guest-utils
+# builds them.
+
+# Do not build test cases.
+VBOX_WITH_TESTCASES :=
+VBOX_WITH_TESTSUITE :=
+VBOX_WITH_VALIDATIONKIT :=
+
+# No legacy X.Org: the system's X and GL headers.
+VBOX_USE_SYSTEM_XORG_HEADERS = 1
+VBOX_NO_LEGACY_XORG_X11 = 1
+
+# No Guest Additions (@extra/virtualbox-guest-utils).
+VBOX_WITHOUT_ADDITIONS := 1
+
+# FHS paths, with the hardened (set-user-ID) programs and libraries in
+# /usr/lib/virtualbox.
+VBOX_WITH_ORIGIN :=
+VBOX_PATH_APP_PRIVATE_ARCH := /usr/lib/virtualbox
+VBOX_PATH_SHARED_LIBS := $(VBOX_PATH_APP_PRIVATE_ARCH)
+VBOX_WITH_RUNPATH := $(VBOX_PATH_APP_PRIVATE_ARCH)
+VBOX_PATH_APP_PRIVATE := /usr/share/virtualbox
+VBOX_PATH_APP_DOCS := /usr/share/doc/virtualbox
+VBOX_PATH_PACKAGE_DOCS := $(VBOX_PATH_APP_DOCS)
+VBOX_BLD_PYTHON = python
+
+# Do not fail on warnings.
+VBOX_GCC_WERR =
+VBOX_GCC_WARN =
+
+# No update requests: Zoi updates VirtualBox.
+VBOX_WITH_UPDATE_REQUEST := 0
+
+# The GUI as a shared library.
+VBOX_GUI_WITH_SHARED_LIBRARY = 1
+
+# No experimental cloud network integration.
+VBOX_WITH_CLOUD_NET :=
+
+# Unattended installs, the disk image tools and VBoxSDL.
+VBOX_WITH_UNATTENDED = 1
+VBOX_WITH_VBOX_IMG = 1
+VBOX_WITH_VBOXIMGMOUNT = 1
+VBOX_WITH_VBOXSDL = 1

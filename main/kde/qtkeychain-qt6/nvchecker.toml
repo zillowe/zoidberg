@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[kde-qtkeychain-qt6]
+source = "github"
+github = "frankosterfeld/qtkeychain"
+use_latest_release = true
