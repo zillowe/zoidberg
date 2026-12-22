@@ -1,0 +1,6 @@
+# Upstream releases (Qt for Python's git tags, as v6.12.1).
+[kde-pyside6]
+source = "git"
+git = "https://code.qt.io/pyside/pyside-setup.git"
+include_regex = 'v6\.\d+\.\d+'
+prefix = "v"
