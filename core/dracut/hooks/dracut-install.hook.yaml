@@ -12,10 +12,26 @@ trigger:
     # The console keymap and locale are copied into the initramfs.
     - "${usrroot}/etc/vconsole.conf"
     - "${usrroot}/etc/locale.conf"
+    # dracut's configuration, and Plymouth's splash (the themes and the
+    # one chosen), which the plymouth module copies in.
+    - "${usrroot}/etc/dracut.conf"
+    - "${usrroot}/etc/dracut.conf.d/*.conf"
+    - "${usrroot}/usr/lib/dracut/dracut.conf.d/*.conf"
+    - "${usrroot}/usr/share/plymouth/themes/**"
+    - "${usrroot}/usr/share/plymouth/plymouthd.defaults"
+    - "${usrroot}/etc/plymouth/plymouthd.conf"
   operation: ["install", "upgrade"]
 action:
   when: PostTransaction
   exec: |
+    # Zoi's kernel pipeline runs after the hooks in system scope and builds
+    # every initramfs itself (it also copies the kernel images into /boot
+    # and writes the boot entries): building them here too would do it
+    # twice. An older Zoi does not say so, and this hook does the work.
+    if [ "${ZOI_KERNEL_PIPELINE:-}" = 1 ]; then
+      echo "--> The initramfs images are built by Zoi's kernel pipeline"
+      exit 0
+    fi
     status=0
     # dracut defaults to host-only: an initramfs tailored to the machine it
     # runs on (its root filesystem, storage drivers, keymap). That is right

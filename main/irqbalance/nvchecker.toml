@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[irqbalance]
+source = "github"
+github = "irqbalance/irqbalance"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[umockdev]
+source = "github"
+github = "martinpitt/umockdev"
+use_latest_release = true

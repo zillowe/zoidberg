@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge).
+[libbs2b]
+source = "sourceforge"
+sourceforge = "bs2b"

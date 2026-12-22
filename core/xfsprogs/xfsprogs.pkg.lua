@@ -8,7 +8,7 @@ metadata({
 	name = "xfsprogs",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "XFS filesystem utilities",
 	website = "https://xfs.wiki.kernel.org",
@@ -106,10 +106,11 @@ dependencies({
 			"zoi:@core/liburcu",
 			"zoi:@core/util-linux:libs",
 		},
-		-- As Arch Linux (python-dbus for xfs_scrub_all and an SMTP
-		-- forwarder for xfs_scrub_fail are not in Zoidberg).
+		-- As Arch Linux, except its smtp-forwarder for xfs_scrub_fail
+		-- (any MTA's sendmail; Zoidberg picks none).
 		optional = {
 			"zoi:@core/icu:for xfs_scrub",
+			"zoi:@main/python/dbus-python:for xfs_scrub_all script",
 		},
 	},
 })
@@ -162,10 +163,22 @@ function package()
 end
 
 function test()
+	-- Mounting needs root and the kernel's XFS driver; the tools work on an
+	-- image file: mkfs.xfs makes a file system with a label, xfs_repair
+	-- (in no-modify mode) finds it consistent, and xfs_db reads its
+	-- superblock.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/mkfs.xfs" -V
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/xfs_repair" -V
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		B="$ROOT/usr/bin"
+		"$B/mkfs.xfs" -V | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/xfs-test.XXXXXX")"
+		truncate -s 512M "$w/fs.img"
+		"$B/mkfs.xfs" -q -f -L zoitest "$w/fs.img"
+		"$B/xfs_repair" -n "$w/fs.img" >/dev/null 2>&1
+		"$B/xfs_db" -r -c 'sb 0' -c 'p fname' "$w/fs.img" | grep -q '"zoitest'
+		test "$("$B/xfs_db" -r -c 'sb 0' -c 'p blocksize' "$w/fs.img")" = 'blocksize = 4096'
+		rm -rf "$w"
 	]],
 		opts
 	)

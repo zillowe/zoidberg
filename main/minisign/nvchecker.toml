@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[minisign]
+source = "github"
+github = "jedisct1/minisign"
+use_latest_release = true

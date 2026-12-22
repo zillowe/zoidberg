@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[libavif]
+source = "github"
+github = "AOMediaCodec/libavif"
+use_latest_release = true
+prefix = "v"

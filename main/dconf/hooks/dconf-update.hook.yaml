@@ -1,0 +1,19 @@
+name: dconf-update
+description: Updating system dconf databases...
+platforms: ["linux"]
+trigger:
+  paths:
+    - "${usrroot}/etc/dconf/db/*.d/*"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  # Arch Linux's dconf-update script: a database whose keyfile directory
+  # is gone is removed, then the others are rebuilt.
+  exec: |
+    for db in /etc/dconf/db/*; do
+      case "$db" in *.d|*/.placeholder) continue ;; esac
+      [ -f "$db" ] && [ ! -d "$db.d" ] && rm -f "$db"
+    done
+    if [ -x /usr/bin/dconf ]; then
+      /usr/bin/dconf update
+    fi

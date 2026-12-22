@@ -1,0 +1,7 @@
+# Upstream's releases (the signed git tags).
+[openvpn]
+source = "github"
+github = "OpenVPN/openvpn"
+use_max_tag = true
+prefix = "v"
+exclude_regex = '.*_(alpha|beta|rc).*'

@@ -1,0 +1,5 @@
+[vosk-api]
+source = "github"
+github = "alphacep/vosk-api"
+use_max_tag = true
+prefix = "v"

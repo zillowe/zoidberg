@@ -177,6 +177,19 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/git-lfs" --version]], opts)
+	-- The staged git-lfs writes the pointer for a file, which names the
+	-- file's SHA-256 and size.
+	cmd(
+		[=[
+		L="$ROOT/usr/bin/git-lfs"
+		"$L" --version | grep -qF "git-lfs/$VER"
+		printf 'Zoidberg was here.\n' > lfs-test.bin
+		"$L" pointer --file=lfs-test.bin 2>/dev/null > lfs-test.ptr
+		grep -qx "oid sha256:$(sha256sum lfs-test.bin | cut -d' ' -f1)" lfs-test.ptr
+		grep -qx 'size 19' lfs-test.ptr
+		rm -f lfs-test.bin lfs-test.ptr
+	]=],
+		opts
+	)
 	return true
 end

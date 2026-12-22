@@ -1,0 +1,8 @@
+# Upstream releases (Salsa tags).
+[at]
+source = "gitlab"
+host = "salsa.debian.org"
+gitlab = "debian/at"
+use_max_tag = true
+prefix = "release/"
+include_regex = '^release/[\d.]+$'

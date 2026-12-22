@@ -1,0 +1,6 @@
+# Upstream releases (git tags; alphas, betas and release candidates
+# excluded).
+[dconf]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/dconf.git"
+include_regex = '\d+\.\d+(\.\d+)?'

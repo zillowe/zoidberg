@@ -1,0 +1,18 @@
+From Fedora's vosk-api package (https://src.fedoraproject.org/rpms/vosk-api,
+vosk-lib_fst.patch, applied by vosk-api-0.3.50-5), unchanged.
+Links OpenFst's shared libraries instead of static ones.
+
+diff -ur vosk-api-0.3.45.orig/src/Makefile vosk-api-0.3.45/src/Makefile
+--- vosk-api-0.3.45.orig/src/Makefile	2022-12-14 22:28:40.000000000 +0530
++++ vosk-api-0.3.45/src/Makefile	2024-07-31 20:39:57.170294213 +0530
+@@ -56,8 +56,8 @@
+         $(KALDI_ROOT)/src/fstext/kaldi-fstext.a \
+         $(KALDI_ROOT)/src/util/kaldi-util.a \
+         $(KALDI_ROOT)/src/base/kaldi-base.a \
+-        $(OPENFST_ROOT)/lib/libfst.a \
+-        $(OPENFST_ROOT)/lib/libfstngram.a
++        $(OPENFST_ROOT)/lib/libfst.so \
++        $(OPENFST_ROOT)/lib/libfstngram.so
+ else
+     LDFLAGS += \
+         -L$(KALDI_ROOT)/libs \

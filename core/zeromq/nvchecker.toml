@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[zeromq]
+source = "github"
+github = "zeromq/libzmq"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags).
+[libvncserver]
+source = "github"
+github = "LibVNC/libvncserver"
+use_max_tag = true
+prefix = "LibVNCServer-"
+include_regex = '^LibVNCServer-\d+\.\d+\.\d+$'

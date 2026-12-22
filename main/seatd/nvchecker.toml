@@ -1,0 +1,5 @@
+# Upstream releases (SourceHut tags).
+[seatd]
+source = "regex"
+url = "https://git.sr.ht/~kennylevinsen/seatd/refs"
+regex = 'refs/(\d+\.\d+\.\d+)'

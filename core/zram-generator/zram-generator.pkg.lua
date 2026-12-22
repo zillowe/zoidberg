@@ -10,7 +10,7 @@ metadata({
 	name = "zram-generator",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Systemd unit generator for zram devices",
 	website = "https://github.com/systemd/zram-generator",
@@ -50,9 +50,10 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/curl",
-					"zoi:@core/lowdown",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
+					-- the man pages
+					"zoi:@core/ruby/ronn-ng",
 					"zoi:@core/rust",
 					"zoi:@core/systemd",
 				},
@@ -70,11 +71,7 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
--- NOMAN: the man pages are not made with ronn (see build()).
-local opts = {
-	check = true,
-	env = { VER = version, NOMAN = "1" },
-}
+local opts = { check = true, env = { VER = version } }
 
 function prepare()
 	cmd(
@@ -90,44 +87,14 @@ end
 
 function build()
 	-- As Arch Linux: upstream's Makefile, which asks systemd's pkg-config
-	-- file for the generator and unit directories and for systemd-makefs.
+	-- file for the generator and unit directories and for systemd-makefs,
+	-- and makes the man pages with ronn.
 	cmd(
 		[[
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "zram-generator-$VER"
 		make CARGOFLAGS="--frozen" build
 	]],
-		opts
-	)
-	-- Upstream writes its man pages for ronn, which Zoidberg does not have
-	-- (ronn-ng and its Ruby gems). The sources are plain Markdown apart from
-	-- ronn's title line and <br />, so they are rendered with lowdown: the
-	-- title line becomes lowdown's metadata and a NAME section, ronn's level
-	-- 2 headings become man sections, <br /> a hard line break.
-	cmd(
-		[=[
-		cd "zram-generator-$VER/man"
-		render() {
-			src="$1" name="$2" section="$3"
-			desc="$(sed -n "s/^$name($section) -- //p" "$src")"
-			test -n "$desc"
-			{
-				printf 'title: %s\nsection: %s\nsource: zram-generator %s\n' \
-					"$name" "$section" "$VER"
-				printf '\n'
-				printf '# NAME\n\n%s - %s\n\n' "$name" "$desc"
-				# Drop everything up to the ===== underline of the title.
-				sed -e '1,/^====/d' \
-					-e 's|<br />[[:space:]]*$|  |' \
-					-e 's|<br />|  |g' \
-					-e 's/^## /# /' -e 's/^### /## /' "$src"
-			} > "$name.$section.lowdown.md"
-			lowdown -s -Tman "$name.$section.lowdown.md" -o "$name.$section"
-			test -s "$name.$section"
-		}
-		render zram-generator.md zram-generator 8
-		render zram-generator.conf.md zram-generator.conf 5
-	]=],
 		opts
 	)
 end
@@ -138,8 +105,6 @@ function package()
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "zram-generator-$VER"
 		make NOBUILD=1 DESTDIR="$ROOT" install
-		install -Dm644 man/zram-generator.8 -t "$ROOT/usr/share/man/man8"
-		install -Dm644 man/zram-generator.conf.5 -t "$ROOT/usr/share/man/man5"
 	]],
 		opts
 	)
@@ -159,6 +124,8 @@ function test()
 
 		gen="$ROOT/usr/lib/systemd/system-generators/zram-generator"
 		test -x "$gen"
+		test -s "$ROOT/usr/share/man/man8/zram-generator.8"
+		test -s "$ROOT/usr/share/man/man5/zram-generator.conf.5"
 		test -f "$ROOT/usr/lib/systemd/system/systemd-zram-setup@.service"
 		grep -F "/usr/lib/systemd/system-generators/zram-generator" \
 			"$ROOT/usr/lib/systemd/system/systemd-zram-setup@.service"
