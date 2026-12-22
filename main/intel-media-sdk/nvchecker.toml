@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags; the project is archived).
+[intel-media-sdk]
+source = "github"
+github = "Intel-Media-SDK/MediaSDK"
+use_max_tag = true
+include_regex = '^intel-mediasdk-\d+\.\d+\.\d+$'
+prefix = "intel-mediasdk-"

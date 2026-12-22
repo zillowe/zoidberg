@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[criu]
+source = "github"
+github = "checkpoint-restore/criu"
+use_latest_release = true
+prefix = "v"

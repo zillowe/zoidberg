@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[iodine]
+source = "github"
+github = "yarrick/iodine"
+use_latest_release = true
+prefix = "v"

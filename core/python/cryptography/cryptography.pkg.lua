@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "51.0.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "170ddcd3e31995203f71f6cc21adf8dbe251e9dd89d70ea823e90951af689181afbb980a0b4fa43b91c9bf29a7c79c5c87beed0fa691f893b104ca0d9c1d0bfd"
 -- PyPI sdists are not PGP-signed (upstream publishes Sigstore provenance
 -- only). The hash matches Gentoo's Manifest, and the file matches the
@@ -76,6 +78,7 @@ dependencies({
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
+local src = "cryptography-" .. version
 
 function prepare()
 	cmd(
@@ -105,25 +108,43 @@ function build()
 end
 
 function package()
-	cmd(
-		[[
-		cd "cryptography-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("cryptography-" .. version .. "/LICENSE")
-	zlicense("cryptography-" .. version .. "/LICENSE.APACHE")
-	zlicense("cryptography-" .. version .. "/LICENSE.BSD")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
+	zlicense(src .. "/LICENSE.APACHE")
+	zlicense(src .. "/LICENSE.BSD")
 end
 
 function test()
-	cmd(
-		[[
+	-- The packaged version, and the Rust and OpenSSL backend at work: Fernet
+	-- encryption, an Ed25519 signature, and a self-signed certificate.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import cryptography.hazmat.bindings._rust"
-	]],
-		{ check = true }
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('cryptography') == sys.argv[1], version('cryptography')
+import datetime
+from cryptography import x509
+from cryptography.fernet import Fernet
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ed25519
+from cryptography.x509.oid import NameOID
+f = Fernet(Fernet.generate_key())
+assert f.decrypt(f.encrypt(b"zoi")) == b"zoi"
+key = ed25519.Ed25519PrivateKey.generate()
+key.public_key().verify(key.sign(b"zoi"), b"zoi")
+name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "zoi.test")])
+now = datetime.datetime.now(datetime.timezone.utc)
+cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name)
+    .public_key(key.public_key()).serial_number(1)
+    .not_valid_before(now).not_valid_after(now + datetime.timedelta(days=1))
+    .sign(key, None))
+assert cert.subject.get_attributes_for_oid(NameOID.COMMON_NAME)[0].value == "zoi.test"
+cert.public_key().verify(cert.signature, cert.tbs_certificate_bytes)
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

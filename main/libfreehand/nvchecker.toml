@@ -1,0 +1,5 @@
+# Upstream releases (The Document Foundation's source directory).
+[libfreehand]
+source = "regex"
+url = "https://dev-www.libreoffice.org/src/libfreehand/"
+regex = 'libfreehand-([\d.]+)\.tar\.xz'

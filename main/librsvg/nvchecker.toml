@@ -1,0 +1,5 @@
+# Upstream stable releases (git tags; even minor versions).
+[librsvg]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/librsvg.git"
+include_regex = '2\.\d*[02468]\.\d+'

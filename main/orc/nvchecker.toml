@@ -1,0 +1,5 @@
+# Upstream releases (GStreamer download directory).
+[orc]
+source = "regex"
+url = "https://gstreamer.freedesktop.org/src/orc/"
+regex = 'orc-([\d.]+)\.tar\.xz'

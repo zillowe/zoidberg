@@ -103,7 +103,7 @@ function build()
 	-- Options follow Arch Linux's PKGBUILD (prebuilt man pages, no KMIP),
 	-- with the optional libraries named explicitly instead of detected,
 	-- no Python bindings (Arch builds none either) and no examples. The
-	-- unit and CLI tests need no NVMe device and run with meson test; the
+	-- unit and CLI tests need no NVMe device and test() runs them; the
 	-- e2e tests, which do, stay disabled.
 	cmd(
 		[[
@@ -127,7 +127,6 @@ function build()
 			-Dsystemddir=lib/systemd/system \
 			-Dudevrulesdir=lib/udev/rules.d
 		meson compile -C build -j"$(nproc)"
-		meson test -C build --print-errorlogs
 	]],
 		opts
 	)
@@ -156,8 +155,11 @@ function package()
 end
 
 function test()
+	-- Upstream's unit and CLI tests (moved here from build()), then the
+	-- staged nvme.
 	cmd(
 		[[
+		meson test -C build --print-errorlogs
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/nvme" version | grep -F "$VER"
 		test -e "$ROOT/usr/lib/libnvme3.so.1"
 		test -d "$ROOT/usr/include/libnvme3"

@@ -10,7 +10,7 @@ metadata({
 	name = "tpm2-tss",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Implementation of the TCG Trusted Platform Module 2.0 Software Stack (TSS2)",
 	website = "https://github.com/tpm2-software/tpm2-tss",
@@ -92,8 +92,13 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- CMocka for the unit tests (configure checks for it
+					-- with --enable-unit); libtpms's headers for
+					-- tcti-libtpms.
+					"zoi:@core/cmocka",
 					"zoi:@core/gcc",
 					"zoi:@core/json-c",
+					"zoi:@core/libtpms:dev",
 					"zoi:@core/make",
 					"zoi:@core/openssl",
 					"zoi:@core/pkgconf",
@@ -114,6 +119,10 @@ dependencies({
 			"zoi:@core/openssl",
 			"zoi:@core/util-linux:libs",
 		},
+		optional = {
+			-- tcti-libtpms dlopen()s libtpms.so(.0) when it is used.
+			"zoi:@core/libtpms: the libtpms TCTI (an in-process software TPM)",
+		},
 	},
 })
 
@@ -122,20 +131,24 @@ dependencies({
 local opts = { check = true, env = { VER = version } }
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD, except --enable-unit and
-	-- --enable-integration: they only build the test suites (and need
-	-- cmocka, swtpm and libtpms, which Zoidberg lacks), and Zoi does not run
-	-- `make check`. Arch also disables LTO because those tests fail with it.
+	-- Options follow Arch Linux's PKGBUILD (--enable-unit: the CMocka unit
+	-- tests, run by test()), with two differences. tcti-libtpms is built
+	-- (Arch disables it), so a TSS2 application can use an in-process
+	-- libtpms TPM; the TCTI dlopen()s libtpms. --enable-integration stays
+	-- off: besides uthash.h (@main/uthash) and ss, its tests need swtpm at
+	-- build time, and @core/swtpm builds against @core/gnutls, which builds
+	-- against this package: a build cycle.
 	cmd(
 		[[
 		cd "tpm2-tss-$VER"
 		./configure \
 			--disable-defaultflags \
 			--disable-tcti-i2c-ftdi \
-			--disable-tcti-libtpms \
 			--disable-tcti-spi-ftdi \
 			--disable-tcti-spi-ltt2go \
 			--disable-weakcrypto \
+			--enable-tcti-libtpms \
+			--enable-unit \
 			--localstatedir=/var \
 			--prefix=/usr \
 			--sysconfdir=/etc \
@@ -178,7 +191,29 @@ function package()
 end
 
 function test()
-	cmd([[test -e "$ROOT/usr/lib/libtss2-esys.so.0"]], opts)
-	cmd([[test -e "$ROOT/usr/lib/libtss2-tctildr.so.0"]], opts)
+	-- Upstream's CMocka unit tests (`make check`, as Arch Linux; the
+	-- integration tests are not built, see build()). Then the staged
+	-- libraries (each TCTI and the FAPI one), their pkg-config files, and
+	-- the setup the package adds: the FAPI configuration with its factory
+	-- copy, and the sysusers.d, tmpfiles.d and udev rules for the tss user
+	-- and /dev/tpm*.
+	cmd(
+		[[
+		make -C "tpm2-tss-$VER" -j"$(nproc)" check || {
+			cat "tpm2-tss-$VER"/test-suite.log >&2 || true
+			exit 1
+		}
+		for l in esys fapi mu rc sys tctildr tcti-device tcti-libtpms tcti-mssim tcti-swtpm; do
+			test -e "$ROOT/usr/lib/libtss2-$l.so.0" || { echo "missing libtss2-$l" >&2; exit 1; }
+		done
+		test -f "$ROOT/usr/lib/pkgconfig/tss2-esys.pc"
+		test -f "$ROOT/etc/tpm2-tss/fapi-config.json"
+		cmp "$ROOT/etc/tpm2-tss/fapi-config.json" "$ROOT/usr/share/factory/etc/tpm2-tss/fapi-config.json"
+		test -f "$ROOT/usr/lib/tmpfiles.d/tpm2-tss.conf"
+		ls "$ROOT"/usr/lib/sysusers.d/*tpm2*.conf >/dev/null
+		ls "$ROOT"/usr/lib/udev/rules.d/60-tpm-udev.rules >/dev/null
+	]],
+		opts
+	)
 	return true
 end

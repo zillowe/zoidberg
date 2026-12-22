@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags).
+[openexr]
+source = "github"
+github = "AcademySoftwareFoundation/openexr"
+use_max_tag = true
+prefix = "v"
+exclude_regex = '.*-(alpha|beta|rc).*'

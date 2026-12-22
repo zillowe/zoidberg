@@ -1,15 +1,24 @@
 local version = ZOI.VERSION or "262.2"
+local once = REQUIRE("once")
 local sha512 = "111da2e78c999f299c40532a69d5ea7aa564e9f761e889d781777c90f771770767ba5625b79d7b4ae179830b191cae2f80dca85799dd5ad973144e82d0b3735d"
 -- systemd publishes no release tarball (only signed git tags), so this is
 -- GitHub's archive of the v<version> tag; stable point releases are tagged
 -- in systemd/systemd itself. The hash matches the one Gentoo records for the
 -- same archive (sys-apps/systemd Manifest).
 
+-- Dependents: main is used by 47 packages (zoi, parlex, util-linux, dbus,
+-- networkmanager, lvm2, cloud-init, dhcpcd and others), libs by 33 (dracut,
+-- libgudev, qemu-guest-agent and others), sysvcompat by parlex; resolvconf
+-- and ukify by none directly (Zoi's kernel pipeline runs ukify itself, not
+-- kernel-install). The split is Arch Linux's.
+--
+-- Security: Rocky Linux 10 is on 257 with backports; 262.2 is newer. Arch's
+-- one backport (auto-authorizing Thunderbolt devices) is a feature.
 metadata({
 	name = "systemd",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "System and service manager for Linux",
 	website = "https://systemd.io",
@@ -153,13 +162,14 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/acl",
-					"zoi:@core/audit",
+					"zoi:@core/acl:dev",
+					"zoi:@core/apparmor:dev",
+					"zoi:@core/audit:dev",
 					"zoi:@core/bzip2",
 					"zoi:@core/bash-completion",
 					"zoi:@core/linux-tools:bpf",
 					"zoi:@core/llvm:clang",
-					"zoi:@core/cryptsetup",
+					"zoi:@core/cryptsetup:dev",
 					"zoi:@core/diffutils",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/gnutls",
@@ -176,8 +186,10 @@ dependencies({
 					"zoi:@core/libgpg-error",
 					"zoi:@core/libidn2",
 					"zoi:@core/libmicrohttpd",
+					"zoi:@core/libpwquality",
 					"zoi:@core/libseccomp",
 					"zoi:@core/libxcrypt",
+					"zoi:@core/libxkbcommon",
 					"zoi:@core/libxslt",
 					"zoi:@core/linux-api-headers",
 					"zoi:@core/linux:headers",
@@ -193,6 +205,7 @@ dependencies({
 					"zoi:@core/python/lxml",
 					"zoi:@core/python/pefile",
 					"zoi:@core/python/pyelftools",
+					"zoi:@core/qrencode",
 					"zoi:@core/quota-tools",
 					"zoi:@core/rsync",
 					"zoi:@core/rust",
@@ -216,11 +229,11 @@ dependencies({
 		sub_packages = {
 			main = {
 				required = {
-					"zoi:@core/acl",
-					"zoi:@core/audit",
+					"zoi:@core/acl:libs",
+					"zoi:@core/audit:libs",
 					"zoi:@core/bash",
 					"zoi:@core/bzip2",
-					"zoi:@core/cryptsetup",
+					"zoi:@core/cryptsetup:libs",
 					"zoi:@core/curl",
 					"zoi:@core/dbus",
 					-- dbus-units: dbus.service (Arch: dbus-broker-units)
@@ -255,7 +268,12 @@ dependencies({
 				-- dlopen()ed when used, as Arch Linux lists them: installing
 				-- one turns its feature on.
 				optional = {
+					"zoi:@core/apparmor:libs: AppArmor profiles for services (AppArmorProfile=)",
 					"zoi:@core/libfido2: unlocking LUKS volumes and signing in with FIDO2 security keys (systemd-cryptenroll, homed)",
+					"zoi:@core/libpwquality: checking password quality (homectl, systemd-firstboot)",
+					"zoi:@core/libxkbcommon: validating keyboard layouts (localectl, systemd-localed)",
+					"zoi:@core/polkit: letting unprivileged users manage the system (systemctl, hostnamectl, ...)",
+					"zoi:@core/qrencode: showing QR codes (journalctl --setup-keys, systemd-cryptenroll --recovery-key)",
 					"zoi:@core/tpm2-tss: unlocking LUKS volumes with the TPM2 chip, and measured boot (systemd-cryptenroll, systemd-pcrlock)",
 				},
 			},
@@ -289,6 +307,13 @@ dependencies({
 					"zoi:@core/systemd",
 				},
 			},
+		},
+	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/cryptography",
 		},
 	},
 })
@@ -338,82 +363,103 @@ local opts = { check = true, env = { VER = version } }
 function build()
 	-- Every library feature is set explicitly, so meson never picks up a
 	-- library just because it is on the build host. Enabled: as Arch, each
-	-- with its runtime dependency declared above. Disabled: libraries
-	-- Zoidberg does not package (AppArmor, qrencode, libpwquality/passwdqc,
-	-- libxkbcommon, polkit, SELinux, Xen); dbus and glib are only used by
-	-- the test suite. libfido2 and tpm2-tss are optional at run time.
-	cmd(
-		[[
-		meson setup "systemd-$VER" build \
-			--prefix=/usr \
-			--buildtype=release \
-			-Dversion-tag="$VER-parlex" \
-			-Dvcs-tag=false \
-			-Dmode=release \
-			-Dtests=false \
-			-Dfuzz-tests=false \
-			-Dacl=enabled \
-			-Daudit=enabled \
-			-Dblkid=enabled \
-			-Dbzip2=enabled \
-			-Delfutils=enabled \
-			-Dfdisk=enabled \
-			-Dgcrypt=enabled \
-			-Dgnutls=enabled \
-			-Dkmod=enabled \
-			-Dlibarchive=enabled \
-			-Dlibcrypt=enabled \
-			-Dlibcryptsetup=enabled \
-			-Dlibcryptsetup-plugins=enabled \
-			-Dlibcurl=enabled \
-			-Dlibmount=enabled \
-			-Dmicrohttpd=enabled \
-			-Dopenssl=enabled \
-			-Dp11kit=enabled \
-			-Dpam=enabled \
-			-Dpcre2=enabled \
-			-Dremote=enabled \
-			-Dseccomp=enabled \
-			-Dukify=enabled \
-			-Dxz=enabled \
-			-Dzlib=enabled \
-			-Dzstd=enabled \
-			-Dapparmor=disabled \
-			-Ddbus=disabled \
-			-Dglib=disabled \
-			-Dlibfido2=enabled \
-			-Dpasswdqc=disabled \
-			-Dpolkit=disabled \
-			-Dpwquality=disabled \
-			-Dqrencode=disabled \
-			-Dtpm2=enabled \
-			-Dxkbcommon=disabled \
-			-Dbootloader=enabled \
-			-Dxenctrl=disabled \
-			-Dbpf-framework=enabled \
-			-Dima=false \
-			-Dinstall-tests=false \
-			-Dlibidn2=enabled \
-			-Dlz4=enabled \
-			-Dman=true \
-			-Dselinux=disabled \
-			-Dsshdprivsepdir=/usr/share/empty.sshd \
-			-Dsysupdated=enabled \
-			-Dcompat-sysv-interfaces=false \
-			-Ddbuspolicydir=/usr/share/dbus-1/system.d \
-			-Ddefault-dnssec=no \
-			-Ddefault-kill-user-processes=false \
-			-Ddefault-locale='C.UTF-8' \
-			-Dlocalegen-path=/usr/bin/locale-gen \
-			-Ddns-over-tls=openssl \
-			-Dfallback-hostname='parlex' \
-			-Dnologin-path=/usr/bin/nologin \
-			-Drpmmacrosdir=no
+	-- with its runtime dependency declared above. AppArmor, libfido2,
+	-- libpwquality, libxkbcommon, qrencode and tpm2-tss are dlopen()ed, so
+	-- they are optional at run time; polkit is only spoken to over D-Bus
+	-- (the build installs its policy files and needs no polkit). passwdqc
+	-- is off: systemd uses either it or libpwquality, and prefers
+	-- libpwquality, as Arch builds it. Disabled: SELinux and Xen; dbus and
+	-- glib are only used by the test suite.
+	--
+	-- As Arch Linux: the tests are built (not installed) for test(); the BPF
+	-- programs use the vmlinux.h of the packaged kernel's headers, not one
+	-- generated from the build machine's kernel; and the SBAT metadata
+	-- systemd-boot carries for Secure Boot names this distribution (meson
+	-- would otherwise take it from the build machine's os-release). Built
+	-- once, for the five sub-packages' runs.
+	once.run("built", function()
+		cmd(
+			[[
+			vmlinux_h="$(ls /usr/lib/modules/*/build/vmlinux.h | sort -V | tail -1)"
+			test -s "$vmlinux_h"
+			meson setup "systemd-$VER" build \
+				--prefix=/usr \
+				--buildtype=release \
+				-Dversion-tag="$VER-parlex" \
+				-Dvcs-tag=false \
+				-Dmode=release \
+				-Dtests=true \
+				-Dfuzz-tests=false \
+				-Dacl=enabled \
+				-Daudit=enabled \
+				-Dblkid=enabled \
+				-Dbzip2=enabled \
+				-Delfutils=enabled \
+				-Dfdisk=enabled \
+				-Dgcrypt=enabled \
+				-Dgnutls=enabled \
+				-Dkmod=enabled \
+				-Dlibarchive=enabled \
+				-Dlibcrypt=enabled \
+				-Dlibcryptsetup=enabled \
+				-Dlibcryptsetup-plugins=enabled \
+				-Dlibcurl=enabled \
+				-Dlibmount=enabled \
+				-Dmicrohttpd=enabled \
+				-Dopenssl=enabled \
+				-Dp11kit=enabled \
+				-Dpam=enabled \
+				-Dpcre2=enabled \
+				-Dremote=enabled \
+				-Dseccomp=enabled \
+				-Dukify=enabled \
+				-Dxz=enabled \
+				-Dzlib=enabled \
+				-Dzstd=enabled \
+				-Dapparmor=enabled \
+				-Ddbus=disabled \
+				-Dglib=disabled \
+				-Dlibfido2=enabled \
+				-Dpasswdqc=disabled \
+				-Dpolkit=enabled \
+				-Dpwquality=enabled \
+				-Dqrencode=enabled \
+				-Dtpm2=enabled \
+				-Dxkbcommon=enabled \
+				-Dbootloader=enabled \
+				-Dxenctrl=disabled \
+				-Dbpf-framework=enabled \
+				-Dvmlinux-h=provided \
+				-Dvmlinux-h-path="$vmlinux_h" \
+				-Dima=false \
+				-Dinstall-tests=false \
+				-Dlibidn2=enabled \
+				-Dlz4=enabled \
+				-Dman=true \
+				-Dselinux=disabled \
+				-Dsshdprivsepdir=/usr/share/empty.sshd \
+				-Dsysupdated=enabled \
+				-Dcompat-sysv-interfaces=false \
+				-Ddbuspolicydir=/usr/share/dbus-1/system.d \
+				-Ddefault-dnssec=no \
+				-Ddefault-kill-user-processes=false \
+				-Ddefault-locale='C.UTF-8' \
+				-Dlocalegen-path=/usr/bin/locale-gen \
+				-Ddns-over-tls=openssl \
+				-Dfallback-hostname='parlex' \
+				-Dnologin-path=/usr/bin/nologin \
+				-Drpmmacrosdir=no \
+				-Dsbat-distro=parlex \
+				-Dsbat-distro-summary='Parlex Linux' \
+				-Dsbat-distro-pkgname=systemd \
+				-Dsbat-distro-version="$VER" \
+				-Dsbat-distro-url=https://gitlab.com/zillowe/zillwen/zusty/zoidberg
 
-		meson compile -C build -j"$(nproc)"
-	]],
-		opts
-	)
+			meson compile -C build -j"$(nproc)"
+		]],
+			opts
+		)
+	end)
 end
 
 function package(args)
@@ -590,27 +636,90 @@ function package(args)
 	zlicense(src .. "/LICENSES")
 end
 
--- Each sub-package is tested in its own staging root: systemctl runs from
--- main (with TPM2 and FIDO2 compiled in), and libs has the libraries.
+-- Tests from upstream's suite (meson test names) that fail in the CI
+-- container, each with its reason. Empty until CI shows any.
+local known_failures = {}
+
+-- Each sub-package is tested in its own staging root. main: upstream's test
+-- suite (as Arch Linux's check()), systemctl with TPM2, FIDO2, AppArmor,
+-- libpwquality, qrencode and libxkbcommon compiled in, the polkit policy, the boot-critical files (units, sysusers and tmpfiles configuration,
+-- udev rules checked by udevadm verify, kernel-install and its plugins,
+-- systemd-boot); libs: the libraries; the others: their links and ukify.
 function test(args)
 	local sub = (args and args.sub) or "main"
 	if sub == "main" or sub == "" then
 		cmd(
 			[[
-			out="$(LD_LIBRARY_PATH="$ROOT/usr/lib/systemd:$ROOT/usr/lib" "$ROOT/usr/bin/systemctl" --version)"
+			meson test -C build --print-errorlogs || true
+			python3 - build/meson-logs/testlog.json "$KNOWN" <<'EOF'
+import json, sys
+known = set(filter(None, sys.argv[2].split(",")))
+failed = []
+with open(sys.argv[1]) as log:
+    for line in log:
+        t = json.loads(line)
+        if t["result"] not in ("OK", "SKIP", "EXPECTEDFAIL") and t["name"] not in known:
+            failed.append(t["name"])
+if failed:
+    sys.exit("failed tests: " + ", ".join(failed))
+EOF
+			export LD_LIBRARY_PATH="$ROOT/usr/lib/systemd:$ROOT/usr/lib"
+			out="$("$ROOT/usr/bin/systemctl" --version)"
 			echo "$out"
 			case "$out" in *+TPM2*) ;; *) echo "built without TPM2"; exit 1 ;; esac
-			case "$out" in *+FIDO2*) ;; *) echo "built without FIDO2"; exit 1 ;; esac
+			for feat in FIDO2 APPARMOR PWQUALITY QRENCODE XKBCOMMON; do
+				case "$out" in
+				*"+$feat"*) ;;
+				*) echo "built without $feat"; exit 1 ;;
+				esac
+			done
+			test -f "$ROOT/usr/share/polkit-1/actions/org.freedesktop.systemd1.policy"
+			u="$ROOT/usr/lib/systemd/system"
+			for f in sysinit.target multi-user.target systemd-journald.service \
+				systemd-udevd.service systemd-logind.service getty@.service; do
+				test -f "$u/$f" || { echo "missing unit $f" >&2; exit 1; }
+			done
+			test -f "$ROOT/usr/lib/sysusers.d/basic.conf"
+			test -f "$ROOT/usr/lib/tmpfiles.d/tmp.conf"
+			test -f "$ROOT/usr/lib/udev/rules.d/50-udev-default.rules"
+			"$ROOT/usr/bin/udevadm" verify --no-style --resolve-names=late "$ROOT"/usr/lib/udev/rules.d/*.rules
+			test -x "$ROOT/usr/bin/kernel-install"
+			test -L "$ROOT/usr/bin/installkernel"
+			test -f "$ROOT/usr/lib/kernel/install.d/90-loaderentry.install"
+			test -f "$ROOT/usr/lib/systemd/boot/efi/systemd-bootx64.efi"
+			test "$(cat "$ROOT/usr/lib/systemd/system-preset/99-default.preset")" = 'disable *'
 		]],
-			{ check = true }
+			{ check = true, env = { KNOWN = table.concat(known_failures, ",") } }
 		)
 	elseif sub == "libs" then
 		cmd(
 			[[
 			test -e "$ROOT/usr/lib/libsystemd.so.0"
 			test -e "$ROOT/usr/lib/libudev.so.1"
+			test -f "$ROOT/usr/include/systemd/sd-daemon.h"
+			nm -D --defined-only "$ROOT/usr/lib/libsystemd.so.0" | grep -qw sd_notify
 		]],
 			{ check = true }
+		)
+	elseif sub == "resolvconf" then
+		cmd([[test "$(readlink "$ROOT/usr/bin/resolvconf")" = resolvectl]], { check = true })
+	elseif sub == "sysvcompat" then
+		cmd(
+			[[
+			test "$(readlink "$ROOT/usr/bin/init")" = ../lib/systemd/systemd
+			for t in halt poweroff reboot shutdown; do
+				test "$(readlink "$ROOT/usr/bin/$t")" = systemctl
+			done
+		]],
+			{ check = true }
+		)
+	elseif sub == "ukify" then
+		cmd(
+			[[
+			"$ROOT/usr/bin/ukify" --version | grep -qF "${VER%%.*}"
+			test -f "$ROOT/usr/lib/kernel/install.d/60-ukify.install"
+		]],
+			opts
 		)
 	end
 	return true

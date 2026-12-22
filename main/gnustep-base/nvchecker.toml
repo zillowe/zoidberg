@@ -1,0 +1,7 @@
+# Upstream releases (git tags base-X_Y_Z).
+[gnustep-base]
+source = "git"
+git = "https://github.com/gnustep/libs-base.git"
+include_regex = 'base-\d+_\d+_\d+'
+from_pattern = 'base-(\d+)_(\d+)_(\d+)'
+to_pattern = '\1.\2.\3'

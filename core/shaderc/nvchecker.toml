@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags vYYYY.N).
+[shaderc]
+source = "github"
+github = "google/shaderc"
+use_max_tag = true
+prefix = "v"
+include_regex = '^v\d{4}\.\d+$'

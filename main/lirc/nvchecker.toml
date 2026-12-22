@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge).
+[lirc]
+source = "sourceforge"
+sourceforge = "lirc"
