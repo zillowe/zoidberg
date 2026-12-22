@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[passim]
+source = "github"
+github = "hughsie/passim"
+use_latest_release = true

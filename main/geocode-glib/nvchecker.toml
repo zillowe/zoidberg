@@ -1,0 +1,6 @@
+# Upstream releases (GNOME download directory).
+[geocode-glib]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/geocode-glib"
+use_max_tag = true

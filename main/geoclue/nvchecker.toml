@@ -1,0 +1,6 @@
+# Upstream releases (tags on freedesktop.org GitLab).
+[geoclue]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "geoclue/geoclue"
+use_max_tag = true
