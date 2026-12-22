@@ -169,7 +169,18 @@ function test()
 	-- picks plural forms, envsubst substitutes.
 	sh.run(
 		[[
-		make -C "$SRC" -j"$(nproc)" check V=0 > check.log 2>&1 || {
+		# gettext's own tests: gnulib's (gnulib-tests/), of its portability
+		# layer, hang on CI runners.
+		run_tests() {
+			for d in $(find "$SRC" -type d \( -name tests -o -name system-tests \)); do
+				if [ -f "$d/Makefile" ]; then
+					echo "== $d"
+					timeout 45m make -C "$d" -j"$(nproc)" check V=0 || return 1
+				fi
+			done
+		}
+		run_tests > check.log 2>&1 || {
+			tail -n 30 check.log | LC_ALL=C tr -cd '\11\12\40-\176'
 			grep -aE '^(FAIL|ERROR|make.*Error)|error:' check.log | head -n 60 | LC_ALL=C tr -cd '\11\12\40-\176'
 			find "$SRC" -name test-suite.log -exec grep -l '^FAIL' {} + | xargs -r tail -n 100 | LC_ALL=C tr -cd '\11\12\40-\176'
 			exit 1

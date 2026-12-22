@@ -105,7 +105,8 @@ end
 function test()
 	-- Upstream's test suite, as Arch Linux runs it; then the staged gawk,
 	-- with its arbitrary precision (-M) and a loadable extension.
-	autotools.check(src)
+	-- NEED_PMA: gawk refuses persistent memory to root, which builds run as.
+	autotools.check(src, { "NEED_PMA=" })
 	sh.run(
 		[[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
