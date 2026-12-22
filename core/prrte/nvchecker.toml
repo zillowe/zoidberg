@@ -1,0 +1,8 @@
+# Upstream releases (GitHub).
+[prrte]
+source = "github"
+github = "openpmix/prrte"
+use_max_tag = true
+prefix = "v"
+# The 3.x series, which Open MPI 5.0 is tested with.
+include_regex = 'v3\.[\d.]+'

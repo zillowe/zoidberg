@@ -1,0 +1,3 @@
+[python-meson-python]
+source = "pypi"
+pypi = "meson-python"
