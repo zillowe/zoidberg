@@ -1527,6 +1527,36 @@
         "": []
       }
     },
+    "@core/docbook-utils": {
+      "version": "0.6.15-2",
+      "subs": {
+        "": [
+          "backend-spec.7",
+          "db2dvi.1",
+          "db2html.1",
+          "db2man.1",
+          "db2pdf.1",
+          "db2ps.1",
+          "db2rtf.1",
+          "db2tex.1",
+          "db2texi.1",
+          "db2txt.1",
+          "docbook2dvi.1",
+          "docbook2html.1",
+          "docbook2man-spec.pl.1",
+          "docbook2man.1",
+          "docbook2pdf.1",
+          "docbook2ps.1",
+          "docbook2rtf.1",
+          "docbook2tex.1",
+          "docbook2texi-spec.pl.1",
+          "docbook2texi.1",
+          "frontend-spec.7",
+          "jw.1",
+          "sgmldiff.1"
+        ]
+      }
+    },
     "@core/docbook-xml": {
       "version": "4.5-1",
       "subs": {
@@ -26757,6 +26787,12 @@
         "": []
       }
     },
+    "@core/python/dogpile-cache": {
+      "version": "1.5.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/editables": {
       "version": "0.6-1",
       "subs": {
@@ -27089,6 +27125,12 @@
     },
     "@core/python/pytest": {
       "version": "9.2.0-3",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/pytest-xdist": {
+      "version": "3.9.0-1",
       "subs": {
         "": []
       }
@@ -32083,6 +32125,16 @@
         ]
       }
     },
+    "@main/pandoc": {
+      "version": "3.14-1",
+      "subs": {
+        "": [
+          "pandoc-lua.1",
+          "pandoc-server.1",
+          "pandoc.1"
+        ]
+      }
+    },
     "@main/pass": {
       "version": "1.7.4-1",
       "subs": {
@@ -32095,6 +32147,14 @@
       "version": "12.29.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/protobuf": {
+      "version": "37.0-1",
+      "subs": {
+        "dev": [],
+        "editors": [],
+        "main": []
       }
     },
     "@main/publicsuffix-list": {
@@ -32167,6 +32227,12 @@
     },
     "@main/python/sphinx-hawkmoth": {
       "version": "0.22.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/sphinx-theme-builder": {
+      "version": "0.3.2-1",
       "subs": {
         "": []
       }
