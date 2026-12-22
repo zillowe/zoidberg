@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[libteam]
+source = "github"
+github = "jpirko/libteam"
+use_max_tag = true
+prefix = "v"

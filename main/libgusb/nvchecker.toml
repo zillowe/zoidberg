@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[libgusb]
+source = "github"
+github = "hughsie/libgusb"
+use_latest_release = true

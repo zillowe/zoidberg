@@ -11,7 +11,7 @@ metadata({
 	name = "pcsclite",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "PC/SC Architecture smartcard middleware library",
 	website = "https://pcsclite.apdu.fr/",
@@ -64,6 +64,7 @@ dependencies({
 					-- pod2man, for the pcsc-spy man page.
 					"zoi:@core/perl",
 					"zoi:@core/pkgconf",
+					"zoi:@core/polkit",
 					"zoi:@core/systemd",
 				},
 			},
@@ -71,7 +72,11 @@ dependencies({
 	},
 	runtime = {
 		required = {
+			-- libglib, libgobject (pcscd, through libpolkit-gobject)
+			"zoi:@core/glib2",
 			"zoi:@core/glibc",
+			-- pcscd asks polkitd whether a client may use the readers.
+			"zoi:@core/polkit",
 			"zoi:@core/systemd:libs",
 		},
 		optional = {
@@ -85,9 +90,11 @@ dependencies({
 local opts = { check = true, env = { VER = version } }
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD, without polkit (not in Zoidberg
-	-- yet; Alpine Linux builds without it too): any local user may then
-	-- talk to pcscd, as before pcsc-lite 1.8.
+	-- Arch Linux's options, polkit included: pcscd asks polkitd before a
+	-- client may use a reader, and upstream's policy (installed into
+	-- polkit's actions directory) lets users of the active local session
+	-- through, as on Arch. Other users (SSH sessions, system services) need
+	-- a polkit rule.
 	cmd(
 		[[
 		# pod2man (for the pcsc-spy man page) is in perl's core_perl script
@@ -102,7 +109,7 @@ function build()
 			-Db_pie=true \
 			-Dlibsystemd=true \
 			-Dlibudev=true \
-			-Dpolkit=false \
+			-Dpolkit=true \
 			-Dserial=true \
 			-Dsystemdunit=system
 		meson compile -C build -j"$(nproc)"
@@ -135,6 +142,9 @@ function test()
 		[[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		"$ROOT/usr/bin/pcscd" --version | grep -F "$VER"
+		"$ROOT/usr/bin/pcscd" --version | grep -qw polkit
+		readelf -d "$ROOT/usr/bin/pcscd" | grep -F 'libpolkit-gobject-1.so'
+		test -f "$ROOT/usr/share/polkit-1/actions/org.debian.pcsc-lite.policy"
 		test -e "$ROOT/usr/lib/libpcsclite.so.1"
 		test -f "$ROOT/usr/lib/systemd/system/pcscd.socket"
 		pkg-config --exists --print-errors \

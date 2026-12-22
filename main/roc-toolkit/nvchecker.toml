@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[roc-toolkit]
+source = "github"
+github = "roc-streaming/roc-toolkit"
+use_max_tag = true
+prefix = "v"

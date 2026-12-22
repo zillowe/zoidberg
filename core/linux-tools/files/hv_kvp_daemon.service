@@ -1,0 +1,14 @@
+# Arch Linux's unit, run only on Hyper-V; 70-hyperv-daemons.rules starts it
+# when the VMBus KVP device appears (as Fedora's hyperv-daemons).
+[Unit]
+Description=Hyper-V key-value pair (KVP)
+ConditionVirtualization=microsoft
+ConditionPathExists=/dev/vmbus/hv_kvp
+RequiresMountsFor=/var/lib/hyperv
+IgnoreOnIsolate=1
+
+[Service]
+ExecStart=/usr/bin/hv_kvp_daemon -n
+
+[Install]
+WantedBy=multi-user.target

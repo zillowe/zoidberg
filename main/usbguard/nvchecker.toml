@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[usbguard]
+source = "github"
+github = "USBGuard/usbguard"
+use_latest_release = true
+prefix = "usbguard-"

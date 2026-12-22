@@ -1,0 +1,7 @@
+# Upstream releases (freedesktop.org GitLab tags).
+[rtkit]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "pipewire/rtkit"
+use_max_tag = true
+prefix = "v"

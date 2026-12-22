@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[alsa-sof-firmware]
+source = "github"
+github = "thesofproject/sof-bin"
+use_latest_release = true
+prefix = "v"

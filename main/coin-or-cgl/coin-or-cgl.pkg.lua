@@ -1,0 +1,159 @@
+local version = ZOI.VERSION or "0.60.10"
+local autotools = REQUIRE("autotools")
+local files = REQUIRE("files")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+-- GitHub's archive of the release tag, pinned by Fedora's sources file
+-- (sha512). Arch Linux builds the same tag from git; upstream publishes
+-- no signature.
+local sha512 =
+	"b422e9ad00d647602fa122a650264e77cefc25106a99cf4e101f117f9ee72c4256728faa9fa7d81f1ad9fd2461d147b9e771827b6121562e274812a13d5988b1"
+
+-- The cutting plane generators of COIN-OR's branch-and-cut (Cbc), as
+-- Arch Linux builds it: libtool linking --as-needed, upstream's tests
+-- (make test, with Clp as the LP solver).
+--
+-- main: libCgl
+-- dev:  the headers, .so links and pkg-config files
+
+metadata({
+	name = "coin-or-cgl",
+	repo = "main",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "COIN-OR Cut Generation Library",
+	website = "https://github.com/coin-or/Cgl",
+	git = "https://github.com/coin-or/Cgl",
+	license = "EPL-2.0",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "The COIN-OR Foundation",
+		website = "https://www.coin-or.org/",
+	},
+	sub_packages = { "main", "dev" },
+	main_subs = { "main" },
+	sub_bins = {
+		main = {},
+		dev = {},
+	},
+	sub_provides = {
+		main = { "libCgl.so" },
+		dev = {},
+	},
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			libs = { "libCgl.so.1" },
+			hints = { dnf = "coin-or-Cgl", pacman = "coin-or-cgl", apt = "libcgl1" },
+		},
+	},
+	tags = {
+		"cpp",
+		"library",
+		"optimization",
+		"coin-or",
+	},
+	sources = {
+		{
+			url = "https://github.com/coin-or/Cgl/archive/releases/" .. version .. ".tar.gz",
+			name = "Cgl-releases-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"zoi:@core/gcc",
+					"zoi:@core/make",
+					"zoi:@core/pkgconf",
+					"zoi:@main/coin-or-clp:dev",
+					"zoi:@main/coin-or-coinutils:dev",
+					"zoi:@main/coin-or-data-sample",
+					"zoi:@main/coin-or-osi:dev",
+				},
+			},
+		},
+	},
+	runtime = {
+		sub_packages = {
+			main = {
+				required = {
+					"zoi:@core/gcc:libgcc",
+					"zoi:@core/gcc:libstdc++",
+					"zoi:@core/glibc",
+					"zoi:@main/coin-or-clp",
+					"zoi:@main/coin-or-coinutils",
+					"zoi:@main/coin-or-osi",
+				},
+			},
+			dev = {
+				required = {
+					"zoi:@main/coin-or-cgl",
+					"zoi:@main/coin-or-clp:dev",
+					"zoi:@main/coin-or-osi:dev",
+				},
+			},
+		},
+	},
+})
+
+local src = "Cgl-releases-" .. version
+local dev_files = {
+	"usr/include",
+	"usr/lib/libCgl.so",
+	"usr/lib/pkgconfig",
+}
+
+function build()
+	once.run("built", function()
+		autotools.configure(src, { "--disable-static" })
+		autotools.as_needed(src)
+		autotools.make(src)
+	end)
+end
+
+function package(args)
+	local sub = (args and args.sub) or "main"
+
+	autotools.install(src)
+	sh.run([[rm -f "$ROOT"/usr/lib/*.la]])
+	if sub == "main" then
+		files.remove(dev_files)
+	elseif sub == "dev" then
+		files.keep(dev_files)
+	end
+
+	zlicense(src .. "/Cgl/LICENSE")
+end
+
+function test(args)
+	local sub = (args and args.sub) or "main"
+	local checks = {
+		-- Upstream's tests (make test, as Arch Linux's check()).
+		main = [[
+			make -C "$SRC" test
+			test -e "$ROOT/usr/lib/libCgl.so.1"
+		]],
+		dev = [[
+			test -f "$ROOT/usr/include/coin/CglCutGenerator.hpp"
+			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion cgl)" = "$VER"
+		]],
+	}
+	sh.run(checks[sub], { SRC = src, VER = version })
+	return true
+end
