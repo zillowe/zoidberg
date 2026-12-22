@@ -1,0 +1,7 @@
+# Upstream releases (git tags, as @core/tcl; keep Tk on the same series).
+[tk]
+source = "git"
+git = "https://github.com/tcltk/tk"
+include_regex = '^core-\d+-\d+-\d+$'
+from_pattern = '^core-(\d+)-(\d+)-(\d+)$'
+to_pattern = '\1.\2.\3'

@@ -1,0 +1,5 @@
+# Upstream releases on SourceForge (5.45.4 is from 2018).
+[expect]
+source = "regex"
+url = "https://sourceforge.net/projects/expect/files/Expect/"
+regex = 'Expect/(\d+\.\d+\.\d+)/'

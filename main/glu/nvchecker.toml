@@ -1,0 +1,5 @@
+# Upstream releases (Mesa's GLU archive).
+[glu]
+source = "regex"
+url = "https://mesa.freedesktop.org/archive/glu/"
+regex = 'glu-(\d+\.\d+\.\d+)\.tar\.xz'
