@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[sdl12-compat]
+source = "github"
+github = "libsdl-org/sdl12-compat"
+use_latest_release = true
+prefix = "release-"

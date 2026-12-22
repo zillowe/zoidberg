@@ -1,0 +1,6 @@
+# Upstream releases (tags on freedesktop.org GitLab).
+[iio-sensor-proxy]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "hadess/iio-sensor-proxy"
+use_max_tag = true

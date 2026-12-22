@@ -1,0 +1,7 @@
+# Upstream's stable SDL2_image releases (GitHub tags release-2.<even>.N).
+[sdl2_image]
+source = "github"
+github = "libsdl-org/SDL_image"
+use_max_tag = true
+include_regex = '^release-2\.\d*[02468]\.\d+$'
+prefix = "release-"
