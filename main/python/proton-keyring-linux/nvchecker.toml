@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[python-proton-keyring-linux]
+source = "github"
+github = "ProtonVPN/python-proton-keyring-linux"
+use_max_tag = true
+prefix = "v"
