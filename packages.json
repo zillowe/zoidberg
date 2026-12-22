@@ -5474,7 +5474,7 @@
       "repo_type": "official",
       "version": "2.1.4",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Tool for simulating superuser privileges",
       "scope": "system",
       "scopes": [
@@ -5495,6 +5495,7 @@
           {
             "type": "source",
             "packages": [
+              "zoi:@core/acl:dev",
               "zoi:@core/autoconf",
               "zoi:@core/automake",
               "zoi:@core/gcc",

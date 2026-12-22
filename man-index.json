@@ -163,10 +163,9 @@
       }
     },
     "@core/audit": {
-      "version": "4.2.2-1",
+      "version": "4.2.2-3",
       "subs": {
-        "main": [
-          "audit.rules.7",
+        "dev": [
           "audit_add_rule_data.3",
           "audit_add_watch.3",
           "audit_can_read.3",
@@ -212,14 +211,6 @@
           "audit_syscall_to_name.3",
           "audit_update_watch_perms.3",
           "audit_value_needs_encoding.3",
-          "auditctl.8",
-          "auditd-plugins.5",
-          "auditd.8",
-          "auditd.conf.5",
-          "auditd.cron.5",
-          "augenrules.8",
-          "aulast.8",
-          "aulastlog.8",
           "auparse_add_callback.3",
           "auparse_destroy.3",
           "auparse_feed.3",
@@ -266,9 +257,7 @@
           "auparse_timestamp_compare.3",
           "auplugin.3",
           "auplugin_fgets.3",
-          "aureport.8",
           "ausearch-expression.5",
-          "ausearch.8",
           "ausearch_add_expression.3",
           "ausearch_add_interpreted_item.3",
           "ausearch_add_item.3",
@@ -279,9 +268,21 @@
           "ausearch_cur_event.3",
           "ausearch_next_event.3",
           "ausearch_set_stop.3",
-          "ausyscall.8",
-          "get_auditfail_action.3",
+          "get_auditfail_action.3"
+        ],
+        "libs": [
           "libaudit.conf.5"
+        ],
+        "main": [
+          "auditd-plugins.5",
+          "auditd.8",
+          "auditd.conf.5",
+          "auditd.cron.5",
+          "aulast.8",
+          "aulastlog.8",
+          "aureport.8",
+          "ausearch.8",
+          "ausyscall.8"
         ],
         "plugins": [
           "audisp-af_unix.8",
@@ -295,7 +296,12 @@
           "audispd-zos-remote.8",
           "zos-remote.conf.5"
         ],
-        "python": []
+        "python": [],
+        "rules": [
+          "audit.rules.7",
+          "auditctl.8",
+          "augenrules.8"
+        ]
       }
     },
     "@core/autoconf": {
@@ -1880,7 +1886,7 @@
       }
     },
     "@core/fakeroot": {
-      "version": "2.1.4-2",
+      "version": "2.1.4-3",
       "subs": {
         "": [
           "faked.1",
