@@ -1,0 +1,6 @@
+# Upstream releases (Krita's G'MIC-Qt fork, GitHub releases, as v3.7.4.1).
+[kde-krita-plugin-gmic]
+source = "github"
+github = "vanyossi/gmic"
+use_latest_release = true
+prefix = "v"

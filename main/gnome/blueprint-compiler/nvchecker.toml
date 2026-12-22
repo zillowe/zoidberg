@@ -1,0 +1,8 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-blueprint-compiler]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/blueprint-compiler"
+use_max_tag = true
+prefix = "v"
+include_regex = '^v\d+\.\d+\.\d+$'
