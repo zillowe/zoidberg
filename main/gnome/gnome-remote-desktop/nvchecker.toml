@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-gnome-remote-desktop]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/gnome-remote-desktop"
+use_max_tag = true
+include_regex = '^\d+\.\d+$'

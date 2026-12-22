@@ -1,0 +1,7 @@
+# Upstream releases (GitHub releases, without betas and release
+# candidates). A new version pins new obs-browser and obs-websocket commits
+# (the plugins/ submodules): update browser_rev and websocket_rev with it.
+[obs-studio]
+source = "github"
+github = "obsproject/obs-studio"
+use_latest_release = true
