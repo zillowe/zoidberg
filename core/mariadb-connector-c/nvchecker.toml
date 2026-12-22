@@ -1,0 +1,7 @@
+# Upstream's release tags (vX.Y.Z).
+[mariadb-connector-c]
+source = "github"
+github = "mariadb-corporation/mariadb-connector-c"
+use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"

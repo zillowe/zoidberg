@@ -1,0 +1,5 @@
+# Upstream releases (git tags).
+[python-mallard-ducktype]
+source = "github"
+github = "projectmallard/mallard-ducktype"
+use_max_tag = true

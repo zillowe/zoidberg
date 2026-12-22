@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[fribidi]
+source = "github"
+github = "fribidi/fribidi"
+use_latest_release = true
+prefix = "v"

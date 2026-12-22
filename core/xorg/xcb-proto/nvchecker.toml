@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-xcb-proto]
+source = "regex"
+url = "https://xorg.freedesktop.org/archive/individual/proto/"
+regex = 'xcb-proto-([\d.]+)\.tar\.xz'

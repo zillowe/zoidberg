@@ -8,7 +8,7 @@ metadata({
 	name = "pam",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "PAM (Pluggable Authentication Modules) library",
 	website = "https://github.com/linux-pam/linux-pam",
@@ -70,13 +70,16 @@ dependencies({
 			source = {
 				required = {
 					-- Arch packaging assumes the base-devel group
-					"zoi:@core/audit",
+					"zoi:@core/audit:dev",
 					"zoi:@core/docbook-xml",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/docbook5-xml",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
+					-- pam_userdb
+					"zoi:@core/gdbm",
 					"zoi:@core/gettext",
+					"zoi:@core/libeconf",
 					"zoi:@core/libnsl",
 					"zoi:@core/libtirpc",
 					"zoi:@core/libxcrypt",
@@ -93,8 +96,11 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/audit",
+			"zoi:@core/audit:libs",
+			-- pam_userdb.so
+			"zoi:@core/gdbm",
 			"zoi:@core/glibc",
+			"zoi:@core/libeconf",
 			"zoi:@core/libnsl",
 			"zoi:@core/libtirpc",
 			"zoi:@core/libxcrypt",
@@ -129,6 +135,14 @@ function build()
 	-- docbook catalogs), audit (libaudit), pam_unix (libxcrypt) and NIS
 	-- support in pam_unix (libnsl + libtirpc, as in Arch). openssl defaults
 	-- to disabled.
+	--
+	-- Beyond Arch: libeconf (as openSUSE), which reads the modules'
+	-- configuration files together with their drop-in directories
+	-- (/etc/security/<name>.conf.d), and pam_userdb with GDBM (as Fedora;
+	-- chosen explicitly, so a Berkeley DB on the build host is never
+	-- picked up). Left off: SELinux (policy), elogind (logind is systemd's
+	-- here), pwaccess (libpwaccess is not packaged) and pam_lastlog
+	-- (deprecated upstream, off by default).
 	cmd(
 		[[
 		rm -rf build
@@ -141,10 +155,11 @@ function build()
 			--wrap-mode nodownload \
 			-D b_pie=true \
 			-Dlogind=enabled \
-			-Deconf=disabled \
+			-Deconf=enabled \
 			-Dselinux=disabled \
 			-Delogind=disabled \
-			-Dpam_userdb=disabled \
+			-Dpam_userdb=enabled \
+			-Ddb=gdbm \
 			-Dpwaccess=disabled \
 			-Dvendordir='' \
 			"Linux-PAM-$VER" build
@@ -169,11 +184,28 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite, as Arch Linux's check() runs it (libpam's
+	-- API, the modules' option handling, pam_unix's helpers); then the
+	-- staged files: the library (linking libeconf) and modules (pam_userdb
+	-- linking libgdbm), unix_chkpwd set-user-ID root
+	-- (pam_unix checks passwords through it), and the configuration
+	-- directories.
 	cmd(
 		[[
+		meson test -C build --print-errorlogs
 		test -e "$ROOT/usr/lib/libpam.so.0"
+		test -e "$ROOT/usr/lib/libpam_misc.so.0"
+		readelf -d "$ROOT/usr/lib/libpam.so.0" | grep -F 'libeconf.so'
+		readelf -d "$ROOT/usr/lib/security/pam_userdb.so" | grep -F 'libgdbm.so'
+		for m in unix deny permit env limits faillock access namespace loginuid userdb; do
+			test -f "$ROOT/usr/lib/security/pam_$m.so" || { echo "missing pam_$m.so" >&2; exit 1; }
+		done
+		test -u "$ROOT/usr/bin/unix_chkpwd"
+		test -f "$ROOT/etc/security/limits.conf"
+		test -f "$ROOT/usr/lib/tmpfiles.d/pam.conf"
+		grep -q '^Version: ' "$ROOT/usr/lib/pkgconfig/pam.pc"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

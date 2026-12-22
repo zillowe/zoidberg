@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as munge-0.5.18).
+[munge]
+source = "github"
+github = "dun/munge"
+use_max_tag = true
+prefix = "munge-"

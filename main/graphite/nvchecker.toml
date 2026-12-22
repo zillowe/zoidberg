@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[graphite]
+source = "github"
+github = "silnrsi/graphite"
+use_latest_release = true

@@ -1,0 +1,18 @@
+name: shared-mime-info-remove-cache
+description: Removing generated entries of the MIME type database...
+platforms: ["linux"]
+# Arch Linux triggers on the removal of the shared-mime-info package; here
+# the trigger is update-mime-database, which only it installs.
+trigger:
+  paths:
+    - "${usrroot}/usr/bin/update-mime-database"
+  operation: ["remove"]
+action:
+  when: PostTransaction
+  exec: |
+    cd /usr/share/mime 2>/dev/null || exit 0
+    rm -rf XMLnamespaces aliases generic-icons globs globs2 icons magic \
+      mime.cache subclasses treemagic types version application audio \
+      chemical font image inode message model multipart text video \
+      x-content x-epoc x-schema-handler
+    cd / && rmdir --ignore-fail-on-non-empty /usr/share/mime

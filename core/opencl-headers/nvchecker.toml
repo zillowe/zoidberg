@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags vYYYY.MM.DD).
+[opencl-headers]
+source = "github"
+github = "KhronosGroup/OpenCL-Headers"
+use_latest_release = true
+prefix = "v"

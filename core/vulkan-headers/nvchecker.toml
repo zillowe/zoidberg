@@ -1,0 +1,7 @@
+# Upstream release tags (vX.Y.Z).
+[vulkan-headers]
+source = "github"
+github = "KhronosGroup/Vulkan-Headers"
+use_max_tag = true
+prefix = "v"
+include_regex = '^v\d+\.\d+\.\d+$'

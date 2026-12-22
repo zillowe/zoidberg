@@ -1,0 +1,5 @@
+# Upstream releases (Sourceware download directory).
+[valgrind]
+source = "regex"
+url = "https://sourceware.org/pub/valgrind/"
+regex = 'valgrind-([\d.]+)\.tar\.bz2'

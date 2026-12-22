@@ -1,0 +1,3 @@
+[python-soupsieve]
+source = "pypi"
+pypi = "soupsieve"

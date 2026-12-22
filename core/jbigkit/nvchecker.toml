@@ -1,0 +1,5 @@
+# Upstream releases (the download directory).
+[jbigkit]
+source = "regex"
+url = "https://www.cl.cam.ac.uk/~mgk25/download/"
+regex = 'jbigkit-([\d.]+)\.tar\.gz'

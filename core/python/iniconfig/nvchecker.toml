@@ -1,0 +1,3 @@
+[python-iniconfig]
+source = "pypi"
+pypi = "iniconfig"

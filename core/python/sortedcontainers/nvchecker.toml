@@ -1,0 +1,3 @@
+[python-sortedcontainers]
+source = "pypi"
+pypi = "sortedcontainers"

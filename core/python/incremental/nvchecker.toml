@@ -1,0 +1,3 @@
+[python-incremental]
+source = "pypi"
+pypi = "incremental"

@@ -1,0 +1,13 @@
+name: update-mime-database
+description: Updating the MIME type database...
+platforms: ["linux"]
+trigger:
+  paths:
+    - "${usrroot}/usr/share/mime/packages/*.xml"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -x /usr/bin/update-mime-database ]; then
+      PKGSYSTEM_ENABLE_FSYNC=0 /usr/bin/update-mime-database /usr/share/mime
+    fi
