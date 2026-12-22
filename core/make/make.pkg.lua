@@ -7,7 +7,7 @@ metadata({
 	name = "make",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "GNU make utility to maintain groups of programs",
 	website = "https://www.gnu.org/software/make",
@@ -54,8 +54,10 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gcc",
+					"zoi:@core/guile",
 					"zoi:@core/lzip",
 					"zoi:@core/make",
+					"zoi:@core/pkgconf",
 					"zoi:@core/tar",
 				},
 			},
@@ -64,6 +66,7 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/glibc",
+			"zoi:@core/guile",
 		},
 	},
 })
@@ -77,14 +80,15 @@ function prepare()
 end
 
 function build()
-	-- Parlex ships no guile, so GNU make is built without its guile
-	-- extension language instead of linking the build host's libguile.
+	-- As Arch Linux: with GNU Guile as make's extension language (the
+	-- $(guile ...) function). guile itself build-depends on make, which
+	-- the published make package already provides.
 	cmd(
 		[[
 		cd "make-$VER"
 		./configure \
 			--prefix=/usr \
-			--without-guile
+			--with-guile
 		make -j"$(nproc)"
 	]],
 		opts
@@ -98,11 +102,30 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite, as Arch Linux's check() runs it. It is
+	-- written in Perl, which cannot be a build dependency (Perl's build
+	-- needs make), so it runs where the build machine has Perl. Then the
+	-- staged make runs a makefile with a pattern rule, a function and two
+	-- parallel jobs.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/make" --version
+		if command -v perl >/dev/null; then
+			make -C "make-$VER" check
+		else
+			echo "make: no perl on the build machine, test suite not run" >&2
+		fi
+		M="$ROOT/usr/bin/make"
+		"$M" --version | grep -qF "GNU Make $VER"
+		w="$(mktemp -d "$PWD/make-test.XXXXXX")"
+		printf 'all: a.out b.out\n\t@echo $(sort $^)\n%%.out:\n\t@echo $* > $@\n' > "$w/Makefile"
+		test "$("$M" -s -j2 -C "$w")" = "a.out b.out"
+		test "$(cat "$w/b.out")" = b
+		# The Guile extension: $(guile ...) evaluates Scheme.
+		printf 'all:\n\t@echo $(guile (+ 1 2))\n' > "$w/Makefile"
+		test "$("$M" -s -C "$w")" = 3
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

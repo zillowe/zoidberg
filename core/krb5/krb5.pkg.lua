@@ -1,5 +1,7 @@
 local version = ZOI.VERSION or "1.22.4"
-local sha512 = "969021454c4bf0c0498dfe39741df95162df00245bffb60e48686f3ff49df63456639071b61e87fa8880aff706d63f21826cd71e51070b885152e985afce00e5"
+local sh = REQUIRE("sh")
+local sha512 =
+	"969021454c4bf0c0498dfe39741df95162df00245bffb60e48686f3ff49df63456639071b61e87fa8880aff706d63f21826cd71e51070b885152e985afce00e5"
 -- Upstream signs releases (key C4493CB739F4A89F9852CBC20CBA08575F8372DF,
 -- Greg Hudson, listed in Arch's validpgpkeys; it is the issuer of the
 -- 1.22.4 .asc), but the key is only bound with SHA-1 self-signatures, which
@@ -7,11 +9,15 @@ local sha512 = "969021454c4bf0c0498dfe39741df95162df00245bffb60e48686f3ff49df634
 -- same tarball (app-crypt/mit-krb5 Manifest); the pinned hash is the trust
 -- anchor.
 
+-- As Arch Linux builds it, now with the system libverto as Arch does
+-- (libverto is packaged). Rocky Linux ships 1.21.3 with backports; every
+-- 2026 CVE fix it carries is in 1.22.4.
+
 metadata({
 	name = "krb5",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "The Kerberos network authentication system",
 	website = "https://web.mit.edu/kerberos/",
@@ -102,6 +108,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/keyutils",
 					"zoi:@core/openldap:libs",
+					"zoi:@core/libverto",
 					"zoi:@core/lmdb",
 					"zoi:@core/make",
 					"zoi:@core/openssl",
@@ -118,6 +125,9 @@ dependencies({
 			"zoi:@core/e2fsprogs",
 			"zoi:@core/glibc",
 			"zoi:@core/keyutils",
+			-- Arch Linux's libverto-module-base: libverto with its
+			-- libevent module.
+			"zoi:@core/libverto",
 			"zoi:@core/lmdb",
 			"zoi:@core/openldap:libs",
 			"zoi:@core/openssl",
@@ -125,32 +135,20 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = {
-	check = true,
-	env = { VER = version, SERIES = version:match("^(%d+%.%d+)") },
-}
+local src = "krb5-" .. version
 
 function prepare()
-	-- The OpenSSL 4 fixes Arch carries on 1.22.2 are part of 1.22.3.
-	cmd(
-		[[
-		cd "krb5-$VER"
-		# FS#25384
-		sed -i "/KRB5ROOT=/s/\/local//" src/util/ac_check_krb5.m4
-	]],
-		opts
-	)
+	-- As Arch Linux (FS#25384). The OpenSSL 4 fixes Arch carried on 1.22.2
+	-- are part of 1.22.3.
+	sh.run([[sed -i "/KRB5ROOT=/s/\/local//" "$SRC/src/util/ac_check_krb5.m4"]], { SRC = src })
 end
 
 function build()
-	-- Parlex ships no libverto, so krb5's bundled verto (with its built-in
-	-- event loop) is used instead of Arch's --with-system-verto; it is
-	-- forced off so the build host's libverto is not picked up.
-	cmd(
+	-- Arch Linux's options and flags, plus keyutils (KEYRING credential
+	-- caches; Arch gets it by detection).
+	sh.run(
 		[[
-		cd "krb5-$VER/src"
+		cd "$SRC/src"
 		export CFLAGS="${CFLAGS:--O2 -pipe} -fPIC -fno-strict-aliasing -fstack-protector-all -std=gnu17"
 		export WARN_CFLAGS=""
 		./configure \
@@ -167,17 +165,17 @@ function build()
 			--with-keyutils \
 			--with-ldap \
 			--with-lmdb \
-			--without-system-verto
+			--with-system-verto
 		make -j"$(nproc)"
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
 function package()
-	cmd(
+	sh.run(
 		[[
-		cd "krb5-$VER/src"
+		cd "$SRC/src"
 		make DESTDIR="$ROOT" EXAMPLEDIR=/usr/share/doc/krb5/examples install
 
 		# Fix FS#29889
@@ -197,23 +195,72 @@ function package()
 		# Empty directories (Arch: !emptydirs)
 		find "$ROOT" -depth -type d -empty -delete
 	]],
-		opts
+		{ SRC = src }
 	)
-	zlicense("krb5-" .. version .. "/NOTICE")
+	zlicense(src .. "/NOTICE")
 end
 
 function test()
-	cmd(
+	-- Arch Linux runs no tests. Upstream's crypto and ASN.1 encoder tests
+	-- run here (the rest of `make check` starts daemons and uses kernel
+	-- keyrings, which build containers may block). Then a whole realm with
+	-- the staged programs: a database and a principal made with kdb5_util
+	-- and kadmin.local, a KDC on the loopback interface, and kinit getting
+	-- a ticket from it.
+	sh.run(
 		[[
-		test -e "$ROOT/usr/lib/libkrb5.so.3"
-		test -e "$ROOT/usr/lib/libgssapi_krb5.so.2"
-		test -f "$ROOT/usr/include/krb5.h"
-		test -f "$ROOT/usr/lib/pkgconfig/krb5.pc"
-		test -x "$ROOT/usr/bin/klist"
-		"$ROOT/usr/bin/krb5-config" --version | grep -qF "$VER"
-		nm -D --defined-only "$ROOT/usr/lib/libkrb5.so.3" | grep -qw krb5_init_context
+		make -C "$SRC/src/lib/crypto" check
+		make -C "$SRC/src/tests/asn.1" check
 	]],
-		opts
+		{ SRC = src }
+	)
+	sh.run(
+		[[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		B="$ROOT/usr/bin"
+		"$B/krb5-config" --version | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/krb5-test.XXXXXX")"
+		port=$((20000 + $$ % 20000))
+		cat > "$w/krb5.conf" <<EOF
+[libdefaults]
+	default_realm = ZOI.TEST
+	dns_lookup_kdc = false
+	dns_lookup_realm = false
+[realms]
+	ZOI.TEST = {
+		kdc = 127.0.0.1:$port
+	}
+EOF
+		cat > "$w/kdc.conf" <<EOF
+[kdcdefaults]
+	kdc_listen = 127.0.0.1:$port
+	kdc_tcp_listen = 127.0.0.1:$port
+[realms]
+	ZOI.TEST = {
+		database_name = $w/principal
+		key_stash_file = $w/stash
+		acl_file = $w/kadm5.acl
+	}
+[dbmodules]
+	db_module_dir = $ROOT/usr/lib/krb5/plugins/kdb
+EOF
+		export KRB5_CONFIG="$w/krb5.conf" KRB5_KDC_PROFILE="$w/kdc.conf" KRB5CCNAME="FILE:$w/ccache"
+		"$B/kdb5_util" create -s -P masterpw -r ZOI.TEST
+		"$B/kadmin.local" -q 'addprinc -pw userpw zoi' -r ZOI.TEST
+		"$B/krb5kdc" -n -r ZOI.TEST &
+		kdc=$!
+		ok=0
+		for i in $(seq 1 20); do
+			if echo userpw | "$B/kinit" zoi@ZOI.TEST >/dev/null 2>&1; then ok=1; break; fi
+			sleep 0.5
+		done
+		kill "$kdc" || true
+		wait "$kdc" 2>/dev/null || true
+		test "$ok" = 1
+		"$B/klist" | grep -q 'krbtgt/ZOI.TEST@ZOI.TEST'
+		rm -rf "$w"
+	]],
+		{ VER = version }
 	)
 	return true
 end

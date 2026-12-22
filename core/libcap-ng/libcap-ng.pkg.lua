@@ -1,14 +1,21 @@
 local version = ZOI.VERSION or "1.0"
+local autotools = REQUIRE("autotools")
+local files = REQUIRE("files")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
 -- Upstream publishes no release tarball or signature, so the GitHub archive
 -- of the release tag is used. This hash matches Arch Linux's sha512sums for
 -- the same archive.
-local sha512 = "01c2a5dd1058af9d44663b0058d9f118f48b16a64edaad2327682a4140ef3927cf6e84ad53108ae5ce39052583de8880346264c8a3e09f8c15f872d4bbedc474"
+local sha512 =
+	"01c2a5dd1058af9d44663b0058d9f118f48b16a64edaad2327682a4140ef3927cf6e84ad53108ae5ce39052583de8880346264c8a3e09f8c15f872d4bbedc474"
 
+-- As Arch Linux builds it (libcap-ng and python-capng), with upstream's
+-- tests.
 metadata({
 	name = "libcap-ng",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A library for Linux that makes using posix capabilities easy",
 	website = "https://people.redhat.com/sgrubb/libcap-ng/",
@@ -92,75 +99,82 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libcap-ng-" .. version
 
 function prepare()
-	cmd(
-		[[
-		cd "libcap-ng-$VER"
-		# The tag archive ships no configure script; NEWS is required by automake
-		touch NEWS
-		autoreconf -fiv
-	]],
-		opts
-	)
+	-- The tag archive ships no configure script; automake requires NEWS.
+	once.run("prepared", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			touch NEWS
+			autoreconf -fiv
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function build()
-	cmd(
-		[[
-		cd "libcap-ng-$VER"
-		./configure \
-			--enable-static=no \
-			--prefix=/usr \
-			--sysconfdir=/etc \
-			--with-python3 \
-			--without-python
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	-- Arch Linux's options.
+	once.run("built", function()
+		autotools.configure(src, {
+			"--enable-static=no",
+			"--sysconfdir=/etc",
+			"--with-python3",
+			"--without-python",
+		})
+		autotools.make(src)
+	end)
 end
 
 function package(args)
 	local sub = (args and args.sub) or "main"
-
-	if sub == "main" or sub == "" then
-		cmd(
-			[[
-			make -C "libcap-ng-$VER" DESTDIR="$ROOT" install
-			# The Python bindings go to the python subpackage
-			rm -rf "$ROOT"/usr/lib/python3*
-		]],
-			opts
-		)
-	elseif sub == "python" then
-		cmd(
-			[[
-			mkdir -p "$ROOT"/usr/lib
-			# Install into a scratch root and keep only the Python bindings.
-			TMP_DIR="$(mktemp -d)"
-			make -C "libcap-ng-$VER" DESTDIR="$TMP_DIR" install
-			cp -a "$TMP_DIR"/usr/lib/python3* "$ROOT"/usr/lib/
-			rm -rf "$TMP_DIR"
-		]],
-			opts
-		)
+	-- Each sub-package installs everything and keeps its own files.
+	autotools.install(src)
+	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
+	if sub == "python" then
+		files.keep({ "usr/lib/python3*" })
+	else
+		files.remove({ "usr/lib/python3*" })
 	end
-
-	zlicense("libcap-ng-" .. version .. "/COPYING")
-	zlicense("libcap-ng-" .. version .. "/COPYING.LIB")
+	zlicense(src .. "/COPYING")
+	zlicense(src .. "/COPYING.LIB")
 end
 
 function test(args)
 	local sub = (args and args.sub) or "main"
-	-- The python sub-package has only the bindings, not the library.
 	if sub == "python" then
-		cmd([[ls "$ROOT"/usr/lib/python3*/site-packages/capng.py]], { check = true })
-	else
-		cmd([[test -e "$ROOT/usr/lib/libcap-ng.so.0"]], { check = true })
+		-- The bindings load with the build's library and read this
+		-- process's capabilities.
+		sh.run(
+			[[
+			sp="$(ls -d "$ROOT"/usr/lib/python3*/site-packages)"
+			PYTHONPATH="$sp" LD_LIBRARY_PATH="$PWD/$SRC/src/.libs" python3 -c '
+import capng
+capng.capng_get_caps_process()
+r = capng.capng_have_capabilities(capng.CAPNG_SELECT_CAPS)
+assert r in (capng.CAPNG_NONE, capng.CAPNG_PARTIAL, capng.CAPNG_FULL), r
+'
+		]],
+			{ SRC = src }
+		)
+		return true
 	end
+	-- Upstream's tests, as Arch Linux runs them; then the staged tools:
+	-- filecap reads a file's capabilities, and netcap and pscap read the
+	-- processes' and sockets'.
+	autotools.check(src)
+	sh.run([[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		B="$ROOT/usr/bin"
+		test -e "$ROOT/usr/lib/libcap-ng.so.0"
+		test -e "$ROOT/usr/lib/libdrop_ambient.so.0"
+		f="$(mktemp "$PWD/capng-test.XXXXXX")"
+		"$B/filecap" "$f" >/dev/null
+		rm -f "$f"
+		"$B/pscap" >/dev/null
+		"$B/netcap" >/dev/null
+	]])
 	return true
 end

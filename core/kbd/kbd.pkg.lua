@@ -1,13 +1,20 @@
 local version = ZOI.VERSION or "2.10.0"
-local sha512 = "1b7f55f0a1b34d9b6b4237a1ff3e10eedf4bdebe50e906a7acdea48f85b3c455e72737127491a0c494388b999797aa65411b20b44c3f5612fdeee4d8289f937c"
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+local sha512 =
+	"1b7f55f0a1b34d9b6b4237a1ff3e10eedf4bdebe50e906a7acdea48f85b3c455e72737127491a0c494388b999797aa65411b20b44c3f5612fdeee4d8289f937c"
 -- Release signing key (Alexey Gladkov), from keyserver.ubuntu.com.
 local signing_key = "7F2A3D07298149A0793C9A4EA45ABA544CFFD434"
+
+-- As Arch Linux builds it, with vlock and the optional programs. Upstream's
+-- tests are disabled, as in Arch (they need a console); test() compiles a
+-- keymap with the staged loadkeys instead.
 
 metadata({
 	name = "kbd",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Keytable files and keyboard utilities",
 	website = "https://kbd-project.org",
@@ -124,32 +131,34 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "kbd-" .. version
 
 function prepare()
-	cmd(
-		[[
-		cd "kbd-$VER"
-		# Rename keymaps that share a name with another one: loadkeys loads the
-		# first match for a bare name (same renames as Arch, FS#13837).
-		mv data/keymaps/i386/qwertz/cz{,-qwertz}.map
-		mv data/keymaps/i386/olpc/es{,-olpc}.map
-		mv data/keymaps/i386/olpc/pt{,-olpc}.map
-		mv data/keymaps/i386/fgGIod/trf{,-fgGIod}.map
-		mv data/keymaps/i386/colemak/{en-latin9,colemak}.map
-		# euro2: AltGr+E gives the euro sign, not the generic currency sign.
-		patch -Np1 -i "$PKGLUADIR/patches/fix-euro2.patch"
-	]],
-		opts
-	)
+	once.run("prepared", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			# Rename keymaps that share a name with another one: loadkeys loads
+			# the first match for a bare name (same renames as Arch, FS#13837).
+			mv data/keymaps/i386/qwertz/cz.map data/keymaps/i386/qwertz/cz-qwertz.map
+			mv data/keymaps/i386/olpc/es.map data/keymaps/i386/olpc/es-olpc.map
+			mv data/keymaps/i386/olpc/pt.map data/keymaps/i386/olpc/pt-olpc.map
+			mv data/keymaps/i386/fgGIod/trf.map data/keymaps/i386/fgGIod/trf-fgGIod.map
+			mv data/keymaps/i386/colemak/en-latin9.map data/keymaps/i386/colemak/colemak.map
+			# euro2: AltGr+E gives the euro sign, not the generic currency
+			# sign (Arch Linux's patch).
+			patch -Np1 -i "$PKGLUADIR/patches/fix-euro2.patch"
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function build()
-	cmd(
+	-- Arch Linux's options.
+	sh.run(
 		[[
-		cd "kbd-$VER"
+		cd "$SRC"
 		./configure \
 			--prefix=/usr \
 			--sysconfdir=/etc \
@@ -159,33 +168,46 @@ function build()
 			--disable-tests
 		make -j"$(nproc)" KEYCODES_PROGS=yes RESIZECONS_PROGS=yes
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
 function package()
-	cmd(
+	sh.run(
 		[[
-		cd "kbd-$VER"
+		cd "$SRC"
 		make KEYCODES_PROGS=yes RESIZECONS_PROGS=yes DESTDIR="$ROOT" install
-		# Plain pam_unix stack for vlock (as Arch) instead of upstream's file,
-		# which has no session entry.
+		# Plain pam_unix stack for vlock (as Arch) instead of upstream's
+		# file, which has no session entry.
 		install -Dm644 "$PKGLUADIR/files/vlock.pam" "$ROOT/etc/pam.d/vlock"
 	]],
-		opts
+		{ SRC = src }
 	)
-
-	zlicense("kbd-" .. version .. "/COPYING")
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
+	-- Loading a keymap or font needs a console. Here: the staged loadkeys
+	-- compiles a keymap to the kernel's binary format, the renamed keymaps
+	-- and the fonts are there.
+	sh.run(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/loadkeys" --version 2>&1 | grep -qF "$VER"
-		find "$ROOT/usr/share/kbd/keymaps/i386/qwerty" -name 'us.map*' | grep -q .
-		test -d "$ROOT/usr/share/kbd/consolefonts"
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		L="$ROOT/usr/bin/loadkeys"
+		"$L" --version 2>&1 | grep -qF "$VER"
+		K="$ROOT/usr/share/kbd/keymaps/i386"
+		ls "$K"/qwerty/us.map* "$K"/qwertz/cz-qwertz.map* "$K"/colemak/colemak.map* >/dev/null
+		if ls "$K"/qwertz/cz.map* >/dev/null 2>&1; then exit 1; fi
+		w="$(mktemp -d "$PWD/kbd-test.XXXXXX")"
+		printf 'keymaps 0-1\nkeycode 30 = a A\nkeycode 48 = b B\n' > "$w/t.map"
+		"$L" -b "$w/t.map" > "$w/t.bmap"
+		test "$(head -c 7 "$w/t.bmap")" = bkeymap
+		rm -rf "$w"
+		ls "$ROOT"/usr/share/kbd/consolefonts/ter-v16n.psf* >/dev/null 2>&1 ||
+			ls "$ROOT"/usr/share/kbd/consolefonts/default8x16.psfu* >/dev/null
+		test -f "$ROOT/etc/pam.d/vlock"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end

@@ -117,6 +117,24 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/less" --version | grep -q "^less $VER "]], opts)
+	-- Upstream's lesstest needs a terminal (Arch runs no tests). With its
+	-- output not a terminal, the staged less copies its input like cat;
+	-- it was built with PCRE2; lesskey compiles a key file; lessecho
+	-- quotes file names.
+	cmd(
+		[[
+		B="$ROOT/usr/bin"
+		"$B/less" --version | grep -q "^less $VER "
+		"$B/less" --version | grep -q 'PCRE2'
+		test "$(printf 'one\ntwo\n' | "$B/less")" = "$(printf 'one\ntwo')"
+		w="$(mktemp -d "$PWD/less-test.XXXXXX")"
+		printf '#command\nq quit\n' > "$w/keys"
+		"$B/lesskey" -o "$w/keys.bin" "$w/keys"
+		test -s "$w/keys.bin"
+		test "$("$B/lessecho" 'a b')" = 'a\ b'
+		rm -rf "$w"
+	]],
+		opts
+	)
 	return true
 end

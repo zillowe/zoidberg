@@ -1,14 +1,21 @@
 local version = ZOI.VERSION or "1.20"
+local autotools = REQUIRE("autotools")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
 local sha512 =
 	"10a1836e4dc50b2b75da8892ce0a21451d2c001e46344c69d29c7d0c26d4910ba035c115aca55b9913761f7ff6d861db0619a0ff9c23be833d84c101867efadd"
 -- Release signing key (Kamila Szewczyk), listed in Arch Linux's validpgpkeys.
 local signing_key = "6C222EA6B2BD216AA406516AC868F0B6DE38409D"
 
+-- As Arch Linux builds it: its patch making the tarballs automake-generated
+-- `make dist` produces reproducible (patches/), and its test suite. Rocky
+-- Linux's patches (for 1.16.5) are upstream by 1.20.
+
 metadata({
 	name = "automake",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "A GNU tool for automatically creating Makefiles",
 	website = "https://www.gnu.org/software/automake",
 	license = "GPL-2.0-or-later",
@@ -76,55 +83,50 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version } }
+local src = "automake-" .. version
 
 function prepare()
-	cmd(
-		[[
-		cd "automake-$VER"
-
-		# Make tarballs from automake-generated `make dist` reproducible
-		# (together with GZIP_ENV below)
-		patch -Np1 -i "$PKGLUADIR/patches/enable-reproducible-builds.patch"
-		# The patch only changes the installed tar.m4 macro. Keep its old
-		# timestamp so make does not try to regenerate automake's own
-		# aclocal.m4 and configure from it.
-		touch -r aclocal.m4 m4/tar.m4
-	]],
-		opts
-	)
+	once.run("prepared", function()
+		-- The patch only changes the installed tar.m4 macro: its old
+		-- timestamp is kept, so make does not regenerate automake's own
+		-- aclocal.m4 and configure from it.
+		sh.run(
+			[[
+			cd "$SRC"
+			patch -Np1 -i "$PKGLUADIR/patches/enable-reproducible-builds.patch"
+			touch -r aclocal.m4 m4/tar.m4
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function build()
-	cmd(
-		[[
-		cd "automake-$VER"
-		./configure --prefix=/usr
-		make -j"$(nproc)" GZIP_ENV='-9 -n'
-	]],
-		opts
-	)
+	once.run("built", function()
+		autotools.configure(src, {})
+		autotools.make(src, { "GZIP_ENV=-9 -n" })
+	end)
 end
 
 function package()
-	cmd(
-		[[
-		make -C "automake-$VER" DESTDIR="$ROOT" install
-	]],
-		opts
-	)
-
-	zlicense("automake-" .. version .. "/COPYING")
+	autotools.install(src)
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	-- automake loads its Perl modules from /usr/share.
-	cmd(
+	-- Upstream's test suite (as Arch Linux runs it), then the installed
+	-- automake and aclocal run (their Perl modules and data are found
+	-- under the staged tree through their environment variables).
+	autotools.check(src)
+	sh.run(
 		[[
-		test -x "$ROOT/usr/bin/automake"
-		test -x "$ROOT/usr/bin/aclocal"
+		v="$(echo "$VER" | cut -d. -f1,2)"
+		export AUTOMAKE_PERLLIBDIR="$ROOT/usr/share/automake-$v" AUTOMAKE_LIBDIR="$ROOT/usr/share/automake-$v" \
+			ACLOCAL_AUTOMAKE_DIR="$ROOT/usr/share/aclocal-$v"
+		"$ROOT/usr/bin/automake" --version | grep -F "$VER"
+		"$ROOT/usr/bin/aclocal" --version | grep -F "$VER"
 	]],
-		{ check = true }
+		{ VER = version }
 	)
 	return true
 end

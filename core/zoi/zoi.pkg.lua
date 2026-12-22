@@ -265,6 +265,20 @@ function package(args)
 	zshell(completions .. "zoi.fish", "fish")
 	zshell(completions .. "zoi.elv", "elvish")
 
+	-- The command-not-found hooks (since 1.35.9): Parlex's bash.bashrc and
+	-- zsh's zshrc load them; fish loads its own.
+	local hooks = src .. "/crates/cli/shell/"
+	if UTILS.FS.exists(hooks .. "command-not-found.bash") then
+		for _, shell in ipairs({ "bash", "zsh", "ps1" }) do
+			zcp(hooks .. "command-not-found." .. shell, "${usrroot}/usr/share/zoi/command-not-found." .. shell)
+		end
+		zcp(
+			hooks .. "command-not-found.fish",
+			"${usrroot}/usr/share/fish/vendor_functions.d/fish_command_not_found.fish"
+		)
+		zcp(hooks .. "command-not-found.elv", "${usrroot}/usr/share/elvish/lib/zoi-command-not-found.elv")
+	end
+
 	zman(src .. "/dist/man/zoi.1")
 	zman(src .. "/dist/man/zoi-rs.3")
 	zman(src .. "/dist/man/zoi-lua.5")

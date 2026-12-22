@@ -1,5 +1,8 @@
 local version = ZOI.VERSION or "1.26.0"
-local sha512 = "3f4ecf8720d3b43034b120111e804e453044d159fe1a69134a599260be80f6c600810679b2d285c271321e9e88b3ce127c6793d5c142a746278038d807208bbf"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"3f4ecf8720d3b43034b120111e804e453044d159fe1a69134a599260be80f6c600810679b2d285c271321e9e88b3ce127c6793d5c142a746278038d807208bbf"
 -- Upstream signs releases (subkey 516B622918D15C478AB1EA3A5339A2BE82E07DEC of
 -- key F4F3B91474D1EB29889BD0EF7E8403D5D673C366, Tatsuhiro Tsujikawa, Arch's
 -- validpgpkeys), but the subkey is only bound with a SHA-1 signature, which
@@ -7,11 +10,14 @@ local sha512 = "3f4ecf8720d3b43034b120111e804e453044d159fe1a69134a599260be80f6c6
 -- was recorded, and the hash matches Gentoo's Manifest; the pinned hash is
 -- the trust anchor.
 
+-- As Arch Linux builds it, with the OpenSSL crypto backend only (see
+-- build()) and upstream's tests, which Arch does not run.
+
 metadata({
 	name = "libngtcp2",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Implementation of IETF QUIC protocol",
 	website = "https://github.com/ngtcp2/ngtcp2",
@@ -69,9 +75,7 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "ngtcp2-" .. version
 
 function build()
 	-- Crypto backend: OpenSSL only (libngtcp2_crypto_ossl, using the QUIC API
@@ -80,42 +84,43 @@ function build()
 	-- it, so it is disabled explicitly, as are the other TLS stacks so the
 	-- build host's copies are never picked up. Brotli is only used by the
 	-- examples, which --enable-lib-only (as on Arch) does not build.
-	cmd(
-		[[
-		cd "ngtcp2-$VER"
-		./configure \
-			--prefix=/usr \
-			--disable-static \
-			--enable-lib-only \
-			--with-openssl \
-			--without-gnutls \
-			--without-boringssl \
-			--without-picotls \
-			--without-wolfssl \
-			--without-jemalloc
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	autotools.configure(src, {
+		"--disable-static",
+		"--enable-lib-only",
+		"--with-openssl",
+		"--without-gnutls",
+		"--without-boringssl",
+		"--without-picotls",
+		"--without-wolfssl",
+		"--without-jemalloc",
+	})
+	autotools.make(src)
 end
 
 function package()
-	cmd([[make -C "ngtcp2-$VER" DESTDIR="$ROOT" install]], opts)
-	zlicense("ngtcp2-" .. version .. "/COPYING")
+	autotools.install(src)
+	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
+	-- Upstream's tests (QUIC packet, frame, congestion control and
+	-- connection state tests, without the network); then the staged
+	-- libraries and their version.
+	autotools.check(src)
+	sh.run(
 		[[
-		test -e "$ROOT/usr/lib/libngtcp2.so.16"
 		test -e "$ROOT/usr/lib/libngtcp2_crypto_ossl.so.0"
-		test -f "$ROOT/usr/include/ngtcp2/ngtcp2.h"
-		test -f "$ROOT/usr/include/ngtcp2/ngtcp2_crypto_ossl.h"
-		test -f "$ROOT/usr/lib/pkgconfig/libngtcp2.pc"
 		test -f "$ROOT/usr/lib/pkgconfig/libngtcp2_crypto_ossl.pc"
-		nm -D --defined-only "$ROOT/usr/lib/libngtcp2.so.16" | grep -qw ngtcp2_version
+		w="$(mktemp -d "$PWD/ngtcp2-test.XXXXXX")"
+		cd "$w"
+		printf '#include <stdio.h>\n#include <ngtcp2/ngtcp2.h>\nint main(void) { puts(ngtcp2_version(0)->version_str); return 0; }\n' > t.c
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -lngtcp2
+		test "$(LD_LIBRARY_PATH="$ROOT/usr/lib" ./t)" = "$VER"
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end

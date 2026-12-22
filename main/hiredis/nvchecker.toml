@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[hiredis]
+source = "github"
+github = "redis/hiredis"
+use_latest_release = true
+prefix = "v"

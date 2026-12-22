@@ -1,13 +1,18 @@
 local version = ZOI.VERSION or "1.3.2"
-local sha512 = "ee60231f25c51ce45a8117e5a255265964ed024184c6b5ff4a883e6bbab6b0a66a73b6ca31be1c7055d778c5e7d780f483437eb9d27028dd9fcb6cc69af676ca"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"ee60231f25c51ce45a8117e5a255265964ed024184c6b5ff4a883e6bbab6b0a66a73b6ca31be1c7055d778c5e7d780f483437eb9d27028dd9fcb6cc69af676ca"
 -- Release signing key (Netfilter Core Team), matches Arch's validpgpkeys.
 local signing_key = "8C5F7146A1757A65E2422A94D70D1A666ACF2B21"
+
+-- As Arch Linux builds it, with upstream's tests.
 
 metadata({
 	name = "libnftnl",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Netfilter library providing interface to the nf_tables subsystem",
 	website = "https://www.netfilter.org/projects/libnftnl/",
@@ -66,36 +71,28 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libnftnl-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "libnftnl-$VER"
-		./configure --prefix=/usr --disable-static
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	autotools.configure(src, { "--disable-static" })
+	autotools.make(src)
 end
 
 function package()
-	cmd([[make -C "libnftnl-$VER" DESTDIR="$ROOT" install]], opts)
-	zlicense("libnftnl-" .. version .. "/COPYING")
+	autotools.install(src)
+	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
-		[[
+	-- Upstream's tests (every object and expression built into a netlink
+	-- message and parsed back, without the kernel), as Arch Linux runs
+	-- them; then the staged library.
+	autotools.check(src)
+	sh.run([[
 		test -e "$ROOT/usr/lib/libnftnl.so.11"
-		test -e "$ROOT/usr/lib/libnftnl.so"
 		test -f "$ROOT/usr/include/libnftnl/table.h"
 		test -f "$ROOT/usr/lib/pkgconfig/libnftnl.pc"
-		nm -D --defined-only "$ROOT/usr/lib/libnftnl.so.11" | grep -qw nftnl_table_alloc
-	]],
-		opts
-	)
+	]])
 	return true
 end

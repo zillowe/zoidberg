@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[libeconf]
+source = "github"
+github = "openSUSE/libeconf"
+use_max_tag = true
+prefix = "v"

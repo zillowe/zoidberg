@@ -1,15 +1,23 @@
 local version = ZOI.VERSION or "2.56.1"
-local sha512 = "61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c"
+local sh = REQUIRE("sh")
+local sha512 =
+	"61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c"
 -- Upstream signs releases (key 96E07AF25771955980DAD10020D04E5A713660A7, Junio C Hamano),
 -- but the key is only bound with SHA-1 self-signatures, which Zoi's
 -- verifier rejects. The hash was taken from Gentoo's Manifest for the same
 -- kernel.org tarball; the pinned hash is the trust anchor.
 
+-- As Arch Linux builds it: Rust parts, PCRE2, the libsecret credential
+-- helper, subtree, the contrib tree, git-daemon socket activation, and
+-- upstream's test suite. One difference: Arch links zlib-ng (ZLIB_NG=1);
+-- here, the system zlib. Rocky Linux splits git into many packages and
+-- patches it for 2.47; not taken.
+
 metadata({
 	name = "git",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "The fast distributed version control system",
 	website = "https://git-scm.com/",
@@ -64,8 +72,13 @@ dependencies({
 					"zoi:@core/asciidoc",
 					"zoi:@core/expat",
 					"zoi:@core/gcc",
+					"zoi:@core/glib2:devel",
+					"zoi:@core/libsecret",
 					"zoi:@core/make",
+					-- the test suite's ssh transport tests
+					"zoi:@core/openssh",
 					"zoi:@core/openssl",
+					"zoi:@core/pkgconf",
 					"zoi:@core/pcre2",
 					"zoi:@core/perl",
 					"zoi:@core/python",
@@ -90,16 +103,21 @@ dependencies({
 			"zoi:@core/shadow",
 			"zoi:@core/zlib",
 		},
+		optional = {
+			"zoi:@core/less:the default pager",
+			"zoi:@core/libsecret:for the libsecret credential helper",
+			"zoi:@core/man-db:for git help and git <command> --help",
+			"zoi:@core/openssh:for the ssh transport",
+			"zoi:@core/python:for git p4",
+		},
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "git-" .. version
 
--- Shared make invocation, prepended to the build and package steps.
+-- Arch Linux's make invocation, put in front of every step's script.
 local git_make = [[
-# Perl distributions keep pod2man and friends in the core_perl script dir
+# Perl distributions keep pod2man and friends in the core_perl script dir.
 export PATH="$PATH:/usr/bin/core_perl:/usr/bin/vendor_perl"
 _make() {
 	make \
@@ -115,38 +133,37 @@ _make() {
 		WITH_RUST=1 \
 		"$@"
 }
+cd "$SRC"
 ]]
 
 function build()
-	-- The libsecret credential helper is not built; Parlex ships no libsecret.
-	cmd(
-		git_make
-			.. [[
-		cd "git-$VER"
+	sh.run(
+		git_make .. [[
 		_make -j"$(nproc)" all man
+		_make -C contrib/credential/libsecret
 		_make -j"$(nproc)" -C contrib/subtree all man
 		_make -C contrib/diff-highlight
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
 function package()
-	cmd(
-		git_make
-			.. [[
-		mkdir -p "$ROOT"
-		cd "git-$VER"
-
+	sh.run(
+		git_make .. [[
 		_make DESTDIR="$ROOT" install install-man
 
-		mkdir -p "$ROOT/usr/share/bash-completion/completions/"
-		install -m0644 contrib/completion/git-completion.bash "$ROOT/usr/share/bash-completion/completions/git"
-		mkdir -p "$ROOT/usr/share/git/"
-		install -m0644 contrib/completion/git-prompt.sh "$ROOT/usr/share/git/git-prompt.sh"
+		install -Dm644 contrib/completion/git-completion.bash "$ROOT/usr/share/bash-completion/completions/git"
+		install -Dm644 contrib/completion/git-prompt.sh "$ROOT/usr/share/git/git-prompt.sh"
+
+		# The libsecret credential helper, then its build files out of the
+		# contrib tree copied below (as Arch Linux).
+		install -Dm755 contrib/credential/libsecret/git-credential-libsecret "$ROOT/usr/lib/git-core/git-credential-libsecret"
+		_make -C contrib/credential/libsecret clean
 
 		_make -C contrib/subtree DESTDIR="$ROOT" install install-man
 
+		# The rest of contrib, as Arch Linux.
 		find contrib/ -name '.gitignore' -delete
 		cp -a contrib/* "$ROOT/usr/share/git/"
 
@@ -154,23 +171,67 @@ function package()
 		install -Dm644 "$PKGLUADIR/files/git-daemon.socket" "$ROOT/usr/lib/systemd/system/git-daemon.socket"
 		install -Dm644 "$PKGLUADIR/files/git-sysusers.conf" "$ROOT/usr/lib/sysusers.d/git.conf"
 	]],
-		opts
+		{ SRC = src }
 	)
 
-	-- Register git-shell as a valid login shell
+	-- Registers git-shell as a login shell.
 	zcp("${pkgluadir}/hooks/git-shell-add.hook.yaml", "${pkgstore}/hooks/git-shell-add.hook.yaml")
 	zcp("${pkgluadir}/hooks/git-shell-remove.hook.yaml", "${pkgstore}/hooks/git-shell-remove.hook.yaml")
 
-	zlicense("git-" .. version .. "/COPYING")
-	zlicense("git-" .. version .. "/LGPL-2.1")
+	zlicense(src .. "/COPYING")
+	zlicense(src .. "/LGPL-2.1")
 end
 
 function test()
-	cmd(
-		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/git" --version
+	-- Upstream's test suite, as Arch Linux runs it: with prove, on every
+	-- CPU, without the Subversion tests (no subversion here), and with
+	-- SHELL set because one prompt test runs the user's login shell.
+	sh.run(
+		git_make .. [[
+		t="$(mktemp -d "$PWD/../git-tests.XXXXXX")"
+		SHELL=/bin/sh _make \
+			NO_SVN_TESTS=y \
+			DEFAULT_TEST_TARGET=prove \
+			GIT_PROVE_OPTS="-j$(nproc) -Q" \
+			GIT_TEST_OPTS="--root=$t" \
+			test
+		rm -rf "$t"
 	]],
-		{ check = true }
+		{ SRC = src }
+	)
+
+	-- Then the staged git: a repository with a commit, a branch merged
+	-- back, a PCRE grep, and a clone over the file transport.
+	sh.run(
+		[[
+		export PATH="$ROOT/usr/bin:$PATH" GIT_EXEC_PATH="$ROOT/usr/lib/git-core"
+		export GIT_CONFIG_NOSYSTEM=1 HOME="$(mktemp -d "$PWD/git-home.XXXXXX")"
+		git --version | grep -qF "git version $VER"
+		test -x "$ROOT/usr/lib/git-core/git-credential-libsecret"
+		test -x "$ROOT/usr/lib/git-core/git-subtree"
+		git config --global user.name Zoi
+		git config --global user.email zoi@example.invalid
+		git config --global init.defaultBranch main
+		cd "$HOME"
+		git init -q repo
+		cd repo
+		echo one > a
+		git add a
+		git commit -qm one
+		git switch -qc topic
+		echo two >> a
+		git commit -qam two
+		git switch -q main
+		git merge -q --ff-only topic
+		test "$(git rev-list --count HEAD)" = 2
+		git grep -P -q 't\wo' -- a
+		cd ..
+		git clone -q "file://$HOME/repo" copy
+		test "$(cat copy/a)" = "$(printf 'one\ntwo')"
+		cd /
+		rm -rf "$HOME"
+	]],
+		{ VER = version }
 	)
 	return true
 end

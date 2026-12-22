@@ -1,13 +1,20 @@
 local version = ZOI.VERSION or "34.4"
-local sha512 = "1ae7293482f2a2930e87480111a4f8dce54635c3ce1cab656eacd68d9e2d196d118cf34af267b7a290097633424a745e0c5fb88759887be4bf99136d3203eb46"
+local meson = REQUIRE("meson")
+local sh = REQUIRE("sh")
+local sha512 =
+	"1ae7293482f2a2930e87480111a4f8dce54635c3ce1cab656eacd68d9e2d196d118cf34af267b7a290097633424a745e0c5fb88759887be4bf99136d3203eb46"
 -- Release signing key (Lucas De Marchi), matching Arch Linux's validpgpkeys.
 local signing_key = "EAB33C9690013C733916AC839BA2A5A630CBEA53"
+
+-- As Arch Linux builds it, with upstream's test suite, which builds dummy
+-- kernel modules against an installed kernel's headers (Arch's
+-- checkdepends linux-headers) and never loads them.
 
 metadata({
 	name = "kmod",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Linux kernel module management tools and library (modprobe, lsmod, depmod)",
 	website = "https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git",
@@ -65,7 +72,10 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/diffutils",
+					"zoi:@core/elfutils:libelf",
 					"zoi:@core/gcc",
+					-- the test suite's dummy modules (Arch's checkdepends)
+					"zoi:@core/linux:headers",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/openssl",
@@ -89,61 +99,63 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "kmod-" .. version
 
 function build()
-	cmd(
-		[[
-		# The tools in /usr/bin, as Arch Linux (arch-meson) builds: /usr/sbin
-		# is a link to it (core/filesystem).
-		meson setup "kmod-$VER" build \
-			--prefix=/usr \
-			--sbindir=bin \
-			--buildtype=release \
-			-Dbuild-tests=false \
-			-Dmanpages=true \
-			-Dopenssl=enabled \
-			-Dxz=enabled \
-			-Dzlib=enabled \
-			-Dzstd=enabled
-
+	-- Arch Linux's options (arch-meson: the tools in /usr/bin, /usr/sbin
+	-- being a link to it from core/filesystem), with the test suite. The
+	-- recipe used meson's release build type, whose -O3 replaced the
+	-- registry's flags; the meson module's plain type keeps them.
+	meson.setup(src, "build", {
+		"-Dbuild-tests=true",
+		"-Dmanpages=true",
+		"-Dopenssl=enabled",
+		"-Dxz=enabled",
+		"-Dzlib=enabled",
+		"-Dzstd=enabled",
+	})
+	-- The test suite's modules build against the installed headers, not
+	-- the running kernel's (`uname -r`, which the CI machine's kernel
+	-- decides).
+	sh.run([[
+		KDIR="$(ls -d /usr/lib/modules/*/build | head -1)"
+		test -d "$KDIR"
+		export KDIR
 		meson compile -C build -j"$(nproc)"
-	]],
-		opts
-	)
+	]])
 end
 
 function package()
-	cmd(
+	meson.install("build")
+	sh.run(
 		[[
 		mkdir -p "$ROOT"/etc/depmod.d "$ROOT"/etc/modprobe.d "$ROOT"/usr/lib/depmod.d "$ROOT"/usr/lib/modprobe.d
 
-		DESTDIR="$ROOT" meson install -C build
-
 		install -m644 "${PKGLUADIR}/files/depmod-search.conf" "$ROOT/usr/lib/depmod.d/search.conf"
-	]],
-		opts
+	]]
 	)
 
 	zcp("${pkgluadir}/hooks/depmod.hook.yaml", "${pkgstore}/hooks/kmod-depmod.hook.yaml")
 
 	-- libkmod is LGPL-2.1 (COPYING), the tools are GPL-2.0 (tools/COPYING).
-	zlicense("kmod-" .. version .. "/COPYING")
-	zlicense("kmod-" .. version .. "/tools/COPYING", "COPYING.tools")
+	zlicense(src .. "/COPYING")
+	zlicense(src .. "/tools/COPYING", "COPYING.tools")
 end
 
 function test()
-	cmd(
-		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/kmod" --version
+	-- Upstream's test suite, as Arch Linux runs it (in a fake root with
+	-- its system calls intercepted, so nothing reaches the kernel); then
+	-- the staged tools: the links to kmod, and modinfo reading a module.
+	meson.test("build")
+	sh.run([[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		"$ROOT/usr/bin/kmod" --version | grep -q '+ZSTD +XZ +ZLIB +LIBCRYPTO'
 		for tool in depmod insmod lsmod modinfo modprobe rmmod; do
-			test -L "$ROOT/usr/bin/$tool"
+			test "$(readlink "$ROOT/usr/bin/$tool")" = kmod
 		done
 		test ! -e "$ROOT/usr/sbin"
-	]],
-		{ check = true }
-	)
+		m="$(find build/testsuite/module-playground -name 'mod-simple.ko' | head -1)"
+		"$ROOT/usr/bin/modinfo" -F license "$m" | grep -q GPL
+	]])
 	return true
 end
