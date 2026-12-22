@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-gcr]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/gcr"
+use_max_tag = true
+include_regex = '^3\.\d+\.\d+$'
