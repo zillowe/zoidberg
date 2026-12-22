@@ -9,14 +9,15 @@ local sha512 =
 
 -- As Arch Linux's python-jsonschema and Rocky Linux's python3-jsonschema: a
 -- wheel built from the sdist and installed with installer.
--- Upstream's tests need pytest, which Zoidberg does not package yet; test()
--- imports and uses the module.
+-- test() runs upstream's tests with pytest, as Gentoo (Arch Linux runs them
+-- with Twisted's trial; pytest takes Gentoo's deselections), then uses the
+-- module.
 
 metadata({
 	name = "jsonschema",
 	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "3",
 	description = "An implementation of JSON Schema validation",
 	website = "https://github.com/python-jsonschema/jsonschema",
 	git = "https://github.com/python-jsonschema/jsonschema",
@@ -78,6 +79,14 @@ dependencies({
 			"zoi:@core/python/rpds-py",
 		},
 	},
+	test = {
+		required = {
+			"zoi:@core/python/idna",
+			"zoi:@core/python/jsonpath-ng",
+			"zoi:@core/python/jsonpointer",
+			"zoi:@core/python/pytest",
+		},
+	},
 })
 
 local src = "jsonschema-" .. version
@@ -94,6 +103,25 @@ function package()
 end
 
 function test()
+	-- Upstream's tests with pytest and the JSON-Schema-Test-Suite copy in
+	-- json/ (Arch Linux sets JSON_SCHEMA_TEST_SUITE=json and uses trial;
+	-- pytest and these deselections are Gentoo's: test_license needs pip,
+	-- the deprecation warning tests are fragile), with jsonpath-ng for
+	-- test_exceptions.py's error paths. The idna and jsonpointer format
+	-- checkers are exercised; formats whose libraries are missing are
+	-- skipped by the suite.
+	sh.run(
+		[[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
+		cd "$SRC"
+		JSON_SCHEMA_TEST_SUITE=json python3 -m pytest -p no:cacheprovider \
+			--deselect jsonschema/tests/test_cli.py::TestCLIIntegration::test_license \
+			--deselect jsonschema/tests/test_deprecations.py \
+			--deselect jsonschema/tests/test_jsonschema_test_suite.py::test_suite_bug
+	]],
+		{ SRC = src }
+	)
 	python.test_import({ "jsonschema" })
 	-- The module works, from the staged root.
 	sh.run([[
