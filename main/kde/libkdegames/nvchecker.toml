@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v26.12.0).
+[kde-libkdegames]
+source = "git"
+git = "https://invent.kde.org/games/libkdegames.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"
