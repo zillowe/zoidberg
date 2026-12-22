@@ -57,6 +57,8 @@ dependencies({
 					"zoi:@core/make",
 					-- Regenerates the parsers from their grammars.
 					"zoi:@core/tree-sitter:cli",
+					-- the core library, for test()
+					"zoi:@core/tree-sitter",
 				},
 			},
 		},
@@ -127,12 +129,41 @@ function package()
 end
 
 function test()
+	-- The staged files, and a program built against the staged grammar and
+	-- the tree-sitter library parsing a snippet: the root node has the
+	-- grammar's top-level type and the tree no syntax errors.
 	cmd(
 		[[
 		test -e "$ROOT/usr/lib/libtree-sitter-markdown.so"
 		test -e "$ROOT/usr/lib/libtree-sitter-markdown-inline.so"
 		test -L "$ROOT/usr/lib/tree_sitter/markdown.so"
 		test -L "$ROOT/usr/lib/tree_sitter/markdown_inline.so"
+		w="$(mktemp -d "$PWD/ts-test.XXXXXX")"
+		cat > "$w/t.c" <<'C'
+#include <stdio.h>
+#include <string.h>
+#include <tree_sitter/api.h>
+const TSLanguage *LANG(void);
+int main(int argc, char **argv)
+{
+	TSParser *p = ts_parser_new();
+	if (!ts_parser_set_language(p, LANG()))
+		return 1;
+	TSTree *t = ts_parser_parse_string(p, NULL, argv[1], strlen(argv[1]));
+	TSNode root = ts_tree_root_node(t);
+	if (strcmp(ts_node_type(root), argv[2]) || ts_node_has_error(root)) {
+		char *sexp = ts_node_string(root);
+		fprintf(stderr, "%s\n", sexp);
+		return 2;
+	}
+	return 0;
+}
+C
+		gcc -DLANG=tree_sitter_markdown -I"$ROOT/usr/include" "$w/t.c" -o "$w/tree_sitter_markdown" -L"$ROOT/usr/lib" -ltree-sitter-markdown -ltree-sitter
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/tree_sitter_markdown" "$(printf '%b' '# Zoi\n\nSome text.\n')" document
+		gcc -DLANG=tree_sitter_markdown_inline -I"$ROOT/usr/include" "$w/t.c" -o "$w/tree_sitter_markdown_inline" -L"$ROOT/usr/lib" -ltree-sitter-markdown-inline -ltree-sitter
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/tree_sitter_markdown_inline" "$(printf '%b' 'Some *zoi* text')" inline
+		rm -rf "$w"
 	]],
 		opts
 	)

@@ -1,0 +1,5 @@
+# Upstream releases (GNU's download directory, as 2.0.1).
+[vcdimager]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/vcdimager/"
+regex = 'vcdimager-(\d+\.\d+(?:\.\d+)?)\.tar\.gz'

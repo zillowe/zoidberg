@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v3.5.2).
+[dvgrab]
+source = "github"
+github = "ddennedy/dvgrab"
+use_max_tag = true
+prefix = "v"

@@ -1,0 +1,5 @@
+# Upstream releases (GitLab tags).
+[lib2geom]
+source = "gitlab"
+gitlab = "inkscape/lib2geom"
+use_max_tag = true

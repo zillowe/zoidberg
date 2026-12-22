@@ -5,8 +5,14 @@
 local version = ZOI.VERSION or "7.3.9.parlex.2"
 local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.9"
 local base_ver = string.match(upstream_ver, "^(%d+%.%d+)") or "7.3"
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
 local base_sha512 =
 	"14b99ea7cc2adc0798a183ac5f3e184587f2496c3b2d1d53b625574389891c69e8be375b5d03875fe859b09ac9314aa15da604087274ba815671135bd6a0e590"
+-- The stable patch has no signature of its own; kernel.org's checksum
+-- autosigner (B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1) signs
+-- v7.x/sha256sums.asc, which lists this sha256, checked when it was pinned.
+local patch_sha256 = "de88e42186c6c93eef0a79ee6893fd3516c1094664be347a7cc04c323c66914c"
 local patch_sha512 =
 	"a3bdcf7d760af8aa74cdc08e47c76a112320559d65ae5f4878fe19c1fb2a4989d812d6589e844b2049290028936bb5d8b0597cb2cccab296a3eb7be44e640b41"
 -- Greg Kroah-Hartman signs the kernel.org tarballs
@@ -15,11 +21,42 @@ local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
 -- EXTRAVERSION), downloaded from the release of the Parlex kernel repository
 -- (https://gitlab.com/zillowe/zillowex/parlex/linux/kernel) and checked
 -- against this hash. The release tag is the version with a "-" before
--- "parlex": 7.3.9.parlex.2 -> v7.3.9-parlex.2.
+-- "parlex": 7.3.9.parlex.2 -> v7.3.9-parlex.2. The patch is the kernel
+-- project's three patches (Arch's v7.3.9-arch1 patch in full apart from
+-- its EXTRAVERSION, and two 32-bit UEFI fixes), compared line for line with
+-- that repository and with Arch's patch when this hash was pinned.
 local parlex_tag = "v" .. string.gsub(version, "%.parlex%.", "-parlex.")
 local parlex_patch_sha512 =
 	"b2f1ae447765b646ed69b62796331e73de93e1d0ea2f690e5b202ce34f92b9ab0e82f9b84fabe16f4e939833d7e5745046dc9c2cf147b0839677c2e265522996"
 local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/" .. parlex_tag
+-- NVIDIA's open GPU kernel modules (open-gpu-kernel-modules, MIT and GPL),
+-- built in this recipe against this kernel as the nvidia-open sub-package,
+-- so they are signed with the build's module key like every other module
+-- (Secure Boot lockdown and anti-cheat software accept no others). Their
+-- version MUST be the same as @extra/nvidia-utils' (NVIDIA's proprietary
+-- userspace driver, which refuses modules of another version): update
+-- nvidia_version here and the version there together. NVIDIA's source
+-- tarball, pinned by the sha512 in Arch Linux's nvidia-utils PKGBUILD for
+-- this version; NVIDIA signs nothing.
+local nvidia_version = "620.85.02"
+local nvidia_sha512 =
+	"1c0a449adc61acd6596cca4b0e743f9e4bdc2215ad5a36c007e62a9a5d43d1c3bb818fd62402ecaea15b3a4715a9eae7c89b122a076e77cab0ea7c0711f61cf8"
+local nvidia_src = "NVIDIA-kernel-module-source-" .. nvidia_version
+-- VirtualBox's host modules (vboxdrv, vboxnetflt, vboxnetadp; GPL-3.0 or
+-- CDDL-1.0), built in this recipe against this kernel as the
+-- virtualbox-host sub-package, signed with the build's module key like
+-- nvidia-open. Their version MUST be the same as @extra/virtualbox's (the
+-- programs check the support driver's interface version): update
+-- vbox_version here and the version there together. Upstream's release
+-- tarball, pinned by the sha512 in Gentoo's Manifest and the sha256 in
+-- upstream's SHA256SUMS for this version; Oracle signs nothing. Only the
+-- module sources are taken from it (export_modules.sh, see prepare());
+-- the prebuilt kBuild tools it also ships are never extracted.
+local vbox_version = "7.2.24"
+local vbox_sha512 =
+	"d37fbbff0444e4a2abe01aa840628ef6b09266548be861599fd22a30df3281f05fef57c05195efc2f159064dfe7499e93df16b47c982fc68a74c07b9bf7f82c2"
+local vbox_sha256 = "5edaf2571f419052470d2884ec38896867300b6314b2acf752591854c07c82d8"
+local vbox_src = "VirtualBox-" .. vbox_version
 
 -- kernel.org's mirrors of the v<major>.x directory.
 local kernel_dir = "/pub/linux/kernel/v" .. string.match(base_ver, "^%d+") .. ".x/"
@@ -45,21 +82,37 @@ if upstream_ver ~= base_ver then
 	table.insert(kernel_sources, {
 		url = kernel_org("patch-" .. upstream_ver .. ".xz"),
 		sha512 = patch_sha512,
+		sha256 = patch_sha256,
 	})
 end
 table.insert(kernel_sources, {
 	url = parlex_release .. "/linux-" .. parlex_tag .. ".patch",
 	sha512 = parlex_patch_sha512,
 })
+table.insert(kernel_sources, {
+	url = "https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/" .. nvidia_src .. ".tar.xz",
+	sha512 = nvidia_sha512,
+})
+-- Kept packed: prepare() extracts only what the module sources need.
+table.insert(kernel_sources, {
+	url = "https://download.virtualbox.org/virtualbox/" .. vbox_version .. "/" .. vbox_src .. ".tar.bz2",
+	sha512 = vbox_sha512,
+	sha256 = vbox_sha256,
+	extract = false,
+})
 
 metadata({
 	name = "linux",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "7",
 	description = "The Linux kernel and modules (Parlex Linux)",
 	website = "https://kernel.org",
-	license = "GPL-2.0-only",
+	-- The kernel is GPL-2.0-only; NVIDIA's open modules (nvidia-open) are
+	-- MIT, with their Linux glue dual MIT/GPL-2.0, as Arch Linux labels
+	-- them; VirtualBox's host modules (virtualbox-host) are GPL-3.0-only
+	-- or CDDL-1.0, as upstream's SPDX headers say.
+	license = "GPL-2.0-only AND MIT AND (GPL-3.0-only OR CDDL-1.0)",
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
@@ -69,7 +122,13 @@ metadata({
 		name = "Linus Torvalds and Linux Kernel Contributors",
 		website = "https://kernel.org",
 	},
-	sub_packages = { "main", "headers", "docs" },
+	-- As Arch Linux: linux, linux-headers and linux-docs (here main,
+	-- headers and docs; kmod and systemd build against headers, the parlex
+	-- metapackage pulls in main), and Arch Linux's nvidia-open (here
+	-- nvidia-open, built with the kernel instead of separately) and
+	-- virtualbox-host-dkms (here virtualbox-host, the modules built with
+	-- the kernel instead of by DKMS).
+	sub_packages = { "main", "headers", "docs", "nvidia-open", "virtualbox-host" },
 	main_subs = { "main" },
 	scope = "system",
 	scopes = { "system" },
@@ -83,6 +142,12 @@ metadata({
 	types = { "source" },
 	zoios = true,
 	zsa = false,
+	-- As Arch Linux (options=(!strip)): nothing is stripped by Zoi. The
+	-- modules are stripped by modules_install before they are signed and
+	-- compressed (stripping after would break the signatures), the headers'
+	-- build tools are stripped in package(), vmlinux keeps its symbols
+	-- (only its debug information goes), and the vDSO stays unstripped.
+	debug = { strip = "none" },
 	-- The full build prints tens of thousands of lines and overflows CI's
 	-- 4 MB job log before any error; a failing step still reports its
 	-- stderr.
@@ -98,6 +163,8 @@ dependencies({
 					"zoi:@core/bc",
 					"zoi:@core/binutils",
 					"zoi:@core/bison",
+					-- VirtualBox's tarball (virtualbox-host)
+					"zoi:@core/bzip2",
 					"zoi:@core/cpio",
 					"zoi:@core/diffutils",
 					"zoi:@core/file",
@@ -142,6 +209,26 @@ dependencies({
 					"zoi:@core/dracut:to build an initramfs",
 				},
 			},
+			["nvidia-open"] = {
+				-- The kernel they were built for (the same build).
+				required = {
+					"zoi:@core/linux:main",
+				},
+				optional = {
+					-- Same version as nvidia_version (see the top).
+					"zoi:@extra/nvidia-utils: NVIDIA's userspace driver (same driver version)",
+				},
+			},
+			["virtualbox-host"] = {
+				-- The kernel they were built for (the same build).
+				required = {
+					"zoi:@core/linux:main",
+				},
+				optional = {
+					-- Same version as vbox_version (see the top).
+					"zoi:@extra/virtualbox: the VirtualBox programs (same version)",
+				},
+			},
 			headers = {
 				-- What external modules need to build (Arch's list).
 				required = {
@@ -160,16 +247,7 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = {
-	check = true,
-	env = {
-		UPSTREAM = upstream_ver,
-		BASE = base_ver,
-		PARLEX_TAG = parlex_tag,
-	},
-}
+local src = "linux-" .. upstream_ver
 
 -- Build identity, as Arch sets it (timestamp reproducible when
 -- SOURCE_DATE_EPOCH is set).
@@ -177,52 +255,132 @@ local kbuild_env = [[
 	export KBUILD_BUILD_HOST=parlex
 	export KBUILD_BUILD_USER=linux
 	export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
-	cd "linux-$UPSTREAM"
+	cd "$SRC"
+]]
+local env = {
+	SRC = src,
+	UPSTREAM = upstream_ver,
+	BASE = base_ver,
+	PARLEX_TAG = parlex_tag,
+	NVSRC = nvidia_src,
+	VBSRC = vbox_src,
+}
+
+-- NVIDIA's open modules, built and installed with the kernel's build tree
+-- (SYSSRC), as Arch Linux's DKMS build does (all five modules: nvidia,
+-- nvidia-modeset, nvidia-drm, nvidia-uvm and nvidia-peermem).
+local nvidia_make = [[
+	export KBUILD_BUILD_HOST=parlex
+	export KBUILD_BUILD_USER=linux
+	export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
+	make -C "$NVSRC" SYSSRC="$PWD/$SRC" IGNORE_PREEMPT_RT_PRESENCE=1 \
+]]
+
+-- VirtualBox's host modules, exported from its tarball into vboxhost/
+-- (prepare()) and built as external modules of the kernel's build tree,
+-- as DKMS builds Arch Linux's virtualbox-host-dkms (one M= build, so
+-- vboxnetflt and vboxnetadp resolve vboxdrv's symbols).
+local vbox_make = [[
+	export KBUILD_BUILD_HOST=parlex
+	export KBUILD_BUILD_USER=linux
+	export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
+	make -C "$SRC" M="$PWD/vboxhost" \
 ]]
 
 function prepare()
-	-- prepare() runs again for every sub-package in the same build
-	-- directory; download, verify, unpack, patch and configure only once.
-	if UTILS.FS.exists(BUILD_DIR .. "/linux-" .. upstream_ver .. "/.zoi-prepared") then
-		return
-	end
-	cmd(
-		[[
-		if [ "$UPSTREAM" != "$BASE" ]; then
-			mv "linux-$BASE" "linux-$UPSTREAM"
-			xz -dc "patch-$UPSTREAM.xz" | patch -d "linux-$UPSTREAM" -Np1 -s
-		fi
-		cd "linux-$UPSTREAM"
-		# The Parlex patchset: Arch's linux-v<upstream>-arch1 patch (i915 eDP
-		# wake, the unprivileged_userns_clone sysctl) with Parlex's
-		# EXTRAVERSION, and fixes for 32-bit UEFI with memory above 4 GiB.
-		patch -Np1 -i "../linux-$PARLEX_TAG.patch"
+	once.run("prepared", function()
+		sh.run(
+			[[
+			if [ "$UPSTREAM" != "$BASE" ]; then
+				mv "linux-$BASE" "$SRC"
+				xz -dc "patch-$UPSTREAM.xz" | patch -d "$SRC" -Np1 -s
+			fi
+			cd "$SRC"
+			# The Parlex patchset: Arch's linux-v<upstream>-arch1 patch (i915
+			# eDP wake, the unprivileged_userns_clone sysctl) with Parlex's
+			# EXTRAVERSION, and fixes for 32-bit UEFI with memory above 4 GiB.
+			patch -Np1 -i "../linux-$PARLEX_TAG.patch"
 
-		# Arch's config.x86_64 with Parlex's hostname and panic QR-code URL.
-		# LOCALVERSION stays empty as in Arch; the version suffix comes from
-		# the patch's EXTRAVERSION alone.
-		cp "$PKGLUADIR/files/config.x86_64" .config
-		make olddefconfig
-		diff -u "$PKGLUADIR/files/config.x86_64" .config || :
-		make -s kernelrelease > version
-		echo "Prepared linux version $(cat version)"
-		touch .zoi-prepared
-	]],
-		opts
-	)
+			# Arch's config.x86_64 with these differences only:
+			# - Parlex's hostname and panic QR-code URL;
+			# - AppArmor in CONFIG_LSM (Parlex's MAC, enforced by default;
+			#   Arch builds it but leaves it off unless lsm= asks);
+			# - CONFIG_SECURITY_LOCKDOWN_LSM_EARLY, so lockdown starts
+			#   before the other LSMs; it stays off (FORCE_NONE) unless
+			#   the command line asks, which Zoi does under Secure Boot;
+			# - CONFIG_SYSTEM_EXTRA_CERTIFICATE (4096 bytes): space in
+			#   vmlinux for a machine's module certificate, inserted later
+			#   with scripts/insert-sys-cert (empty until then).
+			# - No efifb or vesafb (CONFIG_FB_EFI, CONFIG_FB_VESA), as
+			#   Fedora: simpledrm drives the firmware's framebuffer
+			#   (CONFIG_SYSFB_SIMPLEFB), so the boot splash and console
+			#   hand over to the GPU driver without a second fbdev.
+			# - Hardening Arch leaves off, the first four as Fedora: random
+			#   and unmerged slab caches (CONFIG_KMALLOC_PARTITION_RANDOM, no
+			#   CONFIG_SLAB_MERGE_DEFAULT), a halt on corrupted kernel lists
+			#   (CONFIG_BUG_ON_DATA_CORRUPTION), array bounds checks that
+			#   report (CONFIG_UBSAN_BOUNDS), no vsyscall page (needed only
+			#   by static programs from before 2012; vsyscall=xonly brings it
+			#   back), and device memory unmapped at once rather than in
+			#   batches (CONFIG_IOMMU_DEFAULT_DMA_STRICT; iommu.strict=0
+			#   undoes it). Intel's IOMMU stays off unless the firmware or
+			#   intel_iommu=on asks, as in Arch and Fedora: it breaks the
+			#   graphics of some older laptops.
+			# LOCALVERSION stays empty as in Arch; the version suffix comes
+			# from the patch's EXTRAVERSION alone. Modules are signed at
+			# build time with a key generated for this build
+			# (CONFIG_MODULE_SIG_ALL, certs/signing_key.pem) and compressed
+			# with zstd, as Arch's are.
+			cp "$PKGLUADIR/files/config.x86_64" .config
+			make olddefconfig
+			diff -u "$PKGLUADIR/files/config.x86_64" .config || :
+			make -s kernelrelease > version
+			echo "Prepared linux version $(cat version)"
+			cd ..
+			# As Arch Linux: the build date from the tree, for reproducible
+			# builds.
+			sed -i "s/^DATE.*/DATE = date -r version.mk/" "$NVSRC/utils.mk"
+
+			# VirtualBox's host module sources, as its build exports them
+			# for Arch Linux's virtualbox-host-dkms: upstream's
+			# export_modules.sh copies them (with the IPRT runtime parts
+			# and headers they use) into vboxhost/, hardened as
+			# @extra/virtualbox is built. Only the parts it reads, and the
+			# licence, are extracted.
+			tar -xf "$VBSRC.tar.bz2" "$VBSRC/COPYING" "$VBSRC/COPYING.CDDL" \
+				"$VBSRC/Config.kmk" "$VBSRC/Version.kmk" "$VBSRC/include" \
+				"$VBSRC/src/VBox/HostDrivers" "$VBSRC/src/VBox/Installer/linux" \
+				"$VBSRC/src/VBox/Runtime"
+			patch -d "$VBSRC" -Np1 -i "$PKGLUADIR/patches/0001-vboxhost-build-with-kbuild.patch"
+			sh "$VBSRC/src/VBox/HostDrivers/linux/export_modules.sh" --folder "$PWD/vboxhost"
+			test -f vboxhost/vboxdrv/Makefile
+			test -f vboxhost/vboxnetflt/Makefile
+			test -f vboxhost/vboxnetadp/Makefile
+		]],
+			env
+		)
+	end)
 end
 
 function build()
-	-- build() runs again for every sub-package in the same build directory;
-	-- the first run builds everything, the later ones have nothing to do.
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
-		return
-	end
-	cmd(kbuild_env .. [[
-		make -j"$(nproc)" all
-		make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
-		touch "$BUILD_DIR/.zoi-built"
-	]], opts)
+	-- As Arch Linux, without its HTML documentation (Sphinx, LaTeX and
+	-- ImageMagick); docs ships the reStructuredText sources.
+	once.run("built", function()
+		sh.run(kbuild_env .. [[
+			make -j"$(nproc)" all
+			make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
+		]], env)
+	end)
+	once.run("nvidia-built", function()
+		sh.run(nvidia_make .. [[
+			-j"$(nproc)" modules
+		]], env)
+	end)
+	once.run("vboxhost-built", function()
+		sh.run(vbox_make .. [[
+			-j"$(nproc)" modules
+		]], env)
+	end)
 end
 
 function package(args)
@@ -230,28 +388,45 @@ function package(args)
 
 	-- Every sub-package carries the kernel's license: COPYING plus the
 	-- SPDX license texts it refers to (LICENSES/).
-	local src = "linux-" .. upstream_ver
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/LICENSES")
 
-	if sub == "main" or sub == "" then
-		cmd(kbuild_env .. [[
-			MODULES_DIR="$ROOT/usr/lib/modules/$(cat version)"
+	if sub == "nvidia-open" then
+		-- Through kbuild's modules_install, as the kernel's own modules:
+		-- stripped, then signed with the build's key, then compressed
+		-- with zstd, into /usr/lib/modules/<version>/kernel/drivers/video
+		-- (NVIDIA's default). depmod runs when the package is installed.
+		sh.run(nvidia_make .. [[
+			INSTALL_MOD_PATH="$ROOT/usr" INSTALL_MOD_STRIP=1 DEPMOD=/doesnt/exist \
+			ZSTD_CLEVEL=19 modules_install
+		]], env)
+		zlicense(nvidia_src .. "/COPYING")
+		return
+	end
 
-			# systemd expects the kernel here (hibernation, kernel-install).
-			install -Dm644 "$(make -s image_name)" "$MODULES_DIR/vmlinuz"
-			# Names the kernel for initramfs generators.
-			echo linux | install -Dm644 /dev/stdin "$MODULES_DIR/pkgbase"
+	if sub == "virtualbox-host" then
+		-- Through kbuild's modules_install, as nvidia-open: stripped,
+		-- signed with the build's key and compressed, into
+		-- /usr/lib/modules/<version>/kernel/misc (DKMS's place for them in
+		-- Arch Linux's dkms.conf). @extra/virtualbox loads them at boot
+		-- (modules-load.d) and ships their udev rules.
+		sh.run(vbox_make .. [[
+			INSTALL_MOD_PATH="$ROOT/usr" INSTALL_MOD_DIR=kernel/misc INSTALL_MOD_STRIP=1 \
+			DEPMOD=/doesnt/exist ZSTD_CLEVEL=19 modules_install
+		]], env)
+		zlicense(vbox_src .. "/COPYING")
+		zlicense(vbox_src .. "/COPYING.CDDL")
+		return
+	end
 
-			# -j: the modules are compressed (zstd -19) in parallel.
-			ZSTD_CLEVEL=19 make -j"$(nproc)" INSTALL_MOD_PATH="$ROOT/usr" \
-				INSTALL_MOD_STRIP=1 DEPMOD=/doesnt/exist \
-				modules_install # depmod runs on install
-			rm "$MODULES_DIR/build"
-		]], opts)
+	if sub == "docs" then
+		sh.run([[
+			mkdir -p "$ROOT/usr/share/doc/linux"
+			cp -a "$SRC/Documentation"/. "$ROOT/usr/share/doc/linux/"
+		]], env)
 	elseif sub == "headers" then
 		-- Arch's _package-headers: what out-of-tree modules (DKMS) need.
-		cmd(kbuild_env .. [[
+		sh.run(kbuild_env .. [[
 			BUILD_DIR="$ROOT/usr/lib/modules/$(cat version)/build"
 			KARCH=x86
 
@@ -319,26 +494,188 @@ function package(args)
 
 			mkdir -p "$ROOT/usr/src"
 			ln -sr "$BUILD_DIR" "$ROOT/usr/src/linux"
-		]], opts)
-	elseif sub == "docs" then
-		cmd(
-			[[
-			mkdir -p "$ROOT/usr/share/doc/linux"
-			cp -a "linux-$UPSTREAM/Documentation"/. "$ROOT/usr/share/doc/linux/"
-		]],
-			opts
-		)
+		]], env)
+	else
+		sh.run(kbuild_env .. [[
+			MODULES_DIR="$ROOT/usr/lib/modules/$(cat version)"
+
+			# systemd expects the kernel here (hibernation, kernel-install);
+			# Zoi's kernel hooks install it and build the initramfs from
+			# here, in place of Arch's mkinitcpio hooks.
+			install -Dm644 "$(make -s image_name)" "$MODULES_DIR/vmlinuz"
+			# Names the kernel for initramfs generators.
+			echo linux | install -Dm644 /dev/stdin "$MODULES_DIR/pkgbase"
+
+			# -j: the modules are compressed (zstd -19) in parallel. depmod
+			# runs when the package is installed.
+			ZSTD_CLEVEL=19 make -j"$(nproc)" INSTALL_MOD_PATH="$ROOT/usr" \
+				INSTALL_MOD_STRIP=1 DEPMOD=/doesnt/exist modules_install
+			rm "$MODULES_DIR/build"
+		]], env)
 	end
 end
 
-function test()
-	cmd(
+-- Options test() expects in the built kernel's embedded configuration:
+-- what Parlex depends on (module signing and zstd modules, TPM2, EROFS,
+-- compressed firmware, the hardening Arch enables), Parlex's differences
+-- from Arch (AppArmor active, early lockdown, the reserved certificate
+-- space; the UEFI and machine keyrings Secure Boot relies on are Arch's)
+-- and the branding.
+local expected_config = {
+	"CONFIG_IKCONFIG_PROC=y",
+	"CONFIG_MODULE_SIG=y",
+	"CONFIG_MODULE_SIG_ALL=y",
+	'CONFIG_MODULE_SIG_HASH="sha512"',
+	"CONFIG_MODULE_COMPRESS_ZSTD=y",
+	"CONFIG_TCG_TPM=y",
+	"CONFIG_TCG_TPM2_HMAC=y",
+	"CONFIG_EROFS_FS=m",
+	"CONFIG_FW_LOADER_COMPRESS_ZSTD=y",
+	"CONFIG_EFI_STUB=y",
+	"CONFIG_SECURITY_LOCKDOWN_LSM=y",
+	"CONFIG_SECURITY_LOCKDOWN_LSM_EARLY=y",
+	"CONFIG_LOCK_DOWN_KERNEL_FORCE_NONE=y",
+	"CONFIG_SECURITY_APPARMOR=y",
+	'CONFIG_LSM="landlock,lockdown,yama,integrity,apparmor,bpf"',
+	"CONFIG_SYSTEM_EXTRA_CERTIFICATE=y",
+	"CONFIG_SYSTEM_EXTRA_CERTIFICATE_SIZE=4096",
+	"CONFIG_LOAD_UEFI_KEYS=y",
+	"CONFIG_INTEGRITY_MACHINE_KEYRING=y",
+	"CONFIG_INIT_ON_ALLOC_DEFAULT_ON=y",
+	"CONFIG_RANDOMIZE_KSTACK_OFFSET_DEFAULT=y",
+	"CONFIG_KMALLOC_PARTITION_RANDOM=y",
+	"# CONFIG_SLAB_MERGE_DEFAULT is not set",
+	"CONFIG_BUG_ON_DATA_CORRUPTION=y",
+	"CONFIG_UBSAN_BOUNDS=y",
+	"CONFIG_LEGACY_VSYSCALL_NONE=y",
+	"CONFIG_IOMMU_DEFAULT_DMA_STRICT=y",
+	"CONFIG_RUST=y",
+	'CONFIG_DEFAULT_HOSTNAME="parlex"',
+	-- simpledrm in place of efifb and vesafb.
+	"CONFIG_SYSFB_SIMPLEFB=y",
+	"CONFIG_DRM_SIMPLEDRM=y",
+	"# CONFIG_FB_EFI is not set",
+	"# CONFIG_FB_VESA is not set",
+}
+
+function test(args)
+	local sub = (args and args.sub) or "main"
+	if sub == "nvidia-open" then
+		-- All five modules, for this kernel (version magic), of
+		-- nvidia_version, signed with the build's key and compressed.
+		sh.run(
+			[[
+			ver="$(cat "$SRC/version")"
+			D="$ROOT/usr/lib/modules/$ver/kernel/drivers/video"
+			for m in nvidia nvidia-modeset nvidia-drm nvidia-uvm nvidia-peermem; do
+				f="$D/$m.ko.zst"
+				test -f "$f" || { echo "missing $m" >&2; exit 1; }
+				modinfo -F vermagic "$f" | grep -q "^$ver "
+				modinfo -F signer "$f" | grep -q 'Build time autogenerated kernel key'
+			done
+			test "$(modinfo -F version "$D/nvidia.ko.zst")" = "$NVVER"
+			test -z "$(find "$ROOT" -name '*.ko' | head -1)"
+		]],
+			{ SRC = src, NVVER = nvidia_version }
+		)
+		return true
+	end
+	if sub == "virtualbox-host" then
+		-- The three modules, for this kernel (version magic), of
+		-- vbox_version, signed with the build's key and compressed;
+		-- vboxnetflt and vboxnetadp depend on vboxdrv.
+		sh.run(
+			[[
+			ver="$(cat "$SRC/version")"
+			D="$ROOT/usr/lib/modules/$ver/kernel/misc"
+			for m in vboxdrv vboxnetflt vboxnetadp; do
+				f="$(find "$D" -name "$m.ko.zst" | head -1)"
+				test -n "$f" || { echo "missing $m" >&2; exit 1; }
+				modinfo -F vermagic "$f" | grep -q "^$ver "
+				modinfo -F signer "$f" | grep -q 'Build time autogenerated kernel key'
+			done
+			drv="$(find "$D" -name vboxdrv.ko.zst)"
+			modinfo -F version "$drv" | grep -q "^$VBVER "
+			for m in vboxnetflt vboxnetadp; do
+				modinfo -F depends "$(find "$D" -name "$m.ko.zst")" | tr , '\n' | grep -qx vboxdrv
+			done
+			test -z "$(find "$ROOT" -name '*.ko' | head -1)"
+		]],
+			{ SRC = src, VBVER = vbox_version }
+		)
+		return true
+	end
+	if sub == "docs" then
+		sh.run([[test -f "$ROOT/usr/share/doc/linux/index.rst"]])
+		return true
+	end
+	if sub == "headers" then
+		-- The staged headers build a trivial out-of-tree module, as DKMS
+		-- would, whose version magic matches the kernel's.
+		sh.run(
+			[[
+			ver="$(cat "$SRC/version")"
+			B="$ROOT/usr/lib/modules/$ver/build"
+			test -f "$B/Module.symvers"
+			test -L "$ROOT/usr/src/linux"
+			w="$(mktemp -d "$PWD/kmod-hello.XXXXXX")"
+			cat > "$w/hello.c" <<'C'
+#include <linux/module.h>
+#include <linux/init.h>
+static int __init hello_init(void) { return 0; }
+static void __exit hello_exit(void) { }
+module_init(hello_init);
+module_exit(hello_exit);
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Zoi headers test");
+C
+			echo 'obj-m := hello.o' > "$w/Kbuild"
+			make -C "$B" M="$w" modules
+			modinfo -F vermagic "$w/hello.ko" | grep -q "^$ver "
+			rm -rf "$w"
+		]],
+			{ SRC = src }
+		)
+		return true
+	end
+	-- The staged kernel image: its embedded version, and its embedded
+	-- configuration (extract-ikconfig) equal to the build's and holding
+	-- the options above. The modules: all there, signed and zstd
+	-- compressed, and their symbol dependencies resolving against the
+	-- kernel (depmod -e with System.map, as the install-time depmod will
+	-- compute them).
+	sh.run(
 		[[
-		cd "linux-$UPSTREAM"
-		test -s "$(make -s image_name)"
-		grep -qx "$UPSTREAM-parlex.*" version
+		ver="$(cat "$SRC/version")"
+		case "$ver" in "$UPSTREAM"-parlex.*) ;; *) echo "unexpected version $ver" >&2; exit 1 ;; esac
+		M="$ROOT/usr/lib/modules/$ver"
+		file -b "$M/vmlinuz" | grep -q "bzImage, version $ver "
+		test "$(cat "$M/pkgbase")" = linux
+		"$SRC/scripts/extract-ikconfig" "$M/vmlinuz" > ikconfig
+		diff ikconfig "$SRC/.config"
+		# A line each: one that is not set has spaces.
+		printf '%s\n' "$EXPECTED" | while IFS= read -r opt; do
+			grep -qxF -e "$opt" ikconfig || { echo "missing $opt" >&2; exit 1; }
+		done
+		rm ikconfig
+		# The space reserved for a machine certificate, where
+		# scripts/insert-sys-cert looks for it.
+		grep -q ' system_extra_cert$' "$SRC/System.map"
+		grep -q ' system_extra_cert_used$' "$SRC/System.map"
+		n="$(find "$M/kernel" -name '*.ko.zst' | wc -l)"
+		test "$n" -gt 3000
+		test -z "$(find "$M/kernel" -name '*.ko' | head -1)"
+		m="$(find "$M/kernel" -name 'erofs.ko.zst' | head -1)"
+		test "$(modinfo -F sig_hashalgo "$m")" = sha512
+		modinfo -F signer "$m" | grep -q 'Build time autogenerated kernel key'
+		depmod -b "$ROOT/usr" -e -F "$SRC/System.map" -n "$ver" > /dev/null 2> depmod.err
+		if [ -s depmod.err ]; then
+			cat depmod.err >&2
+			exit 1
+		fi
+		rm depmod.err
 	]],
-		opts
+		{ SRC = src, UPSTREAM = upstream_ver, EXPECTED = table.concat(expected_config, "\n") }
 	)
 	return true
 end

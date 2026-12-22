@@ -1,0 +1,8 @@
+# Upstream releases (Codeberg tags, as v0.13.1).
+[libchewing]
+source = "gitea"
+host = "codeberg.org"
+gitea = "chewing/libchewing"
+use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"

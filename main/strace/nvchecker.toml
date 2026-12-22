@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[strace]
+source = "github"
+github = "strace/strace"
+use_latest_release = true
+prefix = "v"

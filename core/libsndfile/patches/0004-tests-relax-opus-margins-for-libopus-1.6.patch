@@ -1,0 +1,27 @@
+Backport of upstream commit 3430c2e9a47b0c34216c53f9709b86b76e248ddd
+(David Seifert, 2026-10-27, "tests: Relax Opus lossy_comp_test margins for
+libopus 1.6", https://github.com/libsndfile/libsndfile/issues/1107) to 1.2.2,
+where the margins were not yet split by compiler. Test-only.
+
+--- a/tests/lossy_comp_test.c	2021-05-17 12:12:28.000000000 +0300
++++ b/tests/lossy_comp_test.c	2026-12-17 11:13:35.130878562 +0300
+@@ -469,11 +469,14 @@
+ 
+ 	if (do_all || strcmp (argv [1], "ogg_opus") == 0)
+ 	{	if (HAVE_EXTERNAL_XIPH_LIBS)
+-		{	/* Don't do lcomp_test_XXX as the errors are too big. */
+-			sdlcomp_test_short	("opus.opus", SF_FORMAT_OGG | SF_FORMAT_OPUS, 1, 0.57) ;
+-			sdlcomp_test_int	("opus.opus", SF_FORMAT_OGG | SF_FORMAT_OPUS, 1, 0.54) ;
+-			sdlcomp_test_float	("opus.opus", SF_FORMAT_OGG | SF_FORMAT_OPUS, 1, 0.55) ;
+-			sdlcomp_test_double	("opus.opus", SF_FORMAT_OGG | SF_FORMAT_OPUS, 1, 0.55) ;
++		{	/* Don't do lcomp_test_XXX as the errors are too big.
++			** The margins track libopus output, which drifts between releases
++			** and compilers: libopus 1.6.1 with GCC 16 peaks at 0.74.
++			*/
++			sdlcomp_test_short	("opus.opus", SF_FORMAT_OGG | SF_FORMAT_OPUS, 1, 0.80) ;
++			sdlcomp_test_int	("opus.opus", SF_FORMAT_OGG | SF_FORMAT_OPUS, 1, 0.80) ;
++			sdlcomp_test_float	("opus.opus", SF_FORMAT_OGG | SF_FORMAT_OPUS, 1, 0.80) ;
++			sdlcomp_test_double	("opus.opus", SF_FORMAT_OGG | SF_FORMAT_OPUS, 1, 0.80) ;
+ 			}
+ 		else
+ 			puts ("    No Ogg/Opus tests because Ogg/Opus support was not compiled in.") ;

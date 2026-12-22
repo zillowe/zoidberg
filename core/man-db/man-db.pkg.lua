@@ -124,11 +124,34 @@ function package()
 end
 
 function test()
-	-- libman and libmandb are private, in /usr/lib/man-db.
+	-- Upstream's test suite, as Arch Linux's check() runs it. Then the
+	-- staged tools work on a manual hierarchy of their own: mandb indexes
+	-- a page, whatis and apropos find it, and man formats it (through the
+	-- build's groff). libman and libmandb are private, in /usr/lib/man-db.
+	-- man-db's seccomp sandbox is off: the build's container may refuse it.
 	cmd(
 		[[
+		make -C "man-db-$VER" check
 		test -f "$ROOT/etc/man_db.conf"
-		LD_LIBRARY_PATH="$ROOT/usr/lib/man-db" "$ROOT/usr/bin/man" --version | grep -qF "$VER"
+		export LD_LIBRARY_PATH="$ROOT/usr/lib/man-db" MAN_DISABLE_SECCOMP=1
+		B="$ROOT/usr/bin"
+		"$B/man" --version | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/man-db-test.XXXXXX")"
+		mkdir -p "$w/man/man1"
+		cat > "$w/man/man1/zoitest.1" <<'MAN'
+.TH ZOITEST 1
+.SH NAME
+zoitest \- checks the staged man\-db
+.SH DESCRIPTION
+Zoidberg was here.
+MAN
+		: > "$w/man_db.conf"
+		"$B/mandb" -q -C "$w/man_db.conf" "$w/man"
+		test -e "$w/man/index.db"
+		"$B/whatis" -C "$w/man_db.conf" -M "$w/man" zoitest | grep -qF 'checks the staged man-db'
+		"$B/apropos" -C "$w/man_db.conf" -M "$w/man" 'staged man' | grep -q '^zoitest '
+		MANWIDTH=80 "$B/man" -C "$w/man_db.conf" -M "$w/man" -P cat zoitest | grep -qF 'Zoidberg was here.'
+		rm -rf "$w"
 	]],
 		opts
 	)

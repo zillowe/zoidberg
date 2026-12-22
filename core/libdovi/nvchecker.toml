@@ -1,0 +1,7 @@
+# Upstream releases (dovi_tool's git tags libdovi-X.Y.Z).
+[libdovi]
+source = "github"
+github = "quietvoid/dovi_tool"
+use_max_tag = true
+include_regex = '^libdovi-\d+\.\d+\.\d+$'
+prefix = "libdovi-"

@@ -1,0 +1,7 @@
+# Upstream releases (GitHub).
+[libmatroska]
+source = "github"
+github = "Matroska-Org/libmatroska"
+use_max_tag = true
+prefix = "release-"
+include_regex = '^release-1\.'

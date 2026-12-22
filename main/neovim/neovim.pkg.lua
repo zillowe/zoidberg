@@ -219,7 +219,10 @@ end
 LUA
 		"$ROOT/usr/bin/nvim" --clean -l nvim-test.lua
 		readelf -d "$ROOT/usr/bin/nvim" | grep -q 'zoi-private'
-		! readelf -d "$ROOT/usr/bin/nvim" | grep -q 'lpeg.so'
+		if readelf -d "$ROOT/usr/bin/nvim" | grep -q 'lpeg.so'; then
+			echo "nvim links lpeg.so" >&2
+			exit 1
+		fi
 	]],
 		opts
 	)

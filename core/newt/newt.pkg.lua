@@ -13,7 +13,7 @@ metadata({
 	name = "newt",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Not Erik's Windowing Toolkit - text mode windowing with slang",
 	website = "https://pagure.io/newt",

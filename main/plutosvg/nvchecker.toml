@@ -1,0 +1,6 @@
+# Upstream releases (GitHub, tags as v0.0.8).
+[plutosvg]
+source = "github"
+github = "sammycage/plutosvg"
+use_latest_release = true
+prefix = "v"

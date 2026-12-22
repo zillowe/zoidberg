@@ -1,0 +1,6 @@
+# Anthropic's "latest" release channel (the version the native installer
+# and the AUR's claude-code install).
+[claude-code]
+source = "regex"
+url = "https://downloads.claude.ai/claude-code-releases/latest"
+regex = '^(\d+\.\d+\.\d+)'

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[gnome-libsigc-3.0]
+source = "github"
+github = "libsigcplusplus/libsigcplusplus"
+use_max_tag = true
+include_regex = '^3\.\d*[02468]\.\d+$'

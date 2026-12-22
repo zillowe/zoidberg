@@ -125,6 +125,15 @@ hooks({
 })
 
 function test()
-	cmd([["$ROOT/usr/bin/btop" --version]], opts)
+	-- btop is interactive; the staged btop reports its version, and its themes
+	-- and desktop entry are installed.
+	cmd(
+		[=[
+		"$ROOT/usr/bin/btop" --version | grep -qF "$VER"
+		test "$(ls "$ROOT"/usr/share/btop/themes/*.theme | wc -l)" -gt 5
+		test -f "$ROOT/usr/share/applications/btop.desktop"
+	]=],
+		opts
+	)
 	return true
 end

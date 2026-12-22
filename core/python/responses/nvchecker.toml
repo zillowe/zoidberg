@@ -1,0 +1,3 @@
+[python-responses]
+source = "pypi"
+pypi = "responses"

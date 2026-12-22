@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libqalculate]
+source = "github"
+github = "Qalculate/libqalculate"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-fonts-encodings]
+source = "regex"
+url = "https://xorg.freedesktop.org/releases/individual/font/"
+regex = 'encodings-([\d.]+)\.tar\.xz'

@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-pynacl]
+source = "pypi"
+pypi = "PyNaCl"

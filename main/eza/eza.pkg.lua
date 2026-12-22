@@ -158,6 +158,20 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/eza" --version]], opts)
+	-- The staged eza lists a directory of its own, sorted, and only its
+	-- directories with -D.
+	cmd(
+		[=[
+		E="$ROOT/usr/bin/eza"
+		"$E" --version | grep -qF "v$VER"
+		w="$(mktemp -d "$PWD/eza-test.XXXXXX")"
+		mkdir "$w/sub"
+		touch "$w/b.txt" "$w/a.txt"
+		test "$("$E" -1 "$w")" = "$(printf 'a.txt\nb.txt\nsub')"
+		test "$("$E" -1 -D "$w")" = sub
+		rm -rf "$w"
+	]=],
+		opts
+	)
 	return true
 end

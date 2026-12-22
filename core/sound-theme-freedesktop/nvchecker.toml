@@ -1,0 +1,5 @@
+# Upstream releases (the download directory).
+[sound-theme-freedesktop]
+source = "regex"
+url = "https://people.freedesktop.org/~mccann/dist/"
+regex = 'sound-theme-freedesktop-([\d.]+)\.tar\.bz2'
