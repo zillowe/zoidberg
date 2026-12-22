@@ -1,0 +1,6 @@
+# Upstream's stable releases (even minor versions; odd ones are
+# development snapshots).
+[gnome-webkitgtk]
+source = "regex"
+url = "https://webkitgtk.org/releases/"
+regex = 'webkitgtk-(\d+\.\d*[02468]\.\d+)\.tar\.xz'
