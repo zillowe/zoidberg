@@ -794,7 +794,7 @@
       }
     },
     "@core/curl": {
-      "version": "8.24.0-2",
+      "version": "8.24.0-3",
       "subs": {
         "compat": [],
         "gnutls": [],
@@ -4665,7 +4665,7 @@
       }
     },
     "@core/guile": {
-      "version": "3.0.12-1",
+      "version": "3.0.12-2",
       "subs": {
         "": [
           "guild.1",
@@ -5243,7 +5243,7 @@
       }
     },
     "@core/krb5": {
-      "version": "1.22.4-1",
+      "version": "1.22.4-2",
       "subs": {
         "": [
           ".k5identity.5",
@@ -5971,7 +5971,7 @@
       }
     },
     "@core/libcap-ng": {
-      "version": "1.0-1",
+      "version": "1.0-2",
       "subs": {
         "main": [
           "capng_apply.3",
@@ -7134,6 +7134,12 @@
           "libssh2_userauth_publickey_sk.3",
           "libssh2_version.3"
         ]
+      }
+    },
+    "@core/libsysprof-capture": {
+      "version": "51.0-1",
+      "subs": {
+        "": []
       }
     },
     "@core/libtasn1": {
@@ -16291,7 +16297,7 @@
       }
     },
     "@core/openssl": {
-      "version": "4.1.1-1",
+      "version": "4.1.1-2",
       "subs": {
         "": [
           "ACCESS_DESCRIPTION_free.3ssl",
@@ -29636,6 +29642,13 @@
           "glab-work-items.1",
           "glab.1"
         ]
+      }
+    },
+    "@main/hiredis": {
+      "version": "1.4.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/htop": {
