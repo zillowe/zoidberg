@@ -196,7 +196,7 @@ int main(void)
 	return 0;
 }
 EOF
-			cc -I"$SRC/fstrm" -I"$SRC" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lfstrm
+			cc -I"$SRC/fstrm" -I"$SRC" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -l:libfstrm.so.0
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t"
 			rm -rf "$w"
 		]],

@@ -144,9 +144,10 @@ end
 function test()
 	-- Upstream's test suite (libarchive, bsdtar, bsdcpio, bsdcat, bsdunzip),
 	-- as Arch Linux runs it; then round trips through the staged bsdtar in
-	-- each compressed format it was built with. As root the suite switches
-	-- to the user nobody, who cannot enter the private build directory.
-	sh.run([[chmod o+x "$PWD"]])
+	-- each compressed format it was built with. Run as root, the suite
+	-- switches to the user nobody, whose shells may not write the tests'
+	-- output in the build environment: it stays root there.
+	sh.run([[sed -i 's/tuser = "nobody"/tuser = "root"/' "$SRC/test_utils/test_main.c"]], { SRC = src })
 	autotools.check(src)
 	sh.run([[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"

@@ -155,7 +155,7 @@ function test()
 	]])
 	sh.run([[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
-		"$ROOT/usr/bin/kmod" --version | grep -q '+ZSTD +XZ +ZLIB +LIBCRYPTO'
+		"$ROOT/usr/bin/kmod" --version | grep -q '+ZSTD +XZ +ZLIB +OPENSSL'
 		for tool in depmod insmod lsmod modinfo modprobe rmmod; do
 			test "$(readlink "$ROOT/usr/bin/$tool")" = kmod
 		done

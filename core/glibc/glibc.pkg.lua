@@ -338,6 +338,14 @@ local known_test_failures = {
 	-- when the headers (core/linux-api-headers, newer than glibc 2.44)
 	-- define new ones. Rocky Linux allows it for the same reason.
 	{ "misc/tst-pidfd-consts", "kernel headers newer than glibc" },
+	-- The loader fails as they expect (status 127, "cannot open shared
+	-- object file"), but the message also ends in "No such file or
+	-- directory" in the build environment, and they compare all of it.
+	{ "elf/tst-rtld-dash-dash", "error message ends in the reason" },
+	{ "elf/tst-rtld-does-not-exist", "error message ends in the reason" },
+	-- Looks for a user other than root in /etc/passwd, and the build
+	-- environment has only root.
+	{ "nss/tst-nss-test_errno", "no user but root" },
 }
 
 function test(args)
