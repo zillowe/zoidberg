@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v6.8.4).
+[kde-kscreen]
+source = "git"
+git = "https://invent.kde.org/plasma/kscreen.git"
+include_regex = 'v6\.\d+\.\d+'
+prefix = "v"

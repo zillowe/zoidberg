@@ -1,0 +1,25 @@
+From 6a4d408a8b7351723efe8575ca819f337e0920d6 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Mon, 7 Dec 2026 08:22:42 +0100
+Subject: [PATCH] window: Fix playback of subsequently opened files
+
+---
+ showtime/widgets/window.py | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/showtime/widgets/window.py b/showtime/widgets/window.py
+index 2e9b0d5..4a243c5 100644
+--- a/showtime/widgets/window.py
++++ b/showtime/widgets/window.py
+@@ -544,8 +544,6 @@ class Window(Adw.ApplicationWindow):
+             logger.debug("Resized window to %ix%i", nat_width, nat_height)
+ 
+     def _setup_pipeline_source(self, *_args) -> None:
+-        self._pipeline_connection.disconnect()
+-
+         if not (pos := self._get_previous_play_position()):
+             self.unpause()
+             logger.debug("No previous play position")
+-- 
+GitLab
+
