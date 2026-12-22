@@ -1,0 +1,5 @@
+# Upstream releases (freedesktop.org release directory).
+[plymouth]
+source = "regex"
+url = "https://www.freedesktop.org/software/plymouth/releases/"
+regex = 'plymouth-([\d.]+)\.tar\.xz'
