@@ -1,0 +1,8 @@
+# Upstream releases (GNOME GitLab tags).
+[phodav]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/phodav"
+use_max_tag = true
+prefix = "v"
+include_regex = '^v\d+\.\d+$'
