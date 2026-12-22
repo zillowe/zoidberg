@@ -1,0 +1,5 @@
+# Upstream releases (the source download directory).
+[libopenmpt]
+source = "regex"
+url = "https://lib.openmpt.org/files/libopenmpt/src/"
+regex = 'libopenmpt-([\d.]+)\+release\.autotools\.tar\.gz'

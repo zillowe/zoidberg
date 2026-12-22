@@ -1,0 +1,8 @@
+# Upstream releases (Codeberg tags sox_ng-X.Y.Z[.W]).
+[sox]
+source = "gitea"
+host = "codeberg.org"
+gitea = "sox_ng/sox_ng"
+use_max_tag = true
+include_regex = '^sox_ng-[\d.]+$'
+prefix = "sox_ng-"

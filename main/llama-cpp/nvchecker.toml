@@ -1,0 +1,7 @@
+# Releases are vX.Y.Z tags (older builds were bNNNN tags).
+[llama-cpp]
+source = "github"
+github = "ggml-org/llama.cpp"
+use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"
