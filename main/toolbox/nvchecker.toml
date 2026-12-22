@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[toolbox]
+source = "github"
+github = "containers/toolbox"
+use_latest_release = true

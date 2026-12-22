@@ -1,0 +1,5 @@
+# OpenPrinting's release tarballs of the 4.0 series.
+[foomatic-db-engine]
+source = "regex"
+url = "https://www.openprinting.org/download/foomatic/"
+regex = 'foomatic-db-engine-(4\.0\.\d+)\.tar\.gz'
