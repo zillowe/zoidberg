@@ -1,0 +1,7 @@
+# Upstream releases (tags on freedesktop.org GitLab).
+[libfprint]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "libfprint/libfprint"
+use_max_tag = true
+prefix = "v"

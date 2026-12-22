@@ -1,0 +1,6 @@
+# Upstream releases (VideoLAN GitLab tags).
+[aribb25]
+source = "gitlab"
+host = "code.videolan.org"
+gitlab = "videolan/aribb25"
+use_max_tag = true

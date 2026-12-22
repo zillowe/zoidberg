@@ -1,0 +1,5 @@
+# Upstream releases.
+[ccid]
+source = "regex"
+url = "https://ccid.apdu.fr/files/"
+regex = 'ccid-([\d.]+)\.tar\.xz"'

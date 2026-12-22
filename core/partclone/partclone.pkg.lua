@@ -9,7 +9,7 @@ metadata({
 	name = "partclone",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Utilities to save and restore the used blocks of a partition",
 	website = "https://partclone.org",
@@ -38,6 +38,8 @@ metadata({
 		"partclone.minix",
 		"partclone.nilfs2",
 		"partclone.ntfs",
+		"partclone.reiser4",
+		"partclone.reiserfs",
 		"partclone.restore",
 		"partclone.xfs",
 	},
@@ -69,6 +71,9 @@ dependencies({
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
 					"zoi:@core/docbook-xsl",
+					-- reiser4 (static libraries)
+					"zoi:@core/libaal",
+					"zoi:@core/reiser4progs",
 					"zoi:@core/e2fsprogs",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
@@ -81,6 +86,8 @@ dependencies({
 					"zoi:@core/ntfs-3g:libs",
 					"zoi:@core/openssl",
 					"zoi:@core/pkgconf",
+					-- reiserfs
+					"zoi:@core/progsreiserfs",
 					"zoi:@core/util-linux",
 					"zoi:@core/xxhash",
 					"zoi:@core/zlib",
@@ -98,6 +105,7 @@ dependencies({
 			"zoi:@core/nilfs-utils",
 			"zoi:@core/ntfs-3g:libs",
 			"zoi:@core/openssl",
+			"zoi:@core/progsreiserfs",
 			"zoi:@core/util-linux:libs",
 			"zoi:@core/xxhash",
 			"zoi:@core/zlib",
@@ -113,11 +121,14 @@ local opts = { check = true, env = { VER = version } }
 function build()
 	-- The release tarball ships no configure script, so it is generated
 	-- first, as Arch Linux does. Options follow Arch's PKGBUILD: the same
-	-- file systems (reiserfs, reiser4, UFS, VMFS, JFS and ZFS need
-	-- libraries Zoidberg lacks; APFS and the FUSE image mounter are left
-	-- out, as in Arch). NTFS goes through libntfs-3g; configure only warns
-	-- when it is missing, so package() checks that partclone.ntfs was
-	-- built. The tests need root and loop devices and are not run.
+	-- file systems, and also reiserfs (@core/progsreiserfs) and reiser4
+	-- (@core/reiser4progs, linked statically with @core/libaal), which
+	-- Arch leaves out. Not built: UFS (needs FreeBSD's libufs), VMFS (no
+	-- distribution packages libvmfs: vmfs-tools only installs its tools),
+	-- JFS (@core/jfsutils installs no library) and ZFS (CDDL); APFS and
+	-- the FUSE image mounter are left out, as in Arch. NTFS goes through
+	-- libntfs-3g, and configure only warns when it or reiser4's libraries
+	-- are missing, so package() checks that their tools were built. The tests need root and loop devices and are not run.
 	cmd(
 		[[
 		cd "partclone-$VER"
@@ -136,6 +147,8 @@ function build()
 			--enable-f2fs \
 			--enable-minix \
 			--enable-nilfs2 \
+			--enable-reiserfs \
+			--enable-reiser4 \
 			--enable-xfs
 		make
 	]],
@@ -149,6 +162,8 @@ function package()
 		cd "partclone-$VER"
 		make PREFIX=/usr DESTDIR="$ROOT" install
 		test -x "$ROOT/usr/bin/partclone.ntfs"
+		test -x "$ROOT/usr/bin/partclone.reiser4"
+		test -x "$ROOT/usr/bin/partclone.reiserfs"
 		test -f "$ROOT/usr/share/man/man8/partclone.8"
 		# As Arch Linux: every command loads its completion from the
 		# partclone one.
@@ -168,7 +183,7 @@ function test()
 	-- matching mkfs; the version of each tool does not.
 	cmd(
 		[[
-		for tool in dd extfs xfs btrfs fat exfat ntfs f2fs nilfs2 hfsp minix restore info chkimg; do
+		for tool in dd extfs xfs btrfs fat exfat ntfs f2fs nilfs2 hfsp minix reiserfs reiser4 restore info chkimg; do
 			"$ROOT/usr/bin/partclone.$tool" -v 2>&1 | grep -F "$VER"
 		done
 		test -L "$ROOT/usr/bin/partclone.ext4"

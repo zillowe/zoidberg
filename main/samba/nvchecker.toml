@@ -1,0 +1,5 @@
+# Upstream releases (samba.org stable download directory).
+[samba]
+source = "regex"
+url = "https://download.samba.org/pub/samba/stable/"
+regex = 'samba-([\d.]+)\.tar\.gz'
