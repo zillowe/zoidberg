@@ -84,6 +84,18 @@ dependencies({
 			"zoi:@core/python/zope-interface",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/attrs",
+			"zoi:@core/python/automat",
+			"zoi:@core/python/constantly",
+			"zoi:@core/python/hyperlink",
+			"zoi:@core/python/typing-extensions",
+			"zoi:@core/python/zope-interface",
+		},
+	},
 })
 
 local src = "twisted-twisted-" .. version

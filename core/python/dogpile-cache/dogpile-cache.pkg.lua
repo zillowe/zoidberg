@@ -72,6 +72,14 @@ dependencies({
 			"zoi:@core/python/stevedore",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/decorator",
+			"zoi:@core/python/stevedore",
+		},
+	},
 })
 
 local src = "dogpile_cache-" .. version

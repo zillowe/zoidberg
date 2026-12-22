@@ -106,12 +106,17 @@ dependencies({
 			"zoi:@main/graphviz:class hierarchy graphs",
 		},
 	},
-	-- (The whole group: an empty list would not be a list.)
-	test = full_build_only({
+	test = {
 		required = {
-			"zoi:@main/graphviz",
+			"zoi:@core/python/jinja2",
+			"zoi:@core/python/markdown",
+			"zoi:@core/python/markupsafe",
+			"zoi:@core/python/packaging",
+			"zoi:@core/python/pygments",
+			"zoi:@core/python/typogrify",
+			full_build_only("zoi:@main/graphviz"),
 		},
-	}),
+	},
 })
 
 local src = "gi-docgen-" .. version

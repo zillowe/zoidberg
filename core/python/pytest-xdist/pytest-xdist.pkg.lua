@@ -73,6 +73,15 @@ dependencies({
 			"zoi:@core/python/pytest",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/execnet",
+			"zoi:@core/python/pluggy",
+			"zoi:@core/python/pytest",
+		},
+	},
 })
 
 local src = "pytest_xdist-" .. version
