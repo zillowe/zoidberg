@@ -1,0 +1,5 @@
+# Upstream releases (samba.org download directory).
+[tevent]
+source = "regex"
+url = "https://www.samba.org/ftp/tevent/"
+regex = 'tevent-([\d.]+)\.tar\.gz'

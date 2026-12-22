@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-pycups]
+source = "pypi"
+pypi = "pycups"

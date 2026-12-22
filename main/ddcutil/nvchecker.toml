@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags).
+[ddcutil]
+source = "github"
+github = "rockowitz/ddcutil"
+use_max_tag = true
+prefix = "v"
+exclude_regex = ".*-(dev|rc|beta).*"

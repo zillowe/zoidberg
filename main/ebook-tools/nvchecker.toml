@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge's file listing).
+[ebook-tools]
+source = "sourceforge"
+sourceforge = "ebook-tools"

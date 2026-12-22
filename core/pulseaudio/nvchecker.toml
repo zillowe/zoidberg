@@ -1,0 +1,5 @@
+# Upstream releases (freedesktop.org's download directory).
+[pulseaudio]
+source = "regex"
+url = "https://www.freedesktop.org/software/pulseaudio/releases/"
+regex = 'pulseaudio-([\d.]+)\.tar\.xz'

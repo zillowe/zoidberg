@@ -118,14 +118,13 @@ end
 function build()
 	-- Options follow Arch Linux's PKGBUILD. Arch's check() also runs
 	-- `make check-integration`, which needs root and kernel PPP support,
-	-- so only the unit tests run here.
+	-- so only the unit tests run, in test().
 	cmd(
 		[[
 		cd "ppp-$VER"
 		./configure --prefix=/usr --sbindir=/usr/bin --sysconfdir=/etc --runstatedir=/run \
 			--enable-systemd --enable-cbcp --enable-multilink
 		make
-		make check
 	]],
 		opts
 	)
@@ -164,6 +163,20 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/pppd" --version]], opts)
+	-- Upstream's unit tests (moved here from build()); Arch Linux's
+	-- integration tests need root and kernel PPP support. Then the staged
+	-- pppd and its plugins.
+	cmd(
+		[[
+		make -C "ppp-$VER" check
+		"$ROOT/usr/bin/pppd" --version 2>&1 | grep -qF "$VER"
+		for p in pppoe.so pppol2tp.so radius.so; do
+			test -f "$ROOT/usr/lib/pppd/$VER/$p"
+		done
+		test -f "$ROOT/usr/include/pppd/pppd.h"
+		test -f "$ROOT/usr/lib/systemd/system/ppp@.service"
+	]],
+		opts
+	)
 	return true
 end

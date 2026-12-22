@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases, numbered as 128).
+[polkit]
+source = "github"
+github = "polkit-org/polkit"
+use_latest_release = true

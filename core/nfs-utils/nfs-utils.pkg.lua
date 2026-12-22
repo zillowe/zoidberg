@@ -1,4 +1,5 @@
 local version = ZOI.VERSION or "3.2.1"
+local once = REQUIRE("once")
 local sha512 = "4dd3a777b5f07c67cc36838a67b34305e7fd43d823de8935498653360f74ef7c25ef86ade02d3bafe85fef988438bff4a48c3db0aa3bf941a527b43b55785985"
 -- No distribution publishes a sha512 for 3.2.1 yet, so the hash was computed
 -- from the downloaded tarball, whose sha256 matches Arch Linux's PKGBUILD
@@ -189,45 +190,50 @@ dependencies({
 local opts = { check = true, env = { VER = version } }
 
 function prepare()
-	cmd(
-		[[
-		cd "nfs-utils-$VER"
+	-- Once, for both sub-packages' runs.
+	once.run("prepared", function()
+		cmd(
+			[[
+			cd "nfs-utils-$VER"
 
-		# As Arch Linux: programs in /usr/bin instead of /sbin and libexec
-		sed -i "s|sbindir = /sbin|sbindir = /usr/bin|g" utils/*/Makefile.am
-		sed -i "s|sbin|bin|" utils/nfsidmap/id_resolver.conf
-		sed -i "s|libexec|bin|" tools/nfsrahead/99-nfs.rules
-		autoreconf -vfi
-	]],
-		opts
-	)
+			# As Arch Linux: programs in /usr/bin instead of /sbin and libexec
+			sed -i "s|sbindir = /sbin|sbindir = /usr/bin|g" utils/*/Makefile.am
+			sed -i "s|sbin|bin|" utils/nfsidmap/id_resolver.conf
+			sed -i "s|libexec|bin|" tools/nfsrahead/99-nfs.rules
+			autoreconf -vfi
+		]],
+			opts
+		)
+	end)
 end
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD.
-	cmd(
-		[[
-		cd "nfs-utils-$VER"
-		./configure --prefix=/usr \
-			--sbindir=/usr/bin \
-			--sysconfdir=/etc \
-			--libexecdir=/usr/bin \
-			--with-statedir=/var/lib/nfs \
-			--with-statdpath=/var/lib/nfs/statd \
-			--with-start-statd=/usr/bin/start-statd \
-			--enable-nfsv4server \
-			--enable-gss \
-			--without-tcp-wrappers \
-			--enable-ipv6 \
-			--enable-libmount-mount \
-			--enable-mountconfig \
-			--with-systemd
-		sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
-		make
-		make check
-	]],
-		opts
-	)
+	-- Options follow Arch Linux's PKGBUILD. Built once, for both
+	-- sub-packages' runs.
+	once.run("built", function()
+		cmd(
+			[[
+			cd "nfs-utils-$VER"
+			./configure --prefix=/usr \
+				--sbindir=/usr/bin \
+				--sysconfdir=/etc \
+				--libexecdir=/usr/bin \
+				--with-statedir=/var/lib/nfs \
+				--with-statdpath=/var/lib/nfs/statd \
+				--with-start-statd=/usr/bin/start-statd \
+				--enable-nfsv4server \
+				--enable-gss \
+				--without-tcp-wrappers \
+				--enable-ipv6 \
+				--enable-libmount-mount \
+				--enable-mountconfig \
+				--with-systemd
+			sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
+			make
+		]],
+			opts
+		)
+	end)
 end
 
 function package(args)
@@ -325,7 +331,26 @@ function test(args)
 			opts
 		)
 	else
-		cmd([["$ROOT/usr/bin/nfsstat" --version]], opts)
+		-- Upstream's checks, as Arch Linux's check() runs them (moved here
+		-- from build()); then the staged nfsconf sets and reads back a value
+		-- in a copy of the shipped nfs.conf. The daemons need root and the
+		-- kernel's NFS support.
+		cmd(
+			[[
+			make -C "nfs-utils-$VER" check
+			"$ROOT/usr/bin/nfsstat" --version
+			"$ROOT/usr/bin/mount.nfs" -V | grep -qF "$VER"
+			test -f "$ROOT/usr/lib/systemd/system/nfs-server.service"
+			test -f "$ROOT/usr/lib/sysusers.d/rpcuser.conf"
+			c="$(mktemp "$PWD/nfs-conf.XXXXXX")"
+			cp "$ROOT/etc/nfs.conf" "$c"
+			"$ROOT/usr/bin/nfsconf" --file "$c" --set nfsd threads 16
+			test "$("$ROOT/usr/bin/nfsconf" --file "$c" --get nfsd threads)" = 16
+			"$ROOT/usr/bin/nfsconf" --file "$c" --isset nfsd threads
+			rm -f "$c"
+		]],
+			opts
+		)
 	end
 	return true
 end

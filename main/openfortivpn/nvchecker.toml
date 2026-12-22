@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[openfortivpn]
+source = "github"
+github = "adrienverge/openfortivpn"
+use_max_tag = true
+prefix = "v"

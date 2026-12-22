@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[enchant]
+source = "github"
+github = "rrthomas/enchant"
+use_latest_release = true
+prefix = "v"

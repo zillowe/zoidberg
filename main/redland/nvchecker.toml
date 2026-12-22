@@ -1,0 +1,5 @@
+# Upstream releases (librdf download directory).
+[redland]
+source = "regex"
+url = "https://download.librdf.org/source/"
+regex = 'redland-([\d.]+)\.tar\.gz'

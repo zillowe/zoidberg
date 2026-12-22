@@ -1,0 +1,7 @@
+# Upstream releases (GitLab tags).
+[libei]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "libinput/libei"
+use_max_tag = true
+exclude_regex = '.*\.9[0-9]+$'

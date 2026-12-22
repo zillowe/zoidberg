@@ -1,0 +1,8 @@
+# Upstream releases. A new version pins a new grpc-proto commit (its
+# third_party/grpc-proto submodule) and may need a newer protobuf: update
+# proto_rev and protobuf_version in the recipe with it.
+[grpc]
+source = "github"
+github = "grpc/grpc"
+use_latest_release = true
+prefix = "v"

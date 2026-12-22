@@ -1,0 +1,5 @@
+# Upstream releases (ladspa.org's download page).
+[ladspa]
+source = "regex"
+url = "https://www.ladspa.org/download/"
+regex = 'ladspa_sdk_([\d.]+)\.tgz'

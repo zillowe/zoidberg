@@ -1,0 +1,5 @@
+# Upstream releases (cairographics.org release directory).
+[gnome-cairomm-1.16]
+source = "regex"
+url = "https://www.cairographics.org/releases/"
+regex = 'cairomm-(1\.\d*[02468]\.\d+)\.tar\.xz'

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[vamp-plugin-sdk]
+source = "github"
+github = "vamp-plugins/vamp-plugin-sdk"
+use_max_tag = true
+prefix = "vamp-plugin-sdk-v"

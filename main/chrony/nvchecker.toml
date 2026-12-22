@@ -1,0 +1,5 @@
+# Upstream releases.
+[chrony]
+source = "regex"
+url = "https://chrony-project.org/releases/"
+regex = 'chrony-([\d.]+)\.tar\.gz'

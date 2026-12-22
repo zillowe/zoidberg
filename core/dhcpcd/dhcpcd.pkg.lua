@@ -21,7 +21,7 @@ metadata({
 	name = "dhcpcd",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "DHCP, IPv4LL, IPv6 router advertisement and DHCPv6 client",
 	website = "https://roy.marples.name/projects/dhcpcd/",

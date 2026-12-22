@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[twolame]
+source = "github"
+github = "njh/twolame"
+use_latest_release = true

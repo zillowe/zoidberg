@@ -1,0 +1,5 @@
+# Upstream releases.
+[plocate]
+source = "regex"
+url = "https://plocate.sesse.net/download/"
+regex = 'plocate-([\d.]+)\.tar\.gz'

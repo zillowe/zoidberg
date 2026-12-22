@@ -1,0 +1,7 @@
+# Upstream releases (GitLab tags), held to the 0.21 series LibreOffice
+# 26.8 builds against (liborcus-0.21).
+[liborcus]
+source = "gitlab"
+gitlab = "orcus/orcus"
+use_max_tag = true
+include_regex = '^0\.21\.[\d]+$'

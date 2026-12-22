@@ -1,0 +1,5 @@
+# Upstream releases.
+[lttng-ust]
+source = "regex"
+url = "https://lttng.org/files/lttng-ust/"
+regex = 'lttng-ust-([\d.]+)\.tar\.bz2"'

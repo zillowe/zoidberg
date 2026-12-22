@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[ruff]
+source = "github"
+github = "astral-sh/ruff"
+use_latest_release = true

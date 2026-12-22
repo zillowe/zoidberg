@@ -1,0 +1,5 @@
+[python-sphinxygen]
+source = "gitlab"
+gitlab = "drobilla/sphinxygen"
+use_max_tag = true
+prefix = "v"

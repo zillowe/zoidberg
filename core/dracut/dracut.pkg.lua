@@ -1,15 +1,21 @@
 local version = ZOI.VERSION or "113"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
 local sha512 =
 	"d0137438d27a26b946eb64dde69a2b65a2d0d1487c789a3d29aaefcc10194ee22fdf68bf9438e3664a9cc0f86639d28675e74a8ebe4609342d0f306bca1fd20e"
 -- Release signing key (Neal Gompa), listed in upstream's MAINTAINERS.md.
 -- Upstream publishes no tarball of its own; it signs GitHub's tag archive.
 local signing_key = "2B6250C4DC6D13D85AE220FDC5EC6EF7E1EA6B86"
 
+-- As Arch Linux builds it, with transaction hooks (hooks/) in place of
+-- Arch's pacman hooks, and early microcode said outright (files/). Neither
+-- Arch nor Rocky Linux runs dracut's tests (they boot virtual machines).
+
 metadata({
 	name = "dracut",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "7",
 	debug = { sub_package = true },
 	description = "An event driven initramfs infrastructure",
 	website = "https://github.com/dracut-ng/dracut-ng",
@@ -88,29 +94,19 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version } }
+local src = "dracut-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "dracut-$VER"
-		./configure --sysconfdir=/etc --prefix=/usr
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	-- dracut's own configure script: --sysconfdir as Arch Linux.
+	sh.run([[cd "$SRC" && ./configure --sysconfdir=/etc --prefix=/usr]], { SRC = src })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		make -C "dracut-$VER" DESTDIR="$ROOT" install
-		# The initramfs is built by the hooks in hooks/ (Zoi runs their
-		# commands itself). /usr/lib/dracut/dracut-install is dracut's own
-		# helper program, which dracut uses to copy files into the image.
-	]],
-		opts
-	)
+	-- The initramfs is built by the hooks in hooks/ (Zoi runs their
+	-- commands itself). /usr/lib/dracut/dracut-install is dracut's own
+	-- helper program, which dracut uses to copy files into the image.
+	autotools.install(src)
 
 	-- Early microcode, said outright (it is dracut's default).
 	zcp(
@@ -120,17 +116,27 @@ function package()
 	zcp("${pkgluadir}/hooks/dracut-install.hook.yaml", "${pkgstore}/hooks/dracut-install.hook.yaml")
 	zcp("${pkgluadir}/hooks/dracut-remove.hook.yaml", "${pkgstore}/hooks/dracut-remove.hook.yaml")
 
-	zlicense("dracut-" .. version .. "/COPYING")
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	-- dracut is a script that needs a full system to run.
-	cmd(
+	-- Building an image needs a full system. The staged dracut reports
+	-- its version from its staged module directory, its shell scripts and
+	-- every module's setup script parse, dracut-install (its C helper) runs, and the microcode setting
+	-- is in place.
+	sh.run(
 		[[
-		test -x "$ROOT/usr/bin/dracut"
-		grep -qx 'early_microcode="yes"' "$ROOT/usr/lib/dracut/dracut.conf.d/10-parlex-microcode.conf"
+		lib="$ROOT/usr/lib/dracut"
+		dracutbasedir="$lib" "$ROOT/usr/bin/dracut" --version | grep -F "$VER"
+		for f in "$ROOT/usr/bin/dracut" "$ROOT/usr/bin/lsinitrd" "$lib"/dracut-functions.sh \
+			"$lib"/modules.d/*/module-setup.sh; do
+			bash -n "$f"
+		done
+		"$lib/dracut-install" --help > /dev/null
+		ls -d "$lib"/modules.d/*kernel-modules > /dev/null
+		grep -qx 'early_microcode="yes"' "$lib/dracut.conf.d/10-parlex-microcode.conf"
 	]],
-		{ check = true }
+		{ VER = version }
 	)
 	return true
 end
