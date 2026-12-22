@@ -1,0 +1,6 @@
+# Upstream releases (KDE GitLab tags, as v0.1).
+[kde-kxkb2locale1]
+source = "git"
+git = "https://invent.kde.org/aleasto/kxkb2locale1.git"
+include_regex = 'v\d+\.\d+(\.\d+)?'
+prefix = "v"

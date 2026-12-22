@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v6.0.0.0).
+[kde-kseexpr]
+source = "git"
+git = "https://invent.kde.org/graphics/kseexpr.git"
+include_regex = 'v\d+\.\d+\.\d+\.\d+'
+prefix = "v"

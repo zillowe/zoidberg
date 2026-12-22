@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v0.7.0.1).
+[kde-kquickimageeditor]
+source = "git"
+git = "https://invent.kde.org/libraries/kquickimageeditor.git"
+include_regex = 'v\d+(\.\d+)+'
+prefix = "v"
