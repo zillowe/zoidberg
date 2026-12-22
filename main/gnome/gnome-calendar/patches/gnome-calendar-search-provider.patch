@@ -1,0 +1,181 @@
+From 5103c12b3d10807eaf1f8e5154d6dc564dd2e963 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Tue, 8 Dec 2026 03:30:46 +0100
+Subject: [PATCH] shell-search-provider: Check if event exists before loading
+ it
+
+Skip search results for events that no longer exist, and ensure that
+all D-Bus requests receive a response, including when a search is
+cancelled.
+
+Also fix memory management when storing search results.
+
+Closes: https://gitlab.gnome.org/GNOME/gnome-calendar/-/issues/643
+---
+ src/core/gcal-shell-search-provider.c | 87 +++++++++++++++++----------
+ 1 file changed, 54 insertions(+), 33 deletions(-)
+
+diff --git a/src/core/gcal-shell-search-provider.c b/src/core/gcal-shell-search-provider.c
+index ec0f0f361..ef9e7f4ac 100644
+--- a/src/core/gcal-shell-search-provider.c
++++ b/src/core/gcal-shell-search-provider.c
+@@ -101,6 +101,23 @@ sort_event_data (GcalEvent *a,
+   return gcal_event_compare_with_current (a, b, GPOINTER_TO_INT (user_data));
+ }
+ 
++static GcalEvent *
++find_event_by_uid (GcalShellSearchProvider *self,
++                   const gchar *uid)
++{
++  for (guint i = 0; i < g_list_model_get_n_items (self->events); i++)
++    {
++      GcalEvent *event = g_list_model_get_item (self->events, i);
++
++      if (g_strcmp0 (uid, gcal_event_get_uid (event)) == 0)
++        return event;
++
++      g_object_unref (event);
++    }
++
++  return NULL;
++}
++
+ static void
+ maybe_update_range (GcalShellSearchProvider *self)
+ {
+@@ -174,8 +191,10 @@ schedule_search (GcalShellSearchProvider *self,
+ 
+   if (self->pending_search != NULL)
+     {
+-      g_object_unref (self->pending_search->invocation);
+-      g_strfreev (self->pending_search->terms);
++      g_dbus_method_invocation_return_value (self->pending_search->invocation,
++                                             g_variant_new ("(as)", NULL));
++      g_clear_object (&self->pending_search->invocation);
++      g_clear_pointer (&self->pending_search->terms, g_strfreev);
+ 
+       g_application_release (g_application_get_default ());
+     }
+@@ -224,44 +243,38 @@ get_result_metas_cb (GcalShellSearchProvider  *self,
+                      gchar                   **results,
+                      GcalShellSearchProvider2 *skel)
+ {
+-  g_autoptr (GHashTable) uid_to_event = NULL;
+-  GDateTime *local_datetime;
+   GVariantBuilder abuilder, builder;
+-  GcalEvent *event;
+-  gchar *uuid, *desc;
+-  gchar *start_date;
+   gint i;
+ 
+   GCAL_ENTRY;
+ 
+-  uid_to_event = g_hash_table_new (g_str_hash, g_str_equal);
+-
+-  for (size_t i = 0; i < g_list_model_get_n_items (self->events); i++)
+-    {
+-      g_autoptr (GcalEvent) event = g_list_model_get_item (self->events, i);
+-
+-      if (!g_hash_table_insert (uid_to_event, (gpointer) gcal_event_get_uid (event), event))
+-        g_assert_not_reached ();
+-    }
+-
+   g_variant_builder_init (&abuilder, G_VARIANT_TYPE ("aa{sv}"));
+   for (i = 0; i < g_strv_length (results); i++)
+     {
++      g_autoptr (GcalEvent) event = NULL;
+       g_autoptr (GdkPaintable) paintable = NULL;
+       g_autoptr (GdkTexture) texture = NULL;
+       g_autoptr (GVariant) icon_variant = NULL;
++      g_autoptr (GDateTime) local_datetime = NULL;
++      g_autofree gchar *start_date = NULL;
++      g_autofree gchar *desc = NULL;
++
++      event = find_event_by_uid (self, results[i]);
+ 
+-      uuid = results[i];
+-      event = g_hash_table_lookup (uid_to_event, uuid);
++      if (!event)
++        continue;
+ 
+       g_variant_builder_init (&builder, G_VARIANT_TYPE ("a{sv}"));
+-      g_variant_builder_add (&builder, "{sv}", "id", g_variant_new_string (uuid));
++      g_variant_builder_add (&builder, "{sv}", "id", g_variant_new_string (results[i]));
+       g_variant_builder_add (&builder, "{sv}", "name", g_variant_new_string (gcal_event_get_summary (event)));
+ 
+       paintable = gcal_util_get_circle_paintable_from_color (gcal_event_get_color (event), 96);
+       texture = paintable_to_texture (paintable);
+-      icon_variant = g_icon_serialize (G_ICON (texture));
+-      g_variant_builder_add (&builder, "{sv}", "icon", icon_variant);
++      if (texture)
++        {
++          icon_variant = g_icon_serialize (G_ICON (texture));
++          g_variant_builder_add (&builder, "{sv}", "icon", icon_variant);
++        }
+ 
+       local_datetime = g_date_time_to_local (gcal_event_get_date_start (event));
+       start_date = g_date_time_format (local_datetime, gcal_event_get_all_day (event) ? "%x" : "%c");
+@@ -288,34 +301,41 @@ activate_result_cb (GcalShellSearchProvider  *self,
+                     GcalShellSearchProvider2 *skel)
+ {
+   g_autoptr (GcalEvent) event = NULL;
++  g_autoptr (GDateTime) initial_date = NULL;
+   GApplication *application;
++  GTimeZone *timezone;
+   GDateTime *dtstart;
+ 
+   GCAL_ENTRY;
+ 
+   g_assert (G_IS_LIST_MODEL (self->events));
+ 
+-  for (size_t i = 0; i < g_list_model_get_n_items (self->events); i++)
++  event = find_event_by_uid (self, result);
++  if (!event)
+     {
+-      g_autoptr (GcalEvent) event = g_list_model_get_item (self->events, i);
+-
+-      if (g_strcmp0 (result, gcal_event_get_uid (event)) == 0)
+-        {
+-          event = g_steal_pointer (&event);
+-          break;
+-        }
++      gcal_shell_search_provider2_complete_activate_result (skel, invocation);
++      GCAL_RETURN (TRUE);
+     }
+ 
+-  g_assert (GCAL_IS_EVENT (event));
+-
+   application = g_application_get_default ();
+   dtstart = gcal_event_get_date_start (event);
++  timezone = gcal_context_get_timezone (gcal_application_get_context (GCAL_APPLICATION (application)));
++
++  if (gcal_event_get_all_day (event))
++    initial_date = g_date_time_new (timezone,
++                                    g_date_time_get_year (dtstart),
++                                    g_date_time_get_month (dtstart),
++                                    g_date_time_get_day_of_month (dtstart),
++                                    0, 0, 0);
++  else
++    initial_date = g_date_time_to_timezone (dtstart, timezone);
+ 
+   gcal_application_set_uuid (GCAL_APPLICATION (application), result);
+-  gcal_application_set_initial_date (GCAL_APPLICATION (application), dtstart);
++  gcal_application_set_initial_date (GCAL_APPLICATION (application), initial_date);
+ 
+   g_application_activate (application);
+ 
++  gcal_shell_search_provider2_complete_activate_result (skel, invocation);
+   GCAL_RETURN (TRUE);
+ }
+ 
+@@ -340,6 +360,7 @@ launch_search_cb (GcalShellSearchProvider  *self,
+   if (window)
+     gcal_window_set_search_query (window, terms_joined);
+ 
++  gcal_shell_search_provider2_complete_launch_search (skel, invocation);
+   GCAL_RETURN (TRUE);
+ }
+ 
+-- 
+GitLab
+
