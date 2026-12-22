@@ -1,0 +1,8 @@
+# Upstream releases (GitHub tags, as rel_1_2_6).
+[cdrdao]
+source = "github"
+github = "cdrdao/cdrdao"
+use_max_tag = true
+include_regex = '^rel_\d+_\d+_\d+$'
+from_pattern = '^rel_(\d+)_(\d+)_(\d+)$'
+to_pattern = '\1.\2.\3'

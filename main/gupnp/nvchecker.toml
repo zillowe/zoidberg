@@ -1,0 +1,6 @@
+# Upstream releases (git tags gupnp-X.Y.Z; even minor versions are stable).
+[gupnp]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/gupnp.git"
+prefix = "gupnp-"
+include_regex = 'gupnp-1\.\d*[02468]\.\d+'
