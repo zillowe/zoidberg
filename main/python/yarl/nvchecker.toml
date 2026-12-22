@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[python-yarl]
+source = "github"
+github = "aio-libs/yarl"
+use_max_tag = true
+prefix = "v"
