@@ -1,0 +1,7 @@
+# Upstream releases (git tags, as v2.9.0).
+[kde-krusader]
+source = "git"
+git = "https://invent.kde.org/utilities/krusader.git"
+include_regex = 'v\d+\.\d+\.\d+'
+exclude_regex = 'v\d+\.\d+\.(8|9)\d'
+prefix = "v"
