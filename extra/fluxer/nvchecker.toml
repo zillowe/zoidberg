@@ -1,0 +1,6 @@
+# The stable desktop build upstream's download server offers (the GitHub
+# tags also name module-only releases that have no Linux build).
+[fluxer]
+source = "regex"
+url = "https://pkgs.fluxer.com/desktop/stable/linux/x64/latest.json"
+regex = '"version":\s*"(\d+\.\d+\.\d+)"'

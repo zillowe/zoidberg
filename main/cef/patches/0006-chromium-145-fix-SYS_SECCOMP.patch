@@ -1,0 +1,14 @@
+Arch Linux's cef 151.3.24-1 (packaging/packages/cef, commit 16f58859):
+chromium-145-fix-SYS_SECCOMP.patch, applied in Arch's order.
+
+https://bugs.gentoo.org/969846
+https://bugs.gentoo.org/969495
+https://crbug.com/456218403
+--- a/sandbox/linux/system_headers/linux_seccomp.h
++++ b/sandbox/linux/system_headers/linux_seccomp.h
+@@ -7,4 +7,5 @@
+ 
+ #include <stdint.h>
++#include <signal.h>
+ #include <sys/ioctl.h>
+ 

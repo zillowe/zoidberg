@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[fluidsynth]
+source = "github"
+github = "FluidSynth/fluidsynth"
+use_latest_release = true
+prefix = "v"
