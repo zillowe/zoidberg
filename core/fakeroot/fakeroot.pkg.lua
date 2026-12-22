@@ -129,6 +129,8 @@ function test()
 	-- fakeroot, with its staged library and daemon, makes a command
 	-- believe it is root and keeps a faked owner for a file. The suite
 	-- unpacks a uuencoded archive, and sharutils (uudecode) is not packaged.
+	-- The build may run as root, whose chown would really change the owner:
+	-- FAKEROOTDONTTRYCHOWN keeps fakeroot from trying.
 	sh.run(
 		[[
 		mkdir -p tools
@@ -151,10 +153,12 @@ PERL
 		test -f "$lib"
 		"$ROOT/usr/bin/fakeroot" --version | grep -F "$VER"
 		w="$(mktemp -d "$PWD/fakeroot-test.XXXXXX")"
-		out="$("$ROOT/usr/bin/fakeroot" -l "$lib" -f "$ROOT/usr/bin/faked" -- \
+		out="$(FAKEROOTDONTTRYCHOWN=1 "$ROOT/usr/bin/fakeroot" -l "$lib" -f "$ROOT/usr/bin/faked" -- \
 			sh -c 'touch "$1/f" && chown 1234:4321 "$1/f" && echo "$(id -u) $(stat -c %u:%g "$1/f")"' _ "$w")"
+		real="$(stat -c %u "$w/f")"
+		echo "faked: $out, real: $real, running as $(id -u)"
 		test "$out" = "0 1234:4321"
-		test "$(stat -c %u "$w/f")" = "$(id -u)"
+		test "$real" = "$(id -u)"
 		rm -rf "$w"
 	]],
 		{ VER = version }
