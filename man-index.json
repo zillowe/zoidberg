@@ -29308,6 +29308,18 @@
         ]
       }
     },
+    "@main/fstrm": {
+      "version": "0.6.1-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "utils": [
+          "fstrm_capture.1",
+          "fstrm_dump.1",
+          "fstrm_replay.1"
+        ]
+      }
+    },
     "@main/fzf": {
       "version": "0.76.0-1",
       "subs": {
