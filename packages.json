@@ -24768,6 +24768,7 @@
               "zoi:@core/gzip",
               "zoi:@core/python",
               "zoi:@core/python/build",
+              "zoi:@core/python/hatch-vcs",
               "zoi:@core/python/installer",
               "zoi:@core/python/setuptools",
               "zoi:@core/python/setuptools-scm",
@@ -27713,7 +27714,8 @@
           }
         ],
         "test": [
-          "zoi:@core/bash"
+          "zoi:@core/bash",
+          "zoi:@core/python/ptyprocess"
         ]
       },
       "license": "ISC",
@@ -37648,6 +37650,7 @@
               "zoi:@core/cmake",
               "zoi:@core/gcc",
               "zoi:@core/gcc:gcc-fortran",
+              "zoi:@core/gcc:libquadmath",
               "zoi:@core/ninja",
               "zoi:@core/python"
             ]
@@ -38363,7 +38366,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/pygments"
+        ]
       },
       "license": "BSD-3-Clause",
       "website": "https://github.com/Quansight-Labs/accessible-pygments",
@@ -38476,7 +38481,10 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/typing-extensions",
+          "zoi:@main/python/soupsieve"
+        ]
       },
       "license": "MIT",
       "website": "https://www.crummy.com/software/BeautifulSoup/bs4/",
@@ -38536,7 +38544,11 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/docutils",
+          "zoi:@core/python/markdown-it-py",
+          "zoi:@main/python/rich"
+        ]
       },
       "license": "MIT",
       "website": "https://diagnostic.readthedocs.io/",
@@ -38827,7 +38839,12 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/llvm:clang",
+          "zoi:@core/llvm:clang-libs",
+          "zoi:@core/python/docutils",
+          "zoi:@core/python/sphinx"
+        ]
       },
       "license": "BSD-2-Clause",
       "website": "https://jnikula.github.io/hawkmoth/",
