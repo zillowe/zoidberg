@@ -111,8 +111,9 @@ end
 
 function test()
 	-- Twisted's core suites with the staged trial (from a scratch directory,
-	-- where trial keeps its _trial_temp); then twistd reports the packaged
-	-- version.
+	-- where trial keeps its _trial_temp), those that need neither PyHamcrest
+	-- nor cython-test-exception-raiser, which are not packaged; then twistd
+	-- reports the packaged version.
 	sh.run(
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
@@ -120,8 +121,10 @@ function test()
 		w="$(mktemp -d)"
 		cd "$w"
 		PYTHONDONTWRITEBYTECODE=1 python3 -m twisted.trial \
-			twisted.test.test_defer twisted.test.test_failure \
-			twisted.test.test_task twisted.web.test.test_http
+			twisted.test.test_iutils twisted.test.test_loopback \
+			twisted.test.test_protocols twisted.test.test_task \
+			twisted.web.test.test_resource twisted.web.test.test_static \
+			twisted.web.test.test_webclient twisted.logger.test
 		cd - >/dev/null
 		rm -rf "$w"
 		"$ROOT/usr/bin/twistd" --version | grep -F "$VER"

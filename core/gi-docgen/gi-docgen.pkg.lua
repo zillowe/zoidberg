@@ -186,7 +186,7 @@ PY
   <namespace name="Zoi" version="1.0" shared-library="libzoi.so"
              c:identifier-prefixes="Zoi" c:symbol-prefixes="zoi">
     <function name="add" c:identifier="zoi_add">
-      <doc xml:space="preserve">Adds two numbers.</doc>
+      <doc xml:space="preserve" filename="zoi.c" line="1">Adds two numbers.</doc>
       <return-value transfer-ownership="none"><type name="gint" c:type="int"/></return-value>
       <parameters>
         <parameter name="a" transfer-ownership="none"><type name="gint" c:type="int"/></parameter>
@@ -206,7 +206,8 @@ TOML
 		PYTHONPATH="$site" "$ROOT/usr/bin/gi-docgen" generate --config zoi.toml \
 			--output-dir out --no-namespace-dir Zoi-1.0.gir
 		test -f out/index.html
-		grep -rqF 'Adds two numbers.' out
+		# (Typogrify keeps the last two words together.)
+		grep -qF 'Adds two&nbsp;numbers.' out/func.add.html
 		# The hierarchy graphs: dot renders gi-docgen's SVG.
 		if [ "$FIRST_BUILD" = 0 ]; then
 			PYTHONPATH="$site" python3 -c '
