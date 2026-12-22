@@ -410,6 +410,10 @@ generate-child:
         '      # A --pure build sees only the recipe'"'"'s directory (Zoi up to 1.35.8), not the' \
         '      # registry root: REQUIRE then finds the shared modules next to the recipe.' \
         '      if grep -q "REQUIRE" "$PKG_FILE" && [ ! -e "$(dirname "$PKG_FILE")/lua-utils" ]; then cp -r lua-utils "$(dirname "$PKG_FILE")/lua-utils"; fi' \
+        '      # Packages not rebuilt yet still ship libtool .la files naming ones their' \
+        '      # dependencies no longer have, which stops libtool. Without any in the' \
+        '      # sysroot it links the libraries themselves, as on Arch Linux.' \
+        '      ( while kill -0 $$; do rm -f /var/tmp/zoi-pure-*/usr/lib/lib*.la; sleep 1; done ) >/dev/null 2>&1 &' \
         '      zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG | sed "/^  Included fetch: /d"' \
         '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json $OVERRIDE_ARG)' \
         '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
