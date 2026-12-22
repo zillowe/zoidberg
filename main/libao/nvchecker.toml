@@ -1,0 +1,6 @@
+# Upstream releases (Xiph's GitLab tags).
+[libao]
+source = "gitlab"
+host = "gitlab.xiph.org"
+gitlab = "xiph/libao"
+use_max_tag = true

@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[crun]
+source = "github"
+github = "containers/crun"
+use_latest_release = true

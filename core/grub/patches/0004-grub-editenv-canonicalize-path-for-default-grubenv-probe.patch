@@ -1,0 +1,101 @@
+From 88eb5db35cc68f717f54675f3ce7781f1c238393 Mon Sep 17 00:00:00 2001
+From: Michael Chang <mchang@suse.com>
+Date: Wed, 19 Aug 2026 17:40:41 +0800
+Subject: [PATCH] grub-editenv: canonicalize path for default grubenv probe
+
+The btrfs env-block probe was gated by a direct `strcmp()` against
+`DEFAULT_ENVBLK_PATH`. That fails for equivalent path spellings such as
+`/boot/grub/grubenv` versus a compiled `//boot/grub/grubenv`, so probing
+was silently skipped and `env_block` was not set, as reported in #67.
+
+Fix this by introducing `probe_fs_envblk_if_default_path()`, which
+canonicalizes both the requested filename and `DEFAULT_ENVBLK_PATH`
+before comparing them. This removes sensitivity to duplicate slashes and
+other spelling differences that still resolve to the same path.
+
+The probe call is moved out of `main()` and into `open_envblk_file()`,
+making it lazy. This is required because canonical resolution needs a
+real path target, and `open_envblk_file()` already ensures `grubenv`
+exists (creating it if needed) before probing. As a result, default-path
+detection is now reliable and the silent probe skip in #67 is resolved.
+
+Resolves #67
+
+Signed-off-by: Michael Chang <mchang@suse.com>
+Reviewed-by: Andrew Hamilton <adhamilt@gmail.com>
+Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+Part-of: <https://gitlab.freedesktop.org/gnu-grub/grub/-/merge_requests/230>
+---
+ util/grub-editenv.c | 34 +++++++++++++++++++++++++++++++---
+ 1 file changed, 31 insertions(+), 3 deletions(-)
+
+diff --git a/util/grub-editenv.c b/util/grub-editenv.c
+index 143bcdaca..ab1a1733a 100644
+--- a/util/grub-editenv.c
++++ b/util/grub-editenv.c
+@@ -167,6 +167,7 @@ static fs_envblk_spec_t fs_envblk_spec[] = {
+ };
+ 
+ static fs_envblk_t fs_envblk = NULL;
++static void probe_fs_envblk_if_default_path (const char *filename);
+ 
+ static void
+ fs_envblk_init (const char *fs_name, const char *dev)
+@@ -350,6 +351,7 @@ open_envblk_file (const char *name)
+   if (! envblk)
+     grub_util_error ("%s", _("invalid environment block"));
+ 
++  probe_fs_envblk_if_default_path (name);
+   return envblk;
+ }
+ 
+@@ -653,6 +655,35 @@ probe_fs_envblk (fs_envblk_spec_t *spec)
+   grub_util_biosdisk_fini ();
+ }
+ 
++static void
++probe_fs_envblk_if_default_path (const char *filename)
++{
++  char *canon_filename = NULL;
++  char *canon_default_envblk_path = NULL;
++  static int probed = 0;
++
++  if (probed)
++    return;
++
++  canon_filename = grub_canonicalize_file_name (filename);
++
++  if (canon_filename == NULL)
++    goto end;
++
++  canon_default_envblk_path = grub_canonicalize_file_name (DEFAULT_ENVBLK_PATH);
++
++  if (canon_default_envblk_path == NULL)
++    goto end;
++
++  if (strcmp (canon_filename, canon_default_envblk_path) == 0)
++    probe_fs_envblk (fs_envblk_spec);
++
++ end:
++  free (canon_filename);
++  free (canon_default_envblk_path);
++  probed = 1;
++}
++
+ int
+ main (int argc, char *argv[])
+ {
+@@ -684,9 +715,6 @@ main (int argc, char *argv[])
+       command  = argv[curindex++];
+     }
+ 
+-  if (strcmp (filename, DEFAULT_ENVBLK_PATH) == 0)
+-    probe_fs_envblk (fs_envblk_spec);
+-
+   if (strcmp (command, "create") == 0)
+     grub_util_create_envblk_file (filename);
+   else if (strcmp (command, "list") == 0)
+-- 
+GitLab
+

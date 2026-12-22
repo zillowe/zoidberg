@@ -1,0 +1,6 @@
+# Upstream releases (tags on freedesktop.org GitLab).
+[bolt]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "bolt/bolt"
+use_max_tag = true

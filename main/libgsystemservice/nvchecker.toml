@@ -1,0 +1,5 @@
+# Upstream releases (git tags).
+[libgsystemservice]
+source = "git"
+git = "https://gitlab.gnome.org/pwithnall/libgsystemservice.git"
+include_regex = '\d+\.\d+\.\d+'

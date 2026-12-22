@@ -10,7 +10,7 @@ metadata({
 	name = "pcaudiolib",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Portable C Audio Library",
 	website = "https://github.com/espeak-ng/pcaudiolib",
@@ -55,18 +55,20 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/alsa-lib",
+					"zoi:@core/alsa/lib:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
+					"zoi:@core/pulseaudio:dev",
 				},
 			},
 		},
 	},
 	runtime = {
 		required = {
-			"zoi:@core/alsa-lib",
+			"zoi:@core/alsa/lib",
 			"zoi:@core/glibc",
+			"zoi:@core/pulseaudio:libs",
 		},
 	},
 })
@@ -76,10 +78,8 @@ dependencies({
 local opts = { check = true, env = { VER = version } }
 
 function build()
-	-- As Arch Linux, but with the ALSA (and OSS, which needs no library)
-	-- output only: Zoidberg packages neither PulseAudio nor PipeWire.
-	-- PipeWire's and PulseAudio's ALSA plugins still reach a sound server
-	-- through the ALSA output.
+	-- As Arch Linux: ALSA, OSS (which needs no library) and PulseAudio
+	-- output (libpulse, which PipeWire's pipewire-pulse also serves).
 	cmd(
 		[[
 		cd "pcaudiolib-$VER"
@@ -88,7 +88,7 @@ function build()
 			--disable-static \
 			--with-alsa \
 			--with-oss \
-			--without-pulseaudio \
+			--with-pulseaudio \
 			--without-qsa \
 			--without-coreaudio
 		make -j"$(nproc)"

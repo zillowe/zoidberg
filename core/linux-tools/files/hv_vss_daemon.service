@@ -1,0 +1,13 @@
+# Arch Linux's unit, run only on Hyper-V; 70-hyperv-daemons.rules starts it
+# when the VMBus VSS device appears (as Fedora's hyperv-daemons).
+[Unit]
+Description=Hyper-V volume shadow copy service (VSS)
+ConditionVirtualization=microsoft
+ConditionPathExists=/dev/vmbus/hv_vss
+IgnoreOnIsolate=1
+
+[Service]
+ExecStart=/usr/bin/hv_vss_daemon -n
+
+[Install]
+WantedBy=multi-user.target
