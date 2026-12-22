@@ -9,14 +9,14 @@ local sha512 =
 
 -- As Arch Linux's python-referencing and Rocky Linux's python3-referencing: a
 -- wheel built from the sdist and installed with installer.
--- Upstream's tests need pytest, which Zoidberg does not package yet; test()
--- imports and uses the module.
+-- test() runs upstream's tests as Arch Linux does (with the referencing
+-- suite the sdist carries), then uses the module.
 
 metadata({
 	name = "referencing",
 	repo = "core/python",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "JSON reference resolution (cross-document references, $ref)",
 	website = "https://github.com/python-jsonschema/referencing",
 	git = "https://github.com/python-jsonschema/referencing",
@@ -72,6 +72,12 @@ dependencies({
 			"zoi:@core/python/rpds-py",
 		},
 	},
+	test = {
+		required = {
+			"zoi:@core/python/jsonschema",
+			"zoi:@core/python/pytest",
+		},
+	},
 })
 
 local src = "referencing-" .. version
@@ -88,6 +94,18 @@ function package()
 end
 
 function test()
+	-- Upstream's tests (Arch Linux's check). jsonschema (a test dependency,
+	-- as Arch's checkdepends) itself depends on referencing: no build
+	-- cycle, it is only installed for test(), from the published package.
+	sh.run(
+		[[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
+		cd "$SRC"
+		python3 -m pytest -p no:cacheprovider
+	]],
+		{ SRC = src }
+	)
 	python.test_import({ "referencing" })
 	-- The module works, from the staged root.
 	sh.run([[
