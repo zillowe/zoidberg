@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[proton-vpn-gtk-app]
+source = "github"
+github = "ProtonVPN/proton-vpn-gtk-app"
+use_max_tag = true
+prefix = "v"
