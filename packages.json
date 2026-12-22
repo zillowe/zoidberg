@@ -28824,6 +28824,7 @@
               "zoi:@core/gzip",
               "zoi:@core/meson",
               "zoi:@core/ninja",
+              "zoi:@core/patchelf",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
