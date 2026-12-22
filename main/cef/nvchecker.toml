@@ -1,0 +1,14 @@
+# CEF's stable releases (the Spotify-hosted build index CEF links, as Arch
+# Linux checks). A new version is a new commit and Chromium release: update
+# cef_commit, chromium_version and both hashes in the recipe (and check
+# Arch Linux's patch set for that version).
+[cef]
+source = "jq"
+url = "https://cef-builds.spotifycdn.com/index.json"
+filter = '''
+.linux64.versions
+| map(select(.channel == "stable" and (.cef_version | contains("+"))))
+| max_by(.cef_version | split("+")[0] | split(".") | map(tonumber))
+| .cef_version
+| split("+")[0]
+'''

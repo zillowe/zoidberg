@@ -1,0 +1,385 @@
+local version = ZOI.VERSION or "2026.1213.22759"
+local sh = REQUIRE("sh")
+-- Version: the stable desktop release upstream's own Linux packages ship
+-- (shell.latest_version in pkgs.fluxer.com/desktop/stable/linux/x64/
+-- modules.json, as fluxer_desktop/PACKAGING.md asks distributions to
+-- package), built from its tag fluxer-desktop-stable@<version>. Upstream
+-- also tags web-app-only and held-back releases; those are not packaged.
+--
+-- Upstream publishes no source tarball or signature, and nobody publishes
+-- a hash of GitHub's archive of the tag (Flathub's app.fluxer.Fluxer pins
+-- the tag's commit, c486c52f73b3b124da8f0fb2225cfbbf8554ab2d, Terra builds
+-- online, the AUR has only -bin and -git packages).
+-- TODO: the maintainer computes the sha512 from one download of the
+-- archive and replaces the placeholder below; until then the build stops
+-- at the hash check.
+local sha512 = "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+
+-- A source build in the extra tier with prebuilt components (Zoidberg
+-- guidelines, 3.4), following upstream's guide for distributions
+-- (fluxer_desktop/PACKAGING.md) and Flathub's app.fluxer.Fluxer: the
+-- desktop shell, the web app it bundles (its three Rust crates compiled to
+-- WebAssembly) and the 11 Linux native modules (Rust, napi-rs) are built
+-- here, offline, from the npm packages upstream's pnpm-lock.yaml pins
+-- (each checked against its integrity hash by `pnpm install
+-- --frozen-lockfile`) and the crates its Cargo.lock pins (`cargo fetch
+-- --locked`, crates.io checksums). It stays in extra because Electron is
+-- upstream's binary: Zoidberg does not build Chromium.
+--
+-- These come prebuilt:
+--
+-- * Electron 44.10.0, the release fluxer_desktop/package.json pins, pinned
+--   by the sha256 Electron's SHASUMS256.txt lists for it and given to
+--   electron-builder as electronDist (FLUXER_ALLOW_STOCK_ELECTRON=1: stock
+--   Electron, without the VA-API fix upstream's own packages carry), with
+--   its FFmpeg, ANGLE, SwiftShader and Vulkan loader copies.
+-- * Shipped, from the npm packages the lockfile pins: velopack 1.2.0's
+--   Linux module (Rust; the updater, which FLUXER_OFFLINE turns off) and
+--   hunspell-asm 4.0.2 (hunspell compiled to WebAssembly, the spellcheck
+--   fallback).
+-- * Shipped, in the source tree as data: DeepFilterNet 3 (df_bg.wasm and
+--   its ONNX weights, noise suppression) and MediaPipe's selfie
+--   segmentation model (camera effects), as PACKAGING.md lists.
+-- * Rust's standard library for wasm32-unknown-unknown 1.100.1 (rust-lang's
+--   rust-std component, linked into the three .wasm files): @core/rust
+--   builds only the host target. Pinned by the sha256 rust-lang publishes
+--   next to it (static.rust-lang.org), equal to Flathub's.
+-- * Used only while building, not shipped: pnpm 11.27.0 (upstream's
+--   packageManager; its npm package, pinned by the registry's sha512,
+--   equal to Flathub's), and the native build tools from npm (rspack and
+--   its SWC plugins, esbuild, Tailwind's oxide, Lightning CSS).
+local pnpm_version = "11.27.0"
+local pnpm_sha512 = "ad12821463bb143295f1fa3ecde77a6b9b97a7990386da800ff57bffc3964dc64b7b1c7559d5dbe5c337aea659ed9c8937d4370bd198ca2009bc6fa0249808e7"
+local electron_version = "44.10.0"
+local electron_sha256 = {
+	x64 = "62df9375ef035f2835a18cd7f9bff1959a185da22f2ecba1daa37cd9caee1dc5",
+	arm64 = "558ae899d98b70236325d81da44bb6b2c988dd9a7bd16be17cea25f06e56cc14",
+}
+-- The Rust release @core/rust builds; the wasm32 standard library must be
+-- the same one.
+local rust_version = "1.100.1"
+local rust_std_wasm32_sha256 = "8021de8ffd8f11cd1f745fc9ea3cb3f48f6f4de453684aea7fd6e6d75c37a1f1"
+-- Upstream's (electron-builder's) architecture names.
+local farch = ({ amd64 = "x64", arm64 = "arm64" })[SYSTEM.ARCH] or "x64"
+local unpacked = farch == "x64" and "linux-unpacked" or "linux-arm64-unpacked"
+local electron_zip = "electron-v" .. electron_version .. "-linux-" .. farch .. ".zip"
+--
+-- Installed as the AUR's fluxer-bin installs upstream's build: the app in
+-- /usr/lib/fluxer, a /usr/bin/fluxer launcher (files/fluxer.sh) that adds
+-- the flags in fluxer-flags.conf and runs Fluxer as a Wayland client on
+-- Wayland, the desktop entry under the ID the app looks for
+-- (app.fluxer.FluxerDesktop, which Wayland windows and fluxer:// links
+-- use) and upstream's hicolor icons. As PACKAGING.md asks of distribution
+-- builds: FLUXER_OFFLINE=1 (no updater, no .desktop file of its own; its
+-- data goes to ~/.config/fluxer-distro), FLUXER_LAUNCH_COMMAND=fluxer
+-- (the autostart entry) and FLUXER_SYSTEM_LIBS=1 (the security key module
+-- uses the system libfido2 instead of copies next to it). chrome-sandbox
+-- is setuid root as electron-builder's own packages make it on systems
+-- without unprivileged user namespaces; with them, Chromium sandboxes
+-- itself without it.
+
+metadata({
+	name = "fluxer",
+	repo = "extra",
+	version = version,
+	revision = "2",
+	-- Electron's binaries stay as upstream ships them.
+	debug = { strip = false },
+	description = "Free and open source instant messaging and VoIP app for friends, groups and communities",
+	website = "https://fluxer.app",
+	git = "https://github.com/fluxerapp/fluxer",
+	-- Fluxer is AGPL-3.0-or-later; the Electron runtime it ships is MIT,
+	-- with Chromium's licences (LICENSES.chromium.html in the bundle).
+	license = "AGPL-3.0-or-later AND MIT",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "Fluxer Platform AB",
+		website = "https://fluxer.app",
+	},
+	bins = { "fluxer" },
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	ci = {
+		-- The web app (rspack), its WebAssembly crates, fluxer-ci and 11
+		-- native modules in Rust.
+		tags = {
+			["linux-amd64"] = "saas-linux-2xlarge-amd64",
+			linux = "saas-linux-2xlarge-amd64",
+		},
+		timeout = "5h",
+	},
+	types = { "source" },
+	quiet = { "build" },
+	-- Electron's own copies of FFmpeg, ANGLE, SwiftShader and the Vulkan
+	-- loader and the app's native modules: other packages must not resolve
+	-- those libraries to it.
+	provides_exclude = { "^so:.*$" },
+	-- Not ZoiOS-only: an Electron app, which runs on other systems too.
+	-- There, the host provides its ZoiOS-only dependencies (their compat
+	-- tables).
+	tags = { "chat", "voip", "electron", "gui" },
+	sources = {
+		{
+			url = "https://github.com/fluxerapp/fluxer/archive/refs/tags/fluxer-desktop-stable%40"
+				.. version
+				.. ".tar.gz",
+			name = "fluxer-" .. version .. ".tar.gz",
+			sha512 = sha512,
+		},
+		{
+			url = "https://registry.npmjs.org/pnpm/-/pnpm-" .. pnpm_version .. ".tgz",
+			sha512 = pnpm_sha512,
+			extract = "pnpm-" .. pnpm_version,
+		},
+		-- Unpacked by prepare() with unzip, which keeps the binaries' modes.
+		{
+			url = "https://github.com/electron/electron/releases/download/v"
+				.. electron_version
+				.. "/"
+				.. electron_zip,
+			sha256 = electron_sha256[farch],
+			extract = false,
+		},
+		{
+			url = "https://static.rust-lang.org/dist/rust-std-" .. rust_version .. "-wasm32-unknown-unknown.tar.xz",
+			sha256 = rust_std_wasm32_sha256,
+		},
+	},
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"zoi:@core/bash",
+					"zoi:@core/coreutils",
+					"zoi:@core/findutils",
+					"zoi:@core/gcc",
+					"zoi:@core/libfido2",
+					"zoi:@core/llvm",
+					"zoi:@core/llvm:clang",
+					"zoi:@core/llvm:clang-libs",
+					"zoi:@core/llvm:lld",
+					"zoi:@core/nodejs",
+					"zoi:@core/openssl",
+					"zoi:@core/pkgconf",
+					"zoi:@core/rust",
+					"zoi:@core/sed",
+					"zoi:@core/systemd:libs",
+					"zoi:@core/unzip",
+					"zoi:@core/xz",
+					"zoi:@main/pipewire:dev",
+					"zoi:@main/rust/wasm-bindgen",
+				},
+			},
+		},
+	},
+	-- The libraries Electron links and loads (as Arch Linux's electron), and
+	-- those the native modules link: PipeWire (screen share audio), libudev
+	-- (push-to-talk on input devices), libfido2 (security keys) and
+	-- libstdc++ (hunspell).
+	runtime = {
+		required = {
+			"zoi:@core/alsa/lib",
+			"zoi:@core/dbus",
+			"zoi:@core/expat",
+			"zoi:@core/gcc:libgcc",
+			"zoi:@core/gcc:libstdc++",
+			"zoi:@core/glib2",
+			"zoi:@core/glibc",
+			"zoi:@core/hicolor-icon-theme",
+			"zoi:@core/libdrm",
+			"zoi:@core/libfido2",
+			"zoi:@core/libxkbcommon",
+			"zoi:@core/nspr",
+			"zoi:@core/nss",
+			"zoi:@core/pulseaudio:libs",
+			"zoi:@core/systemd:libs",
+			"zoi:@core/xorg/libx11",
+			"zoi:@core/xorg/libxcb",
+			"zoi:@core/xorg/libxcomposite",
+			"zoi:@core/xorg/libxdamage",
+			"zoi:@core/xorg/libxext",
+			"zoi:@core/xorg/libxfixes",
+			"zoi:@core/xorg/libxrandr",
+			"zoi:@main/at-spi2-core",
+			"zoi:@main/cairo",
+			"zoi:@main/cups:libs",
+			"zoi:@main/gnome/gtk3",
+			"zoi:@main/mesa",
+			"zoi:@main/pango",
+			"zoi:@main/pipewire:libs",
+			"zoi:@main/xdg-utils",
+		},
+		optional = {
+			"zoi:@core/libsecret: keep the login token in the Secret Service (GNOME Keyring, KeePassXC)",
+			"zoi:@core/libva: hardware video decoding",
+			"zoi:@core/speech-dispatcher: text to speech",
+			"zoi:@main/hunspell-en: English spellcheck with the system dictionaries",
+			"zoi:@main/kde/kwallet: keep the login token in KWallet on Plasma",
+			"zoi:@main/libayatana-appindicator: the tray icon",
+			"zoi:@main/libnotify: notifications",
+			"zoi:@main/xdg-desktop-portal: screen sharing, global shortcuts and file dialogs on Wayland",
+		},
+	},
+	test = {
+		required = {
+			"zoi:@core/grep",
+		},
+	},
+})
+
+-- Every shell step gets these: upstream's build settings for an offline
+-- distribution build (PACKAGING.md), and the pnpm store, pnpm and cargo
+-- caches in the build directory.
+local env = {
+	VER = version,
+	PNPM_VER = pnpm_version,
+	EVER = electron_version,
+	RUST_VER = rust_version,
+	FARCH = farch,
+	UNPACKED = unpacked,
+	ZIP = electron_zip,
+	BUILD_CHANNEL = "stable",
+	BUILD_VERSION = version,
+	FLUXER_OFFLINE = "1",
+	FLUXER_ALLOW_STOCK_ELECTRON = "1",
+	FLUXER_LAUNCH_COMMAND = "fluxer",
+	FLUXER_SYSTEM_LIBS = "1",
+	ELECTRON_SKIP_BINARY_DOWNLOAD = "1",
+	pnpm_config_pm_on_fail = "ignore",
+	pnpm_config_trust_lockfile = "true",
+	CI = "true",
+}
+
+-- The shell prelude every step shares: the caches, pnpm 11 on PATH, and
+-- the wrapper that gives wasm32 compilations their standard library.
+local prelude = [[
+	w="$PWD"
+	export CARGO_HOME="$w/cargo-home"
+	export XDG_CACHE_HOME="$w/cache"
+	export pnpm_config_store_dir="$w/pnpm-store"
+	export PATH="$w/pnpm-bin:$PATH"
+	export ZOI_WASM_SYSROOT="$w/wasm-sysroot"
+	export RUSTC_WRAPPER="$w/tools/rustc-wasm-sysroot"
+]]
+
+function prepare()
+	-- The archive's top directory renamed to fluxer-src; Electron unpacked
+	-- for electron-builder; a sysroot with the wasm32 standard library
+	-- next to the system's host one and the rustc wrapper that uses it
+	-- (files/rustc-wasm-sysroot.sh); pnpm 11 as `pnpm` (upstream's build
+	-- runs it by name); then the npm packages of the desktop app and the
+	-- web app exactly as pnpm-lock.yaml pins them, and the crates
+	-- Cargo.lock pins.
+	sh.run(
+		prelude
+			.. [[
+		set -- fluxer-fluxer-desktop-stable*/
+		test "$#" = 1 && test -d "$1"
+		mv "${1%/}" fluxer-src
+		rm -rf electron-dist
+		unzip -q "$ZIP" -d electron-dist
+		test -x electron-dist/electron
+		test "$(cat electron-dist/version)" = "$EVER"
+		test "$(rustc -V | cut -d' ' -f2)" = "$RUST_VER"
+		host="$(rustc -vV | sed -n 's/host: //p')"
+		rm -rf wasm-sysroot
+		mkdir -p wasm-sysroot/lib/rustlib
+		cp -a "rust-std-$RUST_VER-wasm32-unknown-unknown/rust-std-wasm32-unknown-unknown/lib/rustlib/wasm32-unknown-unknown" \
+			wasm-sysroot/lib/rustlib/
+		ln -s "$(rustc --print sysroot)/lib/rustlib/$host" "wasm-sysroot/lib/rustlib/$host"
+		install -Dm755 "$PKGLUADIR/files/rustc-wasm-sysroot.sh" tools/rustc-wasm-sysroot
+		mkdir -p pnpm-bin
+		printf '#!/bin/sh\nexec node "%s/pnpm-%s/package/bin/pnpm.mjs" "$@"\n' "$w" "$PNPM_VER" > pnpm-bin/pnpm
+		chmod 755 pnpm-bin/pnpm
+		test "$(pnpm --version)" = "$PNPM_VER"
+		cd fluxer-src
+		grep -q "\"electron\": \"$EVER\"" fluxer_desktop/package.json
+		pnpm install --frozen-lockfile --filter 'fluxer_desktop...' --filter 'fluxer_app...'
+		cargo fetch --locked
+	]],
+		env
+	)
+end
+
+function build()
+	-- PACKAGING.md's offline build: fluxer-ci, the native modules, the web
+	-- app with its WebAssembly crates, the shell's bundles, then
+	-- electron-builder with the pinned Electron.
+	sh.run(
+		prelude
+			.. [[
+		export NODE_ENV=production CARGO_NET_OFFLINE=true
+		cd fluxer-src
+		pnpm install --offline --frozen-lockfile --filter 'fluxer_desktop...' --filter 'fluxer_app...'
+		pnpm --filter fluxer_desktop package:dir \
+			-c.electronDist="$w/electron-dist" -c.electronVersion="$EVER"
+		test -x "fluxer_desktop/dist-electron/$UNPACKED/fluxer"
+	]],
+		env
+	)
+end
+
+function package()
+	sh.run(
+		[[
+		out="fluxer-src/fluxer_desktop/dist-electron/$UNPACKED"
+		L="$ROOT/usr/lib/fluxer"
+		install -dm755 "$L"
+		cp -a --no-preserve=ownership "$out"/. "$L"/
+		# velopack's modules for the other systems and architectures.
+		find "$L/resources" -name 'velopack_nodeffi_*.node' ! -name "velopack_nodeffi_linux_${FARCH}_gnu.node" -delete
+		chmod 4755 "$L/chrome-sandbox"
+		install -Dm755 "$PKGLUADIR/files/fluxer.sh" "$ROOT/usr/bin/fluxer"
+		install -Dm644 "$PKGLUADIR/files/app.fluxer.FluxerDesktop.desktop" \
+			-t "$ROOT/usr/share/applications"
+		# Upstream's icons, named after their size, as the icon name fluxer.
+		found=0
+		for icon in fluxer-src/fluxer_desktop/build_resources/icons-stable/[0-9]*x[0-9]*.png; do
+			[ -f "$icon" ] || continue
+			size="$(basename "$icon" .png)"
+			install -Dm644 "$icon" "$ROOT/usr/share/icons/hicolor/$size/apps/fluxer.png"
+			found=1
+		done
+		test "$found" = 1
+	]],
+		env
+	)
+	zlicense("fluxer-src/LICENSE")
+	zlicense("fluxer-src/fluxer_desktop/dist-electron/" .. unpacked .. "/LICENSE.electron.txt")
+	zlicense("fluxer-src/fluxer_desktop/dist-electron/" .. unpacked .. "/LICENSES.chromium.html")
+end
+
+function test()
+	-- The packed app runs on the pinned Electron and carries the Linux
+	-- native modules built here (upstream's 11), and the launcher and icons
+	-- are in place.
+	sh.run(
+		[[
+		L="$ROOT/usr/lib/fluxer"
+		test -x "$L/fluxer"
+		test -u "$L/chrome-sandbox"
+		test -d "$L/resources"
+		test "$(cat "$L/version")" = "$EVER"
+		for m in linux-audio-capture linux-portals linux-notifications linux-evdev \
+			linux-input-hook system-hunspell platform-info webauthn hardware-encoder \
+			app-store gateway-socket; do
+			find "$L/resources" -path "*/@fluxer/$m/*.node" | grep -q . || {
+				echo "native module $m missing" >&2
+				exit 1
+			}
+		done
+		test -x "$ROOT/usr/bin/fluxer"
+		ls "$ROOT"/usr/share/icons/hicolor/*/apps/fluxer.png > /dev/null
+	]],
+		env
+	)
+	return true
+end
