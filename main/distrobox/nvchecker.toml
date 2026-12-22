@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[distrobox]
+source = "github"
+github = "89luca89/distrobox"
+use_latest_release = true

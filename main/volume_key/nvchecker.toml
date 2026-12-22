@@ -1,0 +1,5 @@
+# Upstream releases (pagure.io release directory).
+[volume_key]
+source = "regex"
+url = "https://releases.pagure.org/volume_key/"
+regex = 'volume_key-([\d.]+)\.tar\.xz'
