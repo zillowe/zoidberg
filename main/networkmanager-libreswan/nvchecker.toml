@@ -1,0 +1,6 @@
+# Upstream releases (git tags on GNOME's GitLab).
+[networkmanager-libreswan]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/NetworkManager-libreswan"
+use_max_tag = true

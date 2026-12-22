@@ -1,0 +1,6 @@
+# Upstream releases (GitHub, as v1.46).
+[renderdoc]
+source = "github"
+github = "baldurk/renderdoc"
+use_latest_release = true
+prefix = "v"
