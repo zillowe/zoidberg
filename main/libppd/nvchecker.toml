@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[libppd]
+source = "github"
+github = "OpenPrinting/libppd"
+use_latest_release = true
