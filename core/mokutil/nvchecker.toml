@@ -1,0 +1,5 @@
+# Upstream tags (GitHub).
+[mokutil]
+source = "git"
+git = "https://github.com/lcp/mokutil"
+include_regex = '^\d+\.\d+\.\d+$'

@@ -1,15 +1,21 @@
 local version = ZOI.VERSION or "0.90"
+local meson = REQUIRE("meson")
+local sh = REQUIRE("sh")
 -- Upstream publishes no release tarball or signature, so GitHub's archive
 -- of the release tag is used. This hash matches Arch Linux's sha512sums for
 -- the same archive.
 local sha512 =
 	"0731835a04063c5eac8ed0ed37cd92cc5d2dd1c58cbd94e158b7dfbb7bc0e2f84a6484fffd9009bf2920652a36fb737044b2e1fb67fb1679ee7150855bc9a15e"
 
+-- As Arch Linux builds it, with the systemd unit and the man page
+-- (generated with ronn).
+-- Upstream has no test suite. Rocky Linux does not ship espeakup.
+
 metadata({
 	name = "espeakup",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "A light weight connector for espeak-ng and speakup",
 	website = "https://github.com/linux-speakup/espeakup",
@@ -51,12 +57,14 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/alsa-lib",
+					"zoi:@core/alsa/lib:dev",
 					"zoi:@core/espeak-ng",
 					"zoi:@core/gcc",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
+					-- the man page
+					"zoi:@core/ruby/ronn-ng",
 					-- systemd.pc (in the main package, not :libs), for the unit
 					-- directory.
 					"zoi:@core/systemd",
@@ -66,7 +74,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/alsa-lib",
+			"zoi:@core/alsa/lib",
 			"zoi:@core/espeak-ng",
 			"zoi:@core/glibc",
 			-- modprobe, which espeakup.service runs to load speakup_soft.
@@ -77,49 +85,32 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "espeakup-" .. version
 
 function build()
-	-- As Arch Linux (arch-meson), with the systemd unit, but without the
-	-- man page: it is generated with ronn (ruby-ronn-ng), which Zoidberg
-	-- does not package.
-	cmd(
-		[[
-		meson setup "espeakup-$VER" build \
-			--prefix=/usr \
-			--libexecdir=lib \
-			--sbindir=bin \
-			--buildtype=plain \
-			--wrap-mode=nodownload \
-			-Db_pie=true \
-			-Dsystemd=enabled \
-			-Dman=disabled
-		meson compile -C build -j"$(nproc)"
-	]],
-		opts
-	)
+	meson.setup(src, "build", { "-Dsystemd=enabled", "-Dman=enabled" })
+	meson.compile("build")
 end
 
 function package()
 	-- espeakup.service loads the speakup_soft kernel module and is wanted
 	-- by sound.target, so once enabled it starts with the first sound card.
-	cmd([[meson install -C build --destdir "$ROOT"]], opts)
-
-	local src = "espeakup-" .. version
+	meson.install("build")
 	zdoc(src .. "/README.md")
 	zlicense(src .. "/COPYING")
 end
 
 function test()
-	-- Upstream has no test suite; espeakup itself needs /dev/softsynth.
-	cmd(
+	-- espeakup itself needs /dev/softsynth (speakup): its version and
+	-- options, and its unit.
+	sh.run(
 		[[
 		"$ROOT/usr/bin/espeakup" --version | grep -F "$VER"
-		test -f "$ROOT/usr/lib/systemd/system/espeakup.service"
-		grep -q '^ExecStart=/usr/bin/espeakup ' \
-			"$ROOT/usr/lib/systemd/system/espeakup.service"
+		"$ROOT/usr/bin/espeakup" --help 2>&1 | grep -q -- '--default-voice'
+		test -s "$ROOT/usr/share/man/man8/espeakup.8"
+		grep -q '^ExecStart=/usr/bin/espeakup ' "$ROOT/usr/lib/systemd/system/espeakup.service"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end

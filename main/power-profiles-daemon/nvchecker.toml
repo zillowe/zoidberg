@@ -1,0 +1,6 @@
+# Upstream releases (tags on freedesktop.org GitLab).
+[power-profiles-daemon]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "upower/power-profiles-daemon"
+use_max_tag = true
