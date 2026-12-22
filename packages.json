@@ -3158,7 +3158,7 @@
       "repo_type": "official",
       "version": "2.1.28",
       "epoch": 0,
-      "revision": "2",
+      "revision": "4",
       "description": "Cyrus Simple Authentication Service Layer (SASL) library",
       "scope": "system",
       "scopes": [
@@ -3189,10 +3189,12 @@
               "zoi:@core/libtool",
               "zoi:@core/libxcrypt",
               "zoi:@core/make",
+              "zoi:@core/mariadb-connector-c",
               "zoi:@core/openssl",
               "zoi:@core/pam",
               "zoi:@core/patch",
               "zoi:@core/pkgconf",
+              "zoi:@core/postgresql:libs",
               "zoi:@core/sqlite",
               "zoi:@core/tar"
             ]
@@ -4233,6 +4235,69 @@
       "maintainer": "Zillowe Foundation",
       "author": "Internet Assigned Numbers Authority (IANA)"
     },
+    "@core/docbook-dsssl": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.79",
+      "epoch": 0,
+      "revision": "1",
+      "description": "DSSSL Stylesheets for DocBook",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/sgml-common"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash",
+              "zoi:@core/bzip2",
+              "zoi:@core/make",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/docbook-sgml",
+          "zoi:@core/openjade",
+          "zoi:@core/opensp"
+        ]
+      },
+      "license": "LicenseRef-docbook-dsssl",
+      "website": "https://docbook.sourceforge.net/",
+      "tags": [
+        "sgml",
+        "docbook",
+        "dsssl",
+        "documentation"
+      ],
+      "bins": [
+        "collateindex.pl"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Norman Walsh and the DocBook Open Repository team",
+      "compat": {
+        "hints": {
+          "apt": "docbook-dsssl",
+          "dnf": "docbook-style-dsssl",
+          "pacman": "docbook-dsssl"
+        }
+      }
+    },
     "@core/docbook-sgml": {
       "repo": "core",
       "repo_type": "official",
@@ -4335,6 +4400,99 @@
         "hints": {
           "dnf": "docbook-dtds",
           "pacman": "docbook-sgml31"
+        }
+      }
+    },
+    "@core/docbook-utils": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.6.15",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Shell scripts to manage DocBook documents",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/docbook-dsssl",
+          "zoi:@core/docbook-sgml31",
+          "zoi:@core/openjade",
+          "zoi:@core/opensp",
+          "zoi:@core/sgml-common",
+          "zoi:@core/lynx: for conversion to text",
+          "zoi:@core/perl/sgmls: for conversion to man and texinfo"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/make",
+              "zoi:@core/patch",
+              "zoi:@core/perl/sgmls",
+              "zoi:@core/tar",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/docbook-sgml",
+          "zoi:@core/lynx",
+          "zoi:@core/perl/sgmls"
+        ]
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://github.com/devexp-db/docbook-utils",
+      "git": "https://github.com/devexp-db/docbook-utils",
+      "tags": [
+        "sgml",
+        "docbook",
+        "documentation",
+        "cli"
+      ],
+      "bins": [
+        "db2dvi",
+        "db2html",
+        "db2man",
+        "db2pdf",
+        "db2ps",
+        "db2rtf",
+        "db2tex",
+        "db2texi",
+        "db2txt",
+        "docbook2dvi",
+        "docbook2html",
+        "docbook2man",
+        "docbook2pdf",
+        "docbook2ps",
+        "docbook2rtf",
+        "docbook2tex",
+        "docbook2texi",
+        "docbook2txt",
+        "jw",
+        "sgmldiff"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Eric Bischoff, Jochem Huhmann, Tim Waugh and the docbook-utils contributors",
+      "compat": {
+        "commands": [
+          "docbook2man"
+        ],
+        "hints": {
+          "apt": "docbook-utils",
+          "dnf": "docbook-utils",
+          "pacman": "docbook-utils"
         }
       }
     },
@@ -7092,6 +7250,78 @@
         }
       }
     },
+    "@core/gi-docgen": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2026.1",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Documentation generator for GObject-based libraries",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/jinja2",
+          "zoi:@core/python/markdown",
+          "zoi:@core/python/markupsafe",
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/pygments",
+          "zoi:@core/python/typogrify",
+          "zoi:@main/graphviz:class hierarchy graphs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0 OR GPL-3.0-or-later",
+      "website": "https://gnome.pages.gitlab.gnome.org/gi-docgen/",
+      "git": "https://gitlab.gnome.org/GNOME/gi-docgen",
+      "tags": [
+        "python",
+        "documentation",
+        "gnome",
+        "devel"
+      ],
+      "bins": [
+        "gi-docgen"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Emmanuele Bassi and the gi-docgen contributors",
+      "compat": {
+        "commands": [
+          "gi-docgen"
+        ],
+        "hints": {
+          "apt": "gi-docgen",
+          "dnf": "gi-docgen",
+          "pacman": "gi-docgen"
+        }
+      }
+    },
     "@core/giflib": {
       "repo": "core",
       "repo_type": "official",
@@ -7473,6 +7703,79 @@
           "dnf": "glibc",
           "pacman": "glibc",
           "zypper": "glibc"
+        }
+      }
+    },
+    "@core/glslang": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.4.341.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "OpenGL and OpenGL ES shader front end and validator",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/spirv-tools"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash",
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/ninja",
+              "zoi:@core/python",
+              "zoi:@core/spirv-headers",
+              "zoi:@core/spirv-tools"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/KhronosGroup/glslang",
+      "git": "https://github.com/KhronosGroup/glslang",
+      "tags": [
+        "c++",
+        "library",
+        "cli",
+        "glsl",
+        "spirv",
+        "vulkan",
+        "graphics"
+      ],
+      "bins": [
+        "glslang",
+        "glslangValidator",
+        "spirv-remap"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Khronos Group",
+      "compat": {
+        "commands": [
+          "glslangValidator"
+        ],
+        "hints": {
+          "apt": "glslang-tools",
+          "dnf": "glslang",
+          "pacman": "glslang"
         }
       }
     },
@@ -11715,6 +12018,82 @@
           "pacman": "libevent"
         },
         "private": true
+      }
+    },
+    "@core/libfabric": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.7.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Open Fabrics Interfaces: a portable API to high-performance networks",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/libnl",
+              "zoi:@core/make",
+              "zoi:@core/numactl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rdma-core:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-2-Clause OR GPL-2.0-only",
+      "website": "https://ofiwg.github.io/libfabric/",
+      "git": "https://github.com/ofiwg/libfabric",
+      "tags": [
+        "c",
+        "library",
+        "networking",
+        "hpc"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "libs": [],
+        "main": [
+          "fi_info",
+          "fi_pingpong",
+          "fi_strerror"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The OpenFabrics Interfaces Working Group",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libfabric.so.1"
+          ],
+          "hints": {
+            "apt": "libfabric1",
+            "dnf": "libfabric",
+            "pacman": "libfabric"
+          }
+        }
       }
     },
     "@core/libffi": {
@@ -20638,6 +21017,75 @@
         }
       }
     },
+    "@core/openpmix": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "5.0.12",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Reference implementation of the Process Management Interface for Exascale (PMIx)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/hwloc:dev",
+              "zoi:@core/libevent",
+              "zoi:@core/make",
+              "zoi:@core/munge",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://openpmix.github.io/",
+      "git": "https://github.com/openpmix/openpmix",
+      "tags": [
+        "c",
+        "library",
+        "hpc"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The OpenPMIx project",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libpmix.so.2"
+          ],
+          "hints": {
+            "apt": "libpmix2t64",
+            "dnf": "pmix",
+            "pacman": "openpmix"
+          }
+        }
+      }
+    },
     "@core/opensp": {
       "repo": "core",
       "repo_type": "official",
@@ -26339,6 +26787,66 @@
         }
       }
     },
+    "@core/python/dogpile-cache": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.5.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A caching front-end based on the Dogpile lock",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/decorator",
+          "zoi:@core/python/stevedore"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://dogpilecache.sqlalchemy.org/",
+      "git": "https://github.com/sqlalchemy/dogpile.cache",
+      "tags": [
+        "python",
+        "library",
+        "cache"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Mike Bayer",
+      "compat": {
+        "hints": {
+          "apt": "python3-dogpile.cache",
+          "dnf": "python3-dogpile-cache",
+          "pacman": "python-dogpile.cache"
+        }
+      }
+    },
     "@core/python/editables": {
       "repo": "core/python",
       "repo_type": "official",
@@ -26385,6 +26893,66 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The editables developers"
+    },
+    "@core/python/execnet": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.1.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Rapid multi-Python deployment",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/hatch-vcs",
+              "zoi:@core/python/hatchling",
+              "zoi:@core/python/installer",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://execnet.readthedocs.io/",
+      "git": "https://github.com/pytest-dev/execnet",
+      "tags": [
+        "python",
+        "library",
+        "distributed"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Holger Krekel and others",
+      "compat": {
+        "hints": {
+          "apt": "python3-execnet",
+          "dnf": "python3-execnet",
+          "pacman": "python-execnet"
+        }
+      }
     },
     "@core/python/fastjsonschema": {
       "repo": "core/python",
@@ -26654,6 +27222,132 @@
         "hints": {
           "dnf": "python3-hatchling",
           "pacman": "python-hatchling"
+        }
+      }
+    },
+    "@core/python/hyperlink": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "21.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A featureful, immutable, and correct URL for Python",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/idna"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://github.com/python-hyper/hyperlink",
+      "git": "https://github.com/python-hyper/hyperlink",
+      "tags": [
+        "python",
+        "library",
+        "url"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Mahmoud Hashemi and Glyph Lefkowitz",
+      "compat": {
+        "hints": {
+          "apt": "python3-hyperlink",
+          "dnf": "python3-hyperlink",
+          "pacman": "python-hyperlink"
+        }
+      }
+    },
+    "@core/python/hypothesis": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "6.151.12",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library for property-based testing",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/sortedcontainers",
+          "zoi:@core/python/pytest: the pytest plugin"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "MPL-2.0",
+      "website": "https://hypothesis.works/",
+      "git": "https://github.com/HypothesisWorks/hypothesis",
+      "tags": [
+        "python",
+        "library",
+        "testing"
+      ],
+      "bins": [
+        "hypothesis"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "David R. MacIver and the Hypothesis contributors",
+      "compat": {
+        "hints": {
+          "apt": "python3-hypothesis",
+          "dnf": "python3-hypothesis",
+          "pacman": "python-hypothesis"
         }
       }
     },
@@ -27797,6 +28491,66 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The mdurl developers"
+    },
+    "@core/python/mock": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "5.2.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Rolling backport of unittest.mock for all Pythons",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "BSD-2-Clause",
+      "website": "https://mock.readthedocs.io/",
+      "git": "https://github.com/testing-cabal/mock",
+      "tags": [
+        "python",
+        "library",
+        "testing"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Testing Cabal",
+      "compat": {
+        "hints": {
+          "apt": "python3-mock",
+          "dnf": "python3-mock",
+          "pacman": "python-mock"
+        }
+      }
     },
     "@core/python/more-itertools": {
       "repo": "core/python",
@@ -28998,6 +29752,59 @@
       "maintainer": "Zillowe Foundation",
       "author": "The pyproject_hooks developers"
     },
+    "@core/python/pyproject-metadata": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.12.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "PEP 621 metadata parsing",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/packaging"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/flit-core",
+              "zoi:@core/python/installer",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://pep621.readthedocs.io/",
+      "git": "https://github.com/pypa/pyproject-metadata",
+      "tags": [
+        "python",
+        "library",
+        "packaging"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Filipe Laíns and the pyproject-metadata contributors"
+    },
     "@core/python/pyserial": {
       "repo": "core/python",
       "repo_type": "official",
@@ -29136,6 +29943,68 @@
           "apt": "python3-pytest",
           "dnf": "python3-pytest",
           "pacman": "python-pytest"
+        }
+      }
+    },
+    "@core/python/pytest-xdist": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "3.9.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "pytest xdist plugin for distributed testing",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/execnet",
+          "zoi:@core/python/pluggy",
+          "zoi:@core/python/pytest"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/setuptools-scm",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://pytest-xdist.readthedocs.io/",
+      "git": "https://github.com/pytest-dev/pytest-xdist",
+      "tags": [
+        "python",
+        "library",
+        "testing"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The pytest-dev team",
+      "compat": {
+        "hints": {
+          "apt": "python3-pytest-xdist",
+          "dnf": "python3-pytest-xdist",
+          "pacman": "python-pytest-xdist"
         }
       }
     },
@@ -30611,6 +31480,67 @@
       "maintainer": "Zillowe Foundation",
       "author": "The sphinxcontrib-serializinghtml developers"
     },
+    "@core/python/stevedore": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "5.7.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Manage dynamic plugins for Python applications",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/pbr",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "Apache-2.0",
+      "website": "https://docs.openstack.org/stevedore/",
+      "git": "https://opendev.org/openstack/stevedore",
+      "tags": [
+        "python",
+        "library",
+        "plugins"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "OpenStack",
+      "compat": {
+        "hints": {
+          "apt": "python3-stevedore",
+          "dnf": "python3-stevedore",
+          "pacman": "python-stevedore"
+        }
+      }
+    },
     "@core/python/tomlkit": {
       "repo": "core/python",
       "repo_type": "official",
@@ -30717,6 +31647,84 @@
         }
       }
     },
+    "@core/python/twisted": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "26.10.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "An asynchronous networking framework written in Python",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/attrs",
+          "zoi:@core/python/automat",
+          "zoi:@core/python/constantly",
+          "zoi:@core/python/hyperlink",
+          "zoi:@core/python/incremental",
+          "zoi:@core/python/typing-extensions",
+          "zoi:@core/python/zope-interface"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/hatch-fancy-pypi-readme",
+              "zoi:@core/python/hatchling",
+              "zoi:@core/python/incremental",
+              "zoi:@core/python/installer",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://twisted.org/",
+      "git": "https://github.com/twisted/twisted",
+      "tags": [
+        "python",
+        "library",
+        "networking",
+        "async"
+      ],
+      "bins": [
+        "cftp",
+        "ckeygen",
+        "conch",
+        "mailmail",
+        "pyhtmlizer",
+        "tkconch",
+        "trial",
+        "twist",
+        "twistd"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Twisted Matrix Laboratories",
+      "compat": {
+        "hints": {
+          "apt": "python3-twisted",
+          "dnf": "python3-twisted",
+          "pacman": "python-twisted"
+        }
+      }
+    },
     "@core/python/typing-extensions": {
       "repo": "core/python",
       "repo_type": "official",
@@ -30763,6 +31771,67 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The typing_extensions developers"
+    },
+    "@core/python/typogrify": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "2.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Filters to make caring about typography on the web a bit easier",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/smartypants"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/hatchling",
+              "zoi:@core/python/installer",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/justinmayer/typogrify",
+      "git": "https://github.com/justinmayer/typogrify",
+      "tags": [
+        "python",
+        "library",
+        "typography",
+        "text"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Christian Metts and Justin Mayer",
+      "compat": {
+        "hints": {
+          "apt": "python3-typogrify",
+          "dnf": "python3-typogrify",
+          "pacman": "python-typogrify"
+        }
+      }
     },
     "@core/python/urllib3": {
       "repo": "core/python",
@@ -34552,6 +35621,84 @@
         }
       }
     },
+    "@core/ucx": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.20.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Unified Communication X: a communication framework for high-performance computing",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/binutils",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/numactl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rdma-core:dev",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://openucx.org/",
+      "git": "https://github.com/openucx/ucx",
+      "tags": [
+        "c",
+        "library",
+        "networking",
+        "hpc"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "libs": [],
+        "main": [
+          "ucx_info",
+          "ucx_perftest",
+          "ucx_read_profile"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The UCX project (UCF Consortium)",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libucp.so.0"
+          ],
+          "hints": {
+            "apt": "libucx0",
+            "dnf": "ucx",
+            "pacman": "openucx"
+          }
+        }
+      }
+    },
     "@core/unibilium": {
       "repo": "core",
       "repo_type": "official",
@@ -36216,6 +37363,57 @@
         }
       }
     },
+    "@core/xorg/xorgproto": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "2026.1",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Combined X.Org X11 protocol headers",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/python",
+              "zoi:@main/python/libevdev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-2-Clause AND HPND AND HPND-sell-variant AND ICU AND MIT AND MIT-open-group AND SGI-B-2.0 AND SMLNJ AND X11 AND X11-distribute-modifications-variant",
+      "website": "https://gitlab.freedesktop.org/xorg/proto/xorgproto",
+      "git": "https://gitlab.freedesktop.org/xorg/proto/xorgproto",
+      "tags": [
+        "c",
+        "headers",
+        "x11",
+        "xorg",
+        "protocol"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation"
+    },
     "@core/xorg/xtrans": {
       "repo": "core/xorg",
       "repo_type": "official",
@@ -37597,6 +38795,87 @@
             "apt": "libapr1t64",
             "dnf": "apr",
             "pacman": "apr"
+          }
+        }
+      }
+    },
+    "@main/apr-util": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.6.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The Apache Portable Runtime utility library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/db",
+              "zoi:@core/expat",
+              "zoi:@core/gcc",
+              "zoi:@core/gdbm",
+              "zoi:@core/libxcrypt",
+              "zoi:@core/make",
+              "zoi:@core/mariadb-connector-c",
+              "zoi:@core/nss",
+              "zoi:@core/openldap",
+              "zoi:@core/openssl",
+              "zoi:@core/patch",
+              "zoi:@core/postgresql",
+              "zoi:@core/python",
+              "zoi:@core/sqlite",
+              "zoi:@core/unixodbc",
+              "zoi:@main/apr:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0",
+      "website": "https://apr.apache.org/",
+      "git": "https://github.com/apache/apr-util",
+      "tags": [
+        "c",
+        "library",
+        "apache"
+      ],
+      "sub_bins": {
+        "dev": [
+          "apu-1-config"
+        ],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Apache Software Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libaprutil-1.so.0"
+          ],
+          "hints": {
+            "apt": "libaprutil1t64",
+            "dnf": "apr-util",
+            "pacman": "apr-util"
           }
         }
       }
@@ -39439,6 +40718,80 @@
       "maintainer": "Zillowe Foundation",
       "author": "The Neovim contributors"
     },
+    "@main/pandoc": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.14",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Conversion between markup and document formats",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/gmp",
+          "zoi:@core/libffi",
+          "zoi:@core/numactl",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/zlib",
+              "zoi:@main/cabal-install",
+              "zoi:@main/ghc"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/curl",
+          "zoi:@core/unzip"
+        ]
+      },
+      "license": "GPL-2.0-or-later AND GPL-2.0-only AND BSD-3-Clause AND BSD-2-Clause AND MIT AND ISC AND Apache-2.0",
+      "website": "https://pandoc.org/",
+      "git": "https://github.com/jgm/pandoc",
+      "tags": [
+        "markdown",
+        "converter",
+        "documentation",
+        "haskell",
+        "cli"
+      ],
+      "bins": [
+        "pandoc",
+        "pandoc-lua",
+        "pandoc-server"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "John MacFarlane and the pandoc contributors",
+      "compat": {
+        "commands": [
+          "pandoc"
+        ],
+        "hints": {
+          "apt": "pandoc",
+          "dnf": "pandoc",
+          "pacman": "pandoc-cli"
+        }
+      }
+    },
     "@main/pass": {
       "repo": "main",
       "repo_type": "official",
@@ -39567,6 +40920,81 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Zoltan Kochan and the pnpm contributors"
+    },
+    "@main/protobuf": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "37.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Protocol Buffers - Google's data interchange format",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev",
+        "editors"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gtest:dev",
+              "zoi:@core/ninja",
+              "zoi:@core/patch",
+              "zoi:@core/zlib",
+              "zoi:@main/abseil-cpp:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://protobuf.dev/",
+      "git": "https://github.com/protocolbuffers/protobuf",
+      "tags": [
+        "c++",
+        "library",
+        "serialization",
+        "compiler"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "editors": [],
+        "main": [
+          "protoc"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Google LLC and the Protocol Buffers contributors",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "protoc"
+          ],
+          "hints": {
+            "apt": "protobuf-compiler",
+            "dnf": "protobuf",
+            "pacman": "protobuf"
+          }
+        }
+      }
     },
     "@main/publicsuffix-list": {
       "repo": "main",
@@ -40261,6 +41689,67 @@
       "maintainer": "Zillowe Foundation",
       "author": "Jani Nikula and the Hawkmoth contributors"
     },
+    "@main/python/sphinx-theme-builder": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "0.3.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python build backend for Sphinx themes",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/pyproject-metadata",
+          "zoi:@core/python/setuptools",
+          "zoi:@main/python/diagnostic",
+          "zoi:@main/python/nodeenv",
+          "zoi:@main/python/rich"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/flit-core",
+              "zoi:@core/python/installer"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://sphinx-theme-builder.readthedocs.io/",
+      "git": "https://github.com/pradyunsg/sphinx-theme-builder",
+      "tags": [
+        "python",
+        "documentation",
+        "sphinx",
+        "build"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Pradyun Gedam",
+      "compat": {
+        "hints": {
+          "dnf": "python3-sphinx-theme-builder",
+          "pacman": "python-sphinx-theme-builder"
+        }
+      }
+    },
     "@main/ripgrep": {
       "repo": "main",
       "repo_type": "official",
@@ -40858,6 +42347,81 @@
           "apt": "shared-mime-info",
           "dnf": "shared-mime-info",
           "pacman": "shared-mime-info"
+        }
+      }
+    },
+    "@main/spirv-llvm-translator": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "23.1.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "LLVM <-> SPIR-V converter for compilers targeting SPIR-V",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/llvm:libs",
+          "zoi:@core/spirv-tools"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/llvm",
+              "zoi:@core/llvm:libs",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/spirv-headers",
+              "zoi:@core/spirv-tools"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/llvm:clang",
+          "zoi:@core/llvm:lit",
+          "zoi:@core/python"
+        ]
+      },
+      "license": "NCSA",
+      "website": "https://github.com/KhronosGroup/SPIRV-LLVM-Translator",
+      "git": "https://github.com/KhronosGroup/SPIRV-LLVM-Translator",
+      "tags": [
+        "c++",
+        "library",
+        "cli",
+        "llvm",
+        "spirv",
+        "opencl"
+      ],
+      "bins": [
+        "llvm-spirv"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Khronos Group",
+      "compat": {
+        "commands": [
+          "llvm-spirv"
+        ],
+        "hints": {
+          "dnf": "spirv-llvm-translator",
+          "pacman": "spirv-llvm-translator"
         }
       }
     },
