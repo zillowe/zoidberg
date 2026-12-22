@@ -1,0 +1,5 @@
+# Upstream releases (David Robillard's download directory).
+[sratom]
+source = "regex"
+url = "https://download.drobilla.net/"
+regex = 'sratom-([\d.]+)\.tar\.xz'

@@ -13,15 +13,15 @@ local sha512 =
 -- files/parlex.py is a distribution class like Arch Linux's but installing
 -- packages with Zoi, Parlex joins the Arch family (whose modules apply),
 -- and cloud.cfg is rendered from Arch's template naming it. With Rocky
--- Linux's /run/cloud-init tmpfiles rule. Upstream's tests need pytest and
--- its plugins, which Zoidberg does not package yet; test() checks the
--- program, its schema validation and the Parlex class.
+-- Linux's /run/cloud-init tmpfiles rule. test() runs upstream's unit tests
+-- as Arch Linux's check does, then checks the program, its schema
+-- validation and the Parlex class.
 
 metadata({
 	name = "cloud-init",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Cloud instance initialisation: users, SSH keys, packages and disks from the cloud's metadata",
 	website = "https://cloud-init.io/",
 	git = "https://github.com/canonical/cloud-init",
@@ -111,6 +111,19 @@ dependencies({
 			"zoi:@core/cloud-guest-utils: growpart, which grows the root partition to fill the disk",
 		},
 	},
+	-- Arch Linux's checkdepends.
+	test = {
+		required = {
+			"zoi:@core/python/referencing",
+			"zoi:@core/procps-ng",
+			"zoi:@core/python/httpretty",
+			"zoi:@core/python/passlib",
+			"zoi:@core/python/pyfakefs",
+			"zoi:@core/python/pytest",
+			"zoi:@core/python/pytest-mock",
+			"zoi:@core/python/responses",
+		},
+	},
 })
 
 local src = "cloud-init-" .. version
@@ -167,6 +180,22 @@ function package()
 end
 
 function test()
+	-- Upstream's unit tests with Arch Linux's deselections (no
+	-- /etc/ca-certificates.conf, WSL and netplan cases).
+	sh.run(
+		[[
+		cd "$SRC"
+		python3 -m pytest -p no:cacheprovider \
+			--deselect tests/unittests/config/test_cc_ca_certs.py::TestRemoveDefaultCaCerts::test_commands \
+			--deselect tests/unittests/test_ds_identify.py::TestWSL::test_empty_cloudinitdir \
+			--deselect tests/unittests/test_ds_identify.py::TestWSL::test_found_via_userdata \
+			--deselect tests/unittests/config/test_schema.py::TestNetplanValidateNetworkSchema::test_network_config_schema_validation_false_when_skipped \
+			--deselect 'tests/unittests/config/test_schema.py::TestNetworkSchema::test_network_schema[net_v2_complex_example]' \
+			--deselect 'tests/unittests/config/test_schema.py::TestNetworkSchema::test_network_schema[net_v2_invalid_config]' \
+			--deselect 'tests/unittests/config/test_schema.py::TestNetworkSchema::test_network_schema[net_v2_skipped]'
+	]],
+		{ SRC = src }
+	)
 	sh.run(
 		[[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
