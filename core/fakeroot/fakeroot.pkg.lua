@@ -147,11 +147,11 @@ PERL
 	)
 	sh.run(
 		[[
-		lib="$ROOT/usr/lib/libfakeroot/libfakeroot-sysv.so"
+		lib="$ROOT/usr/lib/libfakeroot/libfakeroot.so"
 		test -f "$lib"
 		"$ROOT/usr/bin/fakeroot" --version | grep -F "$VER"
 		w="$(mktemp -d "$PWD/fakeroot-test.XXXXXX")"
-		out="$("$ROOT/usr/bin/fakeroot" -l "$lib" -f "$ROOT/usr/bin/faked-sysv" -- \
+		out="$("$ROOT/usr/bin/fakeroot" -l "$lib" -f "$ROOT/usr/bin/faked" -- \
 			sh -c 'touch "$1/f" && chown 1234:4321 "$1/f" && echo "$(id -u) $(stat -c %u:%g "$1/f")"' _ "$w")"
 		test "$out" = "0 1234:4321"
 		test "$(stat -c %u "$w/f")" = "$(id -u)"
