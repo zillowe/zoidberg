@@ -175,7 +175,9 @@ SGML
 (element doc (make element gi: "zoi" (process-children)))
 DSL
 		"$ROOT/usr/bin/openjade" -t sgml -d style.dsl doc.sgml > out.sgml
-		grep -qF '<zoi>Parlex</zoi>' out.sgml
+		cat out.sgml
+		# It breaks lines inside tags: "<zoi", then ">".
+		tr -d '\n' < out.sgml | grep -qF '<zoi>Parlex</zoi>'
 		test "$(readlink "$ROOT/usr/bin/jade")" = openjade
 		cd - >/dev/null
 		rm -rf "$w"
