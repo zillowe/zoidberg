@@ -1,0 +1,7 @@
+# Upstream releases (GitHub release tags, as v1.2.1).
+[kde-kdsingleapplication]
+source = "github"
+github = "KDAB/KDSingleApplication"
+use_max_tag = true
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags); keep in step with @core/cmake.
+[kde-cmake-gui]
+source = "github"
+github = "Kitware/CMake"
+use_max_tag = true
+prefix = "v"
+exclude_regex = ".*-rc.*"
