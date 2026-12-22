@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "3.1.6"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "bddd5e142f1462426c57b2efafdfafdfc6b66de257668707940896feae71eabdf19e0b6e34ef49b965153baf9b1eb59bb5a97349bb287ea0921dd2a751e967ab"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -53,39 +55,44 @@ dependencies({
 			"zoi:@core/python/markupsafe",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/markupsafe",
+		},
+	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "jinja2-" .. version } }
+local src = "jinja2-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("jinja2-" .. version .. "/LICENSE.txt")
+	python.install(src)
+	zlicense(src .. "/LICENSE.txt")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/jinja2-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and a template rendered with autoescaping, a loop
+	-- and a filter.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('jinja2') == sys.argv[1], version('jinja2')
+from jinja2 import Environment
+env = Environment(autoescape=True)
+t = env.from_string("{% for x in items %}<{{ x|upper }}>{% endfor %}{{ html }}")
+out = t.render(items=["zoi", "berg"], html="<b>")
+assert out == "<ZOI><BERG>&lt;b&gt;", out
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

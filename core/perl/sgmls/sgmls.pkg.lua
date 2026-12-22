@@ -7,7 +7,7 @@ metadata({
 	name = "sgmls",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "A perl5 class library for parsing the output from James Clark's SGMLS and NSGMLS parsers",
 	website = "https://metacpan.org/dist/SGMLSpm",
 	license = "GPL-2.0-only",

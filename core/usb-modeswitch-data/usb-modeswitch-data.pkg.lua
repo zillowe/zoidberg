@@ -12,7 +12,7 @@ metadata({
 	name = "usb-modeswitch-data",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Device database and udev rules for usb_modeswitch",
 	website = "https://www.draisberghof.de/usb_modeswitch/",
 	license = "GPL-2.0-or-later",

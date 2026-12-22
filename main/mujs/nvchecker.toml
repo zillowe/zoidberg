@@ -1,0 +1,5 @@
+# Upstream releases (the download page).
+[mujs]
+source = "regex"
+url = "https://mujs.com/downloads/"
+regex = 'mujs-([\d.]+)\.tar\.gz'

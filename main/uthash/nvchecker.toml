@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[uthash]
+source = "github"
+github = "troydhanson/uthash"
+use_max_tag = true
+prefix = "v"

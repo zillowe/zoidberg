@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags nX.Y.Z.W).
+[ffnvcodec-headers]
+source = "github"
+github = "FFmpeg/nv-codec-headers"
+use_max_tag = true
+include_regex = '^n\d+\.\d+\.\d+\.\d+$'
+prefix = "n"

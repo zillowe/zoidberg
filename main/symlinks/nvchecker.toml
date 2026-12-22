@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[symlinks]
+source = "git"
+git = "https://github.com/brandt/symlinks.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

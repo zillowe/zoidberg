@@ -1,0 +1,5 @@
+# Upstream releases (dbmx.net download directory).
+[kyotocabinet]
+source = "regex"
+url = "https://dbmx.net/kyotocabinet/pkg/"
+regex = 'kyotocabinet-([\d.]+)\.tar\.gz'

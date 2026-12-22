@@ -7,7 +7,7 @@ metadata({
 	name = "mandoc",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A suite of tools compiling mdoc and man",
 	website = "https://mandoc.bsd.lv",
@@ -48,6 +48,8 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/less",
 					"zoi:@core/make",
+					-- upstream's regression suite, run by test()
+					"zoi:@core/perl",
 					"zoi:@core/zlib",
 				},
 			},
@@ -92,6 +94,9 @@ function build()
 	cmd(
 		[[
 		cd "mandoc-$VER"
+		# As Arch Linux: configure resets CFLAGS and LDFLAGS and reads them
+		# only from configure.local, so the build's flags are added there.
+		printf "CFLAGS='%s'\nLDFLAGS='%s'\n" "${CFLAGS:-}" "${LDFLAGS:-}" >> configure.local
 		./configure
 		make
 	]],
@@ -117,9 +122,35 @@ function package()
 end
 
 function test()
+	-- Upstream's regression suite (every parser and output mode against
+	-- its expected output); then the staged makewhatis indexes a page in a
+	-- hierarchy of its own, apropos finds it, and mandoc formats and lints
+	-- it.
 	cmd(
 		[[
-		"$ROOT/usr/bin/mandoc" -T ascii "$ROOT/usr/share/man/man1/mandoc.1" | grep -q MANDOC
+		make -C "mandoc-$VER" regress
+		B="$ROOT/usr/bin"
+		"$B/mandoc" -T ascii "$ROOT/usr/share/man/man1/mandoc.1" | grep -q MANDOC
+		test -f "$ROOT/usr/share/man/man7/mandoc_man.7"
+		test -x "$B/msoelim"
+		w="$(mktemp -d "$PWD/mandoc-test.XXXXXX")"
+		mkdir -p "$w/man/man1"
+		cat > "$w/man/man1/zoitest.1" <<'MAN'
+.Dd December 18, 2026
+.Dt ZOITEST 1
+.Os
+.Sh NAME
+.Nm zoitest
+.Nd checks the staged mandoc
+.Sh DESCRIPTION
+Zoidberg was here.
+MAN
+		"$B/mandoc" -T lint -W error "$w/man/man1/zoitest.1"
+		"$B/mandoc" -T ascii "$w/man/man1/zoitest.1" | grep -qF 'Zoidberg was here.'
+		"$B/makewhatis" "$w/man"
+		test -s "$w/man/mandoc.db"
+		"$B/apropos" -M "$w/man" zoitest | grep -qF 'checks the staged mandoc'
+		rm -rf "$w"
 	]],
 		opts
 	)

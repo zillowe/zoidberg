@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[zvbi]
+source = "github"
+github = "zapping-vbi/zvbi"
+use_max_tag = true
+prefix = "v"

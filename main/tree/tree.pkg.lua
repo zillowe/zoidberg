@@ -8,7 +8,7 @@ metadata({
 	name = "tree",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "A directory listing program displaying a depth indented list of files",
 	website = "https://oldmanprogrammer.net/source.php?dir=projects/tree",

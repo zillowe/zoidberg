@@ -95,9 +95,39 @@ function package()
 end
 
 function test()
+	-- The staged nasm assembles a program (a system call writing a string,
+	-- then exiting with a status), which ld links and which runs; and it
+	-- lists the instruction encodings it chose.
 	cmd(
 		[[
-		"$ROOT/usr/bin/nasm" -v | grep -F "$VER"
+		N="$ROOT/usr/bin/nasm"
+		"$N" -v | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/nasm-test.XXXXXX")"
+		cat > "$w/t.asm" <<'ASM'
+		bits 64
+		global _start
+		section .rodata
+msg:	db "zoi", 10
+		section .text
+_start:	mov eax, 1
+		mov edi, 1
+		lea rsi, [rel msg]
+		mov edx, 4
+		syscall
+		mov eax, 60
+		mov edi, 42
+		syscall
+ASM
+		"$N" -f elf64 -l "$w/t.lst" "$w/t.asm" -o "$w/t.o"
+		grep -q '0F05 *syscall' "$w/t.lst"
+		ld "$w/t.o" -o "$w/t"
+		set +e
+		out="$("$w/t")"
+		rc=$?
+		set -e
+		test "$out" = zoi
+		test "$rc" = 42
+		rm -rf "$w"
 	]],
 		opts
 	)

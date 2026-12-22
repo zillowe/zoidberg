@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[libsamplerate]
+source = "github"
+github = "libsndfile/libsamplerate"
+use_latest_release = true

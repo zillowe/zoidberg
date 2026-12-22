@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "0.48.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "5890947bc1c4dd02e73f85afddf19122c712d3e5ae67dec96562246e6ac9df7a3380a57c2bb0dde21f103622e8d71e02c36d8ba7bc2fd23c8fdab362a059f653"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -59,39 +61,47 @@ dependencies({
 			"zoi:@core/python/packaging",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/packaging",
+		},
+	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "wheel-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "wheel-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "wheel-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("wheel-" .. version .. "/LICENSE.txt")
+	python.install(src)
+	zlicense(src .. "/LICENSE.txt")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/wheel-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and a wheel written and read back (its RECORD
+	-- added on close).
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('wheel') == sys.argv[1], version('wheel')
+import os, tempfile
+from wheel.wheelfile import WheelFile
+path = os.path.join(tempfile.mkdtemp(), "zoitest-1.0-py3-none-any.whl")
+with WheelFile(path, "w") as wf:
+    wf.writestr("zoitest.py", "VALUE = 42\n")
+with WheelFile(path) as wf:
+    names = wf.namelist()
+assert "zoitest.py" in names and "zoitest-1.0.dist-info/RECORD" in names, names
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

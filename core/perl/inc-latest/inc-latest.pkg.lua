@@ -7,7 +7,7 @@ metadata({
 	name = "inc-latest",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Use modules bundled in inc/ if they are newer than installed ones",
 	website = "https://metacpan.org/dist/inc-latest",
 	license = "Apache-2.0",

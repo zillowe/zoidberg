@@ -1,0 +1,6 @@
+# Upstream is gone; 0.37 is the author's last release. Debian still
+# carries it, so its version is what the check follows.
+[antiword]
+source = "regex"
+url = "https://deb.debian.org/debian/pool/main/a/antiword/"
+regex = 'antiword_([\d.]+)\.orig\.tar\.gz'

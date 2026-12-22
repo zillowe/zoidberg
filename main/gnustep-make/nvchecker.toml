@@ -1,0 +1,7 @@
+# Upstream releases (git tags make-X_Y_Z).
+[gnustep-make]
+source = "git"
+git = "https://github.com/gnustep/tools-make.git"
+include_regex = 'make-\d+_\d+_\d+'
+from_pattern = 'make-(\d+)_(\d+)_(\d+)'
+to_pattern = '\1.\2.\3'

@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "5.2.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "32607af1d41a45d71bf5c9decf25369512eac33640390df9799df274887d0081b99dbc1da55d0e1dface0e89770f03c811a4cef39d35862a01941249a590a0c8"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -64,39 +66,48 @@ dependencies({
 			"zoi:@core/python/sphinx",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/docutils",
+			"zoi:@core/python/jinja2",
+			"zoi:@core/python/markdown-it-py",
+			"zoi:@core/python/mdit-py-plugins",
+			"zoi:@core/python/pyyaml",
+			"zoi:@core/python/sphinx",
+		},
+	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "myst_parser-" .. version } }
+local src = "myst_parser-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("myst_parser-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/myst_parser-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and MyST Markdown rendered to HTML through its
+	-- docutils parser.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('myst-parser') == sys.argv[1], version('myst-parser')
+from docutils.core import publish_string
+from myst_parser.parsers.docutils_ import Parser
+html = publish_string("# Zoi\n\nSome *berg* text.\n", parser=Parser(), writer_name="html5")
+assert b"<em>berg</em>" in html, html
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

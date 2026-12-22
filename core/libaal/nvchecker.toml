@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge's reiser4 project).
+[libaal]
+source = "regex"
+url = "https://sourceforge.net/projects/reiser4/files/reiser4-utils/libaal/"
+regex = 'libaal-(\d+\.\d+\.\d+)\.tar\.gz'

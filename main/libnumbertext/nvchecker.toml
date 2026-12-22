@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[libnumbertext]
+source = "github"
+github = "Numbertext/libnumbertext"
+use_max_tag = true

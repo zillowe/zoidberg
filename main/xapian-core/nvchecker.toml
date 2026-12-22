@@ -1,0 +1,5 @@
+# Upstream releases (the download page).
+[xapian-core]
+source = "regex"
+url = "https://xapian.org/download"
+regex = 'xapian-core-([\d.]+)\.tar\.xz'

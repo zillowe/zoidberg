@@ -7,7 +7,7 @@ metadata({
 	name = "file-listing",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Parse directory listing",
 	website = "https://metacpan.org/dist/File-Listing",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

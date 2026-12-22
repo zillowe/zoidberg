@@ -7,7 +7,7 @@ metadata({
 	name = "zsh",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "A very advanced and programmable command interpreter (shell) for UNIX",
 	website = "https://www.zsh.org/",
@@ -36,6 +36,7 @@ metadata({
 	types = { "source" },
 	backup = {
 		"${usrroot}/etc/zsh/zprofile",
+		"${usrroot}/etc/zsh/zshrc",
 	},
 	tags = { "c", "shell", "zsh" },
 	sources = {
@@ -160,6 +161,8 @@ function package()
 		cd "zsh-$VER"
 		make DESTDIR="$ROOT/" install
 		install -Dm644 "$PKGLUADIR/files/zprofile" "$ROOT/etc/zsh/zprofile"
+		# Loads Zoi's command-not-found handler in interactive shells.
+		install -Dm644 "$PKGLUADIR/files/zshrc" "$ROOT/etc/zsh/zshrc"
 	]],
 		opts
 	)

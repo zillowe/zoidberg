@@ -24,7 +24,7 @@ metadata({
 	name = "dnsmasq",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Lightweight DNS forwarder and DHCP, TFTP and PXE server",
 	website = "https://thekelleys.org.uk/dnsmasq/doc.html",

@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "1.3.3"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "02987f247af2d82729ac4814ef1a58f129496434206f65411e7dcd254a4d4d9e4d90347d70708e5e74b2a735d7995f8334fb124a8e81fcab4a10ed4c193bf29b"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -54,37 +56,37 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "pyproject_hooks-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "pyproject_hooks-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "pyproject_hooks-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("pyproject_hooks-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/pyproject_hooks-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and a build backend's hook called in a
+	-- subprocess (an in-tree backend written by the test).
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('pyproject-hooks') == sys.argv[1], version('pyproject-hooks')
+import os, tempfile
+from pyproject_hooks import BuildBackendHookCaller
+d = tempfile.mkdtemp()
+open(os.path.join(d, "zoibackend.py"), "w").write(
+    "def get_requires_for_build_wheel(config_settings=None):\n    return ['zoi-dep']\n")
+caller = BuildBackendHookCaller(d, "zoibackend", backend_path=["."])
+assert caller.get_requires_for_build_wheel() == ["zoi-dep"]
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

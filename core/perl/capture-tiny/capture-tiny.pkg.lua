@@ -7,7 +7,7 @@ metadata({
 	name = "capture-tiny",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Capture STDOUT and STDERR from Perl, XS or external programs",
 	website = "https://metacpan.org/dist/Capture-Tiny",
 	license = "Apache-2.0",

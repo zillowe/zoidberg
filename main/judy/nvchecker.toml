@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge; 1.0.5 has been the last since 2007).
+[judy]
+source = "sourceforge"
+sourceforge = "judy"

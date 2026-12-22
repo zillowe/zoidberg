@@ -7,7 +7,7 @@ metadata({
 	name = "http-daemon",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "A simple http server class",
 	website = "https://metacpan.org/dist/HTTP-Daemon",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

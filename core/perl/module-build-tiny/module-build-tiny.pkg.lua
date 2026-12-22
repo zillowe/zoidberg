@@ -7,7 +7,7 @@ metadata({
 	name = "module-build-tiny",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "A tiny replacement for Module::Build",
 	website = "https://metacpan.org/dist/Module-Build-Tiny",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

@@ -1,0 +1,5 @@
+# Debian's non-free source (upstream is gone; 2.5 is the last release).
+[unace]
+source = "regex"
+url = "https://ftp.debian.org/debian/pool/non-free/u/unace-nonfree/"
+regex = 'unace-nonfree_([\d.]+)\.orig\.tar'

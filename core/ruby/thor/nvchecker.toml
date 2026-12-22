@@ -1,0 +1,3 @@
+[ruby-thor]
+source = "gems"
+gems = "thor"

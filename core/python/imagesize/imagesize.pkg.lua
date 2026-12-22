@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2.0.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "7a518e6c7b0b36169cc62b5467283ccd02d68537e6572fe6dd37a9ab3f368834dec58f6a25e94ed60fdb6549b26fa454e49ad34738fce2c7d201ae5b4f3e2b63"
 -- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest.
 
@@ -54,39 +56,39 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "imagesize-" .. version } }
+local src = "imagesize-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("imagesize-" .. version .. "/LICENSE.rst")
+	python.install(src)
+	zlicense(src .. "/LICENSE.rst")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/imagesize-"$VER".dist-info/METADATA
+	-- The packaged version, and the sizes read from a PNG and a GIF header.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import imagesize"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('imagesize') == sys.argv[1], version('imagesize')
+import os, struct, tempfile
+import imagesize
+d = tempfile.mkdtemp()
+png = os.path.join(d, "t.png")
+open(png, "wb").write(b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR"
+    + struct.pack(">IIBBBBB", 3, 2, 8, 2, 0, 0, 0) + b"\0" * 4)
+gif = os.path.join(d, "t.gif")
+open(gif, "wb").write(b"GIF89a" + struct.pack("<HH", 5, 7) + b"\0" * 16)
+assert imagesize.get(png) == (3, 2), imagesize.get(png)
+assert imagesize.get(gif) == (5, 7), imagesize.get(gif)
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

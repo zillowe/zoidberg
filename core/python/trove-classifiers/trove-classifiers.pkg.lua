@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2026.9.21.13"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "38cc0c21213a765d32ccf833d16d3056a47a1c9802b3f36ebcff392997106d1707d3dbee84b55b04b65d608c8beb7400ec3e586970b01778871be795207325d6"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -62,37 +64,33 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "trove_classifiers-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "trove_classifiers-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "trove_classifiers-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("trove_classifiers-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/trove_classifiers-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and known classifiers listed, a made-up one not.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('trove-classifiers') == sys.argv[1], version('trove-classifiers')
+from trove_classifiers import classifiers
+assert "License :: OSI Approved :: MIT License" in classifiers
+assert "Programming Language :: Python :: 3" in classifiers
+assert "Zoi :: Not A Classifier" not in classifiers
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

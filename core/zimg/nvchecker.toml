@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags release-X.Y.Z).
+[zimg]
+source = "github"
+github = "sekrit-twc/zimg"
+use_max_tag = true
+include_regex = '^release-\d+\.\d+\.\d+$'
+prefix = "release-"

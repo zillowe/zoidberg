@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "0.17.6"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "b8445aeae85fd517a7ded1772592b51358fc9a71963c5d4e9a36fb33e20e1b37ccd6bd6761b19caa370e6be2756c645cfedc02e4404f98479a4ec2792d12b6a1"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -55,37 +57,33 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "packageurl_python-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "packageurl_python-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "packageurl_python-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("packageurl_python-" .. version .. "/mit.LICENSE")
+	python.install(src)
+	zlicense(src .. "/mit.LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/packageurl_python-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and a package URL (purl) parsed and rebuilt.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('packageurl-python') == sys.argv[1], version('packageurl-python')
+from packageurl import PackageURL
+p = PackageURL.from_string("pkg:pypi/requests@2.34.2?arch=any")
+assert (p.type, p.name, p.version, p.qualifiers) == ("pypi", "requests", "2.34.2", {"arch": "any"})
+assert PackageURL(type="generic", namespace="zoi", name="berg", version="1.0").to_string() == "pkg:generic/zoi/berg@1.0"
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

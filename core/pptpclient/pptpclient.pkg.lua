@@ -8,7 +8,7 @@ metadata({
 	name = "pptpclient",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Client for the proprietary Microsoft Point-to-Point Tunneling Protocol, PPTP.",
 	website = "https://pptpclient.sourceforge.net/",

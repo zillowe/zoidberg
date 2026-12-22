@@ -1,12 +1,17 @@
 local version = ZOI.VERSION or "3.7"
+local sh = REQUIRE("sh")
 -- The hash matches Gentoo's Manifest (sha512).
-local sha512 = "faa8f5975340241b4c4a6ae4b538bf7f88f55b2ab0e97ffeaae9a3a20c40fbf95e8310f69d06963f9fb34c7715e55ecfda039e1391a7a27a0be463ac3a1cc8fb"
+local sha512 =
+	"faa8f5975340241b4c4a6ae4b538bf7f88f55b2ab0e97ffeaae9a3a20c40fbf95e8310f69d06963f9fb34c7715e55ecfda039e1391a7a27a0be463ac3a1cc8fb"
+
+-- As Arch Linux builds it: the programs in /usr/bin. Upstream has no test
+-- suite. Rocky Linux's patches are backports to 3.6, upstream in 3.7.
 
 metadata({
 	name = "dmidecode",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Desktop Management Interface table related utilities",
 	website = "https://www.nongnu.org/dmidecode/",
@@ -71,38 +76,40 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "dmidecode-" .. version
 
 function build()
-	-- As Arch Linux's PKGBUILD (which edits sbin to bin in the Makefile;
-	-- sbindir is set on the command line here instead).
-	cmd([[make -C "dmidecode-$VER" prefix=/usr sbindir=/usr/bin]], opts)
+	-- As Arch Linux (which edits sbin to bin in the Makefile; sbindir is
+	-- set on the command line here instead). The Makefile takes the
+	-- build's CFLAGS and LDFLAGS from the environment.
+	sh.run([[make -C "$SRC" -j"$(nproc)" prefix=/usr sbindir=/usr/bin]], { SRC = src })
 end
 
 function package()
-	cmd(
+	sh.run(
 		[[
-		make -C "dmidecode-$VER" prefix=/usr sbindir=/usr/bin DESTDIR="$ROOT" install
+		make -C "$SRC" prefix=/usr sbindir=/usr/bin DESTDIR="$ROOT" install
 		test ! -e "$ROOT/usr/sbin"
 	]],
-		opts
+		{ SRC = src }
 	)
-
-	zlicense("dmidecode-" .. version .. "/LICENSE")
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	-- Decoding needs the firmware tables (root); --version does not.
-	cmd(
+	-- Decoding needs the firmware tables (root); the programs' versions
+	-- and dmidecode's type keywords do not.
+	sh.run(
 		[[
-		"$ROOT/usr/bin/dmidecode" --version | grep -qxF "$VER"
-		"$ROOT/usr/bin/biosdecode" --version
-		"$ROOT/usr/bin/vpddecode" --version
-		"$ROOT/usr/bin/ownership" --version
+		b="$ROOT/usr/bin"
+		"$b/dmidecode" --version | grep -qxF "$VER"
+		"$b/biosdecode" --version
+		"$b/vpddecode" --version
+		"$b/ownership" --version
+		"$b/dmidecode" --type 2>&1 | grep -qw baseboard
+		test -f "$ROOT/usr/share/man/man8/dmidecode.8"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end

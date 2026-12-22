@@ -1,0 +1,5 @@
+# Upstream releases (RARLAB's source download).
+[unrar]
+source = "regex"
+url = "https://www.rarlab.com/rar_add.htm"
+regex = 'unrarsrc-([\d.]+)\.tar\.gz'

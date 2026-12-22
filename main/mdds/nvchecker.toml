@@ -1,0 +1,7 @@
+# Upstream releases (GitLab tags), held to the 3.x series LibreOffice 26.8
+# builds against (mdds-3.0).
+[mdds]
+source = "gitlab"
+gitlab = "mdds/mdds"
+use_max_tag = true
+include_regex = '^3\.[\d.]+$'

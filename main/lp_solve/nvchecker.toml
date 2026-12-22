@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[lp_solve]
+source = "github"
+github = "lp-solve/lp_solve"
+use_latest_release = true

@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "0.23.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "eb536cdccc72a0ee2f837baface0ed6939b1ec24525110fb09c74676493224fbdd55b129139f73cc0d32491a9a6c846ac88c087ecd9d61173cf77026e9cf1e0d"
 -- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest, and
 -- the file matches the sha256 published by PyPI.
@@ -60,40 +62,34 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "docutils-" .. version } }
+local src = "docutils-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("docutils-" .. version .. "/COPYING.rst")
-	zlicense("docutils-" .. version .. "/licenses/BSD-2-Clause.rst")
+	python.install(src)
+	zlicense(src .. "/COPYING.rst")
+	zlicense(src .. "/licenses/BSD-2-Clause.rst")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/docutils-"$VER".dist-info/METADATA
+	-- The packaged version, and reStructuredText rendered to HTML.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import docutils"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('docutils') == sys.argv[1], version('docutils')
+from docutils.core import publish_string
+html = publish_string("Title\n=====\n\nSome *zoi* text.\n", writer_name="html5")
+assert b"<em>zoi</em>" in html
+assert b"<h1" in html
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

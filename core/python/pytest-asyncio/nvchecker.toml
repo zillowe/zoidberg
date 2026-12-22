@@ -1,0 +1,3 @@
+[python-pytest-asyncio]
+source = "pypi"
+pypi = "pytest-asyncio"

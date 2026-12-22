@@ -1,0 +1,6 @@
+# Releases are tagged v<version>.
+[c-ares]
+source = "github"
+github = "c-ares/c-ares"
+use_latest_release = true
+prefix = "v"

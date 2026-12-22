@@ -1,0 +1,5 @@
+# Upstream releases (libmpeg2 download directory).
+[libmpeg2]
+source = "regex"
+url = "https://libmpeg2.sourceforge.io/files/"
+regex = 'libmpeg2-([\d.]+)\.tar\.gz'

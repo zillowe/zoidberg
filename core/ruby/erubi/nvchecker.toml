@@ -1,0 +1,3 @@
+[ruby-erubi]
+source = "gems"
+gems = "erubi"

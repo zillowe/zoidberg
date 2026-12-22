@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-xcb-util-renderutil]
+source = "regex"
+url = "https://xorg.freedesktop.org/releases/individual/lib/"
+regex = 'xcb-util-renderutil-([\d.]+)\.tar\.xz'

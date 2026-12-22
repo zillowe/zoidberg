@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[libeot]
+source = "github"
+github = "umanwizard/libeot"
+use_max_tag = true
+prefix = "v"

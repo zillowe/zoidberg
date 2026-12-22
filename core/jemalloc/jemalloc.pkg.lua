@@ -1,8 +1,14 @@
 local version = ZOI.VERSION or "5.4.0"
-local sha512 = "a6771bdc3f066fc458d4723cee3018b445b966a96013074b6aa5ee685e9991ca8a20473ee069c9f4b5912b1ed74a705b059f5c19b4e57c3035d428f055b4d7fd"
+local autotools = REQUIRE("autotools")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+local sha512 =
+	"a6771bdc3f066fc458d4723cee3018b445b966a96013074b6aa5ee685e9991ca8a20473ee069c9f4b5912b1ed74a705b059f5c19b4e57c3035d428f055b4d7fd"
 -- Upstream publishes no signature. Arch Linux builds the 5.4.0 git tag; this
 -- is upstream's release tarball of that tag (it adds the VERSION file the
 -- tag's configure reads), pinned by hash. The hash matches Gentoo's Manifest.
+
+-- As Arch Linux builds it (heap profiling on), with upstream's tests.
 
 metadata({
 	name = "jemalloc",
@@ -10,7 +16,7 @@ metadata({
 	version = version,
 	-- As in Arch Linux, whose earlier jemalloc versions had a larger number.
 	epoch = 1,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "General-purpose scalable concurrent malloc implementation",
 	website = "https://jemalloc.net/",
@@ -53,6 +59,7 @@ dependencies({
 			source = {
 				required = {
 					-- autoconf for autoreconf, as Arch Linux runs it
+					"zoi:@core/autoconf",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 				},
@@ -71,43 +78,59 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "jemalloc-" .. version
 
 function prepare()
-	cmd(
-		[[
-		cd "jemalloc-$VER"
-		autoreconf -fi
-	]],
-		opts
-	)
+	once.run("prepared", function()
+		sh.run([[cd "$SRC" && autoreconf -fi]], { SRC = src })
+	end)
 end
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD.
-	cmd(
-		[[
-		cd "jemalloc-$VER"
-		./configure \
-			--enable-prof \
-			--enable-autogen \
-			--disable-static \
-			--prefix=/usr
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	-- Arch Linux's options.
+	autotools.configure(src, { "--enable-prof", "--enable-autogen", "--disable-static" })
+	autotools.make(src)
 end
 
 function package()
-	cmd([[make -C "jemalloc-$VER" DESTDIR="$ROOT" install]], opts)
-
-	zlicense("jemalloc-" .. version .. "/COPYING")
+	autotools.install(src)
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/jemalloc-config" --version]], opts)
+	-- Upstream's unit, integration and stress tests, as Arch Linux runs
+	-- them; then a program allocates through the staged library, which
+	-- reports itself through mallctl, and an unchanged program runs with it
+	-- preloaded.
+	autotools.check(src)
+	sh.run(
+		[[
+		"$ROOT/usr/bin/jemalloc-config" --version | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/jemalloc-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <stdio.h>
+#include <stdlib.h>
+#include <jemalloc/jemalloc.h>
+int main(void)
+{
+	const char *v;
+	size_t len = sizeof(v);
+	void *p = malloc(1 << 20);
+	if (!p || mallctl("version", &v, &len, NULL, 0))
+		return 1;
+	free(p);
+	printf("%.5s\n", v);
+	return 0;
+}
+C
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -ljemalloc
+		test "$(LD_LIBRARY_PATH="$ROOT/usr/lib" ./t)" = "$VER"
+		MALLOC_CONF=stats_print:true LD_PRELOAD="$ROOT/usr/lib/libjemalloc.so.2" /bin/true 2>&1 | grep -q 'jemalloc statistics'
+		cd - >/dev/null
+		rm -rf "$w"
+	]],
+		{ VER = version }
+	)
 	return true
 end

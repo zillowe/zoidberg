@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "5.2.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "fb759a1ff684c2c1d4c23114125f9f83508f2b49701f1e7192ff0cff7db88ec933fc4d7f82bda3e311c23153056244b7d9a7b676a7e8b8831b0ee172642ff51d"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -56,11 +58,19 @@ dependencies({
 			"zoi:@core/python/jaraco.text",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/jaraco.text",
+		},
+	},
 })
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
+local src = "jaraco_collections-" .. version
 
 function prepare()
 	cmd(
@@ -72,32 +82,32 @@ function prepare()
 end
 
 function build()
-	cmd(
-		[[
-		cd "jaraco_collections-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "jaraco_collections-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("jaraco_collections-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/jaraco_collections-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and a case-insensitive dictionary and a range map.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('jaraco.collections') == sys.argv[1], version('jaraco.collections')
+from jaraco.collections import FoldedCaseKeyedDict, RangeMap
+d = FoldedCaseKeyedDict()
+d["Zoi"] = 1
+assert d["zoi"] == 1 and "ZOI" in d
+r = RangeMap({3: "low", 6: "high"})
+assert (r[2], r[4]) == ("low", "high")
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

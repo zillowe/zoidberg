@@ -166,7 +166,10 @@ end
 
 function test()
 	-- The interpreter links liblua statically, so it runs from the staged
-	-- root; the shared libraries are checked for presence.
+	-- root. A program built against the staged headers embeds the shared
+	-- liblua, and again as C++ the shared liblua++ (whose errors are C++
+	-- exceptions): Lua errors are caught by pcall and reported by
+	-- luaL_dostring.
 	cmd(
 		[[
 		"$ROOT/usr/bin/lua" -v | grep -q "Lua $VER"
@@ -177,6 +180,34 @@ function test()
 		rm lua-test.lua lua-test.luac
 		test -e "$ROOT/usr/lib/liblua.so.$VER"
 		test -e "$ROOT/usr/lib/liblua++.so.$VER"
+		grep -qx "Version: $VER" "$ROOT/usr/lib/pkgconfig/lua$FLATMAJOR.pc"
+		w="$(mktemp -d "$PWD/lua-test.XXXXXX")"
+		cat > "$w/t.c" <<'C'
+#include <string.h>
+#include <lua.h>
+#include <lauxlib.h>
+#include <lualib.h>
+int main(void)
+{
+	lua_State *L = luaL_newstate();
+	luaL_openlibs(L);
+	if (luaL_dostring(L, "local ok, e = pcall(error, 'zoi', 0) return (ok and 'no' or e) .. 6 * 7"))
+		return 1;
+	if (strcmp(lua_tostring(L, -1), "zoi42"))
+		return 2;
+	if (luaL_dostring(L, "error('raised')") != LUA_ERRRUN)
+		return 3;
+	lua_close(L);
+	return 0;
+}
+C
+		gcc -I"$ROOT/usr/include" "$w/t.c" -o "$w/c" -L"$ROOT/usr/lib" -llua -lm
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/c"
+		# liblua++'s symbols are C++ ones, so the same program is compiled
+		# as C++ with the plain headers (not lua.hpp's extern "C").
+		g++ -x c++ -I"$ROOT/usr/include" "$w/t.c" -o "$w/cxx" -L"$ROOT/usr/lib" -llua++ -lm
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/cxx"
+		rm -rf "$w"
 	]],
 		opts
 	)

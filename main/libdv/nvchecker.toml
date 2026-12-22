@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge).
+[libdv]
+source = "sourceforge"
+sourceforge = "libdv"

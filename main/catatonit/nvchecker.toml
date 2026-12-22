@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[catatonit]
+source = "github"
+github = "openSUSE/catatonit"
+use_latest_release = true
+prefix = "v"

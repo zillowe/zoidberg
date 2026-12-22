@@ -1,5 +1,7 @@
-local version = ZOI.VERSION or "4.3.0"
-local sha512 = "5ee2ccadf9233a0f9cfc35515a55be1a7cd7d1e125485ec48c170c25695edbc13de52f816609cff5f3ebee615793baeb43de88adf12938eac575aeb7e0630c5c"
+local version = ZOI.VERSION or "4.4.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
+local sha512 = "0049be6c7e513ae2e94ebcb199dee980f27865063eeee74c6e22dfbe94b1642eff83b198f59b1ca6d2fcaa02db9259d3c68c2bbd27ec92398c19e99ee32dab44"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
 
@@ -59,40 +61,43 @@ dependencies({
 			"zoi:@core/python/mdurl",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/mdurl",
+		},
+	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "markdown_it_py-" .. version } }
+local src = "markdown_it_py-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("markdown_it_py-" .. version .. "/LICENSE")
-	zlicense("markdown_it_py-" .. version .. "/LICENSE.markdown-it")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
+	zlicense(src .. "/LICENSE.markdown-it")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/markdown_it_py-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and CommonMark rendered to HTML.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('markdown-it-py') == sys.argv[1], version('markdown-it-py')
+from markdown_it import MarkdownIt
+html = MarkdownIt().render("# Zoi *berg*\n\n- one\n- two\n")
+assert "<h1>Zoi <em>berg</em></h1>" in html, html
+assert html.count("<li>") == 2
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

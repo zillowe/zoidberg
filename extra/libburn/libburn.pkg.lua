@@ -10,7 +10,7 @@ metadata({
 	name = "libburn",
 	repo = "extra",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Library for reading, mastering and writing optical discs",
 	website = "https://dev.lovelyhq.com/libburnia/libburn",

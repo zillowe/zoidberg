@@ -1,0 +1,5 @@
+# Upstream releases (GNU).
+[gengetopt]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/gengetopt/"
+regex = "gengetopt-([\\d.]+)\\.tar\\.xz"

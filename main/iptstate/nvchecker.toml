@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[iptstate]
+source = "git"
+git = "https://github.com/jaymzh/iptstate.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

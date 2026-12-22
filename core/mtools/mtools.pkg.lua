@@ -11,7 +11,7 @@ metadata({
 	version = version,
 	-- As in Arch Linux, whose earlier mtools versions had a larger number.
 	epoch = 1,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A collection of utilities to access MS-DOS disks",
 	website = "https://www.gnu.org/software/mtools/",
@@ -27,6 +27,8 @@ metadata({
 	},
 	bins = {
 		"amuFormat.sh",
+		"floppyd",
+		"floppyd_installtest",
 		"lz",
 		"mattrib",
 		"mbadblocks",
@@ -97,6 +99,9 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/texinfo",
+					-- floppyd
+					"zoi:@core/xorg/libx11:dev",
+					"zoi:@core/xorg/libxau:dev",
 				},
 			},
 		},
@@ -105,6 +110,11 @@ dependencies({
 		required = {
 			"zoi:@core/bash",
 			"zoi:@core/glibc",
+		},
+		-- As Arch Linux: only floppyd links them.
+		optional = {
+			"zoi:@core/xorg/libx11: required by floppyd",
+			"zoi:@core/xorg/libxau: required by floppyd",
 		},
 	},
 })
@@ -124,9 +134,8 @@ function prepare()
 end
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD, except that floppyd (the remote
-	-- floppy daemon) is not built: it needs libX11 and libXau, which
-	-- Zoidberg does not package, so libx11 is not a build dependency.
+	-- Options follow Arch Linux's PKGBUILD, with floppyd (the remote floppy
+	-- daemon, which links libX11 and libXau), named explicitly.
 	cmd(
 		[[
 		cd "mtools-$VER"
@@ -135,7 +144,7 @@ function build()
 			--mandir=/usr/share/man \
 			--infodir=/usr/share/info \
 			--sysconfdir=/etc \
-			--without-x
+			--with-x
 		make -j"$(nproc)"
 	]],
 		opts
@@ -158,12 +167,26 @@ function package()
 end
 
 function test()
+	-- Upstream ships no self-tests. With the shipped mtools.conf (whose
+	-- sample line prepare() comments out, or every command would reject
+	-- it), the staged tools format a FAT image, copy a file into it, list
+	-- it and read it back.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/mtools" --version
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/mformat" --version
+		export MTOOLSRC="$ROOT/etc/mtools.conf"
+		B="$ROOT/usr/bin"
+		"$B/mtools" --version | grep -qF "$VER"
+		readelf -d "$B/floppyd" | grep -q 'NEEDED.*libX11'
+		w="$(mktemp -d "$PWD/mtools-test.XXXXXX")"
+		printf 'Zoidberg was here.\n' > "$w/zoi.txt"
+		"$B/mformat" -i "$w/fat.img" -C -f 1440 -v ZOITEST ::
+		"$B/mcopy" -i "$w/fat.img" "$w/zoi.txt" ::/ZOI.TXT
+		"$B/mdir" -i "$w/fat.img" ::/ | grep -q 'ZOI *TXT'
+		"$B/mlabel" -i "$w/fat.img" -s :: | grep -qF ZOITEST
+		test "$("$B/mtype" -i "$w/fat.img" ::/ZOI.TXT)" = 'Zoidberg was here.'
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

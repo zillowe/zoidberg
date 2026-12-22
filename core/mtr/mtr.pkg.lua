@@ -9,7 +9,7 @@ metadata({
 	name = "mtr",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Combines the functionality of traceroute and ping into one tool (CLI version)",
 	website = "https://www.bitwizard.nl/mtr/",

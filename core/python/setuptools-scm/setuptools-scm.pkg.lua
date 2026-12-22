@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "10.3.4"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "e78e0563aec6b9ae5b1f445cee5515c4db85d9533d720d04a68edb3d1f0399c79ccefff0338a026ca0fb4bc6d4a57d7e22074a4560c875a64ec67f0369f527a0"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -63,39 +65,43 @@ dependencies({
 			"zoi:@core/python/vcs-versioning",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/packaging",
+		},
+	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "setuptools_scm-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "setuptools_scm-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "setuptools_scm-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("setuptools_scm-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/setuptools_scm-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and the version it reports for a project, here
+	-- from the pretend-version override (no repository is needed).
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('setuptools-scm') == sys.argv[1], version('setuptools-scm')
+import os, tempfile
+os.environ["SETUPTOOLS_SCM_PRETEND_VERSION"] = "1.36.1"
+from setuptools_scm import get_version
+assert get_version(root=tempfile.mkdtemp()) == "1.36.1"
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

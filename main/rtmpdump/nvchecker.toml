@@ -1,0 +1,6 @@
+# Upstream tags (git.ffmpeg.org, mirrored on GitHub).
+[rtmpdump]
+source = "github"
+github = "mirror/rtmpdump"
+use_max_tag = true
+prefix = "v"

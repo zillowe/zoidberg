@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "4.1.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "18541ec1a66e2b72d61baed44a90ef13b74e76ed29fecaeeff57cf48309c09daf6c052cc3e973ee33e69c1138dd284cd9d425b34b731280e6b679e43d8e2c945"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -54,39 +56,34 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "roman_numerals-" .. version } }
+local src = "roman_numerals-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("roman_numerals-" .. version .. "/LICENCE.rst")
+	python.install(src)
+	zlicense(src .. "/LICENCE.rst")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/roman_numerals-"$VER".dist-info/METADATA
+	-- The packaged version, and numbers converted to and from Roman
+	-- numerals.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import roman_numerals"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('roman-numerals') == sys.argv[1], version('roman-numerals')
+from roman_numerals import RomanNumeral
+assert RomanNumeral(2026).to_uppercase() == "MMXXVI"
+assert RomanNumeral(42).to_lowercase() == "xlii"
+assert int(RomanNumeral.from_string("XLII")) == 42
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

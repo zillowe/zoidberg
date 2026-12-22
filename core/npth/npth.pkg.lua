@@ -110,6 +110,15 @@ function package()
 end
 
 function test()
-	cmd([[test -e "$ROOT/usr/lib/libnpth.so.0"]], opts)
+	-- Upstream's tests (threads, mutexes, the event loop), as Arch Linux's
+	-- check() runs them; then the staged files.
+	cmd(
+		[[
+		make -C "npth-$VER" check
+		test -e "$ROOT/usr/lib/libnpth.so.0"
+		test -f "$ROOT/usr/include/npth.h"
+	]],
+		opts
+	)
 	return true
 end

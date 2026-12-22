@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "6.2.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "601fe29253a428cc988374db5864d0b7bc7afc401fbf4a435f8f8a4e396b4ec3e779ecd21ffff912aa78b9efe6cd6a016552d5038ca22ecbd122ecf8d64209e3"
 -- Upstream does not sign releases. The hash matches Gentoo's Manifest
 -- for the same GitHub archive.
@@ -65,43 +67,44 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "lxml-lxml-" .. version } }
+local src = "lxml-lxml-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("lxml-lxml-" .. version .. "/LICENSES.txt")
-	zlicense("lxml-lxml-" .. version .. "/LICENSE.txt")
-	zlicense("lxml-lxml-" .. version .. "/doc/licenses/BSD.txt")
-	zlicense("lxml-lxml-" .. version .. "/doc/licenses/elementtree.txt")
-	zlicense("lxml-lxml-" .. version .. "/doc/licenses/GPL.txt")
+	python.install(src)
+	zlicense(src .. "/LICENSES.txt")
+	zlicense(src .. "/LICENSE.txt")
+	zlicense(src .. "/doc/licenses/BSD.txt")
+	zlicense(src .. "/doc/licenses/elementtree.txt")
+	zlicense(src .. "/doc/licenses/GPL.txt")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/lxml-"$VER".dist-info/METADATA
+	-- The packaged version, and the compiled bindings to libxml2 and libxslt:
+	-- XML parsed and queried with XPath, then transformed with XSLT.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import lxml.etree"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('lxml') == sys.argv[1], version('lxml')
+from lxml import etree
+doc = etree.fromstring("<pkgs><pkg name='zoi'/><pkg name='berg'/></pkgs>")
+assert doc.xpath("count(//pkg)") == 2.0
+xslt = etree.XSLT(etree.fromstring(
+    '<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">'
+    '<xsl:template match="/"><names><xsl:for-each select="//pkg">'
+    '<n><xsl:value-of select="@name"/></n></xsl:for-each></names></xsl:template>'
+    '</xsl:stylesheet>'))
+out = etree.tostring(xslt(doc))
+assert out == b"<names><n>zoi</n><n>berg</n></names>", out
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

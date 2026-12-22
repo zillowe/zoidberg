@@ -1,3 +1,3 @@
-[flit-core]
+[python-flit-core]
 source = "pypi"
 pypi = "flit_core"

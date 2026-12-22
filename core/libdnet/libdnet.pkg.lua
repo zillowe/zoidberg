@@ -10,7 +10,7 @@ metadata({
 	name = "libdnet",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Simplified, portable interface to several low-level networking routines",
 	website = "https://github.com/ofalk/libdnet",

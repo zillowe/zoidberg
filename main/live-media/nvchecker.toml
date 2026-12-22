@@ -1,0 +1,5 @@
+# Upstream releases (the public download directory).
+[live-media]
+source = "regex"
+url = "http://www.live555.com/liveMedia/public/"
+regex = 'live\.(\d+\.\d+\.\d+)\.tar\.gz'

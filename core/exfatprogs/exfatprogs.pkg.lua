@@ -1,18 +1,25 @@
 local version = ZOI.VERSION or "1.4.5"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
 -- The release tarball (Arch Linux builds GitHub's archive of the tag). The
 -- hash matches Gentoo's Manifest (sys-fs/exfatprogs).
-local sha512 = "4e38d109044eaf5ca9ed751648e5684363b6d9507060f61d24aa1b348ff2ea6fc98cc33fba14908821fbd6d99cd11de836dbafa662f4f22f8b78d40f919ef673"
+local sha512 =
+	"4e38d109044eaf5ca9ed751648e5684363b6d9507060f61d24aa1b348ff2ea6fc98cc33fba14908821fbd6d99cd11de836dbafa662f4f22f8b78d40f919ef673"
 -- Release signing key (Hyunchul Lee), the one Gentoo verifies with
 -- (sec-keys/openpgp-keys-hclee). The copy is from keys.openpgp.org, whose
 -- self-signature no longer expires (the 2021 expiry on other keyservers is
 -- stale).
 local signing_key = "D58529CC5376E36D6E1E6F6234F230FAF78E48D3"
 
+-- As Arch Linux builds it, with every tool's manual page. Upstream's tests
+-- need loop devices and root (Arch runs none). Rocky Linux (1.2.8) builds
+-- it without patches.
+
 metadata({
 	name = "exfatprogs",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "exFAT filesystem userspace utilities for the Linux Kernel exfat driver",
 	website = "https://github.com/exfatprogs/exfatprogs",
@@ -82,50 +89,37 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "exfatprogs-" .. version
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD. The release tarball ships
-	-- configure, so Arch's ./autogen.sh (for the tag archive) is not needed.
-	cmd(
-		[[
-		cd "exfatprogs-$VER"
-		./configure \
-			--prefix=/usr \
-			--sbindir=/usr/bin \
-			--libexecdir=/usr/lib/exfatprogs
-		make
-	]],
-		opts
-	)
+	-- The release tarball ships configure, so Arch's ./autogen.sh (for the
+	-- tag archive) is not needed.
+	autotools.configure(src, { "--sbindir=/usr/bin", "--libexecdir=/usr/lib/exfatprogs" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "exfatprogs-$VER"
-		make DESTDIR="$ROOT" install
-		# As Arch Linux: every tool's man page.
-		install -Dm644 -t "$ROOT/usr/share/man/man8" */*.8
-	]],
-		opts
-	)
-
-	zlicense("exfatprogs-" .. version .. "/COPYING")
+	autotools.install(src)
+	-- As Arch Linux: every tool's man page.
+	sh.run([[cd "$SRC" && install -Dm644 -t "$ROOT/usr/share/man/man8" */*.8]], { SRC = src })
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	-- Upstream's tests (tests/) need loop devices and root; this formats,
-	-- labels and checks an image file.
-	cmd(
-		[[
-		truncate -s 64M exfat-test.img
-		"$ROOT/usr/bin/mkfs.exfat" -L ZOITEST exfat-test.img
-		"$ROOT/usr/bin/fsck.exfat" -n exfat-test.img
-		"$ROOT/usr/bin/exfatlabel" exfat-test.img | grep -F ZOITEST
-		rm -f exfat-test.img
-	]],
-		opts
-	)
+	-- The staged tools format, label, check, relabel and dump an exFAT
+	-- image file, unprivileged.
+	sh.run([[
+		b="$ROOT/usr/bin"
+		w="$(mktemp -d "$PWD/exfat-test.XXXXXX")"
+		truncate -s 64M "$w/fs.img"
+		"$b/mkfs.exfat" -L ZOITEST "$w/fs.img"
+		"$b/fsck.exfat" -n "$w/fs.img"
+		"$b/exfatlabel" "$w/fs.img" | grep -F ZOITEST
+		"$b/exfatlabel" "$w/fs.img" RELABEL
+		"$b/exfatlabel" "$w/fs.img" | grep -F RELABEL
+		"$b/fsck.exfat" -n "$w/fs.img"
+		"$b/dump.exfat" "$w/fs.img" | grep -qi 'volume'
+		rm -rf "$w"
+	]])
 	return true
 end

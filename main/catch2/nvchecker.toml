@@ -1,0 +1,5 @@
+[catch2]
+source = "github"
+github = "catchorg/Catch2"
+use_latest_release = true
+prefix = "v"

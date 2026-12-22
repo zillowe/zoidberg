@@ -1,4 +1,4 @@
-# Upstream tags releases v<version> (tarballs on libndp.org).
+# Upstream tags releases v<version>; the recipe builds GitHub's archive of the tag.
 [libndp]
 source = "github"
 github = "jpirko/libndp"

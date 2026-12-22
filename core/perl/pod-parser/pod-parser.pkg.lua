@@ -7,7 +7,7 @@ metadata({
 	name = "pod-parser",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Modules for parsing/translating POD format documents",
 	website = "https://metacpan.org/dist/Pod-Parser",
 	license = "Artistic-1.0-Perl",

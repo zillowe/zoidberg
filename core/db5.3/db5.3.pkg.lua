@@ -1,14 +1,22 @@
 local version = ZOI.VERSION or "5.3.28"
-local sha512 = "e91bbe550fc147a8be7e69ade86fdb7066453814971b2b0223f7d17712bd029a8eff5b2b6b238042ff6ec1ffa6879d44cb95c5645a922fee305c26c3eeaee090"
+local sh = REQUIRE("sh")
+local sha512 =
+	"e91bbe550fc147a8be7e69ade86fdb7066453814971b2b0223f7d17712bd029a8eff5b2b6b238042ff6ec1ffa6879d44cb95c5645a922fee305c26c3eeaee090"
 -- Oracle publishes no signature for Berkeley DB releases. The tarball is
 -- pinned by hash; the hash matches Gentoo's Manifest (sha512), whose
 -- BLAKE2b matches Arch Linux's b2sum.
+
+-- As Arch Linux builds it: Berkeley DB 5.3 beside db 6 (its tools in
+-- /usr/bin/db5.3, headers in /usr/include/db5.3, link-time libraries in
+-- /usr/lib/db5.3), with Arch's patches. No test suite runs (Tcl-driven,
+-- needs a test build; Arch runs none); test() exercises the staged tools.
+-- Rocky Linux 10 no longer ships libdb.
 
 metadata({
 	name = "db5.3",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "The Berkeley DB embedded database system v5.3",
 	website = "https://www.oracle.com/database/technologies/related/berkeleydb.html",
@@ -66,16 +74,16 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "db-" .. version
 
 function prepare()
 	-- Arch Linux's patches, in Arch's order (upstream and distribution
 	-- fixes, among them CVE-2019-2708), after refreshing the 2013
 	-- config.guess and config.sub; configure is then regenerated with
 	-- upstream's script, since the patches change the autoconf macros.
-	cmd(
+	sh.run(
 		[[
-		cd "db-$VER"
+		cd "$SRC"
 		cp /usr/share/autoconf/build-aux/config.guess \
 			/usr/share/autoconf/build-aux/config.sub dist/
 		for p in \
@@ -92,15 +100,15 @@ function prepare()
 		cd dist
 		./s_config
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD.
-	cmd(
+	-- Arch Linux's options, as gnu99 (the code predates C23).
+	sh.run(
 		[[
-		cd "db-$VER/build_unix"
+		cd "$SRC/build_unix"
 		export CFLAGS="${CFLAGS:-} -std=gnu99"
 		../dist/configure \
 			--prefix=/usr \
@@ -114,7 +122,7 @@ function build()
 			--enable-stl
 		make -j"$(nproc)" LIBSO_LIBS=-lpthread
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
@@ -122,35 +130,42 @@ function package()
 	-- As Arch Linux: the unversioned library links move to /usr/lib/db5.3,
 	-- without the HTML documentation and libtool archives (makepkg's
 	-- !libtool).
-	cmd(
+	sh.run(
 		[[
-		make -C "db-$VER/build_unix" DESTDIR="$ROOT" install
+		make -C "$SRC/build_unix" DESTDIR="$ROOT" install
 		install -d "$ROOT/usr/lib/db5.3"
-		rm "$ROOT/usr/lib/libdb.so"
-		rm "$ROOT/usr/lib/libdb_cxx.so"
-		rm "$ROOT/usr/lib/libdb_stl.so"
-		ln -s ../libdb-5.3.so "$ROOT/usr/lib/db5.3/libdb.so"
-		ln -s ../libdb_cxx-5.3.so "$ROOT/usr/lib/db5.3/libdb_cxx.so"
-		ln -s ../libdb_stl-5.3.so "$ROOT/usr/lib/db5.3/libdb_stl.so"
+		for l in db db_cxx db_stl; do
+			rm "$ROOT/usr/lib/lib$l.so"
+			ln -s "../lib$l-5.3.so" "$ROOT/usr/lib/db5.3/lib$l.so"
+		done
 		rm -r "$ROOT/usr/docs"
 		find "$ROOT/usr/lib" -name '*.la' -delete
 	]],
-		opts
+		{ SRC = src }
 	)
-
-	zlicense("db-" .. version .. "/LICENSE")
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	-- The staged library, not one the build host may have installed.
-	cmd(
+	-- The staged tools, with the staged library: db_load builds a hash
+	-- database from key/value lines, db_verify checks it, and db_dump
+	-- prints the records back.
+	sh.run(
 		[[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		b="$ROOT/usr/bin/db5.3"
 		test -f "$ROOT/usr/include/db5.3/db.h"
 		test -L "$ROOT/usr/lib/db5.3/libdb.so"
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/db5.3/db_dump" -V \
-			| grep -q "Berkeley DB $VER"
+		"$b/db_dump" -V | grep -q "Berkeley DB $VER"
+		w="$(mktemp -d "$PWD/db-test.XXXXXX")"
+		printf 'apple\nred\nbanana\nyellow\n' | "$b/db_load" -T -t hash "$w/fruit.db"
+		"$b/db_verify" "$w/fruit.db"
+		"$b/db_dump" -p "$w/fruit.db" > "$w/dump"
+		grep -qx ' banana' "$w/dump"
+		test "$(grep -c '^ ' "$w/dump")" = 4
+		rm -rf "$w"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end

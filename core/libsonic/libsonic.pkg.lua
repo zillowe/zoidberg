@@ -9,7 +9,7 @@ metadata({
 	name = "libsonic",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Simple library to speed up or slow down speech",
 	website = "https://github.com/waywardgeek/sonic",

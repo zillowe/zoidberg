@@ -1,0 +1,4 @@
+# Upstream is dormant (goom 2k4 is the last release).
+[libgoom2]
+source = "sourceforge"
+sourceforge = "goom"
