@@ -4795,7 +4795,7 @@
       }
     },
     "@core/iproute2": {
-      "version": "7.3.0-6",
+      "version": "7.3.0-7",
       "subs": {
         "": [
           "arpd.8",
@@ -4940,7 +4940,7 @@
       }
     },
     "@core/iptables": {
-      "version": "1.8.13-5",
+      "version": "1.8.13-6",
       "subs": {
         "legacy": [
           "arptables-nft-restore.8",
