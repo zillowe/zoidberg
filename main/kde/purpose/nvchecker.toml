@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v6.33.0).
+[kde-purpose]
+source = "git"
+git = "https://invent.kde.org/frameworks/purpose.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

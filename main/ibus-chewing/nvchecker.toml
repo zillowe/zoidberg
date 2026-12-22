@@ -1,0 +1,8 @@
+# Upstream releases (Codeberg tags, as v2.2.0).
+[ibus-chewing]
+source = "gitea"
+host = "codeberg.org"
+gitea = "chewing/ibus-chewing"
+use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"
