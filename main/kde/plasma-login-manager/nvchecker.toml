@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v6.8.4).
+[kde-plasma-login-manager]
+source = "git"
+git = "https://invent.kde.org/plasma/plasma-login-manager.git"
+include_regex = 'v6\.\d+\.\d+'
+prefix = "v"
