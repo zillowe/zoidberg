@@ -1,0 +1,5 @@
+# Upstream releases (KDE's download directory).
+[kde-kdiff3]
+source = "regex"
+url = "https://download.kde.org/stable/kdiff3/"
+regex = 'kdiff3-([\d.]+)\.tar\.xz'

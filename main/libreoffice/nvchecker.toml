@@ -1,0 +1,6 @@
+# Upstream releases (The Document Foundation's source directory; the
+# "fresh" series, as Arch Linux's libreoffice-fresh).
+[libreoffice]
+source = "regex"
+url = "https://download.documentfoundation.org/libreoffice/src/"
+regex = '>(\d+\.\d+\.\d+)/<'
