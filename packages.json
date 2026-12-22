@@ -2852,7 +2852,7 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/brotli",
+          "zoi:@core/brotli:libs",
           "zoi:@core/ca-certificates",
           "zoi:@core/glibc",
           "zoi:@core/krb5",
@@ -2867,7 +2867,7 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/brotli",
+              "zoi:@core/brotli:dev",
               "zoi:@core/ca-certificates",
               "zoi:@core/gcc",
               "zoi:@core/gnutls",
