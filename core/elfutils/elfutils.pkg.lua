@@ -286,10 +286,10 @@ function test(args)
 		sh.run([[
 			export LD_LIBRARY_PATH="$PWD/$SRC/libelf:$PWD/$SRC/libdw:$PWD/$SRC/libasm:$PWD/$SRC/debuginfod"
 			b="$ROOT/usr/bin"
-			lib="$(ls "$PWD/$SRC"/libelf/libelf-*.so | head -1)"
-			"$b/eu-readelf" -h "$lib" | grep -q 'DYN'
-			"$b/eu-nm" -D "$lib" | grep -qw elf_begin
-		]])
+			lib="$PWD/$SRC/libelf/libelf.so"
+			"$b/eu-readelf" -h "$lib" | grep 'DYN' >/dev/null
+			"$b/eu-nm" -D "$lib" | grep -w elf_begin >/dev/null
+		]], { SRC = src })
 	elseif sub == "libelf" then
 		sh.run([[
 			test -e "$ROOT/usr/lib/libelf.so.1"
