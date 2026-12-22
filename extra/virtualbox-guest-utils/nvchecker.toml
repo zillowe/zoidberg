@@ -1,0 +1,5 @@
+# Upstream releases (the latest stable release VirtualBox names).
+[virtualbox-guest-utils]
+source = "regex"
+url = "https://download.virtualbox.org/virtualbox/LATEST-STABLE.TXT"
+regex = '(\d+\.\d+\.\d+)'

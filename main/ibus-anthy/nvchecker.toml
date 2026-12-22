@@ -1,0 +1,6 @@
+# Upstream releases (GitHub; pre-releases such as 1.5.19-alpha4 are
+# skipped).
+[ibus-anthy]
+source = "github"
+github = "ibus/ibus-anthy"
+use_latest_release = true
