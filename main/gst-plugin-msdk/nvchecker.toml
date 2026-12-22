@@ -1,0 +1,6 @@
+# Upstream releases (GStreamer download directory), stable (even) series;
+# built from gst-plugins-bad's tarball, so it follows that version.
+[gst-plugin-msdk]
+source = "regex"
+url = "https://gstreamer.freedesktop.org/src/gst-plugins-bad/"
+regex = 'gst-plugins-bad-(1\.\d*[02468]\.\d+)\.tar\.xz'
