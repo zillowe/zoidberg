@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags vX.Y.Z).
+[ocl-icd]
+source = "github"
+github = "OCL-dev/ocl-icd"
+use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"

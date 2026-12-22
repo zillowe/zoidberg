@@ -1,0 +1,7 @@
+# Vulkan SDK tags (vulkan-sdk-X.Y.Z.W).
+[spirv-tools]
+source = "github"
+github = "KhronosGroup/SPIRV-Tools"
+use_max_tag = true
+prefix = "vulkan-sdk-"
+include_regex = '^vulkan-sdk-\d+\.\d+\.\d+\.\d+$'

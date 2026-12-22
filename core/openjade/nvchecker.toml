@@ -1,0 +1,5 @@
+# Upstream's last release (1.3.2) was in 2002; follows Arch Linux.
+[openjade]
+source = "archpkg"
+archpkg = "openjade"
+strip_release = true

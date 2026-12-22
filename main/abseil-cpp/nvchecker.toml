@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[abseil-cpp]
+source = "github"
+github = "abseil/abseil-cpp"
+use_latest_release = true

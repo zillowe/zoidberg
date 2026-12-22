@@ -1,0 +1,5 @@
+# OASIS publishes no newer DocBook SGML release of this series; follows Arch Linux.
+[docbook-sgml31]
+source = "archpkg"
+archpkg = "docbook-sgml31"
+strip_release = true

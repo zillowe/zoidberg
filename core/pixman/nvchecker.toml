@@ -1,0 +1,6 @@
+# Upstream releases (X.Org download directory; even minor numbers are
+# stable).
+[pixman]
+source = "regex"
+url = "https://www.x.org/releases/individual/lib/"
+regex = 'pixman-(\d+\.\d*[02468]\.\d+)\.tar\.xz'

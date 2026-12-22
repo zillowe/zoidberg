@@ -1,0 +1,3 @@
+[python-libevdev]
+source = "pypi"
+pypi = "libevdev"

@@ -1,0 +1,6 @@
+# Upstream releases (git tags vX.Y.Z).
+[libwebp]
+source = "git"
+git = "https://chromium.googlesource.com/webm/libwebp"
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"

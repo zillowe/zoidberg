@@ -1,0 +1,5 @@
+# Upstream releases (freedesktop.org's download directory).
+[libevdev]
+source = "regex"
+url = "https://www.freedesktop.org/software/libevdev/"
+regex = 'libevdev-([\d.]+)\.tar\.xz'
