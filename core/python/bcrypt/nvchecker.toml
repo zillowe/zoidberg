@@ -1,0 +1,3 @@
+[python-bcrypt]
+source = "pypi"
+pypi = "bcrypt"

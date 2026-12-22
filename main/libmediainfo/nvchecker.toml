@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[libmediainfo]
+source = "github"
+github = "MediaArea/MediaInfoLib"
+use_max_tag = true
+prefix = "v"

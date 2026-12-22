@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[libcaca]
+source = "github"
+github = "cacalabs/libcaca"
+use_max_tag = true
+prefix = "v"

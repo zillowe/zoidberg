@@ -1,0 +1,5 @@
+# Upstream releases (Mesa's demos archive).
+[mesa-utils]
+source = "regex"
+url = "https://archive.mesa3d.org/demos/"
+regex = 'mesa-demos-(\d+\.\d+\.\d+)\.tar\.xz'

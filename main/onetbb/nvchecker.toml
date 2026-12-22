@@ -1,0 +1,5 @@
+[onetbb]
+source = "github"
+github = "uxlfoundation/oneTBB"
+use_latest_release = true
+prefix = "v"

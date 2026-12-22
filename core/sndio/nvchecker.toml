@@ -1,0 +1,5 @@
+# Upstream releases (sndio.org).
+[sndio]
+source = "regex"
+url = "https://sndio.org/"
+regex = 'sndio-([\d.]+)\.tar\.gz'

@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge's libwpd project, librevenge directory).
+[librevenge]
+source = "regex"
+url = "https://sourceforge.net/projects/libwpd/files/librevenge/"
+regex = 'librevenge-([\d.]+)/'

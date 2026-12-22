@@ -1,0 +1,6 @@
+# The LibreOffice English dictionaries extension (its releases are dated;
+# the download URL also carries an upload ID to update with the version).
+[mythes-en]
+source = "regex"
+url = "https://extensions.libreoffice.org/en/extensions/show/english-dictionaries"
+regex = 'dict-en-(\d{8})\.oxt'

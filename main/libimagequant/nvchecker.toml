@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[libimagequant]
+source = "github"
+github = "ImageOptim/libimagequant"
+use_max_tag = true

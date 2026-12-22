@@ -8,7 +8,7 @@ metadata({
 	name = "most",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "A terminal pager similar to 'more' and 'less'",
 	website = "https://www.jedsoft.org/most/index.html",

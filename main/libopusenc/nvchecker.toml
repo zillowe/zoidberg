@@ -1,0 +1,5 @@
+# Upstream releases (downloads.xiph.org).
+[libopusenc]
+source = "regex"
+url = "https://downloads.xiph.org/releases/opus/"
+regex = 'libopusenc-([\d.]+)\.tar\.gz'

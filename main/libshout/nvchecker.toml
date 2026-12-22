@@ -1,0 +1,5 @@
+# Upstream releases (Xiph.Org download directory).
+[libshout]
+source = "regex"
+url = "https://downloads.xiph.org/releases/libshout/"
+regex = 'libshout-([\d.]+)\.tar\.gz'

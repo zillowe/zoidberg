@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[libzip]
+source = "github"
+github = "nih-at/libzip"
+use_max_tag = true
+prefix = "v"

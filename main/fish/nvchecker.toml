@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[fish]
+source = "github"
+github = "fish-shell/fish-shell"
+use_latest_release = true

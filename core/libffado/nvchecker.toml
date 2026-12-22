@@ -1,0 +1,5 @@
+# Upstream releases (download directory).
+[libffado]
+source = "regex"
+url = "https://www.ffado.org/files/"
+regex = 'libffado-([\d.]+)\.tgz'

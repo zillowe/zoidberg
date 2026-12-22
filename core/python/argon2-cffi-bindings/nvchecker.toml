@@ -1,0 +1,4 @@
+[python-argon2-cffi-bindings]
+source = "github"
+github = "hynek/argon2-cffi-bindings"
+use_max_tag = true
