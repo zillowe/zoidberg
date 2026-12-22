@@ -1,0 +1,17 @@
+name: update-appstream-cache
+description: Updating the appstream cache...
+platforms: ["linux"]
+# Arch Linux's update-appstream-cache.hook: the catalog metadata changed,
+# or appstreamcli itself was installed or upgraded.
+trigger:
+  paths:
+    - "${usrroot}/usr/share/app-info/*"
+    - "${usrroot}/usr/share/swcatalog/*"
+    - "${usrroot}/usr/bin/appstreamcli"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -x /usr/bin/appstreamcli ]; then
+      /usr/bin/appstreamcli refresh-cache --force
+    fi
