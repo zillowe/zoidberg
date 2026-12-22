@@ -1,0 +1,50 @@
+# The Parlex Linux desktops' service defaults (@main/parlex-desktop), as
+# Fedora sets them in its presets. The first matching line of all preset
+# files wins, so these come before systemd's 90-systemd.preset. They apply
+# when the package is first installed (its hook runs `systemctl preset` for
+# these units) and on `systemctl preset-all`; system.lua's services({...})
+# and the installer's profiles enable the same units.
+
+# chrony keeps the clock, with NTS (Network Time Security), instead of
+# systemd-timesyncd; the two conflict.
+enable chronyd.service
+disable systemd-timesyncd.service
+
+# cron jobs (crontab) beside systemd timers.
+enable cronie.service
+
+# mDNS/DNS-SD: .local names (nss-mdns, in /etc/nsswitch.conf's hosts line),
+# network printers, scanners and shares.
+enable avahi-daemon.service
+enable avahi-daemon.socket
+
+# The network, with NetworkManager (Wi-Fi, VPNs, mobile broadband).
+enable NetworkManager.service
+
+# Name resolution through systemd-resolved, which NetworkManager feeds
+# (/etc/resolv.conf points at its stub resolver).
+enable systemd-resolved.service
+
+# The firewall, with the parlex-desktop zone as its default.
+enable firewalld.service
+
+enable bluetooth.service
+# The print server, started when a client connects.
+enable cups.socket
+# Printers shared by other machines' CUPS, added as local queues.
+enable cups-browsed.service
+
+# Weekly TRIM of the filesystems on SSDs.
+enable fstrim.timer
+# Firmware metadata from the LVFS, daily, for fwupd's update notices.
+enable fwupd-refresh.timer
+# Keeps Intel CPUs out of thermal throttling (skipped on other CPUs).
+enable thermald.service
+
+# kmscon on the virtual consoles instead of agetty on the kernel's console
+# (Fedora 45's default): enabling kmsconvt@.service points the autovt@
+# alias at it and starts it on tty1; getty@.service is disabled, as
+# systemd's own preset would enable it. kmscon falls back to getty on a
+# console where it cannot start.
+enable kmsconvt@.service
+disable getty@.service
