@@ -146,8 +146,17 @@ function test()
 	-- as Arch Linux runs it; then round trips through the staged bsdtar in
 	-- each compressed format it was built with. Run as root, the suite
 	-- switches to the user nobody, whose shells may not write the tests'
-	-- output in the build environment: it stays root there.
-	sh.run([[sed -i 's/tuser = "nobody"/tuser = "root"/' "$SRC/test_utils/test_main.c"]], { SRC = src })
+	-- output in the build environment: it stays root there, and leaves out
+	-- the one check that expects a directory's mode to stop it.
+	sh.run(
+		[[
+		sed -i 's/tuser = "nobody"/tuser = "root"/' "$SRC/test_utils/test_main.c"
+		sed -i 's/^\tcreate_fail(ae, EACCES,/\tif (geteuid() != 0) create_fail(ae, EACCES,/' \
+			"$SRC/libarchive/test/test_write_disk.c"
+		grep -q 'geteuid() != 0) create_fail' "$SRC/libarchive/test/test_write_disk.c"
+	]],
+		{ SRC = src }
+	)
 	autotools.check(src)
 	sh.run([[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
