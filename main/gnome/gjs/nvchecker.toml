@@ -1,0 +1,5 @@
+# Upstream stable releases (git tags; even minor versions).
+[gnome-gjs]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/gjs.git"
+include_regex = '\d+\.\d*[02468]\.\d+'

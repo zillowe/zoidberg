@@ -1,0 +1,7 @@
+# Upstream releases (GitLab tags).
+[libinput]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "libinput/libinput"
+use_max_tag = true
+exclude_regex = '.*\.9[0-9]+$'

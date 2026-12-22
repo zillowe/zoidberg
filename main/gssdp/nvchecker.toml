@@ -1,0 +1,6 @@
+# Upstream releases (git tags gssdp-X.Y.Z; even minor versions are stable).
+[gssdp]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/gssdp.git"
+prefix = "gssdp-"
+include_regex = 'gssdp-1\.\d*[02468]\.\d+'

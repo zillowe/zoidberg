@@ -1,0 +1,5 @@
+# Upstream releases (freedesktop.org release directory).
+[gnome-colord-gtk]
+source = "regex"
+url = "https://www.freedesktop.org/software/colord/releases/"
+regex = 'colord-gtk-([\d.]+)\.tar\.xz'
