@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v0.6.0).
+[kde-libqaccessibilityclient]
+source = "git"
+git = "https://invent.kde.org/libraries/libqaccessibilityclient.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

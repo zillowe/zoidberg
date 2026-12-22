@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[kde-quazip]
+source = "github"
+github = "stachenov/quazip"
+use_latest_release = true
+prefix = "v"
