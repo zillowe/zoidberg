@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[ibus-m17n]
+source = "github"
+github = "ibus/ibus-m17n"
+use_latest_release = true
