@@ -1,0 +1,5 @@
+# Upstream releases (the download directory).
+[libspectre]
+source = "regex"
+url = "https://libspectre.freedesktop.org/releases/"
+regex = 'libspectre-([\d.]+)\.tar\.gz'
