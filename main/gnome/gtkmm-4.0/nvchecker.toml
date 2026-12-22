@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-gtkmm-4.0]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/gtkmm"
+use_max_tag = true
+include_regex = '^4\.\d*[02468]\.\d+$'

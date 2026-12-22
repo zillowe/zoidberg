@@ -1,0 +1,5 @@
+# Upstream releases (fcitx download directory).
+[fcitx5-gtk]
+source = "regex"
+url = "https://download.fcitx-im.org/fcitx5/fcitx5-gtk/"
+regex = 'fcitx5-gtk-([\d.]+)\.tar\.zst'

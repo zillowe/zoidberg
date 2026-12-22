@@ -1,0 +1,5 @@
+# Upstream releases (the SPICE download directory).
+[spice-vdagent]
+source = "regex"
+url = "https://www.spice-space.org/download/releases/"
+regex = 'spice-vdagent-(\d+\.\d+\.\d+)\.tar\.bz2'

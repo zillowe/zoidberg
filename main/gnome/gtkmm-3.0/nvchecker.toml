@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags): the 3.24 series (API 3.0).
+[gnome-gtkmm-3.0]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/gtkmm"
+use_max_tag = true
+include_regex = '^3\.24\.\d+$'

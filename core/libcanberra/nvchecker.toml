@@ -1,0 +1,5 @@
+# Upstream releases (the project's download directory).
+[libcanberra]
+source = "regex"
+url = "https://0pointer.de/lennart/projects/libcanberra/"
+regex = 'libcanberra-([\d.]+)\.tar\.xz'

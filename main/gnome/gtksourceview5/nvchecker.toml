@@ -1,0 +1,7 @@
+# Upstream releases (GNOME GitLab tags).
+[gnome-gtksourceview5]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/gtksourceview"
+use_max_tag = true
+include_regex = '^5\.\d*[02468]\.\d+$'

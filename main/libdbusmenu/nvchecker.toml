@@ -1,0 +1,5 @@
+# Debian's repacked snapshots (upstream is a Launchpad bzr branch).
+[libdbusmenu]
+source = "regex"
+url = "https://deb.debian.org/debian/pool/main/libd/libdbusmenu/"
+regex = 'libdbusmenu_([\d.]+)~bzr\d+\+repack\d+\.orig\.tar\.xz'
