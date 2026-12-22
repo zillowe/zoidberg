@@ -1,0 +1,7 @@
+# Upstream releases (git tags, as v.4.1.1).
+[gmic]
+source = "github"
+github = "GreycLab/gmic"
+use_max_tag = true
+prefix = "v."
+include_regex = '^v\.\d+\.\d+\.\d+$'

@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v26.12.0).
+[kde-libkcddb]
+source = "git"
+git = "https://invent.kde.org/multimedia/libkcddb.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"
