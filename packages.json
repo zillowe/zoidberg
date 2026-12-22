@@ -4233,6 +4233,111 @@
       "maintainer": "Zillowe Foundation",
       "author": "Internet Assigned Numbers Authority (IANA)"
     },
+    "@core/docbook-sgml": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Document type definitions for verification of SGML data files against the DocBook rule set",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/sgml-common"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/sed"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/opensp"
+        ]
+      },
+      "license": "LicenseRef-DocBook",
+      "website": "https://www.docbook.org/sgml/",
+      "tags": [
+        "sgml",
+        "docbook",
+        "documentation"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "OASIS DocBook Technical Committee",
+      "compat": {
+        "hints": {
+          "apt": "docbook",
+          "dnf": "docbook-dtds",
+          "pacman": "docbook-sgml"
+        }
+      }
+    },
+    "@core/docbook-sgml31": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Legacy DocBook 3.1 SGML document type definitions",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/sgml-common"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/sed"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/opensp"
+        ]
+      },
+      "license": "LicenseRef-DocBook",
+      "website": "https://www.docbook.org/sgml/",
+      "tags": [
+        "sgml",
+        "docbook",
+        "documentation"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "OASIS DocBook Technical Committee",
+      "compat": {
+        "hints": {
+          "dnf": "docbook-dtds",
+          "pacman": "docbook-sgml31"
+        }
+      }
+    },
     "@core/docbook-xml": {
       "repo": "core",
       "repo_type": "official",
@@ -8755,6 +8860,103 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Vitezslav Crhonek"
+    },
+    "@core/hwloc": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.16.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Portable Hardware Locality: the topology of CPUs, caches, memory and devices",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/libpciaccess:dev",
+              "zoi:@core/libxml2",
+              "zoi:@core/make",
+              "zoi:@core/ncurses",
+              "zoi:@core/pkgconf",
+              "zoi:@core/systemd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://www.open-mpi.org/projects/hwloc/",
+      "git": "https://github.com/open-mpi/hwloc",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "hardware",
+        "hpc"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "libs": [],
+        "main": [
+          "hwloc-annotate",
+          "hwloc-bind",
+          "hwloc-calc",
+          "hwloc-diff",
+          "hwloc-distrib",
+          "hwloc-gather-cpuid",
+          "hwloc-gather-topology",
+          "hwloc-info",
+          "hwloc-ls",
+          "hwloc-patch",
+          "hwloc-ps",
+          "lstopo-no-graphics"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Open MPI Project",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libhwloc.so.15"
+          ],
+          "hints": {
+            "apt": "libhwloc15",
+            "dnf": "hwloc-libs",
+            "pacman": "hwloc"
+          }
+        },
+        "main": {
+          "commands": [
+            "lstopo-no-graphics"
+          ],
+          "hints": {
+            "apt": "hwloc-nox",
+            "dnf": "hwloc",
+            "pacman": "hwloc"
+          }
+        }
+      }
     },
     "@core/iana-etc": {
       "repo": "core",
@@ -15042,6 +15244,102 @@
         }
       }
     },
+    "@core/libwebp": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.6.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "WebP image format library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev",
+        "utils"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/giflib:dev",
+              "zoi:@core/libjpeg-turbo",
+              "zoi:@core/libpng",
+              "zoi:@core/ninja",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://developers.google.com/speed/webp/",
+      "git": "https://chromium.googlesource.com/webm/libwebp",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "graphics",
+        "image",
+        "webp"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [],
+        "utils": [
+          "cwebp",
+          "dwebp",
+          "gif2webp",
+          "img2webp",
+          "webpinfo",
+          "webpmux"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Google and the WebM Project authors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libwebp.so.7",
+            "libwebpdemux.so.2",
+            "libwebpmux.so.3",
+            "libsharpyuv.so.0"
+          ],
+          "hints": {
+            "apt": "libwebp7",
+            "dnf": "libwebp",
+            "pacman": "libwebp"
+          }
+        },
+        "utils": {
+          "commands": [
+            "cwebp",
+            "dwebp"
+          ],
+          "hints": {
+            "apt": "webp",
+            "dnf": "libwebp-tools",
+            "pacman": "libwebp-utils"
+          }
+        }
+      }
+    },
     "@core/libxcrypt": {
       "repo": "core",
       "repo_type": "official",
@@ -19897,6 +20195,82 @@
         }
       }
     },
+    "@core/ocl-icd": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.3.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "OpenCL ICD loader",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/asciidoc",
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/gcc",
+              "zoi:@core/libtool",
+              "zoi:@core/make",
+              "zoi:@core/opencl-headers",
+              "zoi:@core/pkgconf",
+              "zoi:@core/ruby",
+              "zoi:@core/xmlto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-2-Clause",
+      "website": "https://github.com/OCL-dev/ocl-icd",
+      "git": "https://github.com/OCL-dev/ocl-icd",
+      "tags": [
+        "c",
+        "library",
+        "opencl",
+        "gpu"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "cllayerinfo"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Vincent Danjean, Brice Videau and the ocl-icd contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libOpenCL.so.1"
+          ],
+          "hints": {
+            "apt": "ocl-icd-libopencl1",
+            "dnf": "ocl-icd",
+            "pacman": "ocl-icd"
+          }
+        }
+      }
+    },
     "@core/oniguruma": {
       "repo": "core",
       "repo_type": "official",
@@ -20085,6 +20459,77 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The Khronos Group"
+    },
+    "@core/openjade": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.3.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Implementation of the DSSSL language",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/opensp",
+          "zoi:@core/sgml-common"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/make",
+              "zoi:@core/opensp",
+              "zoi:@core/patch",
+              "zoi:@core/perl",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LicenseRef-openjade",
+      "website": "https://openjade.sourceforge.net/",
+      "tags": [
+        "c++",
+        "cli",
+        "sgml",
+        "dsssl",
+        "documentation"
+      ],
+      "bins": [
+        "jade",
+        "openjade"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "James Clark and the OpenJade team",
+      "compat": {
+        "commands": [
+          "openjade"
+        ],
+        "hints": {
+          "apt": "openjade",
+          "dnf": "openjade",
+          "pacman": "openjade"
+        }
+      }
     },
     "@core/openldap": {
       "repo": "core",
@@ -24026,6 +24471,75 @@
         }
       }
     },
+    "@core/pixman": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.46.4",
+      "epoch": 0,
+      "revision": "2",
+      "description": "The pixel-manipulation library for X, cairo and QEMU",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/libpng",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://pixman.org/",
+      "git": "https://gitlab.freedesktop.org/pixman/pixman",
+      "tags": [
+        "c",
+        "library",
+        "graphics",
+        "x11"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The pixman contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libpixman-1.so.0"
+          ],
+          "hints": {
+            "apt": "libpixman-1-0",
+            "dnf": "pixman",
+            "pacman": "pixman"
+          }
+        }
+      }
+    },
     "@core/pkgconf": {
       "repo": "core",
       "repo_type": "official",
@@ -24202,6 +24716,153 @@
         "hints": {
           "dnf": "popt",
           "pacman": "popt"
+        }
+      }
+    },
+    "@core/postgresql": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "18.7",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Sophisticated object-relational DBMS",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bison",
+              "zoi:@core/curl",
+              "zoi:@core/docbook-xml",
+              "zoi:@core/docbook-xsl",
+              "zoi:@core/flex",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/icu",
+              "zoi:@core/krb5",
+              "zoi:@core/liburing",
+              "zoi:@core/libxml2",
+              "zoi:@core/libxslt",
+              "zoi:@core/llvm",
+              "zoi:@core/llvm:clang",
+              "zoi:@core/lz4",
+              "zoi:@core/make",
+              "zoi:@core/numactl",
+              "zoi:@core/openldap:libs",
+              "zoi:@core/openssl",
+              "zoi:@core/pam",
+              "zoi:@core/patch",
+              "zoi:@core/perl",
+              "zoi:@core/perl/ipc-run",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/readline",
+              "zoi:@core/systemd",
+              "zoi:@core/tcl",
+              "zoi:@core/tzdata",
+              "zoi:@core/util-linux",
+              "zoi:@core/util-linux:libs",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "PostgreSQL",
+      "website": "https://www.postgresql.org/",
+      "git": "https://git.postgresql.org/gitweb/?p=postgresql.git",
+      "tags": [
+        "c",
+        "database",
+        "sql",
+        "daemon",
+        "library"
+      ],
+      "sub_bins": {
+        "docs": [],
+        "libs": [
+          "clusterdb",
+          "createdb",
+          "createuser",
+          "dropdb",
+          "dropuser",
+          "ecpg",
+          "pg_config",
+          "pg_dump",
+          "pg_dumpall",
+          "pg_isready",
+          "pg_restore",
+          "psql",
+          "reindexdb",
+          "vacuumdb",
+          "vacuumlo"
+        ],
+        "main": [
+          "initdb",
+          "oid2name",
+          "pg_amcheck",
+          "pg_archivecleanup",
+          "pg_basebackup",
+          "pg_checksums",
+          "pg_combinebackup",
+          "pg_controldata",
+          "pg_createsubscriber",
+          "pg_ctl",
+          "pg_receivewal",
+          "pg_recvlogical",
+          "pg_resetwal",
+          "pg_rewind",
+          "pg_test_fsync",
+          "pg_test_timing",
+          "pg_upgrade",
+          "pg_waldump",
+          "pg_walsummary",
+          "pgbench",
+          "postgres",
+          "postgresql-check-db-dir"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The PostgreSQL Global Development Group",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libpq.so.5"
+          ],
+          "hints": {
+            "dnf": "libpq",
+            "pacman": "postgresql-libs"
+          }
+        },
+        "main": {
+          "commands": [
+            "postgres"
+          ],
+          "hints": {
+            "dnf": "postgresql-server",
+            "pacman": "postgresql"
+          }
         }
       }
     },
@@ -28398,6 +29059,82 @@
         }
       }
     },
+    "@core/python/pytest": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "9.2.0",
+      "epoch": 0,
+      "revision": "3",
+      "description": "Simple powerful testing with Python",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/iniconfig",
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/pluggy",
+          "zoi:@core/python/pygments"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/setuptools-scm",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/attrs",
+          "zoi:@core/python/decorator",
+          "zoi:@core/python/docutils",
+          "zoi:@core/python/jinja2",
+          "zoi:@core/python/pexpect",
+          "zoi:@core/python/requests",
+          "zoi:@core/lsof",
+          "zoi:@main/python/argcomplete"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://pytest.org/",
+      "git": "https://github.com/pytest-dev/pytest",
+      "tags": [
+        "python",
+        "library",
+        "testing",
+        "cli"
+      ],
+      "bins": [
+        "py.test",
+        "pytest"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Holger Krekel and the pytest contributors",
+      "compat": {
+        "hints": {
+          "apt": "python3-pytest",
+          "dnf": "python3-pytest",
+          "pacman": "python-pytest"
+        }
+      }
+    },
     "@core/python/python-sbom": {
       "repo": "core/python",
       "repo_type": "official",
@@ -30370,6 +31107,72 @@
       "maintainer": "Zillowe Foundation",
       "author": "The QEMU contributors"
     },
+    "@core/qrencode": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.1.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "C library and tool for encoding data in a QR Code symbol",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libpng"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/gcc",
+              "zoi:@core/libpng",
+              "zoi:@core/libtool",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later",
+      "website": "https://fukuchi.org/works/qrencode/",
+      "git": "https://github.com/fukuchi/libqrencode",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "qrcode"
+      ],
+      "bins": [
+        "qrencode"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Kentaro Fukuchi",
+      "compat": {
+        "libs": [
+          "libqrencode.so.4"
+        ],
+        "hints": {
+          "apt": "libqrencode4",
+          "dnf": "qrencode-libs",
+          "pacman": "qrencode"
+        }
+      }
+    },
     "@core/quota-tools": {
       "repo": "core",
       "repo_type": "official",
@@ -30516,6 +31319,80 @@
         "hints": {
           "dnf": "rdfind",
           "pacman": "rdfind"
+        }
+      }
+    },
+    "@core/rdma-core": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "66.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "RDMA userspace libraries, providers, daemons and tools",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs",
+        "dev",
+        "python"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/libnl",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/cython",
+              "zoi:@core/python/docutils",
+              "zoi:@core/systemd",
+              "zoi:@core/valgrind:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "(GPL-2.0-or-later OR LicenseRef-OpenIB.org-BSD-MIT) AND (GPL-2.0-or-later OR BSD-2-Clause) AND CC0-1.0 AND MIT",
+      "website": "https://github.com/linux-rdma/rdma-core",
+      "git": "https://github.com/linux-rdma/rdma-core",
+      "tags": [
+        "c",
+        "library",
+        "networking",
+        "rdma",
+        "hpc"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The linux-rdma community",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libibverbs.so.1",
+            "librdmacm.so.1"
+          ],
+          "hints": {
+            "apt": "libibverbs1 librdmacm1t64",
+            "dnf": "libibverbs librdmacm",
+            "pacman": "rdma-core"
+          }
         }
       }
     },
@@ -31816,6 +32693,85 @@
           "apt": "spirv-headers",
           "dnf": "spirv-headers-devel",
           "pacman": "spirv-headers"
+        }
+      }
+    },
+    "@core/spirv-tools": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.4.357.0",
+      "epoch": 0,
+      "revision": "2",
+      "description": "API and commands for processing SPIR-V modules",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/spirv-headers"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0",
+      "website": "https://www.khronos.org/spirv/",
+      "git": "https://github.com/KhronosGroup/SPIRV-Tools",
+      "tags": [
+        "c++",
+        "library",
+        "cli",
+        "spirv",
+        "vulkan",
+        "graphics"
+      ],
+      "bins": [
+        "spirv-as",
+        "spirv-cfg",
+        "spirv-dis",
+        "spirv-link",
+        "spirv-lint",
+        "spirv-objdump",
+        "spirv-opt",
+        "spirv-reduce",
+        "spirv-val"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Khronos Group",
+      "compat": {
+        "libs": [
+          "libSPIRV-Tools-shared.so"
+        ],
+        "commands": [
+          "spirv-val"
+        ],
+        "hints": {
+          "apt": "spirv-tools",
+          "dnf": "spirv-tools",
+          "pacman": "spirv-tools"
         }
       }
     },
@@ -34584,6 +35540,53 @@
         }
       }
     },
+    "@core/wayland-protocols": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.50",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Specifications of extended Wayland protocols",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/wayland"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://wayland.freedesktop.org/",
+      "git": "https://gitlab.freedesktop.org/wayland/wayland-protocols",
+      "tags": [
+        "wayland",
+        "protocol",
+        "xml"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Wayland contributors"
+    },
     "@core/wget": {
       "repo": "core",
       "repo_type": "official",
@@ -35006,6 +36009,60 @@
           "pacman": "xmlto"
         }
       }
+    },
+    "@core/xorg/font-util": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.4.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X.Org font utilities",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/util-macros"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT AND BSD-2-Clause AND MIT-open-group AND Unicode-3.0",
+      "website": "https://gitlab.freedesktop.org/xorg/font/util",
+      "git": "https://gitlab.freedesktop.org/xorg/font/util",
+      "tags": [
+        "c",
+        "x11",
+        "xorg",
+        "font",
+        "build"
+      ],
+      "bins": [
+        "bdftruncate",
+        "ucs2any"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation"
     },
     "@core/xorg/util-macros": {
       "repo": "core/xorg",
@@ -36403,6 +37460,71 @@
       "maintainer": "Zillowe Foundation",
       "author": "Igor Pavlov"
     },
+    "@main/abseil-cpp": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "20260817.0",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Abseil: C++ library code that augments the C++ standard library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gtest:dev",
+              "zoi:@core/ninja",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0",
+      "website": "https://abseil.io/",
+      "git": "https://github.com/abseil/abseil-cpp",
+      "tags": [
+        "c++",
+        "library",
+        "google"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Google and the Abseil authors",
+      "sub_compat": {
+        "main": {
+          "hints": {
+            "dnf": "abseil-cpp",
+            "pacman": "abseil-cpp"
+          }
+        }
+      }
+    },
     "@main/apr": {
       "repo": "main",
       "repo_type": "official",
@@ -36641,6 +37763,75 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Jakob P. Liljenberg (aristocratos)"
+    },
+    "@main/cabal-install": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.18.2.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The command-line interface for Cabal and Hackage",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/gmp",
+          "zoi:@core/libffi",
+          "zoi:@core/numactl",
+          "zoi:@core/zlib",
+          "zoi:@main/ghc",
+          "zoi:@core/curl: downloads from Hackage through curl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/zlib",
+              "zoi:@main/ghc"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://www.haskell.org/cabal/",
+      "git": "https://github.com/haskell/cabal",
+      "tags": [
+        "haskell",
+        "cabal",
+        "build-tool",
+        "package-manager"
+      ],
+      "bins": [
+        "cabal"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Cabal Development Team",
+      "compat": {
+        "commands": [
+          "cabal"
+        ],
+        "hints": {
+          "apt": "cabal-install",
+          "dnf": "cabal-install",
+          "pacman": "cabal-install"
+        }
+      }
     },
     "@main/default-cursors": {
       "repo": "main",
@@ -37189,6 +38380,85 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "GitLab and the glab contributors"
+    },
+    "@main/gnome/yelp-tools": {
+      "repo": "main/gnome",
+      "repo_type": "official",
+      "version": "42.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Collection of tools for building and converting documentation",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/docbook-xsl",
+          "zoi:@core/itstool",
+          "zoi:@core/libxml2",
+          "zoi:@core/libxslt",
+          "zoi:@core/python",
+          "zoi:@core/python/lxml",
+          "zoi:@main/gnome/yelp-xsl",
+          "zoi:@main/python/mallard-ducktype"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/itstool",
+              "zoi:@core/libxml2",
+              "zoi:@core/libxslt",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/lxml",
+              "zoi:@main/gnome/yelp-xsl"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://gitlab.gnome.org/GNOME/yelp-tools",
+      "git": "https://gitlab.gnome.org/GNOME/yelp-tools",
+      "tags": [
+        "python",
+        "documentation",
+        "gnome",
+        "mallard",
+        "development"
+      ],
+      "bins": [
+        "yelp-build",
+        "yelp-check",
+        "yelp-new"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Shaun McCance and the Yelp contributors",
+      "compat": {
+        "commands": [
+          "yelp-build",
+          "yelp-check",
+          "yelp-new"
+        ],
+        "hints": {
+          "apt": "yelp-tools",
+          "dnf": "yelp-tools",
+          "pacman": "yelp-tools"
+        }
+      }
     },
     "@main/gnome/yelp-xsl": {
       "repo": "main/gnome",
@@ -37833,6 +39103,73 @@
         "hints": {
           "dnf": "libdisplay-info",
           "pacman": "libdisplay-info"
+        }
+      }
+    },
+    "@main/libevdev": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.14.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Wrapper library for evdev devices",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/check",
+              "zoi:@core/gcc",
+              "zoi:@core/linux-api-headers",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/valgrind"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://www.freedesktop.org/wiki/Software/libevdev/",
+      "git": "https://gitlab.freedesktop.org/libevdev/libevdev",
+      "tags": [
+        "c",
+        "library",
+        "input",
+        "evdev"
+      ],
+      "bins": [
+        "libevdev-tweak-device",
+        "mouse-dpi-tool",
+        "touchpad-edge-detector"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Peter Hutterer and the libevdev contributors",
+      "compat": {
+        "libs": [
+          "libevdev.so.2"
+        ],
+        "hints": {
+          "dnf": "libevdev",
+          "pacman": "libevdev"
         }
       }
     },
@@ -38572,6 +39909,56 @@
           "dnf": "python3-diagnostic"
         }
       }
+    },
+    "@main/python/libevdev": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "0.13.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python wrapper for libevdev",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@main/libevdev"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/hatchling",
+              "zoi:@core/python/installer"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://python-libevdev.readthedocs.io/",
+      "git": "https://gitlab.freedesktop.org/libevdev/python-libevdev",
+      "tags": [
+        "python",
+        "library",
+        "input",
+        "evdev"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Peter Hutterer"
     },
     "@main/python/mallard-ducktype": {
       "repo": "main/python",

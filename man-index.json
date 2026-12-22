@@ -30301,6 +30301,15 @@
         ]
       }
     },
+    "@main/lapack": {
+      "version": "3.12.1-1",
+      "subs": {
+        "blas": [],
+        "cblas": [],
+        "lapacke": [],
+        "main": []
+      }
+    },
     "@main/lazygit": {
       "version": "0.68.0-1",
       "subs": {
