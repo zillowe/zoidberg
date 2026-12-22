@@ -381,18 +381,11 @@ end
 function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
-		-- Upstream's test suite (as Rocky Linux's check), once. The
-		-- checkpoint test has ausearch fail to write under `ulimit -f 0`,
-		-- which goes differently in the build sandbox (Fedora's ausearch
-		-- 4.2.2 passes it outside): run on its own, with a trace, and not
-		-- required until the reason is known.
+		-- Upstream's test suite (as Rocky Linux's check), once, without the
+		-- checkpoint test: it needs `ulimit -f 0` to make a write fail, and
+		-- the build sandbox's filesystem lets the write through.
 		libs = [[
 			sed -i 's/ ausearch_checkpoint_test\.sh//' "$SRC/src/test/Makefile"
-			(
-				cd "$SRC/src/test"
-				sed 's,> /dev/null 2>&1,>\&2,' ausearch_checkpoint_test.sh >checkpoint-trace.sh
-				sh -x checkpoint-trace.sh >&2 || echo "ausearch_checkpoint_test.sh failed: $?" >&2
-			)
 			make -C "$SRC" -j"$(nproc)" check || {
 				cat "$SRC/src/test/test-suite.log" >&2
 				exit 1
