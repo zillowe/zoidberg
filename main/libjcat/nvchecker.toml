@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[libjcat]
+source = "github"
+github = "hughsie/libjcat"
+use_latest_release = true

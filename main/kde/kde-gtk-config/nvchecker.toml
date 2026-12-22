@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v6.8.4).
+[kde-kde-gtk-config]
+source = "git"
+git = "https://invent.kde.org/plasma/kde-gtk-config.git"
+include_regex = 'v6\.\d+\.\d+'
+prefix = "v"

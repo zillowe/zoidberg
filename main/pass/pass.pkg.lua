@@ -13,7 +13,7 @@ metadata({
 	name = "pass",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Stores, retrieves, generates, and synchronizes passwords securely",
 	website = "https://www.passwordstore.org/",
 	git = "https://git.zx2c4.com/password-store",
@@ -49,6 +49,8 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/curl",
+					-- gpg, for test()
+					"zoi:@core/gnupg",
 					"zoi:@core/make",
 					"zoi:@core/tar",
 					"zoi:@core/xz",
@@ -63,10 +65,11 @@ dependencies({
 			"zoi:@main/tree",
 		},
 		-- Arch's other optional dependencies (dmenu and xdotool/ydotool for
-		-- passmenu, qrencode, xclip, wl-clipboard, the GUI pinentry
-		-- toolkits) are not in Zoidberg.
+		-- passmenu, xclip, wl-clipboard, the GUI pinentry toolkits) are not
+		-- in Zoidberg.
 		optional = {
 			"zoi:@core/git: for Git support",
+			"zoi:@core/qrencode: for QR code support (pass show --qrcode)",
 			"zoi:@core/vim: for redact_pass.vim",
 		},
 	},
@@ -112,6 +115,24 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/pass" version | grep -q "v$VER"]], opts)
+	-- The staged pass, with a keyring and store of its own: a throwaway key
+	-- (no passphrase), the store initialised for it, a secret inserted and
+	-- shown again.
+	cmd(
+		[=[
+		P="$ROOT/usr/bin/pass"
+		"$P" version | grep -q "v$VER"
+		w="$(mktemp -d /tmp/zoi-pass.XXXXXX)"
+		export GNUPGHOME="$w/gnupg" PASSWORD_STORE_DIR="$w/store"
+		mkdir -m700 "$GNUPGHOME"
+		gpg --batch --pinentry-mode loopback --passphrase '' --quick-gen-key 'Zoi Test <zoi@test.invalid>' default default never 2>/dev/null
+		"$P" init zoi@test.invalid >/dev/null
+		echo 'zoidberg-secret' | "$P" insert -e zoi/berg >/dev/null
+		test "$("$P" show zoi/berg)" = zoidberg-secret
+		gpgconf --kill gpg-agent
+		rm -rf "$w"
+	]=],
+		opts
+	)
 	return true
 end
