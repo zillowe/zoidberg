@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[ccache]
+source = "github"
+github = "ccache/ccache"
+use_latest_release = true
+prefix = "v"

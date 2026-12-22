@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[liblrdf]
+source = "github"
+github = "swh/LRDF"
+use_max_tag = true
+prefix = "v"

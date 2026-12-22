@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[composefs]
+source = "github"
+github = "containers/composefs"
+use_latest_release = true
+prefix = "v"

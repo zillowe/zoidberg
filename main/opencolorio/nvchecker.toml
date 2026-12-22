@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[opencolorio]
+source = "github"
+github = "AcademySoftwareFoundation/OpenColorIO"
+use_latest_release = true
+prefix = "v"

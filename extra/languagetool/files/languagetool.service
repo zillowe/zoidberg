@@ -1,0 +1,14 @@
+# LanguageTool's HTTP server on localhost:8081, the local server KDE's
+# grammar checker (ktextaddons) and LibreOffice's LanguageTool Remote can
+# use (http://localhost:8081/v2). After Arch Linux's languagetool.service.
+[Unit]
+Description=LanguageTool HTTP server
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/languagetool-http-server --port 8081 --allow-origin "*"
+Restart=on-failure
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

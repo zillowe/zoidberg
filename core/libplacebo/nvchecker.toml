@@ -1,0 +1,6 @@
+# Upstream releases (git tags vX.Y.Z).
+[libplacebo]
+source = "git"
+git = "https://code.videolan.org/videolan/libplacebo.git"
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"

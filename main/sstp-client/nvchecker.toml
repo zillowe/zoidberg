@@ -1,0 +1,5 @@
+# Upstream releases (GitLab tags).
+[sstp-client]
+source = "gitlab"
+gitlab = "sstp-project/sstp-client"
+use_max_tag = true

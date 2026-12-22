@@ -1,0 +1,5 @@
+# Upstream releases (Apache distribution directory).
+[ant]
+source = "regex"
+url = "https://downloads.apache.org/ant/source/"
+regex = 'apache-ant-(1\.10\.[\d]+)-src\.tar\.bz2'

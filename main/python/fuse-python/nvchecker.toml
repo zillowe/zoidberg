@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-fuse-python]
+source = "pypi"
+pypi = "fuse-python"

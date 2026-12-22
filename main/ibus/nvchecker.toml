@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[ibus]
+source = "github"
+github = "ibus/ibus"
+use_latest_release = true

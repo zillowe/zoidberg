@@ -1,0 +1,7 @@
+# Upstream releases (X.Org's download directory), without the x.y.99.9zz
+# release candidates.
+[xorg-xwayland]
+source = "regex"
+url = "https://xorg.freedesktop.org/archive/individual/xserver/"
+regex = 'xwayland-(\d+\.\d+\.\d+)\.tar\.xz'
+exclude_regex = '.*\.99\..*|\d+\.\d+\.9\d\d'
