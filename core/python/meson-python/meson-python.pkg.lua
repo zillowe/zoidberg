@@ -57,6 +57,8 @@ dependencies({
 					"zoi:@core/gzip",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
+					-- its wheel asks for patchelf where there is none
+					"zoi:@core/patchelf",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",

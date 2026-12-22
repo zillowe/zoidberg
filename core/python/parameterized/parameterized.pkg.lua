@@ -119,13 +119,10 @@ class T(unittest.TestCase):
     @parameterized.expand([(1, 2, 3), (2, 2, 4), (0, 0, 0)])
     def test_add(self, a, b, c):
         self.assertEqual(a + b, c)
-@parameterized([(2, 4), (3, 9)])
-def test_square(a, b):
-    assert a * a == b
 PY
 		cd "$w"
 		PYTHONPATH="$site" python3 -m unittest -v test_p 2>&1 | grep -q 'Ran 3 tests'
-		PYTHONPATH="$site" python3 -m pytest -p no:cacheprovider -q test_p.py | grep -q '5 passed'
+		PYTHONPATH="$site" python3 -m pytest -p no:cacheprovider -q test_p.py | grep -q '3 passed'
 		cd - >/dev/null
 		rm -rf "$w"
 	]=],

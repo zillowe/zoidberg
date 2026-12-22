@@ -170,8 +170,10 @@ function test(args)
 		sh.run([[. ./.build-env && make -k -C "$SRC" check]], { SRC = src })
 	end
 	local checks = {
+		-- (--version is a message read from /usr/share/prte.)
 		main = [[
-			LD_LIBRARY_PATH="$PWD/$SRC/src/.libs" "$ROOT/usr/bin/prte_info" --version | grep -F "$VER"
+			PRTE_PKGDATADIR="$ROOT/usr/share/prte" LD_LIBRARY_PATH="$PWD/$SRC/src/.libs" \
+				"$ROOT/usr/bin/prte_info" | grep -F "$VER"
 			test -x "$ROOT/usr/bin/prrte-pterm"
 		]],
 		dev = [[

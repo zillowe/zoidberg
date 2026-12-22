@@ -103,10 +103,12 @@ function package()
 end
 
 local check = [==[
+from dogpile.cache import make_region
 from mako.template import Template
+region = make_region().configure('dogpile.cache.memory')
 assert Template('hello ${name}!').render(name='zoi') == 'hello zoi!'
-for impl in ('beaker', 'dogpile.cache'):
-    t = Template('<%page cached="True" cache_key="k"/>${n}', cache_impl=impl)
+for impl, args in (('beaker', {}), ('dogpile.cache', {'regions': {'r': region}, 'region': 'r'})):
+    t = Template('<%page cached="True" cache_key="k"/>${n}', cache_impl=impl, cache_args=args)
     assert t.render(n=1) == '1' and t.render(n=2) == '1', impl]==]
 
 function test()

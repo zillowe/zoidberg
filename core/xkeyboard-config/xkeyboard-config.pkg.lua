@@ -1,11 +1,12 @@
 local version = ZOI.VERSION or "2.49"
 local meson = REQUIRE("meson")
 local sh = REQUIRE("sh")
--- Matches Alpine Linux's sha512sums. Upstream published no tarball of its own
--- for 2.49 (X.Org's directory stops at 2.48), so this is GitLab's archive of
--- the release tag; Arch Linux builds the same tag from git.
+-- Upstream published no tarball of its own for 2.49 (X.Org's directory stops
+-- at 2.48), so this is GitLab's archive of the release tag; Arch Linux builds
+-- the same tag from git. Its .tar.gz, unpacked, is the same tarball and
+-- matches Alpine Linux's sha512sums.
 local sha512 =
-	"a8dea6b6013850afca5b3052bf78467afc417141cf1c6ed72fb0d90cadd0986177e43f0f3b96570e31d724856e03947533d0654324380b7a00c289b8cd42112d"
+	"e7d84c228dc6e6850cd9c3eeb58daa7a409911954380c6d491661770b90904a5f5935e99dabbfbbfdf272d21a81390f3302dd0584d5a1ee0e47db98c6205ad04"
 
 -- As Arch Linux builds it: the XKB keyboard database (keycodes, symbols,
 -- layouts and rules) in /usr/share/xkeyboard-config-2, with the legacy
@@ -59,11 +60,16 @@ metadata({
 	tags = { "x11", "wayland", "keyboard", "xkb", "data" },
 	sources = {
 		{
-			url = "https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/archive/xkeyboard-config-"
-				.. version
-				.. "/xkeyboard-config-xkeyboard-config-"
-				.. version
-				.. ".tar.gz",
+			-- GitLab sometimes sends a tag's archive in another format than
+			-- the one asked for; Gentoo keeps the same file.
+			url = {
+				"https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/archive/xkeyboard-config-"
+					.. version
+					.. "/xkeyboard-config-xkeyboard-config-"
+					.. version
+					.. ".tar.bz2",
+				"https://distfiles.gentoo.org/distfiles/0b/xkeyboard-config-" .. version .. ".tar.bz2",
+			},
 			sha512 = sha512,
 		},
 	},
