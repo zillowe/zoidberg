@@ -874,7 +874,7 @@
       "repo_type": "official",
       "version": "1.20",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A GNU tool for automatically creating Makefiles",
       "scope": "system",
       "scopes": [
@@ -1156,7 +1156,7 @@
       "repo_type": "official",
       "version": "1.08.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "An arbitrary precision calculator language",
       "scope": "system",
       "scopes": [
@@ -1175,9 +1175,12 @@
             "type": "source",
             "packages": [
               "zoi:@core/ed",
+              "zoi:@core/flex",
               "zoi:@core/gcc",
               "zoi:@core/make",
-              "zoi:@core/readline"
+              "zoi:@core/patch",
+              "zoi:@core/readline",
+              "zoi:@core/texinfo"
             ]
           }
         ],
@@ -1915,7 +1918,7 @@
       "repo_type": "official",
       "version": "1.0.8",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "A high-quality data compression program",
       "scope": "system",
       "scopes": [
@@ -1934,6 +1937,8 @@
             "packages": [
               "zoi:@core/gcc",
               "zoi:@core/make",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
               "zoi:@core/sed",
               "zoi:@core/tar"
             ]
@@ -1950,12 +1955,16 @@
         "compression"
       ],
       "bins": [
-        "bzip2",
         "bunzip2",
         "bzcat",
-        "bzip2recover",
+        "bzcmp",
         "bzdiff",
+        "bzegrep",
+        "bzfgrep",
         "bzgrep",
+        "bzip2",
+        "bzip2recover",
+        "bzless",
         "bzmore"
       ],
       "platforms": [
@@ -2408,7 +2417,7 @@
       "repo_type": "official",
       "version": "9.12",
       "epoch": 0,
-      "revision": "8",
+      "revision": "9",
       "description": "The basic file, shell and text manipulation utilities of the GNU operating system",
       "scope": "system",
       "scopes": [
@@ -2419,8 +2428,8 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/acl",
-          "zoi:@core/attr",
+          "zoi:@core/acl:libs",
+          "zoi:@core/attr:libs",
           "zoi:@core/glibc",
           "zoi:@core/gmp",
           "zoi:@core/libcap",
@@ -2430,8 +2439,8 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/acl",
-              "zoi:@core/attr",
+              "zoi:@core/acl:dev",
+              "zoi:@core/attr:dev",
               "zoi:@core/diffutils",
               "zoi:@core/gcc",
               "zoi:@core/gmp",
@@ -2835,7 +2844,7 @@
       "repo_type": "official",
       "version": "8.24.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Command line tool and library for transferring data with URLs",
       "scope": "system",
       "scopes": [
@@ -2882,7 +2891,9 @@
               "zoi:@core/nettle",
               "zoi:@core/openssl",
               "zoi:@core/patchelf",
+              "zoi:@core/perl",
               "zoi:@core/pkgconf",
+              "zoi:@core/python",
               "zoi:@core/zlib",
               "zoi:@core/zstd"
             ]
@@ -2901,7 +2912,8 @@
       ],
       "bins": [
         "curl",
-        "curl-config"
+        "curl-config",
+        "wcurl"
       ],
       "sub_bins": {
         "compat": [],
@@ -2920,7 +2932,8 @@
           "libcurl.so.4"
         ],
         "commands": [
-          "curl"
+          "curl",
+          "wcurl"
         ],
         "hints": {
           "apt": "curl",
@@ -6693,7 +6706,7 @@
       "repo_type": "official",
       "version": "2.56.1",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "The fast distributed version control system",
       "scope": "system",
       "scopes": [
@@ -6714,7 +6727,12 @@
           "zoi:@core/perl/error",
           "zoi:@core/perl/mailtools",
           "zoi:@core/shadow",
-          "zoi:@core/zlib"
+          "zoi:@core/zlib",
+          "zoi:@core/less:the default pager",
+          "zoi:@core/libsecret:for the libsecret credential helper",
+          "zoi:@core/man-db:for git help and git <command> --help",
+          "zoi:@core/openssh:for the ssh transport",
+          "zoi:@core/python:for git p4"
         ],
         "build": [
           {
@@ -6723,8 +6741,12 @@
               "zoi:@core/asciidoc",
               "zoi:@core/expat",
               "zoi:@core/gcc",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/libsecret",
               "zoi:@core/make",
+              "zoi:@core/openssh",
               "zoi:@core/openssl",
+              "zoi:@core/pkgconf",
               "zoi:@core/pcre2",
               "zoi:@core/perl",
               "zoi:@core/python",
@@ -6893,7 +6915,7 @@
       "repo_type": "official",
       "version": "2.44",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "GNU C Library for Parlex Linux",
       "scope": "system",
       "scopes": [
@@ -6927,7 +6949,8 @@
               "zoi:@core/texinfo",
               "zoi:@core/gettext",
               "zoi:@core/diffutils",
-              "zoi:@core/perl"
+              "zoi:@core/perl",
+              "zoi:@core/util-linux"
             ]
           }
         ],
@@ -7612,7 +7635,7 @@
       "repo_type": "official",
       "version": "3.12",
       "epoch": 0,
-      "revision": "6",
+      "revision": "7",
       "description": "A string search utility",
       "scope": "system",
       "scopes": [
@@ -7929,7 +7952,7 @@
       "repo_type": "official",
       "version": "3.0.12",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Portable, embeddable Scheme implementation written in C",
       "scope": "system",
       "scopes": [
@@ -9453,7 +9476,7 @@
       "repo_type": "official",
       "version": "2.10.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Keytable files and keyboard utilities",
       "scope": "system",
       "scopes": [
@@ -9685,7 +9708,7 @@
       "repo_type": "official",
       "version": "34.4",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Linux kernel module management tools and library (modprobe, lsmod, depmod)",
       "scope": "system",
       "scopes": [
@@ -9707,7 +9730,9 @@
             "type": "source",
             "packages": [
               "zoi:@core/diffutils",
+              "zoi:@core/elfutils:libelf",
               "zoi:@core/gcc",
+              "zoi:@core/linux:headers",
               "zoi:@core/meson",
               "zoi:@core/ninja",
               "zoi:@core/openssl",
@@ -9762,7 +9787,7 @@
       "repo_type": "official",
       "version": "1.22.4",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "The Kerberos network authentication system",
       "scope": "system",
       "scopes": [
@@ -9777,6 +9802,7 @@
           "zoi:@core/e2fsprogs",
           "zoi:@core/glibc",
           "zoi:@core/keyutils",
+          "zoi:@core/libverto",
           "zoi:@core/lmdb",
           "zoi:@core/openldap:libs",
           "zoi:@core/openssl"
@@ -9789,6 +9815,7 @@
               "zoi:@core/gcc",
               "zoi:@core/keyutils",
               "zoi:@core/openldap:libs",
+              "zoi:@core/libverto",
               "zoi:@core/lmdb",
               "zoi:@core/make",
               "zoi:@core/openssl",
@@ -10137,7 +10164,7 @@
       "repo_type": "official",
       "version": "3.8.11",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Multi-format archive and compression library",
       "scope": "system",
       "scopes": [
@@ -10148,7 +10175,7 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/acl",
+          "zoi:@core/acl:libs",
           "zoi:@core/bzip2",
           "zoi:@core/glibc",
           "zoi:@core/libxml2",
@@ -10162,7 +10189,7 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/acl",
+              "zoi:@core/acl:dev",
               "zoi:@core/bzip2",
               "zoi:@core/gcc",
               "zoi:@core/libxml2",
@@ -10276,7 +10303,7 @@
       "repo_type": "official",
       "version": "1.8.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Library for loading eBPF programs and reading and manipulating eBPF objects from user-space",
       "scope": "system",
       "scopes": [
@@ -10406,7 +10433,7 @@
       "repo_type": "official",
       "version": "1.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A library for Linux that makes using posix capabilities easy",
       "scope": "system",
       "scopes": [
@@ -10657,6 +10684,67 @@
           "pacman": "libdnet"
         },
         "private": true
+      }
+    },
+    "@core/libeconf": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.8.8",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Enhanced config file parser, merging vendor and admin configuration",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/openSUSE/libeconf",
+      "git": "https://github.com/openSUSE/libeconf",
+      "tags": [
+        "c",
+        "library",
+        "configuration",
+        "parser"
+      ],
+      "bins": [
+        "econftool"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "SUSE LLC and the libeconf contributors",
+      "compat": {
+        "libs": [
+          "libeconf.so.0"
+        ],
+        "hints": {
+          "apt": "libeconf0",
+          "dnf": "libeconf"
+        }
       }
     },
     "@core/libedit": {
@@ -11613,7 +11701,7 @@
       "repo_type": "official",
       "version": "1.0.11",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Small C library to run an HTTP server as part of another application",
       "scope": "system",
       "scopes": [
@@ -12026,7 +12114,7 @@
       "repo_type": "official",
       "version": "1.0.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Low-level library for netfilter related kernel/userspace communication",
       "scope": "system",
       "scopes": [
@@ -12044,7 +12132,6 @@
             "type": "source",
             "packages": [
               "zoi:@core/bzip2",
-              "zoi:@core/curl",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/pkgconf",
@@ -12085,7 +12172,7 @@
       "repo_type": "official",
       "version": "1.3.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Netfilter library providing interface to the nf_tables subsystem",
       "scope": "system",
       "scopes": [
@@ -12257,7 +12344,7 @@
       "repo_type": "official",
       "version": "1.26.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Implementation of IETF QUIC protocol",
       "scope": "system",
       "scopes": [
@@ -12435,7 +12522,7 @@
       "repo_type": "official",
       "version": "2.0.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Public client interface library for NIS(YP)",
       "scope": "system",
       "scopes": [
@@ -13145,6 +13232,56 @@
         },
         "private": true
       }
+    },
+    "@core/libsysprof-capture": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "51.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The capture library of the Sysprof profiler",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-2-Clause-Patent",
+      "website": "https://apps.gnome.org/Sysprof/",
+      "git": "https://gitlab.gnome.org/GNOME/sysprof",
+      "tags": [
+        "c",
+        "library",
+        "profiling",
+        "gnome",
+        "devel"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Christian Hergert and the Sysprof contributors"
     },
     "@core/libtasn1": {
       "repo": "core",
@@ -13862,7 +13999,7 @@
       "repo_type": "official",
       "version": "0.3.2",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Main event loop abstraction library",
       "scope": "system",
       "scopes": [
@@ -16023,7 +16160,7 @@
       "repo_type": "official",
       "version": "4.4.1",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "GNU make utility to maintain groups of programs",
       "scope": "system",
       "scopes": [
@@ -16034,15 +16171,18 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/glibc"
+          "zoi:@core/glibc",
+          "zoi:@core/guile"
         ],
         "build": [
           {
             "type": "source",
             "packages": [
               "zoi:@core/gcc",
+              "zoi:@core/guile",
               "zoi:@core/lzip",
               "zoi:@core/make",
+              "zoi:@core/pkgconf",
               "zoi:@core/tar"
             ]
           }
@@ -18314,7 +18454,6 @@
         "cmsutil",
         "crlutil",
         "modutil",
-        "nss",
         "nss-config",
         "pk12util",
         "shlibsign",
@@ -18941,7 +19080,7 @@
       "repo_type": "official",
       "version": "4.1.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "The Open Source toolkit for cryptography and Transport Layer Security (TLS/SSL)",
       "scope": "system",
       "scopes": [
@@ -18952,6 +19091,7 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
+          "zoi:@core/brotli:libs",
           "zoi:@core/glibc",
           "zoi:@core/zlib",
           "zoi:@core/zstd"
@@ -18960,7 +19100,7 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/brotli",
+              "zoi:@core/brotli:dev",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/patch",
@@ -33651,6 +33791,93 @@
       "maintainer": "Zillowe Foundation",
       "author": "David Peter and the fd contributors"
     },
+    "@main/fstrm": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.6.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "C implementation of the Frame Streams data transport protocol",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev",
+        "utils"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/gcc",
+              "zoi:@core/libevent",
+              "zoi:@core/libtool",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT AND NTP",
+      "website": "https://github.com/farsightsec/fstrm",
+      "git": "https://github.com/farsightsec/fstrm",
+      "tags": [
+        "c",
+        "library",
+        "dnstap",
+        "networking"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [],
+        "utils": [
+          "fstrm_capture",
+          "fstrm_dump",
+          "fstrm_replay"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Farsight Security and the fstrm contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libfstrm.so.0"
+          ],
+          "hints": {
+            "apt": "libfstrm0",
+            "dnf": "fstrm",
+            "pacman": "fstrm"
+          }
+        },
+        "utils": {
+          "commands": [
+            "fstrm_capture"
+          ],
+          "hints": {
+            "apt": "fstrm-bin",
+            "dnf": "fstrm-utils",
+            "pacman": "fstrm"
+          }
+        }
+      }
+    },
     "@main/fzf": {
       "repo": "main",
       "repo_type": "official",
@@ -33812,6 +34039,74 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "GitLab and the glab contributors"
+    },
+    "@main/hiredis": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.4.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Minimalistic C client library for Redis",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/pkgconf"
+        ]
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/redis/hiredis",
+      "git": "https://github.com/redis/hiredis",
+      "tags": [
+        "c",
+        "library",
+        "redis",
+        "database"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Salvatore Sanfilippo, Pieter Noordhuis and the hiredis contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libhiredis.so.1.4.0"
+          ],
+          "hints": {
+            "apt": "libhiredis1.1.0",
+            "dnf": "hiredis",
+            "pacman": "hiredis"
+          }
+        }
+      }
     },
     "@main/htop": {
       "repo": "main",
