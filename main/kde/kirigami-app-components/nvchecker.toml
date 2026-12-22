@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as v1.1.1).
+[kde-kirigami-app-components]
+source = "git"
+git = "https://invent.kde.org/libraries/kirigami-app-components.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"
