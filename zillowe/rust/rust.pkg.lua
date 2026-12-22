@@ -43,3 +43,23 @@ function package()
 	-- The crate itself.
 	zcp("${pkgluadir}/template/crates/app", "${createpkgdir}/crates/app")
 end
+
+function test()
+	-- A template: package() copies these files into the new project when it
+	-- is staged, so the test checks them as the recipe ships them. The
+	-- workspace takes its members from crates/, where the app crate is.
+	cmd(
+		[[
+		t="$PKGLUADIR/template"
+		for f in Cargo.toml rustfmt.toml .editorconfig Justfile .gitignore .gitlab-ci.yml \
+			renovate.json README.md LICENSE; do
+			test -s "$t/$f" || { echo "template is missing $f" >&2; exit 1; }
+		done
+		grep -qx '\[workspace\]' "$t/Cargo.toml"
+		grep -qx 'members = \["crates/\*"\]' "$t/Cargo.toml"
+		test -f "$t/crates/app/Cargo.toml"
+	]],
+		{ check = true }
+	)
+	return true
+end
