@@ -1,13 +1,22 @@
 local version = ZOI.VERSION or "2.3.8"
-local sha512 = "4d8427c0f115268132f7544e80a808c883ab1406338f6c529b1a586b016d57aedb0857f66166eb8d9f37d70efc9dccf907b673b43b17bcf258c8797db1e829ce"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"4d8427c0f115268132f7544e80a808c883ab1406338f6c529b1a586b016d57aedb0857f66166eb8d9f37d70efc9dccf907b673b43b17bcf258c8797db1e829ce"
 -- Release signing key (Simon Josefsson), from upstream's published keys.
 local signing_key = "B1D2BD1375BECB784CF4F8C4D73CF638C53C06BE"
+
+-- As Arch Linux builds it, with upstream's test suite and the documentation:
+-- the manual pages and Info manual (prebuilt in the tarball) and the
+-- gtk-doc API reference, which is regenerated here with gtk-doc (Arch
+-- installs the tarball's prebuilt copy). Arch's ruby-ronn-ng build
+-- dependency is not needed: nothing in the release tarball runs ronn.
 
 metadata({
 	name = "libidn2",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "Free software implementation of IDNA2008, Punycode and TR46",
 	website = "https://www.gnu.org/software/libidn/#libidn2",
@@ -54,6 +63,8 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gcc",
+					-- The API reference (--enable-gtk-doc).
+					"zoi:@core/gtk-doc",
 					"zoi:@core/libunistring",
 					"zoi:@core/make",
 				},
@@ -68,31 +79,19 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libidn2-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "libidn2-$VER"
-		./configure --prefix=/usr --disable-static --disable-doc
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	autotools.configure(src, { "--disable-static", "--enable-gtk-doc" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "libidn2-$VER"
-		make DESTDIR="$ROOT" install
-	]],
-		opts
-	)
-
-	local src = "libidn2-" .. version
+	autotools.install(src)
+	sh.run([[
+		find "$ROOT/usr/lib" -name '*.la' -delete
+		rm -f "$ROOT/usr/share/info/dir"
+	]])
 	-- COPYING.unicode covers the Unicode data the IDNA tables derive from.
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYINGv2")
@@ -101,14 +100,21 @@ function package()
 end
 
 function test()
-	cmd(
+	-- Upstream's test suite (IDNA2008 and UTS #46 vectors), as Arch Linux
+	-- runs it; then the staged idn2 converts a name both ways.
+	autotools.check(src)
+	sh.run(
 		[[
-		test -e "$ROOT/usr/lib/libidn2.so.0"
-		test -f "$ROOT/usr/include/idn2.h"
-		test -f "$ROOT/usr/lib/pkgconfig/libidn2.pc"
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/idn2" --version | grep -qF "$VER"
+		export LD_LIBRARY_PATH="$ROOT/usr/lib" LC_ALL=C.UTF-8
+		i="$ROOT/usr/bin/idn2"
+		"$i" --version | grep -qF "$VER"
+		test "$(printf 'b\303\274cher.example' | "$i")" = xn--bcher-kva.example
+		test "$("$i" -d xn--bcher-kva.example)" = "$(printf 'b\303\274cher.example')"
+		ls "$ROOT"/usr/share/man/man1/idn2.1* >/dev/null
+		ls "$ROOT"/usr/share/info/libidn2.info* >/dev/null
+		test -s "$ROOT/usr/share/gtk-doc/html/libidn2/index.html"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end
