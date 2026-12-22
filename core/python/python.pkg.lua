@@ -5,11 +5,15 @@ local sha512 = "73312fae8029ac6c1717eac8cb56260810da3ac7820ef5f47df9feb0fba802b5
 -- Manifest (which checks the .sigstore bundle); the pinned hash is the trust
 -- anchor.
 
+-- 135 packages depend on python: the 77 modules nested under core/python/,
+-- and meson, ninja, gcc, glibc, systemd, llvm, rust, nodejs, glib2 and
+-- others. The ABI (3.14, shared libpython) and the paths
+-- (/usr/lib/python3.14, its site-packages) stay as they are.
 metadata({
 	name = "python",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "The Python programming language",
 	website = "https://www.python.org/",
@@ -24,6 +28,9 @@ metadata({
 		website = "https://www.python.org/",
 	},
 	bins = {
+		"idle",
+		"idle3",
+		"idle3.14",
 		"pydoc",
 		"pydoc3",
 		"pydoc3.14",
@@ -61,8 +68,9 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					-- No bluez-libs (Arch Linux's, for AF_BLUETOOTH sockets):
-					-- Parlex has no BlueZ.
+					-- BlueZ's headers, for AF_BLUETOOTH sockets (as Arch Linux's
+					-- bluez-libs; nothing is linked).
+					"zoi:@core/bluez:dev",
 					"zoi:@core/bzip2",
 					"zoi:@core/expat",
 					"zoi:@core/gcc",
@@ -76,8 +84,13 @@ dependencies({
 					"zoi:@core/readline",
 					"zoi:@core/sqlite",
 					"zoi:@core/tar",
+					-- tkinter (_tkinter links libtcl and libtk; Tk's headers
+					-- include Xlib's)
+					"zoi:@core/tcl",
+					"zoi:@core/tk",
 					"zoi:@core/tzdata",
 					"zoi:@core/util-linux:libs",
+					"zoi:@core/xorg/libx11:dev",
 					"zoi:@core/xz",
 					"zoi:@core/zlib",
 					"zoi:@core/zstd",
@@ -103,6 +116,10 @@ dependencies({
 			"zoi:@core/zlib",
 			"zoi:@core/zstd",
 		},
+		-- As Arch Linux: _tkinter is built, Tk is optional.
+		optional = {
+			"zoi:@core/tk: tkinter and IDLE",
+		},
 	},
 })
 
@@ -127,10 +144,10 @@ function prepare()
 		# OpenSSL 4 support (upstream commit 3364e7e6, gh-146207); Zoidberg
 		# ships OpenSSL 4, and 3.14 does not build against it without this.
 		patch -Np1 -i "$PKGLUADIR/patches/python-openssl-4.patch"
-
-		# Zoidberg ships no Tcl/Tk: never build tkinter, even if the build
-		# host has Tk installed.
-		printf '*disabled*\n_tkinter\n' > Modules/Setup.local
+		# CVE-2025-15367 (gh-143923): poplib sent commands with control
+		# characters, letting them inject further POP3 commands. Rocky
+		# Linux 10's fix (python3.14 00475); 3.14.11 does not have it.
+		patch -Np1 -i "$PKGLUADIR/patches/python-cve-2025-15367.patch"
 	]],
 		opts
 	)
@@ -167,12 +184,9 @@ function package()
 
 		ln -s python3 "$ROOT/usr/bin/python"
 		ln -s python3-config "$ROOT/usr/bin/python-config"
+		ln -s idle3 "$ROOT/usr/bin/idle"
 		ln -s pydoc3 "$ROOT/usr/bin/pydoc"
 		ln -s "python$PYVER.1" "$ROOT/usr/share/man/man1/python.1"
-
-		# IDLE needs tkinter, which is not built.
-		rm -f "$ROOT"/usr/bin/idle*
-		rm -rf "$ROOT/usr/lib/python$PYVER/idlelib" "$ROOT/usr/lib/python$PYVER/tkinter"
 
 		install -dm755 "$ROOT/usr/lib/python$PYVER/Tools/i18n" "$ROOT/usr/lib/python$PYVER/Tools/scripts"
 		install -m755 Tools/i18n/msgfmt.py Tools/i18n/pygettext.py "$ROOT/usr/lib/python$PYVER/Tools/i18n/"
@@ -182,8 +196,9 @@ function package()
 		install -Dm644 "$PKGLUADIR/files/EXTERNALLY-MANAGED" -t "$ROOT/usr/lib/python$PYVER/"
 
 		# The regression test suite is not shipped (Arch splits it into
-		# python-tests).
-		rm -r "$ROOT/usr/lib/python$PYVER/test"
+		# python-tests), nor IDLE's.
+		rm -r "$ROOT/usr/lib/python$PYVER/test" \
+			"$ROOT/usr/lib/python$PYVER/idlelib/idle_test"
 	]],
 		opts
 	)
@@ -191,11 +206,70 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite from the build tree, as Arch Linux's check()
+	-- runs it: at most 16 workers, Arch's exclusions (Tk, which hangs or
+	-- fails there and needs an X server here; test_pyexpat, test_socket, test_unittest and test_ssl, which
+	-- Arch finds flaky or broken in package builds), and every resource
+	-- but the network (the CI job may have none) and the CPU-heavy ones,
+	-- to fit the job's time.
+	--
+	-- Then the staged python (with its own libpython and standard
+	-- library): the extension modules for every library it is built
+	-- against (_tkinter against the build's Tcl/Tk, AF_BLUETOOTH), and a
+	-- virtual environment.
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/python3" --version
+		(
+			cd "Python-$VER"
+			jobs="$(nproc)"
+			[ "$jobs" -gt 16 ] && jobs=16
+			LD_LIBRARY_PATH="$PWD" LC_CTYPE=C.UTF-8 ./python -m test.regrtest \
+				-j "$jobs" -u all,-network,-urlfetch,-cpu --timeout 1200 \
+				-x test_tk test_ttk test_ttk.test_widgets test_tkinter \
+				test_pyexpat test_socket test_unittest test_ssl
+		)
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		P="$ROOT/usr/bin/python3"
+		test "$("$P" -c 'import platform; print(platform.python_version())')" = "$VER"
+		test -f "$ROOT/usr/lib/python$PYVER/EXTERNALLY-MANAGED"
+		test -f "$ROOT/usr/lib/python$PYVER/idlelib/idle.py"
+		w="$(mktemp -d "$PWD/python-test.XXXXXX")"
+		cat > "$w/t.py" <<'PY'
+import bz2, ctypes, ctypes.util, dbm.gnu, decimal, hashlib, lzma, readline
+import socket, sqlite3, ssl, sysconfig, tkinter, uuid, zlib, zoneinfo
+import xml.parsers.expat
+from compression import zstd
+
+assert ssl.OPENSSL_VERSION.startswith("OpenSSL "), ssl.OPENSSL_VERSION
+ssl.create_default_context()
+con = sqlite3.connect(":memory:")
+assert con.execute("select sqlite_version(), 6 * 7").fetchone()[1] == 42
+libc = ctypes.CDLL(ctypes.util.find_library("c") or "libc.so.6")
+assert libc.strlen(b"zoidberg") == 8
+data = b"zoi" * 1000
+for mod in (bz2, lzma, zlib, zstd):
+    assert mod.decompress(mod.compress(data)) == data, mod.__name__
+assert decimal.__libmpdec_version__
+assert decimal.Decimal("1.1") + decimal.Decimal("2.2") == decimal.Decimal("3.3")
+assert hashlib.sha3_256(b"").hexdigest().startswith("a7ffc6f8")
+seen = []
+p = xml.parsers.expat.ParserCreate()
+p.StartElementHandler = lambda name, attrs: seen.append(name)
+p.Parse("<zoi><berg/></zoi>", True)
+assert seen == ["zoi", "berg"]
+assert zoneinfo.ZoneInfo("Europe/Berlin").key == "Europe/Berlin"
+assert sysconfig.get_path("purelib").endswith("/usr/lib/python3.14/site-packages")
+assert uuid.uuid4().version == 4
+assert tkinter.TkVersion >= 9.0, tkinter.TkVersion
+assert hasattr(socket, "AF_BLUETOOTH") and hasattr(socket, "BTPROTO_RFCOMM")
+print("ok")
+PY
+		test "$("$P" "$w/t.py")" = ok
+		"$P" -m venv --without-pip "$w/venv"
+		"$w/venv/bin/python" -c 'import sys; assert sys.prefix != sys.base_prefix; print("venv")' | grep -qx venv
+		rm -rf "$w"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end
