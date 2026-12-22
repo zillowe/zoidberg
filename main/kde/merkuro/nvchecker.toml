@@ -1,0 +1,6 @@
+# Upstream releases (KDE Gear git tags, as v26.12.0).
+[kde-merkuro]
+source = "git"
+git = "https://invent.kde.org/pim/merkuro.git"
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"
