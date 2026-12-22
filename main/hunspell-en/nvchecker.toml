@@ -1,0 +1,5 @@
+# Upstream releases (SCOWL's speller directory on SourceForge).
+[hunspell-en]
+source = "regex"
+url = "https://sourceforge.net/projects/wordlist/files/speller/"
+regex = 'speller/(\d{4}\.\d{2}\.\d{2})/'

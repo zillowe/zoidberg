@@ -1,0 +1,7 @@
+# Upstream releases (git tags, as v0.12.0).
+[kde-phonon-qt6-vlc]
+source = "git"
+git = "https://invent.kde.org/libraries/phonon-vlc.git"
+include_regex = 'v\d+\.\d+\.\d+'
+exclude_regex = 'v\d+\.\d+\.(8|9)\d'
+prefix = "v"

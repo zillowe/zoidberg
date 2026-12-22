@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[kde-qt6-webview]
+source = "git"
+git = "https://code.qt.io/qt/qtwebview.git"
+prefix = "v"
+include_regex = 'v6\.\d+\.\d+'
