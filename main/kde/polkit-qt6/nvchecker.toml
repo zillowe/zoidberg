@@ -1,0 +1,5 @@
+# Upstream releases (KDE's download directory).
+[kde-polkit-qt6]
+source = "regex"
+url = "https://download.kde.org/stable/polkit-qt-1/"
+regex = 'polkit-qt-1-([\d.]+)\.tar\.xz'

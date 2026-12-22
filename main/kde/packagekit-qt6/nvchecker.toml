@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[kde-packagekit-qt6]
+source = "github"
+github = "PackageKit/PackageKit-Qt"
+use_max_tag = true
+prefix = "v"
