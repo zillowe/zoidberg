@@ -3061,6 +3061,14 @@
         ]
       }
     },
+    "@core/gi-docgen": {
+      "version": "2026.1-2",
+      "subs": {
+        "": [
+          "gi-docgen.1"
+        ]
+      }
+    },
     "@core/giflib": {
       "version": "6.1.3-1",
       "subs": {
