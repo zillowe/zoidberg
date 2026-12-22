@@ -1,14 +1,24 @@
 local version = ZOI.VERSION or "0.197"
+local autotools = REQUIRE("autotools")
+local files = REQUIRE("files")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
 local sha512 =
 	"66287a189cf939216e87781e3376908f5ac7ae0c1ba9f20424bbcf1696257475de736b01727ca3d1eba5c57197e141c6e46633546dd3aac30b7faed9b40f0782"
 -- Release signing key (Aaron Merey), matching Arch Linux's validpgpkeys.
 local signing_key = "6C2B631563B8D330578D3CB474FD3FA2779E7073"
 
+-- As Arch Linux builds it and splits it (elfutils, libelf, debuginfod),
+-- with upstream's test suite as Arch runs it: without three tests that
+-- fail on binaries with binutils 2.45+'s PT_GNU_SFRAME segment
+-- (https://sourceware.org/bugzilla/show_bug.cgi?id=34459). Rocky Linux's
+-- one patch (for big-endian hosts) does not apply here.
+
 metadata({
 	name = "elfutils",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "Handle ELF object files and DWARF debugging information",
 	website = "https://sourceware.org/elfutils/",
@@ -90,6 +100,10 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- the test list is edited, so the build system is
+					-- regenerated
+					"zoi:@core/autoconf",
+					"zoi:@core/automake",
 					"zoi:@core/bison",
 					"zoi:@core/bzip2",
 					"zoi:@core/curl",
@@ -153,7 +167,23 @@ dependencies({
 	},
 })
 
-local opts = { check = true, env = { VER = version } }
+local src = "elfutils-" .. version
+
+function prepare()
+	once.run("prepared", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			sed -e 's/run-strip-strmerge.sh//g' \
+				-e 's/run-elflint-self.sh//g' \
+				-e 's/run-reverse-sections-self.sh//g' \
+				-i tests/Makefile.am
+			autoreconf -fiv
+		]],
+			{ SRC = src }
+		)
+	end)
+end
 
 function build()
 	-- debuginfod as Arch: the client library (libdebuginfod, curl + json-c)
@@ -164,122 +194,111 @@ function build()
 	-- variables stop configure from linking libcrypto/librpm (only used for
 	-- it) or an optional host libpfm into the binaries.
 	-- fat-lto-objects is required for non-mangled .a files in libelf.
-	cmd(
-		[[
-		cd "elfutils-$VER"
-		CFLAGS="${CFLAGS:-} -ffat-lto-objects -g" \
-		./configure \
-			--prefix=/usr \
-			--sysconfdir=/etc \
-			--program-prefix="eu-" \
-			--enable-deterministic-archives \
-			--enable-maintainer-mode \
-			--enable-libdebuginfod \
-			--enable-debuginfod \
-			--disable-debuginfod-ima-verification \
-			--enable-stackprof \
-			--with-libarchive \
-			ac_cv_lib_rpm_headerGet=no \
-			ac_cv_lib_crypto_EVP_MD_CTX_new=no \
-			ac_cv_lib_pfm_pfm_get_os_event_encoding=no \
-			ac_cv_header_perfmon_pfmlib_perf_event_h=no
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	once.run("built", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			CFLAGS="${CFLAGS:-} -ffat-lto-objects -g" \
+			./configure \
+				--prefix=/usr \
+				--sysconfdir=/etc \
+				--program-prefix="eu-" \
+				--enable-deterministic-archives \
+				--enable-maintainer-mode \
+				--enable-libdebuginfod \
+				--enable-debuginfod \
+				--disable-debuginfod-ima-verification \
+				--enable-stackprof \
+				--with-libarchive \
+				ac_cv_lib_rpm_headerGet=no \
+				ac_cv_lib_crypto_EVP_MD_CTX_new=no \
+				ac_cv_lib_pfm_pfm_get_os_event_encoding=no \
+				ac_cv_header_perfmon_pfmlib_perf_event_h=no
+		]],
+			{ SRC = src }
+		)
+		autotools.make(src)
+	end)
 end
 
 function package(args)
 	local sub = (args and args.sub) or "main"
 
-	-- Install once into a scratch tree, then split it between sub-packages.
-	cmd(
-		[[
-		DEST="$(pwd)/elfutils-dest"
-		if [ ! -d "$DEST" ]; then
-			make -C "elfutils-$VER" DESTDIR="$DEST" install
-		fi
-	]],
-		opts
-	)
-
-	-- Split as Arch: libelf gets the libraries (including libdebuginfod),
-	-- headers, /etc/debuginfod and the profile.d snippets; debuginfod gets
-	-- the server, debuginfod-find and their man pages and fish snippet;
-	-- main gets the rest.
+	-- Installed whole, then split as Arch: libelf gets the libraries
+	-- (including libdebuginfod), headers, /etc/debuginfod and the
+	-- profile.d snippets and libelf's manual pages; debuginfod gets the
+	-- server, debuginfod-find, every debuginfod manual page and the fish
+	-- snippet; main gets the rest.
+	autotools.install(src)
+	local doc = { libelf = "libelf", debuginfod = "debuginfod", main = "elfutils" }
 	if sub == "libelf" then
-		cmd(
-			[[
-			DEST="$(pwd)/elfutils-dest"
-			SRC="elfutils-$VER"
-			mkdir -p "$ROOT/usr"
-			cp -a "$DEST/etc" "$ROOT/"
-			cp -a "$DEST/usr/include" "$DEST/usr/lib" "$ROOT/usr/"
-			for dir in "$DEST"/usr/share/man/man*; do
-				for page in "$dir"/*; do
-					case "$(basename "$page")" in
-						elf*|gelf*|libelf*)
-							mkdir -p "$ROOT/usr/share/man/$(basename "$dir")"
-							cp -a "$page" "$ROOT/usr/share/man/$(basename "$dir")/"
-							;;
-					esac
-				done
-			done
-			install -Dm644 -t "$ROOT/usr/share/doc/libelf/" \
-				"$SRC/AUTHORS" "$SRC/ChangeLog" "$SRC/NEWS" "$SRC/NOTES" "$SRC/README"
-		]],
-			opts
-		)
-		zlicense("elfutils-" .. version .. "/COPYING-GPLV2")
-		zlicense("elfutils-" .. version .. "/COPYING-LGPLV3")
+		files.keep({
+			"etc",
+			"usr/include",
+			"usr/lib",
+			"usr/share/man/man3/elf*",
+			"usr/share/man/man3/gelf*",
+			"usr/share/man/man3/libelf.3",
+		})
+		zlicense(src .. "/COPYING-GPLV2")
+		zlicense(src .. "/COPYING-LGPLV3")
 	elseif sub == "debuginfod" then
-		cmd(
-			[[
-			DEST="$(pwd)/elfutils-dest"
-			SRC="elfutils-$VER"
-			mkdir -p "$ROOT/usr/bin" "$ROOT/usr/share/fish/vendor_conf.d"
-			cp -a "$DEST"/usr/bin/debuginfod* "$ROOT/usr/bin/"
-			cp -a "$DEST/usr/share/fish/vendor_conf.d/debuginfod.fish" "$ROOT/usr/share/fish/vendor_conf.d/"
-			for dir in "$DEST"/usr/share/man/man*; do
-				for page in "$dir"/debuginfod*; do
-					[ -e "$page" ] || continue
-					mkdir -p "$ROOT/usr/share/man/$(basename "$dir")"
-					cp -a "$page" "$ROOT/usr/share/man/$(basename "$dir")/"
-				done
-			done
-			install -Dm644 -t "$ROOT/usr/share/doc/debuginfod/" \
-				"$SRC/AUTHORS" "$SRC/ChangeLog" "$SRC/NEWS" "$SRC/NOTES" "$SRC/README"
-		]],
-			opts
-		)
-		zlicense("elfutils-" .. version .. "/COPYING")
+		files.keep({
+			"usr/bin/debuginfod*",
+			"usr/share/fish/vendor_conf.d/debuginfod.fish",
+			"usr/share/man/man*/debuginfod*",
+		})
+		zlicense(src .. "/COPYING")
 	else
-		cmd(
-			[[
-			DEST="$(pwd)/elfutils-dest"
-			SRC="elfutils-$VER"
-			mkdir -p "$ROOT/usr"
-			cp -a "$DEST/usr/bin" "$DEST/usr/share" "$ROOT/usr/"
-			rm -f "$ROOT"/usr/bin/debuginfod*
-			rm -f "$ROOT"/usr/share/fish/vendor_conf.d/debuginfod.fish
-			rm -f "$ROOT"/usr/share/man/man*/elf* "$ROOT"/usr/share/man/man*/gelf* \
-				"$ROOT"/usr/share/man/man*/libelf* "$ROOT"/usr/share/man/man*/debuginfod*
-			find "$ROOT" -type d -empty -delete
-			install -Dm644 -t "$ROOT/usr/share/doc/elfutils/" \
-				"$SRC/AUTHORS" "$SRC/ChangeLog" "$SRC/NEWS" "$SRC/NOTES" "$SRC/README"
-		]],
-			opts
-		)
-		zlicense("elfutils-" .. version .. "/COPYING")
+		files.remove({
+			"etc",
+			"usr/include",
+			"usr/lib",
+			"usr/share/man/man3/elf*",
+			"usr/share/man/man3/gelf*",
+			"usr/share/man/man3/libelf.3",
+			"usr/bin/debuginfod*",
+			"usr/share/fish/vendor_conf.d/debuginfod.fish",
+			"usr/share/man/man*/debuginfod*",
+		})
+		zlicense(src .. "/COPYING")
 	end
+	sh.run(
+		[[
+		find "$ROOT" -type d -empty -delete
+		install -Dm644 -t "$ROOT/usr/share/doc/$DOC/" \
+			"$SRC/AUTHORS" "$SRC/ChangeLog" "$SRC/NEWS" "$SRC/NOTES" "$SRC/README"
+	]],
+		{ SRC = src, DOC = doc[sub] }
+	)
 end
 
-function test()
-	cmd(
-		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/eu-readelf" --version
-	]],
-		{ check = true }
-	)
+function test(args)
+	local sub = (args and args.sub) or "main"
+	if sub == "main" then
+		-- Upstream's test suite, as Arch Linux runs it; then the staged
+		-- eu-readelf and eu-nm read the staged libelf.
+		autotools.check(src)
+		sh.run([[
+			export LD_LIBRARY_PATH="$PWD/$SRC/libelf:$PWD/$SRC/libdw:$PWD/$SRC/libasm:$PWD/$SRC/debuginfod"
+			b="$ROOT/usr/bin"
+			lib="$(ls "$PWD/$SRC"/libelf/libelf-*.so | head -1)"
+			"$b/eu-readelf" -h "$lib" | grep -q 'DYN'
+			"$b/eu-nm" -D "$lib" | grep -qw elf_begin
+		]])
+	elseif sub == "libelf" then
+		sh.run([[
+			test -e "$ROOT/usr/lib/libelf.so.1"
+			test -e "$ROOT/usr/lib/libdw.so.1"
+			test -e "$ROOT/usr/lib/libdebuginfod.so.1"
+			test -f "$ROOT/usr/include/libelf.h"
+			test -f "$ROOT/usr/lib/pkgconfig/libdw.pc"
+		]])
+	elseif sub == "debuginfod" then
+		sh.run([[
+			test -x "$ROOT/usr/bin/debuginfod"
+			test -x "$ROOT/usr/bin/debuginfod-find"
+		]])
+	end
 	return true
 end

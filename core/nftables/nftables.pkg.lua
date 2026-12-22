@@ -65,6 +65,8 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@core/readline",
 					"zoi:@core/tar",
+					-- unshare, for test()'s network namespace.
+					"zoi:@core/util-linux",
 					"zoi:@core/xz",
 				},
 			},
@@ -124,12 +126,38 @@ function package()
 end
 
 function test()
+	-- The staged nft in a network namespace of its own (as an unprivileged
+	-- user namespace's root, so the host's firewall is never touched): the
+	-- shipped nftables.conf loads, lists back (also as JSON), and a broken
+	-- ruleset is rejected. A container that refuses user namespaces skips
+	-- this part, saying so.
 	cmd(
 		[[
 		test -e "$ROOT/usr/lib/libnftables.so.1"
 		test -f "$ROOT/usr/include/nftables/libnftables.h"
 		test -f "$ROOT/usr/lib/pkgconfig/libnftables.pc"
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/nft" --version | grep -qF "v$VER"
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		N="$ROOT/usr/bin/nft"
+		"$N" --version | grep -qF "v$VER"
+		if ! unshare -rn true 2>/dev/null; then
+			echo "nftables: no user namespaces here, ruleset checks skipped" >&2
+			exit 0
+		fi
+		w="$(mktemp -d "$PWD/nft-test.XXXXXX")"
+		unshare -rn sh -c '
+			"$1" -f "$2"
+			"$1" list ruleset > "$3/list"
+			"$1" -j list ruleset > "$3/json"
+		' sh "$N" "$ROOT/etc/nftables.conf" "$w"
+		grep -q 'chain input' "$w/list"
+		grep -q 'policy drop' "$w/list"
+		grep -q '"family": "inet"' "$w/json"
+		printf 'table inet t { chain c { bogus } }\n' > "$w/bad.nft"
+		if unshare -rn "$N" -c -f "$w/bad.nft" 2>/dev/null; then
+			echo "nft accepted a broken ruleset" >&2
+			exit 1
+		fi
+		rm -rf "$w"
 	]],
 		opts
 	)

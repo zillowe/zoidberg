@@ -122,11 +122,29 @@ function package()
 end
 
 function test()
+	-- The build machine's PCI devices are unknown (and a container may
+	-- hide them), so the staged lspci reads a register dump instead (-F):
+	-- the device's numeric IDs and class, and its name from the source
+	-- tree's pci.ids (the package leaves pci.ids to hwdata).
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/lspci" --version
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		L="$ROOT/usr/bin/lspci"
+		"$L" --version | grep -qF "$VER"
+		test -e "$ROOT/usr/lib/libpci.so.3"
+		d="$(mktemp "$PWD/pci-dump.XXXXXX")"
+		{
+			echo '00:00.0 Host bridge: dump'
+			echo '00: 86 80 10 12 00 00 00 00 00 00 00 06 00 00 00 00'
+			for r in 10 20 30; do
+				echo "$r: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+			done
+		} > "$d"
+		test "$("$L" -n -F "$d")" = '00:00.0 0600: 8086:1210'
+		"$L" -i "pciutils-$VER/pci.ids" -F "$d" | grep -q '^00:00.0 Host bridge: Intel Corporation'
+		rm -f "$d"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end
