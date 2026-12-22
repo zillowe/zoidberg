@@ -1,0 +1,5 @@
+# Upstream releases (GNU download directory).
+[gdb]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/gdb/"
+regex = 'gdb-([\d.]+)\.tar\.xz'

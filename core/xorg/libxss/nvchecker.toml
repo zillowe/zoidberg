@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-libxss]
+source = "regex"
+url = "https://xorg.freedesktop.org/releases/individual/lib/"
+regex = 'libXScrnSaver-([\d.]+)\.tar\.xz'

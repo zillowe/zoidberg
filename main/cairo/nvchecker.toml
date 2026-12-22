@@ -1,0 +1,6 @@
+# Upstream releases (the download directory; even minor versions are
+# stable).
+[cairo]
+source = "regex"
+url = "https://cairographics.org/releases/"
+regex = 'cairo-(\d+\.\d*[02468]\.\d+)\.tar\.xz'

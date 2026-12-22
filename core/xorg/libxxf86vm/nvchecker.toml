@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-libxxf86vm]
+source = "regex"
+url = "https://xorg.freedesktop.org/releases/individual/lib/"
+regex = 'libXxf86vm-([\d.]+)\.tar\.xz'
