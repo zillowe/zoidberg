@@ -170,8 +170,8 @@ dependencies({
 local src = "elfutils-" .. version
 
 function prepare()
-	-- Tests Arch Linux leaves out, and one that profiles every process of
-	-- the machine, which finds no programs it can read on a CI host.
+	-- Tests Arch Linux leaves out, and the two that profile every process
+	-- of the machine, which find no programs they can read on a CI host.
 	once.run("prepared", function()
 		sh.run(
 			[[
@@ -180,6 +180,7 @@ function prepare()
 				-e 's/run-elflint-self.sh//g' \
 				-e 's/run-reverse-sections-self.sh//g' \
 				-e 's/run-stackprof-system-gprof.sh//g' \
+				-e 's/run-stackprof-system.sh//g' \
 				-i tests/Makefile.am
 			autoreconf -fiv
 		]],
