@@ -27329,6 +27329,12 @@
         "": []
       }
     },
+    "@core/python/twisted": {
+      "version": "26.10.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/typing-extensions": {
       "version": "4.16.0-1",
       "subs": {

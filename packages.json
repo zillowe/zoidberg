@@ -6274,6 +6274,85 @@
       "maintainer": "Zillowe Foundation",
       "author": "Victor Zverovich and the fmt contributors"
     },
+    "@core/fontconfig": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.18.4",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Library for configuring and customizing font access",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/expat",
+          "zoi:@core/freetype2",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/docbook-sgml",
+              "zoi:@core/docbook-utils",
+              "zoi:@core/expat",
+              "zoi:@core/freetype2",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/gperf",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/patch",
+              "zoi:@core/perl/sgmls",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "HPND AND Unicode-DFS-2016",
+      "website": "https://www.freedesktop.org/wiki/Software/fontconfig/",
+      "git": "https://gitlab.freedesktop.org/fontconfig/fontconfig",
+      "tags": [
+        "c",
+        "library",
+        "font"
+      ],
+      "bins": [
+        "fc-cache",
+        "fc-cat",
+        "fc-conflist",
+        "fc-list",
+        "fc-match",
+        "fc-pattern",
+        "fc-query",
+        "fc-scan",
+        "fc-validate"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Keith Packard, Akira TAGOH and the fontconfig contributors",
+      "compat": {
+        "libs": [
+          "libfontconfig.so.1"
+        ],
+        "hints": {
+          "dnf": "fontconfig",
+          "pacman": "fontconfig"
+        }
+      }
+    },
     "@core/freetype2": {
       "repo": "core",
       "repo_type": "official",
@@ -12625,6 +12704,67 @@
         "hints": {
           "dnf": "inih-cpp inih",
           "pacman": "libinih"
+        }
+      }
+    },
+    "@core/libipt": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.2",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Intel Processor Trace decoder library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/ninja",
+              "zoi:@core/patch",
+              "zoi:@core/tar",
+              "zoi:@main/pandoc"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/intel/libipt",
+      "git": "https://github.com/intel/libipt",
+      "tags": [
+        "c",
+        "library",
+        "tracing",
+        "debugging",
+        "intel"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Intel Corporation",
+      "compat": {
+        "libs": [
+          "libipt.so.2"
+        ],
+        "hints": {
+          "apt": "libipt2",
+          "dnf": "libipt"
         }
       }
     },
@@ -25552,6 +25692,73 @@
         }
       }
     },
+    "@core/prrte": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.0.14",
+      "epoch": 0,
+      "revision": "1",
+      "description": "PMIx Reference RunTime Environment: launches and manages parallel jobs",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/hwloc:dev",
+              "zoi:@core/libevent",
+              "zoi:@core/make",
+              "zoi:@core/openpmix:dev",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause-Open-MPI AND BSD-2-Clause",
+      "website": "https://github.com/openpmix/prrte",
+      "git": "https://github.com/openpmix/prrte",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "hpc"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The OpenPMIx project",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "prterun"
+          ],
+          "hints": {
+            "dnf": "prrte",
+            "pacman": "prrte"
+          }
+        }
+      }
+    },
     "@core/psmisc": {
       "repo": "core",
       "repo_type": "official",
@@ -28242,6 +28449,79 @@
       "maintainer": "Zillowe Foundation",
       "author": "The lxml developers"
     },
+    "@core/python/mako": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.4.3",
+      "epoch": 0,
+      "revision": "2",
+      "description": "A super-fast templating language that borrows the best ideas from the existing templating languages",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/markupsafe",
+          "zoi:@core/python/babel: i18n features",
+          "zoi:@core/python/beaker: caching support",
+          "zoi:@core/python/dogpile-cache: caching support",
+          "zoi:@core/python/pygments: syntax highlighting"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/markupsafe",
+          "zoi:@core/python/babel",
+          "zoi:@core/python/beaker",
+          "zoi:@core/python/dogpile-cache",
+          "zoi:@core/python/pygments",
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://www.makotemplates.org/",
+      "git": "https://github.com/sqlalchemy/mako",
+      "tags": [
+        "python",
+        "library",
+        "templates"
+      ],
+      "bins": [
+        "mako-render"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Mike Bayer",
+      "compat": {
+        "hints": {
+          "apt": "python3-mako",
+          "dnf": "python3-mako",
+          "pacman": "python-mako"
+        }
+      }
+    },
     "@core/python/markdown": {
       "repo": "core/python",
       "repo_type": "official",
@@ -28513,6 +28793,76 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The mdurl developers"
+    },
+    "@core/python/meson-python": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.22.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Meson PEP 517 Python build backend",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/meson",
+          "zoi:@core/ninja",
+          "zoi:@core/patchelf",
+          "zoi:@core/python",
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/pyproject-metadata"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/packaging",
+              "zoi:@core/python/pyproject-metadata",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/gcc",
+          "zoi:@core/python/build",
+          "zoi:@core/python/installer"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://mesonbuild.com/meson-python/",
+      "git": "https://github.com/mesonbuild/meson-python",
+      "tags": [
+        "python",
+        "library",
+        "packaging",
+        "build-system"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The meson-python developers",
+      "compat": {
+        "hints": {
+          "apt": "python3-mesonpy",
+          "dnf": "python3-meson-python",
+          "pacman": "meson-python"
+        }
+      }
     },
     "@core/python/mock": {
       "repo": "core/python",
@@ -28956,6 +29306,69 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The Python Packaging Authority"
+    },
+    "@core/python/parameterized": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.9.0",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Parameterized testing with any Python test framework",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/patch",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/mock",
+          "zoi:@core/python/nose2",
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "BSD-2-Clause",
+      "website": "https://github.com/wolever/parameterized",
+      "git": "https://github.com/wolever/parameterized",
+      "tags": [
+        "python",
+        "library",
+        "testing"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "David Wolever",
+      "compat": {
+        "hints": {
+          "apt": "python3-parameterized",
+          "dnf": "python3-parameterized",
+          "pacman": "python-parameterized"
+        }
+      }
     },
     "@core/python/pathspec": {
       "repo": "core/python",
@@ -35589,6 +36002,80 @@
         }
       }
     },
+    "@core/ucc": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.9.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Unified Collective Communication: collective operations for HPC and AI",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/gcc",
+              "zoi:@core/libtool",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/ucx:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/openucx/ucc",
+      "git": "https://github.com/openucx/ucc",
+      "tags": [
+        "c",
+        "library",
+        "networking",
+        "hpc"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "libs": [],
+        "main": [
+          "ucc_info"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The UCX project (UCF Consortium)",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libucc.so.1"
+          ],
+          "hints": {
+            "dnf": "ucc",
+            "pacman": "openucc"
+          }
+        }
+      }
+    },
     "@core/uchardet": {
       "repo": "core",
       "repo_type": "official",
@@ -37127,6 +37614,60 @@
         }
       }
     },
+    "@core/xkeyboard-config": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.49",
+      "epoch": 0,
+      "revision": "2",
+      "description": "X keyboard configuration files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash",
+              "zoi:@core/gettext",
+              "zoi:@core/libxslt",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest",
+          "zoi:@core/python/pytest-xdist"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://www.freedesktop.org/wiki/Software/XKeyboardConfig/",
+      "git": "https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config",
+      "tags": [
+        "x11",
+        "wayland",
+        "keyboard",
+        "xkb",
+        "data"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Sergey Udaltsov and the xkeyboard-config contributors"
+    },
     "@core/xmlto": {
       "repo": "core",
       "repo_type": "official",
@@ -37248,6 +37789,361 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The X.Org Foundation"
+    },
+    "@core/xorg/libfontenc": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.1.10",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 font encoding library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/font-util",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libfontenc",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libfontenc",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "font"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libfontenc.so.1"
+          ],
+          "hints": {
+            "dnf": "libfontenc",
+            "pacman": "libfontenc"
+          }
+        }
+      }
+    },
+    "@core/xorg/libice": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.1.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 Inter-Client Exchange library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto",
+              "zoi:@core/xorg/xtrans"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT-open-group",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libice",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libice",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "ice"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libICE.so.6"
+          ],
+          "hints": {
+            "dnf": "libICE",
+            "pacman": "libice"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxau": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.0.12",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 authorisation library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT-open-group",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxau",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxau",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "auth"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXau.so.6"
+          ],
+          "hints": {
+            "dnf": "libXau",
+            "pacman": "libxau"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxdmcp": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.1.5",
+      "epoch": 0,
+      "revision": "2",
+      "description": "X11 Display Manager Control Protocol library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto",
+              "zoi:@core/docbook-xml",
+              "zoi:@core/docbook-xsl",
+              "zoi:@core/libxslt",
+              "zoi:@core/lynx",
+              "zoi:@core/xmlto",
+              "zoi:@core/xorg/xorg-sgml-doctools"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT-open-group",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxdmcp",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxdmcp",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "xdmcp"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXdmcp.so.6"
+          ],
+          "hints": {
+            "dnf": "libXdmcp",
+            "pacman": "libxdmcp"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxshmfence": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.3.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library that exposes an event API on top of Linux futexes",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "HPND-sell-variant",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxshmfence",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxshmfence",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "sync",
+        "futex"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libxshmfence.so.1"
+          ],
+          "hints": {
+            "dnf": "libxshmfence",
+            "pacman": "libxshmfence"
+          }
+        }
+      }
     },
     "@core/xorg/util-macros": {
       "repo": "core/xorg",
@@ -38757,6 +39653,101 @@
           "hints": {
             "dnf": "abseil-cpp",
             "pacman": "abseil-cpp"
+          }
+        }
+      }
+    },
+    "@main/apache": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.4.72",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A high performance Unix-based HTTP server",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/brotli:dev",
+              "zoi:@core/curl",
+              "zoi:@core/db",
+              "zoi:@core/gcc",
+              "zoi:@core/jansson",
+              "zoi:@core/libnghttp2",
+              "zoi:@core/libxcrypt",
+              "zoi:@core/libxml2",
+              "zoi:@core/lua",
+              "zoi:@core/make",
+              "zoi:@core/openldap",
+              "zoi:@core/openssl",
+              "zoi:@core/pcre2",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/sed",
+              "zoi:@core/systemd",
+              "zoi:@core/zlib",
+              "zoi:@main/apr-util:dev",
+              "zoi:@main/apr:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0",
+      "website": "https://httpd.apache.org/",
+      "git": "https://github.com/apache/httpd",
+      "tags": [
+        "c",
+        "http",
+        "server",
+        "daemon",
+        "webdav"
+      ],
+      "sub_bins": {
+        "dev": [
+          "apxs"
+        ],
+        "main": [
+          "httpd",
+          "apachectl",
+          "htpasswd",
+          "htdigest",
+          "ab",
+          "rotatelogs"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Apache Software Foundation",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "httpd",
+            "apachectl"
+          ],
+          "hints": {
+            "apt": "apache2",
+            "dnf": "httpd",
+            "pacman": "apache"
           }
         }
       }
@@ -40362,6 +41353,64 @@
       "maintainer": "Zillowe Foundation",
       "author": "Jesse Duffield"
     },
+    "@main/libclc": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "23.1.8",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library requirements of the OpenCL C programming language",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/llvm",
+              "zoi:@core/llvm:clang",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@main/spirv-llvm-translator"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "website": "https://libclc.llvm.org/",
+      "git": "https://github.com/llvm/llvm-project",
+      "tags": [
+        "opencl",
+        "library",
+        "llvm",
+        "spirv",
+        "gpu"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The LLVM Project",
+      "compat": {
+        "hints": {
+          "apt": "libclc-dev",
+          "dnf": "libclc",
+          "pacman": "libclc"
+        }
+      }
+    },
     "@main/libdisplay-info": {
       "repo": "main",
       "repo_type": "official",
@@ -41032,6 +42081,80 @@
         }
       }
     },
+    "@main/protobuf-c": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.5.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Protocol Buffers implementation in C",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev",
+        "compiler"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@main/protobuf",
+              "zoi:@main/protobuf:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-2-Clause",
+      "website": "https://github.com/protobuf-c/protobuf-c",
+      "git": "https://github.com/protobuf-c/protobuf-c",
+      "tags": [
+        "c",
+        "library",
+        "serialization"
+      ],
+      "sub_bins": {
+        "compiler": [
+          "protoc-c",
+          "protoc-gen-c"
+        ],
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Dave Benson, Robert Edmonds and the protobuf-c contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libprotobuf-c.so.1"
+          ],
+          "hints": {
+            "apt": "libprotobuf-c1",
+            "dnf": "protobuf-c",
+            "pacman": "protobuf-c"
+          }
+        }
+      }
+    },
     "@main/publicsuffix-list": {
       "repo": "main",
       "repo_type": "official",
@@ -41546,6 +42669,84 @@
           "apt": "nodeenv",
           "dnf": "python3-nodeenv",
           "pacman": "python-nodeenv"
+        }
+      }
+    },
+    "@main/python/pydata-sphinx-theme": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "0.25.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Bootstrap-based Sphinx theme from the PyData community",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/babel",
+          "zoi:@core/python/docutils",
+          "zoi:@core/python/jinja2",
+          "zoi:@core/python/pygments",
+          "zoi:@core/python/requests",
+          "zoi:@core/python/sphinx",
+          "zoi:@core/python/typing-extensions",
+          "zoi:@main/python/accessible-pygments",
+          "zoi:@main/python/beautifulsoup4"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/nodejs",
+              "zoi:@core/nodejs:npm",
+              "zoi:@core/python",
+              "zoi:@core/python/babel",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@main/python/nodeenv",
+              "zoi:@main/python/sphinx-theme-builder"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/docutils",
+          "zoi:@core/python/jinja2",
+          "zoi:@core/python/pygments",
+          "zoi:@core/python/requests",
+          "zoi:@core/python/sphinx",
+          "zoi:@core/python/typing-extensions",
+          "zoi:@main/python/accessible-pygments",
+          "zoi:@main/python/beautifulsoup4"
+        ]
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://pydata-sphinx-theme.readthedocs.io/",
+      "git": "https://github.com/pydata/pydata-sphinx-theme",
+      "tags": [
+        "python",
+        "documentation",
+        "sphinx",
+        "theme"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The PyData community",
+      "compat": {
+        "hints": {
+          "apt": "python3-pydata-sphinx-theme",
+          "dnf": "python3-pydata-sphinx-theme",
+          "pacman": "python-pydata-sphinx-theme"
         }
       }
     },
