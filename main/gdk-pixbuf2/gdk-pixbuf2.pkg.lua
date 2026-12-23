@@ -222,9 +222,16 @@ function test(args)
 		-- Upstream's tests (those of the built-in loaders; images glycin
 		-- decodes need its installed loaders and sandbox), then the staged
 		-- tools: gdk-pixbuf-csource converts an XPM image with the built-in
-		-- loader.
+		-- loader. The slow suite has broken images that claim terabytes of
+		-- pixels: with a limit on memory loading them fails, as the tests
+		-- expect, where a system that overcommits would run out and kill
+		-- them.
 		main = [[
-			meson test -C build --print-errorlogs
+			meson test -C build --print-errorlogs --no-suite slow
+			(
+				ulimit -v 4194304
+				meson test -C build --print-errorlogs --suite slow
+			)
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			test -e "$ROOT/usr/lib/libgdk_pixbuf-2.0.so.0"
 			if [ "$FIRST_BUILD" = 0 ]; then
