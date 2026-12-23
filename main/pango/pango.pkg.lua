@@ -216,7 +216,7 @@ EOF
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			test -s "$ROOT/usr/lib/girepository-1.0/Pango-1.0.typelib"
 			ls "$ROOT"/usr/share/man/man1/pango-view.1* >/dev/null
-			"$ROOT/usr/bin/pango-view" --no-display --text='Zoi ثلاثة' --output=pango-test.png
+			LC_ALL=C.UTF-8 "$ROOT/usr/bin/pango-view" --no-display --text='Zoi ثلاثة' --output=pango-test.png
 			head -c 8 pango-test.png | grep -q 'PNG'
 			"$ROOT/usr/bin/pango-list" | grep -q 'family name:'
 		]],
