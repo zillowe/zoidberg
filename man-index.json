@@ -28358,6 +28358,12 @@
         "": []
       }
     },
+    "@core/python/notify2": {
+      "version": "0.3.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/oauthlib": {
       "version": "4.0.1-1",
       "subs": {

@@ -598,6 +598,159 @@
         }
       }
     },
+    "@core/apparmor": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "5.0.2",
+      "epoch": 0,
+      "revision": "4",
+      "description": "Mandatory Access Control (MAC) using the Linux Security Module (LSM) framework",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "profiles",
+        "utils",
+        "libs",
+        "dev",
+        "python",
+        "perl",
+        "ruby",
+        "pam",
+        "apache"
+      ],
+      "main_sub_packages": [
+        "main",
+        "profiles",
+        "utils"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/autoconf-archive",
+              "zoi:@core/automake",
+              "zoi:@core/bison",
+              "zoi:@core/flex",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/libtool",
+              "zoi:@core/libxcrypt",
+              "zoi:@core/linux-api-headers",
+              "zoi:@core/make",
+              "zoi:@core/pam",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/ruby",
+              "zoi:@core/swig",
+              "zoi:@core/dejagnu",
+              "zoi:@core/perl/locale-gettext",
+              "zoi:@main/apache:dev"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/notify2",
+          "zoi:@core/python/psutil",
+          "zoi:@core/sqlite",
+          "zoi:@core/tk",
+          "zoi:@main/python/pygobject"
+        ]
+      },
+      "license": "GPL-2.0-only AND LGPL-2.0-only AND LGPL-2.1-only",
+      "website": "https://apparmor.net/",
+      "git": "https://gitlab.com/apparmor/apparmor",
+      "tags": [
+        "c",
+        "security",
+        "lsm",
+        "mac",
+        "linux"
+      ],
+      "sub_bins": {
+        "apache": [],
+        "dev": [],
+        "libs": [],
+        "main": [
+          "aa-enabled",
+          "aa-exec",
+          "aa-features-abi",
+          "aa-load",
+          "aa-status",
+          "aa-teardown",
+          "apparmor_parser"
+        ],
+        "pam": [],
+        "perl": [],
+        "profiles": [],
+        "python": [],
+        "ruby": [],
+        "utils": [
+          "aa-audit",
+          "aa-autodep",
+          "aa-cleanprof",
+          "aa-complain",
+          "aa-decode",
+          "aa-disable",
+          "aa-easyprof",
+          "aa-enforce",
+          "aa-genprof",
+          "aa-logprof",
+          "aa-mergeprof",
+          "aa-notify",
+          "aa-remove-unknown",
+          "aa-show-usage",
+          "aa-unconfined"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The AppArmor Development Team",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libapparmor.so.1"
+          ],
+          "hints": {
+            "apt": "libapparmor1",
+            "dnf": "libapparmor",
+            "pacman": "apparmor"
+          }
+        },
+        "main": {
+          "commands": [
+            "apparmor_parser"
+          ],
+          "hints": {
+            "apt": "apparmor",
+            "dnf": "apparmor-parser",
+            "pacman": "apparmor"
+          }
+        },
+        "utils": {
+          "commands": [
+            "aa-genprof"
+          ],
+          "hints": {
+            "apt": "apparmor-utils",
+            "pacman": "apparmor"
+          }
+        }
+      }
+    },
     "@core/asciidoc": {
       "repo": "core",
       "repo_type": "official",
@@ -43288,6 +43441,146 @@
             "apt": "libaprutil1t64",
             "dnf": "apr-util",
             "pacman": "apr-util"
+          }
+        }
+      }
+    },
+    "@main/avahi": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.9rc5",
+      "epoch": 0,
+      "revision": "4",
+      "description": "Service discovery for Linux using mDNS/DNS-SD (compatible with Bonjour)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev",
+        "python",
+        "gtk",
+        "bookmarks",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/dbus",
+              "zoi:@core/expat",
+              "zoi:@core/gcc",
+              "zoi:@core/gdbm",
+              "zoi:@core/gettext",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/gobject-introspection",
+              "zoi:@core/gobject-introspection:libs",
+              "zoi:@core/libcap",
+              "zoi:@core/libdaemon",
+              "zoi:@core/libevent",
+              "zoi:@core/libtool",
+              "zoi:@core/make",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/systemd",
+              "zoi:@core/systemd:libs",
+              "zoi:@main/python/dbus-python",
+              "zoi:@main/python/pygobject",
+              "zoi:@main/xmltoman",
+              "zoi:@core/doxygen",
+              "zoi:@main/graphviz"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/twisted"
+        ]
+      },
+      "license": "LGPL-2.1-or-later",
+      "website": "https://avahi.org/",
+      "git": "https://github.com/avahi/avahi",
+      "tags": [
+        "c",
+        "daemon",
+        "dbus",
+        "network",
+        "zeroconf",
+        "mdns",
+        "library"
+      ],
+      "sub_bins": {
+        "bookmarks": [
+          "avahi-bookmarks"
+        ],
+        "dev": [],
+        "docs": [],
+        "gtk": [
+          "avahi-discover",
+          "avahi-discover-standalone",
+          "bshell",
+          "bssh",
+          "bvnc"
+        ],
+        "main": [
+          "avahi-browse",
+          "avahi-browse-domains",
+          "avahi-publish",
+          "avahi-publish-address",
+          "avahi-publish-service",
+          "avahi-resolve",
+          "avahi-resolve-address",
+          "avahi-resolve-host-name",
+          "avahi-set-host-name"
+        ],
+        "python": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Lennart Poettering, Trent Lloyd and the Avahi contributors",
+      "sub_compat": {
+        "gtk": {
+          "libs": [
+            "libavahi-ui-gtk3.so.0"
+          ],
+          "commands": [
+            "bssh",
+            "avahi-discover"
+          ],
+          "hints": {
+            "apt": "avahi-ui-utils",
+            "dnf": "avahi-ui-tools",
+            "pacman": "avahi-gtk"
+          }
+        },
+        "main": {
+          "libs": [
+            "libavahi-client.so.3",
+            "libavahi-common.so.3",
+            "libavahi-glib.so.1"
+          ],
+          "commands": [
+            "avahi-browse"
+          ],
+          "hints": {
+            "apt": "avahi-daemon",
+            "dnf": "avahi",
+            "pacman": "avahi"
           }
         }
       }
