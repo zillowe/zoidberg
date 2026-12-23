@@ -93,6 +93,7 @@ function build()
 		"--enable-gtk-doc",
 		"--enable-builtin",
 		"--enable-runtime=libidn2",
+		"--with-psl-distfile=/usr/share/publicsuffix/effective_tld_names.dat",
 		"--with-psl-file=/usr/share/publicsuffix/effective_tld_names.dat",
 		"--with-psl-testfile=/usr/share/publicsuffix/test_psl.txt",
 	})
