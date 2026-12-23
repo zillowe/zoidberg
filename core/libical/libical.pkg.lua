@@ -38,7 +38,7 @@ metadata({
 		name = "Allen Winter and the libical contributors",
 		website = "https://libical.github.io/libical/",
 	},
-	-- main: libical, libicalss, libicalvcal, their C++ bindings and
+	-- main: libical, libicalss, libicalvcal, libicalvcard, their C++ bindings and
 	--       libical-glib with its typelib
 	-- dev: their headers, .so links, pkg-config and CMake files, GIR data
 	-- docs: the HTML API references (libical-glib and the C API)
@@ -57,6 +57,7 @@ metadata({
 			"libicalss.so",
 			"libicalss_cxx.so",
 			"libicalvcal.so",
+			"libicalvcard.so",
 		},
 		dev = {},
 		docs = {},
@@ -70,7 +71,7 @@ metadata({
 	-- one (scripts/gen-compat.py, from the published file lists).
 	sub_compat = {
 		main = {
-			libs = { "libical.so.4" },
+			libs = { "libical.so.4.0" },
 			hints = { dnf = "libical", pacman = "libical" },
 		},
 	},
@@ -189,9 +190,10 @@ function test(args)
 		-- the history rewrite's second pass).
 		cmake.test("build", { "-E", "^libical-glib-" })
 		sh.run([[
-			test -e "$ROOT/usr/lib/libical.so.4"
-			test -e "$ROOT/usr/lib/libicalvcal.so.4"
-			test -e "$ROOT/usr/lib/libical-glib.so.4"
+			# Upstream's SONAMEs carry the minor version.
+			readelf -d "$ROOT/usr/lib/libical.so.4.0" | grep -q 'SONAME.*libical.so.4.0'
+			test -e "$ROOT/usr/lib/libicalvcal.so.4.0"
+			test -e "$ROOT/usr/lib/libical-glib.so.4.0"
 			ls "$ROOT"/usr/lib/girepository-1.0/ICalGLib-*.typelib >/dev/null
 		]])
 	elseif sub == "dev" then
