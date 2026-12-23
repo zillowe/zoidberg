@@ -34404,6 +34404,91 @@
         }
       }
     },
+    "@core/source-highlight": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "3.1.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Convert source code to syntax highlighted document",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@main/boost:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-or-later",
+      "website": "https://www.gnu.org/software/src-highlite/",
+      "git": "https://git.savannah.gnu.org/git/src-highlite.git",
+      "tags": [
+        "c++",
+        "cli",
+        "library",
+        "syntax-highlighting",
+        "documentation"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "check-regexp",
+          "source-highlight",
+          "source-highlight-settings",
+          "src-hilite-lesspipe.sh"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Lorenzo Bettini and the GNU Source-highlight contributors",
+      "sub_compat": {
+        "dev": {
+          "hints": {
+            "apt": "libsource-highlight-dev",
+            "dnf": "source-highlight-devel",
+            "pacman": "source-highlight"
+          }
+        },
+        "main": {
+          "libs": [
+            "libsource-highlight.so.4"
+          ],
+          "commands": [
+            "source-highlight"
+          ],
+          "hints": {
+            "apt": "source-highlight",
+            "dnf": "source-highlight",
+            "pacman": "source-highlight"
+          }
+        }
+      }
+    },
     "@core/spdlog": {
       "repo": "core",
       "repo_type": "official",
@@ -38702,6 +38787,288 @@
         }
       }
     },
+    "@core/xorg/libxext": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.3.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 miscellaneous extensions library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT-open-group AND X11 AND HPND AND HPND-sell-variant AND SMLNJ AND MIT AND ISC AND HPND-doc AND HPND-doc-sell",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxext",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxext",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "extension"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXext.so.6"
+          ],
+          "hints": {
+            "dnf": "libXext",
+            "pacman": "libxext"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxfixes": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "6.0.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 miscellaneous 'fixes' extension library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT AND HPND-sell-variant",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxfixes",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxfixes",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "extension"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXfixes.so.3"
+          ],
+          "hints": {
+            "dnf": "libXfixes",
+            "pacman": "libxfixes"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxkbfile": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.2.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 keyboard file manipulation library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT-open-group AND HPND AND SMLNJ",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxkbfile",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxkbfile",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "keyboard",
+        "xkb"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libxkbfile.so.1"
+          ],
+          "hints": {
+            "dnf": "libxkbfile",
+            "pacman": "libxkbfile"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxrender": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "0.9.13",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X Rendering Extension client library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "HPND-sell-variant",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxrender",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxrender",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "extension",
+        "render"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXrender.so.1"
+          ],
+          "hints": {
+            "dnf": "libXrender",
+            "pacman": "libxrender"
+          }
+        }
+      }
+    },
     "@core/xorg/libxshmfence": {
       "repo": "core/xorg",
       "repo_type": "official",
@@ -38768,6 +39135,78 @@
           "hints": {
             "dnf": "libxshmfence",
             "pacman": "libxshmfence"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxt": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.3.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 toolkit intrinsics library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libice:dev",
+              "zoi:@core/xorg/libsm:dev",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT AND HPND-sell-variant AND SMLNJ AND MIT-open-group AND X11",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxt",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxt",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "toolkit"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXt.so.6"
+          ],
+          "hints": {
+            "dnf": "libXt",
+            "pacman": "libxt"
           }
         }
       }

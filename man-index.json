@@ -25278,9 +25278,14 @@
       }
     },
     "@core/p11-kit": {
-      "version": "0.26.6-2",
+      "version": "0.26.6-3",
       "subs": {
-        "": []
+        "docs": [],
+        "main": [
+          "p11-kit.8",
+          "pkcs11.conf.5",
+          "trust.1"
+        ]
       }
     },
     "@core/pahole": {
