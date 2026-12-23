@@ -111,7 +111,15 @@ In short:
 
 1. Create a `.sec.yaml` advisory file in the package's directory.
 2. Use a temporary ID format: `ZSA-YYYY-TEMP.sec.yaml`.
-3. Submit a Merge Request on [GitLab](https://gitlab.com/zillowe/zillwen/zusty/zoidberg).
+3. Submit a Merge Request on [GitLab](https://gitlab.com/zillowe/zillwen/zusty/zoidberg). The advisory gets its ID once it is merged.
+
+### The Advisories Dashboard
+
+A scheduled job (`advisories`) checks the current version of every package against OSV.dev, Alpine Linux's and Debian's trackers and CISA's list of exploited vulnerabilities, and keeps what the registry has no advisory for in the "Security Advisories Dashboard" issue. Tick an advisory there, or a whole package, and the next run opens a merge request with the `.sec.yaml` files. Closing that merge request ignores the advisory.
+
+- A CVE that a recipe or the header of one of its patches names is taken as fixed, so name the CVE in patches you add.
+- `scripts/advisories/names.toml` holds the names other distributions use for a package, and advisories that never concern Zoidberg, with the reason.
+- Try it without changing anything: `python3 -I scripts/advisories/advisories.py --output advisories.md --only @core/curl`.
 
 ## License
 

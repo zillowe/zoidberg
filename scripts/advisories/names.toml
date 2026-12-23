@@ -1,0 +1,35 @@
+# How Zoidberg's packages are called in the advisory databases, for
+# advisories.py. A package is looked up under its own name; this lists the
+# other names. Perl modules (perl-NAME, libNAME-perl) are handled by the script.
+
+[names]
+bind = ["bind9"]
+glib2 = ["glib", "glib2.0"]
+gnupg = ["gnupg2"]
+gtk4 = ["gtk4.0"]
+gtk3 = ["gtk+3.0"]
+linux-firmware = ["firmware-nonfree"]
+networkmanager = ["network-manager"]
+openldap = ["libldap"]
+python = ["python3", "python3.14"]
+sqlite = ["sqlite3"]
+webkitgtk = ["webkit2gtk"]
+xz = ["xz-utils"]
+
+# Packages whose name is something else in every database: they are only
+# looked up by their upstream repository.
+[unrelated]
+packages = [
+	"@core/ca-certificates", # the certificates themselves, elsewhere
+	"@zillowe/rust", # a project template
+]
+
+# Advisories that don't concern Zoidberg, with the reason, e.g.
+#   "@core/curl" = { CVE-2020-0000 = "only on Windows" }
+[ignored]
+"@core/acl" = { CVE-2026-54371 = "in attr, which openSUSE builds with acl" }
+"@core/db5.3" = { CVE-2017-10140 = "about Postfix" }
+"@core/json-c" = { CVE-2026-11322 = "about another program" }
+"@core/libjpeg-turbo" = { CVE-2018-19644 = "about another program" }
+"@core/libssh2" = { CVE-2025-14821 = "in libssh", CVE-2025-5318 = "in libssh", CVE-2025-5987 = "in libssh" }
+"@core/net-tools" = { CVE-2024-58251 = "in BusyBox" }

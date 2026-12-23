@@ -35,6 +35,11 @@ variables:
       fi
     fi
 
+# The scheduled pipeline only looks for security advisories (see below).
+.not_scheduled: &not_scheduled
+  if: $CI_PIPELINE_SOURCE == "schedule"
+  when: never
+
 .common_before_script: &common_before_script
   - zoi --version
   # Full history: --pure builds look up a package's last published version
@@ -61,6 +66,11 @@ variables:
 registry-audit:
   stage: lint
   image: $PARLEX_IMAGE
+  rules:
+    - *not_scheduled
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - when: on_success
   before_script:
     - *common_before_script
   script:
@@ -70,6 +80,11 @@ metadata-generation:
   stage: metagen
   image: $PARLEX_IMAGE
   rules:
+    - *not_scheduled
+    # An advisory gets its ID on main, so that two merge requests can't take
+    # the same one.
+    - if: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ /^advisory\//
+      when: never
     - if: "$CI_COMMIT_MESSAGE !~ /Security: Update metadata index/"
   before_script:
     - *common_before_script
@@ -125,6 +140,7 @@ registry-index:
   stage: publish
   image: $PARLEX_IMAGE
   rules:
+    - *not_scheduled
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       when: always
   allow_failure: true
@@ -199,6 +215,7 @@ appstream-catalog:
   needs:
     - job: registry-index
   rules:
+    - *not_scheduled
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       when: always
   allow_failure: true
@@ -250,6 +267,7 @@ generate-child:
   stage: generate
   image: $PARLEX_IMAGE
   rules:
+    - *not_scheduled
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   before_script:
     - *common_before_script
@@ -910,6 +928,9 @@ generate-child:
 
 trigger-child:
   stage: build
+  rules:
+    - *not_scheduled
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   needs:
     - generate-child
   trigger:
@@ -920,6 +941,43 @@ trigger-child:
     # ALLOW_ABI_BREAK=1 on a manually run pipeline reaches the build jobs.
     forward:
       pipeline_variables: true
+
+# ── Security advisories ──
+#
+# Run by a pipeline schedule on main. Lists the advisories the registry lacks
+# in the "Security Advisories Dashboard" issue, and opens the merge requests
+# ticked there.
+advisories:
+  stage: lint
+  image: $PARLEX_IMAGE
+  resource_group: advisories
+  interruptible: false
+  timeout: 1h
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    - zoi --version
+    - command -v python3 >/dev/null || { zoi sync && zoi install @core/python --scope system --yes; }
+  script:
+    - |
+      git config --global user.email "contact@zillowe.qzz.io"
+      git config --global user.name "ZSA Registrar Bot"
+      if [ -n "$GPG_PRIVATE_KEY" ]; then
+        mkdir -p ~/.gnupg; chmod 700 ~/.gnupg
+        echo "allow-loopback-pinentry" > ~/.gnupg/gpg-agent.conf
+        echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --import
+        gpgconf --kill gpg-agent
+        GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep '^sec' | cut -d: -f5 | head -n 1)
+        if [ -n "$GPG_KEY_ID" ]; then git config --global user.signingkey "$GPG_KEY_ID"; fi
+        if [ -n "$GPG_PASSWORD" ]; then
+          GPG_PASS=$(echo "$GPG_PASSWORD" | base32 -d); export GPG_PASS
+          printf '#!/bin/sh\nexec gpg --batch --passphrase "$GPG_PASS" --pinentry-mode loopback "$@"\n' > /tmp/git-gpg-wrapper
+          chmod +x /tmp/git-gpg-wrapper
+          git config --global gpg.program /tmp/git-gpg-wrapper
+        fi
+      fi
+      git remote set-url origin "https://oauth2:${PROJECT_ACCESS_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+    - python3 -I scripts/advisories/advisories.py --publish
 
 # ── Staged rebuild (temporary) ──
 #
@@ -934,6 +992,7 @@ staged-push:
   image: $PARLEX_IMAGE
   resource_group: staged-push
   rules:
+    - *not_scheduled
     - if: $STAGED_PAUSE == "1"
       when: never
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
