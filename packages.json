@@ -47542,6 +47542,89 @@
         }
       }
     },
+    "@main/python/pygobject": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "3.58.2",
+      "epoch": 0,
+      "revision": "3",
+      "description": "Python bindings for GLib, GObject, GIO and GTK",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/gobject-introspection:runtime",
+              "zoi:@core/gobject-introspection",
+              "zoi:@core/gobject-introspection:libs",
+              "zoi:@core/libffi",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@main/cairo:dev",
+              "zoi:@main/python/pycairo",
+              "zoi:@core/python/sphinx",
+              "zoi:@core/python/sphinx-copybutton",
+              "zoi:@main/python/pydata-sphinx-theme"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest",
+          "zoi:@main/gdk-pixbuf2",
+          "zoi:@main/xorg/xvfb"
+        ]
+      },
+      "license": "LGPL-2.1-or-later",
+      "website": "https://pygobject.gnome.org/",
+      "git": "https://gitlab.gnome.org/GNOME/pygobject",
+      "tags": [
+        "python",
+        "c",
+        "library",
+        "gobject",
+        "introspection",
+        "gnome"
+      ],
+      "sub_bins": {
+        "docs": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Christoph Reiter, Arjan Molenaar and the PyGObject contributors",
+      "sub_compat": {
+        "main": {
+          "hints": {
+            "apt": "python3-gi",
+            "dnf": "python3-gobject",
+            "pacman": "python-gobject"
+          }
+        }
+      }
+    },
     "@main/python/rich": {
       "repo": "main/python",
       "repo_type": "official",

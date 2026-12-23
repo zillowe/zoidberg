@@ -38581,6 +38581,15 @@
         ]
       }
     },
+    "@main/xorg/xvfb": {
+      "version": "26.1.0-1",
+      "subs": {
+        "": [
+          "Xvfb.1",
+          "xvfb-run.1"
+        ]
+      }
+    },
     "@main/zellij": {
       "version": "0.46.1-2",
       "subs": {
