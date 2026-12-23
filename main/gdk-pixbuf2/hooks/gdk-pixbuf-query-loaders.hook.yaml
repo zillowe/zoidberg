@@ -1,0 +1,13 @@
+name: gdk-pixbuf-query-loaders
+description: Updating GDK-Pixbuf loader cache...
+platforms: ["linux"]
+trigger:
+  paths:
+    - "${usrroot}/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/*.so"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -x /usr/bin/gdk-pixbuf-query-loaders ]; then
+      /usr/bin/gdk-pixbuf-query-loaders --update-cache
+    fi
