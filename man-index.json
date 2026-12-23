@@ -3257,6 +3257,20 @@
         ]
       }
     },
+    "@core/gdb": {
+      "version": "18.1-2",
+      "subs": {
+        "common": [],
+        "main": [
+          "gcore.1",
+          "gdb-add-index.1",
+          "gdb.1",
+          "gdbinit.5",
+          "gdbserver.1",
+          "gstack.1"
+        ]
+      }
+    },
     "@core/gdbm": {
       "version": "1.26-3",
       "subs": {
@@ -35638,6 +35652,94 @@
         "main": []
       }
     },
+    "@core/xorg/libxcomposite": {
+      "version": "0.4.7-1",
+      "subs": {
+        "dev": [
+          "XCompositeCreateRegionFromBorderClip.3",
+          "XCompositeGetOverlayWindow.3",
+          "XCompositeNameWindowPixmap.3",
+          "XCompositeQueryExtension.3",
+          "XCompositeQueryVersion.3",
+          "XCompositeRedirectSubwindows.3",
+          "XCompositeRedirectWindow.3",
+          "XCompositeReleaseOverlayWindow.3",
+          "XCompositeUnredirectSubwindows.3",
+          "XCompositeUnredirectWindow.3",
+          "XCompositeVersion.3",
+          "Xcomposite.3"
+        ],
+        "main": []
+      }
+    },
+    "@core/xorg/libxcursor": {
+      "version": "1.2.3-2",
+      "subs": {
+        "dev": [
+          "Xcursor.3",
+          "XcursorAnimateCreate.3",
+          "XcursorAnimateDestroy.3",
+          "XcursorAnimateNext.3",
+          "XcursorCommentCreate.3",
+          "XcursorCommentDestroy.3",
+          "XcursorCommentsCreate.3",
+          "XcursorCommentsDestroy.3",
+          "XcursorCursorsCreate.3",
+          "XcursorCursorsDestroy.3",
+          "XcursorFileLoad.3",
+          "XcursorFileLoadAllImages.3",
+          "XcursorFileLoadImage.3",
+          "XcursorFileLoadImages.3",
+          "XcursorFileSave.3",
+          "XcursorFileSaveImages.3",
+          "XcursorFilenameLoad.3",
+          "XcursorFilenameLoadAllImages.3",
+          "XcursorFilenameLoadCursor.3",
+          "XcursorFilenameLoadCursors.3",
+          "XcursorFilenameLoadImage.3",
+          "XcursorFilenameLoadImages.3",
+          "XcursorFilenameSave.3",
+          "XcursorFilenameSaveImages.3",
+          "XcursorGetDefaultSize.3",
+          "XcursorGetTheme.3",
+          "XcursorGetThemeCore.3",
+          "XcursorImageCreate.3",
+          "XcursorImageDestroy.3",
+          "XcursorImageHash.3",
+          "XcursorImageLoadCursor.3",
+          "XcursorImagesCreate.3",
+          "XcursorImagesDestroy.3",
+          "XcursorImagesLoadCursor.3",
+          "XcursorImagesLoadCursors.3",
+          "XcursorImagesSetName.3",
+          "XcursorLibraryLoadCursor.3",
+          "XcursorLibraryLoadCursors.3",
+          "XcursorLibraryLoadImage.3",
+          "XcursorLibraryLoadImages.3",
+          "XcursorLibraryPath.3",
+          "XcursorLibraryShape.3",
+          "XcursorNoticeCreateBitmap.3",
+          "XcursorNoticePutBitmap.3",
+          "XcursorSetDefaultSize.3",
+          "XcursorSetTheme.3",
+          "XcursorSetThemeCore.3",
+          "XcursorShapeLoadCursor.3",
+          "XcursorShapeLoadCursors.3",
+          "XcursorShapeLoadImage.3",
+          "XcursorShapeLoadImages.3",
+          "XcursorSupportsARGB.3",
+          "XcursorSupportsAnim.3",
+          "XcursorTryShapeBitmapCursor.3",
+          "XcursorTryShapeCursor.3",
+          "XcursorXcFileLoad.3",
+          "XcursorXcFileLoadAllImages.3",
+          "XcursorXcFileLoadImage.3",
+          "XcursorXcFileLoadImages.3",
+          "XcursorXcFileSave.3"
+        ],
+        "main": []
+      }
+    },
     "@core/xorg/libxdmcp": {
       "version": "1.1.5-2",
       "subs": {
@@ -35723,10 +35825,273 @@
         "main": []
       }
     },
+    "@core/xorg/libxft": {
+      "version": "2.3.9-1",
+      "subs": {
+        "dev": [
+          "Xft.3",
+          "XftCharExists.3",
+          "XftCharFontSpecRender.3",
+          "XftCharIndex.3",
+          "XftCharSpecRender.3",
+          "XftColorAllocName.3",
+          "XftColorAllocValue.3",
+          "XftColorFree.3",
+          "XftDefaultHasRender.3",
+          "XftDefaultSet.3",
+          "XftDefaultSubstitute.3",
+          "XftDrawChange.3",
+          "XftDrawCharFontSpec.3",
+          "XftDrawCharSpec.3",
+          "XftDrawColormap.3",
+          "XftDrawCreate.3",
+          "XftDrawCreateAlpha.3",
+          "XftDrawCreateBitmap.3",
+          "XftDrawDestroy.3",
+          "XftDrawDisplay.3",
+          "XftDrawDrawable.3",
+          "XftDrawGlyphFontSpec.3",
+          "XftDrawGlyphSpec.3",
+          "XftDrawGlyphs.3",
+          "XftDrawPicture.3",
+          "XftDrawRect.3",
+          "XftDrawSetClip.3",
+          "XftDrawSetClipRectangles.3",
+          "XftDrawSetSubwindowMode.3",
+          "XftDrawSrcPicture.3",
+          "XftDrawString16.3",
+          "XftDrawString32.3",
+          "XftDrawString8.3",
+          "XftDrawStringUtf16.3",
+          "XftDrawStringUtf8.3",
+          "XftDrawVisual.3",
+          "XftFontCheckGlyph.3",
+          "XftFontClose.3",
+          "XftFontCopy.3",
+          "XftFontInfoCreate.3",
+          "XftFontInfoDestroy.3",
+          "XftFontInfoEqual.3",
+          "XftFontInfoHash.3",
+          "XftFontLoadGlyphs.3",
+          "XftFontMatch.3",
+          "XftFontOpen.3",
+          "XftFontOpenInfo.3",
+          "XftFontOpenName.3",
+          "XftFontOpenPattern.3",
+          "XftFontOpenXlfd.3",
+          "XftFontUnloadGlyphs.3",
+          "XftGetVersion.3",
+          "XftGlyphExtents.3",
+          "XftGlyphFontSpecRender.3",
+          "XftGlyphRender.3",
+          "XftGlyphSpecRender.3",
+          "XftInit.3",
+          "XftInitFtLibrary.3",
+          "XftListFonts.3",
+          "XftLockFace.3",
+          "XftNameParse.3",
+          "XftNameUnparse.3",
+          "XftTextExtents16.3",
+          "XftTextExtents32.3",
+          "XftTextExtents8.3",
+          "XftTextExtentsUtf16.3",
+          "XftTextExtentsUtf8.3",
+          "XftTextRender16.3",
+          "XftTextRender16BE.3",
+          "XftTextRender16LE.3",
+          "XftTextRender32.3",
+          "XftTextRender32BE.3",
+          "XftTextRender32LE.3",
+          "XftTextRender8.3",
+          "XftTextRenderUtf16.3",
+          "XftTextRenderUtf8.3",
+          "XftUnlockFace.3",
+          "XftXlfdParse.3"
+        ],
+        "main": []
+      }
+    },
+    "@core/xorg/libxi": {
+      "version": "1.8.4-1",
+      "subs": {
+        "dev": [
+          "XAllowDeviceEvents.3",
+          "XChangeDeviceControl.3",
+          "XChangeDeviceDontPropagateList.3",
+          "XChangeDeviceKeyMapping.3",
+          "XChangeDeviceProperty.3",
+          "XChangeFeedbackControl.3",
+          "XChangeKeyboardDevice.3",
+          "XChangePointerDevice.3",
+          "XCloseDevice.3",
+          "XDeleteDeviceProperty.3",
+          "XDeviceBell.3",
+          "XDeviceTimeCoord.3",
+          "XFreeDeviceList.3",
+          "XGetDeviceButtonMapping.3",
+          "XGetDeviceControl.3",
+          "XGetDeviceDontPropagateList.3",
+          "XGetDeviceFocus.3",
+          "XGetDeviceKeyMapping.3",
+          "XGetDeviceModifierMapping.3",
+          "XGetDeviceMotionEvents.3",
+          "XGetDeviceProperty.3",
+          "XGetExtensionVersion.3",
+          "XGetFeedbackControl.3",
+          "XGetSelectedExtensionEvents.3",
+          "XGrabDevice.3",
+          "XGrabDeviceButton.3",
+          "XGrabDeviceKey.3",
+          "XIAllowEvents.3",
+          "XIBarrierReleasePointer.3",
+          "XIBarrierReleasePointers.3",
+          "XIChangeHierarchy.3",
+          "XIChangeProperty.3",
+          "XIDefineCursor.3",
+          "XIDeleteProperty.3",
+          "XIFreeDeviceInfo.3",
+          "XIGetClientPointer.3",
+          "XIGetFocus.3",
+          "XIGetProperty.3",
+          "XIGetSelectedEvents.3",
+          "XIGrabButton.3",
+          "XIGrabDevice.3",
+          "XIGrabEnter.3",
+          "XIGrabFocusIn.3",
+          "XIGrabKeycode.3",
+          "XIGrabTouchBegin.3",
+          "XIListProperties.3",
+          "XIQueryDevice.3",
+          "XIQueryPointer.3",
+          "XIQueryVersion.3",
+          "XISelectEvents.3",
+          "XISetClientPointer.3",
+          "XISetFocus.3",
+          "XIUndefineCursor.3",
+          "XIUngrabButton.3",
+          "XIUngrabDevice.3",
+          "XIUngrabEnter.3",
+          "XIUngrabFocusIn.3",
+          "XIUngrabKeycode.3",
+          "XIUngrabTouchBegin.3",
+          "XIWarpPointer.3",
+          "XListDeviceProperties.3",
+          "XListInputDevices.3",
+          "XOpenDevice.3",
+          "XQueryDeviceState.3",
+          "XSelectExtensionEvent.3",
+          "XSendExtensionEvent.3",
+          "XSetDeviceButtonMapping.3",
+          "XSetDeviceFocus.3",
+          "XSetDeviceMode.3",
+          "XSetDeviceModifierMapping.3",
+          "XSetDeviceValuators.3",
+          "XUngrabDevice.3",
+          "XUngrabDeviceButton.3",
+          "XUngrabDeviceKey.3"
+        ],
+        "main": []
+      }
+    },
+    "@core/xorg/libxinerama": {
+      "version": "1.1.6-1",
+      "subs": {
+        "dev": [
+          "Xinerama.3",
+          "XineramaIsActive.3",
+          "XineramaQueryExtension.3",
+          "XineramaQueryScreens.3",
+          "XineramaQueryVersion.3"
+        ],
+        "main": []
+      }
+    },
     "@core/xorg/libxkbfile": {
       "version": "1.2.0-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@core/xorg/libxmu": {
+      "version": "1.3.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@core/xorg/libxpm": {
+      "version": "3.5.20-1",
+      "subs": {
+        "dev": [
+          "XpmAttributesSize.3",
+          "XpmCreateBuffer.3",
+          "XpmCreateBufferFromImage.3",
+          "XpmCreateBufferFromPixmap.3",
+          "XpmCreateBufferFromXpmImage.3",
+          "XpmCreateData.3",
+          "XpmCreateDataFromImage.3",
+          "XpmCreateDataFromPixmap.3",
+          "XpmCreateDataFromXpmImage.3",
+          "XpmCreateImage.3",
+          "XpmCreateImageFromBuffer.3",
+          "XpmCreateImageFromData.3",
+          "XpmCreateImageFromXpmImage.3",
+          "XpmCreatePixmap.3",
+          "XpmCreatePixmapFromBuffer.3",
+          "XpmCreatePixmapFromData.3",
+          "XpmCreatePixmapFromXpmImage.3",
+          "XpmCreateXpmImage.3",
+          "XpmCreateXpmImageFromBuffer.3",
+          "XpmCreateXpmImageFromData.3",
+          "XpmCreateXpmImageFromImage.3",
+          "XpmCreateXpmImageFromPixmap.3",
+          "XpmFree.3",
+          "XpmFreeAttributes.3",
+          "XpmFreeExtensions.3",
+          "XpmFreeXpmImage.3",
+          "XpmFreeXpmInfo.3",
+          "XpmGetErrorString.3",
+          "XpmLibraryVersion.3",
+          "XpmMisc.3",
+          "XpmRead.3",
+          "XpmReadFileToBuffer.3",
+          "XpmReadFileToData.3",
+          "XpmReadFileToImage.3",
+          "XpmReadFileToPixmap.3",
+          "XpmReadFileToXpmImage.3",
+          "XpmWrite.3",
+          "XpmWriteFileFromBuffer.3",
+          "XpmWriteFileFromImage.3",
+          "XpmWriteFileFromPixmap.3",
+          "XpmWriteFileFromXpmImage.3"
+        ],
+        "main": [
+          "cxpm.1",
+          "sxpm.1"
+        ]
+      }
+    },
+    "@core/xorg/libxrandr": {
+      "version": "1.5.5-1",
+      "subs": {
+        "dev": [
+          "XRRConfigCurrentConfiguration.3",
+          "XRRConfigCurrentRate.3",
+          "XRRConfigRates.3",
+          "XRRConfigRotations.3",
+          "XRRConfigSizes.3",
+          "XRRConfigTimes.3",
+          "XRRFreeScreenConfigInfo.3",
+          "XRRGetScreenInfo.3",
+          "XRRQueryExtension.3",
+          "XRRQueryVersion.3",
+          "XRRRootToScreen.3",
+          "XRRSelectInput.3",
+          "XRRSetScreenConfig.3",
+          "XRRSetScreenConfigAndRate.3",
+          "Xrandr.3"
+        ],
         "main": []
       }
     },
@@ -35741,6 +36106,26 @@
       "version": "1.3.3-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@core/xorg/libxss": {
+      "version": "1.2.5-1",
+      "subs": {
+        "dev": [
+          "XScreenSaverAllocInfo.3",
+          "XScreenSaverGetRegistered.3",
+          "XScreenSaverQueryExtension.3",
+          "XScreenSaverQueryInfo.3",
+          "XScreenSaverQueryVersion.3",
+          "XScreenSaverRegister.3",
+          "XScreenSaverSelectInput.3",
+          "XScreenSaverSetAttributes.3",
+          "XScreenSaverSuspend.3",
+          "XScreenSaverUnregister.3",
+          "XScreenSaverUnsetAttributes.3",
+          "Xss.3"
+        ],
         "main": []
       }
     },
@@ -36016,6 +36401,37 @@
           "XtWindow.3",
           "XtWindowOfObject.3",
           "XtWindowToWidget.3"
+        ],
+        "main": []
+      }
+    },
+    "@core/xorg/libxxf86vm": {
+      "version": "1.1.7-1",
+      "subs": {
+        "dev": [
+          "XF86VM.3",
+          "XF86VidModeAddModeLine.3",
+          "XF86VidModeDeleteModeLine.3",
+          "XF86VidModeGetAllModeLines.3",
+          "XF86VidModeGetDotClocks.3",
+          "XF86VidModeGetGamma.3",
+          "XF86VidModeGetGammaRamp.3",
+          "XF86VidModeGetGammaRampSize.3",
+          "XF86VidModeGetModeLine.3",
+          "XF86VidModeGetMonitor.3",
+          "XF86VidModeGetPermissions.3",
+          "XF86VidModeGetViewPort.3",
+          "XF86VidModeLockModeSwitch.3",
+          "XF86VidModeModModeLine.3",
+          "XF86VidModeQueryExtension.3",
+          "XF86VidModeQueryVersion.3",
+          "XF86VidModeSetClientVersion.3",
+          "XF86VidModeSetGamma.3",
+          "XF86VidModeSetGammaRamp.3",
+          "XF86VidModeSetViewPort.3",
+          "XF86VidModeSwitchMode.3",
+          "XF86VidModeSwitchToMode.3",
+          "XF86VidModeValidateModeLine.3"
         ],
         "main": []
       }
@@ -36320,6 +36736,14 @@
         "": [
           "cabal.1"
         ]
+      }
+    },
+    "@main/cairo": {
+      "version": "1.18.6-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
       }
     },
     "@main/default-cursors": {
@@ -37185,6 +37609,14 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/xorg/xkbcomp": {
+      "version": "1.5.0-1",
+      "subs": {
+        "": [
+          "xkbcomp.1"
+        ]
       }
     },
     "@main/zellij": {
