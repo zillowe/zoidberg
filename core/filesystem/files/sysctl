@@ -7,3 +7,25 @@ vm.max_map_count = 1048576
 
 # Shorten the default TCP keepalive time
 net.ipv4.tcp_keepalive_time = 120
+
+# Kernel addresses, which exploits need, are only shown to root.
+kernel.kptr_restrict = 1
+
+# Only root makes the kernel load a terminal's line discipline (drivers for
+# old serial protocols, which had many holes).
+dev.tty.ldisc_autoload = 0
+
+# A router must not talk this computer into another route.
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv6.conf.all.accept_redirects = 0
+net.ipv6.conf.default.accept_redirects = 0
+# Nor does this computer tell others to.
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+
+# Outgoing IPv6 connections come from an address that changes daily, rather
+# than one that follows the computer from network to network.
+# (systemd-networkd has its own setting: networkd.conf.d/15-parlex.conf.)
+net.ipv6.conf.all.use_tempaddr = 2
+net.ipv6.conf.default.use_tempaddr = 2
