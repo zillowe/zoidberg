@@ -9028,7 +9028,7 @@
       "repo_type": "official",
       "version": "1.25.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "5",
       "description": "GNU troff text-formatting system",
       "scope": "system",
       "scopes": [
@@ -9042,7 +9042,10 @@
           "zoi:@core/gcc:libgcc",
           "zoi:@core/gcc:libstdc++",
           "zoi:@core/glibc",
-          "zoi:@core/perl"
+          "zoi:@core/perl",
+          "zoi:@core/uchardet",
+          "zoi:@core/netpbm: images in HTML output (grohtml, man -H)",
+          "zoi:@core/xorg/libxaw: gxditview, the X11 previewer"
         ],
         "build": [
           {
@@ -9053,8 +9056,16 @@
               "zoi:@core/gettext",
               "zoi:@core/m4",
               "zoi:@core/make",
+              "zoi:@core/netpbm",
               "zoi:@core/perl",
-              "zoi:@core/texinfo"
+              "zoi:@core/texinfo",
+              "zoi:@core/uchardet",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxaw:dev",
+              "zoi:@core/xorg/libxmu:dev",
+              "zoi:@core/xorg/libxt:dev",
+              "zoi:@core/xorg/xorgproto"
             ]
           }
         ],
@@ -44780,6 +44791,94 @@
           "hints": {
             "dnf": "graphite2",
             "pacman": "graphite"
+          }
+        }
+      }
+    },
+    "@main/gts": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.7.6.121130",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Library for 3D surfaces meshed with interconnected triangles",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/libtool",
+              "zoi:@core/make",
+              "zoi:@core/netpbm:dev",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.0-or-later",
+      "website": "https://gts.sourceforge.net/",
+      "git": "https://sourceforge.net/p/gts/code/",
+      "tags": [
+        "c",
+        "library",
+        "geometry",
+        "graphics",
+        "science"
+      ],
+      "sub_bins": {
+        "dev": [
+          "gts-config"
+        ],
+        "main": [
+          "delaunay",
+          "gts2dxf",
+          "gts2oogl",
+          "gts2stl",
+          "gts2xyz",
+          "gtscheck",
+          "gtscompare",
+          "gtstemplate",
+          "happrox",
+          "stl2gts",
+          "transform"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Stéphane Popinet and the GTS contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libgts-0.7.so.5"
+          ],
+          "hints": {
+            "apt": "libgts-0.7-5t64",
+            "dnf": "gts",
+            "pacman": "gts"
           }
         }
       }

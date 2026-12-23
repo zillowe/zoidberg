@@ -4983,7 +4983,7 @@
       }
     },
     "@core/groff": {
-      "version": "1.25.0-2",
+      "version": "1.25.0-5",
       "subs": {
         "": [
           "addftinfo.1",
@@ -38159,6 +38159,18 @@
           "pandoc-lua.1",
           "pandoc-server.1",
           "pandoc.1"
+        ]
+      }
+    },
+    "@main/pango": {
+      "version": "1_1.59.0-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "pango-list.1",
+          "pango-segmentation.1",
+          "pango-view.1"
         ]
       }
     },
