@@ -4883,6 +4883,19 @@
         "": []
       }
     },
+    "@core/gobject-introspection": {
+      "version": "1.86.0-2",
+      "subs": {
+        "libs": [],
+        "main": [
+          "g-ir-compiler.1",
+          "g-ir-doc-tool.1",
+          "g-ir-generate.1",
+          "g-ir-scanner.1"
+        ],
+        "runtime": []
+      }
+    },
     "@core/gperf": {
       "version": "3.3-1",
       "subs": {
@@ -6945,6 +6958,19 @@
         ]
       }
     },
+    "@core/libdrm": {
+      "version": "2.4.134-2",
+      "subs": {
+        "": [
+          "drm-kms.7",
+          "drm-memory.7",
+          "drm.7",
+          "drmAvailable.3",
+          "drmHandleEvent.3",
+          "drmModeGetResources.3"
+        ]
+      }
+    },
     "@core/libeconf": {
       "version": "0.8.8-1",
       "subs": {
@@ -8983,6 +9009,27 @@
           "crypt_r.3",
           "crypt_ra.3",
           "crypt_rn.3"
+        ]
+      }
+    },
+    "@core/libxkbcommon": {
+      "version": "1.13.2-3",
+      "subs": {
+        "docs": [],
+        "main": [
+          "xkbcli-compile-compose.1",
+          "xkbcli-compile-keymap.1",
+          "xkbcli-dump-keymap-wayland.1",
+          "xkbcli-how-to-type.1",
+          "xkbcli-info.1",
+          "xkbcli-interactive-evdev.1",
+          "xkbcli-interactive-wayland.1",
+          "xkbcli-list.1",
+          "xkbcli.1"
+        ],
+        "x11": [
+          "xkbcli-dump-keymap-x11.1",
+          "xkbcli-interactive-x11.1"
         ]
       }
     },
@@ -32327,6 +32374,12 @@
         "": []
       }
     },
+    "@core/vulkan-icd-loader": {
+      "version": "1.4.360-2",
+      "subs": {
+        "": []
+      }
+    },
     "@core/wayland": {
       "version": "1.26.0-2",
       "subs": {
@@ -33329,6 +33382,15 @@
           "XauReadAuth.3",
           "XauUnlockAuth.3",
           "XauWriteAuth.3"
+        ],
+        "main": []
+      }
+    },
+    "@core/xorg/libxaw": {
+      "version": "1.0.16-1",
+      "subs": {
+        "dev": [
+          "Xaw.3"
         ],
         "main": []
       }
@@ -36405,6 +36467,25 @@
         "main": []
       }
     },
+    "@core/xorg/libxtst": {
+      "version": "1.2.6-1",
+      "subs": {
+        "dev": [
+          "XTestCompareCurrentCursorWithWindow.3",
+          "XTestCompareCursorWithWindow.3",
+          "XTestDiscard.3",
+          "XTestFakeButtonEvent.3",
+          "XTestFakeKeyEvent.3",
+          "XTestFakeMotionEvent.3",
+          "XTestFakeRelativeMotionEvent.3",
+          "XTestGrabControl.3",
+          "XTestQueryExtension.3",
+          "XTestSetGContextOfGC.3",
+          "XTestSetVisualIDOfVisual.3"
+        ],
+        "main": []
+      }
+    },
     "@core/xorg/libxxf86vm": {
       "version": "1.1.7-1",
       "subs": {
@@ -36440,6 +36521,14 @@
       "version": "1.20.2-1",
       "subs": {
         "": []
+      }
+    },
+    "@core/xorg/xauth": {
+      "version": "1.1.5-1",
+      "subs": {
+        "": [
+          "xauth.1"
+        ]
       }
     },
     "@core/xorg/xcb-proto": {
@@ -37207,6 +37296,12 @@
         ]
       }
     },
+    "@main/glu": {
+      "version": "9.0.3-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gnome/yelp-tools": {
       "version": "42.1-1",
       "subs": {
@@ -37447,6 +37542,13 @@
       "version": "2.5.5-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/python/pycairo": {
+      "version": "1.29.2-1",
+      "subs": {
+        "docs": [],
+        "main": []
       }
     },
     "@main/python/pydata-sphinx-theme": {
