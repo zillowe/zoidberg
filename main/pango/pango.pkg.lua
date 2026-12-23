@@ -108,7 +108,7 @@ dependencies({
 					"zoi:@core/xorg/libxft:dev",
 					"zoi:@core/xorg/libxrender:dev",
 					"zoi:@main/cairo:dev",
-					-- A font for upstream's tests.
+					-- A second font for the tests, with Arabic letters.
 					"zoi:@main/fonts/ttf-dejavu",
 				},
 			},
@@ -190,9 +190,24 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
 		-- Upstream's tests, then pango-view renders a line with the staged
-		-- libraries.
+		-- libraries. The tests expect Cantarell as the default font (with
+		-- its small capitals and digit widths): the copy upstream ships for
+		-- them is installed for this user only.
 		main = [[
-			mkdir -p tmp
+			mkdir -p tmp fontdata/fonts fontconf/fontconfig
+			cp "$SRC/tests/fonts/Cantarell-VF.otf" fontdata/fonts/
+			cat > fontconf/fontconfig/fonts.conf <<'EOF'
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+	<alias binding="same">
+		<family>sans-serif</family>
+		<prefer><family>Cantarell</family></prefer>
+	</alias>
+</fontconfig>
+EOF
+			export XDG_DATA_HOME="$PWD/fontdata" XDG_CONFIG_HOME="$PWD/fontconf"
+			fc-match sans-serif family | grep -q Cantarell
 			TMPDIR="$PWD/tmp" meson test -C build --print-errorlogs
 			rm -r tmp
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
@@ -211,7 +226,7 @@ function test(args)
 		docs = [[ls "$ROOT"/usr/share/doc/Pango/index.html >/dev/null]],
 	}
 	if checks[sub] then
-		sh.run(checks[sub], { VER = version })
+		sh.run(checks[sub], { SRC = src, VER = version })
 	end
 	return true
 end

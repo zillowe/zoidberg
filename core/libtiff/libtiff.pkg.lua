@@ -25,7 +25,7 @@ metadata({
 	name = "libtiff",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Library for manipulation of TIFF images",
 	website = "https://libtiff.gitlab.io/libtiff/",
@@ -145,7 +145,14 @@ dependencies({
 			},
 			dev = {
 				required = {
+					"zoi:@core/libdeflate",
+					"zoi:@core/libjpeg-turbo",
 					"zoi:@core/libtiff",
+					-- libtiff-4.pc names the libraries' .pc files.
+					"zoi:@core/libwebp:dev",
+					"zoi:@core/xz",
+					"zoi:@core/zlib",
+					"zoi:@core/zstd",
 				},
 			},
 			tools = {

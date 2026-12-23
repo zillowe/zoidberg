@@ -125,6 +125,8 @@ dependencies({
 						"zoi:@core/libjpeg-turbo",
 						"zoi:@core/libpng",
 						"zoi:@core/libtiff:dev",
+						-- libtiff-4.pc requires libwebp.pc.
+						"zoi:@core/libwebp:dev",
 					} or { full_build_only("zoi:@main/glycin:dev") }),
 				},
 			},

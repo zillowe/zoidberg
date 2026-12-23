@@ -107,12 +107,14 @@ function package()
 end
 
 function test()
-	-- Upstream's test suite, as Rocky Linux runs it (which expects no
-	-- failures), with find-debuginfo's --gdb-index (gdb-add-index) and
-	-- --run-dwz (dwz) tests. Then the staged
-	-- debugedit lists the source files of a program built with debugging
-	-- information.
-	autotools.check(src)
+	-- Upstream's test suite, as Rocky Linux runs it, with find-debuginfo's
+	-- --gdb-index (gdb-add-index) and --run-dwz (dwz) tests. Left out are
+	-- the --check-elf tests: eu-elflint reports errors in what the current
+	-- binutils write. Four of the five skip themselves for that; the ar one
+	-- checks only its input and fails.
+	-- Then the staged debugedit lists the source files of a program built
+	-- with debugging information.
+	autotools.check(src, { "TESTSUITEFLAGS=-k !check-elf" })
 	sh.run(
 		[[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
