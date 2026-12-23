@@ -37309,6 +37309,12 @@
         ]
       }
     },
+    "@main/libglvnd": {
+      "version": "1.7.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/libpaper": {
       "version": "2.2.8-1",
       "subs": {

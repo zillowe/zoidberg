@@ -5842,6 +5842,108 @@
         }
       }
     },
+    "@core/expect": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "5.45.4",
+      "epoch": 0,
+      "revision": "2",
+      "description": "A tool for automating interactive applications",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "tk"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/patch",
+              "zoi:@core/patchelf",
+              "zoi:@core/tcl"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LicenseRef-Expect-Public-Domain",
+      "website": "https://core.tcl-lang.org/expect/index",
+      "tags": [
+        "c",
+        "tcl",
+        "cli",
+        "testing",
+        "automation"
+      ],
+      "sub_bins": {
+        "main": [
+          "autoexpect",
+          "dislocate",
+          "expect",
+          "ftp-rfc",
+          "kibitz",
+          "lpunlock",
+          "mkpasswd-expect",
+          "passmass",
+          "rftp",
+          "rlogin-cwd",
+          "timed-read",
+          "timed-run",
+          "unbuffer",
+          "weather",
+          "xkibitz"
+        ],
+        "tk": [
+          "multixterm",
+          "tknewsbiff",
+          "tkpasswd",
+          "xpstat"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Don Libes (NIST) and the Expect contributors",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "expect"
+          ],
+          "hints": {
+            "apt": "expect",
+            "dnf": "expect",
+            "pacman": "expect"
+          }
+        },
+        "tk": {
+          "commands": [
+            "multixterm"
+          ],
+          "hints": {
+            "apt": "expect",
+            "dnf": "expectk",
+            "pacman": "expect"
+          }
+        }
+      }
+    },
     "@core/f2fs-tools": {
       "repo": "core",
       "repo_type": "official",
@@ -8337,6 +8439,113 @@
         "hints": {
           "dnf": "gcc-go",
           "pacman": "go"
+        }
+      }
+    },
+    "@core/gobject-introspection": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.86.0",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Introspection system for GObject-based libraries",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs",
+        "runtime"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bison",
+              "zoi:@core/flex",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/gtk-doc",
+              "zoi:@core/libffi",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/mako",
+              "zoi:@core/python/markdown",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/tar",
+              "zoi:@core/xz",
+              "zoi:@main/cairo:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later AND LGPL-2.0-or-later AND MIT",
+      "website": "https://gi.readthedocs.io/",
+      "git": "https://gitlab.gnome.org/GNOME/gobject-introspection",
+      "tags": [
+        "c",
+        "library",
+        "gnome",
+        "glib",
+        "devel"
+      ],
+      "sub_bins": {
+        "libs": [],
+        "main": [
+          "g-ir-annotation-tool",
+          "g-ir-compiler",
+          "g-ir-doc-tool",
+          "g-ir-generate",
+          "g-ir-inspect",
+          "g-ir-scanner"
+        ],
+        "runtime": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The GObject Introspection contributors",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libgirepository-1.0.so.1"
+          ],
+          "hints": {
+            "apt": "libgirepository-1.0-1",
+            "dnf": "gobject-introspection",
+            "pacman": "libgirepository"
+          }
+        },
+        "main": {
+          "commands": [
+            "g-ir-scanner"
+          ],
+          "hints": {
+            "apt": "gobject-introspection",
+            "dnf": "gobject-introspection-devel",
+            "pacman": "gobject-introspection"
+          }
+        },
+        "runtime": {
+          "hints": {
+            "pacman": "gobject-introspection-runtime"
+          }
         }
       }
     },
@@ -12122,6 +12331,70 @@
           "pacman": "libdnet"
         },
         "private": true
+      }
+    },
+    "@core/libdrm": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.4.134",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Userspace interface to kernel DRM services",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libpciaccess",
+          "zoi:@main/cairo:for modetest's test patterns"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python/docutils",
+              "zoi:@main/cairo:dev",
+              "zoi:@core/libpciaccess:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://dri.freedesktop.org/",
+      "git": "https://gitlab.freedesktop.org/mesa/libdrm",
+      "tags": [
+        "c",
+        "library",
+        "graphics",
+        "drm",
+        "kms"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Mesa and DRI developers",
+      "compat": {
+        "libs": [
+          "libdrm.so.2"
+        ],
+        "hints": {
+          "dnf": "libdrm",
+          "pacman": "libdrm"
+        }
       }
     },
     "@core/libeconf": {
@@ -16249,6 +16522,100 @@
           "hints": {
             "dnf": "libxcrypt",
             "pacman": "libxcrypt"
+          }
+        }
+      }
+    },
+    "@core/libxkbcommon": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.13.2",
+      "epoch": 0,
+      "revision": "3",
+      "description": "Keyboard handling library using XKB data",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "x11",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash-completion",
+              "zoi:@core/bison",
+              "zoi:@core/doxygen",
+              "zoi:@core/gcc",
+              "zoi:@core/libxml2",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/wayland",
+              "zoi:@core/wayland-protocols",
+              "zoi:@core/xkeyboard-config",
+              "zoi:@core/xorg/libxcb:dev",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@main/xorg/xkbcomp"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://xkbcommon.org/",
+      "git": "https://github.com/xkbcommon/libxkbcommon",
+      "tags": [
+        "c",
+        "library",
+        "keyboard",
+        "xkb",
+        "wayland",
+        "x11"
+      ],
+      "sub_bins": {
+        "docs": [],
+        "main": [
+          "xkbcli"
+        ],
+        "x11": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The xkbcommon contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libxkbcommon.so.0",
+            "libxkbregistry.so.0"
+          ],
+          "hints": {
+            "dnf": "libxkbcommon",
+            "pacman": "libxkbcommon"
+          }
+        },
+        "x11": {
+          "libs": [
+            "libxkbcommon-x11.so.0"
+          ],
+          "hints": {
+            "dnf": "libxkbcommon-x11",
+            "pacman": "libxkbcommon-x11"
           }
         }
       }
@@ -35806,6 +36173,82 @@
         }
       }
     },
+    "@core/tk": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "9.0.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A windowing toolkit for use with Tcl",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/fontconfig",
+          "zoi:@core/glibc",
+          "zoi:@core/tcl",
+          "zoi:@core/xorg/libx11",
+          "zoi:@core/xorg/libxext",
+          "zoi:@core/xorg/libxft",
+          "zoi:@core/xorg/libxss"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/fontconfig",
+              "zoi:@core/freetype2",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/sed",
+              "zoi:@core/tcl",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxft:dev",
+              "zoi:@core/xorg/libxss:dev",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "TCL",
+      "website": "https://www.tcl-lang.org/",
+      "git": "https://github.com/tcltk/tk",
+      "tags": [
+        "c",
+        "tcl",
+        "gui",
+        "toolkit",
+        "x11"
+      ],
+      "bins": [
+        "wish"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Tcl Core Team",
+      "compat": {
+        "commands": [
+          "wish"
+        ],
+        "hints": {
+          "dnf": "tk",
+          "pacman": "tk"
+        }
+      }
+    },
     "@core/tpm2-tools": {
       "repo": "core",
       "repo_type": "official",
@@ -37719,6 +38162,73 @@
         }
       }
     },
+    "@core/vulkan-icd-loader": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.4.360",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Vulkan Installable Client Driver (ICD) Loader",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gtest:dev",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/lxml",
+              "zoi:@core/vulkan-headers",
+              "zoi:@core/wayland",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxcb:dev",
+              "zoi:@core/xorg/libxrandr:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0",
+      "website": "https://www.vulkan.org/",
+      "git": "https://github.com/KhronosGroup/Vulkan-Loader",
+      "tags": [
+        "c",
+        "library",
+        "vulkan",
+        "graphics"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Khronos Group",
+      "compat": {
+        "libs": [
+          "libvulkan.so.1"
+        ],
+        "hints": {
+          "apt": "libvulkan1",
+          "dnf": "vulkan-loader",
+          "pacman": "vulkan-icd-loader"
+        }
+      }
+    },
     "@core/wayland": {
       "repo": "core",
       "repo_type": "official",
@@ -38719,6 +39229,81 @@
           "hints": {
             "dnf": "libXau",
             "pacman": "libxau"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxaw": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.0.16",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 Athena Widget library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxmu:dev",
+              "zoi:@core/xorg/libxpm:dev",
+              "zoi:@core/xorg/libxt:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT-open-group AND X11 AND HPND AND HPND-sell-variant AND SMLNJ AND NTP",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxaw",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxaw",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "toolkit",
+        "widgets"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXaw6.so.6",
+            "libXaw7.so.7"
+          ],
+          "hints": {
+            "dnf": "libXaw",
+            "pacman": "libxaw"
           }
         }
       }
@@ -39952,6 +40537,79 @@
         }
       }
     },
+    "@core/xorg/libxtst": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.2.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 Testing (XTEST and RECORD) extension library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/sed",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxi:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT-open-group AND HPND-sell-variant AND X11 AND HPND-doc AND HPND-doc-sell",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxtst",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxtst",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "extension",
+        "testing"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXtst.so.6"
+          ],
+          "hints": {
+            "dnf": "libXtst",
+            "pacman": "libxtst"
+          }
+        }
+      }
+    },
     "@core/xorg/libxxf86vm": {
       "repo": "core/xorg",
       "repo_type": "official",
@@ -40069,6 +40727,77 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The X.Org Foundation"
+    },
+    "@core/xorg/xauth": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.1.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X.Org authorization settings program",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/xorg/libx11",
+          "zoi:@core/xorg/libxau",
+          "zoi:@core/xorg/libxext",
+          "zoi:@core/xorg/libxmu"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxau:dev",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxmu:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto",
+              "zoi:@core/xorg/xtrans"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT-open-group",
+      "website": "https://gitlab.freedesktop.org/xorg/app/xauth",
+      "git": "https://gitlab.freedesktop.org/xorg/app/xauth",
+      "tags": [
+        "c",
+        "x11",
+        "xorg",
+        "auth"
+      ],
+      "bins": [
+        "xauth"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "compat": {
+        "commands": [
+          "xauth"
+        ],
+        "hints": {
+          "dnf": "xorg-x11-xauth",
+          "pacman": "xorg-xauth"
+        }
+      }
     },
     "@core/xorg/xcb-proto": {
       "repo": "core/xorg",
@@ -42909,6 +43638,69 @@
       "maintainer": "Zillowe Foundation",
       "author": "GitLab and the glab contributors"
     },
+    "@main/glu": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "9.0.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Mesa OpenGL utility library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@main/libglvnd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@main/libglvnd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "SGI-B-2.0 AND MIT",
+      "website": "https://gitlab.freedesktop.org/mesa/glu",
+      "git": "https://gitlab.freedesktop.org/mesa/glu",
+      "tags": [
+        "c++",
+        "library",
+        "opengl",
+        "graphics"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Mesa 3D developers",
+      "compat": {
+        "libs": [
+          "libGLU.so.1"
+        ],
+        "hints": {
+          "apt": "libglu1-mesa",
+          "dnf": "mesa-libGLU",
+          "pacman": "glu"
+        }
+      }
+    },
     "@main/gnome/yelp-tools": {
       "repo": "main/gnome",
       "repo_type": "official",
@@ -45043,6 +45835,78 @@
           "apt": "python3-numpy",
           "dnf": "python3-numpy",
           "pacman": "python-numpy"
+        }
+      }
+    },
+    "@main/python/pycairo": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "1.29.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python bindings for the cairo graphics library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/sphinx",
+              "zoi:@core/python/sphinx-rtd-theme",
+              "zoi:@main/cairo:dev"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "LGPL-2.1-only OR MPL-1.1",
+      "website": "https://pycairo.readthedocs.io/",
+      "git": "https://github.com/pygobject/pycairo",
+      "tags": [
+        "python",
+        "c",
+        "library",
+        "graphics",
+        "cairo"
+      ],
+      "sub_bins": {
+        "docs": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Christoph Reiter and the Pycairo contributors",
+      "sub_compat": {
+        "main": {
+          "hints": {
+            "apt": "python3-cairo",
+            "dnf": "python3-cairo",
+            "pacman": "python-cairo"
+          }
         }
       }
     },
