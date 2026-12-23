@@ -8527,7 +8527,7 @@
       }
     },
     "@core/libtiff": {
-      "version": "4.7.2-2",
+      "version": "4.7.2-3",
       "subs": {
         "dev": [
           "TIFFAccessTagMethods.3tiff",
