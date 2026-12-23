@@ -167,9 +167,12 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	-- Upstream's test suite is broken (Gentoo restricts it, Fedora ignores
 	-- its result). Instead a sphere made with the staged library is written
-	-- out, checked by gtscheck and converted to STL and back.
+	-- out, checked by gtscheck and converted to STL and back. main has no
+	-- headers or .so link: the headers come from the source tree.
 	local checks = {
 		main = [[
+			inc="$PWD/$SRC/src"
+			test -f "$inc/gts.h"
 			w="$(mktemp -d "$PWD/gts-test.XXXXXX")"
 			cat > "$w/t.c" <<'C'
 #include <stdio.h>
@@ -188,8 +191,8 @@ int main(void)
 }
 C
 			cd "$w"
-			gcc -I"$ROOT/usr/include" $(pkg-config --cflags glib-2.0) t.c -o t \
-				-L"$ROOT/usr/lib" -lgts $(pkg-config --libs glib-2.0) -lm
+			gcc -I"$inc" $(pkg-config --cflags glib-2.0) t.c -o t \
+				-L"$ROOT/usr/lib" -l:libgts-0.7.so.5 $(pkg-config --libs glib-2.0) -lm
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			./t
 			"$ROOT/usr/bin/gtscheck" -v < sphere.gts
@@ -198,7 +201,7 @@ C
 			"$ROOT/usr/bin/stl2gts" < sphere.stl > back.gts
 			test "$(head -1 back.gts | cut -d' ' -f3)" = "$(head -1 sphere.gts | cut -d' ' -f3)"
 			readelf -d "$ROOT/usr/bin/happrox" | grep -q 'NEEDED.*libnetpbm'
-			"$ROOT/usr/bin/happrox" --help | grep -qi 'usage'
+			"$ROOT/usr/bin/happrox" --help 2>&1 | grep -qi 'usage'
 			cd - >/dev/null
 			rm -rf "$w"
 		]],
@@ -209,7 +212,7 @@ C
 		]],
 	}
 	if checks[sub] then
-		sh.run(checks[sub])
+		sh.run(checks[sub], { SRC = src })
 	end
 	return true
 end
