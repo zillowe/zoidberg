@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[stratis-cli]
+source = "git"
+git = "https://github.com/stratis-storage/stratis-cli.git"
+prefix = "v"
+include_regex = 'v[\d.]+'
