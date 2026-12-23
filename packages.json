@@ -13333,6 +13333,87 @@
         "private": true
       }
     },
+    "@core/libical": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.0.8",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Reference implementation of the iCalendar data type and serialization format",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/doxygen",
+              "zoi:@core/gcc",
+              "zoi:@core/gi-docgen",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/gobject-introspection",
+              "zoi:@core/gobject-introspection:libs",
+              "zoi:@core/icu",
+              "zoi:@core/libxml2",
+              "zoi:@core/ninja",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/tzdata",
+              "zoi:@main/graphviz"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-only OR MPL-2.0",
+      "website": "https://libical.github.io/libical/",
+      "git": "https://github.com/libical/libical",
+      "tags": [
+        "c",
+        "c++",
+        "library",
+        "calendar",
+        "icalendar"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Allen Winter and the libical contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libical.so.4"
+          ],
+          "hints": {
+            "dnf": "libical",
+            "pacman": "libical"
+          }
+        }
+      }
+    },
     "@core/libidn2": {
       "repo": "core",
       "repo_type": "official",
@@ -45889,6 +45970,174 @@
         "hints": {
           "dnf": "luarocks",
           "pacman": "luarocks"
+        }
+      }
+    },
+    "@main/mesa": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "26.3.2",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Open-source OpenGL, Vulkan, OpenCL and VA-API drivers",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "opencl",
+        "vulkan-intel",
+        "vulkan-radeon",
+        "vulkan-nouveau",
+        "vulkan-swrast",
+        "vulkan-virtio",
+        "vulkan-dzn",
+        "vulkan-gfxstream",
+        "vulkan-mesa-implicit-layers",
+        "vulkan-mesa-layers",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/elfutils",
+              "zoi:@core/elfutils:libelf",
+              "zoi:@core/expat",
+              "zoi:@core/gcc",
+              "zoi:@core/glslang",
+              "zoi:@core/libdrm",
+              "zoi:@core/libpng",
+              "zoi:@core/libva",
+              "zoi:@core/libxml2",
+              "zoi:@core/llvm",
+              "zoi:@core/llvm:clang",
+              "zoi:@core/llvm:clang-libs",
+              "zoi:@core/llvm:libs",
+              "zoi:@core/lm_sensors",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/lxml",
+              "zoi:@core/python/mako",
+              "zoi:@core/python/packaging",
+              "zoi:@core/python/ply",
+              "zoi:@core/python/pycparser",
+              "zoi:@core/python/pyyaml",
+              "zoi:@core/python/sphinx",
+              "zoi:@core/rust",
+              "zoi:@core/rust-bindgen",
+              "zoi:@core/spirv-tools",
+              "zoi:@core/systemd:libs",
+              "zoi:@core/valgrind:dev",
+              "zoi:@core/vulkan-icd-loader",
+              "zoi:@core/wayland",
+              "zoi:@core/wayland-protocols",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxcb:dev",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxfixes:dev",
+              "zoi:@core/xorg/libxrandr:dev",
+              "zoi:@core/xorg/libxshmfence:dev",
+              "zoi:@core/xorg/libxxf86vm:dev",
+              "zoi:@core/xorg/xcb-util-keysyms:dev",
+              "zoi:@core/xorg/xorgproto",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd",
+              "zoi:@main/directx-headers",
+              "zoi:@main/graphviz",
+              "zoi:@main/libclc",
+              "zoi:@main/libdisplay-info",
+              "zoi:@main/libglvnd",
+              "zoi:@main/python/sphinx-hawkmoth",
+              "zoi:@main/rust/cbindgen",
+              "zoi:@main/spirv-llvm-translator"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/ocl-icd",
+          "zoi:@core/opencl-headers",
+          "zoi:@core/vulkan-headers"
+        ]
+      },
+      "license": "MIT AND BSD-3-Clause AND SGI-B-2.0",
+      "website": "https://www.mesa3d.org/",
+      "git": "https://gitlab.freedesktop.org/mesa/mesa",
+      "tags": [
+        "c",
+        "c++",
+        "rust",
+        "opengl",
+        "vulkan",
+        "opencl",
+        "graphics",
+        "drivers"
+      ],
+      "sub_bins": {
+        "docs": [],
+        "main": [],
+        "opencl": [],
+        "vulkan-dzn": [],
+        "vulkan-gfxstream": [],
+        "vulkan-intel": [],
+        "vulkan-mesa-implicit-layers": [],
+        "vulkan-mesa-layers": [],
+        "vulkan-nouveau": [],
+        "vulkan-radeon": [],
+        "vulkan-swrast": [],
+        "vulkan-virtio": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Mesa 3D developers",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libgbm.so.1",
+            "libEGL_mesa.so.0",
+            "libGLX_mesa.so.0"
+          ],
+          "hints": {
+            "apt": "libgl1-mesa-dri",
+            "dnf": "mesa-dri-drivers",
+            "pacman": "mesa"
+          }
+        },
+        "opencl": {
+          "hints": {
+            "apt": "mesa-opencl-icd",
+            "dnf": "mesa-libOpenCL",
+            "pacman": "opencl-mesa"
+          }
+        },
+        "vulkan-radeon": {
+          "hints": {
+            "apt": "mesa-vulkan-drivers",
+            "dnf": "mesa-vulkan-drivers",
+            "pacman": "vulkan-radeon"
+          }
+        },
+        "vulkan-swrast": {
+          "hints": {
+            "apt": "mesa-vulkan-drivers",
+            "dnf": "mesa-vulkan-drivers",
+            "pacman": "vulkan-swrast"
+          }
         }
       }
     },

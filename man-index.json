@@ -38031,6 +38031,78 @@
         "main": []
       }
     },
+    "@main/graphviz": {
+      "version": "16.1.3-1",
+      "subs": {
+        "dev": [
+          "cdt.3",
+          "cgraph.3",
+          "expr.3",
+          "gvc.3",
+          "gvpr.3",
+          "pack.3",
+          "pathplan.3",
+          "xdot.3"
+        ],
+        "docs": [],
+        "guile": [
+          "gv.3guile"
+        ],
+        "gvedit": [],
+        "lua": [
+          "gv.3lua"
+        ],
+        "main": [
+          "acyclic.1",
+          "bcomps.1",
+          "ccomps.1",
+          "circo.1",
+          "cluster.1",
+          "dijkstra.1",
+          "dot.1",
+          "dot2gxl.1",
+          "dot_sandbox.1",
+          "edgepaint.1",
+          "fdp.1",
+          "gc.1",
+          "gml2gv.1",
+          "graphml2gv.1",
+          "graphviz.7",
+          "gv2gml.1",
+          "gv2gxl.1",
+          "gvcolor.1",
+          "gvgen.1",
+          "gvmap.1",
+          "gvmap.sh.1",
+          "gvpack.1",
+          "gvpr.1",
+          "gxl2dot.1",
+          "gxl2gv.1",
+          "mm2gv.1",
+          "neato.1",
+          "nop.1",
+          "osage.1",
+          "patchwork.1",
+          "prune.1",
+          "sccmap.1",
+          "sfdp.1",
+          "tred.1",
+          "twopi.1",
+          "unflatten.1",
+          "vimdot.1"
+        ],
+        "perl": [
+          "gv.3perl"
+        ],
+        "python": [
+          "gv.3python"
+        ],
+        "tcl": [
+          "gv.3tcl",
+          "tcldot.3tcl"
+        ]
+      }
+    },
     "@main/gts": {
       "version": "0.7.6.121130-2",
       "subs": {
