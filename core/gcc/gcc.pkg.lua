@@ -758,7 +758,8 @@ function test(args)
 		for d in split/*/; do cp -a "$d". "$r/"; done
 		export PATH="$r/usr/bin:$PATH" LD_LIBRARY_PATH="$r/usr/lib"
 		cd "$w"
-		gcc --version | grep -F "$VER"
+		# The branch's commits raise the version (16.2.1 on 16.2.0).
+		gcc --version | grep -F "$(cat "../$SRC/gcc/BASE-VER")"
 
 		printf '#include <stdio.h>\nint main(void) { printf("%%d\\n", 6 * 7); return 0; }\n' > c.c
 		gcc -O2 c.c -o c && test "$(./c)" = 42
@@ -800,7 +801,7 @@ CPP
 		cd - >/dev/null
 		rm -rf "$w"
 	]],
-		{ VER = version }
+		{ SRC = src }
 	)
 	return true
 end
