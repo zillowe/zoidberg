@@ -7675,6 +7675,14 @@
         "": []
       }
     },
+    "@core/libical": {
+      "version": "4.0.8-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@core/libidn2": {
       "version": "2.3.8-4",
       "subs": {
