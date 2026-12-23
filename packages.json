@@ -7175,6 +7175,98 @@
         }
       }
     },
+    "@core/gdb": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "18.1",
+      "epoch": 0,
+      "revision": "2",
+      "description": "The GNU Debugger",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "common"
+      ],
+      "main_sub_packages": [
+        "main",
+        "common"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash",
+              "zoi:@core/elfutils",
+              "zoi:@core/elfutils:debuginfod",
+              "zoi:@core/expat",
+              "zoi:@core/gcc",
+              "zoi:@core/gmp",
+              "zoi:@core/libipt",
+              "zoi:@core/make",
+              "zoi:@core/mpfr",
+              "zoi:@core/ncurses",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/readline",
+              "zoi:@core/source-highlight:dev",
+              "zoi:@core/texinfo",
+              "zoi:@core/xxhash",
+              "zoi:@core/xz",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-or-later AND LGPL-3.0-or-later",
+      "website": "https://www.gnu.org/software/gdb/",
+      "git": "https://sourceware.org/git/binutils-gdb.git",
+      "tags": [
+        "c++",
+        "cli",
+        "debugger",
+        "devel",
+        "gnu"
+      ],
+      "sub_bins": {
+        "common": [],
+        "main": [
+          "gcore",
+          "gdb",
+          "gdb-add-index",
+          "gdbserver",
+          "gstack"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Free Software Foundation and the GDB developers",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "gdb"
+          ],
+          "hints": {
+            "apt": "gdb",
+            "dnf": "gdb",
+            "pacman": "gdb"
+          }
+        }
+      }
+    },
     "@core/gdbm": {
       "repo": "core",
       "repo_type": "official",
@@ -38712,6 +38804,148 @@
         }
       }
     },
+    "@core/xorg/libxcomposite": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "0.4.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 Composite extension library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libxfixes:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT AND HPND-sell-variant",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxcomposite",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxcomposite",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "extension",
+        "compositing"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXcomposite.so.1"
+          ],
+          "hints": {
+            "dnf": "libXcomposite",
+            "pacman": "libxcomposite"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxcursor": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.2.3",
+      "epoch": 0,
+      "revision": "2",
+      "description": "X cursor management library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libxfixes:dev",
+              "zoi:@core/xorg/libxrender:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "HPND-sell-variant",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxcursor",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxcursor",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "cursor"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXcursor.so.1"
+          ],
+          "hints": {
+            "dnf": "libXcursor",
+            "pacman": "libxcursor"
+          }
+        }
+      }
+    },
     "@core/xorg/libxdmcp": {
       "repo": "core/xorg",
       "repo_type": "official",
@@ -38927,6 +39161,223 @@
         }
       }
     },
+    "@core/xorg/libxft": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "2.3.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "FreeType-based font drawing library for X",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/fontconfig",
+              "zoi:@core/freetype2",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxrender:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "HPND-sell-variant",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxft",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxft",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "font",
+        "text"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXft.so.2"
+          ],
+          "hints": {
+            "dnf": "libXft",
+            "pacman": "libxft"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxi": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.8.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 Input extension library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxfixes:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT-open-group AND SMLNJ AND MIT",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxi",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxi",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "extension",
+        "input"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXi.so.6"
+          ],
+          "hints": {
+            "dnf": "libXi",
+            "pacman": "libxi"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxinerama": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.1.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 Xinerama extension library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT AND MIT-open-group AND X11",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxinerama",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxinerama",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "extension",
+        "multihead"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXinerama.so.1"
+          ],
+          "hints": {
+            "dnf": "libXinerama",
+            "pacman": "libxinerama"
+          }
+        }
+      }
+    },
     "@core/xorg/libxkbfile": {
       "repo": "core/xorg",
       "repo_type": "official",
@@ -38994,6 +39445,225 @@
           "hints": {
             "dnf": "libxkbfile",
             "pacman": "libxkbfile"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxmu": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.3.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 miscellaneous micro-utility library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxt:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT-open-group AND SMLNJ AND X11 AND ISC",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxmu",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxmu",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "toolkit"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXmu.so.6",
+            "libXmuu.so.1"
+          ],
+          "hints": {
+            "dnf": "libXmu",
+            "pacman": "libxmu"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxpm": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "3.5.20",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 pixmap library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxt:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT AND X11-distribute-modifications-variant",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxpm",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxpm",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "image",
+        "xpm"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "cxpm",
+          "sxpm"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXpm.so.4"
+          ],
+          "hints": {
+            "dnf": "libXpm",
+            "pacman": "libxpm"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxrandr": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.5.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 RandR extension library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxrender:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "HPND-sell-variant",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxrandr",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxrandr",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "extension",
+        "randr"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXrandr.so.2"
+          ],
+          "hints": {
+            "dnf": "libXrandr",
+            "pacman": "libxrandr"
           }
         }
       }
@@ -39139,6 +39809,77 @@
         }
       }
     },
+    "@core/xorg/libxss": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.2.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 Screen Saver extension library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "X11",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxscrnsaver",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxscrnsaver",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "extension",
+        "screensaver"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXss.so.1"
+          ],
+          "hints": {
+            "dnf": "libXScrnSaver",
+            "pacman": "libxss"
+          }
+        }
+      }
+    },
     "@core/xorg/libxt": {
       "repo": "core/xorg",
       "repo_type": "official",
@@ -39207,6 +39948,77 @@
           "hints": {
             "dnf": "libXt",
             "pacman": "libxt"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxxf86vm": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.1.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 XFree86 video mode extension library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "X11-distribute-modifications-variant",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxxf86vm",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxxf86vm",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "extension",
+        "video"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXxf86vm.so.1"
+          ],
+          "hints": {
+            "dnf": "libXxf86vm",
+            "pacman": "libxxf86vm"
           }
         }
       }
@@ -41360,6 +42172,93 @@
         }
       }
     },
+    "@main/cairo": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.18.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "2D graphics library with support for multiple output devices",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/fontconfig",
+              "zoi:@core/freetype2",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/gtk-doc",
+              "zoi:@core/libpng",
+              "zoi:@core/lzo",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pixman:dev",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxcb:dev",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxrender:dev",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-only OR MPL-1.1",
+      "website": "https://cairographics.org/",
+      "git": "https://gitlab.freedesktop.org/cairo/cairo",
+      "tags": [
+        "c",
+        "library",
+        "graphics",
+        "2d",
+        "vector"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "cairo-trace"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Carl Worth, Keith Packard and the cairo contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libcairo.so.2",
+            "libcairo-gobject.so.2"
+          ],
+          "hints": {
+            "apt": "libcairo2",
+            "dnf": "cairo",
+            "pacman": "cairo"
+          }
+        }
+      }
+    },
     "@main/default-cursors": {
       "repo": "main",
       "repo_type": "official",
@@ -42857,6 +43756,76 @@
         "hints": {
           "dnf": "libevdev",
           "pacman": "libevdev"
+        }
+      }
+    },
+    "@main/libglvnd": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.7.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The GL Vendor-Neutral Dispatch library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/xorg/libx11",
+          "zoi:@core/xorg/libxext",
+          "zoi:@main/mesa: the OpenGL and EGL drivers"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://gitlab.freedesktop.org/glvnd/libglvnd",
+      "git": "https://gitlab.freedesktop.org/glvnd/libglvnd",
+      "tags": [
+        "c",
+        "library",
+        "opengl",
+        "egl",
+        "graphics"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "NVIDIA Corporation and the libglvnd contributors",
+      "compat": {
+        "libs": [
+          "libGL.so.1",
+          "libEGL.so.1",
+          "libGLESv2.so.2",
+          "libOpenGL.so.0"
+        ],
+        "hints": {
+          "apt": "libglvnd0",
+          "dnf": "libglvnd",
+          "pacman": "libglvnd"
         }
       }
     },
@@ -45566,6 +46535,74 @@
             "dnf": "libXfont2",
             "pacman": "libxfont2"
           }
+        }
+      }
+    },
+    "@main/xorg/xkbcomp": {
+      "repo": "main/xorg",
+      "repo_type": "official",
+      "version": "1.5.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X Keyboard description compiler",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/xorg/libx11",
+          "zoi:@core/xorg/libxkbfile"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxkbfile:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/xkeyboard-config"
+        ]
+      },
+      "license": "MIT-open-group AND HPND-DEC",
+      "website": "https://gitlab.freedesktop.org/xorg/app/xkbcomp",
+      "git": "https://gitlab.freedesktop.org/xorg/app/xkbcomp",
+      "tags": [
+        "x11",
+        "xorg",
+        "keyboard",
+        "xkb"
+      ],
+      "bins": [
+        "xkbcomp"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "compat": {
+        "commands": [
+          "xkbcomp"
+        ],
+        "hints": {
+          "dnf": "xkbcomp",
+          "pacman": "xorg-xkbcomp"
         }
       }
     },

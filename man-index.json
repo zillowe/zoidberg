@@ -29301,6 +29301,17 @@
         ]
       }
     },
+    "@core/source-highlight": {
+      "version": "3.1.9-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "check-regexp.1",
+          "source-highlight-settings.1",
+          "source-highlight.1"
+        ]
+      }
+    },
     "@core/spdlog": {
       "version": "1.17.0-1",
       "subs": {
