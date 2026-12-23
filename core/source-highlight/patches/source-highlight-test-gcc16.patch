@@ -1,0 +1,24 @@
+Let GCC 16 find the operator<< of the word tokenizer's test.
+
+--- a/lib/tests/test_wordtokenizer_main.cpp
++++ b/lib/tests/test_wordtokenizer_main.cpp
+@@ -11,6 +11,10 @@
+ using namespace std;
+ using namespace srchilite;
+ 
++// Where the lookup from the templates of srchilite finds it: the type is a
++// std::pair.
++namespace std {
++
+ static ostream &operator <<(ostream &os, const WordTokenizer::WordTokenizerResults::value_type &);
+ 
+ ostream &operator <<(ostream &os, const WordTokenizer::WordTokenizerResults::value_type &token) {
+@@ -23,6 +27,8 @@
+     return os;
+ }
+ 
++}
++
+ int main() {
+     WordTokenizer::WordTokenizerResults tokens;
+ 

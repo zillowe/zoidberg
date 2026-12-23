@@ -121,6 +121,7 @@ function prepare()
 		[[
 		cd "$SRC"
 		patch -Np1 -i "$PKGLUADIR/patches/source-highlight-gcc11.patch"
+		patch -Np1 -i "$PKGLUADIR/patches/source-highlight-test-gcc16.patch"
 		sed -i 's/lesspipe/lesspipe.sh/' src/src-hilite-lesspipe.sh.in
 	]],
 		{ SRC = src }
