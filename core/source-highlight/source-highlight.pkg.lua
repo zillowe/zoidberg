@@ -131,6 +131,8 @@ end
 function build()
 	once.run("built", function()
 		autotools.configure(src, {
+			-- The code predates C++20, GCC 16's default (std::ranges clashes).
+			"CXX=g++ -std=gnu++17",
 			"--sysconfdir=/etc",
 			"--disable-static",
 			"--with-bash-completion=/usr/share/bash-completion/completions",
@@ -166,7 +168,7 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
 		main = [[
-			make -C "$SRC" check
+			make -k -C "$SRC" check
 			t="$(mktemp -d)"
 			printf 'int main(void) { return 0; }\n' > "$t/p.c"
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/source-highlight" \
