@@ -38203,6 +38203,13 @@
         "": []
       }
     },
+    "@main/libepoxy": {
+      "version": "1.5.10-3",
+      "subs": {
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libevdev": {
       "version": "1.14.0-1",
       "subs": {

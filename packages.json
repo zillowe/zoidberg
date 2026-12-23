@@ -49104,6 +49104,104 @@
         }
       }
     },
+    "@main/xorg/xvfb": {
+      "repo": "main/xorg",
+      "repo_type": "official",
+      "version": "26.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Virtual framebuffer X server, and xvfb-run",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libtirpc",
+          "zoi:@core/libunwind",
+          "zoi:@core/nettle",
+          "zoi:@core/pixman",
+          "zoi:@core/xorg/libxau",
+          "zoi:@core/xorg/libxdmcp",
+          "zoi:@main/libglvnd",
+          "zoi:@main/mesa",
+          "zoi:@main/xorg/libxfont2",
+          "zoi:@core/xkeyboard-config",
+          "zoi:@main/xorg/xkbcomp",
+          "zoi:@core/coreutils",
+          "zoi:@core/util-linux",
+          "zoi:@core/xorg/xauth"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/libdrm",
+              "zoi:@core/libtirpc",
+              "zoi:@core/libunwind",
+              "zoi:@core/meson",
+              "zoi:@core/nettle",
+              "zoi:@core/ninja",
+              "zoi:@core/pixman:dev",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/font-util",
+              "zoi:@core/xorg/libxau:dev",
+              "zoi:@core/xorg/libxdmcp:dev",
+              "zoi:@core/xorg/libxkbfile:dev",
+              "zoi:@core/xorg/libxshmfence:dev",
+              "zoi:@core/xorg/xorgproto",
+              "zoi:@core/xorg/xtrans",
+              "zoi:@main/libepoxy",
+              "zoi:@main/libglvnd",
+              "zoi:@main/mesa",
+              "zoi:@main/xorg/libxcvt",
+              "zoi:@main/xorg/libxfont2:dev"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@main/xorg/xdpyinfo"
+        ]
+      },
+      "license": "BSD-3-Clause AND HPND AND HPND-sell-variant AND ICU AND ISC AND MIT AND MIT-open-group AND NTP AND SGI-B-2.0 AND SMLNJ AND X11 AND X11-distribute-modifications-variant AND GPL-2.0-only",
+      "website": "https://www.x.org/",
+      "git": "https://gitlab.freedesktop.org/xorg/xserver",
+      "tags": [
+        "c",
+        "x11",
+        "xorg",
+        "display-server",
+        "testing"
+      ],
+      "bins": [
+        "Xvfb",
+        "xvfb-run"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "compat": {
+        "commands": [
+          "Xvfb",
+          "xvfb-run"
+        ],
+        "hints": {
+          "apt": "xvfb",
+          "dnf": "xorg-x11-server-Xvfb",
+          "pacman": "xorg-server-xvfb"
+        }
+      }
+    },
     "@main/zellij": {
       "repo": "main",
       "repo_type": "official",
