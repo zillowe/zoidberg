@@ -137,8 +137,9 @@ function test()
 		test -f "$d/rules/evdev"
 		test -f "$d/rules/evdev.xml"
 		test -f "$d/symbols/us"
-		test -L "$ROOT/usr/share/X11/xkb"
-		test -e "$ROOT/usr/share/X11/xkb/rules/xorg"
+		# (An absolute link, so not followed in the staged root.)
+		test "$(readlink "$ROOT/usr/share/X11/xkb")" = /usr/share/xkeyboard-config-2
+		test -e "$d/rules/xorg"
 		ls "$ROOT"/usr/share/man/man7/xkeyboard-config.7* >/dev/null
 		test "$(pkg-config --with-path="$ROOT/usr/share/pkgconfig" --modversion xkeyboard-config)" = "$VER"
 	]],
