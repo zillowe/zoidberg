@@ -44795,6 +44795,163 @@
         }
       }
     },
+    "@main/graphviz": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "16.1.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Graph visualization software",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev",
+        "gvedit",
+        "python",
+        "perl",
+        "lua",
+        "tcl",
+        "guile",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bison",
+              "zoi:@core/expat",
+              "zoi:@core/flex",
+              "zoi:@core/fontconfig",
+              "zoi:@core/freetype2",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/groff",
+              "zoi:@core/guile",
+              "zoi:@core/libpng",
+              "zoi:@core/libtool",
+              "zoi:@core/libwebp:dev",
+              "zoi:@core/lua",
+              "zoi:@core/make",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/swig",
+              "zoi:@core/tcl",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxrender:dev",
+              "zoi:@core/zlib",
+              "zoi:@main/cairo:dev",
+              "zoi:@main/gts:dev",
+              "zoi:@main/pango:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "EPL-1.0",
+      "website": "https://www.graphviz.org/",
+      "git": "https://gitlab.com/graphviz/graphviz",
+      "tags": [
+        "c",
+        "graph",
+        "visualization",
+        "graphics",
+        "diagram"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "docs": [],
+        "guile": [],
+        "gvedit": [],
+        "lua": [],
+        "main": [
+          "acyclic",
+          "bcomps",
+          "ccomps",
+          "circo",
+          "cluster",
+          "dijkstra",
+          "dot",
+          "dot2gxl",
+          "dot_builtins",
+          "dot_sandbox",
+          "edgepaint",
+          "fdp",
+          "gc",
+          "gml2gv",
+          "graphml2gv",
+          "gv2gml",
+          "gv2gxl",
+          "gvcolor",
+          "gvgen",
+          "gvmap",
+          "gvmap.sh",
+          "gvpack",
+          "gvpr",
+          "gxl2dot",
+          "gxl2gv",
+          "mm2gv",
+          "neato",
+          "nop",
+          "osage",
+          "patchwork",
+          "prune",
+          "sccmap",
+          "sfdp",
+          "tred",
+          "twopi",
+          "unflatten",
+          "vimdot"
+        ],
+        "perl": [],
+        "python": [],
+        "tcl": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "AT&T Research and the Graphviz contributors",
+      "sub_compat": {
+        "gvedit": {
+          "commands": [
+            "gvedit"
+          ],
+          "hints": {
+            "dnf": "graphviz-gvedit",
+            "pacman": "graphviz"
+          }
+        },
+        "main": {
+          "libs": [
+            "libgvc.so.7",
+            "libcgraph.so.10"
+          ],
+          "commands": [
+            "dot",
+            "neato"
+          ],
+          "hints": {
+            "apt": "graphviz",
+            "dnf": "graphviz",
+            "pacman": "graphviz"
+          }
+        }
+      }
+    },
     "@main/gts": {
       "repo": "main",
       "repo_type": "official",

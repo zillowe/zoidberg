@@ -38031,6 +38031,26 @@
         "main": []
       }
     },
+    "@main/gts": {
+      "version": "0.7.6.121130-2",
+      "subs": {
+        "dev": [
+          "gts-config.1"
+        ],
+        "main": [
+          "delaunay.1",
+          "gts2dxf.1",
+          "gts2oogl.1",
+          "gts2stl.1",
+          "gtscheck.1",
+          "gtscompare.1",
+          "gtstemplate.1",
+          "happrox.1",
+          "stl2gts.1",
+          "transform.1"
+        ]
+      }
+    },
     "@main/hiredis": {
       "version": "1.4.1-1",
       "subs": {
