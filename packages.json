@@ -46015,6 +46015,7 @@
               "zoi:@core/gcc",
               "zoi:@core/glslang",
               "zoi:@core/libdrm",
+              "zoi:@core/libpciaccess:dev",
               "zoi:@core/libpng",
               "zoi:@core/libva",
               "zoi:@core/libxml2",
@@ -46065,7 +46066,7 @@
           }
         ],
         "test": [
-          "zoi:@core/ocl-icd",
+          "zoi:@core/ocl-icd:dev",
           "zoi:@core/opencl-headers",
           "zoi:@core/vulkan-headers"
         ]
