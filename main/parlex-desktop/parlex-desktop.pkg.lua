@@ -57,7 +57,7 @@ metadata({
 	name = "parlex-desktop",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	description = "Package sets for the Parlex Linux desktops (KDE Plasma and GNOME)",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	license = "Apache-2.0",
@@ -650,7 +650,7 @@ if [ -e ]] .. preset .. [[ ] && command -v systemctl >/dev/null; then
 		systemd-resolved.service firewalld.service bluetooth.service \
 		cups.socket kmsconvt@.service getty@.service NetworkManager.service \
 		cups-browsed.service fstrim.timer fwupd-refresh.timer \
-		thermald.service || :
+		thermald.service smartd.service systemd-oomd.service || :
 fi
 ]]
 
@@ -696,6 +696,9 @@ function test(args)
 			grep -qx 'enable NetworkManager.service' "$p"
 			grep -qx 'enable fstrim.timer' "$p"
 			grep -qx 'enable thermald.service' "$p"
+			grep -qx 'enable smartd.service' "$p"
+			grep -qx 'enable systemd-oomd.service' "$p"
+			grep -qx 'disable cups-browsed.service' "$p"
 			grep -qx 'MulticastDNS=no' "$ROOT/usr/lib/systemd/resolved.conf.d/50-parlex-desktop.conf"
 			z="$ROOT/usr/lib/firewalld/zones/parlex-desktop.xml"
 			for s in dhcpv6-client kdeconnect mdns samba-client ssh; do
