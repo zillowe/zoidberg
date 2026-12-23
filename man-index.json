@@ -1937,6 +1937,26 @@
         ]
       }
     },
+    "@core/expect": {
+      "version": "5.45.4-2",
+      "subs": {
+        "main": [
+          "autoexpect.1",
+          "dislocate.1",
+          "expect.1",
+          "kibitz.1",
+          "libexpect.3",
+          "mkpasswd-expect.1",
+          "passmass.1",
+          "unbuffer.1",
+          "xkibitz.1"
+        ],
+        "tk": [
+          "multixterm.1",
+          "tknewsbiff.1"
+        ]
+      }
+    },
     "@core/f2fs-tools": {
       "version": "1.17.0-1",
       "subs": {
@@ -3565,7 +3585,7 @@
       }
     },
     "@core/glib2": {
-      "version": "2.90.2-3",
+      "version": "2.90.2-6",
       "subs": {
         "devel": [
           "gdbus-codegen.1",

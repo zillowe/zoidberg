@@ -3798,6 +3798,68 @@
         }
       }
     },
+    "@core/dejagnu": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.6.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Framework for testing other programs",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/expect"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/expect",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/patch"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-or-later",
+      "website": "https://www.gnu.org/software/dejagnu/",
+      "tags": [
+        "tcl",
+        "testing",
+        "build-tool"
+      ],
+      "bins": [
+        "dejagnu",
+        "runtest"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Free Software Foundation",
+      "compat": {
+        "commands": [
+          "runtest"
+        ],
+        "hints": {
+          "apt": "dejagnu",
+          "dnf": "dejagnu",
+          "pacman": "dejagnu"
+        }
+      }
+    },
     "@core/dhcpcd": {
       "repo": "core",
       "repo_type": "official",
@@ -7800,7 +7862,7 @@
       "repo_type": "official",
       "version": "2.90.2",
       "epoch": 0,
-      "revision": "3",
+      "revision": "6",
       "description": "Low level core library",
       "scope": "system",
       "scopes": [
@@ -7808,7 +7870,8 @@
       ],
       "sub_packages": [
         "main",
-        "devel"
+        "devel",
+        "docs"
       ],
       "main_sub_packages": [
         "main"
@@ -7826,7 +7889,11 @@
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/elfutils:libelf",
+              "zoi:@core/gi-docgen",
+              "zoi:@core/gobject-introspection",
+              "zoi:@core/gobject-introspection:libs",
               "zoi:@core/libffi",
+              "zoi:@core/libsysprof-capture",
               "zoi:@core/meson",
               "zoi:@core/ninja",
               "zoi:@core/patch",
@@ -7875,7 +7942,8 @@
           "gresource",
           "gtester",
           "gtester-report"
-        ]
+        ],
+        "docs": []
       },
       "platforms": [
         "linux-amd64"
@@ -16236,6 +16304,82 @@
           "pacman": "libuv"
         },
         "private": true
+      }
+    },
+    "@core/libva": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "2.24.1",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Video Acceleration (VA) API for Linux",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libdrm",
+          "zoi:@main/libglvnd",
+          "zoi:@core/wayland",
+          "zoi:@core/xorg/libx11",
+          "zoi:@core/xorg/libxcb",
+          "zoi:@core/xorg/libxext",
+          "zoi:@core/xorg/libxfixes"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/libdrm",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/wayland",
+              "zoi:@core/wayland-protocols",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxcb:dev",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxfixes:dev",
+              "zoi:@main/libglvnd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://intel.github.io/libva/",
+      "git": "https://github.com/intel/libva",
+      "tags": [
+        "c",
+        "library",
+        "video",
+        "vaapi",
+        "hardware-acceleration"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Intel Corporation",
+      "compat": {
+        "libs": [
+          "libva.so.2",
+          "libva-drm.so.2"
+        ],
+        "hints": {
+          "apt": "libva2",
+          "dnf": "libva",
+          "pacman": "libva"
+        }
       }
     },
     "@core/libverto": {
@@ -43289,6 +43433,78 @@
         }
       }
     },
+    "@main/freeglut": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.8.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Free OpenGL Utility Toolkit",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/xorg/libx11",
+          "zoi:@core/xorg/libxi",
+          "zoi:@core/xorg/libxrandr",
+          "zoi:@core/xorg/libxxf86vm",
+          "zoi:@main/glu",
+          "zoi:@main/libglvnd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxi:dev",
+              "zoi:@core/xorg/libxrandr:dev",
+              "zoi:@core/xorg/libxxf86vm:dev",
+              "zoi:@main/glu",
+              "zoi:@main/libglvnd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "X11",
+      "website": "https://freeglut.sourceforge.net/",
+      "git": "https://github.com/FreeGLUTProject/freeglut",
+      "tags": [
+        "c",
+        "library",
+        "opengl",
+        "graphics",
+        "x11"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Pawel W. Olszta and the freeglut contributors",
+      "compat": {
+        "libs": [
+          "libglut.so.3"
+        ],
+        "hints": {
+          "apt": "libglut3.12",
+          "dnf": "freeglut",
+          "pacman": "freeglut"
+        }
+      }
+    },
     "@main/fstrm": {
       "repo": "main",
       "repo_type": "official",
@@ -43637,6 +43853,166 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "GitLab and the glab contributors"
+    },
+    "@main/glew": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.3.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The OpenGL Extension Wrangler Library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/patch",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@main/glu",
+              "zoi:@main/libglvnd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause AND MIT",
+      "website": "https://glew.sourceforge.net/",
+      "git": "https://github.com/nigels-com/glew",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "opengl",
+        "graphics"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "glewinfo",
+          "visualinfo"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Milan Ikits, Marcelo Magallon, Nigel Stewart and the GLEW contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libGLEW.so.2.3"
+          ],
+          "hints": {
+            "apt": "libglew2.2",
+            "dnf": "glew",
+            "pacman": "glew"
+          }
+        }
+      }
+    },
+    "@main/glfw": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.5.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Portable library for OpenGL and Vulkan windows, contexts and input",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/doxygen",
+              "zoi:@core/gcc",
+              "zoi:@core/libxkbcommon",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/vulkan-headers",
+              "zoi:@core/vulkan-icd-loader",
+              "zoi:@core/wayland",
+              "zoi:@core/wayland-protocols",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxcursor",
+              "zoi:@core/xorg/libxi",
+              "zoi:@core/xorg/libxinerama",
+              "zoi:@core/xorg/libxrandr:dev",
+              "zoi:@main/kde/extra-cmake-modules",
+              "zoi:@main/libglvnd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Zlib",
+      "website": "https://www.glfw.org/",
+      "git": "https://github.com/glfw/glfw",
+      "tags": [
+        "c",
+        "library",
+        "opengl",
+        "vulkan",
+        "wayland",
+        "x11",
+        "graphics"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Camilla Löwy, Marcus Geelnard and the GLFW contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libglfw.so.3"
+          ],
+          "hints": {
+            "apt": "libglfw3",
+            "dnf": "glfw",
+            "pacman": "glfw"
+          }
+        }
+      }
     },
     "@main/glu": {
       "repo": "main",
@@ -47399,6 +47775,86 @@
             "dnf": "libXfont2",
             "pacman": "libxfont2"
           }
+        }
+      }
+    },
+    "@main/xorg/xdpyinfo": {
+      "repo": "main/xorg",
+      "repo_type": "official",
+      "version": "1.4.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Display information utility for X",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/xorg/libx11",
+          "zoi:@core/xorg/libxcb",
+          "zoi:@core/xorg/libxcomposite",
+          "zoi:@core/xorg/libxext",
+          "zoi:@core/xorg/libxi",
+          "zoi:@core/xorg/libxinerama",
+          "zoi:@core/xorg/libxrender",
+          "zoi:@core/xorg/libxtst",
+          "zoi:@core/xorg/libxxf86vm"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxcb:dev",
+              "zoi:@core/xorg/libxcomposite:dev",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxi:dev",
+              "zoi:@core/xorg/libxinerama:dev",
+              "zoi:@core/xorg/libxrender:dev",
+              "zoi:@core/xorg/libxtst:dev",
+              "zoi:@core/xorg/libxxf86vm:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://gitlab.freedesktop.org/xorg/app/xdpyinfo",
+      "git": "https://gitlab.freedesktop.org/xorg/app/xdpyinfo",
+      "tags": [
+        "x11",
+        "xorg",
+        "display",
+        "debug"
+      ],
+      "bins": [
+        "xdpyinfo"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "compat": {
+        "commands": [
+          "xdpyinfo"
+        ],
+        "hints": {
+          "dnf": "xdpyinfo",
+          "pacman": "xorg-xdpyinfo"
         }
       }
     },
