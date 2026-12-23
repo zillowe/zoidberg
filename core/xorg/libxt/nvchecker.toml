@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-libxt]
+source = "regex"
+url = "https://xorg.freedesktop.org/releases/individual/lib/"
+regex = 'libXt-([\d.]+)\.tar\.xz'
