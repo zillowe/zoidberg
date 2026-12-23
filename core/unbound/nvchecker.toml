@@ -1,0 +1,5 @@
+# Upstream releases (download directory).
+[unbound]
+source = "regex"
+url = "https://nlnetlabs.nl/downloads/unbound/"
+regex = 'unbound-(\d+\.\d+\.\d+)\.tar\.gz'

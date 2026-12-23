@@ -1,0 +1,5 @@
+# Upstream releases (git tags).
+[gtk-doc]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/gtk-doc.git"
+include_regex = '^\d+\.\d+(\.\d+)?$'
