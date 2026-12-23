@@ -13405,7 +13405,7 @@
       "sub_compat": {
         "main": {
           "libs": [
-            "libical.so.4"
+            "libical.so.4.0"
           ],
           "hints": {
             "dnf": "libical",
