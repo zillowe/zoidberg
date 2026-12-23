@@ -166,9 +166,10 @@ local base = {
 	"zoi:@main/xorg/xwayland",
 	-- The boot: Plymouth's graphical splash with the Parlex theme (the
 	-- firmware's logo, a spinner and the Parlex wordmark; it becomes the
-	-- default theme), and the Parlex theme for GRUB's menu.
+	-- default theme), and the Parlex themes for Limine's and GRUB's menus.
 	"zoi:@main/plymouth",
 	"zoi:@main/parlex-plymouth-theme",
+	"zoi:@main/parlex-limine-theme",
 	"zoi:@main/parlex-grub-theme",
 	-- Bluetooth: the daemon, bluetoothctl, file transfer (OBEX) and
 	-- printing to Bluetooth printers.
