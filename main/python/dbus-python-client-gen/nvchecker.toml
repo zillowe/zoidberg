@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[dbus-python-client-gen]
+source = "git"
+git = "https://github.com/stratis-storage/dbus-python-client-gen.git"
+prefix = "v"
+include_regex = 'v[\d.]+'
