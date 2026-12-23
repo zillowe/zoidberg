@@ -3733,7 +3733,7 @@
       "repo_type": "official",
       "version": "5.4",
       "epoch": 0,
-      "revision": "5",
+      "revision": "7",
       "description": "Tool to mangle source locations in .debug files",
       "scope": "system",
       "scopes": [
@@ -3746,8 +3746,10 @@
         "runtime": [
           "zoi:@core/bash",
           "zoi:@core/cpio",
+          "zoi:@core/dwz",
           "zoi:@core/elfutils",
           "zoi:@core/elfutils:libelf",
+          "zoi:@core/gdb",
           "zoi:@core/glibc",
           "zoi:@core/xxhash"
         ],
@@ -3755,14 +3757,12 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/autoconf",
-              "zoi:@core/automake",
+              "zoi:@core/dwz",
               "zoi:@core/elfutils",
               "zoi:@core/gcc",
+              "zoi:@core/gdb",
               "zoi:@core/help2man",
-              "zoi:@core/libtool",
               "zoi:@core/make",
-              "zoi:@core/patch",
               "zoi:@core/tar",
               "zoi:@core/xxhash",
               "zoi:@core/xz"
@@ -20661,6 +20661,101 @@
         "hints": {
           "dnf": "net-tools",
           "pacman": "net-tools"
+        }
+      }
+    },
+    "@core/netpbm": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "10.86.51",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A toolkit for manipulation of graphic images",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/jbigkit:dev",
+              "zoi:@core/libjpeg-turbo",
+              "zoi:@core/libpng",
+              "zoi:@core/libtiff:dev",
+              "zoi:@core/libxml2",
+              "zoi:@core/make",
+              "zoi:@core/patch",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Artistic-1.0 AND GPL-2.0-only AND LGPL-2.0-only AND MIT",
+      "website": "https://netpbm.sourceforge.net/",
+      "git": "https://svn.code.sf.net/p/netpbm/code",
+      "tags": [
+        "c",
+        "cli",
+        "library",
+        "graphics",
+        "image"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "anytopnm",
+          "pamcut",
+          "pamscale",
+          "pbmmake",
+          "pngtopam",
+          "pnmcrop",
+          "pnmtopng",
+          "pnmtops"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Bryan Henderson and the Netpbm contributors",
+      "sub_compat": {
+        "dev": {
+          "hints": {
+            "apt": "libnetpbm-dev",
+            "dnf": "netpbm-devel",
+            "pacman": "netpbm"
+          }
+        },
+        "main": {
+          "libs": [
+            "libnetpbm.so.10"
+          ],
+          "commands": [
+            "pnmtops"
+          ],
+          "hints": {
+            "apt": "netpbm",
+            "dnf": "netpbm-progs",
+            "pacman": "netpbm"
+          }
         }
       }
     },
@@ -43964,6 +44059,92 @@
       "maintainer": "Zillowe Foundation",
       "author": "Junegunn Choi"
     },
+    "@main/gdk-pixbuf2": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.44.8",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Image loading library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/gi-docgen",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/gobject-introspection",
+              "zoi:@core/gobject-introspection:libs",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python/docutils",
+              "zoi:@main/shared-mime-info",
+              "zoi:@core/libjpeg-turbo",
+              "zoi:@core/libpng",
+              "zoi:@core/libtiff:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.0-or-later",
+      "website": "https://gitlab.gnome.org/GNOME/gdk-pixbuf",
+      "git": "https://gitlab.gnome.org/GNOME/gdk-pixbuf",
+      "tags": [
+        "c",
+        "library",
+        "image",
+        "gnome",
+        "gtk"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "gdk-pixbuf-csource",
+          "gdk-pixbuf-pixdata",
+          "gdk-pixbuf-query-loaders"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Federico Mena Quintero, Emmanuele Bassi and the GdkPixbuf contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libgdk_pixbuf-2.0.so.0"
+          ],
+          "hints": {
+            "apt": "libgdk-pixbuf-2.0-0",
+            "dnf": "gdk-pixbuf2",
+            "pacman": "gdk-pixbuf2"
+          }
+        }
+      }
+    },
     "@main/ghc": {
       "repo": "main",
       "repo_type": "official",
@@ -45650,6 +45831,102 @@
           "apt": "pandoc",
           "dnf": "pandoc",
           "pacman": "pandoc-cli"
+        }
+      }
+    },
+    "@main/pango": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.59.0",
+      "epoch": 1,
+      "revision": "1",
+      "description": "Library for layout and rendering of text",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/fontconfig",
+              "zoi:@core/freetype2",
+              "zoi:@core/fribidi:dev",
+              "zoi:@core/gcc",
+              "zoi:@core/gi-docgen",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/gobject-introspection",
+              "zoi:@core/gobject-introspection:libs",
+              "zoi:@core/harfbuzz",
+              "zoi:@core/help2man",
+              "zoi:@core/libsysprof-capture",
+              "zoi:@core/libthai",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python/docutils",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxft:dev",
+              "zoi:@core/xorg/libxrender:dev",
+              "zoi:@main/cairo:dev",
+              "zoi:@main/fonts/ttf-dejavu"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.0-or-later",
+      "website": "https://www.pango.org/",
+      "git": "https://gitlab.gnome.org/GNOME/pango",
+      "tags": [
+        "c",
+        "library",
+        "text",
+        "font",
+        "layout",
+        "gnome"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "pango-list",
+          "pango-segmentation",
+          "pango-view"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Owen Taylor, Behdad Esfahbod, Matthias Clasen and the Pango contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libpango-1.0.so.0",
+            "libpangocairo-1.0.so.0",
+            "libpangoft2-1.0.so.0"
+          ],
+          "hints": {
+            "apt": "libpango-1.0-0",
+            "dnf": "pango",
+            "pacman": "pango"
+          }
         }
       }
     },

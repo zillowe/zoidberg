@@ -1431,7 +1431,7 @@
       }
     },
     "@core/debugedit": {
-      "version": "5.4-5",
+      "version": "5.4-7",
       "subs": {
         "": [
           "debugedit-classify-ar.1",
@@ -5131,6 +5131,23 @@
           "zless.1",
           "zmore.1",
           "znew.1"
+        ]
+      }
+    },
+    "@core/harfbuzz": {
+      "version": "15.2.0-3",
+      "subs": {
+        "cairo": [],
+        "docs": [],
+        "icu": [],
+        "main": [],
+        "utils": [
+          "hb-info.1",
+          "hb-raster.1",
+          "hb-shape.1",
+          "hb-subset.1",
+          "hb-vector.1",
+          "hb-view.1"
         ]
       }
     },
