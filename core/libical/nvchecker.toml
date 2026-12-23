@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libical]
+source = "github"
+github = "libical/libical"
+use_latest_release = true
+prefix = "v"

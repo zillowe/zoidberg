@@ -1,0 +1,5 @@
+# Upstream releases (Mesa's archive; release candidates excluded).
+[mesa]
+source = "regex"
+url = "https://archive.mesa3d.org/"
+regex = 'mesa-(\d+\.\d+\.\d+)\.tar\.xz'
