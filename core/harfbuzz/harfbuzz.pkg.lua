@@ -25,9 +25,9 @@ local sha512 =
 --          command-line tools, with their manual pages
 --   docs:  the API reference (Arch's harfbuzz-docs)
 -- The utilities include the GPU rasterizer demo (hb-gpu, with @main/glfw,
--- @main/glew and libglvnd's OpenGL), as Arch Linux's harfbuzz-utils. Arch
--- Linux also drops -fexceptions from the flags; that is left as the build
--- flags set it.
+-- @main/glew and libglvnd's OpenGL), as Arch Linux's harfbuzz-utils. As
+-- there, -fexceptions is taken out of the C++ flags: upstream builds without
+-- exceptions and links libharfbuzz with the C compiler, without libstdc++.
 --
 -- FreeType: harfbuzz is built against @core/freetype2, which loads
 -- HarfBuzz at run time (-Dharfbuzz=dynamic), so the two do not
@@ -254,6 +254,9 @@ function build()
 			"-Ddocs=enabled",
 			"-Dtests=enabled",
 		})
+		sh.run(
+			[[meson configure build "-Dcpp_args=$(printf '%s ' "${CPPFLAGS:-}" "$CXXFLAGS" | sed 's/-fexceptions//g')"]]
+		)
 		meson.compile("build")
 	end)
 end
