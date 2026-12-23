@@ -1441,6 +1441,17 @@
         ]
       }
     },
+    "@core/dejagnu": {
+      "version": "1.6.3-1",
+      "subs": {
+        "": [
+          "dejagnu-help.1",
+          "dejagnu-report-card.1",
+          "dejagnu.1",
+          "runtest.1"
+        ]
+      }
+    },
     "@core/dhcpcd": {
       "version": "10.5.3-1",
       "subs": {
@@ -8985,6 +8996,12 @@
         "": [
           "libuv.1"
         ]
+      }
+    },
+    "@core/libva": {
+      "version": "2.24.1-2",
+      "subs": {
+        "": []
       }
     },
     "@core/libverto": {
@@ -38165,6 +38182,14 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/xorg/xdpyinfo": {
+      "version": "1.4.0-1",
+      "subs": {
+        "": [
+          "xdpyinfo.1"
+        ]
       }
     },
     "@main/xorg/xkbcomp": {
