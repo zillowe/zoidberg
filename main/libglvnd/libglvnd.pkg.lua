@@ -110,7 +110,7 @@ function test()
 	-- Upstream's tests with dummy vendor libraries, without the glx ones:
 	-- they need an X server, and Xvfb (@main/xorg/xvfb) is built with this
 	-- package. Of those only the symbols check runs without one. Then
-	-- libEGL's own client extensions, answered without any vendor installed.
+	-- libEGL's own version, answered without any vendor installed.
 	sh.run([[
 		meson test -C build --print-errorlogs --no-suite glx
 		meson test -C build --print-errorlogs --suite symbols
@@ -120,11 +120,12 @@ function test()
 #include <string.h>
 #include <EGL/egl.h>
 int main(void) {
-	const char *ext = eglQueryString(EGL_NO_DISPLAY, EGL_EXTENSIONS);
-	return ext == NULL || strstr(ext, "EGL_EXT_platform_base") == NULL;
+	const char *version = eglQueryString(EGL_NO_DISPLAY, EGL_VERSION);
+	return version == NULL || strstr(version, "libglvnd") == NULL;
 }
 EOF
-		cc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lEGL
+		cc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" \
+			-Wl,-rpath-link,"$ROOT/usr/lib" -lEGL
 		LD_LIBRARY_PATH="$ROOT/usr/lib" __EGL_VENDOR_LIBRARY_DIRS="$w" "$w/t"
 		for lib in libGL.so.1 libGLX.so.0 libOpenGL.so.0 libGLESv2.so.2 libGLdispatch.so.0; do
 			test -e "$ROOT/usr/lib/$lib"
