@@ -125,7 +125,7 @@ function package()
 		ln -sf "wish$BRANCH" "$ROOT/usr/bin/wish"
 		lib="$(cd "$ROOT/usr/lib" && ls libtcl*tk"$BRANCH".so)"
 		ln -sf "$lib" "$ROOT/usr/lib/libtk.so"
-		for dir in compat generic generic/ttk unix; do
+		for dir in generic generic/ttk unix; do
 			install -dm755 "$ROOT/usr/include/tk-private/$dir"
 			install -m644 -t "$ROOT/usr/include/tk-private/$dir" "$top/$dir"/*.h
 		done
