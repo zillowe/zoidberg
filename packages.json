@@ -1556,7 +1556,7 @@
       "repo_type": "official",
       "version": "2.47",
       "epoch": 0,
-      "revision": "4",
+      "revision": "6",
       "description": "A set of programs to assemble and manipulate binary and object files",
       "scope": "system",
       "scopes": [
@@ -1567,6 +1567,7 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
+          "zoi:@core/elfutils:libelf",
           "zoi:@core/gcc:libgcc",
           "zoi:@core/gcc:libstdc++",
           "zoi:@core/glibc",
@@ -1579,6 +1580,9 @@
             "type": "source",
             "packages": [
               "zoi:@core/bison",
+              "zoi:@core/bc",
+              "zoi:@core/dejagnu",
+              "zoi:@core/elfutils:libelf",
               "zoi:@core/flex",
               "zoi:@core/gcc",
               "zoi:@core/jansson",
@@ -4931,6 +4935,73 @@
         }
       }
     },
+    "@core/dwz": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.17",
+      "epoch": 0,
+      "revision": "1",
+      "description": "DWARF optimization and duplicate removal tool",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/elfutils:libelf",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/elfutils",
+              "zoi:@core/elfutils:libelf",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/patch",
+              "zoi:@core/xxhash",
+              "zoi:@core/dejagnu",
+              "zoi:@core/gdb"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later AND GPL-3.0-or-later",
+      "website": "https://sourceware.org/dwz/",
+      "git": "https://sourceware.org/git/dwz.git",
+      "tags": [
+        "c",
+        "cli",
+        "debugging",
+        "dwarf",
+        "elf"
+      ],
+      "bins": [
+        "dwz"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Jakub Jelinek and the dwz contributors",
+      "compat": {
+        "commands": [
+          "dwz"
+        ],
+        "hints": {
+          "apt": "dwz",
+          "dnf": "dwz"
+        }
+      }
+    },
     "@core/e2fsprogs": {
       "repo": "core",
       "repo_type": "official",
@@ -7007,7 +7078,7 @@
       "repo_type": "official",
       "version": "16.2.0",
       "epoch": 0,
-      "revision": "5",
+      "revision": "6",
       "description": "The GNU Compiler Collection - C and C++ frontends and runtimes",
       "scope": "system",
       "scopes": [
@@ -7055,6 +7126,7 @@
             "packages": [
               "zoi:@core/binutils",
               "zoi:@core/bison",
+              "zoi:@core/dejagnu",
               "zoi:@core/diffutils",
               "zoi:@core/doxygen",
               "zoi:@core/flex",
@@ -9515,6 +9587,131 @@
         "hints": {
           "dnf": "gzip",
           "pacman": "gzip"
+        }
+      }
+    },
+    "@core/harfbuzz": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "15.2.0",
+      "epoch": 0,
+      "revision": "3",
+      "description": "OpenType text shaping engine",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "cairo",
+        "icu",
+        "utils",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/freetype2",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/gobject-introspection",
+              "zoi:@core/gobject-introspection:libs",
+              "zoi:@core/gtk-doc",
+              "zoi:@core/help2man",
+              "zoi:@core/icu",
+              "zoi:@core/libpng",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/zlib",
+              "zoi:@main/cairo:dev",
+              "zoi:@main/glew:dev",
+              "zoi:@main/glfw:dev",
+              "zoi:@main/graphite",
+              "zoi:@main/libglvnd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://harfbuzz.github.io/",
+      "git": "https://github.com/harfbuzz/harfbuzz",
+      "tags": [
+        "c++",
+        "library",
+        "font",
+        "text",
+        "shaping"
+      ],
+      "sub_bins": {
+        "cairo": [],
+        "docs": [],
+        "icu": [],
+        "main": [],
+        "utils": [
+          "hb-gpu",
+          "hb-info",
+          "hb-shape",
+          "hb-subset",
+          "hb-view"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Behdad Esfahbod, Khaled Hosny and the HarfBuzz contributors",
+      "sub_compat": {
+        "cairo": {
+          "libs": [
+            "libharfbuzz-cairo.so.0"
+          ],
+          "hints": {
+            "dnf": "harfbuzz-cairo",
+            "pacman": "harfbuzz-cairo"
+          }
+        },
+        "icu": {
+          "libs": [
+            "libharfbuzz-icu.so.0"
+          ],
+          "hints": {
+            "dnf": "harfbuzz-icu",
+            "pacman": "harfbuzz-icu"
+          }
+        },
+        "main": {
+          "libs": [
+            "libharfbuzz.so.0",
+            "libharfbuzz-subset.so.0"
+          ],
+          "hints": {
+            "dnf": "harfbuzz",
+            "pacman": "harfbuzz"
+          }
+        },
+        "utils": {
+          "commands": [
+            "hb-shape",
+            "hb-subset"
+          ],
+          "hints": {
+            "dnf": "harfbuzz-utils",
+            "pacman": "harfbuzz-utils"
+          }
         }
       }
     },
@@ -12734,7 +12931,7 @@
       "repo_type": "official",
       "version": "3.8.3",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Portable foreign function interface library",
       "scope": "system",
       "scopes": [
@@ -12751,6 +12948,7 @@
           {
             "type": "source",
             "packages": [
+              "zoi:@core/dejagnu",
               "zoi:@core/gcc",
               "zoi:@core/make"
             ]
@@ -15605,6 +15803,124 @@
         "hints": {
           "dnf": "libthai",
           "pacman": "libthai"
+        }
+      }
+    },
+    "@core/libtiff": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "4.7.2",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Library for manipulation of TIFF images",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev",
+        "tools",
+        "tiffgt",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/jbigkit:dev",
+              "zoi:@core/libdeflate",
+              "zoi:@core/libjpeg-turbo",
+              "zoi:@core/libwebp:dev",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python/sphinx",
+              "zoi:@core/xz",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd",
+              "zoi:@main/freeglut",
+              "zoi:@main/glu",
+              "zoi:@main/libglvnd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "libtiff",
+      "website": "https://libtiff.gitlab.io/libtiff/",
+      "git": "https://gitlab.com/libtiff/libtiff",
+      "tags": [
+        "c",
+        "library",
+        "image",
+        "tiff"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "docs": [],
+        "main": [],
+        "tiffgt": [
+          "tiffgt"
+        ],
+        "tools": [
+          "fax2ps",
+          "fax2tiff",
+          "pal2rgb",
+          "ppm2tiff",
+          "raw2tiff",
+          "tiff2bw",
+          "tiff2pdf",
+          "tiff2ps",
+          "tiff2rgba",
+          "tiffcmp",
+          "tiffcp",
+          "tiffcrop",
+          "tiffdither",
+          "tiffdump",
+          "tiffinfo",
+          "tiffmedian",
+          "tiffset",
+          "tiffsplit"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Sam Leffler, Silicon Graphics and the LibTIFF contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libtiff.so.6",
+            "libtiffxx.so.6"
+          ],
+          "hints": {
+            "apt": "libtiff6",
+            "dnf": "libtiff",
+            "pacman": "libtiff"
+          }
+        },
+        "tools": {
+          "commands": [
+            "tiffinfo",
+            "tiffcp"
+          ],
+          "hints": {
+            "apt": "libtiff-tools",
+            "dnf": "libtiff-tools",
+            "pacman": "libtiff"
+          }
         }
       }
     },
@@ -26542,6 +26858,7 @@
             "type": "source",
             "packages": [
               "zoi:@core/diffutils",
+              "zoi:@core/dejagnu",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/make",

@@ -440,7 +440,7 @@
       }
     },
     "@core/binutils": {
-      "version": "2.47-4",
+      "version": "2.47-6",
       "subs": {
         "": [
           "addr2line.1",
@@ -2354,7 +2354,7 @@
       }
     },
     "@core/gcc": {
-      "version": "16.2.0-5",
+      "version": "16.2.0-6",
       "subs": {
         "gcc-fortran": [
           "gfortran.1"
@@ -37342,6 +37342,100 @@
         "": []
       }
     },
+    "@main/freeglut": {
+      "version": "3.8.0-1",
+      "subs": {
+        "": [
+          "glut.3",
+          "glutAddMenuEntry.3",
+          "glutAddSubMenu.3",
+          "glutAttachMenu.3",
+          "glutBitmapCharacter.3",
+          "glutBitmapWidth.3",
+          "glutButtonBoxFunc.3",
+          "glutChangeToMenuEntry.3",
+          "glutChangeToSubMenu.3",
+          "glutCopyColormap.3",
+          "glutCreateMenu.3",
+          "glutCreateSubWindow.3",
+          "glutCreateWindow.3",
+          "glutDestroyMenu.3",
+          "glutDestroyWindow.3",
+          "glutDeviceGet.3",
+          "glutDialsFunc.3",
+          "glutDisplayFunc.3",
+          "glutEnterGameMode.3",
+          "glutEntryFunc.3",
+          "glutEstablishOverlay.3",
+          "glutExtensionSupported.3",
+          "glutForceJoystickFunc.3",
+          "glutFullScreen.3",
+          "glutGameModeGet.3",
+          "glutGameModeString.3",
+          "glutGet.3",
+          "glutGetColor.3",
+          "glutGetModifiers.3",
+          "glutIdleFunc.3",
+          "glutIgnoreKeyRepeat.3",
+          "glutInit.3",
+          "glutInitDisplayMode.3",
+          "glutInitDisplayString.3",
+          "glutInitWindowPosition.3",
+          "glutJoystickFunc.3",
+          "glutKeyboardFunc.3",
+          "glutKeyboardUpFunc.3",
+          "glutLayerGet.3",
+          "glutMainLoop.3",
+          "glutMenuStatusFunc.3",
+          "glutMotionFunc.3",
+          "glutMouseFunc.3",
+          "glutOverlayDisplayFunc.3",
+          "glutPopWindow.3",
+          "glutPositionWindow.3",
+          "glutPostOverlayRedisplay.3",
+          "glutPostRedisplay.3",
+          "glutRemoveMenuItem.3",
+          "glutRemoveOverlay.3",
+          "glutReportErrors.3",
+          "glutReshapeFunc.3",
+          "glutReshapeWindow.3",
+          "glutSetColor.3",
+          "glutSetCursor.3",
+          "glutSetKeyRepeat.3",
+          "glutSetMenu.3",
+          "glutSetWindow.3",
+          "glutSetWindowTitle.3",
+          "glutShowOverlay.3",
+          "glutShowWindow.3",
+          "glutSolidCone.3",
+          "glutSolidCube.3",
+          "glutSolidDodecahedron.3",
+          "glutSolidIcosahedron.3",
+          "glutSolidOctahedron.3",
+          "glutSolidSphere.3",
+          "glutSolidTeapot.3",
+          "glutSolidTetrahedron.3",
+          "glutSolidTorus.3",
+          "glutSpaceballButtonFunc.3",
+          "glutSpaceballMotionFunc.3",
+          "glutSpaceballRotateFunc.3",
+          "glutSpecialFunc.3",
+          "glutSpecialUpFunc.3",
+          "glutStrokeCharacter.3",
+          "glutStrokeWidth.3",
+          "glutSwapBuffers.3",
+          "glutSwapInterval.3",
+          "glutTabletButtonFunc.3",
+          "glutTabletMotionFunc.3",
+          "glutTimerFunc.3",
+          "glutUseLayer.3",
+          "glutVideoResizeGet.3",
+          "glutVisibilityFunc.3",
+          "glutWarpPointer.3",
+          "glutWindowStatusFunc.3"
+        ]
+      }
+    },
     "@main/fstrm": {
       "version": "0.6.1-1",
       "subs": {
@@ -37759,6 +37853,21 @@
           "glab-work-items.1",
           "glab.1"
         ]
+      }
+    },
+    "@main/glew": {
+      "version": "2.3.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/glfw": {
+      "version": "3.5.1-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
       }
     },
     "@main/glu": {
