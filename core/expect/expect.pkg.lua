@@ -214,6 +214,12 @@ function build()
 			export CFLAGS="${CFLAGS:-} -std=gnu17"
 			./configure --prefix=/usr --exec-prefix=/usr --mandir=/usr/share/man \
 				--with-tcl=/usr/lib --with-tclinclude=/usr/include --enable-shared
+			# The Makefile runs Tcl with the script library of its source tree:
+			# use the installed one.
+			lib="$(echo 'puts [info library]' | tclsh)"
+			test -f "$lib/init.tcl"
+			sed -i "s|TCL_LIBRARY=\`[^\`]*\`|TCL_LIBRARY=$lib|" Makefile
+			grep -q "TCL_LIBRARY=$lib " Makefile
 		]],
 			{ SRC = src }
 		)
