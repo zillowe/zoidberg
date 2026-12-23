@@ -174,6 +174,9 @@ function package()
 		["usr/lib/os-release"] = { "os-release", "0644", "root", "root" },
 		["usr/lib/sysctl.d/15-parlex.conf"] = { "sysctl", "0644", "root", "root" },
 		["usr/lib/systemd/networkd.conf.d/15-parlex.conf"] = { "networkd.conf", "0644", "root", "root" },
+		["usr/lib/systemd/oomd.conf.d/10-parlex.conf"] = { "oomd.conf", "0644", "root", "root" },
+		["usr/lib/systemd/system/system.slice.d/10-parlex-oomd.conf"] = { "oomd-slice.conf", "0644", "root", "root" },
+		["usr/lib/systemd/user/slice.d/10-parlex-oomd.conf"] = { "oomd-slice.conf", "0644", "root", "root" },
 		["usr/lib/sysusers.d/parlex.conf"] = { "filesystem.sysusers", "0644", "root", "root" },
 		["usr/lib/tmpfiles.d/parlex.conf"] = { "filesystem.tmpfiles", "0644", "root", "root" },
 		["usr/lib/systemd/system-environment-generators/10-parlex"] = { "env-generator", "0755", "root", "root" },
@@ -246,7 +249,8 @@ function test()
 		for f in crypttab fstab group gshadow host.conf hosts issue ld.so.conf \
 			nsswitch.conf passwd profile resolv.conf securetty shadow shells \
 			subgid subuid parlex-release os-release locale.sh sysctl networkd.conf \
-			filesystem.sysusers filesystem.tmpfiles env-generator; do
+			filesystem.sysusers filesystem.tmpfiles env-generator \
+			oomd.conf oomd-slice.conf; do
 			test -f "$f"
 		done
 		grep -q '^root:x:0:0:' passwd
