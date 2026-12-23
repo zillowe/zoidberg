@@ -8894,6 +8894,102 @@
         }
       }
     },
+    "@core/gtk-doc": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.37.1",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Documentation tool for public library API",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/docbook-xml",
+          "zoi:@core/docbook-xsl",
+          "zoi:@core/libxslt",
+          "zoi:@core/pkgconf",
+          "zoi:@core/python",
+          "zoi:@core/python/lxml",
+          "zoi:@core/python/pygments"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/docbook-xml",
+              "zoi:@core/docbook-xsl",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/itstool",
+              "zoi:@core/libxslt",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/lxml",
+              "zoi:@core/python/parameterized",
+              "zoi:@core/python/pygments",
+              "zoi:@core/tar",
+              "zoi:@core/xz",
+              "zoi:@main/gnome/yelp-tools"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/bc"
+        ]
+      },
+      "license": "GPL-2.0-or-later AND GFDL-1.1-or-later",
+      "website": "https://gitlab.gnome.org/GNOME/gtk-doc",
+      "git": "https://gitlab.gnome.org/GNOME/gtk-doc",
+      "tags": [
+        "documentation",
+        "gnome",
+        "c",
+        "devel"
+      ],
+      "bins": [
+        "gtkdoc-check",
+        "gtkdoc-depscan",
+        "gtkdoc-fixxref",
+        "gtkdoc-mkdb",
+        "gtkdoc-mkhtml",
+        "gtkdoc-mkhtml2",
+        "gtkdoc-mkman",
+        "gtkdoc-mkpdf",
+        "gtkdoc-rebase",
+        "gtkdoc-scan",
+        "gtkdoc-scangobj",
+        "gtkdocize"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Owen Taylor, Damon Chaplin, Stefan Sauer and the gtk-doc contributors",
+      "compat": {
+        "commands": [
+          "gtkdoc-scan"
+        ],
+        "hints": {
+          "apt": "gtk-doc-tools",
+          "dnf": "gtk-doc",
+          "pacman": "gtk-doc"
+        }
+      }
+    },
     "@core/guile": {
       "repo": "core",
       "repo_type": "official",
@@ -21170,6 +21266,85 @@
           "hints": {
             "dnf": "openldap-servers",
             "pacman": "openldap"
+          }
+        }
+      }
+    },
+    "@core/openmpi": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "5.0.11",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Open source Message Passing Interface (MPI) implementation",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/gcc:gcc-fortran",
+              "zoi:@core/hwloc:dev",
+              "zoi:@core/libevent",
+              "zoi:@core/libfabric:dev",
+              "zoi:@core/make",
+              "zoi:@core/openpmix:dev",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/prrte",
+              "zoi:@core/ucc:dev",
+              "zoi:@core/ucx:dev",
+              "zoi:@core/valgrind:dev",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause AND LicenseRef-MPICH",
+      "website": "https://www.open-mpi.org/",
+      "git": "https://github.com/open-mpi/ompi",
+      "tags": [
+        "c",
+        "fortran",
+        "library",
+        "cli",
+        "hpc",
+        "mpi"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Open MPI Project",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libmpi.so.40"
+          ],
+          "commands": [
+            "mpirun"
+          ],
+          "hints": {
+            "apt": "openmpi-bin",
+            "dnf": "openmpi",
+            "pacman": "openmpi"
           }
         }
       }
@@ -36221,6 +36396,104 @@
         }
       }
     },
+    "@core/unbound": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "1.26.3",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Validating, recursive, and caching DNS resolver",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/expat",
+              "zoi:@core/gcc",
+              "zoi:@core/libevent",
+              "zoi:@core/libnghttp2",
+              "zoi:@core/libngtcp2",
+              "zoi:@core/libsodium",
+              "zoi:@core/make",
+              "zoi:@core/openssl",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/swig",
+              "zoi:@core/systemd",
+              "zoi:@main/fstrm:dev",
+              "zoi:@main/hiredis:dev",
+              "zoi:@main/protobuf-c:compiler",
+              "zoi:@main/protobuf-c:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://unbound.net/",
+      "git": "https://github.com/NLnetLabs/unbound",
+      "tags": [
+        "c",
+        "daemon",
+        "library",
+        "dns",
+        "dnssec",
+        "networking"
+      ],
+      "sub_bins": {
+        "libs": [],
+        "main": [
+          "unbound",
+          "unbound-anchor",
+          "unbound-checkconf",
+          "unbound-control",
+          "unbound-control-setup",
+          "unbound-host"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "NLnet Labs",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libunbound.so.8"
+          ],
+          "hints": {
+            "dnf": "unbound-libs",
+            "pacman": "unbound"
+          }
+        },
+        "main": {
+          "commands": [
+            "unbound"
+          ],
+          "hints": {
+            "dnf": "unbound",
+            "pacman": "unbound"
+          }
+        }
+      }
+    },
     "@core/unibilium": {
       "repo": "core",
       "repo_type": "official",
@@ -37932,6 +38205,78 @@
         }
       }
     },
+    "@core/xorg/libsm": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.2.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 Session Management library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/util-linux",
+              "zoi:@core/xorg/libice:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto",
+              "zoi:@core/xorg/xtrans"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT AND MIT-open-group",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libsm",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libsm",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "session"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libSM.so.6"
+          ],
+          "hints": {
+            "dnf": "libSM",
+            "pacman": "libsm"
+          }
+        }
+      }
+    },
     "@core/xorg/libxau": {
       "repo": "core/xorg",
       "repo_type": "official",
@@ -37997,6 +38342,87 @@
           "hints": {
             "dnf": "libXau",
             "pacman": "libxau"
+          }
+        }
+      }
+    },
+    "@core/xorg/libxcb": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.17.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 client-side library (X protocol C-language Binding)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/check",
+              "zoi:@core/gcc",
+              "zoi:@core/libxslt",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/sed",
+              "zoi:@core/xorg/libxau:dev",
+              "zoi:@core/xorg/libxdmcp:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xcb-proto",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "X11",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxcb",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxcb",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "xcb"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libxcb.so.1",
+            "libxcb-xkb.so.1",
+            "libxcb-xinput.so.0",
+            "libxcb-randr.so.0",
+            "libxcb-render.so.0",
+            "libxcb-shm.so.0"
+          ],
+          "hints": {
+            "dnf": "libxcb",
+            "pacman": "libxcb"
           }
         }
       }
@@ -40341,6 +40767,108 @@
       "maintainer": "Zillowe Foundation",
       "author": "David Peter and the fd contributors"
     },
+    "@main/fonts/gsfonts": {
+      "repo": "main/fonts",
+      "repo_type": "official",
+      "version": "20200910",
+      "epoch": 0,
+      "revision": "1",
+      "description": "(URW)++ base 35 font set",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/patch"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/fontconfig"
+        ]
+      },
+      "license": "AGPL-3.0-only WITH PS-or-PDF-font-exception-20170817",
+      "website": "https://github.com/ArtifexSoftware/urw-base35-fonts",
+      "git": "https://github.com/ArtifexSoftware/urw-base35-fonts",
+      "tags": [
+        "font",
+        "opentype",
+        "postscript",
+        "ghostscript"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "(URW)++ and Artifex Software",
+      "compat": {
+        "files": [
+          "/usr/share/fonts/gsfonts/NimbusSans-Regular.otf"
+        ],
+        "hints": {
+          "dnf": "urw-base35-fonts",
+          "pacman": "gsfonts"
+        }
+      }
+    },
+    "@main/fonts/ttf-dejavu": {
+      "repo": "main/fonts",
+      "repo_type": "official",
+      "version": "2.37",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Font family based on the Bitstream Vera fonts with a wider range of characters",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [],
+        "test": [
+          "zoi:@core/fontconfig"
+        ]
+      },
+      "license": "Bitstream-Vera",
+      "website": "https://dejavu-fonts.github.io/",
+      "git": "https://github.com/dejavu-fonts/dejavu-fonts",
+      "tags": [
+        "font",
+        "truetype",
+        "dejavu"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The DejaVu fonts team",
+      "compat": {
+        "files": [
+          "/usr/share/fonts/TTF/DejaVuSans.ttf"
+        ],
+        "hints": {
+          "dnf": "dejavu-sans-fonts",
+          "pacman": "ttf-dejavu"
+        }
+      }
+    },
     "@main/fstrm": {
       "repo": "main",
       "repo_type": "official",
@@ -42673,6 +43201,90 @@
         }
       }
     },
+    "@main/python/numpy": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "2.5.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Fundamental package for array computing with Python",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libgomp",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/python",
+          "zoi:@main/lapack",
+          "zoi:@main/lapack:cblas"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gcc:gcc-fortran",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/cython",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/meson-python",
+              "zoi:@core/tar",
+              "zoi:@main/lapack",
+              "zoi:@main/lapack:blas",
+              "zoi:@main/lapack:cblas"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/hypothesis",
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 AND Apache-2.0",
+      "website": "https://numpy.org/",
+      "git": "https://github.com/numpy/numpy",
+      "tags": [
+        "python",
+        "library",
+        "math",
+        "science",
+        "arrays"
+      ],
+      "bins": [
+        "f2py",
+        "numpy-config"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The NumPy developers",
+      "compat": {
+        "commands": [
+          "f2py"
+        ],
+        "hints": {
+          "apt": "python3-numpy",
+          "dnf": "python3-numpy",
+          "pacman": "python-numpy"
+        }
+      }
+    },
     "@main/python/pydata-sphinx-theme": {
       "repo": "main/python",
       "repo_type": "official",
@@ -44089,6 +44701,79 @@
           "apt": "libxcvt0",
           "dnf": "libxcvt",
           "pacman": "libxcvt"
+        }
+      }
+    },
+    "@main/xorg/libxfont2": {
+      "repo": "main/xorg",
+      "repo_type": "official",
+      "version": "2.0.10",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 font rasterisation library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/freetype2",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libfontenc:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto",
+              "zoi:@core/xorg/xtrans",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-2-Clause AND BSD-4-Clause-UC AND HPND-sell-variant AND MIT-open-group AND SMLNJ AND X11",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxfont",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxfont",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "font"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libXfont2.so.2"
+          ],
+          "hints": {
+            "dnf": "libXfont2",
+            "pacman": "libxfont2"
+          }
         }
       }
     },

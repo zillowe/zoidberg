@@ -31657,6 +31657,15 @@
         ]
       }
     },
+    "@core/xkeyboard-config": {
+      "version": "2.49-2",
+      "subs": {
+        "": [
+          "xkeyboard-config-2.7",
+          "xkeyboard-config.7"
+        ]
+      }
+    },
     "@core/xmlto": {
       "version": "0.0.29-1",
       "subs": {
