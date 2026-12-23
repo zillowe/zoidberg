@@ -57,6 +57,20 @@ local vbox_sha512 =
 	"d37fbbff0444e4a2abe01aa840628ef6b09266548be861599fd22a30df3281f05fef57c05195efc2f159064dfe7499e93df16b47c982fc68a74c07b9bf7f82c2"
 local vbox_sha256 = "5edaf2571f419052470d2884ec38896867300b6314b2acf752591854c07c82d8"
 local vbox_src = "VirtualBox-" .. vbox_version
+-- OpenZFS's kernel modules (spl and zfs; CDDL-1.0, spl GPL-2.0-or-later),
+-- built in this recipe against this kernel as the zfs sub-package, signed
+-- with the build's module key like nvidia-open. Their version MUST be the
+-- same as @extra/zfs's: update zfs_version here and the version there
+-- together. A release supports kernels up to the Linux-Maximum in its META
+-- file (prepare() checks it), so a new kernel series waits for the release
+-- that supports it. The sha512 is Gentoo's and Alpine Linux's, the sha256
+-- the one upstream signs (its key is refused by Zoi's policy, see
+-- @extra/zfs).
+local zfs_version = "2.4.5"
+local zfs_sha512 =
+	"d21eb5e33d9cdba18a2d26d4e0ee885faa95ac2f55a6d550ee9ca9050a64ef841e1e6c2b0cdd42beccb629e4fb2dfbdfe4322261741c8837a2e77cde2569ad1b"
+local zfs_sha256 = "d67b9492c4457e0825fe9265e5a5fd4d7563b0d0a75ca91e5bcf9674f1d3dfec"
+local zfs_src = "zfs-" .. zfs_version
 
 -- kernel.org's mirrors of the v<major>.x directory.
 local kernel_dir = "/pub/linux/kernel/v" .. string.match(base_ver, "^%d+") .. ".x/"
@@ -100,6 +114,11 @@ table.insert(kernel_sources, {
 	sha256 = vbox_sha256,
 	extract = false,
 })
+table.insert(kernel_sources, {
+	url = "https://github.com/openzfs/zfs/releases/download/" .. zfs_src .. "/" .. zfs_src .. ".tar.gz",
+	sha512 = zfs_sha512,
+	sha256 = zfs_sha256,
+})
 
 metadata({
 	name = "linux",
@@ -111,8 +130,9 @@ metadata({
 	-- The kernel is GPL-2.0-only; NVIDIA's open modules (nvidia-open) are
 	-- MIT, with their Linux glue dual MIT/GPL-2.0, as Arch Linux labels
 	-- them; VirtualBox's host modules (virtualbox-host) are GPL-3.0-only
-	-- or CDDL-1.0, as upstream's SPDX headers say.
-	license = "GPL-2.0-only AND MIT AND (GPL-3.0-only OR CDDL-1.0)",
+	-- or CDDL-1.0, as upstream's SPDX headers say; OpenZFS's (zfs) are
+	-- CDDL-1.0, with the GPL-2.0-or-later spl.
+	license = "GPL-2.0-only AND MIT AND (GPL-3.0-only OR CDDL-1.0) AND CDDL-1.0 AND GPL-2.0-or-later",
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
@@ -127,8 +147,9 @@ metadata({
 	-- metapackage pulls in main), and Arch Linux's nvidia-open (here
 	-- nvidia-open, built with the kernel instead of separately) and
 	-- virtualbox-host-dkms (here virtualbox-host, the modules built with
-	-- the kernel instead of by DKMS).
-	sub_packages = { "main", "headers", "docs", "nvidia-open", "virtualbox-host" },
+	-- the kernel instead of by DKMS); zfs is the AUR's zfs-dkms, built with
+	-- the kernel too.
+	sub_packages = { "main", "headers", "docs", "nvidia-open", "virtualbox-host", "zfs" },
 	main_subs = { "main" },
 	scope = "system",
 	scopes = { "system" },
@@ -229,6 +250,16 @@ dependencies({
 					"zoi:@extra/virtualbox: the VirtualBox programs (same version)",
 				},
 			},
+			zfs = {
+				-- The kernel they were built for (the same build).
+				required = {
+					"zoi:@core/linux:main",
+				},
+				optional = {
+					-- Same version as zfs_version (see the top).
+					"zoi:@extra/zfs: the ZFS programs (same version)",
+				},
+			},
 			headers = {
 				-- What external modules need to build (Arch's list).
 				required = {
@@ -264,6 +295,8 @@ local env = {
 	PARLEX_TAG = parlex_tag,
 	NVSRC = nvidia_src,
 	VBSRC = vbox_src,
+	ZFSSRC = zfs_src,
+	ZFSVER = zfs_version,
 }
 
 -- NVIDIA's open modules, built and installed with the kernel's build tree
@@ -288,6 +321,16 @@ local vbox_make = [[
 	export KBUILD_BUILD_USER=linux
 	export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
 	make -C "$SRC" M="$PWD/vboxhost" \
+]]
+
+-- OpenZFS's modules (spl and zfs), as upstream's module/Makefile builds and
+-- installs them: configured for this kernel's tree (build()), then an
+-- external module of it.
+local zfs_make = [[
+	export KBUILD_BUILD_HOST=parlex
+	export KBUILD_BUILD_USER=linux
+	export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
+	make -C "$SRC" M="$PWD/$ZFSSRC/module" CONFIG_ZFS=m \
 ]]
 
 function prepare()
@@ -359,6 +402,14 @@ function prepare()
 			test -f vboxhost/vboxdrv/Makefile
 			test -f vboxhost/vboxnetflt/Makefile
 			test -f vboxhost/vboxnetadp/Makefile
+
+			# Later kernels than the release supports may build and still
+			# lose data.
+			max="$(sed -n 's/^Linux-Maximum: *//p' "$ZFSSRC/META")"
+			if [ "$(printf '%s\n' "$BASE" "$max" | sort -V | tail -n 1)" != "$max" ]; then
+				echo "OpenZFS $ZFSVER supports Linux up to $max, not $BASE" >&2
+				exit 1
+			fi
 		]],
 			env
 		)
@@ -382,6 +433,17 @@ function build()
 	once.run("vboxhost-built", function()
 		sh.run(vbox_make .. [[
 			-j"$(nproc)" modules
+		]], env)
+	end)
+	once.run("zfs-built", function()
+		-- Its configure script compiles small modules to find out what this
+		-- kernel offers; the directories are upstream's makefile's.
+		sh.run([[
+			top="$PWD"
+			cd "$ZFSSRC"
+			./configure --prefix=/usr --with-config=kernel \
+				--with-linux="$top/$SRC" --with-linux-obj="$top/$SRC"
+			make -C module -j"$(nproc)" modules
 		]], env)
 	end)
 end
@@ -419,6 +481,31 @@ function package(args)
 		]], env)
 		zlicense(vbox_src .. "/COPYING")
 		zlicense(vbox_src .. "/COPYING.CDDL")
+		return
+	end
+
+	if sub == "zfs" then
+		-- Through kbuild's modules_install, as nvidia-open: stripped,
+		-- signed with the build's key and compressed, into
+		-- /usr/lib/modules/<version>/extra (upstream's place for them).
+		sh.run(zfs_make .. [[
+			INSTALL_MOD_PATH="$ROOT/usr" INSTALL_MOD_DIR=extra INSTALL_MOD_STRIP=1 \
+			DEPMOD=/doesnt/exist ZSTD_CLEVEL=19 modules_install
+		]], env)
+		zlicense(zfs_src .. "/LICENSE", "LICENSE.zfs")
+		zlicense(zfs_src .. "/COPYRIGHT", "COPYRIGHT.zfs")
+		zlicense(zfs_src .. "/NOTICE", "NOTICE.zfs")
+		for _, part in ipairs({
+			"icp/algs/skein/THIRDPARTYLICENSE",
+			"icp/asm-x86_64/aes/THIRDPARTYLICENSE.gladman",
+			"icp/asm-x86_64/aes/THIRDPARTYLICENSE.openssl",
+			"icp/asm-x86_64/modes/THIRDPARTYLICENSE.cryptogams",
+			"icp/asm-x86_64/modes/THIRDPARTYLICENSE.openssl",
+			"os/linux/spl/THIRDPARTYLICENSE.gplv2",
+			"zfs/THIRDPARTYLICENSE.cityhash",
+		}) do
+			zlicense(zfs_src .. "/module/" .. part, (part:gsub("/", "-")))
+		end
 		return
 	end
 
@@ -605,6 +692,27 @@ function test(args)
 			test -z "$(find "$ROOT" -name '*.ko' | head -1)"
 		]],
 			{ SRC = src, VBVER = vbox_version }
+		)
+		return true
+	end
+	if sub == "zfs" then
+		-- Both modules, for this kernel (version magic), of zfs_version,
+		-- signed with the build's key and compressed; zfs depends on spl.
+		sh.run(
+			[[
+			ver="$(cat "$SRC/version")"
+			D="$ROOT/usr/lib/modules/$ver/extra"
+			for m in spl zfs; do
+				f="$(find "$D" -name "$m.ko.zst" | head -1)"
+				test -n "$f" || { echo "missing $m" >&2; exit 1; }
+				modinfo -F vermagic "$f" | grep -q "^$ver "
+				modinfo -F signer "$f" | grep -q 'Build time autogenerated kernel key'
+				modinfo -F version "$f" | grep -q "^$ZFSVER-"
+			done
+			modinfo -F depends "$(find "$D" -name zfs.ko.zst)" | tr , '\n' | grep -qx spl
+			test -z "$(find "$ROOT" -name '*.ko' | head -1)"
+		]],
+			{ SRC = src, ZFSVER = zfs_version }
 		)
 		return true
 	end
