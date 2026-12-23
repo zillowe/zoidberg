@@ -1,0 +1,16 @@
+# SSSD's directories belong to the user it runs as (as Fedora packages them).
+d /etc/sssd 0750 root sssd -
+d /etc/sssd/conf.d 0750 root sssd -
+d /etc/sssd/pki 0750 root sssd -
+d /var/lib/sss 0775 sssd sssd -
+d /var/lib/sss/db 0770 sssd sssd -
+d /var/lib/sss/deskprofile 0771 sssd sssd -
+d /var/lib/sss/gpo_cache 0770 sssd sssd -
+d /var/lib/sss/keytabs 0770 sssd sssd -
+d /var/lib/sss/mc 0775 sssd sssd -
+d /var/lib/sss/pipes 0775 sssd sssd -
+d /var/lib/sss/pipes/private 0770 sssd sssd -
+d /var/lib/sss/pubconf 0775 sssd sssd -
+d /var/lib/sss/pubconf/krb5.include.d 0775 sssd sssd -
+d /var/lib/sss/secrets 0770 sssd sssd -
+d /var/log/sssd 0770 sssd sssd -
