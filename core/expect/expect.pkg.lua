@@ -138,7 +138,8 @@ dependencies({
 })
 
 local src = "expect" .. version
--- The Tk scripts and their manual pages (the tk sub-package).
+-- The Tk scripts and their manual pages (the tk sub-package); tkpasswd and
+-- xpstat have none.
 local tk_files = {
 	"usr/bin/multixterm",
 	"usr/bin/tknewsbiff",
@@ -146,8 +147,6 @@ local tk_files = {
 	"usr/bin/xpstat",
 	"usr/share/man/man1/multixterm.1",
 	"usr/share/man/man1/tknewsbiff.1",
-	"usr/share/man/man1/tkpasswd.1",
-	"usr/share/man/man1/xpstat.1",
 }
 
 -- Fedora's patches, in its order, with their -p levels.
@@ -256,12 +255,13 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	if sub == "tk" then
 		-- The scripts need a display: check that they are there, with
-		-- their manual pages, and load Tk.
+		-- the manual pages, and load Tk.
 		sh.run([[
 			for f in multixterm tknewsbiff tkpasswd xpstat; do
 				test -x "$ROOT/usr/bin/$f"
-				test -f "$ROOT/usr/share/man/man1/$f.1"
 			done
+			test -f "$ROOT/usr/share/man/man1/multixterm.1"
+			test -f "$ROOT/usr/share/man/man1/tknewsbiff.1"
 			grep -q 'package require Tk' "$ROOT/usr/bin/multixterm"
 		]])
 		return true
