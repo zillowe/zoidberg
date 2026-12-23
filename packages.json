@@ -45697,6 +45697,82 @@
         }
       }
     },
+    "@main/libepoxy": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.5.10",
+      "epoch": 0,
+      "revision": "3",
+      "description": "Library handling OpenGL function pointer management",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/doxygen",
+              "zoi:@core/gcc",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@main/graphviz",
+              "zoi:@main/libglvnd"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@main/mesa"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://github.com/anholt/libepoxy",
+      "git": "https://github.com/anholt/libepoxy",
+      "tags": [
+        "c",
+        "library",
+        "opengl",
+        "egl",
+        "graphics"
+      ],
+      "sub_bins": {
+        "docs": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Eric Anholt and the libepoxy contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libepoxy.so.0"
+          ],
+          "hints": {
+            "apt": "libepoxy0",
+            "dnf": "libepoxy",
+            "pacman": "libepoxy"
+          }
+        }
+      }
+    },
     "@main/libevdev": {
       "repo": "main",
       "repo_type": "official",
