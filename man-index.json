@@ -38403,6 +38403,13 @@
         "": []
       }
     },
+    "@main/python/pygobject": {
+      "version": "3.58.2-3",
+      "subs": {
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/python/rich": {
       "version": "15.0.0-1",
       "subs": {

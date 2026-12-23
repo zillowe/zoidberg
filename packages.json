@@ -47076,6 +47076,79 @@
         }
       }
     },
+    "@main/python/dbus-python": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "1.5.1",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Python bindings for D-Bus",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/dbus",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/sphinx",
+              "zoi:@core/python/sphinx-rtd-theme",
+              "zoi:@core/python/sphinxcontrib-jquery",
+              "zoi:@main/python/pygobject"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://www.freedesktop.org/wiki/Software/DBusBindings/",
+      "git": "https://gitlab.freedesktop.org/dbus/dbus-python",
+      "tags": [
+        "python",
+        "c",
+        "library",
+        "dbus"
+      ],
+      "sub_bins": {
+        "docs": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Simon McVittie and the dbus-python contributors",
+      "sub_compat": {
+        "main": {
+          "hints": {
+            "apt": "python3-dbus",
+            "dnf": "python3-dbus",
+            "pacman": "python-dbus"
+          }
+        }
+      }
+    },
     "@main/python/diagnostic": {
       "repo": "main/python",
       "repo_type": "official",
