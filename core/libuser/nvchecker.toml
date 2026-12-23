@@ -1,0 +1,6 @@
+# Upstream releases (git tags, as libuser-0.64).
+[libuser]
+source = "git"
+git = "https://codeberg.org/libuser/libuser.git"
+include_regex = 'libuser-[\d.]+'
+prefix = "libuser-"
