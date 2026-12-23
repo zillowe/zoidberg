@@ -111,6 +111,7 @@ function build()
 				-Dbash_completion=disabled \
 				-Dzsh_completion=disabled \
 				-Dgtk_doc=true \
+				-Dglib_prefix=/usr \
 				-Dman=true \
 				-Dtest=true
 			meson compile -C _build
