@@ -15811,7 +15811,7 @@
       "repo_type": "official",
       "version": "4.7.2",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Library for manipulation of TIFF images",
       "scope": "system",
       "scopes": [
@@ -44099,7 +44099,8 @@
               "zoi:@main/shared-mime-info",
               "zoi:@core/libjpeg-turbo",
               "zoi:@core/libpng",
-              "zoi:@core/libtiff:dev"
+              "zoi:@core/libtiff:dev",
+              "zoi:@core/libwebp:dev"
             ]
           }
         ],

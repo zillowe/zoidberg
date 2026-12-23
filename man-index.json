@@ -15296,6 +15296,13 @@
         ]
       }
     },
+    "@core/netpbm": {
+      "version": "10.86.51-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/nettle": {
       "version": "4.0-1",
       "subs": {
