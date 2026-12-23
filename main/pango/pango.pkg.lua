@@ -218,7 +218,7 @@ EOF
 			ls "$ROOT"/usr/share/man/man1/pango-view.1* >/dev/null
 			LC_ALL=C.UTF-8 "$ROOT/usr/bin/pango-view" --no-display --text='Zoi ثلاثة' --output=pango-test.png
 			head -c 8 pango-test.png | grep -q 'PNG'
-			"$ROOT/usr/bin/pango-list" | grep -q 'family name:'
+			"$ROOT/usr/bin/pango-list" | grep -q '^Cantarell'
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/pango-1.0/pango/pango.h"
