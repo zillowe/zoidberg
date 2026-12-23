@@ -20,6 +20,14 @@ local signing_keys = {
 	"57551DE15B968F6341C248F68D8E31AFC32428A6", -- Eric Engestrom
 }
 local revision = "2"
+-- The Venus protocol generator, which Mesa wants in exactly the version its
+-- subprojects/venus-protocol.wrap names. Arch Linux packages it; as only
+-- Mesa's build uses it (it makes headers for the virtio Vulkan driver), it is
+-- built here as the Meson subproject upstream ships the wrap for. GitLab's
+-- archive of the tag, for which nobody publishes a hash or a signature.
+local venus = "1.1.3"
+local venus_sha512 =
+	"dadf257667b363292d7dbaa0fda47bb8e0a2347f8e419845ed98119d4a50977b46ba88d50cb5d3a154c310cbd206d1e40ae2fae30faddea226313c75271a6540"
 local x86 = SYSTEM.ARCH == "amd64"
 
 -- The Rust crates NVK (and Rusticl) build as Meson subprojects, the
@@ -186,6 +194,14 @@ local sources = {
 		sha512 = sha512,
 		sig = ".sig",
 		keys = signing_keys,
+	},
+	{
+		url = "https://gitlab.freedesktop.org/virgl/venus-protocol/-/archive/v"
+			.. venus
+			.. "/venus-protocol-v"
+			.. venus
+			.. ".tar.gz",
+		sha512 = venus_sha512,
 	},
 }
 for _, c in ipairs(crates) do
@@ -451,6 +467,14 @@ function prepare()
 	once.run("prepared", function()
 		-- As Arch Linux: the distribution's release in the version string.
 		sh.run([[echo "$VER-zoi$REV" > "$SRC/VERSION"]], { SRC = src, VER = version, REV = revision })
+		-- Where the wrap looks for it before it would download it.
+		sh.run(
+			[[
+			grep -qx "directory = venus-protocol-$VENUS" "$SRC/subprojects/venus-protocol.wrap"
+			mv "venus-protocol-v$VENUS" "$SRC/subprojects/venus-protocol-$VENUS"
+		]],
+			{ SRC = src, VENUS = venus }
+		)
 	end)
 end
 
@@ -474,10 +498,16 @@ function build()
 		end
 		-- arch-meson's defaults (as lua-utils/meson.lua), with Arch Linux's
 		-- options; the crates are found in the package cache (BUILD_DIR,
-		-- where the sources are saved).
+		-- where the sources are saved). The output is too long for CI's log
+		-- (quiet), so it goes to files and only a failure prints its end.
 		sh.run(
 			[[
 			export MESON_PACKAGE_CACHE_DIR="$PWD"
+			failed() {
+				grep -m 3 -A 40 '^FAILED:' "$1" >&2 || true
+				tail -n 120 "$1" >&2
+				exit 1
+			}
 			meson setup "$SRC" build \
 				--prefix=/usr \
 				--libdir=lib \
@@ -506,8 +536,8 @@ function build()
 				-Dvulkan-drivers="$VULKAN" \
 				-Dvulkan-layers="$LAYERS" \
 				-Dvulkan-manifest-per-architecture=false \
-				$EXTRA
-			meson compile -C build -j"$(nproc)"
+				$EXTRA >setup.log 2>&1 || failed setup.log
+			meson compile -C build -j"$(nproc)" >compile.log 2>&1 || failed compile.log
 		]],
 			{
 				SRC = src,
