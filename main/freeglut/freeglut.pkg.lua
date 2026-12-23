@@ -45,7 +45,11 @@ metadata({
 	tags = { "c", "library", "opengl", "graphics", "x11" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/freeglut/freeglut-" .. version .. ".tar.gz",
+			-- The same file; SourceForge sometimes sends another one instead.
+			url = {
+				"https://github.com/FreeGLUTProject/freeglut/releases/download/v" .. version .. "/freeglut-" .. version .. ".tar.gz",
+				"https://downloads.sourceforge.net/freeglut/freeglut-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

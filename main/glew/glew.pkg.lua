@@ -61,7 +61,11 @@ metadata({
 	tags = { "c", "library", "cli", "opengl", "graphics" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/glew/glew-" .. version .. ".tgz",
+			-- The same file; SourceForge sometimes sends another one instead.
+			url = {
+				"https://github.com/nigels-com/glew/releases/download/glew-" .. version .. "/glew-" .. version .. ".tgz",
+				"https://downloads.sourceforge.net/glew/glew-" .. version .. ".tgz",
+			},
 			sha512 = sha512,
 		},
 	},

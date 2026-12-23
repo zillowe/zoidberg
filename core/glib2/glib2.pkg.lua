@@ -351,6 +351,13 @@ XML
 	-- slow suites). Arch's desktop-file-utils and shared-mime-info are not
 	-- packaged here (glib2 is below them); a test that needs them will
 	-- show on CI.
+	-- The D-Bus tests need a machine ID, which a clean build root lacks.
+	sh.run([[
+		if [ ! -s /etc/machine-id ] && [ ! -s /var/lib/dbus/machine-id ]; then
+			mkdir -p /var/lib/dbus
+			dbus-uuidgen > /var/lib/dbus/machine-id
+		fi
+	]])
 	meson.test("build", { "--no-suite", "flaky", "--no-suite", "slow" })
 
 	-- Then a program built against the staged libraries: a hash table, a
