@@ -122,7 +122,7 @@ local split = {
 	opencl = { "usr/lib/libRusticlOpenCL.so*", "etc/OpenCL/vendors/rusticl.icd" },
 	["vulkan-radeon"] = {
 		"usr/lib/libvulkan_radeon.so",
-		"usr/share/drirc.d/00-radv-defaults.conf",
+		"usr/share/drirc.d/*-radv-*.conf",
 		"usr/share/vulkan/icd.d/radeon_icd.json",
 	},
 	["vulkan-nouveau"] = { "usr/lib/libvulkan_nouveau.so", "usr/share/vulkan/icd.d/nouveau_icd.json" },
@@ -627,7 +627,9 @@ int main(void) {
 	if (!eglInitialize(d, &major, &minor)) return 1;
 	if (strcmp(eglQueryString(d, EGL_VENDOR), "Mesa Project") != 0) return 2;
 	eglBindAPI(EGL_OPENGL_API);
-	const EGLint attrs[] = { EGL_RENDERABLE_TYPE, EGL_OPENGL_BIT, EGL_NONE };
+	/* EGL looks for window configs by default; this platform has none. */
+	const EGLint attrs[] = { EGL_SURFACE_TYPE, EGL_PBUFFER_BIT,
+		EGL_RENDERABLE_TYPE, EGL_OPENGL_BIT, EGL_NONE };
 	if (!eglChooseConfig(d, attrs, &c, 1, &n) || n < 1) return 3;
 	EGLContext ctx = eglCreateContext(d, c, EGL_NO_CONTEXT, NULL);
 	if (!eglMakeCurrent(d, EGL_NO_SURFACE, EGL_NO_SURFACE, ctx)) return 4;
@@ -685,7 +687,7 @@ function test(args)
 			test -e "$ROOT/usr/lib/libgbm.so.1"
 			test -e "$ROOT/usr/lib/dri/radeonsi_drv_video.so"
 			readelf -d "$ROOT"/usr/lib/libgallium-*.so | grep -q 'libLLVM'
-			! ls "$ROOT"/usr/lib/libvulkan_*.so 2>/dev/null
+			if ls "$ROOT"/usr/lib/libvulkan_*.so 2>/dev/null; then exit 1; fi
 			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" gbm dri
 		]],
 		opencl = [[
