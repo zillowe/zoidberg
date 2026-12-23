@@ -99,6 +99,8 @@ dependencies({
 					"zoi:@core/perl",
 					"zoi:@core/pkgconf",
 					"zoi:@core/prrte",
+					-- prte.h, which configure looks for
+					"zoi:@core/prrte:dev",
 					"zoi:@core/ucc:dev",
 					"zoi:@core/ucx:dev",
 					"zoi:@core/valgrind:dev",
