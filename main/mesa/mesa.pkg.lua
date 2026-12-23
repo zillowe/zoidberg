@@ -702,10 +702,13 @@ function test(args)
 			grep -q 'Mesa' "$ROOT/usr/share/doc/mesa/index.html"
 		]],
 		["vulkan-swrast"] = [[
-			sed "s|\"/usr/lib/|\"$ROOT/usr/lib/|" "$ROOT/usr/share/vulkan/icd.d/lvp_icd.json" > "$W/lvp_icd.json"
+			# It names the library alone, for the loader to find in /usr/lib.
+			sed "s|\"libvulkan_lvp.so\"|\"$ROOT/usr/lib/libvulkan_lvp.so\"|" \
+				"$ROOT/usr/share/vulkan/icd.d/lvp_icd.json" > "$W/lvp_icd.json"
+			grep -q "$ROOT/usr/lib/libvulkan_lvp.so" "$W/lvp_icd.json"
 			printf '%s' "$VK_CHECK" > "$W/vk.c"
 			cc "$W/vk.c" -o "$W/vk" -lvulkan
-			VK_DRIVER_FILES="$W/lvp_icd.json" VK_LOADER_LAYERS_DISABLE='~implicit~' "$W/vk" | grep -q llvmpipe
+			VK_LOADER_DEBUG=error VK_DRIVER_FILES="$W/lvp_icd.json" VK_LOADER_LAYERS_DISABLE='~implicit~' "$W/vk" | grep -q llvmpipe
 		]],
 	}
 	local script = checks[sub]
