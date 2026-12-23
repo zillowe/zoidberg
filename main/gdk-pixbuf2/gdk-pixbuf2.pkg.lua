@@ -166,8 +166,16 @@ local dev_files = {
 	"usr/share/gir-1.0",
 }
 
+-- GLib tells image types by the MIME database, which a hook builds on
+-- installed systems; hooks do not run in the build's.
+local mime_database = [[
+	test -s /usr/share/mime/mime.cache ||
+		PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
+]]
+
 function build()
 	once.run("built", function()
+		sh.run(mime_database, {})
 		meson.setup(src, "build", {
 			"-Dandroid=disabled",
 			"-Dbuiltin_loaders=all",
@@ -244,6 +252,9 @@ EOF
 		]],
 		docs = [[ls "$ROOT"/usr/share/doc/gdk-pixbuf/index.html >/dev/null]],
 	}
+	if sub == "main" then
+		sh.run(mime_database, {})
+	end
 	if checks[sub] then
 		sh.run(checks[sub], {
 			VER = version,
