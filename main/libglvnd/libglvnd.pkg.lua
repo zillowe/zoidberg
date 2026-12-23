@@ -107,11 +107,13 @@ function package()
 end
 
 function test()
-	-- Upstream's tests (dummy vendor libraries; those needing an X server
-	-- skip themselves), then libEGL's own client extensions, answered
-	-- without any vendor installed.
+	-- Upstream's tests with dummy vendor libraries, without the glx ones:
+	-- they need an X server, and Xvfb (@main/xorg/xvfb) is built with this
+	-- package. Of those only the symbols check runs without one. Then
+	-- libEGL's own client extensions, answered without any vendor installed.
 	sh.run([[
-		meson test -C build --print-errorlogs
+		meson test -C build --print-errorlogs --no-suite glx
+		meson test -C build --print-errorlogs --suite symbols
 		w="$(mktemp -d "$PWD/libglvnd-test.XXXXXX")"
 		cat > "$w/t.c" <<'EOF'
 #include <stdio.h>
