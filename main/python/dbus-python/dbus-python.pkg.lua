@@ -89,6 +89,8 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
+					-- tools/generate-pkginfo.py
+					"zoi:@core/python/pyproject-metadata",
 					-- The manual.
 					"zoi:@core/python/sphinx",
 					"zoi:@core/python/sphinx-rtd-theme",
