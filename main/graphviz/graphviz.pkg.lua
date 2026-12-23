@@ -31,7 +31,9 @@ local sha256 = "aa41b9b8f670bc5e898b79ea450751c4f8a6c726c5e15b5a76b0e083e88fd823
 --   docs:   the documentation (HTML and PDFs), demos and example graphs
 -- Arch Linux's install script (dot -c after installs and upgrades, the
 -- plugin configuration removed with the package) is Zoi hooks (hooks/):
--- the configuration is rewritten whenever plugins change.
+-- the configuration is rewritten whenever plugins change. The package also
+-- has it (config8, which Arch Linux leaves to the script): hooks do not run
+-- in build environments, where dot would draw nothing without it.
 
 -- First build: while true, the build goes without @core/gd,
 -- @main/ghostscript, @main/kde/qt6-base, @main/librsvg and @main/poppler
@@ -57,7 +59,7 @@ metadata({
 	name = "graphviz",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Graph visualization software",
 	website = "https://www.graphviz.org/",
@@ -482,6 +484,11 @@ function package(args)
 			end
 		end
 		files.remove(others)
+		-- The plugins' configuration names them without their directory.
+		sh.run([[
+			LD_LIBRARY_PATH="$ROOT/usr/lib" GVBINDIR="$ROOT/usr/lib/graphviz" "$ROOT/usr/bin/dot" -c
+			test -s "$ROOT/usr/lib/graphviz/config8"
+		]])
 		for _, hook in ipairs({ "graphviz-config", "graphviz-remove-config" }) do
 			zcp("${pkgluadir}/hooks/" .. hook .. ".hook.yaml", "${pkgstore}/hooks/" .. hook .. ".hook.yaml")
 		end
@@ -506,6 +513,9 @@ function test(args)
 	local checks = {
 		main = prelude .. [[
 			test -s "$w/plugins/config8"
+			# The packaged one is the same, and has no build path in it.
+			cmp "$ROOT/usr/lib/graphviz/config8" "$w/plugins/config8"
+			if grep -F "$ROOT" "$ROOT/usr/lib/graphviz/config8"; then exit 1; fi
 			cat > "$w/t.gv" <<'GV'
 digraph G {
 	rankdir=LR;

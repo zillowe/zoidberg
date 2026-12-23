@@ -359,6 +359,9 @@ function build()
 		)
 		sh.run([[cd "$SRC" && sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool]], { SRC = src })
 		sh.run([[make -C "$SRC" -j"$(nproc)"]], { SRC = src })
+		-- Graphviz's plugins are registered by a hook on installed systems;
+		-- hooks do not run in the build's (graphviz 16.1.3-1 needs it).
+		sh.run([[test -s /usr/lib/graphviz/config8 || dot -c]])
 		-- The API reference (not part of make all).
 		sh.run([[make -C "$SRC" doxygen-run]], { SRC = src })
 	end)
