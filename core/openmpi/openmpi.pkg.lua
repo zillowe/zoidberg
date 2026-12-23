@@ -89,6 +89,8 @@ dependencies({
 					"zoi:@core/gcc",
 					-- the Fortran bindings
 					"zoi:@core/gcc:gcc-fortran",
+					-- gfortran links it.
+					"zoi:@core/gcc:libquadmath",
 					"zoi:@core/hwloc:dev",
 					"zoi:@core/libevent",
 					"zoi:@core/libfabric:dev",
