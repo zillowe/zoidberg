@@ -161,6 +161,9 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
+		-- This test measures the digits of the system's default font, and
+		-- expects Noto Sans's.
+		sh.run([[sed -i '/"\/pango\/font\/boxes\/font-metrics"/d' "$SRC/tests/test-font-data.c"]], { SRC = src })
 		meson.setup(src, "build", {
 			"-Ddocumentation=true",
 			"-Dman-pages=true",
