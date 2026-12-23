@@ -1,0 +1,8 @@
+# Upstream release tags (freedesktop.org GitLab).
+[libglvnd]
+source = "gitlab"
+host = "gitlab.freedesktop.org"
+gitlab = "glvnd/libglvnd"
+use_max_tag = true
+prefix = "v"
+include_regex = '^v\d+\.\d+\.\d+$'
