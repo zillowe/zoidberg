@@ -1637,6 +1637,14 @@
         ]
       }
     },
+    "@core/dwz": {
+      "version": "0.17-1",
+      "subs": {
+        "": [
+          "dwz.1"
+        ]
+      }
+    },
     "@core/e2fsprogs": {
       "version": "1.47.4-3",
       "subs": {
@@ -7305,7 +7313,7 @@
       }
     },
     "@core/libffi": {
-      "version": "3.8.3-1",
+      "version": "3.8.3-2",
       "subs": {
         "": [
           "ffi.3",
@@ -8499,6 +8507,99 @@
       "version": "0.1.30-1",
       "subs": {
         "": []
+      }
+    },
+    "@core/libtiff": {
+      "version": "4.7.2-2",
+      "subs": {
+        "dev": [
+          "TIFFAccessTagMethods.3tiff",
+          "TIFFClientInfo.3tiff",
+          "TIFFClose.3tiff",
+          "TIFFCreateDirectory.3tiff",
+          "TIFFCustomDirectory.3tiff",
+          "TIFFCustomTagList.3tiff",
+          "TIFFDataWidth.3tiff",
+          "TIFFDeferStrileArrayWriting.3tiff",
+          "TIFFError.3tiff",
+          "TIFFFieldDataType.3tiff",
+          "TIFFFieldName.3tiff",
+          "TIFFFieldPassCount.3tiff",
+          "TIFFFieldQuery.3tiff",
+          "TIFFFieldReadCount.3tiff",
+          "TIFFFieldTag.3tiff",
+          "TIFFFieldWriteCount.3tiff",
+          "TIFFFlush.3tiff",
+          "TIFFGetField.3tiff",
+          "TIFFGetMaxCompressionRatio.3tiff",
+          "TIFFMergeFieldInfo.3tiff",
+          "TIFFOpen.3tiff",
+          "TIFFPrintDirectory.3tiff",
+          "TIFFProcFunctions.3tiff",
+          "TIFFRGBAImage.3tiff",
+          "TIFFReadDirectory.3tiff",
+          "TIFFReadEncodedStrip.3tiff",
+          "TIFFReadEncodedTile.3tiff",
+          "TIFFReadFromUserBuffer.3tiff",
+          "TIFFReadRGBAImage.3tiff",
+          "TIFFReadRGBAStrip.3tiff",
+          "TIFFReadRGBATile.3tiff",
+          "TIFFReadRawStrip.3tiff",
+          "TIFFReadRawTile.3tiff",
+          "TIFFReadScanline.3tiff",
+          "TIFFReadTile.3tiff",
+          "TIFFSetDirectory.3tiff",
+          "TIFFSetField.3tiff",
+          "TIFFSetTagExtender.3tiff",
+          "TIFFStrileQuery.3tiff",
+          "TIFFWarning.3tiff",
+          "TIFFWriteDirectory.3tiff",
+          "TIFFWriteEncodedStrip.3tiff",
+          "TIFFWriteEncodedTile.3tiff",
+          "TIFFWriteRawStrip.3tiff",
+          "TIFFWriteRawTile.3tiff",
+          "TIFFWriteScanline.3tiff",
+          "TIFFWriteTile.3tiff",
+          "TIFFbuffer.3tiff",
+          "TIFFcodec.3tiff",
+          "TIFFcolor.3tiff",
+          "TIFFmemory.3tiff",
+          "TIFFquery.3tiff",
+          "TIFFsize.3tiff",
+          "TIFFstrip.3tiff",
+          "TIFFswab.3tiff",
+          "TIFFtile.3tiff",
+          "_TIFFRewriteField.3tiff",
+          "_TIFFauxiliary.3tiff",
+          "libtiff.3tiff"
+        ],
+        "docs": [],
+        "main": [],
+        "tiffgt": [
+          "tiffgt.1"
+        ],
+        "tools": [
+          "fax2ps.1",
+          "fax2tiff.1",
+          "pal2rgb.1",
+          "ppm2tiff.1",
+          "raw2tiff.1",
+          "rgb2ycbcr.1",
+          "thumbnail.1",
+          "tiff2bw.1",
+          "tiff2pdf.1",
+          "tiff2ps.1",
+          "tiff2rgba.1",
+          "tiffcmp.1",
+          "tiffcp.1",
+          "tiffcrop.1",
+          "tiffdither.1",
+          "tiffdump.1",
+          "tiffinfo.1",
+          "tiffmedian.1",
+          "tiffset.1",
+          "tiffsplit.1"
+        ]
       }
     },
     "@core/libtirpc": {
