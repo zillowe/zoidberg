@@ -581,10 +581,11 @@ assert gv.write(g, "t.gv")
 			LUA_CPATH="$(ls -d "$ROOT"/usr/lib/lua/*/)?.so" lua -e 'local gv = require("gv"); local g = gv.digraph("G"); gv.edge(g, "a", "b"); assert(gv.write(g, "t.gv"))'
 			grep -q 'a -> b' t.gv && rm t.gv
 		]],
+		-- addedge only joins nodes that exist.
 		tcl = [[
 			export LD_LIBRARY_PATH="$(find "$SRC/lib" -type d -name .libs | tr '\n' :)"
 			test -L "$(ls -d "$ROOT"/usr/lib/tcl*/graphviz)"
-			echo 'lappend auto_path $env(D); package require Tcldot; set g [dotnew digraph]; $g addedge a b; puts [$g listnodes]; puts ok' \
+			echo 'lappend auto_path $env(D); package require Tcldot; set g [dotnew digraph]; $g addnode a; $g addnode b; $g addedge a b; puts [$g listnodes]; puts ok' \
 				| D="$ROOT/usr/lib/graphviz/tcl" tclsh | grep -qx ok
 		]],
 		guile = [[
