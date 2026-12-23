@@ -30563,6 +30563,67 @@
         }
       }
     },
+    "@core/python/notify2": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "0.3.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python interface to DBus notifications",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@main/python/dbus-python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@main/python/dbus-python"
+        ]
+      },
+      "license": "BSD-2-Clause",
+      "website": "https://pypi.org/project/notify2/",
+      "tags": [
+        "python",
+        "library",
+        "notifications",
+        "dbus"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Thomas Kluyver",
+      "compat": {
+        "hints": {
+          "apt": "python3-notify2",
+          "dnf": "python3-notify2",
+          "pacman": "python-notify2"
+        }
+      }
+    },
     "@core/python/oauthlib": {
       "repo": "core/python",
       "repo_type": "official",

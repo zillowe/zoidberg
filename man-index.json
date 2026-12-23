@@ -38360,6 +38360,13 @@
         "": []
       }
     },
+    "@main/python/dbus-python": {
+      "version": "1.5.1-2",
+      "subs": {
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/python/diagnostic": {
       "version": "3.0.0-1",
       "subs": {
