@@ -8096,7 +8096,7 @@
       "repo_type": "official",
       "version": "3.8.14",
       "epoch": 0,
-      "revision": "1",
+      "revision": "3",
       "description": "A library which provides a secure layer over a reliable transport layer",
       "scope": "system",
       "scopes": [
@@ -8107,35 +8107,42 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/brotli",
+          "zoi:@core/brotli:dev",
+          "zoi:@core/brotli:libs",
           "zoi:@core/gcc:libgcc",
           "zoi:@core/gcc:libstdc++",
           "zoi:@core/glibc",
           "zoi:@core/gmp",
+          "zoi:@core/leancrypto",
           "zoi:@core/libidn2",
           "zoi:@core/libtasn1",
           "zoi:@core/libunistring",
           "zoi:@core/nettle",
           "zoi:@core/p11-kit",
+          "zoi:@core/unbound:libs",
           "zoi:@core/zlib",
-          "zoi:@core/zstd"
+          "zoi:@core/zstd",
+          "zoi:@core/dnssec-anchors: DNSSEC root trust anchor for DANE checks"
         ],
         "build": [
           {
             "type": "source",
             "packages": [
-              "zoi:@core/brotli",
+              "zoi:@core/brotli:dev",
               "zoi:@core/gcc",
               "zoi:@core/gmp",
+              "zoi:@core/leancrypto",
               "zoi:@core/libidn2",
               "zoi:@core/libtasn1",
               "zoi:@core/libunistring",
               "zoi:@core/make",
+              "zoi:@core/net-tools",
               "zoi:@core/nettle",
               "zoi:@core/p11-kit",
               "zoi:@core/pkgconf",
               "zoi:@core/tar",
               "zoi:@core/tpm2-tss",
+              "zoi:@core/unbound:libs",
               "zoi:@core/xz",
               "zoi:@core/zlib",
               "zoi:@core/zstd"
@@ -8154,6 +8161,7 @@
       ],
       "bins": [
         "certtool",
+        "danetool",
         "gnutls-cli",
         "gnutls-cli-debug",
         "gnutls-serv",
@@ -12688,7 +12696,7 @@
       "repo_type": "official",
       "version": "2.3.8",
       "epoch": 0,
-      "revision": "2",
+      "revision": "4",
       "description": "Free software implementation of IDNA2008, Punycode and TR46",
       "scope": "system",
       "scopes": [
@@ -12707,6 +12715,7 @@
             "type": "source",
             "packages": [
               "zoi:@core/gcc",
+              "zoi:@core/gtk-doc",
               "zoi:@core/libunistring",
               "zoi:@core/make"
             ]
@@ -14384,7 +14393,7 @@
       "repo_type": "official",
       "version": "0.23.3",
       "epoch": 0,
-      "revision": "2",
+      "revision": "5",
       "description": "Public Suffix List library",
       "scope": "system",
       "scopes": [
@@ -14397,17 +14406,22 @@
         "runtime": [
           "zoi:@core/glibc",
           "zoi:@core/libidn2",
-          "zoi:@core/libunistring"
+          "zoi:@core/libunistring",
+          "zoi:@main/publicsuffix-list"
         ],
         "build": [
           {
             "type": "source",
             "packages": [
+              "zoi:@core/docbook-xsl",
               "zoi:@core/gcc",
+              "zoi:@core/gtk-doc",
               "zoi:@core/libidn2",
               "zoi:@core/libunistring",
+              "zoi:@core/libxslt",
               "zoi:@core/make",
-              "zoi:@core/python"
+              "zoi:@core/python",
+              "zoi:@main/publicsuffix-list"
             ]
           }
         ],
@@ -15051,7 +15065,7 @@
       "repo_type": "official",
       "version": "4.21.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "4",
       "description": "The ASN.1 library used in GnuTLS",
       "scope": "system",
       "scopes": [
@@ -15069,13 +15083,14 @@
             "type": "source",
             "packages": [
               "zoi:@core/gcc",
+              "zoi:@core/gtk-doc",
               "zoi:@core/make"
             ]
           }
         ],
         "test": []
       },
-      "license": "GPL-3.0-or-later AND LGPL-2.1-or-later",
+      "license": "GPL-3.0-or-later AND LGPL-2.1-or-later AND GFDL-1.3-or-later",
       "website": "https://www.gnu.org/software/libtasn1/",
       "tags": [
         "c",
@@ -15637,6 +15652,107 @@
         "hints": {
           "dnf": "libusb1",
           "pacman": "libusb"
+        }
+      }
+    },
+    "@core/libuser": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "0.64",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Standardized interface for manipulating user and group accounts",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "python"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/bison",
+              "zoi:@core/flex",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/gtk-doc",
+              "zoi:@core/libtool",
+              "zoi:@core/libxcrypt",
+              "zoi:@core/make",
+              "zoi:@core/pam",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/popt",
+              "zoi:@core/python"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/crypt-r"
+        ]
+      },
+      "license": "LGPL-2.0-or-later",
+      "website": "https://codeberg.org/libuser/libuser",
+      "git": "https://codeberg.org/libuser/libuser",
+      "tags": [
+        "c",
+        "library",
+        "accounts",
+        "users"
+      ],
+      "sub_bins": {
+        "main": [
+          "lchage",
+          "lchfn",
+          "lchsh",
+          "lgroupadd",
+          "lgroupdel",
+          "lgroupmod",
+          "lid",
+          "lnewusers",
+          "lpasswd",
+          "luseradd",
+          "luserdel",
+          "lusermod"
+        ],
+        "python": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Red Hat, Inc. and the libuser contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libuser.so.1"
+          ],
+          "hints": {
+            "apt": "libuser1",
+            "dnf": "libuser"
+          }
+        },
+        "python": {
+          "hints": {
+            "apt": "python3-libuser",
+            "dnf": "python3-libuser"
+          }
         }
       }
     },
@@ -21791,28 +21907,32 @@
       "repo_type": "official",
       "version": "0.26.6",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Loads and enumerates PKCS#11 modules, and provides the system trust store",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "docs"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
-        "runtime": [
-          "zoi:@core/glibc",
-          "zoi:@core/libffi",
-          "zoi:@core/libtasn1"
-        ],
+        "runtime": [],
         "build": [
           {
             "type": "source",
             "packages": [
+              "zoi:@core/docbook-xsl",
               "zoi:@core/gcc",
+              "zoi:@core/gtk-doc",
               "zoi:@core/libffi",
               "zoi:@core/libtasn1",
+              "zoi:@core/libxslt",
               "zoi:@core/meson",
               "zoi:@core/ninja",
               "zoi:@core/pkgconf"
@@ -21834,6 +21954,9 @@
         "p11-kit",
         "trust"
       ],
+      "sub_bins": {
+        "docs": []
+      },
       "platforms": [
         "linux-amd64"
       ],
@@ -21842,13 +21965,15 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The p11-glue project",
-      "compat": {
-        "libs": [
-          "libp11-kit.so.0"
-        ],
-        "hints": {
-          "dnf": "p11-kit",
-          "pacman": "p11-kit"
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libp11-kit.so.0"
+          ],
+          "hints": {
+            "dnf": "p11-kit",
+            "pacman": "p11-kit"
+          }
         }
       }
     },
@@ -38279,6 +38404,79 @@
         }
       }
     },
+    "@core/xorg/libx11": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "1.8.14",
+      "epoch": 0,
+      "revision": "1",
+      "description": "X11 client-side library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/sed",
+              "zoi:@core/xorg/libxcb:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto",
+              "zoi:@core/xorg/xtrans"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT AND X11",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "xlib"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libX11.so.6",
+            "libX11-xcb.so.1"
+          ],
+          "hints": {
+            "dnf": "libX11",
+            "pacman": "libx11"
+          }
+        }
+      }
+    },
     "@core/xorg/libxau": {
       "repo": "core/xorg",
       "repo_type": "official",
@@ -38670,6 +38868,77 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The XCB project"
+    },
+    "@core/xorg/xcb-util-keysyms": {
+      "repo": "core/xorg",
+      "repo_type": "official",
+      "version": "0.4.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Utility library for XCB keysyms (standard X key constants and conversion)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libxcb:dev",
+              "zoi:@core/xorg/util-macros",
+              "zoi:@core/xorg/xorgproto"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "X11-distribute-modifications-variant",
+      "website": "https://gitlab.freedesktop.org/xorg/lib/libxcb-keysyms",
+      "git": "https://gitlab.freedesktop.org/xorg/lib/libxcb-keysyms",
+      "tags": [
+        "c",
+        "library",
+        "x11",
+        "xorg",
+        "xcb",
+        "keyboard"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The X.Org Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libxcb-keysyms.so.1"
+          ],
+          "hints": {
+            "dnf": "xcb-util-keysyms",
+            "pacman": "xcb-util-keysyms"
+          }
+        }
+      }
     },
     "@core/xorg/xorg-sgml-doctools": {
       "repo": "core/xorg",
@@ -40390,6 +40659,88 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "David Peter and the bat contributors"
+    },
+    "@main/boost": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.92.0",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Free peer-reviewed portable C++ source libraries",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bzip2",
+              "zoi:@core/gcc",
+              "zoi:@core/icu",
+              "zoi:@core/openmpi",
+              "zoi:@core/openmpi:dev",
+              "zoi:@core/patch",
+              "zoi:@core/python",
+              "zoi:@core/xz",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd",
+              "zoi:@main/python/numpy"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSL-1.0",
+      "website": "https://www.boost.org/",
+      "git": "https://github.com/boostorg/boost",
+      "tags": [
+        "c++",
+        "library",
+        "boost"
+      ],
+      "sub_bins": {
+        "dev": [
+          "b2",
+          "bjam"
+        ],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Boost contributors",
+      "sub_compat": {
+        "dev": {
+          "files": [
+            "usr/include/boost/version.hpp"
+          ],
+          "hints": {
+            "dnf": "boost-devel",
+            "pacman": "boost"
+          }
+        },
+        "main": {
+          "hints": {
+            "dnf": "boost",
+            "pacman": "boost-libs"
+          }
+        }
+      }
     },
     "@main/bottom": {
       "repo": "main",
