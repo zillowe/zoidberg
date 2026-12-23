@@ -21306,6 +21306,7 @@
               "zoi:@core/perl",
               "zoi:@core/pkgconf",
               "zoi:@core/prrte",
+              "zoi:@core/prrte:dev",
               "zoi:@core/ucc:dev",
               "zoi:@core/ucx:dev",
               "zoi:@core/valgrind:dev",
