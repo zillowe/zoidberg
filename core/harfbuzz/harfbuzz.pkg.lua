@@ -298,7 +298,7 @@ function test(args)
 			test ! -e "$ROOT/usr/lib/libharfbuzz-cairo.so.0"
 			readelf -d "$ROOT/usr/lib/libharfbuzz.so.0" | grep -q 'libfreetype'
 			readelf -d "$ROOT/usr/lib/libharfbuzz.so.0" | grep -q 'NEEDED.*\[libgraphite2\.so'
-			grep -q '#define HAVE_GRAPHITE2 1' build/config.h
+			grep -q '#define HAVE_GRAPHITE 1' build/config.h
 			test -f "$ROOT/usr/share/gir-1.0/HarfBuzz-0.0.gir"
 			test -f "$ROOT/usr/lib/girepository-1.0/HarfBuzz-0.0.typelib"
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion harfbuzz)" = "$VER"
