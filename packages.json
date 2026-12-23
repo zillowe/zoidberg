@@ -47109,6 +47109,7 @@
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
               "zoi:@core/python",
+              "zoi:@core/python/pyproject-metadata",
               "zoi:@core/python/sphinx",
               "zoi:@core/python/sphinx-rtd-theme",
               "zoi:@core/python/sphinxcontrib-jquery",
