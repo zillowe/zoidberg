@@ -404,6 +404,19 @@ function package(args)
 				>usr/lib/NetworkManager/conf.d/20-parlex-privacy.conf
 			chmod 644 usr/lib/NetworkManager/conf.d/20-parlex-privacy.conf
 
+			# On a network without IPv4 (IPv6-mostly, many mobile ones),
+			# programs that only know IPv4 still work: NetworkManager
+			# translates (464XLAT) when the network offers it. As Fedora.
+			printf '%s\n' \
+				'# Parlex Linux: IPv4 over IPv6-only networks (CLAT).' \
+				'[connection-24-clat-auto]' \
+				'ipv4.clat=1' \
+				'' \
+				'[.config]' \
+				'enable=nm-version-min:1.57' \
+				>usr/lib/NetworkManager/conf.d/24-clat-auto.conf
+			chmod 644 usr/lib/NetworkManager/conf.d/24-clat-auto.conf
+
 			# Restore the empty directory, as Arch Linux.
 			install -d usr/lib/NetworkManager/dispatcher.d/no-wait.d
 
