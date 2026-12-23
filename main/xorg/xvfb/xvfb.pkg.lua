@@ -140,6 +140,11 @@ dependencies({
 	test = {
 		required = {
 			"zoi:@main/xorg/xdpyinfo",
+			-- what the staged server and xvfb-run start (see runtime)
+			"zoi:@core/util-linux",
+			"zoi:@core/xkeyboard-config",
+			"zoi:@core/xorg/xauth",
+			"zoi:@main/xorg/xkbcomp",
 		},
 	},
 })
@@ -182,12 +187,17 @@ end
 function test()
 	-- Upstream's tests need the full server build; as Arch Linux's check()
 	-- runs none, the staged server is started under xvfb-run, and a client
-	-- sees its screen and GLX.
+	-- sees its version, screen and GLX. Xvfb has no -version, and
+	-- xdpyinfo leaves out a last number of 0.
 	sh.run(
 		[[
 		export PATH="$ROOT/usr/bin:$PATH"
-		Xvfb -version 2>&1 | grep -q "$VER"
-		xvfb-run -a -s '-screen 0 800x600x24' xdpyinfo > xdpyinfo.out
+		xvfb-run -a -e "$PWD/xvfb.log" -s '-screen 0 800x600x24' xdpyinfo > xdpyinfo.out || {
+			cat xvfb.log >&2
+			exit 1
+		}
+		grep '^X.Org version:' xdpyinfo.out
+		grep -q "^X.Org version: ${VER%.*}" xdpyinfo.out
 		grep -q 'dimensions: *800x600 pixels' xdpyinfo.out
 		grep -q GLX xdpyinfo.out
 		test ! -e "$ROOT/usr/bin/Xorg"
