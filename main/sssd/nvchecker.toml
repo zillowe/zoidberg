@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[sssd]
+source = "github"
+github = "SSSD/sssd"
+use_latest_release = true

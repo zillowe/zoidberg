@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[jose]
+source = "github"
+github = "latchset/jose"
+use_latest_release = true
+prefix = "v"
