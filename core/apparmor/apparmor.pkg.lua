@@ -497,6 +497,11 @@ function test(args)
 			make -C parser check
 			make -C profiles check-abstractions.d
 			make -C profiles check-parser
+			# aa-notify needs tkinter, which @core/python has since revision 3.
+			if ! python3 -c 'import tkinter'; then
+				echo "no tkinter: aa-notify is not tested"
+				rm utils/test/test-aa-notify.py
+			fi
 			make PYFLAKES=/usr/bin/true -C utils check
 			cd ..
 			"$ROOT/usr/bin/apparmor_parser" --version | grep -F "$VER"
