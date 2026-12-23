@@ -392,6 +392,8 @@ local build_deps = {
 	"zoi:@core/gcc",
 	"zoi:@core/glslang",
 	"zoi:@core/libdrm",
+	-- libdrm_intel's pkg-config file requires it
+	"zoi:@core/libpciaccess:dev",
 	"zoi:@core/libpng",
 	"zoi:@core/libva",
 	"zoi:@core/libxml2",
@@ -454,7 +456,7 @@ dependencies({
 	},
 	test = {
 		required = {
-			"zoi:@core/ocl-icd",
+			"zoi:@core/ocl-icd:dev",
 			"zoi:@core/opencl-headers",
 			"zoi:@core/vulkan-headers",
 		},
