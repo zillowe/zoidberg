@@ -167,10 +167,14 @@ end
 function build()
 	-- --enable-optimizations (PGO) is not used: the profiling run of the
 	-- test suite makes the build several times slower in CI.
+	-- tk.pc also requires xft and fontconfig, which _tkinter doesn't use:
+	-- naming the libraries keeps configure from leaving it out without them.
 	cmd(
 		[[
 		cd "Python-$VER"
-		./configure --prefix=/usr \
+		. /usr/lib/tclConfig.sh
+		. /usr/lib/tkConfig.sh
+		TCLTK_LIBS="$TK_LIB_FLAG $TCL_LIB_FLAG" ./configure --prefix=/usr \
 			--enable-shared \
 			--with-computed-gotos \
 			--with-lto \
@@ -182,6 +186,8 @@ function build()
 			--without-ensurepip \
 			--with-tzpath=/usr/share/zoneinfo
 		make -j"$(nproc)"
+		# Python only mentions a module it could not build.
+		ls Modules/_tkinter.*.so
 	]],
 		opts
 	)
