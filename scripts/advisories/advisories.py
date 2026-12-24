@@ -230,6 +230,7 @@ class Finding:
     id: str  # CVE-2026-1234, or the database's own ID without one
     sources: dict = field(default_factory=dict)  # name -> URL
     fixed: str | None = None  # the first fixed upstream version
+    earlier: str | None = None  # the release of our series that fixed it
     denied: dict = field(default_factory=dict)  # databases that disagree
     patches: dict = field(default_factory=dict)  # distribution -> its package
     record: dict = field(default_factory=dict)  # OSV's
@@ -570,6 +571,18 @@ def note_fix(findings, package, cve, distribution, url, fixed):
     else:
         finding = findings.get(package, cve)
         finding.denied[source] = url
+        series = package.version.split(".")[:2]
+        if clean.split(".")[:2] == series and (
+            not finding.earlier or compare(clean, finding.earlier) > 0
+        ):
+            finding.earlier = clean
+
+
+def fixed_before(ranges, version):
+    """The last release up to `version` that ended one of the ranges."""
+    ends = [end for r in ranges for end in re.findall(r"<([^\s,<=]+)", r)]
+    ends = [end for end in ends if compare(end, version) <= 0]
+    return max(ends, key=functools.cmp_to_key(compare), default=None)
 
 
 def same_decimal(a, b):
@@ -601,6 +614,15 @@ def enrich(findings):
         }
         if url := git_url(finding.package):
             fixed, ranges = osv_ranges(record, "GIT", url, finding.package.version)
+            version = finding.package.version
+            if ranges and not any(in_range(version, r) for r in ranges):
+                # The project fixed it in a release before ours, perhaps in
+                # its older series only: a distribution's 4.0.10 can be our
+                # series' 3.4.12.
+                finding.denied.setdefault("OSV", f"https://osv.dev/vulnerability/{finding.id}")
+                finding.ranges = ranges
+                finding.fixed = fixed_before(ranges, version) or finding.fixed
+                continue
             finding.ranges = finding.ranges or ranges
             if fixed and not finding.fixed:
                 finding.fixed = fixed
@@ -822,7 +844,7 @@ def affected_range(finding):
         if re.fullmatch(r"[<>=]+[\w.+~-]*\d[\w.+~-]*(, <=?[\w.+~-]*\d[\w.+~-]*)?", r)
     ]
     joined = " || ".join(valid)
-    if joined and in_range(version, joined):
+    if joined and (finding.denied or in_range(version, joined)):
         return joined
     return f"<{finding.fixed}" if finding.fixed else f"<={version}"
 
@@ -1282,7 +1304,10 @@ def data_comment(state):
                 "range": affected_range(finding),
                 "fixed": finding.fixed,
                 "patches": finding.patches,
-                "sources": short(finding.sources, finding.id),
+                "sources": short(
+                    {n: u for n, u in finding.sources.items() if n not in finding.denied},
+                    finding.id,
+                ),
                 "denied": short(finding.denied, finding.id),
                 "epss": finding.epss,
                 "exploited": finding.exploited,
@@ -1724,6 +1749,9 @@ def check(packages, config):
             log(f"warning: {name} was not checked: {e!r}")
             failed.append(name)
     for finding in found:
+        # Some list the fix of every series: 4.0.10, and our own 3.4.12.
+        if finding.earlier and compare(finding.fixed or "0", finding.package.version) > 0:
+            finding.fixed = finding.earlier
         finding.denied.update(doubts(finding, config))
     return found, failed
 
