@@ -413,7 +413,8 @@ function test(args)
 			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" bluez
 		]],
 		obex = [[
-			"$ROOT/usr/lib/bluetooth/obexd" --version | grep -F "$VER"
+			# It has no --version.
+			"$ROOT/usr/lib/bluetooth/obexd" --help | grep -Fe --system-bus
 			readelf -d "$ROOT/usr/lib/bluetooth/obexd" | grep -q libical
 		]],
 		mesh = [[
