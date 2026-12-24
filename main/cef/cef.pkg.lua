@@ -66,6 +66,11 @@ metadata({
 	repo = "main",
 	version = version,
 	revision = "1",
+	-- No link-time optimisation, as Arch Linux (options=(!lto)).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	description = "Chromium Embedded Framework, a simple framework for embedding Chromium-based browsers in other applications",
 	website = "https://chromiumembedded.github.io/cef/",
 	git = "https://github.com/chromiumembedded/cef",

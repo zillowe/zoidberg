@@ -80,7 +80,9 @@ metadata({
 	-- suite and is not needed for the libraries (--enable-fortify-source
 	-- builds the fortified functions).
 	build_flags = {
-		cflags = { remove = { "-Wp,-D_FORTIFY_SOURCE=3" } },
+		-- Nor link-time optimisation, as Arch Linux (options=(!lto)).
+		cflags = { remove = { "-Wp,-D_FORTIFY_SOURCE=3", "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
 	},
 	-- Parlex builds no 32-bit (multilib) glibc (Arch Linux's lib32-glibc).
 	sub_packages = { "main", "locales" },

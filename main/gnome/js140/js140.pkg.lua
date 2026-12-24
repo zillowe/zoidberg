@@ -40,6 +40,11 @@ metadata({
 	repo = "main/gnome",
 	version = version,
 	revision = "1",
+	-- No link-time optimisation, as Arch Linux (options=(!lto)).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "JavaScript interpreter and libraries - Version 140",
 	website = "https://spidermonkey.dev/",

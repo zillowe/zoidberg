@@ -8,7 +8,12 @@ metadata({
 	name = "zig",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
+	-- No link-time optimisation, as Arch Linux (options=(!lto)).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	description = "A general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software",
 	website = "https://ziglang.org/",
 	git = "https://codeberg.org/ziglang/zig",

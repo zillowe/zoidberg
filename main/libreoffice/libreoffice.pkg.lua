@@ -224,6 +224,11 @@ metadata({
 	repo = "main",
 	version = version,
 	revision = revision,
+	-- No link-time optimisation: the link needs more memory than CI has.
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "LibreOffice office suite: word processor, spreadsheet, presentations, drawing, math and databases",
 	website = "https://www.libreoffice.org/",

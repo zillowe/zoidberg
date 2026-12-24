@@ -43,6 +43,11 @@ metadata({
 	repo = "core",
 	version = version,
 	revision = "2",
+	-- No link-time optimisation, as Arch Linux (options=(!lto)).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "Instrumentation framework for dynamic analysis: memory errors, threads, profiling",
 	website = "https://valgrind.org/",

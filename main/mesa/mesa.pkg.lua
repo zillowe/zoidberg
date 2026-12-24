@@ -218,6 +218,11 @@ metadata({
 	repo = "main",
 	version = version,
 	revision = revision,
+	-- No link-time optimisation, as Arch Linux (options=(!lto)).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "Open-source OpenGL, Vulkan, OpenCL and VA-API drivers",
 	website = "https://www.mesa3d.org/",
