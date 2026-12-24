@@ -349,8 +349,6 @@ function package(args)
 		find doc -type f -regex '.*\.[1-8]' | while read -r page; do
 			install -Dm644 "$page" "$ROOT/usr/share/man/man${page##*.}/${page##*/}"
 		done
-		# bluetooth.service wants ConfigurationDirectoryMode=0555.
-		chmod 555 "$ROOT/etc/bluetooth"
 		# The D-Bus API documentation, as Arch Linux.
 		install -dm755 "$ROOT/usr/share/doc/bluez/dbus-apis"
 		cp -a doc/*.txt "$ROOT/usr/share/doc/bluez/dbus-apis/"
@@ -378,6 +376,9 @@ function package(args)
 	else
 		files.keep(split[sub])
 	end
+	-- bluetooth.service wants ConfigurationDirectoryMode=0555; files.keep
+	-- makes the directory again, with the default mode.
+	sh.run([[if [ -d "$ROOT/etc/bluetooth" ]; then chmod 555 "$ROOT/etc/bluetooth"; fi]])
 
 	if sub == "libs" or sub == "dev" then
 		zlicense(src .. "/COPYING.LIB")
