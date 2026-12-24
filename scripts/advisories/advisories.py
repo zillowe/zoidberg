@@ -1258,6 +1258,15 @@ def decision_text(decision):
 # ── The memory ──
 
 
+def short(sources, vulnerability):
+    """Databases with their own ID for it, or 1 when they use the same."""
+    result = {}
+    for name, url in sources.items():
+        own = url.removeprefix("https://osv.dev/vulnerability/")
+        result[name] = 1 if own in (url, vulnerability) else own
+    return result
+
+
 def data_comment(state):
     """The dashboard as JSON, in a comment that GitLab doesn't show."""
     rows = []
@@ -1272,7 +1281,9 @@ def data_comment(state):
                 "severity": severity_of(finding.record)[0],
                 "range": affected_range(finding),
                 "fixed": finding.fixed,
-                "patches": sorted(finding.patches),
+                "patches": finding.patches,
+                "sources": short(finding.sources, finding.id),
+                "denied": short(finding.denied, finding.id),
                 "epss": finding.epss,
                 "exploited": finding.exploited,
                 "since": finding.since,
