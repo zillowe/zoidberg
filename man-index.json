@@ -37392,6 +37392,39 @@
         "main": []
       }
     },
+    "@main/avahi": {
+      "version": "0.9rc5-4",
+      "subs": {
+        "bookmarks": [
+          "avahi-bookmarks.1"
+        ],
+        "dev": [],
+        "docs": [],
+        "gtk": [
+          "avahi-discover.1"
+        ],
+        "main": [
+          "avahi-autoipd.8",
+          "avahi-autoipd.action.8",
+          "avahi-browse-domains.1",
+          "avahi-browse.1",
+          "avahi-daemon.8",
+          "avahi-daemon.conf.5",
+          "avahi-dnsconfd.8",
+          "avahi-dnsconfd.action.8",
+          "avahi-publish-address.1",
+          "avahi-publish-service.1",
+          "avahi-publish.1",
+          "avahi-resolve-address.1",
+          "avahi-resolve-host-name.1",
+          "avahi-resolve.1",
+          "avahi-set-host-name.1",
+          "avahi.hosts.5",
+          "avahi.service.5"
+        ],
+        "python": []
+      }
+    },
     "@main/bat": {
       "version": "0.27.0-2",
       "subs": {
