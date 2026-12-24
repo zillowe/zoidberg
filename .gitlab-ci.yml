@@ -957,7 +957,9 @@ advisories:
     - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   before_script:
     - zoi --version
-    - command -v python3 >/dev/null || { zoi sync && zoi install @core/python --scope system --yes; }
+    # --keep-siblings: Zoi before 1.40.0 fails to update installed
+    # sub-packages to the build of the ones Python needs.
+    - command -v python3 >/dev/null || { zoi sync && zoi install @core/python --scope system --yes --keep-siblings; }
   script:
     - |
       git config --global user.email "contact@zillowe.qzz.io"
