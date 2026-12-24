@@ -396,7 +396,7 @@
       }
     },
     "@core/autoconf-archive": {
-      "version": "2026.11.11-1",
+      "version": "2026.11.11-2",
       "subs": {
         "": []
       }
@@ -413,7 +413,7 @@
       }
     },
     "@core/b43-fwcutter": {
-      "version": "021-1",
+      "version": "021-2",
       "subs": {
         "": [
           "b43-fwcutter.1"
@@ -741,7 +741,7 @@
       }
     },
     "@core/check": {
-      "version": "0.15.2-1",
+      "version": "0.15.2-2",
       "subs": {
         "": [
           "checkmk.1"
@@ -775,7 +775,7 @@
       }
     },
     "@core/cmake": {
-      "version": "4.5.1-1",
+      "version": "4.5.1-2",
       "subs": {
         "": [
           "ccmake.1",
@@ -925,7 +925,7 @@
       }
     },
     "@core/cppdap": {
-      "version": "1.58.0-1",
+      "version": "1.58.0-2",
       "subs": {
         "": []
       }
@@ -1555,13 +1555,13 @@
       }
     },
     "@core/db": {
-      "version": "6.2.32-1",
+      "version": "6.2.32-2",
       "subs": {
         "": []
       }
     },
     "@core/db5.3": {
-      "version": "5.3.28-1",
+      "version": "5.3.28-2",
       "subs": {
         "": []
       }
@@ -1585,7 +1585,7 @@
       }
     },
     "@core/dbus-broker": {
-      "version": "37-1",
+      "version": "37-3",
       "subs": {
         "": [
           "dbus-broker-launch.1",
@@ -1685,7 +1685,7 @@
       }
     },
     "@core/dnssec-anchors": {
-      "version": "20250524-1",
+      "version": "20250524-2",
       "subs": {
         "": []
       }
@@ -1776,7 +1776,7 @@
       }
     },
     "@core/doxygen": {
-      "version": "1.18.0-1",
+      "version": "1.18.0-2",
       "subs": {
         "": [
           "doxygen.1"
@@ -2208,7 +2208,7 @@
       }
     },
     "@core/fmt": {
-      "version": "12.2.1-1",
+      "version": "12.2.1-2",
       "subs": {
         "": []
       }
@@ -2463,7 +2463,7 @@
       }
     },
     "@core/freetype2": {
-      "version": "2.15.0-1",
+      "version": "2.15.0-3",
       "subs": {
         "": []
       }
@@ -2484,7 +2484,7 @@
       }
     },
     "@core/fuse2": {
-      "version": "2.9.9-1",
+      "version": "2.9.9-2",
       "subs": {
         "": [
           "fusermount.1",
@@ -5108,7 +5108,7 @@
       }
     },
     "@core/gperf": {
-      "version": "3.3-1",
+      "version": "3.3-2",
       "subs": {
         "": [
           "gperf.1"
@@ -5124,7 +5124,7 @@
       }
     },
     "@core/gpm": {
-      "version": "1.20.7.r38.ge82d1a6-1",
+      "version": "1.20.7.r38.ge82d1a6-2",
       "subs": {
         "": [
           "gpm-root.1",
@@ -5324,7 +5324,7 @@
       }
     },
     "@core/hdparm": {
-      "version": "9.65-1",
+      "version": "9.65-2",
       "subs": {
         "": [
           "hdparm.8"
@@ -5332,7 +5332,7 @@
       }
     },
     "@core/help2man": {
-      "version": "1.49.3-1",
+      "version": "1.49.3-2",
       "subs": {
         "": [
           "help2man.1"
@@ -5885,7 +5885,7 @@
       }
     },
     "@core/inetutils": {
-      "version": "2.8-1",
+      "version": "2.8-2",
       "subs": {
         "": [
           "dnsdomainname.1",
@@ -6168,7 +6168,7 @@
       }
     },
     "@core/itstool": {
-      "version": "2.0.7-2",
+      "version": "2.0.7-3",
       "subs": {
         "": [
           "itstool.1"
@@ -6176,7 +6176,7 @@
       }
     },
     "@core/iw": {
-      "version": "6.17-1",
+      "version": "6.17-2",
       "subs": {
         "": [
           "iw.8"
@@ -6216,7 +6216,7 @@
       }
     },
     "@core/jemalloc": {
-      "version": "1_5.4.0-1",
+      "version": "1_5.4.0-2",
       "subs": {
         "": [
           "jemalloc.3"
@@ -6224,7 +6224,7 @@
       }
     },
     "@core/jfsutils": {
-      "version": "1.1.15-1",
+      "version": "1.1.15-2",
       "subs": {
         "": [
           "fsck.jfs.8",
@@ -6303,7 +6303,7 @@
       }
     },
     "@core/kexec-tools": {
-      "version": "2.0.32-1",
+      "version": "2.0.32-2",
       "subs": {
         "": [
           "kexec.8",
@@ -6423,7 +6423,7 @@
       }
     },
     "@core/ldns": {
-      "version": "1.9.2-1",
+      "version": "1.9.2-2",
       "subs": {
         "": [
           "drill.1",
@@ -6943,7 +6943,7 @@
       }
     },
     "@core/libaio": {
-      "version": "0.3.113-1",
+      "version": "0.3.113-2",
       "subs": {
         "": [
           "io.3",
@@ -7163,7 +7163,7 @@
       }
     },
     "@core/libdatrie": {
-      "version": "0.2.14-1",
+      "version": "0.2.14-2",
       "subs": {
         "": [
           "trietool-0.2.1",
@@ -7261,7 +7261,7 @@
       }
     },
     "@core/libedit": {
-      "version": "20260512_3.1-1",
+      "version": "20260512_3.1-2",
       "subs": {
         "": [
           "editline.3",
@@ -7994,7 +7994,7 @@
       }
     },
     "@core/libmd": {
-      "version": "1.3.0-1",
+      "version": "1.3.0-2",
       "subs": {
         "": [
           "MD2Data.3",
@@ -8132,7 +8132,7 @@
       }
     },
     "@core/libmpack": {
-      "version": "1.0.5-1",
+      "version": "1.0.5-2",
       "subs": {
         "": []
       }
@@ -8701,7 +8701,7 @@
       }
     },
     "@core/libthai": {
-      "version": "0.1.30-1",
+      "version": "0.1.30-2",
       "subs": {
         "": []
       }
@@ -9010,13 +9010,13 @@
       }
     },
     "@core/liburcu": {
-      "version": "0.15.7-1",
+      "version": "0.15.7-2",
       "subs": {
         "": []
       }
     },
     "@core/liburing": {
-      "version": "2.15-1",
+      "version": "2.15-2",
       "subs": {
         "": [
           "IO_URING_CHECK_VERSION.3",
@@ -9250,7 +9250,7 @@
       }
     },
     "@core/libusb": {
-      "version": "1.0.30-1",
+      "version": "1.0.30-2",
       "subs": {
         "": []
       }
@@ -9289,7 +9289,7 @@
       }
     },
     "@core/libuv": {
-      "version": "1.53.0-1",
+      "version": "1.53.0-2",
       "subs": {
         "": [
           "libuv.1"
@@ -9309,7 +9309,7 @@
       }
     },
     "@core/libvterm": {
-      "version": "0.3.3-1",
+      "version": "0.3.3-2",
       "subs": {
         "": []
       }
@@ -9376,7 +9376,7 @@
       }
     },
     "@core/libxslt": {
-      "version": "1.1.45-1",
+      "version": "1.1.45-2",
       "subs": {
         "docs": [],
         "main": [
@@ -9387,7 +9387,7 @@
       }
     },
     "@core/libyaml": {
-      "version": "0.2.7-1",
+      "version": "0.2.7-2",
       "subs": {
         "": []
       }
@@ -9656,7 +9656,7 @@
       }
     },
     "@core/logrotate": {
-      "version": "3.22.0-1",
+      "version": "3.22.0-2",
       "subs": {
         "": [
           "logrotate.8",
@@ -9724,7 +9724,7 @@
       }
     },
     "@core/lua51": {
-      "version": "5.1.5-1",
+      "version": "5.1.5-2",
       "subs": {
         "": [
           "lua5.1.1",
@@ -9852,7 +9852,7 @@
       }
     },
     "@core/lzip": {
-      "version": "1.26-1",
+      "version": "1.26-2",
       "subs": {
         "": [
           "lzip.1"
@@ -9900,7 +9900,7 @@
       }
     },
     "@core/man-pages": {
-      "version": "6.20-2",
+      "version": "6.20-3",
       "subs": {
         "main": [
           "CIRCLEQ_EMPTY.3",
@@ -13052,7 +13052,7 @@
       }
     },
     "@core/man-pages-posix": {
-      "version": "2017a-2",
+      "version": "2017a-3",
       "subs": {
         "": [
           "FD_CLR.3p",
@@ -14198,7 +14198,7 @@
       }
     },
     "@core/mandoc": {
-      "version": "1.14.6-1",
+      "version": "1.14.6-2",
       "subs": {
         "": [
           "apropos.1",
@@ -14493,7 +14493,7 @@
       }
     },
     "@core/nano": {
-      "version": "9.3-1",
+      "version": "9.3-2",
       "subs": {
         "": [
           "nano.1",
@@ -15458,7 +15458,7 @@
       }
     },
     "@core/net-tools": {
-      "version": "2.10-1",
+      "version": "2.10-2",
       "subs": {
         "": [
           "arp.8",
@@ -18931,7 +18931,7 @@
       }
     },
     "@core/openssh": {
-      "version": "10.6p2-1",
+      "version": "10.6p2-4",
       "subs": {
         "": [
           "moduli.5",
@@ -25836,7 +25836,7 @@
       }
     },
     "@core/parlex": {
-      "version": "2026.11-9",
+      "version": "2026.11-10",
       "subs": {
         "fastfetch": [],
         "main": []
@@ -27136,7 +27136,7 @@
       }
     },
     "@core/perl/capture-tiny": {
-      "version": "0.50-1",
+      "version": "0.50-2",
       "subs": {
         "": [
           "Capture::Tiny.3pm"
@@ -27144,7 +27144,7 @@
       }
     },
     "@core/perl/class-inspector": {
-      "version": "1.36-1",
+      "version": "1.36-2",
       "subs": {
         "": [
           "Class::Inspector.3pm",
@@ -27161,7 +27161,7 @@
       }
     },
     "@core/perl/cpan-requirements-dynamic": {
-      "version": "0.003-1",
+      "version": "0.003-2",
       "subs": {
         "": [
           "CPAN::Requirements::Dynamic.3pm"
@@ -27169,7 +27169,7 @@
       }
     },
     "@core/perl/devel-checklib": {
-      "version": "1.16-1",
+      "version": "1.16-2",
       "subs": {
         "": [
           "Devel::CheckLib.3pm",
@@ -27178,7 +27178,7 @@
       }
     },
     "@core/perl/encode-locale": {
-      "version": "1.05-1",
+      "version": "1.05-2",
       "subs": {
         "": [
           "Encode::Locale.3pm"
@@ -27195,7 +27195,7 @@
       }
     },
     "@core/perl/extutils-config": {
-      "version": "0.010-1",
+      "version": "0.010-2",
       "subs": {
         "": [
           "ExtUtils::Config.3pm",
@@ -27204,7 +27204,7 @@
       }
     },
     "@core/perl/extutils-helpers": {
-      "version": "0.028-1",
+      "version": "0.028-2",
       "subs": {
         "": [
           "ExtUtils::Helpers.3pm",
@@ -27215,7 +27215,7 @@
       }
     },
     "@core/perl/extutils-installpaths": {
-      "version": "0.015-1",
+      "version": "0.015-2",
       "subs": {
         "": [
           "ExtUtils::InstallPaths.3pm"
@@ -27223,7 +27223,7 @@
       }
     },
     "@core/perl/file-listing": {
-      "version": "6.16-1",
+      "version": "6.16-2",
       "subs": {
         "": [
           "File::Listing.3pm"
@@ -27231,7 +27231,7 @@
       }
     },
     "@core/perl/file-sharedir": {
-      "version": "1.118-1",
+      "version": "1.118-2",
       "subs": {
         "": [
           "File::ShareDir.3pm"
@@ -27239,7 +27239,7 @@
       }
     },
     "@core/perl/file-sharedir-install": {
-      "version": "0.14-1",
+      "version": "0.14-2",
       "subs": {
         "": [
           "File::ShareDir::Install.3pm"
@@ -27247,7 +27247,7 @@
       }
     },
     "@core/perl/html-parser": {
-      "version": "3.87-1",
+      "version": "3.87-2",
       "subs": {
         "": [
           "HTML::Entities.3pm",
@@ -27261,7 +27261,7 @@
       }
     },
     "@core/perl/html-tagset": {
-      "version": "3.24-1",
+      "version": "3.24-2",
       "subs": {
         "": [
           "HTML::Tagset.3pm"
@@ -27269,7 +27269,7 @@
       }
     },
     "@core/perl/http-cookiejar": {
-      "version": "0.014-1",
+      "version": "0.014-2",
       "subs": {
         "": [
           "HTTP::CookieJar.3pm",
@@ -27278,7 +27278,7 @@
       }
     },
     "@core/perl/http-cookies": {
-      "version": "6.12-1",
+      "version": "6.12-2",
       "subs": {
         "": [
           "HTTP::Cookies.3pm",
@@ -27288,7 +27288,7 @@
       }
     },
     "@core/perl/http-daemon": {
-      "version": "6.17-1",
+      "version": "6.17-2",
       "subs": {
         "": [
           "HTTP::Daemon.3pm"
@@ -27296,7 +27296,7 @@
       }
     },
     "@core/perl/http-date": {
-      "version": "6.08-1",
+      "version": "6.08-2",
       "subs": {
         "": [
           "HTTP::Date.3pm"
@@ -27304,7 +27304,7 @@
       }
     },
     "@core/perl/http-message": {
-      "version": "7.04-1",
+      "version": "7.04-2",
       "subs": {
         "": [
           "HTTP::Config.3pm",
@@ -27321,7 +27321,7 @@
       }
     },
     "@core/perl/http-negotiate": {
-      "version": "6.01-1",
+      "version": "6.01-2",
       "subs": {
         "": [
           "HTTP::Negotiate.3pm"
@@ -27329,7 +27329,7 @@
       }
     },
     "@core/perl/inc-latest": {
-      "version": "0.500-1",
+      "version": "0.500-2",
       "subs": {
         "": [
           "inc::latest.3pm",
@@ -27338,7 +27338,7 @@
       }
     },
     "@core/perl/io-html": {
-      "version": "1.004-1",
+      "version": "1.004-2",
       "subs": {
         "": [
           "IO::HTML.3pm"
@@ -27371,7 +27371,7 @@
       }
     },
     "@core/perl/libwww": {
-      "version": "6.83-1",
+      "version": "6.83-2",
       "subs": {
         "": [
           "LWP.3pm",
@@ -27393,7 +27393,7 @@
       }
     },
     "@core/perl/locale-gettext": {
-      "version": "1.07-1",
+      "version": "1.07-2",
       "subs": {
         "": [
           "Locale::gettext.3pm"
@@ -27401,7 +27401,7 @@
       }
     },
     "@core/perl/lwp-mediatypes": {
-      "version": "6.05-1",
+      "version": "6.05-2",
       "subs": {
         "": [
           "LWP::MediaTypes.3pm"
@@ -27429,7 +27429,7 @@
       }
     },
     "@core/perl/mime-base32": {
-      "version": "1.303-1",
+      "version": "1.303-2",
       "subs": {
         "": [
           "MIME::Base32.3pm"
@@ -27437,7 +27437,7 @@
       }
     },
     "@core/perl/mime-charset": {
-      "version": "1.013.1-1",
+      "version": "1.013.1-2",
       "subs": {
         "": [
           "MIME::Charset.3pm",
@@ -27474,7 +27474,7 @@
       }
     },
     "@core/perl/module-build-tiny": {
-      "version": "0.053-1",
+      "version": "0.053-2",
       "subs": {
         "": [
           "Module::Build::Tiny.3pm"
@@ -27482,7 +27482,7 @@
       }
     },
     "@core/perl/net-http": {
-      "version": "6.24-1",
+      "version": "6.24-2",
       "subs": {
         "": [
           "Net::HTTP.3pm",
@@ -27493,7 +27493,7 @@
       }
     },
     "@core/perl/pod-parser": {
-      "version": "1.67-1",
+      "version": "1.67-2",
       "subs": {
         "": [
           "Pod::Find.3pm",
@@ -27547,7 +27547,7 @@
       }
     },
     "@core/perl/sgmls": {
-      "version": "1.1-1",
+      "version": "1.1-2",
       "subs": {
         "": [
           "SGMLS.3pm",
@@ -27557,7 +27557,7 @@
       }
     },
     "@core/perl/term-readkey": {
-      "version": "2.38-1",
+      "version": "2.38-2",
       "subs": {
         "": [
           "Term::ReadKey.3pm"
@@ -27565,7 +27565,7 @@
       }
     },
     "@core/perl/text-charwidth": {
-      "version": "0.04-1",
+      "version": "0.04-2",
       "subs": {
         "": [
           "Text::CharWidth.3pm"
@@ -27630,7 +27630,7 @@
       }
     },
     "@core/perl/try-tiny": {
-      "version": "0.32-1",
+      "version": "0.32-2",
       "subs": {
         "": [
           "Try::Tiny.3pm"
@@ -27651,7 +27651,7 @@
       }
     },
     "@core/perl/uri": {
-      "version": "5.40-1",
+      "version": "5.40-2",
       "subs": {
         "": [
           "URI.3pm",
@@ -27676,7 +27676,7 @@
       }
     },
     "@core/perl/www-robotrules": {
-      "version": "6.03-1",
+      "version": "6.03-2",
       "subs": {
         "": [
           "WWW::RobotRules.3pm",
@@ -27686,7 +27686,7 @@
       }
     },
     "@core/perl/xml-parser": {
-      "version": "2.61-1",
+      "version": "2.61-2",
       "subs": {
         "": [
           "XML::Parser.3pm",
@@ -28113,7 +28113,7 @@
       }
     },
     "@core/pptpclient": {
-      "version": "1.10.0-1",
+      "version": "1.10.0-2",
       "subs": {
         "": [
           "pptp.8",
@@ -28179,7 +28179,7 @@
       }
     },
     "@core/python": {
-      "version": "3.14.11-1",
+      "version": "3.14.11-3",
       "subs": {
         "": [
           "python.1",
@@ -29532,7 +29532,7 @@
       }
     },
     "@core/ruby": {
-      "version": "3.4.13-1",
+      "version": "3.4.13-3",
       "subs": {
         "docs": [],
         "main": [
@@ -33183,7 +33183,7 @@
       }
     },
     "@core/wireless-regdb": {
-      "version": "2026.09.03-1",
+      "version": "2026.09.03-2",
       "subs": {
         "": [
           "regulatory.bin.5",
@@ -33290,7 +33290,7 @@
       }
     },
     "@core/xmlto": {
-      "version": "0.0.29-1",
+      "version": "0.0.29-2",
       "subs": {
         "": [
           "xmlif.1",
@@ -37466,7 +37466,7 @@
       }
     },
     "@extra/libburn": {
-      "version": "1.5.8-1",
+      "version": "1.5.8-2",
       "subs": {
         "": [
           "cdrskin.1"
@@ -38814,7 +38814,7 @@
       }
     },
     "@main/tree": {
-      "version": "2.3.2-2",
+      "version": "2.3.2-3",
       "subs": {
         "": [
           "tree.1"
@@ -38884,7 +38884,7 @@
       }
     },
     "@main/zip": {
-      "version": "3.0-1",
+      "version": "3.0-2",
       "subs": {
         "": [
           "zip.1",
@@ -38901,7 +38901,7 @@
       }
     },
     "@main/zsh": {
-      "version": "5.9.2-3",
+      "version": "5.9.2-4",
       "subs": {
         "": [
           "zsh.1",
@@ -38968,12 +38968,6 @@
           "zbsdiff.3",
           "zbspatch.1"
         ]
-      }
-    },
-    "@zillowe/zeno": {
-      "version": "1.8.1-1",
-      "subs": {
-        "": []
       }
     },
     "@zillowe/zfvm": {
