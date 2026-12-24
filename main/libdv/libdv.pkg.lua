@@ -118,6 +118,13 @@ function prepare()
 			[[
 			cd "$SRC"
 			echo 'AC_DEFUN([AM_PATH_SDL], [:])' > acinclude.m4
+			# encodedv and dubdv free popt's context before they use the
+			# file names from it, which popt 1.19 and later free with it:
+			# they would open a garbage name and write nothing.
+			for f in encodedv/encodedv.c encodedv/insert_audio.c; do
+				sed -i '/^\tpoptFreeContext(optCon);$/d' "$f"
+				if grep -q poptFreeContext "$f"; then exit 1; fi
+			done
 			autoreconf -fiv
 		]],
 			{ SRC = src }

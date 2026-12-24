@@ -139,6 +139,17 @@ function package(args)
 	local sub = (args and args.sub) or "main"
 
 	autotools.install(src)
+	-- automake takes a page's section from its suffix, and these have none
+	-- until they are installed: JudyL ends up as JudyL.JudyL.
+	sh.run([[
+		cd "$ROOT/usr/share/man/man3"
+		for page in *; do
+			case "$page" in
+				*.3) ;;
+				*) mv "$page" "${page%.*}.3" ;;
+			esac
+		done
+	]])
 	files.remove({ "usr/lib/libJudy.la" })
 	if sub == "main" then
 		files.remove(dev_files)
@@ -185,6 +196,7 @@ EOF
 			test -f "$ROOT/usr/include/Judy.h"
 			test -L "$ROOT/usr/lib/libJudy.so"
 			ls "$ROOT"/usr/share/man/man3/JudyL.3* >/dev/null
+			ls "$ROOT"/usr/share/man/man3/JLI.3* >/dev/null
 		]],
 	}
 	if checks[sub] then

@@ -108,7 +108,7 @@ function test()
 		printf '#ifdef ZOI\nyes\n#else\nno\n#endif\n' > unifdef-test.c
 		"$ROOT/usr/bin/unifdef" -DZOI unifdef-test.c > unifdef-test.out || test $? -eq 1
 		test "$(cat unifdef-test.out)" = yes
-		"$ROOT/usr/bin/unifdef" -V | grep -qF "$VER"
+		"$ROOT/usr/bin/unifdef" -V 2>&1 | grep -qF "$VER"
 		rm unifdef-test.c unifdef-test.out
 	]],
 		{ SRC = src, VER = version }
