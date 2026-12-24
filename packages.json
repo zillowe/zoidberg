@@ -3665,31 +3665,32 @@
       "repo_type": "official",
       "version": "1.16.6",
       "epoch": 0,
-      "revision": "1",
+      "revision": "4",
       "description": "Freedesktop.org message bus system",
       "scope": "system",
       "scopes": [
         "system"
       ],
-      "sub_packages": [],
-      "main_sub_packages": [],
+      "sub_packages": [
+        "main",
+        "x11"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
       "vuln": [],
       "dependencies": {
-        "runtime": [
-          "zoi:@core/audit",
-          "zoi:@core/expat",
-          "zoi:@core/glibc",
-          "zoi:@core/libcap-ng",
-          "zoi:@core/systemd:libs"
-        ],
+        "runtime": [],
         "build": [
           {
             "type": "source",
             "packages": [
-              "zoi:@core/audit",
+              "zoi:@core/apparmor:dev",
+              "zoi:@core/audit:dev",
               "zoi:@core/docbook-xsl",
               "zoi:@core/expat",
               "zoi:@core/gcc",
+              "zoi:@core/glib2",
               "zoi:@core/libcap-ng",
               "zoi:@core/meson",
               "zoi:@core/ninja",
@@ -3699,6 +3700,7 @@
               "zoi:@core/systemd",
               "zoi:@core/tar",
               "zoi:@core/xmlto",
+              "zoi:@core/xorg/libx11:dev",
               "zoi:@core/xz"
             ]
           }
@@ -3714,17 +3716,21 @@
         "dbus",
         "ipc"
       ],
-      "bins": [
-        "dbus-cleanup-sockets",
-        "dbus-daemon",
-        "dbus-launch",
-        "dbus-monitor",
-        "dbus-run-session",
-        "dbus-send",
-        "dbus-test-tool",
-        "dbus-update-activation-environment",
-        "dbus-uuidgen"
-      ],
+      "sub_bins": {
+        "main": [
+          "dbus-cleanup-sockets",
+          "dbus-daemon",
+          "dbus-monitor",
+          "dbus-run-session",
+          "dbus-send",
+          "dbus-test-tool",
+          "dbus-update-activation-environment",
+          "dbus-uuidgen"
+        ],
+        "x11": [
+          "dbus-launch"
+        ]
+      },
       "platforms": [
         "linux-amd64"
       ],
@@ -3733,13 +3739,15 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The D-Bus developers",
-      "compat": {
-        "libs": [
-          "libdbus-1.so.3"
-        ],
-        "hints": {
-          "dnf": "dbus-libs",
-          "pacman": "dbus"
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libdbus-1.so.3"
+          ],
+          "hints": {
+            "dnf": "dbus-libs",
+            "pacman": "dbus"
+          }
         }
       }
     },
@@ -43986,6 +43994,117 @@
             "apt": "libcairo2",
             "dnf": "cairo",
             "pacman": "cairo"
+          }
+        }
+      }
+    },
+    "@main/cups": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.4.21",
+      "epoch": 0,
+      "revision": "1",
+      "description": "OpenPrinting CUPS, the standards-based printing system",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "libs",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/acl",
+              "zoi:@core/autoconf",
+              "zoi:@core/dbus",
+              "zoi:@core/gcc",
+              "zoi:@core/gnutls",
+              "zoi:@core/libusb",
+              "zoi:@core/make",
+              "zoi:@core/pam",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/systemd",
+              "zoi:@core/systemd:libs",
+              "zoi:@core/zlib",
+              "zoi:@main/avahi:dev",
+              "zoi:@main/libpaper:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND Zlib AND BSD-2-Clause",
+      "website": "https://openprinting.github.io/cups/",
+      "git": "https://github.com/OpenPrinting/cups",
+      "tags": [
+        "c",
+        "daemon",
+        "printing",
+        "ipp",
+        "library"
+      ],
+      "sub_bins": {
+        "dev": [
+          "cups-config"
+        ],
+        "libs": [],
+        "main": [
+          "cancel",
+          "cupsaccept",
+          "cupsctl",
+          "cupsd",
+          "cupstestppd",
+          "ipptool",
+          "lp",
+          "lpadmin",
+          "lpc",
+          "lpinfo",
+          "lpoptions",
+          "lpq",
+          "lpr",
+          "lprm",
+          "lpstat"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "OpenPrinting and the CUPS contributors",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libcups.so.2"
+          ],
+          "hints": {
+            "apt": "libcups2t64",
+            "dnf": "cups-libs",
+            "pacman": "libcups"
+          }
+        },
+        "main": {
+          "commands": [
+            "lp",
+            "lpstat"
+          ],
+          "hints": {
+            "apt": "cups",
+            "dnf": "cups",
+            "pacman": "cups"
           }
         }
       }

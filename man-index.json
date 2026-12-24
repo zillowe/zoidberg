@@ -140,6 +140,64 @@
         "": []
       }
     },
+    "@core/apparmor": {
+      "version": "5.0.2-4",
+      "subs": {
+        "apache": [
+          "mod_apparmor.8"
+        ],
+        "dev": [
+          "aa_change_hat.2",
+          "aa_change_profile.2",
+          "aa_features.3",
+          "aa_find_mountpoint.2",
+          "aa_getcon.2",
+          "aa_kernel_interface.3",
+          "aa_policy_cache.3",
+          "aa_query_label.2",
+          "aa_splitcon.3",
+          "aa_stack_profile.2"
+        ],
+        "libs": [],
+        "main": [
+          "aa-enabled.1",
+          "aa-exec.1",
+          "aa-features-abi.1",
+          "aa-load.8",
+          "aa-status.8",
+          "aa-teardown.8",
+          "apparmor.7",
+          "apparmor.d.5",
+          "apparmor_parser.8",
+          "apparmor_status.8",
+          "apparmor_xattrs.7"
+        ],
+        "pam": [],
+        "perl": [],
+        "profiles": [],
+        "python": [],
+        "ruby": [],
+        "utils": [
+          "aa-audit.8",
+          "aa-autodep.8",
+          "aa-cleanprof.8",
+          "aa-complain.8",
+          "aa-decode.8",
+          "aa-disable.8",
+          "aa-easyprof.8",
+          "aa-enforce.8",
+          "aa-genprof.8",
+          "aa-logprof.8",
+          "aa-mergeprof.8",
+          "aa-notify.8",
+          "aa-remove-unknown.8",
+          "aa-show-usage.8",
+          "aa-unconfined.8",
+          "apparmor.vim.5",
+          "logprof.conf.5"
+        ]
+      }
+    },
     "@core/asciidoc": {
       "version": "10.2.1-1",
       "subs": {
