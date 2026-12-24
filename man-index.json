@@ -6429,9 +6429,10 @@
       }
     },
     "@core/ipxe": {
-      "version": "2.0.0-1",
+      "version": "2.0.0-2",
       "subs": {
-        "": []
+        "main": [],
+        "qemu": []
       }
     },
     "@core/itstool": {
@@ -38359,6 +38360,13 @@
         ]
       }
     },
+    "@extra/libfdk-aac": {
+      "version": "3.0.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@extra/libisoburn": {
       "version": "1.5.8.2-1",
       "subs": {
@@ -38798,6 +38806,35 @@
           "mkd-extensions.7",
           "mkd2html.1",
           "theme.1"
+        ]
+      }
+    },
+    "@main/djvulibre": {
+      "version": "3.5.30-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "any2djvu.1",
+          "bzz.1",
+          "c44.1",
+          "cjb2.1",
+          "cpaldjvu.1",
+          "csepdjvu.1",
+          "ddjvu.1",
+          "djvm.1",
+          "djvmcvt.1",
+          "djvu.1",
+          "djvudigital.1",
+          "djvudump.1",
+          "djvuextract.1",
+          "djvumake.1",
+          "djvups.1",
+          "djvused.1",
+          "djvuserve.1",
+          "djvutoxml.1",
+          "djvutxt.1",
+          "djvuxml.1",
+          "djvuxmlparser.1"
         ]
       }
     },
@@ -39982,6 +40019,13 @@
         ]
       }
     },
+    "@main/libcddb": {
+      "version": "1.3.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libclc": {
       "version": "23.1.8-1",
       "subs": {
@@ -41018,6 +41062,13 @@
         "": [
           "update-mime-database.1"
         ]
+      }
+    },
+    "@main/simdjson": {
+      "version": "5.4.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/snowball": {
