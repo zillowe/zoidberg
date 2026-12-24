@@ -1,0 +1,31 @@
+# Stricter kernel settings (@main/parlex/hardening:kernel). A file of the
+# same name in /etc/sysctl.d replaces this one, and a later one there
+# (90-local.conf) changes single settings.
+
+# Kernel addresses are hidden from everyone, root included.
+kernel.kptr_restrict = 2
+
+# Only root attaches a debugger to a running program. (gdb -p, strace -p and
+# crash reporters that attach to the crashed program need it.)
+kernel.yama.ptrace_scope = 2
+
+# Only root reads performance counters, which leak what other programs do.
+kernel.perf_event_paranoid = 3
+
+# Constants in BPF programs, which could smuggle code in, are scrambled for
+# root's programs too.
+net.core.bpf_jit_harden = 2
+
+# No other kernel is started from the running one, until the next boot.
+kernel.kexec_load_disabled = 1
+
+# A program that crashes with more rights than its user leaves no memory
+# dump.
+fs.suid_dumpable = 0
+
+# Fewer guesses at where a program's memory is come true.
+vm.mmap_rnd_bits = 32
+vm.mmap_rnd_compat_bits = 16
+
+# A packet that arrives late does not cut a connection off (RFC 1337).
+net.ipv4.tcp_rfc1337 = 1

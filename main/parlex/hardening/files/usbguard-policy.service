@@ -1,0 +1,17 @@
+# The first start allows the USB devices that are plugged in
+# (@main/parlex/hardening:usbguard): with no rules, USBGuard blocks all of
+# them, the keyboard too. usbguard.service does not start without the rules.
+[Unit]
+Description=Allow the USB devices plugged in now
+Documentation=man:usbguard(1)
+ConditionFileNotEmpty=!/etc/usbguard/rules.conf
+ConditionVirtualization=!container
+Wants=systemd-udev-settle.service
+After=systemd-udev-settle.service
+Before=usbguard.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+UMask=0077
+ExecStart=/usr/lib/parlex/usbguard-policy

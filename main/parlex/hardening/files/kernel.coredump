@@ -1,0 +1,5 @@
+# The memory of a crashed program, which can hold passwords, is not kept
+# (@main/parlex/hardening:kernel). The journal still says what crashed.
+[Coredump]
+Storage=none
+ProcessSizeMax=0
