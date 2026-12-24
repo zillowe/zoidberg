@@ -199,7 +199,7 @@ function test(args)
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ruby" --disable-gems \
 			-I "$lib" -I "$lib/x86_64-linux" -e '
 			exit 1 unless defined?(RubyVM::YJIT)
-			%w[openssl psych zlib readline fiddle etc digest ripper].each { |e| require e }
+			%w[rbconfig openssl psych zlib readline fiddle etc digest ripper].each { |e| require e }
 			puts RUBY_VERSION
 		' | grep -Fx "$VER"
 		test -f "$ROOT/usr/lib/ruby/${VER%.*}.0/rubygems.rb"
