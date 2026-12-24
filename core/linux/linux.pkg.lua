@@ -376,7 +376,8 @@ function prepare()
 			# - As Fedora: IMA and EVM (file integrity; without a policy
 			#   from the command line, as ima_policy=tcb, or from
 			#   /etc/ima, they only follow the architecture's policy under
-			#   Secure Boot), live patching (CONFIG_LIVEPATCH) and
+			#   Secure Boot), live patching (CONFIG_LIVEPATCH, with
+			#   its certificate in CONFIG_SYSTEM_TRUSTED_KEYS) and
 			#   module signatures with a post-quantum key (ML-DSA-87).
 			# LOCALVERSION stays empty as in Arch; the version suffix comes
 			# from the patch's EXTRAVERSION alone. Modules are signed at
@@ -384,6 +385,10 @@ function prepare()
 			# (CONFIG_MODULE_SIG_ALL, certs/signing_key.pem) and compressed
 			# with zstd, as Arch's are.
 			cp "$PKGLUADIR/files/config.x86_64" .config
+			# Trusted for live patches (@core/linux/livepatch), which are
+			# signed after the kernel is published: this build's own module
+			# key is gone by then. Its private key is only in Zoidberg's CI.
+			cp "$PKGLUADIR/files/livepatch.pem" certs/livepatch.pem
 			make olddefconfig
 			diff -u "$PKGLUADIR/files/config.x86_64" .config || :
 			make -s kernelrelease > version
@@ -628,6 +633,7 @@ local expected_config = {
 	"CONFIG_IMA_ARCH_POLICY=y",
 	"CONFIG_EVM=y",
 	"CONFIG_LIVEPATCH=y",
+	'CONFIG_SYSTEM_TRUSTED_KEYS="certs/livepatch.pem"',
 	"CONFIG_MODULE_COMPRESS_ZSTD=y",
 	"CONFIG_TCG_TPM=y",
 	"CONFIG_TCG_TPM2_HMAC=y",
@@ -781,6 +787,8 @@ C
 			grep -qxF -e "$opt" ikconfig || { echo "missing $opt" >&2; exit 1; }
 		done
 		rm ikconfig
+		# The live patch certificate is built in.
+		grep -aqF 'Parlex Linux live patch signing key' "$SRC/vmlinux"
 		# The space reserved for a machine certificate, where
 		# scripts/insert-sys-cert looks for it.
 		grep -q ' system_extra_cert$' "$SRC/System.map"

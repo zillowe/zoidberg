@@ -4,7 +4,7 @@ metadata({
 	name = "parlex",
 	repo = "core",
 	version = version,
-	revision = "10",
+	revision = "11",
 	description = "Package set for a bootable Parlex Linux installation",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	license = "Apache-2.0",
@@ -45,6 +45,8 @@ dependencies({
 					"zoi:@core/base",
 					-- Kernel
 					"zoi:@core/linux",
+					-- Fixes for the running kernel until the next reboot
+					"zoi:@core/linux/livepatch",
 					-- Booting
 					"zoi:@core/dracut",
 					"zoi:@core/grub",
