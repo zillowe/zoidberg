@@ -504,7 +504,9 @@ function test(args)
 			fi
 			make PYFLAKES=/usr/bin/true -C utils check
 			cd ..
-			"$ROOT/usr/bin/apparmor_parser" --version | grep -F "$VER"
+			# libapparmor is in :libs.
+			LD_LIBRARY_PATH="$SRC/libraries/libapparmor/src/.libs" \
+				"$ROOT/usr/bin/apparmor_parser" --version | grep -F "$VER"
 			test -f "$ROOT/usr/lib/systemd/system/apparmor.service"
 			test -x "$ROOT/usr/lib/apparmor/apparmor.systemd"
 			grep -q '^ExecReload=' "$ROOT/usr/lib/systemd/system/apparmor.service"
