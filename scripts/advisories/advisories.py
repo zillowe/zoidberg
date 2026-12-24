@@ -99,6 +99,8 @@ def compare(a, b):
     """-1, 0 or 1, comparing as Zoi does (rpmvercmp): 9.9p2 is after 9.9."""
     # 2026-12-14 and 20261214 are the same date.
     a, b = (re.sub(r"^(20\d\d)[-.](\d\d)[-.](\d\d)$", r"\1\2\3", v) for v in (a, b))
+    # 2.1.13-stable is libevent's 2.1.13.
+    a, b = (re.sub(r"[-._](stable|final|release)$", "", v, flags=re.I) for v in (a, b))
     a_parts, b_parts = (re.findall(r"~|\d+|[a-zA-Z]+", v) for v in (a, b))
     for i in range(max(len(a_parts), len(b_parts))):
         x = a_parts[i] if i < len(a_parts) else None
@@ -558,9 +560,12 @@ def enrich(findings):
 def cve_record(cve):
     """(severity, description, title) from CVE.org, each may be None."""
     try:
-        containers = request(CVE.format(cve), missing_ok=True)["containers"]
-    except (RuntimeError, KeyError, TypeError) as e:
+        # CVE.org doesn't have it yet when only a distribution published it.
+        containers = (request(CVE.format(cve), missing_ok=True) or {}).get("containers")
+    except RuntimeError as e:
         log(f"warning: {cve} at CVE.org: {e!r}")
+        containers = None
+    if not containers:
         return None, None, None
     severity = details = None
     title = containers.get("cna", {}).get("title")
