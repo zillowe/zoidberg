@@ -51,8 +51,8 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gcc",
-					"zoi:@core/libselinux:dev",
-					"zoi:@core/libsepol:dev",
+					"zoi:@core/libselinux",
+					"zoi:@core/libsepol",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/cython",

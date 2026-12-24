@@ -22,8 +22,8 @@ local shortnames_sha512 =
 -- docker.io and then quay.io (Arch Linux's registries; Fedora searches its
 -- own registries first). The configuration drop-in directories in
 -- /etc/containers are created empty for the administrator. Podman applies
--- its AppArmor profile (containers-default) itself; there is no SELinux
--- policy (Parlex uses AppArmor).
+-- its AppArmor profile (containers-default) itself; the SELinux
+-- policy for containers is in @core/selinux-policy.
 
 metadata({
 	name = "containers-common",

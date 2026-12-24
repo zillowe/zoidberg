@@ -7,7 +7,7 @@ metadata({
 	name = "sed",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "7",
 	debug = { sub_package = true },
 	description = "GNU stream editor",
 	website = "https://www.gnu.org/software/sed/",
@@ -57,6 +57,7 @@ dependencies({
 					"zoi:@core/attr:dev",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
+					"zoi:@core/libselinux",
 					"zoi:@core/make",
 					"zoi:@core/tar",
 					"zoi:@core/xz",
@@ -69,6 +70,7 @@ dependencies({
 			"zoi:@core/acl:libs",
 			"zoi:@core/attr:libs",
 			"zoi:@core/glibc",
+			"zoi:@core/libselinux",
 		},
 	},
 })
@@ -82,7 +84,8 @@ function build()
 		[[
 		cd "sed-$VER"
 		./configure \
-			--prefix=/usr
+			--prefix=/usr \
+			--with-selinux
 		make -j"$(nproc)"
 	]],
 		opts

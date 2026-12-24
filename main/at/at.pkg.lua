@@ -26,7 +26,7 @@ metadata({
 	name = "at",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "AT and batch delayed command scheduling utility and daemon",
 	website = "https://salsa.debian.org/debian/at",
@@ -78,6 +78,7 @@ dependencies({
 					"zoi:@core/bison",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
+					"zoi:@core/libselinux",
 					"zoi:@core/make",
 					"zoi:@core/pam",
 					"zoi:@core/systemd",
@@ -91,6 +92,7 @@ dependencies({
 			-- batch is a shell script
 			"zoi:@core/bash",
 			"zoi:@core/glibc",
+			"zoi:@core/libselinux",
 			"zoi:@core/pam",
 		},
 	},
@@ -124,7 +126,8 @@ function build()
 			--sbindir=/usr/bin \
 			--with-jobdir=/var/spool/atd \
 			--with-atspool=/var/spool/atd \
-			--with-systemdsystemunitdir=/usr/lib/systemd/system
+			--with-systemdsystemunitdir=/usr/lib/systemd/system \
+			--with-selinux
 		# As Arch Linux: warnings off, one job (the build is not
 		# parallel-safe).
 		make CFLAGS="${CFLAGS:--O2} -w"

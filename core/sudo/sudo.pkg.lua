@@ -9,7 +9,7 @@ metadata({
 	name = "sudo",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "Give certain users the ability to run some commands as root",
 	website = "https://www.sudo.ws/sudo/",
@@ -67,6 +67,7 @@ dependencies({
 				required = {
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
+					"zoi:@core/libselinux",
 					"zoi:@core/openldap:libs",
 					"zoi:@core/make",
 					"zoi:@core/openssl",
@@ -81,6 +82,7 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/glibc",
+			"zoi:@core/libselinux",
 			"zoi:@core/openldap:libs",
 			"zoi:@core/openssl",
 			"zoi:@core/pam",
@@ -117,6 +119,7 @@ function build()
 			--with-logfac=auth \
 			--enable-tmpfiles.d \
 			--with-pam \
+			--with-selinux \
 			--with-sssd \
 			--with-ldap \
 			--with-ldap-conf-file=/etc/openldap/ldap.conf \

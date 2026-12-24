@@ -16,7 +16,7 @@ local series = version:match("^(%d+%.%d+)")
 -- broadband through ModemManager (mm-glib), the team editor (Jansson),
 -- secrets through libsecret and @main/gnome/libnma's dialogs, the applet's
 -- settings schema (which @main/gnome/libnma's certificate dialogs read)
--- and the manual pages; no SELinux (-Dselinux=false, as Arch). Upstream's
+-- and the manual pages; SELinux as Fedora. Upstream's
 -- tests run in test().
 -- Difference from Arch Linux: the AppIndicator (StatusNotifierItem) icon,
 -- which Plasma and other Wayland trays show, comes from Ayatana's
@@ -34,7 +34,7 @@ metadata({
 	name = "network-manager-applet",
 	repo = "main/gnome",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Applet for managing network connections",
 	website = "https://gitlab.gnome.org/GNOME/network-manager-applet",
@@ -96,6 +96,7 @@ dependencies({
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/jansson",
 					"zoi:@core/libsecret",
+					"zoi:@core/libselinux",
 					"zoi:@core/meson",
 					"zoi:@core/modemmanager",
 					"zoi:@core/modemmanager:libs",
@@ -118,6 +119,7 @@ dependencies({
 					"zoi:@core/glib2",
 					"zoi:@core/glibc",
 					"zoi:@core/libsecret",
+					"zoi:@core/libselinux",
 					"zoi:@core/modemmanager:libs",
 					"zoi:@core/networkmanager:libs",
 					"zoi:@main/gnome/gtk3",
@@ -165,7 +167,7 @@ local editor_files = {
 
 function build()
 	once.run("built", function()
-		meson.setup(src, "build", { "-Dselinux=false", "-Dappindicator=ayatana" })
+		meson.setup(src, "build", { "-Dselinux=true", "-Dappindicator=ayatana" })
 		meson.compile("build")
 	end)
 end

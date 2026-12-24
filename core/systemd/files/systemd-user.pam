@@ -2,6 +2,8 @@
 
 account    include    system-login
 
+-session   required   pam_selinux.so       close
+-session   required   pam_selinux.so       nottys open
 session    required   pam_loginuid.so
 session    optional   pam_keyinit.so       force revoke
 session    include    system-auth

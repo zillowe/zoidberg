@@ -11,7 +11,7 @@ local signing_key = "C13CD07FFB2DB1408E457A3CD3D21B2910CF6759"
 -- Directory, LDAP, FreeIPA, Kerberos and web identity providers, cached so
 -- they also work offline. Built as Arch Linux builds it: the NSS, PAM, sudo,
 -- autofs, SSH, subordinate ID, Kerberos, CIFS and NFS plug-ins, passkeys, the
--- Python modules, running as the sssd user, without SELinux.
+-- Python modules, running as the sssd user, with SELinux as Fedora.
 -- Nothing uses it until it is configured: realmd (@main/realmd) does that for
 -- Active Directory, /etc/sssd/sssd.conf and pam_sss(8) for the rest.
 -- Differences from Arch Linux: the state directories' owners come from
@@ -23,7 +23,7 @@ metadata({
 	name = "sssd",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Accounts and logins from Active Directory, LDAP, FreeIPA and Kerberos",
 	website = "https://sssd.io/",
@@ -96,6 +96,9 @@ dependencies({
 					"zoi:@core/libcap",
 					"zoi:@core/libfido2",
 					"zoi:@core/libnl",
+					"zoi:@core/libselinux",
+					"zoi:@core/libsemanage",
+					"zoi:@core/libsemanage:dev",
 					"zoi:@core/libtool",
 					"zoi:@core/libunistring",
 					"zoi:@core/libxml2",
@@ -145,6 +148,8 @@ dependencies({
 			"zoi:@core/krb5",
 			"zoi:@core/libfido2",
 			"zoi:@core/libnl",
+			"zoi:@core/libselinux",
+			"zoi:@core/libsemanage",
 			"zoi:@core/libunistring",
 			"zoi:@core/nfs-utils:nfsidmap",
 			"zoi:@core/openldap:libs",
@@ -227,7 +232,8 @@ function build()
 			"--with-sssd-user=sssd",
 			"--with-subid",
 			"--with-passkey",
-			"--without-selinux",
+			"--with-selinux",
+			"--with-semanage",
 			"--with-tmpfilesdir=/usr/lib/tmpfiles.d",
 			"--with-systemdunitdir=/usr/lib/systemd/system",
 			"--with-ldb-lib-dir=/usr/lib/samba/ldb",

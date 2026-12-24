@@ -1,6 +1,5 @@
 local version = ZOI.VERSION or "3.12.1"
 local autotools = REQUIRE("autotools")
-local files = REQUIRE("files")
 local once = REQUIRE("once")
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
@@ -13,7 +12,8 @@ local base = "https://github.com/SELinuxProject/selinux/releases/download/v" .. 
 -- getsebool, matchpathcon and the like, as Fedora builds it (PCRE2, no
 -- Ruby bindings). Upstream's test programs are left out as Fedora does, and
 -- two get names that say what they are for (selinuxdefcon, selinuxconlist).
--- It does nothing on a system where SELinux is off.
+-- It does nothing on a system where SELinux is off. The headers are in main,
+-- because what builds with GLib needs libselinux.pc.
 
 metadata({
 	name = "libselinux",
@@ -34,16 +34,14 @@ metadata({
 		name = "The SELinux project",
 		website = "https://github.com/SELinuxProject/selinux",
 	},
-	sub_packages = { "main", "dev", "python" },
+	sub_packages = { "main", "python" },
 	main_subs = { "main" },
 	sub_bins = {
 		main = { "avcstat", "getenforce", "getpidprevcon", "getpolicyload", "getsebool", "matchpathcon", "sefcontext_compile", "selabel_compare", "selabel_digest", "selabel_get_digests_all_partial_matches", "selabel_lookup", "selabel_lookup_best_match", "selabel_partial_match", "selinux_check_access", "selinuxconlist", "selinuxdefcon", "selinuxenabled", "selinuxexeccon", "setenforce", "validatetrans" },
-		dev = {},
 		python = {},
 	},
 	sub_provides = {
 		main = { "libselinux.so" },
-		dev = {},
 		python = {},
 	},
 	scope = "system",
@@ -68,7 +66,8 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gcc",
-					"zoi:@core/libsepol:dev",
+					"zoi:@core/libsepol",
+					"zoi:@core/libsepol:static",
 					"zoi:@core/make",
 					"zoi:@core/pcre2",
 					"zoi:@core/pkgconf",
@@ -90,13 +89,6 @@ dependencies({
 					"zoi:@core/pcre2",
 				},
 			},
-			dev = {
-				required = {
-					"zoi:@core/libselinux",
-					"zoi:@core/libsepol:dev",
-					"zoi:@core/pcre2",
-				},
-			},
 			python = {
 				required = {
 					"zoi:@core/glibc",
@@ -113,13 +105,6 @@ local args = { "PREFIX=/usr", "LIBDIR=/usr/lib", "SHLIBDIR=/usr/lib", "SBINDIR=/
 table.insert(args, "USE_PCRE2=y")
 table.insert(args, "PYTHON=python3")
 local src = "libselinux-" .. version
-local dev_files = {
-	"usr/include",
-	"usr/lib/libselinux.a",
-	"usr/lib/libselinux.so",
-	"usr/lib/pkgconfig",
-	"usr/share/man/man3",
-}
 
 function build()
 	once.run("built", function()
@@ -147,20 +132,16 @@ function package(a)
 		)
 	else
 		autotools.install(src, args)
-		if sub == "dev" then
-			files.keep(dev_files)
-		else
-			files.remove(dev_files)
-			sh.run([[
-				cd "$ROOT/usr/bin"
-				rm compute_* getfilecon getpidcon getseuser policyvers setfilecon \
-					selinux_check_securetty_context togglesebool
-				rm "$ROOT"/usr/share/man/man8/togglesebool.8
-				mv getdefaultcon selinuxdefcon
-				mv getconlist selinuxconlist
-				install -Dm644 "$PKGLUADIR/files/libselinux.tmpfiles" "$ROOT/usr/lib/tmpfiles.d/libselinux.conf"
-			]])
-		end
+		sh.run([[
+			rm "$ROOT/usr/lib/libselinux.a"
+			cd "$ROOT/usr/bin"
+			rm compute_* getfilecon getpidcon getseuser policyvers setfilecon \
+				selinux_check_securetty_context togglesebool
+			rm "$ROOT/usr/share/man/man8/togglesebool.8"
+			mv getdefaultcon selinuxdefcon
+			mv getconlist selinuxconlist
+			install -Dm644 "$PKGLUADIR/files/libselinux.tmpfiles" "$ROOT/usr/lib/tmpfiles.d/libselinux.conf"
+		]])
 	end
 	zlicense(src .. "/LICENSE")
 end
@@ -177,8 +158,8 @@ function test(a)
 			"$ROOT/usr/bin/selabel_lookup" -b file -f "$w/fc" -k /etc/shadow -t file | grep -F shadow_t
 			"$ROOT/usr/bin/selabel_lookup" -b file -f "$w/fc" -k /etc/passwd -t file | grep -F :etc_t
 			rm -r "$w"
+			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libselinux)" = "$VER"
 		]],
-		dev = [[test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libselinux)" = "$VER"]],
 		python = [[
 			site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 			LD_LIBRARY_PATH="$SRC/src" PYTHONPATH="$site" \

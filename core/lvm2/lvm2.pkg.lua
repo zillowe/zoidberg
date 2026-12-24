@@ -12,7 +12,7 @@ metadata({
 	name = "lvm2",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Logical Volume Manager 2 utilities",
 	website = "https://sourceware.org/lvm2/",
@@ -112,6 +112,7 @@ dependencies({
 					"zoi:@core/bash",
 					"zoi:@core/gcc",
 					"zoi:@core/libaio",
+					"zoi:@core/libselinux",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
 					"zoi:@core/readline",
@@ -128,6 +129,7 @@ dependencies({
 		required = {
 			"zoi:@core/bash",
 			"zoi:@core/glibc",
+			"zoi:@core/libselinux",
 			"zoi:@core/systemd:libs",
 		},
 		sub_packages = {
@@ -199,6 +201,7 @@ function build()
 				--enable-lvmpolld \
 				--enable-pkgconfig \
 				--enable-readline \
+				--enable-selinux \
 				--enable-udev_rules \
 				--enable-udev_sync \
 				--enable-write_install \

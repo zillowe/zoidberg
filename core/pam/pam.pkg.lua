@@ -8,7 +8,7 @@ metadata({
 	name = "pam",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "PAM (Pluggable Authentication Modules) library",
 	website = "https://github.com/linux-pam/linux-pam",
@@ -81,6 +81,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/libeconf",
 					"zoi:@core/libnsl",
+					"zoi:@core/libselinux",
 					"zoi:@core/libtirpc",
 					"zoi:@core/libxcrypt",
 					"zoi:@core/libxml2",
@@ -102,6 +103,7 @@ dependencies({
 			"zoi:@core/glibc",
 			"zoi:@core/libeconf",
 			"zoi:@core/libnsl",
+			"zoi:@core/libselinux",
 			"zoi:@core/libtirpc",
 			"zoi:@core/libxcrypt",
 			"zoi:@core/pambase",
@@ -140,7 +142,8 @@ function build()
 	-- configuration files together with their drop-in directories
 	-- (/etc/security/<name>.conf.d), and pam_userdb with GDBM (as Fedora;
 	-- chosen explicitly, so a Berkeley DB on the build host is never
-	-- picked up). Left off: SELinux (policy), elogind (logind is systemd's
+	-- picked up), and SELinux (as Fedora: pam_selinux gives a login its
+	-- context, and does nothing with SELinux off). Left off: elogind (logind is systemd's
 	-- here), pwaccess (libpwaccess is not packaged) and pam_lastlog
 	-- (deprecated upstream, off by default).
 	cmd(
@@ -156,7 +159,7 @@ function build()
 			-D b_pie=true \
 			-Dlogind=enabled \
 			-Deconf=enabled \
-			-Dselinux=disabled \
+			-Dselinux=enabled \
 			-Delogind=disabled \
 			-Dpam_userdb=enabled \
 			-Ddb=gdbm \

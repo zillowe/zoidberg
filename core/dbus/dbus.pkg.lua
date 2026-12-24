@@ -31,7 +31,7 @@ metadata({
 	name = "dbus",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "Freedesktop.org message bus system",
 	website = "https://www.freedesktop.org/wiki/Software/dbus/",
@@ -103,6 +103,7 @@ dependencies({
 					-- the modular tests
 					"zoi:@core/glib2",
 					"zoi:@core/libcap-ng",
+					"zoi:@core/libselinux",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/patch",
@@ -126,6 +127,7 @@ dependencies({
 					"zoi:@core/expat",
 					"zoi:@core/glibc",
 					"zoi:@core/libcap-ng",
+					"zoi:@core/libselinux",
 					"zoi:@core/systemd:libs",
 				},
 				optional = {
@@ -136,6 +138,7 @@ dependencies({
 				required = {
 					"zoi:@core/dbus",
 					"zoi:@core/glibc",
+					"zoi:@core/libselinux",
 					"zoi:@core/xorg/libx11",
 				},
 			},
@@ -171,7 +174,7 @@ function build()
 		"-Dkqueue=disabled",
 		"-Dlaunchd=disabled",
 		"-Drelocation=disabled",
-		"-Dselinux=disabled",
+		"-Dselinux=enabled",
 		"-Dx11_autolaunch=enabled",
 		"-Dlibaudit=enabled",
 		"-Dsystemd=enabled",
