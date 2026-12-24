@@ -1,0 +1,56 @@
+name: dkms
+description: Building DKMS modules...
+platforms: ["linux"]
+trigger:
+  packages: ["dkms"]
+  paths:
+    - "${usrroot}/usr/lib/modules/*/pkgbase"
+    - "${usrroot}/usr/lib/modules/*/build/Module.symvers"
+    - "${usrroot}/usr/src/*/dkms.conf"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    # Zoi's kernel pipeline runs after the hooks: it indexes these modules
+    # and copies the ones needed early (graphics, storage) into the
+    # initramfs.
+    command -v dkms >/dev/null 2>&1 || exit 0
+    status=0
+    # Built modules of kernels and headers that are gone.
+    for dir in /var/lib/dkms/*/*/*/; do
+      kver=$(basename "$dir")
+      case "$kver" in build | source | "*") continue ;; esac
+      [ -L "${dir%/}" ] && continue
+      [ -d "/usr/lib/modules/$kver/kernel" ] && continue
+      ver=$(basename "$(dirname "$dir")")
+      mod=$(basename "$(dirname "$(dirname "$dir")")")
+      dkms unbuild "$mod/$ver" -k "$kver" >/dev/null 2>&1 || true
+    done
+    # Sources a package or the administrator put in /usr/src.
+    for conf in /usr/src/*/dkms.conf; do
+      [ -f "$conf" ] || continue
+      nv=$(. "$conf" >/dev/null 2>&1; echo "$PACKAGE_NAME/$PACKAGE_VERSION")
+      [ -e "/var/lib/dkms/$nv/source" ] && continue
+      dkms add "$nv" || status=1
+    done
+    [ -n "$(dkms status 2>/dev/null)" ] || exit "$status"
+    for pkgbase in /usr/lib/modules/*/pkgbase; do
+      [ -f "$pkgbase" ] || continue
+      kver=$(basename "$(dirname "$pkgbase")")
+      if [ ! -e "/usr/lib/modules/$kver/build/Module.symvers" ]; then
+        case "$(cat "$pkgbase")" in
+          linux) headers="@core/linux:headers" ;;
+          *hardened) headers="@core/linux/hardened:headers" ;;
+          *) headers="its headers" ;;
+        esac
+        echo "No kernel headers for $kver: install $headers to build DKMS modules for it" >&2
+        status=1
+        continue
+      fi
+      echo "--> Building DKMS modules for $kver"
+      if ! dkms autoinstall -k "$kver"; then
+        echo "A DKMS module failed to build for $kver (see /var/lib/dkms/*/*/build/make.log): the kernel's own driver is used, if it has one" >&2
+        status=1
+      fi
+    done
+    exit "$status"
