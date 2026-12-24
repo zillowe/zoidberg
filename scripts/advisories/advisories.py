@@ -1157,7 +1157,13 @@ def publish(gitlab, issue, body, state):
         box = f"<!-- advisories={package} -->"
         text = text.replace(f"- [ ] {box}", f"- [x] {box}")
     if not issue:
-        data = {"title": TITLE, "description": text, "labels": LABELS}
+        data = {
+            "title": TITLE,
+            "description": text,
+            "labels": LABELS,
+            # Only the project's members see it.
+            "confidential": True,
+        }
         issue = gitlab.call("issues", data)
     elif issue["description"] != text:
         gitlab.call(f"issues/{issue['iid']}", {"description": text}, "PUT")
