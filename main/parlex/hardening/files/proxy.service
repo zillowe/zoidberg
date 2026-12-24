@@ -1,0 +1,32 @@
+[Unit]
+Description=Proxy that programs reach the internet through
+Documentation=https://zillowe.qzz.io/wiki/hardening
+After=network.target parlex-outgoing.service
+
+[Service]
+DynamicUser=yes
+Group=allow-internet
+ExecStart=/usr/bin/glider -listen mixed://127.0.0.1:8080
+Restart=always
+RestartSec=2
+LimitNOFILE=102400
+CapabilityBoundingSet=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target

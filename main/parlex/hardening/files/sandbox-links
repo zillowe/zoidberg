@@ -1,0 +1,12 @@
+#!/usr/bin/bash
+# Makes the programs Firejail has a profile for start in its sandbox, with a
+# link for each in /usr/local/bin (@main/parlex/hardening:sandbox). Which
+# programs: /etc/firejail/firecfg.config and /etc/firejail/firecfg.d.
+set -u
+
+# Run as root, firecfg makes a list of who may use Firejail with only root on
+# it. The firejail group says who may.
+users=/etc/firejail/firejail.users
+[ -e "$users" ] && had=yes || had=
+env -u SUDO_USER -u DOAS_USER firecfg >/dev/null
+[ -n "$had" ] || rm -f "$users"
