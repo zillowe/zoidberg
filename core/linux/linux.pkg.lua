@@ -1,9 +1,9 @@
 -- Versioning: <upstream>.parlex.<N>. N counts Parlex patchset releases for
 -- one upstream kernel (the patch's EXTRAVERSION, -parlex.<N>, so `uname -r`
--- is 7.3.9-parlex.2) and starts again at 1 for a new upstream version.
+-- is 7.3.10-parlex.1) and starts again at 1 for a new upstream version.
 -- `revision` goes up with every change to this recipe or the patchset.
-local version = ZOI.VERSION or "7.3.9.parlex.2"
-local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.9"
+local version = ZOI.VERSION or "7.3.10.parlex.1"
+local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.10"
 local base_ver = string.match(upstream_ver, "^(%d+%.%d+)") or "7.3"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
@@ -12,22 +12,22 @@ local base_sha512 =
 -- The stable patch has no signature of its own; kernel.org's checksum
 -- autosigner (B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1) signs
 -- v7.x/sha256sums.asc, which lists this sha256, checked when it was pinned.
-local patch_sha256 = "de88e42186c6c93eef0a79ee6893fd3516c1094664be347a7cc04c323c66914c"
+local patch_sha256 = "433a91c26996e24831ce8524a755ead152493adc8e3c50398b709775dd53d444"
 local patch_sha512 =
-	"a3bdcf7d760af8aa74cdc08e47c76a112320559d65ae5f4878fe19c1fb2a4989d812d6589e844b2049290028936bb5d8b0597cb2cccab296a3eb7be44e640b41"
+	"974bf965d853cae8a898cd21f3c2f2bf682551a09c201189d1f12f3ea59b5ef4cbdf82ff1d8c491c4cfe53ae9d116e611aedf940cfe82255d54baab0e7563ec8"
 -- Greg Kroah-Hartman signs the kernel.org tarballs
 local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
 -- The Parlex patchset (Arch's linux-v<upstream>-arch1 patch with Parlex's
 -- EXTRAVERSION), downloaded from the release of the Parlex kernel repository
 -- (https://gitlab.com/zillowe/zillowex/parlex/linux/kernel) and checked
 -- against this hash. The release tag is the version with a "-" before
--- "parlex": 7.3.9.parlex.2 -> v7.3.9-parlex.2. The patch is the kernel
--- project's three patches (Arch's v7.3.9-arch1 patch in full apart from
+-- "parlex": 7.3.10.parlex.1 -> v7.3.10-parlex.1. The patch is the kernel
+-- project's three patches (Arch's v7.3.10-arch1 patch in full apart from
 -- its EXTRAVERSION, and two 32-bit UEFI fixes), compared line for line with
 -- that repository and with Arch's patch when this hash was pinned.
 local parlex_tag = "v" .. string.gsub(version, "%.parlex%.", "-parlex.")
 local parlex_patch_sha512 =
-	"b2f1ae447765b646ed69b62796331e73de93e1d0ea2f690e5b202ce34f92b9ab0e82f9b84fabe16f4e939833d7e5745046dc9c2cf147b0839677c2e265522996"
+	"e45576526e5c5023dc427fc45f3277a4f398e90ea0f9354cc87deb26f03c6be26d78e219ad2a240f52978809f861638c3f349faa2dc93ae2c67469d930d5ebda"
 local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/" .. parlex_tag
 -- NVIDIA's open GPU kernel modules (open-gpu-kernel-modules, MIT and GPL),
 -- built in this recipe against this kernel as the nvidia-open sub-package,
@@ -124,7 +124,7 @@ metadata({
 	name = "linux",
 	repo = "core",
 	version = version,
-	revision = "7",
+	revision = "1",
 	description = "The Linux kernel and modules (Parlex Linux)",
 	website = "https://kernel.org",
 	-- The kernel is GPL-2.0-only; NVIDIA's open modules (nvidia-open) are
@@ -354,9 +354,10 @@ function prepare()
 			# - CONFIG_SECURITY_LOCKDOWN_LSM_EARLY, so lockdown starts
 			#   before the other LSMs; it stays off (FORCE_NONE) unless
 			#   the command line asks, which Zoi does under Secure Boot;
-			# - CONFIG_SYSTEM_EXTRA_CERTIFICATE (4096 bytes): space in
-			#   vmlinux for a machine's module certificate, inserted later
-			#   with scripts/insert-sys-cert (empty until then).
+			# - CONFIG_SYSTEM_EXTRA_CERTIFICATE (8192 bytes, enough for an
+			#   ML-DSA-87 one): space in vmlinux for a machine's module
+			#   certificate, inserted later with scripts/insert-sys-cert
+			#   (empty until then).
 			# - No efifb or vesafb (CONFIG_FB_EFI, CONFIG_FB_VESA), as
 			#   Fedora: simpledrm drives the firmware's framebuffer
 			#   (CONFIG_SYSFB_SIMPLEFB), so the boot splash and console
@@ -372,6 +373,11 @@ function prepare()
 			#   undoes it). Intel's IOMMU stays off unless the firmware or
 			#   intel_iommu=on asks, as in Arch and Fedora: it breaks the
 			#   graphics of some older laptops.
+			# - As Fedora: IMA and EVM (file integrity; without a policy
+			#   from the command line, as ima_policy=tcb, or from
+			#   /etc/ima, they only follow the architecture's policy under
+			#   Secure Boot), live patching (CONFIG_LIVEPATCH) and
+			#   module signatures with a post-quantum key (ML-DSA-87).
 			# LOCALVERSION stays empty as in Arch; the version suffix comes
 			# from the patch's EXTRAVERSION alone. Modules are signed at
 			# build time with a key generated for this build
@@ -616,6 +622,12 @@ local expected_config = {
 	"CONFIG_MODULE_SIG=y",
 	"CONFIG_MODULE_SIG_ALL=y",
 	'CONFIG_MODULE_SIG_HASH="sha512"',
+	"CONFIG_MODULE_SIG_KEY_TYPE_MLDSA_87=y",
+	"CONFIG_IMA=y",
+	"CONFIG_IMA_APPRAISE=y",
+	"CONFIG_IMA_ARCH_POLICY=y",
+	"CONFIG_EVM=y",
+	"CONFIG_LIVEPATCH=y",
 	"CONFIG_MODULE_COMPRESS_ZSTD=y",
 	"CONFIG_TCG_TPM=y",
 	"CONFIG_TCG_TPM2_HMAC=y",
@@ -628,7 +640,7 @@ local expected_config = {
 	"CONFIG_SECURITY_APPARMOR=y",
 	'CONFIG_LSM="landlock,lockdown,yama,integrity,apparmor,bpf"',
 	"CONFIG_SYSTEM_EXTRA_CERTIFICATE=y",
-	"CONFIG_SYSTEM_EXTRA_CERTIFICATE_SIZE=4096",
+	"CONFIG_SYSTEM_EXTRA_CERTIFICATE_SIZE=8192",
 	"CONFIG_LOAD_UEFI_KEYS=y",
 	"CONFIG_INTEGRITY_MACHINE_KEYRING=y",
 	"CONFIG_INIT_ON_ALLOC_DEFAULT_ON=y",
