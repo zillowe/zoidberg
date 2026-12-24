@@ -922,6 +922,31 @@
         ]
       }
     },
+    "@core/cdrtools": {
+      "version": "3.02a09-1",
+      "subs": {
+        "": [
+          "btcflash.1",
+          "cdda2mp3.1",
+          "cdda2ogg.1",
+          "cdda2wav.1",
+          "cdrecord.1",
+          "devdump.8",
+          "isodebug.8",
+          "isodump.8",
+          "isoinfo.8",
+          "isovfy.8",
+          "makefiles.5",
+          "makerules.5",
+          "mkhybrid.8",
+          "mkisofs.8",
+          "readcd.1",
+          "rscsi.1",
+          "scgcheck.1",
+          "scgskeleton.1"
+        ]
+      }
+    },
     "@core/check": {
       "version": "0.15.2-2",
       "subs": {
@@ -2382,6 +2407,12 @@
         ]
       }
     },
+    "@core/ffnvcodec-headers": {
+      "version": "13.1.15.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/file": {
       "version": "5.48-6",
       "subs": {
@@ -2708,6 +2739,14 @@
         "main": [
           "fusermount3.1",
           "mount.fuse3.8"
+        ]
+      }
+    },
+    "@core/fxload": {
+      "version": "2008_10_13-1",
+      "subs": {
+        "": [
+          "fxload.8"
         ]
       }
     },
@@ -6651,6 +6690,14 @@
         ]
       }
     },
+    "@core/latex2man": {
+      "version": "1.30-1",
+      "subs": {
+        "": [
+          "latex2man.1"
+        ]
+      }
+    },
     "@core/lcms2": {
       "version": "2.19.1-1",
       "subs": {
@@ -8438,6 +8485,13 @@
         "": []
       }
     },
+    "@core/libmodplug": {
+      "version": "0.8.9.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/libmpack": {
       "version": "1.0.5-2",
       "subs": {
@@ -10036,7 +10090,7 @@
       }
     },
     "@core/llvm": {
-      "version": "23.1.8-1",
+      "version": "23.1.8-2",
       "subs": {
         "clang": [
           "clang.1",
@@ -14855,6 +14909,12 @@
         "python": []
       }
     },
+    "@core/mbrola": {
+      "version": "3.3-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/mdadm": {
       "version": "4.6-1",
       "subs": {
@@ -18403,6 +18463,13 @@
       "version": "2026.05.29-1",
       "subs": {
         "": []
+      }
+    },
+    "@core/opencore-amr": {
+      "version": "0.1.6-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@core/openjade": {
@@ -28754,6 +28821,12 @@
         ]
       }
     },
+    "@core/progsreiserfs": {
+      "version": "0.3.1-rc8-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/prrte": {
       "version": "3.0.14-1",
       "subs": {
@@ -38444,6 +38517,45 @@
         "main": []
       }
     },
+    "@main/aribb24": {
+      "version": "1.0.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/arj": {
+      "version": "3.10.22-1",
+      "subs": {
+        "": [
+          "arj-register.1",
+          "arj.1",
+          "arjdisp.1",
+          "rearj.1"
+        ]
+      }
+    },
+    "@main/asio": {
+      "version": "1.38.2-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/aspell": {
+      "version": "0.60.8.3-1",
+      "subs": {
+        "dev": [
+          "pspell-config.1"
+        ],
+        "main": [
+          "aspell-import.1",
+          "aspell.1",
+          "prezip-bin.1",
+          "run-with-aspell.1",
+          "word-list-compress.1"
+        ]
+      }
+    },
     "@main/avahi": {
       "version": "0.9rc5-4",
       "subs": {
@@ -38577,6 +38689,13 @@
         "": []
       }
     },
+    "@main/cppunit": {
+      "version": "1.15.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/cups": {
       "version": "2.4.21-1",
       "subs": {
@@ -38679,6 +38798,17 @@
           "mkd-extensions.7",
           "mkd2html.1",
           "theme.1"
+        ]
+      }
+    },
+    "@main/dos2unix": {
+      "version": "7.5.7-1",
+      "subs": {
+        "": [
+          "dos2unix.1",
+          "mac2unix.1",
+          "unix2dos.1",
+          "unix2mac.1"
         ]
       }
     },
@@ -39068,6 +39198,13 @@
           "fzf-tmux.1",
           "fzf.1"
         ]
+      }
+    },
+    "@main/gavl": {
+      "version": "1.4.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/gdk-pixbuf2": {
@@ -39703,6 +39840,15 @@
         "main": []
       }
     },
+    "@main/ijs": {
+      "version": "0.35-1",
+      "subs": {
+        "dev": [
+          "ijs-config.1"
+        ],
+        "main": []
+      }
+    },
     "@main/iptstate": {
       "version": "2.3.0-1",
       "subs": {
@@ -39869,6 +40015,13 @@
         "main": []
       }
     },
+    "@main/libdvbpsi": {
+      "version": "1.3.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libeot": {
       "version": "0.01-1",
       "subs": {
@@ -39904,6 +40057,20 @@
     },
     "@main/libexif": {
       "version": "0.6.26-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libexttextcat": {
+      "version": "3.4.9-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libfakekey": {
+      "version": "0.3-1",
       "subs": {
         "dev": [],
         "main": []
@@ -39998,6 +40165,23 @@
         "main": []
       }
     },
+    "@main/libmms": {
+      "version": "0.6.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libmpeg2": {
+      "version": "0.5.1-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "extract_mpeg2.1",
+          "mpeg2dec.1"
+        ]
+      }
+    },
     "@main/libntlm": {
       "version": "1.8-1",
       "subs": {
@@ -40027,6 +40211,15 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/libspiro": {
+      "version": "20261208-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "libspiro.3"
+        ]
       }
     },
     "@main/libtommath": {
@@ -40106,6 +40299,50 @@
       "version": "1.8.20-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/mailcap": {
+      "version": "2.1.54-1",
+      "subs": {
+        "": [
+          "mailcap.5"
+        ]
+      }
+    },
+    "@main/matio": {
+      "version": "1.5.30-1",
+      "subs": {
+        "dev": [
+          "Mat_Close.3",
+          "Mat_CreateVer.3",
+          "Mat_GetDir.3",
+          "Mat_GetFileAccessMode.3",
+          "Mat_GetFilename.3",
+          "Mat_GetHeader.3",
+          "Mat_GetLibraryVersion.3",
+          "Mat_GetVersion.3",
+          "Mat_Open.3",
+          "Mat_Rewind.3",
+          "Mat_VarAddStructField.3",
+          "Mat_VarCreate.3",
+          "Mat_VarCreateStruct.3",
+          "Mat_VarCreateStruct2.3",
+          "Mat_VarDelete.3",
+          "Mat_VarFree.3",
+          "Mat_VarGetNumberOfFields.3",
+          "Mat_VarGetSize.3",
+          "Mat_VarGetStructFieldnames.3",
+          "Mat_VarGetStructs.3",
+          "Mat_VarGetStructsLinear.3",
+          "Mat_VarPrint.3",
+          "Mat_VarRead.3",
+          "Mat_VarReadInfo.3",
+          "Mat_VarReadNext.3",
+          "Mat_VarReadNextInfo.3",
+          "Mat_VarWrite.3",
+          "Mat_VarWriteAppend.3"
+        ],
+        "main": []
       }
     },
     "@main/mcelog": {
@@ -40506,6 +40743,12 @@
         "": []
       }
     },
+    "@main/poppler-data": {
+      "version": "0.4.12-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/potrace": {
       "version": "1.16-1",
       "subs": {
@@ -40546,7 +40789,7 @@
       }
     },
     "@main/pv": {
-      "version": "1.12.7-1",
+      "version": "1.12.7-2",
       "subs": {
         "": [
           "pv.1"
@@ -40777,6 +41020,14 @@
         ]
       }
     },
+    "@main/snowball": {
+      "version": "3.2.1-1",
+      "subs": {
+        "dev": [],
+        "libstemmer": [],
+        "main": []
+      }
+    },
     "@main/socat": {
       "version": "1.8.1.3-1",
       "subs": {
@@ -40797,6 +41048,14 @@
       "version": "23.1.1-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/sshpass": {
+      "version": "1.10-1",
+      "subs": {
+        "": [
+          "sshpass.1"
+        ]
       }
     },
     "@main/starship": {
@@ -40831,6 +41090,14 @@
       "subs": {
         "": [
           "tmux.1"
+        ]
+      }
+    },
+    "@main/traceroute": {
+      "version": "2.1.6-1",
+      "subs": {
+        "": [
+          "traceroute.8"
         ]
       }
     },
