@@ -1861,6 +1861,128 @@
         }
       }
     },
+    "@core/bluez": {
+      "repo": "core",
+      "repo_type": "official",
+      "version": "5.88",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Daemons, tools and library of the Linux Bluetooth protocol stack",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "utils",
+        "libs",
+        "dev",
+        "obex",
+        "mesh",
+        "hid2hci",
+        "deprecated-tools",
+        "cups"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/alsa/lib:dev",
+              "zoi:@core/dbus",
+              "zoi:@core/ell",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/json-c",
+              "zoi:@core/libical:dev",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/docutils",
+              "zoi:@core/python/pygments",
+              "zoi:@core/readline",
+              "zoi:@core/systemd",
+              "zoi:@main/cups:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "website": "https://www.bluez.org/",
+      "git": "https://git.kernel.org/pub/scm/bluetooth/bluez.git",
+      "tags": [
+        "c",
+        "bluetooth",
+        "daemon",
+        "wireless",
+        "library"
+      ],
+      "sub_bins": {
+        "cups": [],
+        "deprecated-tools": [
+          "hciattach",
+          "hciconfig",
+          "hcitool",
+          "rfcomm",
+          "sdptool"
+        ],
+        "dev": [],
+        "hid2hci": [],
+        "libs": [],
+        "main": [],
+        "mesh": [
+          "mesh-cfgclient"
+        ],
+        "obex": [
+          "obexctl"
+        ],
+        "utils": [
+          "bluetoothctl",
+          "btattach",
+          "btmgmt",
+          "btmon",
+          "l2ping",
+          "mpris-proxy"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Marcel Holtmann, Luiz Augusto von Dentz and the BlueZ contributors",
+      "sub_compat": {
+        "libs": {
+          "libs": [
+            "libbluetooth.so.3"
+          ],
+          "hints": {
+            "apt": "libbluetooth3",
+            "dnf": "bluez-libs",
+            "pacman": "bluez-libs"
+          }
+        },
+        "utils": {
+          "commands": [
+            "bluetoothctl"
+          ],
+          "hints": {
+            "apt": "bluez",
+            "dnf": "bluez",
+            "pacman": "bluez-utils"
+          }
+        }
+      }
+    },
     "@core/bmake": {
       "repo": "core",
       "repo_type": "official",

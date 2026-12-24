@@ -1455,18 +1455,20 @@
       }
     },
     "@core/dbus": {
-      "version": "1.16.6-1",
+      "version": "1.16.6-4",
       "subs": {
-        "": [
+        "main": [
           "dbus-cleanup-sockets.1",
           "dbus-daemon.1",
-          "dbus-launch.1",
           "dbus-monitor.1",
           "dbus-run-session.1",
           "dbus-send.1",
           "dbus-test-tool.1",
           "dbus-update-activation-environment.1",
           "dbus-uuidgen.1"
+        ],
+        "x11": [
+          "dbus-launch.1"
         ]
       }
     },
@@ -37528,6 +37530,68 @@
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/cups": {
+      "version": "2.4.21-1",
+      "subs": {
+        "dev": [
+          "cups-config.1"
+        ],
+        "libs": [],
+        "main": [
+          "backend.7",
+          "cancel.1",
+          "classes.conf.5",
+          "cups-deviced.8",
+          "cups-driverd.8",
+          "cups-exec.8",
+          "cups-files.conf.5",
+          "cups-lpd.8",
+          "cups-snmp.8",
+          "cups-snmp.conf.5",
+          "cups.1",
+          "cupsaccept.8",
+          "cupsctl.8",
+          "cupsd-helper.8",
+          "cupsd-logs.5",
+          "cupsd.8",
+          "cupsd.conf.5",
+          "cupsdisable.8",
+          "cupsenable.8",
+          "cupsfilter.8",
+          "cupsreject.8",
+          "cupstestppd.1",
+          "filter.7",
+          "ippevepcl.7",
+          "ippeveprinter.1",
+          "ippeveps.7",
+          "ippfind.1",
+          "ipptool.1",
+          "ipptoolfile.5",
+          "lp.1",
+          "lpadmin.8",
+          "lpc.8",
+          "lpinfo.8",
+          "lpmove.8",
+          "lpoptions.1",
+          "lpq.1",
+          "lpr.1",
+          "lprm.1",
+          "lpstat.1",
+          "mailto.conf.5",
+          "mime.convs.5",
+          "mime.types.5",
+          "notifier.7",
+          "ppdc.1",
+          "ppdcfile.5",
+          "ppdhtml.1",
+          "ppdi.1",
+          "ppdmerge.1",
+          "ppdpo.1",
+          "printers.conf.5",
+          "subscriptions.conf.5"
+        ]
       }
     },
     "@main/default-cursors": {
