@@ -95,8 +95,8 @@ dependencies({
 					"zoi:@core/python/setuptools",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/pyside6:dev",
-					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/base:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},
@@ -107,7 +107,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
 					"zoi:@main/kde/pyside6: Python bindings",
@@ -116,7 +116,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/kwidgetsaddons",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

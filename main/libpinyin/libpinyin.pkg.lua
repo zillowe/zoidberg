@@ -18,7 +18,7 @@ local sha512 =
 -- build them: user data in Kyoto Cabinet (@main/kyotocabinet), the
 -- binary language model generated at build time from the model text in
 -- the tarball, without static libraries (as Fedora). IBus's Pinyin
--- engine (@main/ibus-libpinyin) is built on it. Upstream's tests run in
+-- engine (@main/ibus/libpinyin) is built on it. Upstream's tests run in
 -- test(), as Fedora's %check and Alpine Linux's check() run them.
 -- Split into main (the libraries, the model data, the data tools and
 -- their manual pages; Fedora splits these into libpinyin, -data, -tools

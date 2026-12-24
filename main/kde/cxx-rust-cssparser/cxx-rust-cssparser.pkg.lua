@@ -94,8 +94,8 @@ dependencies({
 					"zoi:@core/rust",
 					"zoi:@main/corrosion",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/base:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},
@@ -112,7 +112,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/cxx-rust-cssparser",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

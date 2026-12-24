@@ -13,7 +13,7 @@ local sha512 =
 -- Upstream's tests stay off (as Arch Linux): since 0.10 they live in a
 -- separate repository (litehtml-tests, with its reference renderings) that
 -- LITEHTML_BUILD_TESTING clones at configure time as an ExternalProject,
--- so @core/gtest alone does not enable them. Qt Assistant (@main/kde/qt6-tools) renders help pages
+-- so @core/gtest alone does not enable them. Qt Assistant (@main/kde/qt6/tools) renders help pages
 -- with it.
 --   main: liblitehtml
 --   dev:  the headers, .so link and CMake files

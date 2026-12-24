@@ -199,7 +199,7 @@ dependencies({
 					"zoi:@main/gnome/evolution-data-server",
 					"zoi:@main/gnome/gnome-bluetooth-3.0",
 					"zoi:@main/gnome/gnome-control-center",
-					"zoi:@main/gst-plugins-good",
+					"zoi:@main/gstreamer/gst-plugins-good",
 					"zoi:@main/power-profiles-daemon",
 					"zoi:@main/python/pygobject",
 					"zoi:@main/switcheroo-control",

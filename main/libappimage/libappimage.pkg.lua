@@ -19,7 +19,7 @@ local sha256 = "2c4e18860a790c5959da6eb064cbd07f165fe6a9b15989491a3a3f176d06af31
 -- 1e0515b2 (a missing <cstdint> include, for GCC 13 and later) with sed,
 -- and its CMake 4 patch, which only raises cmake_minimum_required, as
 -- CMAKE_POLICY_VERSION_MINIMUM. It turns on @main/kde/kfilemetadata's
--- AppImage extractor and @main/kde/kio-extras' AppImage thumbnailer.
+-- AppImage extractor and @main/kde/kio/extras' AppImage thumbnailer.
 -- Upstream's tests need a bundled GoogleTest checkout that the release does
 -- not carry (Arch Linux builds without them), so test() checks the staged
 -- files.

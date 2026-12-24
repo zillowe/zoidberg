@@ -70,7 +70,7 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					-- reiser4 (static libraries)
 					"zoi:@core/libaal",
 					"zoi:@core/reiser4progs",

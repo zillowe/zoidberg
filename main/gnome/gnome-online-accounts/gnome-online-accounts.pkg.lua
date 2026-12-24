@@ -102,7 +102,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/dbus",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/gi-docgen",

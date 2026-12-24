@@ -25,7 +25,7 @@ local sha512 =
 -- let TuneD answer the desktop's power profile switch, as Fedora
 -- Workstation does since Fedora 41.
 -- PyGObject runs the daemon's D-Bus main loop; perf's Python module comes
--- from core/linux-tools.
+-- from core/linux/tools.
 
 metadata({
 	name = "tuned",
@@ -123,7 +123,7 @@ dependencies({
 					"zoi:@core/ethtool",
 					"zoi:@core/gawk",
 					"zoi:@core/hdparm",
-					"zoi:@core/linux-tools:perf",
+					"zoi:@core/linux/tools:perf",
 					"zoi:@core/polkit",
 					"zoi:@core/python",
 					"zoi:@core/python/configobj",

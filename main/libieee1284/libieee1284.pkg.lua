@@ -77,8 +77,8 @@ dependencies({
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
 					-- The manual pages.
-					"zoi:@core/docbook-xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xml",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/make",

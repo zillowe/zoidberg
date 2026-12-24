@@ -53,8 +53,8 @@ dependencies({
 					"zoi:@core/dbus",
 					-- The manual pages are generated from DocBook SGML
 					-- (docbook2man, the DocBook DTD and sgmlspl).
-					"zoi:@core/docbook-sgml",
-					"zoi:@core/docbook-utils",
+					"zoi:@core/docbook/sgml",
+					"zoi:@core/docbook/utils",
 					"zoi:@core/gcc",
 					"zoi:@core/libnl",
 					"zoi:@core/make",

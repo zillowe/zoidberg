@@ -7,7 +7,7 @@ local sha256 = "d75c7a8c623cc40d44879367538a1f92c1d7dfab53baffc668c474271d1dfca5
 
 -- The linker for WebAssembly components (wasm32-wasip2): it runs wasm-ld
 -- (@core/llvm:lld) and turns the core module into a component. Clang uses
--- it as the linker of its wasm32-wasip2 target, and @main/wasi-libc links
+-- it as the linker of its wasm32-wasip2 target, and @main/wasi/libc links
 -- its wasip2 libc.so with it. Built as Arch Linux builds it: the locked
 -- dependencies, LTO and one codegen unit, with its README. As Arch, the
 -- WASI preview 1 adapters it embeds come from their crate

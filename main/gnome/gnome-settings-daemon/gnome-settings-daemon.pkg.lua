@@ -95,7 +95,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/alsa/lib:dev",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/fontconfig",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",

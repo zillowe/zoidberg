@@ -16,7 +16,7 @@ local sha512 =
 -- PKCS#11, curl fetching, DHCP and farp, HA, the agent, unity and
 -- connmark plugins, ML-KEM, systemd (charon-systemd), libcap
 -- capabilities, the integrity test, charon-cmd, and charon-nm for
--- NetworkManager's strongSwan plugin (@main/networkmanager-strongswan),
+-- NetworkManager's strongSwan plugin (@core/networkmanager/strongswan),
 -- plus the vici Python package (a wheel) and Ruby gem. AES-NI is built
 -- on x86_64 only. The MySQL, LDAP and NetworkManager plugins link
 -- libraries that, as Arch Linux, are optional at run time (only the

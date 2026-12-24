@@ -31,7 +31,7 @@ local cef_minor, cef_patch = version:match("^%d+%.(%d+)%.(%d+)$")
 -- as Arch Linux), Node.js, Java and Go linked into the places Chromium's
 -- build expects its prebuilt copies, and Arch Linux's GN arguments: an
 -- official build (ThinLTO, CFI) with symbol_level=0, proprietary codecs in
--- the bundled FFmpeg (as Arch Linux and @main/kde/qt6-webengine), PipeWire
+-- the bundled FFmpeg (as Arch Linux and @main/kde/qt6/webengine), PipeWire
 -- WebRTC capture, PulseAudio, udev, VA-API (as Fedora's cef; Arch Linux
 -- turns it off) for hardware video decoding; no GTK, Qt, CUPS, GIO,
 -- Kerberos, libpci or remoting (Arch Linux's choices for CEF). System
@@ -51,7 +51,7 @@ local cef_minor, cef_patch = version:match("^%d+%.(%d+)%.(%d+)$")
 --     in a tarball build of CEF imports it (it is used by depot_tools'
 --     network code).
 -- The build needs a lot of memory and time: the largest runner, as
--- @main/kde/qt6-webengine. No debug sub-package (symbol_level=0, as Arch
+-- @main/kde/qt6/webengine. No debug sub-package (symbol_level=0, as Arch
 -- Linux).
 -- Not run: CEF's and Chromium's tests (Arch Linux runs none; they need a
 -- display). test() checks the staged library's version and linked system

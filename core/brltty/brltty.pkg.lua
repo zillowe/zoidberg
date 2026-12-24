@@ -132,7 +132,7 @@ dependencies({
 					"zoi:@core/icu",
 					"zoi:@core/libcap",
 					"zoi:@core/liblouis",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 					"zoi:@core/ncurses",
 					"zoi:@core/patch",

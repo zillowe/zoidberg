@@ -13,7 +13,7 @@ local sha512 =
 -- (Arch Linux does not package it): shared only, with --as-needed, and
 -- with the example encoder (amrwb-enc), as core/opencore-amr ships its
 -- examples. core/ffmpeg links it (--enable-libvo-amrwbenc) and
--- @main/gst-plugins-bad builds its voamrwbenc element on it, as Fedora
+-- @main/gstreamer/gst-plugins-bad builds its voamrwbenc element on it, as Fedora
 -- does. Split:
 --   main: libvo-amrwbenc.so.0 and amrwb-enc
 --   dev:  the headers, .so link and pkg-config file

@@ -61,7 +61,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					-- translations (USE_GETTEXT, on by default)
 					"zoi:@core/gettext",

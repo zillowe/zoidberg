@@ -74,8 +74,8 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/docbook-xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xml",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
@@ -101,8 +101,8 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/bash",
-			"zoi:@core/docbook-xml",
-			"zoi:@core/docbook-xsl",
+			"zoi:@core/docbook/xml",
+			"zoi:@core/docbook/xsl",
 			"zoi:@core/libxslt",
 			"zoi:@core/pkgconf",
 			"zoi:@core/python",

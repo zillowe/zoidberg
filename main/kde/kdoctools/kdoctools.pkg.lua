@@ -85,8 +85,8 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
-					"zoi:@core/docbook-xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xml",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/libxml2",
@@ -98,8 +98,8 @@ dependencies({
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/karchive:dev",
 					"zoi:@main/kde/ki18n:dev",
-					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/base:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},
@@ -108,21 +108,21 @@ dependencies({
 		sub_packages = {
 			main = {
 				required = {
-					"zoi:@core/docbook-xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xml",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@core/libxml2",
 					"zoi:@core/libxslt",
 					"zoi:@main/kde/karchive",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 			},
 			dev = {
 				required = {
 					"zoi:@main/kde/karchive:dev",
 					"zoi:@main/kde/kdoctools",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

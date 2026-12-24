@@ -7,7 +7,7 @@ local sha256 = "3a067f38a181756ed5c9782380fe210c72c9c2cc8905f66a1254a7b4dcad6eb0
 
 -- wkg, the tool of wasm-pkg-tools: it fetches WIT packages and
 -- WebAssembly components from registries (OCI and warg), builds and
--- publishes WIT packages. @main/wasi-libc's maintainers fetch its WASI WIT
+-- publishes WIT packages. @main/wasi/libc's maintainers fetch its WASI WIT
 -- definitions with it. Built as Arch Linux builds it: the locked
 -- dependencies, the wkg binary only. Upstream's tests run registries in
 -- containers; test() builds a local WIT package with the staged tool

@@ -74,7 +74,7 @@ dependencies({
 				required = {
 					"zoi:@core/cmake",
 					-- The manual pages (xsltproc and the DocBook stylesheets).
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gnutls",
 					"zoi:@core/krb5",

@@ -7,7 +7,7 @@ local sha256 = "ad1106c203cbb56185ca3bad8c6ccafca3b4064696194da879f81c8d7bdfeeda
 
 -- sshpass, which answers ssh's password prompt non-interactively (from an
 -- argument, a file, a file descriptor or the environment), as Arch Linux
--- builds it. NetworkManager's SSH plugin (@main/networkmanager-ssh) uses
+-- builds it. NetworkManager's SSH plugin (@core/networkmanager/ssh) uses
 -- it for password authentication. Upstream has no test suite.
 
 metadata({

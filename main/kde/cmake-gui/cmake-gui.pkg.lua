@@ -83,7 +83,7 @@ dependencies({
 					"zoi:@core/python/sphinx",
 					"zoi:@core/rhash",
 					"zoi:@core/zlib",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},
@@ -104,7 +104,7 @@ dependencies({
 			"zoi:@core/libuv",
 			"zoi:@core/rhash",
 			"zoi:@core/zlib",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 		},
 	},
 })

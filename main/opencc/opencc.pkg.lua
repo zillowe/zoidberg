@@ -14,7 +14,7 @@ local sha512 =
 -- builds it: the library, the opencc, opencc_dict and
 -- opencc_phrase_extract tools, the conversion dictionaries and the API
 -- documentation (Doxygen). Fcitx 5's Chinese addons
--- (@main/fcitx5-chinese-addons) convert with it.
+-- (@main/fcitx5/chinese-addons) convert with it.
 -- Differences from Arch Linux:
 --   * Marisa, RapidJSON and TCLAP are not packaged, so upstream's bundled
 --     copies in deps/ are used (Arch removes them for its own packages);

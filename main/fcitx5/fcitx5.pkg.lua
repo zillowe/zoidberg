@@ -24,7 +24,7 @@ local signing_keys = { "2CC8A0609AD2A479C65B6D5C8E8B898CBF2412F9" }
 -- test(), as Arch Linux's check() runs them. Split into main (Arch
 -- Linux's fcitx5) and dev (headers, .so links, pkg-config files and CMake
 -- packages, which Arch keeps in fcitx5). The GTK and Qt modules are
--- @main/fcitx5-gtk and @main/fcitx5-qt; the configuration tool
+-- @main/fcitx5/gtk and @main/fcitx5/qt; the configuration tool
 -- (fcitx5-configtool, on KDE Frameworks) is @main/kde/fcitx5-configtool.
 
 metadata({
@@ -114,7 +114,7 @@ dependencies({
 					"zoi:@main/gdk-pixbuf2:dev",
 					"zoi:@main/iso-codes",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/plasma-wayland-protocols",
+					"zoi:@main/kde/plasma/wayland-protocols",
 					"zoi:@main/librsvg:dev",
 					"zoi:@main/pango:dev",
 					"zoi:@main/xcb-imdkit",

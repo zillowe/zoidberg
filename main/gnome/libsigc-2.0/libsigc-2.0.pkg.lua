@@ -87,7 +87,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
 					"zoi:@core/libxml2",

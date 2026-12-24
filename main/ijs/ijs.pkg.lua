@@ -73,7 +73,7 @@ dependencies({
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
 					-- ijs-config's manual page (docbook2man).
-					"zoi:@core/docbook-utils",
+					"zoi:@core/docbook/utils",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/make",

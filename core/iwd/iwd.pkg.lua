@@ -66,7 +66,7 @@ dependencies({
 					"zoi:@core/ell",
 					"zoi:@core/libtool",
 					"zoi:@core/gcc",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 					"zoi:@core/patch",
 					"zoi:@core/pkgconf",

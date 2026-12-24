@@ -15,7 +15,7 @@ local sha512 =
 -- filters) and dreadnaut, as Arch Linux builds them: --enable-generic
 -- (no -march=native; popcount and the like are detected at run time), the
 -- headers in /usr/include/nauty. Shared libraries only (Arch Linux also
--- installs the static ones). COIN-OR's Cbc (@main/coin-or-cbc) uses it for
+-- installs the static ones). COIN-OR's Cbc (@main/coin-or/cbc) uses it for
 -- symmetry detection. Upstream's make check (runalltests) runs in test(),
 -- as Alpine Linux's check() runs it.
 --   main: the programs and the libnauty* libraries

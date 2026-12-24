@@ -12,7 +12,7 @@ local sha256 = "4709f05395ccbad6c0a5b40a4619d60aafe3473b1a79bafb3aa700b1f756fd63
 -- EncFS, an encrypted FUSE file system, as Arch Linux builds it: against
 -- the system TinyXML-2 (@main/tinyxml2), OpenSSL and FUSE 2, with libencfs
 -- installed as a shared library, translations (gettext) and the manual
--- pages (pod2man). Plasma Vault (@main/kde/plasma-vault) opens EncFS
+-- pages (pod2man). Plasma Vault (@main/kde/plasma/vault) opens EncFS
 -- vaults with it. Upstream's unit tests are not part of the default build
 -- (Arch Linux does not run them); test() checks the staged programs.
 

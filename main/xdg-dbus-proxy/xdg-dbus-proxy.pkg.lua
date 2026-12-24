@@ -63,8 +63,8 @@ dependencies({
 			source = {
 				required = {
 					-- The manual page (xsltproc and the DocBook stylesheets).
-					"zoi:@core/docbook-xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xml",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
 					"zoi:@core/glib2:devel",

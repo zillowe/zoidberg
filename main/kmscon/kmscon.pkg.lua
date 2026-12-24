@@ -79,14 +79,14 @@ dependencies({
 				required = {
 					"zoi:@core/check",
 					"zoi:@core/dbus",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/fontconfig",
 					"zoi:@core/freetype2",
 					"zoi:@core/gcc",
 					"zoi:@core/libdrm",
 					"zoi:@core/libxkbcommon",
 					"zoi:@core/libxslt",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/meson",
 					-- tic, for the terminfo entry
 					"zoi:@core/ncurses",

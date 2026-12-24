@@ -16,7 +16,7 @@ local signing_keys = {
 
 -- Babeltrace 2, the trace conversion library and babeltrace2 command
 -- (CTF, LTTng and text sources and sinks), with libbabeltrace2-ctf-writer,
--- which perf (@core/linux-tools) links for `perf data convert --to-ctf`
+-- which perf (@core/linux/tools) links for `perf data convert --to-ctf`
 -- (since Linux 7.3; earlier perf used Babeltrace 1's writer). Built as Arch
 -- Linux builds babeltrace2 (debug-info support through elfutils, the
 -- Python bindings and Python plugin support), at the release Fedora and
