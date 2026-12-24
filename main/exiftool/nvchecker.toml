@@ -1,0 +1,6 @@
+# Production releases only (exiftool.org's ver.txt names the latest
+# production version; odd-numbered development releases are skipped).
+[exiftool]
+source = "regex"
+url = "https://exiftool.org/ver.txt"
+regex = '^(\d+\.\d+)'

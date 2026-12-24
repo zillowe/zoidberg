@@ -1,0 +1,5 @@
+# Upstream releases (download page).
+[passwdqc]
+source = "regex"
+url = "https://www.openwall.com/passwdqc/"
+regex = 'passwdqc-([\d.]+)\.tar\.gz'

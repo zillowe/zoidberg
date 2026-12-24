@@ -1,0 +1,6 @@
+# Upstream releases (X.Org's download directory). The bundled gccmakedep,
+# lndir, makedepend and xorg-cf-files versions are pinned in the recipe.
+[xorg-imake]
+source = "regex"
+url = "https://xorg.freedesktop.org/archive/individual/util/"
+regex = 'imake-([\d.]+)\.tar\.xz'

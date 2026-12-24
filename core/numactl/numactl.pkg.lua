@@ -105,13 +105,26 @@ function package()
 end
 
 function test()
+	-- Upstream's tests, as Arch Linux's check() runs them, need the NUMA
+	-- policy system calls, which a container's seccomp profile may refuse:
+	-- they run when the staged numactl can read this process's policy,
+	-- and are skipped, saying so, otherwise. Then the staged tools (with
+	-- the libnuma staged here, not the system's).
 	cmd(
 		[[
-		# The tools link the libnuma staged here, not the system's.
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
-		"$ROOT/usr/bin/numactl" --version
+		"$ROOT/usr/bin/numactl" --version | grep -qF "$VER"
 		"$ROOT/usr/bin/numastat" -V
 		test -e "$ROOT/usr/lib/libnuma.so.1"
+		if "$ROOT/usr/bin/numactl" --show > numactl-show.txt 2>&1; then
+			grep -q '^policy: ' numactl-show.txt
+			"$ROOT/usr/bin/numactl" --hardware | grep -q '^available: '
+			(unset LD_LIBRARY_PATH; make -C "numactl-$VER" VERBOSE=1 check)
+		else
+			echo "numactl: NUMA policy calls refused here, upstream's tests skipped" >&2
+			cat numactl-show.txt >&2
+		fi
+		rm -f numactl-show.txt
 	]],
 		opts
 	)

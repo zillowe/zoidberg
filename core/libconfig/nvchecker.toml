@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libconfig]
+source = "github"
+github = "hyperrealm/libconfig"
+use_latest_release = true
+prefix = "v"

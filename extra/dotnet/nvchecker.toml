@@ -1,0 +1,5 @@
+# .NET 10.0 (LTS) runtime releases (Microsoft's release metadata).
+[dotnet]
+source = "regex"
+url = "https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json"
+regex = '"channel-version":\s*"10\.0",\s*"latest-release":\s*"(10\.0\.\d+)"'

@@ -126,9 +126,20 @@ function package()
 end
 
 function test()
+	-- Upstream's tests, as Arch Linux's check() runs them; then the staged
+	-- rdfind deletes one of two identical files and keeps a different one.
 	cmd(
 		[[
-		"$ROOT/usr/bin/rdfind" -help 2>&1 | grep -qi rdfind
+		make -C "$TOP" check
+		w="$(mktemp -d "$PWD/rdfind-test.XXXXXX")"
+		mkdir "$w/d"
+		echo zoidberg > "$w/d/a"
+		echo zoidberg > "$w/d/b"
+		echo other > "$w/d/c"
+		(cd "$w" && "$ROOT/usr/bin/rdfind" -deleteduplicates true d >/dev/null)
+		test "$(ls "$w/d" | wc -l)" = 2
+		test -f "$w/d/c"
+		rm -rf "$w"
 	]],
 		opts
 	)

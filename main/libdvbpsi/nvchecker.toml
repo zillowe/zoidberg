@@ -1,0 +1,6 @@
+# Upstream releases (VideoLAN GitLab tags).
+[libdvbpsi]
+source = "gitlab"
+host = "code.videolan.org"
+gitlab = "videolan/libdvbpsi"
+use_max_tag = true

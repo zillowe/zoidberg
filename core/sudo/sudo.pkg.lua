@@ -152,13 +152,21 @@ function package()
 end
 
 function test()
-	-- sudo loads its plugins from /usr/lib/sudo.
+	-- Upstream's tests, as Arch Linux's check() runs them. sudo itself
+	-- needs to run set-user-ID root; without root, cvtsudoers parses the
+	-- shipped sudoers file (sudo loads its plugins and libsudo_util from
+	-- /usr/lib/sudo) into JSON.
 	cmd(
 		[[
+		make -C "sudo-$VER" check
 		test -x "$ROOT/usr/bin/sudo"
 		test -e "$ROOT/usr/lib/sudo/sudoers.so"
+		LD_LIBRARY_PATH="$ROOT/usr/lib/sudo" "$ROOT/usr/bin/cvtsudoers" -f json "$ROOT/etc/sudoers" > sudo-test.json
+		head -c 1 sudo-test.json | grep -qx '{'
+		grep -q '"root"' sudo-test.json
+		rm -f sudo-test.json
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

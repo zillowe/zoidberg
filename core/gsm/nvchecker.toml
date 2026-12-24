@@ -1,0 +1,5 @@
+# Upstream releases (the download directory; 1.0-plN is version 1.0.N).
+[gsm]
+source = "regex"
+url = "https://www.quut.com/gsm/"
+regex = 'gsm-(\d+\.\d+\.\d+)\.tar\.gz'

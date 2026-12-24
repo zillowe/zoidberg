@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[lsb-release]
+source = "git"
+git = "https://github.com/thkukuk/lsb-release_os-release.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

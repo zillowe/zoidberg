@@ -1,15 +1,20 @@
 local version = ZOI.VERSION or "1.9.2"
-local sha512 = "ecc9211d590993033bcefa92be0e7f85081de89b23b032f70cee0ba92439580c7a1df0d79af1de08e7fdad6e38965b15f210159e304d31f3c8b46efbbab75dfb"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"ecc9211d590993033bcefa92be0e7f85081de89b23b032f70cee0ba92439580c7a1df0d79af1de08e7fdad6e38965b15f210159e304d31f3c8b46efbbab75dfb"
 -- Release signing key (Werner Koch, dist signing 2020), matches Arch Linux's
 -- validpgpkeys. Releases are signed by both Werner Koch and Niibe Yutaka;
 -- one valid signature from this key is required.
 local signing_key = "6DAA6E64A76D2840571B4902528897B826403ADA"
 
+-- As Arch Linux builds it (1.8.1 there), with upstream's tests.
+
 metadata({
 	name = "libksba",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Library for working with X.509 certificates, CMS data and related objects",
 	website = "https://www.gnupg.org/related_software/libksba/",
@@ -74,37 +79,36 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libksba-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "libksba-$VER"
-		./configure --prefix=/usr
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	autotools.configure(src)
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "libksba-$VER"
-		make DESTDIR="$ROOT" install
-	]],
-		opts
-	)
-
-	zlicense("libksba-" .. version .. "/COPYING")
-	zlicense("libksba-" .. version .. "/COPYING.GPLv2")
-	zlicense("libksba-" .. version .. "/COPYING.GPLv3")
-	zlicense("libksba-" .. version .. "/COPYING.LGPLv3")
+	autotools.install(src)
+	sh.run([[
+		find "$ROOT/usr/lib" -name '*.la' -delete
+		rm -f "$ROOT/usr/share/info/dir"
+	]])
+	zlicense(src .. "/COPYING")
+	zlicense(src .. "/COPYING.GPLv2")
+	zlicense(src .. "/COPYING.GPLv3")
+	zlicense(src .. "/COPYING.LGPLv3")
 end
 
 function test()
-	cmd([[test -e "$ROOT/usr/lib/libksba.so.8"]], opts)
+	-- Upstream's tests (certificate, CMS and CRL parsing against sample
+	-- files), as Arch Linux runs them; then the staged library's version.
+	autotools.check(src)
+	sh.run(
+		[[
+		test -e "$ROOT/usr/lib/libksba.so.8"
+		test -f "$ROOT/usr/include/ksba.h"
+		grep -q "^Version: $VER" "$ROOT/usr/lib/pkgconfig/ksba.pc"
+	]],
+		{ VER = version }
+	)
 	return true
 end

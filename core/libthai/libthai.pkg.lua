@@ -1,13 +1,18 @@
 local version = ZOI.VERSION or "0.1.30"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
 -- libthai releases are not signed. The hash matches Gentoo's Manifest and
 -- Alpine Linux's APKBUILD.
-local sha512 = "c84d575b6855d54b1ea1d9878a94153ba7807cc736f7bf01327d17a6444c6fd4b18deae2ab5a2612847892c9d94ed4ceb54fbf25244aa6eb88a3605260ad328e"
+local sha512 =
+	"c84d575b6855d54b1ea1d9878a94153ba7807cc736f7bf01327d17a6444c6fd4b18deae2ab5a2612847892c9d94ed4ceb54fbf25244aa6eb88a3605260ad328e"
 
+-- As Arch Linux builds it, with the Doxygen API documentation (doxygen is
+-- packaged now) and upstream's tests.
 metadata({
 	name = "libthai",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Thai language support routines",
 	website = "https://linux.thai.net/projects/libthai",
@@ -48,6 +53,8 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- the API documentation
+					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
 					"zoi:@core/libdatrie",
 					"zoi:@core/make",
@@ -64,46 +71,34 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libthai-" .. version
 
 function build()
-	-- Without the Doxygen API documentation (Arch Linux builds it).
-	cmd(
-		[[
-		cd "libthai-$VER"
-		./configure \
-			--prefix=/usr \
-			--sysconfdir=/etc \
-			--localstatedir=/var \
-			--disable-static \
-			--disable-doxygen-doc
-		make
-	]],
-		opts
-	)
+	-- Arch Linux's options; the documentation must build (it is skipped
+	-- quietly when doxygen is missing).
+	autotools.configure(src, {
+		"--sysconfdir=/etc",
+		"--localstatedir=/var",
+		"--disable-static",
+		"--enable-doxygen-doc",
+	})
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "libthai-$VER"
-		make DESTDIR="$ROOT" install
+	autotools.install(src)
+	sh.run([[
 		rm -f "$ROOT"/usr/lib/*.la
-	]],
-		opts
-	)
-	zlicense("libthai-" .. version .. "/COPYING")
+		ls "$ROOT"/usr/share/doc/libthai/html/index.html >/dev/null
+	]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
-		[[
-		test -e "$ROOT/usr/lib/libthai.so"
-		test -s "$ROOT/usr/share/libthai/thbrk.tri"
-	]],
-		opts
-	)
+	-- Upstream's tests (word breaking, character classes, Windows-874 and
+	-- TIS-620 conversion), as Arch Linux runs them; then the staged
+	-- dictionary.
+	autotools.check(src)
+	sh.run([[test -s "$ROOT/usr/share/libthai/thbrk.tri"]])
 	return true
 end

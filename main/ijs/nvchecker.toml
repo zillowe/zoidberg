@@ -1,0 +1,5 @@
+# Upstream releases (OpenPrinting's download directory).
+[ijs]
+source = "regex"
+url = "https://www.openprinting.org/download/ijs/download/"
+regex = 'ijs-([\d.]+)\.tar\.bz2'

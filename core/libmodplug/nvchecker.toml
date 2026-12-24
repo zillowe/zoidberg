@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge).
+[libmodplug]
+source = "sourceforge"
+sourceforge = "modplug-xmms"

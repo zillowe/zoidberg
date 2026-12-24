@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags of the maintained fork).
+[jxrlib]
+source = "github"
+github = "mircomir/jxrlib"
+use_max_tag = true

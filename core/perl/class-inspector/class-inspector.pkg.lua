@@ -7,7 +7,7 @@ metadata({
 	name = "class-inspector",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Get information about a class and its structure",
 	website = "https://metacpan.org/dist/Class-Inspector",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

@@ -7,7 +7,7 @@ metadata({
 	name = "file-sharedir-install",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Install shared files",
 	website = "https://metacpan.org/dist/File-ShareDir-Install",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

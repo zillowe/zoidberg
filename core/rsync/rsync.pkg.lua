@@ -53,7 +53,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/acl",
+					"zoi:@core/acl:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/lz4",
 					"zoi:@core/make",
@@ -70,7 +70,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/acl",
+			"zoi:@core/acl:libs",
 			"zoi:@core/glibc",
 			"zoi:@core/lz4",
 			"zoi:@core/openssl",
@@ -141,11 +141,34 @@ function package()
 end
 
 function test()
+	-- Upstream's test suite, as Arch Linux's check() runs it (after making
+	-- sure IPv6 support is in); then the staged rsync copies a tree locally,
+	-- and after changes brings the copy back in line, deleting what went.
 	cmd(
 		[[
-		"$ROOT/usr/bin/rsync" --version | grep -F "version $VER"
-		"$ROOT/usr/bin/rsync" --version | grep -Fi "xxhash"
+		cd "rsync-$VER"
+		if ./rsync -V | grep -q 'no IPv6'; then
+			echo "rsync built without IPv6 support" >&2
+			exit 1
+		fi
+		make test
+		cd ..
+		R="$ROOT/usr/bin/rsync"
+		"$R" --version | grep -qF "version $VER"
+		"$R" --version | grep -qi xxhash
 		test -f "$ROOT/usr/share/man/man1/rsync.1"
+		w="$(mktemp -d "$PWD/rsync-test.XXXXXX")"
+		mkdir -p "$w/src/sub"
+		echo zoi > "$w/src/a"
+		echo berg > "$w/src/sub/b"
+		"$R" -a "$w/src/" "$w/dst/"
+		diff -r "$w/src" "$w/dst"
+		rm "$w/src/a"
+		echo changed > "$w/src/sub/b"
+		"$R" -a --delete "$w/src/" "$w/dst/"
+		diff -r "$w/src" "$w/dst"
+		test ! -e "$w/dst/a"
+		rm -rf "$w"
 	]],
 		opts
 	)

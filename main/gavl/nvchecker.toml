@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge, gmerlin project).
+[gavl]
+source = "regex"
+url = "https://sourceforge.net/projects/gmerlin/files/gavl/"
+regex = "gavl/(\\d+\\.\\d+\\.\\d+)/"

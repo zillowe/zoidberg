@@ -1,4 +1,7 @@
 local version = ZOI.VERSION or "0.12alpha"
+local autotools = REQUIRE("autotools")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
 local sha512 =
 	"43fc35acc2b7fa26509618a23cebeeb4605522f1f331b8af3064c5de183509495dac4968ac8c42aec0ea31f6c7d00610cdb1ae81aadf4a4dceb6efbeac1901f8"
 -- Upstream's own release tarball (unsigned). Arch Linux and Gentoo build
@@ -6,11 +9,14 @@ local sha512 =
 -- release tag and holds this same libmspack 0.12alpha; neither publishes a
 -- sha512 for the tarball, so the hash was computed from the downloaded file.
 
+-- As Arch Linux builds it, with upstream's tests (the tarball ships their
+-- sample files).
+
 metadata({
 	name = "libmspack",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Library for Microsoft compression formats",
 	website = "https://www.cabextract.org.uk/libmspack/",
@@ -66,65 +72,45 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libmspack-" .. version
 
 function prepare()
-	cmd(
-		[[
-		# The tarball carries libtool archives left over from upstream's own
-		# build; the build makes its own.
-		rm -f "libmspack-$VER"/*.la
-	]],
-		opts
-	)
+	-- The tarball carries libtool archives left over from upstream's own
+	-- build; the build makes its own.
+	once.run("prepared", function()
+		sh.run([[rm -f "$SRC"/*.la]], { SRC = src })
+	end)
 end
 
 function build()
-	-- Options as Arch Linux (which runs autoreconf on its git checkout; the
-	-- release tarball ships its configure).
-	cmd(
-		[[
-		cd "libmspack-$VER"
-		./configure \
-			--prefix=/usr \
-			--sysconfdir=/etc \
-			--localstatedir=/var \
-			--disable-static
-		# As Arch Linux: prevent excessive overlinking due to libtool.
-		sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
-		make
-		# Upstream's tests need sample cabinets the release tarball does not
-		# ship, so they are not run (Arch Linux does not either).
-	]],
-		opts
-	)
+	-- Arch Linux's options (Arch runs autoreconf on its git checkout; the
+	-- release tarball ships its configure), and --as-needed linking.
+	autotools.configure(src, {
+		"--sysconfdir=/etc",
+		"--localstatedir=/var",
+		"--disable-static",
+	})
+	autotools.as_needed(src)
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		make -C "libmspack-$VER" DESTDIR="$ROOT" install
-		# Libtool archives are not shipped (as with Arch's !libtool).
-		find "$ROOT/usr/lib" -name '*.la' -delete
-	]],
-		opts
-	)
-	zlicense("libmspack-" .. version .. "/COPYING.LIB")
-	zdoc("libmspack-" .. version .. "/README")
-	zdoc("libmspack-" .. version .. "/NEWS")
+	autotools.install(src)
+	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
+	zlicense(src .. "/COPYING.LIB")
+	zdoc(src .. "/README")
+	zdoc(src .. "/NEWS")
 end
 
 function test()
-	cmd(
-		[[
-		test -e "$ROOT/usr/lib/libmspack.so"
+	-- Upstream's tests (CAB, CHM and KWAJ decompression against sample
+	-- files, many of them malformed), as Arch Linux runs them; then the
+	-- staged library and header.
+	autotools.check(src)
+	sh.run([[
 		test -e "$ROOT/usr/lib/libmspack.so.0"
 		test -f "$ROOT/usr/include/mspack.h"
 		test -f "$ROOT/usr/lib/pkgconfig/libmspack.pc"
-	]],
-		opts
-	)
+	]])
 	return true
 end

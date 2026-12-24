@@ -139,6 +139,26 @@ function package()
 end
 
 function test()
-	cmd([[LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/mkfs.nilfs2" -V]], opts)
+	-- Mounting needs root and the kernel's NILFS2 driver; formatting and
+	-- tuning do not. The staged mkfs.nilfs2 formats an image file with a
+	-- label, and nilfs-tune reads its superblock, relabels it and reads
+	-- the new label back.
+	cmd(
+		[=[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		B="$ROOT/usr/bin"
+		"$B/mkfs.nilfs2" -V 2>&1 | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/nilfs-test.XXXXXX")"
+		truncate -s 128M "$w/fs.img"
+		"$B/mkfs.nilfs2" -q -K -L zoitest "$w/fs.img"
+		"$B/nilfs-tune" -l "$w/fs.img" > "$w/sb"
+		grep -q '^Filesystem magic number:[[:space:]]*0x3434' "$w/sb"
+		grep -q '^Filesystem volume name:[[:space:]]*zoitest$' "$w/sb"
+		"$B/nilfs-tune" -L relabeled "$w/fs.img"
+		"$B/nilfs-tune" -l "$w/fs.img" | grep -q '^Filesystem volume name:[[:space:]]*relabeled$'
+		rm -rf "$w"
+	]=],
+		opts
+	)
 	return true
 end

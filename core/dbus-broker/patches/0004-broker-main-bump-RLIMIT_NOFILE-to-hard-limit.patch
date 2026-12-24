@@ -1,0 +1,89 @@
+From aaa9fd6bbc2d5d7bfeca039f9c457b7f88a50dde Mon Sep 17 00:00:00 2001
+From: David Rheinsberg <david@readahead.eu>
+Date: Wed, 24 Jun 2026 11:52:23 +0200
+Subject: [PATCH] broker/main: bump RLIMIT_NOFILE to hard limit
+
+Ensure that we can allocate enough FDs to serve the limits configured by
+the system. Bump NOFILE to the hard-limit set for us.
+
+Reported-by: Josh Simmons <josh@nega.tv>
+Signed-off-by: David Rheinsberg <david@readahead.eu>
+---
+ src/broker/main.c |  5 +++++
+ src/util/misc.c   | 20 ++++++++++++++++++++
+ src/util/misc.h   |  1 +
+ 3 files changed, 26 insertions(+)
+
+diff --git a/src/broker/main.c b/src/broker/main.c
+index 17db1063..a51e4fa7 100644
+--- a/src/broker/main.c
++++ b/src/broker/main.c
+@@ -14,6 +14,7 @@
+ #include "util/audit.h"
+ #include "util/error.h"
+ #include "util/log.h"
++#include "util/misc.h"
+ #include "util/selinux.h"
+ #include "util/string.h"
+ 
+@@ -268,6 +269,10 @@ static int setup(Log *logp) {
+         /* XXX: make this run-time optional */
+         log_set_lossy(logp, true);
+ 
++        r = util_bump_nofile();
++        if (r < 0)
++                return error_fold(r);
++
+         return 0;
+ }
+ 
+diff --git a/src/util/misc.c b/src/util/misc.c
+index dede53db..7a6e59b1 100644
+--- a/src/util/misc.c
++++ b/src/util/misc.c
+@@ -8,6 +8,7 @@
+ #include <fcntl.h>
+ #include <grp.h>
+ #include <stdlib.h>
++#include <sys/resource.h>
+ #include <sys/stat.h>
+ #include <unistd.h>
+ #include "util/error.h"
+@@ -268,6 +269,25 @@ int util_drop_permissions(uint32_t uid, uint32_t gid) {
+         return 0;
+ }
+ 
++int util_bump_nofile(void) {
++        struct rlimit rl;
++        int r;
++
++        r = getrlimit(RLIMIT_NOFILE, &rl);
++        if (r < 0)
++                return error_origin(-errno);
++
++        if (rl.rlim_cur < rl.rlim_max) {
++                rl.rlim_cur = rl.rlim_max;
++
++                r = setrlimit(RLIMIT_NOFILE, &rl);
++                if (r < 0)
++                        return error_origin(-errno);
++        }
++
++        return 0;
++}
++
+ void util_peak_update(size_t *peak, size_t update) {
+         if (update > *peak)
+                 *peak = update;
+diff --git a/src/util/misc.h b/src/util/misc.h
+index a1f694eb..b1d1496f 100644
+--- a/src/util/misc.h
++++ b/src/util/misc.h
+@@ -28,6 +28,7 @@ uint64_t util_umul64_saturating(uint64_t a, uint64_t b);
+ unsigned int util_z2u_saturating(size_t v);
+ unsigned int util_t2u_saturating(uint64_t v);
+ int util_drop_permissions(uint32_t uid, uint32_t gid);
++int util_bump_nofile(void);
+ 
+ void util_peak_update(size_t *peak, size_t update);
+ 

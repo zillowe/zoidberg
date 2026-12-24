@@ -107,7 +107,6 @@ function build()
 			OPT_AUTOCC=0 \
 			config
 		make build
-		make test
 	]],
 		opts
 	)
@@ -128,6 +127,20 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/mail" -V]], opts)
+	-- Upstream's tests, as Arch Linux's check() runs them (moved here from
+	-- build()); then the staged mail sends a message to a file, read back.
+	cmd(
+		[[
+		make -C "s-nail-$VER" test
+		"$ROOT/usr/bin/mail" -V | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/s-nail-test.XXXXXX")"
+		echo 'Zoidberg was here.' | MAILRC=/dev/null "$ROOT/usr/bin/mail" -n -:/ \
+			-Sexpandaddr -s 'zoi test' "$w/mbox"
+		grep -q '^Subject: zoi test' "$w/mbox"
+		grep -qx 'Zoidberg was here.' "$w/mbox"
+		rm -rf "$w"
+	]],
+		opts
+	)
 	return true
 end

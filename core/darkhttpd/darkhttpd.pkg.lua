@@ -109,7 +109,10 @@ function test()
 		[[
 		if [ "$(id -u)" = 0 ]; then
 			sed -i -E '/^\s*\["(forbidden|unreadable)",/d' "$SRC/devel/test.py"
-			! grep -Eq '^\s*\["(forbidden|unreadable)",' "$SRC/devel/test.py"
+			if grep -Eq '^\s*\["(forbidden|unreadable)",' "$SRC/devel/test.py"; then
+				echo "the root-only cases are still in test.py" >&2
+				exit 1
+			fi
 		fi
 		make -C "$SRC" test
 		dir="$(mktemp -d)"

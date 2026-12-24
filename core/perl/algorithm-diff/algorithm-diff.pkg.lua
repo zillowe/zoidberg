@@ -7,7 +7,7 @@ metadata({
 	name = "algorithm-diff",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Perl/CPAN Algorithm::Diff module - compute intelligent differences between two files or lists",
 	website = "https://metacpan.org/release/Algorithm-Diff",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

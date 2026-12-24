@@ -116,6 +116,24 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/bindgen" --version | grep -F "$VER"]], opts)
+	-- The staged bindgen (through libclang) turns a C header into Rust
+	-- bindings: the struct and the function declaration. The completions
+	-- it generated are installed.
+	cmd(
+		[[
+		"$ROOT/usr/bin/bindgen" --version | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/bindgen-test.XXXXXX")"
+		printf 'struct zoi { int revision; };\nint berg(const struct zoi *z);\n' > "$w/zoi.h"
+		"$ROOT/usr/bin/bindgen" "$w/zoi.h" -o "$w/zoi.rs"
+		grep -q 'pub struct zoi' "$w/zoi.rs"
+		grep -q 'pub revision: ::std::os::raw::c_int' "$w/zoi.rs"
+		grep -q 'pub fn berg' "$w/zoi.rs"
+		test -s "$ROOT/usr/share/bash-completion/completions/bindgen"
+		test -s "$ROOT/usr/share/zsh/site-functions/_bindgen"
+		test -s "$ROOT/usr/share/fish/vendor_completions.d/bindgen.fish"
+		rm -rf "$w"
+	]],
+		opts
+	)
 	return true
 end

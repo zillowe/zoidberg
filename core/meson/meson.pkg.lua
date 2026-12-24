@@ -51,6 +51,9 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- test() builds a project with the staged meson.
+					"zoi:@core/gcc",
+					"zoi:@core/ninja",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -104,10 +107,38 @@ function package()
 end
 
 function test()
+	-- Arch Linux runs meson's whole project suite, which takes hours. Here
+	-- the staged meson configures, builds, tests and installs a small C
+	-- project of its own: a shared library and a program linked to it,
+	-- a configuration header, a unit test and a generated pkg-config file.
 	cmd(
 		[[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		test "$(PYTHONPATH="$site" python -m mesonbuild.mesonmain --version)" = "$VER"
+		export PYTHONPATH="$site"
+		test "$("$ROOT/usr/bin/meson" --version)" = "$VER"
+		w="$(mktemp -d "$PWD/meson-test.XXXXXX")"
+		mkdir "$w/src"
+		cat > "$w/src/meson.build" <<'EOF'
+project('zoitest', 'c', version : '1.2.3')
+conf = configuration_data()
+conf.set('ANSWER', 42)
+configure_file(output : 'config.h', configuration : conf)
+lib = shared_library('zoi', 'zoi.c', version : '1.2.3', install : true)
+exe = executable('zoiprog', 'main.c', link_with : lib, install : true)
+test('answer', exe, args : ['42'])
+import('pkgconfig').generate(lib, description : 'meson test')
+EOF
+		printf '#include "config.h"\nint zoi_answer(void) { return ANSWER; }\n' > "$w/src/zoi.c"
+		printf '#include <stdlib.h>\nint zoi_answer(void);\nint main(int c, char **v) { return c > 1 && zoi_answer() == atoi(v[1]) ? 0 : 1; }\n' > "$w/src/main.c"
+		M="$ROOT/usr/bin/meson"
+		"$M" setup --prefix=/usr --libdir=lib "$w/build" "$w/src"
+		"$M" compile -C "$w/build"
+		"$M" test -C "$w/build" --print-errorlogs
+		DESTDIR="$w/dest" "$M" install -C "$w/build" --quiet
+		test -x "$w/dest/usr/bin/zoiprog"
+		test -L "$w/dest/usr/lib/libzoi.so"
+		grep -qx 'Version: 1.2.3' "$w/dest/usr/lib/pkgconfig/zoi.pc"
+		rm -rf "$w"
 	]],
 		opts
 	)

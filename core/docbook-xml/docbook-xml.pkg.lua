@@ -1,4 +1,5 @@
 local version = ZOI.VERSION or "4.5"
+local sh = REQUIRE("sh")
 -- Every DocBook XML 4.x DTD from 4.1.2 to this version, as Arch Linux ships
 -- them. OASIS does not sign them; the hashes match Arch Linux's PKGBUILD.
 local zips = {
@@ -139,12 +140,21 @@ function package()
 end
 
 function test()
-	cmd(
-		[[
+	-- A DocBook 4.5 document validates against the staged DTD, found
+	-- through the staged catalog (its paths pointed at the staged root),
+	-- without the network.
+	sh.run([[
 		test -f "$ROOT/usr/share/xml/docbook/xml-dtd-4.5/docbookx.dtd"
-		grep -q "xml-dtd-4.5" "$ROOT/etc/xml/docbook-xml"
-	]],
-		{ check = true }
-	)
+		w="$(mktemp -d "$PWD/docbook-test.XXXXXX")"
+		sed "s|\"/usr/share/|\"$ROOT/usr/share/|g" "$ROOT/etc/xml/docbook-xml" > "$w/catalog"
+		cat > "$w/doc.xml" <<'XML'
+<?xml version="1.0"?>
+<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+  "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd">
+<article><title>Zoi</title><para>A paragraph.</para></article>
+XML
+		XML_CATALOG_FILES="$w/catalog" xmllint --nonet --noout --valid "$w/doc.xml"
+		rm -rf "$w"
+	]])
 	return true
 end

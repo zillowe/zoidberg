@@ -1,4 +1,5 @@
 local version = ZOI.VERSION or "3.4.13"
+local once = REQUIRE("once")
 -- Ruby releases are not signed. The hash matches Arch Linux's PKGBUILD and
 -- Gentoo's Manifest.
 local sha512 = "6a2df57f072ea341ce219d2d2c6a719dda976ad53d51f1c344d623bd64a4449642b49a9c81311daf367c19d42a11e2d92ac8bb343ff8bf0697247cc09b4b6eae"
@@ -7,7 +8,7 @@ metadata({
 	name = "ruby",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "An object-oriented language for quick and easy programming",
 	website = "https://www.ruby-lang.org/en/",
@@ -71,6 +72,8 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- the C API documentation (Arch Linux's make capi)
+					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
 					"zoi:@core/gdbm",
 					"zoi:@core/gmp",
@@ -79,9 +82,12 @@ dependencies({
 					"zoi:@core/libyaml",
 					"zoi:@core/make",
 					"zoi:@core/openssl",
+					-- ps, for upstream's tests (Arch Linux's checkdepends)
+					"zoi:@core/procps-ng",
 					"zoi:@core/readline",
 					"zoi:@core/rust",
 					"zoi:@core/zlib",
+					"zoi:@main/graphviz",
 				},
 			},
 		},
@@ -110,28 +116,38 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
 
+-- As Arch Linux: Ruby uses malloc_usable_size, which _FORTIFY_SOURCE=3 (in
+-- the default flags) breaks, so level 2 is used. Exported for the build and
+-- for upstream's tests, which compile extensions.
+local fortify2 = [[
+	export CFLAGS="$(printf '%s' "${CFLAGS:-}" | sed 's/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2/')"
+	export CXXFLAGS="$(printf '%s' "${CXXFLAGS:-}" | sed 's/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2/')"
+]]
+
 function build()
 	-- As Arch Linux, with YJIT (built with Rust). The RDoc/ri documentation
-	-- goes in the docs sub-package; the C API documentation is not built,
-	-- as it needs Doxygen and Graphviz.
-	cmd(
-		[[
-		cd "ruby-$VER"
-		./configure \
-			--prefix=/usr \
-			--sysconfdir=/etc \
-			--localstatedir=/var \
-			--sharedstatedir=/var/lib \
-			--libexecdir=/usr/lib/ruby \
-			--enable-shared \
-			--disable-rpath \
-			--enable-yjit \
-			--with-dbm-type=gdbm_compat
-		make
-		make rdoc
-	]],
-		opts
-	)
+	-- and the C API documentation (Doxygen, with Graphviz's graphs) go in
+	-- the docs sub-package. Built once, for both sub-packages' runs.
+	once.run("built", function()
+		cmd(
+			fortify2 .. [[
+			cd "ruby-$VER"
+			./configure \
+				--prefix=/usr \
+				--sysconfdir=/etc \
+				--localstatedir=/var \
+				--sharedstatedir=/var/lib \
+				--libexecdir=/usr/lib/ruby \
+				--enable-shared \
+				--disable-rpath \
+				--enable-yjit \
+				--with-dbm-type=gdbm_compat
+			make
+			make rdoc capi
+		]],
+			opts
+		)
+	end)
 end
 
 function package(args)
@@ -139,7 +155,7 @@ function package(args)
 		[[
 		cd "ruby-$VER"
 		if [ "$SUB" = docs ]; then
-			make DESTDIR="$ROOT" install-doc
+			make DESTDIR="$ROOT" install-doc install-capi
 		else
 			make DESTDIR="$ROOT" install-nodoc
 			install -D -m644 -t "$ROOT/usr/share/doc/ruby" ./*.md
@@ -155,13 +171,23 @@ end
 
 function test(args)
 	if args.sub == "docs" then
+		cmd(
+			[[
+			test -s "$ROOT/usr/share/doc/ruby/capi/html/index.html"
+			ls -d "$ROOT"/usr/share/ri/*/system >/dev/null
+		]],
+			opts
+		)
 		return true
 	end
-	-- The staged Ruby, with its own library directories: YJIT and the
-	-- extensions that need external libraries must have been built (Ruby
-	-- skips an extension whose library is missing).
+	-- Upstream's test suite, as Arch Linux's check() runs it (with the
+	-- same fortification level as the build). Then the staged Ruby, with
+	-- its own library directories: YJIT and the extensions that need
+	-- external libraries must have been built (Ruby skips an extension
+	-- whose library is missing).
 	cmd(
-		[[
+		fortify2 .. [[
+		make -C "ruby-$VER" check
 		lib="$ROOT/usr/lib/ruby/${VER%.*}.0"
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ruby" --disable-gems \
 			-I "$lib" -I "$lib/x86_64-linux" -e '

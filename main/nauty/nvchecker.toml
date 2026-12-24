@@ -1,0 +1,8 @@
+# Upstream releases (the download page; tarballs are named nauty2_9_3,
+# the version with underscores).
+[nauty]
+source = "regex"
+url = "https://pallini.di.uniroma1.it/"
+regex = 'nauty(\d+_\d+_\d+)\.tar\.gz'
+from_pattern = "_"
+to_pattern = "."

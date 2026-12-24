@@ -1,16 +1,22 @@
 local version = ZOI.VERSION or "1.0.30"
-local sha512 = "b14241bc499cdf353bb7fe02cea9a754b011f40ef0d0376ff8921f129f888b514d481e54c6aa380be04f655e027aaf4d6d9eba142b15758dea2e32f64af7b0c2"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"b14241bc499cdf353bb7fe02cea9a754b011f40ef0d0376ff8921f129f888b514d481e54c6aa380be04f655e027aaf4d6d9eba142b15758dea2e32f64af7b0c2"
 -- Release signing key (Tormod Volden, libusb maintainer). Arch Linux builds
 -- the git tag and lists no key; Gentoo verifies the release with the same
 -- key (sec-keys/openpgp-keys-libusb). The hash matches Gentoo's Manifest
 -- (sha512).
 local signing_key = "C68187379B23DE9EFC46651E2C80FF56C6830A0E"
 
+-- As Arch Linux builds it, with upstream's tests (moved from build() to
+-- test()).
+
 metadata({
 	name = "libusb",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Library that provides generic access to USB devices",
 	website = "https://libusb.info/",
@@ -69,48 +75,56 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libusb-" .. version
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD (which builds the git tag and so
-	-- runs autoreconf first; the release tarball ships its configure).
-	cmd(
-		[[
-		cd "libusb-$VER"
-		./configure --prefix=/usr
-		# As Arch Linux: prevent excessive overlinking due to libtool.
-		sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
-		make
-		make check
-	]],
-		opts
-	)
+	-- Arch Linux's options (Arch builds the git tag and so runs autoreconf
+	-- first; the release tarball ships its configure), and --as-needed
+	-- linking.
+	autotools.configure(src)
+	autotools.as_needed(src)
+	autotools.make(src)
 end
 
 function package()
-	cmd(
+	autotools.install(src)
+	sh.run(
 		[[
-		cd "libusb-$VER"
-		make DESTDIR="$ROOT" install
+		cd "$SRC"
 		install -vDm644 AUTHORS ChangeLog README -t "$ROOT/usr/share/doc/libusb/"
 		# Libtool archives are not shipped (as with Arch's !libtool).
 		rm -f "$ROOT"/usr/lib/libusb-1.0.la
 	]],
-		opts
+		{ SRC = src }
 	)
-
-	zlicense("libusb-" .. version .. "/COPYING")
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
+	-- Upstream's tests (the library's self tests with no device needed),
+	-- as Arch Linux runs them; then a program built against the staged
+	-- library reports the version it was built as.
+	autotools.check(src)
+	sh.run(
 		[[
-		test -e "$ROOT/usr/lib/libusb-1.0.so"
-		test -e "$ROOT/usr/lib/libusb-1.0.so.0"
+		w="$(mktemp -d "$PWD/libusb-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <stdio.h>
+#include <libusb.h>
+int main(void)
+{
+	const struct libusb_version *v = libusb_get_version();
+	printf("%u.%u.%u\n", v->major, v->minor, v->micro);
+	return 0;
+}
+C
+		gcc -I"$ROOT/usr/include/libusb-1.0" t.c -o t -L"$ROOT/usr/lib" -lusb-1.0
+		test "$(LD_LIBRARY_PATH="$ROOT/usr/lib" ./t)" = "$VER"
+		cd - >/dev/null
+		rm -rf "$w"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end

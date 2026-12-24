@@ -7,7 +7,7 @@ metadata({
 	name = "extutils-installpaths",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Build.PL install path logic made easy",
 	website = "https://metacpan.org/dist/ExtUtils-InstallPaths",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

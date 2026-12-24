@@ -1,4 +1,5 @@
 local version = ZOI.VERSION or "20250524"
+local sh = REQUIRE("sh")
 -- As Arch Linux: the root zone's key-signing keys (KSK-2017 and KSK-2024)
 -- as DNSKEY records, which Arch Linux extracts from IANA's root anchors
 -- with unbound-anchor and keeps in its packaging repository. Both files in
@@ -9,7 +10,7 @@ metadata({
 	name = "dnssec-anchors",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "DNSSEC trust anchors for the root zone",
 	website = "https://data.iana.org/root-anchors/",
 	-- Arch Linux's custom:none: the records are not eligible for copyright.
@@ -45,8 +46,6 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
-
 function prepare()
 	-- The trust anchors are kept next to this recipe.
 end
@@ -56,23 +55,21 @@ function build()
 end
 
 function package()
-	cmd(
-		[[
-		install -Dm644 "$PKGLUADIR/files/trusted-key-$VER.notkey" "$ROOT/etc/trusted-key.key"
-	]],
-		opts
+	sh.run(
+		[[install -Dm644 "$PKGLUADIR/files/trusted-key-$VER.notkey" "$ROOT/etc/trusted-key.key"]],
+		{ VER = version }
 	)
-
 	zlicense("${pkgluadir}/files/upstream-LICENSE", "LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		test -f "$ROOT/etc/trusted-key.key"
-		grep -q '^\. IN DNSKEY 257 3 8 ' "$ROOT/etc/trusted-key.key"
-	]],
-		opts
-	)
+	-- Both root key-signing keys (KSK-2017 and KSK-2024) are there, as
+	-- DNSKEY records with the SEP flag and the RSA/SHA-256 algorithm, and
+	-- nothing else.
+	sh.run([[
+		k="$ROOT/etc/trusted-key.key"
+		test "$(grep -c '^\. IN DNSKEY 257 3 8 ' "$k")" = 2
+		test "$(grep -cv '^\. IN DNSKEY 257 3 8 ' "$k")" = 0
+	]])
 	return true
 end

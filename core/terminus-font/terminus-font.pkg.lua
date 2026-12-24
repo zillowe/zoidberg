@@ -9,7 +9,7 @@ metadata({
 	name = "terminus-font",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Monospace bitmap font (console fonts)",
 	website = "https://terminus-font.sourceforge.net/",
 	-- The fonts are OFL-1.1; the GPL-2.0 conversion scripts in bin/ are

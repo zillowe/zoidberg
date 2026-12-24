@@ -7,7 +7,7 @@ metadata({
 	name = "yaml-tiny",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Read/Write YAML files with as little code as possible",
 	website = "https://metacpan.org/dist/YAML-Tiny",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

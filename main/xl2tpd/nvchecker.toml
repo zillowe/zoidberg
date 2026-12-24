@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[xl2tpd]
+source = "github"
+github = "xelerance/xl2tpd"
+use_max_tag = true
+prefix = "v"

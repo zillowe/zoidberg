@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "3.22"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "49d015a4e31b49fb64bee77bd4d5f5bf23acfcf5cf8c384092c42b925f9181bdfa6919eea9d4ba33d896f1d7ddeb86926ea62e5aa5fa69a9d072e9949d6dd805"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -60,39 +62,39 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "idna-" .. version } }
+local src = "idna-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("idna-" .. version .. "/LICENSE.md")
+	python.install(src)
+	zlicense(src .. "/LICENSE.md")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/idna-"$VER".dist-info/METADATA
+	-- The packaged version, and an internationalised domain name encoded
+	-- and decoded (IDNA 2008), an over-long label rejected.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import idna"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('idna') == sys.argv[1], version('idna')
+import idna
+assert idna.encode("bücher.example") == b"xn--bcher-kva.example"
+assert idna.decode(b"xn--bcher-kva.example") == "bücher.example"
+try:
+    idna.encode("a" * 64 + ".example")
+except idna.IDNAError:
+    pass
+else:
+    raise AssertionError("over-long label accepted")
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

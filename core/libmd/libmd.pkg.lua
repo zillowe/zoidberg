@@ -1,16 +1,20 @@
 local version = ZOI.VERSION or "1.3.0"
-local sha512 = "bc09299855fe21030fd15fcbf3981105b7c2fd1bc84ad9737a54e593236509d2f5cbef97feb7ec59cd520fbb95793f78c627b120b65b48ba4967fce4a1b47d5a"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"bc09299855fe21030fd15fcbf3981105b7c2fd1bc84ad9737a54e593236509d2f5cbef97feb7ec59cd520fbb95793f78c627b120b65b48ba4967fce4a1b47d5a"
 -- The hash matches Arch Linux's PKGBUILD and Gentoo's Manifest.
 -- Release signing key (Guillem Jover, libmd's maintainer); listed as a valid key by Arch Linux.
 local signing_keys = {
 	"4F3E74F436050C10F5696574B972BF3EA4AE57A3", -- Guillem Jover, libmd's maintainer
 }
 
+-- As Arch Linux builds it, with upstream's tests.
 metadata({
 	name = "libmd",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Message Digest functions from BSD systems",
 	website = "https://www.hadrons.org/software/libmd/",
@@ -69,39 +73,41 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "libmd-" .. version } }
+local src = "libmd-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		./configure --prefix=/usr --disable-static
-		make
-	]],
-		opts
-	)
+	autotools.configure(src, { "--disable-static" })
+	autotools.make(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		make DESTDIR="$ROOT" install
-		rm -f "$ROOT"/usr/lib/*.la
-	]],
-		opts
-	)
-	zlicense("libmd-" .. version .. "/COPYING")
+	autotools.install(src)
+	sh.run([[rm -f "$ROOT"/usr/lib/*.la]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
-		[[
-		test -e "$ROOT/usr/lib/libmd.so"
-	]],
-		opts
-	)
+	-- Upstream's tests (the digests' test vectors), as Arch Linux runs
+	-- them; then a program built against the staged library hashes "abc"
+	-- with SHA-256.
+	autotools.check(src)
+	sh.run([[
+		w="$(mktemp -d "$PWD/libmd-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <stdio.h>
+#include <sha2.h>
+int main(void)
+{
+	char out[SHA256_DIGEST_STRING_LENGTH];
+	puts(SHA256Data((const unsigned char *)"abc", 3, out));
+	return 0;
+}
+C
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -lmd
+		test "$(LD_LIBRARY_PATH="$ROOT/usr/lib" ./t)" = ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+		cd - >/dev/null
+		rm -rf "$w"
+	]])
 	return true
 end

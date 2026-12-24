@@ -9,7 +9,7 @@ metadata({
 	name = "screen",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Full-screen window manager that multiplexes a physical terminal",
 	website = "https://www.gnu.org/software/screen/",

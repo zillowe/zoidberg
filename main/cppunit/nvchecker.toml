@@ -1,0 +1,5 @@
+# Upstream releases (hosted by LibreOffice).
+[cppunit]
+source = "regex"
+url = "https://dev-www.libreoffice.org/src/"
+regex = 'cppunit-([\d.]+)\.tar\.gz'

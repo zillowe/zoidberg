@@ -1,0 +1,5 @@
+[ada]
+source = "github"
+github = "ada-url/ada"
+use_latest_release = true
+prefix = "v"

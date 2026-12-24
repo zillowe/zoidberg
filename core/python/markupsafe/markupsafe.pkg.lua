@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "3.0.4"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "032a791bdc82ddb8cb7a24ee767ae87bd996af2a7195c9272bff7affc0bb63ffe664f54c785335d917b2fa23f45c74fd3b41e51ed46c0eef7a44f005070311f1"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -58,39 +60,35 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "markupsafe-" .. version } }
+local src = "markupsafe-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("markupsafe-" .. version .. "/LICENSE.txt")
+	python.install(src)
+	zlicense(src .. "/LICENSE.txt")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/markupsafe-"$VER".dist-info/METADATA
+	-- The packaged version, its compiled speedups, and text escaped while
+	-- Markup is kept.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import markupsafe._speedups"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('markupsafe') == sys.argv[1], version('markupsafe')
+from markupsafe import Markup, escape
+import markupsafe._speedups
+assert escape("<a href='x'>") == "&lt;a href=&#39;x&#39;&gt;"
+assert escape(Markup("<b>")) == "<b>"
+assert Markup("<p>{}</p>").format("<i>") == "<p>&lt;i&gt;</p>"
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

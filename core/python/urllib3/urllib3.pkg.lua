@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2.8.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "9c89af41d908f60023ca6c9fcf47e75e4f0e1dc7dec0a77d2c2bec89418c2af3bc3cbb94d171bb38c3f26480dd39bd1f6f91872464e624411c05bfaa213df1a6"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -56,39 +58,44 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "urllib3-" .. version } }
+local src = "urllib3-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("urllib3-" .. version .. "/LICENSE.txt")
+	python.install(src)
+	zlicense(src .. "/LICENSE.txt")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/urllib3-"$VER".dist-info/METADATA
+	-- The packaged version, and a GET to an HTTP server on the loopback
+	-- interface through a connection pool.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import urllib3"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('urllib3') == sys.argv[1], version('urllib3')
+import http.server, threading
+import urllib3
+class H(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Length", "3")
+        self.end_headers()
+        self.wfile.write(b"zoi")
+    def log_message(self, *a): pass
+srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+r = urllib3.PoolManager().request("GET", f"http://127.0.0.1:{srv.server_port}/", timeout=10)
+assert r.status == 200 and r.data == b"zoi"
+srv.shutdown()
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

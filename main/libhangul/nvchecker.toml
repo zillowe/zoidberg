@@ -1,0 +1,6 @@
+# Upstream releases (GitHub, tags libhangul-<version>).
+[libhangul]
+source = "github"
+github = "libhangul/libhangul"
+use_latest_release = true
+prefix = "libhangul-"

@@ -7,7 +7,7 @@ metadata({
 	name = "http-negotiate",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Choose a variant to serve",
 	website = "https://metacpan.org/dist/HTTP-Negotiate",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

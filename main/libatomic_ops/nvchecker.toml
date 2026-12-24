@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags vX.Y.Z).
+[libatomic_ops]
+source = "github"
+github = "bdwgc/libatomic_ops"
+use_max_tag = true
+prefix = "v"

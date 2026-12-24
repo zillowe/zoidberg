@@ -94,9 +94,30 @@ function package()
 end
 
 function test()
+	-- Arch Linux runs make check, which builds and runs the examples of
+	-- every target language installed (too long for the CI job). The
+	-- staged swig, with its staged library, generates the Python and Lua
+	-- wrappers for an interface of its own (no compiler needed).
 	cmd(
 		[[
-		"$ROOT/usr/bin/swig" -version | grep -F "$VER"
+		S="$ROOT/usr/bin/swig"
+		"$S" -version | grep -qF "$VER"
+		export SWIG_LIB="$ROOT/usr/share/swig/$VER"
+		test -f "$SWIG_LIB/swig.swg"
+		w="$(mktemp -d "$PWD/swig-test.XXXXXX")"
+		cat > "$w/zoi.i" <<'I'
+%module zoi
+%{
+int revision(int base) { return base + 1; }
+%}
+int revision(int base);
+I
+		"$S" -python -o "$w/zoi_wrap.c" "$w/zoi.i"
+		grep -q '_wrap_revision' "$w/zoi_wrap.c"
+		grep -q 'def revision' "$w/zoi.py"
+		"$S" -lua -o "$w/zoi_lua.c" "$w/zoi.i"
+		grep -q 'luaopen_zoi' "$w/zoi_lua.c"
+		rm -rf "$w"
 	]],
 		opts
 	)

@@ -1,4 +1,5 @@
 local version = ZOI.VERSION or "4.5.1"
+local sh = REQUIRE("sh")
 -- Upstream signs a SHA-256 list of the release files rather than each file;
 -- the recipe checks that signature, the tarball against the list, and both
 -- pinned hashes.
@@ -9,11 +10,18 @@ local sums_sha512 = "40794f910ded0a5e615ca61e42e052a13036b8751e91da2922b78f4f9bd
 -- valid key by Arch Linux.
 local signing_key = "CBA23971357C2E6590D9EFD3EC8FEF3A7BFB4EDA"
 
+-- As Arch Linux builds it: the system's libraries and Sphinx-built manual
+-- pages and HTML manual, without the Qt GUI: cmake-gui is built from this
+-- source by @main/kde/cmake-gui (qt6-base builds with CMake, so building
+-- it here would be a build cycle). CMake's own test suite runs as Rocky
+-- Linux runs it. Rocky's one patch (FindRuby's vendor paths for Red Hat's
+-- Ruby) is not needed.
+
 metadata({
 	name = "cmake",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A cross-platform open-source make system",
 	website = "https://cmake.org/",
@@ -70,6 +78,8 @@ dependencies({
 					"zoi:@core/libuv",
 					"zoi:@core/make",
 					"zoi:@core/ncurses",
+					-- the Ninja generator's tests
+					"zoi:@core/ninja",
 					"zoi:@core/nlohmann-json",
 					"zoi:@core/python/sphinx",
 					"zoi:@core/rhash",
@@ -100,28 +110,25 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "cmake-" .. version
 
 function prepare()
 	-- The pinned tarball is also the one the signed list names.
-	cmd(
+	sh.run(
 		[[
 		grep -E "  cmake-$VER\.tar\.gz$" "cmake-$VER-SHA-256.txt" | sha256sum -c -
 		rm "cmake-$VER.tar.gz"
 	]],
-		opts
+		{ VER = version }
 	)
 end
 
 function build()
-	-- With the system's libraries and Sphinx-built manuals, as Arch Linux
-	-- builds it, without the Qt GUI (cmake-gui). cmake-mode.el is installed
-	-- uncompiled; Emacs compiles it when needed.
-	cmd(
+	-- cmake-mode.el is installed uncompiled; Emacs compiles it when needed
+	-- (Arch Linux byte-compiles it).
+	sh.run(
 		[[
-		cd "cmake-$VER"
+		cd "$SRC"
 		./bootstrap \
 			--prefix=/usr \
 			--mandir=/share/man \
@@ -131,32 +138,55 @@ function build()
 			--sphinx-html \
 			--system-libs \
 			--parallel="$(nproc)"
-		make
+		make -j"$(nproc)"
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
 function package()
-	cmd(
-		[[
-		cd "cmake-$VER"
-		make DESTDIR="$ROOT" install
-		rm -rf "$ROOT/usr/share/doc/cmake/html/_sources"
-	]],
-		opts
-	)
-	zlicense("cmake-" .. version .. "/LICENSE.rst")
-	zlicense("cmake-" .. version .. "/Utilities/cmrapidhash/LICENSE", "LICENSE.rapidhash")
+	sh.run([[make -C "$SRC" DESTDIR="$ROOT" install]], { SRC = src })
+	-- The HTML manual's reStructuredText sources, as Arch Linux.
+	sh.run([[rm -r "$ROOT/usr/share/doc/cmake/html/_sources"]])
+	zlicense(src .. "/LICENSE.rst")
+	zlicense(src .. "/Utilities/cmrapidhash/LICENSE", "LICENSE.rapidhash")
 end
 
 function test()
-	cmd(
+	-- CMake's test suite, as Rocky Linux runs it, without the tests Rocky
+	-- leaves out: CTestTestUpload uploads to a server on the network, and
+	-- CustomCommand and RunCMake.PositionIndependentCode fail when the
+	-- build's flags add hardening (PIE and the like) to the test projects.
+	-- The CPack RPM tests need rpmbuild, which is not here, and skip
+	-- themselves. Then the staged cmake configures and builds a project.
+	sh.run(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/cmake" --version | grep -F "$VER"
-		test -f "$ROOT/usr/share/man/man1/cmake.1"
+		cd "$SRC"
+		bin/ctest -j"$(nproc)" --output-on-failure \
+			-E 'CTestTestUpload|CustomCommand|RunCMake\.PositionIndependentCode'
 	]],
-		opts
+		{ SRC = src }
+	)
+	sh.run(
+		[[
+		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		cmake="$ROOT/usr/bin/cmake"
+		"$cmake" --version | grep -F "$VER"
+		test -f "$ROOT/usr/share/man/man1/cmake.1"
+		w="$(mktemp -d "$PWD/cmake-test.XXXXXX")"
+		mkdir "$w/src"
+		cat > "$w/src/CMakeLists.txt" <<'CM'
+cmake_minimum_required(VERSION 3.20)
+project(hello C)
+add_executable(hello hello.c)
+CM
+		printf '#include <stdio.h>\nint main(void) { puts("hello from cmake"); return 0; }\n' > "$w/src/hello.c"
+		"$cmake" -S "$w/src" -B "$w/build" -G "Unix Makefiles"
+		"$cmake" --build "$w/build"
+		test "$("$w/build/hello")" = "hello from cmake"
+		rm -rf "$w"
+	]],
+		{ VER = version }
 	)
 	return true
 end

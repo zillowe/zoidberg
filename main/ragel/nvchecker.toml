@@ -1,0 +1,5 @@
+# Upstream releases (colm.net); held at the 6.x series (7.x needs colm).
+[ragel]
+source = "regex"
+url = "https://www.colm.net/files/ragel/"
+regex = "ragel-(6\\.[\\d.]+)\\.tar\\.gz"

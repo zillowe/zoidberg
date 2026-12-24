@@ -7,7 +7,7 @@ metadata({
 	name = "libwww",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "The World-Wide Web library for Perl",
 	website = "https://metacpan.org/dist/libwww-perl",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

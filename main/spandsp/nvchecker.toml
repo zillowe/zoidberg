@@ -1,0 +1,6 @@
+# Debian's repackaged releases (the tarball this recipe builds). The
+# FreeSWITCH fork's 3.x tags (what Arch Linux builds) publish no tarball.
+[spandsp]
+source = "regex"
+url = "https://deb.debian.org/debian/pool/main/s/spandsp/"
+regex = 'spandsp_([\d.]+)\+dfsg\.orig\.tar\.xz'

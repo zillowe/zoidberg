@@ -1,0 +1,5 @@
+# Upstream releases (upstream's directory is http only; Debian follows it).
+[catdoc]
+source = "regex"
+url = "https://deb.debian.org/debian/pool/main/c/catdoc/"
+regex = 'catdoc_([\d.]+)\.orig\.tar\.gz'

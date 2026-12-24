@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "3.3.2"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "0815c21cf77bd3b9b7fe858ada197a023b0e401b6389bbdf55c193d776ede8d649e2d0f8f3d687518daa57c07d3ac7c68f4f3857150fed081a6c53582642dfa1"
 -- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest.
 
@@ -64,44 +66,48 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "cython-" .. version } }
+local src = "cython-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-		# As Arch Linux: also as cython3, cythonize3 and cygdb3.
+	python.install(src)
+	-- As Arch Linux: also as cython3, cythonize3 and cygdb3.
+	sh.run([[
 		for f in cygdb cython cythonize; do
 			mv "$ROOT/usr/bin/$f" "$ROOT/usr/bin/${f}3"
 			ln -s "${f}3" "$ROOT/usr/bin/$f"
 		done
-	]],
-		opts
-	)
-	zlicense("cython-" .. version .. "/LICENSE.txt")
+	]])
+	zlicense(src .. "/LICENSE.txt")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/cython-"$VER".dist-info/METADATA
+	-- The packaged version, its commands and their 3-suffixed names, and a
+	-- .pyx module translated to C (no C compiler needed).
+	sh.run(
+		[=[
+		for f in cygdb cython cythonize; do
+			test -x "$ROOT/usr/bin/${f}3" && test -L "$ROOT/usr/bin/$f"
+		done
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import Cython"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('cython') == sys.argv[1], version('cython')
+import os, subprocess, tempfile
+import Cython
+d = tempfile.mkdtemp()
+pyx = os.path.join(d, "zoi.pyx")
+open(pyx, "w").write("def double(int x):\n    return 2 * x\n")
+subprocess.run([sys.executable, "-m", "cython", "-3", pyx], check=True)
+c = open(os.path.join(d, "zoi.c")).read()
+assert "PyInit_zoi" in c
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

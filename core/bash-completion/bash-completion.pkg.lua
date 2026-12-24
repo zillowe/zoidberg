@@ -1,12 +1,22 @@
 local version = ZOI.VERSION or "2.19.0"
--- The release is not signed. The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
-local sha512 = "d9150bf6755ec4b62e7ec50cdf19ab5ecca3d242a7374909a024dec364b4d2986b3855b9f40f431bbbbd84eaddf979d4ffe7a1cacf7e654801ea6043d7503ddd"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+-- The release is not signed. The hash matches Gentoo's Manifest, Alpine
+-- Linux's APKBUILD and Arch Linux's b2sums.
+local sha512 =
+	"d9150bf6755ec4b62e7ec50cdf19ab5ecca3d242a7374909a024dec364b4d2986b3855b9f40f431bbbbd84eaddf979d4ffe7a1cacf7e654801ea6043d7503ddd"
+
+-- As Arch Linux builds it: loaded by /etc/bash.bashrc (bash's files/), not
+-- from /etc/profile.d, so other shells reading profile.d do not load it.
+-- Rocky Linux's removals of completions other packages ship are not needed
+-- since 2.18: bash-completion's own are in completions-core and
+-- completions-fallback, which a package's own completions/ file overrides.
 
 metadata({
 	name = "bash-completion",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "3",
 	description = "Programmable completion functions for bash",
 	website = "https://github.com/scop/bash-completion",
 	license = "GPL-2.0-only",
@@ -38,6 +48,8 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- the checks, and test()
+					"zoi:@core/bash",
 					"zoi:@core/make",
 				},
 			},
@@ -48,42 +60,66 @@ dependencies({
 			"zoi:@core/bash",
 		},
 	},
+	-- The pytest suite's harness (test/requirements.txt, without the
+	-- optional pytest-xdist).
+	test = {
+		required = {
+			"zoi:@core/python/pexpect",
+			"zoi:@core/python/pytest",
+		},
+	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "bash-completion-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "bash-completion-$VER"
-		./configure --prefix=/usr --sysconfdir=/etc
-		make
-	]],
-		opts
-	)
+	-- Serially, as Arch Linux (options=(!makeflags)): the completion
+	-- symlinks are made in the same directories in parallel steps.
+	autotools.configure(src, { "--sysconfdir=/etc" })
+	autotools.make(src, { "-j1" })
 end
 
 function package()
-	cmd(
-		[[
-		cd "bash-completion-$VER"
-		make DESTDIR="$ROOT" install
-		# Loaded by bash itself (/etc/bash.bashrc), as Arch Linux does.
-		rm "$ROOT/etc/profile.d/bash_completion.sh"
-	]],
-		opts
-	)
-	zlicense("bash-completion-" .. version .. "/COPYING")
+	autotools.install(src)
+	sh.run([[rm "$ROOT/etc/profile.d/bash_completion.sh"; rmdir "$ROOT/etc/profile.d"]])
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
+	-- Upstream's checks that need no test harness: bash parses every
+	-- completion file (as Rocky Linux runs them). Then, beyond Arch Linux
+	-- (which runs no tests), the framework's unit tests from upstream's
+	-- pytest suite (test/t/unit, driving bash through pexpect); the rest of
+	-- the suite completes hundreds of programs and is meant for upstream's
+	-- CI containers. Then the staged framework loads tar's completion on
+	-- demand and completes an option with it.
+	autotools.check(src)
+	sh.run(
 		[[
-		test -f "$ROOT/usr/share/bash-completion/bash_completion"
+		export HOME="$PWD/bc-home"
+		mkdir -p "$HOME"
+		cd "$SRC/test"
+		python3 -m pytest -p no:cacheprovider t/unit
 	]],
-		opts
+		{ SRC = src }
 	)
+	sh.run([[
+		export HOME="$PWD/bc-home"
+		mkdir -p "$HOME"
+		bash --norc --noprofile -c '
+			. "$1/usr/share/bash-completion/bash_completion"
+			_comp_load tar
+			spec=$(complete -p tar)
+			fn=${spec#*-F }
+			fn=${fn%% *}
+			COMP_WORDS=(tar --creat)
+			COMP_CWORD=1
+			COMP_LINE="tar --creat"
+			COMP_POINT=${#COMP_LINE}
+			"$fn" tar --creat tar
+			test "${COMPREPLY[*]}" = --create
+		' _ "$ROOT"
+		test -f "$ROOT/usr/share/pkgconfig/bash-completion.pc"
+	]])
 	return true
 end

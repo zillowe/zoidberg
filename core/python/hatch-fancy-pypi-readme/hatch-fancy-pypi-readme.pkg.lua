@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "25.1.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "04b930498dc707cd66009354c30185c121f2eb056534eacf290eabfe6aabf21d9f766e0d453ec6be6648380e37a7e18c632a7198375209e76995db162a698fe4"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -61,37 +63,43 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "hatch_fancy_pypi_readme-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "hatch_fancy_pypi_readme-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "hatch_fancy_pypi_readme-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("hatch_fancy_pypi_readme-" .. version .. "/LICENSE.txt")
+	python.install(src)
+	zlicense(src .. "/LICENSE.txt")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/hatch_fancy_pypi_readme-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and hatchling building a package whose readme the
+	-- plugin assembles from a fragment.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('hatch-fancy-pypi-readme') == sys.argv[1], version('hatch-fancy-pypi-readme')
+import os, tempfile, zipfile
+d = tempfile.mkdtemp()
+open(os.path.join(d, "pyproject.toml"), "w").write(
+    '[project]\nname = "zoitest"\nversion = "1.0"\ndynamic = ["readme"]\n'
+    '[tool.hatch.metadata.hooks.fancy-pypi-readme]\ncontent-type = "text/markdown"\n'
+    '[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]\ntext = "Zoidberg fragment"\n')
+os.makedirs(os.path.join(d, "zoitest"))
+open(os.path.join(d, "zoitest", "__init__.py"), "w").close()
+os.chdir(d)
+from hatchling.build import build_wheel
+whl = zipfile.ZipFile(os.path.join(d, "dist", build_wheel(os.path.join(d, "dist"))))
+meta = whl.read("zoitest-1.0.dist-info/METADATA").decode()
+assert "Zoidberg fragment" in meta and "text/markdown" in meta, meta
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

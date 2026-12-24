@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "1.6.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "6d1a0704a8888cc3ad5728b9c47803248e4d393eeabfde0b6a338b5cacf69ee927b618d696a8e7f491cc596771d63868b490782e2775867ef98e9bc452b36d05"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -60,39 +62,51 @@ dependencies({
 			"zoi:@core/python/pyproject-hooks",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/packaging",
+			"zoi:@core/python/pyproject-hooks",
+		},
+	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "build-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "build-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "build-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("build-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/build-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and a wheel built for a small flit_core project
+	-- (without isolation, with the system's flit_core).
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('build') == sys.argv[1], version('build')
+import os, tempfile, zipfile
+from build import ProjectBuilder
+d = tempfile.mkdtemp()
+open(os.path.join(d, "pyproject.toml"), "w").write(
+    '[build-system]\nrequires = ["flit_core"]\nbuild-backend = "flit_core.buildapi"\n'
+    '[project]\nname = "zoitest"\nversion = "1.0"\ndescription = "test"\n')
+open(os.path.join(d, "zoitest.py"), "w").write("VALUE = 42\n")
+b = ProjectBuilder(d)
+assert b.build_system_requires == {"flit_core"}, b.build_system_requires
+whl = b.build("wheel", os.path.join(d, "dist"))
+assert "zoitest.py" in zipfile.ZipFile(whl).namelist()
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

@@ -1,5 +1,8 @@
 local version = ZOI.VERSION or "2.10.4"
-local sha512 = "43546027fb3269d9641bac0d2c5ea50d70e23494e9c00fa77d1404b3e17da9ce5f6a6fb03e84534a4915cf54bbf3c9723d9360cf25ba8abb70d837f7fa9052ab"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"43546027fb3269d9641bac0d2c5ea50d70e23494e9c00fa77d1404b3e17da9ce5f6a6fb03e84534a4915cf54bbf3c9723d9360cf25ba8abb70d837f7fa9052ab"
 -- The hash matches Gentoo's Manifest (sha512). Arch Linux builds the
 -- .tar.gz of the same release; upstream signs both, and the .tar.xz is
 -- smaller.
@@ -7,11 +10,16 @@ local sha512 = "43546027fb3269d9641bac0d2c5ea50d70e23494e9c00fa77d1404b3e17da9ce
 -- validpgpkeys.
 local signing_key = "FCE0F8C65F5B2972C2EB55E2350D0B0705E9C3CB"
 
+-- As Arch Linux builds it: no Python bindings, the small word list as the
+-- default dictionary, and upstream's checks. Rocky Linux (2.9.11) also
+-- ships the full word list as cracklib-dicts and carries patches for 2.9;
+-- they are not taken.
+
 metadata({
 	name = "cracklib",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Password Checking Library",
 	website = "https://github.com/cracklib/cracklib",
@@ -63,7 +71,10 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- the checks pack dictionaries compressed each way
+					"zoi:@core/bzip2",
 					"zoi:@core/gcc",
+					"zoi:@core/gzip",
 					"zoi:@core/make",
 					"zoi:@core/tar",
 					"zoi:@core/xz",
@@ -80,24 +91,11 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "cracklib-" .. version
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD (the Python bindings are not
-	-- built).
-	cmd(
-		[[
-		cd "cracklib-$VER"
-		./configure \
-			--prefix=/usr \
-			--sbindir=/usr/bin \
-			--without-python
-		make -j"$(nproc)"
-	]],
-		opts
-	)
+	autotools.configure(src, { "--sbindir=/usr/bin", "--without-python" })
+	autotools.make(src)
 end
 
 function package()
@@ -105,35 +103,49 @@ function package()
 	-- the default dictionary built from it with the freshly built tools.
 	-- Without libtool archives and static libraries (makepkg's !libtool
 	-- and !staticlibs).
-	cmd(
+	autotools.install(src)
+	sh.run(
 		[[
-		cd "cracklib-$VER"
-		make DESTDIR="$ROOT" install
 		find "$ROOT/usr/lib" \( -name '*.la' -o -name '*.a' \) -delete
-
 		mkdir -p "$ROOT/usr/share/dict"
 		ln -sf /usr/share/cracklib/cracklib-small "$ROOT/usr/share/dict/cracklib-small"
-		sh ./util/cracklib-format dicts/cracklib-small \
-			| sh ./util/cracklib-packer "$ROOT/usr/share/cracklib/pw_dict"
+		cd "$SRC"
+		sh ./util/cracklib-format dicts/cracklib-small |
+			sh ./util/cracklib-packer "$ROOT/usr/share/cracklib/pw_dict"
 	]],
-		opts
+		{ SRC = src }
 	)
-
-	local src = "cracklib-" .. version
 	zlicense(src .. "/COPYING.LIB")
 	zlicense(src .. "/README-LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		test -L "$ROOT/usr/lib/libcrack.so"
-		test -f "$ROOT/usr/include/crack.h"
+	-- Upstream's checks, as Arch Linux runs them (dictionaries packed
+	-- plain and compressed, and in both byte orders, read back alike);
+	-- then a program built
+	-- against the staged library and dictionary rejects a dictionary word
+	-- and accepts a random password.
+	autotools.check(src)
+	sh.run([[
 		test -s "$ROOT/usr/share/cracklib/pw_dict.pwd"
 		test -s "$ROOT/usr/share/cracklib/pw_dict.pwi"
-		test -x "$ROOT/usr/bin/cracklib-check"
-	]],
-		opts
-	)
+		w="$(mktemp -d "$PWD/cracklib-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <stdio.h>
+#include <crack.h>
+int main(int argc, char **argv)
+{
+	const char *weak = FascistCheck("password", argv[1]);
+	const char *strong = FascistCheck("x7#Lq!9vRz2@kT", argv[1]);
+	printf("password: %s\n", weak ? weak : "OK");
+	return weak != NULL && strong == NULL ? 0 : 1;
+}
+C
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -lcrack
+		LD_LIBRARY_PATH="$ROOT/usr/lib" ./t "$ROOT/usr/share/cracklib/pw_dict"
+		cd - >/dev/null
+		rm -rf "$w"
+	]])
 	return true
 end

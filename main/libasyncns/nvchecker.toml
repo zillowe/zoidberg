@@ -1,0 +1,5 @@
+# Upstream release tarballs (the last one, 0.8, is from 2008).
+[libasyncns]
+source = "regex"
+url = "https://0pointer.de/lennart/projects/libasyncns/"
+regex = 'libasyncns-([\d.]+)\.tar\.gz'

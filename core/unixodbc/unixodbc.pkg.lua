@@ -135,11 +135,14 @@ function package()
 end
 
 function test()
-	-- The staged library, not one the build host may have installed.
+	-- Upstream's tests, as Arch Linux's check() runs them; then the staged
+	-- library and tools, not ones the build host may have installed.
 	cmd(
 		[[
+		make -C "unixODBC-$VER" -k check
 		test -L "$ROOT/usr/lib/libodbc.so"
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/odbc_config" --version | grep -qx "$VER"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/odbcinst" -j | grep -q "unixODBC $VER"
 	]],
 		opts
 	)

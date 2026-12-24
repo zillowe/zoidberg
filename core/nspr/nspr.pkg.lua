@@ -134,10 +134,16 @@ function package()
 end
 
 function test()
+	-- Upstream's test programs, built and run as Arch Linux's build() and
+	-- check() do (runtests.sh leaves out the ones that need the network or
+	-- fail on CI machines); then the staged files.
 	cmd(
 		[[
+		make -C "nspr-$VER/nspr/pr/tests"
+		make -C "nspr-$VER/nspr/pr/tests" runtests
 		test -f "$ROOT/usr/lib/libnspr4.so"
 		test -f "$ROOT/usr/include/nspr/prinit.h"
+		test -L "$ROOT/usr/lib/pkgconfig/mozilla-nspr.pc"
 		"$ROOT/usr/bin/nspr-config" --version | grep -qx "$VER"
 	]],
 		opts

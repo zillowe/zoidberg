@@ -1,0 +1,3 @@
+[ruby-concurrent-ruby]
+source = "gems"
+gems = "concurrent-ruby"

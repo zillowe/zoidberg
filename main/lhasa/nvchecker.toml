@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[lhasa]
+source = "github"
+github = "fragglet/lhasa"
+use_latest_release = true
+prefix = "v"

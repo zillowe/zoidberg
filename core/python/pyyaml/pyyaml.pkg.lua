@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "6.0.5"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "b8e95c16aa8071e7a8da139835b6ea4b16bff9ed2f6134b6b959435699f2e198354c37645da18616c15719b3c96542e3aa367958f02c278e80ef4a8de1c884bc"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -62,39 +64,34 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "pyyaml-" .. version } }
+local src = "pyyaml-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("pyyaml-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/pyyaml-"$VER".dist-info/METADATA
+	-- The packaged version, and YAML loaded and dumped through the libyaml
+	-- bindings (CSafeLoader, CSafeDumper).
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import yaml._yaml"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('pyyaml') == sys.argv[1], version('pyyaml')
+import yaml
+data = yaml.load("zoi:\n  version: 1.36\n  tags: [a, b]\n", Loader=yaml.CSafeLoader)
+assert data == {"zoi": {"version": 1.36, "tags": ["a", "b"]}}, data
+assert yaml.load(yaml.dump(data, Dumper=yaml.CSafeDumper), Loader=yaml.CSafeLoader) == data
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

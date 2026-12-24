@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags lcmsX.Y).
+[lcms2]
+source = "github"
+github = "mm2/Little-CMS"
+use_latest_release = true
+prefix = "lcms"

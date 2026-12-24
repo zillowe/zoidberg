@@ -93,9 +93,22 @@ function package()
 end
 
 function test()
+	-- Upstream's tests, as Arch Linux's check() runs them (serially); then
+	-- the staged patchelf reads a copy of a program's interpreter and
+	-- needed libraries, and sets and reads back a RUNPATH.
 	cmd(
 		[[
-		"$ROOT/usr/bin/patchelf" --version | grep -F "$VER"
+		make -C "patchelf-$VER/tests" -j1 check
+		P="$ROOT/usr/bin/patchelf"
+		"$P" --version | grep -qF "$VER"
+		w="$(mktemp -d "$PWD/patchelf-test.XXXXXX")"
+		cp "$P" "$w/prog"
+		"$P" --print-interpreter "$w/prog" | grep -q 'ld-linux-x86-64.so.2$'
+		"$P" --print-needed "$w/prog" | grep -qx 'libc.so.6'
+		"$P" --set-rpath '$ORIGIN/../lib/zoi' "$w/prog"
+		test "$("$P" --print-rpath "$w/prog")" = '$ORIGIN/../lib/zoi'
+		"$w/prog" --version >/dev/null
+		rm -rf "$w"
 	]],
 		opts
 	)

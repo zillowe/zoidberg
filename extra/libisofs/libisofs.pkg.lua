@@ -59,7 +59,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/acl",
+					"zoi:@core/acl:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/zlib",
@@ -69,7 +69,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/acl",
+			"zoi:@core/acl:libs",
 			"zoi:@core/glibc",
 			"zoi:@core/zlib",
 		},

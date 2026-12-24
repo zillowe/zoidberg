@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "84.2.1"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "9e4c9a9ec45c69abe6f8953b6c6490eb1ffe2aea9a666beab45bdd7d5e2acbb2dbfddf6d7797c01c3e5a47b10bee519c029587fb45000ebb5c5b72468498ef0b"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -67,37 +69,39 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "setuptools-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "setuptools-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "setuptools-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("setuptools-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/setuptools-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and its PEP 517 backend building a wheel for a
+	-- small project.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('setuptools') == sys.argv[1], version('setuptools')
+import os, tempfile, zipfile
+d = tempfile.mkdtemp()
+open(os.path.join(d, "pyproject.toml"), "w").write(
+    '[project]\nname = "zoitest"\nversion = "1.0"\n[tool.setuptools]\npy-modules = ["zoitest"]\n')
+open(os.path.join(d, "zoitest.py"), "w").write("VALUE = 42\n")
+os.chdir(d)
+from setuptools import build_meta
+whl = build_meta.build_wheel(os.path.join(d, "dist"))
+assert "zoitest.py" in zipfile.ZipFile(os.path.join(d, "dist", whl)).namelist()
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2.21.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "c2d2e48556be345378004463d8f0f357b6b0652a6af0f33fa255b9f749f7ab42e4bdde0fd6870619bfe225b83d13dbb1cb891c989cf43d12a2cdaf6f89ab8279"
 -- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest.
 
@@ -60,39 +62,34 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "pygments-" .. version } }
+local src = "pygments-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("pygments-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/pygments-"$VER".dist-info/METADATA
+	-- The packaged version, and Python source highlighted to HTML.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import pygments"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('pygments') == sys.argv[1], version('pygments')
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import get_lexer_by_name
+html = highlight("def zoi():\n    return 42\n", get_lexer_by_name("python"), HtmlFormatter())
+assert '<span class="k">def</span>' in html, html
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

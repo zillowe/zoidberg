@@ -1,5 +1,7 @@
-local version = ZOI.VERSION or "0.7.0"
-local sha512 = "34c395dfb553d3f44477de18694edcaccc74f5427218256f7b87278f3bb52eaf0d53a2a1bfee83b5325a768e7c216389c79c2305795c66c4310f4cfafca1ebe8"
+local version = ZOI.VERSION or "0.8.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
+local sha512 = "215a513686c29591eb93c2a4ac9e1101ce5e29da222874723e548c173d24d616e20bf4f35fa56798ba2b9100d35d89a54d3a85a5354098085644bbe2d3c2ee06"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
 
@@ -53,39 +55,43 @@ dependencies({
 			"zoi:@core/python/markdown-it-py",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/markdown-it-py",
+		},
+	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "mdit_py_plugins-" .. version } }
+local src = "mdit_py_plugins-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("mdit_py_plugins-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/mdit_py_plugins-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and markdown-it-py rendering footnotes through
+	-- its footnote plugin.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('mdit-py-plugins') == sys.argv[1], version('mdit-py-plugins')
+from markdown_it import MarkdownIt
+from mdit_py_plugins.footnote import footnote_plugin
+html = MarkdownIt().use(footnote_plugin).render("Zoi[^1]\n\n[^1]: A note.\n")
+assert 'class="footnote' in html and "A note." in html, html
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

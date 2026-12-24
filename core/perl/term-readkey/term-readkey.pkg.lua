@@ -7,7 +7,7 @@ metadata({
 	name = "term-readkey",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Change terminal modes, and perform non-blocking reads",
 	website = "https://metacpan.org/dist/TermReadKey",

@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2.0.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "a71f8a25f1ab4b8cec9a2bf6a1fafbf19ee7211cb428b2cfa6d5e37c89d9ba4311e809621fcdaf3b94706d03334359d675eff16d4a6c2b32b4f20430a98544db"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -54,39 +56,37 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "sphinxcontrib_serializinghtml-" .. version } }
+local src = "sphinxcontrib_serializinghtml-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("sphinxcontrib_serializinghtml-" .. version .. "/LICENCE.rst")
+	python.install(src)
+	zlicense(src .. "/LICENCE.rst")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/sphinxcontrib_serializinghtml-"$VER".dist-info/METADATA
+	-- The packaged version, and the extension installed in the sphinxcontrib
+	-- namespace. Sphinx depends on it, so it may be missing here: setup() is
+	-- only called when Sphinx can be imported.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import sphinxcontrib.serializinghtml"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('sphinxcontrib-serializinghtml') == sys.argv[1], version('sphinxcontrib-serializinghtml')
+import importlib.util, os
+s = importlib.util.find_spec("sphinxcontrib.serializinghtml")
+assert s is not None and os.path.isfile(s.origin), s
+if importlib.util.find_spec("sphinx"):
+    import sphinxcontrib.serializinghtml as m
+    assert callable(m.setup)
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

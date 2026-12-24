@@ -1,0 +1,9 @@
+#
+# /etc/zsh/zshrc: read by every interactive zsh, before ~/.zshrc.
+#
+
+# A missing command names the package that provides it, and offers to
+# install it (Zoi's command-not-found handler).
+if [[ -r /usr/share/zoi/command-not-found.zsh ]]; then
+  . /usr/share/zoi/command-not-found.zsh
+fi

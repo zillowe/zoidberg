@@ -155,9 +155,11 @@ function package()
 end
 
 function test()
-	-- The staged library, not one the build host may have installed.
+	-- Upstream's test suite (8-, 16- and 32-bit libraries, JIT), as Arch
+	-- Linux's check() runs it, serially; then the staged pcregrep.
 	cmd(
 		[[
+		make -C "pcre-$VER" -j1 check
 		printf 'hello world\n' \
 			| LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/pcregrep" -o 'w\w+' \
 			| grep -qx world

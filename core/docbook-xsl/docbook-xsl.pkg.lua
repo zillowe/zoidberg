@@ -1,4 +1,5 @@
 local version = ZOI.VERSION or "1.79.2"
+local sh = REQUIRE("sh")
 -- The namespaced and the non-namespaced stylesheets, as Arch Linux ships
 -- them. Upstream does not sign them; the hashes match Alpine Linux's
 -- APKBUILD, and their sha256 Arch Linux's PKGBUILD.
@@ -56,6 +57,8 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/patch",
+					-- test() runs a stylesheet with xsltproc
+					"zoi:@core/libxslt",
 				},
 			},
 		},
@@ -133,12 +136,28 @@ function package()
 end
 
 function test()
-	cmd(
+	-- The staged manual-page stylesheet (the non-namespaced one, for a
+	-- DocBook 4 document) turns a reference entry into a manual page,
+	-- without the network.
+	sh.run(
 		[[
-		test -f "$ROOT/usr/share/xml/docbook/xsl-stylesheets-$VER/manpages/docbook.xsl"
-		test -f "$ROOT/usr/share/xml/docbook/xsl-stylesheets-$VER-nons/manpages/docbook.xsl"
+		xsl="$ROOT/usr/share/xml/docbook/xsl-stylesheets-$VER"
+		test -f "$xsl/manpages/docbook.xsl"
+		w="$(mktemp -d "$PWD/docbook-xsl-test.XXXXXX")"
+		cat > "$w/zoi.xml" <<'XML'
+<?xml version="1.0"?>
+<refentry id="zoi">
+  <refmeta><refentrytitle>zoi-test</refentrytitle><manvolnum>1</manvolnum></refmeta>
+  <refnamediv><refname>zoi-test</refname><refpurpose>check the stylesheets</refpurpose></refnamediv>
+  <refsect1><title>Description</title><para>Zoi checks its stylesheets.</para></refsect1>
+</refentry>
+XML
+		xsltproc --nonet -o "$w/" "$xsl-nons/manpages/docbook.xsl" "$w/zoi.xml"
+		grep -q '^\.TH "ZOI\\-TEST" "1"' "$w/zoi-test.1"
+		grep -q 'Zoi checks its stylesheets' "$w/zoi-test.1"
+		rm -rf "$w"
 	]],
-		{ check = true, env = { VER = version } }
+		{ VER = version }
 	)
 	return true
 end

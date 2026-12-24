@@ -8,7 +8,7 @@ metadata({
 	name = "os-prober",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Utility to detect other OSes on a set of drives",
 	website = "https://joeyh.name/code/os-prober/",

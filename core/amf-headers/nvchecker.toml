@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[amf-headers]
+source = "github"
+github = "GPUOpen-LibrariesAndSDKs/AMF"
+use_latest_release = true
+prefix = "v"

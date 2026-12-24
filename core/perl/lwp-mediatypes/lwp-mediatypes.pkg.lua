@@ -7,7 +7,7 @@ metadata({
 	name = "lwp-mediatypes",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Guess media type for a file or a URL",
 	website = "https://metacpan.org/dist/LWP-MediaTypes",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

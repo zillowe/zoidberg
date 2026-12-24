@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "0.6.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "42bf337635dfaf710eaa479f657227e6e88bc567aacb0de8e1e64c02ef93098d34d1a5dfce658a2f0f5942d43899d83fd69540efb5c6b2835cf296dd43452df1"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -66,39 +68,39 @@ dependencies({
 			"zoi:@core/python/zipremove",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/packaging",
+		},
+	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "python_sbom-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "python_sbom-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "python_sbom-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("python_sbom-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/python_sbom-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version and the module importing.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('python-sbom') == sys.argv[1], version('python-sbom')
+import python_sbom
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

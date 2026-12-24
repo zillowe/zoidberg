@@ -1,0 +1,5 @@
+# Upstream releases (X.Org's download directory).
+[xorg-libxpresent]
+source = "regex"
+url = "https://xorg.freedesktop.org/archive/individual/lib/"
+regex = 'libXpresent-([\d.]+)\.tar\.xz'

@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "0.6"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "9852fa7ab154b8f24572814b79ad2425edca2c5a54307e446674c33366f405c588af5a7c87344513912e7c707c5ecafc415f3b70c3b61eca39ba8fa53524d742"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -54,37 +56,40 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "editables-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "editables-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "editables-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("editables-" .. version .. "/LICENSE.txt")
+	python.install(src)
+	zlicense(src .. "/LICENSE.txt")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/editables-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and the files of an editable install mapping a
+	-- package to its source directory.
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('editables') == sys.argv[1], version('editables')
+import os, tempfile
+from editables import EditableProject
+d = tempfile.mkdtemp()
+os.makedirs(os.path.join(d, "zoitest"))
+open(os.path.join(d, "zoitest", "__init__.py"), "w").close()
+p = EditableProject("zoitest", d)
+p.map("zoitest", "zoitest")
+files = dict(p.files())
+assert any(name.endswith(".pth") for name in files), list(files)
+assert any(os.path.join(d, "zoitest") in content for content in files.values())
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2.0.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "927410420c93171ae6b1bd6a8d40d6823cdab3e5caf788e3918bf185ee0da1df2ac6668212c8b6dad2778d920df9c03fc6966420b23968a6ab4aacbb05e3b4cb"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -54,39 +56,37 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "sphinxcontrib_jsmath-" .. version } }
+local src = "sphinxcontrib_jsmath-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("sphinxcontrib_jsmath-" .. version .. "/LICENCE.rst")
+	python.install(src)
+	zlicense(src .. "/LICENCE.rst")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/sphinxcontrib_jsmath-"$VER".dist-info/METADATA
+	-- The packaged version, and the extension installed in the sphinxcontrib
+	-- namespace. Sphinx depends on it, so it may be missing here: setup() is
+	-- only called when Sphinx can be imported.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import sphinxcontrib.jsmath"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('sphinxcontrib-jsmath') == sys.argv[1], version('sphinxcontrib-jsmath')
+import importlib.util, os
+s = importlib.util.find_spec("sphinxcontrib.jsmath")
+assert s is not None and os.path.isfile(s.origin), s
+if importlib.util.find_spec("sphinx"):
+    import sphinxcontrib.jsmath as m
+    assert callable(m.setup)
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

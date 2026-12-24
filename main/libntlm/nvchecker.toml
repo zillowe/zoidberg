@@ -1,0 +1,5 @@
+# Upstream's release directory on Savannah.
+[libntlm]
+source = "regex"
+url = "https://download.savannah.nongnu.org/releases/libntlm/"
+regex = 'libntlm-([\d.]+)\.tar\.gz'

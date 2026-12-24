@@ -1,13 +1,20 @@
 local version = ZOI.VERSION or "12.2.1"
-local sha512 = "8b89740931af92f898ce2ce5ec312275acb2ec1175991360e0058132b487f4afe4fe16057bcde87d666173a707cb846c7d538e5dd2a99b3ddf19250f4b1a4f81"
+local cmake = REQUIRE("cmake")
+local sh = REQUIRE("sh")
+local sha512 =
+	"8b89740931af92f898ce2ce5ec312275acb2ec1175991360e0058132b487f4afe4fe16057bcde87d666173a707cb846c7d538e5dd2a99b3ddf19250f4b1a4f81"
 -- Upstream publishes no signature. The hash matches Alpine Linux's APKBUILD
 -- (Arch Linux builds 12.2.0 from the git tag).
+
+-- As Arch Linux builds it: the shared library and its tests (with the
+-- copy of googletest fmt bundles for them), without the documentation
+-- (mkdocs; Arch's fmt-docs).
 
 metadata({
 	name = "fmt",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Open-source formatting library for C++",
 	website = "https://fmt.dev/",
@@ -61,47 +68,46 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "fmt-" .. version } }
+local src = "fmt-" .. version
 
 function prepare()
-	cmd(
-		[[
-		unzip -q "fmt-$VER.zip"
-	]],
-		opts
-	)
+	sh.run([[unzip -q "$SRC.zip"]], { SRC = src })
 end
 
 function build()
-	cmd(
-		[[
-		# As Arch Linux, without the documentation (mkdocs, npm).
-		cmake -S "$TOP" -B build -G Ninja -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX=/usr \
-			-DBUILD_SHARED_LIBS=ON -DFMT_TEST=OFF -DFMT_DOC=OFF -Wno-dev
-		cmake --build build
-	]],
-		opts
-	)
+	cmake.configure(src, "build", {
+		"-DBUILD_SHARED_LIBS=ON",
+		"-DFMT_TEST=ON",
+		"-DFMT_DOC=OFF",
+		"-Wno-dev",
+	})
+	cmake.build("build")
 end
 
 function package()
-	cmd(
-		[[
-		DESTDIR="$ROOT" cmake --install build --component fmt_core
-	]],
-		opts
-	)
-	zlicense("fmt-" .. version .. "/LICENSE")
+	sh.run([[DESTDIR="$ROOT" cmake --install build --component fmt_core]])
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		test -e "$ROOT/usr/lib/libfmt.so" && test -f "$ROOT/usr/include/fmt/format.h"
-	]],
-		opts
-	)
+	-- Upstream's tests, as Arch Linux runs them; then a program built
+	-- against the staged header and library formats a string.
+	cmake.test("build")
+	sh.run([[
+		test -f "$ROOT/usr/lib/pkgconfig/fmt.pc"
+		w="$(mktemp -d "$PWD/fmt-test.XXXXXX")"
+		cd "$w"
+		cat > t.cpp <<'CPP'
+#include <fmt/format.h>
+int main()
+{
+	return fmt::format("{}-{:03d}", "zoi", 7) == "zoi-007" ? 0 : 1;
+}
+CPP
+		g++ -std=c++17 -I"$ROOT/usr/include" t.cpp -o t -L"$ROOT/usr/lib" -lfmt
+		LD_LIBRARY_PATH="$ROOT/usr/lib" ./t
+		cd - >/dev/null
+		rm -rf "$w"
+	]])
 	return true
 end

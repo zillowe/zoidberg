@@ -1,15 +1,20 @@
 local version = ZOI.VERSION or "0.3.3"
-local sha512 = "0117f71988d2c3c1b5e46d0778ce491a8ab9033f3afc9a9905b6d52d0e2adb59ee101667826281470e4c9de5178cbe966f4ecb2c7673e9644c7ca3508491bb49"
+local sh = REQUIRE("sh")
+local sha512 =
+	"0117f71988d2c3c1b5e46d0778ce491a8ab9033f3afc9a9905b6d52d0e2adb59ee101667826281470e4c9de5178cbe966f4ecb2c7673e9644c7ca3508491bb49"
 -- Upstream publishes no signatures. The release tarball is pinned by hash,
 -- which matches Arch Linux's PKGBUILD (sha256) and Gentoo's Manifest
 -- (sha512). Releases are grouped by major and minor version (v0.3).
 local series = string.match(version, "^(%d+%.%d+)") or "0.3"
 
+-- As Arch Linux builds it. Arch runs no tests; test() runs upstream's
+-- `make test` (terminal escape sequence scripts, run with Perl).
+
 metadata({
 	name = "libvterm",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Abstract library implementation of a VT220/xterm/ECMA-48 terminal emulator",
 	website = "https://www.leonerd.org.uk/code/libvterm/",
@@ -66,42 +71,29 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = {
-	check = true,
-	env = { VER = version, SERIES = series },
-}
+local src = "libvterm-" .. version
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD.
-	cmd(
-		[[
-		cd "libvterm-$VER"
-		make PREFIX=/usr
-	]],
-		opts
-	)
+	-- Arch Linux's options (upstream's Makefile, with libtool).
+	sh.run([[make -C "$SRC" PREFIX=/usr]], { SRC = src })
 end
 
 function package()
-	cmd(
-		[[
-		make -C "libvterm-$VER" PREFIX=/usr DESTDIR="$ROOT" install
-	]],
-		opts
-	)
-
-	zlicense("libvterm-" .. version .. "/LICENSE")
+	sh.run([[
+		make -C "$SRC" PREFIX=/usr DESTDIR="$ROOT" install
+		rm -f "$ROOT"/usr/lib/*.la "$ROOT"/usr/lib/*.a
+	]], { SRC = src })
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		test -e "$ROOT/usr/lib/libvterm.so"
-		test -e "$ROOT/usr/include/vterm.h"
-	]],
-		opts
-	)
+	-- Upstream's tests (escape sequences fed to the terminal model, its
+	-- screen and state checked); then the staged library and header.
+	sh.run([[make -C "$SRC" PREFIX=/usr test]], { SRC = src })
+	sh.run([[
+		test -e "$ROOT/usr/lib/libvterm.so.0"
+		test -f "$ROOT/usr/include/vterm.h"
+		test -f "$ROOT/usr/lib/pkgconfig/vterm.pc"
+	]])
 	return true
 end

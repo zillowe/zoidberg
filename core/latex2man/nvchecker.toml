@@ -1,0 +1,5 @@
+# Upstream releases (versioned tarballs on the author's download page).
+[latex2man]
+source = "regex"
+url = "https://www.informatik-vollmer.de/software/latex2man.php"
+regex = 'latex2man-([\d.]+)\.tar\.gz'

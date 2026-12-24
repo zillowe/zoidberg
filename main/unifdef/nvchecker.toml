@@ -1,0 +1,5 @@
+# Upstream releases (the release directory).
+[unifdef]
+source = "regex"
+url = "https://dotat.at/prog/unifdef/"
+regex = 'unifdef-(\d+\.\d+)\.tar\.xz'

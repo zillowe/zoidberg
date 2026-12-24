@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[pps-tools]
+source = "github"
+github = "redlab-i/pps-tools"
+use_max_tag = true
+prefix = "v"
