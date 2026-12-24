@@ -363,9 +363,11 @@ function prepare()
 			#   explains each): the hostname, AppArmor, early lockdown, the
 			#   space for a machine's certificate, simpledrm instead of efifb
 			#   and vesafb, random slab caches, array bounds checks, IMA and
-			#   EVM, and ML-DSA-87 module signatures, but no live patching:
-			#   klp-build cannot make patches for a kernel built with the
-			#   latent entropy plugin, so only @core/linux gets them;
+			#   EVM, live patching and ML-DSA-87 module signatures;
+			# - no latent entropy plugin (CONFIG_GCC_PLUGIN_LATENT_ENTROPY):
+			#   klp-build cannot make live patches for a kernel built with
+			#   it. It adds boot-time randomness that is not
+			#   cryptographically secure, for devices with few sources of it;
 			# - user namespaces for everyone (CONFIG_USER_NS_UNPRIVILEGED),
 			#   which Flatpak, rootless Podman and browsers' sandboxes need;
 			#   kernel.unprivileged_userns_clone=0 turns them off;
@@ -618,7 +620,9 @@ local expected_config = {
 	"CONFIG_IMA_APPRAISE=y",
 	"CONFIG_IMA_ARCH_POLICY=y",
 	"CONFIG_EVM=y",
-	"# CONFIG_LIVEPATCH is not set",
+	"CONFIG_LIVEPATCH=y",
+	"CONFIG_KLP_BUILD=y",
+	"# CONFIG_GCC_PLUGIN_LATENT_ENTROPY is not set",
 	"CONFIG_MODULE_COMPRESS_ZSTD=y",
 	"CONFIG_TCG_TPM=y",
 	"CONFIG_TCG_TPM2_HMAC=y",
