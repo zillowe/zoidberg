@@ -123,7 +123,7 @@ SH
 		"$h" -N -n 'do zoi things' -o zoitool.1 ./zoitool
 		grep -q '^\.TH ZOITOOL "1"' zoitool.1
 		grep -q 'zoitool 1.2.3' zoitool.1
-		grep -q -- '--quiet' zoitool.1
+		grep -qF -- '\-\-quiet' zoitool.1
 		"$h" -N -o help2man.1 "$h"
 		grep -q '^\.SH NAME' help2man.1
 		cd - >/dev/null

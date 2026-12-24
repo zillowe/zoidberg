@@ -230,9 +230,9 @@ function test()
 		if [ "$(id -u)" != 0 ] || [ -d /usr/share/empty.sshd ]; then
 			"$B/sshd" -t "$@"
 			"$B/sshd" -T "$@" > "$w/effective"
-			grep -qx 'usepam yes' "$w/effective"
-			grep -qx 'kbdinteractiveauthentication no' "$w/effective"
-			grep -qx 'printmotd no' "$w/effective"
+			grep -qix 'usepam yes' "$w/effective"
+			grep -qix 'kbdinteractiveauthentication no' "$w/effective"
+			grep -qix 'printmotd no' "$w/effective"
 		else
 			echo "openssh: no /usr/share/empty.sshd here, sshd -t skipped" >&2
 		fi

@@ -140,12 +140,12 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
 		-- Upstream has no test suite: the staged library and examples (the
-		-- client prints its usage) and the specification.
+		-- client asks for a server) and the specification.
 		main = [[
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			test -e "$ROOT/usr/lib/libijs-$VER.so"
 			readelf -d "$ROOT/usr/bin/ijs_client_example" | grep -q "libijs-$VER.so"
-			"$ROOT/usr/bin/ijs_client_example" 2>&1 | grep -qi 'usage'
+			"$ROOT/usr/bin/ijs_client_example" 2>&1 | grep -q 'Must specify valid server'
 			test -s "$ROOT/usr/share/doc/ijs/ijs_spec.pdf"
 		]],
 		dev = [[

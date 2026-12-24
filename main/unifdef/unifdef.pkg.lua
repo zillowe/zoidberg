@@ -74,7 +74,11 @@ local src = "unifdef-" .. version
 function build()
 	-- As Arch Linux: the plain Makefile (version.h is generated from the
 	-- release's version.sh, so no git is needed).
-	sh.run([[# constexpr is a variable there, and a keyword since C23.
+	sh.run([[# With _FORTIFY_SOURCE, glibc's fgets() returns NULL for a size of 1,
+	# which unifdef takes for the end of the file.
+	sed -i 's/if (fgets(tline + len, /if (len < MAXLINE - 1 \&\& fgets(tline + len, /' "$SRC/unifdef.c"
+	grep -qF 'len < MAXLINE - 1' "$SRC/unifdef.c"
+	# constexpr is a variable there, and a keyword since C23.
 	make -C "$SRC" clean && make -C "$SRC" CFLAGS="${CFLAGS:-} -std=gnu17"]], { SRC = src })
 end
 

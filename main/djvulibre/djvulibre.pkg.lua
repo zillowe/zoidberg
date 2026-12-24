@@ -22,7 +22,10 @@ local sha512 =
 
 local sources = {
 	{
-		url = "https://downloads.sourceforge.net/djvu/djvulibre-" .. version .. ".tar.gz",
+		url = {
+			"https://downloads.sourceforge.net/djvu/djvulibre-" .. version .. ".tar.gz",
+			"https://distfiles.gentoo.org/distfiles/be/djvulibre-" .. version .. ".tar.gz",
+		},
 		sha512 = sha512,
 	},
 }

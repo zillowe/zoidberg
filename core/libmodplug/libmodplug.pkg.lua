@@ -60,7 +60,10 @@ metadata({
 	tags = { "c++", "library", "audio", "music", "tracker" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/modplug-xmms/libmodplug-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/modplug-xmms/libmodplug-" .. version .. ".tar.gz",
+				"https://src.fedoraproject.org/repo/pkgs/libmodplug/libmodplug-" .. version .. ".tar.gz/sha512/" .. sha512 .. "/libmodplug-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

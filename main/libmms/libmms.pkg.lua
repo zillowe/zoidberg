@@ -60,7 +60,10 @@ metadata({
 	tags = { "c", "library", "network", "streaming" },
 	sources = {
 		{
-			url = "https://download.sourceforge.net/libmms/libmms-" .. version .. ".tar.gz",
+			url = {
+				"https://download.sourceforge.net/libmms/libmms-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/0f/libmms-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

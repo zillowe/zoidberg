@@ -46,7 +46,10 @@ metadata({
 	tags = { "c", "cli", "storage" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/sourceforge/hdparm/hdparm-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/sourceforge/hdparm/hdparm-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/66/hdparm-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

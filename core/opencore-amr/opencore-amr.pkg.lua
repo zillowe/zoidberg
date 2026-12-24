@@ -61,7 +61,10 @@ metadata({
 	tags = { "c++", "library", "audio", "codec", "speech" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/sourceforge/opencore-amr/opencore-amr-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/sourceforge/opencore-amr/opencore-amr-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/c6/opencore-amr-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

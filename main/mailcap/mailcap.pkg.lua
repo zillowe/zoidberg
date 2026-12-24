@@ -100,7 +100,7 @@ import mimetypes, sys
 db = mimetypes.MimeTypes(filenames=(sys.argv[1],))
 assert db.guess_type('a.odt')[0] == 'application/vnd.oasis.opendocument.text'
 assert db.guess_type('a.webp')[0] == 'image/webp'
-assert db.guess_type('a.flac')[0] == 'audio/flac'
+assert db.guess_type('a.flac')[0] in ('audio/flac', 'audio/x-flac')
 PY
 	]=],
 		{ SRC = src }

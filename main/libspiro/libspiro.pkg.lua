@@ -150,7 +150,9 @@ static void mk(bezctx *b, int k) {}
 int main(void) {
 	spiro_cp cp[] = { {0, 0, 'o'}, {100, 0, 'o'}, {100, 100, 'o'}, {0, 100, 'o'} };
 	bezctx bc = { mv, ln, qd, cu, mk };
-	if (!SpiroCPsToBezier1(cp, 4, 1, &bc)) return 1;
+	int done = 0;
+	SpiroCPsToBezier1(cp, 4, 1, &bc, &done);
+	if (!done) return 1;
 	return (moves == 1 && segs >= 4) ? 0 : 2;
 }
 EOF

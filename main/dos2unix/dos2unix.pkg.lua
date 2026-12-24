@@ -96,7 +96,8 @@ function test()
 	-- the staged programs.
 	sh.run(
 		[[
-		make -C "$SRC" check
+		# prove is in Perl's own directory.
+		PATH="$PATH:/usr/bin/core_perl" make -C "$SRC" check
 		D="$ROOT/usr/bin"
 		"$D/dos2unix" --version | grep -F "$VER"
 		w="$(mktemp -d "$PWD/dos2unix-test.XXXXXX")"

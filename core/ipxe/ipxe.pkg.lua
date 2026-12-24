@@ -185,9 +185,9 @@ function build()
 			test -x "$efirom"
 			cd "$SRC/src"
 			mkdir -p bin-combined
-			for romstr in $ROMS; do
+			# Not called ROMS: iPXE's makefiles use that name themselves.
+			for romstr in $QEMU_ROMS; do
 				rom="${romstr%%:*}"
-				# One at a time: together, they rewrite each other's dependencies.
 				make -j"$(nproc)" NO_WERROR=1 CONFIG=qemu "bin/$rom.rom"
 				make -j"$(nproc)" NO_WERROR=1 CONFIG=qemu "bin-x86_64-efi/$rom.efidrv"
 				vid="0x${rom%????}"
@@ -200,7 +200,7 @@ function build()
 				test "$(stat -c %s "bin-combined/$rom.rom")" -le $((256 * 1024))
 			done
 		]],
-			{ SRC = src, EDK2 = "edk2-edk2-stable" .. edk2_version, ROMS = qemu_rom_words() }
+			{ SRC = src, EDK2 = "edk2-edk2-stable" .. edk2_version, QEMU_ROMS = qemu_rom_words() }
 		)
 	end)
 end
@@ -212,7 +212,7 @@ function package(args)
 			[[
 			cd "$SRC/src"
 			install -dm755 "$ROOT/usr/share/ipxe/qemu" "$ROOT/usr/share/ipxe.efi"
-			for romstr in $ROMS; do
+			for romstr in $QEMU_ROMS; do
 				rom="${romstr%%:*}"
 				name="${romstr#*:}"
 				install -m644 "bin/$rom.rom" "$ROOT/usr/share/ipxe/$rom.rom"
@@ -222,7 +222,7 @@ function package(args)
 				ln -s "../../ipxe.efi/$rom.rom" "$ROOT/usr/share/ipxe/qemu/efi-$name.rom"
 			done
 		]],
-			{ SRC = src, ROMS = qemu_rom_words() }
+			{ SRC = src, QEMU_ROMS = qemu_rom_words() }
 		)
 		zlicense(src .. "/COPYING")
 		zlicense(src .. "/COPYING.GPLv2")
@@ -257,7 +257,7 @@ function test(args)
 		-- type 3), and QEMU's names lead to them.
 		sh.run(
 			[[
-			for romstr in $ROMS; do
+			for romstr in $QEMU_ROMS; do
 				rom="${romstr%%:*}"
 				name="${romstr#*:}"
 				for f in "$ROOT/usr/share/ipxe/qemu/pxe-$name.rom" "$ROOT/usr/share/ipxe/qemu/efi-$name.rom"; do
@@ -271,7 +271,7 @@ function test(args)
 				test "$(od -An -tu1 -j "$((pcir + 20))" -N1 "$efi" | tr -d ' ')" = 3
 			done
 		]],
-			{ ROMS = qemu_rom_words() }
+			{ QEMU_ROMS = qemu_rom_words() }
 		)
 		return true
 	end

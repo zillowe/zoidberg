@@ -157,13 +157,17 @@ function test()
 	-- leaves out: CTestTestUpload uploads to a server on the network, and
 	-- CustomCommand and RunCMake.PositionIndependentCode fail when the
 	-- build's flags add hardening (PIE and the like) to the test projects.
+	-- RunCMake.ParseImplicitLinkInfo parses recorded output of compilers and
+	-- fails where a static libgfortran and libquadmath are installed, as here.
+	-- RunCMake.find_package needs an empty directory that Zoi's source bundle drops.
 	-- The CPack RPM tests need rpmbuild, which is not here, and skip
 	-- themselves. Then the staged cmake configures and builds a project.
 	sh.run(
 		[[
 		cd "$SRC"
+		mkdir -p Tests/RunCMake/find_package/FindRootPathAndPrefixPathAreEqual/emptydir
 		bin/ctest -j"$(nproc)" --output-on-failure \
-			-E 'CTestTestUpload|CustomCommand|RunCMake\.PositionIndependentCode'
+			-E 'CTestTestUpload|CustomCommand|RunCMake\.PositionIndependentCode|RunCMake\.ParseImplicitLinkInfo'
 	]],
 		{ SRC = src }
 	)

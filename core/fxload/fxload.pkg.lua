@@ -51,7 +51,10 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/linux-hotplug/fxload-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/linux-hotplug/fxload-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/1f/fxload-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

@@ -65,7 +65,10 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/libdv/libdv-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/libdv/libdv-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/57/libdv-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

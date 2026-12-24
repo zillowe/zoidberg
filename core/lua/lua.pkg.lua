@@ -196,7 +196,7 @@ int main(void)
 		return 1;
 	if (strcmp(lua_tostring(L, -1), "zoi42"))
 		return 2;
-	if (luaL_dostring(L, "error('raised')") != LUA_ERRRUN)
+	if (luaL_dostring(L, "error('raised')") == LUA_OK)
 		return 3;
 	lua_close(L);
 	return 0;

@@ -167,7 +167,7 @@ function test(args)
 		]],
 		libstemmer = [[
 			readelf -d "$ROOT/usr/lib/libstemmer.so.0.0.0" | grep -q 'SONAME.*libstemmer.so.0'
-			nm -D --defined-only "$ROOT/usr/lib/libstemmer.so.0.0.0" | grep -q ' sb_stemmer_new$'
+			nm -D --defined-only "$ROOT/usr/lib/libstemmer.so.0.0.0" | grep -qE ' sb_stemmer_new(@|$)'
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/libstemmer.h"

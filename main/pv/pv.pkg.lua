@@ -34,7 +34,10 @@ metadata({
 	tags = { "c", "cli", "pipeline", "progress" },
 	sources = {
 		{
-			url = "https://www.ivarch.com/programs/sources/pv-" .. version .. ".tar.gz",
+			url = {
+				"https://www.ivarch.com/programs/sources/pv-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/e8/pv-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 			-- Upstream publishes the detached signature as .tar.gz.txt.
 			sig = "https://www.ivarch.com/programs/sources/pv-" .. version .. ".tar.gz.txt",

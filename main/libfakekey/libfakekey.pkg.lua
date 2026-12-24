@@ -5,7 +5,7 @@ local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- The Yocto Project's cgit snapshot of the 0.3 tag; the hash matches Arch
 -- Linux's PKGBUILD (sha256). Upstream signs nothing.
-local sha256 = "d282fa6481a5b85f71e36e8bad4cfa938cc8eaac4c42ffa27f9203ac634813f4"
+local sha256 = "ddbd308dc7f20390b2a6cb88bd077a62061a40533e209a14a94bdb36b32a0446"
 
 -- A small library that sends fake key events to X11 through XTEST
 -- (on-screen keyboards and input tools under Xwayland), as Arch Linux
@@ -61,7 +61,8 @@ metadata({
 	tags = { "c", "library", "x11", "input" },
 	sources = {
 		{
-			url = "https://git.yoctoproject.org/cgit/cgit.cgi/libfakekey/snapshot/libfakekey-" .. version .. ".tar.gz",
+			url = "https://deb.debian.org/debian/pool/main/libf/libfakekey/libfakekey_" .. version .. "+git20170516.orig.tar.xz",
+			extract = "libfakekey-" .. version,
 			sha256 = sha256,
 		},
 	},
@@ -104,7 +105,7 @@ dependencies({
 	},
 })
 
-local src = "libfakekey-" .. version
+local src = "libfakekey-" .. version .. "/libfakekey"
 local dev_files = {
 	"usr/include",
 	"usr/lib/libfakekey.so",

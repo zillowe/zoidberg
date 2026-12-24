@@ -63,7 +63,10 @@ metadata({
 	tags = { "c", "library", "data-structures" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/judy/Judy-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/judy/Judy-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/c5/Judy-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

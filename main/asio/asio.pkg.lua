@@ -47,7 +47,10 @@ metadata({
 	tags = { "c++", "library", "header-only", "networking", "async" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/asio/asio/asio-" .. version .. ".tar.bz2",
+			url = {
+				"https://downloads.sourceforge.net/asio/asio/asio-" .. version .. ".tar.bz2",
+				"https://distfiles.gentoo.org/distfiles/b4/asio-" .. version .. ".tar.bz2",
+			},
 			sha512 = sha512,
 		},
 	},

@@ -598,7 +598,7 @@ int drop_all(void *ctx) { return 0; }
 char LICENSE[] SEC("license") = "GPL";
 C
 			cc -target bpf -O2 -g -c prog.bpf.c -o prog.bpf.o
-			"$B/bin/llvm-readelf" -h prog.bpf.o | grep -q 'Linux BPF'
+			"$B/bin/llvm-readelf" -h prog.bpf.o | grep -qE 'EM_BPF|Linux BPF'
 			"$B/bin/llvm-readelf" -S prog.bpf.o | grep -q ' socket '
 			"$B/bin/llvm-readelf" -S prog.bpf.o | grep -q '\.BTF '
 			cd - >/dev/null

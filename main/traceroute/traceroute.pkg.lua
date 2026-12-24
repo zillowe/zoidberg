@@ -46,7 +46,10 @@ metadata({
 	tags = { "c", "cli", "networking", "diagnostics" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/traceroute/traceroute-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/traceroute/traceroute-" .. version .. ".tar.gz",
+				"https://src.fedoraproject.org/repo/pkgs/traceroute/traceroute-" .. version .. ".tar.gz/sha512/" .. sha512 .. "/traceroute-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

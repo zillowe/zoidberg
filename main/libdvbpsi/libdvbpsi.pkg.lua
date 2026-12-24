@@ -172,7 +172,8 @@ EOF
 		]==],
 		dev = [==[
 			test -f "$ROOT/usr/include/dvbpsi/dvbpsi.h"
-			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libdvbpsi)" = "$VER"
+			# 1.3.3 still calls itself 1.3.2 there.
+			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" libdvbpsi
 		]==],
 	}
 	sh.run(checks[sub], { SRC = src, VER = version })

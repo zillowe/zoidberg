@@ -62,7 +62,10 @@ metadata({
 	tags = { "c", "library", "cd", "metadata", "cli" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/libcddb/libcddb-" .. version .. ".tar.bz2",
+			url = {
+				"https://downloads.sourceforge.net/libcddb/libcddb-" .. version .. ".tar.bz2",
+				"https://distfiles.gentoo.org/distfiles/6a/libcddb-" .. version .. ".tar.bz2",
+			},
 			sha512 = sha512,
 		},
 		{ path = "patches/libcddb-switch-default-server-to-gnudb.org.patch" },

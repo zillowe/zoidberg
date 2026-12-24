@@ -152,6 +152,7 @@ function test(args)
 			all="$PWD/all"
 			make -C "$SRC" DESTDIR="$all" install >/dev/null
 			cat > arib-test.c <<'EOF'
+#include <stddef.h>
 #include <aribb24/aribb24.h>
 #include <aribb24/parser.h>
 #include <aribb24/decoder.h>

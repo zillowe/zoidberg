@@ -93,7 +93,7 @@ function test()
 		test -L "$d/cMap/90ms-RKSJ-H"
 		test -f "$d/cMap/Identity-H"
 		test -f "$d/cidToUnicode/Adobe-GB1"
-		test -f "$d/nameToUnicode/Cyrillic"
+		test -f "$d/nameToUnicode/Bulgarian"
 		test "$(pkg-config --with-path="$ROOT/usr/share/pkgconfig" --modversion poppler-data)" = "$VER"
 	]], { VER = version })
 	return true

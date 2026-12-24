@@ -77,7 +77,7 @@ function build()
 	-- CFLAGS; CC is overridden because its `gcc -ansi -pedantic` rejects
 	-- current glibc headers (Alpine Linux drops it with a patch); unistd.h
 	-- declares the swab() it uses.
-	sh.run([[make -C "$SRC" CC="gcc -include unistd.h"]], { SRC = src })
+	sh.run([[make -C "$SRC" CC="gcc -include unistd.h -D_GNU_SOURCE"]], { SRC = src })
 end
 
 function package()
@@ -88,10 +88,11 @@ end
 
 function test()
 	-- Upstream's tests need voices and an external script (Alpine Linux
-	-- does not run them either): the staged program's help. (It reports
+	-- does not run them either): what the staged program
+	-- prints without arguments. (It reports
 	-- the engine's internal version, 3.02b, not the release's.)
 	sh.run([[
-		out="$("$ROOT/usr/bin/mbrola" -h 2>&1 || true)"
+		out="$("$ROOT/usr/bin/mbrola" 2>&1 || true)"
 		printf '%s\n' "$out" | grep -q 'speech synthesizer'
 	]])
 	return true

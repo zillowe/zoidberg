@@ -1,11 +1,11 @@
 local version = ZOI.VERSION or "1.30"
 local sh = REQUIRE("sh")
--- Upstream publishes neither a signature nor a checksum for the tarball,
--- and no distribution packages this version from it (CTAN only carries an
--- unversioned zip). The hash was computed by the maintainer from a
--- download of the release tarball.
+-- Upstream publishes neither a signature nor a checksum, and its own site
+-- was down (503) in December 2026: this is the author's upload to CTAN, an
+-- unversioned zip (a new release changes it; prepare() checks the
+-- version). The hash was computed by the maintainer from a download.
 local sha512 =
-	"e9fc64bbaf1f171f0535fa1b155413e1ecb21699e70baa7f63165df2cab9d9a1fe74201ea49c54cedb62f1b99fbac07ef4d650734aef0992a9173b8008681657"
+	"e9b749cace82f32ff84f7640b189fb71e3934cde9af26838ad651828bc326bc5c10ee28d4bea156393a0c7232c60348269cf04544528e5a8ddc5bc60e5e38bdd"
 
 -- Neither Arch Linux nor the AUR packages latex2man (TeX Live carries
 -- it), so it is installed as upstream's Makefile installs it, in system
@@ -55,7 +55,7 @@ metadata({
 	tags = { "perl", "cli", "documentation", "man", "latex" },
 	sources = {
 		{
-			url = "https://www.informatik-vollmer.de/software/latex2man-" .. version .. ".tar.gz",
+			url = "https://mirrors.ctan.org/support/latex2man.zip",
 			sha512 = sha512,
 		},
 	},
@@ -86,7 +86,7 @@ dependencies({
 	},
 })
 
--- The tarball unpacks to latex2man/, without the version.
+-- The archive unpacks to latex2man/, without the version.
 local src = "latex2man"
 
 function prepare()

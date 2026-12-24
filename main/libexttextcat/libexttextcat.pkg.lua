@@ -140,7 +140,7 @@ function test(args)
 			test -s "$ROOT/usr/share/libexttextcat/en.lm"
 			test -s "$ROOT/usr/share/libexttextcat/fpdb.conf"
 			echo 'the quick brown fox jumps over the lazy dog' |
-				LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/createfp" | grep -q '[0-9]'
+				LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/createfp" | grep -qx 'o'
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/libexttextcat/textcat.h"

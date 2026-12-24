@@ -39,7 +39,10 @@ metadata({
 	tags = { "c", "cli", "zip", "archive" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/infozip/zip" .. flatver .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/infozip/zip" .. flatver .. ".tar.gz",
+				"https://sources.buildroot.net/zip/zip" .. flatver .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

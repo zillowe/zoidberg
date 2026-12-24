@@ -92,8 +92,9 @@ function prepare()
 		patch -Np1 -i "$PKGLUADIR/patches/0002-include-stdint-h-for-gcc-15.patch"
 		# GCC 16: the same for the tests.
 		sed -i '0,/^#include/s//#include <cstdint>\n&/' src/*_test.cpp
+		sed -i '1i #include <cstdint>' "../googletest-$GT"/googletest/src/*.cc
 	]],
-		{ SRC = src }
+		{ SRC = src, GT = googletest_commit }
 	)
 end
 

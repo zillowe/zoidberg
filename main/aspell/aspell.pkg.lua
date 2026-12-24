@@ -137,7 +137,6 @@ function package(args)
 	end
 
 	zlicense(src .. "/COPYING")
-	zlicense(src .. "/modules/speller/default/affix.license")
 end
 
 function test(args)

@@ -44,7 +44,10 @@ metadata({
 	tags = { "c", "cli", "ssh", "automation" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/sshpass/sshpass-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/sshpass/sshpass-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/c9/sshpass-" .. version .. ".tar.gz",
+			},
 			sha256 = sha256,
 		},
 	},

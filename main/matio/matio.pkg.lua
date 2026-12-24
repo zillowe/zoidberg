@@ -155,7 +155,7 @@ int main(void) {
 EOF2
 			cc t.c -o t -I"$SRC/src" -L"$ROOT/usr/lib" -l:libmatio.so.14
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./t
-			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/matdump" t.mat | grep -q 'x'
+			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/matdump" -f whos t.mat | grep -q '^x '
 			rm t.c t t.mat
 		]],
 		dev = [[

@@ -66,7 +66,10 @@ metadata({
 	tags = { "c", "cli", "cd", "dvd", "iso9660", "burning" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/cdrtools/cdrtools-" .. version .. ".tar.bz2",
+			url = {
+				"https://downloads.sourceforge.net/cdrtools/cdrtools-" .. version .. ".tar.bz2",
+				"https://distfiles.gentoo.org/distfiles/47/cdrtools-" .. version .. ".tar.bz2",
+			},
 			sha512 = sha512,
 		},
 	},

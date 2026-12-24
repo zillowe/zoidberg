@@ -70,7 +70,10 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/sourceforge/opencore-amr/fdk-aac-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/sourceforge/opencore-amr/fdk-aac-" .. version .. ".tar.gz",
+				"https://ftp.osuosl.org/pub/blfs/conglomeration/fdk-aac/fdk-aac-" .. version .. ".tar.gz",
+			},
 			sha256 = sha256,
 		},
 	},

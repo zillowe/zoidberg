@@ -49,7 +49,10 @@ metadata({
 	tags = { "archive", "compression", "arj", "cli" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/arj/arj-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/arj/arj-" .. version .. ".tar.gz",
+				"https://deb.debian.org/debian/pool/main/a/arj/arj_" .. version .. ".orig.tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

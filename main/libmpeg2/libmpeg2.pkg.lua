@@ -65,7 +65,10 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://libmpeg2.sourceforge.net/files/libmpeg2-" .. version .. ".tar.gz",
+			url = {
+				"https://libmpeg2.sourceforge.net/files/libmpeg2-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/b4/libmpeg2-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

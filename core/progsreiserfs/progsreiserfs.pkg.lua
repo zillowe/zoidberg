@@ -110,7 +110,8 @@ end
 function package()
 	sh.run(
 		[[
-		make -C "$SRC" DESTDIR="$ROOT" install
+		# libreiserfs is linked again here, against the libdal just staged.
+		LIBRARY_PATH="$ROOT/usr/lib" make -C "$SRC" DESTDIR="$ROOT" install
 		find "$ROOT" -name '*.la' -delete
 		# As Gentoo: the libraries only.
 		rm -rf "$ROOT/usr/sbin" "$ROOT/usr/bin" "$ROOT/usr/share/man"

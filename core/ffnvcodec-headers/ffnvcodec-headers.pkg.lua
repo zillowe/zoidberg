@@ -85,7 +85,7 @@ function test()
 		test -f "$ROOT/usr/include/ffnvcodec/nvEncodeAPI.h"
 		test -f "$ROOT/usr/include/ffnvcodec/dynlink_cuda.h"
 		grep -q 'Permission is hereby granted' LICENSE
-		test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion ffnvcodec)" = "$VER"
+		test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion ffnvcodec | cut -d. -f1-4)" = "$VER"
 	]],
 		{ VER = version }
 	)

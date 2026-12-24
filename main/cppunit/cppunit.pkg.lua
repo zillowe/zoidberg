@@ -159,7 +159,7 @@ int main() {
 }
 EOF
 			c++ t.cpp -o t -I"$SRC/include" -L"$ROOT/usr/lib" -l:libcppunit-1.15.so.1
-			LD_LIBRARY_PATH="$ROOT/usr/lib" ./t | grep -q 'OK (1)'
+			LD_LIBRARY_PATH="$ROOT/usr/lib" ./t | grep -q 'OK (1 tests)'
 			rm t.cpp t
 		]],
 		dev = [[
