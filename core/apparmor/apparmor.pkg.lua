@@ -386,7 +386,7 @@ local parts = {
 		"usr/share/man/man2/aa_*",
 		"usr/share/man/man3/aa_*",
 	},
-	python = { "usr/lib/python3*/site-packages/LibAppArmor*" },
+	python = { "usr/lib/python3*/site-packages/LibAppArmor*", "usr/lib/python3*/site-packages/_LibAppArmor*" },
 	perl = { "usr/lib/perl5" },
 	ruby = { "usr/lib/ruby" },
 	pam = { "usr/lib/security" },
