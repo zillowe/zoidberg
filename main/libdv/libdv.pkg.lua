@@ -112,7 +112,16 @@ local dev_files = { "usr/include", "usr/lib/libdv.so", "usr/lib/pkgconfig" }
 
 function prepare()
 	once.run("prepared", function()
-		sh.run([[cd "$SRC" && autoreconf -fiv]], { SRC = src })
+		-- configure.ac uses SDL 1's macro, which autoconf needs to know even
+		-- though SDL is off.
+		sh.run(
+			[[
+			cd "$SRC"
+			echo 'AC_DEFUN([AM_PATH_SDL], [:])' > acinclude.m4
+			autoreconf -fiv
+		]],
+			{ SRC = src }
+		)
 	end)
 end
 

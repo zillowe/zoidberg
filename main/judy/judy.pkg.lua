@@ -129,7 +129,9 @@ function build()
 	once.run("built", function()
 		autotools.configure(src, { "--disable-static" })
 		-- Serially, as Arch Linux builds it (the generated tables race).
-		sh.run([[make -C "$SRC" -j1]], { SRC = src })
+		-- The manual pages go to a directory that is empty in the tarball,
+		-- which the source bundle does not keep.
+		sh.run([[mkdir -p "$SRC/doc/man/man3" && make -C "$SRC" -j1]], { SRC = src })
 	end)
 end
 

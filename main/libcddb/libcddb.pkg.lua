@@ -176,7 +176,8 @@ int main(void) {
 	return ok ? 0 : 2;
 }
 EOF
-			cc -o cddb-test cddb-test.c -I"$ROOT/usr/include" -L"$ROOT/usr/lib" -lcddb
+			# The headers and the .so link are in dev.
+			cc -o cddb-test cddb-test.c -I"$SRC/include" "$ROOT"/usr/lib/libcddb.so.2
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./cddb-test
 			test -x "$ROOT/usr/bin/cddb_query"
 		]==],

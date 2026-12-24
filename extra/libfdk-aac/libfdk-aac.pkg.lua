@@ -156,7 +156,7 @@ int main(void) {
 	return 0;
 }
 C
-			gcc -I"$SRC/libAACenc/include" -I"$SRC/libSYS/include" -o "$w/t" "$w/t.c" "$lib"
+			gcc -I"$SRC/cpp/libAACenc/include" -I"$SRC/cpp/libSYS/include" -o "$w/t" "$w/t.c" "$lib"
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t"
 			rm -rf "$w"
 		]],

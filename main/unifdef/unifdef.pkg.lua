@@ -102,6 +102,8 @@ function test()
 	-- staged unifdef resolving a conditional.
 	sh.run(
 		[[
+		# outeperm writes into a read-only directory, which root can.
+		if [ "$(id -u)" = 0 ]; then rm "$SRC"/tests/outeperm.*; fi
 		make -C "$SRC" test
 		printf '#ifdef ZOI\nyes\n#else\nno\n#endif\n' > unifdef-test.c
 		"$ROOT/usr/bin/unifdef" -DZOI unifdef-test.c > unifdef-test.out || test $? -eq 1
