@@ -60,6 +60,14 @@ metadata({
 			url = "https://www.python.org/ftp/python/" .. version .. "/Python-" .. version .. ".tar.xz",
 			sha512 = sha512,
 		},
+		{
+			-- The names of OpenSSL 4's errors, which the commit of
+			-- patches/python-openssl-4.patch adds.
+			url = "https://raw.githubusercontent.com/python/cpython/b2bb04cd5bb08c095a7f7e484a53b30ef2c2475d/Modules/_ssl_data_40.h",
+			name = "_ssl_data_40.h",
+			sha512 = "05f77fdefab78aaf09648b0d2e397b1883619d16ab353f30b1e35865da75b3b6e259790574199b9160c6d51987f47e1d2252d0be4c958aa9ee044d99ce38b8fc",
+			extract = false,
+		},
 	},
 })
 
@@ -141,9 +149,12 @@ function prepare()
 
 		# Build with POSIX 2024 (upstream commit 927eb448, as Arch Linux).
 		patch -Np1 -i "$PKGLUADIR/patches/python-posix-2024.patch"
-		# OpenSSL 4 support (upstream commit 3364e7e6, gh-146207); Zoidberg
-		# ships OpenSSL 4, and 3.14 does not build against it without this.
+		# OpenSSL 4 support, from the 3.14 branch after 3.14.11 (commit
+		# b2bb04cd, gh-146207 and gh-148292), without its generated table,
+		# changelog and CI. Without it 3.14 doesn't build against OpenSSL 4,
+		# and reading from a server that ends by closing the connection fails.
 		patch -Np1 -i "$PKGLUADIR/patches/python-openssl-4.patch"
+		cp ../_ssl_data_40.h Modules/
 		# CVE-2025-15367 (gh-143923): poplib sent commands with control
 		# characters, letting them inject further POP3 commands. Rocky
 		# Linux 10's fix (python3.14 00475); 3.14.11 does not have it.
