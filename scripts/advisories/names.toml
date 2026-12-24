@@ -21,6 +21,7 @@ xz = ["xz-utils"]
 [unrelated]
 packages = [
 	"@core/ca-certificates", # the certificates themselves, elsewhere
+	"@core/lua51/mpack", # MessagePack; elsewhere a mail tool
 	"@zillowe/rust", # a project template
 ]
 

@@ -557,6 +557,10 @@ def note_fix(findings, package, cve, distribution, url, fixed):
     source, name = distribution
     clean = upstream(fixed) if fixed != "0" else "0"
     order = compare(clean, package.version)
+    if Path(package.directory).parent.name == "perl" and same_decimal(
+        clean, package.version
+    ):
+        order = 0
     if order > 0:
         findings.get(package, cve).add(source, url, clean)
     elif order == 0 and revision(fixed) > 1:
@@ -566,6 +570,12 @@ def note_fix(findings, package, cve, distribution, url, fixed):
     else:
         finding = findings.get(package, cve)
         finding.denied[source] = url
+
+
+def same_decimal(a, b):
+    """Perl versions are decimals: 2.3800 is 2.38."""
+    decimal = r"\d+\.\d+"
+    return all(re.fullmatch(decimal, v) for v in (a, b)) and float(a) == float(b)
 
 
 def enrich(findings):
@@ -888,7 +898,13 @@ def notable(finding):
 
 
 def is_prerelease(version):
-    return bool(re.search(r"\d[.~_-]?(alpha|beta|rc|pre|dev)", version, re.I))
+    """Whether it is a pre-release, or a snapshot (6.6+20251231)."""
+    return bool(re.search(r"\d[.~_-]?(alpha|beta|rc|pre|dev)|\+20\d{6}", version, re.I))
+
+
+def one_of(names):
+    *first, last = sorted(names)
+    return f"{', '.join(first)} or {last}" if first else last
 
 
 @dataclass
@@ -947,11 +963,15 @@ class Group:
             note = ", another major version" if self.major else ""
             parts.append(f"**Update to {quote(self.target)}** (fixes {covers}{note})")
         if self.patched:
-            names = sorted({n for f in self.patched for n in f.patches})
-            parts.append(f"**Patch** {len(self.patched)}, from {' or '.join(names)}")
-        rest = sum(not f.patches and not self.fixes(f) for f in self.findings)
-        if rest:
-            parts.append(f"no known fix for {rest}" if parts else "No known fix")
+            names = one_of({n for f in self.patched for n in f.patches})
+            parts.append(f"**Patch** {len(self.patched)} (from {names})")
+        rest = [f for f in self.findings if not f.patches and not self.fixes(f)]
+        if early := sum(bool(f.fixed) for f in rest):
+            parts.append(f"no release fixes {early} yet")
+        if unknown := len(rest) - early:
+            whole = unknown == total
+            parts.append("no known fix" if whole else f"no known fix for {unknown}")
+        parts[0] = parts[0][0].upper() + parts[0][1:]
         return ", ".join(parts)
 
 
@@ -997,7 +1017,7 @@ def fix_of(finding):
     return "no known fix"
 
 
-def item(finding, details=True):
+def item(finding, details=True, decisions=True):
     """One advisory's line in the dashboard, with the rest folded."""
     severity = severity_name(finding)
     facts = [label(severity)]
@@ -1021,20 +1041,22 @@ def item(finding, details=True):
         return f"{line}\n\n{about}\n"
     text = ""
     if severity in ("critical", "high") or finding.exploited:
-        text = quote(one_line(finding.record.get("details"), 700))
+        text = quote(one_line(finding.record.get("details"), 500))
+    if not decisions and not text:
+        return line
     lines = [
         line,
         "",
-        "  <details><summary>Details and decisions</summary>",
+        "  <details><summary>Details</summary>",
         "",
         *([f"  {text}", ""] if text else []),
         f"{about} Affected: `{affected_range(finding)}`",
         "",
-        *(f"  {box(action, finding.key, DECISIONS[action][0])}" for action in DECISIONS),
-        "",
-        "  </details>",
-        "",
     ]
+    if decisions:
+        boxes = [box(a, finding.key, text) for a, (text, _) in DECISIONS.items()]
+        lines += [*(f"  {b}" for b in boxes), ""]
+    lines += ["  </details>", ""]
     return "\n".join(lines)
 
 
@@ -1070,7 +1092,8 @@ def package_block(group, requests):
     if several:
         choices = [box(a, group.key, text) for a, (text, _) in DECISIONS.items()]
         parts.append(folded("Decide about all of them", "\n".join(choices)))
-    parts += map(item, shown)
+    # The answer to these is the update: only the others need a decision.
+    parts += [item(f, decisions=not group.fixes(f)) for f in shown]
     if rest:
         links = ", ".join(f"[{f.id}]({url_of(f)})" for f in rest)
         parts.append(folded(f"{len(rest)} that nobody has rated yet", links))
@@ -1210,7 +1233,7 @@ def dashboard(state, waiting=frozenset()):
     if len(body) + len(data) > MAX_BODY:
         # Without the details everything fits.
         body = re.sub(
-            r"\n  <details><summary>Details and decisions</summary>.*?  </details>\n",
+            r"\n  <details><summary>Details</summary>.*?  </details>\n",
             "",
             body,
             flags=re.S,
@@ -1247,10 +1270,7 @@ def data_comment(state):
                 "fixed": finding.fixed,
                 "patches": sorted(finding.patches),
                 "epss": finding.epss,
-                "redhat": finding.redhat,
                 "exploited": finding.exploited,
-                "sources": sorted(finding.sources),
-                "denied": sorted(finding.denied),
                 "since": finding.since,
                 "decision": state["decisions"].get(finding.key.rsplit("@", 1)[0]),
             }

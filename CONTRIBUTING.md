@@ -124,6 +124,8 @@ The issue starts with a table of the packages, the most urgent first, and what t
 - **Add the advisories**, one or all: opens a merge request with the `.sec.yaml` files. Closing it ignores them.
 - **Not affected**, **won't fix** or **later**: hides them, and lists them under "Decided", where a box takes the decision back. "Won't fix" ends when attacks are known, and "later" after 30 days, or sooner with a fix or an attack.
 
+To make it say the right thing:
+
 - A CVE that a recipe or the header of one of its patches names is taken as fixed, so name the CVE in patches you add.
 - `scripts/advisories/names.toml` holds the names other distributions use for a package, and advisories that never concern Zoidberg, with the reason.
 - Try it without changing anything: `python3 -I scripts/advisories/advisories.py --output advisories.md --only @core/curl`.
