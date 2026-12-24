@@ -287,7 +287,12 @@ def load_upstream(directory):
     path = directory / "nvchecker.toml"
     if not path.exists():
         return {}
-    entries = tomllib.loads(path.read_text(encoding="utf-8"))
+    try:
+        entries = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as error:
+        # One bad file must not stop the check of every other package.
+        log(f"{path.relative_to(ROOT)}: {error}")
+        return {}
     return entries.get(directory.name) or next(iter(entries.values()), {})
 
 

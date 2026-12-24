@@ -1,6 +1,6 @@
 # Upstream is gone (the last release, 7.1, is from 2008): Arch Linux's
 # package version stands in.
-[dvd+rw-tools]
+["dvd+rw-tools"]
 source = "archpkg"
 archpkg = "dvd+rw-tools"
 strip_release = true
