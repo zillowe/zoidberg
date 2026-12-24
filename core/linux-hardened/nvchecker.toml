@@ -1,0 +1,9 @@
+# linux-hardened's releases (vX.Y.Z-hardenedN). The .parlex.N after them is
+# the Parlex patchset's (core/linux).
+[linux-hardened]
+source = "github"
+github = "anthraxx/linux-hardened"
+use_latest_release = true
+prefix = "v"
+from_pattern = '-hardened'
+to_pattern = '.hardened'
