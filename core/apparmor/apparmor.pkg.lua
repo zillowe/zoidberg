@@ -439,30 +439,36 @@ end
 function package(args)
 	local sub = (args and args.sub) or "main"
 
-	-- Installed whole as Arch Linux installs it, then each sub-package
-	-- keeps its files.
-	sh.run(
-		env .. [[
-		cd "$SRC"
-		make -C libraries/libapparmor DESTDIR="$ROOT" install
-		make -C changehat/pam_apparmor DESTDIR="$ROOT/usr" install
-		make -C changehat/mod_apparmor DESTDIR="$ROOT" install
-		make -C binutils DESTDIR="$ROOT" SBINDIR="$ROOT/usr/bin" USR_SBINDIR="$ROOT/usr/bin" install
-		make -C init -j1 DESTDIR="$ROOT" SBINDIR="$ROOT/usr/bin" USR_SBINDIR="$ROOT/usr/bin" \
-			APPARMOR_BIN_PREFIX="$ROOT/usr/lib/apparmor" install install-systemd
-		make -C parser -j1 DESTDIR="$ROOT" SBINDIR="$ROOT/usr/bin" USR_SBINDIR="$ROOT/usr/bin" install
-		make -C profiles DESTDIR="$ROOT" install
-		make -C utils DESTDIR="$ROOT" SBINDIR="$ROOT/usr/bin" USR_SBINDIR="$ROOT/usr/bin" \
-			BINDIR="$ROOT/usr/bin" VIM_INSTALL_PATH="$ROOT/usr/share/vim/vimfiles/syntax" install
-		find "$ROOT/usr/lib" -name '*.la' -delete
-		# As Arch Linux: the Perl library stripped like the others, no empty
-		# core_perl directory, and the Ruby bindings in vendor_ruby.
-		find "$ROOT/usr/lib/perl5" -type f -name '*.so' -exec chmod 755 {} +
-		rm -rf "$ROOT"/usr/lib/perl5/*/core_perl
-		mv "$ROOT/usr/lib/ruby/site_ruby" "$ROOT/usr/lib/ruby/vendor_ruby"
-	]],
-		{ SRC = src }
-	)
+	-- Installed whole as Arch Linux installs it, once, as the Ruby bindings
+	-- cannot be installed twice; then each sub-package keeps its files.
+	once.run("installed", function()
+		sh.run(
+			env .. [[
+			ROOT="$PWD/apparmor-installed"
+			rm -rf "$ROOT"
+			mkdir "$ROOT"
+			cd "$SRC"
+			make -C libraries/libapparmor DESTDIR="$ROOT" install
+			make -C changehat/pam_apparmor DESTDIR="$ROOT/usr" install
+			make -C changehat/mod_apparmor DESTDIR="$ROOT" install
+			make -C binutils DESTDIR="$ROOT" SBINDIR="$ROOT/usr/bin" USR_SBINDIR="$ROOT/usr/bin" install
+			make -C init -j1 DESTDIR="$ROOT" SBINDIR="$ROOT/usr/bin" USR_SBINDIR="$ROOT/usr/bin" \
+				APPARMOR_BIN_PREFIX="$ROOT/usr/lib/apparmor" install install-systemd
+			make -C parser -j1 DESTDIR="$ROOT" SBINDIR="$ROOT/usr/bin" USR_SBINDIR="$ROOT/usr/bin" install
+			make -C profiles DESTDIR="$ROOT" install
+			make -C utils DESTDIR="$ROOT" SBINDIR="$ROOT/usr/bin" USR_SBINDIR="$ROOT/usr/bin" \
+				BINDIR="$ROOT/usr/bin" VIM_INSTALL_PATH="$ROOT/usr/share/vim/vimfiles/syntax" install
+			find "$ROOT/usr/lib" -name '*.la' -delete
+			# As Arch Linux: the Perl library stripped like the others, no empty
+			# core_perl directory, and the Ruby bindings in vendor_ruby.
+			find "$ROOT/usr/lib/perl5" -type f -name '*.so' -exec chmod 755 {} +
+			rm -rf "$ROOT"/usr/lib/perl5/*/core_perl
+			mv "$ROOT/usr/lib/ruby/site_ruby" "$ROOT/usr/lib/ruby/vendor_ruby"
+		]],
+			{ SRC = src }
+		)
+	end)
+	sh.run([[cp -a apparmor-installed/. "$ROOT"/]])
 	if parts[sub] then
 		files.keep(parts[sub])
 	else
@@ -521,10 +527,10 @@ function test(args)
 		-- in the source tree.
 		utils = [[
 			site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-			ext="$(find "$SRC/libraries/libapparmor/swig/python" -name '_LibAppArmor*.so' -path '*/LibAppArmor/*' | head -n1)"
+			ext="$(find "$SRC/libraries/libapparmor/swig/python/build" -name '_LibAppArmor*.so' | head -n1)"
 			test -n "$ext"
 			LD_LIBRARY_PATH="$SRC/libraries/libapparmor/src/.libs" \
-				PYTHONPATH="$site:$(dirname "$(dirname "$ext")")" \
+				PYTHONPATH="$site:$(dirname "$ext")" \
 				python3 -c 'import apparmor.aa, apparmor.logparser'
 			test -f "$ROOT/usr/share/vim/vimfiles/syntax/apparmor.vim"
 		]],
@@ -537,7 +543,7 @@ function test(args)
 			site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 			LD_LIBRARY_PATH="$SRC/libraries/libapparmor/src/.libs" PYTHONPATH="$site" python3 -c '
 import LibAppArmor
-r = LibAppArmor.parse_record("type=AVC msg=audit(1:2): apparmor=\"DENIED\" operation=\"open\" profile=\"/bin/zoi\" name=\"/etc/shadow\" pid=7 comm=\"zoi\" requested_mask=\"r\" denied_mask=\"r\" fsuid=0 ouid=0")
+r = LibAppArmor.parse_record("type=AVC msg=audit(1322614912.304:857): apparmor=\"DENIED\" operation=\"open\" profile=\"/bin/zoi\" name=\"/etc/shadow\" pid=7 comm=\"zoi\" requested_mask=\"r\" denied_mask=\"r\" fsuid=0 ouid=0")
 assert r.profile == "/bin/zoi", r.profile
 '
 		]],
