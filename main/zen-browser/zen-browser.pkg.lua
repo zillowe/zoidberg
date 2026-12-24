@@ -62,6 +62,11 @@ metadata({
 	repo = "main",
 	version = version,
 	revision = "1",
+	-- No link-time optimisation: Firefox sets up its own LTO.
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "Calm and private web browser that is built on Firefox",
 	website = "https://zen-browser.app",

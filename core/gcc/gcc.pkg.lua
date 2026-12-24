@@ -27,6 +27,11 @@ metadata({
 	repo = "core",
 	version = version,
 	revision = "6",
+	-- No link-time optimisation, as Arch Linux (options=(!lto)).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "The GNU Compiler Collection - C and C++ frontends and runtimes",
 	website = "https://gcc.gnu.org",

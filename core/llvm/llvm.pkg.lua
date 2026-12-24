@@ -22,6 +22,11 @@ metadata({
 	repo = "core",
 	version = version,
 	revision = "2",
+	-- No link-time optimisation, as Arch Linux (options=(!lto)).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	description = "Compiler infrastructure",
 	website = "https://llvm.org/",
 	git = "https://github.com/llvm/llvm-project",
