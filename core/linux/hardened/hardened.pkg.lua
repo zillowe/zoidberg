@@ -363,7 +363,8 @@ function prepare()
 			#   explains each): the hostname, AppArmor, early lockdown, the
 			#   space for a machine's certificate, simpledrm instead of efifb
 			#   and vesafb, random slab caches, array bounds checks, IMA and
-			#   EVM, live patching and ML-DSA-87 module signatures;
+			#   EVM, live patching with its certificate and ML-DSA-87 module
+			#   signatures;
 			# - no latent entropy plugin (CONFIG_GCC_PLUGIN_LATENT_ENTROPY):
 			#   klp-build cannot make live patches for a kernel built with
 			#   it. It adds boot-time randomness that is not
@@ -382,6 +383,10 @@ function prepare()
 			# (CONFIG_MODULE_SIG_ALL, certs/signing_key.pem) and compressed
 			# with zstd, as Arch's are.
 			cp "$PKGLUADIR/files/config.x86_64" .config
+			# Trusted for live patches (@core/linux/livepatch), which are
+			# signed after the kernel is published: this build's own module
+			# key is gone by then. Its private key is only in Zoidberg's CI.
+			cp "$PKGLUADIR/files/livepatch.pem" certs/livepatch.pem
 			make olddefconfig
 			diff -u "$PKGLUADIR/files/config.x86_64" .config || :
 			make -s kernelrelease > version
@@ -621,6 +626,7 @@ local expected_config = {
 	"CONFIG_IMA_ARCH_POLICY=y",
 	"CONFIG_EVM=y",
 	"CONFIG_LIVEPATCH=y",
+	'CONFIG_SYSTEM_TRUSTED_KEYS="certs/livepatch.pem"',
 	"CONFIG_KLP_BUILD=y",
 	"# CONFIG_GCC_PLUGIN_LATENT_ENTROPY is not set",
 	"CONFIG_MODULE_COMPRESS_ZSTD=y",
@@ -781,6 +787,8 @@ C
 			grep -qxF -e "$opt" ikconfig || { echo "missing $opt" >&2; exit 1; }
 		done
 		rm ikconfig
+		# The live patch certificate is built in.
+		grep -aqF 'Parlex Linux live patch signing key' "$SRC/vmlinux"
 		# The space reserved for a machine certificate, where
 		# scripts/insert-sys-cert looks for it.
 		grep -q ' system_extra_cert$' "$SRC/System.map"
