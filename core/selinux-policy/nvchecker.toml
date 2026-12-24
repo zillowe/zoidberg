@@ -1,0 +1,5 @@
+# Fedora's package: upstream makes no releases, and tags only branch points.
+[selinux-policy]
+source = "regex"
+url = "https://src.fedoraproject.org/rpms/selinux-policy/raw/rawhide/f/selinux-policy.spec"
+regex = 'Version: ([0-9.]+)'

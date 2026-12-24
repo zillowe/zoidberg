@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases). The SELinux packages share a version.
+[checkpolicy]
+source = "github"
+github = "SELinuxProject/selinux"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,36 @@
+# Programs that Parlex Linux has at other paths than Fedora, for
+# parlex-contexts.py, which adds those that only moved from /usr/libexec to
+# /usr/lib by itself. Without a label of its own, a service would not run
+# in its domain.
+
+# OpenSSH's processes: /usr/libexec/openssh on Fedora.
+/usr/lib/ssh(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/ssh/ssh-keysign	--	system_u:object_r:ssh_keysign_exec_t:s0
+/usr/lib/ssh/ssh-pkcs11-helper	--	system_u:object_r:ssh_agent_exec_t:s0
+/usr/lib/ssh/ssh-sk-helper	--	system_u:object_r:ssh_agent_exec_t:s0
+/usr/lib/ssh/sshd-auth	--	system_u:object_r:sshd_auth_exec_t:s0
+/usr/lib/ssh/sshd-session	--	system_u:object_r:sshd_session_exec_t:s0
+
+/usr/lib/dbus-daemon-launch-helper	--	system_u:object_r:dbusd_exec_t:s0
+/usr/lib/dhcpcd/dhcpcd-run-hooks	--	system_u:object_r:dhcpc_hook_exec_t:s0
+/usr/lib/iwd/iwd	--	system_u:object_r:NetworkManager_exec_t:s0
+
+# Programs that others start. (Fedora labels all of /usr/libexec bin_t.)
+/usr/lib/[^/]+-(agent|daemon|helper|service|server|worker)	--	system_u:object_r:bin_t:s0
+/usr/lib/7zip/7z[ar]?	--	system_u:object_r:bin_t:s0
+/usr/lib/cloud-init(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/e2fsprogs(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/gio-launch-desktop	--	system_u:object_r:bin_t:s0
+/usr/lib/gvfsd?[^/.]*	--	system_u:object_r:bin_t:s0
+/usr/lib/git-core(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/kf6/[^/]+	--	system_u:object_r:bin_t:s0
+/usr/lib/man-db/(globbing|manconv|zsoelim)	--	system_u:object_r:bin_t:s0
+/usr/lib/os-prober/newns	--	system_u:object_r:bin_t:s0
+/usr/lib/(linux-boot-probes|os-probes)(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/p11-kit(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/parlex(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/podman(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/resolvconf(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/sssd/[^/.]+	--	system_u:object_r:bin_t:s0
+/usr/lib/xdg-(desktop|document|permission)-[^/]+	--	system_u:object_r:bin_t:s0
+/usr/lib/xfsprogs(/.*)?	system_u:object_r:bin_t:s0

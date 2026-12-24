@@ -1,0 +1,14 @@
+[Unit]
+Description=Label every file for SELinux
+DefaultDependencies=no
+Conflicts=shutdown.target
+After=sysinit.target
+Before=shutdown.target
+ConditionSecurity=selinux
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutSec=0
+ExecStart=/usr/libexec/selinux/selinux-autorelabel
+StandardOutput=journal+console

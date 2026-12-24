@@ -1,0 +1,30 @@
+#!/usr/bin/bash
+# Gives every file its SELinux label, then starts the system again: run by
+# selinux-autorelabel.service when /.autorelabel is there or the kernel
+# command line has autorelabel. /.autorelabel can hold options for fixfiles.
+set -u
+
+# Programs with a wrong label could not do their work.
+echo 0 >/sys/fs/selinux/enforce
+if [ -x /usr/bin/plymouth ]; then
+	plymouth --quit
+fi
+
+echo
+echo "SELinux: labelling every file. This happens once, and can take several"
+echo "minutes. The computer restarts by itself afterwards."
+options=$(cat /.autorelabel 2>/dev/null)
+# shellcheck disable=SC2086
+/usr/bin/fixfiles -T 0 $options restore
+
+rm -f /.autorelabel
+# Firmware that starts another system first would do so now.
+if [ -d /sys/firmware/efi ] && [ -x /usr/bin/efibootmgr ]; then
+	entries=$(efibootmgr 2>/dev/null)
+	current=$(sed -n 's/^BootCurrent: //p' <<<"$entries")
+	if [ -n "$current" ] && ! grep -q '^BootNext:' <<<"$entries"; then
+		efibootmgr -q -n "$current"
+	fi
+fi
+sync
+systemctl reboot
