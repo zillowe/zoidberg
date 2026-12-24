@@ -36,7 +36,7 @@ local hardened_url = "https://github.com/anthraxx/linux-hardened/releases/downlo
 -- (https://gitlab.com/zillowe/zillowex/parlex/linux/kernel) and checked
 -- against this hash, from the same release as @core/linux's patch
 -- (v7.3.10-parlex.1). It is that patchset over linux-hardened's patch
--- (patches-hardened/series there): Arch's eDP fix and the two 32-bit UEFI
+-- (patches/hardened/series there): Arch's eDP fix and the two 32-bit UEFI
 -- fixes; linux-hardened has the unprivileged_userns_clone sysctl itself.
 local parlex_tag = "v" .. upstream_ver .. "-" .. (string.match(version, "parlex%.%d+") or "parlex.1")
 local parlex_patch_sha512 =
