@@ -138,9 +138,12 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
 		-- Upstream's test suite (Arch Linux's check()), then a document
-		-- parsed with the On-Demand API through the staged library.
+		-- parsed with the On-Demand API through the staged library. The
+		-- test left out expects a deprecated call not to compile, which
+		-- takes the -Werror build() removes.
 		main = [[
-			ctest --test-dir build --output-on-failure --parallel "$(nproc)"
+			ctest --test-dir build --output-on-failure --parallel "$(nproc)" \
+				--exclude-regex '^iterate_char_star_should_not_compile$'
 			ls "$ROOT"/usr/lib/libsimdjson.so.* >/dev/null
 			cat > t.cpp <<'EOF'
 #include <simdjson.h>

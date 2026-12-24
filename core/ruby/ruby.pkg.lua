@@ -185,11 +185,13 @@ function test(args)
 	-- its own library directories: YJIT and the extensions that need
 	-- external libraries must have been built (Ruby skips an extension
 	-- whose library is missing). As root (Zoidberg's CI), three tests are
-	-- left out: they expect files without permissions to be out of reach.
+	-- left out: they expect files without permissions to be out of reach. Each
+	-- has its own -n: make hands TESTS on through shells that would split
+	-- a quoted one at its bars.
 	cmd(
 		fortify2 .. [[
 		if [ "$(id -u)" = 0 ]; then
-			make -C "ruby-$VER" check TESTS="-n '!/test_class_for_forbidden|test_world_writable|test_rm_r_no_permissions/'"
+			make -C "ruby-$VER" check TESTS="-n !/test_class_for_forbidden/ -n !/test_world_writable/ -n !/test_rm_r_no_permissions/"
 		else
 			make -C "ruby-$VER" check
 		fi

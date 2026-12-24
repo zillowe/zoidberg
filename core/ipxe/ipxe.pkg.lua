@@ -266,9 +266,20 @@ function test(args)
 					test "$(stat -L -c %s "$f")" -le $((256 * 1024))
 				done
 				efi="$ROOT/usr/share/ipxe.efi/$rom.rom"
-				test "$(grep -abo PCIR "$efi" | wc -l)" -ge 2
-				pcir="$(grep -abo PCIR "$efi" | sed -n 2p | cut -d: -f1)"
-				test "$(od -An -tu1 -j "$((pcir + 20))" -N1 "$efi" | tr -d ' ')" = 3
+				# From image to image as firmware reads them: a BIOS image
+				# (code type 0), then the last one, for UEFI (3).
+				u() { od -An -tu"$2" -j "$1" -N"$2" "$efi" | tr -d ' '; }
+				at=0
+				types=
+				while :; do
+					test "$(od -An -tx1 -j "$at" -N2 "$efi" | tr -d ' ')" = 55aa
+					pcir=$((at + $(u $((at + 24)) 2)))
+					test "$(tail -c "+$((pcir + 1))" "$efi" | head -c 4)" = PCIR
+					types="$types$(u $((pcir + 20)) 1) "
+					if [ $(($(u $((pcir + 21)) 1) & 128)) != 0 ]; then break; fi
+					at=$((at + $(u $((pcir + 16)) 2) * 512))
+				done
+				test "$types" = "0 3 "
 			done
 		]],
 			{ QEMU_ROMS = qemu_rom_words() }
