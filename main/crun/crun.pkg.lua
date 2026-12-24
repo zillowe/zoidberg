@@ -16,7 +16,7 @@ local signing_keys = {
 -- runtime, are not packaged) and the WebAssembly handlers (wasmedge,
 -- wasmtime, wasmer and WAMR are not packaged; Arch Linux leaves them off
 -- too). AppArmor profiles are applied by crun itself (no library needed);
--- SELinux support is compiled in but unused on Parlex.
+-- SELinux labels are too.
 
 metadata({
 	name = "crun",

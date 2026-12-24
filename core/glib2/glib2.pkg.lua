@@ -28,7 +28,7 @@ metadata({
 	name = "glib2",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "7",
 	debug = { sub_package = true },
 	description = "Low level core library",
 	website = "https://gitlab.gnome.org/GNOME/glib",
@@ -134,6 +134,7 @@ dependencies({
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/libffi",
+					"zoi:@core/libselinux",
 					-- Profiler marks (-Dsysprof=enabled), linked in
 					-- statically.
 					"zoi:@core/libsysprof-capture",
@@ -164,6 +165,7 @@ dependencies({
 					"zoi:@core/bash",
 					"zoi:@core/glibc",
 					"zoi:@core/libffi",
+					"zoi:@core/libselinux",
 					-- As Arch Linux: the static capture library is linked
 					-- in, and the installed pkg-config files require
 					-- sysprof-capture-4.
@@ -261,7 +263,7 @@ function build()
 				-Dglib_debug=disabled \
 				-Dintrospection=enabled \
 				-Dman-pages=enabled \
-				-Dselinux=disabled \
+				-Dselinux=enabled \
 				-Dsysprof=enabled \
 				-Dsystemtap=disabled
 		]],

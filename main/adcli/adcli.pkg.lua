@@ -13,7 +13,7 @@ metadata({
 	name = "adcli",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Tool for joining an Active Directory domain and managing its accounts",
 	website = "https://www.freedesktop.org/software/realmd/adcli/adcli.html",
@@ -63,6 +63,7 @@ dependencies({
 					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/krb5",
+					"zoi:@core/libselinux",
 					"zoi:@core/libtool",
 					"zoi:@core/libxml2",
 					"zoi:@core/libxslt",
@@ -82,6 +83,7 @@ dependencies({
 			"zoi:@core/cyrus-sasl",
 			"zoi:@core/glibc",
 			"zoi:@core/krb5",
+			"zoi:@core/libselinux",
 			"zoi:@core/openldap:libs",
 			-- libnetapi (offline join) and net, for Samba's secrets.
 			"zoi:@main/samba:smbclient",
@@ -97,7 +99,7 @@ function build()
 		autotools.configure(src, {
 			"--sbindir=/usr/bin",
 			"--sysconfdir=/etc",
-			"--disable-selinux-support",
+			"--enable-selinux-support",
 			"--enable-offline-join-support",
 		})
 		autotools.make(src)

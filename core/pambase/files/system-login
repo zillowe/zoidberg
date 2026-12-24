@@ -10,7 +10,11 @@ account    include    system-auth
 
 password   include    system-auth
 
+# Gives the session its SELinux context; nothing with SELinux off. Closing
+# comes first, and what follows opening runs in the user's context.
+-session   required   pam_selinux.so       close
 session    optional   pam_loginuid.so
+-session   required   pam_selinux.so       open
 session    optional   pam_keyinit.so       force revoke
 session    include    system-auth
 session    optional   pam_lastlog2.so      silent

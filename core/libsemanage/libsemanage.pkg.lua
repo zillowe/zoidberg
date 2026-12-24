@@ -70,8 +70,8 @@ dependencies({
 					"zoi:@core/bzip2",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
-					"zoi:@core/libselinux:dev",
-					"zoi:@core/libsepol:dev",
+					"zoi:@core/libselinux",
+					"zoi:@core/libsepol",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
@@ -94,9 +94,9 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/libselinux:dev",
+					"zoi:@core/libselinux",
 					"zoi:@core/libsemanage",
-					"zoi:@core/libsepol:dev",
+					"zoi:@core/libsepol",
 				},
 			},
 			python = {

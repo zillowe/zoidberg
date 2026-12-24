@@ -7,7 +7,7 @@ metadata({
 	name = "openssh",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "SSH protocol implementation for remote login, command execution and file transfer",
 	website = "https://www.openssh.com/portable.html",
@@ -74,6 +74,7 @@ dependencies({
 					"zoi:@core/krb5",
 					"zoi:@core/libedit",
 					"zoi:@core/libfido2",
+					"zoi:@core/libselinux",
 					"zoi:@core/libxcrypt",
 					"zoi:@core/make",
 					"zoi:@core/openssl",
@@ -93,6 +94,7 @@ dependencies({
 			"zoi:@core/libedit",
 			-- FIDO/U2F security keys (built-in support, as Arch Linux)
 			"zoi:@core/libfido2",
+			"zoi:@core/libselinux",
 			"zoi:@core/libxcrypt",
 			"zoi:@core/openssl",
 			"zoi:@core/pam",
@@ -142,6 +144,7 @@ function build()
 			--disable-strip \
 			--disable-lastlog \
 			--with-pam \
+			--with-selinux \
 			--with-kerberos5=/usr \
 			--with-libedit \
 			--with-security-key-builtin \

@@ -25,7 +25,7 @@ metadata({
 	name = "cronie",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Daemon that runs specified programs at scheduled times and related tools",
 	website = "https://github.com/cronie-crond/cronie",
@@ -82,6 +82,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gcc",
+					"zoi:@core/libselinux",
 					"zoi:@core/make",
 					"zoi:@core/pam",
 					"zoi:@core/patch",
@@ -96,6 +97,7 @@ dependencies({
 			-- jobs run with bash (0hourly, 0anacron)
 			"zoi:@core/bash",
 			"zoi:@core/glibc",
+			"zoi:@core/libselinux",
 			"zoi:@core/pam",
 			"zoi:@core/systemd",
 			"zoi:@main/run-parts",
@@ -129,6 +131,7 @@ function build()
 		"--sysconfdir=/etc",
 		"--with-inotify",
 		"--with-pam",
+		"--with-selinux",
 	})
 	autotools.make(src)
 end

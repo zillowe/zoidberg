@@ -16,7 +16,7 @@ metadata({
 	name = "findutils",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "GNU utilities to locate files (find, xargs)",
 	website = "https://www.gnu.org/software/findutils/",
@@ -62,6 +62,7 @@ dependencies({
 				required = {
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
+					"zoi:@core/libselinux",
 					"zoi:@core/make",
 					"zoi:@core/sed",
 					"zoi:@core/tar",
@@ -73,6 +74,7 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/glibc",
+			"zoi:@core/libselinux",
 		},
 	},
 })
@@ -88,7 +90,7 @@ function prepare()
 end
 
 function build()
-	autotools.configure(src, {})
+	autotools.configure(src, { "--with-selinux" })
 	-- locate is not built, but the manual wants this file from its
 	-- directory.
 	sh.run([[make -C "$SRC/locate" dblocation.texi]], { SRC = src })

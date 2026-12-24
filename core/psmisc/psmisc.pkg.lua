@@ -7,7 +7,7 @@ metadata({
 	name = "psmisc",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "Miscellaneous procfs tools (fuser, killall, pstree)",
 	website = "https://gitlab.com/psmisc/psmisc",
@@ -59,6 +59,7 @@ dependencies({
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
+					"zoi:@core/libselinux",
 					"zoi:@core/make",
 					"zoi:@core/ncurses",
 					"zoi:@core/po4a",
@@ -71,6 +72,7 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/glibc",
+			"zoi:@core/libselinux",
 			"zoi:@core/ncurses",
 		},
 	},
@@ -85,7 +87,7 @@ function build()
 		[[
 		cd "psmisc-$VER"
 
-		./configure --prefix=/usr
+		./configure --prefix=/usr --enable-selinux
 		make -j"$(nproc)"
 	]],
 		opts

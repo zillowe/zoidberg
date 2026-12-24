@@ -14,7 +14,7 @@ local major = version:match("^(%d+)")
 -- (org.freedesktop.secrets) for passwords and keys, its PKCS#11 module and
 -- the PAM module that unlocks it at login, built as Arch Linux's
 -- gnome-keyring: libcap-ng, systemd user units and the manual pages; SELinux
--- off as in Arch. Arch's patch (patches/) adds Cinnamon to the autostart
+-- as Fedora. Arch's patch (patches/) adds Cinnamon to the autostart
 -- files. As Arch Linux's install script (systemctl --global enable), the
 -- daemon's socket is enabled for every user in the vendor
 -- sockets.target.wants. The SSH agent is GCR 4's (@main/gnome/gcr-4).
@@ -26,7 +26,7 @@ metadata({
 	name = "gnome-keyring",
 	repo = "main/gnome",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Stores passwords and encryption keys",
 	website = "https://gitlab.gnome.org/GNOME/gnome-keyring",
@@ -82,6 +82,7 @@ dependencies({
 					"zoi:@core/glib2:devel",
 					"zoi:@core/libcap-ng",
 					"zoi:@core/libgcrypt",
+					"zoi:@core/libselinux",
 					"zoi:@core/libxslt",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
@@ -105,6 +106,7 @@ dependencies({
 			"zoi:@core/glibc",
 			"zoi:@core/libcap-ng",
 			"zoi:@core/libgcrypt",
+			"zoi:@core/libselinux",
 			"zoi:@core/pam",
 			"zoi:@core/systemd:libs",
 			"zoi:@main/dconf",
@@ -132,7 +134,7 @@ end
 
 function build()
 	once.run("built", function()
-		meson.setup(src, "build", { "-Dselinux=disabled" })
+		meson.setup(src, "build", { "-Dselinux=enabled" })
 		meson.compile("build")
 	end)
 end

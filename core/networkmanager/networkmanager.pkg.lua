@@ -18,7 +18,7 @@ metadata({
 	name = "networkmanager",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "Network connection manager and user applications",
 	website = "https://networkmanager.dev/",
@@ -118,6 +118,7 @@ dependencies({
 					-- loaded at run time).
 					"zoi:@core/libnvme",
 					"zoi:@core/libpsl",
+					"zoi:@core/libselinux",
 					-- Team devices (libteamdctl).
 					"zoi:@core/libteam",
 					"zoi:@core/libxslt",
@@ -182,6 +183,7 @@ dependencies({
 					"zoi:@core/libbpf",
 					"zoi:@core/libndp",
 					"zoi:@core/libpsl",
+					"zoi:@core/libselinux",
 					-- libteamdctl, as Arch Linux.
 					"zoi:@core/libteam",
 					"zoi:@core/mobile-broadband-provider-info",
@@ -311,7 +313,7 @@ function build()
 				-D suspend_resume=systemd \
 				-D polkit=true \
 				-D polkit_noauth_group=wheel \
-				-D selinux=false \
+				-D selinux=true \
 				-D systemd_journal=true \
 				-D libaudit=yes \
 				-D kernel_firmware_dir=/usr/lib/firmware \
