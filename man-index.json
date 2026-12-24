@@ -59,7 +59,7 @@
       }
     },
     "@core/acpica": {
-      "version": "20260930-1",
+      "version": "20260930-2",
       "subs": {
         "": [
           "acpibin.1",
@@ -121,11 +121,27 @@
         ]
       }
     },
+    "@core/alsa/firmware": {
+      "version": "1.2.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/alsa/lib": {
       "version": "1.2.16.1-2",
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@core/alsa/tools": {
+      "version": "1.2.15-1",
+      "subs": {
+        "dev": [],
+        "firmware": [],
+        "main": [
+          "cspctl.1"
+        ]
       }
     },
     "@core/alsa/topology-conf": {
@@ -136,6 +152,12 @@
     },
     "@core/alsa/ucm-conf": {
       "version": "1.2.16.1-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/amf-headers": {
+      "version": "1.5.3-1",
       "subs": {
         "": []
       }
@@ -440,7 +462,7 @@
       }
     },
     "@core/bash-completion": {
-      "version": "2.19.0-1",
+      "version": "2.19.0-3",
       "subs": {
         "": []
       }
@@ -648,7 +670,7 @@
       }
     },
     "@core/bmake": {
-      "version": "20260912-1",
+      "version": "20261212-2",
       "subs": {
         "": [
           "bmake.1"
@@ -732,6 +754,166 @@
         ]
       }
     },
+    "@core/c-ares": {
+      "version": "1.34.9-2",
+      "subs": {
+        "": [
+          "adig.1",
+          "ahost.1",
+          "ares_cancel.3",
+          "ares_create_query.3",
+          "ares_destroy.3",
+          "ares_destroy_options.3",
+          "ares_dns_class_fromstr.3",
+          "ares_dns_class_t.3",
+          "ares_dns_class_tostr.3",
+          "ares_dns_datatype_t.3",
+          "ares_dns_flags_t.3",
+          "ares_dns_mapping.3",
+          "ares_dns_opcode_t.3",
+          "ares_dns_opcode_tostr.3",
+          "ares_dns_opt_datatype_t.3",
+          "ares_dns_opt_get_datatype.3",
+          "ares_dns_opt_get_name.3",
+          "ares_dns_parse.3",
+          "ares_dns_rcode_t.3",
+          "ares_dns_rcode_tostr.3",
+          "ares_dns_rec_type_fromstr.3",
+          "ares_dns_rec_type_t.3",
+          "ares_dns_rec_type_tostr.3",
+          "ares_dns_record.3",
+          "ares_dns_record_create.3",
+          "ares_dns_record_destroy.3",
+          "ares_dns_record_duplicate.3",
+          "ares_dns_record_get_flags.3",
+          "ares_dns_record_get_id.3",
+          "ares_dns_record_get_opcode.3",
+          "ares_dns_record_get_rcode.3",
+          "ares_dns_record_query_add.3",
+          "ares_dns_record_query_cnt.3",
+          "ares_dns_record_query_get.3",
+          "ares_dns_record_query_set_name.3",
+          "ares_dns_record_query_set_type.3",
+          "ares_dns_record_rr_add.3",
+          "ares_dns_record_rr_cnt.3",
+          "ares_dns_record_rr_del.3",
+          "ares_dns_record_rr_get.3",
+          "ares_dns_record_rr_get_const.3",
+          "ares_dns_record_set_id.3",
+          "ares_dns_rr.3",
+          "ares_dns_rr_add_abin.3",
+          "ares_dns_rr_del_abin.3",
+          "ares_dns_rr_del_opt_byid.3",
+          "ares_dns_rr_get_abin.3",
+          "ares_dns_rr_get_abin_cnt.3",
+          "ares_dns_rr_get_addr.3",
+          "ares_dns_rr_get_addr6.3",
+          "ares_dns_rr_get_bin.3",
+          "ares_dns_rr_get_class.3",
+          "ares_dns_rr_get_keys.3",
+          "ares_dns_rr_get_name.3",
+          "ares_dns_rr_get_opt.3",
+          "ares_dns_rr_get_opt_byid.3",
+          "ares_dns_rr_get_opt_cnt.3",
+          "ares_dns_rr_get_str.3",
+          "ares_dns_rr_get_ttl.3",
+          "ares_dns_rr_get_type.3",
+          "ares_dns_rr_get_u16.3",
+          "ares_dns_rr_get_u32.3",
+          "ares_dns_rr_get_u8.3",
+          "ares_dns_rr_key_datatype.3",
+          "ares_dns_rr_key_t.3",
+          "ares_dns_rr_key_to_rec_type.3",
+          "ares_dns_rr_key_tostr.3",
+          "ares_dns_rr_set_addr.3",
+          "ares_dns_rr_set_addr6.3",
+          "ares_dns_rr_set_bin.3",
+          "ares_dns_rr_set_opt.3",
+          "ares_dns_rr_set_str.3",
+          "ares_dns_rr_set_u16.3",
+          "ares_dns_rr_set_u32.3",
+          "ares_dns_rr_set_u8.3",
+          "ares_dns_section_t.3",
+          "ares_dns_section_tostr.3",
+          "ares_dns_write.3",
+          "ares_dup.3",
+          "ares_expand_name.3",
+          "ares_expand_string.3",
+          "ares_fds.3",
+          "ares_free_data.3",
+          "ares_free_hostent.3",
+          "ares_free_string.3",
+          "ares_freeaddrinfo.3",
+          "ares_get_servers.3",
+          "ares_get_servers_csv.3",
+          "ares_get_servers_ports.3",
+          "ares_getaddrinfo.3",
+          "ares_gethostbyaddr.3",
+          "ares_gethostbyname.3",
+          "ares_gethostbyname_file.3",
+          "ares_getnameinfo.3",
+          "ares_getsock.3",
+          "ares_inet_ntop.3",
+          "ares_inet_pton.3",
+          "ares_init.3",
+          "ares_init_options.3",
+          "ares_library_cleanup.3",
+          "ares_library_init.3",
+          "ares_library_init_android.3",
+          "ares_library_initialized.3",
+          "ares_mkquery.3",
+          "ares_opt_param_t.3",
+          "ares_parse_a_reply.3",
+          "ares_parse_aaaa_reply.3",
+          "ares_parse_caa_reply.3",
+          "ares_parse_mx_reply.3",
+          "ares_parse_naptr_reply.3",
+          "ares_parse_ns_reply.3",
+          "ares_parse_ptr_reply.3",
+          "ares_parse_soa_reply.3",
+          "ares_parse_srv_reply.3",
+          "ares_parse_txt_reply.3",
+          "ares_parse_uri_reply.3",
+          "ares_process.3",
+          "ares_process_fd.3",
+          "ares_process_fds.3",
+          "ares_process_pending_write.3",
+          "ares_query.3",
+          "ares_query_dnsrec.3",
+          "ares_queue.3",
+          "ares_queue_active_queries.3",
+          "ares_queue_wait_empty.3",
+          "ares_reinit.3",
+          "ares_save_options.3",
+          "ares_search.3",
+          "ares_search_dnsrec.3",
+          "ares_send.3",
+          "ares_send_dnsrec.3",
+          "ares_set_local_dev.3",
+          "ares_set_local_ip4.3",
+          "ares_set_local_ip6.3",
+          "ares_set_pending_write_cb.3",
+          "ares_set_server_state_callback.3",
+          "ares_set_servers.3",
+          "ares_set_servers_csv.3",
+          "ares_set_servers_ports.3",
+          "ares_set_servers_ports_csv.3",
+          "ares_set_socket_callback.3",
+          "ares_set_socket_configure_callback.3",
+          "ares_set_socket_functions.3",
+          "ares_set_socket_functions_ex.3",
+          "ares_set_sortlist.3",
+          "ares_strerror.3",
+          "ares_svcb_param_t.3",
+          "ares_threadsafety.3",
+          "ares_timeout.3",
+          "ares_tlsa_match_t.3",
+          "ares_tlsa_selector_t.3",
+          "ares_tlsa_usage_t.3",
+          "ares_version.3"
+        ]
+      }
+    },
     "@core/ca-certificates": {
       "version": "20240618-7",
       "subs": {
@@ -806,6 +988,12 @@
           "cpack.1",
           "ctest.1"
         ]
+      }
+    },
+    "@core/cmocka": {
+      "version": "2.0.5-1",
+      "subs": {
+        "": []
       }
     },
     "@core/coreutils": {
@@ -931,7 +1119,7 @@
       }
     },
     "@core/cracklib": {
-      "version": "2.10.4-1",
+      "version": "2.10.4-2",
       "subs": {
         "": [
           "FascistCheck.3",
@@ -985,6 +1173,14 @@
           "cryptsetup.8",
           "integritysetup.8",
           "veritysetup.8"
+        ]
+      }
+    },
+    "@core/cunit": {
+      "version": "2.1.3-1",
+      "subs": {
+        "": [
+          "CUnit.3"
         ]
       }
     },
@@ -1652,7 +1848,7 @@
       }
     },
     "@core/dmidecode": {
-      "version": "3.7-1",
+      "version": "3.7-2",
       "subs": {
         "": [
           "biosdecode.8",
@@ -1672,7 +1868,7 @@
       }
     },
     "@core/dnsmasq": {
-      "version": "2.93-1",
+      "version": "2.93-2",
       "subs": {
         "main": [
           "dnsmasq.8"
@@ -1775,6 +1971,12 @@
         ]
       }
     },
+    "@core/dotconf": {
+      "version": "1.4.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/doxygen": {
       "version": "1.18.0-2",
       "subs": {
@@ -1807,6 +2009,12 @@
           "dracut.modules.7",
           "lsinitrd.1"
         ]
+      }
+    },
+    "@core/duktape": {
+      "version": "2.7.0-1",
+      "subs": {
+        "": []
       }
     },
     "@core/dwz": {
@@ -2066,7 +2274,7 @@
       }
     },
     "@core/ell": {
-      "version": "0.83-1",
+      "version": "0.83-2",
       "subs": {
         "": []
       }
@@ -2098,7 +2306,7 @@
       }
     },
     "@core/ethtool": {
-      "version": "7.2-1",
+      "version": "7.2-2",
       "subs": {
         "": [
           "ethtool.8"
@@ -2106,7 +2314,7 @@
       }
     },
     "@core/exfatprogs": {
-      "version": "1.4.5-1",
+      "version": "1.4.5-2",
       "subs": {
         "": [
           "chdosattr.1",
@@ -2149,7 +2357,7 @@
       }
     },
     "@core/f2fs-tools": {
-      "version": "1.17.0-1",
+      "version": "1.17.0-2",
       "subs": {
         "": [
           "defrag.f2fs.8",
@@ -3821,6 +4029,12 @@
         "": []
       }
     },
+    "@core/gnu-efi": {
+      "version": "4.0.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/gnulib-l10n": {
       "version": "20241231-2",
       "subs": {
@@ -5089,7 +5303,7 @@
       }
     },
     "@core/go": {
-      "version": "1.27.5-1",
+      "version": "1.27.5-2",
       "subs": {
         "": []
       }
@@ -5136,7 +5350,7 @@
       }
     },
     "@core/gptfdisk": {
-      "version": "1.0.10-1",
+      "version": "1.0.10-2",
       "subs": {
         "": [
           "cgdisk.8",
@@ -5250,6 +5464,20 @@
           "grub-set-default.8",
           "grub-sparc64-setup.8",
           "grub-syslinux2cfg.1"
+        ]
+      }
+    },
+    "@core/gsm": {
+      "version": "1.0.24-1",
+      "subs": {
+        "dev": [
+          "gsm.3",
+          "gsm_explode.3",
+          "gsm_option.3",
+          "gsm_print.3"
+        ],
+        "main": [
+          "toast.1"
         ]
       }
     },
@@ -5905,7 +6133,7 @@
       }
     },
     "@core/intel-ucode": {
-      "version": "20261110-1",
+      "version": "20261110-2",
       "subs": {
         "": []
       }
@@ -6245,9 +6473,10 @@
       }
     },
     "@core/jsoncpp": {
-      "version": "1.9.8-1",
+      "version": "1.9.8-3",
       "subs": {
-        "": []
+        "docs": [],
+        "main": []
       }
     },
     "@core/just": {
@@ -6419,6 +6648,20 @@
           "kvno.1",
           "sclient.1",
           "sserver.8"
+        ]
+      }
+    },
+    "@core/lcms2": {
+      "version": "2.19.1-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "utils": [
+          "jpgicc.1",
+          "linkicc.1",
+          "psicc.1",
+          "tificc.1",
+          "transicc.1"
         ]
       }
     },
@@ -7015,7 +7258,7 @@
       }
     },
     "@core/libassuan": {
-      "version": "3.0.2-1",
+      "version": "3.0.2-2",
       "subs": {
         "": []
       }
@@ -7178,7 +7421,7 @@
       }
     },
     "@core/libdnet": {
-      "version": "1.18.3-1",
+      "version": "1.18.3-2",
       "subs": {
         "": [
           "dnet.3",
@@ -7197,6 +7440,13 @@
           "drmHandleEvent.3",
           "drmModeGetResources.3"
         ]
+      }
+    },
+    "@core/libdvdread": {
+      "version": "6.1.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@core/libeconf": {
@@ -7513,7 +7763,7 @@
       }
     },
     "@core/libfido2": {
-      "version": "1.17.0-1",
+      "version": "1.17.0-2",
       "subs": {
         "": [
           "eddsa_pk_free.3",
@@ -7828,7 +8078,7 @@
       }
     },
     "@core/libgit2": {
-      "version": "1_1.9.8-1",
+      "version": "1_1.9.8-2",
       "subs": {
         "": []
       }
@@ -7954,6 +8204,18 @@
         ]
       }
     },
+    "@core/libiscsi": {
+      "version": "1.20.3-1",
+      "subs": {
+        "": [
+          "iscsi-inq.1",
+          "iscsi-ls.1",
+          "iscsi-md5sum.1",
+          "iscsi-swp.1",
+          "iscsi-test-cu.1"
+        ]
+      }
+    },
     "@core/libisl": {
       "version": "0.28-5",
       "subs": {
@@ -7973,7 +8235,7 @@
       }
     },
     "@core/libksba": {
-      "version": "1.9.2-1",
+      "version": "1.9.2-2",
       "subs": {
         "": []
       }
@@ -7982,6 +8244,31 @@
       "version": "1.53.0.1-1",
       "subs": {
         "": []
+      }
+    },
+    "@core/libmaxminddb": {
+      "version": "1.14.1-1",
+      "subs": {
+        "main": [
+          "MMDB_aget_value.3",
+          "MMDB_close.3",
+          "MMDB_dump_entry_data_list.3",
+          "MMDB_free_entry_data_list.3",
+          "MMDB_get_entry_data_list.3",
+          "MMDB_get_metadata_as_entry_data_list.3",
+          "MMDB_get_value.3",
+          "MMDB_lib_version.3",
+          "MMDB_lookup_sockaddr.3",
+          "MMDB_lookup_string.3",
+          "MMDB_open.3",
+          "MMDB_read_node.3",
+          "MMDB_strerror.3",
+          "MMDB_vget_value.3",
+          "libmaxminddb.3"
+        ],
+        "mmdblookup": [
+          "mmdblookup.1"
+        ]
       }
     },
     "@core/libmbim": {
@@ -8150,7 +8437,7 @@
       }
     },
     "@core/libndp": {
-      "version": "1.9-1",
+      "version": "1.9-3",
       "subs": {
         "": [
           "ndptool.8"
@@ -8210,6 +8497,13 @@
       "version": "2.0.1-2",
       "subs": {
         "": []
+      }
+    },
+    "@core/libogg": {
+      "version": "1.3.6-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@core/libpcap": {
@@ -8303,6 +8597,130 @@
       "version": "0.19.1-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@core/libpfm": {
+      "version": "4.14.1-1",
+      "subs": {
+        "dev": [
+          "libpfm.3",
+          "libpfm_amd64.3",
+          "libpfm_amd64_fam10h.3",
+          "libpfm_amd64_fam15h.3",
+          "libpfm_amd64_fam16h.3",
+          "libpfm_amd64_fam17h.3",
+          "libpfm_amd64_fam17h_zen2.3",
+          "libpfm_amd64_fam19h_zen3.3",
+          "libpfm_amd64_fam19h_zen3_l3.3",
+          "libpfm_amd64_fam19h_zen4.3",
+          "libpfm_amd64_fam1ah_zen5.3",
+          "libpfm_amd64_fam1ah_zen5_l3.3",
+          "libpfm_amd64_fam1ah_zen6.3",
+          "libpfm_amd64_fam1ah_zen6_l3.3",
+          "libpfm_amd64_k7.3",
+          "libpfm_amd64_k8.3",
+          "libpfm_intel_adl_glc.3",
+          "libpfm_intel_adl_grt.3",
+          "libpfm_intel_atom.3",
+          "libpfm_intel_bdw.3",
+          "libpfm_intel_bdx_unc_cbo.3",
+          "libpfm_intel_bdx_unc_ha.3",
+          "libpfm_intel_bdx_unc_imc.3",
+          "libpfm_intel_bdx_unc_irp.3",
+          "libpfm_intel_bdx_unc_pcu.3",
+          "libpfm_intel_bdx_unc_qpi.3",
+          "libpfm_intel_bdx_unc_r2pcie.3",
+          "libpfm_intel_bdx_unc_r3qpi.3",
+          "libpfm_intel_bdx_unc_sbo.3",
+          "libpfm_intel_bdx_unc_ubo.3",
+          "libpfm_intel_core.3",
+          "libpfm_intel_emr.3",
+          "libpfm_intel_glm.3",
+          "libpfm_intel_gnr.3",
+          "libpfm_intel_gnr_unc_imc.3",
+          "libpfm_intel_hsw.3",
+          "libpfm_intel_hswep_unc_cbo.3",
+          "libpfm_intel_hswep_unc_ha.3",
+          "libpfm_intel_hswep_unc_imc.3",
+          "libpfm_intel_hswep_unc_irp.3",
+          "libpfm_intel_hswep_unc_pcu.3",
+          "libpfm_intel_hswep_unc_qpi.3",
+          "libpfm_intel_hswep_unc_r2pcie.3",
+          "libpfm_intel_hswep_unc_r3qpi.3",
+          "libpfm_intel_hswep_unc_sbo.3",
+          "libpfm_intel_hswep_unc_ubo.3",
+          "libpfm_intel_icl.3",
+          "libpfm_intel_icx.3",
+          "libpfm_intel_icx_unc_cha.3",
+          "libpfm_intel_icx_unc_iio.3",
+          "libpfm_intel_icx_unc_imc.3",
+          "libpfm_intel_icx_unc_irp.3",
+          "libpfm_intel_icx_unc_m2m.3",
+          "libpfm_intel_icx_unc_m2pcie.3",
+          "libpfm_intel_icx_unc_m3upi.3",
+          "libpfm_intel_icx_unc_pcu.3",
+          "libpfm_intel_icx_unc_ubox.3",
+          "libpfm_intel_icx_unc_upi.3",
+          "libpfm_intel_ivb.3",
+          "libpfm_intel_ivb_unc.3",
+          "libpfm_intel_ivbep_unc_cbo.3",
+          "libpfm_intel_ivbep_unc_ha.3",
+          "libpfm_intel_ivbep_unc_imc.3",
+          "libpfm_intel_ivbep_unc_irp.3",
+          "libpfm_intel_ivbep_unc_pcu.3",
+          "libpfm_intel_ivbep_unc_qpi.3",
+          "libpfm_intel_ivbep_unc_r2pcie.3",
+          "libpfm_intel_ivbep_unc_r3qpi.3",
+          "libpfm_intel_ivbep_unc_ubo.3",
+          "libpfm_intel_knc.3",
+          "libpfm_intel_knl.3",
+          "libpfm_intel_knm.3",
+          "libpfm_intel_nhm.3",
+          "libpfm_intel_nhm_unc.3",
+          "libpfm_intel_rapl.3",
+          "libpfm_intel_skl.3",
+          "libpfm_intel_skx_unc_cha.3",
+          "libpfm_intel_skx_unc_imc.3",
+          "libpfm_intel_skx_unc_irp.3",
+          "libpfm_intel_skx_unc_m2m.3",
+          "libpfm_intel_skx_unc_m3upi.3",
+          "libpfm_intel_skx_unc_pcu.3",
+          "libpfm_intel_skx_unc_ubo.3",
+          "libpfm_intel_skx_unc_upi.3",
+          "libpfm_intel_slm.3",
+          "libpfm_intel_snb.3",
+          "libpfm_intel_snb_unc.3",
+          "libpfm_intel_snbep_unc_cbo.3",
+          "libpfm_intel_snbep_unc_ha.3",
+          "libpfm_intel_snbep_unc_imc.3",
+          "libpfm_intel_snbep_unc_pcu.3",
+          "libpfm_intel_snbep_unc_qpi.3",
+          "libpfm_intel_snbep_unc_r2pcie.3",
+          "libpfm_intel_snbep_unc_r3qpi.3",
+          "libpfm_intel_snbep_unc_ubo.3",
+          "libpfm_intel_spr.3",
+          "libpfm_intel_spr_unc_cha.3",
+          "libpfm_intel_spr_unc_imc.3",
+          "libpfm_intel_spr_unc_upi.3",
+          "libpfm_intel_tmt.3",
+          "libpfm_intel_wsm.3",
+          "libpfm_intel_wsm_unc.3",
+          "libpfm_intel_x86_arch.3",
+          "libpfm_perf_event_raw.3",
+          "pfm_find_event.3",
+          "pfm_get_event_attr_info.3",
+          "pfm_get_event_encoding.3",
+          "pfm_get_event_info.3",
+          "pfm_get_event_next.3",
+          "pfm_get_os_event_encoding.3",
+          "pfm_get_perf_event_encoding.3",
+          "pfm_get_pmu_info.3",
+          "pfm_get_version.3",
+          "pfm_initialize.3",
+          "pfm_strerror.3",
+          "pfm_terminate.3"
+        ],
         "main": []
       }
     },
@@ -8429,6 +8847,25 @@
         "": []
       }
     },
+    "@core/libraw1394": {
+      "version": "2.1.2-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "dumpiso.1",
+          "isodump.5",
+          "sendiso.1",
+          "testlibraw.1"
+        ]
+      }
+    },
+    "@core/libsamplerate": {
+      "version": "0.2.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/libseccomp": {
       "version": "2.6.2-3",
       "subs": {
@@ -8488,7 +8925,7 @@
       }
     },
     "@core/libsonic": {
-      "version": "0.2.0.r83.gfbf75c3-1",
+      "version": "0.2.0.r83.gfbf75c3-2",
       "subs": {
         "": [
           "sonic.1"
@@ -8995,6 +9432,13 @@
           "trace_seq_terminate.3",
           "trace_seq_vprintf.3"
         ]
+      }
+    },
+    "@core/libunibreak": {
+      "version": "7.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@core/libunistring": {
@@ -14368,7 +14812,7 @@
       }
     },
     "@core/memtest86plus": {
-      "version": "9.10-1",
+      "version": "9.20-1",
       "subs": {
         "": []
       }
@@ -14413,6 +14857,17 @@
         "": []
       }
     },
+    "@core/mpg123": {
+      "version": "1.34.1-1",
+      "subs": {
+        "dev": [],
+        "libs": [],
+        "main": [
+          "mpg123.1",
+          "out123.1"
+        ]
+      }
+    },
     "@core/msgpack-c": {
       "version": "7.0.2-1",
       "subs": {
@@ -14420,7 +14875,7 @@
       }
     },
     "@core/mtools": {
-      "version": "1_4.0.50-1",
+      "version": "1_4.0.50-2",
       "subs": {
         "": [
           "floppyd.1",
@@ -14456,7 +14911,7 @@
       }
     },
     "@core/mtr": {
-      "version": "0.96-1",
+      "version": "0.96-2",
       "subs": {
         "": [
           "mtr-packet.8",
@@ -25675,7 +26130,7 @@
       }
     },
     "@core/os-prober": {
-      "version": "1.85-1",
+      "version": "1.85-2",
       "subs": {
         "": []
       }
@@ -25883,6 +26338,25 @@
         "": [
           "parted.8",
           "partprobe.8"
+        ]
+      }
+    },
+    "@core/passwdqc": {
+      "version": "2.1.0-1",
+      "subs": {
+        "": [
+          "libpasswdqc.3",
+          "pam_passwdqc.8",
+          "passwdqc.conf.5",
+          "passwdqc_check.3",
+          "passwdqc_params_free.3",
+          "passwdqc_params_load.3",
+          "passwdqc_params_parse.3",
+          "passwdqc_params_reset.3",
+          "passwdqc_random.3",
+          "pwqcheck.1",
+          "pwqfilter.1",
+          "pwqgen.1"
         ]
       }
     },
@@ -27127,7 +27601,7 @@
       }
     },
     "@core/perl/algorithm-diff": {
-      "version": "1.201-1",
+      "version": "1.201-2",
       "subs": {
         "": [
           "Algorithm::Diff.3pm",
@@ -27153,7 +27627,7 @@
       }
     },
     "@core/perl/clone": {
-      "version": "0.52-1",
+      "version": "0.53-1",
       "subs": {
         "": [
           "Clone.3pm"
@@ -27174,6 +27648,14 @@
         "": [
           "Devel::CheckLib.3pm",
           "use-devel-checklib.1p"
+        ]
+      }
+    },
+    "@core/perl/digest-sha1": {
+      "version": "2.13-1",
+      "subs": {
+        "": [
+          "Digest::SHA1.3pm"
         ]
       }
     },
@@ -27243,6 +27725,14 @@
       "subs": {
         "": [
           "File::ShareDir::Install.3pm"
+        ]
+      }
+    },
+    "@core/perl/file-slurp": {
+      "version": "9999.32-1",
+      "subs": {
+        "": [
+          "File::Slurp.3pm"
         ]
       }
     },
@@ -27492,6 +27982,15 @@
         ]
       }
     },
+    "@core/perl/net-ssleay": {
+      "version": "2.00-1",
+      "subs": {
+        "": [
+          "Net::SSLeay.3pm",
+          "Net::SSLeay::Handle.3pm"
+        ]
+      }
+    },
     "@core/perl/pod-parser": {
       "version": "1.67-2",
       "subs": {
@@ -27507,7 +28006,7 @@
       }
     },
     "@core/perl/regexp-common": {
-      "version": "2024080801-1",
+      "version": "2024080801-2",
       "subs": {
         "": [
           "Regexp::Common.3pm",
@@ -27546,6 +28045,15 @@
         ]
       }
     },
+    "@core/perl/role-tiny": {
+      "version": "2.002005-1",
+      "subs": {
+        "": [
+          "Role::Tiny.3pm",
+          "Role::Tiny::With.3pm"
+        ]
+      }
+    },
     "@core/perl/sgmls": {
       "version": "1.1-2",
       "subs": {
@@ -27556,11 +28064,52 @@
         ]
       }
     },
+    "@core/perl/sub-quote": {
+      "version": "2.006009-1",
+      "subs": {
+        "": [
+          "Sub::Defer.3pm",
+          "Sub::Quote.3pm"
+        ]
+      }
+    },
+    "@core/perl/sub-uplevel": {
+      "version": "0.2800-1",
+      "subs": {
+        "": [
+          "Sub::Uplevel.3pm"
+        ]
+      }
+    },
     "@core/perl/term-readkey": {
       "version": "2.38-2",
       "subs": {
         "": [
           "Term::ReadKey.3pm"
+        ]
+      }
+    },
+    "@core/perl/test-fatal": {
+      "version": "0.019-1",
+      "subs": {
+        "": [
+          "Test::Fatal.3pm"
+        ]
+      }
+    },
+    "@core/perl/test-needs": {
+      "version": "0.002010-1",
+      "subs": {
+        "": [
+          "Test::Needs.3pm"
+        ]
+      }
+    },
+    "@core/perl/test-pod": {
+      "version": "1.52-1",
+      "subs": {
+        "": [
+          "Test::Pod.3pm"
         ]
       }
     },
@@ -27700,7 +28249,7 @@
       }
     },
     "@core/perl/yaml-tiny": {
-      "version": "1.78-1",
+      "version": "1.78-2",
       "subs": {
         "": [
           "YAML::Tiny.3pm"
@@ -28254,6 +28803,12 @@
         "": []
       }
     },
+    "@core/python/cloudpickle": {
+      "version": "3.1.3-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/commonmark": {
       "version": "0.9.2-1",
       "subs": {
@@ -28471,7 +29026,7 @@
       }
     },
     "@core/python/markdown-it-py": {
-      "version": "4.3.0-1",
+      "version": "4.4.0-1",
       "subs": {
         "": []
       }
@@ -28483,7 +29038,7 @@
       }
     },
     "@core/python/mdit-py-plugins": {
-      "version": "0.7.0-1",
+      "version": "0.8.0-1",
       "subs": {
         "": []
       }
@@ -28664,6 +29219,12 @@
     },
     "@core/python/pytest": {
       "version": "9.2.0-3",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/pytest-asyncio": {
+      "version": "1.5.0-1",
       "subs": {
         "": []
       }
@@ -29543,8 +30104,68 @@
         ]
       }
     },
+    "@core/ruby/coderay": {
+      "version": "1.1.3-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/ruby/concurrent-ruby": {
+      "version": "1.3.8-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/ruby/erubi": {
+      "version": "1.13.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/ruby/kramdown": {
+      "version": "2.6.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/ruby/mini_portile2": {
+      "version": "2.8.9-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/ruby/mustache": {
+      "version": "1.1.3-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/ruby/rouge": {
+      "version": "5.1.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/ruby/temple": {
+      "version": "0.10.7-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/ruby/thor": {
+      "version": "1.5.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/ruby/tilt": {
+      "version": "2.10.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/rust": {
-      "version": "1.100.1-2",
+      "version": "1.100.1-3",
       "subs": {
         "dev": [],
         "main": [
@@ -29725,6 +30346,13 @@
       "version": "1.17.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@core/speexdsp": {
+      "version": "1.2.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@core/spirv-headers": {
@@ -32043,7 +32671,7 @@
       }
     },
     "@core/terminus-font": {
-      "version": "4.49.1-1",
+      "version": "4.49.1-2",
       "subs": {
         "": []
       }
@@ -32077,7 +32705,7 @@
       }
     },
     "@core/thin-provisioning-tools": {
-      "version": "1.3.4-1",
+      "version": "1.3.5-1",
       "subs": {
         "": [
           "cache_check.8",
@@ -32886,7 +33514,7 @@
       }
     },
     "@core/unzip": {
-      "version": "6.0-2",
+      "version": "6.0-3",
       "subs": {
         "": [
           "funzip.1",
@@ -32898,7 +33526,7 @@
       }
     },
     "@core/usb-modeswitch-data": {
-      "version": "20261111-1",
+      "version": "20261111-2",
       "subs": {
         "": []
       }
@@ -33119,6 +33747,35 @@
         ]
       }
     },
+    "@core/vde2": {
+      "version": "2.3.3-1",
+      "subs": {
+        "": [
+          "dpipe.1",
+          "slirpvde.1",
+          "unixcmd.1",
+          "unixterm.1",
+          "vde_autolink.1",
+          "vde_cryptcab.1",
+          "vde_l3.1",
+          "vde_over_ns.1",
+          "vde_pcapplug.1",
+          "vde_plug.1",
+          "vde_plug2tap.1",
+          "vde_router.1",
+          "vde_switch.1",
+          "vde_tunctl.8",
+          "vde_vxlan.1",
+          "vdecmd.1",
+          "vdekvm.1",
+          "vdeq.1",
+          "vdeqemu.1",
+          "vdetaplib.1",
+          "vdeterm.1",
+          "wirefilter.1"
+        ]
+      }
+    },
     "@core/vi": {
       "version": "1_070224-2",
       "subs": {
@@ -33144,6 +33801,13 @@
         ]
       }
     },
+    "@core/vo-amrwbenc": {
+      "version": "0.1.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/vulkan-headers": {
       "version": "1.4.360-1",
       "subs": {
@@ -33152,6 +33816,12 @@
     },
     "@core/vulkan-icd-loader": {
       "version": "1.4.360-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/waf": {
+      "version": "2.1.9-1",
       "subs": {
         "": []
       }
@@ -36578,6 +37248,13 @@
         "main": []
       }
     },
+    "@core/xorg/libxdamage": {
+      "version": "1.1.7-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/xorg/libxdmcp": {
       "version": "1.1.5-2",
       "subs": {
@@ -36940,6 +37617,20 @@
         "main": []
       }
     },
+    "@core/xorg/libxres": {
+      "version": "1.2.3-1",
+      "subs": {
+        "dev": [
+          "XRes.3",
+          "XResQueryClientPixmapBytes.3",
+          "XResQueryClientResources.3",
+          "XResQueryClients.3",
+          "XResQueryExtension.3",
+          "XResQueryVersion.3"
+        ],
+        "main": []
+      }
+    },
     "@core/xorg/libxshmfence": {
       "version": "1.3.3-1",
       "subs": {
@@ -37262,6 +37953,40 @@
         "main": []
       }
     },
+    "@core/xorg/libxv": {
+      "version": "1.0.13-1",
+      "subs": {
+        "dev": [
+          "Xv.3",
+          "XvCreateImage.3",
+          "XvFreeAdaptorInfo.3",
+          "XvFreeEncodingInfo.3",
+          "XvGetPortAttribute.3",
+          "XvGetStill.3",
+          "XvGetVideo.3",
+          "XvGrabPort.3",
+          "XvListImageFormats.3",
+          "XvPortNotify.3",
+          "XvPutImage.3",
+          "XvPutStill.3",
+          "XvPutVideo.3",
+          "XvQueryAdaptors.3",
+          "XvQueryBestSize.3",
+          "XvQueryEncodings.3",
+          "XvQueryExtension.3",
+          "XvQueryPortAttributes.3",
+          "XvSelectPortNotify.3",
+          "XvSelectVideoNotify.3",
+          "XvSetPortAttribute.3",
+          "XvShmCreateImage.3",
+          "XvShmPutImage.3",
+          "XvStopVideo.3",
+          "XvUngrabPort.3",
+          "XvVideoNotify.3"
+        ],
+        "main": []
+      }
+    },
     "@core/xorg/libxxf86vm": {
       "version": "1.1.7-1",
       "subs": {
@@ -37315,6 +38040,20 @@
     },
     "@core/xorg/xcb-util-keysyms": {
       "version": "0.4.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@core/xorg/xcb-util-renderutil": {
+      "version": "0.3.10-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@core/xorg/xcb-util-wm": {
+      "version": "0.4.2-1",
       "subs": {
         "dev": [],
         "main": []
@@ -37386,6 +38125,13 @@
         "": []
       }
     },
+    "@core/zimg": {
+      "version": "3.0.6-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/zlib": {
       "version": "1.4-2",
       "subs": {
@@ -37434,7 +38180,7 @@
       }
     },
     "@extra/astronvim": {
-      "version": "7.1.2-1",
+      "version": "7.1.3-1",
       "subs": {
         "": []
       }
@@ -37514,10 +38260,26 @@
         "": []
       }
     },
+    "@extra/unace": {
+      "version": "2.5-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/7zip": {
       "version": "26.06-2",
       "subs": {
         "": []
+      }
+    },
+    "@main/a52dec": {
+      "version": "0.8.0-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "a52dec.1",
+          "extract_a52.1"
+        ]
       }
     },
     "@main/abseil-cpp": {
@@ -37525,6 +38287,42 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/acct": {
+      "version": "6.6.4-1",
+      "subs": {
+        "": [
+          "ac.1",
+          "accton.8",
+          "dump-acct.8",
+          "dump-utmp.8",
+          "lastcomm.1",
+          "sa.8"
+        ]
+      }
+    },
+    "@main/ada": {
+      "version": "4.1.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/aha": {
+      "version": "0.5.1-1",
+      "subs": {
+        "": [
+          "aha.1"
+        ]
+      }
+    },
+    "@main/antiword": {
+      "version": "0.37-1",
+      "subs": {
+        "": [
+          "antiword.1"
+        ]
       }
     },
     "@main/apache": {
@@ -37559,6 +38357,13 @@
     },
     "@main/apr-util": {
       "version": "1.6.6-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/argon2": {
+      "version": "20190702-1",
       "subs": {
         "dev": [],
         "main": []
@@ -37612,6 +38417,13 @@
         "main": []
       }
     },
+    "@main/botan": {
+      "version": "3.14.1-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/bottom": {
       "version": "0.15.0-2",
       "subs": {
@@ -37642,6 +38454,27 @@
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/catatonit": {
+      "version": "0.2.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/catch2": {
+      "version": "3.16.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/cdparanoia": {
+      "version": "10.2-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "cdparanoia.1"
+        ]
       }
     },
     "@main/cups": {
@@ -37718,6 +38551,55 @@
         "": []
       }
     },
+    "@main/discount": {
+      "version": "3.0.0d-1",
+      "subs": {
+        "dev": [
+          "markdown.3",
+          "mkd-callbacks.3",
+          "mkd-functions.3",
+          "mkd-line.3",
+          "mkd_cleanup.3",
+          "mkd_compile.3",
+          "mkd_css.3",
+          "mkd_doc_author.3",
+          "mkd_doc_date.3",
+          "mkd_doc_title.3",
+          "mkd_generatecss.3",
+          "mkd_generatehtml.3",
+          "mkd_generateline.3",
+          "mkd_in.3",
+          "mkd_line.3",
+          "mkd_string.3"
+        ],
+        "main": [
+          "makepage.1",
+          "markdown.1",
+          "markdown.7",
+          "mkd-extensions.7",
+          "mkd2html.1",
+          "theme.1"
+        ]
+      }
+    },
+    "@main/dvd+rw-tools": {
+      "version": "7.1-1",
+      "subs": {
+        "": [
+          "dvd+rw-format.1",
+          "growisofs.1"
+        ]
+      }
+    },
+    "@main/exempi": {
+      "version": "2.6.6-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "exempi.1"
+        ]
+      }
+    },
     "@main/eza": {
       "version": "0.23.5-3",
       "subs": {
@@ -37744,6 +38626,12 @@
     },
     "@main/fonts/ttf-dejavu": {
       "version": "2.37-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/fonts/zeno": {
+      "version": "1.8.2-1",
       "subs": {
         "": []
       }
@@ -37871,6 +38759,14 @@
         "main": [
           "gdk-pixbuf-csource.1",
           "gdk-pixbuf-query-loaders.1"
+        ]
+      }
+    },
+    "@main/gengetopt": {
+      "version": "2.23-1",
+      "subs": {
+        "": [
+          "gengetopt.1"
         ]
       }
     },
@@ -38287,6 +39183,14 @@
         "main": []
       }
     },
+    "@main/glpk": {
+      "version": "5.0-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/glu": {
       "version": "9.0.3-1",
       "subs": {
@@ -38303,6 +39207,20 @@
       "version": "49.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/gnustep-make": {
+      "version": "2.9.4-1",
+      "subs": {
+        "": [
+          "GNUstep.7",
+          "debugapp.1",
+          "gnustep-config.1",
+          "gnustep-tests.1",
+          "library-combo.7",
+          "openapp.1",
+          "opentool.1"
+        ]
       }
     },
     "@main/graphite": {
@@ -38384,6 +39302,12 @@
         ]
       }
     },
+    "@main/gstreamer-docs": {
+      "version": "1.28.10-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gts": {
       "version": "0.7.6.121130-2",
       "subs": {
@@ -38427,12 +39351,36 @@
         ]
       }
     },
+    "@main/iptstate": {
+      "version": "2.3.0-1",
+      "subs": {
+        "": [
+          "iptstate.8"
+        ]
+      }
+    },
+    "@main/jbig2dec": {
+      "version": "0.20-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "jbig2dec.1"
+        ]
+      }
+    },
     "@main/jq": {
       "version": "1.8.2-2",
       "subs": {
         "": [
           "jq.1"
         ]
+      }
+    },
+    "@main/jxrlib": {
+      "version": "1.4.9-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/kde/extra-cmake-modules": {
@@ -38447,6 +39395,39 @@
           "ecm-toolchains.7",
           "ecm.7"
         ]
+      }
+    },
+    "@main/kyotocabinet": {
+      "version": "1.2.80-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "kccachetest.1",
+          "kcdirmgr.1",
+          "kcdirtest.1",
+          "kcforestmgr.1",
+          "kcforesttest.1",
+          "kcgrasstest.1",
+          "kchashmgr.1",
+          "kchashtest.1",
+          "kclangctest.1",
+          "kcpolymgr.1",
+          "kcpolytest.1",
+          "kcprototest.1",
+          "kcstashtest.1",
+          "kctreemgr.1",
+          "kctreetest.1",
+          "kcutilmgr.1",
+          "kcutiltest.1"
+        ]
+      }
+    },
+    "@main/l-smash": {
+      "version": "2.14.5-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/lapack": {
@@ -38464,10 +39445,61 @@
         "": []
       }
     },
+    "@main/lhasa": {
+      "version": "0.6.0-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "lha.1"
+        ]
+      }
+    },
+    "@main/libasyncns": {
+      "version": "0.8-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libatomic_ops": {
+      "version": "7.10.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libb2": {
+      "version": "0.98.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libbytesize": {
+      "version": "2.12-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "bscalc.1"
+        ]
+      }
+    },
     "@main/libclc": {
       "version": "23.1.8-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/libdca": {
+      "version": "0.0.7-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "dcadec.1",
+          "dtsdec.1",
+          "extract_dca.1",
+          "extract_dts.1"
+        ]
       }
     },
     "@main/libdisplay-info": {
@@ -38476,11 +39508,35 @@
         "": []
       }
     },
+    "@main/libdmtx": {
+      "version": "0.7.8-1",
+      "subs": {
+        "dev": [
+          "libdmtx.3"
+        ],
+        "main": []
+      }
+    },
+    "@main/libeot": {
+      "version": "0.01-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libepoxy": {
       "version": "1.5.10-3",
       "subs": {
         "docs": [],
         "main": []
+      }
+    },
+    "@main/libev": {
+      "version": "4.33-1",
+      "subs": {
+        "": [
+          "ev.3"
+        ]
       }
     },
     "@main/libevdev": {
@@ -38494,10 +39550,93 @@
         ]
       }
     },
+    "@main/libexif": {
+      "version": "0.6.26-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libfreeaptx": {
+      "version": "0.2.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libglvnd": {
       "version": "1.7.1-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/libidn": {
+      "version": "1.44-1",
+      "subs": {
+        "": [
+          "idn.1",
+          "idn_free.3",
+          "idna_strerror.3",
+          "idna_to_ascii_4i.3",
+          "idna_to_ascii_4z.3",
+          "idna_to_ascii_8z.3",
+          "idna_to_ascii_lz.3",
+          "idna_to_unicode_44i.3",
+          "idna_to_unicode_4z4z.3",
+          "idna_to_unicode_8z4z.3",
+          "idna_to_unicode_8z8z.3",
+          "idna_to_unicode_8zlz.3",
+          "idna_to_unicode_lzlz.3",
+          "pr29_4.3",
+          "pr29_4z.3",
+          "pr29_8z.3",
+          "pr29_strerror.3",
+          "punycode_decode.3",
+          "punycode_encode.3",
+          "punycode_strerror.3",
+          "stringprep.3",
+          "stringprep_4i.3",
+          "stringprep_4zi.3",
+          "stringprep_check_version.3",
+          "stringprep_convert.3",
+          "stringprep_locale_charset.3",
+          "stringprep_locale_to_utf8.3",
+          "stringprep_profile.3",
+          "stringprep_strerror.3",
+          "stringprep_ucs4_nfkc_normalize.3",
+          "stringprep_ucs4_to_utf8.3",
+          "stringprep_unichar_to_utf8.3",
+          "stringprep_utf8_nfkc_normalize.3",
+          "stringprep_utf8_to_locale.3",
+          "stringprep_utf8_to_ucs4.3",
+          "stringprep_utf8_to_unichar.3",
+          "tld_check_4.3",
+          "tld_check_4t.3",
+          "tld_check_4tz.3",
+          "tld_check_4z.3",
+          "tld_check_8z.3",
+          "tld_check_lz.3",
+          "tld_default_table.3",
+          "tld_get_4.3",
+          "tld_get_4z.3",
+          "tld_get_table.3",
+          "tld_get_z.3",
+          "tld_strerror.3"
+        ]
+      }
+    },
+    "@main/liblzf": {
+      "version": "3.6-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libnumbertext": {
+      "version": "1.0.11-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/libpaper": {
@@ -38510,8 +39649,74 @@
         ]
       }
     },
+    "@main/libtommath": {
+      "version": "1.3.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libvoikko": {
+      "version": "4.3.3-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "voikkogc.1",
+          "voikkohyphenate.1",
+          "voikkospell.1",
+          "voikkovfstc.1"
+        ]
+      }
+    },
+    "@main/libzen": {
+      "version": "0.4.42-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/lrzsz": {
+      "version": "0.13.1-1",
+      "subs": {
+        "": [
+          "lrzsz-rz.1",
+          "lrzsz-sz.1"
+        ]
+      }
+    },
+    "@main/lsb-release": {
+      "version": "3.3-1",
+      "subs": {
+        "": [
+          "lsb-release.1",
+          "lsb_release.1"
+        ]
+      }
+    },
     "@main/luarocks": {
       "version": "3.13.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/m17n-db": {
+      "version": "1.8.20-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/mcelog": {
+      "version": "214-1",
+      "subs": {
+        "": [
+          "mcelog.8",
+          "mcelog.conf.5",
+          "mcelog.triggers.5"
+        ]
+      }
+    },
+    "@main/mdds": {
+      "version": "3.2.1-1",
       "subs": {
         "": []
       }
@@ -38533,6 +39738,17 @@
         "vulkan-virtio": []
       }
     },
+    "@main/minicom": {
+      "version": "2.11.1-1",
+      "subs": {
+        "": [
+          "ascii-xfr.1",
+          "minicom.1",
+          "runscript.1",
+          "xminicom.1"
+        ]
+      }
+    },
     "@main/most": {
       "version": "5.2.0-2",
       "subs": {
@@ -38541,11 +39757,204 @@
         ]
       }
     },
+    "@main/mpage": {
+      "version": "2.5.7-1",
+      "subs": {
+        "": [
+          "mpage.1"
+        ]
+      }
+    },
+    "@main/mtdev": {
+      "version": "1.1.7-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/mujs": {
+      "version": "1.3.11-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/nauty": {
+      "version": "2.9.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/neon": {
+      "version": "0.37.1-1",
+      "subs": {
+        "dev": [
+          "ne_add_request_header.3",
+          "ne_addr_canonical.3",
+          "ne_addr_destroy.3",
+          "ne_addr_error.3",
+          "ne_addr_first.3",
+          "ne_addr_next.3",
+          "ne_addr_resolve.3",
+          "ne_addr_result.3",
+          "ne_buffer.3",
+          "ne_buffer_altered.3",
+          "ne_buffer_append.3",
+          "ne_buffer_clear.3",
+          "ne_buffer_concat.3",
+          "ne_buffer_create.3",
+          "ne_buffer_destroy.3",
+          "ne_buffer_finish.3",
+          "ne_buffer_grow.3",
+          "ne_buffer_ncreate.3",
+          "ne_buffer_qappend.3",
+          "ne_buffer_snprintf.3",
+          "ne_buffer_zappend.3",
+          "ne_calloc.3",
+          "ne_close_connection.3",
+          "ne_forget_auth.3",
+          "ne_get_content_type.3",
+          "ne_get_error.3",
+          "ne_get_request_flag.3",
+          "ne_get_request_target.3",
+          "ne_get_response_header.3",
+          "ne_get_response_location.3",
+          "ne_get_response_retry_after.3",
+          "ne_get_response_trailer.3",
+          "ne_get_scheme.3",
+          "ne_get_server_hostport.3",
+          "ne_get_session_flag.3",
+          "ne_get_status.3",
+          "ne_has_support.3",
+          "ne_i18n_init.3",
+          "ne_iaddr_cmp.3",
+          "ne_iaddr_free.3",
+          "ne_iaddr_make.3",
+          "ne_iaddr_parse.3",
+          "ne_iaddr_print.3",
+          "ne_iaddr_put.3",
+          "ne_iaddr_raw.3",
+          "ne_iaddr_reverse.3",
+          "ne_iaddr_typeof.3",
+          "ne_malloc.3",
+          "ne_mknonce.3",
+          "ne_oom_callback.3",
+          "ne_print_request_header.3",
+          "ne_qtoken.3",
+          "ne_read_response_to_buffer.3",
+          "ne_read_response_to_fd.3",
+          "ne_realloc.3",
+          "ne_redirect_location.3",
+          "ne_redirect_register.3",
+          "ne_request_create.3",
+          "ne_request_destroy.3",
+          "ne_request_dispatch.3",
+          "ne_response_header_iterate.3",
+          "ne_response_trailer_iterate.3",
+          "ne_session_create.3",
+          "ne_session_destroy.3",
+          "ne_session_proxy.3",
+          "ne_session_socks_proxy.3",
+          "ne_session_system_proxy.3",
+          "ne_set_addrlist.3",
+          "ne_set_connect_timeout.3",
+          "ne_set_error.3",
+          "ne_set_proxy_auth.3",
+          "ne_set_read_timeout.3",
+          "ne_set_request_body_buffer.3",
+          "ne_set_request_body_fd.3",
+          "ne_set_request_body_provider.3",
+          "ne_set_request_flag.3",
+          "ne_set_server_auth.3",
+          "ne_set_session_flag.3",
+          "ne_set_useragent.3",
+          "ne_shave.3",
+          "ne_sock_cipher.3",
+          "ne_sock_exit.3",
+          "ne_sock_getcert.3",
+          "ne_sock_getproto.3",
+          "ne_sock_handshake.3",
+          "ne_sock_init.3",
+          "ne_sock_sessid.3",
+          "ne_ssl_cert_cmp.3",
+          "ne_ssl_cert_digest.3",
+          "ne_ssl_cert_export.3",
+          "ne_ssl_cert_free.3",
+          "ne_ssl_cert_hdigest.3",
+          "ne_ssl_cert_identity.3",
+          "ne_ssl_cert_import.3",
+          "ne_ssl_cert_issuer.3",
+          "ne_ssl_cert_read.3",
+          "ne_ssl_cert_signedby.3",
+          "ne_ssl_cert_subject.3",
+          "ne_ssl_cert_validity.3",
+          "ne_ssl_cert_validity_time.3",
+          "ne_ssl_cert_write.3",
+          "ne_ssl_check_certificate.3",
+          "ne_ssl_clicert_decrypt.3",
+          "ne_ssl_clicert_encrypted.3",
+          "ne_ssl_clicert_free.3",
+          "ne_ssl_clicert_fromuri.3",
+          "ne_ssl_clicert_import.3",
+          "ne_ssl_clicert_name.3",
+          "ne_ssl_clicert_owner.3",
+          "ne_ssl_clicert_read.3",
+          "ne_ssl_context_create.3",
+          "ne_ssl_context_destroy.3",
+          "ne_ssl_context_get_flag.3",
+          "ne_ssl_context_keypair.3",
+          "ne_ssl_context_set_ccprovide.3",
+          "ne_ssl_context_set_clicert.3",
+          "ne_ssl_context_set_flag.3",
+          "ne_ssl_context_set_verify.3",
+          "ne_ssl_context_set_versions.3",
+          "ne_ssl_context_trustcert.3",
+          "ne_ssl_context_trustdefca.3",
+          "ne_ssl_dname_cmp.3",
+          "ne_ssl_proto_name.3",
+          "ne_ssl_readable_dname.3",
+          "ne_ssl_set_protovers.3",
+          "ne_ssl_set_verify.3",
+          "ne_ssl_trust_cert.3",
+          "ne_ssl_trust_default_ca.3",
+          "ne_status.3",
+          "ne_strdup.3",
+          "ne_strhash.3",
+          "ne_strlower.3",
+          "ne_strndup.3",
+          "ne_strparam.3",
+          "ne_token.3",
+          "ne_tolower.3",
+          "ne_tolower_array.3",
+          "ne_version_library.3",
+          "ne_version_match.3",
+          "ne_version_string.3",
+          "ne_vstrhash.3",
+          "ne_xml_create.3",
+          "ne_xml_destroy.3",
+          "ne_xml_dispatch_request.3",
+          "ne_xml_dispatchif_request.3",
+          "ne_xml_parse_response.3",
+          "neon-config.1",
+          "neon.3"
+        ],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/neovim": {
       "version": "0.13.0-1",
       "subs": {
         "": [
           "nvim.1"
+        ]
+      }
+    },
+    "@main/openresolv": {
+      "version": "3.17.4-1",
+      "subs": {
+        "": [
+          "resolvconf.8",
+          "resolvconf.conf.5"
         ]
       }
     },
@@ -38579,10 +39988,129 @@
         ]
       }
     },
+    "@main/passt": {
+      "version": "2026_12_04.a39d958-1",
+      "subs": {
+        "": [
+          "passt-repair.1",
+          "passt.1",
+          "pasta.1",
+          "pesto.1"
+        ]
+      }
+    },
+    "@main/pdfio": {
+      "version": "1.6.7-1",
+      "subs": {
+        "dev": [
+          "pdfio.3"
+        ],
+        "main": []
+      }
+    },
+    "@main/perl/appconfig": {
+      "version": "1.71-1",
+      "subs": {
+        "": [
+          "AppConfig.3pm",
+          "AppConfig::Args.3pm",
+          "AppConfig::CGI.3pm",
+          "AppConfig::File.3pm",
+          "AppConfig::Getopt.3pm",
+          "AppConfig::State.3pm",
+          "AppConfig::Sys.3pm"
+        ]
+      }
+    },
+    "@main/perl/dbi": {
+      "version": "1.656-1",
+      "subs": {
+        "": [
+          "Bundle::DBI.3pm",
+          "DBD::DBM.3pm",
+          "DBD::File.3pm",
+          "DBD::File::Developers.3pm",
+          "DBD::File::HowTo.3pm",
+          "DBD::File::Roadmap.3pm",
+          "DBD::Gofer.3pm",
+          "DBD::Gofer::Policy::Base.3pm",
+          "DBD::Gofer::Policy::classic.3pm",
+          "DBD::Gofer::Policy::pedantic.3pm",
+          "DBD::Gofer::Policy::rush.3pm",
+          "DBD::Gofer::Transport::Base.3pm",
+          "DBD::Gofer::Transport::corostream.3pm",
+          "DBD::Gofer::Transport::null.3pm",
+          "DBD::Gofer::Transport::pipeone.3pm",
+          "DBD::Gofer::Transport::stream.3pm",
+          "DBD::Mem.3pm",
+          "DBD::Proxy.3pm",
+          "DBD::Sponge.3pm",
+          "DBI.3pm",
+          "DBI::Changes.3pm",
+          "DBI::Const::GetInfo::ANSI.3pm",
+          "DBI::Const::GetInfo::ODBC.3pm",
+          "DBI::Const::GetInfoReturn.3pm",
+          "DBI::Const::GetInfoType.3pm",
+          "DBI::DBD.3pm",
+          "DBI::DBD::Metadata.3pm",
+          "DBI::DBD::SqlEngine.3pm",
+          "DBI::DBD::SqlEngine::Developers.3pm",
+          "DBI::DBD::SqlEngine::HowTo.3pm",
+          "DBI::Gofer::Execute.3pm",
+          "DBI::Gofer::Request.3pm",
+          "DBI::Gofer::Response.3pm",
+          "DBI::Gofer::Serializer::Base.3pm",
+          "DBI::Gofer::Serializer::DataDumper.3pm",
+          "DBI::Gofer::Serializer::Storable.3pm",
+          "DBI::Gofer::Transport::Base.3pm",
+          "DBI::Gofer::Transport::pipeone.3pm",
+          "DBI::Gofer::Transport::stream.3pm",
+          "DBI::Profile.3pm",
+          "DBI::ProfileData.3pm",
+          "DBI::ProfileDumper.3pm",
+          "DBI::ProfileDumper::Apache.3pm",
+          "DBI::ProfileSubs.3pm",
+          "DBI::ProxyServer.3pm",
+          "DBI::PurePerl.3pm",
+          "DBI::SQL::Nano.3pm",
+          "DBI::Util::CacheMemory.3pm",
+          "DBI::W32ODBC.3pm",
+          "Win32::DBIODBC.3pm",
+          "dbilogstrip.1p",
+          "dbiprof.1p",
+          "dbiproxy.1p"
+        ]
+      }
+    },
+    "@main/perl/path-tiny": {
+      "version": "0.150-1",
+      "subs": {
+        "": [
+          "Path::Tiny.3pm"
+        ]
+      }
+    },
     "@main/pnpm": {
       "version": "12.29.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/potrace": {
+      "version": "1.16-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "mkbitmap.1",
+          "potrace.1"
+        ]
+      }
+    },
+    "@main/pps-tools": {
+      "version": "1.0.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/protobuf": {
@@ -38613,6 +40141,13 @@
         "": [
           "pv.1"
         ]
+      }
+    },
+    "@main/pystring": {
+      "version": "1.2.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/python/accessible-pygments": {
@@ -38714,11 +40249,43 @@
         "": []
       }
     },
+    "@main/qoi": {
+      "version": "20260214-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/ragel": {
+      "version": "6.10-1",
+      "subs": {
+        "": [
+          "ragel.1"
+        ]
+      }
+    },
     "@main/ripgrep": {
       "version": "16.0.0-2",
       "subs": {
         "": [
           "rg.1"
+        ]
+      }
+    },
+    "@main/rnnoise": {
+      "version": "0.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/rtmpdump": {
+      "version": "2.6-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "librtmp.3",
+          "rtmpdump.1",
+          "rtmpgw.8"
         ]
       }
     },
@@ -38764,12 +40331,32 @@
         "": []
       }
     },
+    "@main/safeint": {
+      "version": "3.0.28-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/sbc": {
+      "version": "2.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/screen": {
-      "version": "5.0.3-1",
+      "version": "5.0.3-2",
       "subs": {
         "": [
           "screen.1"
         ]
+      }
+    },
+    "@main/shapelib": {
+      "version": "1.6.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/shared-mime-info": {
@@ -38780,6 +40367,22 @@
         ]
       }
     },
+    "@main/socat": {
+      "version": "1.8.1.3-1",
+      "subs": {
+        "": [
+          "socat.1",
+          "socat1.1"
+        ]
+      }
+    },
+    "@main/spandsp": {
+      "version": "0.0.6-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/spirv-llvm-translator": {
       "version": "23.1.1-1",
       "subs": {
@@ -38788,6 +40391,12 @@
     },
     "@main/starship": {
       "version": "1.28.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/time": {
+      "version": "1.10-1",
       "subs": {
         "": []
       }
@@ -38821,6 +40430,79 @@
         ]
       }
     },
+    "@main/tslib": {
+      "version": "1.24-1",
+      "subs": {
+        "": [
+          "ts.conf.5",
+          "ts_calibrate.1",
+          "ts_close.3",
+          "ts_close_restricted.3",
+          "ts_conf.1",
+          "ts_conf_get.3",
+          "ts_conf_set.3",
+          "ts_config.3",
+          "ts_error_fn.3",
+          "ts_fd.3",
+          "ts_finddev.1",
+          "ts_get_eventpath.3",
+          "ts_harvest.1",
+          "ts_libversion.3",
+          "ts_open.3",
+          "ts_open_restricted.3",
+          "ts_print.1",
+          "ts_print_ascii_logo.3",
+          "ts_print_mt.1",
+          "ts_print_raw.1",
+          "ts_read.3",
+          "ts_read_mt.3",
+          "ts_read_raw.3",
+          "ts_read_raw_mt.3",
+          "ts_setup.3",
+          "ts_test.1",
+          "ts_test_mt.1",
+          "ts_uinput.1",
+          "ts_verify.1",
+          "tslib_version.3"
+        ]
+      }
+    },
+    "@main/unicode-cldr": {
+      "version": "49-1",
+      "subs": {
+        "annotations": [],
+        "main": []
+      }
+    },
+    "@main/uthash": {
+      "version": "2.3.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/vpnc": {
+      "version": "0.5.3+git20231109-1",
+      "subs": {
+        "main": [
+          "cisco-decrypt.1",
+          "pcf2vpnc.1",
+          "vpnc.8"
+        ],
+        "script": []
+      }
+    },
+    "@main/wavpack": {
+      "version": "5.9.0-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "wavpack.1",
+          "wvgain.1",
+          "wvtag.1",
+          "wvunpack.1"
+        ]
+      }
+    },
     "@main/whois": {
       "version": "5.6.6-1",
       "subs": {
@@ -38831,10 +40513,63 @@
         ]
       }
     },
+    "@main/xapian-core": {
+      "version": "2.2.1-1",
+      "subs": {
+        "dev": [
+          "xapian-config.1"
+        ],
+        "docs": [],
+        "main": [
+          "copydatabase.1",
+          "xapian-check.1",
+          "xapian-compact.1",
+          "xapian-delve.1",
+          "xapian-metadata.1",
+          "xapian-pos.1",
+          "xapian-progsrv.1",
+          "xapian-quest.1",
+          "xapian-replicate-server.1",
+          "xapian-replicate.1",
+          "xapian-tcpsrv.1"
+        ]
+      }
+    },
+    "@main/xl2tpd": {
+      "version": "1.3.21-1",
+      "subs": {
+        "": [
+          "l2tp-secrets.5",
+          "pfc.1",
+          "xl2tpd-control.8",
+          "xl2tpd.8",
+          "xl2tpd.conf.5"
+        ]
+      }
+    },
     "@main/xmltoman": {
       "version": "0.4-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/xorg/imake": {
+      "version": "1.0.11-1",
+      "subs": {
+        "": [
+          "ccmakedep.1",
+          "cleanlinks.1",
+          "gccmakedep.1",
+          "imake.1",
+          "lndir.1",
+          "makedepend.1",
+          "makeg.1",
+          "mergelib.1",
+          "mkdirhier.1",
+          "mkhtmlindex.1",
+          "revpath.1",
+          "xmkmf.1"
+        ]
       }
     },
     "@main/xorg/libxcvt": {
@@ -38852,6 +40587,31 @@
         "main": []
       }
     },
+    "@main/xorg/libxpresent": {
+      "version": "1.0.2-1",
+      "subs": {
+        "dev": [
+          "XPresentFreeInput.3",
+          "XPresentNotifyMSC.3",
+          "XPresentPixmap.3",
+          "XPresentQueryCapabilities.3",
+          "XPresentQueryExtension.3",
+          "XPresentQueryVersion.3",
+          "XPresentSelectInput.3",
+          "XPresentVersion.3",
+          "Xpresent.3"
+        ],
+        "main": []
+      }
+    },
+    "@main/xorg/setxkbmap": {
+      "version": "1.3.5-1",
+      "subs": {
+        "": [
+          "setxkbmap.1"
+        ]
+      }
+    },
     "@main/xorg/xdpyinfo": {
       "version": "1.4.0-1",
       "subs": {
@@ -38860,11 +40620,67 @@
         ]
       }
     },
+    "@main/xorg/xev": {
+      "version": "1.2.7-1",
+      "subs": {
+        "": [
+          "xev.1"
+        ]
+      }
+    },
+    "@main/xorg/xhost": {
+      "version": "1.0.10-1",
+      "subs": {
+        "": [
+          "xhost.1"
+        ]
+      }
+    },
+    "@main/xorg/xinput": {
+      "version": "1.6.4-1",
+      "subs": {
+        "": [
+          "xinput.1"
+        ]
+      }
+    },
     "@main/xorg/xkbcomp": {
       "version": "1.5.0-1",
       "subs": {
         "": [
           "xkbcomp.1"
+        ]
+      }
+    },
+    "@main/xorg/xmessage": {
+      "version": "1.0.7-1",
+      "subs": {
+        "": [
+          "xmessage.1"
+        ]
+      }
+    },
+    "@main/xorg/xmodmap": {
+      "version": "1.0.12-1",
+      "subs": {
+        "": [
+          "xmodmap.1"
+        ]
+      }
+    },
+    "@main/xorg/xrandr": {
+      "version": "1.5.4-1",
+      "subs": {
+        "": [
+          "xrandr.1"
+        ]
+      }
+    },
+    "@main/xorg/xrdb": {
+      "version": "1.2.3-1",
+      "subs": {
+        "": [
+          "xrdb.1"
         ]
       }
     },
@@ -38922,6 +40738,25 @@
           "zshzftpsys.1",
           "zshzle.1"
         ]
+      }
+    },
+    "@main/zvbi": {
+      "version": "0.2.46-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "zvbi-atsc-cc.1",
+          "zvbi-chains.1",
+          "zvbi-ntsc-cc.1",
+          "zvbid.1"
+        ]
+      }
+    },
+    "@main/zxcvbn-c": {
+      "version": "2.7-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@zillowe/distro-check": {

@@ -13761,8 +13761,8 @@
       "sub_compat": {
         "main": {
           "libs": [
-            "libconfig.so.11",
-            "libconfig++.so.11"
+            "libconfig.so.15",
+            "libconfig++.so.15"
           ],
           "hints": {
             "apt": "libconfig11",
@@ -18233,6 +18233,7 @@
               "zoi:@core/libtool",
               "zoi:@core/make",
               "zoi:@core/openssl",
+              "zoi:@core/perl",
               "zoi:@core/pkgconf"
             ]
           }
@@ -49697,7 +49698,7 @@
             "packages": [
               "zoi:@core/gcc",
               "zoi:@core/make",
-              "zoi:@core/ocl-icd",
+              "zoi:@core/ocl-icd:dev",
               "zoi:@core/opencl-headers"
             ]
           }
@@ -50714,7 +50715,6 @@
       ],
       "platforms": [
         "linux-amd64",
-        "linux-arm64",
         "macos"
       ],
       "types": [
