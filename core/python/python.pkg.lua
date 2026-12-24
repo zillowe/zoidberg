@@ -211,7 +211,7 @@ function test()
 	-- fails there and needs an X server here; test_pyexpat, test_socket, test_unittest and test_ssl, which
 	-- Arch finds flaky or broken in package builds), and every resource
 	-- but the network (the CI job may have none) and the CPU-heavy ones,
-	-- to fit the job's time.
+	-- to fit the job's time. -W prints what a test that fails says.
 	--
 	-- Then the staged python (with its own libpython and standard
 	-- library): the extension modules for every library it is built
@@ -224,7 +224,7 @@ function test()
 			jobs="$(nproc)"
 			[ "$jobs" -gt 16 ] && jobs=16
 			LD_LIBRARY_PATH="$PWD" LC_CTYPE=C.UTF-8 ./python -m test.regrtest \
-				-j "$jobs" -u all,-network,-urlfetch,-cpu --timeout 1200 \
+				-j "$jobs" -W -u all,-network,-urlfetch,-cpu --timeout 1200 \
 				-x test_tk test_ttk test_ttk.test_widgets test_tkinter \
 				test_pyexpat test_socket test_unittest test_ssl
 		)
