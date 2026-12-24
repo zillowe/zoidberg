@@ -966,9 +966,13 @@ class Group:
             names = one_of({n for f in self.patched for n in f.patches})
             parts.append(f"**Patch** {len(self.patched)} (from {names})")
         rest = [f for f in self.findings if not f.patches and not self.fixes(f)]
-        if early := sum(bool(f.fixed) for f in rest):
-            parts.append(f"no release fixes {early} yet")
-        if unknown := len(rest) - early:
+        early = sum(bool(f.fixed and is_prerelease(f.fixed)) for f in rest)
+        later = sum(bool(f.fixed) for f in rest) - early
+        if later:
+            parts.append(f"a later version for {later}")
+        if early:
+            parts.append(f"only a pre-release fixes {early}")
+        if unknown := len(rest) - early - later:
             whole = unknown == total
             parts.append("no known fix" if whole else f"no known fix for {unknown}")
         parts[0] = parts[0][0].upper() + parts[0][1:]
