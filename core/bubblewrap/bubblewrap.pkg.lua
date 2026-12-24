@@ -56,7 +56,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bash-completion",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap",
 					"zoi:@core/libxslt",

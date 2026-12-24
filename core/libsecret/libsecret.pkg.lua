@@ -79,7 +79,7 @@ dependencies({
 				required = {
 					"zoi:@core/bash-completion",
 					-- The manual page (xsltproc and the DocBook stylesheets).
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					-- The API reference.
 					"zoi:@core/gi-docgen",

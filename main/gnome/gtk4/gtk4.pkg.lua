@@ -39,7 +39,7 @@ local series = version:match("^(%d+%.%d+)")
 --                      gtk-update-icon-cache for GTK 3 and the icon themes
 --                      (Arch's gtk-update-icon-cache)
 
--- First build: while true, the build goes without @main/gst-plugins-bad
+-- First build: while true, the build goes without @main/gstreamer/gst-plugins-bad
 -- (no GStreamer media backend, -Dmedia-gstreamer=disabled) and the
 -- package does not pull in @main/xdg-desktop-portal-gtk; both need this
 -- package through @main/gnome/gtk3 (whose icon caches come from
@@ -143,7 +143,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/fontconfig",
 					"zoi:@core/fribidi:dev",
 					"zoi:@core/gcc",
@@ -188,7 +188,7 @@ dependencies({
 					"zoi:@main/gnome/libcloudproviders:dev",
 					"zoi:@main/gnome/tinysparql:dev",
 					"zoi:@main/graphene:dev",
-					"zoi:@main/gst-plugins-base:dev",
+					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/libepoxy",
 					"zoi:@main/libglvnd",
@@ -197,7 +197,7 @@ dependencies({
 					-- The theme's stylesheets.
 					"zoi:@main/sassc",
 					-- the GStreamer media backend (gstreamer-player)
-					full_build_only("zoi:@main/gst-plugins-bad:dev"),
+					full_build_only("zoi:@main/gstreamer/gst-plugins-bad:dev"),
 				},
 			},
 		},
@@ -241,7 +241,7 @@ dependencies({
 					"zoi:@main/gnome/libcloudproviders",
 					"zoi:@main/gnome/tinysparql",
 					"zoi:@main/graphene",
-					"zoi:@main/gst-plugins-base:libs",
+					"zoi:@main/gstreamer/gst-plugins-base:libs",
 					"zoi:@main/gstreamer",
 					"zoi:@main/iso-codes",
 					"zoi:@main/libepoxy",
@@ -253,7 +253,7 @@ dependencies({
 					-- file chooser and other portals for GTK applications
 					-- outside GNOME.
 					full_build_only(
-						"zoi:@main/gst-plugins-bad:libs",
+						"zoi:@main/gstreamer/gst-plugins-bad:libs",
 						"zoi:@main/xdg-desktop-portal-gtk"
 					),
 				},

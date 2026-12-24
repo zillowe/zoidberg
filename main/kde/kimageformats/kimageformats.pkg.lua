@@ -92,8 +92,8 @@ dependencies({
 					"zoi:@main/jxrlib:dev",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/karchive:dev",
-					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/base:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/libavif:dev",
 					"zoi:@main/libheif:dev",
 					"zoi:@main/libraw:dev",
@@ -109,7 +109,7 @@ dependencies({
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
 					"zoi:@core/libjxl: the JPEG XL format",
@@ -126,7 +126,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/kimageformats",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

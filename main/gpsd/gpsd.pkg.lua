@@ -103,7 +103,7 @@ dependencies({
 					"zoi:@core/scons",
 					"zoi:@core/systemd",
 					"zoi:@main/gnome/gtk3",
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 					"zoi:@main/pps-tools:dev",
 					"zoi:@main/python/pycairo",
 					"zoi:@main/python/pygobject",
@@ -138,7 +138,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/gpsd",
-					"zoi:@main/kde/qt5-base",
+					"zoi:@main/kde/qt5/base",
 				},
 			},
 			dev = {

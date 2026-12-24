@@ -13,7 +13,7 @@ local sha512 =
 -- maintained fork of Anthy (whose last release, 9100h, is from 2009) that
 -- works in UTF-8, with its dictionary built from the sources (Canna's
 -- alt-cannadic), as Fedora builds it (Arch Linux still packages the old
--- Anthy). Fcitx 5's Anthy engine (@main/fcitx5-anthy) prefers it over
+-- Anthy). Fcitx 5's Anthy engine (@main/fcitx5/anthy) prefers it over
 -- Anthy. The Emacs Lisp files install as sources: Emacs is not packaged,
 -- so they are not byte-compiled (-Demacs=disabled). Upstream's tests
 -- run in test() against the dictionary in the build tree, as Fedora's

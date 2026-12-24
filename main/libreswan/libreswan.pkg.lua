@@ -17,7 +17,7 @@ local signing_keys = { "907E790F25C1E8E561CD73B585FF4B43B30FC6F9" }
 -- a tmpfiles file (files/; Arch packages /var/lib/ipsec/nss itself).
 -- Libreswan and strongSwan both install ipsec and /etc/ipsec.conf, so
 -- they conflict. NetworkManager's Libreswan plugin
--- (@main/networkmanager-libreswan) drives it. Upstream's tests need
+-- (@core/networkmanager/libreswan) drives it. Upstream's tests need
 -- network namespaces and root (test() checks the staged tools).
 
 metadata({
@@ -75,7 +75,7 @@ dependencies({
 				required = {
 					"zoi:@core/bison",
 					"zoi:@core/curl",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap-ng",
@@ -108,8 +108,8 @@ dependencies({
 			"zoi:@core/systemd:libs",
 		},
 		optional = {
-			"zoi:@main/networkmanager-libreswan: NetworkManager support",
-			"zoi:@main/networkmanager-l2tp: L2TP support for NetworkManager using libreswan for IPsec",
+			"zoi:@core/networkmanager/libreswan: NetworkManager support",
+			"zoi:@core/networkmanager/l2tp: L2TP support for NetworkManager using libreswan for IPsec",
 		},
 	},
 })

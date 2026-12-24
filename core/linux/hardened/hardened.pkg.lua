@@ -238,7 +238,7 @@ dependencies({
 					"zoi:@core/kmod",
 				},
 				optional = {
-					"zoi:@core/linux-firmware:firmware images needed for some devices",
+					"zoi:@core/linux/firmware:firmware images needed for some devices",
 					"zoi:@core/dracut:to build an initramfs",
 				},
 			},

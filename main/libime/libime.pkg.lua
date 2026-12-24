@@ -28,7 +28,7 @@ local data_files = {
 -- Simplified Chinese language model and its prediction data, the Pinyin
 -- dictionaries and the Wubi, Zhengma, Cangjie and other tables). KenLM
 -- is the copy upstream ships as a submodule (it is not packaged on its
--- own anywhere). @main/fcitx5-chinese-addons uses it. Upstream's tests
+-- own anywhere). @main/fcitx5/chinese-addons uses it. Upstream's tests
 -- run in test(), as Arch Linux's check() runs them.
 -- Split into main (the libraries, tools and data) and dev (headers, .so
 -- links and CMake packages; Arch keeps them in the one package).

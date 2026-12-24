@@ -83,7 +83,7 @@ dependencies({
 					"zoi:@core/libdaemon",
 					"zoi:@core/libnl",
 					"zoi:@core/libtool",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
 					"zoi:@core/zeromq",

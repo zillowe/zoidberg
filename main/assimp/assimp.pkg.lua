@@ -12,7 +12,7 @@ local sha512 =
 -- no samples, warnings not fatal). The unit tests (upstream's bundled
 -- GoogleTest) are not built, as Arch Linux does not run them; the staged
 -- command reads upstream's test models instead. Qt Quick 3D
--- (@main/kde/qt6-quick3d) imports 3D assets with it.
+-- (@main/kde/qt6/quick3d) imports 3D assets with it.
 --   main: libassimp and assimp
 --   dev:  the headers, .so link, pkg-config and CMake files
 

@@ -76,7 +76,7 @@ dependencies({
 				required = {
 					"zoi:@core/asciidoc",
 					"zoi:@core/bash-completion",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/giflib:dev",

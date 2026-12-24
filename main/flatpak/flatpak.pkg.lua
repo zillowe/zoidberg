@@ -112,8 +112,8 @@ dependencies({
 					"zoi:@core/bubblewrap",
 					"zoi:@core/curl",
 					-- The manual pages and the DocBook manual.
-					"zoi:@core/docbook-xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xml",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/fuse3",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",

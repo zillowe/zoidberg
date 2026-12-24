@@ -56,7 +56,7 @@ dependencies({
 					-- Arch packaging assumes the base-devel group
 					"zoi:@core/gcc",
 					"zoi:@core/go",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 					"zoi:@core/pam",
 					"zoi:@core/patch",

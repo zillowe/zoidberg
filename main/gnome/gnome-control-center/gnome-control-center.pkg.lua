@@ -104,7 +104,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/fontconfig",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
@@ -190,7 +190,7 @@ dependencies({
 					"zoi:@main/bolt",
 					"zoi:@main/cairo",
 					"zoi:@main/colord:libs",
-					"zoi:@main/cups-pk-helper",
+					"zoi:@main/cups/pk-helper",
 					"zoi:@main/cups:libs",
 					"zoi:@main/dconf",
 					"zoi:@main/gdk-pixbuf2",
@@ -212,7 +212,7 @@ dependencies({
 					"zoi:@main/gnome/tecla",
 					"zoi:@main/graphene",
 					"zoi:@main/gsettings-desktop-schemas",
-					"zoi:@main/gst-plugins-good",
+					"zoi:@main/gstreamer/gst-plugins-good",
 					"zoi:@main/ibus:libibus",
 					"zoi:@main/libepoxy",
 					"zoi:@main/libsoup3",

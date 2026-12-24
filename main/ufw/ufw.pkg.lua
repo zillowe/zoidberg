@@ -16,7 +16,7 @@ local signing_keys = { "4C20C06B5D8BDE688854D28A51DBDC58CC559573" }
 -- /usr/bin, and TCP selective acknowledgements left to the kernel's
 -- default), its systemd unit (files/ufw.service), the bash completion, the
 -- rule files readable, and the untranslated message catalogs removed (as
--- Arch Linux). Plasma's firewall settings (@main/kde/plasma-firewall) use
+-- Arch Linux). Plasma's firewall settings (@main/kde/plasma/firewall) use
 -- it as a backend. Upstream's test suite needs a writable iptables and
 -- root (Arch Linux does not run it); test() checks the staged files and
 -- the installed module.

@@ -16,7 +16,7 @@ local sha512 =
 -- @main/openresolv or systemd's resolvconf sub-package
 -- (@core/systemd:resolvconf); without one, openfortivpn writes
 -- /etc/resolv.conf itself. NetworkManager's Fortinet SSL VPN plugin
--- (@main/networkmanager-fortisslvpn) drives it. Upstream has no test
+-- (@core/networkmanager/fortisslvpn) drives it. Upstream has no test
 -- suite.
 
 metadata({

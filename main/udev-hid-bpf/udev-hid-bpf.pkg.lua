@@ -76,7 +76,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/libbpf",
 					-- bpftool
-					"zoi:@core/linux-tools:bpf",
+					"zoi:@core/linux/tools:bpf",
 					-- clang, for the BPF programs
 					"zoi:@core/llvm:clang",
 					"zoi:@core/make",

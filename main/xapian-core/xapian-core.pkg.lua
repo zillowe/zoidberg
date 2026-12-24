@@ -15,7 +15,7 @@ local signing_key = "08E2400FF7FE8FEDE3ACB52818147B073BAD2B07"
 -- Xapian, the probabilistic full-text search engine library, as Arch Linux
 -- builds it (the build system regenerated with autoreconf first), with its command-line tools (xapian-delve, xapian-compact, the
 -- remote and replication servers, ...) and stopword lists. Akonadi Search
--- (@main/kde/akonadi-search) indexes mail, contacts and events with it.
+-- (@main/kde/akonadi/search) indexes mail, contacts and events with it.
 -- Upstream's test suite runs in test() as Arch Linux runs it
 -- (AUTOMATED_TESTING=1 skips the timed scalability tests).
 --   main: libxapian, the tools, stopwords and manual pages

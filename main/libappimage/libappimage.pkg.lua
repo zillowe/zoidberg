@@ -20,7 +20,7 @@ local sha256 = "2c4e18860a790c5959da6eb064cbd07f165fe6a9b15989491a3a3f176d06af31
 -- and its CMake 4 patch, which only raises cmake_minimum_required, also
 -- with sed: the installed CMake package holds some of these files, so
 -- programs that use it need them too. It turns on @main/kde/kfilemetadata's
--- AppImage extractor and @main/kde/kio-extras' AppImage thumbnailer.
+-- AppImage extractor and @main/kde/kio/extras' AppImage thumbnailer.
 -- Upstream's tests need a bundled GoogleTest checkout that the release does
 -- not carry (Arch Linux builds without them), so test() checks the staged
 -- files.

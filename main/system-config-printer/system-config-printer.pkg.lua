@@ -76,7 +76,7 @@ dependencies({
 					"zoi:@core/autoconf",
 					"zoi:@core/autoconf-archive",
 					"zoi:@core/automake",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2:devel",
@@ -116,7 +116,7 @@ dependencies({
 		},
 		optional = {
 			"zoi:@core/libsecret: password management",
-			"zoi:@main/cups-pk-helper: PolicyKit helper to configure cups with fine-grained privileges",
+			"zoi:@main/cups/pk-helper: PolicyKit helper to configure cups with fine-grained privileges",
 			"zoi:@main/python/pysmbc: SMB printer browsing",
 		},
 	},

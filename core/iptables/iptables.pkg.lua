@@ -87,7 +87,7 @@ dependencies({
 					"zoi:@core/libnfnetlink",
 					"zoi:@core/libnftnl",
 					"zoi:@core/libpcap",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 					"zoi:@core/patch",
 					"zoi:@core/pkgconf",

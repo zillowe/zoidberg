@@ -118,7 +118,7 @@ dependencies({
 				required = {
 					"zoi:@core/bash-completion",
 					"zoi:@core/dbus",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",

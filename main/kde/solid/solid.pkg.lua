@@ -93,8 +93,8 @@ dependencies({
 					"zoi:@core/systemd:libs",
 					"zoi:@core/util-linux:libs",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/base:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/libimobiledevice:dev",
 					"zoi:@main/libplist:dev",
 				},
@@ -109,7 +109,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/systemd:libs",
 					"zoi:@core/util-linux:libs",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/libimobiledevice",
 					"zoi:@main/libplist",
 					-- storage devices, over D-Bus
@@ -120,7 +120,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/solid",
 				},
 			},

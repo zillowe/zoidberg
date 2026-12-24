@@ -96,7 +96,7 @@ dependencies({
 					"zoi:@main/gnome/gtk-vnc:dev",
 					"zoi:@main/gnome/gtk3:dev",
 					"zoi:@main/gnome/libhandy:dev",
-					"zoi:@main/gnome/spice-gtk:dev",
+					"zoi:@main/spice/gtk:dev",
 				},
 			},
 		},
@@ -116,7 +116,7 @@ dependencies({
 			"zoi:@main/gnome/gtk-vnc",
 			"zoi:@main/gnome/gtk3",
 			"zoi:@main/gnome/libhandy",
-			"zoi:@main/gnome/spice-gtk",
+			"zoi:@main/spice/gtk",
 		},
 	},
 })

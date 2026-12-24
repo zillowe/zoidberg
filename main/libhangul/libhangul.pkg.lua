@@ -12,7 +12,7 @@ local sha512 =
 -- libhangul, the Korean input method library (Hangul jamo composition for
 -- the 2-set, 3-set and other keyboards, and the Hanja dictionary), as
 -- Arch Linux builds it, without static libraries (as Fedora). Fcitx 5's
--- Hangul engine (@main/fcitx5-hangul) and IBus's are built on it.
+-- Hangul engine (@main/fcitx5/hangul) and IBus's are built on it.
 -- Upstream's test suite needs the check library, which is not packaged,
 -- and is not part of the default build; test() composes a syllable with
 -- the staged library instead.

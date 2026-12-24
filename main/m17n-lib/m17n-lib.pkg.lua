@@ -25,7 +25,7 @@ local signing_keys = { "1038AFCA745D84B3B422AE2E6F0ADE6E8BB76242" }
 -- Linux builds it (configure finds each library). The ispell input
 -- module is removed, as Fedora removes it: ispell is not packaged, and
 -- the module needs the ispell program. Fcitx 5's m17n engine
--- (@main/fcitx5-m17n) and IBus's are built on it. Upstream has no test
+-- (@main/fcitx5/m17n) and IBus's are built on it. Upstream has no test
 -- suite; test() opens an input method of the database with the built
 -- library.
 -- Split into main (the libraries, modules and tools) and dev (headers,

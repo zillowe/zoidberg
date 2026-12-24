@@ -120,7 +120,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/alsa/lib:dev",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					-- alsabat
 					"zoi:@core/fftw:dev",
 					"zoi:@core/gcc",

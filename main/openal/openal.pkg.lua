@@ -118,7 +118,7 @@ dependencies({
 					"zoi:@core/sdl3:dev",
 					"zoi:@main/fluidsynth:dev",
 					-- alsoft-config
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/libmysofa:dev",
 					"zoi:@main/pipewire:dev",
 					"zoi:@main/portaudio:dev",
@@ -150,7 +150,7 @@ dependencies({
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/openal",
 				},
 			},

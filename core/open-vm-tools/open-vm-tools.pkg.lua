@@ -115,7 +115,7 @@ dependencies({
 					"zoi:@core/libmspack",
 					"zoi:@core/libtirpc",
 					"zoi:@core/libxml2",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 					"zoi:@core/openssl",
 					"zoi:@core/pam",

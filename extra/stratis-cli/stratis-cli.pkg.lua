@@ -46,8 +46,8 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/asciidoc",
-					"zoi:@core/docbook-xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xml",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/libxslt",
 					"zoi:@core/python",
 					"zoi:@core/python/build",

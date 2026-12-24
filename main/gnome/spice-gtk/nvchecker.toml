@@ -1,5 +1,0 @@
-# Upstream releases (SPICE download directory).
-[gnome-spice-gtk]
-source = "regex"
-url = "https://www.spice-space.org/download/gtk/"
-regex = 'spice-gtk-(\d+\.\d+(?:\.\d+)?)\.tar\.xz'

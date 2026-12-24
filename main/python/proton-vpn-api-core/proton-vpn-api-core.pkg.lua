@@ -19,7 +19,7 @@ local sha256 = "b0331d62b49aef3bd2103e36a5caaadddc1e004a1d8ec8ea11e553ec710a772e
 -- python-proton-vpn-api-core. Connections are made through libnm's
 -- introspection data (@core/networkmanager:libs, through PyGObject):
 -- WireGuard is built into NetworkManager, and OpenVPN comes from
--- @main/networkmanager-openvpn (its service only, not the GNOME editor
+-- @core/networkmanager/openvpn (its service only, not the GNOME editor
 -- plugin, so nothing GNOME is required). The local agent
 -- (@main/python/proton-vpn-local-agent) talks to the VPN servers.
 -- Anonymous crash reports, which upstream sends to Proton unless they are
@@ -117,7 +117,7 @@ dependencies({
 			"zoi:@core/python/cryptography",
 			"zoi:@core/python/jinja2",
 			"zoi:@core/python/packaging",
-			"zoi:@main/networkmanager-openvpn",
+			"zoi:@core/networkmanager/openvpn",
 			"zoi:@main/python/distro",
 			"zoi:@main/python/fido2",
 			"zoi:@main/python/proton-core",

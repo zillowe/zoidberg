@@ -69,7 +69,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/libnl",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
 				},

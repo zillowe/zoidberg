@@ -15,7 +15,7 @@ local sha512 =
 -- FUSE 2, without the online update checks (CRYFS_UPDATE_CHECKS=OFF), the
 -- tests not built (as Arch Linux), and the manual pages installed with the
 -- distribution's build type (Arch Linux's doc/CMakeLists.txt edit).
--- Plasma Vault (@main/kde/plasma-vault) opens CryFS vaults with it.
+-- Plasma Vault (@main/kde/plasma/vault) opens CryFS vaults with it.
 
 metadata({
 	name = "cryfs",

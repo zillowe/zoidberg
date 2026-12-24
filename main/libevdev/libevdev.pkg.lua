@@ -62,7 +62,7 @@ dependencies({
 					-- the unit tests
 					"zoi:@core/check",
 					"zoi:@core/gcc",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",

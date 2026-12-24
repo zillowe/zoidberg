@@ -103,7 +103,7 @@ dependencies({
 					"zoi:@core/gtk-doc",
 					"zoi:@core/libgudev",
 					-- The manual pages (xsltproc and the DocBook stylesheets).
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/libxslt",
 					"zoi:@core/lvm2",
 					"zoi:@core/make",

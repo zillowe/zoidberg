@@ -90,7 +90,7 @@ dependencies({
 					"zoi:@core/libqmi",
 					"zoi:@core/libqrtr-glib",
 					"zoi:@core/libxslt",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",

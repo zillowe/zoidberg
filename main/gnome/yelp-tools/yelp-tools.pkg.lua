@@ -77,7 +77,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/docbook-xsl",
+			"zoi:@core/docbook/xsl",
 			"zoi:@core/itstool",
 			"zoi:@core/libxml2",
 			"zoi:@core/libxslt",

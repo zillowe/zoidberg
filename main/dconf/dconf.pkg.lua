@@ -86,7 +86,7 @@ dependencies({
 					"zoi:@core/bash-completion",
 					"zoi:@core/dbus",
 					-- The manual pages.
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
 					"zoi:@core/glib2:devel",

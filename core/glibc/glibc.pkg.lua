@@ -137,7 +137,7 @@ dependencies({
 		required = {
 			"zoi:@core/filesystem",
 			"zoi:@core/iana-etc",
-			"zoi:@core/linux-api-headers",
+			"zoi:@core/linux/api-headers",
 		},
 		sub_packages = {
 			locales = {
@@ -337,7 +337,7 @@ local skipped_tests = {
 -- fails on the build machine rather than in glibc.
 local known_test_failures = {
 	-- Compares glibc's pidfd constants with the kernel headers', and fails
-	-- when the headers (core/linux-api-headers, newer than glibc 2.44)
+	-- when the headers (core/linux/api-headers, newer than glibc 2.44)
 	-- define new ones. Rocky Linux allows it for the same reason.
 	{ "misc/tst-pidfd-consts", "kernel headers newer than glibc" },
 	-- The loader fails as they expect (status 127, "cannot open shared

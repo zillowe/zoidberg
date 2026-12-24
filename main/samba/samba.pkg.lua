@@ -168,7 +168,7 @@ dependencies({
 					"zoi:@core/acl:dev",
 					"zoi:@core/bison",
 					"zoi:@core/dbus",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
 					"zoi:@core/gnutls",

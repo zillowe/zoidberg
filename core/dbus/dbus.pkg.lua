@@ -97,7 +97,7 @@ dependencies({
 				required = {
 					"zoi:@core/apparmor:dev",
 					"zoi:@core/audit:dev",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/expat",
 					"zoi:@core/gcc",
 					-- the modular tests

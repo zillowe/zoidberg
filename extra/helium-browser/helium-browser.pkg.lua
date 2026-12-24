@@ -151,7 +151,7 @@ dependencies({
 			"zoi:@core/libsecret: password storage in the Secret Service (GNOME Keyring, KeePassXC)",
 			"zoi:@main/kde/kdialog: native file dialogs on Plasma",
 			"zoi:@main/kde/kwallet: password storage in KWallet on Plasma",
-			"zoi:@main/kde/qt6-base: Qt themes and dialogs (the Qt 6 shim)",
+			"zoi:@main/kde/qt6/base: Qt themes and dialogs (the Qt 6 shim)",
 			"zoi:@main/pipewire: screen sharing on Wayland (WebRTC)",
 			"zoi:@main/upower: the Battery Status API",
 		},

@@ -105,13 +105,13 @@ dependencies({
 					"zoi:@main/libcacard:dev",
 					-- spice-common's protocol code generator
 					"zoi:@main/python/pyparsing",
-					"zoi:@main/spice-protocol",
+					"zoi:@main/spice/protocol",
 					-- upstream's tests (Arch Linux's checkdepends)
 					"zoi:@main/gdk-pixbuf2:dev",
 					"zoi:@main/glib-networking",
 					-- the HTML manual (a2x validates against the DTD)
 					"zoi:@core/asciidoc",
-					"zoi:@core/docbook-xml",
+					"zoi:@core/docbook/xml",
 				},
 			},
 		},
@@ -140,7 +140,7 @@ dependencies({
 					"zoi:@core/pixman:dev",
 					"zoi:@main/libcacard:dev",
 					"zoi:@main/spice",
-					"zoi:@main/spice-protocol",
+					"zoi:@main/spice/protocol",
 				},
 			},
 			docs = {},

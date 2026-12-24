@@ -16,7 +16,7 @@ local sha512 =
 -- the API layers (API dump, core and best-practices validation), the
 -- runtime listing tools and the hello_xr sample (Xlib presentation; OpenGL
 -- and Vulkan graphics), with the loader tests. Qt Quick 3D XR
--- (@main/kde/qt6-quick3d) links the loader.
+-- (@main/kde/qt6/quick3d) links the loader.
 --   main: libopenxr_loader, the API layers and their manifests, the tools
 --   dev:  the headers, .so link, pkg-config and CMake files
 

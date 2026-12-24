@@ -36,7 +36,7 @@ local sha256 = "aa41b9b8f670bc5e898b79ea450751c4f8a6c726c5e15b5a76b0e083e88fd823
 -- in build environments, where dot would draw nothing without it.
 
 -- First build: while true, the build goes without @core/gd,
--- @main/ghostscript, @main/kde/qt6-base, @main/librsvg and @main/poppler
+-- @main/ghostscript, @main/kde/qt6/base, @main/librsvg and @main/poppler
 -- (they need this package through their own documentation, tests and
 -- dependencies, cycles among packages never published before): no gd, gs,
 -- rsvg and poppler plugins, no Tcl Gdtclft, no gvedit (its sub-package
@@ -210,7 +210,7 @@ dependencies({
 						"zoi:@core/gd",
 						"zoi:@main/ghostscript",
 						"zoi:@main/ghostscript:dev",
-						"zoi:@main/kde/qt6-base:dev",
+						"zoi:@main/kde/qt6/base:dev",
 						"zoi:@main/librsvg:dev",
 						"zoi:@main/poppler:dev"
 					),
@@ -267,7 +267,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/graphviz",
-					full_build_only("zoi:@main/kde/qt6-base"),
+					full_build_only("zoi:@main/kde/qt6/base"),
 				},
 			},
 			python = {
