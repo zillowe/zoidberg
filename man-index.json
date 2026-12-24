@@ -7185,6 +7185,12 @@
         ]
       }
     },
+    "@core/libaal": {
+      "version": "1.0.7-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/libaio": {
       "version": "0.3.113-2",
       "subs": {
@@ -7397,6 +7403,13 @@
       "version": "0.15.1-1",
       "subs": {
         "": []
+      }
+    },
+    "@core/libconfig": {
+      "version": "1.8.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@core/libdaemon": {
@@ -8234,6 +8247,13 @@
         ]
       }
     },
+    "@core/libklvanc": {
+      "version": "1.6.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/libksba": {
       "version": "1.9.2-2",
       "subs": {
@@ -8431,7 +8451,7 @@
       }
     },
     "@core/libmspack": {
-      "version": "0.12alpha-1",
+      "version": "0.12alpha-2",
       "subs": {
         "": []
       }
@@ -9287,6 +9307,42 @@
           "libtool.1",
           "libtoolize.1"
         ]
+      }
+    },
+    "@core/libtpms": {
+      "version": "0.10.3-1",
+      "subs": {
+        "dev": [
+          "TPMLIB_CancelCommand.3",
+          "TPMLIB_ChooseTPMVersion.3",
+          "TPMLIB_DecodeBlob.3",
+          "TPMLIB_GetInfo.3",
+          "TPMLIB_GetState.3",
+          "TPMLIB_GetTPMProperty.3",
+          "TPMLIB_GetVersion.3",
+          "TPMLIB_MainInit.3",
+          "TPMLIB_Process.3",
+          "TPMLIB_RegisterCallbacks.3",
+          "TPMLIB_SetBufferSize.3",
+          "TPMLIB_SetDebugFD.3",
+          "TPMLIB_SetDebugLevel.3",
+          "TPMLIB_SetDebugPrefix.3",
+          "TPMLIB_SetProfile.3",
+          "TPMLIB_SetState.3",
+          "TPMLIB_Terminate.3",
+          "TPMLIB_ValidateState.3",
+          "TPMLIB_VolatileAll_Store.3",
+          "TPMLIB_WasManufactured.3",
+          "TPM_Free.3",
+          "TPM_IO_Hash_Data.3",
+          "TPM_IO_Hash_End.3",
+          "TPM_IO_Hash_Start.3",
+          "TPM_IO_TpmEstablished_Get.3",
+          "TPM_IO_TpmEstablished_Reset.3",
+          "TPM_Malloc.3",
+          "TPM_Realloc.3"
+        ],
+        "main": []
       }
     },
     "@core/libtraceevent": {
@@ -38197,6 +38253,17 @@
         "": []
       }
     },
+    "@extra/dotnet": {
+      "version": "10.0.16-1",
+      "subs": {
+        "aspnet-runtime": [],
+        "aspnet-targeting-pack": [],
+        "host": [],
+        "main": [],
+        "runtime": [],
+        "targeting-pack": []
+      }
+    },
     "@extra/fastfetch": {
       "version": "2.72.0-2",
       "subs": {
@@ -38264,6 +38331,14 @@
       "version": "2.5-1",
       "subs": {
         "": []
+      }
+    },
+    "@extra/unrar": {
+      "version": "7.3.3-1",
+      "subs": {
+        "dev": [],
+        "lib": [],
+        "main": []
       }
     },
     "@main/7zip": {
@@ -38468,6 +38543,17 @@
         "": []
       }
     },
+    "@main/catdoc": {
+      "version": "0.95-1",
+      "subs": {
+        "": [
+          "catdoc.1",
+          "catppt.1",
+          "wordview.1",
+          "xls2csv.1"
+        ]
+      }
+    },
     "@main/cdparanoia": {
       "version": "10.2-1",
       "subs": {
@@ -38475,6 +38561,20 @@
         "main": [
           "cdparanoia.1"
         ]
+      }
+    },
+    "@main/clinfo": {
+      "version": "3.0.25.02.14-1",
+      "subs": {
+        "": [
+          "clinfo.1"
+        ]
+      }
+    },
+    "@main/coin-or-data-sample": {
+      "version": "1.2.13-1",
+      "subs": {
+        "": []
       }
     },
     "@main/cups": {
@@ -38597,6 +38697,225 @@
         "dev": [],
         "main": [
           "exempi.1"
+        ]
+      }
+    },
+    "@main/exiftool": {
+      "version": "13.68-1",
+      "subs": {
+        "": [
+          "File::RandomAccess.3pm",
+          "Image::ExifTool.3pm",
+          "Image::ExifTool::7Z.3pm",
+          "Image::ExifTool::AAC.3pm",
+          "Image::ExifTool::AES.3pm",
+          "Image::ExifTool::AFCP.3pm",
+          "Image::ExifTool::AIFF.3pm",
+          "Image::ExifTool::APE.3pm",
+          "Image::ExifTool::APP12.3pm",
+          "Image::ExifTool::ASF.3pm",
+          "Image::ExifTool::Apple.3pm",
+          "Image::ExifTool::Audible.3pm",
+          "Image::ExifTool::BMP.3pm",
+          "Image::ExifTool::BPG.3pm",
+          "Image::ExifTool::BZZ.3pm",
+          "Image::ExifTool::BigTIFF.3pm",
+          "Image::ExifTool::BuildTagLookup.3pm",
+          "Image::ExifTool::CBOR.3pm",
+          "Image::ExifTool::Canon.3pm",
+          "Image::ExifTool::CanonCustom.3pm",
+          "Image::ExifTool::CanonRaw.3pm",
+          "Image::ExifTool::CanonVRD.3pm",
+          "Image::ExifTool::CaptureOne.3pm",
+          "Image::ExifTool::Casio.3pm",
+          "Image::ExifTool::Charset.3pm",
+          "Image::ExifTool::DICOM.3pm",
+          "Image::ExifTool::DJI.3pm",
+          "Image::ExifTool::DNG.3pm",
+          "Image::ExifTool::DPX.3pm",
+          "Image::ExifTool::DSF.3pm",
+          "Image::ExifTool::DV.3pm",
+          "Image::ExifTool::DarwinCore.3pm",
+          "Image::ExifTool::DjVu.3pm",
+          "Image::ExifTool::EXE.3pm",
+          "Image::ExifTool::Exif.3pm",
+          "Image::ExifTool::FITS.3pm",
+          "Image::ExifTool::FLAC.3pm",
+          "Image::ExifTool::FLIF.3pm",
+          "Image::ExifTool::FLIR.3pm",
+          "Image::ExifTool::Fixup.3pm",
+          "Image::ExifTool::Flash.3pm",
+          "Image::ExifTool::FlashPix.3pm",
+          "Image::ExifTool::Font.3pm",
+          "Image::ExifTool::FotoStation.3pm",
+          "Image::ExifTool::FujiFilm.3pm",
+          "Image::ExifTool::GE.3pm",
+          "Image::ExifTool::GIF.3pm",
+          "Image::ExifTool::GIMP.3pm",
+          "Image::ExifTool::GM.3pm",
+          "Image::ExifTool::GPS.3pm",
+          "Image::ExifTool::Garmin.3pm",
+          "Image::ExifTool::GeoTiff.3pm",
+          "Image::ExifTool::Geolocation.3pm",
+          "Image::ExifTool::Geotag.3pm",
+          "Image::ExifTool::GoPro.3pm",
+          "Image::ExifTool::Google.3pm",
+          "Image::ExifTool::H264.3pm",
+          "Image::ExifTool::HP.3pm",
+          "Image::ExifTool::HTML.3pm",
+          "Image::ExifTool::HtmlDump.3pm",
+          "Image::ExifTool::ICC_Profile.3pm",
+          "Image::ExifTool::ICO.3pm",
+          "Image::ExifTool::ID3.3pm",
+          "Image::ExifTool::IPTC.3pm",
+          "Image::ExifTool::ISO.3pm",
+          "Image::ExifTool::ITC.3pm",
+          "Image::ExifTool::Import.3pm",
+          "Image::ExifTool::InDesign.3pm",
+          "Image::ExifTool::InfiRay.3pm",
+          "Image::ExifTool::JPEG.3pm",
+          "Image::ExifTool::JPEGDigest.3pm",
+          "Image::ExifTool::JSON.3pm",
+          "Image::ExifTool::JVC.3pm",
+          "Image::ExifTool::Jpeg2000.3pm",
+          "Image::ExifTool::Kandao.3pm",
+          "Image::ExifTool::Kodak.3pm",
+          "Image::ExifTool::KyoceraRaw.3pm",
+          "Image::ExifTool::LIF.3pm",
+          "Image::ExifTool::LNK.3pm",
+          "Image::ExifTool::Lang::cs.3pm",
+          "Image::ExifTool::Lang::de.3pm",
+          "Image::ExifTool::Lang::en_ca.3pm",
+          "Image::ExifTool::Lang::en_gb.3pm",
+          "Image::ExifTool::Lang::es.3pm",
+          "Image::ExifTool::Lang::fi.3pm",
+          "Image::ExifTool::Lang::fr.3pm",
+          "Image::ExifTool::Lang::it.3pm",
+          "Image::ExifTool::Lang::ja.3pm",
+          "Image::ExifTool::Lang::ko.3pm",
+          "Image::ExifTool::Lang::nl.3pm",
+          "Image::ExifTool::Lang::pl.3pm",
+          "Image::ExifTool::Lang::ru.3pm",
+          "Image::ExifTool::Lang::sk.3pm",
+          "Image::ExifTool::Lang::sv.3pm",
+          "Image::ExifTool::Lang::tr.3pm",
+          "Image::ExifTool::Lang::zh_cn.3pm",
+          "Image::ExifTool::Lang::zh_tw.3pm",
+          "Image::ExifTool::Leaf.3pm",
+          "Image::ExifTool::LigoGPS.3pm",
+          "Image::ExifTool::Lytro.3pm",
+          "Image::ExifTool::M2TS.3pm",
+          "Image::ExifTool::MIE.3pm",
+          "Image::ExifTool::MIEUnits.3pm",
+          "Image::ExifTool::MIFF.3pm",
+          "Image::ExifTool::MISB.3pm",
+          "Image::ExifTool::MNG.3pm",
+          "Image::ExifTool::MOI.3pm",
+          "Image::ExifTool::MPC.3pm",
+          "Image::ExifTool::MPEG.3pm",
+          "Image::ExifTool::MPF.3pm",
+          "Image::ExifTool::MRC.3pm",
+          "Image::ExifTool::MWG.3pm",
+          "Image::ExifTool::MXF.3pm",
+          "Image::ExifTool::MacOS.3pm",
+          "Image::ExifTool::MakerNotes.3pm",
+          "Image::ExifTool::Matroska.3pm",
+          "Image::ExifTool::Microsoft.3pm",
+          "Image::ExifTool::Mini.3pm",
+          "Image::ExifTool::Minolta.3pm",
+          "Image::ExifTool::MinoltaRaw.3pm",
+          "Image::ExifTool::Motorola.3pm",
+          "Image::ExifTool::Nikon.3pm",
+          "Image::ExifTool::NikonCapture.3pm",
+          "Image::ExifTool::NikonCustom.3pm",
+          "Image::ExifTool::NikonSettings.3pm",
+          "Image::ExifTool::Nintendo.3pm",
+          "Image::ExifTool::OOXML.3pm",
+          "Image::ExifTool::Ogg.3pm",
+          "Image::ExifTool::Olympus.3pm",
+          "Image::ExifTool::OpenEXR.3pm",
+          "Image::ExifTool::Opus.3pm",
+          "Image::ExifTool::Other.3pm",
+          "Image::ExifTool::PCAP.3pm",
+          "Image::ExifTool::PCX.3pm",
+          "Image::ExifTool::PDF.3pm",
+          "Image::ExifTool::PGF.3pm",
+          "Image::ExifTool::PICT.3pm",
+          "Image::ExifTool::PLIST.3pm",
+          "Image::ExifTool::PLUS.3pm",
+          "Image::ExifTool::PNG.3pm",
+          "Image::ExifTool::PPM.3pm",
+          "Image::ExifTool::PSP.3pm",
+          "Image::ExifTool::Palm.3pm",
+          "Image::ExifTool::Panasonic.3pm",
+          "Image::ExifTool::PanasonicRaw.3pm",
+          "Image::ExifTool::Parrot.3pm",
+          "Image::ExifTool::Pentax.3pm",
+          "Image::ExifTool::PhaseOne.3pm",
+          "Image::ExifTool::PhotoCD.3pm",
+          "Image::ExifTool::PhotoMechanic.3pm",
+          "Image::ExifTool::Photoshop.3pm",
+          "Image::ExifTool::Plot.3pm",
+          "Image::ExifTool::PostScript.3pm",
+          "Image::ExifTool::PrintIM.3pm",
+          "Image::ExifTool::Protobuf.3pm",
+          "Image::ExifTool::Qualcomm.3pm",
+          "Image::ExifTool::QuickTime.3pm",
+          "Image::ExifTool::QuickTimeStream.3pm",
+          "Image::ExifTool::RIFF.3pm",
+          "Image::ExifTool::RSRC.3pm",
+          "Image::ExifTool::RTF.3pm",
+          "Image::ExifTool::Radiance.3pm",
+          "Image::ExifTool::Rawzor.3pm",
+          "Image::ExifTool::Real.3pm",
+          "Image::ExifTool::Reconyx.3pm",
+          "Image::ExifTool::Red.3pm",
+          "Image::ExifTool::Ricoh.3pm",
+          "Image::ExifTool::Samsung.3pm",
+          "Image::ExifTool::Sanyo.3pm",
+          "Image::ExifTool::Scalado.3pm",
+          "Image::ExifTool::Shift.3pm",
+          "Image::ExifTool::Shortcuts.3pm",
+          "Image::ExifTool::Sigma.3pm",
+          "Image::ExifTool::SigmaRaw.3pm",
+          "Image::ExifTool::Sony.3pm",
+          "Image::ExifTool::SonyIDC.3pm",
+          "Image::ExifTool::Stim.3pm",
+          "Image::ExifTool::TNEF.3pm",
+          "Image::ExifTool::TagInfoXML.3pm",
+          "Image::ExifTool::TagLookup.3pm",
+          "Image::ExifTool::TagNames.3pm",
+          "Image::ExifTool::Text.3pm",
+          "Image::ExifTool::Theora.3pm",
+          "Image::ExifTool::Torrent.3pm",
+          "Image::ExifTool::Trailer.3pm",
+          "Image::ExifTool::Unknown.3pm",
+          "Image::ExifTool::VCard.3pm",
+          "Image::ExifTool::Validate.3pm",
+          "Image::ExifTool::Vivo.3pm",
+          "Image::ExifTool::Vorbis.3pm",
+          "Image::ExifTool::WPG.3pm",
+          "Image::ExifTool::WTV.3pm",
+          "Image::ExifTool::WavPack.3pm",
+          "Image::ExifTool::WriteCanonRaw.3pm",
+          "Image::ExifTool::WriteExif.3pm",
+          "Image::ExifTool::WriteIPTC.3pm",
+          "Image::ExifTool::WritePDF.3pm",
+          "Image::ExifTool::WritePNG.3pm",
+          "Image::ExifTool::WritePhotoshop.3pm",
+          "Image::ExifTool::WritePostScript.3pm",
+          "Image::ExifTool::WriteQuickTime.3pm",
+          "Image::ExifTool::WriteRIFF.3pm",
+          "Image::ExifTool::WriteXMP.3pm",
+          "Image::ExifTool::Writer.3pm",
+          "Image::ExifTool::XISF.3pm",
+          "Image::ExifTool::XMP.3pm",
+          "Image::ExifTool::XMP2.3pm",
+          "Image::ExifTool::XMPStruct.3pm",
+          "Image::ExifTool::ZIP.3pm",
+          "Image::ExifTool::ZISRAW.3pm",
+          "Image::ExifTool::iWork.3pm",
+          "exiftool.1p"
         ]
       }
     },
@@ -39302,6 +39621,19 @@
         ]
       }
     },
+    "@main/gsl": {
+      "version": "2.9-1",
+      "subs": {
+        "dev": [
+          "gsl-config.1",
+          "gsl.3"
+        ],
+        "main": [
+          "gsl-histogram.1",
+          "gsl-randist.1"
+        ]
+      }
+    },
     "@main/gstreamer-docs": {
       "version": "1.28.10-1",
       "subs": {
@@ -39343,12 +39675,32 @@
         ]
       }
     },
+    "@main/hunspell": {
+      "version": "1.7.6-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "hunspell.1",
+          "hunspell.3",
+          "hunspell.5",
+          "hunzip.1",
+          "hzip.1"
+        ]
+      }
+    },
     "@main/hyperfine": {
       "version": "2.0.0-2",
       "subs": {
         "": [
           "hyperfine.1"
         ]
+      }
+    },
+    "@main/hyphen": {
+      "version": "2.8.10-1",
+      "subs": {
+        "en": [],
+        "main": []
       }
     },
     "@main/iptstate": {
@@ -39570,6 +39922,20 @@
         "": []
       }
     },
+    "@main/libgoom2": {
+      "version": "2k4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libhangul": {
+      "version": "0.2.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libidn": {
       "version": "1.44-1",
       "subs": {
@@ -39632,6 +39998,13 @@
         "main": []
       }
     },
+    "@main/libntlm": {
+      "version": "1.8-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libnumbertext": {
       "version": "1.0.11-1",
       "subs": {
@@ -39647,6 +40020,13 @@
           "paper.1",
           "paperspecs.5"
         ]
+      }
+    },
+    "@main/libsass": {
+      "version": "3.6.6-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/libtommath": {
@@ -39675,6 +40055,20 @@
         "main": []
       }
     },
+    "@main/live-media": {
+      "version": "2026.12.08-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/lp_solve": {
+      "version": "5.5.2.14-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/lrzsz": {
       "version": "0.13.1-1",
       "subs": {
@@ -39690,6 +40084,15 @@
         "": [
           "lsb-release.1",
           "lsb_release.1"
+        ]
+      }
+    },
+    "@main/lua54": {
+      "version": "5.4.9-1",
+      "subs": {
+        "": [
+          "lua5.4.1",
+          "luac5.4.1"
         ]
       }
     },
@@ -39947,6 +40350,13 @@
         "": [
           "nvim.1"
         ]
+      }
+    },
+    "@main/openpgm": {
+      "version": "5.3.128-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/openresolv": {
@@ -40395,6 +40805,21 @@
         "": []
       }
     },
+    "@main/symlinks": {
+      "version": "1.4.3-1",
+      "subs": {
+        "": [
+          "symlinks.8"
+        ]
+      }
+    },
+    "@main/tesseract-data": {
+      "version": "4.1.0-1",
+      "subs": {
+        "langs": [],
+        "main": []
+      }
+    },
     "@main/time": {
       "version": "1.10-1",
       "subs": {
@@ -40665,6 +41090,14 @@
       "subs": {
         "": [
           "xmodmap.1"
+        ]
+      }
+    },
+    "@main/xorg/xprop": {
+      "version": "1.2.8-1",
+      "subs": {
+        "": [
+          "xprop.1"
         ]
       }
     },
