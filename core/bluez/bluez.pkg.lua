@@ -322,6 +322,10 @@ function build()
 				--enable-deprecated \
 				--enable-cups \
 				--disable-static
+			# With --enable-external-ell, bluez's own rule writes an empty
+			# ell/ell.h, which hides ell's from what is compiled after it.
+			mkdir -p ell
+			echo "#include </usr/include/ell/ell.h>" > ell/ell.h
 		]],
 			{ SRC = src }
 		)
