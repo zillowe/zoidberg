@@ -90,6 +90,8 @@ function prepare()
 		cd "$SRC"
 		patch -Np1 -i "$PKGLUADIR/patches/0001-cmake-allow-to-build-dynamic-lib.patch"
 		patch -Np1 -i "$PKGLUADIR/patches/0002-include-stdint-h-for-gcc-15.patch"
+		# GCC 16: the same for the tests.
+		sed -i '0,/^#include/s//#include <cstdint>\n&/' src/*_test.cpp
 	]],
 		{ SRC = src }
 	)

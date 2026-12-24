@@ -96,7 +96,8 @@ end
 function build()
 	sh.run(
 		[[
-		export CFLAGS="${CFLAGS:-} -std=gnu17"
+		# Its own flags turn -Wformat off, which -Wformat-security needs.
+		export CFLAGS="${CFLAGS:-} -std=gnu17 -Wno-format-security -Wno-error=format-security"
 		cd "$SRC"
 		./configure --prefix=/usr --libdir=/usr/lib --disable-static --disable-nls \
 			--disable-Werror --disable-debug

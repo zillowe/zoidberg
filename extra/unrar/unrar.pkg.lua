@@ -142,7 +142,6 @@ function package(args)
 		sh.run([[install -Dm644 libunrar/dll.hpp -t "$ROOT/usr/include/unrar"]])
 		zlicense("libunrar/license.txt")
 	end
-	files.remove({ "usr/lib/*.a" })
 end
 
 function test(args)

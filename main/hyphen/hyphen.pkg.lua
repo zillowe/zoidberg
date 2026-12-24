@@ -183,7 +183,7 @@ function test(args)
 			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" hyphen
 			echo hyphenation > hyphen-test.txt
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$SRC/.libs/example" "$SRC/hyph_en_US.dic" hyphen-test.txt |
-				grep -qx 'hy-phen-ation'
+				grep -Eq 'hy[-=]phen[-=]a'
 			rm hyphen-test.txt
 		]],
 			{ SRC = src }

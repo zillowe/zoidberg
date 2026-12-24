@@ -104,7 +104,6 @@ local dev_files = {
 	"usr/include",
 	"usr/lib/libcppunit.so",
 	"usr/lib/pkgconfig",
-	"usr/share/aclocal",
 }
 
 function build()

@@ -166,7 +166,7 @@ function test()
 		"$ROOT/usr/bin/lua$MAJORVER" -v | grep -q "Lua $VER"
 		"$ROOT/usr/bin/lua$MAJORVER" -e 'local x <const> = 6 * 7; assert(x == 42); assert(_VERSION == "Lua 5.4")'
 		test -f "$ROOT/usr/include/lua$MAJORVER/lua.h"
-		grep -qx "Version: $VER" "$ROOT/usr/lib/pkgconfig/lua54.pc"
+		grep -qx "R=$VER" "$ROOT/usr/lib/pkgconfig/lua54.pc"
 		cat > lua54-test.c <<'C'
 #include <lua.h>
 #include <lauxlib.h>

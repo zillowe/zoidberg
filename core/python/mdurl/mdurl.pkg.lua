@@ -59,6 +59,8 @@ dependencies({
 local src = "mdurl-" .. version
 
 function build()
+	-- The sdist's files are dated 1970, which a wheel (a zip) can't hold.
+	sh.run([[find "$SRC" -exec touch -d 2022-08-14 {} +]], { SRC = src })
 	python.build(src, { skip_dependency_check = true })
 end
 

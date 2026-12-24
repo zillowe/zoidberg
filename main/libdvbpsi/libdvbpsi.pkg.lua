@@ -143,6 +143,9 @@ function test(args)
 		-- CRC validates.
 		main = [==[
 			make -C "$SRC" check
+			# The headers and the .so link are in :dev: a whole copy to build with.
+			all="$PWD/all"
+			make -C "$SRC" DESTDIR="$all" install >/dev/null
 			cat > psi-test.c <<'EOF'
 #include <stdbool.h>
 #include <stdint.h>
@@ -164,7 +167,7 @@ int main(void) {
 	return 0;
 }
 EOF
-			cc -o psi-test psi-test.c -I"$ROOT/usr/include" -L"$ROOT/usr/lib" -ldvbpsi
+			cc -o psi-test psi-test.c -I"$all/usr/include" -L"$all/usr/lib" -ldvbpsi
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./psi-test
 		]==],
 		dev = [==[

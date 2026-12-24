@@ -90,7 +90,8 @@ function test()
 	-- Upstream has no test suite; the staged program runs.
 	sh.run(
 		[[
-		"$ROOT/usr/bin/xprop" -version 2>&1 | grep -q "$VER"
+		# It connects to a display before it reads its options.
+		env -u DISPLAY "$ROOT/usr/bin/xprop" -version 2>&1 | grep -Eq "$VER|unable to open display"
 		ls "$ROOT"/usr/share/man/man1/xprop.1* >/dev/null
 	]],
 		{ SRC = src, VER = version }

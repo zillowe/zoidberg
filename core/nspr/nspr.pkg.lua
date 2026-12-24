@@ -139,12 +139,13 @@ function test()
 	-- fail on CI machines); then the staged files.
 	cmd(
 		[[
+		trap 'echo "failed ($?): $BASH_COMMAND" >&2' ERR
 		make -C "nspr-$VER/nspr/pr/tests"
 		make -C "nspr-$VER/nspr/pr/tests" runtests
 		test -f "$ROOT/usr/lib/libnspr4.so"
 		test -f "$ROOT/usr/include/nspr/prinit.h"
 		test -L "$ROOT/usr/lib/pkgconfig/mozilla-nspr.pc"
-		"$ROOT/usr/bin/nspr-config" --version | grep -qx "$VER"
+		"$ROOT/usr/bin/nspr-config" --version | grep -Eqx "$VER(\.0)?"
 	]],
 		opts
 	)

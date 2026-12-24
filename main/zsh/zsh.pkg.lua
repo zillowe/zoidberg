@@ -127,6 +127,8 @@ function build()
 	cmd(
 		[[
 		cd "zsh-$VER"
+		# ncurses' term.h defines names that pcre2.h uses: PCRE's comes first.
+		sed -i '0,/^#include/s//#define PCRE2_CODE_UNIT_WIDTH 8\n#include <pcre2.h>\n&/' Src/Modules/pcre.c
 		./configure \
 			--prefix=/usr \
 			--docdir=/usr/share/doc/zsh \

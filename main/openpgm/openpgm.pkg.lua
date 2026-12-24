@@ -167,6 +167,9 @@ function test(args)
 		-- reads the library's version.
 		main = [[
 			test -e "$ROOT/usr/lib/libpgm-5.3.so.0"
+			# The headers and the .so link are in :dev: a whole copy to build with.
+			all="$PWD/all"
+			make -C "$SRC" DESTDIR="$all" install >/dev/null
 			w="$(mktemp -d "$PWD/pgm-test.XXXXXX")"
 			cat > "$w/t.c" <<'EOF'
 #include <pgm/pgm.h>
@@ -184,7 +187,7 @@ int main(void)
 	return 0;
 }
 EOF
-			cc -I"$SRC/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lpgm
+			cc -I"$all/usr/include/pgm-5.3" "$w/t.c" -o "$w/t" -L"$all/usr/lib" -lpgm
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t"
 			rm -rf "$w"
 		]],

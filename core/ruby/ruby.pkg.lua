@@ -184,10 +184,15 @@ function test(args)
 	-- same fortification level as the build). Then the staged Ruby, with
 	-- its own library directories: YJIT and the extensions that need
 	-- external libraries must have been built (Ruby skips an extension
-	-- whose library is missing).
+	-- whose library is missing). As root (Zoidberg's CI), three tests are
+	-- left out: they expect files without permissions to be out of reach.
 	cmd(
 		fortify2 .. [[
-		make -C "ruby-$VER" check
+		if [ "$(id -u)" = 0 ]; then
+			make -C "ruby-$VER" check TESTS="-n '!/test_class_for_forbidden|test_world_writable|test_rm_r_no_permissions/'"
+		else
+			make -C "ruby-$VER" check
+		fi
 		lib="$ROOT/usr/lib/ruby/${VER%.*}.0"
 		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/ruby" --disable-gems \
 			-I "$lib" -I "$lib/x86_64-linux" -e '

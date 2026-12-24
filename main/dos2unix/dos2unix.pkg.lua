@@ -47,6 +47,7 @@ metadata({
 			url = {
 				"https://waterlander.net/dos2unix/dos2unix-" .. version .. ".tar.gz",
 				"https://downloads.sourceforge.net/dos2unix/dos2unix-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/42/dos2unix-" .. version .. ".tar.gz",
 			},
 			sha512 = sha512,
 		},

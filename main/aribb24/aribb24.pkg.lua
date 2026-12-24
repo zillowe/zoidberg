@@ -148,6 +148,9 @@ function test(args)
 		-- A decoder instance is created and its parser and decoder are set up
 		-- with the staged library.
 		main = [==[
+			# The headers and the .so link are in :dev: a whole copy to build with.
+			all="$PWD/all"
+			make -C "$SRC" DESTDIR="$all" install >/dev/null
 			cat > arib-test.c <<'EOF'
 #include <aribb24/aribb24.h>
 #include <aribb24/parser.h>
@@ -160,7 +163,7 @@ int main(void) {
 	return 0;
 }
 EOF
-			cc -o arib-test arib-test.c -I"$ROOT/usr/include" -L"$ROOT/usr/lib" -laribb24
+			cc -o arib-test arib-test.c -I"$all/usr/include" -L"$all/usr/lib" -laribb24
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./arib-test
 		]==],
 		dev = [==[

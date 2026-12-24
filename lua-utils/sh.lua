@@ -16,10 +16,13 @@ function M.words(list)
 end
 
 --- Runs `script` checked (`set -e`: the first failing line stops it, with a
---- Lua error), with the variables in `env`. `$ROOT` is set in package() and
---- test().
+--- Lua error, and named), with the variables in `env`. `$ROOT` is set in
+--- package() and test().
 function M.run(script, env)
-	return cmd(script, { check = true, env = env or {} })
+	-- A `test` or `grep -q` that fails says nothing by itself.
+	local name = [[[ -z "${BASH_VERSION:-}" ] || trap 'echo "failed ($?): $BASH_COMMAND" >&2' ERR
+]]
+	return cmd(name .. script, { check = true, env = env or {} })
 end
 
 return M

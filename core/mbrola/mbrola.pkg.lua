@@ -75,8 +75,9 @@ local src = "MBROLA-" .. version
 function build()
 	-- Upstream's Makefile appends its own flags to the distribution's
 	-- CFLAGS; CC is overridden because its `gcc -ansi -pedantic` rejects
-	-- current glibc headers (Alpine Linux drops it with a patch).
-	sh.run([[make -C "$SRC" CC=gcc]], { SRC = src })
+	-- current glibc headers (Alpine Linux drops it with a patch); unistd.h
+	-- declares the swab() it uses.
+	sh.run([[make -C "$SRC" CC="gcc -include unistd.h"]], { SRC = src })
 end
 
 function package()

@@ -138,11 +138,15 @@ function test(args)
 		-- Upstream's checks: the sample programs build and parse or generate
 		-- each protocol, and one parses upstream's SMPTE 2038 sample stream.
 		main = [[
-			make -C "$SRC/tools" test
+			# It prints megabytes, more than a CI log holds.
+			make -C "$SRC/tools" test > klvanc-test.log 2>&1 || {
+				tail -n 60 klvanc-test.log >&2
+				exit 1
+			}
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/libklvanc/vanc.h"
-			test -e "$ROOT/usr/lib/libklvanc.so"
+			test -L "$ROOT/usr/lib/libklvanc.so"
 		]],
 	}
 	if checks[sub] then

@@ -147,7 +147,8 @@ function package(args)
 		{ SRC = src, SUB = sub }
 	)
 	zlicense(src .. "/README.txt")
-	zlicense(src .. "/colamd/colamd_license")
+	-- COLAMD's licence is in its header.
+	zlicense(src .. "/colamd/colamd.h", "colamd.h")
 end
 
 function test(args)

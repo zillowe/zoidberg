@@ -157,6 +157,9 @@ function test(args)
 		main = [==[
 			ls "$ROOT"/usr/lib/libliveMedia.so.* "$ROOT"/usr/lib/libgroupsock.so.* >/dev/null
 			test -x "$ROOT/usr/bin/live555MediaServer"
+			# The headers and the .so link are in :dev: a whole copy to build with.
+			all="$PWD/all"
+			make -C "$SRC" DESTDIR="$all" install >/dev/null
 			cat > live-test.cc <<'EOF'
 #include <liveMedia.hh>
 #include <BasicUsageEnvironment.hh>
@@ -176,9 +179,9 @@ int main() {
 }
 EOF
 			c++ -std=c++20 -o live-test live-test.cc \
-				-I"$ROOT/usr/include/liveMedia" -I"$ROOT/usr/include/groupsock" \
-				-I"$ROOT/usr/include/BasicUsageEnvironment" -I"$ROOT/usr/include/UsageEnvironment" \
-				-L"$ROOT/usr/lib" -lliveMedia -lgroupsock -lBasicUsageEnvironment -lUsageEnvironment -lssl -lcrypto
+				-I"$all/usr/include/liveMedia" -I"$all/usr/include/groupsock" \
+				-I"$all/usr/include/BasicUsageEnvironment" -I"$all/usr/include/UsageEnvironment" \
+				-L"$all/usr/lib" -lliveMedia -lgroupsock -lBasicUsageEnvironment -lUsageEnvironment -lssl -lcrypto
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./live-test
 		]==],
 		dev = [[

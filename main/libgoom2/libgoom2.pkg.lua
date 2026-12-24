@@ -103,7 +103,8 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		autotools.configure(src, { "--disable-static", "--without-xmms", "--without-sdl" })
-		autotools.make(src)
+		-- It prints its own messages as formats.
+		sh.run([[make -C "$SRC" CFLAGS="${CFLAGS:-} -Wno-error=format-security"]], { SRC = src })
 	end)
 end
 
@@ -127,6 +128,9 @@ function test(args)
 		-- The staged library renders frames from a sine wave into a 64x64
 		-- buffer.
 		main = [==[
+			# The headers and the .so link are in :dev: a whole copy to build with.
+			all="$PWD/all"
+			make -C "$SRC" DESTDIR="$all" install >/dev/null
 			cat > goom-test.c <<'EOF'
 #include <goom/goom.h>
 #include <math.h>
@@ -141,7 +145,7 @@ int main(void) {
 	return frame ? 0 : 2;
 }
 EOF
-			cc -o goom-test goom-test.c -I"$ROOT/usr/include" -L"$ROOT/usr/lib" -lgoom2 -lm
+			cc -o goom-test goom-test.c -I"$all/usr/include" -L"$all/usr/lib" -lgoom2 -lm
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./goom-test
 		]==],
 		dev = [==[

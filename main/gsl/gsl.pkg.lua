@@ -181,8 +181,11 @@ int main(void)
 	return fabs(gsl_sf_bessel_J0(5.0) + 0.1775967713143383) < 1e-12 ? 0 : 1;
 }
 C
-			gcc -I"$ROOT/usr/include" gsl-test.c -o gsl-test -lgsl -lcblas -lm
-			./gsl-test
+			# The library itself is in :main: a whole copy to link with.
+			all="$PWD/all"
+			make -C "$SRC" DESTDIR="$all" install >/dev/null
+			gcc -I"$ROOT/usr/include" gsl-test.c -o gsl-test -L"$all/usr/lib" -lgsl -lcblas -lm
+			LD_LIBRARY_PATH="$all/usr/lib" ./gsl-test
 		]],
 	}
 	if checks[sub] then

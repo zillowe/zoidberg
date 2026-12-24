@@ -49,7 +49,7 @@ metadata({
 	types = { "pre-compiled" },
 	scope = "system",
 	tags = { "zillowe", "zeno", "font", "ttf" },
-	platforms = { "linux-amd64", "linux-arm64", "macos" },
+	platforms = { "linux-amd64", "macos" },
 	-- Parlex Linux's own typeface: its installer and boot themes use it, and
 	-- the desktops install it (main/parlex-desktop).
 	zoios = true,

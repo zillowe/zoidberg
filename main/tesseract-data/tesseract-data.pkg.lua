@@ -5,7 +5,7 @@ local sh = REQUIRE("sh")
 -- Fedora's sources file (SHA512) for tesseract-tessdata. Upstream signs
 -- nothing.
 local sha512 =
-	"d5e3461d262e300ebf21abc39d19471a6aabed442eab8fdee772368a02c4fe0d2e5738701e31b2d0777989778c9db0169a57ea89537266bc1ef6ec7c1a4cc3a2"
+	"d5e3461d262e300ebf21abc39d19471a6aabed442eab8fdee772368a02c4fe0d2e5738701e31b2d0777989778c9db0169a57ea89537266bc66d2228fb96ea63e"
 
 -- Tesseract's trained models, from tessdata_fast (the fast integer LSTM
 -- models, as Fedora ships them; Arch Linux packages the larger tessdata

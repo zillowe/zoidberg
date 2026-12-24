@@ -100,6 +100,7 @@ function test()
 	-- lists the instruction encodings it chose.
 	cmd(
 		[[
+		trap 'echo "failed ($?): $BASH_COMMAND" >&2' ERR
 		N="$ROOT/usr/bin/nasm"
 		"$N" -v | grep -qF "$VER"
 		w="$(mktemp -d "$PWD/nasm-test.XXXXXX")"
@@ -119,7 +120,7 @@ _start:	mov eax, 1
 		syscall
 ASM
 		"$N" -f elf64 -l "$w/t.lst" "$w/t.asm" -o "$w/t.o"
-		grep -q '0F05 *syscall' "$w/t.lst"
+		grep -Eq '0F05\s+syscall' "$w/t.lst"
 		ld "$w/t.o" -o "$w/t"
 		set +e
 		out="$("$w/t")"

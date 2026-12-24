@@ -149,7 +149,7 @@ function test()
 		B="$ROOT/usr/bin"
 		"$B/mkfs.nilfs2" -V 2>&1 | grep -qF "$VER"
 		w="$(mktemp -d "$PWD/nilfs-test.XXXXXX")"
-		truncate -s 128M "$w/fs.img"
+		truncate -s 256M "$w/fs.img"
 		"$B/mkfs.nilfs2" -q -K -L zoitest "$w/fs.img"
 		"$B/nilfs-tune" -l "$w/fs.img" > "$w/sb"
 		grep -q '^Filesystem magic number:[[:space:]]*0x3434' "$w/sb"

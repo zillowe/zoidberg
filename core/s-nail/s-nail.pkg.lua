@@ -134,7 +134,7 @@ function test()
 		make -C "s-nail-$VER" test
 		"$ROOT/usr/bin/mail" -V | grep -qF "$VER"
 		w="$(mktemp -d "$PWD/s-nail-test.XXXXXX")"
-		echo 'Zoidberg was here.' | MAILRC=/dev/null "$ROOT/usr/bin/mail" -n -:/ \
+		echo 'Zoidberg was here.' | MAILRC=/dev/null "$ROOT/usr/bin/mail" -:/ \
 			-Sexpandaddr -s 'zoi test' "$w/mbox"
 		grep -q '^Subject: zoi test' "$w/mbox"
 		grep -qx 'Zoidberg was here.' "$w/mbox"

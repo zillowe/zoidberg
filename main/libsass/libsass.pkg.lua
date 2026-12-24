@@ -138,6 +138,9 @@ function test(args)
 		-- nested rule, and reports its version.
 		main = [[
 			test -e "$ROOT/usr/lib/libsass.so.1"
+			# The headers and the .so link are in :dev: a whole copy to build with.
+			all="$PWD/all"
+			make -C "$SRC" DESTDIR="$all" install >/dev/null
 			cat > sass-test.c <<'EOF'
 #include <sass/context.h>
 #include <stdio.h>
@@ -156,7 +159,7 @@ int main(void) {
 	return 0;
 }
 EOF
-			cc -o sass-test sass-test.c -I"$SRC/include" -L"$ROOT/usr/lib" -lsass
+			cc -o sass-test sass-test.c -I"$all/usr/include" -L"$all/usr/lib" -lsass
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./sass-test
 		]],
 		dev = [[

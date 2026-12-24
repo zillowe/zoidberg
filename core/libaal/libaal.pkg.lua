@@ -95,6 +95,8 @@ function build()
 		export CFLAGS="${CFLAGS:-} -fPIC"
 		cd "$SRC"
 		./configure --prefix=/usr --libdir=/usr/lib --enable-libminimal --disable-shared
+		# configure takes an empty value from getconf on 64-bit systems.
+		find . -name Makefile -exec sed -Ei 's/-D_FILE_OFFSET_BITS=( |$)/-D_FILE_OFFSET_BITS=64\1/' {} +
 		make
 	]],
 		{ SRC = src }

@@ -141,6 +141,9 @@ function test(args)
 			test -e "$ROOT/usr/lib/libhangul.so.1"
 			test -x "$ROOT/usr/bin/hangul"
 			test -s "$ROOT/usr/share/libhangul/hanja/hanja.txt"
+			# The headers and the .so link are in :dev: a whole copy to build with.
+			all="$PWD/all"
+			make -C "$SRC" DESTDIR="$all" install >/dev/null
 			cat > hangul-test.c <<'EOF'
 #include <hangul.h>
 int main(void) {
@@ -155,7 +158,7 @@ int main(void) {
 	return ok ? 0 : 2;
 }
 EOF
-			cc -o hangul-test hangul-test.c -I"$SRC/hangul" -L"$ROOT/usr/lib" -lhangul
+			cc -o hangul-test hangul-test.c -I"$all/usr/include/hangul-1.0" -L"$all/usr/lib" -lhangul
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./hangul-test
 		]],
 		dev = [[

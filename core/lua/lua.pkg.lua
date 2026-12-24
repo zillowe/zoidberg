@@ -172,6 +172,7 @@ function test()
 	-- luaL_dostring.
 	cmd(
 		[[
+		trap 'echo "failed ($?): $BASH_COMMAND" >&2' ERR
 		"$ROOT/usr/bin/lua" -v | grep -q "Lua $VER"
 		"$ROOT/usr/bin/lua" -e 'assert(string.format("%d", 6 * 7) == "42"); assert(utf8.char(72, 105) == "Hi")'
 		echo 'return 1 + 1' > lua-test.lua
@@ -180,7 +181,7 @@ function test()
 		rm lua-test.lua lua-test.luac
 		test -e "$ROOT/usr/lib/liblua.so.$VER"
 		test -e "$ROOT/usr/lib/liblua++.so.$VER"
-		grep -qx "Version: $VER" "$ROOT/usr/lib/pkgconfig/lua$FLATMAJOR.pc"
+		grep -qx "R=$VER" "$ROOT/usr/lib/pkgconfig/lua$FLATMAJOR.pc"
 		w="$(mktemp -d "$PWD/lua-test.XXXXXX")"
 		cat > "$w/t.c" <<'C'
 #include <string.h>

@@ -48,7 +48,10 @@ metadata({
 	tags = { "mime", "data" },
 	sources = {
 		{
-			url = "https://pagure.io/releases/mailcap/mailcap-" .. version .. ".tar.xz",
+			url = {
+				"https://src.fedoraproject.org/repo/pkgs/rpms/mailcap/mailcap-" .. version .. ".tar.xz/sha512/" .. sha512 .. "/mailcap-" .. version .. ".tar.xz",
+				"https://pagure.io/releases/mailcap/mailcap-" .. version .. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},

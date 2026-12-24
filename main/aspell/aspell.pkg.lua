@@ -109,7 +109,6 @@ local dev_files = {
 	"usr/include",
 	"usr/lib/libaspell.so",
 	"usr/lib/libpspell.so",
-	"usr/lib/pkgconfig",
 	"usr/bin/pspell-config",
 	"usr/share/info/aspell-dev.info*",
 	"usr/share/man/man1/pspell-config.1*",

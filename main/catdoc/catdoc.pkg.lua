@@ -101,7 +101,8 @@ end
 function package()
 	sh.run(
 		[[
-		make -C "$SRC" installroot="$ROOT" mandir=/usr/share/man/man1 install
+		install -d "$ROOT/usr/share/man/man1"
+		make -C "$SRC" installroot="$ROOT" mandir=/usr/share/man install
 		install -vDm644 -t "$ROOT/usr/share/man/man1" "$SRC"/doc/*.1
 	]],
 		{ SRC = src }
@@ -118,6 +119,9 @@ function test()
 	sh.run(
 		[[
 		B="$ROOT/usr/bin"
+		mkdir home
+		export HOME="$PWD/home"
+		printf 'charset_path=%s\nmap_path=%s\n' "$ROOT/usr/share/catdoc" "$ROOT/usr/share/catdoc" > "$HOME/.catdocrc"
 		"$B/catdoc" -V 2>&1 | grep -F "$VER"
 		printf '{\\rtf1\\ansi{\\fonttbl\\f0\\fswiss Helvetica;}\\f0 Hello Zoi\\par}\n' > t.rtf
 		"$B/catdoc" -d utf-8 t.rtf | grep -q 'Hello Zoi'

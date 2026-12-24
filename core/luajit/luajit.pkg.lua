@@ -123,6 +123,7 @@ function test()
 		test -e "$ROOT/usr/lib/libluajit-5.1.so"
 		test -e "$ROOT/usr/include/luajit-2.1/lua.h"
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		export LUA_PATH="$ROOT/usr/share/luajit-2.1/?.lua;;"
 		J="$ROOT/usr/bin/luajit"
 		"$J" -v | grep -qF "LuaJIT 2.1.$RELVER"
 		"$J" -e '

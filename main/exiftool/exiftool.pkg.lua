@@ -103,7 +103,8 @@ function test()
 		make -C "$SRC" test
 		vendorlib="$(perl -MConfig -e 'print $Config{vendorlib}')"
 		export PERL5LIB="$ROOT$vendorlib"
-		e="$ROOT/usr/bin/exiftool"
+		# Perl's vendor directory for programs.
+		e="$(find "$ROOT/usr/bin" -name exiftool)"
 		test "$("$e" -ver)" = "$VER"
 		cp "$SRC/t/images/ExifTool.jpg" et-test.jpg
 		"$e" -q -overwrite_original -Comment='zoi 42' et-test.jpg

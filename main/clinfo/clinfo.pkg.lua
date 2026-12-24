@@ -54,7 +54,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/make",
-					"zoi:@core/ocl-icd",
+					"zoi:@core/ocl-icd:dev",
 					"zoi:@core/opencl-headers",
 				},
 			},

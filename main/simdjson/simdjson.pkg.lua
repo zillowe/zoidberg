@@ -103,6 +103,11 @@ local dev_files = { "usr/include", "usr/lib/libsimdjson.so", "usr/lib/cmake", "u
 
 function build()
 	once.run("built", function()
+		-- GCC 16 warns in a test, and developer mode makes that an error.
+		sh.run([[
+			grep -rlZ --include=CMakeLists.txt --include='*.cmake' -e -Werror "$SRC" |
+				xargs -0 -r sed -i 's/-Werror//g'
+		]], { SRC = src })
 		cmake.configure(src, "build", {
 			"-DCMAKE_INSTALL_LIBDIR=lib",
 			"-DBUILD_SHARED_LIBS=ON",

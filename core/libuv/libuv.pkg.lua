@@ -127,7 +127,8 @@ function test()
 	-- Upstream's test suite (event loop, timers, TCP/UDP over loopback,
 	-- pipes, processes, file system), as Arch Linux runs it, without the
 	-- skipped tests above; then the staged library's version.
-	autotools.check(src)
+	-- CI builds as root, which the suite refuses unless told.
+	sh.run([[export UV_RUN_AS_ROOT=1; make -C "$SRC" check]], { SRC = src })
 	sh.run(
 		[[
 		test -f "$ROOT/usr/lib/pkgconfig/libuv.pc"

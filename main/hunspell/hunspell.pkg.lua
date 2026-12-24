@@ -162,7 +162,7 @@ function test(args)
 		dev = [[
 			test -f "$ROOT/usr/include/hunspell/hunspell.hxx"
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion hunspell)" = "$VER"
-			test -e "$ROOT/usr/lib/libhunspell.so"
+			test -L "$ROOT/usr/lib/libhunspell.so"
 		]],
 	}
 	sh.run(checks[sub], { SRC = src, VER = version })

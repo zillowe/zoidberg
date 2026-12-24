@@ -32,7 +32,7 @@ metadata({
 		name = "Mark Lindner and the libconfig contributors",
 		website = "https://hyperrealm.github.io/libconfig/",
 	},
-	-- main: libconfig.so.11, libconfig++.so.11 and the manual (info)
+	-- main: libconfig.so.15, libconfig++.so.15 and the manual (info)
 	-- dev: their headers, .so links, pkg-config files and CMake files
 	sub_packages = { "main", "dev" },
 	main_subs = { "main" },
@@ -53,7 +53,7 @@ metadata({
 	-- one (scripts/gen-compat.py, from the published file lists).
 	sub_compat = {
 		main = {
-			libs = { "libconfig.so.11", "libconfig++.so.11" },
+			libs = { "libconfig.so.15", "libconfig++.so.15" },
 			hints = { dnf = "libconfig", pacman = "libconfig", apt = "libconfig11" },
 		},
 	},
@@ -141,8 +141,8 @@ function test(args)
 	if sub == "main" then
 		autotools.check(src)
 		sh.run([[
-			test -e "$ROOT/usr/lib/libconfig.so.11"
-			test -e "$ROOT/usr/lib/libconfig++.so.11"
+			test -e "$ROOT/usr/lib/libconfig.so.15"
+			test -e "$ROOT/usr/lib/libconfig++.so.15"
 		]])
 	elseif sub == "dev" then
 		-- A program built against the staged headers reads a setting.

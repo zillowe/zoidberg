@@ -206,6 +206,8 @@ function test()
 	-- has its factory copy.
 	cmd(
 		[[
+		# As root, sshd wants its privilege-separation directory.
+		[ "$(id -u)" != 0 ] || install -dm755 /usr/share/empty.sshd
 		make -C "openssh-$VER" file-tests interop-tests unit
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		B="$ROOT/usr/bin"

@@ -106,7 +106,9 @@ function test()
 	-- Upstream's tests (CAB, CHM and KWAJ decompression against sample
 	-- files, many of them malformed), as Arch Linux runs them; then the
 	-- staged library and header.
-	autotools.check(src)
+	-- The tests' path is a macro, in which GCC would turn the "linux" of the
+	-- build directory's name into 1.
+	autotools.check(src, { "CPPFLAGS=-Ulinux -Uunix" })
 	sh.run([[
 		test -e "$ROOT/usr/lib/libmspack.so.0"
 		test -f "$ROOT/usr/include/mspack.h"

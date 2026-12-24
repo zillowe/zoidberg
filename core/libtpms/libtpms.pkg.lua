@@ -78,6 +78,7 @@ dependencies({
 					"zoi:@core/libtool",
 					"zoi:@core/make",
 					"zoi:@core/openssl",
+					"zoi:@core/perl", -- pod2man, for the manual pages
 					"zoi:@core/pkgconf",
 				},
 			},
@@ -119,7 +120,7 @@ function build()
 			"--disable-static",
 		})
 		autotools.as_needed(src)
-		autotools.make(src)
+		sh.run([[PATH="$PATH:/usr/bin/core_perl" make -C "$SRC" -j"$(nproc)"]], { SRC = src })
 	end)
 end
 

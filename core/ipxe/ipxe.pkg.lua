@@ -187,7 +187,9 @@ function build()
 			mkdir -p bin-combined
 			for romstr in $ROMS; do
 				rom="${romstr%%:*}"
-				make -j"$(nproc)" NO_WERROR=1 CONFIG=qemu "bin/$rom.rom" "bin-x86_64-efi/$rom.efidrv"
+				# One at a time: together, they rewrite each other's dependencies.
+				make -j"$(nproc)" NO_WERROR=1 CONFIG=qemu "bin/$rom.rom"
+				make -j"$(nproc)" NO_WERROR=1 CONFIG=qemu "bin-x86_64-efi/$rom.efidrv"
 				vid="0x${rom%????}"
 				did="0x${rom#????}"
 				"$efirom" -f "$vid" -i "$did" --pci23 -ec "bin-x86_64-efi/$rom.efidrv" 					-o "bin-combined/$rom.eficrom"

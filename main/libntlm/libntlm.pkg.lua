@@ -135,6 +135,9 @@ function test(args)
 		main = [[
 			make -C "$SRC" check
 			test -e "$ROOT/usr/lib/libntlm.so.0"
+			# The headers and the .so link are in :dev: a whole copy to build with.
+			all="$PWD/all"
+			make -C "$SRC" DESTDIR="$all" install >/dev/null
 			w="$(mktemp -d "$PWD/ntlm-test.XXXXXX")"
 			cat > "$w/t.c" <<'EOF'
 #include <ntlm.h>
@@ -148,7 +151,7 @@ int main(void)
 	return memcmp(req.ident, "NTLMSSP", 8) == 0 ? 0 : 2;
 }
 EOF
-			cc -I"$SRC" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lntlm
+			cc -I"$all/usr/include" "$w/t.c" -o "$w/t" -L"$all/usr/lib" -lntlm
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t"
 			rm -rf "$w"
 		]],

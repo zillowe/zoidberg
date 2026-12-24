@@ -83,6 +83,7 @@ open(os.path.join(d, "pyproject.toml"), "w").write(
     '[project]\nname = "zoitest"\nversion = "1.0"\ndescription = "test"\n')
 open(os.path.join(d, "zoitest.py"), "w").write("VALUE = 42\n")
 os.chdir(d)
+os.mkdir("dist")
 whl = buildapi.build_wheel(os.path.join(d, "dist"))
 names = zipfile.ZipFile(os.path.join(d, "dist", whl)).namelist()
 assert "zoitest.py" in names, names

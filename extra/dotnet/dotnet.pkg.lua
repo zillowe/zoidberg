@@ -288,7 +288,8 @@ function test(args)
 			test -f "$ROOT/usr/share/dotnet/metadata/workloads/$SDKVER/userlocal"
 			export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
 			w="$(mktemp -d "$PWD/dotnet-test.XXXXXX")"
-			export HOME="$w/home" NUGET_PACKAGES="$w/nuget"
+			mkdir "$w/home"
+			export HOME="$w/home" DOTNET_CLI_HOME="$w/home" NUGET_PACKAGES="$w/nuget"
 			sdk/dotnet --list-sdks | grep -q "^$SDKVER "
 			sdk/dotnet --list-runtimes | grep -q "^Microsoft.NETCore.App $VER "
 			mkdir -p "$w/feed" "$w/hello"

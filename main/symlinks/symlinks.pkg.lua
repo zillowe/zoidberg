@@ -106,7 +106,7 @@ function test()
 		ln -s "$w/target" "$w/abs"
 		ln -s target "$w/rel"
 		ln -s missing "$w/dangling"
-		out="$("$S" "$w")"
+		out="$("$S" -v "$w")"
 		printf '%s\n' "$out"
 		printf '%s\n' "$out" | grep -q '^absolute: .*/abs -> '
 		printf '%s\n' "$out" | grep -q '^relative: .*/rel -> target'

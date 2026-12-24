@@ -135,6 +135,9 @@ function test(args)
 		main = [[
 			make -C "$SRC" check
 			test -e "$ROOT/usr/lib/libspiro.so.1"
+			# The headers and the .so link are in :dev: a whole copy to build with.
+			all="$PWD/all"
+			make -C "$SRC" DESTDIR="$all" install >/dev/null
 			cat > spiro-test.c <<'EOF'
 #include <spiroentrypoints.h>
 #include <stdio.h>
@@ -151,7 +154,7 @@ int main(void) {
 	return (moves == 1 && segs >= 4) ? 0 : 2;
 }
 EOF
-			cc -o spiro-test spiro-test.c -I"$ROOT/usr/include" -L"$ROOT/usr/lib" -lspiro -lm
+			cc -o spiro-test spiro-test.c -I"$all/usr/include" -L"$all/usr/lib" -lspiro -lm
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./spiro-test
 		]],
 		dev = [[

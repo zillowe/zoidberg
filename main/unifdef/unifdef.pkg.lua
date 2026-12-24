@@ -74,7 +74,8 @@ local src = "unifdef-" .. version
 function build()
 	-- As Arch Linux: the plain Makefile (version.h is generated from the
 	-- release's version.sh, so no git is needed).
-	sh.run([[make -C "$SRC" clean && make -C "$SRC"]], { SRC = src })
+	sh.run([[# constexpr is a variable there, and a keyword since C23.
+	make -C "$SRC" clean && make -C "$SRC" CFLAGS="${CFLAGS:-} -std=gnu17"]], { SRC = src })
 end
 
 function package()

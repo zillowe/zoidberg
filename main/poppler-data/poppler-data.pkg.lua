@@ -76,7 +76,7 @@ function package()
 		make -C "$SRC" prefix=/usr DESTDIR="$ROOT" install
 		cp "$EXTRA"/Identity-* "$ROOT/usr/share/poppler/cMap/"
 		cd "$ROOT/usr/share/poppler/cMap"
-		find ../cMap -type f -exec ln -s {} . \;
+		find ../cMap -mindepth 2 -type f -exec ln -s {} . \;
 	]],
 		{ SRC = src, EXTRA = extra }
 	)

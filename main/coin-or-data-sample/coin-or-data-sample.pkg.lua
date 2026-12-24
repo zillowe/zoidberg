@@ -76,7 +76,7 @@ end
 
 function package()
 	autotools.install(src)
-	zlicense(src .. "/LICENSE")
+	-- The release has no licence file.
 end
 
 function test()
