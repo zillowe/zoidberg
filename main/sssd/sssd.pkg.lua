@@ -184,7 +184,8 @@ local caps = [[
 	if [ -e "$d/krb5_child" ]; then
 		[ ! -x /usr/bin/systemd-sysusers ] || /usr/bin/systemd-sysusers sssd.conf || :
 		for t in krb5_child:cap_dac_read_search,cap_setgid,cap_setuid \
-			ldap_child:cap_dac_read_search sssd_pam:cap_dac_read_search; do
+			ldap_child:cap_dac_read_search selinux_child:cap_setgid,cap_setuid \
+			sssd_pam:cap_dac_read_search; do
 			f="$d/${t%%:*}"
 			if ! { chgrp sssd "$f" && chmod 0750 "$f" && setcap "${t#*:}=p" "$f"; }; then
 				echo "sssd: cannot set the file capabilities of $f; Kerberos logins will fail" >&2
@@ -233,7 +234,6 @@ function build()
 			"--with-subid",
 			"--with-passkey",
 			"--with-selinux",
-			"--with-semanage",
 			"--with-tmpfilesdir=/usr/lib/tmpfiles.d",
 			"--with-systemdunitdir=/usr/lib/systemd/system",
 			"--with-ldb-lib-dir=/usr/lib/samba/ldb",
@@ -266,7 +266,7 @@ function test()
 		for f in libnss_sss.so.2 security/pam_sss.so libsubid_sss.so libsss_sudo.so \
 			krb5/plugins/libkrb5/sssd_krb5_locator_plugin.so samba/ldb/memberof.so \
 			sssd/libsss_ad.so sssd/libsss_ipa.so sssd/libsss_ldap.so \
-			sssd/sssd/oidc_child sssd/sssd/passkey_child \
+			sssd/sssd/oidc_child sssd/sssd/passkey_child sssd/sssd/selinux_child \
 			systemd/system/sssd.service systemd/system/sssd-kcm.socket; do
 			test -e "$ROOT/usr/lib/$f" || { echo "missing: $f" >&2; exit 1; }
 		done
