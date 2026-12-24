@@ -1,0 +1,5 @@
+# Upstream releases (git tags).
+[b4]
+source = "git"
+git = "https://git.kernel.org/pub/scm/utils/b4/b4.git"
+prefix = "v"
