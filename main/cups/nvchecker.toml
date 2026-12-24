@@ -1,0 +1,7 @@
+# Upstream releases (GitHub releases of the 2.4 series; 2.5 and 3.x change the library and are separate).
+[cups]
+source = "github"
+github = "OpenPrinting/cups"
+use_max_tag = true
+prefix = "v"
+include_regex = "v?2\\.4\\.[0-9]+"
