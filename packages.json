@@ -15141,7 +15141,7 @@
       "repo_type": "official",
       "version": "1.11.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "3",
       "description": "A system-independent interface for user-level packet capture",
       "scope": "system",
       "scopes": [
@@ -15154,16 +15154,19 @@
         "runtime": [
           "zoi:@core/bash",
           "zoi:@core/dbus",
-          "zoi:@core/glibc"
+          "zoi:@core/glibc",
+          "zoi:@core/libnl"
         ],
         "build": [
           {
             "type": "source",
             "packages": [
               "zoi:@core/bison",
+              "zoi:@core/bluez:dev",
               "zoi:@core/dbus",
               "zoi:@core/flex",
               "zoi:@core/gcc",
+              "zoi:@core/libnl",
               "zoi:@core/make",
               "zoi:@core/pkgconf",
               "zoi:@core/tar",
@@ -27525,7 +27528,7 @@
       "repo_type": "official",
       "version": "3.14.11",
       "epoch": 0,
-      "revision": "1",
+      "revision": "3",
       "description": "The Python programming language",
       "scope": "system",
       "scopes": [
@@ -27550,12 +27553,14 @@
           "zoi:@core/util-linux:libs",
           "zoi:@core/xz",
           "zoi:@core/zlib",
-          "zoi:@core/zstd"
+          "zoi:@core/zstd",
+          "zoi:@core/tk: tkinter and IDLE"
         ],
         "build": [
           {
             "type": "source",
             "packages": [
+              "zoi:@core/bluez:dev",
               "zoi:@core/bzip2",
               "zoi:@core/expat",
               "zoi:@core/gcc",
@@ -27569,8 +27574,11 @@
               "zoi:@core/readline",
               "zoi:@core/sqlite",
               "zoi:@core/tar",
+              "zoi:@core/tcl",
+              "zoi:@core/tk",
               "zoi:@core/tzdata",
               "zoi:@core/util-linux:libs",
+              "zoi:@core/xorg/libx11:dev",
               "zoi:@core/xz",
               "zoi:@core/zlib",
               "zoi:@core/zstd"
@@ -27588,6 +27596,9 @@
         "python"
       ],
       "bins": [
+        "idle",
+        "idle3",
+        "idle3.14",
         "pydoc",
         "pydoc3",
         "pydoc3.14",
