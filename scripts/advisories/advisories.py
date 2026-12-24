@@ -232,8 +232,10 @@ class Finding:
     fixed: str | None = None  # the first fixed upstream version
     earlier: str | None = None  # the release of our series that fixed it
     denied: dict = field(default_factory=dict)  # databases that disagree
+    same_version: dict = field(default_factory=dict)  # who fixed our version
     patches: dict = field(default_factory=dict)  # distribution -> its package
     record: dict = field(default_factory=dict)  # OSV's
+    confirmed: bool = False  # the official record lists our version
     exploited: bool = False
     epss: float | None = None  # how likely an attack is in the next 30 days
     redhat: str | None = None  # Red Hat's own severity
@@ -571,6 +573,9 @@ def note_fix(findings, package, cve, distribution, url, fixed):
     else:
         finding = findings.get(package, cve)
         finding.denied[source] = url
+        if order == 0:
+            # Fixed in its first build of our version: perhaps by a patch.
+            finding.same_version[source] = name
         series = package.version.split(".")[:2]
         if clean.split(".")[:2] == series and (
             not finding.earlier or compare(clean, finding.earlier) > 0
@@ -685,6 +690,8 @@ def check_kernel(findings):
             continue
         url = KERNEL.format(finding.id.split("-")[1], finding.id)
         if affected:
+            finding.confirmed = True
+            finding.denied.clear()
             finding.sources["kernel.org"] = url
             finding.fixed = fixed or finding.fixed
         else:
@@ -724,6 +731,109 @@ def in_kernel_entry(version, entry):
     if end := entry.get("lessThanOrEqual"):  # "7.3.*" or "*"
         return end == "*" or (version + ".").startswith(end.removesuffix("*"))
     return version == entry["version"]
+
+
+def check_records(findings, packages, config):
+    """What the official CVE records say about our versions.
+
+    A distribution lists an advisory for whatever it has patched or not, but
+    the record names the program and the versions that have the problem.
+    """
+    ours = [f for f in findings if f.package.name != "linux" and f.id[:4] == "CVE-"]
+    others = {p.name.lower() for p in packages}
+    for finding, record in zip(ours, each(cve_json, [f.id for f in ours], 8)):
+        cna = (record.get("containers") or {}).get("cna") or {}
+        # Red Hat's products are its systems, not the program.
+        products = [
+            p
+            for p in cna.get("affected") or []
+            if "red hat" not in str(p.get("vendor", "")).lower()
+        ]
+        names = [w.lower() for w in own_names(finding.package, config)]
+        about = [p for p in products if same_program(p, names)]
+        url = f"https://www.cve.org/CVERecord?id={finding.id}"
+        if about:
+            verdict, fixed = record_state(about, finding.package.version)
+            # "Through 4.0.6" can be the newest release of that day: a known
+            # later fix says more.
+            if verdict == "fixed" or (verdict == "later" and not finding.fixed):
+                finding.denied["its CVE record"] = url
+                finding.earlier = finding.earlier or fixed
+            elif verdict == "affected":
+                # A distribution that calls our version fixed has patched it,
+                # unless an earlier release of our series has the fix.
+                backported = finding.earlier and (
+                    compare(finding.earlier, finding.package.version) < 0
+                )
+                if not backported:
+                    finding.confirmed = True
+                    finding.denied.clear()
+                    finding.earlier = None
+                    for name, theirs in finding.same_version.items():
+                        finding.patches.setdefault(name, theirs)
+                if not (finding.fixed or finding.patches):
+                    finding.fixed = fixed
+            continue
+        text = f"{cna.get('title', '')} {cve_record(finding.id)[1] or ''}".lower()
+        if any(re.search(rf"(?<![a-z]){re.escape(n)}", text) for n in names):
+            continue
+        for product in products:
+            other = str(product.get("product", "")).lower()
+            if other in others:
+                finding.denied[f"its CVE record, about {other}"] = url
+
+
+def own_names(package, config):
+    parts = package.id.lstrip("@").split("/")[1:]
+    return {package.name, "-".join(parts), *names_of(package, config)}
+
+
+def same_program(product, names):
+    title = str(product.get("product") or "").lower()
+    if not title or title == "n/a":
+        return False
+    plain = {re.sub(r"[^a-z0-9]", "", n) for n in names}
+    words = {re.sub(r"[^a-z0-9]", "", w) for w in [title, *re.split(r"[^a-z0-9]+", title)]}
+    return bool(plain & words)
+
+
+def record_state(products, version):
+    """What the record says about `version`: "affected", "fixed" when a release
+    up to it has the fix, "later" when it is only after the last one the record
+    names, or None; and the release with the fix."""
+    affected, fixes, lasts = False, [], []
+    for product in products:
+        for entry in product.get("versions") or []:
+            if entry.get("versionType") == "git" or entry.get("status") != "affected":
+                continue
+            start = str(entry.get("version") or "").removeprefix("v")
+            if re.match(r"\s*[<>=]", start):  # GitHub's ">= 1.2, < 1.4.1"
+                start = re.sub(r"(?<=[\s<>=])v(?=\d)", "", start)
+                affected |= in_range(version, start)
+                fixes += re.findall(r"<\s*(\d[^\s,]*)", start)
+                lasts += re.findall(r"<=\s*(\d[^\s,]*)", start)
+                continue
+            low = start if re.match(r"\d", start) else "0"
+            end = str(entry.get("lessThan") or entry.get("lessThanOrEqual") or "")
+            end = end.removeprefix("v")
+            if not re.match(r"\d", end):
+                # One version: the one it was found in.
+                affected |= compare(version, start) == 0
+                continue
+            order = compare(version, end)
+            if entry.get("lessThan"):
+                fixes.append(end)
+                affected |= compare(version, low) >= 0 and order < 0
+            else:
+                lasts.append(end)
+                affected |= compare(version, low) >= 0 and order <= 0
+    newest = functools.cmp_to_key(compare)
+    if affected:
+        later = [e for e in fixes if compare(e, version) > 0]
+        return "affected", min(later, key=newest, default=None)
+    if earlier := [e for e in fixes if compare(e, version) <= 0]:
+        return "fixed", max(earlier, key=newest)
+    return "later" if lasts else None, None
 
 
 def in_batches(findings, size=100):
@@ -1740,6 +1850,7 @@ def check(packages, config):
     for name, function in (
         ("CISA", enrich),
         ("kernel.org", check_kernel),
+        ("CVE.org", lambda found: check_records(found, packages, config)),
         ("Red Hat", check_redhat),
         ("EPSS", check_epss),
     ):
@@ -1750,9 +1861,12 @@ def check(packages, config):
             failed.append(name)
     for finding in found:
         # Some list the fix of every series: 4.0.10, and our own 3.4.12.
-        if finding.earlier and compare(finding.fixed or "0", finding.package.version) > 0:
-            finding.fixed = finding.earlier
         finding.denied.update(doubts(finding, config))
+        if finding.denied and finding.earlier and (
+            compare(finding.fixed or "0", finding.package.version) > 0
+            or not finding.fixed
+        ):
+            finding.fixed = finding.earlier
     return found, failed
 
 
@@ -1798,13 +1912,13 @@ def sort_findings(found, config, requests, decisions, older):
 def doubts(finding, config):
     """Reasons to think that the version we have is not affected."""
     package, reasons = finding.package, {}
+    if finding.confirmed:
+        return reasons
     url = f"https://nvd.nist.gov/vuln/detail/{finding.id}"
     if not finding.id.startswith("CVE-"):
         if finding.id.startswith("OSV-") and not finding.fixed:
             url = f"https://osv.dev/vulnerability/{finding.id}"
             reasons["found by a fuzzer, without a CVE"] = url
-        return reasons
-    if finding.fixed:
         return reasons
     text = " ".join(
         one_line(finding.record.get(k), 600) for k in ("summary", "details")
@@ -1816,9 +1930,12 @@ def doubts(finding, config):
         text,
         re.I,
     )
+    # The same for "through": it says nothing when a later fix is known.
+    before = ("before", "prior to", "<")
+    if finding.fixed:
+        bounds = [b for b in bounds if b[0].lower() in before] or []
     if bounds and all(
-        compare(package.version, bound)
-        >= (0 if word.lower() in ("before", "prior to", "<") else 1)
+        compare(package.version, bound) >= (0 if word.lower() in before else 1)
         for word, bound in bounds
     ):
         reasons["its description"] = url

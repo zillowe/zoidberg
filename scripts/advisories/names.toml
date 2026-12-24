@@ -15,6 +15,7 @@ python = ["python3", "python3.14"]
 sqlite = ["sqlite3"]
 webkitgtk = ["webkit2gtk"]
 xz = ["xz-utils"]
+zstd = ["zstandard"]
 
 # Packages whose name is something else in every database: they are only
 # looked up by their upstream repository.
@@ -33,4 +34,6 @@ packages = [
 "@core/json-c" = { CVE-2026-11322 = "about another program" }
 "@core/libjpeg-turbo" = { CVE-2018-19644 = "about another program" }
 "@core/libssh2" = { CVE-2025-14821 = "in libssh", CVE-2025-5318 = "in libssh", CVE-2025-5987 = "in libssh" }
+"@core/netpbm" = { CVE-2024-38526 = "about pdoc" }
 "@core/net-tools" = { CVE-2024-58251 = "in BusyBox" }
+"@main/bat" = { CVE-2021-42574 = "about how Unicode text is shown, not a bug in it" }
