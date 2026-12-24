@@ -5,12 +5,16 @@ Every package's current version is checked against:
   - OSV.dev: the upstream Git repository, PyPI, crates.io, npm and Hackage,
     and the advisories of openSUSE Tumbleweed and Wolfi;
   - Alpine Linux's and Debian's security trackers;
-  - CVE.org, for the severity and description other databases lack;
+  - kernel.org's CVE records, for the kernel;
+  - CVE.org and Red Hat, for the severity and description others lack;
+  - EPSS, how likely an attack is in the next 30 days;
   - CISA's list of vulnerabilities known to be exploited.
 
 What Zoidberg has no `.sec.yaml` for is listed in the "Security Advisories
-Dashboard" issue. Ticking a box there makes the next run open a merge request
-that adds the advisory.
+Dashboard" issue. Its boxes make the next run open a merge request (with the
+advisory, or an update), open an issue, or remember a decision. The issue ends
+with a comment holding the same as JSON: this job's memory, and what the
+website's advisory search reads.
 
 Usage:
   python3 -I scripts/advisories/advisories.py --output FILE   (only write it)
@@ -22,6 +26,7 @@ CI_PROJECT_ID, and a Git checkout whose `origin` can be pushed to.
 
 import argparse
 import functools
+import hashlib
 import json
 import math
 import os
@@ -35,7 +40,7 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,6 +48,12 @@ OSV = "https://api.osv.dev/v1"
 ALPINE = "https://secdb.alpinelinux.org/edge/{}.json"
 DEBIAN = "https://security-tracker.debian.org/tracker/data/json"
 CVE = "https://cveawg.mitre.org/api/cve/{}"
+KERNEL = (
+    "https://git.kernel.org/pub/scm/linux/security/vulns.git/tree/"
+    "cve/published/{}/{}.json"
+)
+REDHAT = "https://access.redhat.com/hydra/rest/securitydata/cve.json"
+EPSS = "https://api.first.org/data/v1/epss"
 KEV = (
     "https://www.cisa.gov/sites/default/files/feeds/"
     "known_exploited_vulnerabilities.json"
@@ -51,7 +62,50 @@ TITLE = "Security Advisories Dashboard"
 LABELS = "Kind/Security,bot"
 BRANCH = "advisory/"
 SEVERITIES = ["critical", "high", "medium", "low"]
+SEVERITY_NAMES = {"moderate": "medium", "important": "high"}
 MAX_BODY = 950_000
+OVERVIEW = 25  # packages in the first table
+RECENT = 7  # days that "The last days" goes back
+LATER = 30  # days that "later" hides something
+MAX_LISTED = 50  # advisories that a merge request names
+MAX_SOURCE = 1 << 30  # bytes of a source to hash
+# Where the distributions keep their patches.
+PATCHES = {
+    "openSUSE": "https://build.opensuse.org/package/show/openSUSE:Factory/{}",
+    "Wolfi": "https://github.com/wolfi-dev/os/tree/main/{}",
+    "Alpine": "https://pkgs.alpinelinux.org/packages?name={}&branch=edge",
+    "Debian": "https://sources.debian.org/patches/{}/",
+}
+LIKELY = 0.05  # an EPSS score that deserves attention without a severity
+# What can be decided about an advisory: the box's text, and how it is listed.
+DECISIONS = {
+    "not-built": (
+        "Not affected: Zoidberg's build doesn't have the affected part",
+        "not affected, the affected part isn't built",
+    ),
+    "not-ours": (
+        "Not affected: it is about another program",
+        "not affected, about another program",
+    ),
+    "wont-fix": (
+        "Won't fix: the risk is too small (comes back if it is exploited)",
+        "won't fix, the risk is too small",
+    ),
+    "later": (
+        f"Remind me in {LATER} days, or once there is a fix or an attack",
+        "later",
+    ),
+}
+SECTIONS = (
+    "new",
+    "outdated",
+    "updated",
+    "disputed",
+    "ignored",  # its merge request was closed
+    "decided",
+    "requested",  # its merge request is open
+)
+ACTIONS = ("advisory", "advisories", "update", "patch", "undo", *DECISIONS)
 
 
 def log(*message):
@@ -177,9 +231,12 @@ class Finding:
     sources: dict = field(default_factory=dict)  # name -> URL
     fixed: str | None = None  # the first fixed upstream version
     denied: dict = field(default_factory=dict)  # databases that disagree
-    patch: str | None = None  # a distribution that ships a patch for it
+    patches: dict = field(default_factory=dict)  # distribution -> its package
     record: dict = field(default_factory=dict)  # OSV's
     exploited: bool = False
+    epss: float | None = None  # how likely an attack is in the next 30 days
+    redhat: str | None = None  # Red Hat's own severity
+    since: str = ""  # when the dashboard first listed it ("": from the start)
     ranges: list = field(default_factory=list)
 
     @property
@@ -351,7 +408,7 @@ def check_osv(packages, config, findings):
                 finding.record = finding.record or record
             elif fixed is None:
                 # Fixed in a rebuild of the version we have.
-                finding.patch = finding.patch or source
+                finding.patches.setdefault(source, name)
 
 
 def osv_batch(batch):
@@ -463,7 +520,7 @@ def check_alpine(packages, config, findings):
                         findings,
                         package,
                         cve,
-                        "Alpine",
+                        ("Alpine", name),
                         f"https://security.alpinelinux.org/vuln/{cve}",
                         fixed,
                     )
@@ -480,7 +537,7 @@ def check_debian(packages, config, findings):
                 url = f"https://security-tracker.debian.org/tracker/{cve}"
                 if sid["status"] == "resolved":
                     fixed = sid.get("fixed_version", "0")
-                    note_fix(findings, package, cve, "Debian", url, fixed)
+                    note_fix(findings, package, cve, ("Debian", name), url, fixed)
                 elif (
                     sid["status"] == "open"
                     and sid.get("urgency") != "unimportant"
@@ -495,8 +552,9 @@ def check_debian(packages, config, findings):
                     finding.record.setdefault("details", entry.get("description", ""))
 
 
-def note_fix(findings, package, cve, source, url, fixed):
+def note_fix(findings, package, cve, distribution, url, fixed):
     """A distribution fixed `cve` in its version `fixed` ("0": never had it)."""
+    source, name = distribution
     clean = upstream(fixed) if fixed != "0" else "0"
     order = compare(clean, package.version)
     if order > 0:
@@ -504,7 +562,7 @@ def note_fix(findings, package, cve, source, url, fixed):
     elif order == 0 and revision(fixed) > 1:
         finding = findings.get(package, cve)
         finding.add(source, url)
-        finding.patch = finding.patch or source
+        finding.patches.setdefault(source, name)
     else:
         finding = findings.get(package, cve)
         finding.denied[source] = url
@@ -557,14 +615,18 @@ def enrich(findings):
 
 
 @functools.lru_cache(maxsize=None)
-def cve_record(cve):
-    """(severity, description, title) from CVE.org, each may be None."""
+def cve_json(cve):
+    """CVE.org's record. It has none yet when only a distribution published it."""
     try:
-        # CVE.org doesn't have it yet when only a distribution published it.
-        containers = (request(CVE.format(cve), missing_ok=True) or {}).get("containers")
+        return request(CVE.format(cve), missing_ok=True) or {}
     except RuntimeError as e:
         log(f"warning: {cve} at CVE.org: {e!r}")
-        containers = None
+        return {}
+
+
+def cve_record(cve):
+    """(severity, description, title) from CVE.org, each may be None."""
+    containers = cve_json(cve).get("containers")
     if not containers:
         return None, None, None
     severity = details = None
@@ -578,6 +640,95 @@ def cve_record(cve):
             if text.get("lang", "").startswith("en"):
                 details = details or text.get("value")
     return severity, details, title
+
+
+def check_kernel(findings):
+    """What kernel.org says about its own CVEs: which releases have the fix."""
+    ours = [f for f in findings if f.package.name == "linux" and f.id[:4] == "CVE-"]
+    for finding, record in zip(ours, each(cve_json, [f.id for f in ours], 8)):
+        # 7.3.9.parlex.2 is 7.3.9 with patches.
+        version = re.match(r"\d+(\.\d+)*", finding.package.version)[0]
+        affected, fixed = kernel_state(record, version)
+        if affected is None:
+            continue
+        url = KERNEL.format(finding.id.split("-")[1], finding.id)
+        if affected:
+            finding.sources["kernel.org"] = url
+            finding.fixed = fixed or finding.fixed
+        else:
+            finding.denied["kernel.org"] = url
+
+
+def kernel_state(record, version):
+    """(whether `version` is affected or None, the first fixed release)."""
+    if record.get("cveMetadata", {}).get("assignerShortName") != "Linux":
+        return None, None
+    affected, fixes = None, []
+    for product in record["containers"].get("cna", {}).get("affected", []):
+        entries = [v for v in product["versions"] if v.get("versionType") != "git"]
+        if not entries:
+            continue
+        status = product.get("defaultStatus", "unknown")
+        for entry in entries:
+            if in_kernel_entry(version, entry):
+                status = entry["status"]
+            elif entry["status"] == "unaffected" and (
+                compare(entry["version"], version) > 0
+            ):
+                fixes.append(entry["version"])
+        affected = affected or status == "affected"
+    series = ".".join(version.split(".")[:2]) + "."
+    fixes.sort(key=functools.cmp_to_key(compare))
+    same = [f for f in fixes if f.startswith(series)]
+    return affected, (same or fixes or [None])[0]
+
+
+def in_kernel_entry(version, entry):
+    """Whether a CVE record's version entry covers `version`."""
+    if compare(version, entry["version"]) < 0:
+        return False
+    if end := entry.get("lessThan"):
+        return compare(version, end) < 0
+    if end := entry.get("lessThanOrEqual"):  # "7.3.*" or "*"
+        return end == "*" or (version + ".").startswith(end.removesuffix("*"))
+    return version == entry["version"]
+
+
+def in_batches(findings, size=100):
+    cves = sorted({f.id for f in findings if f.id.startswith("CVE-")})
+    return [cves[i : i + size] for i in range(0, len(cves), size)]
+
+
+def check_epss(findings):
+    batches = in_batches(findings)
+    urls = [f"{EPSS}?limit=100&cve={','.join(batch)}" for batch in batches]
+    scores = {
+        row["cve"]: float(row["epss"])
+        for answer in each(request, urls, 4)
+        for row in answer["data"]
+    }
+    log(f"EPSS: {len(scores)} scores")
+    for finding in findings:
+        finding.epss = scores.get(finding.id)
+
+
+def check_redhat(findings):
+    batches = in_batches(findings)
+    urls = [f"{REDHAT}?per_page=1000&ids={','.join(batch)}" for batch in batches]
+    rated = {
+        row["CVE"]: SEVERITY_NAMES.get(row["severity"], row["severity"])
+        for answer in each(request, urls, 4)
+        for row in answer
+        if row.get("severity")
+    }
+    log(f"Red Hat: {len(rated)} ratings")
+    for finding in findings:
+        severity = rated.get(finding.id)
+        if severity not in SEVERITIES:
+            continue
+        finding.redhat = severity
+        if not severity_of(finding.record)[0]:
+            finding.record["database_specific"] = {"severity": severity}
 
 
 # ── Severity ──
@@ -613,7 +764,7 @@ def severity_of(record):
     vectors = {s["type"]: s["score"] for s in record.get("severity") or []}
     vector = vectors.get("CVSS_V3")
     named = str((record.get("database_specific") or {}).get("severity", "")).lower()
-    named = {"moderate": "medium", "important": "high"}.get(named, named)
+    named = SEVERITY_NAMES.get(named, named)
     if vector:
         try:
             score = cvss3(vector)
@@ -697,37 +848,7 @@ def advisory_yaml(finding, year):
     return "\n".join(lines) + "\n"
 
 
-def item(finding, note="", ticked=False):
-    """One advisory's line in the dashboard, with its details folded."""
-    url = f"https://nvd.nist.gov/vuln/detail/{finding.id}"
-    if not finding.id.startswith("CVE-"):
-        url = f"https://osv.dev/vulnerability/{finding.id}"
-    if finding.fixed:
-        fix = f"fixed in **{quote(finding.fixed)}**"
-    elif finding.patch:
-        fix = f"{finding.patch} has a patch"
-    else:
-        fix = "no fix known"
-    exploited = " **Exploited in the wild.**" if finding.exploited else ""
-    sources = ", ".join(f"[{n}]({u})" for n, u in finding.sources.items())
-    denied = ", ".join(f"[{n}]({u})" for n, u in finding.denied.items())
-    details = quote(one_line(finding.record.get("details"), 1200))
-    lines = [
-        f"- [{'x' if ticked else ' '}] <!-- advisory={finding.key} -->"
-        f"[{finding.id}]({url}): {quote(summary_of(finding))} "
-        f"({fix}){exploited}{note}",
-        "",
-        "  <details><summary>Details</summary>",
-        "",
-        *([f"  {details}", ""] if details else []),
-        f"  Found in: {sources}" + (f". Probably not affected, says: {denied}" if denied else ""),
-        "",
-        f"  Affected: `{affected_range(finding)}`",
-        "",
-        "  </details>",
-        "",
-    ]
-    return "\n".join(lines)
+# ── The dashboard ──
 
 
 def severity_name(finding):
@@ -735,117 +856,516 @@ def severity_name(finding):
 
 
 def rank(finding):
+    """Most urgent first."""
     return (
         not finding.exploited,
         [*SEVERITIES, "not rated"].index(severity_name(finding)),
+        -(finding.epss or 0),
         finding.id,
     )
 
 
-def by_package(findings, ticked=frozenset(), all_box=True):
-    groups = {}
-    for finding in findings:
-        groups.setdefault((finding.package.id, finding.package.version), []).append(
-            finding
+def url_of(finding):
+    if finding.id.startswith("CVE-"):
+        return f"https://nvd.nist.gov/vuln/detail/{finding.id}"
+    return f"https://osv.dev/vulnerability/{finding.id}"
+
+
+def label(severity):
+    """GitLab draws a reference to a label as a coloured pill."""
+    return f'~"Priority::{severity.capitalize()}"' if severity in SEVERITIES else "not rated"
+
+
+def percent(score):
+    return f"{score:.0%}" if score >= 0.01 else "under 1%"
+
+
+def notable(finding):
+    """Whether it gets a line of its own rather than a place in a list."""
+    return severity_name(finding) in SEVERITIES or finding.exploited or (
+        (finding.epss or 0) >= LIKELY
+    )
+
+
+def is_prerelease(version):
+    return bool(re.search(r"\d[.~_-]?(alpha|beta|rc|pre|dev)", version, re.I))
+
+
+@dataclass
+class Group:
+    """A package's findings, and the version that fixes most of them."""
+
+    package: Package
+    findings: list
+    target: str | None = None
+    covered: int = 0
+
+    def __post_init__(self):
+        self.findings.sort(key=rank)
+        fixes = [f.fixed for f in self.findings if f.fixed and not is_prerelease(f.fixed)]
+        fixes.sort(key=functools.cmp_to_key(compare))
+        if fixes:
+            # One fix that needs a much later version doesn't choose it.
+            self.target = fixes[math.ceil(len(fixes) * 0.9) - 1]
+            self.covered = sum(compare(f, self.target) <= 0 for f in fixes)
+
+    @property
+    def key(self):
+        return f"{self.package.id}@{self.package.version}"
+
+    @property
+    def patched(self):
+        return [f for f in self.findings if f.patches and not self.fixes(f)]
+
+    def fixes(self, finding):
+        return bool(
+            self.target and finding.fixed and compare(finding.fixed, self.target) <= 0
         )
-    parts = []
-    for (package, version), group in sorted(
-        groups.items(), key=lambda g: (min(map(rank, g[1]))[:2], g[0])
+
+    @property
+    def section(self):
+        return "update" if self.target else "patch" if self.patched else "unfixed"
+
+    @property
+    def order(self):
+        first = rank(self.findings[0])
+        return first[0], first[1], -len(self.findings), self.package.id
+
+    def count(self, *severities):
+        return sum(severity_name(f) in severities for f in self.findings)
+
+    @property
+    def major(self):
+        """Whether the update is to another major version."""
+        ours, theirs = (re.match(r"\d+", v) for v in (self.package.version, self.target))
+        return not (ours and theirs and ours[0] == theirs[0])
+
+    def advice(self):
+        total, parts = len(self.findings), []
+        if self.target:
+            covers = "all" if self.covered == total else f"{self.covered} of {total}"
+            note = ", another major version" if self.major else ""
+            parts.append(f"**Update to {quote(self.target)}** (fixes {covers}{note})")
+        if self.patched:
+            names = sorted({n for f in self.patched for n in f.patches})
+            parts.append(f"**Patch** {len(self.patched)}, from {' or '.join(names)}")
+        rest = sum(not f.patches and not self.fixes(f) for f in self.findings)
+        if rest:
+            parts.append(f"no known fix for {rest}" if parts else "No known fix")
+        return ", ".join(parts)
+
+
+def groups_of(findings):
+    packages = {}
+    for finding in findings:
+        key = (finding.package.id, finding.package.version)
+        packages.setdefault(key, []).append(finding)
+    return sorted((Group(g[0].package, g) for g in packages.values()), key=lambda g: g.order)
+
+
+def box(action, target, text):
+    return f"- [ ] <!-- {action}={target} -->{text}"
+
+
+def overview(groups):
+    rows = [
+        "| Package | Critical | High | Other | Attack likely | What to do |",
+        "|---|---|---|---|---|---|",
+    ]
+    for group in groups:
+        count = [group.count("critical"), group.count("high")]
+        count.append(len(group.findings) - sum(count))
+        score = max((f.epss or 0 for f in group.findings), default=0)
+        likely = "**exploited**" if group.findings[0].exploited else percent(score)
+        numbers = " | ".join(f"**{n}**" if n and i < 2 else str(n or "") for i, n in enumerate(count))
+        rows.append(
+            f"| `{group.package.id}` {quote(group.package.version)} | {numbers} "
+            f"| {likely} | {group.advice()} |"
+        )
+    return "\n".join(rows)
+
+
+def folded(summary, body):
+    return f"<details><summary>{summary}</summary>\n\n{body}\n\n</details>\n"
+
+
+def fix_of(finding):
+    if finding.fixed:
+        return f"fixed in **{quote(finding.fixed)}**"
+    if finding.patches:
+        return f"{' and '.join(finding.patches)} {'have' if len(finding.patches) > 1 else 'has'} a patch"
+    return "no known fix"
+
+
+def item(finding, details=True):
+    """One advisory's line in the dashboard, with the rest folded."""
+    severity = severity_name(finding)
+    facts = [label(severity)]
+    if finding.exploited:
+        facts.append("**exploited in the wild**")
+    facts.append(fix_of(finding))
+    if finding.epss is not None and finding.epss >= 0.01:
+        facts.append(f"attack likely: {percent(finding.epss)}")
+    if finding.redhat and finding.redhat != severity:
+        facts.append(f"Red Hat says {finding.redhat}")
+    line = box(
+        "advisory",
+        finding.key,
+        f"[{finding.id}]({url_of(finding)}) {quote(summary_of(finding))}<br>"
+        + ", ".join(facts),
+    )
+    sources = ", ".join(f"[{n}]({u})" for n, u in finding.sources.items())
+    denied = ", ".join(f"[{n}]({u})" for n, u in finding.denied.items())
+    about = f"  Found in: {sources}." + (f" Not affected, says: {denied}." if denied else "")
+    if not details:
+        return f"{line}\n\n{about}\n"
+    text = ""
+    if severity in ("critical", "high") or finding.exploited:
+        text = quote(one_line(finding.record.get("details"), 700))
+    lines = [
+        line,
+        "",
+        "  <details><summary>Details and decisions</summary>",
+        "",
+        *([f"  {text}", ""] if text else []),
+        f"{about} Affected: `{affected_range(finding)}`",
+        "",
+        *(f"  {box(action, finding.key, DECISIONS[action][0])}" for action in DECISIONS),
+        "",
+        "  </details>",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def package_block(group, requests):
+    """A package, folded: its boxes, then its advisories."""
+    counts = [
+        f"{n} {s}" for s in [*SEVERITIES, "not rated"] if (n := group.count(s))
+    ]
+    boxes = []
+
+    def offer(action, text):
+        if done := requests.get(f"{action}={group.key}"):
+            boxes.append(f"- {text.split(':')[0]}: asked for, {done['url']}")
+        else:
+            boxes.append(box(action, group.key, text))
+
+    if group.target:
+        all_ = group.covered == len(group.findings)
+        offer(
+            "update",
+            f"**Update to {quote(group.target)}**: opens a merge request that fixes "
+            f"{'all of them' if all_ else group.covered}",
+        )
+    if group.patched:
+        offer("patch", f"**Patch {len(group.patched)}**: opens an issue with where the patches are")
+    several = len(group.findings) > 1
+    if several:
+        count = len(group.findings)
+        boxes.append(box("advisories", group.key, f"Add all {count} advisories"))
+    shown = [f for f in group.findings if notable(f)]
+    rest = [f for f in group.findings if not notable(f)]
+    parts = ["\n".join(boxes) + "\n"] if boxes else []
+    if several:
+        choices = [box(a, group.key, text) for a, (text, _) in DECISIONS.items()]
+        parts.append(folded("Decide about all of them", "\n".join(choices)))
+    parts += map(item, shown)
+    if rest:
+        links = ", ".join(f"[{f.id}]({url_of(f)})" for f in rest)
+        parts.append(folded(f"{len(rest)} that nobody has rated yet", links))
+    summary = (
+        f"<code>{group.package.id}</code> {quote(group.package.version)}: "
+        f"{', '.join(counts)}"
+    )
+    return folded(summary, "\n".join(parts))
+
+
+def history(state):
+    """What happened in the last days."""
+    parts, today = [], date.today()
+    since = str(today - timedelta(days=RECENT))
+    fresh = [f for f in state["new"] if f.since >= since]
+    if fresh:
+        lines = [
+            f"- `{g.key}`: {len(g.findings)} new"
+            + (f", {n} of them critical or high" if (n := g.count("critical", "high")) else "")
+            for g in groups_of(fresh)
+        ]
+        parts.append(folded(f"{len(fresh)} new", "\n".join(lines)))
+    for what, title in (
+        ("worse", "got worse"),
+        ("fix", "got a fix"),
+        ("gone", "no longer listed"),
     ):
-        parts.append(f"### {package} {quote(version)}\n")
-        if all_box and len(group) > 1:
-            parts.append(
-                f"- [ ] <!-- advisories={package}@{version} -->"
-                f"**Add all {len(group)} in one merge request**\n"
-            )
-        for finding in sorted(group, key=rank):
-            parts.append(
-                item(finding, f" _{severity_name(finding)}_", finding.key in ticked)
-            )
+        if entries := [e for e in state["log"] if e["what"] == what]:
+            lines = [
+                f"- {e['on']} `{e['package']}`: {', '.join(e['ids'][:12])}"
+                + (f" and {len(e['ids']) - 12} more" if len(e["ids"]) > 12 else "")
+                + (f" ({e['note']})" if e.get("note") else "")
+                for e in entries
+            ]
+            count = sum(len(e["ids"]) for e in entries)
+            parts.append(folded(f"{count} {title}", "\n".join(lines)))
     return "\n".join(parts)
 
 
-def dashboard(state, ticked=frozenset()):
+def dashboard(state, waiting=frozenset()):
     """The issue's text."""
-    now = datetime.now(timezone.utc)
+    groups = groups_of(state["new"])
     counts = {s: 0 for s in [*SEVERITIES, "not rated"]}
     for finding in state["new"]:
         counts[severity_name(finding)] += 1
-    total = ", ".join(f"{n} {s}" for s, n in counts.items() if n) or "none"
+    total = ", ".join(f"**{n}** {s}" for s, n in counts.items() if n) or "none"
     parts = [
-        f"Security advisories about the versions of Zoidberg's packages that have "
-        f"no advisory here yet. Checked on {now:%Y-%m-%d}: {state['packages']} "
-        f"packages, **{total}**.\n",
-        "Tick a box to get a merge request that adds the advisory; it is opened "
-        "at the next run of the scheduled job. Close that merge request to ignore "
-        "the advisory.\n",
+        f"What the security databases say about the versions of Zoidberg's packages "
+        f"and the registry has no advisory for yet. Checked on {state['checked']}: "
+        f"{state['packages']} packages, {len(groups)} with something to do. {total}.\n",
+        "Tick a box and the next run (every morning) does it. The most urgent "
+        "come first.\n",
     ]
     if state["failed"]:
         parts.append(
             f"> **Not checked this time:** {', '.join(state['failed'])}. "
-            "Their advisories may be missing below.\n"
+            "Something may be missing below.\n"
         )
+    if groups:
+        parts.append("## Overview\n\n" + overview(groups[:OVERVIEW]) + "\n")
+        if groups[OVERVIEW:]:
+            rest = groups[OVERVIEW:]
+            parts.append(folded(f"{len(rest)} more packages", overview(rest)))
+    else:
+        parts.append("There is nothing new.\n")
+    if text := history(state):
+        parts.append(f"## The last {RECENT} days\n\n{text}")
     if state["open"]:
         parts.append("## Merge requests\n")
         parts += [f"- {mr['title']} (!{mr['iid']})" for mr in state["open"]]
         parts.append("")
-    sections = [
-        ("new", "New advisories", "", True),
+    for section, title, text in (
+        ("update", "Fixed by an update", "A newer version has the fix."),
+        (
+            "patch",
+            "Fixed by a patch",
+            "No release has the fix, but other distributions patch it.",
+        ),
+        ("unfixed", "No known fix", "Nothing to install yet: decide, or wait."),
+    ):
+        blocks = [package_block(g, state["requests"]) for g in groups if g.section == section]
+        if blocks:
+            parts.append(f"## {title}\n\n{text}\n\n" + "\n".join(blocks))
+    for key, title, text in (
         (
             "outdated",
             "Advisories to extend",
             "Zoidberg has an advisory, but its `affected_range` leaves out the "
             "current version, which the databases say is affected.",
-            False,
         ),
         (
             "updated",
-            "Fixed by an update",
+            "Fixed since",
             "An update of the package fixed these. An advisory still tells people "
             "who have the older version.",
-            True,
-        ),
-        (
-            "ignored",
-            "Ignored",
-            "Their merge request was closed. Tick a box to open a new one.",
-            False,
         ),
         (
             "disputed",
             "Probably not affected",
-            "One database lists the version as affected, another says that it is "
+            "One source lists the version as affected, another says that it is "
             "fixed or was never affected.",
-            False,
         ),
+    ):
+        if state[key]:
+            blocks = [
+                folded(
+                    f"<code>{g.package.id}</code> {quote(g.package.version)}: {len(g.findings)}",
+                    "\n".join(item(f, details=False) for f in g.findings),
+                )
+                for g in groups_of(state[key])
+            ]
+            parts.append(f"## {title}\n\n{text}\n\n" + "\n".join(blocks))
+    decided = [
+        box(
+            "undo",
+            key,
+            f"`{key.split('#')[0]}` {key.split('#')[1]}: {decision_text(decision)}",
+        )
+        for key, decision in sorted(state["decisions"].items())
     ]
-    for key, title, text, all_box in sections:
-        findings = state[key]
-        if not findings:
-            continue
-        body = by_package(findings, ticked, all_box)
-        if key in ("ignored", "disputed"):
-            body = (
-                f"<details><summary>{len(findings)} advisories</summary>\n\n"
-                f"{body}\n\n</details>\n"
-            )
-        parts.append(f"## {title}\n\n{text}\n\n{body}" if text else f"## {title}\n\n{body}")
-    if not state["new"]:
-        parts.append("There are no new advisories.\n")
+    closed = [item(f, details=False) for f in state["ignored"]]
+    if decided or closed:
+        parts.append(
+            "## Decided\n\nTick a box to undo the decision, or to open the closed "
+            "merge request again.\n\n"
+            + folded(f"{len(decided) + len(closed)} decisions", "\n".join(decided + closed))
+        )
     parts.append(
         "---\n\nWritten by `scripts/advisories/advisories.py`. The boxes are the "
-        "only part to change by hand: everything else is replaced at the next run."
+        "only part to change by hand: everything else is replaced at the next run.\n\n"
+        "Severities are the published CVSS score's, or else Red Hat's. \"Attack "
+        "likely\" is [EPSS](https://www.first.org/epss/): the chance that someone "
+        "uses it in the next 30 days."
     )
     body = "\n".join(parts)
-    if len(body) > MAX_BODY:
+    data = data_comment(state)
+    if len(body) + len(data) > MAX_BODY:
         # Without the details everything fits.
         body = re.sub(
-            r"\n  <details><summary>Details</summary>.*?  </details>\n",
+            r"\n  <details><summary>Details and decisions</summary>.*?  </details>\n",
             "",
             body,
             flags=re.S,
         )
-    return body[:MAX_BODY]
+    body = body[: MAX_BODY - len(data)]
+    for box_id in waiting:
+        body = body.replace(f"- [ ] <!-- {box_id} -->", f"- [x] <!-- {box_id} -->")
+    return f"{body}\n\n{data}\n"
+
+
+def decision_text(decision):
+    text = DECISIONS[decision["what"]][1]
+    if until := decision.get("until"):
+        text += f" until {until}"
+    return f"{text} ({decision['on']})"
+
+
+# ── The memory ──
+
+
+def data_comment(state):
+    """The dashboard as JSON, in a comment that GitLab doesn't show."""
+    rows = []
+    for section in SECTIONS:
+        for finding in state[section]:
+            row = {
+                "id": finding.id,
+                "package": finding.package.id,
+                "version": finding.package.version,
+                "section": section,
+                "summary": summary_of(finding),
+                "severity": severity_of(finding.record)[0],
+                "range": affected_range(finding),
+                "fixed": finding.fixed,
+                "patches": sorted(finding.patches),
+                "epss": finding.epss,
+                "redhat": finding.redhat,
+                "exploited": finding.exploited,
+                "sources": sorted(finding.sources),
+                "denied": sorted(finding.denied),
+                "since": finding.since,
+                "decision": state["decisions"].get(finding.key.rsplit("@", 1)[0]),
+            }
+            rows.append({k: v for k, v in row.items() if v})
+    data = {
+        "format": 1,
+        "checked": state["checked"],
+        "packages": state["packages"],
+        "failed": state["failed"],
+        "findings": rows,
+        "decisions": state["decisions"],
+        "requests": state["requests"],
+        "log": state["log"],
+    }
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    # Nothing in it may end the comment.
+    for character in "<>&":
+        text = text.replace(character, f"\\u{ord(character):04x}")
+    return f"<!-- advisories-data\n{text.replace('--', '-\\u002d')}\n-->"
+
+
+def read_data(body):
+    """What the last run wrote in the issue."""
+    empty = {"findings": [], "decisions": {}, "requests": {}, "log": []}
+    match = re.search(r"<!-- advisories-data\n(.*?)\n-->", body, re.S)
+    if match:
+        try:
+            return {**empty, **json.loads(match[1])}
+        except ValueError as e:
+            log(f"warning: the dashboard's data can't be read: {e}")
+    return empty
+
+
+def ticks(body):
+    """The ticked boxes, as (action, target)."""
+    boxes = re.findall(r"^\s*- \[[xX]\] <!-- ([a-z-]+)=(\S+) -->", body, re.M)
+    return [b for b in dict.fromkeys(boxes) if b[0] in ACTIONS]
+
+
+def decide(data, asked):
+    """Remembers the ticked decisions, about what the dashboard showed."""
+    today = date.today()
+    for action, target in asked:
+        if action == "undo":
+            data["decisions"].pop(target, None)
+        if action not in DECISIONS:
+            continue
+        for row in data["findings"]:
+            key = f"{row['package']}#{row['id']}"
+            whole = f"{row['package']}@{row['version']}"
+            if f"{key}@{row['version']}" != target and (
+                whole != target or row["section"] != "new"
+            ):
+                continue
+            decision = {"what": action, "on": str(today)}
+            if action == "later":
+                decision["until"] = str(today + timedelta(days=LATER))
+                decision["fix"] = bool(row.get("fixed") or row.get("patches"))
+            decision["exploited"] = bool(row.get("exploited"))
+            data["decisions"][key] = decision
+
+
+def still_decided(decision, finding):
+    """Whether a decision holds with what is known now."""
+    if decision["what"] in ("not-built", "not-ours"):
+        return True
+    if finding.exploited and not decision.get("exploited"):
+        return False
+    if decision["what"] == "later":
+        fix = bool(finding.fixed or finding.patches)
+        return str(date.today()) < decision["until"] and (decision["fix"] or not fix)
+    return True
+
+
+def compare_with(data, state):
+    """Dates the findings and logs what changed since the last run."""
+    today = str(date.today())
+    before = {f"{r['package']}#{r['id']}": r for r in data["findings"]}
+    now = {}
+    for section in SECTIONS:
+        for finding in state[section]:
+            key = finding.key.rsplit("@", 1)[0]
+            now[key] = finding
+            old = before.get(key)
+            finding.since = old.get("since", "") if old else today if before else ""
+    events = {}
+
+    def note(what, package, vulnerability, text=""):
+        event = events.setdefault((what, package, text), {"on": today, "what": what, "package": package, "ids": []})
+        event["ids"].append(vulnerability)
+        if text:
+            event["note"] = text
+
+    levels = [*SEVERITIES, None]
+    listed, updated = ({f.key for f in state[k]} for k in ("new", "updated"))
+    for key, row in before.items():
+        finding = now.get(key)
+        if row["section"] != "new":
+            continue
+        if not finding or finding.key in updated:
+            # A database that wasn't read says nothing about what is gone.
+            if not state["failed"]:
+                note("gone", row["package"], row["id"])
+            continue
+        if finding.key not in listed:
+            continue
+        severity, old = severity_of(finding.record)[0], row.get("severity")
+        if finding.exploited and not row.get("exploited"):
+            note("worse", row["package"], row["id"], "now exploited")
+        elif old and levels.index(severity) < levels.index(old):
+            note("worse", row["package"], row["id"], f"from {old} to {severity}")
+        if (finding.fixed or finding.patches) and not (row.get("fixed") or row.get("patches")):
+            note("fix", row["package"], row["id"], re.sub(r"\*", "", fix_of(finding)))
+    since = str(date.today() - timedelta(days=RECENT))
+    state["log"] = [e for e in data["log"] if e["on"] >= since] + list(events.values())
 
 
 # ── GitLab ──
@@ -877,6 +1397,18 @@ class GitLab:
                 return issue
         return None
 
+    def still_open(self, requests):
+        """The issues and merge requests boxes asked for, without closed ones."""
+        result = {}
+        for key, request_ in requests.items():
+            try:
+                current = self.call(request_["path"])
+            except RuntimeError:
+                current = {"state": "opened"}  # not known: ask again next time
+            if current["state"] != "closed":
+                result[key] = request_
+        return result
+
     def merge_requests(self):
         """This job's merge requests, newest first."""
         label = urllib.parse.quote("Kind/Security")
@@ -886,13 +1418,6 @@ class GitLab:
             if mr["source_branch"].startswith(BRANCH)
             and mr["source_project_id"] == mr["target_project_id"]
         ]
-
-
-def ticks(body):
-    """Which advisories, and which packages, have a ticked box."""
-    single = re.findall(r"^\s*- \[[xX]\] <!-- advisory=(\S+) -->", body, re.M)
-    packages = re.findall(r"^\s*- \[[xX]\] <!-- advisories=(\S+) -->", body, re.M)
-    return set(single), set(packages)
 
 
 def git(*command):
@@ -963,6 +1488,177 @@ def open_merge_request(gitlab, findings, whole_package):
     return merge_request
 
 
+def update_request(gitlab, group):
+    """Opens a merge request for the version with the fixes, or an issue when
+    the recipe needs more than a new version and hash."""
+    package, version = group.package, group.target
+    fixed = [f for f in group.findings if group.fixes(f)]
+    title = f"PKGS({package.name}): Update to {version}"
+    list_ = "\n".join(
+        f"- [{f.id}]({url_of(f)}) ({severity_name(f)}): {quote(summary_of(f))}"
+        for f in fixed[:MAX_LISTED]
+    )
+    if len(fixed) > MAX_LISTED:
+        list_ += f"\n- and {len(fixed) - MAX_LISTED} more"
+    severity = severity_name(fixed[0])
+    labels = f"{LABELS},Action::Update"
+    if severity in SEVERITIES:
+        labels += f",Priority::{severity.capitalize()}"
+    branch = "security-update/" + re.sub(
+        r"[^a-z0-9.]+", "-", f"{package.directory}-{version}".lower()
+    )
+    git("checkout", "-q", "-f", "-B", branch, f"origin/{gitlab.main}")
+    problem = update_recipe(package, version)
+    if problem:
+        git("checkout", "-q", "-f", f"origin/{gitlab.main}")
+        issue = gitlab.call(
+            "issues",
+            {
+                "title": f"Security: Update {package.id} to {version}",
+                "description": f"`{package.id}` {package.version} is affected by "
+                f"{len(fixed)} that {quote(version)} fixes. It has to be updated "
+                f"by hand: {problem}.\n\n{list_}",
+                "labels": labels,
+            },
+        )
+        return {"url": issue["web_url"], "path": f"issues/{issue['iid']}"}
+    git("commit", "-q", "-S", "-a", "-m", title)
+    git("push", "-q", "-f", "origin", f"HEAD:refs/heads/{branch}")
+    merge_request = gitlab.call(
+        "merge_requests",
+        {
+            "source_branch": branch,
+            "target_branch": gitlab.main,
+            "title": title,
+            "description": f"Fixes {len(fixed)} in `{package.id}` {package.version}:\n\n"
+            f"{list_}\n\nOnly the version, the revision and the hashes changed, and "
+            "the hashes are those of the files downloaded just now. Before merging, "
+            "read the release notes, and check what the recipe has for this version "
+            "only (patches, dependencies, the packages to rebuild).",
+            "labels": labels,
+            "remove_source_branch": True,
+        },
+    )
+    log(f"opened {merge_request['web_url']}")
+    return {
+        "url": merge_request["web_url"],
+        "path": f"merge_requests/{merge_request['iid']}",
+    }
+
+
+def update_recipe(package, version):
+    """Sets the recipe's version and hashes. Returns why it could not."""
+    recipes = list((ROOT / package.directory).glob("*.pkg.lua"))
+    if len(recipes) != 1:
+        return "it has more than one recipe"
+    recipe = recipes[0]
+    text = recipe.read_text(encoding="utf-8")
+    old, new = (f'ZOI.VERSION or "{v}"' for v in (package.version, version))
+    if text.count(old) != 1:
+        return "its version is not a plain one"
+    before, after = (recipe_sources(recipe, v) for v in (package.version, version))
+    if not before or len(before) != len(after):
+        return "its sources can't be read"
+    text = text.replace(old, new)
+    changed = False
+    for source, updated in zip(before, after):
+        if source.get("url") == updated.get("url"):
+            continue
+        hashed = source.get("sha512")
+        if not hashed or text.count(hashed) != 1:
+            return "a source has no hash of its own"
+        try:
+            text = text.replace(hashed, sha512_of(updated["url"]))
+        except RuntimeError as e:
+            return f"a source can't be downloaded ({e})"
+        changed = True
+    if not changed:
+        return "its sources don't depend on the version"
+    text, revisions = re.subn(r'(\brevision = )"\d+"', r'\1"1"', text)
+    if revisions > 1:
+        return "it has more than one revision"
+    recipe.write_text(text, encoding="utf-8")
+    return None
+
+
+def recipe_sources(recipe, version):
+    result = subprocess.run(
+        ["zoi", "package", "inspect", "--offline", "--json"]
+        + ["--version-override", version, str(recipe)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+        stdin=subprocess.DEVNULL,
+    )
+    try:
+        return json.loads(result.stdout).get("sources") or []
+    except ValueError:
+        return []
+
+
+def sha512_of(urls):
+    """The hash of the file, from the first address that has it."""
+    error = "no https address"
+    for url in [urls] if isinstance(urls, str) else urls:
+        if not url.startswith("https://"):
+            continue
+        digest, size = hashlib.sha512(), 0
+        try:
+            headers = {"User-Agent": "zoidberg-advisories"}
+            with urllib.request.urlopen(
+                urllib.request.Request(url, headers=headers), timeout=120
+            ) as response:
+                while chunk := response.read(1 << 20):
+                    digest.update(chunk)
+                    size += len(chunk)
+                    if size > MAX_SOURCE:
+                        raise RuntimeError("it is too large")
+        except (OSError, ValueError) as e:
+            error = f"{url}: {e}"
+            continue
+        if size:
+            return digest.hexdigest()
+    raise RuntimeError(error)
+
+
+def patch_request(gitlab, group):
+    """Opens an issue with where to find the patches."""
+    package, lines = group.package, []
+    for finding in group.patched:
+        places = [
+            f"[{name}]({PATCHES[name].format(theirs)})"
+            for name, theirs in finding.patches.items()
+        ]
+        commits = [
+            r["url"]
+            for r in finding.record.get("references") or []
+            if r.get("type") == "FIX" and r.get("url", "").startswith("https://")
+        ]
+        lines.append(
+            f"- [ ] [{finding.id}]({url_of(finding)}) ({severity_name(finding)}): "
+            f"{quote(summary_of(finding))}<br>Patched by {', '.join(places)}"
+            + (f". Upstream: {', '.join(commits[:3])}" if commits else "")
+        )
+    severity = severity_name(group.patched[0])
+    labels = f"{LABELS},Action::Fix"
+    if severity in SEVERITIES:
+        labels += f",Priority::{severity.capitalize()}"
+    issue = gitlab.call(
+        "issues",
+        {
+            "title": f"Security: Patch {package.id} {package.version}",
+            "description": "No release has these fixes yet, but other distributions "
+            f"patch their `{package.name}`:\n\n" + "\n".join(lines) + "\n\nPrefer the "
+            "upstream commit. Name the CVE in the patch's header: the dashboard then "
+            "takes it as fixed.",
+            "labels": labels,
+        },
+    )
+    log(f"opened {issue['web_url']}")
+    return {"url": issue["web_url"], "path": f"issues/{issue['iid']}"}
+
+
 # ── Main ──
 
 
@@ -981,19 +1677,25 @@ def check(packages, config):
             failed.append(name)
     # What no database calls affected is only a denial.
     found = [f for f in findings.all.values() if f.sources]
-    try:
-        enrich(found)
-        for finding in found:
-            finding.denied.update(doubts(finding, config))
-    except (RuntimeError, KeyError) as e:
-        log(f"warning: {e}")
-        failed.append("CISA")
+    for name, function in (
+        ("CISA", enrich),
+        ("kernel.org", check_kernel),
+        ("Red Hat", check_redhat),
+        ("EPSS", check_epss),
+    ):
+        try:
+            function(found)
+        except (RuntimeError, KeyError, TypeError, ValueError) as e:
+            log(f"warning: {name} was not checked: {e!r}")
+            failed.append(name)
+    for finding in found:
+        finding.denied.update(doubts(finding, config))
     return found, failed
 
 
-def sort_findings(found, config, requests, older):
+def sort_findings(found, config, requests, decisions, older):
     """Puts each finding in its section of the dashboard."""
-    state = {k: [] for k in ("new", "outdated", "updated", "ignored", "disputed")}
+    state = {k: [] for k in SECTIONS}
     status = {}
     for mr in reversed(requests):
         for key in re.findall(r"<!-- advisory=(\S+) -->", mr["description"] or ""):
@@ -1013,9 +1715,15 @@ def sort_findings(found, config, requests, older):
         if ids & package.patched:
             continue
         opened = status.get(finding.key.rsplit("@", 1)[0])
-        if opened in ("opened", "merged", "locked"):
+        if opened == "opened":
+            state["requested"].append(finding)
             continue
-        if opened == "closed":
+        if opened in ("merged", "locked"):
+            continue
+        decision = decisions.get(finding.key.rsplit("@", 1)[0])
+        if decision and still_decided(decision, finding):
+            state["decided"].append(finding)
+        elif opened == "closed":
             state["ignored"].append(finding)
         elif finding.denied:
             state["disputed"].append(finding)
@@ -1057,10 +1765,10 @@ def doubts(finding, config):
     return reasons
 
 
-def older_packages(body, packages):
+def older_packages(data, packages):
     """Versions the dashboard listed that the registry has updated since."""
     current = {p.id: p for p in packages}
-    versions = set(re.findall(r"<!-- advisory=(@\S+?)#\S+?@(\S+) -->", body))
+    versions = {(row["package"], row["version"]) for row in data["findings"]}
     result = []
     for package_id, version in sorted(versions):
         package = current.get(package_id)
@@ -1074,6 +1782,7 @@ def main():
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--output", type=Path)
     group.add_argument("--publish", action="store_true")
+    parser.add_argument("--previous", type=Path, help="the issue's text (for testing)")
     parser.add_argument("--only", nargs="*", help="package IDs (for testing)")
     options = parser.parse_args()
     config = tomllib.loads(
@@ -1088,87 +1797,103 @@ def main():
     issue = gitlab.issue() if gitlab else None
     requests = gitlab.merge_requests() if gitlab else []
     body = (issue or {}).get("description") or ""
+    if options.previous:
+        body = options.previous.read_text(encoding="utf-8")
+    data = read_data(body)
+    asked = ticks(body)
+    decide(data, asked)
+    decisions = data["decisions"]
 
     found, failed = check(packages, config)
-    state = sort_findings(found, config, requests, older=False)
-    if older := older_packages(body, packages):
+    state = sort_findings(found, config, requests, decisions, older=False)
+    if older := older_packages(data, packages):
         current = {(f.package.id, f.id) for f in found}
         gone, more = check(older, config)
         failed += more
         gone = [f for f in gone if (f.package.id, f.id) not in current]
-        old = sort_findings(gone, config, requests, older=True)
-        state["updated"] = old["updated"]
-        state["ignored"] += old["ignored"]
-    state["packages"] = len(packages)
-    state["failed"] = sorted(set(failed))
-    state["open"] = [mr for mr in requests if mr["state"] == "opened"]
-    log(", ".join(f"{k}: {len(v)}" for k, v in state.items() if isinstance(v, list)))
-    if len(failed) >= 3:
+        old = sort_findings(gone, config, requests, decisions, older=True)
+        for section in ("updated", "ignored"):
+            state[section] += old[section]
+    failed = sorted(set(failed))
+    if set(failed) >= {"OSV", "Alpine", "Debian"}:
         sys.exit("no database could be read")
+    # Databases that could not be read say nothing: keep every decision then.
+    if not failed:
+        decided = {f.key.rsplit("@", 1)[0] for f in state["decided"]}
+        decisions = {k: d for k, d in decisions.items() if k in decided}
+    state |= {
+        "checked": str(date.today()),
+        "packages": len(packages),
+        "failed": failed,
+        "open": [mr for mr in requests if mr["state"] == "opened"],
+        "decisions": decisions,
+        "requests": gitlab.still_open(data["requests"]) if gitlab else {},
+    }
+    compare_with(data, state)
+    log(", ".join(f"{k}: {len(state[k])}" for k in SECTIONS))
 
     if not options.publish:
         options.output.write_text(dashboard(state), encoding="utf-8")
         return
 
-    failures = publish(gitlab, issue, body, state)
+    failures = publish(gitlab, issue, asked, state)
     if failures:
         sys.exit("\n".join(failures))
 
 
-def publish(gitlab, issue, body, state):
-    """Opens the merge requests that were asked for and updates the issue."""
-    sections = ("new", "updated", "ignored", "disputed")
-    single, whole = ticks(body)
+def publish(gitlab, issue, asked, state):
+    """Does what the ticked boxes ask for and updates the issue."""
     failures, waiting = [], set()
-    jobs = []
-    for package in sorted(whole):
-        group = [
-            f
-            for k in ("new", "updated")
-            for f in state[k]
-            if f"{f.package.id}@{f.package.version}" == package
+    open_groups = {g.key: g for g in groups_of(state["new"])}
+    whole = {target for action, target in asked if action == "advisories"}
+    for action, target in asked:
+        findings = [
+            f for k in ("new", "updated", "ignored", "disputed") for f in state[k]
+            if f.key == target
         ]
-        if group:
-            jobs.append((group, len(group) > 1))
-            single -= {f.key for f in group}
-    jobs += [([f], False) for k in sections for f in state[k] if f.key in single]
-    for findings, whole_package in jobs:
+        group = open_groups.get(target)
         try:
-            mr = open_merge_request(gitlab, findings, whole_package)
+            if action == "advisories" and group:
+                request = open_merge_request(gitlab, group.findings, len(group.findings) > 1)
+                findings = group.findings
+            elif action == "advisory" and findings and (
+                target_package(findings[0]) not in whole
+            ):
+                request = open_merge_request(gitlab, findings, False)
+            elif action == "update" and group and group.target:
+                state["requests"][f"update={target}"] = update_request(gitlab, group)
+                continue
+            elif action == "patch" and group and group.patched:
+                state["requests"][f"patch={target}"] = patch_request(gitlab, group)
+                continue
+            else:
+                continue
         except (RuntimeError, OSError, subprocess.CalledProcessError) as e:
-            # Its boxes stay ticked for the next run.
-            failures.append(f"{findings[0].package.id}: {e}")
-            waiting |= {f.key for f in findings}
+            # Its box stays ticked for the next run.
+            failures.append(f"{target}: {e}")
+            waiting.add(f"{action}={target}")
             continue
-        state["open"].insert(0, mr)
+        state["open"].insert(0, request)
         done = {f.key for f in findings}
-        for key in sections:
-            state[key] = [f for f in state[key] if f.key not in done]
+        for section in ("new", "updated", "ignored", "disputed"):
+            state[section] = [f for f in state[section] if f.key not in done]
+        state["requested"] += findings
 
     # A box ticked while this ran is kept for the next run.
     if issue:
         latest = gitlab.call(f"issues/{issue['iid']}")["description"] or ""
-        waiting |= ticks(latest)[0] - ticks(body)[0]
-        new_whole = ticks(latest)[1] - ticks(body)[1]
-    else:
-        new_whole = set()
+        waiting |= {f"{a}={t}" for a, t in ticks(latest) if (a, t) not in asked}
     text = dashboard(state, waiting)
-    for package in new_whole:
-        box = f"<!-- advisories={package} -->"
-        text = text.replace(f"- [ ] {box}", f"- [x] {box}")
     if not issue:
-        data = {
-            "title": TITLE,
-            "description": text,
-            "labels": LABELS,
-            # Only the project's members see it.
-            "confidential": True,
-        }
-        issue = gitlab.call("issues", data)
+        issue = gitlab.call("issues", {"title": TITLE, "description": text, "labels": LABELS})
     elif issue["description"] != text:
         gitlab.call(f"issues/{issue['iid']}", {"description": text}, "PUT")
-    log(f"dashboard: {issue['web_url']}")
+    log(f"dashboard: {issue['web_url']}, {len(text)} characters")
     return failures
+
+
+def target_package(finding):
+    return f"{finding.package.id}@{finding.package.version}"
 
 
 if __name__ == "__main__":

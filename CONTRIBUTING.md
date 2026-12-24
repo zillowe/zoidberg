@@ -115,7 +115,14 @@ In short:
 
 ### The Advisories Dashboard
 
-A scheduled job (`advisories`) checks the current version of every package against OSV.dev, Alpine Linux's and Debian's trackers and CISA's list of exploited vulnerabilities, and keeps what the registry has no advisory for in the "Security Advisories Dashboard" issue, which is confidential: only the project's members see it. Tick an advisory there, or a whole package, and the next run opens a merge request with the `.sec.yaml` files. Closing that merge request ignores the advisory.
+Every morning a scheduled job (`advisories`) checks the current version of every package against OSV.dev, Alpine Linux's and Debian's trackers and kernel.org's CVE records. It adds the severity from CVE.org or Red Hat, how likely an attack is ([EPSS](https://www.first.org/epss/)) and whether attacks are known (CISA). What the registry has no advisory for is kept in the "Security Advisories Dashboard" issue, and the website's [advisory search](https://zillowe.qzz.io/zds/zoidberg/advisories) shows it as not in the registry yet.
+
+The issue starts with a table of the packages, the most urgent first, and what to do about each. Tick a box, and the next run does it:
+
+- **Update**: opens a merge request with the version that has the fixes and its hashes, or an issue when the recipe needs more than that.
+- **Patch**: opens an issue with where other distributions keep their patches.
+- **Add the advisories**, one or all: opens a merge request with the `.sec.yaml` files. Closing it ignores them.
+- **Not affected**, **won't fix** or **later**: hides them, and lists them under "Decided", where a box takes the decision back. "Won't fix" ends when attacks are known, and "later" after 30 days, or sooner with a fix or an attack.
 
 - A CVE that a recipe or the header of one of its patches names is taken as fixed, so name the CVE in patches you add.
 - `scripts/advisories/names.toml` holds the names other distributions use for a package, and advisories that never concern Zoidberg, with the reason.
