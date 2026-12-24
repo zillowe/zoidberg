@@ -1,0 +1,13 @@
+[Unit]
+Description=Look for mistakes that weaken the system
+Documentation=https://zillowe.qzz.io/wiki/hardening
+
+[Service]
+Type=oneshot
+SyslogIdentifier=parlex-checkup
+ExecStart=/usr/bin/parlex-checkup
+Nice=19
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+PrivateNetwork=yes
+ProtectSystem=full

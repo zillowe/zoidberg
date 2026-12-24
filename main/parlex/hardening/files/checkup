@@ -1,0 +1,73 @@
+#!/usr/bin/bash
+# Looks for common mistakes that weaken the system, and prints what it finds
+# (@main/parlex/hardening:checkup). parlex-checkup.timer runs it every week.
+# Findings that match a line of /etc/parlex/checkup.ignore (extended regular
+# expressions, # for comments) are left out.
+set -u
+export LC_ALL=C
+
+if [ "$(id -u)" -ne 0 ]; then
+	echo "parlex-checkup looks at every user's files: run it with sudo" >&2
+	exit 2
+fi
+
+ignore=$(grep -Ev '^[[:space:]]*(#|$)' /etc/parlex/checkup.ignore 2>/dev/null)
+level=
+# The journal reads this as a warning.
+[ -z "${JOURNAL_STREAM:-}" ] || level='<4>'
+found=0
+
+finding() {
+	if [ -n "$ignore" ] && grep -Eq -e "$ignore" <<<"$1"; then
+		return
+	fi
+	printf '%s%s\n' "$level" "$1"
+	found=$((found + 1))
+}
+
+# Files of the system that every user can change.
+while IFS= read -r -d '' file; do
+	finding "Every user can change $file"
+done < <(find /usr /etc /opt /boot /root -xdev -type f -perm -o+w -print0 2>/dev/null)
+
+while IFS=: read -r user _ uid _ _ home _; do
+	if [ "$uid" -eq 0 ] && [ "$user" != root ]; then
+		finding "The account $user has all of root's rights (user ID 0)"
+	fi
+	if { [ "$uid" -ge 1000 ] && [ "$uid" -lt 60000 ]; } || [ "$uid" -eq 0 ]; then
+		if [ -d "$home" ] && [ "$home" != / ]; then
+			mode=$(stat -Lc %a "$home")
+			if [ $((8#$mode & 7)) -ne 0 ]; then
+				finding "Other users can look into $home (chmod o= $home)"
+			fi
+		fi
+	fi
+done </etc/passwd
+
+while IFS=: read -r user password _; do
+	[ -n "$password" ] || finding "The account $user has no password"
+done </etc/shadow
+
+# Its members can become root without a password.
+while IFS=: read -r group _ _ members; do
+	if [ "$group" = docker ] && [ -n "$members" ]; then
+		finding "Members of the group docker have root's rights: $members"
+	fi
+done </etc/group
+
+# Secure Boot, when this system has keys for it.
+if [ -d /var/lib/sbctl/keys ]; then
+	state=/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c
+	if [ -r "$state" ] && [ "$(od -An -tu1 -j4 -N1 "$state" | tr -d ' ')" != 1 ]; then
+		finding "Secure Boot is off, though this system has keys for it"
+	fi
+fi
+
+# Packages with known vulnerabilities, as of the last sync.
+if vulnerable=$(zoi audit 2>/dev/null | grep -Eo 'Found [0-9]+ vulnerabilities'); then
+	finding "$vulnerable in installed packages: see zoi audit"
+fi
+
+if [ "$found" -eq 0 ]; then
+	echo "Nothing found"
+fi

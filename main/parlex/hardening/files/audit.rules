@@ -1,0 +1,49 @@
+# What the security log records besides logins and uses of administrator
+# rights (@main/parlex/hardening:audit), each with a key for ausearch:
+#   sudo ausearch -i -k parlex-home
+# Only what follows from a login is recorded (auid), not what services do.
+# Your own rules go in another file of this directory.
+
+# Accounts, passwords and who may use administrator rights.
+-a always,exit -F arch=b64 -F path=/etc/passwd -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b32 -F path=/etc/passwd -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b64 -F path=/etc/shadow -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b32 -F path=/etc/shadow -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b64 -F path=/etc/group -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b32 -F path=/etc/group -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b64 -F path=/etc/gshadow -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b32 -F path=/etc/gshadow -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b64 -F path=/etc/sudoers -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b32 -F path=/etc/sudoers -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b64 -F dir=/etc/sudoers.d -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b32 -F dir=/etc/sudoers.d -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b64 -F dir=/etc/pam.d -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b32 -F dir=/etc/pam.d -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b64 -F dir=/etc/security -F perm=wa -F auid!=unset -F key=parlex-accounts
+-a always,exit -F arch=b32 -F dir=/etc/security -F perm=wa -F auid!=unset -F key=parlex-accounts
+
+# Code loaded into every program, and what starts with the computer.
+-a always,exit -F arch=b64 -F path=/etc/ld.so.preload -F perm=wa -F auid!=unset -F key=parlex-startup
+-a always,exit -F arch=b32 -F path=/etc/ld.so.preload -F perm=wa -F auid!=unset -F key=parlex-startup
+-a always,exit -F arch=b64 -F dir=/etc/systemd/system -F perm=wa -F auid!=unset -F key=parlex-startup
+-a always,exit -F arch=b32 -F dir=/etc/systemd/system -F perm=wa -F auid!=unset -F key=parlex-startup
+-a always,exit -F arch=b64 -F dir=/etc/zoi -F perm=wa -F auid!=unset -F key=parlex-startup
+-a always,exit -F arch=b32 -F dir=/etc/zoi -F perm=wa -F auid!=unset -F key=parlex-startup
+-a always,exit -F arch=b64 -F dir=/boot -F perm=wa -F auid!=unset -F key=parlex-startup
+-a always,exit -F arch=b32 -F dir=/boot -F perm=wa -F auid!=unset -F key=parlex-startup
+
+# The security log itself.
+-a always,exit -F arch=b64 -F dir=/etc/audit -F perm=wa -F auid!=unset -F key=parlex-log
+-a always,exit -F arch=b32 -F dir=/etc/audit -F perm=wa -F auid!=unset -F key=parlex-log
+-a always,exit -F arch=b64 -F dir=/var/log/audit -F perm=wa -F auid!=unset -F key=parlex-log
+-a always,exit -F arch=b32 -F dir=/var/log/audit -F perm=wa -F auid!=unset -F key=parlex-log
+-a always,exit -F arch=b64 -F path=/usr/bin/auditctl -F perm=x -F auid!=unset -F key=parlex-log
+-a always,exit -F arch=b32 -F path=/usr/bin/auditctl -F perm=x -F auid!=unset -F key=parlex-log
+
+# Drivers loaded or removed by hand.
+-a always,exit -F arch=b64 -S init_module,finit_module,delete_module -F auid!=unset -F key=parlex-drivers
+-a always,exit -F arch=b32 -S init_module,finit_module,delete_module -F auid!=unset -F key=parlex-drivers
+
+# Administrator rights used to look at another user's files.
+-a always,exit -F arch=b64 -S open,openat,openat2,unlink,unlinkat,rename,renameat,renameat2 -F dir=/home -F uid=0 -F auid>=1000 -F auid!=unset -C auid!=obj_uid -F key=parlex-home
+-a always,exit -F arch=b32 -S open,openat,openat2,unlink,unlinkat,rename,renameat,renameat2 -F dir=/home -F uid=0 -F auid>=1000 -F auid!=unset -C auid!=obj_uid -F key=parlex-home

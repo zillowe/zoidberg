@@ -12,6 +12,16 @@ local sh = REQUIRE("sh")
 --   firewall: firewalld lets nothing in: its own zone, made the default
 --   usbguard: USBGuard, which blocks USB devices that were not plugged in
 --             at its first start (parlex-usbguard-policy.service)
+--   sandbox:  programs Firejail has a profile for start in its sandbox
+--             (members of the firejail group only)
+--   outgoing: only programs started with proxify reach the internet: the
+--             others are refused by a firewall table of its own
+--             (parlex-outgoing.service) and Glider lets proxify's through
+--             (parlex-proxy.service)
+--   audit:    rules for the audit log: accounts, drivers, what starts with
+--             the computer, administrators in other users' files
+--   notify:   desktop notifications for what was refused, failed or found
+--   checkup:  a weekly look for mistakes that weaken the system
 -- What every installation gets is in @core/filesystem's sysctl file,
 -- @core/networkmanager and @core/iwd.
 
@@ -38,8 +48,25 @@ metadata({
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	zoios = true,
-	sub_packages = { "kernel", "network", "firewall", "usbguard" },
+	sub_packages = {
+		"kernel",
+		"network",
+		"firewall",
+		"usbguard",
+		"sandbox",
+		"outgoing",
+		"audit",
+		"notify",
+		"checkup",
+	},
 	main_subs = { "kernel" },
+	sub_bins = {
+		outgoing = { "proxify" },
+		checkup = { "parlex-checkup" },
+	},
+	sub_backup = {
+		audit = { "${usrroot}/etc/audit/rules.d/60-parlex.rules" },
+	},
 	tags = { "parlex", "security", "privacy", "hardening", "configuration" },
 })
 
@@ -57,6 +84,7 @@ dependencies({
 	test = {
 		required = {
 			"zoi:@core/kmod",
+			"zoi:@core/python",
 			"zoi:@core/systemd",
 			"zoi:@main/firewalld",
 		},
@@ -90,6 +118,43 @@ dependencies({
 					"zoi:@main/usbguard",
 				},
 			},
+			sandbox = {
+				required = {
+					"zoi:@core/bash",
+					"zoi:@core/coreutils",
+					"zoi:@main/firejail",
+				},
+			},
+			outgoing = {
+				required = {
+					"zoi:@core/bash",
+					"zoi:@core/nftables",
+					"zoi:@core/systemd",
+					"zoi:@main/glider",
+				},
+			},
+			audit = {
+				required = {
+					"zoi:@core/audit",
+					"zoi:@core/audit:rules",
+				},
+			},
+			notify = {
+				required = {
+					"zoi:@core/python",
+					"zoi:@core/systemd",
+					"zoi:@main/libnotify",
+				},
+			},
+			checkup = {
+				required = {
+					"zoi:@core/bash",
+					"zoi:@core/coreutils",
+					"zoi:@core/findutils",
+					"zoi:@core/grep",
+					"zoi:@core/systemd",
+				},
+			},
 		},
 	},
 })
@@ -116,9 +181,27 @@ if [ ! -e ]=] .. zone .. [=[ ] && [ -f "$c" ] && grep -qx 'DefaultZone=parlex-st
 fi
 ]=]
 
+-- Links the programs that are there already; hooks/ sees to later ones.
+local sandbox_add = [=[
+if [ -x /usr/lib/parlex/sandbox-links ]; then
+	/usr/lib/parlex/sandbox-links
+fi
+]=]
+
+-- Without its hook, nothing would take the links away.
+local sandbox_remove = [=[
+if [ ! -e /usr/lib/parlex/sandbox-links ]; then
+	for link in /usr/local/bin/*; do
+		if [ -L "$link" ] && [ "$(readlink "$link")" = /usr/bin/firejail ]; then
+			rm -f "$link"
+		fi
+	done
+fi
+]=]
+
 hooks({
-	post_install = { firewall_add },
-	post_remove = { firewall_remove },
+	post_install = { firewall_add, sandbox_add },
+	post_remove = { firewall_remove, sandbox_remove },
 })
 
 -- Each sub-package's files: { file here, where it goes, mode }.
@@ -139,14 +222,58 @@ local contents = {
 		{ "usbguard-policy.service", "usr/lib/systemd/system/parlex-usbguard-policy.service", "644" },
 		{ "usbguard.conf", "usr/lib/systemd/system/usbguard.service.d/60-parlex-policy.conf", "644" },
 	},
+	sandbox = {
+		{ "sandbox-links", "usr/lib/parlex/sandbox-links", "755" },
+	},
+	outgoing = {
+		{ "proxify", "usr/bin/proxify", "755" },
+		{ "outgoing.nft", "usr/lib/parlex/outgoing.nft", "644" },
+		{ "outgoing.service", "usr/lib/systemd/system/parlex-outgoing.service", "644" },
+		{ "proxy.service", "usr/lib/systemd/system/parlex-proxy.service", "644" },
+		{ "outgoing.sysusers", "usr/lib/sysusers.d/parlex-outgoing.conf", "644" },
+		{ "outgoing.tmpfiles", "usr/lib/tmpfiles.d/parlex-outgoing.conf", "644" },
+		{ "outgoing-networkmanager.conf", "usr/lib/NetworkManager/conf.d/60-parlex-outgoing.conf", "644" },
+		-- Services that download: Zoi's daemon (the software centers use
+		-- it), firmware updates and Flatpak's system-wide installations.
+		{ "outgoing-client.conf", "usr/lib/systemd/system/zoid.service.d/60-parlex-outgoing.conf", "644" },
+		{ "outgoing-client.conf", "usr/lib/systemd/system/fwupd.service.d/60-parlex-outgoing.conf", "644" },
+		{ "outgoing-client.conf", "usr/lib/systemd/system/fwupd-refresh.service.d/60-parlex-outgoing.conf", "644" },
+		{
+			"outgoing-client.conf",
+			"usr/lib/systemd/system/flatpak-system-helper.service.d/60-parlex-outgoing.conf",
+			"644",
+		},
+	},
+	audit = {
+		{ "audit.rules", "etc/audit/rules.d/60-parlex.rules", "640" },
+	},
+	notify = {
+		{ "notify", "usr/lib/parlex/notify", "755" },
+		{ "notify.service", "usr/lib/systemd/user/parlex-notify.service", "644" },
+	},
+	checkup = {
+		{ "checkup", "usr/bin/parlex-checkup", "755" },
+		{ "checkup.service", "usr/lib/systemd/system/parlex-checkup.service", "644" },
+		{ "checkup.timer", "usr/lib/systemd/system/parlex-checkup.timer", "644" },
+	},
 }
 
 function package(args)
-	for _, file in ipairs(contents[(args and args.sub) or "kernel"]) do
+	local sub = (args and args.sub) or "kernel"
+	for _, file in ipairs(contents[sub]) do
 		sh.run(
 			[[install -Dm"$MODE" "$PKGLUADIR/files/$FROM" "$ROOT/$TO"]],
 			{ MODE = file[3], FROM = file[1], TO = file[2] }
 		)
+	end
+	if sub == "sandbox" then
+		zcp("${pkgluadir}/hooks/sandbox.hook.yaml", "${pkgstore}/hooks/sandbox.hook.yaml")
+	elseif sub == "notify" then
+		-- Every desktop session has it.
+		sh.run([[
+			install -d "$ROOT/usr/lib/systemd/user/graphical-session.target.wants"
+			ln -s ../parlex-notify.service "$ROOT/usr/lib/systemd/user/graphical-session.target.wants/"
+		]])
 	end
 end
 
@@ -177,6 +304,45 @@ EOF
 			grep -qx 'Requires=parlex-usbguard-policy.service' \
 				"$ROOT/usr/lib/systemd/system/usbguard.service.d/60-parlex-policy.conf"
 			test -x "$ROOT/usr/lib/parlex/usbguard-policy"
+		]],
+		sandbox = [[
+			bash -n "$ROOT/usr/lib/parlex/sandbox-links"
+		]],
+		outgoing = [[
+			test "$("$ROOT/usr/bin/proxify" sh -c 'echo "$https_proxy"')" = http://127.0.0.1:8080
+			! "$ROOT/usr/bin/proxify" 2>/dev/null
+			grep -q 'policy drop;' "$ROOT/usr/lib/parlex/outgoing.nft"
+		]],
+		-- Every rule has a key, and none is a watch (-w), which is slower.
+		audit = [[
+			! grep -Evq '^(#.*|-a always,exit .* -F key=parlex-[a-z]+)?$' "$ROOT/etc/audit/rules.d/60-parlex.rules"
+		]],
+		-- What it makes of the journal's entries.
+		notify = [[
+			python3 - "$ROOT/usr/lib/parlex/notify" <<'EOF'
+import sys
+notify = {"__name__": "notify"}
+exec(compile(open(sys.argv[1]).read(), sys.argv[1], "exec"), notify)
+def title(**record):
+    event = notify["describe"](record)
+    return event and event[:2]
+blocked = "parlex-outgoing blocked: IN= OUT=eth0 SRC=10.0.0.2 DST={} PROTO=TCP SPT=1 DPT=443 UID=1000"
+assert title(_TRANSPORT="kernel", MESSAGE=blocked.format("1.2.3.4")) == (
+    "Outgoing connection blocked", "1.2.3.4 port 443")
+assert title(_TRANSPORT="kernel", MESSAGE=blocked.format("224.0.0.251")) is None
+# Only the kernel's word counts.
+assert title(_TRANSPORT="stdout", MESSAGE=blocked.format("1.2.3.4")) is None
+assert title(_TRANSPORT="audit", MESSAGE='SYSCALL arch=c000003e uid=0 exe="/usr/bin/cat" key="parlex-home"')[1] == "/usr/bin/cat"
+assert title(_TRANSPORT="audit", MESSAGE='AVC avc:  denied  { read } for  pid=1 comm="x" name="shadow"') == (
+    "SELinux refused a program", "x: read shadow")
+assert title(_TRANSPORT="audit", MESSAGE='AVC apparmor="DENIED" operation="open" profile="p" name="/etc/shadow"') == (
+    "AppArmor refused a program", "p: open /etc/shadow")
+assert title(SYSLOG_IDENTIFIER="parlex-checkup", PRIORITY="6", MESSAGE="Nothing found") is None
+EOF
+		]],
+		checkup = [[
+			bash -n "$ROOT/usr/bin/parlex-checkup"
+			test -f "$ROOT/usr/lib/systemd/system/parlex-checkup.timer"
 		]],
 	}
 	sh.run(checks[(args and args.sub) or "kernel"])

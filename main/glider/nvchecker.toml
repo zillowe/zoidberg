@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[glider]
+source = "github"
+github = "nadoo/glider"
+use_latest_release = true
+prefix = "v"
