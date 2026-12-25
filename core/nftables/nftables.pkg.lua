@@ -84,6 +84,15 @@ dependencies({
 	},
 })
 
+-- A restart loads /etc/nftables.conf again, and rules added since would be
+-- lost.
+service({
+	units = {
+		systemd = { "nftables.service" },
+	},
+	restart = false,
+})
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }

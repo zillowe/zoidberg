@@ -117,6 +117,15 @@ dependencies({
 	},
 })
 
+-- IPv4 and IPv6 together. A restart loads the saved rules again, and rules
+-- added since would be lost.
+service({
+	units = {
+		systemd = { "iptables.service", "ip6tables.service" },
+	},
+	restart = false,
+})
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
