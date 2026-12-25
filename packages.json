@@ -6043,6 +6043,7 @@
               "zoi:@core/libyaml",
               "zoi:@core/meson",
               "zoi:@core/ninja",
+              "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@core/valgrind",
               "zoi:@core/valgrind:dev"
@@ -51679,7 +51680,7 @@
       "repo_type": "official",
       "version": "0.17.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "A general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software",
       "scope": "system",
       "scopes": [
@@ -55583,6 +55584,7 @@
               "zoi:@core/gcc",
               "zoi:@core/ninja",
               "zoi:@core/openssl",
+              "zoi:@core/patch",
               "zoi:@core/zlib"
             ]
           }
@@ -67917,7 +67919,7 @@
               "zoi:@core/bison",
               "zoi:@core/flex",
               "zoi:@core/gcc",
-              "zoi:@core/libogg",
+              "zoi:@core/libogg:dev",
               "zoi:@core/libpng",
               "zoi:@core/libtool",
               "zoi:@core/make",
@@ -73100,7 +73102,7 @@
       "sub_compat": {
         "libs": {
           "libs": [
-            "libnetsnmp.so.40"
+            "libnetsnmp.so.45"
           ],
           "hints": {
             "apt": "libsnmp40t64",
