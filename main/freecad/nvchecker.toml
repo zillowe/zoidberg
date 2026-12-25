@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[freecad]
+source = "github"
+github = "FreeCAD/FreeCAD"
+use_latest_release = true
