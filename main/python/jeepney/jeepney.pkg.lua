@@ -89,6 +89,10 @@ function test()
 	sh.run(
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		# testpath is not packaged: the one function used of it, from the
+		# standard library.
+		sed -i 's/^from testpath import modified_env$/import os, unittest.mock\nmodified_env = lambda env: unittest.mock.patch.dict(os.environ, env)/' \
+			"$SRC/jeepney/tests/test_bus.py"
 		(cd "$SRC" && PYTHONPATH="$site" python3 -m pytest -q jeepney/tests \
 			--ignore=jeepney/io/tests -p no:cacheprovider)
 		PYTHONPATH="$site" dbus-run-session -- python3 - "$VER" <<'PY'

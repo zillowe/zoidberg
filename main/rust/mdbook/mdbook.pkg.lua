@@ -80,6 +80,9 @@ function prepare()
 		[[
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "mdBook-$VER"
+		# A warning of newer Cargo (missing_lints_inheritance) about this example
+		# ends up in the output two tests compare.
+		printf '\n[lints]\nworkspace = true\n' >> examples/remove-emphasis/mdbook-remove-emphasis/Cargo.toml
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 	]],
 		opts

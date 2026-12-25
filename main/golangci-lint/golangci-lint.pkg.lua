@@ -50,6 +50,8 @@ metadata({
 				.. version
 				.. "-source.tar.gz",
 			sha256 = sha256,
+			-- The archive has no top directory.
+			extract = "golangci-lint-" .. version,
 		},
 	},
 	ci = { tags = { ["linux-amd64"] = "saas-linux-2xlarge-amd64", linux = "saas-linux-2xlarge-amd64" }, timeout = "5h" },

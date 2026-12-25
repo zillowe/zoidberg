@@ -188,7 +188,7 @@ function test(args)
 		-- simple demo matrix), and CHOLMOD reports its version.
 		main = [[
 			cat > umf-test.c <<'EOF'
-#include <suitesparse/umfpack.h>
+#include <umfpack.h>
 #include <math.h>
 int main(void) {
 	int n = 5;
@@ -206,7 +206,9 @@ int main(void) {
 	return 0;
 }
 EOF
-			cc -o umf-test umf-test.c -I"$ROOT/usr/include" -L"$ROOT/usr/lib" -lumfpack -lamd -lsuitesparseconfig -lm
+			# The headers and .so links are in dev.
+			cc -o umf-test umf-test.c -I"$SRC/UMFPACK/Include" -I"$SRC/AMD/Include" -I"$SRC/SuiteSparse_config" \
+				-L"$ROOT/usr/lib" -Wl,-rpath-link,"$ROOT/usr/lib" -l:libumfpack.so.6 -lm
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./umf-test
 			ls "$ROOT"/usr/lib/libcholmod.so.* "$ROOT"/usr/lib/libspqr.so.* "$ROOT"/usr/lib/libspex.so.* >/dev/null
 			! ls "$ROOT"/usr/lib/libgraphblas.so* 2>/dev/null
@@ -221,6 +223,6 @@ EOF
 			ls "$ROOT"/usr/lib/cmake/UMFPACK/*.cmake >/dev/null
 		]],
 	}
-	sh.run(checks[sub], { VER = version })
+	sh.run(checks[sub], { SRC = src, VER = version })
 	return true
 end

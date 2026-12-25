@@ -8,7 +8,8 @@ local sha512 =
 
 -- As Arch Linux's python-mypy_extensions: a wheel built with flit-core and
 -- installed with installer, and upstream's tests (as Alpine Linux runs
--- them).
+-- them). patches/ has upstream's fix for Python 3.14, where a TypedDict class
+-- lost the fields of its bases.
 
 metadata({
 	name = "mypy-extensions",
@@ -54,6 +55,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gzip",
+					"zoi:@core/patch",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/flit-core",
@@ -71,6 +73,17 @@ dependencies({
 })
 
 local src = "mypy_extensions-" .. version
+
+function prepare()
+	sh.run(
+		[[
+		for p in "$PKGLUADIR"/patches/*.patch; do
+			patch -d "$SRC" -Np1 -i "$p"
+		done
+	]],
+		{ SRC = src }
+	)
+end
 
 function build()
 	-- (flit_core 4 builds it too; the project asks for an older one.)
@@ -98,7 +111,7 @@ function test()
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
 		cd "$SRC"
-		PYTHONDONTWRITEBYTECODE=1 python3 -P -m unittest discover -s tests -t .
+		PYTHONDONTWRITEBYTECODE=1 python3 -P -m unittest discover -s tests -p 'test*.py'
 		python3 -c "VER = '$VER'
 $CHECK"
 	]=],

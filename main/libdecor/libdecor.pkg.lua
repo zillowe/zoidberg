@@ -3,11 +3,12 @@ local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitLab's archive of the 0.2.5 tag, pinned by hash; it matches Arch
--- Linux's sha512sums (and Alpine Linux's). Upstream publishes no
--- signature.
+-- GitLab's archive of the 0.2.5 tag, pinned by hash. GitLab now answers
+-- with this bzip2 file for the .tar.gz too; the tar inside, compressed with
+-- gzip, is the archive in Arch Linux's sha512sums (c696ed38...). Upstream
+-- publishes no signature.
 local sha512 =
-	"c696ed38a80256e1db68fcc0fd8a8c18439c4a1c4bf4d7e4068a741b0e2642d99dc07ae92e209c15f2387ea9330f9b3281ab9114b5d8989e085165f3eae6abed"
+	"3d2ece5aea28afce1fb51f6f3a700828642945928f5a0f01e7684f0ddb6a1c61a9a0dbc4a89966a2b5905eb1f7b17dca5ac518073569749d38c51fd32ab26f30"
 
 -- As Arch Linux: libdecor with its Cairo plugin (Pango titles, the cursor
 -- settings read over D-Bus) and its GTK 3 plugin, without the demo. Arch
@@ -83,7 +84,7 @@ metadata({
 				.. version
 				.. "/libdecor-"
 				.. version
-				.. ".tar.gz",
+				.. ".tar.bz2",
 			sha512 = sha512,
 		},
 	},

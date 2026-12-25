@@ -87,6 +87,9 @@ function build()
 	sh.run(
 		[[
 		cd "$SRC"
+		# These need Test::Deep (not packaged) before they look for a server
+		# and skip themselves.
+		rm t/11data_sources.t t/40types.t t/78use_result.t t/87async.t
 		PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor --testsocket=/nonexistent/mysql.sock
 		make
 	]],

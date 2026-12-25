@@ -58,7 +58,10 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
+					"zoi:@core/gcc",
 					"zoi:@core/ninja",
+					-- configure looks for rustc and cargo
+					"zoi:@core/rust",
 				},
 			},
 		},

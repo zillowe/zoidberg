@@ -117,7 +117,8 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
-		cmake.configure(src, "build", {})
+		-- CMake 4 no longer takes the 3.0 its CMakeLists.txt asks for.
+		cmake.configure(src, "build", { "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" })
 		cmake.build("build")
 	end)
 end

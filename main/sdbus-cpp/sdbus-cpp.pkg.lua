@@ -183,7 +183,7 @@ int main()
 	return v.get<std::string>() == "zoi" && v.containsValueOfType<std::string>() ? 0 : 1;
 }
 EOF
-			c++ -std=c++20 -I"$SRC/include" "$w/t.cpp" -o "$w/t" -L"$ROOT/usr/lib" -lsdbus-c++
+			c++ -std=c++20 -I"$SRC/include" "$w/t.cpp" -o "$w/t" -L"$ROOT/usr/lib" -l:libsdbus-c++.so.2
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t"
 			rm -rf "$w"
 		]],

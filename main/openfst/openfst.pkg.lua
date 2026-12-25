@@ -123,6 +123,21 @@ local src = "openfst-" .. version
 local dev_files = { "usr/include", "usr/lib/libfst*.so" }
 local tools_files = { "usr/bin", "usr/share/man" }
 
+function prepare()
+	once.run("prepared", function()
+		-- The tests' random FST may have no states, and its state
+		-- distribution then the range 0 to -1, which libstdc++'s
+		-- assertions abort on (it returns before using it).
+		sh.run(
+			[[
+			sed -i 's/ns_dist(0, ns - 1);/ns_dist(0, ns > 0 ? ns - 1 : 0);/' "$SRC/src/include/fst/test/rand-fst.h"
+			grep -q 'ns > 0' "$SRC/src/include/fst/test/rand-fst.h"
+		]],
+			{ SRC = src }
+		)
+	end)
+end
+
 function build()
 	once.run("built", function()
 		-- As Fedora.
@@ -176,7 +191,7 @@ function test(args)
 		-- Upstream's tests (Alpine Linux's check()), then the staged
 		-- libraries and the plugins Kaldi loads.
 		main = [[
-			make -C "$SRC" check
+			make -C "$SRC" check || { tail -n 150 "$SRC/src/test/test-suite.log" >&2; exit 1; }
 			ls "$ROOT"/usr/lib/libfst.so.* "$ROOT"/usr/lib/libfstngram.so.* >/dev/null
 			ls "$ROOT"/usr/lib/libfstfar.so.* "$ROOT"/usr/lib/libfstpdt.so.* >/dev/null
 			ls "$ROOT"/usr/lib/fst/*.so >/dev/null

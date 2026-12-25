@@ -166,9 +166,10 @@ function test(args)
 		main = [[
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			test -e "$ROOT/usr/lib/libiptcdata.so.0"
-			# A small grey JPEG from libjpeg-turbo's cjpeg.
-			printf 'P5\n8 8\n255\n' > t.pgm
-			head -c 64 /dev/zero >> t.pgm
+			# A grey JPEG from libjpeg-turbo's cjpeg (iptc cannot parse one
+			# whose image data is only a few bytes).
+			printf 'P5\n128 128\n255\n' > t.pgm
+			head -c 16384 /dev/zero >> t.pgm
 			cjpeg t.pgm > t.jpg
 			"$ROOT/usr/bin/iptc" -a Caption -v "zoi test" t.jpg
 			"$ROOT/usr/bin/iptc" t.jpg | grep -q 'zoi test'

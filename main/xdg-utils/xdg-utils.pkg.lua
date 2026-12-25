@@ -134,7 +134,7 @@ function test()
 			sh -n "$ROOT/usr/bin/$cmd"
 		done
 		"$ROOT/usr/bin/xdg-open" --version | grep -q "$VER"
-		"$ROOT/usr/bin/xdg-mime" --help | grep -q 'xdg-mime query filetype'
+		"$ROOT/usr/bin/xdg-mime" --help | grep -qE 'xdg-mime query \{ *filetype'
 		"$ROOT/usr/bin/xdg-open" --manual | grep -qi 'opens a file or URL'
 		export XDG_CONFIG_HOME="$PWD/xdg-config" XDG_DATA_HOME="$PWD/xdg-data" XDG_CURRENT_DESKTOP=X-Generic
 		mkdir -p "$XDG_CONFIG_HOME"

@@ -139,7 +139,10 @@ end
 
 function build()
 	once.run("built", function()
-		autotools.configure(src, { "--disable-static" })
+		-- The tests use internal functions, so they link the static library
+		-- (which is not packaged). --disable-network leaves out the suites
+		-- that are cloned from GitHub.
+		autotools.configure(src, { "--enable-static", "--disable-network" })
 		autotools.as_needed(src)
 		autotools.make(src)
 	end)
@@ -149,7 +152,7 @@ function package(args)
 	local sub = (args and args.sub) or "main"
 
 	autotools.install(src)
-	files.remove({ "usr/lib/*.la" })
+	files.remove({ "usr/lib/*.la", "usr/lib/*.a" })
 	if sub == "main" then
 		files.remove(dev_files)
 	elseif sub == "dev" then

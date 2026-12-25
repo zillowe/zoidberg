@@ -110,8 +110,16 @@ end
 
 function build()
 	once.run("built", function()
-		autotools.configure(src, {})
-		autotools.make(src, {})
+		-- perl's pod2man is in core_perl, which only login shells have on PATH.
+		sh.run(
+			[[
+			export PATH="$PATH:/usr/bin/core_perl"
+			cd "$SRC"
+			./configure --prefix=/usr
+			make -j"$(nproc)"
+		]],
+			{ SRC = src }
+		)
 	end)
 end
 

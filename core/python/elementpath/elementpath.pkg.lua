@@ -73,6 +73,8 @@ dependencies({
 	},
 	test = {
 		required = {
+			-- The tests use en_US.UTF-8.
+			"zoi:@core/glibc:locales",
 			"zoi:@core/python/lxml",
 			"zoi:@core/python/pytest",
 		},

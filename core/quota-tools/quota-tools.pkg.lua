@@ -37,7 +37,10 @@ metadata({
 	tags = { "c", "cli", "filesystem", "quota" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/sourceforge/linuxquota/quota-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/sourceforge/linuxquota/quota-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/c3/quota-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

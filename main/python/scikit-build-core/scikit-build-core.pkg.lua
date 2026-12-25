@@ -81,8 +81,12 @@ dependencies({
 			"zoi:@core/python/pathspec",
 		},
 	},
+	-- What the backend uses: Zoi installs the test group for test(), not the
+	-- runtime one.
 	test = {
 		required = {
+			"zoi:@core/cmake",
+			"zoi:@core/ninja",
 			"zoi:@core/python/packaging",
 			"zoi:@core/python/pathspec",
 			"zoi:@core/gcc",

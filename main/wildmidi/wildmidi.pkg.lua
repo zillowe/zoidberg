@@ -3,10 +3,12 @@ local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the tag; the hash matches Fedora's sources file.
--- Arch Linux builds the git tag. Upstream publishes no signature.
+-- GitHub's archive of the tag. Arch Linux builds the git tag. Upstream
+-- publishes no signature. Upstream moved the tag after Fedora took its
+-- archive: compared with that one (whose hash Fedora's sources file has),
+-- only the version numbers (0.5.0 before) and README.md's change log differ.
 local sha512 =
-	"fd2da1df5a1eb177191208ea0465bde3089c61d3ce679d0f42755bfe7bde8046ffb541c116c3a6346ca492f14d182f77e4bcdb52c229ca5a599b5f8eb0847b7f"
+	"fc828b26856d8b68152a48d622f38b891515503efcea0c2925a6090782b2e83db4bf5a8c3822c3c145a53d6aa85ca66ce87781a2dc4989a1de6c094385795f1a"
 
 -- As Arch Linux builds it: libWildMidi (with SoundFont 2 and Yamaha SMAF
 -- support) and the wildmidi player with ALSA and OSS output, and the

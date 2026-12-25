@@ -105,6 +105,16 @@ local build_dir = "build"
 
 function build()
 	once.run("built", function()
+		-- pixs0r aborts (libstdc++'s assertions) when its minimum block
+		-- height is set above its maximum: order the two.
+		sh.run(
+			[[
+			f="$SRC/src/filter/pixs0r/pixs0r.cc"
+			sed -i 's/param_type(min_bh, max_bh)/param_type(std::min(min_bh, max_bh), std::max(min_bh, max_bh))/' "$f"
+			grep -q 'std::max(min_bh, max_bh)' "$f"
+		]],
+			{ SRC = src }
+		)
 		cmake.configure(src, build_dir, {
 			"-DWITHOUT_OPENCV=ON",
 			"-DWITHOUT_CAIRO=OFF",
@@ -163,7 +173,13 @@ function test(args)
 		]],
 	}
 	if sub == "main" then
-		cmake.test(build_dir)
+		-- Left out, all about the single-library bundle, which is not built
+		-- here: two configure it with OpenCV, and one takes a libstdc++
+		-- template GCC 16 exports for a leaked symbol.
+		cmake.test(build_dir, {
+			"-E",
+			"^(bundle-profile-all|bundle-profile-explicit|bundle-symbol-probe-exports)$",
+		})
 	end
 	if checks[sub] then
 		sh.run(checks[sub])

@@ -158,7 +158,8 @@ function test(args)
 			test -e "$ROOT/usr/lib/libieee1284.so.3"
 			test -x "$ROOT/usr/bin/libieee1284_test"
 			site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-			PYTHONPATH="$site" python3 -c 'import ieee1284; ieee1284.find_ports'
+			# Its name since the Python 3 fixes.
+			PYTHONPATH="$site" python3 -c 'import ieee1284module; ieee1284module.find_ports'
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/ieee1284.h"

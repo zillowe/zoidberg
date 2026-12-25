@@ -97,12 +97,23 @@ end
 function test()
 	-- Upstream's tests (as Alpine Linux: the sdist lost a symlink they
 	-- use), then the packaged version, the base directory lookup and the
-	-- menu rule compiler the patches fix.
+	-- menu rule compiler the patches fix. The tests need the MIME database a
+	-- hook builds on installed systems; hooks do not run in the build's.
+	-- test_inheritance is left out: it expects text/x-python to be a
+	-- text/plain, and shared-mime-info 2.5 makes it a text/x-cython.
 	sh.run(
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		ln -sf png_file "$SRC/test/example/png_symlink"
-		(cd "$SRC" && PYTHONPATH="$site" python3 -m pytest -p no:cacheprovider test)
+		mkdir -p mime-data/mime/packages
+		cp /usr/share/mime/packages/freedesktop.org.xml mime-data/mime/packages/
+		PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database "$PWD/mime-data/mime"
+		(
+			export XDG_DATA_DIRS="$PWD/mime-data:/usr/local/share:/usr/share"
+			cd "$SRC"
+			PYTHONPATH="$site" python3 -m pytest -p no:cacheprovider test \
+				--deselect test/test_mime.py::MimeTest::test_inheritance
+		)
 		PYTHONPATH="$site" XDG_DATA_HOME=/zoi/data python3 - "$VER" <<'PY'
 import sys
 from importlib.metadata import version

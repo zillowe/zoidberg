@@ -64,7 +64,10 @@ metadata({
 	tags = { "c", "library", "barcode", "qrcode", "cli" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/zint/zint-" .. version .. "-src.tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/zint/zint-" .. version .. "-src.tar.gz",
+				"https://distfiles.gentoo.org/distfiles/57/zint-" .. version .. "-src.tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

@@ -162,7 +162,7 @@ int main(int argc, char **argv) {
 	return 0;
 }
 EOF
-			cc -o mng-test mng-test.c -I"$ROOT/usr/include" -L"$ROOT/usr/lib" -lmng
+			cc -o mng-test mng-test.c -I"$SRC" -L"$ROOT/usr/lib" -l:libmng.so.2
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./mng-test "$VER"
 		]],
 		dev = [[
@@ -170,6 +170,6 @@ EOF
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libmng)" = "$VER"
 		]],
 	}
-	sh.run(checks[sub], { VER = version })
+	sh.run(checks[sub], { SRC = src, VER = version })
 	return true
 end

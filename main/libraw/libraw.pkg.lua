@@ -184,7 +184,7 @@ function test(args)
 			export LD_LIBRARY_PATH="$PWD/$SRC/lib/.libs"
 			printf 'not a raw file' > libraw-test.raw
 			"$ROOT/usr/bin/raw-identify" libraw-test.raw 2>&1 | grep -qi 'unsupported\|cannot'
-			"$ROOT/usr/bin/dcraw_emu" 2>&1 | grep -q 'LibRaw'
+			"$ROOT/usr/bin/dcraw_emu" 2>&1 | grep -q 'dcraw emulator'
 		]],
 	}
 	if checks[sub] then

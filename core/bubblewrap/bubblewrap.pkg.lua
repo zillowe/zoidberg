@@ -104,13 +104,30 @@ function test()
 	-- sandboxes do not allow (Arch Linux runs them and ignores failures
 	-- for that reason): they run, and must pass, where bwrap can make a
 	-- user namespace, and are skipped with a note elsewhere.
-	sh.run([[
+	-- test-sandbox.py runs from /var/tmp: its sandboxes have an empty /tmp,
+	-- which would hide its helper script when the build is in /tmp.
+	-- test-run.sh needs a new /proc in a new user namespace, which the
+	-- kernel refuses where parts of /proc are masked (as in Zoidberg's CI).
+	sh.run(
+		[[
 		if build/bwrap --unshare-user --ro-bind / / true 2>/dev/null; then
-			meson test -C build --print-errorlogs
+			meson test -C build --print-errorlogs test-utils test-seccomp.py \
+				test-specifying-pidns.sh test-specifying-userns.sh
+			t="$(mktemp -d /var/tmp/bwrap-tests.XXXXXX)"
+			cp "$SRC"/tests/*.py "$t/"
+			BWRAP="$PWD/build/bwrap" python3 "$t/test-sandbox.py"
+			rm -r "$t"
+			if build/bwrap --unshare-user --unshare-pid --bind / / --proc /proc true 2>/dev/null; then
+				meson test -C build --print-errorlogs test-run.sh
+			else
+				echo "No new /proc in a user namespace here: test-run.sh does not run."
+			fi
 		else
 			echo "No unprivileged user namespaces here: upstream's tests do not run."
 		fi
-	]])
+	]],
+		{ SRC = src }
+	)
 	-- The staged bwrap: its version, and where namespaces work, a sandbox
 	-- with its own host name and no network but loopback.
 	sh.run(
@@ -118,8 +135,8 @@ function test()
 		b="$ROOT/usr/bin/bwrap"
 		"$b" --version | grep -F "bubblewrap $VER"
 		if "$b" --unshare-user --ro-bind / / true 2>/dev/null; then
-			test "$("$b" --ro-bind / / --unshare-all --hostname zoi-sandbox --proc /proc --dev /dev \
-				cat /proc/sys/kernel/hostname)" = zoi-sandbox
+			test "$("$b" --ro-bind / / --unshare-all --hostname zoi-sandbox --dev /dev \
+				uname -n)" = zoi-sandbox
 			test "$("$b" --ro-bind / / --unshare-net --proc /proc \
 				awk -F: 'NR > 2 { gsub(/ /, "", $1); print $1 }' /proc/net/dev)" = lo
 		fi

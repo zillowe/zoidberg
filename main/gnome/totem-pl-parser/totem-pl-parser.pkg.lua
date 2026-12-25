@@ -177,6 +177,10 @@ function test(args)
 		-- Upstream's parser tests, as Arch Linux's check() runs them (local
 		-- volume monitor, a session bus), then the staged libraries.
 		main = [[
+			# The tests need the MIME database, which a hook builds on installed
+			# systems; hooks do not run in the build's.
+			test -s /usr/share/mime/mime.cache ||
+				PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
 			GIO_USE_VOLUME_MONITOR=unix dbus-run-session -- meson test -C build --print-errorlogs
 			readelf -d "$ROOT/usr/lib/libtotem-plparser.so.18" | grep -q 'libarchive'
 			readelf -d "$ROOT/usr/lib/libtotem-plparser.so.18" | grep -q 'libuchardet'

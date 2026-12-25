@@ -143,7 +143,7 @@ int main(int argc, char **argv) {
 	return out.GetDataBufferSize() > 0 ? 0 : 2;
 }
 EOF
-			c++ -std=c++17 -o ebml-test ebml-test.cc -I"$ROOT/usr/include" -L"$ROOT/usr/lib" -lebml
+			c++ -std=c++17 -o ebml-test ebml-test.cc -I"$SRC" -Ibuild -L"$ROOT/usr/lib" -l:libebml.so.5
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./ebml-test "$VER"
 		]==],
 		dev = [==[

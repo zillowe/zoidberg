@@ -164,8 +164,10 @@ end
 function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
+		-- One at a time: the tests of a method work on the same archive (zip,
+		-- list, append, erase) without declaring that order.
 		main = [[
-			ctest --test-dir build --output-on-failure -j"$(nproc)"
+			ctest --test-dir build --output-on-failure --timeout 300 -j1 </dev/null
 			test -e "$ROOT/usr/lib/libminizip-ng.so.1"
 			for lib in libz libbz2 liblzma libzstd libcrypto; do
 				readelf -d "$ROOT/usr/lib/libminizip-ng.so.1" | grep -q "$lib"

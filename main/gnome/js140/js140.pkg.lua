@@ -149,7 +149,9 @@ local src = "firefox-" .. version
 
 function prepare()
 	once.run("prepared", function()
-		-- Arch Linux's patches and .mozconfig, without its PGO lines.
+		-- Arch Linux's patches and .mozconfig, without its PGO lines. The
+		-- object directory is relative to the source: build() runs in
+		-- another directory than prepare().
 		sh.run(
 			[[
 			cd "$SRC"
@@ -159,7 +161,7 @@ function prepare()
 			mkdir -p ../mozbuild
 			cat > .mozconfig <<END
 ac_add_options --enable-application=js
-mk_add_options MOZ_OBJDIR=$PWD/obj
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj
 
 ac_add_options --prefix=/usr
 ac_add_options --enable-release

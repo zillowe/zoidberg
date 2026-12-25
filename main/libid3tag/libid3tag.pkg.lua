@@ -3,10 +3,11 @@ local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Codeberg's archive of the 0.16.4 tag; the hash matches Arch Linux's
--- PKGBUILD and Fedora's sources file (sha512). Upstream signs nothing.
+-- Codeberg's archive of the 0.16.4 tag. Codeberg compresses it differently
+-- since Arch Linux and Fedora pinned it (056b7e00...); the tar inside is
+-- identical to the one in Fedora's copy. Upstream signs nothing.
 local sha512 =
-	"056b7e00c62d14fc09980d4309422c822ad485cca3876cbb76017fef89aaf79ecfb42f2683521ff6d19f172ff1b7435dbd7307449559099ad31e0058415918ec"
+	"7ea09cc9a2047799d3f8a0dceebc9822ea1625f045c637a65dfa85364b17556b5dccb8b6cc9a8991e45f2b8d35d2b4f0fd084144afb40738d99bc0a60479223c"
 
 -- libid3tag, the ID3 tag library of the MAD project, from the Tenacity
 -- team's maintained fork (CMake, with its gperf-generated tables), as Arch

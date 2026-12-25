@@ -58,7 +58,10 @@ metadata({
 	tags = { "c", "library", "cli", "firewire", "video" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/libavc1394/libavc1394-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/libavc1394/libavc1394-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/dc/libavc1394-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

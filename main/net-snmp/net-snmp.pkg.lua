@@ -78,7 +78,10 @@ metadata({
 	tags = { "c", "daemon", "cli", "snmp", "network", "library" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/net-snmp/net-snmp-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/net-snmp/net-snmp-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/6c/net-snmp-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

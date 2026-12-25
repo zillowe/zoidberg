@@ -36,7 +36,7 @@ metadata({
 		name = "Sandstorm Development Group, Cloudflare and the Cap'n Proto contributors",
 		website = "https://capnproto.org/",
 	},
-	-- main: the libraries (libcapnp*-1.5.0.so, libkj*-1.5.0.so) and tools
+	-- main: the libraries (libcapnp*.so.1.5.0, libkj*.so.1.5.0) and tools
 	-- dev: the headers, the unversioned .so links, pkg-config and CMake files
 	sub_packages = { "main", "dev" },
 	main_subs = { "main" },
@@ -69,7 +69,7 @@ metadata({
 	sub_compat = {
 		main = {
 			commands = { "capnp" },
-			libs = { "libcapnp-" .. version .. ".so" },
+			libs = { "libcapnp.so." .. version },
 			hints = { dnf = "capnproto", pacman = "capnproto", apt = "capnproto" },
 		},
 		dev = {
@@ -144,7 +144,7 @@ function package(args)
 
 	cmake.install("build")
 	if sub == "main" then
-		files.keep({ "usr/bin", "usr/lib/lib*-" .. version .. ".so" })
+		files.keep({ "usr/bin", "usr/lib/lib*.so." .. version })
 		sh.run(
 			[[install -Dm644 -t "$ROOT/usr/share/doc/capnproto" "$SRC/CONTRIBUTORS" "$SRC/README.md"]],
 			{ SRC = src }
@@ -174,7 +174,7 @@ function test(args)
 			C="$ROOT/usr/bin/capnp"
 			"$C" --version | grep -qF "$VER"
 			printf '@0xd508eebdc2dc42b8;\nstruct Zoi { name @0 :Text; }\n' > "$T/zoi.capnp"
-			"$C" compile -I"$ROOT/usr/include" --src-prefix="$T" \
+			"$C" compile --src-prefix="$T" \
 				-o"$ROOT/usr/bin/capnpc-c++:$T" "$T/zoi.capnp"
 			test -s "$T/zoi.capnp.h"
 			printf '(name = "zoidberg")' | "$C" convert text:binary "$T/zoi.capnp" Zoi \

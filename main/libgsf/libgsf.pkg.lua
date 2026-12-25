@@ -149,6 +149,8 @@ function build()
 			"--disable-static",
 			"--enable-introspection",
 			"--enable-gtk-doc",
+			-- Without it, a missing gdk-pixbuf only gives a warning.
+			"--with-gdk-pixbuf",
 		})
 		autotools.as_needed(src)
 		autotools.make(src)
@@ -170,7 +172,6 @@ function package(args)
 	end
 
 	zlicense(src .. "/COPYING")
-	zlicense(src .. "/COPYING.LIB")
 end
 
 function test(args)

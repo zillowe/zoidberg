@@ -96,6 +96,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					-- The test suite runs under it, as Arch Linux's.
 					"zoi:@core/valgrind",
+					"zoi:@core/valgrind:dev",
 				},
 			},
 		},

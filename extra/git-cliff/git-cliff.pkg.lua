@@ -70,7 +70,6 @@ function prepare()
 		[[
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "git-cliff-$VER"
-		mkdir -p completions man
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 	]],
 		opts
@@ -86,6 +85,8 @@ function build()
 		cd "git-cliff-$VER"
 		cargo build --release --frozen --no-default-features \
 			--features github --features gitlab --features bitbucket --features gitea
+		# Not in prepare(): the source bundle drops empty directories.
+		mkdir -p completions man
 		OUT_DIR=completions/ ./target/release/git-cliff-completions
 		OUT_DIR=man/ ./target/release/git-cliff-mangen
 	]],
@@ -132,7 +133,7 @@ function test()
 		(cd "$w" && "$C" --tag v0.1.0) | grep -q 'add the zoidberg command'
 		rm -rf "$w"
 	]],
-		{ check = true, env = { BIN = LOCATION.PKGSTORE .. "/bin", VER = version } }
+		{ check = true, env = { BIN = LOCATION.PKGSTORE .. "/bin", VER = version, LIBGIT2_NO_VENDOR = "1" } }
 	)
 	return true
 end

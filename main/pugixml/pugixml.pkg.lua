@@ -4,7 +4,10 @@ local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball; the hash matches Fedora's sources file
--- (sha512). Upstream publishes no signature.
+-- (sha512). Upstream publishes no signature. Upstream later replaced the
+-- file on GitHub with one without the tests, the .adoc sources and its CI
+-- files (src/ and CMakeLists.txt are the same), so the original comes from
+-- Gentoo's and Fedora's mirrors.
 local sha512 =
 	"a550e18c998d4eb7eaadcfe4db7e5616b95e04315fb571563625be1882a54a8e9ac710de79d9451f9dddea8600c898487f2d067d0916dd7abc6e3e29a1624e0b"
 
@@ -57,11 +60,10 @@ metadata({
 	tags = { "c++", "library", "xml", "xpath" },
 	sources = {
 		{
-			url = "https://github.com/zeux/pugixml/releases/download/v"
-				.. version
-				.. "/pugixml-"
-				.. version
-				.. ".tar.gz",
+			url = {
+				"https://distfiles.gentoo.org/distfiles/c0/pugixml-" .. version .. ".tar.gz",
+				"https://src.fedoraproject.org/repo/pkgs/pugixml/pugixml-" .. version .. ".tar.gz/sha512/" .. sha512 .. "/pugixml-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},
@@ -148,7 +150,7 @@ int main()
 	return n && std::strcmp(n.node().attribute("v").value(), "2") == 0 ? 0 : 2;
 }
 EOF
-			c++ -I"$SRC/src" "$w/t.cpp" -o "$w/t" -L"$ROOT/usr/lib" -lpugixml
+			c++ -I"$SRC/src" "$w/t.cpp" -o "$w/t" -L"$ROOT/usr/lib" -l:libpugixml.so.1
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t"
 			rm -rf "$w"
 		]],

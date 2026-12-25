@@ -172,7 +172,8 @@ function test(args)
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libopenjp2)" = "$VER"
 		]],
 		-- A 32x32 grey PGM through opj_compress (lossless) and
-		-- opj_decompress comes back byte for byte; opj_dump reads the
+		-- opj_decompress comes back with the same pixels (the header
+		-- gets a comment); opj_dump reads the
 		-- codestream.
 		tools = [[
 			export LD_LIBRARY_PATH="$PWD/build/bin"
@@ -180,7 +181,8 @@ function test(args)
 			{ printf 'P5\n32 32\n255\n'; head -c 1024 /dev/zero | tr '\0' '\140'; } > "$w/in.pgm"
 			"$ROOT/usr/bin/opj_compress" -i "$w/in.pgm" -o "$w/out.j2k"
 			"$ROOT/usr/bin/opj_decompress" -i "$w/out.j2k" -o "$w/out.pgm"
-			cmp "$w/in.pgm" "$w/out.pgm"
+			tail -c 1024 "$w/in.pgm" > "$w/in.raw"
+			tail -c 1024 "$w/out.pgm" | cmp "$w/in.raw" -
 			"$ROOT/usr/bin/opj_dump" -i "$w/out.j2k" | grep -q 'x1=32'
 			rm -rf "$w"
 		]],

@@ -3,11 +3,12 @@ local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball (GitHub release asset, which carries the
--- mutest subproject the tests use); the hash matches Fedora's sources file
--- (sha512). Upstream does not sign it.
+-- Upstream's release tarball (which carries the mutest subproject the tests
+-- use), from GNOME's server: the GitHub release no longer has it. The hash
+-- matches Fedora's sources file (sha512). Upstream does not sign it.
 local sha512 =
 	"c56dab6712cf58387d0512a213cd0cd456679e46a495ee5cfd9bc25440cda2d72d56974af4e462f3c863869a1e2e506b702f468933045609d35fdf006212c67d"
+local series = version:match("^(%d+%.%d+)")
 
 -- Vector, matrix, quaternion and box types for graphics (GTK 4's scene
 -- graph, Mutter, GStreamer's OpenGL plugin), built as Arch Linux's
@@ -65,11 +66,10 @@ metadata({
 	tags = { "c", "library", "graphics", "math", "simd" },
 	sources = {
 		{
-			url = "https://github.com/ebassi/graphene/releases/download/"
-				.. version
-				.. "/graphene-"
-				.. version
-				.. ".tar.xz",
+			url = {
+				"https://download.gnome.org/sources/graphene/" .. series .. "/graphene-" .. version .. ".tar.xz",
+				"https://ftp.gnome.org/pub/GNOME/sources/graphene/" .. series .. "/graphene-" .. version .. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},
@@ -169,8 +169,8 @@ int main(void) {
 	return 0;
 }
 EOF
-			cc -o graphene-test graphene-test.c -I"$ROOT/usr/include/graphene-1.0" \
-				-I"$ROOT/usr/lib/graphene-1.0/include" -L"$ROOT/usr/lib" -lgraphene-1.0 -lm \
+			cc -o graphene-test graphene-test.c -I"$SRC/include" -Ibuild/include \
+				-L"$ROOT/usr/lib" -l:libgraphene-1.0.so.0 -lm \
 				$(pkg-config --cflags --libs gobject-2.0)
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./graphene-test
 		]],
@@ -182,7 +182,7 @@ EOF
 		]],
 		docs = [[test -s "$ROOT/usr/share/gtk-doc/html/graphene/index.html"]],
 	}
-	sh.run(checks[sub], { VER = version })
+	sh.run(checks[sub], { SRC = src, VER = version })
 	if sub == "main" then
 		-- Upstream's tests, as Arch Linux runs them.
 		meson.test("build")

@@ -105,12 +105,17 @@ local src = "highway-" .. version
 
 function build()
 	once.run("built", function()
+		-- The tests, each compiled for every SIMD target, take several GB of
+		-- memory apiece: they go without debugging information, and what
+		-- still runs out of memory is compiled again one at a time.
 		sh.run(
 			[[
+			sed -i 's/ PRIVATE -DHWY_IS_TEST=1)/ PRIVATE -DHWY_IS_TEST=1 -g0)/' "$SRC/CMakeLists.txt"
+			grep -q 'HWY_IS_TEST=1 -g0' "$SRC/CMakeLists.txt"
 			cmake -S "$SRC" -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib \
 				-DCMAKE_BUILD_TYPE=None -DBUILD_SHARED_LIBS=ON -DHWY_SYSTEM_GTEST=ON \
 				-DHWY_WARNINGS_ARE_ERRORS=OFF -Wno-dev
-			cmake --build build -j"$(nproc)"
+			cmake --build build -j"$(nproc)" || cmake --build build -j1
 		]],
 			{ SRC = src }
 		)

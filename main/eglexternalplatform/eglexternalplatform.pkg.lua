@@ -98,7 +98,8 @@ function test()
 		w="$(mktemp -d "$PWD/eglexternalplatform-test.XXXXXX")"
 		printf '#include <eglexternalplatform.h>\nint main(void) { return EGL_EXTERNAL_PLATFORM_VERSION_MAJOR < 1; }\n' > "$w/t.c"
 		export PKG_CONFIG_PATH="$ROOT/usr/share/pkgconfig:$ROOT/usr/lib/pkgconfig" PKG_CONFIG_SYSROOT_DIR="$ROOT"
-		test "$(pkg-config --modversion eglexternalplatform)" = "$VER"
+		# The interface's version: 1.2, also in 1.2.1.
+		test "$(pkg-config --modversion eglexternalplatform)" = "${VER%.*}"
 		cc $(pkg-config --cflags eglexternalplatform) "$w/t.c" -o "$w/t"
 		"$w/t"
 		rm -rf "$w"

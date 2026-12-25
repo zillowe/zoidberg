@@ -113,6 +113,8 @@ function prepare()
 			sed -i '/include(FetchContent)/d; /FetchContent_Declare/,/FetchContent_MakeAvailable/d; s/include(GoogleTest)/include(GoogleTest)\nfind_package(GTest REQUIRED)/' tests/CMakeLists.txt
 			sed -i 's/add_library(yogacore STATIC/add_library(yogacore SHARED/' yoga/CMakeLists.txt
 			grep -q 'add_library(yogacore SHARED' yoga/CMakeLists.txt
+			# GCC 16 warns (array-bounds) about std::vector in a test.
+			sed -i '/^ *-Werror$/d' cmake/project-defaults.cmake
 		]],
 			{ SRC = src }
 		)

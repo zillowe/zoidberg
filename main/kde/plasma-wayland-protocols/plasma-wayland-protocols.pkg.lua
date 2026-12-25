@@ -88,7 +88,9 @@ local src = "plasma-wayland-protocols-" .. version
 
 function build()
 	once.run("built", function()
-		cmake.configure(src, "build", { "-DBUILD_TESTING=ON" })
+		-- Only XML files are installed, so Qt is not needed: ECM insists on
+		-- Qt 6's qtpaths for its install paths, but not on Qt 5's qmake.
+		cmake.configure(src, "build", { "-DBUILD_TESTING=ON", "-DBUILD_WITH_QT6=OFF" })
 		cmake.build("build")
 	end)
 end

@@ -154,7 +154,8 @@ int main(void) {
 	return ok ? 0 : 3;
 }
 EOF
-			cc -o ixml-test ixml-test.c -I"$ROOT/usr/include/upnp" -L"$ROOT/usr/lib" -lixml
+			cc -o ixml-test ixml-test.c -I"$SRC/ixml/inc" -I"$SRC/upnp/inc" -Ibuild/upnp/inc \
+				-L"$ROOT/usr/lib" -l:libixml.so.11
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./ixml-test
 		]==],
 		dev = [==[

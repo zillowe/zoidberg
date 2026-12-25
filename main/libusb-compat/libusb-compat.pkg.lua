@@ -135,7 +135,8 @@ function test(args)
 			lib="$ROOT/usr/lib/libusb-0.1.so.4"
 			test -e "$lib"
 			nm -D --defined-only "$lib" | grep -q ' usb_find_busses$'
-			readelf -d "$lib" | grep -q 'NEEDED.*\[libusb-1\.0\.so\.0\]'
+			# It loads libusb-1.0 with dlopen, by this name.
+			grep -qaF 'libusb-1.0.so.0' "$lib"
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/usb.h"

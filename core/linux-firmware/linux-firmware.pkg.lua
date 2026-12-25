@@ -313,7 +313,8 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	-- Each sub-package's staged files: main and whence ship no firmware;
 	-- every vendor sub-package does, compressed with zstd (AMD's CPU
-	-- microcode excepted: dracut copies it into the early initramfs as is),
+	-- microcode excepted: dracut copies it into the early initramfs as is;
+	-- and the files WHENCE lists as RawFile, which upstream never compresses),
 	-- and the links `make dedup` made resolve inside the sub-package.
 	sh.run(
 		[[
@@ -336,7 +337,8 @@ function test(args)
 			test -s "$ROOT/boot/amd-ucode.img"
 			bsdtar -tf "$ROOT/boot/amd-ucode.img" | grep -qx 'kernel/x86/microcode/AuthenticAMD.bin'
 		else
-			bad="$(find "$F" -type f ! -name '*.zst' | head -5)"
+			sed -n 's/^RawFile: *//p' "linux-firmware-$VER/WHENCE" | tr -d '"' > raw-files
+			bad="$(find "$F" -type f ! -name '*.zst' -printf '%P\n' | grep -vxFf raw-files | head -5)" || true
 			if [ -n "$bad" ]; then
 				echo "uncompressed firmware in $SUB: $bad" >&2
 				exit 1
@@ -349,7 +351,7 @@ function test(args)
 			exit 1
 		fi
 	]],
-		{ SUB = sub }
+		{ SUB = sub, VER = version }
 	)
 	return true
 end

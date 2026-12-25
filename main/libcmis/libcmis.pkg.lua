@@ -174,7 +174,7 @@ function test(args)
 		-- then the staged client and its manual page.
 		main = [[
 			make -C "$SRC" check
-			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/cmis-client" --help | grep -q 'url'
+			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/cmis-client" --help 2>&1 | grep -q 'url'
 			ls "$ROOT"/usr/share/man/man1/cmis-client.1* >/dev/null
 		]],
 		dev = [[

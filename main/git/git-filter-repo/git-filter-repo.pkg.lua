@@ -118,7 +118,9 @@ function test()
 		export HOME="$(mktemp -d "$PWD/gfr-home.XXXXXX")"
 		export GIT_AUTHOR_NAME=zoi GIT_AUTHOR_EMAIL=zoi@example.invalid
 		export GIT_COMMITTER_NAME=zoi GIT_COMMITTER_EMAIL=zoi@example.invalid
-		(cd "$SRC" && ./t/run_tests)
+		# t9390.46 takes write permission off a directory, which does not
+		# stop root (builds run as root).
+		(cd "$SRC" && GIT_SKIP_TESTS=t9390.46 ./t/run_tests)
 
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		export PYTHONPATH="$site" PATH="$ROOT/usr/bin:$PATH"

@@ -68,7 +68,10 @@ metadata({
 	tags = { "cpp", "library", "search", "indexing" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/clucene/clucene-core-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/clucene/clucene-core-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/10/clucene-core-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

@@ -182,7 +182,7 @@ int main(int argc, char **argv)
 	return 0;
 }
 EOF
-			cc -I"$SRC/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lplutovg
+			cc -I"$SRC/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -l:libplutovg.so.1
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t" "$w/out.png"
 			head -c 8 "$w/out.png" | od -An -tx1 | grep -q '89 50 4e 47'
 			rm -rf "$w"

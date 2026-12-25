@@ -128,7 +128,8 @@ function test(args)
 			readelf -Ws --dyn-syms "$ROOT/usr/lib/libudfread.so.3" | grep -q ' udfread_open$'
 		]],
 		-- A program built against the staged library reports its version
-		-- and fails cleanly on a file that is not a UDF image.
+		-- and fails cleanly on a file that is not a UDF image. The library
+		-- itself is in main: the one just built.
 		dev = [[
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libudfread)" = "$VER"
 			w="$(mktemp -d "$PWD/libudfread-test.XXXXXX")"
@@ -154,8 +155,8 @@ int main(int argc, char **argv)
 C
 			head -c 65536 /dev/zero > "$w/blank.img"
 			gcc $(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --define-prefix --cflags libudfread) \
-				"$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -ludfread
-			test "$(LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t" "$w/blank.img")" = "$VER"
+				"$w/t.c" -o "$w/t" -Lbuild/src -ludfread
+			test "$(LD_LIBRARY_PATH="$PWD/build/src" "$w/t" "$w/blank.img")" = "$VER"
 			rm -rf "$w"
 		]],
 	}

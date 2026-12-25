@@ -112,9 +112,19 @@ function build()
 			"-DBOX2D_SAMPLES=OFF",
 			"-DBOX2D_BENCHMARKS=OFF",
 			"-DBOX2D_DOCS=OFF",
-			"-DBOX2D_UNIT_TESTS=ON",
+			"-DBOX2D_UNIT_TESTS=OFF",
 		})
 		cmake.build("build")
+		-- Upstream builds its unit tests only with the static library: they
+		-- test internal functions.
+		cmake.configure(src, "build-test", {
+			"-DBUILD_SHARED_LIBS=OFF",
+			"-DBOX2D_SAMPLES=OFF",
+			"-DBOX2D_BENCHMARKS=OFF",
+			"-DBOX2D_DOCS=OFF",
+			"-DBOX2D_UNIT_TESTS=ON",
+		})
+		cmake.build("build-test")
 	end)
 end
 
@@ -136,12 +146,10 @@ end
 function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
-		-- Upstream's unit tests (the test program of the build tree), then
+		-- Upstream's unit tests (the test program of the static build), then
 		-- a program dropping a box onto the ground with the staged library.
 		main = [[
-			t="$(ls build/bin/test 2>/dev/null || find build -type f -name test -perm -u+x | head -n1)"
-			test -n "$t"
-			"$t"
+			build-test/bin/test
 			cat > box2d-test.c <<'C'
 #include <box2d/box2d.h>
 #include <stdio.h>

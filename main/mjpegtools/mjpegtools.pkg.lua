@@ -66,7 +66,10 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/mjpeg/mjpegtools-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/mjpeg/mjpegtools-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/74/mjpegtools-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},
@@ -89,6 +92,12 @@ dependencies({
 					"zoi:@main/libdv:dev",
 				},
 			},
+		},
+	},
+	test = {
+		required = {
+			-- writes the test frames
+			"zoi:@core/python",
 		},
 	},
 	runtime = {

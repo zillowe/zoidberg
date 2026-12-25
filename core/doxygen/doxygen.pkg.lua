@@ -18,7 +18,7 @@ metadata({
 	name = "doxygen",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Documentation system for C++, C, Java, IDL and PHP",
 	website = "https://www.doxygen.nl/",

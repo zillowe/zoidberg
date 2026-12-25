@@ -125,6 +125,20 @@ dependencies({
 local src = "qpdf-" .. version
 local dev_files = { "usr/include", "usr/lib/libqpdf.so", "usr/lib/pkgconfig", "usr/lib/cmake" }
 
+function prepare()
+	once.run("prepared", function()
+		-- The completion test waits for bash's "$ " prompt, which is "# "
+		-- for root, as whom the build runs.
+		sh.run(
+			[[
+			sed -i 's/prompt = "\$ ";/prompt = geteuid() == 0 ? "# " : "$ ";/' "$SRC/qpdf/test_completion.cc"
+			grep -q 'geteuid() == 0' "$SRC/qpdf/test_completion.cc"
+		]],
+			{ SRC = src }
+		)
+	end)
+end
+
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {

@@ -82,6 +82,8 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- The API manual pages (its XML, which doxygen2man reads).
+					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
 					"zoi:@core/libxml2",
 					"zoi:@core/make",

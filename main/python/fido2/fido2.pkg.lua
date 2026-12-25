@@ -87,12 +87,13 @@ end
 
 function test()
 	-- Upstream's tests (as Arch Linux's check(); the ones needing a
-	-- device skip themselves) against the staged package, then a CBOR
-	-- round trip and a COSE key.
+	-- device skip themselves; test_pcsc.py needs pyscard, which is not
+	-- packaged) against the staged package, then a CBOR round trip and a
+	-- COSE key.
 	sh.run(
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		(cd "$SRC" && PYTHONPATH="$site" python3 -P -m pytest -q -p no:cacheprovider tests)
+		(cd "$SRC" && PYTHONPATH="$site" python3 -P -m pytest -q -p no:cacheprovider --ignore=tests/test_pcsc.py tests)
 		PYTHONPATH="$site" python3 -P - "$VER" <<'PY'
 import sys
 from importlib.metadata import version

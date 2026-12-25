@@ -113,6 +113,8 @@ function test()
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		cd "$SRC"
+		# Python 3.12 removed the assertEquals alias.
+		sed -i 's/\bassertEquals\b/assertEqual/' dbusapi/tests/*.py
 		PYTHONPATH="$site" python3 -m unittest discover -s dbusapi/tests
 		PYTHONPATH="$site" python3 "$ROOT/usr/bin/dbus-interface-diff" --help > /dev/null
 	]=],

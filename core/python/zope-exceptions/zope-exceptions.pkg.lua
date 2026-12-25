@@ -84,7 +84,8 @@ dependencies({
 local src = "zope.exceptions-" .. version
 
 function build()
-	python.build(src)
+	-- (setuptools 82 and later build it too; the project asks for an older one.)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()

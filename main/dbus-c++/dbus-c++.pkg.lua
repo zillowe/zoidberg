@@ -62,11 +62,14 @@ metadata({
 	tags = { "c++", "library", "dbus", "ipc" },
 	sources = {
 		{
-			url = "https://sourceforge.net/projects/dbus-cplusplus/files/dbus-c%2B%2B/"
-				.. version
-				.. "/libdbus-c%2B%2B-"
-				.. version
-				.. ".tar.gz",
+			url = {
+				"https://sourceforge.net/projects/dbus-cplusplus/files/dbus-c%2B%2B/"
+					.. version
+					.. "/libdbus-c%2B%2B-"
+					.. version
+					.. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/76/libdbus-c%2B%2B-" .. version .. ".tar.gz",
+			},
 			name = "libdbus-c++-" .. version .. ".tar.gz",
 			sha512 = sha512,
 		},

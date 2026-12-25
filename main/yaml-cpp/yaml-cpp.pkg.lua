@@ -114,6 +114,8 @@ function build()
 		cmake.configure(src, "build", {
 			"-DBUILD_SHARED_LIBS=ON",
 			"-DYAML_BUILD_SHARED_LIBS=ON",
+			-- GoogleTest 1.17 needs C++17 (upstream's default is C++11).
+			"-DCMAKE_CXX_STANDARD=17",
 			"-DYAML_CPP_BUILD_TESTS=ON",
 			"-DYAML_USE_SYSTEM_GTEST=ON",
 			"-DYAML_CPP_BUILD_TOOLS=OFF",

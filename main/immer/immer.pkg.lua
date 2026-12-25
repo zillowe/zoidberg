@@ -88,11 +88,12 @@ end
 
 function test()
 	-- A program built with the staged headers keeps two versions of a
-	-- persistent vector; the CMake package names the version.
+	-- persistent vector. The CMake package says 0.9.0: upstream did not
+	-- raise it for 0.9.1.
 	sh.run(
 		[=[
 		test -f "$ROOT/usr/include/immer/flex_vector.hpp"
-		grep -qF "$VER" "$ROOT/usr/lib/cmake/Immer/ImmerConfigVersion.cmake"
+		grep -qF '"0.9.0"' "$ROOT/usr/lib/cmake/Immer/ImmerConfigVersion.cmake"
 		cat > immer-test.cpp <<'CPP'
 #include <immer/vector.hpp>
 int main()
@@ -105,8 +106,7 @@ int main()
 CPP
 		g++ -std=c++17 -I"$ROOT/usr/include" immer-test.cpp -o immer-test
 		./immer-test
-	]=],
-		{ VER = version }
+	]=]
 	)
 	return true
 end

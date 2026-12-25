@@ -117,7 +117,8 @@ function build()
 		cmake.configure(src, "build", {
 			"-DCERF_COMPILE_OPTIONS=-Wall",
 		})
-		cmake.build("build")
+		-- Perl's pod2man and pod2html are in core_perl.
+		sh.run([[PATH="$PATH:/usr/bin/core_perl" cmake --build build -j"$(nproc)"]])
 	end)
 end
 

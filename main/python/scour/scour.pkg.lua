@@ -66,6 +66,13 @@ dependencies({
 			"zoi:@core/python/six",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/six",
+		},
+	},
 })
 
 local src = "scour-" .. version
@@ -76,7 +83,11 @@ end
 
 function package()
 	python.install(src)
-	zlicense(src .. "/LICENSE")
+	-- The sdist has no license file: scour.py starts with the copyright and
+	-- license notice.
+	sh.run([[sed -n '/^#  Scour$/,/^#   limitations under the License\.$/p' "$SRC/scour/scour.py" > LICENSE
+		grep -q 'Apache License, Version 2.0' LICENSE]], { SRC = src })
+	zlicense("LICENSE")
 end
 
 function test()

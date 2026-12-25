@@ -130,7 +130,7 @@ function test()
 		(cd "go-md2man-$VER" && go test ./...)
 		printf '%% zoi 1\n\n# NAME\nzoi - a test page\n\n# OPTIONS\n**--help**\n: shows help\n' > t.md
 		"$ROOT/usr/bin/go-md2man" -in t.md -out t.1
-		grep -q '^\.TH "ZOI" "1"' t.1
+		grep -q '^\.TH zoi 1' t.1
 		grep -q 'a test page' t.1
 		rm -f t.md t.1
 	]],

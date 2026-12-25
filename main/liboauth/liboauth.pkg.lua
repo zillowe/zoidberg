@@ -147,6 +147,8 @@ function test(args)
 		-- Upstream's tests (signatures against the RFC's examples), as Arch
 		-- Linux runs them, then the staged library links NSS.
 		main = [[
+			# The build system has no en_US.UTF-8 locale.
+			sed -i 's/"en_US\.UTF-8"/"C.UTF-8"/' "$SRC/tests/commontest.c"
 			make -C "$SRC" check
 			test -e "$ROOT/usr/lib/liboauth.so.0"
 			readelf -d "$ROOT/usr/lib/liboauth.so.0" | grep -q 'libnss3'

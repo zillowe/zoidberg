@@ -141,6 +141,8 @@ function test()
 	sh.run(
 		[[
 		P="$ROOT/usr/bin/paps"
+		# paps reads its input in the locale's encoding.
+		export LC_ALL=C.UTF-8
 		"$P" --version 2>&1 | grep -F "$VER"
 		printf 'Hello Zoi\nΚαλημέρα\nПривет\n' > t.txt
 		"$P" t.txt -o t.ps

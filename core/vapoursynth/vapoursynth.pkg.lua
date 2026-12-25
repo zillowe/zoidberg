@@ -132,8 +132,8 @@ import vapoursynth as vs
 core = vs.core
 assert core.core_version.release_major == int(sys.argv[1]), core.core_version
 clip = core.std.BlankClip(width=64, height=48, format=vs.YUV420P8, length=4, color=[128, 128, 128])
-# zimg: a resize and a format conversion
-clip = core.resize.Bicubic(clip, width=32, height=24, format=vs.RGB24)
+# zimg: a resize and a format conversion (from YUV, it needs the matrix)
+clip = core.resize.Bicubic(clip, width=32, height=24, format=vs.RGB24, matrix_in_s='709')
 assert (clip.width, clip.height, clip.num_frames) == (32, 24, 4)
 frame = clip.get_frame(0)
 assert frame.format.name == 'RGB24', frame.format.name

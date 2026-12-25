@@ -102,6 +102,10 @@ function build()
 	once.run("built", function()
 		sh.run(
 			[[
+			# As Arch Linux: GCC 15 and later need the header for uint8_t.
+			f="$SRC/source/dynamicHDR10/json11/json11.cpp"
+			sed -i 's/^#include <limits>.*/&\n#include <cstdint>/' "$f"
+			grep -q '^#include <cstdint>' "$f"
 			common="-S $SRC/source -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=None -DENABLE_HDR10_PLUS=TRUE -DENABLE_LIBNUMA=OFF -Wno-dev"
 			hdr="-DENABLE_CLI=FALSE -DENABLE_SHARED=FALSE -DEXPORT_C_API=FALSE -DHIGH_BIT_DEPTH=TRUE"
 			cmake -B build-10 $common $hdr

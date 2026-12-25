@@ -9,7 +9,8 @@ local sh = REQUIRE("sh")
 local sha512 =
 	"fd7d397298ab8a8c8e8d2aab5e63d2a7da5b6bb39ab1a6176afe994f56967a0e0bd80b1ad3c8479063a6f49fc706269a76f14cee52e42b1ae5570764b4c7a148"
 
--- As Arch Linux builds it: the C++ bindings and programs, the manual pages
+-- As Arch Linux builds it: the C++ bindings (without the C++ example
+-- programs, which are not installed and do not link), the manual pages
 -- (help2man), without CDDB lookups (libcddb, not packaged in Arch either)
 -- or the VCD info tool, upstream's tests. main has libcdio, libcdio++,
 -- libiso9660, libiso9660++, libudf and the cd-* and iso-* tools; dev the
@@ -53,7 +54,7 @@ metadata({
 	-- one (scripts/gen-compat.py, from the published file lists).
 	sub_compat = {
 		main = {
-			libs = { "libcdio.so.19", "libiso9660.so.12" },
+			libs = { "libcdio.so.21", "libiso9660.so.13" },
 			hints = { dnf = "libcdio", pacman = "libcdio", apt = "libcdio19t64" },
 		},
 	},
@@ -113,7 +114,6 @@ function build()
 			"--sysconfdir=/etc",
 			"--localstatedir=/var",
 			"--disable-cddb",
-			"--enable-cpp-progs",
 			"--disable-static",
 			"--disable-vcd-info",
 		})
@@ -144,7 +144,7 @@ function test(args)
 		-- ISO 9660 image from the test data.
 		main = [[
 			make -C "$SRC/test" check
-			test -e "$ROOT/usr/lib/libcdio.so.19"
+			test -e "$ROOT/usr/lib/libcdio.so.21"
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/iso-info" --version | grep -q "$VER"
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/iso-info" -i "$SRC/test/data/copying.iso" -l | grep -qi 'copying'
 		]],

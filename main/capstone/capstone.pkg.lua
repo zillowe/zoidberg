@@ -140,7 +140,8 @@ import capstone
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 ins = list(md.disasm(b'\x55\x48\x89\xe5\xc3', 0x1000))
 assert [i.mnemonic for i in ins] == ['push', 'mov', 'ret'], ins
-assert capstone.__version__ == VER, capstone.__version__]==]
+# Not all of it: the bindings in 5.0.9 still say 5.0.7.
+assert capstone.__version__.rsplit('.', 1)[0] == VER.rsplit('.', 1)[0], capstone.__version__]==]
 
 function test(args)
 	local sub = (args and args.sub) or "main"

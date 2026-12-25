@@ -97,14 +97,16 @@ function package()
 end
 
 function test()
-	-- A one-page Sphinx project built with the staged theme.
+	-- A one-page Sphinx project built with the staged theme: its skeleton,
+	-- with the page's title (themes built on it add the page's text).
 	sh.run([=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		t="$(mktemp -d)"
 		printf 'project = "zoi"\nhtml_theme = "basic-ng"\n' > "$t/conf.py"
 		printf 'Probe\n=====\n\nHello.\n' > "$t/index.rst"
 		PYTHONPATH="$site" python3 -m sphinx -q -b html "$t" "$t/html"
-		grep -q Hello "$t/html/index.html"
+		grep -q '<title>Probe' "$t/html/index.html"
+		grep -q 'class="sb-article"' "$t/html/index.html"
 		rm -r "$t"
 	]=])
 	return true

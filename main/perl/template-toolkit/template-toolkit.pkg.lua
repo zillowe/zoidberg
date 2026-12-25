@@ -2,6 +2,7 @@ local version = ZOI.VERSION or "3.107"
 local perl = REQUIRE("perl")
 local sh = REQUIRE("sh")
 -- CPAN releases are not signed. The hash matches Fedora's sources file (SHA512).
+-- CPAN no longer has this release (404), so Fedora's copy is the fallback.
 local sha512 =
 	"bdf1c3e9393b01ce1a3c9c3816277f4d5000b2f41d1691bc36b17a9203ab0aea13c485f7347a0131509d8a8308d964ed3c66feaf7b1881e7e639ca892f259d95"
 
@@ -47,6 +48,7 @@ metadata({
 			url = {
 				"https://cpan.metacpan.org/authors/id/T/TO/TODDR/Template-Toolkit-" .. version .. ".tar.gz",
 				"https://www.cpan.org/authors/id/T/TO/TODDR/Template-Toolkit-" .. version .. ".tar.gz",
+				"https://src.fedoraproject.org/repo/pkgs/perl-Template-Toolkit/Template-Toolkit-" .. version .. ".tar.gz/sha512/" .. sha512 .. "/Template-Toolkit-" .. version .. ".tar.gz",
 			},
 			sha512 = sha512,
 		},

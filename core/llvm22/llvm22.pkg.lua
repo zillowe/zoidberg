@@ -314,7 +314,8 @@ function test(args)
 			test -L "$ROOT/usr/bin/llvm-config-22"
 			P="$ROOT/usr/lib/llvm22/bin"
 			"$P/llvm-config" --version | grep -qxF "$VER"
-			test "$("$P/llvm-config" --prefix)" = /usr/lib/llvm22
+			# It takes the prefix from where it is.
+			test "$("$P/llvm-config" --prefix)" = "$(readlink -f "$ROOT/usr/lib/llvm22")"
 			printf 'define i32 @f() {\n  ret i32 42\n}\n' > llvm22-t.ll
 			"$P/llc" -filetype=obj llvm22-t.ll -o llvm22-t.o
 			"$P/llvm-readelf" -h llvm22-t.o | grep -q 'X86-64'

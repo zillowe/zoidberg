@@ -218,7 +218,7 @@ VALA
 	sh.run([[make -C "$SRC/vala" check]], { SRC = src })
 	sh.run(
 		[[
-		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		export LD_LIBRARY_PATH="$ROOT/usr/lib:$ROOT/usr/lib/vala-$SERIES"
 		"$ROOT/usr/bin/valac" --version | grep -qxF "Vala $VER"
 		w="$(mktemp -d "$PWD/vala-test.XXXXXX")"
 		cd "$w"

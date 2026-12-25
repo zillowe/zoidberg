@@ -54,6 +54,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
+					"zoi:@core/pkgconf",
 					"zoi:@core/python",
 				},
 			},
@@ -70,7 +71,7 @@ end
 
 function package()
 	meson.install("build")
-	zlicense(src .. "/COPYING")
+	zlicense(src .. "/LICENSES/LGPL-2.1-or-later.txt")
 end
 
 function test()

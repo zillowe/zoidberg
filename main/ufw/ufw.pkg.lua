@@ -110,6 +110,11 @@ function prepare()
 			patch -Np1 -i "$PKGLUADIR/patches/01-move-from-lib-to-usr-lib.patch"
 			patch -Np1 -i "$PKGLUADIR/patches/02-correct-iptables-location.patch"
 			patch -Np1 -i "$PKGLUADIR/patches/03-tcp-selective-acks.patch"
+			# Zoi's source bundle drops this empty directory, which setup.py
+			# installs. The file keeps it from making the message catalogs,
+			# which are not packaged.
+			mkdir -p locales/mo
+			touch locales/mo/none
 		]],
 			{ SRC = src }
 		)

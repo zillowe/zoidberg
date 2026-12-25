@@ -10,8 +10,8 @@ local sha512 =
 	"ffe55f2c0f026da4c5384f4f2cc7fbd661f38d7dfc3ad50cccf8010f78df9c6a81a9bf4b157c5d85104dc9fcc13fb51fb2c93a86a7a6a7e0ae87d1f14b0d3155"
 
 -- zug, transducers for C++, as Arch Linux builds it: header-only, with its
--- CMake package, and Arch Linux's cherry-pick of upstream commit c8c74ad
--- (patches/, the missing <algorithm> include in eager.hpp). Krita
+-- CMake package (the release has upstream commit c8c74ad, the missing
+-- <algorithm> include in eager.hpp, which Arch Linux cherry-picks). Krita
 -- (@main/kde/krita) uses it through lager (@main/lager). The tests,
 -- examples and documentation are off (Arch Linux installs none of them;
 -- its check() needs two more Catch2 3 cherry-picks); test() compiles a
@@ -62,7 +62,6 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
-					"zoi:@core/patch",
 				},
 			},
 		},
@@ -73,10 +72,6 @@ local src = "zug-" .. version
 
 function build()
 	once.run("built", function()
-		sh.run(
-			[[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/eager-include-algorithm.patch"]],
-			{ SRC = src }
-		)
 		cmake.configure(src, "build", {
 			"-Dzug_BUILD_TESTS=OFF",
 			"-Dzug_BUILD_EXAMPLES=OFF",

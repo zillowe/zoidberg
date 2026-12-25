@@ -145,8 +145,8 @@ function test(args)
 		main = [[
 			make -C "$SRC" check
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
-			"$ROOT/usr/bin/tdbtool" zoi-test.tdb create
-			"$ROOT/usr/bin/tdbdump" zoi-test.tdb >/dev/null
+			printf 'create zoi-test.tdb\ninsert zoi berg\nquit\n' | "$ROOT/usr/bin/tdbtool"
+			"$ROOT/usr/bin/tdbdump" zoi-test.tdb | grep -q '"zoi'
 			ls "$ROOT"/usr/share/man/man8/tdbtool.8* >/dev/null
 		]],
 		dev = [[pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" tdb]],

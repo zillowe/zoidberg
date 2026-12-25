@@ -1,0 +1,28 @@
+cython: encode str dictionary keys
+
+With Python 3, the char * argument of plist_dict_set_item() takes only bytes,
+so plist.dumps({"a": 1}) and node["a"] = 1 raise "TypeError: expected bytes,
+str found". Not upstream (2.7.0 and master have the bug).
+---
+--- a/cython/plist.pyx
++++ b/cython/plist.pyx
+@@ -606,7 +606,8 @@
+     if value is not None and isinstance(value, dict):
+         for key, item in value.items():
+             c_node = native_to_plist_t(item)
+-            plist_dict_set_item(node, key, c_node)
++            key_utf8 = key.encode('utf-8') if isinstance(key, unicode) else key
++            plist_dict_set_item(node, key_utf8, c_node)
+             c_node = NULL
+     return node
+ 
+@@ -713,7 +714,8 @@
+         else:
+             n = plist_t_to_node(native_to_plist_t(value), False)
+ 
+-        plist_dict_set_item(self._c_node, key, n._c_node)
++        key_utf8 = key.encode('utf-8') if isinstance(key, unicode) else key
++        plist_dict_set_item(self._c_node, key_utf8, n._c_node)
+         self._map[key] = n
+ 
+     def __delitem__(self, key):

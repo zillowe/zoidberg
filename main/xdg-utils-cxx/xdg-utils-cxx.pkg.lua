@@ -157,7 +157,7 @@ function test(args)
 			test -f "$ROOT/usr/include/XdgUtils/BaseDir/BaseDir.h"
 			test -f "$ROOT/usr/include/XdgUtils/DesktopEntry/DesktopEntry.h"
 			test -f "$ROOT/usr/lib/cmake/XdgUtils/XdgUtilsConfig.cmake"
-			grep -q '/lib/libXdgUtilsDesktopEntry.so' "$ROOT/usr/lib/cmake/XdgUtils/XdgUtilsDesktopEntry-noconfig.cmake"
+			grep -q '/lib/libXdgUtilsDesktopEntry.so' "$ROOT/usr/lib/cmake/XdgUtils/XdgUtilsDesktopEntry-none.cmake"
 		]],
 	}
 	sh.run(checks[sub])

@@ -113,7 +113,7 @@ function test()
 	sh.run(
 		[[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 - "$CORE" "$LIB" <<'EOF'
+		ROOT="$ROOT" PYTHONPATH="$site" python3 - "$CORE" "$LIB" <<'EOF'
 import hashlib
 import importlib.resources
 import os

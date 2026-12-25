@@ -65,7 +65,7 @@ dependencies({
 				required = {
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
-					"zoi:@core/gtest",
+					"zoi:@core/gtest:dev",
 					"zoi:@core/libjpeg-turbo",
 					"zoi:@core/ninja",
 				},

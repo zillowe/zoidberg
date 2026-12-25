@@ -127,7 +127,7 @@ function test()
 		export PATH="$ROOT/usr/bin:$PATH"
 		export GIT_AUTHOR_NAME=zoi GIT_AUTHOR_EMAIL=zoi@example.invalid
 		export GIT_COMMITTER_NAME=zoi GIT_COMMITTER_EMAIL=zoi@example.invalid
-		git-crypt --version | grep -qF "$VER"
+		git-crypt --version 2>&1 | grep -qF "$VER"
 		test -s "$ROOT/usr/share/man/man1/git-crypt.1"
 		cd "$HOME"
 		git init -q repo

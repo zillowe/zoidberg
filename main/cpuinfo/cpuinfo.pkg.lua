@@ -95,6 +95,14 @@ dependencies({
 local src = "cpuinfo-" .. commit
 
 function build()
+	-- GoogleTest 1.17 and later need C++17; the unit tests ask for C++14.
+	sh.run(
+		[[
+		sed -i 's/CXX_STANDARD 14/CXX_STANDARD 17/' "$SRC/CMakeLists.txt"
+		grep -q 'CXX_STANDARD 17' "$SRC/CMakeLists.txt"
+	]],
+		{ SRC = src }
+	)
 	cmake.configure(src, "build", {
 		"-DBUILD_SHARED_LIBS=ON",
 		"-DUSE_SYSTEM_GOOGLETEST=ON",

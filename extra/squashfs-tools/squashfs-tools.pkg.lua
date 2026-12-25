@@ -116,10 +116,11 @@ end
 function test()
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/mksquashfs" -version
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/unsquashfs" -version
+		"$ROOT/usr/bin/mksquashfs" -version | grep -F "version $VER"
+		# (With nothing but -version, unsquashfs exits with 1.)
+		"$ROOT/usr/bin/unsquashfs" -version | grep -F "version $VER"
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

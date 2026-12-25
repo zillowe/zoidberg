@@ -97,12 +97,14 @@ assert got == [('parlex', {'n': 1})]]==]
 
 function test()
 	-- Upstream's tests against the staged package; then a signal reaches
-	-- its receiver.
+	-- its receiver. pytest-asyncio warns when its loop scope is not set, and
+	-- the project makes warnings errors.
 	sh.run(
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		cd "$SRC"
-		PYTHONPATH="$site" python3 -m pytest -p no:cacheprovider
+		PYTHONPATH="$site" python3 -m pytest -p no:cacheprovider \
+			-o asyncio_default_fixture_loop_scope=function
 		cd - >/dev/null
 		PYTHONPATH="$site" python3 -c "$CHECK"
 	]=],

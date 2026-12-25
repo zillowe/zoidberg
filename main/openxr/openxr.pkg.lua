@@ -52,6 +52,14 @@ metadata({
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
+	ci = {
+		-- The generated validation layer is one 5-million-line assembly:
+		-- the small runner's memory is not enough.
+		tags = {
+			["linux-amd64"] = "saas-linux-medium-amd64",
+			linux = "saas-linux-medium-amd64",
+		},
+	},
 	types = { "source" },
 	zoios = true,
 	-- On other systems the host's own package stands in for this

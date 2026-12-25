@@ -73,7 +73,10 @@ local src = "GSL-" .. version
 
 function build()
 	once.run("built", function()
-		cmake.configure(src, "build", { "-DGSL_TEST=ON" })
+		-- GoogleTest 1.17 needs C++17 (upstream's tests ask for C++14); and
+		-- a new compiler's warnings are no errors.
+		sh.run([[sed -i '/^ *-Werror$/d' "$SRC/tests/CMakeLists.txt"]], { SRC = src })
+		cmake.configure(src, "build", { "-DGSL_TEST=ON", "-DGSL_CXX_STANDARD=17" })
 		cmake.build("build")
 	end)
 end

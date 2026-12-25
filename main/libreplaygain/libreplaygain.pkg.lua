@@ -138,10 +138,10 @@ static Float_t l[44100], r[44100];
 int main(void) {
 	for (int i = 0; i < 44100; i++)
 		l[i] = r[i] = 10000 * sin(2 * M_PI * 1000 * i / 44100.0);
-	if (InitGainAnalysis(44100) != INIT_GAIN_ANALYSIS_OK)
+	if (gain_init_analysis(44100) != INIT_GAIN_ANALYSIS_OK)
 		return 1;
-	AnalyzeSamples(l, r, 44100, 2);
-	Float_t g = GetTitleGain();
+	gain_analyze_samples(l, r, 44100, 2);
+	Float_t g = gain_get_title();
 	return isfinite(g) && g != GAIN_NOT_ENOUGH_SAMPLES ? 0 : 1;
 }
 EOF2

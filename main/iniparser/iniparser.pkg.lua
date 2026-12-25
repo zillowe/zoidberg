@@ -156,7 +156,7 @@ int main(int argc, char **argv)
 	return ok ? 0 : 2;
 }
 EOF
-			cc -I"$SRC/src" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -liniparser
+			cc -I"$SRC/src" -Ibuild "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -l:libiniparser.so.4
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t" "$w/t.ini"
 			rm -rf "$w"
 		]],

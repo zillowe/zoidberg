@@ -153,7 +153,7 @@ with wave.open("t.wav", "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000)
     w.writeframes(b"".join(struct.pack("<h", int(8000 * math.sin(i / 10))) for i in range(48000)))
 EOF
-			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/elc3" t.wav t.lc3
+			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/elc3" -b 96000 t.wav t.lc3
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/dlc3" t.lc3 t.out.wav
 			test -s t.out.wav
 			rm t.wav t.lc3 t.out.wav

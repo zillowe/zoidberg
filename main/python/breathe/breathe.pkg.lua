@@ -68,6 +68,8 @@ dependencies({
 					"zoi:@core/python/flit-core",
 					"zoi:@core/python/installer",
 					"zoi:@core/python/jinja2",
+					-- the parser generator's script imports it
+					"zoi:@core/python/setuptools",
 				},
 			},
 		},

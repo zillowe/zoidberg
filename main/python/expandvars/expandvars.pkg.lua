@@ -82,11 +82,12 @@ end
 
 function test()
 	-- Upstream's tests (as Arch Linux's check()) against the staged module,
-	-- then defaults, nesting and the strict error.
+	-- then defaults, nesting and the strict error. Without upstream's pytest
+	-- options: they only measure coverage, in a form pytest 9 rejects.
 	sh.run(
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		(cd "$SRC" && PYTHONPATH="$site" python3 -m pytest -q -p no:cacheprovider tests)
+		(cd "$SRC" && PYTHONPATH="$site" python3 -m pytest -q -c /dev/null --rootdir=. -p no:cacheprovider tests)
 		ZOI_A=one PYTHONPATH="$site" python3 - "$VER" <<'PY'
 import sys
 from importlib.metadata import version

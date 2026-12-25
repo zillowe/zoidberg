@@ -49,7 +49,7 @@ metadata({
 	name = "gdk-pixbuf2",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Image loading library",
 	website = "https://gitlab.gnome.org/GNOME/gdk-pixbuf",
@@ -151,6 +151,12 @@ dependencies({
 				required = {
 					"zoi:@core/glib2:devel",
 					"zoi:@main/gdk-pixbuf2",
+					-- gdk-pixbuf-2.0.pc requires those of its loaders.
+					table.unpack(first_build and {
+						"zoi:@core/libjpeg-turbo",
+						"zoi:@core/libpng",
+						"zoi:@core/libtiff:dev",
+					} or {}),
 				},
 			},
 			docs = {},

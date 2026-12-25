@@ -121,7 +121,6 @@ function package(args)
 	local sub = (args and args.sub) or "main"
 
 	cmake.install("build")
-	files.remove({ "usr/share/doc" })
 	if sub == "main" then
 		files.remove(dev_files)
 	elseif sub == "dev" then

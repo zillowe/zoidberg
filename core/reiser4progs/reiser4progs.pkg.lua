@@ -107,9 +107,14 @@ end
 function build()
 	sh.run(
 		[[
+		# Its plugin interface declares functions without their parameters,
+		# which C23 (GCC's default since 15) takes for no parameters.
+		export CFLAGS="${CFLAGS:-} -std=gnu17"
 		cd "$SRC"
 		./configure --prefix=/usr --libdir=/usr/lib --sbindir=/usr/bin \
 			--disable-shared --enable-minimal --with-readline
+		# As libaal: configure takes an empty value on 64-bit systems.
+		find . -name Makefile -exec sed -Ei 's/-D_FILE_OFFSET_BITS=( |$)/-D_FILE_OFFSET_BITS=64\1/' {} +
 		make
 	]],
 		{ SRC = src }

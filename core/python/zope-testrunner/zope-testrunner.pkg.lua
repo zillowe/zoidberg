@@ -74,12 +74,21 @@ dependencies({
 			"zoi:@core/python/zope-interface",
 		},
 	},
+	-- What the runner imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/zope-exceptions",
+			"zoi:@core/python/zope-interface",
+		},
+	},
 })
 
 local src = "zope_testrunner-" .. version
 
 function build()
-	python.build(src)
+	-- (setuptools 82 and later build it too; the project asks for an older one.)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()

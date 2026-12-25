@@ -154,11 +154,15 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	-- Upstream's test suite takes an hour at its default level; as
 	-- Arch Linux, its quick level runs (the Makefile sets the level in
-	-- its command, so it is edited), once, with the libraries.
+	-- its command, so it is edited), once, with the libraries. Its output
+	-- goes to a file: it prints bytes that are not UTF-8, which Zoi stops at.
 	if sub == "libs" then
 		sh.run([[
 			sed -i 's/FLAC__TEST_LEVEL=1/FLAC__TEST_LEVEL=0/' "$SRC/test/Makefile"
-			make -C "$SRC" check
+			make -C "$SRC" check > flac-check.log 2>&1 || {
+				tail -n 150 flac-check.log | LC_ALL=C tr -cd '\11\12\40-\176' >&2
+				exit 1
+			}
 		]], { SRC = src })
 	end
 	local checks = {

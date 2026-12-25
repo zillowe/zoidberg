@@ -177,10 +177,16 @@ end
 function test()
 	-- Upstream's test suite, as Arch Linux's check() runs it (TERM=xterm,
 	-- serially); then the staged vim edits a file in Ex mode, without any
-	-- configuration.
+	-- configuration. As root (Zoidberg's CI), three tests are left out: two
+	-- expect files without write permission to be out of reach, one
+	-- modelines, which vim turns off for root.
 	cmd(
 		[[
+		if [ "$(id -u)" = 0 ]; then
+			export TEST_SKIP_PAT='Test_confirm_write_ro()\|Test_delete_rf()\|Test_tabpanel_no_modeline()'
+		fi
 		TERM=xterm make -C "vim-$VER" -j1 test
+		unset TEST_SKIP_PAT
 		V="$ROOT/usr/bin/vim"
 		"$V" --version | head -n 1 | grep -q 'VIM - Vi IMproved'
 		printf 'zoi one\nzoi two\n' > vim-test.txt

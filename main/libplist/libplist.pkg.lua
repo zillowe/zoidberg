@@ -10,7 +10,8 @@ local sha512 =
 
 -- Apple property list (binary, XML, JSON, OpenStep) library of the
 -- libimobiledevice project, as Arch Linux builds it: libplist and libplist++,
--- the plistutil tool and the Python bindings (Cython). Split into:
+-- the plistutil tool and the Python bindings (Cython), with a fix for
+-- dictionaries with str keys (patches/0001). Split into:
 --   main:   libplist-2.0.so.4, libplist++-2.0.so.4 and plistutil
 --   dev:    their headers, .so links and pkg-config files
 --   python: the plist Python module (optional in Arch Linux)
@@ -76,6 +77,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/make",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
 					"zoi:@core/python/cython",
@@ -110,6 +112,12 @@ dependencies({
 
 local src = "libplist-" .. version
 local dev_files = { "usr/include", "usr/lib/libplist-2.0.so", "usr/lib/libplist++-2.0.so", "usr/lib/pkgconfig" }
+
+function prepare()
+	once.run("prepared", function()
+		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-cython-encode-str-dictionary-keys.patch"]], { SRC = src })
+	end)
+end
 
 function build()
 	once.run("built", function()

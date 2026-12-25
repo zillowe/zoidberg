@@ -154,7 +154,7 @@ function test(args)
 		-- frames to an H.264 stream.
 		main = [[
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
-			"$ROOT/usr/bin/x264" --version | grep -qF "r${VER##*.}"
+			"$ROOT/usr/bin/x264" --version | grep -qF "$VER"
 			w="$(mktemp -d "$PWD/x264-test.XXXXXX")"
 			head -c 12288 /dev/zero | tr '\0' '\200' > "$w/in.yuv"
 			"$ROOT/usr/bin/x264" --input-res 64x64 --frames 2 -o "$w/out.264" "$w/in.yuv"

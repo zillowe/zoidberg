@@ -181,7 +181,7 @@ function test(args)
 			test -f "$ROOT/usr/include/kissfft/kiss_fftr.h"
 			test -L "$ROOT/usr/lib/libkissfft-float.so"
 			test -f "$ROOT/usr/lib/cmake/kissfft/kissfft-config.cmake"
-			test -f "$ROOT/usr/lib/cmake/kissfft/kissfft-float-targets.cmake"
+			test -f "$ROOT/usr/lib/cmake/kissfft/kissfft-float-shared-targets.cmake"
 			grep -q 'Cflags' "$ROOT/usr/lib/pkgconfig/kissfft-float.pc"
 		]],
 	}

@@ -60,11 +60,14 @@ metadata({
 	tags = { "c", "library", "networking", "virtualization" },
 	sources = {
 		{
-			url = "https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v"
-				.. version
-				.. "/libslirp-v"
-				.. version
-				.. ".tar.gz",
+			url = {
+				"https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v"
+					.. version
+					.. "/libslirp-v"
+					.. version
+					.. ".tar.gz",
+				"https://distfiles.alpinelinux.org/distfiles/edge/libslirp-v" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

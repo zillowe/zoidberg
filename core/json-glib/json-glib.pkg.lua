@@ -80,8 +80,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					-- The manual pages (xsltproc and the DocBook stylesheets).
-					"zoi:@core/docbook-xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					-- The API reference.
@@ -91,10 +89,11 @@ dependencies({
 					-- The GIR and typelib data.
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
-					"zoi:@core/libxslt",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
+					-- rst2man and rst2html5, for the manual pages.
+					"zoi:@core/python/docutils",
 				},
 			},
 		},

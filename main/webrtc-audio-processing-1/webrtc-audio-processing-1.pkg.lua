@@ -128,6 +128,12 @@ function prepare()
 			for p in "$PKGLUADIR"/patches/*.patch; do
 				patch -d "$SRC" -Np1 -i "$p"
 			done
+			# GCC 16's C++ headers no longer include <cstdint> for the many
+			# files that use its types without it; and the installed header.
+			sed -i "/^version_split = /i add_project_arguments('-include', 'cstdint', language : 'cpp')" "$SRC/meson.build"
+			grep -q "'-include', 'cstdint'" "$SRC/meson.build"
+			sed -i 's/^#include <stddef.h>  .*/&\n#include <stdint.h>/' "$SRC/webrtc/modules/audio_processing/include/audio_processing.h"
+			grep -q '<stdint.h>' "$SRC/webrtc/modules/audio_processing/include/audio_processing.h"
 		]], { SRC = src })
 	end)
 end

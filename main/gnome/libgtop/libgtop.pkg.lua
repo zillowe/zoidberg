@@ -184,8 +184,8 @@ int main(void) {
 	return 0;
 }
 EOF
-			cc -o gtop-test gtop-test.c -I"$SRC" -I"$SRC/include" -I"$SRC/glibtop" \
-				-L"$ROOT/usr/lib" -lgtop-2.0 $(pkg-config --cflags --libs glib-2.0)
+			cc -o gtop-test gtop-test.c -I"$SRC" -I"$SRC/include" -I"$SRC/sysdeps/linux" \
+				-L"$ROOT/usr/lib" -l:libgtop-2.0.so.11 $(pkg-config --cflags --libs glib-2.0)
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./gtop-test
 		]],
 		dev = [[
