@@ -1,0 +1,4 @@
+# Upstream's crate, which the recipe builds.
+[kache]
+source = "cratesio"
+cratesio = "kache"
