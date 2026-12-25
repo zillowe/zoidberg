@@ -1,0 +1,7 @@
+# Upstream releases (Codeberg tags of the Tenacity team's fork).
+[libid3tag]
+source = "gitea"
+host = "codeberg.org"
+gitea = "tenacityteam/libid3tag"
+use_max_tag = true
+include_regex = '^\d+\.\d+\.\d+$'

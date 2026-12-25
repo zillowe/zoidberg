@@ -1,15 +1,19 @@
 local version = ZOI.VERSION or "0.15.1"
+local cmake = REQUIRE("cmake")
+local sh = REQUIRE("sh")
 -- Upstream publishes no release tarball of its own, so this is GitHub's
 -- archive of the v0.15.1 tag (as Arch Linux and Alpine Linux use for their
 -- versions). No distribution had a hash for 0.15.1 yet: it was computed
 -- from a download when this recipe was written.
-local sha512 = "64a16aa06dec73ee259316bea5a130357a26dc9a23f251af75bd3107fd585bcc742e1bf7af62e2d59f66a38fbfbc751d0f63bbba4a57395769a653595e1ce8bf"
+local sha512 =
+	"64a16aa06dec73ee259316bea5a130357a26dc9a23f251af75bd3107fd585bcc742e1bf7af62e2d59f66a38fbfbc751d0f63bbba4a57395769a653595e1ce8bf"
 
+-- As Arch Linux builds it (0.14.0 there), with its unit tests (CMocka).
 metadata({
 	name = "libcbor",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "C library for parsing and generating CBOR, the general-purpose schema-less binary data format",
 	website = "https://github.com/PJK/libcbor",
@@ -55,6 +59,8 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/cmake",
+					-- the unit tests
+					"zoi:@core/cmocka",
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
 				},
@@ -68,49 +74,65 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "libcbor-" .. version
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD, except the unit tests: they
-	-- need CMocka, which Zoidberg lacks. The examples are not installed
-	-- and are not built either.
-	cmd(
-		[[
-		cmake -S "libcbor-$VER" -B build -G Ninja \
-			-DCMAKE_BUILD_TYPE=None \
-			-DCMAKE_INSTALL_PREFIX=/usr \
-			-DCMAKE_INSTALL_LIBDIR=lib \
-			-Wno-dev \
-			-DBUILD_SHARED_LIBS=ON \
-			-DWITH_EXAMPLES=OFF \
-			-DWITH_TESTS=OFF
-		cmake --build build
-	]],
-		opts
-	)
+	-- Arch Linux's options, with the unit tests. The examples are not
+	-- installed and are not built either.
+	cmake.configure(src, "build", {
+		"-Wno-dev",
+		"-DBUILD_SHARED_LIBS=ON",
+		"-DWITH_EXAMPLES=OFF",
+		"-DWITH_TESTS=ON",
+	})
+	cmake.build("build")
 end
 
 function package()
-	cmd([[DESTDIR="$ROOT" cmake --install build]], opts)
-
-	local src = "libcbor-" .. version
+	cmake.install("build")
 	zlicense(src .. "/LICENSE.md")
 	zdoc(src .. "/README.md")
 	zdoc(src .. "/CHANGELOG.md")
 end
 
 function test()
-	cmd(
-		[[
-		test -e "$ROOT/usr/lib/libcbor.so.0.15"
-		test -e "$ROOT/usr/lib/libcbor.so"
-		test -f "$ROOT/usr/include/cbor.h"
-		test -f "$ROOT/usr/lib/pkgconfig/libcbor.pc"
-		nm -D --defined-only "$ROOT/usr/lib/libcbor.so.0.15" | grep -qw cbor_load
-	]],
-		opts
-	)
+	-- Upstream's unit tests, as Arch Linux runs them; then a program built
+	-- against the staged library encodes a map and decodes it back.
+	cmake.test("build")
+	sh.run([[
+		w="$(mktemp -d "$PWD/libcbor-test.XXXXXX")"
+		cd "$w"
+		cat > t.c <<'C'
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <cbor.h>
+int main(void)
+{
+	cbor_item_t *m = cbor_new_definite_map(1);
+	cbor_map_add(m, (struct cbor_pair){
+		.key = cbor_move(cbor_build_string("zoi")),
+		.value = cbor_move(cbor_build_uint8(42)) });
+	unsigned char *buf;
+	size_t size;
+	size_t len = cbor_serialize_alloc(m, &buf, &size);
+	struct cbor_load_result r;
+	cbor_item_t *back = cbor_load(buf, len, &r);
+	if (!back || r.error.code != CBOR_ERR_NONE || cbor_map_size(back) != 1)
+		return 1;
+	struct cbor_pair *p = cbor_map_handle(back);
+	int ok = cbor_get_uint8(p[0].value) == 42 &&
+		memcmp(cbor_string_handle(p[0].key), "zoi", 3) == 0;
+	free(buf);
+	cbor_decref(&m);
+	cbor_decref(&back);
+	return ok ? 0 : 2;
+}
+C
+		gcc -I"$ROOT/usr/include" t.c -o t -L"$ROOT/usr/lib" -lcbor
+		LD_LIBRARY_PATH="$ROOT/usr/lib" ./t
+		cd - >/dev/null
+		rm -rf "$w"
+	]])
 	return true
 end

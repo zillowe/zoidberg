@@ -103,9 +103,17 @@ function package()
 end
 
 function test()
+	-- The tools need root and a file system with quotas to do anything;
+	-- this checks the version they report and that the set is complete
+	-- with its man pages (the headers belong to glibc).
 	cmd(
 		[[
-		test -x "$ROOT/usr/bin/quota"
+		"$ROOT/usr/bin/quota" -V 2>&1 | grep -qF "version $VER"
+		for t in quota quotacheck quotaon quotaoff edquota repquota setquota warnquota; do
+			test -x "$ROOT/usr/bin/$t" || { echo "missing $t" >&2; exit 1; }
+		done
+		test -f "$ROOT/usr/share/man/man1/quota.1"
+		test ! -e "$ROOT/usr/include"
 	]],
 		opts
 	)

@@ -1,0 +1,5 @@
+# Upstream releases (GNOME's download directory).
+[fonts-adwaita-fonts]
+source = "regex"
+url = "https://download.gnome.org/sources/adwaita-fonts/cache.json"
+regex = 'adwaita-fonts-(\d+\.\d+)\.tar\.xz'

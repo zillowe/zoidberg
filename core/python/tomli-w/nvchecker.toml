@@ -1,0 +1,4 @@
+[python-tomli-w]
+source = "github"
+github = "hukkin/tomli-w"
+use_max_tag = true

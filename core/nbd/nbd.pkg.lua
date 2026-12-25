@@ -11,15 +11,15 @@ local sha512 =
 -- attaches them as /dev/nbdN (mkparlex serve can boot the live system over
 -- NBD). As Arch Linux builds it: syslog support, Arch's fixes (patches/:
 -- the daemonize() rewrite reverted, and nbd-client's device and --help
--- parsing fixed), its unit, sysusers file and sample configuration. Rocky
--- Linux leaves it to EPEL. Without the manual pages, which need
--- docbook2man (the SGML tools are not packaged yet).
+-- parsing fixed), its unit, sysusers file, sample configuration and manual
+-- pages (DocBook 4.5 SGML through docbook2man). Rocky Linux leaves it to
+-- EPEL.
 
 metadata({
 	name = "nbd",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Network Block Device: export and attach block devices over the network",
 	website = "https://nbd.sourceforge.io/",
@@ -65,6 +65,10 @@ dependencies({
 					"zoi:@core/autoconf-archive",
 					"zoi:@core/automake",
 					"zoi:@core/bison",
+					-- the manual pages: docbook2man, the DocBook 4.5 DTD and
+					-- sgmlspl
+					"zoi:@core/docbook-sgml",
+					"zoi:@core/docbook-utils",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
@@ -72,6 +76,7 @@ dependencies({
 					"zoi:@core/libnl",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
+					"zoi:@core/perl/sgmls",
 					"zoi:@core/pkgconf",
 					"zoi:@core/zlib",
 				},
@@ -111,12 +116,15 @@ function prepare()
 end
 
 function build()
+	-- No central SGML catalog is registered (see sgml-common): jw, behind
+	-- docbook2man, then uses every catalog under /usr/share/sgml, which
+	-- finds the DocBook 4.5 DTD and the ISO entity sets.
 	once.run("built", function()
 		autotools.configure(src, {
 			"--sbindir=/usr/bin",
 			"--sysconfdir=/etc",
 			"--enable-syslog",
-			"--disable-manpages",
+			"--enable-manpages",
 		})
 		autotools.make(src)
 	end)
@@ -161,6 +169,10 @@ function test()
 		# not the status.
 		out="$("$ROOT/usr/bin/nbd-server" --version 2>&1)"
 		case "$out" in *"$VER"*) ;; *) echo "nbd-server --version: $out"; exit 1 ;; esac
+		for m in man1/nbd-server.1 man1/nbd-trdump.1 man1/nbd-trplay.1 \
+			man5/nbd-server.5 man5/nbdtab.5 man8/nbd-client.8; do
+			grep -q '^\.TH' "$ROOT/usr/share/man/$m"
+		done
 		out="$("$ROOT/usr/bin/nbd-client" --help 2>&1 || true)"
 		case "$out" in *Usage:*) ;; *) echo "nbd-client --help: $out"; exit 1 ;; esac
 	]],

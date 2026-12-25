@@ -145,6 +145,21 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/glab" --version]], opts)
+	-- The staged glab, with a home of its own (no GitLab needed), sets a
+	-- configuration value and reads it back.
+	cmd(
+		[=[
+		export HOME="$(mktemp -d "$PWD/glab-home.XXXXXX")" XDG_CONFIG_HOME=
+		G="$ROOT/usr/bin/glab"
+		"$G" --version | grep -qF "$VER"
+		# No update check (it would reach the network); the editor setting is
+		# read back without the variables that take precedence over it.
+		"$G" config set -g check_update false
+		"$G" config set -g editor zoi-editor
+		test "$(env -u EDITOR -u VISUAL -u GLAB_EDITOR "$G" config get -g editor)" = zoi-editor
+		rm -rf "$HOME"
+	]=],
+		opts
+	)
 	return true
 end

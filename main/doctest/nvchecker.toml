@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[doctest]
+source = "github"
+github = "doctest/doctest"
+use_latest_release = true
+prefix = "v"

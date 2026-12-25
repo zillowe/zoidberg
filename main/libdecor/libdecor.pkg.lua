@@ -1,0 +1,193 @@
+local version = ZOI.VERSION or "0.2.5"
+local files = REQUIRE("files")
+local meson = REQUIRE("meson")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+-- GitLab's archive of the 0.2.5 tag, pinned by hash; it matches Arch
+-- Linux's sha512sums (and Alpine Linux's). Upstream publishes no
+-- signature.
+local sha512 =
+	"c696ed38a80256e1db68fcc0fd8a8c18439c4a1c4bf4d7e4068a741b0e2642d99dc07ae92e209c15f2387ea9330f9b3281ab9114b5d8989e085165f3eae6abed"
+
+-- As Arch Linux: libdecor with its Cairo plugin (Pango titles, the cursor
+-- settings read over D-Bus) and its GTK 3 plugin, without the demo. Arch
+-- Linux ships both plugins in one package with GTK 3 optional; here the
+-- GTK plugin is the gtk sub-package, so programs using libdecor (SDL,
+-- mpv, mesa-utils) do not pull in GTK.
+
+-- First build: while true, the build goes without @main/gnome/gtk3 (no
+-- GTK plugin, -Dgtk=disabled: the gtk sub-package ships only the licence;
+-- the Cairo plugin is built as always). GTK 3 needs this package through
+-- its dependencies, a cycle among packages never published before.
+-- The dependencies only the full build has are wrapped in
+-- full_build_only(...), last in their lists. Set false after the first
+-- publish (history rewrite second pass).
+local first_build = true
+
+-- Its arguments, or nothing while first_build is true.
+local function full_build_only(...)
+	if first_build then
+		return
+	end
+	return ...
+end
+
+local gtk_files = { "usr/lib/libdecor/plugins-1/libdecor-gtk.so" }
+
+metadata({
+	name = "libdecor",
+	repo = "main",
+	version = version,
+	revision = "1",
+	debug = { sub_package = true },
+	description = "Client-side decorations library for Wayland clients",
+	website = "https://gitlab.freedesktop.org/libdecor/libdecor",
+	git = "https://gitlab.freedesktop.org/libdecor/libdecor",
+	license = "MIT",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "Jonas Ådahl and the libdecor contributors",
+		website = "https://gitlab.freedesktop.org/libdecor/libdecor",
+	},
+	sub_packages = { "main", "gtk" },
+	main_subs = { "main" },
+	sub_bins = {
+		main = {},
+		gtk = {},
+	},
+	sub_provides = {
+		main = { "libdecor-0.so" },
+		gtk = {},
+	},
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+	-- On other systems the host's own package stands in for this
+	-- one (scripts/gen-compat.py, from the published file lists).
+	sub_compat = {
+		main = {
+			libs = { "libdecor-0.so.0" },
+			hints = { dnf = "libdecor", pacman = "libdecor", apt = "libdecor-0-0" },
+		},
+	},
+	tags = { "c", "library", "wayland", "decorations", "gui" },
+	sources = {
+		{
+			url = "https://gitlab.freedesktop.org/libdecor/libdecor/-/archive/"
+				.. version
+				.. "/libdecor-"
+				.. version
+				.. ".tar.gz",
+			sha512 = sha512,
+		},
+	},
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"zoi:@core/dbus",
+					"zoi:@core/gcc",
+					"zoi:@core/meson",
+					"zoi:@core/ninja",
+					"zoi:@core/pkgconf",
+					"zoi:@core/wayland",
+					"zoi:@core/wayland-protocols",
+					"zoi:@main/cairo:dev",
+					"zoi:@main/pango:dev",
+					full_build_only("zoi:@main/gnome/gtk3:dev"),
+				},
+			},
+		},
+	},
+	runtime = {
+		sub_packages = {
+			main = {
+				required = {
+					"zoi:@core/dbus",
+					"zoi:@core/glibc",
+					"zoi:@core/wayland",
+					"zoi:@main/cairo",
+					"zoi:@main/pango",
+				},
+				optional = {
+					"zoi:@main/libdecor:gtk: decorations drawn by GTK 3",
+				},
+			},
+			gtk = {
+				required = {
+					"zoi:@core/glib2",
+					"zoi:@core/glibc",
+					"zoi:@core/wayland",
+					"zoi:@main/cairo",
+					"zoi:@main/libdecor",
+					full_build_only("zoi:@main/gnome/gtk3"),
+				},
+			},
+		},
+	},
+})
+
+local src = "libdecor-" .. version
+
+function build()
+	once.run("built", function()
+		meson.setup(src, "build", {
+			"-Ddemo=false",
+			"-Ddbus=enabled",
+			first_build and "-Dgtk=disabled" or "-Dgtk=enabled",
+		})
+		meson.compile("build")
+	end)
+end
+
+function package(args)
+	local sub = (args and args.sub) or "main"
+
+	meson.install("build")
+	-- The first build has no GTK plugin: main has nothing to remove, and
+	-- gtk keeps nothing but the licence.
+	if sub == "main" then
+		files.remove(first_build and {} or gtk_files)
+	elseif sub == "gtk" then
+		files.keep(first_build and {} or gtk_files)
+	end
+
+	zlicense(src .. "/LICENSE")
+end
+
+function test(args)
+	local sub = (args and args.sub) or "main"
+	local checks = {
+		-- Upstream's tests, then the staged library and Cairo plugin.
+		main = [[
+			meson test -C build --print-errorlogs
+			test -e "$ROOT/usr/lib/libdecor-0.so.0"
+			nm -D --defined-only "$ROOT/usr/lib/libdecor/plugins-1/libdecor-cairo.so" | grep -q ' libdecor_plugin_description$'
+			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libdecor-0)" = "$VER"
+		]],
+		gtk = [[
+			if [ "$FIRST_BUILD" = 0 ]; then
+				nm -D --defined-only "$ROOT/usr/lib/libdecor/plugins-1/libdecor-gtk.so" | grep -q ' libdecor_plugin_description$'
+				readelf -d "$ROOT/usr/lib/libdecor/plugins-1/libdecor-gtk.so" | grep -q 'libgtk-3.so'
+			else
+				test ! -e "$ROOT/usr/lib/libdecor/plugins-1/libdecor-gtk.so"
+			fi
+		]],
+	}
+	if checks[sub] then
+		sh.run(checks[sub], {
+			VER = version,
+			FIRST_BUILD = first_build and "1" or "0",
+		})
+	end
+	return true
+end

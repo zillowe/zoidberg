@@ -1,0 +1,5 @@
+[python-nihtest]
+source = "github"
+github = "nih-at/nihtest"
+use_latest_release = true
+prefix = "v"

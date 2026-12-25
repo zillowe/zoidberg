@@ -1,16 +1,21 @@
 local version = ZOI.VERSION or "1.30"
+local sh = REQUIRE("sh")
 -- The hash matches Gentoo's Manifest and Arch Linux's PKGBUILD (sha512).
-local sha512 = "b542ca20da2c0e9a87803b06db13026e036976f9cba18b94332fa8b97b2ac7062b0117dce768ab9c27094511911864d942b0490cfc13a32656cb405c74996227"
+local sha512 =
+	"b542ca20da2c0e9a87803b06db13026e036976f9cba18b94332fa8b97b2ac7062b0117dce768ab9c27094511911864d942b0490cfc13a32656cb405c74996227"
 -- Upstream signs releases (Antonio Diaz Diaz,
 -- 1D41C14B272A2219A739FA4F8FE99503132D7742, listed by Arch Linux), but with
 -- a DSA-1024 key, which Zoi's verifier (Sequoia's standard policy) rejects.
 -- The pinned hash is the trust anchor.
 
+-- As Arch Linux builds it, with upstream's checks. Rocky Linux does not
+-- ship ddrescue.
+
 metadata({
 	name = "ddrescue",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "GNU data recovery tool",
 	website = "https://www.gnu.org/software/ddrescue/ddrescue.html",
@@ -71,46 +76,37 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "ddrescue-" .. version
 
 function prepare()
-	cmd(
-		[[
-		tar --lzip -xf "ddrescue-$VER.tar.lz"
-	]],
-		opts
-	)
+	-- Zoi does not unpack lzip tarballs.
+	sh.run([[tar --lzip -xf "$SRC.tar.lz"]], { SRC = src })
 end
 
 function build()
-	-- As Arch Linux's PKGBUILD: the hand-written configure script only
-	-- takes the compiler flags as arguments.
-	cmd(
+	-- As Arch Linux: the hand-written configure script only takes the
+	-- build's flags as arguments.
+	sh.run(
 		[[
-		cd "ddrescue-$VER"
+		cd "$SRC"
 		./configure --prefix=/usr \
 			CPPFLAGS="${CPPFLAGS:-}" \
-			CXXFLAGS="${CXXFLAGS:--O2}" \
+			CXXFLAGS="${CXXFLAGS:-}" \
 			LDFLAGS="${LDFLAGS:-}"
-		make
-		make check
+		make -j"$(nproc)"
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
 function package()
-	cmd(
+	sh.run(
 		[[
-		make -C "ddrescue-$VER" DESTDIR="$ROOT" install install-man
+		make -C "$SRC" DESTDIR="$ROOT" install install-man
 		rm -f "$ROOT/usr/share/info/dir"
 	]],
-		opts
+		{ SRC = src }
 	)
-
-	local src = "ddrescue-" .. version
 	zlicense(src .. "/COPYING")
 	zdoc(src .. "/AUTHORS")
 	zdoc(src .. "/NEWS")
@@ -118,17 +114,23 @@ function package()
 end
 
 function test()
-	cmd(
+	-- Upstream's checks (rescues of test files with simulated errors);
+	-- then the staged ddrescue copies a file in two passes, resuming from
+	-- its map file, and ddrescuelog reports it all rescued.
+	sh.run([[make -C "$SRC" check]], { SRC = src })
+	sh.run(
 		[[
-		"$ROOT/usr/bin/ddrescue" --version | grep -F "$VER"
-		"$ROOT/usr/bin/ddrescuelog" --version
-		# Rescue a small file and check the copy.
-		head -c 65536 /dev/urandom > in.bin
-		"$ROOT/usr/bin/ddrescue" -q in.bin out.bin map.txt
-		cmp in.bin out.bin
-		rm -f in.bin out.bin map.txt
+		b="$ROOT/usr/bin"
+		"$b/ddrescue" --version | grep -F "$VER"
+		w="$(mktemp -d "$PWD/ddrescue-test.XXXXXX")"
+		head -c 262144 /dev/urandom > "$w/in.bin"
+		"$b/ddrescue" -q -s 131072 "$w/in.bin" "$w/out.bin" "$w/map"
+		"$b/ddrescue" -q "$w/in.bin" "$w/out.bin" "$w/map"
+		cmp "$w/in.bin" "$w/out.bin"
+		"$b/ddrescuelog" -D "$w/map"
+		rm -rf "$w"
 	]],
-		opts
+		{ VER = version }
 	)
 	return true
 end

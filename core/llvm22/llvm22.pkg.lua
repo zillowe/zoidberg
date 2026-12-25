@@ -1,11 +1,15 @@
 local version = ZOI.VERSION or "22.1.8"
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
 -- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD. The
--- release is also signed; the signature is verified below.
-local sha512 = "2615b20ba08534f83ab8ecc7b5ba43b5f1dfcf9cdb2534a32fcdbf0ccdd9a008b46276e45ef26ed9377f65b5e4ae89ea798f3863fd034484b5715140f3a7b35c"
+-- release is also signed; Zoi checks the signature.
+local sha512 =
+	"2615b20ba08534f83ab8ecc7b5ba43b5f1dfcf9cdb2534a32fcdbf0ccdd9a008b46276e45ef26ed9377f65b5e4ae89ea798f3863fd034484b5715140f3a7b35c"
 -- LLVM's release managers, who take turns signing releases; listed as
--- valid keys by Arch Linux.
+-- valid keys by Arch Linux (22.1.8 is Douglas Yung's). Tom Stellard's key
+-- (474E22316ABF4785A88C6E8EA2C794A986419D8A), with SHA-1-bound subkeys, is
+-- left out as in @core/llvm.
 local signing_keys = {
-	"474E22316ABF4785A88C6E8EA2C794A986419D8A", -- Tom Stellard
 	"D574BD5D1D0E98895E3BF90044F2485E45D59042", -- Tobias Hieta
 	"FFB3368980F3E6BB5737145A316C56D064CACBA5", -- Douglas Yung
 	"71046D1E9C6656BDD61171873E83BABF4A4F9E85", -- Cullen Rhodes
@@ -15,7 +19,7 @@ metadata({
 	name = "llvm22",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Compiler infrastructure (LLVM 22)",
 	website = "https://llvm.org/",
 	git = "https://github.com/llvm/llvm-project",
@@ -73,8 +77,21 @@ metadata({
 	-- LLVM 22 for software that needs it (Zig), as Arch Linux's llvm22,
 	-- llvm22-libs, clang22 and lld22, built here from one tree. Not built:
 	-- Arch's compiler-rt22, clang22's extra tools and its documentation.
+	-- zig uses all four.
 	sub_packages = { "main", "libs", "clang", "lld" },
 	main_subs = { "main" },
+	sources = {
+		{
+			url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-"
+				.. version
+				.. "/llvm-project-"
+				.. version
+				.. ".src.tar.xz",
+			sha512 = sha512,
+			sig = ".sig",
+			keys = signing_keys,
+		},
+	},
 })
 
 dependencies({
@@ -136,92 +153,66 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, SHA512 = sha512 } }
+local src = "llvm-project-" .. version .. ".src"
 
 function prepare()
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-prepared") then
-		return
-	end
-	local tarball = "llvm-project-" .. version .. ".src.tar.xz"
-	cmd(
-		[[
-		base="https://github.com/llvm/llvm-project/releases/download/llvmorg-$VER"
-		curl -sSfL --retry 3 --retry-all-errors "$base/llvm-project-$VER.src.tar.xz" -o "llvm-project-$VER.src.tar.xz"
-		curl -sSfL --retry 3 --retry-all-errors "$base/llvm-project-$VER.src.tar.xz.sig" -o "llvm-project-$VER.src.tar.xz.sig"
-		echo "$SHA512  llvm-project-$VER.src.tar.xz" | sha512sum -c -
-	]],
-		opts
-	)
-	local verified = false
-	for _, fpr in ipairs(signing_keys) do
-		local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. fpr .. ".asc"
-		if verifySignature(tarball, tarball .. ".sig", key) then
-			verified = true
-			break
-		end
-	end
-	if not verified then
-		error("bad upstream signature on " .. tarball)
-	end
 	-- Arch Linux's llvm22 fix and clang22 patches; the bundled
 	-- Findzstd.cmake removed, and lld's shared libraries (Arch's lld22 is
 	-- built with BUILD_SHARED_LIBS), which Zig links.
-	cmd(
-		[[
-		tar -xf "llvm-project-$VER.src.tar.xz"
-		cd "llvm-project-$VER.src"
-		for p in "$PKGLUADIR"/patches/*.patch; do
-			patch -Np1 -i "$p"
-		done
-		rm llvm/cmake/modules/Findzstd.cmake
-		sed -i 's/^  if(ARG_SHARED)$/  if(ARG_SHARED OR LLD_BUILD_SHARED)/' lld/cmake/modules/AddLLD.cmake
-		touch "$BUILD_DIR/.zoi-prepared"
-	]],
-		opts
-	)
+	once.run("prepared", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			for p in "$PKGLUADIR"/patches/*.patch; do
+				patch -Np1 -i "$p"
+			done
+			rm llvm/cmake/modules/Findzstd.cmake
+			sed -i 's/^  if(ARG_SHARED)$/  if(ARG_SHARED OR LLD_BUILD_SHARED)/' lld/cmake/modules/AddLLD.cmake
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function build()
-	if UTILS.FS.exists(BUILD_DIR .. "/.zoi-built") then
-		return
-	end
-	-- Arch Linux's options for llvm22, clang22 and lld22, in one build.
-	cmd(
-		[[
-		cd "llvm-project-$VER.src"
-		CFLAGS="${CFLAGS/-g /-g1 }"
-		CXXFLAGS="${CXXFLAGS/-g /-g1 }"
-		cmake -S llvm -B build -G Ninja \
-			-DCMAKE_BUILD_TYPE=Release \
-			-DCMAKE_INSTALL_PREFIX=/usr/lib/llvm22 \
-			-DCMAKE_SKIP_INSTALL_RPATH=ON \
-			-DLLVM_BINUTILS_INCDIR=/usr/include \
-			-DLLVM_BUILD_LLVM_DYLIB=ON \
-			-DLLVM_LINK_LLVM_DYLIB=ON \
-			-DLLVM_BUILD_TESTS=OFF \
-			-DLLVM_INCLUDE_TESTS=OFF \
-			-DLLVM_INCLUDE_BENCHMARKS=OFF \
-			-DLLVM_ENABLE_BINDINGS=OFF \
-			-DLLVM_ENABLE_CURL=ON \
-			-DLLVM_ENABLE_FFI=ON \
-			-DLLVM_ENABLE_RTTI=ON \
-			-DLLVM_ENABLE_PROJECTS='clang;lld' \
-			-DLLVM_HOST_TRIPLE=x86_64-pc-linux-gnu \
-			-DLLVM_INSTALL_UTILS=ON \
-			-DLLVM_USE_PERF=ON \
-			-DCLANG_DEFAULT_PIE_ON_LINUX=ON \
-			-DCLANG_LINK_CLANG_DYLIB=ON \
-			-DLLD_BUILD_SHARED=ON \
-			-DENABLE_LINKER_BUILD_ID=ON
-		ninja -C build
-		rm -rf "$BUILD_DIR/stage"
-		DESTDIR="$BUILD_DIR/stage" ninja -C build install
-		touch "$BUILD_DIR/.zoi-built"
-	]],
-		opts
-	)
+	-- Arch Linux's options for llvm22, clang22 and lld22, in one build,
+	-- installed once into stage/ for the sub-packages to split.
+	once.run("built", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			CFLAGS="${CFLAGS/-g /-g1 }"
+			CXXFLAGS="${CXXFLAGS/-g /-g1 }"
+			cmake -S llvm -B build -G Ninja \
+				-DCMAKE_BUILD_TYPE=Release \
+				-DCMAKE_INSTALL_PREFIX=/usr/lib/llvm22 \
+				-DCMAKE_SKIP_INSTALL_RPATH=ON \
+				-DLLVM_BINUTILS_INCDIR=/usr/include \
+				-DLLVM_BUILD_LLVM_DYLIB=ON \
+				-DLLVM_LINK_LLVM_DYLIB=ON \
+				-DLLVM_BUILD_TESTS=OFF \
+				-DLLVM_INCLUDE_TESTS=OFF \
+				-DLLVM_INCLUDE_BENCHMARKS=OFF \
+				-DLLVM_ENABLE_BINDINGS=OFF \
+				-DLLVM_ENABLE_CURL=ON \
+				-DLLVM_ENABLE_FFI=ON \
+				-DLLVM_ENABLE_RTTI=ON \
+				-DLLVM_ENABLE_PROJECTS='clang;lld' \
+				-DLLVM_HOST_TRIPLE=x86_64-pc-linux-gnu \
+				-DLLVM_INSTALL_UTILS=ON \
+				-DLLVM_USE_PERF=ON \
+				-DCLANG_DEFAULT_PIE_ON_LINUX=ON \
+				-DCLANG_LINK_CLANG_DYLIB=ON \
+				-DLLD_BUILD_SHARED=ON \
+				-DENABLE_LINKER_BUILD_ID=ON
+			ninja -C build
+			cd ..
+			rm -rf stage
+			DESTDIR="$PWD/stage" ninja -C "$SRC/build" install
+		]],
+			{ SRC = src }
+		)
+	end)
 end
 
 function package(args)
@@ -231,9 +222,9 @@ function package(args)
 	end
 	-- One install, split by path. The static component libraries are not
 	-- shipped, as Arch Linux's distribution components leave them out.
-	cmd(
+	sh.run(
 		[[
-		s="$BUILD_DIR/stage"
+		s="$PWD/stage"
 		p=usr/lib/llvm22
 		major="${VER%%.*}"
 		minor="${VER%.*}"
@@ -304,21 +295,58 @@ function package(args)
 				;;
 		esac
 	]],
-		{ check = true, env = { VER = version, SUB = sub } }
+		{ VER = version, SUB = sub }
 	)
-	local src = "llvm-project-" .. version .. ".src"
 	local license = { main = "llvm", libs = "llvm", clang = "clang", lld = "lld" }
 	zlicense(src .. "/" .. license[sub] .. "/LICENSE.TXT")
 end
 
 function test(args)
 	local sub = (args and args.sub) or "main"
+	if sub == "" then
+		sub = "main"
+	end
+	-- The staged programs, with the libraries of the other sub-packages
+	-- taken from the build tree. The full lit subsets run for @core/llvm,
+	-- built the same way from the same project.
 	local checks = {
-		main = [[test -x "$ROOT/usr/lib/llvm22/bin/llvm-config" && test -L "$ROOT/usr/bin/llvm-config-22"]],
-		libs = [[ls "$ROOT"/usr/lib/libLLVM.so.*]],
-		clang = [[test -x "$ROOT/usr/lib/llvm22/bin/clang" && ls "$ROOT"/usr/lib/libclang-cpp.so.*]],
-		lld = [[test -x "$ROOT/usr/lib/llvm22/bin/lld" && ls "$ROOT"/usr/lib/liblldELF.so.*]],
+		main = [[
+			test -L "$ROOT/usr/bin/llvm-config-22"
+			P="$ROOT/usr/lib/llvm22/bin"
+			"$P/llvm-config" --version | grep -qxF "$VER"
+			test "$("$P/llvm-config" --prefix)" = /usr/lib/llvm22
+			printf 'define i32 @f() {\n  ret i32 42\n}\n' > llvm22-t.ll
+			"$P/llc" -filetype=obj llvm22-t.ll -o llvm22-t.o
+			"$P/llvm-readelf" -h llvm22-t.o | grep -q 'X86-64'
+			rm -f llvm22-t.ll llvm22-t.o
+		]],
+		libs = [[
+			ls "$ROOT"/usr/lib/libLLVM.so.* >/dev/null
+			test -L "$ROOT/usr/lib/llvm22/lib/libLLVM.so.${VER%.*}"
+		]],
+		-- Zig drives clang and lld through their libraries; here the staged
+		-- clang compiles and runs a C program, linked by the build's lld.
+		clang = [[
+			C="$ROOT/usr/lib/llvm22/bin/clang"
+			"$C" --version | grep -qF "clang version $VER"
+			w="$(mktemp -d "$PWD/clang22-test.XXXXXX")"
+			printf '#include <stdio.h>\nint main(void) { puts("zoi"); return 0; }\n' > "$w/t.c"
+			"$C" -fuse-ld="$B/bin/ld.lld" "$w/t.c" -o "$w/t"
+			test "$("$w/t")" = zoi
+			rm -rf "$w"
+		]],
+		lld = [[
+			"$ROOT/usr/lib/llvm22/bin/ld.lld" --version | grep -qF "LLD $VER"
+			ls "$ROOT"/usr/lib/liblldELF.so.* >/dev/null
+			test -f "$ROOT/usr/lib/llvm22/lib/cmake/lld/LLDConfig.cmake"
+		]],
 	}
-	cmd(checks[sub ~= "" and sub or "main"], { check = true })
+	sh.run(
+		[[
+		B="$PWD/$SRC/build"
+		export LD_LIBRARY_PATH="$ROOT/usr/lib:$B/lib"
+		]] .. checks[sub],
+		{ SRC = src, VER = version }
+	)
 	return true
 end

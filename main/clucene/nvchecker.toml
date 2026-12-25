@@ -1,0 +1,5 @@
+# Upstream releases (SourceForge's clucene project).
+[clucene]
+source = "regex"
+url = "https://sourceforge.net/projects/clucene/files/clucene-core-unstable/2.3/"
+regex = 'clucene-core-([\d.]+)\.tar\.gz'

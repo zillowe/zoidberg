@@ -1,0 +1,7 @@
+# Upstream releases (git tags on Salsa).
+[iso-codes]
+source = "gitlab"
+host = "salsa.debian.org"
+gitlab = "iso-codes-team/iso-codes"
+use_max_tag = true
+prefix = "v"

@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[dragonbox]
+source = "github"
+github = "jk-jeon/dragonbox"
+use_max_tag = true

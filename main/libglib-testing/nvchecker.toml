@@ -1,0 +1,5 @@
+# Upstream releases (git tags).
+[libglib-testing]
+source = "git"
+git = "https://gitlab.gnome.org/pwithnall/libglib-testing.git"
+include_regex = '\d+\.\d+\.\d+'

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags, as v0.9.0).
+[numen]
+source = "github"
+github = "vicinaehq/numen"
+use_max_tag = true
+prefix = "v"

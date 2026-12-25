@@ -1,0 +1,5 @@
+# Upstream releases (the download directory).
+[desktop-file-utils]
+source = "regex"
+url = "https://www.freedesktop.org/software/desktop-file-utils/releases/"
+regex = 'desktop-file-utils-([\d.]+)\.tar\.xz'

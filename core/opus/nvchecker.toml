@@ -1,0 +1,5 @@
+# Upstream releases (Xiph.Org download directory).
+[opus]
+source = "regex"
+url = "https://downloads.xiph.org/releases/opus/"
+regex = 'opus-([\d.]+)\.tar\.gz'

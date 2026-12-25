@@ -1,0 +1,5 @@
+# Upstream releases (download directory).
+[xmlsec]
+source = "regex"
+url = "https://www.aleksey.com/xmlsec/download/"
+regex = 'xmlsec1-([\d.]+)\.tar\.gz'

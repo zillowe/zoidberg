@@ -141,6 +141,19 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/rg" --version]], opts)
+	-- The staged rg counts matches, reports them as JSON, and matches with
+	-- PCRE2.
+	cmd(
+		[=[
+		R="$ROOT/usr/bin/rg"
+		"$R" --version | grep -qF "ripgrep $VER"
+		printf 'zoi 1\nberg 2\nzoi 3\n' > rg-test.txt
+		test "$("$R" -c zoi rg-test.txt)" = 2
+		"$R" --json zoi rg-test.txt | grep -q '"type":"match"'
+		test "$("$R" -P -o '\d+$' rg-test.txt | tr '\n' ' ')" = '1 2 3 '
+		rm -f rg-test.txt
+	]=],
+		opts
+	)
 	return true
 end

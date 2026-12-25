@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "1.14.0"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "ad91c9b8ea82e1c639e2de0d7259094b502674a42e2993ec024bc9c4d52771c74afcb7be9f94c3800823cc153a36b61e544f22879fab6722d7dfd20716696168"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
@@ -56,39 +58,42 @@ dependencies({
 			"zoi:@core/python/setuptools",
 		},
 	},
+	-- What the package imports: Zoi installs the test group for test(), not
+	-- the runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/semantic-version",
+		},
+	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "setuptools_rust-" .. version } }
+local src = "setuptools_rust-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("setuptools_rust-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/setuptools_rust-"$VER".dist-info/METADATA
-	]],
-		opts
+	-- The packaged version, and a Rust extension described for setuptools
+	-- (its name and PyO3 binding).
+	sh.run(
+		[=[
+		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('setuptools-rust') == sys.argv[1], version('setuptools-rust')
+from setuptools_rust import Binding, RustExtension
+ext = RustExtension("zoi._native", "Cargo.toml", binding=Binding.PyO3)
+assert ext.name == "zoi._native" and ext.binding == Binding.PyO3
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

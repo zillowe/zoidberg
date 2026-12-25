@@ -10,7 +10,7 @@ metadata({
 	name = "whois",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Intelligent WHOIS client",
 	website = "https://github.com/rfc1036/whois",

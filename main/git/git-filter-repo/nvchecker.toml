@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[git-git-filter-repo]
+source = "github"
+github = "newren/git-filter-repo"
+use_latest_release = true
+prefix = "v"

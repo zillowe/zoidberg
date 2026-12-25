@@ -1,0 +1,7 @@
+# Upstream releases (GitHub).
+[capnproto]
+source = "github"
+github = "capnproto/capnproto"
+use_max_tag = true
+prefix = "v"
+include_regex = 'v[\d.]+'

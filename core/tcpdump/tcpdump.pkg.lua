@@ -82,7 +82,8 @@ local opts = { check = true, env = { VER = version } }
 
 function build()
 	-- As Arch Linux's PKGBUILD (CMake; libcap-ng privilege dropping and
-	-- OpenSSL for ESP decryption are found automatically), with its check().
+	-- OpenSSL for ESP decryption are found automatically); its check() runs
+	-- in test().
 	cmd(
 		[[
 		cmake \
@@ -92,7 +93,6 @@ function build()
 			-B build \
 			-S "tcpdump-$VER"
 		cmake --build build --verbose
-		make VERBOSE=1 check -C build
 	]],
 		opts
 	)
@@ -120,6 +120,7 @@ end
 function test()
 	cmd(
 		[[
+		make VERBOSE=1 check -C build
 		"$ROOT/usr/bin/tcpdump" --version
 		"$ROOT/usr/bin/tcpdump" --version | grep -qF "tcpdump version $VER"
 		# Reads one of the upstream test captures (no capture privileges needed).

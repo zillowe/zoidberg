@@ -124,6 +124,15 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/htop" --version | grep -q "htop $VER"]], opts)
+	-- htop is interactive; the staged htop reports its version, and its man
+	-- page and desktop entry are installed.
+	cmd(
+		[=[
+		"$ROOT/usr/bin/htop" --version | grep -q "htop $VER"
+		test -f "$ROOT/usr/share/man/man1/htop.1"
+		test -f "$ROOT/usr/share/applications/htop.desktop"
+	]=],
+		opts
+	)
 	return true
 end

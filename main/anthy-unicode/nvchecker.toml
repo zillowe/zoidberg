@@ -1,0 +1,5 @@
+# Upstream releases (GitHub, as 1.0.0.20260213).
+[anthy-unicode]
+source = "github"
+github = "fujiwarat/anthy-unicode"
+use_latest_release = true

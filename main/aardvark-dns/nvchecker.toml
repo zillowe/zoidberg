@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[aardvark-dns]
+source = "github"
+github = "containers/aardvark-dns"
+use_latest_release = true
+prefix = "v"

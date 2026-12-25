@@ -7,7 +7,7 @@ metadata({
 	name = "text-wrapi18n",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Line wrapping module with support for multibyte, fullwidth, and combining characters and languages without whitespaces between words",
 	website = "https://metacpan.org/dist/Text-WrapI18N",
 	license = "GPL-1.0-or-later OR Artistic-1.0-Perl",

@@ -7,7 +7,7 @@ metadata({
 	name = "mpack",
 	repo = "core/lua51",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Simple implementation of msgpack in C Lua 5.1",
 	website = "https://github.com/libmpack/libmpack-lua",

@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-distro]
+source = "pypi"
+pypi = "distro"

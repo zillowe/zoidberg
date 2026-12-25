@@ -1,0 +1,7 @@
+# Upstream releases (GitHub mirror's tags vX.Y.Z).
+[svt-av1]
+source = "github"
+github = "AOMediaCodec/SVT-AV1"
+use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"

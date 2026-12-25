@@ -14,7 +14,7 @@ metadata({
 	name = "usb_modeswitch",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Mode switching tool for USB devices with multiple modes (modems that show up as storage)",
 	website = "https://www.draisberghof.de/usb_modeswitch/",

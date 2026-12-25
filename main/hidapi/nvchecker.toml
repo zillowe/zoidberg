@@ -1,0 +1,7 @@
+# Upstream releases (GitHub tags).
+[hidapi]
+source = "github"
+github = "libusb/hidapi"
+use_max_tag = true
+prefix = "hidapi-"
+include_regex = '^hidapi-\d+\.\d+\.\d+$'

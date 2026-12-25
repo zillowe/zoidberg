@@ -1,0 +1,7 @@
+# Upstream releases (MariaDB's Galera tags, as mariadb-26.4.29; the
+# tarball appears in archive.mariadb.org with the next server releases).
+[galera]
+source = "git"
+git = "https://github.com/MariaDB/galera.git"
+include_regex = 'mariadb-26\.\d+\.\d+'
+prefix = "mariadb-"

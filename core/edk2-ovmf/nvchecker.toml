@@ -1,0 +1,7 @@
+# Upstream releases (edk2-stableYYYYMM tags).
+[edk2-ovmf]
+source = "github"
+github = "tianocore/edk2"
+use_max_tag = true
+prefix = "edk2-stable"
+include_regex = 'edk2-stable\d{6}'

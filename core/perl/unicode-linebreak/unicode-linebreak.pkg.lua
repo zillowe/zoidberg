@@ -7,7 +7,7 @@ metadata({
 	name = "unicode-linebreak",
 	repo = "core/perl",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "UAX #14 Unicode Line Breaking Algorithm",
 	website = "https://metacpan.org/dist/Unicode-LineBreak",

@@ -1,0 +1,5 @@
+[google-benchmark]
+source = "github"
+github = "google/benchmark"
+use_latest_release = true
+prefix = "v"

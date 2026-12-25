@@ -1,0 +1,6 @@
+# Upstream releases (GitHub, tags as v1.16).
+[pugixml]
+source = "github"
+github = "zeux/pugixml"
+use_latest_release = true
+prefix = "v"

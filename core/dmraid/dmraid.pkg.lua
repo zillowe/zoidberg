@@ -1,16 +1,21 @@
 -- Arch Linux's version 1.0.0.rc16.3 is upstream's release 1.0.0.rc16-3.
 local version = ZOI.VERSION or "1.0.0.rc16.3"
+local sh = REQUIRE("sh")
 local upstream_ver = string.gsub(version, "%.(%d+)$", "-%1")
 local sha512 =
 	"7c45e5117adc52fc2094b1b2bad4f4c518a46317a2196611966d72085ba3587c4ac8d1080f9d934888c01788f2b2d3d621c6f0d3e2a023c0fb1f9f3fa7fc127e"
 -- Upstream publishes no signature; the release tarball, as Arch Linux uses
 -- it, is pinned by hash. The hash matches Gentoo's Manifest (sha512).
 
+-- As Arch Linux builds it: its patch, mkinitcpio hook, tmpfiles entry and
+-- systemd unit (files/ and patches/, matching Arch's sha256sums). Upstream
+-- has no test suite. Rocky Linux 10 no longer ships dmraid.
+
 metadata({
 	name = "dmraid",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Device mapper RAID interface",
 	website = "https://people.redhat.com/~heinzm/sw/dmraid/",
@@ -73,38 +78,39 @@ dependencies({
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = upstream_ver } }
+local src = "dmraid/" .. upstream_ver .. "/dmraid"
 
 function prepare()
-	-- The tarball unpacks to dmraid/<version>/dmraid.
-	cmd(
+	-- The tarball unpacks to dmraid/<version>/dmraid. Arch Linux's patch:
+	-- constant format strings for syslog().
+	sh.run(
 		[[
-		# Arch Linux's patch: constant format strings for syslog().
-		cd "dmraid/$VER/dmraid"
+		cd "$SRC"
 		patch -Np1 -i "$PKGLUADIR/patches/dmraid-format-security.patch"
 		autoreconf -fvi
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD (the 2010 sources predate C23).
-	cmd(
+	-- Arch Linux's options, as gnu17 (the 2010 sources predate C23), built
+	-- serially (the Makefiles' dependencies are incomplete).
+	sh.run(
 		[[
-		cd "dmraid/$VER/dmraid"
+		cd "$SRC"
 		export CFLAGS="${CFLAGS:-} -std=gnu17"
 		./configure --enable-led --enable-intel_led
 		make -j1
 	]],
-		opts
+		{ SRC = src }
 	)
 end
 
 function package()
-	cmd(
+	sh.run(
 		[[
-		cd "dmraid/$VER/dmraid"
+		cd "$SRC"
 		make DESTDIR="$ROOT" sbindir=/usr/bin prefix=/usr libdir=/usr/lib \
 			mandir=/usr/share/man includedir=/usr/include install
 
@@ -112,19 +118,17 @@ function package()
 		install -Dm644 "$files/dmraid_install" "$ROOT/usr/lib/initcpio/install/dmraid"
 		install -Dm644 "$files/dmraid_hook" "$ROOT/usr/lib/initcpio/hooks/dmraid"
 		install -Dm644 "$files/dmraid_tmpfiles" "$ROOT/usr/lib/tmpfiles.d/dmraid.conf"
+		install -Dm644 "$files/dmraid.service" "$ROOT/usr/lib/systemd/system/dmraid.service"
 
 		# As Arch Linux: the headers and static library are installed
 		# executable.
 		chmod 644 "$ROOT"/usr/include/dmraid/* "$ROOT/usr/lib/libdmraid.a"
-
-		install -Dm644 "$files/dmraid.service" "$ROOT/usr/lib/systemd/system/dmraid.service"
 	]],
-		opts
+		{ SRC = src }
 	)
 
 	-- Arch Linux's dmraid.install only prints a notice for upgrades from
 	-- releases before 1.0.0.rc15, which never existed in Zoidberg.
-	local src = "dmraid/" .. upstream_ver .. "/dmraid"
 	zlicense(src .. "/LICENSE")
 	zlicense(src .. "/LICENSE_GPL")
 	zlicense(src .. "/LICENSE_LGPL")
@@ -132,13 +136,15 @@ end
 
 function test()
 	-- dmraid asks the kernel's device mapper for its version even for
-	-- --version, which a build sandbox may not have.
-	cmd(
-		[[
+	-- --version, which a build sandbox may not have: the staged files, and
+	-- that the program links (its libraries resolve).
+	sh.run([[
 		test -x "$ROOT/usr/bin/dmraid"
 		test -f "$ROOT/usr/include/dmraid/dmraid.h"
-	]],
-		opts
-	)
+		test -f "$ROOT/usr/share/man/man8/dmraid.8"
+		test -f "$ROOT/usr/lib/systemd/system/dmraid.service"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" ldd "$ROOT/usr/bin/dmraid" > dmraid.ldd
+		if grep -q 'not found' dmraid.ldd; then cat dmraid.ldd >&2; exit 1; fi
+	]])
 	return true
 end

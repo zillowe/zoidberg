@@ -1,0 +1,4 @@
+# wkg, the command line tool of wasm-pkg-tools (its crate on crates.io).
+[rust-wasm-pkg-tools]
+source = "cratesio"
+cratesio = "wkg"

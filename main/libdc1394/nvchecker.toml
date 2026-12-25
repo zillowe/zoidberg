@@ -1,0 +1,4 @@
+# Upstream releases (SourceForge).
+[libdc1394]
+source = "sourceforge"
+sourceforge = "libdc1394"

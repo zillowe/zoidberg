@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "1.14.2"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "337d714de53d3168e788266d8df3305e811fe4da4072e8a18ac1ae58b97190b0309b8fa32163b456702c8215d8a6381cddde2ab9f92f06b1f7ccbccd5c957109"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256 and Gentoo's Manifest.
@@ -62,44 +64,46 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version, TOP = "shtab-" .. version } }
+local src = "shtab-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m build --wheel --no-isolation --skip-dependency-check
-	]],
-		opts
-	)
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()
-	cmd(
-		[[
-		cd "$TOP"
-		python -m installer --destdir="$ROOT" dist/*.whl
-		# As Arch Linux: shtab's own completions.
+	python.install(src)
+	-- As Arch Linux: shtab's own completions.
+	sh.run([[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		install -d "$ROOT/usr/share/bash-completion/completions" "$ROOT/usr/share/zsh/site-functions"
 		PYTHONPATH="$site" python -m shtab --print-own-completion bash > "$ROOT/usr/share/bash-completion/completions/shtab"
 		PYTHONPATH="$site" python -m shtab --print-own-completion zsh > "$ROOT/usr/share/zsh/site-functions/_shtab"
-	]],
-		opts
-	)
-	zlicense("shtab-" .. version .. "/LICENCE")
+	]])
+	zlicense(src .. "/LICENCE")
 end
 
 function test()
-	cmd(
-		[[
-		ls "$ROOT"/usr/lib/python3*/site-packages/shtab-"$VER".dist-info/METADATA
+	-- The packaged version, its own completions installed, and a completion
+	-- script generated for an argparse parser.
+	sh.run(
+		[=[
+		test -s "$ROOT/usr/share/bash-completion/completions/shtab"
+		test -s "$ROOT/usr/share/zsh/site-functions/_shtab"
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import shtab"
-	]],
-		opts
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('shtab') == sys.argv[1], version('shtab')
+import argparse
+import shtab
+p = argparse.ArgumentParser(prog="zoitool")
+p.add_argument("--verbose", action="store_true")
+p.add_argument("file")
+out = shtab.complete(p, shell="bash")
+assert "zoitool" in out and "--verbose" in out
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

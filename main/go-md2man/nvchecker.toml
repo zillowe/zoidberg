@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[go-md2man]
+source = "github"
+github = "cpuguy83/go-md2man"
+use_max_tag = true
+prefix = "v"

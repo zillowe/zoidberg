@@ -1,0 +1,5 @@
+# Upstream releases (the download page).
+[lzop]
+source = "regex"
+url = "https://www.lzop.org/download/"
+regex = 'lzop-([\d.]+)\.tar\.gz'

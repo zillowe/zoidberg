@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[yoga]
+source = "github"
+github = "facebook/yoga"
+use_latest_release = true
+prefix = "v"

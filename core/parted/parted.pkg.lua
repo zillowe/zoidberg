@@ -8,7 +8,7 @@ metadata({
 	name = "parted",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A program for creating, destroying, resizing, checking and copying partitions",
 	website = "https://www.gnu.org/software/parted/",

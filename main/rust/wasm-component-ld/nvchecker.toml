@@ -1,0 +1,3 @@
+[rust-wasm-component-ld]
+source = "cratesio"
+cratesio = "wasm-component-ld"

@@ -1,4 +1,6 @@
 local version = ZOI.VERSION or "2024.8.26"
+local python = REQUIRE("python")
+local sh = REQUIRE("sh")
 local sha512 = "62781f2ab84040a13304ce550dd1e943991df152c5f2951281906e837b1659694051a074ff49cd08d5d508e9b70009b56418a4237511c4464c4eba9bda4bccf7"
 -- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest, and
 -- the file matches the sha256 published by PyPI.
@@ -58,38 +60,38 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "pefile-" .. version
 
 function build()
-	cmd(
-		[[
-		cd "pefile-$VER"
-		python -m build --wheel --no-isolation
-	]],
-		opts
-	)
+	python.build(src)
 end
 
 function package()
-	cmd(
-		[[
-		cd "pefile-$VER"
-		python -m installer --destdir="$ROOT" dist/*.whl
-	]],
-		opts
-	)
-	zlicense("pefile-" .. version .. "/LICENSE")
+	python.install(src)
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
-	cmd(
-		[[
+	-- The packaged version, its machine type table, and data that is not a PE
+	-- file rejected.
+	sh.run(
+		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		PYTHONPATH="$site" python3 -c "import pefile"
-	]],
-		{ check = true }
+		PYTHONPATH="$site" python3 - "$VER" <<'PY'
+import sys
+from importlib.metadata import version
+assert version('pefile') == sys.argv[1], version('pefile')
+import pefile
+assert pefile.MACHINE_TYPE["IMAGE_FILE_MACHINE_AMD64"] == 0x8664
+try:
+    pefile.PE(data=b"MZ" + b"\0" * 62)
+except pefile.PEFormatError:
+    pass
+else:
+    raise AssertionError("not a PE file, but accepted")
+PY
+	]=],
+		{ VER = version }
 	)
 	return true
 end

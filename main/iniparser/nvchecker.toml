@@ -1,0 +1,6 @@
+# Upstream releases (tags as v4.3.2; the GitHub mirror Arch Linux uses).
+[iniparser]
+source = "github"
+github = "ndevilla/iniparser"
+use_max_tag = true
+prefix = "v"

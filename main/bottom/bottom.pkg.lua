@@ -143,6 +143,15 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/btm" --version]], opts)
+	-- bottom is interactive; the staged btm reports its version, and the man
+	-- page and bash completion its build generated are there.
+	cmd(
+		[=[
+		"$ROOT/usr/bin/btm" --version | grep -qF "bottom $VER"
+		test -s "bottom-$VER/target/tmp/bottom/manpage/btm.1"
+		test -s "bottom-$VER/gen/btm"
+	]=],
+		opts
+	)
 	return true
 end

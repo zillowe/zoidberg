@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases, as 0.10.3).
+[rinutils]
+source = "github"
+github = "shlomif/rinutils"
+use_latest_release = true

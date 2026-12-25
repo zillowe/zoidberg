@@ -5,11 +5,17 @@ local sha512 = "79403f594636e5d703817ceec59e5155940cd4734746ef793ef3bdabd100d001
 -- was valid and still verifies.
 local signing_key = "7845120B07CBD8D6ECE5FF2B2A1743EDA91A35B6"
 
+-- As Arch Linux builds it (HTTPS through GnuTLS, IRI, the public suffix
+-- list), plus, beyond Arch Linux, asynchronous DNS lookups with c-ares
+-- (--with-cares). Upstream's tests run as Arch Linux runs them (make check:
+-- the Perl suite, with HTTP::Daemon and IO::Socket::SSL, and the Python
+-- one, against local servers).
+
 metadata({
 	name = "wget",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "8",
 	debug = { sub_package = true },
 	description = "Network utility to retrieve files from the web",
 	website = "https://www.gnu.org/software/wget/",
@@ -48,6 +54,8 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- Asynchronous DNS lookups (--with-cares).
+					"zoi:@core/c-ares",
 					"zoi:@core/curl",
 					"zoi:@core/texinfo",
 					"zoi:@core/gcc",
@@ -68,6 +76,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
+			"zoi:@core/c-ares",
 			"zoi:@core/ca-certificates",
 			"zoi:@core/glibc",
 			"zoi:@core/gnutls",
@@ -77,6 +86,14 @@ dependencies({
 			"zoi:@core/pcre2",
 			"zoi:@core/util-linux:libs",
 			"zoi:@core/zlib",
+		},
+	},
+	test = {
+		required = {
+			"zoi:@core/perl",
+			"zoi:@core/perl/http-daemon",
+			"zoi:@core/perl/io-socket-ssl",
+			"zoi:@core/python",
 		},
 	},
 })
@@ -139,7 +156,7 @@ function build()
 			--enable-pcre2 \
 			--disable-pcre \
 			--without-metalink \
-			--without-cares \
+			--with-cares \
 			gl_cv_func_posix_spawn_file_actions_addchdir=yes
 
 		make -j"$(nproc)"
@@ -165,11 +182,23 @@ function package()
 end
 
 function test()
+	-- Upstream's tests (as Arch Linux's check()); then the staged wget
+	-- reports the features it is built with (as Arch Linux: HTTPS through
+	-- GnuTLS, IRI, the public suffix list; and c-ares, linked).
 	cmd(
 		[[
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/wget" --version
+		if ! make -C "wget-$VER" check; then
+			cat "wget-$VER"/tests/test-suite.log "wget-$VER"/testenv/test-suite.log 2>/dev/null
+			exit 1
+		fi
+		out="$(LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/wget" --version)"
+		printf '%s\n' "$out" | grep -qF "GNU Wget $VER"
+		readelf -d "$ROOT/usr/bin/wget" | grep -q 'libcares'
+		for f in +https +ssl/gnutls +iri +psl +cares; do
+			printf '%s\n' "$out" | grep -qF -- "$f" || { echo "wget without $f" >&2; exit 1; }
+		done
 	]],
-		{ check = true }
+		opts
 	)
 	return true
 end

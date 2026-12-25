@@ -1,0 +1,5 @@
+# Upstream has published only betas of 1.0.0 so far.
+[python-sphinx-basic-ng]
+source = "pypi"
+pypi = "sphinx-basic-ng"
+use_pre_release = true

@@ -1,0 +1,5 @@
+# Upstream releases (VideoLAN's download directory).
+[libdvdnav]
+source = "regex"
+url = "https://download.videolan.org/pub/videolan/libdvdnav/"
+regex = '(\d+\.\d+\.\d+)/'

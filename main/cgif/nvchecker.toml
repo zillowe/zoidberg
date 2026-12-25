@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[cgif]
+source = "github"
+github = "dloebl/cgif"
+use_max_tag = true
+prefix = "v"

@@ -1,0 +1,5 @@
+# The repository has no releases: its latest commit on main.
+[cpuinfo]
+source = "git"
+git = "https://github.com/pytorch/cpuinfo.git"
+use_commit = true

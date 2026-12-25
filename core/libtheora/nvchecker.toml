@@ -1,0 +1,5 @@
+# Upstream releases (Xiph.Org download directory).
+[libtheora]
+source = "regex"
+url = "https://downloads.xiph.org/releases/theora/"
+regex = 'libtheora-([\d.]+)\.tar\.gz'

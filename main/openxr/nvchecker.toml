@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[openxr]
+source = "github"
+github = "KhronosGroup/OpenXR-SDK-Source"
+use_latest_release = true
+prefix = "release-"

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[qpdf]
+source = "github"
+github = "qpdf/qpdf"
+use_latest_release = true
+prefix = "v"

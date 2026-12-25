@@ -139,6 +139,17 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/lazygit" --version]], opts)
+	-- lazygit is interactive; the staged lazygit reports its version and
+	-- prints its default configuration.
+	cmd(
+		[=[
+		export HOME="$(mktemp -d "$PWD/lazygit-home.XXXXXX")"
+		L="$ROOT/usr/bin/lazygit"
+		"$L" --version | grep -qF "version=$VER"
+		"$L" --config | grep -q '^gui:'
+		rm -rf "$HOME"
+	]=],
+		opts
+	)
 	return true
 end

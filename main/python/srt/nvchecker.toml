@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-srt]
+source = "pypi"
+pypi = "srt"

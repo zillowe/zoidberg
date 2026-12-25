@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libusb-compat]
+source = "github"
+github = "libusb/libusb-compat-0.1"
+use_latest_release = true
+prefix = "v"

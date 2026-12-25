@@ -1,0 +1,5 @@
+# Upstream releases (kernel.org's download directory).
+[dtc]
+source = "regex"
+url = "https://kernel.org/pub/software/utils/dtc/"
+regex = 'dtc-([\d.]+)\.tar\.xz'

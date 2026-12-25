@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[liblc3]
+source = "github"
+github = "google/liblc3"
+use_latest_release = true
+prefix = "v"
