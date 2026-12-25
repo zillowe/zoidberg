@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[openimagedenoise]
+source = "github"
+github = "RenderKit/oidn"
+use_latest_release = true
+prefix = "v"

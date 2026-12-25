@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[ispc]
+source = "github"
+github = "ispc/ispc"
+use_latest_release = true
+prefix = "v"

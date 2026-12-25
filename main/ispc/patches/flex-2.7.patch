@@ -1,0 +1,62 @@
+--- a/src/lex.ll
++++ b/src/lex.ll
+@@ -1130,3 +1130,10 @@
+     else
+         return TOKEN_IDENTIFIER;
+ }
++
++/* Wrappers that hide the flex buffer type, which changed in flex 2.7. */
++void *ispc_yy_scan_string(const char *str) { return yy_scan_string(str); }
++
++void ispc_yy_switch_to_file(FILE *f, int size) { yy_switch_to_buffer(yy_create_buffer(f, size)); }
++
++void ispc_yy_delete_buffer(void *b) { yy_delete_buffer(static_cast<decltype(yy_scan_string(""))>(b)); }
+--- a/src/module.cpp
++++ b/src/module.cpp
+@@ -346,10 +346,7 @@
+ 
+ extern FILE *yyin;
+ extern int yyparse();
+-typedef struct yy_buffer_state *YY_BUFFER_STATE;
+-extern void yy_switch_to_buffer(YY_BUFFER_STATE);
+-extern YY_BUFFER_STATE yy_create_buffer(FILE *, int);
+-extern void yy_delete_buffer(YY_BUFFER_STATE);
++extern void ispc_yy_switch_to_file(FILE *, int);
+ extern void ParserInit();
+ 
+ int Module::parse() {
+@@ -365,7 +362,7 @@
+         }
+     }
+     yyin = f;
+-    yy_switch_to_buffer(yy_create_buffer(yyin, 4096));
++    ispc_yy_switch_to_file(yyin, 4096);
+     yyparse();
+     fclose(f);
+ 
+--- a/src/preprocessor.cpp
++++ b/src/preprocessor.cpp
+@@ -71,9 +71,8 @@
+ using namespace ispc;
+ 
+ extern int yyparse();
+-typedef struct yy_buffer_state *YY_BUFFER_STATE;
+-extern YY_BUFFER_STATE yy_scan_string(const char *);
+-extern void yy_delete_buffer(YY_BUFFER_STATE);
++extern void *ispc_yy_scan_string(const char *);
++extern void ispc_yy_delete_buffer(void *);
+ 
+ static void lInitializeSourceManager(clang::FrontendInputFile &input, clang::DiagnosticsEngine &diag,
+                                      clang::FileManager &fileMgr, clang::SourceManager &srcMgr) {
+@@ -633,9 +632,9 @@
+ 
+ /** Helper function to parse internal CPP buffer. **/
+ static void lParseCPPBuffer(std::unique_ptr<CPPBuffer> &bufferCPP) {
+-    YY_BUFFER_STATE strbuf = yy_scan_string(bufferCPP->str.c_str());
++    void *strbuf = ispc_yy_scan_string(bufferCPP->str.c_str());
+     yyparse();
+-    yy_delete_buffer(strbuf);
++    ispc_yy_delete_buffer(strbuf);
+ }
+ 
+ /** Helper function to clean internal CPP buffer. **/
