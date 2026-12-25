@@ -2085,6 +2085,13 @@
         ]
       }
     },
+    "@core/dtc": {
+      "version": "1.7.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/duktape": {
       "version": "2.7.0-1",
       "subs": {
@@ -2506,6 +2513,17 @@
         "": [
           "find.1",
           "xargs.1"
+        ]
+      }
+    },
+    "@core/flac": {
+      "version": "1.5.0-1",
+      "subs": {
+        "dev": [],
+        "libs": [],
+        "main": [
+          "flac.1",
+          "metaflac.1"
         ]
       }
     },
@@ -5688,6 +5706,13 @@
       "version": "0.18-2",
       "subs": {
         "": []
+      }
+    },
+    "@core/highway": {
+      "version": "1.4.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@core/hwdata": {
@@ -30521,6 +30546,12 @@
         "": []
       }
     },
+    "@core/python/blinker": {
+      "version": "1.9.0-2",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/build": {
       "version": "1.6.1-1",
       "subs": {
@@ -31874,6 +31905,17 @@
         "": [
           "history.3",
           "readline.3"
+        ]
+      }
+    },
+    "@core/reiser4progs": {
+      "version": "1.2.2-1",
+      "subs": {
+        "": [
+          "debugfs.reiser4.8",
+          "fsck.reiser4.8",
+          "measurefs.reiser4.8",
+          "mkfs.reiser4.8"
         ]
       }
     },
@@ -35680,6 +35722,12 @@
           "valgrind.1",
           "vgdb.1"
         ]
+      }
+    },
+    "@core/vapoursynth": {
+      "version": "81-1",
+      "subs": {
+        "": []
       }
     },
     "@core/vde2": {
@@ -40662,6 +40710,13 @@
         "main": []
       }
     },
+    "@main/capnproto": {
+      "version": "1.5.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/capstone": {
       "version": "5.0.9-1",
       "subs": {
@@ -40737,6 +40792,13 @@
         ]
       }
     },
+    "@main/clucene": {
+      "version": "2.3.3.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/cmark": {
       "version": "0.31.2-1",
       "subs": {
@@ -40786,6 +40848,12 @@
     },
     "@main/cpputest": {
       "version": "4.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/cpuinfo": {
+      "version": "0+git20251114-1",
       "subs": {
         "": []
       }
@@ -42105,6 +42173,14 @@
         ]
       }
     },
+    "@main/gnome/totem-pl-parser": {
+      "version": "3.26.7-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gnome/yelp-tools": {
       "version": "42.1-1",
       "subs": {
@@ -42871,6 +42947,13 @@
         "main": []
       }
     },
+    "@main/libdc1394": {
+      "version": "2.2.7-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libdca": {
       "version": "0.0.7-1",
       "subs": {
@@ -43193,6 +43276,18 @@
         "main": []
       }
     },
+    "@main/libkate": {
+      "version": "0.4.3-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "KateDJ.1",
+          "katalyzer.1",
+          "katedec.1",
+          "kateenc.1"
+        ]
+      }
+    },
     "@main/liblangtag": {
       "version": "0.6.8-1",
       "subs": {
@@ -43333,6 +43428,16 @@
         "main": [
           "libpinyin.1"
         ]
+      }
+    },
+    "@main/libplist": {
+      "version": "2.7.0-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "plistutil.1"
+        ],
+        "python": []
       }
     },
     "@main/libqb": {
@@ -43628,6 +43733,13 @@
         "main": []
       }
     },
+    "@main/libusb-compat": {
+      "version": "0.1.9-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libva-utils": {
       "version": "2.24.0-1",
       "subs": {
@@ -43646,6 +43758,13 @@
         ]
       }
     },
+    "@main/libwmf": {
+      "version": "0.2.17-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libxmlb": {
       "version": "0.3.30-2",
       "subs": {
@@ -43654,6 +43773,12 @@
         "main": [
           "xb-tool.1"
         ]
+      }
+    },
+    "@main/libyuv": {
+      "version": "0.0.1991.20261209-1",
+      "subs": {
+        "": []
       }
     },
     "@main/libzen": {
@@ -44119,6 +44244,158 @@
         ]
       }
     },
+    "@main/net-snmp": {
+      "version": "5.9.5.2-1",
+      "subs": {
+        "dev": [
+          "NetSNMP::ASN.3pm",
+          "NetSNMP::OID.3pm",
+          "NetSNMP::TrapReceiver.3pm",
+          "NetSNMP::agent.3pm",
+          "NetSNMP::agent::default_store.3pm",
+          "NetSNMP::default_store.3pm",
+          "NetSNMP::netsnmp_request_infoPtr.3pm",
+          "SNMP.3",
+          "add_mibdir.3",
+          "add_module_replacement.3",
+          "config_perror.3",
+          "config_pwarn.3",
+          "default_store.3",
+          "fprint_description.3",
+          "fprint_objid.3",
+          "fprint_value.3",
+          "fprint_variable.3",
+          "get_module_node.3",
+          "net-snmp-config.1",
+          "netsnmp_agent_api.3",
+          "netsnmp_config_api.3",
+          "netsnmp_init_mib.3",
+          "netsnmp_mib_api.3",
+          "netsnmp_pdu_api.3",
+          "netsnmp_read_module.3",
+          "netsnmp_sess_api.3",
+          "netsnmp_session_api.3",
+          "netsnmp_trap_api.3",
+          "netsnmp_varbind_api.3",
+          "print_description.3",
+          "print_mib.3",
+          "print_objid.3",
+          "print_value.3",
+          "print_variable.3",
+          "read_all_mibs.3",
+          "read_config_print_usage.3",
+          "read_configs.3",
+          "read_mib.3",
+          "read_objid.3",
+          "read_premib_configs.3",
+          "register_app_config_handler.3",
+          "register_app_prenetsnmp_mib_handler.3",
+          "register_config_handler.3",
+          "register_const_config_handler.3",
+          "register_mib_handlers.3",
+          "register_prenetsnmp_mib_handler.3",
+          "send_easy_trap.3",
+          "send_trap_vars.3",
+          "send_v2trap.3",
+          "shutdown_mib.3",
+          "snmp_add_null_var.3",
+          "snmp_alarm.3",
+          "snmp_alarm_register.3",
+          "snmp_alarm_register_hr.3",
+          "snmp_alarm_unregister.3",
+          "snmp_api_errstring.3",
+          "snmp_async_send.3",
+          "snmp_clone_pdu.3",
+          "snmp_clone_varbind.3",
+          "snmp_close.3",
+          "snmp_error.3",
+          "snmp_fix_pdu.3",
+          "snmp_free_pdu.3",
+          "snmp_free_var.3",
+          "snmp_free_varbind.3",
+          "snmp_open.3",
+          "snmp_parse_oid.3",
+          "snmp_pdu_add_variable.3",
+          "snmp_pdu_create.3",
+          "snmp_perror.3",
+          "snmp_read.3",
+          "snmp_select_info.3",
+          "snmp_send.3",
+          "snmp_sess_async_send.3",
+          "snmp_sess_close.3",
+          "snmp_sess_error.3",
+          "snmp_sess_init.3",
+          "snmp_sess_open.3",
+          "snmp_sess_perror.3",
+          "snmp_sess_read.3",
+          "snmp_sess_select_info.3",
+          "snmp_sess_send.3",
+          "snmp_sess_session.3",
+          "snmp_sess_synch_response.3",
+          "snmp_sess_timeout.3",
+          "snmp_set_mib_errors.3",
+          "snmp_set_mib_warnings.3",
+          "snmp_set_save_descriptions.3",
+          "snmp_set_var_objid.3",
+          "snmp_set_var_typed_integer.3",
+          "snmp_set_var_typed_value.3",
+          "snmp_set_var_value.3",
+          "snmp_synch_response.3",
+          "snmp_timeout.3",
+          "snmp_varlist_add_variable.3",
+          "snprint_description.3",
+          "snprint_objid.3",
+          "snprint_value.3",
+          "snprint_variable.3",
+          "unregister_all_config_handlers.3",
+          "unregister_app_config_handler.3",
+          "unregister_config_handler.3"
+        ],
+        "libs": [],
+        "main": [
+          "agentxtrap.1",
+          "encode_keychange.1",
+          "fixproc.1",
+          "mib2c-update.1",
+          "mib2c.1",
+          "mib2c.conf.5",
+          "net-snmp-create-v3-user.1",
+          "snmp-bridge-mib.1",
+          "snmp.conf.5",
+          "snmp_config.5",
+          "snmpbulkget.1",
+          "snmpbulkwalk.1",
+          "snmpcmd.1",
+          "snmpconf.1",
+          "snmpd.8",
+          "snmpd.conf.5",
+          "snmpd.examples.5",
+          "snmpd.internal.5",
+          "snmpdelta.1",
+          "snmpdf.1",
+          "snmpget.1",
+          "snmpgetnext.1",
+          "snmpinform.1",
+          "snmpnetstat.1",
+          "snmpps.1",
+          "snmpset.1",
+          "snmpstatus.1",
+          "snmptable.1",
+          "snmptest.1",
+          "snmptop.1",
+          "snmptranslate.1",
+          "snmptrap.1",
+          "snmptrapd.8",
+          "snmptrapd.conf.5",
+          "snmpusm.1",
+          "snmpvacm.1",
+          "snmpwalk.1",
+          "tkmib.1",
+          "traptoemail.1",
+          "variables.5"
+        ]
+      }
+    },
     "@main/nss-mdns": {
       "version": "0.15.1-1",
       "subs": {
@@ -44144,6 +44421,75 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/openfst": {
+      "version": "1.8.5-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "tools": [
+          "farcompilestrings.1",
+          "farconvert.1",
+          "farcreate.1",
+          "farencode.1",
+          "farequal.1",
+          "farextract.1",
+          "farinfo.1",
+          "farisomorphic.1",
+          "farprintstrings.1",
+          "fstarcsort.1",
+          "fstclosure.1",
+          "fstcompile.1",
+          "fstcompose.1",
+          "fstcompress.1",
+          "fstconcat.1",
+          "fstconnect.1",
+          "fstconvert.1",
+          "fstdeterminize.1",
+          "fstdifference.1",
+          "fstdisambiguate.1",
+          "fstdraw.1",
+          "fstencode.1",
+          "fstepsnormalize.1",
+          "fstequal.1",
+          "fstequivalent.1",
+          "fstinfo.1",
+          "fstintersect.1",
+          "fstinvert.1",
+          "fstisomorphic.1",
+          "fstlinear.1",
+          "fstloglinearapply.1",
+          "fstmap.1",
+          "fstminimize.1",
+          "fstprint.1",
+          "fstproject.1",
+          "fstprune.1",
+          "fstpush.1",
+          "fstrandgen.1",
+          "fstrelabel.1",
+          "fstreplace.1",
+          "fstreverse.1",
+          "fstreweight.1",
+          "fstrmepsilon.1",
+          "fstshortestdistance.1",
+          "fstshortestpath.1",
+          "fstspecial.1",
+          "fstsymbols.1",
+          "fstsynchronize.1",
+          "fsttopsort.1",
+          "fstunion.1",
+          "mpdtcompose.1",
+          "mpdtexpand.1",
+          "mpdtinfo.1",
+          "mpdtreverse.1",
+          "pdtcompose.1",
+          "pdtexpand.1",
+          "pdtinfo.1",
+          "pdtreplace.1",
+          "pdtreverse.1",
+          "pdtshortestpath.1"
+        ]
       }
     },
     "@main/openh264": {
@@ -44182,6 +44528,17 @@
         "": [
           "resolvconf.8",
           "resolvconf.conf.5"
+        ]
+      }
+    },
+    "@main/openxr": {
+      "version": "1.1.60-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "hello_xr.1",
+          "openxr_runtime_list.1",
+          "openxr_runtime_list_json.1"
         ]
       }
     },
@@ -44356,6 +44713,80 @@
       "subs": {
         "": [
           "Path::Tiny.3pm"
+        ]
+      }
+    },
+    "@main/perl/template-toolkit": {
+      "version": "3.107-1",
+      "subs": {
+        "": [
+          "Template.3pm",
+          "Template::App::ttree.3pm",
+          "Template::Base.3pm",
+          "Template::Config.3pm",
+          "Template::Constants.3pm",
+          "Template::Context.3pm",
+          "Template::Directive.3pm",
+          "Template::Document.3pm",
+          "Template::Exception.3pm",
+          "Template::FAQ.3pm",
+          "Template::Filters.3pm",
+          "Template::Grammar.3pm",
+          "Template::Iterator.3pm",
+          "Template::Manual.3pm",
+          "Template::Manual::Config.3pm",
+          "Template::Manual::Credits.3pm",
+          "Template::Manual::Directives.3pm",
+          "Template::Manual::Filters.3pm",
+          "Template::Manual::Internals.3pm",
+          "Template::Manual::Intro.3pm",
+          "Template::Manual::Plugins.3pm",
+          "Template::Manual::Syntax.3pm",
+          "Template::Manual::VMethods.3pm",
+          "Template::Manual::Variables.3pm",
+          "Template::Manual::Views.3pm",
+          "Template::Modules.3pm",
+          "Template::Namespace::Constants.3pm",
+          "Template::Parser.3pm",
+          "Template::Plugin.3pm",
+          "Template::Plugin::Assert.3pm",
+          "Template::Plugin::Datafile.3pm",
+          "Template::Plugin::Date.3pm",
+          "Template::Plugin::Directory.3pm",
+          "Template::Plugin::Dumper.3pm",
+          "Template::Plugin::File.3pm",
+          "Template::Plugin::Filter.3pm",
+          "Template::Plugin::Format.3pm",
+          "Template::Plugin::HTML.3pm",
+          "Template::Plugin::Image.3pm",
+          "Template::Plugin::Iterator.3pm",
+          "Template::Plugin::Math.3pm",
+          "Template::Plugin::Pod.3pm",
+          "Template::Plugin::Procedural.3pm",
+          "Template::Plugin::Scalar.3pm",
+          "Template::Plugin::String.3pm",
+          "Template::Plugin::Table.3pm",
+          "Template::Plugin::URL.3pm",
+          "Template::Plugin::View.3pm",
+          "Template::Plugin::Wrap.3pm",
+          "Template::Plugins.3pm",
+          "Template::Provider.3pm",
+          "Template::Service.3pm",
+          "Template::Stash.3pm",
+          "Template::Stash::Context.3pm",
+          "Template::Stash::XS.3pm",
+          "Template::Test.3pm",
+          "Template::Toolkit.3pm",
+          "Template::Tools.3pm",
+          "Template::Tools::tpage.3pm",
+          "Template::Tools::ttree.3pm",
+          "Template::Tutorial.3pm",
+          "Template::Tutorial::Datafile.3pm",
+          "Template::Tutorial::Web.3pm",
+          "Template::VMethods.3pm",
+          "Template::View.3pm",
+          "tpage.1p",
+          "ttree.1p"
         ]
       }
     },
@@ -44563,6 +44994,12 @@
     },
     "@main/python/expandvars": {
       "version": "1.1.2-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/fido2": {
+      "version": "2.3.0-1",
       "subs": {
         "": []
       }
@@ -45189,6 +45626,14 @@
         "": []
       }
     },
+    "@main/suitesparse": {
+      "version": "7.12.2-1",
+      "subs": {
+        "dev": [],
+        "graphblas": [],
+        "main": []
+      }
+    },
     "@main/svt-jpeg-xs": {
       "version": "0.10.0-1",
       "subs": {
@@ -45596,6 +46041,21 @@
       "subs": {
         "": [
           "xdg-dbus-proxy.1"
+        ]
+      }
+    },
+    "@main/xdg-utils": {
+      "version": "1.2.1-2",
+      "subs": {
+        "": [
+          "xdg-desktop-icon.1",
+          "xdg-desktop-menu.1",
+          "xdg-email.1",
+          "xdg-icon-resource.1",
+          "xdg-mime.1",
+          "xdg-open.1",
+          "xdg-screensaver.1",
+          "xdg-settings.1"
         ]
       }
     },
