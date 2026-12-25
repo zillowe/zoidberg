@@ -1,0 +1,7 @@
+# Upstream release tags (GitHub).
+[xerces-c]
+source = "github"
+github = "apache/xerces-c"
+use_max_tag = true
+include_regex = "^v3\\.\\d+\\.\\d+$"
+prefix = "v"

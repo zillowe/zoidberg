@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libspnav]
+source = "github"
+github = "FreeSpacenav/libspnav"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libharu]
+source = "github"
+github = "libharu/libharu"
+use_latest_release = true
+prefix = "v"
