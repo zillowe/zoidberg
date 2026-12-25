@@ -256,9 +256,14 @@ dependencies({
 	},
 })
 
--- No service() for zoid: Zoi 1.38 and 1.39 ignore its `restart = false` and
--- restart zoid at once, which ends an upgrade that zoid itself is running
--- (Discover, GNOME Software). The zoid-restart hook does it afterwards.
+-- zoid may be running the very upgrade a restart would end: the
+-- zoid-restart hook restarts it once that is done.
+service({
+	units = {
+		systemd = { "zoid.service" },
+	},
+	restart = false,
+})
 
 -- zoid is the ZoiOS system daemon (`zoi system`, PackageKit), so it starts at
 -- boot once installed. Hooks are shared by all sub-packages; the unit file

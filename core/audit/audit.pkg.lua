@@ -221,10 +221,12 @@ dependencies({
 })
 
 -- The daemon, and the unit that loads the rules (in rules).
+-- auditd refuses to be stopped by systemctl, so that no records are lost.
 service({
 	units = {
 		systemd = { "auditd.service", "audit-rules.service" },
 	},
+	restart = false,
 })
 
 local src = "audit-userspace-" .. version
