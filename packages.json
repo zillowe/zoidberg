@@ -31302,6 +31302,64 @@
         }
       }
     },
+    "@core/perl/parallel-forkmanager": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "2.04",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A simple parallel processing fork manager",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/moo"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/make",
+              "zoi:@core/perl",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/perl/moo",
+          "zoi:@core/perl/test-warn"
+        ]
+      },
+      "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "website": "https://metacpan.org/dist/Parallel-ForkManager",
+      "tags": [
+        "perl",
+        "library",
+        "process"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Balázs Szabó, Szabó Balázs and Yanick Champoux",
+      "compat": {
+        "hints": {
+          "apt": "libparallel-forkmanager-perl",
+          "dnf": "perl-Parallel-ForkManager",
+          "pacman": "perl-parallel-forkmanager"
+        }
+      }
+    },
     "@core/perl/pod-parser": {
       "repo": "core/perl",
       "repo_type": "official",

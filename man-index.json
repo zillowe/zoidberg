@@ -32068,6 +32068,15 @@
         "": []
       }
     },
+    "@core/ruby/ronn-ng": {
+      "version": "0.10.1-1",
+      "subs": {
+        "": [
+          "ronn-format.7",
+          "ronn.1"
+        ]
+      }
+    },
     "@core/ruby/rouge": {
       "version": "5.1.0-1",
       "subs": {
@@ -45270,6 +45279,12 @@
     },
     "@main/python/pysol-cards": {
       "version": "0.24.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/pytest-expect": {
+      "version": "1.1.0-1",
       "subs": {
         "": []
       }
