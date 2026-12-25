@@ -292,6 +292,7 @@ dependencies({
 				optional = {
 					"zoi:@core/gcc:main:for the C library and header checks (cc)",
 					"zoi:@core/curl:main:for the HTTPS check (--network)",
+					"zoi:@core/binutils:for the library and program checks (--deep)",
 				},
 			},
 		},
@@ -513,6 +514,7 @@ function package(args)
 		zchmod("${usrroot}/usr/lib/distro-check/distro-check.sh", "0755")
 		zchmod("${usrroot}/usr/lib/distro-check/syscheck.c", "0644")
 		zchmod("${usrroot}/usr/bin/distro-check", "0755")
+		zman(src .. "/dist/man/distro-check.1")
 		zlicense(src .. "/LICENSE")
 		return
 	end
