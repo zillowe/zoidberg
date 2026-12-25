@@ -8,14 +8,15 @@ local sha512 =
 -- DKMS, which builds kernel modules from source for each installed kernel, as
 -- Arch Linux builds it. Parlex's own drivers (nvidia-open, virtualbox-host,
 -- zfs) are built with the kernel and need none of this: it is for modules
--- users bring themselves. A transaction hook (hooks/) builds them again when
--- a kernel or its headers change, before Zoi builds the initramfs.
+-- packages such as @extra/dkms/nouveau and users bring themselves. Zoi (since
+-- 1.40) runs it when a source, a kernel or its headers change, before it
+-- builds the initramfs, so no transaction hook is needed.
 
 metadata({
 	name = "dkms",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Dynamic Kernel Module Support: builds out-of-tree modules for every kernel",
 	website = "https://github.com/dkms-project/dkms",
 	git = "https://github.com/dkms-project/dkms",
@@ -107,7 +108,7 @@ end
 
 function package()
 	-- As Arch Linux: without the hooks for other distributions' kernel
-	-- packages, which hooks/dkms.hook.yaml replaces.
+	-- packages, as Zoi does their work.
 	sh.run(
 		[[
 		make -C "$SRC" DESTDIR="$ROOT" SBIN=/usr/bin MODDIR=/usr/lib/modules install
@@ -115,7 +116,6 @@ function package()
 	]],
 		{ SRC = src }
 	)
-	zcp("${pkgluadir}/hooks/dkms.hook.yaml", "${pkgstore}/hooks/dkms.hook.yaml")
 	zlicense(src .. "/COPYING")
 end
 
