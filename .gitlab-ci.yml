@@ -287,6 +287,14 @@ generate-child:
         PLANNED=scripts/staged/fast/child.yml
         if [ ! -s "$PLANNED" ]; then echo "[planned-build] without $PLANNED"; exit 1; fi
         CHANGED_FILES=""
+      elif [ -s scripts/staged/fast/plan.tsv ] && [ "${IGNORE_PLAN:-}" != "1" ]; then
+        # Any other push while a plan runs: the recipes in it are left to it
+        # (plan.py repair), or they would be built twice and in no order.
+        # IGNORE_PLAN=1 on a pipeline run by hand builds them here.
+        LEFT=$(awk -F '\t' '$1 == "job" { print $4 }' scripts/staged/fast/plan.tsv)
+        PLANNED_ALREADY=$(printf '%s\n' $CHANGED_FILES | grep -xF -e "$LEFT" || true)
+        if [ -n "$PLANNED_ALREADY" ]; then echo "Left to scripts/staged/fast/plan.py repair:"; echo "$PLANNED_ALREADY"; fi
+        CHANGED_FILES=$(printf '%s\n' $CHANGED_FILES | grep -vxF -e "$LEFT" || true)
       fi
       # Only recipes whose epoch, version or revision changed (and new ones)
       # are built: other changes (conflicts, descriptions, how sources are
