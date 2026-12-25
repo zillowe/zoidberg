@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[hdf5]
+source = "github"
+github = "HDFGroup/hdf5"
+use_latest_release = true

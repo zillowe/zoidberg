@@ -1,0 +1,7 @@
+# The tags of the repository the distributions build from (GitHub).
+[med]
+source = "github"
+github = "chennes/med"
+use_max_tag = true
+include_regex = "^v5\\.\\d+\\.\\d+$"
+prefix = "v"
