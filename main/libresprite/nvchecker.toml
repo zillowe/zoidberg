@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libresprite]
+source = "github"
+github = "LibreSprite/LibreSprite"
+use_latest_release = true
+prefix = "v"
