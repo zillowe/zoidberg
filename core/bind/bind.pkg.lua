@@ -35,7 +35,7 @@ metadata({
 	name = "bind",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "A complete, highly portable implementation of the DNS protocol",
 	website = "https://www.isc.org/bind/",
@@ -177,12 +177,21 @@ dependencies({
 			},
 		},
 	},
+	test = {
+		required = {
+			-- The shipped named.conf includes it.
+			"zoi:@core/crypto-policies:main",
+		},
+	},
 	runtime = {
 		sub_packages = {
 			main = {
 				required = {
 					"zoi:@core/bash",
 					"zoi:@core/bind:libs",
+					-- named.conf includes its policy, and named does not start
+					-- when an included file is missing.
+					"zoi:@core/crypto-policies:main",
 					"zoi:@core/dnssec-anchors",
 					"zoi:@core/glibc",
 					"zoi:@core/jemalloc",

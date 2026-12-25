@@ -65,6 +65,9 @@ dependencies({
 					"zoi:@core/inetutils",
 					-- A full editor next to vi
 					"zoi:@core/vim",
+					-- One policy for TLS, SSH and Kerberos, as Fedora
+					-- (update-crypto-policies)
+					"zoi:@core/crypto-policies",
 					-- ssh client and server (the server is not enabled)
 					"zoi:@core/openssh",
 					-- mkfs.vfat, for EFI system partitions
