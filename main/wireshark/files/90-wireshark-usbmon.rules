@@ -1,0 +1,2 @@
+# USB capture (also shows what is typed on USB keyboards): a group of its own.
+SUBSYSTEM=="usbmon", GROUP="usbmon", MODE="0640"

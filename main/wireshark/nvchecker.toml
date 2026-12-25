@@ -1,0 +1,5 @@
+# The stable releases of upstream's download directory.
+[wireshark]
+source = "regex"
+url = "https://www.wireshark.org/download/src/"
+regex = 'wireshark-(\d+\.\d+\.\d+)\.tar\.xz'
