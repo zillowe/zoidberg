@@ -29382,6 +29382,14 @@
         ]
       }
     },
+    "@core/perl/crypt-passwdmd5": {
+      "version": "1.46-1",
+      "subs": {
+        "": [
+          "Crypt::PasswdMD5.3pm"
+        ]
+      }
+    },
     "@core/perl/crypt-urandom": {
       "version": "0.55-2",
       "subs": {
@@ -29727,6 +29735,16 @@
       "subs": {
         "": [
           "Module::Build::Tiny.3pm"
+        ]
+      }
+    },
+    "@core/perl/moo": {
+      "version": "2.005005-1",
+      "subs": {
+        "": [
+          "Moo.3pm",
+          "Moo::Role.3pm",
+          "oo.3pm"
         ]
       }
     },
@@ -31056,6 +31074,12 @@
         "": []
       }
     },
+    "@core/python/pytest-httpserver": {
+      "version": "1.2.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/pytest-mock": {
       "version": "3.17.0-2",
       "subs": {
@@ -31310,6 +31334,12 @@
     },
     "@core/python/wheel": {
       "version": "0.48.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/xmlschema": {
+      "version": "4.3.2-1",
       "subs": {
         "": []
       }
@@ -45045,6 +45075,12 @@
         "": []
       }
     },
+    "@main/python/feedgen": {
+      "version": "1.0.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/fido2": {
       "version": "2.3.0-1",
       "subs": {
@@ -45214,6 +45250,12 @@
         "": []
       }
     },
+    "@main/python/pyqt-builder": {
+      "version": "1.21.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/pyqt5-sip": {
       "version": "12.20.1-1",
       "subs": {
@@ -45256,6 +45298,12 @@
         "": []
       }
     },
+    "@main/python/railroad-diagrams": {
+      "version": "4.0.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/rich": {
       "version": "15.0.0-1",
       "subs": {
@@ -45276,6 +45324,12 @@
     },
     "@main/python/scour": {
       "version": "0.38.2-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/secretstorage": {
+      "version": "3.5.0-1",
       "subs": {
         "": []
       }
@@ -45340,8 +45394,20 @@
         "": []
       }
     },
+    "@main/python/strictyaml": {
+      "version": "1.7.3-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/structlog": {
       "version": "26.1.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/tinycss2": {
+      "version": "1.5.1-1",
       "subs": {
         "": []
       }
