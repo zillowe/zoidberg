@@ -132,6 +132,14 @@ dependencies({
 	},
 })
 
+-- A restart would end what runs on the console.
+service({
+	units = {
+		systemd = { "kmscon.service" },
+	},
+	restart = false,
+})
+
 local src = "kmscon-" .. version
 local terminfo_files = { "usr/share/terminfo" }
 
