@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[openimageio]
+source = "github"
+github = "AcademySoftwareFoundation/OpenImageIO"
+use_latest_release = true
+prefix = "v"

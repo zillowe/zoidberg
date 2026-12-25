@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[openshadinglanguage]
+source = "github"
+github = "AcademySoftwareFoundation/OpenShadingLanguage"
+use_latest_release = true
+prefix = "v"
