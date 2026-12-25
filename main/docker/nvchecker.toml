@@ -1,0 +1,6 @@
+[docker]
+source = "github"
+github = "moby/moby"
+use_max_tag = true
+include_regex = 'docker-v\d+\.\d+\.\d+'
+prefix = "docker-v"
