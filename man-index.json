@@ -239,9 +239,10 @@
       }
     },
     "@core/asciidoctor": {
-      "version": "2.0.26-1",
+      "version": "2.0.26-3",
       "subs": {
-        "": [
+        "doc": [],
+        "main": [
           "asciidoctor.1"
         ]
       }
@@ -8283,6 +8284,19 @@
         ]
       }
     },
+    "@core/libffado": {
+      "version": "2.5.0-2",
+      "subs": {
+        "dev": [],
+        "main": [
+          "ffado-bridgeco-downloader.1",
+          "ffado-dbus-server.1",
+          "ffado-diag.1",
+          "ffado-dice-firmware.1",
+          "ffado-fireworks-downloader.1"
+        ]
+      }
+    },
     "@core/libffi": {
       "version": "3.8.3-2",
       "subs": {
@@ -11616,11 +11630,13 @@
       }
     },
     "@core/linux": {
-      "version": "7.3.9.parlex.2-1",
+      "version": "7.3.9.parlex.2-7",
       "subs": {
         "docs": [],
         "headers": [],
-        "main": []
+        "main": [],
+        "nvidia-open": [],
+        "virtualbox-host": []
       }
     },
     "@core/linux-api-headers": {
@@ -31454,6 +31470,12 @@
         "": []
       }
     },
+    "@core/python/xkbcommon": {
+      "version": "1.5.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/xmlschema": {
       "version": "4.3.2-1",
       "subs": {
@@ -41846,6 +41868,25 @@
         ]
       }
     },
+    "@main/fish": {
+      "version": "4.9.3-1",
+      "subs": {
+        "": [
+          "fish-completions.1",
+          "fish-doc.1",
+          "fish-faq.1",
+          "fish-for-bash-users.1",
+          "fish-interactive.1",
+          "fish-language.1",
+          "fish-prompt-tutorial.1",
+          "fish-terminal-compatibility.1",
+          "fish-tutorial.1",
+          "fish.1",
+          "fish_indent.1",
+          "fish_key_reader.1"
+        ]
+      }
+    },
     "@main/flatbuffers": {
       "version": "26.12.11-1",
       "subs": {
@@ -43653,6 +43694,12 @@
         "main": []
       }
     },
+    "@main/lager": {
+      "version": "0.1.3-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/lapack": {
       "version": "3.12.1-1",
       "subs": {
@@ -43670,6 +43717,13 @@
     },
     "@main/lensfun": {
       "version": "0.3.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/leptonica": {
+      "version": "1.87.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -43762,6 +43816,15 @@
           "cd-read.1",
           "iso-info.1",
           "iso-read.1"
+        ]
+      }
+    },
+    "@main/libcdio-paranoia": {
+      "version": "10.2+2.0.2-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "cd-paranoia.1"
         ]
       }
     },
@@ -44246,6 +44309,13 @@
     },
     "@main/libmad": {
       "version": "0.16.5-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libmatroska": {
+      "version": "1.7.2-1",
       "subs": {
         "dev": [],
         "main": []
@@ -46427,6 +46497,12 @@
         "": []
       }
     },
+    "@main/python/frozenlist": {
+      "version": "1.8.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/furo": {
       "version": "2025.12.19-1",
       "subs": {
@@ -47222,6 +47298,13 @@
         ]
       }
     },
+    "@main/taglib": {
+      "version": "2.3.2-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/talloc": {
       "version": "2.6.0-2",
       "subs": {
@@ -47995,6 +48078,13 @@
     },
     "@main/zxcvbn-c": {
       "version": "2.7-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/zxing-cpp": {
+      "version": "3.1.1-2",
       "subs": {
         "dev": [],
         "main": []

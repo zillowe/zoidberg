@@ -73937,11 +73937,11 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/cmocka",
               "zoi:@core/doxygen",
               "zoi:@core/gcc",
               "zoi:@core/make",
-              "zoi:@core/perl"
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf"
             ]
           }
         ],
