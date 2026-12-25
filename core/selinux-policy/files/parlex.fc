@@ -26,6 +26,20 @@
 /usr/lib/sssd/sssd/sssd_sudo	--	system_u:object_r:sssd_exec_t:s0
 /usr/lib/sssd/sssd/selinux_child	--	system_u:object_r:sssd_selinux_manager_exec_t:s0
 
+# QEMU's modules and helpers: /usr/libexec/qemu.* is QEMU itself on Fedora,
+# which has the modules in /usr/lib64/qemu.
+/usr/lib/qemu(/.*)?	system_u:object_r:lib_t:s0
+/usr/lib/qemu/qemu-bridge-helper	--	system_u:object_r:virt_bridgehelper_exec_t:s0
+/usr/lib/qemu/vhost-user-gpu	--	system_u:object_r:bin_t:s0
+
+# Shared folders (@main/virtiofsd).
+/usr/lib/virtiofsd	--	system_u:object_r:bin_t:s0
+
+# libvirt's helpers. (virtqemud and the other daemons are in /usr/bin.)
+/usr/lib/libvirt-guests\.sh	--	system_u:object_r:bin_t:s0
+/usr/lib/libvirt-ssh-proxy	--	system_u:object_r:bin_t:s0
+/usr/lib/libvirt_(iohelper|leaseshelper|parthelper)	--	system_u:object_r:bin_t:s0
+
 # Zoi, as DNF and PackageKit. What it installs into its store runs from
 # there as from /usr: a service could not start a program labelled as data.
 /usr/bin/zoi	--	system_u:object_r:rpm_exec_t:s0
