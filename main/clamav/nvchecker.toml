@@ -1,0 +1,8 @@
+# Upstream's releases; the feature releases (1.5) are supported until the
+# next one, 1.4 is a long-term release.
+[clamav]
+source = "github"
+github = "Cisco-Talos/clamav"
+use_max_tag = true
+include_regex = 'clamav-\d+\.\d+\.\d+'
+prefix = "clamav-"

@@ -1,0 +1,12 @@
+[Unit]
+Description=Scan the users' files for viruses every day
+Documentation=file:/etc/clamav/desktop-scan.conf
+
+[Timer]
+OnCalendar=daily
+# Not the moment the computer is started, when a scan was missed.
+RandomizedDelaySec=30min
+Persistent=yes
+
+[Install]
+WantedBy=timers.target

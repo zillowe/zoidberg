@@ -1,0 +1,10 @@
+[Unit]
+Description=Tell what the daily virus scan found
+Documentation=file:/etc/clamav/desktop-scan.conf
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/clamav/desktop-scan notify
+NoNewPrivileges=yes
