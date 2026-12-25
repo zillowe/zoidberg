@@ -1,0 +1,3 @@
+[ruby-haml]
+source = "gems"
+gems = "haml"

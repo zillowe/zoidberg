@@ -1,0 +1,3 @@
+[ruby-kramdown-parser-gfm]
+source = "gems"
+gems = "kramdown-parser-gfm"
