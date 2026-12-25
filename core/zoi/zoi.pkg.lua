@@ -67,6 +67,7 @@ metadata({
 		["software-center"] = { "zoi-software-center" },
 		["distro-check"] = { "distro-check" },
 		["media-writer"] = { "zoios-media-writer" },
+		["distro-check"] = { "distro-check" },
 	},
 	types = { "source" },
 	-- installer: zoios-installer, the guided installer the live image runs;
@@ -276,6 +277,23 @@ dependencies({
 					"zoi:@main/xdg-desktop-portal:choosing an ISO file (with the desktop's own portal)",
 				},
 			},
+			-- A POSIX shell and the utilities the script itself runs; every
+			-- other tool it looks for is what it checks, not what it needs.
+			["distro-check"] = {
+				required = {
+					"zoi:@core/bash",
+					"zoi:@core/coreutils",
+					"zoi:@core/findutils",
+					"zoi:@core/gawk",
+					"zoi:@core/glibc",
+					"zoi:@core/grep",
+					"zoi:@core/sed",
+				},
+				optional = {
+					"zoi:@core/gcc:main:for the C library and header checks (cc)",
+					"zoi:@core/curl:main:for the HTTPS check (--network)",
+				},
+			},
 		},
 	},
 })
@@ -480,6 +498,21 @@ function package(args)
 			"${usrroot}/usr/share/icons/hicolor/scalable/apps/org.zillowe.MediaWriter.svg"
 		)
 		zman(src .. "/dist/man/zoios-media-writer.1")
+		zlicense(src .. "/LICENSE")
+		return
+	end
+
+	if args.sub == "distro-check" then
+		-- The script compiles its C helper from syscheck.c in its own
+		-- directory (inside the checked root with --root), so both stay
+		-- together and /usr/bin gets a small wrapper.
+		local scripts = src .. "/scripts/distro-check/"
+		zcp(scripts .. "distro-check.sh", "${usrroot}/usr/lib/distro-check/distro-check.sh")
+		zcp(scripts .. "syscheck.c", "${usrroot}/usr/lib/distro-check/syscheck.c")
+		zcp("${pkgluadir}/files/distro-check", "${usrroot}/usr/bin/distro-check")
+		zchmod("${usrroot}/usr/lib/distro-check/distro-check.sh", "0755")
+		zchmod("${usrroot}/usr/lib/distro-check/syscheck.c", "0644")
+		zchmod("${usrroot}/usr/bin/distro-check", "0755")
 		zlicense(src .. "/LICENSE")
 		return
 	end
