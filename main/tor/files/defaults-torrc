@@ -1,0 +1,3 @@
+# What tor.service sets before it reads /etc/tor/torrc, which wins.
+DataDirectory /var/lib/tor
+Log notice stdout

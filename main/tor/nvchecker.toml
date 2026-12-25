@@ -1,0 +1,4 @@
+[tor]
+source = "regex"
+url = "https://dist.torproject.org/"
+regex = 'tor-(\d+\.\d+\.\d+\.\d+)\.tar\.gz"'
