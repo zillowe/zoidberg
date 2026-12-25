@@ -1,0 +1,7 @@
+# Upstream release tags (GitHub), without release candidates.
+[php]
+source = "github"
+github = "php/php-src"
+use_max_tag = true
+include_regex = "^php-\\d+\\.\\d+\\.\\d+$"
+prefix = "php-"
