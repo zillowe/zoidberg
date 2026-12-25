@@ -1916,7 +1916,7 @@
       }
     },
     "@core/ding-libs": {
-      "version": "0.7.0-1",
+      "version": "0.7.0-2",
       "subs": {
         "": []
       }
@@ -2029,7 +2029,7 @@
       }
     },
     "@core/dosfstools": {
-      "version": "4.2-1",
+      "version": "4.2-2",
       "subs": {
         "": [
           "dosfsck.8",
@@ -29768,6 +29768,15 @@
         ]
       }
     },
+    "@core/perl/parallel-forkmanager": {
+      "version": "2.04-1",
+      "subs": {
+        "": [
+          "Parallel::ForkManager.3pm",
+          "Parallel::ForkManager::Child.3pm"
+        ]
+      }
+    },
     "@core/perl/pod-parser": {
       "version": "1.67-2",
       "subs": {
@@ -44124,7 +44133,7 @@
       }
     },
     "@main/most": {
-      "version": "5.2.0-2",
+      "version": "5.2.0-3",
       "subs": {
         "": [
           "most.1"
@@ -45826,7 +45835,7 @@
       }
     },
     "@main/trash-cli": {
-      "version": "0.26.9.29-2",
+      "version": "0.26.9.29-3",
       "subs": {
         "": [
           "trash-empty.1",
