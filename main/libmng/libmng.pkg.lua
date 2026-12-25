@@ -116,7 +116,14 @@ local dev_files = {
 
 function prepare()
 	once.run("prepared", function()
-		sh.run([[cd "$SRC" && autoreconf -fiv]], { SRC = src })
+		-- configure.ac still says 2.0.2 (configure itself does not), which
+		-- autoreconf would put in libmng.pc.
+		sh.run([[
+			cd "$SRC"
+			grep -q '^define(\[REL_NR\],\[2\])$' configure.ac
+			sed -i 's/^define(\[REL_NR\],\[2\])$/define([REL_NR],[3])/' configure.ac
+			autoreconf -fiv
+		]], { SRC = src })
 	end)
 end
 
