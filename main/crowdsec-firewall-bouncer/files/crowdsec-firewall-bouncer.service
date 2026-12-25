@@ -1,0 +1,44 @@
+[Unit]
+Description=Block the addresses CrowdSec has banned
+Documentation=https://docs.crowdsec.net/u/bouncers/firewall
+After=network.target crowdsec.service nftables.service firewalld.service
+
+[Service]
+Type=notify
+User=crowdsec-firewall-bouncer
+# The first time: a key for the API of the CrowdSec on this system (as root,
+# outside of the sandbox).
+ExecStartPre=+/usr/lib/crowdsec-firewall-bouncer/first-start
+ExecStart=/usr/bin/crowdsec-firewall-bouncer -c /etc/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml
+Restart=always
+RestartSec=10
+LimitNOFILE=65536
+KillMode=mixed
+
+# Its own nftables tables are all it changes.
+AmbientCapabilities=CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_ADMIN
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

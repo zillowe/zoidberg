@@ -1,0 +1,20 @@
+#!/bin/sh
+# What upstream's packages do when they are installed: a key for the API of
+# the CrowdSec on this system, in the file for local settings.
+set -eu
+
+config=/etc/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml
+if crowdsec-firewall-bouncer -c "$config" -T | grep -Eq '^(api_key: *"?[^" ]|cert_path:)'; then
+	exit 0
+fi
+if [ -e "$config.local" ] || ! command -v cscli >/dev/null; then
+	echo "No api_key. Make one with 'cscli bouncers add NAME' where CrowdSec runs, and write it to $config.local" >&2
+	exit 1
+fi
+
+key="$(cscli -o raw bouncers add "cs-firewall-bouncer-$(date +%s)")"
+test -n "$key"
+umask 077
+printf 'api_key: "%s"\n' "$key" > "$config.local"
+chgrp crowdsec-firewall-bouncer "$config.local"
+chmod 640 "$config.local"

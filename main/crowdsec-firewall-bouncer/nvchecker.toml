@@ -1,0 +1,6 @@
+[crowdsec-firewall-bouncer]
+source = "github"
+github = "crowdsecurity/cs-firewall-bouncer"
+use_max_tag = true
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"
