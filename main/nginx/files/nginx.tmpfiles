@@ -1,0 +1,2 @@
+d /var/log/nginx 0750 root http -
+d /var/lib/nginx 0750 root http -

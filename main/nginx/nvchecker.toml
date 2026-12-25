@@ -1,0 +1,7 @@
+# The stable branch: an even second number (1.30, then 1.32).
+[nginx]
+source = "github"
+github = "nginx/nginx"
+use_max_tag = true
+include_regex = 'release-\d+\.\d*[02468]\.\d+'
+prefix = "release-"
