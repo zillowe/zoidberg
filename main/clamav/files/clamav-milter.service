@@ -1,0 +1,36 @@
+[Unit]
+Description=ClamAV mail filter for Postfix and sendmail
+Documentation=man:clamav-milter(8) man:clamav-milter.conf(5)
+Wants=clamav-daemon.socket
+After=clamav-daemon.socket network.target nss-lookup.target
+Before=postfix.service sendmail.service
+
+[Service]
+ExecStart=/usr/bin/clamav-milter --foreground --config-file=/etc/clamav/clamav-milter.conf
+Restart=on-failure
+User=clamav
+
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/run/clamav /var/log/clamav
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target

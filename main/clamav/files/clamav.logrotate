@@ -1,0 +1,10 @@
+/var/log/clamav/*.log {
+	su clamav clamav
+	create 640 clamav clamav
+	sharedscripts
+	missingok
+	notifempty
+	postrotate
+		/usr/bin/systemctl kill --signal=HUP clamav-daemon.service clamav-freshclam.service clamav-milter.service 2>/dev/null || true
+	endscript
+}
