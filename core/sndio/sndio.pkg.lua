@@ -107,6 +107,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "sndiod.service" },
+	},
+})
+
 local src = "sndio-" .. version
 local lib_files = { "usr/lib/libsndio.so.*" }
 local dev_files = { "usr/include", "usr/lib/libsndio.so", "usr/lib/pkgconfig", "usr/share/man/man3" }

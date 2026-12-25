@@ -502,6 +502,19 @@ dependencies({
 	},
 })
 
+-- Services of the users (in main and pulse); those in system-services are
+-- for running it system-wide.
+service({
+	units = {
+		systemd = {
+			"pipewire.socket",
+			"pipewire.service",
+			"pipewire-pulse.socket",
+			"pipewire-pulse.service",
+		},
+	},
+})
+
 local src = "pipewire-" .. version
 local pw = "usr/lib/pipewire-0.3"
 local spa = "usr/lib/spa-0.2"
