@@ -1,0 +1,7 @@
+# Upstream release tags (GitHub).
+[qhull]
+source = "github"
+github = "qhull/qhull"
+use_max_tag = true
+include_regex = "^v\\d+\\.\\d+\\.\\d+$"
+prefix = "v"

@@ -1,0 +1,3 @@
+[python-matplotlib]
+source = "pypi"
+pypi = "matplotlib"

@@ -1,0 +1,3 @@
+[python-kiwisolver]
+source = "pypi"
+pypi = "kiwisolver"
