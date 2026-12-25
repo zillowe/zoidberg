@@ -1,0 +1,6 @@
+[pam-u2f]
+source = "github"
+github = "Yubico/pam-u2f"
+use_max_tag = true
+include_regex = 'pam_u2f-\d+\.\d+\.\d+'
+prefix = "pam_u2f-"
