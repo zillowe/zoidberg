@@ -27836,6 +27836,66 @@
       "maintainer": "Zillowe Foundation",
       "author": "CJM"
     },
+    "@core/perl/io-socket-ssl": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "2.099",
+      "epoch": 0,
+      "revision": "1",
+      "description": "SSL sockets with IO::Socket interface",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/net-ssleay",
+          "zoi:@core/perl/uri"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/make",
+              "zoi:@core/perl",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/perl/net-ssleay",
+          "zoi:@core/perl/uri"
+        ]
+      },
+      "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "website": "https://metacpan.org/dist/IO-Socket-SSL",
+      "tags": [
+        "perl",
+        "library",
+        "tls",
+        "network"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Steffen Ullrich",
+      "compat": {
+        "hints": {
+          "apt": "libio-socket-ssl-perl",
+          "dnf": "perl-IO-Socket-SSL",
+          "pacman": "perl-io-socket-ssl"
+        }
+      }
+    },
     "@core/perl/io-tty": {
       "repo": "core/perl",
       "repo_type": "official",
@@ -28974,6 +29034,63 @@
           "apt": "libtest-pod-perl",
           "dnf": "perl-Test-Pod",
           "pacman": "perl-test-pod"
+        }
+      }
+    },
+    "@core/perl/test-warn": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "0.37",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Perl extension to test methods for warnings",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/sub-uplevel"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/make",
+              "zoi:@core/perl",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/perl/sub-uplevel"
+        ]
+      },
+      "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "website": "https://metacpan.org/dist/Test-Warn",
+      "tags": [
+        "perl",
+        "library",
+        "testing"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Janek Schleicher and Alexandr Ciornii",
+      "compat": {
+        "hints": {
+          "apt": "libtest-warn-perl",
+          "dnf": "perl-Test-Warn",
+          "pacman": "perl-test-warn"
         }
       }
     },
@@ -38199,6 +38316,68 @@
         }
       }
     },
+    "@core/ruby/haml": {
+      "repo": "core/ruby",
+      "repo_type": "official",
+      "version": "7.5.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "An elegant, structured (X)HTML/XML templating engine",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/ruby",
+          "zoi:@core/ruby/temple",
+          "zoi:@core/ruby/thor",
+          "zoi:@core/ruby/tilt"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/ruby"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/ruby/temple",
+          "zoi:@core/ruby/thor",
+          "zoi:@core/ruby/tilt"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://haml.info/",
+      "tags": [
+        "ruby",
+        "library",
+        "templates",
+        "html"
+      ],
+      "bins": [
+        "haml"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Natalie Weizenbaum, Hampton Catlin, Norman Clarke, Akira Matsuda and Takashi Kokubu",
+      "compat": {
+        "hints": {
+          "apt": "ruby-haml",
+          "dnf": "rubygem-haml",
+          "pacman": "ruby-haml"
+        }
+      }
+    },
     "@core/ruby/kramdown": {
       "repo": "core/ruby",
       "repo_type": "official",
@@ -38251,6 +38430,61 @@
         "hints": {
           "apt": "ruby-kramdown",
           "pacman": "ruby-kramdown"
+        }
+      }
+    },
+    "@core/ruby/kramdown-parser-gfm": {
+      "repo": "core/ruby",
+      "repo_type": "official",
+      "version": "1.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A kramdown parser for the GitHub Flavored Markdown dialect",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/ruby",
+          "zoi:@core/ruby/kramdown"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/ruby"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/ruby/kramdown"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://github.com/kramdown/parser-gfm",
+      "git": "https://github.com/kramdown/parser-gfm",
+      "tags": [
+        "ruby",
+        "library",
+        "markdown",
+        "text"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Thomas Leitner",
+      "compat": {
+        "hints": {
+          "apt": "ruby-kramdown-parser-gfm",
+          "pacman": "ruby-kramdown-parser-gfm"
         }
       }
     },
@@ -38410,6 +38644,66 @@
           "apt": "ruby-rouge",
           "dnf": "rubygem-rouge",
           "pacman": "ruby-rouge"
+        }
+      }
+    },
+    "@core/ruby/slim": {
+      "repo": "core/ruby",
+      "repo_type": "official",
+      "version": "5.2.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Slim is a template language whose goal is to reduce the syntax to the essential parts",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/ruby",
+          "zoi:@core/ruby/temple",
+          "zoi:@core/ruby/tilt"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/ruby"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/ruby/temple",
+          "zoi:@core/ruby/tilt"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://slim-template.github.io/",
+      "tags": [
+        "ruby",
+        "library",
+        "templates",
+        "html"
+      ],
+      "bins": [
+        "slimrb"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Daniel Mendler, Andrew Stone and Fred Wu",
+      "compat": {
+        "hints": {
+          "apt": "ruby-slim",
+          "dnf": "rubygem-slim",
+          "pacman": "ruby-slim"
         }
       }
     },
