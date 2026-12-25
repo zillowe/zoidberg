@@ -1,0 +1,4 @@
+[wget2]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/wget/"
+regex = 'wget2-(\d+\.\d+\.\d+)\.tar\.gz"'
