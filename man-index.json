@@ -30271,6 +30271,12 @@
         "": []
       }
     },
+    "@core/ruby/haml": {
+      "version": "7.5.2-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/ruby/kramdown": {
       "version": "2.6.1-1",
       "subs": {

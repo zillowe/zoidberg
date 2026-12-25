@@ -51605,6 +51605,72 @@
       "maintainer": "Zillowe Foundation",
       "author": "GitHub, Inc. and Git LFS contributors"
     },
+    "@main/git/gitleaks": {
+      "repo": "main/git",
+      "repo_type": "official",
+      "version": "8.30.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Detect secrets such as passwords and API keys in git repositories and files",
+      "scope": "system",
+      "scopes": [
+        "system",
+        "user",
+        "project"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/git: scanning the history of git repositories (gitleaks git)"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/go"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/git"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://gitleaks.io/",
+      "git": "https://github.com/gitleaks/gitleaks",
+      "tags": [
+        "go",
+        "cli",
+        "git",
+        "security",
+        "secrets"
+      ],
+      "bins": [
+        "gitleaks"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Zachary Rice and the gitleaks contributors",
+      "compat": {
+        "commands": [
+          "gitleaks"
+        ],
+        "hints": {
+          "apt": "gitleaks",
+          "dnf": "gitleaks",
+          "pacman": "gitleaks"
+        }
+      }
+    },
     "@main/glab": {
       "repo": "main",
       "repo_type": "official",
