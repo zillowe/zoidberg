@@ -19,6 +19,11 @@ workflow:
   auto_cancel:
     on_new_commit: none
 
+# Merge requests for updates ticked in the Packages Dashboard. Off unless the
+# variable UPDATES is set.
+include:
+  - local: scripts/updates/ci.yml
+
 .gpg_setup: &gpg_setup
   - |
     if [ -n "$GPG_PRIVATE_KEY" ]; then
@@ -88,6 +93,10 @@ metadata-generation:
     # An advisory gets its ID on main, so that two merge requests can't take
     # the same one.
     - if: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ /^advisory\//
+      when: never
+    # UPDATES needs the secrets to be Protected variables, which this then
+    # doesn't get here. main does it after the merge.
+    - if: $UPDATES && $CI_COMMIT_REF_PROTECTED != "true"
       when: never
     - if: "$CI_COMMIT_MESSAGE !~ /Security: Update metadata index/"
   before_script:

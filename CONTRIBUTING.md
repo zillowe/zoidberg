@@ -85,6 +85,8 @@ See existing examples:
 - [`@zillowe/zbsdiff`](./zillowe/zbsdiff/nvchecker.toml) (GitLab)
 - [`@zillowe/hello`](./zillowe/hello/nvchecker.toml) (GitHub)
 
+New versions are listed in the "Packages Dashboard" issue. While updates are switched on (the CI/CD variable `UPDATES`), a maintainer can tick a version there to get a merge request with it. Without a tick nothing is opened. If the merge request can't be made, the reason appears next to the entry. A maintainer reviews and merges every update. Groups that are updated together, and packages updated by hand only, are in [`scripts/updates/updates.toml`](./scripts/updates/updates.toml).
+
 ### 4. Submitting
 
 Create a Merge Request on [GitLab](https://gitlab.com/zillowe/zillwen/zusty/zoidberg/-/merge_requests). Issues for package requests can also be opened on any of the [Zoidberg mirrors](./README.md#mirrors).
