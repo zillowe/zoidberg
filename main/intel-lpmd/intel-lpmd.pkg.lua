@@ -16,7 +16,7 @@ local sha512 =
 -- unit, and Arch's removal of the install hook that would enable the
 -- unit at build time; with the platform configuration Arch installs in
 -- /etc/intel_lpmd. Fedora 45 installs it by default on Intel laptops.
--- Enable it with `systemctl enable --now intel_lpmd.service`.
+-- Enable it with `zoi service enable intel-lpmd`.
 -- x86 only (Intel CPUs; Arch Linux builds it for x86_64 only).
 
 metadata({
@@ -95,6 +95,12 @@ dependencies({
 			"zoi:@core/systemd:libs",
 			"zoi:@main/upower",
 		},
+	},
+})
+
+service({
+	units = {
+		systemd = { "intel_lpmd.service" },
 	},
 })
 

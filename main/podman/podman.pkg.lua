@@ -149,6 +149,13 @@ dependencies({
 	},
 })
 
+-- The API socket, both of the system and of the users.
+service({
+	units = {
+		systemd = { "podman.socket" },
+	},
+})
+
 local src = "podman-" .. version
 -- Make variables: merged /usr, helpers in /usr/lib/podman (as Arch Linux).
 local make_vars = [[PREFIX=/usr LIBEXECDIR=/usr/lib]]
