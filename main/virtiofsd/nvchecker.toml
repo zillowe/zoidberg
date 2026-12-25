@@ -1,0 +1,4 @@
+# Upstream releases (published on crates.io, which the recipe builds).
+[virtiofsd]
+source = "cratesio"
+cratesio = "virtiofsd"

@@ -638,6 +638,7 @@ function build()
 				--enable-oss \
 				--enable-pa \
 				--enable-attr \
+				--enable-virtfs \
 				--enable-brlapi \
 				--enable-bpf \
 				--enable-cap-ng \
@@ -843,6 +844,9 @@ function test(args)
 			"$q" -netdev help | grep -qx 'vde'
 			"$q" -netdev help | grep -qx 'af-xdp'
 			"$q" -machine help | grep -q '^q35'
+			# folders shared with machines: 9p, and virtiofs (@main/virtiofsd)
+			"$q" -device help | grep -q '"virtio-9p-pci"'
+			"$q" -device help | grep -q '"vhost-user-fs-pci"'
 			printf 'info status\nquit\n' | "$q" -M q35 -accel tcg -display none -nodefaults -S \
 				-monitor stdio -L "$ROOT/usr/share/qemu" -L /usr/share/qemu | grep -q 'VM status: paused'
 			"$ROOT/usr/bin/qemu-system-i386" --version | grep -F "$VER"
