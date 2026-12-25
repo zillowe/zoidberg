@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[vscodium]
+source = "github"
+github = "VSCodium/vscodium"
+use_latest_release = true
