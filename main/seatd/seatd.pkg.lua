@@ -81,6 +81,15 @@ dependencies({
 	},
 })
 
+-- A restart would take the screen and input devices from the running
+-- compositors.
+service({
+	units = {
+		systemd = { "seatd.service" },
+	},
+	restart = false,
+})
+
 local src = "seatd-" .. version
 
 function build()

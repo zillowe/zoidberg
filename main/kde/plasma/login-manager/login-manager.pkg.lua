@@ -164,6 +164,14 @@ dependencies({
 	},
 })
 
+-- A restart would end the sessions of everybody logged in.
+service({
+	units = {
+		systemd = { "plasmalogin.service" },
+	},
+	restart = false,
+})
+
 local src = "plasma-login-manager-" .. version
 
 function build()

@@ -181,6 +181,14 @@ dependencies({
 	},
 })
 
+-- A restart would end the sessions of everybody logged in.
+service({
+	units = {
+		systemd = { "gdm.service" },
+	},
+	restart = false,
+})
+
 local src = "gdm-" .. version
 local libgdm_files = {
 	"usr/lib/libgdm.so.*",
