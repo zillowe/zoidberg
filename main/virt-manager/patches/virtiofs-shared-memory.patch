@@ -1,0 +1,60 @@
+--- a/virtinst/guest.py
++++ b/virtinst/guest.py
+@@ -693,6 +693,16 @@
+                 return True
+         return False
+ 
++    def set_virtiofs_shared_memory(self):
++        """
++        virtiofs devices only work in a guest with shared memory
++        """
++        if self.cpu.cells or self.memoryBacking.source_type or self.memoryBacking.access_mode:
++            return
++        if any(fs.driver_type == "virtiofs" for fs in self.devices.filesystem):
++            self.memoryBacking.source_type = "memfd"
++            self.memoryBacking.access_mode = "shared"
++
+     def is_full_os_container(self):
+         if not self.os.is_container():
+             return False
+@@ -1047,6 +1057,7 @@
+         for dev in self.devices.get_all():
+             dev.set_defaults(self)
+ 
++        self.set_virtiofs_shared_memory()
+         self.add_virtioscsi_controller()
+         self.add_q35_pcie_controllers()
+         self._add_spice_devices()
+--- a/virtManager/device/fsdetails.py
++++ b/virtManager/device/fsdetails.py
+@@ -147,8 +147,9 @@
+         uiutil.set_grid_row_visible(self.widget("fs-driver-combo"), show_driver_combo)
+ 
+         need_shared_mem = fsdriver == "virtiofs"
+-        have_shared_mem, _shared_mem_err = self.vm.has_shared_mem()
+-        show_shared_mem_warn = need_shared_mem and not have_shared_mem
++        have_shared_mem, shared_mem_err = self.vm.has_shared_mem()
++        # Without an error, it is enabled together with the device
++        show_shared_mem_warn = need_shared_mem and not have_shared_mem and bool(shared_mem_err)
+         uiutil.set_grid_row_visible(self.widget("fs-driver-warn-box"), show_shared_mem_warn)
+         if show_shared_mem_warn:
+             label = _("You may need to 'Enable shared memory' on the 'Memory' screen.")
+--- a/virtManager/object/domain.py
++++ b/virtManager/object/domain.py
+@@ -596,6 +596,7 @@
+         """
+         xmlobj = self._make_xmlobj_to_define()
+         xmlobj.add_device(devobj)
++        xmlobj.set_virtiofs_shared_memory()
+         self._redefine_xmlobj(xmlobj)
+ 
+     def remove_device(self, devobj):
+@@ -1018,6 +1019,8 @@
+             editdev.source_units = newdev.source_units
+             editdev.source = newdev.source
+             editdev.target = newdev.target
++            if not do_hotplug:
++                xmlobj.set_virtiofs_shared_memory()
+ 
+         self._process_device_define(editdev, xmlobj, do_hotplug)
+ 
