@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[python-frozenlist]
+source = "github"
+github = "aio-libs/frozenlist"
+use_max_tag = true
+prefix = "v"

@@ -13,7 +13,7 @@ metadata({
 	name = "qemu-guest-agent",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "QEMU Guest Agent, for guests of QEMU/KVM virtual machines",
 	website = "https://wiki.qemu.org/Features/GuestAgent",

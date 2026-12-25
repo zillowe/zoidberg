@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libmysofa]
+source = "github"
+github = "hoene/libmysofa"
+use_latest_release = true
+prefix = "v"

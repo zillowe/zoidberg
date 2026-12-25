@@ -1,0 +1,7 @@
+# Upstream releases (Codeberg tags).
+[oath-toolkit]
+source = "gitea"
+host = "codeberg.org"
+gitea = "oath-toolkit/oath-toolkit"
+use_max_tag = true
+prefix = "v"

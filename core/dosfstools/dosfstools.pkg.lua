@@ -1,13 +1,20 @@
 local version = ZOI.VERSION or "4.2"
-local sha512 = "3cc0808edb4432428df8a67da4bb314fd1f27adc4a05754c1a492091741a7b6875ebd9f6a509cc4c5ad85643fc40395b6e0cadee548b25cc439cc9b725980156"
+local autotools = REQUIRE("autotools")
+local sh = REQUIRE("sh")
+local sha512 =
+	"3cc0808edb4432428df8a67da4bb314fd1f27adc4a05754c1a492091741a7b6875ebd9f6a509cc4c5ad85643fc40395b6e0cadee548b25cc439cc9b725980156"
 -- Release signing key (Andreas Bombe), as listed by Arch Linux.
 local signing_key = "25714AECDBFDACEE1CE95FE77F6022516E869F64"
+
+-- As Arch Linux builds it: the reproducible mkfs.fat commit Arch applies,
+-- the mkdosfs/dosfsck compatibility names, and upstream's test suite.
+-- Rocky Linux builds the same release without patches.
 
 metadata({
 	name = "dosfstools",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "DOS filesystem utilities",
 	website = "https://github.com/dosfstools/dosfstools",
@@ -63,6 +70,9 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/make",
+					"zoi:@core/patch",
+					-- xxd, which the tests make reference images with
+					"zoi:@core/vim",
 				},
 			},
 		},
@@ -74,54 +84,47 @@ dependencies({
 	},
 })
 
--- Every shell step runs checked (`set -e`, a failure stops the build) with
--- these variables. `$ROOT` (the staged system root) is always set by cmd().
-local opts = { check = true, env = { VER = version } }
+local src = "dosfstools-" .. version
 
 function prepare()
 	-- Upstream commit 8da7bc9, which Arch Linux applies: mkfs.fat output
 	-- becomes reproducible (SOURCE_DATE_EPOCH for the volume ID and times).
-	cmd(
-		[[
-		patch -d "dosfstools-$VER" -Np1 -i "$PKGLUADIR/patches/0001-reproducible-mkfs.patch"
-	]],
-		opts
-	)
+	sh.run([[cd "$SRC" && patch -Np1 -i "$PKGLUADIR/patches/0001-reproducible-mkfs.patch"]], { SRC = src })
 end
 
 function build()
-	-- Options follow Arch Linux's PKGBUILD.
-	cmd(
-		[[
-		cd "dosfstools-$VER"
-		./configure \
-			--prefix=/usr \
-			--libexecdir=/usr/lib \
-			--sbindir=/usr/bin \
-			--mandir=/usr/share/man \
-			--docdir=/usr/share/doc/dosfstools \
-			--enable-compat-symlinks
-		make
-	]],
-		opts
-	)
+	autotools.configure(src, {
+		"--libexecdir=/usr/lib",
+		"--sbindir=/usr/bin",
+		"--mandir=/usr/share/man",
+		"--docdir=/usr/share/doc/dosfstools",
+		"--enable-compat-symlinks",
+	})
+	autotools.make(src)
 end
 
 function package()
-	cmd([[make -C "dosfstools-$VER" DESTDIR="$ROOT" install]], opts)
-
-	zlicense("dosfstools-" .. version .. "/COPYING")
+	autotools.install(src)
+	zlicense(src .. "/COPYING")
 end
 
 function test()
-	cmd(
-		[[
-		truncate -s 8M fat.img
-		"$ROOT/usr/bin/mkfs.fat" -n ZOITEST fat.img
-		"$ROOT/usr/bin/fsck.fat" -n fat.img
-		rm fat.img
-	]],
-		opts
-	)
+	-- Upstream's test suite: mkfs.fat against reference images, fsck.fat
+	-- on damaged ones, and fatlabel (xxd builds the images). Then the
+	-- staged tools make, check, label and check again a FAT32 image.
+	autotools.check(src)
+	sh.run([[
+		b="$ROOT/usr/bin"
+		w="$(mktemp -d "$PWD/dosfs-test.XXXXXX")"
+		truncate -s 64M "$w/fat.img"
+		"$b/mkfs.fat" -F 32 -n ZOITEST "$w/fat.img"
+		"$b/fsck.fat" -n "$w/fat.img"
+		test "$("$b/fatlabel" "$w/fat.img")" = ZOITEST
+		"$b/fatlabel" "$w/fat.img" RELABEL
+		test "$("$b/fatlabel" "$w/fat.img")" = RELABEL
+		"$b/fsck.fat" -n "$w/fat.img"
+		test -L "$b/mkdosfs"
+		rm -rf "$w"
+	]])
 	return true
 end

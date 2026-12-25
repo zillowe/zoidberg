@@ -1,0 +1,5 @@
+# Upstream releases (the source directory).
+[voikko-fi]
+source = "regex"
+url = "https://www.puimula.org/voikko-sources/voikko-fi/"
+regex = 'voikko-fi-([\d.]+)\.tar\.gz'

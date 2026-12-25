@@ -1,0 +1,10 @@
+# Upstream releases (GNOME GitLab tags, BABL_0_1_128 style).
+[babl]
+source = "gitlab"
+host = "gitlab.gnome.org"
+gitlab = "GNOME/babl"
+use_max_tag = true
+include_regex = '^BABL_\d+_\d+_\d+$'
+prefix = "BABL_"
+from_pattern = "_"
+to_pattern = "."

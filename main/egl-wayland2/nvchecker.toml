@@ -1,0 +1,7 @@
+# Upstream release tags (GitHub).
+[egl-wayland2]
+source = "github"
+github = "NVIDIA/egl-wayland2"
+use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
+prefix = "v"

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libltc]
+source = "github"
+github = "x42/libltc"
+use_latest_release = true
+prefix = "v"

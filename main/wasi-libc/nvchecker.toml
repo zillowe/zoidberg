@@ -1,0 +1,7 @@
+# Upstream releases (the wasi-sdk-N tags wasi-sdk releases are cut from).
+[wasi-libc]
+source = "github"
+github = "WebAssembly/wasi-libc"
+use_max_tag = true
+include_regex = '^wasi-sdk-\d+$'
+prefix = "wasi-sdk-"

@@ -1,0 +1,7 @@
+# Upstream tags container-libs releases per module; this follows common/vX.
+[containers-common]
+source = "github"
+github = "containers/container-libs"
+use_max_tag = true
+include_regex = "common/v\\d+\\.\\d+\\.\\d+"
+prefix = "common/v"

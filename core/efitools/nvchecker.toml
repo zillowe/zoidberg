@@ -1,0 +1,6 @@
+# Upstream tags (kernel.org).
+[efitools]
+source = "git"
+git = "https://git.kernel.org/pub/scm/linux/kernel/git/jejb/efitools.git"
+prefix = "v"
+include_regex = '^v\d+\.\d+\.\d+$'

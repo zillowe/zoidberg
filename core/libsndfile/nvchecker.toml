@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[libsndfile]
+source = "github"
+github = "libsndfile/libsndfile"
+use_latest_release = true

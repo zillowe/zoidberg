@@ -1,0 +1,5 @@
+# Upstream releases (GNU).
+[libcdio-paranoia]
+source = "regex"
+url = "https://ftp.gnu.org/gnu/libcdio/"
+regex = 'libcdio-paranoia-(10\.2\+[\d.]+)\.tar\.bz2'

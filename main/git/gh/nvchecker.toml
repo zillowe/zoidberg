@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[git-gh]
+source = "github"
+github = "cli/cli"
+use_latest_release = true
+prefix = "v"

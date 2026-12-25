@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[netavark]
+source = "github"
+github = "containers/netavark"
+use_latest_release = true
+prefix = "v"

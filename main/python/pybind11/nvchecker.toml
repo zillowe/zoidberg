@@ -1,0 +1,3 @@
+[python-pybind11]
+source = "pypi"
+pypi = "pybind11"

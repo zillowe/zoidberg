@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[vmaf]
+source = "github"
+github = "Netflix/vmaf"
+use_latest_release = true
+prefix = "v"

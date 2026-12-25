@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[openslide]
+source = "github"
+github = "openslide/openslide"
+use_max_tag = true
+prefix = "v"

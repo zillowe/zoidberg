@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[libsrtp]
+source = "github"
+github = "cisco/libsrtp"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-html5lib]
+source = "pypi"
+pypi = "html5lib"

@@ -1,6 +1,7 @@
 local version = ZOI.VERSION or "0.17.1"
--- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD (Zig signs
--- releases with minisign, which Zoi does not verify).
+-- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD. The
+-- release is also checked against its Minisign signature, with the key
+-- published on https://ziglang.org/download/.
 local sha512 = "f57a59c86ace6bf14698ba3c8c314cfb8716c0ce5ee6817f4c8f89fea90665a45df3f12fa6cc1fb04d49a4c503f76fe6bedf44b15a51f9110ecd667d9e7183fc"
 
 metadata({
@@ -43,6 +44,8 @@ metadata({
 		{
 			url = "https://ziglang.org/download/" .. version .. "/zig-" .. version .. ".tar.xz",
 			sha512 = sha512,
+			sig = ".minisig",
+			keys = { "minisign:RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U" },
 		},
 	},
 })
@@ -110,6 +113,28 @@ function package()
 end
 
 function test()
-	cmd([["$ROOT/usr/bin/zig" version | grep -Fx "$VER"]], opts)
+	-- The staged zig, with its staged standard library and caches of its
+	-- own: a Zig program built and run (its exit status), and a C program
+	-- compiled by zig cc and run.
+	cmd(
+		[[
+		Z="$ROOT/usr/bin/zig"
+		"$Z" version | grep -qFx "$VER"
+		w="$(mktemp -d "$PWD/zig-test.XXXXXX")"
+		export ZIG_GLOBAL_CACHE_DIR="$w/gcache" ZIG_LOCAL_CACHE_DIR="$w/lcache"
+		printf 'pub fn main() u8 {\n    return 42;\n}\n' > "$w/t.zig"
+		"$Z" build-exe "$w/t.zig" -femit-bin="$w/t"
+		set +e
+		"$w/t"
+		rc=$?
+		set -e
+		test "$rc" = 42
+		printf '#include <stdio.h>\nint main(void) { puts("zoi"); return 0; }\n' > "$w/c.c"
+		"$Z" cc "$w/c.c" -o "$w/c"
+		test "$("$w/c")" = zoi
+		rm -rf "$w"
+	]],
+		opts
+	)
 	return true
 end

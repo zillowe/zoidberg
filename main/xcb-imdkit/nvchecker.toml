@@ -1,0 +1,5 @@
+# Upstream releases (GitHub tags).
+[xcb-imdkit]
+source = "github"
+github = "fcitx/xcb-imdkit"
+use_max_tag = true

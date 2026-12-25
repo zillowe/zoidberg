@@ -1,0 +1,8 @@
+# Upstream releases (GitHub tags, as v5.0.4; release candidates skipped).
+# A new release also changes build_no in the recipe (the tarball's name).
+[libfbclient]
+source = "github"
+github = "FirebirdSQL/firebird"
+use_max_tag = true
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

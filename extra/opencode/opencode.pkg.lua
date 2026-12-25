@@ -23,7 +23,7 @@ metadata({
 	name = "opencode",
 	repo = "extra",
 	version = version,
-	revision = "1",
+	revision = "2",
 	-- A compiled Bun program keeps its code after the ELF, which stripping
 	-- would destroy.
 	debug = { strip = false },
