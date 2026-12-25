@@ -1,0 +1,17 @@
+Description: Know Parlex Linux, which is otherwise reported as an unknown system
+Origin: Zoidberg
+
+--- a/include/osdetection
++++ b/include/osdetection
+@@ -440,6 +440,11 @@
+                             OS_NAME="Open Source Media Center"
+                             OS_VERSION=$(grep "^VERSION_ID=" /etc/os-release | awk -F= '{print $2}' | tr -d '"')
+                         ;;
++                        "parlex")
++                            LINUX_VERSION="Parlex"
++                            OS_NAME="Parlex Linux"
++                            OS_VERSION="Rolling release"
++                        ;;
+                         "parrot")
+                             LINUX_VERSION="Parrot"
+                             OS_NAME="Parrot GNU/Linux"
