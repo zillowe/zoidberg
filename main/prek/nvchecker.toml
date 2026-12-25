@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[prek]
+source = "github"
+github = "j178/prek"
+use_latest_release = true
+prefix = "v"
