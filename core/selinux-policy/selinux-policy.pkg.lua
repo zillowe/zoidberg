@@ -202,7 +202,7 @@ function package(args)
 			etc="$ROOT/etc/selinux/targeted"
 			install -m644 config/file_contexts.subs_dist "$etc/contexts/files/"
 			python3 "$PKGLUADIR/files/parlex-contexts.py" "$etc/contexts/files/file_contexts" \
-				"$PKGLUADIR/files/parlex.fc" > ../parlex.cil
+				"$PKGLUADIR/files/parlex.fc" | cat "$PKGLUADIR/files/parlex.cil" - > ../parlex.cil
 			semodule -p "$ROOT" -X 100 -s targeted -i dist/permissivedomains.cil ../parlex.cil
 
 			install -Dm644 "$PKGLUADIR/files/config" "$ROOT/etc/selinux/config"
