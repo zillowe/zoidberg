@@ -41,7 +41,7 @@ metadata({
 	name = "clamav",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Anti-virus toolkit",
 	website = "https://www.clamav.net/",

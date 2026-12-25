@@ -209,13 +209,22 @@ def homes():
 
 
 class Files:
-    """The files to scan below some directories."""
+    """The files to scan: which ones the settings ask for."""
 
-    def __init__(self, config):
+    def __init__(self, config, users):
         self.names = names(config, "exclude_names")
         self.paths = names(config, "exclude_paths")
         self.types = tuple(b"." + t.lower() for t in names(config, "exclude_types"))
         self.largest = config["scan"].getint("max_file_size") * 1024 * 1024
+        self.tops = []
+        types = mounts()
+        for top in [*users, *map(os.path.realpath, names(config, "folders"))]:
+            if is_local(top, types):
+                self.tops.append(top)
+            else:
+                say(f"{os.fsdecode(top)} is not on a disk of this computer")
+        # The directories `enters` was asked about.
+        self.entered = {}
 
     def excluded(self, path, top):
         """Whether the directory `path` below `top` is left out."""
@@ -227,6 +236,59 @@ class Files:
             fnmatch.fnmatchcase(path if pattern[:1] == b"/" else inside, pattern)
             for pattern in self.paths
         )
+
+    def enters(self, directory, top):
+        """Whether `below` looks into `directory`, once it is there."""
+        key = (directory, top)
+        if key not in self.entered:
+            tag = os.path.join(directory, b"CACHEDIR.TAG")
+            self.entered[key] = not os.path.lexists(tag) and (
+                directory == top
+                or not os.path.islink(directory)
+                and not self.excluded(directory, top)
+            )
+        return self.entered[key]
+
+    def wanted(self, path):
+        """Whether `below` would still find the file `path`."""
+        try:
+            info = os.lstat(path)
+        except (FileNotFoundError, NotADirectoryError):
+            return False
+        except OSError:
+            # The user it is reported to may not look at it.
+            info = None
+        if path.lower().endswith(self.types):
+            return False
+        if info and not (
+            stat.S_ISREG(info.st_mode) and 0 < info.st_size <= self.largest
+        ):
+            return False
+        return any(self.reaches(path, top, info) for top in self.tops)
+
+    def reaches(self, path, top, info):
+        """Whether `below` gets from `top` to the file `path`."""
+        if not path.startswith(top.rstrip(b"/") + b"/"):
+            return False
+        try:
+            if info and info.st_dev != os.stat(top).st_dev:
+                return False
+        except OSError:
+            return False
+        directory = os.path.dirname(path)
+        while self.enters(directory, top):
+            if directory == top:
+                return True
+            directory = os.path.dirname(directory)
+        return False
+
+    def still_wanted(self, found):
+        """What was found, without what the settings now leave out."""
+        return {
+            path: name
+            for path, name in found.items()
+            if self.wanted(os.fsencode(path))
+        }
 
     def below(self, top, since):
         """The regular files below `top` that changed after `since`."""
@@ -436,7 +498,7 @@ def save(name, content, user=None):
     os.replace(path + ".new", path)
 
 
-def make_list(config, state, users, pending):
+def make_list(config, state, files, pending):
     """Lists what to scan in `pending`; returns the names it cannot hold."""
     now = time.time()
     days = config["scan"].getfloat("full_scan_days")
@@ -445,11 +507,8 @@ def make_list(config, state, users, pending):
         state["since"] = state["full"] = 0
     full = now - state["full"] >= days * DAY
     since = 0 if full else state["since"]
-    types = mounts()
-    files = Files(config)
     special = []
     room = ARGUMENTS
-    tops = [*users, *(os.path.realpath(f) for f in names(config, "folders"))]
     with open(pending + ".new", "wb") as listing:
         left = set()
         # A full scan has the files left over too.
@@ -459,14 +518,11 @@ def make_list(config, state, users, pending):
             if os.path.exists(pending):
                 with open(pending, "rb") as old:
                     left.update(line[:-1] for line in old)
-            left = {path for path in left if os.path.isfile(path)}
+            left = {path for path in left if files.wanted(path)}
 
         def candidates():
             yield from left
-            for top in tops:
-                if not is_local(top, types):
-                    say(f"{os.fsdecode(top)} is not on a disk of this computer")
-                    continue
+            for top in files.tops:
                 for path in files.below(top, since):
                     if path not in left:
                         yield path
@@ -534,6 +590,8 @@ def scan(config):
         return LATER
     state = load()
     users = homes()
+    files = Files(config, users)
+    state["found"] = files.still_wanted(state["found"])
     if signatures_date() is None:
         say("There are no virus signatures yet: the scan waits", 4)
         save("state.json", state)
@@ -544,7 +602,7 @@ def scan(config):
     pending = os.path.join(STATE, "pending")
     work = Scan(config, {os.fsencode(path) for path in state["found"]})
     signal.signal(signal.SIGTERM, work.stop)
-    special = make_list(config, state, users, pending)
+    special = make_list(config, state, files, pending)
     result = 0
     try:
         if special:
@@ -623,6 +681,8 @@ def notify(config):
     # The scan is not on any more.
     if time.time() - content["time"] > 14 * DAY:
         return 0
+    # The settings may have changed since the scan.
+    content["found"] = Files(config, homes()).still_wanted(content["found"])
     shown = message(content)
     if shown is None:
         return 0
