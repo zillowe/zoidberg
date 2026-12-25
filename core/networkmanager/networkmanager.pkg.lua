@@ -244,10 +244,12 @@ dependencies({
 	},
 })
 
+-- A restart can cut connections, also the one an update is run over.
 service({
 	units = {
 		systemd = { "NetworkManager.service" },
 	},
+	restart = false,
 })
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with

@@ -102,10 +102,12 @@ dependencies({
 
 -- Not iscsi.service, which logs in to the targets at boot: restarting it
 -- on an upgrade would log out of them, disks in use included.
+-- A restart can hang the disks it serves, `/` may be on one.
 service({
 	units = {
 		systemd = { "iscsid.service" },
 	},
+	restart = false,
 })
 
 local src = "open-iscsi-" .. version
