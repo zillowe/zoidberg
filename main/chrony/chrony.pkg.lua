@@ -99,6 +99,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "chronyd.service" },
+	},
+})
+
 local src = "chrony-" .. version
 
 function prepare()

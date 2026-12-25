@@ -114,6 +114,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "ipsec.service" },
+	},
+})
+
 local src = "libreswan-" .. version
 -- Arch Linux's (AUR) make variables.
 local make_args = {

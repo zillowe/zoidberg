@@ -251,6 +251,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "named.service" },
+	},
+})
+
 local src = "bind-" .. version
 
 -- The files of each sub-package other than main (which keeps the rest),

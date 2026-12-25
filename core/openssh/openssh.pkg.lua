@@ -108,6 +108,13 @@ dependencies({
 	},
 })
 
+-- The server. Users' ssh-agent.socket is a service of its own.
+service({
+	units = {
+		systemd = { "sshd.service" },
+	},
+})
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }

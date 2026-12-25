@@ -113,6 +113,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "git-daemon.socket" },
+	},
+})
+
 local src = "git-" .. version
 
 -- Arch Linux's make invocation, put in front of every step's script.

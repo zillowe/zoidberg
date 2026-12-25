@@ -244,6 +244,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "NetworkManager.service" },
+	},
+})
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
