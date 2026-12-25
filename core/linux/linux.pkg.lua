@@ -22,9 +22,9 @@ local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
 -- (https://gitlab.com/zillowe/zillowex/parlex/linux/kernel) and checked
 -- against this hash. The release tag is the version with a "-" before
 -- "parlex": 7.3.10.parlex.1 -> v7.3.10-parlex.1. The patch is the kernel
--- project's three patches (Arch's v7.3.10-arch1 patch in full apart from
--- its EXTRAVERSION, and two 32-bit UEFI fixes), compared line for line with
--- that repository and with Arch's patch when this hash was pinned.
+-- project's five patches (Arch's v7.3.10-arch1 patch in full, as three, with
+-- Parlex's EXTRAVERSION, and two 32-bit UEFI fixes), compared line for line
+-- with that repository and with Arch's patch when this hash was pinned.
 local parlex_tag = "v" .. string.gsub(version, "%.parlex%.", "-parlex.")
 local parlex_patch_sha512 =
 	"e45576526e5c5023dc427fc45f3277a4f398e90ea0f9354cc87deb26f03c6be26d78e219ad2a240f52978809f861638c3f349faa2dc93ae2c67469d930d5ebda"
@@ -379,6 +379,14 @@ function prepare()
 			#   Secure Boot), live patching (CONFIG_LIVEPATCH, with
 			#   its certificate in CONFIG_SYSTEM_TRUSTED_KEYS) and
 			#   module signatures with a post-quantum key (ML-DSA-87).
+			# - As Fedora: no x32 programs (CONFIG_X86_X32_ABI), a third set
+			#   of system calls that nothing in Zoidberg is built for and
+			#   that had security holes of its own (32-bit programs are not
+			#   affected), and transparent huge pages only for programs that
+			#   ask with madvise (CONFIG_TRANSPARENT_HUGEPAGE_MADVISE):
+			#   "always" makes others use more memory, and wait while the
+			#   kernel looks for a free huge page.
+			#   transparent_hugepage=always brings that back.
 			# LOCALVERSION stays empty as in Arch; the version suffix comes
 			# from the patch's EXTRAVERSION alone. Modules are signed at
 			# build time with a key generated for this build
@@ -657,6 +665,8 @@ local expected_config = {
 	"CONFIG_UBSAN_BOUNDS=y",
 	"CONFIG_LEGACY_VSYSCALL_NONE=y",
 	"CONFIG_IOMMU_DEFAULT_DMA_STRICT=y",
+	"# CONFIG_X86_X32_ABI is not set",
+	"CONFIG_TRANSPARENT_HUGEPAGE_MADVISE=y",
 	"CONFIG_RUST=y",
 	'CONFIG_DEFAULT_HOSTNAME="parlex"',
 	-- simpledrm in place of efifb and vesafb.
