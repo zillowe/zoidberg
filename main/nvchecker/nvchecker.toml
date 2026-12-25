@@ -1,0 +1,3 @@
+[nvchecker]
+source = "pypi"
+pypi = "nvchecker"

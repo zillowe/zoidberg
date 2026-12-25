@@ -1,0 +1,3 @@
+[python-jq]
+source = "pypi"
+pypi = "jq"
