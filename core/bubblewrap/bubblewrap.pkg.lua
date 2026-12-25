@@ -105,7 +105,9 @@ function test()
 	-- for that reason): they run, and must pass, where bwrap can make a
 	-- user namespace, and are skipped with a note elsewhere.
 	-- test-sandbox.py runs from /var/tmp: its sandboxes have an empty /tmp,
-	-- which would hide its helper script when the build is in /tmp.
+	-- which would hide its helper script when the build is in /tmp. Its
+	-- test_dev_bind_dir expects /dev without nodev, which a sandbox around
+	-- the build may set (Zoidberg's CI): left out only there.
 	-- test-run.sh needs a new /proc in a new user namespace, which the
 	-- kernel refuses where parts of /proc are masked (as in Zoidberg's CI).
 	sh.run(
@@ -115,6 +117,9 @@ function test()
 				test-specifying-pidns.sh test-specifying-userns.sh
 			t="$(mktemp -d /var/tmp/bwrap-tests.XXXXXX)"
 			cp "$SRC"/tests/*.py "$t/"
+			if grep -Eq '^[^ ]+ /dev [^ ]+ ([^ ]*,)?nodev[, ]' /proc/self/mounts; then
+				sed -i 's/def test_dev_bind_dir(/def skipped_dev_bind_dir(/' "$t/test-sandbox.py"
+			fi
 			BWRAP="$PWD/build/bwrap" python3 "$t/test-sandbox.py"
 			rm -r "$t"
 			if build/bwrap --unshare-user --unshare-pid --bind / / --proc /proc true 2>/dev/null; then

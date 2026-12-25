@@ -180,7 +180,8 @@ function test(args)
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/openxr/openxr.h"
-			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion openxr)" = "$VER"
+			# The version of the API: 1.1, also in 1.1.60.
+			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion openxr)" = "${VER%.*}"
 			test -f "$ROOT/usr/lib/cmake/openxr/OpenXRConfig.cmake"
 		]],
 	}

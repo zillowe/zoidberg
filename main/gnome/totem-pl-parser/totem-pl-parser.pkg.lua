@@ -144,6 +144,15 @@ local docs_files = {
 
 function build()
 	once.run("built", function()
+		-- The tests that need HTTP are skipped when GIO has none (it comes
+		-- with gvfs), but the variable that says so is never set to false.
+		sh.run(
+			[[
+			sed -i 's/^\tgboolean http_supported;/\tgboolean http_supported = FALSE;/' "$SRC/plparse/tests/utils.c"
+			grep -q 'http_supported = FALSE;' "$SRC/plparse/tests/utils.c"
+		]],
+			{ SRC = src }
+		)
 		meson.setup(src, "build", {
 			"-Denable-gtk-doc=true",
 			"-Denable-libarchive=yes",

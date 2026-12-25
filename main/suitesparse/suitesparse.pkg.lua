@@ -219,7 +219,7 @@ EOF
 		dev = [[
 			test -f "$ROOT/usr/include/suitesparse/umfpack.h"
 			test -f "$ROOT/usr/include/suitesparse/GraphBLAS.h"
-			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion SuiteSparse_Config)" = "$VER"
+			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion SuiteSparse_config)" = "$VER"
 			ls "$ROOT"/usr/lib/cmake/UMFPACK/*.cmake >/dev/null
 		]],
 	}

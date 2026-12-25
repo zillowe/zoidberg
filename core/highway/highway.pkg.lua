@@ -133,8 +133,8 @@ function package(args)
 		files.keep({ "usr/include", "usr/lib/lib*.so", "usr/lib/pkgconfig", "usr/lib/cmake" })
 	end
 
+	-- (Both licenses, since 1.4.0.)
 	zlicense(src .. "/LICENSE")
-	zlicense(src .. "/LICENSE-BSD3")
 end
 
 function test(args)

@@ -1,0 +1,101 @@
+Do not use text as a format string: -Werror=format-security stops the build.
+---
+--- a/libmisc/ui.c
++++ b/libmisc/ui.c
+@@ -115,7 +115,7 @@
+ 				line_width = 0;
+ 			}
+ 
+-			fprintf(stream, word);
++			fprintf(stream, "%s", word);
+ 
+ 			line_width += aal_strlen(word);
+ 
+--- a/librepair/add_missing.c
++++ b/librepair/add_missing.c
+@@ -65,7 +65,7 @@
+ 	time_str = ctime(&am->stat.time);
+ 	time_str[aal_strlen(time_str) - 1] = '\0';
+ 	aal_stream_format(&stream, time_str);
+-	aal_mess(stream.entity);
++	aal_mess("%s", (char *)stream.entity);
+ 	aal_stream_fini(&stream);
+ }
+ 
+--- a/librepair/cleanup.c
++++ b/librepair/cleanup.c
+@@ -26,7 +26,7 @@
+ 	time_str = ctime(&cleanup->stat.time);
+ 	time_str[aal_strlen(time_str) - 1] = '\0';
+ 	aal_stream_format(&stream, time_str);
+-	aal_mess(stream.entity);
++	aal_mess("%s", (char *)stream.entity);
+ 	aal_stream_fini(&stream);
+ }
+ 
+--- a/librepair/disk_scan.c
++++ b/librepair/disk_scan.c
+@@ -45,7 +45,7 @@
+ 	time_str = ctime(&ds->stat.time);
+ 	time_str[aal_strlen(time_str) - 1] = '\0';
+ 	aal_stream_format(&stream, time_str);
+-	aal_mess(stream.entity);
++	aal_mess("%s", (char *)stream.entity);
+ 	aal_stream_fini(&stream);
+ }
+ 
+--- a/librepair/filter.c
++++ b/librepair/filter.c
+@@ -603,7 +603,7 @@
+ 	time_str = ctime(&fd->stat.time);
+ 	time_str[aal_strlen(time_str) - 1] = '\0';
+ 	aal_stream_format(&stream, time_str);
+-	aal_mess(stream.entity);
++	aal_mess("%s", (char *)stream.entity);
+ 	aal_stream_fini(&stream);
+ }
+ 
+--- a/librepair/semantic.c
++++ b/librepair/semantic.c
+@@ -792,7 +792,7 @@
+ 	time_str = ctime(&sem->stat.time);
+ 	time_str[aal_strlen(time_str) - 1] = '\0';
+ 	aal_stream_format(&stream, time_str);
+-	aal_mess(stream.entity);
++	aal_mess("%s", (char *)stream.entity);
+ 	aal_stream_fini(&stream);
+ }
+ 
+--- a/librepair/twig_scan.c
++++ b/librepair/twig_scan.c
+@@ -120,7 +120,7 @@
+ 	time_str[aal_strlen(time_str) - 1] = '\0';
+ 	
+ 	aal_stream_format(&stream, time_str);
+-	aal_mess(stream.entity);
++	aal_mess("%s", (char *)stream.entity);
+ 	aal_stream_fini(&stream);
+ }
+ 
+--- a/progs/debugfs/browse.c
++++ b/progs/debugfs/browse.c
+@@ -27,7 +27,7 @@
+ 		if (read <= 0)
+ 			break;
+ 
+-		printf(buff);
++		printf("%s", buff);
+ 	}
+ 
+ 	return 0;
+--- a/progs/debugfs/print.c
++++ b/progs/debugfs/print.c
+@@ -24,7 +24,7 @@
+ 		if ((size = aal_stream_read(stream, buff, size)) <= 0)
+ 			return size;
+ 		
+-		printf(buff);
++		printf("%s", buff);
+ 	}
+ 
+ 	return 0;

@@ -142,6 +142,8 @@ assert hasattr(core, 'text') and hasattr(core, 'std')]==]
 function test()
 	-- The links and the profile, the module from the staged root (a blank
 	-- clip through zimg's resizer), vspipe, and upstream's unit tests.
+	-- VSScript finds Python in a configuration file of the user's, which it
+	-- has the staged `vapoursynth config` write.
 	sh.run(
 		[=[
 		test -e "$ROOT/usr/lib/libvapoursynth.so.4"
@@ -151,7 +153,8 @@ function test()
 		pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" vapoursynth
 		grep -q VSSCRIPT_PATH "$ROOT/etc/profile.d/vapoursynth.sh"
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		export PYTHONPATH="$site"
+		export PYTHONPATH="$site" PATH="$ROOT/usr/bin:$PATH" XDG_CONFIG_HOME="$PWD/vs-config"
+		mkdir -p "$XDG_CONFIG_HOME"
 		readelf -d "$site/vapoursynth/libvapoursynth.so.4" | grep -q 'NEEDED.*\[libzimg\.so'
 		python3 -c "$CHECK" "$VER"
 		"$site/vapoursynth/vspipe" --version | grep -F "$VER"

@@ -7,7 +7,7 @@ metadata({
 	name = "zig",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "A general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software",
 	website = "https://ziglang.org/",
 	git = "https://codeberg.org/ziglang/zig",

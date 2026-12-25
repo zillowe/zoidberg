@@ -69,7 +69,16 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/libdc1394/libdc1394-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/libdc1394/libdc1394-" .. version .. ".tar.gz",
+				"https://src.fedoraproject.org/repo/pkgs/libdc1394/libdc1394-"
+					.. version
+					.. ".tar.gz/sha512/"
+					.. sha512
+					.. "/libdc1394-"
+					.. version
+					.. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

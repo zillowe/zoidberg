@@ -77,7 +77,7 @@ dependencies({
 					"zoi:@core/bison",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
-					"zoi:@core/libogg",
+					"zoi:@core/libogg:dev",
 					"zoi:@core/libpng",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
@@ -101,6 +101,7 @@ dependencies({
 			},
 			dev = {
 				required = {
+					"zoi:@core/libogg:dev",
 					"zoi:@main/libkate",
 				},
 			},

@@ -62,7 +62,10 @@ metadata({
 	tags = { "c", "library", "graphics", "image", "mng" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/libmng/libmng-" .. version .. ".tar.xz",
+			url = {
+				"https://downloads.sourceforge.net/libmng/libmng-" .. version .. ".tar.xz",
+				"https://distfiles.gentoo.org/distfiles/cd/libmng-" .. version .. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},

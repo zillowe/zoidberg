@@ -161,7 +161,11 @@ dependencies({
 				required = { "zoi:@core/linux-firmware:whence" },
 			},
 			qcom = {
-				required = { "zoi:@core/linux-firmware:whence" },
+				required = {
+					-- As Arch Linux: some of its files are links to these.
+					"zoi:@core/linux-firmware:atheros",
+					"zoi:@core/linux-firmware:whence",
+				},
 			},
 			qlogic = {
 				required = { "zoi:@core/linux-firmware:whence" },
@@ -315,7 +319,8 @@ function test(args)
 	-- every vendor sub-package does, compressed with zstd (AMD's CPU
 	-- microcode excepted: dracut copies it into the early initramfs as is;
 	-- and the files WHENCE lists as RawFile, which upstream never compresses),
-	-- and the links `make dedup` made resolve inside the sub-package.
+	-- and the links `make dedup` made resolve inside the sub-package (qcom's
+	-- also in atheros, which it depends on).
 	sh.run(
 		[[
 		F="$ROOT/usr/lib/firmware"
@@ -345,7 +350,13 @@ function test(args)
 			fi
 			zstd -tq $(find "$F" -type f -name '*.zst' | head -20)
 		fi
-		broken="$(find -L "$F" -type l | head -5)"
+		broken="$(find -L "$F" -type l | while read -r l; do
+			if [ "$SUB" = qcom ]; then
+				t="$(realpath -m --relative-to="$F" "$l")"
+				if [ -e "split/atheros/usr/lib/firmware/$t" ]; then continue; fi
+			fi
+			echo "$l"
+		done | head -5)"
 		if [ -n "$broken" ]; then
 			echo "dangling links in $SUB: $broken" >&2
 			exit 1

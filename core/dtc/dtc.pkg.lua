@@ -14,7 +14,8 @@ local sha512 =
 -- machines use to build their device trees), as Arch Linux builds it: YAML
 -- output (libyaml), split into main and dev. Without pylibfdt (Arch's
 -- optional Python bindings): 1.7.2 installs them with `setup.py install`,
--- which current setuptools no longer supports.
+-- which current setuptools no longer supports. patches/ has upstream's fix
+-- for the const qualifiers that glibc 2.43's memchr and strrchr keep.
 
 metadata({
 	name = "dtc",
@@ -93,6 +94,7 @@ dependencies({
 					"zoi:@core/libyaml",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					-- The test suite runs under it, as Arch Linux's.
 					"zoi:@core/valgrind",
@@ -121,6 +123,12 @@ dependencies({
 })
 
 local src = "dtc-" .. version
+
+function prepare()
+	once.run("prepared", function()
+		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-fix-discarded-const-qualifiers.patch"]], { SRC = src })
+	end)
+end
 
 function build()
 	once.run("built", function()

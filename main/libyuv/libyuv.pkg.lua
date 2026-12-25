@@ -91,10 +91,8 @@ function prepare()
 		sh.run([[
 			top="$(find libyuv-src -name CMakeLists.txt -path '*/CMakeLists.txt' -printf '%d %h\n' | sort -n | head -1 | cut -d' ' -f2)"
 			mv "$top" libyuv
-			sed -i \
-				-e 's|yuvconvert ${JPEG_LIBRARY}|${ly_lib_shared} ${JPEG_LIBRARY}|' \
-				-e 's|target_link_libraries\( *\)( yuvconvert ${ly_lib_static} )|target_link_libraries\1( yuvconvert ${ly_lib_shared} )|' \
-				libyuv/CMakeLists.txt
+			sed -i 's|( yuvconvert ${ly_lib_static} )|( yuvconvert ${ly_lib_shared} )|' libyuv/CMakeLists.txt
+			grep -qF '( yuvconvert ${ly_lib_shared} )' libyuv/CMakeLists.txt
 		]])
 	end)
 end

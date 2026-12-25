@@ -18,7 +18,7 @@ local sha512 =
 -- (Arch regenerates it only because it builds from git). Split into:
 --   main: snmpd, snmptrapd, the snmp* tools, MIBs, the Perl and Python
 --         modules and the units
---   libs: libnetsnmp.so.40 and the agent, helper, MIB and trapd libraries
+--   libs: libnetsnmp.so.45 and the agent, helper, MIB and trapd libraries
 --   dev:  the headers, .so links and net-snmp-config
 
 metadata({
@@ -71,7 +71,7 @@ metadata({
 			hints = { dnf = "net-snmp-utils", pacman = "net-snmp", apt = "snmp" },
 		},
 		libs = {
-			libs = { "libnetsnmp.so.40" },
+			libs = { "libnetsnmp.so.45" },
 			hints = { dnf = "net-snmp-libs", pacman = "net-snmp", apt = "libsnmp40t64" },
 		},
 	},
@@ -248,8 +248,8 @@ function test(args)
 			find "$ROOT/usr/lib" -path '*site-packages*' -name '*netsnmp*' | grep -q .
 		]],
 		libs = [[
-			test -e "$ROOT/usr/lib/libnetsnmp.so.40"
-			readelf -d "$ROOT/usr/lib/libnetsnmp.so.40" | grep -q 'libcrypto'
+			test -e "$ROOT/usr/lib/libnetsnmp.so.45"
+			readelf -d "$ROOT/usr/lib/libnetsnmp.so.45" | grep -q 'libcrypto'
 		]],
 		dev = [[
 			"$ROOT/usr/bin/net-snmp-config" --version | grep -F "$VER"

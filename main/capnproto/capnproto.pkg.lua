@@ -95,6 +95,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
 					"zoi:@core/openssl",
+					"zoi:@core/patch",
 					"zoi:@core/zlib",
 				},
 			},
@@ -121,6 +122,14 @@ dependencies({
 })
 
 local src = "capnproto-" .. version
+
+function prepare()
+	once.run("prepared", function()
+		-- Upstream's new test certificates: OpenSSL 4.1 no longer takes the
+		-- host name from the subject.
+		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-tls-test-subjectAltName.patch"]], { SRC = src })
+	end)
+end
 
 function build()
 	once.run("built", function()

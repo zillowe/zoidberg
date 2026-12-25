@@ -98,7 +98,7 @@ function test()
 	sh.run([[
 		vendorlib="$(perl -MConfig -e 'print $Config{vendorlib}')"
 		vendorarch="$(perl -MConfig -e 'print $Config{vendorarch}')"
-		out="$(perl -I"$ROOT$vendorlib" -I"$ROOT$vendorarch" -MTemplate -e 'my $t = Template->new(STASH => do { require Template::Stash::XS; Template::Stash::XS->new }); my $o; $t->process(\"[% x %]-[% y.join(q(,)) %]", { x => "zoi", y => [1, 2] }, \$o) or die $t->error; print $o')"
+		out="$(perl -I"$ROOT$vendorlib" -I"$ROOT$vendorarch" -MTemplate -e 'my $t = Template->new(STASH => do { require Template::Stash::XS; Template::Stash::XS->new }); my $o; $t->process(\"[% x %]-[% y.join(\",\") %]", { x => "zoi", y => [1, 2] }, \$o) or die $t->error; print $o')"
 		test "$out" = "zoi-1,2"
 	]])
 	return true

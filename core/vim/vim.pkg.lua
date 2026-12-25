@@ -179,11 +179,16 @@ function test()
 	-- serially); then the staged vim edits a file in Ex mode, without any
 	-- configuration. As root (Zoidberg's CI), three tests are left out: two
 	-- expect files without write permission to be out of reach, one
-	-- modelines, which vim turns off for root.
+	-- modelines, which vim turns off for root; so are the syntax tests whose
+	-- input files set their file type or tab stops in a modeline.
 	cmd(
 		[[
 		if [ "$(id -u)" = 0 ]; then
 			export TEST_SKIP_PAT='Test_confirm_write_ro()\|Test_delete_rf()\|Test_tabpanel_no_modeline()'
+			(
+				cd "vim-$VER/runtime/syntax/testdir/input"
+				rm algol68_all_preludes.a68 codeowners.txt help.txt help_ex_version.txt
+			)
 		fi
 		TERM=xterm make -C "vim-$VER" -j1 test
 		unset TEST_SKIP_PAT

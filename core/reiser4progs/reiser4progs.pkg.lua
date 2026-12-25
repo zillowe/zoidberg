@@ -11,6 +11,7 @@ local patches = {
 	"fix_ldconfig.patch",
 	"05_libreiser4~profile.c.patch",
 	"Build-with-libedit-instead-of-readline.patch",
+	"format-security.patch",
 }
 
 -- The Reiser4 file system utilities (mkfs.reiser4, fsck.reiser4,
@@ -101,7 +102,16 @@ function prepare()
 	for _, p in ipairs(patches) do
 		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/$P"]], { SRC = src, P = p })
 	end
-	sh.run([[cd "$SRC" && autoreconf -fi]], { SRC = src })
+	-- libedit has no editline/history.h: readline.h declares its functions.
+	sh.run(
+		[[
+		cd "$SRC"
+		sed -i '/#include <editline\/history.h>/d' libmisc/ui.c
+		sed -i 's| editline/history.h||' configure.ac
+		autoreconf -fi
+	]],
+		{ SRC = src }
+	)
 end
 
 function build()

@@ -156,9 +156,10 @@ function test(args)
 			"$ROOT/usr/bin/plistutil" -i plist-test.bin -f xml | grep -q '<key>zoi</key>'
 		]],
 		dev = [[pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" libplist-2.0 libplist++-2.0]],
+		-- (The dictionary is kept: its items point into its memory.)
 		python = [[
 			site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-			LD_LIBRARY_PATH="$SRC/src/.libs" PYTHONPATH="$site" python3 -c 'import plist; assert plist.loads(plist.dumps({"a": 1}))["a"] == 1'
+			LD_LIBRARY_PATH="$SRC/src/.libs" PYTHONPATH="$site" python3 -c 'import plist; d = plist.loads(plist.dumps({"a": 1})); assert d["a"] == 1'
 		]],
 	}
 	sh.run(checks[sub], { SRC = src, VER = version })

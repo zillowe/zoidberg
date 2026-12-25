@@ -140,7 +140,8 @@ function test(args)
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/usb.h"
-			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libusb)" = "$VER"
+			# The version of libusb 0.1 it stands in for.
+			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libusb)" = 0.1.12
 			test -x "$ROOT/usr/bin/libusb-config"
 		]],
 	}

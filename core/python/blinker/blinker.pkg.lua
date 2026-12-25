@@ -91,7 +91,10 @@ local check = [==[
 from blinker import signal
 got = []
 s = signal('zoi')
-s.connect(lambda sender, **kw: got.append((sender, kw)))
+# (A signal keeps only a weak reference to its receivers.)
+def receiver(sender, **kw):
+    got.append((sender, kw))
+s.connect(receiver)
 s.send('parlex', n=1)
 assert got == [('parlex', {'n': 1})]]==]
 

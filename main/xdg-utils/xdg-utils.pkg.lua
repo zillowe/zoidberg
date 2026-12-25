@@ -137,7 +137,10 @@ function test()
 		"$ROOT/usr/bin/xdg-mime" --help | grep -qE 'xdg-mime query \{ *filetype'
 		"$ROOT/usr/bin/xdg-open" --manual | grep -qi 'opens a file or URL'
 		export XDG_CONFIG_HOME="$PWD/xdg-config" XDG_DATA_HOME="$PWD/xdg-data" XDG_CURRENT_DESKTOP=X-Generic
-		mkdir -p "$XDG_CONFIG_HOME"
+		mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME/applications"
+		# xdg-mime only answers with an application whose program exists.
+		printf '[Desktop Entry]\nType=Application\nName=Zoi test\nExec=/usr/bin/env\n' \
+			> "$XDG_DATA_HOME/applications/zoi-test.desktop"
 		printf '[Default Applications]\ntext/plain=zoi-test.desktop\n' > "$XDG_CONFIG_HOME/mimeapps.list"
 		test "$("$ROOT/usr/bin/xdg-mime" query default text/plain)" = "zoi-test.desktop"
 		test -d "$ROOT/usr/share/desktop-directories"

@@ -193,7 +193,7 @@ function test(args)
 		main = [[
 			make -C "$SRC" check || { tail -n 150 "$SRC/src/test/test-suite.log" >&2; exit 1; }
 			ls "$ROOT"/usr/lib/libfst.so.* "$ROOT"/usr/lib/libfstngram.so.* >/dev/null
-			ls "$ROOT"/usr/lib/libfstfar.so.* "$ROOT"/usr/lib/libfstpdt.so.* >/dev/null
+			ls "$ROOT"/usr/lib/libfstfar.so.* "$ROOT"/usr/lib/libfstpdtscript.so.* >/dev/null
 			ls "$ROOT"/usr/lib/fst/*.so >/dev/null
 			test ! -e "$ROOT/usr/include"
 		]],

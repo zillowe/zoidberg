@@ -163,10 +163,10 @@ function package(args)
 	local sub = (args and args.sub) or "main"
 
 	cmake.install("build")
-	-- As Arch Linux: the stray CMake file goes, and clucene-config.h is
+	-- As Arch Linux: the stray CMake directory goes, and clucene-config.h is
 	-- reachable from the include directory.
 	sh.run([[
-		rm -f "$ROOT/usr/lib/CLuceneConfig.cmake"
+		rm -r "$ROOT/usr/lib/CLuceneConfig.cmake"
 		ln -s /usr/lib/CLucene/clucene-config.h "$ROOT/usr/include/CLucene/clucene-config.h"
 	]])
 	if sub == "main" then
