@@ -1140,7 +1140,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/patch",
               "zoi:@core/ruby"
             ]
           }
@@ -1759,7 +1758,7 @@
       "repo_type": "official",
       "version": "2026.11",
       "epoch": 0,
-      "revision": "9",
+      "revision": "10",
       "description": "Minimal userland for Parlex Linux and isolated (--pure) build roots",
       "scope": "system",
       "scopes": [
@@ -3273,7 +3272,8 @@
               "zoi:@core/perl",
               "zoi:@core/perl/algorithm-diff",
               "zoi:@core/perl/parallel-forkmanager",
-              "zoi:@core/perl/regexp-common"
+              "zoi:@core/perl/regexp-common",
+              "zoi:@core/unzip"
             ]
           }
         ],
@@ -16304,6 +16304,7 @@
               "zoi:@core/libraw1394:dev",
               "zoi:@core/pkgconf",
               "zoi:@core/python",
+              "zoi:@core/python/setuptools",
               "zoi:@core/scons",
               "zoi:@core/dbus",
               "zoi:@main/dbus-c++:dev",
@@ -54337,7 +54338,7 @@
       "repo_type": "official",
       "version": "13.5.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "NVIDIA's GPU programming toolkit",
       "scope": "system",
       "scopes": [
@@ -68545,6 +68546,7 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
+          "zoi:@main/boost:dev",
           "zoi:@main/immer",
           "zoi:@main/zug"
         ],
@@ -68555,6 +68557,7 @@
               "zoi:@core/cmake",
               "zoi:@core/gcc",
               "zoi:@core/ninja",
+              "zoi:@main/boost:dev",
               "zoi:@main/immer",
               "zoi:@main/zug"
             ]
@@ -69007,7 +69010,7 @@
               "zoi:@core/cmake",
               "zoi:@core/gcc",
               "zoi:@core/glib2:devel",
-              "zoi:@core/gtest",
+              "zoi:@core/gtest:dev",
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
               "zoi:@main/boost:dev",
@@ -73348,8 +73351,7 @@
               "zoi:@core/zlib",
               "zoi:@main/graphviz:dev",
               "zoi:@main/libmms:dev",
-              "zoi:@main/libzen:dev",
-              "zoi:@main/tinyxml2:dev"
+              "zoi:@main/libzen:dev"
             ]
           }
         ],
@@ -73938,7 +73940,8 @@
               "zoi:@core/cmocka",
               "zoi:@core/doxygen",
               "zoi:@core/gcc",
-              "zoi:@core/make"
+              "zoi:@core/make",
+              "zoi:@core/perl"
             ]
           }
         ],
@@ -78801,6 +78804,7 @@
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libx11:dev",
               "zoi:@main/eigen",
               "zoi:@main/libepoxy"
             ]
@@ -79842,7 +79846,7 @@
             "packages": [
               "zoi:@core/cmake",
               "zoi:@core/gcc",
-              "zoi:@core/hwloc",
+              "zoi:@core/hwloc:dev",
               "zoi:@core/make",
               "zoi:@core/patch",
               "zoi:@core/pkgconf",
@@ -88872,7 +88876,7 @@
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
               "zoi:@main/abseil-cpp:dev",
-              "zoi:@core/gtest",
+              "zoi:@core/gtest:dev",
               "zoi:@main/google-benchmark:dev"
             ]
           }
@@ -91236,9 +91240,7 @@
               "zoi:@core/pkgconf",
               "zoi:@core/rust",
               "zoi:@core/sqlite",
-              "zoi:@main/capnproto",
-              "zoi:@core/gmp",
-              "zoi:@core/nettle"
+              "zoi:@main/capnproto"
             ]
           }
         ],

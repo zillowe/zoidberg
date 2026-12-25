@@ -228,9 +228,10 @@
       }
     },
     "@core/asciidoc": {
-      "version": "10.2.1-1",
+      "version": "10.2.1-5",
       "subs": {
-        "": [
+        "doc": [],
+        "main": [
           "a2x.1",
           "asciidoc.1",
           "testasciidoc.1"
@@ -483,7 +484,7 @@
       }
     },
     "@core/base": {
-      "version": "2026.11-9",
+      "version": "2026.11-10",
       "subs": {
         "dev": [],
         "docs": [],
@@ -1068,6 +1069,13 @@
       "version": "2.0.5-1",
       "subs": {
         "": []
+      }
+    },
+    "@core/codec2": {
+      "version": "1.3.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@core/coreutils": {
@@ -2179,6 +2187,20 @@
         "": [
           "efibootdump.8",
           "efibootmgr.8"
+        ]
+      }
+    },
+    "@core/efitools": {
+      "version": "1.9.2-1",
+      "subs": {
+        "": [
+          "cert-to-efi-hash-list.1",
+          "cert-to-efi-sig-list.1",
+          "efi-readvar.1",
+          "efi-updatevar.1",
+          "hash-to-efi-sig-list.1",
+          "sig-list-to-certs.1",
+          "sign-efi-sig-list.1"
         ]
       }
     },
@@ -7458,6 +7480,13 @@
         ]
       }
     },
+    "@core/libaribcaption": {
+      "version": "1.1.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/libass": {
       "version": "0.17.5-1",
       "subs": {
@@ -7903,6 +7932,13 @@
           "dnet.3",
           "dnet.8"
         ]
+      }
+    },
+    "@core/libdovi": {
+      "version": "3.3.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@core/libdrm": {
@@ -10444,6 +10480,14 @@
         ]
       }
     },
+    "@core/librist": {
+      "version": "0.2.21-2",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "tools": []
+      }
+    },
     "@core/libsamplerate": {
       "version": "0.2.2-1",
       "subs": {
@@ -10508,6 +10552,25 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@core/libsndfile": {
+      "version": "1.2.2-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "utils": [
+          "sndfile-cmp.1",
+          "sndfile-concat.1",
+          "sndfile-convert.1",
+          "sndfile-deinterleave.1",
+          "sndfile-info.1",
+          "sndfile-interleave.1",
+          "sndfile-metadata-get.1",
+          "sndfile-metadata-set.1",
+          "sndfile-play.1",
+          "sndfile-salvage.1"
+        ]
       }
     },
     "@core/libsodium": {
@@ -11400,6 +11463,13 @@
       "version": "2.24.1-2",
       "subs": {
         "": []
+      }
+    },
+    "@core/libvdpau": {
+      "version": "1.5-2",
+      "subs": {
+        "docs": [],
+        "main": []
       }
     },
     "@core/libverto": {
@@ -17671,7 +17741,7 @@
       }
     },
     "@core/newt": {
-      "version": "0.52.25-1",
+      "version": "0.52.25-2",
       "subs": {
         "": [
           "whiptail.1"
@@ -30567,6 +30637,12 @@
         "": []
       }
     },
+    "@core/python/bcrypt": {
+      "version": "5.1.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/beaker": {
       "version": "1.14.1-1",
       "subs": {
@@ -30839,6 +30915,12 @@
     },
     "@core/python/legacy-cgi": {
       "version": "2.6.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/librt": {
+      "version": "0.16.0-1",
       "subs": {
         "": []
       }
@@ -31143,6 +31225,12 @@
         "": []
       }
     },
+    "@core/python/responses": {
+      "version": "0.26.3-2",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/roman-numerals": {
       "version": "4.1.0-1",
       "subs": {
@@ -31378,7 +31466,7 @@
       }
     },
     "@core/qemu-guest-agent": {
-      "version": "11.1.4-1",
+      "version": "11.1.4-2",
       "subs": {
         "": []
       }
@@ -31414,6 +31502,13 @@
           "warnquota.conf.5",
           "xqmstats.8"
         ]
+      }
+    },
+    "@core/rav1e": {
+      "version": "0.8.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@core/rdfind": {
@@ -32317,6 +32412,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@core/sound-theme-freedesktop": {
+      "version": "0.8-1",
+      "subs": {
+        "": []
       }
     },
     "@core/source-highlight": {
@@ -35845,6 +35946,13 @@
         ]
       }
     },
+    "@core/vmaf": {
+      "version": "3.2.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/vo-amrwbenc": {
       "version": "0.1.3-1",
       "subs": {
@@ -35934,6 +36042,13 @@
     },
     "@core/xevd": {
       "version": "0.8.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@core/xeve": {
+      "version": "0.7.1-1",
       "subs": {
         "dev": [],
         "main": []
@@ -40128,6 +40243,13 @@
         "main": []
       }
     },
+    "@core/xorg/xcb-util-image": {
+      "version": "0.4.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/xorg/xcb-util-keysyms": {
       "version": "0.4.1-1",
       "subs": {
@@ -40319,6 +40441,12 @@
         "": []
       }
     },
+    "@extra/intel-media-driver-nonfree": {
+      "version": "26.3.5-1",
+      "subs": {
+        "": []
+      }
+    },
     "@extra/libburn": {
       "version": "1.5.8-2",
       "subs": {
@@ -40446,7 +40574,7 @@
       }
     },
     "@extra/opencode": {
-      "version": "2.5.1-1",
+      "version": "2.5.1-2",
       "subs": {
         "": []
       }
@@ -40887,6 +41015,98 @@
         "": []
       }
     },
+    "@main/coin-or-osi": {
+      "version": "0.108.12-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/containers-common": {
+      "version": "0.70.0-1",
+      "subs": {
+        "": [
+          "Containerfile.5",
+          "containerignore.5",
+          "containers-auth.json.5",
+          "containers-certs.d.5",
+          "containers-config.5",
+          "containers-mounts.conf.5",
+          "containers-policy.json.5",
+          "containers-registries.conf.5",
+          "containers-registries.conf.d.5",
+          "containers-registries.d.5",
+          "containers-signature.5",
+          "containers-sigstore-signing-params.yaml.5",
+          "containers-storage-add-names.1",
+          "containers-storage-applydiff-using-staging-dir.1",
+          "containers-storage-applydiff.1",
+          "containers-storage-changes.1",
+          "containers-storage-check.1",
+          "containers-storage-composefs.1",
+          "containers-storage-config.1",
+          "containers-storage-container.1",
+          "containers-storage-containers.1",
+          "containers-storage-copy.1",
+          "containers-storage-create-container.1",
+          "containers-storage-create-image.1",
+          "containers-storage-create-layer.1",
+          "containers-storage-create-storage-layer.1",
+          "containers-storage-dedup.1",
+          "containers-storage-delete-container.1",
+          "containers-storage-delete-image.1",
+          "containers-storage-delete-layer.1",
+          "containers-storage-delete.1",
+          "containers-storage-diff.1",
+          "containers-storage-diffsize.1",
+          "containers-storage-exists.1",
+          "containers-storage-gc.1",
+          "containers-storage-get-container-data-digest.1",
+          "containers-storage-get-container-data-size.1",
+          "containers-storage-get-container-data.1",
+          "containers-storage-get-container-dir.1",
+          "containers-storage-get-container-run-dir.1",
+          "containers-storage-get-image-data-digest.1",
+          "containers-storage-get-image-data-size.1",
+          "containers-storage-get-image-data.1",
+          "containers-storage-get-image-dir.1",
+          "containers-storage-get-image-run-dir.1",
+          "containers-storage-get-layer-data.1",
+          "containers-storage-get-names.1",
+          "containers-storage-image.1",
+          "containers-storage-images-by-digest.1",
+          "containers-storage-images.1",
+          "containers-storage-import-layer.1",
+          "containers-storage-layer.1",
+          "containers-storage-layers.1",
+          "containers-storage-list-container-data.1",
+          "containers-storage-list-image-data.1",
+          "containers-storage-list-layer-data.1",
+          "containers-storage-metadata.1",
+          "containers-storage-mount.1",
+          "containers-storage-mounted.1",
+          "containers-storage-remove-names.1",
+          "containers-storage-set-container-data.1",
+          "containers-storage-set-image-data.1",
+          "containers-storage-set-layer-data.1",
+          "containers-storage-set-metadata.1",
+          "containers-storage-set-names.1",
+          "containers-storage-shutdown.1",
+          "containers-storage-status.1",
+          "containers-storage-unmount.1",
+          "containers-storage-unshare.1",
+          "containers-storage-version.1",
+          "containers-storage-wipe.1",
+          "containers-storage-zstd-chunked.1",
+          "containers-storage.1",
+          "containers-storage.conf.5",
+          "containers-tls-details.yaml.5",
+          "containers-transports.5",
+          "containers.conf.5",
+          "oci-hooks.5"
+        ]
+      }
+    },
     "@main/corrosion": {
       "version": "0.6.1-1",
       "subs": {
@@ -41107,6 +41327,51 @@
           "dvd+rw-format.1",
           "growisofs.1"
         ]
+      }
+    },
+    "@main/dvgrab": {
+      "version": "3.5.2-1",
+      "subs": {
+        "": [
+          "dvgrab.1"
+        ]
+      }
+    },
+    "@main/editorconfig-core-c": {
+      "version": "0.12.11-1",
+      "subs": {
+        "dev": [
+          "editorconfig.h.3",
+          "editorconfig_handle.h.3"
+        ],
+        "main": [
+          "editorconfig-format.5",
+          "editorconfig.1"
+        ]
+      }
+    },
+    "@main/egl-gbm": {
+      "version": "1.1.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/egl-wayland": {
+      "version": "1.1.24-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/egl-wayland2": {
+      "version": "1.0.3-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/egl-x11": {
+      "version": "1.0.7-1",
+      "subs": {
+        "": []
       }
     },
     "@main/eglexternalplatform": {
@@ -41352,6 +41617,16 @@
           "Image::ExifTool::ZISRAW.3pm",
           "Image::ExifTool::iWork.3pm",
           "exiftool.1p"
+        ]
+      }
+    },
+    "@main/exiv2": {
+      "version": "0.28.9-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "tools": [
+          "exiv2.1"
         ]
       }
     },
@@ -41658,6 +41933,12 @@
           "fstrm_dump.1",
           "fstrm_replay.1"
         ]
+      }
+    },
+    "@main/fwupd-efi": {
+      "version": "1.9-1",
+      "subs": {
+        "": []
       }
     },
     "@main/fzf": {
@@ -42190,6 +42471,14 @@
         "": []
       }
     },
+    "@main/gnome/gnome-autoar": {
+      "version": "0.5.2-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gnome/gnome-menus": {
       "version": "3.38.1-1",
       "subs": {
@@ -42399,6 +42688,18 @@
         ]
       }
     },
+    "@main/gstreamer": {
+      "version": "1.28.10-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "gst-inspect-1.0.1",
+          "gst-launch-1.0.1",
+          "gst-stats-1.0.1",
+          "gst-typefind-1.0.1"
+        ]
+      }
+    },
     "@main/gstreamer-docs": {
       "version": "1.28.10-1",
       "subs": {
@@ -42546,6 +42847,12 @@
         "": []
       }
     },
+    "@main/intel-media-driver": {
+      "version": "26.3.5-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/iptstate": {
       "version": "2.3.0-1",
       "subs": {
@@ -42558,6 +42865,19 @@
       "version": "4.20.1-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/jasper": {
+      "version": "4.2.9-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "imgcmp.1",
+          "imginfo.1",
+          "jasper.1",
+          "jiv.1"
+        ]
       }
     },
     "@main/jbig2dec": {
@@ -42909,6 +43229,14 @@
         ]
       }
     },
+    "@main/libaccounts-glib": {
+      "version": "1.27-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libasyncns": {
       "version": "0.8-1",
       "subs": {
@@ -43153,6 +43481,13 @@
         "main": []
       }
     },
+    "@main/libfbclient": {
+      "version": "5.0.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libfreeaptx": {
       "version": "0.2.2-1",
       "subs": {
@@ -43334,6 +43669,13 @@
         "main": []
       }
     },
+    "@main/libimobiledevice-glue": {
+      "version": "1.3.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libiptcdata": {
       "version": "1.0.5-1",
       "subs": {
@@ -43392,6 +43734,16 @@
         "main": []
       }
     },
+    "@main/libltc": {
+      "version": "1.3.2-1",
+      "subs": {
+        "dev": [
+          "ltc.h.3"
+        ],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/liblzf": {
       "version": "3.6-1",
       "subs": {
@@ -43431,6 +43783,14 @@
         ]
       }
     },
+    "@main/libmpcdec": {
+      "version": "0.1+r475-2",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "tools": []
+      }
+    },
     "@main/libmpeg2": {
       "version": "0.5.1-1",
       "subs": {
@@ -43459,6 +43819,16 @@
         ]
       }
     },
+    "@main/libnotify": {
+      "version": "0.8.9-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "notify-send.1"
+        ]
+      }
+    },
     "@main/libntlm": {
       "version": "1.8-1",
       "subs": {
@@ -43480,6 +43850,21 @@
         "main": [
           "oauth.3"
         ]
+      }
+    },
+    "@main/libolm": {
+      "version": "3.2.16-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "python": []
+      }
+    },
+    "@main/libopusenc": {
+      "version": "0.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/libotf": {
@@ -43757,6 +44142,14 @@
         "main": []
       }
     },
+    "@main/librevenge": {
+      "version": "0.0.7-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/librsync": {
       "version": "1_2.3.4-1",
       "subs": {
@@ -43772,6 +44165,15 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/libshout": {
+      "version": "2.4.6-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "shout.1"
+        ]
       }
     },
     "@main/libsixel": {
@@ -43791,6 +44193,21 @@
         "main": [
           "libspiro.3"
         ]
+      }
+    },
+    "@main/libsrtp": {
+      "version": "2.8.3-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/libtatsu": {
+      "version": "1.0.5-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/libtomcrypt": {
@@ -43878,6 +44295,13 @@
     },
     "@main/libzen": {
       "version": "0.4.42-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/litehtml": {
+      "version": "0.10-1",
       "subs": {
         "dev": [],
         "main": []
@@ -44052,6 +44476,12 @@
         "vulkan-virtio": []
       }
     },
+    "@main/mesa-utils": {
+      "version": "9.0.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/microsoft-gsl": {
       "version": "5.0.1-1",
       "subs": {
@@ -44165,6 +44595,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/mythes-en": {
+      "version": "20260901-1",
+      "subs": {
+        "": []
       }
     },
     "@main/nauty": {
@@ -44491,6 +44927,15 @@
         ]
       }
     },
+    "@main/netavark": {
+      "version": "2.1.0-1",
+      "subs": {
+        "": [
+          "netavark-firewalld.7",
+          "netavark.1"
+        ]
+      }
+    },
     "@main/nss-mdns": {
       "version": "0.15.1-1",
       "subs": {
@@ -44504,10 +44949,160 @@
         "main": []
       }
     },
+    "@main/oath-toolkit": {
+      "version": "2.6.15-1",
+      "subs": {
+        "dev": [
+          "oath_authenticate_usersfile.3",
+          "oath_base32_decode.3",
+          "oath_base32_encode.3",
+          "oath_bin2hex.3",
+          "oath_check_version.3",
+          "oath_done.3",
+          "oath_hex2bin.3",
+          "oath_hotp_generate.3",
+          "oath_hotp_validate.3",
+          "oath_hotp_validate_callback.3",
+          "oath_init.3",
+          "oath_strerror.3",
+          "oath_strerror_name.3",
+          "oath_totp_generate.3",
+          "oath_totp_generate2.3",
+          "oath_totp_validate.3",
+          "oath_totp_validate2.3",
+          "oath_totp_validate2_callback.3",
+          "oath_totp_validate3.3",
+          "oath_totp_validate3_callback.3",
+          "oath_totp_validate4.3",
+          "oath_totp_validate4_callback.3",
+          "oath_totp_validate_callback.3",
+          "pskc_add_keypackage.3",
+          "pskc_build_xml.3",
+          "pskc_check_version.3",
+          "pskc_done.3",
+          "pskc_free.3",
+          "pskc_get_cryptomodule_id.3",
+          "pskc_get_device_devicebinding.3",
+          "pskc_get_device_expirydate.3",
+          "pskc_get_device_issueno.3",
+          "pskc_get_device_manufacturer.3",
+          "pskc_get_device_model.3",
+          "pskc_get_device_serialno.3",
+          "pskc_get_device_startdate.3",
+          "pskc_get_device_userid.3",
+          "pskc_get_id.3",
+          "pskc_get_key_algorithm.3",
+          "pskc_get_key_algparm_chall_checkdigits.3",
+          "pskc_get_key_algparm_chall_encoding.3",
+          "pskc_get_key_algparm_chall_max.3",
+          "pskc_get_key_algparm_chall_min.3",
+          "pskc_get_key_algparm_resp_checkdigits.3",
+          "pskc_get_key_algparm_resp_encoding.3",
+          "pskc_get_key_algparm_resp_length.3",
+          "pskc_get_key_algparm_suite.3",
+          "pskc_get_key_data_b64secret.3",
+          "pskc_get_key_data_counter.3",
+          "pskc_get_key_data_secret.3",
+          "pskc_get_key_data_time.3",
+          "pskc_get_key_data_timedrift.3",
+          "pskc_get_key_data_timeinterval.3",
+          "pskc_get_key_friendlyname.3",
+          "pskc_get_key_id.3",
+          "pskc_get_key_issuer.3",
+          "pskc_get_key_policy_expirydate.3",
+          "pskc_get_key_policy_keyusages.3",
+          "pskc_get_key_policy_numberoftransactions.3",
+          "pskc_get_key_policy_pinencoding.3",
+          "pskc_get_key_policy_pinkeyid.3",
+          "pskc_get_key_policy_pinmaxfailedattempts.3",
+          "pskc_get_key_policy_pinmaxlength.3",
+          "pskc_get_key_policy_pinminlength.3",
+          "pskc_get_key_policy_pinusagemode.3",
+          "pskc_get_key_policy_startdate.3",
+          "pskc_get_key_profileid.3",
+          "pskc_get_key_reference.3",
+          "pskc_get_key_userid.3",
+          "pskc_get_keypackage.3",
+          "pskc_get_signed_p.3",
+          "pskc_get_version.3",
+          "pskc_global_done.3",
+          "pskc_global_init.3",
+          "pskc_global_log.3",
+          "pskc_init.3",
+          "pskc_keyusage2str.3",
+          "pskc_output.3",
+          "pskc_parse_from_memory.3",
+          "pskc_pinusagemode2str.3",
+          "pskc_set_cryptomodule_id.3",
+          "pskc_set_device_devicebinding.3",
+          "pskc_set_device_expirydate.3",
+          "pskc_set_device_issueno.3",
+          "pskc_set_device_manufacturer.3",
+          "pskc_set_device_model.3",
+          "pskc_set_device_serialno.3",
+          "pskc_set_device_startdate.3",
+          "pskc_set_device_userid.3",
+          "pskc_set_id.3",
+          "pskc_set_key_algorithm.3",
+          "pskc_set_key_algparm_chall_checkdigits.3",
+          "pskc_set_key_algparm_chall_encoding.3",
+          "pskc_set_key_algparm_chall_max.3",
+          "pskc_set_key_algparm_chall_min.3",
+          "pskc_set_key_algparm_resp_checkdigits.3",
+          "pskc_set_key_algparm_resp_encoding.3",
+          "pskc_set_key_algparm_resp_length.3",
+          "pskc_set_key_algparm_suite.3",
+          "pskc_set_key_data_b64secret.3",
+          "pskc_set_key_data_counter.3",
+          "pskc_set_key_data_secret.3",
+          "pskc_set_key_data_time.3",
+          "pskc_set_key_data_timedrift.3",
+          "pskc_set_key_data_timeinterval.3",
+          "pskc_set_key_friendlyname.3",
+          "pskc_set_key_id.3",
+          "pskc_set_key_issuer.3",
+          "pskc_set_key_policy_expirydate.3",
+          "pskc_set_key_policy_keyusages.3",
+          "pskc_set_key_policy_numberoftransactions.3",
+          "pskc_set_key_policy_pinencoding.3",
+          "pskc_set_key_policy_pinkeyid.3",
+          "pskc_set_key_policy_pinmaxfailedattempts.3",
+          "pskc_set_key_policy_pinmaxlength.3",
+          "pskc_set_key_policy_pinminlength.3",
+          "pskc_set_key_policy_pinusagemode.3",
+          "pskc_set_key_policy_startdate.3",
+          "pskc_set_key_profileid.3",
+          "pskc_set_key_reference.3",
+          "pskc_set_key_userid.3",
+          "pskc_set_version.3",
+          "pskc_sign_x509.3",
+          "pskc_str2keyusage.3",
+          "pskc_str2pinusagemode.3",
+          "pskc_str2valueformat.3",
+          "pskc_strerror.3",
+          "pskc_strerror_name.3",
+          "pskc_validate.3",
+          "pskc_valueformat2str.3",
+          "pskc_verify_x509crt.3"
+        ],
+        "main": [
+          "oathtool.1",
+          "pskctool.1"
+        ]
+      }
+    },
     "@main/openblas": {
       "version": "0.3.34-1",
       "subs": {
         "blas": [],
+        "main": []
+      }
+    },
+    "@main/opencc": {
+      "version": "1.4.2-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
         "main": []
       }
     },
@@ -44635,6 +45230,13 @@
           "openxr_runtime_list.1",
           "openxr_runtime_list_json.1"
         ]
+      }
+    },
+    "@main/opusfile": {
+      "version": "0.12-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/pacrunner": {
@@ -45111,6 +45713,18 @@
         "": []
       }
     },
+    "@main/python/furo": {
+      "version": "2025.12.19-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/html5lib": {
+      "version": "1.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/jaraco.classes": {
       "version": "3.4.0-1",
       "subs": {
@@ -45147,6 +45761,12 @@
         "": []
       }
     },
+    "@main/python/ml-dtypes": {
+      "version": "0.7.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/msgpack": {
       "version": "1.2.4-1",
       "subs": {
@@ -45170,6 +45790,12 @@
           "mutagen-inspect.1",
           "mutagen-pony.1"
         ]
+      }
+    },
+    "@main/python/nanobind": {
+      "version": "3.1.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/python/networkx": {
@@ -45212,6 +45838,12 @@
         "": []
       }
     },
+    "@main/python/propcache": {
+      "version": "0.5.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/protobuf": {
       "version": "7.37.0-1",
       "subs": {
@@ -45220,6 +45852,12 @@
     },
     "@main/python/proton-vpn-local-agent": {
       "version": "1.6.3-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/pybind11": {
+      "version": "3.1.0-1",
       "subs": {
         "": []
       }
@@ -45262,8 +45900,20 @@
         "": []
       }
     },
+    "@main/python/pynacl": {
+      "version": "1.6.2-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/pyopenssl": {
       "version": "26.5.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/pyparsing": {
+      "version": "3.3.3-2",
       "subs": {
         "": []
       }
@@ -45442,6 +46092,12 @@
         "": []
       }
     },
+    "@main/python/tornado": {
+      "version": "6.6.2-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/tqdm": {
       "version": "4.70.2-1",
       "subs": {
@@ -45460,8 +46116,20 @@
         "": []
       }
     },
+    "@main/python/websockets": {
+      "version": "17.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/wheezy.template": {
       "version": "3.2.8-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/zstandard": {
+      "version": "0.26.0-1",
       "subs": {
         "": []
       }
@@ -45512,6 +46180,18 @@
         "main": [
           "libraptor2.3",
           "rapper.1"
+        ]
+      }
+    },
+    "@main/rasqal": {
+      "version": "0.9.33-1",
+      "subs": {
+        "dev": [
+          "rasqal-config.1"
+        ],
+        "main": [
+          "librasqal.3",
+          "roqet.1"
         ]
       }
     },
@@ -45665,6 +46345,13 @@
         "dev": [],
         "main": [],
         "tools": []
+      }
+    },
+    "@main/shader-slang": {
+      "version": "2026.22.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/shapelib": {
@@ -46025,11 +46712,32 @@
         "": []
       }
     },
+    "@main/vcdimager": {
+      "version": "2.0.1-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "cdxa2mpeg.1",
+          "vcd-info.1",
+          "vcdimager.1",
+          "vcdxbuild.1",
+          "vcdxgen.1",
+          "vcdxminfo.1",
+          "vcdxrip.1"
+        ]
+      }
+    },
     "@main/virglrenderer": {
       "version": "1.3.0-1",
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/voikko-fi": {
+      "version": "2.5-1",
+      "subs": {
+        "": []
       }
     },
     "@main/volk": {
@@ -46049,8 +46757,20 @@
         "script": []
       }
     },
+    "@main/vulkan-tools": {
+      "version": "1.4.360-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/wasi-compiler-rt": {
       "version": "23.1.8-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/wasi-libc": {
+      "version": "34-2",
       "subs": {
         "": []
       }
@@ -46171,6 +46891,12 @@
           "xapian-replicate.1",
           "xapian-tcpsrv.1"
         ]
+      }
+    },
+    "@main/xcb-imdkit": {
+      "version": "1.0.11-1",
+      "subs": {
+        "": []
       }
     },
     "@main/xdg-dbus-proxy": {
