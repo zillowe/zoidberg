@@ -9,7 +9,8 @@ local version = ZOI.VERSION or "2026.12"
 --   main:        the desktops' shared base: networking (NetworkManager with
 --                its VPN plug-ins, ModemManager), sound and video
 --                (PipeWire, GStreamer), printing and scanning, Bluetooth,
---                Flatpak and its portals, fonts, accessibility (Orca),
+--                Zoi's Software Center, Flatpak and its portals, fonts,
+--                accessibility (Orca),
 --                firmware updates (fwupd), power and hardware services,
 --                virtual machine guest agents, the Parlex boot splash
 --                (Plymouth) and GRUB theme, and the settings Fedora's
@@ -202,6 +203,10 @@ local base = {
 	"zoi:@main/xdg-desktop-portal-gtk",
 	"zoi:@main/xdg-user-dirs",
 	"zoi:@main/xdg-utils",
+	-- Zoi's Software Center, set up for Parlex Linux: the registry's
+	-- packages, updates, undoing changes, and system.lua. (Discover and
+	-- GNOME Software stay for Flatpak.)
+	"zoi:@core/zoi:software-center",
 	-- Tray icons of GTK applications.
 	"zoi:@main/libayatana-appindicator",
 	-- Fonts, as Fedora's default fonts: Noto for most scripts, CJK and
