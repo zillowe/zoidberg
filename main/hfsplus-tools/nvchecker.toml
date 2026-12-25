@@ -1,0 +1,5 @@
+# Fedora keeps the only maintained copy.
+[hfsplus-tools]
+source = "regex"
+url = "https://src.fedoraproject.org/rpms/hfsplus-tools/raw/rawhide/f/sources"
+regex = 'diskdev_cmds-([\w.]+)\.tar\.gz'
