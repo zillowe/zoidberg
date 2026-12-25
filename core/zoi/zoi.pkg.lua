@@ -68,17 +68,21 @@ metadata({
 		["installer-gui"] = { "zoios-installer-gui", "zoios-installer-gui-launch" },
 		["software-center"] = { "zoi-software-center" },
 		["media-writer"] = { "zoios-media-writer" },
+		["distro-check"] = { "distro-check" },
 	},
 	types = { "source" },
 	-- installer: zoios-installer, the guided installer the live image runs;
 	-- installer-gui: the graphical one of the desktop live images;
 	-- software-center: Zoi's graphical software center;
-	-- media-writer: writes Parlex Linux and ISO files to USB drives.
-	sub_packages = { "main", "zoid", "installer", "installer-gui", "software-center", "media-writer" },
+	-- media-writer: writes Parlex Linux and ISO files to USB drives;
+	-- distro-check: a script that checks a distribution against
+	-- freedesktop.org, FHS 3.0, POSIX.1-2024 and common practice.
+	sub_packages = { "main", "zoid", "installer", "installer-gui", "software-center", "media-writer", "distro-check" },
 	main_subs = { "main" },
 	-- These were packages of their own.
 	sub_replaces = {
 		["installer-gui"] = { "@main/zoios-installer-gui<=1.38.0" },
+		["distro-check"] = { "@zillowe/distro-check<=1.38.0" },
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -256,6 +260,23 @@ dependencies({
 					"zoi:@main/xdg-desktop-portal:choosing an ISO file (with the desktop's own portal)",
 				},
 			},
+			-- A POSIX shell and the utilities the script itself runs; every
+			-- other tool it looks for is what it checks, not what it needs.
+			["distro-check"] = {
+				required = {
+					"zoi:@core/bash",
+					"zoi:@core/coreutils",
+					"zoi:@core/findutils",
+					"zoi:@core/gawk",
+					"zoi:@core/glibc",
+					"zoi:@core/grep",
+					"zoi:@core/sed",
+				},
+				optional = {
+					"zoi:@core/gcc:main:for the C library and header checks (cc)",
+					"zoi:@core/curl:main:for the HTTPS check (--network)",
+				},
+			},
 		},
 	},
 })
@@ -427,6 +448,21 @@ function package(args)
 		return
 	end
 
+	if args.sub == "distro-check" then
+		-- The script compiles its C helper from syscheck.c in its own
+		-- directory (inside the checked root with --root), so both stay
+		-- together and /usr/bin gets a small wrapper.
+		local scripts = src .. "/scripts/distro-check/"
+		zcp(scripts .. "distro-check.sh", "${usrroot}/usr/lib/distro-check/distro-check.sh")
+		zcp(scripts .. "syscheck.c", "${usrroot}/usr/lib/distro-check/syscheck.c")
+		zcp("${pkgluadir}/files/distro-check", "${usrroot}/usr/bin/distro-check")
+		zchmod("${usrroot}/usr/lib/distro-check/distro-check.sh", "0755")
+		zchmod("${usrroot}/usr/lib/distro-check/syscheck.c", "0644")
+		zchmod("${usrroot}/usr/bin/distro-check", "0755")
+		zlicense(src .. "/LICENSE")
+		return
+	end
+
 	local bin = src .. "/target/release/zoi"
 	zcp(bin, "${usrroot}/usr/bin/zoi")
 
@@ -466,6 +502,19 @@ function package(args)
 end
 
 function test(args)
+	if args.sub == "distro-check" then
+		-- A script without a version of its own.
+		cmd(
+			[[
+			test -x "$ROOT/usr/bin/distro-check"
+			test -f "$ROOT/usr/lib/distro-check/syscheck.c"
+			sh "$ROOT/usr/lib/distro-check/distro-check.sh" --help | grep -q "POSIX.1-2024"
+		]],
+			{ check = true }
+		)
+		return true
+	end
+
 	-- Each sub-package ships its own binary.
 	local bin = ({
 		zoid = "zoid",
