@@ -135,6 +135,15 @@ function prepare()
 		cd "fish-$VER"
 		# CMake 4.5 refuses SCRIPT without a file name before CODE.
 		sed -i 's/install(SCRIPT CODE "/install(CODE "/' cmake/Install.cmake
+		# These need file modes, limits or a prompt that root does not have.
+		if [ "$(id -u)" = 0 ]; then
+			for t in cd fish_config init-unreadable-config-paths init-unreadable-cwd indent path ulimit; do
+				sed -i '1a # REQUIRES: test "$(id -u)" != 0' "tests/checks/$t.fish"
+			done
+			sed -i 's/^\( *\)fn test_redirections() {/\1#[ignore = "needs file modes, which root passes by"]\n&/' \
+				src/highlight/file_tester.rs
+			grep -q 'ignore = "needs file modes' src/highlight/file_tester.rs
+		fi
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 	]],
 		opts

@@ -36,7 +36,7 @@ metadata({
 		name = "Axel Waggershauser and the ZXing authors",
 		website = "https://github.com/zxing-cpp/zxing-cpp",
 	},
-	-- main: libZXing.so.3
+	-- main: libZXing.so.4
 	-- dev: the headers, libZXing.so, pkg-config and CMake files
 	sub_packages = { "main", "dev" },
 	main_subs = { "main" },
@@ -57,8 +57,8 @@ metadata({
 	-- one (scripts/gen-compat.py, from the published file lists).
 	sub_compat = {
 		main = {
-			libs = { "libZXing.so.3" },
-			hints = { dnf = "zxing-cpp", pacman = "zxing-cpp", apt = "libzxing3" },
+			libs = { "libZXing.so.4" },
+			hints = { dnf = "zxing-cpp", pacman = "zxing-cpp", apt = "libzxing4" },
 		},
 	},
 	tags = {
@@ -166,9 +166,9 @@ function test(args)
 	local checks = {
 		main = [[
 			ctest --test-dir build --output-on-failure
-			test -e "$ROOT/usr/lib/libZXing.so.3"
-			nm -D "$ROOT/usr/lib/libZXing.so.3" | grep -q ' T ZXing_ReadBarcodes$'
-			readelf -d "$ROOT/usr/lib/libZXing.so.3" | grep -q 'libzint\.so'
+			test -e "$ROOT/usr/lib/libZXing.so.4"
+			nm -D "$ROOT/usr/lib/libZXing.so.4" | grep -q ' T ZXing_ReadBarcodes$'
+			readelf -d "$ROOT/usr/lib/libZXing.so.4" | grep -q 'libzint\.so'
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/ZXing/ReadBarcode.h"

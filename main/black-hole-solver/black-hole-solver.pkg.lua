@@ -66,7 +66,14 @@ metadata({
 				"https://fc-solve.shlomifish.org/downloads/fc-solve/black-hole-solver-"
 					.. version
 					.. ".tar.xz",
-				"https://distfiles.gentoo.org/distfiles/da/black-hole-solver-" .. version .. ".tar.xz",
+				-- Fedora's copy: upstream's server gives CI another file.
+				"https://src.fedoraproject.org/repo/pkgs/rpms/black-hole-solver/black-hole-solver-"
+					.. version
+					.. ".tar.xz/sha512/"
+					.. sha512
+					.. "/black-hole-solver-"
+					.. version
+					.. ".tar.xz",
 			},
 			sha512 = sha512,
 		},

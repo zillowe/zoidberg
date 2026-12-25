@@ -184,7 +184,8 @@ int main(void) {
 	return strcmp(taglib_tag_title(taglib_file_tag(f)), "Zoi test") == 0 ? 0 : 3;
 }
 EOF
-			cc t.c -o t -I"$SRC/bindings/c" -L"$ROOT/usr/lib" -l:libtag_c.so.2
+			cc t.c -o t -I"$SRC/bindings/c" -L"$ROOT/usr/lib" -Wl,-rpath-link,"$ROOT/usr/lib" \
+				-l:libtag_c.so.2
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./t
 			rm t.wav t.c t
 		]],

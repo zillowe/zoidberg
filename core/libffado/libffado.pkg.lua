@@ -172,6 +172,10 @@ function build()
 		sh.run(
 			scons_opts .. [[
 			cd "$SRC"
+			# Only src/ gets the define; the D-Bus server's sources include
+			# the same header and would look for libxml++.
+			sed -i "s/^    env\['SERIALIZE_USE_EXPAT'\]=1$/&\n    env.MergeFlags( '-DSERIALIZE_USE_EXPAT' )/" SConstruct
+			grep -q "^    env.MergeFlags( '-DSERIALIZE_USE_EXPAT' )" SConstruct
 			scons -j"$(nproc)" "$@"
 		]],
 			{ SRC = src }

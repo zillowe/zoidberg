@@ -104,7 +104,7 @@ from xkbcommon import xkb
 ctx = xkb.Context()
 km = ctx.keymap_new_from_names(layout='us')
 state = km.state_new()
-assert state.key_get_utf8(38) == 'a'
+assert state.key_get_string(38) == 'a'
 assert version('xkbcommon') == VER, version('xkbcommon')]==]
 
 function test()

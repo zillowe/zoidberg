@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- GitHub's archive of the release tag (what Arch Linux builds); the hash
 -- matches Fedora's sources file (SHA512). Upstream signs nothing.
 local sha512 =
-	"2a1953dd0c962a05dac9bb30eac311896f414c658d976008b0c2d1b3b85ec25c5fd811be3f98a37f2131ded134799ea609a667fb1eaacf42d1a62a1f4497e4c4"
+	"2a1953dd0c962a05dac9bb30eac311896f414c658d976008b0c2d1b3b85ec25c5fd811be3f98a37f2131ded134799ea609a667fb1eaacf42d1aca9cc5cf1bd92"
 
 -- Leptonica, an image processing and analysis library, as Arch Linux
 -- builds it: the build system is generated (autogen.sh), with GIF, JPEG,

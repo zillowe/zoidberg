@@ -163,7 +163,16 @@ function test()
 	cmd(
 		[=[
 		export CARGO_HOME="$PWD/cargo-home"
-		(cd "sequoia-sq-$VER" && ASSET_OUT_DIR="$PWD/target" cargo test --frozen --no-default-features --features "$FEATURES")
+		skip=""
+		# Root can write into a read-only directory.
+		if [ "$(id -u)" = 0 ]; then
+			skip="--skip sq_key_generate_overwrite"
+		fi
+		# The unit tests that run the manual's examples look for sq through
+		# this variable, which Cargo sets for integration tests only.
+		(cd "sequoia-sq-$VER" && test -x target/release/sq &&
+			CARGO_BIN_EXE_sq="$PWD/target/release/sq" ASSET_OUT_DIR="$PWD/target" \
+				cargo test --frozen --no-default-features --features "$FEATURES" -- $skip)
 
 		export HOME="$(mktemp -d "$PWD/sq-home.XXXXXX")"
 		export SEQUOIA_HOME="$HOME/sq"

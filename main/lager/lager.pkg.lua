@@ -106,13 +106,14 @@ function test()
 		test -f "$ROOT/usr/include/lager/resources_path.hpp"
 		test -f "$ROOT/usr/lib/cmake/Lager/LagerConfig.cmake"
 		cat > lager-test.cpp <<'CPP'
+#include <lager/cursor.hpp>
 #include <lager/lenses.hpp>
 #include <lager/state.hpp>
 struct point { int x = 0; int y = 0; };
 int main()
 {
 	auto s = lager::make_state(point{1, 2}, lager::automatic_tag{});
-	auto y = s.zoom(lager::lenses::attr(&point::y));
+	lager::cursor<int> y = s.zoom(lager::lenses::attr(&point::y));
 	int seen = 0;
 	y.watch([&](int v) { seen = v; });
 	s.set(point{1, 7});

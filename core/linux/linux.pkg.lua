@@ -268,8 +268,11 @@ local env = {
 
 -- NVIDIA's open modules, built and installed with the kernel's build tree
 -- (SYSSRC), as Arch Linux's DKMS build does (all five modules: nvidia,
--- nvidia-modeset, nvidia-drm, nvidia-uvm and nvidia-peermem).
+-- nvidia-modeset, nvidia-drm, nvidia-uvm and nvidia-peermem). Its makefiles
+-- would take the distribution's flags for programs from the environment:
+-- ld refuses -Wl, options, and kernel code cannot use the hardening ones.
 local nvidia_make = [[
+	unset CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
 	export KBUILD_BUILD_HOST=parlex
 	export KBUILD_BUILD_USER=linux
 	export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"

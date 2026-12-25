@@ -119,9 +119,17 @@ local dev_files = {
 }
 
 function build()
-	sh.run([[cd "$SRC" && CXXFLAGS="$CXXFLAGS --std=c++17" ./configure --prefix=/usr]], { SRC = src })
+	-- configure requires SDL 3, which only the tests and the demo use:
+	-- setting its flags skips the check, and only the library is built.
+	sh.run(
+		[[
+		cd "$SRC"
+		SDL3_CFLAGS=" " SDL3_LIBS=" " CXXFLAGS="$CXXFLAGS --std=c++17" ./configure --prefix=/usr
+	]],
+		{ SRC = src }
+	)
 	-- As Arch Linux: serially.
-	sh.run([[make -C "$SRC" -j1]], { SRC = src })
+	sh.run([[make -C "$SRC" -j1 libmovit.la]], { SRC = src })
 end
 
 function package(args)

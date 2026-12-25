@@ -77,6 +77,22 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
 
+function prepare()
+	-- The text module (also AsciiDoc's and others') takes try/catch from
+	-- Syntax::Keyword::Try, which is not packaged; Perl has its own.
+	cmd(
+		[[
+		cd "po4a-$VER/lib/Locale/Po4a"
+		sed -i -e "s/^use Syntax::Keyword::Try;/use feature 'try';/" \
+			-e 's/^    } catch {/    } catch ($e) {/' \
+			-e 's/^        $yamlres = $@;/        $yamlres = $e;/' Text.pm
+		test "$(grep -c -e "^use feature 'try';" -e '} catch ($e) {' -e 'yamlres = $e;' Text.pm)" = 3
+		if grep -rn 'Syntax::Keyword' .; then exit 1; fi
+	]],
+		opts
+	)
+end
+
 function build()
 	-- The man pages are made with DocBook XSL, the translations with msgfmt.
 	-- As Arch Linux, the commands go to Perl's vendor script directory

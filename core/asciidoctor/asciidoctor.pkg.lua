@@ -133,6 +133,14 @@ function package(args)
 			--install-dir "$ROOT$gemdir" \
 			--bindir "$ROOT/usr/bin" \
 			"asciidoctor-$VER.gem"
+		# RDoc 6.9 and later no longer document a gem as it is installed
+		# with Ruby's own copy of RDoc.
+		ri="$ROOT$gemdir/doc/asciidoctor-$VER/ri"
+		if [ -z "$(find "$ri" -name '*.ri' 2>/dev/null)" ]; then
+			rm -rf "$ri"
+			mkdir -p "$(dirname "$ri")"
+			(cd "$ROOT$gemdir/gems/asciidoctor-$VER" && rdoc --quiet --ri --op "$ri" lib)
+		fi
 		rm -rf "$ROOT$gemdir/cache" "$ROOT$gemdir/gems/asciidoctor-$VER/vendor" \
 			"$ROOT$gemdir/doc/asciidoctor-$VER/ri/ext"
 		install -Dm644 "$ROOT$gemdir/gems/asciidoctor-$VER/man/asciidoctor.1" \

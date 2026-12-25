@@ -144,6 +144,9 @@ int main(int argc, char **argv) {
 	if (KaxCodeVersion != std::string(argv[1])) return 1;
 	KaxInfo info;
 	GetChild<KaxTitle>(info).SetValueUTF8("Zoi");
+	// mandatory elements without a default value
+	GetChild<KaxMuxingApp>(info).SetValueUTF8("Zoi");
+	GetChild<KaxWritingApp>(info).SetValueUTF8("Zoi");
 	libebml::MemIOCallback out;
 	info.Render(out);
 	return out.GetDataBufferSize() > 0 ? 0 : 2;

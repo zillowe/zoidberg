@@ -90,8 +90,17 @@ function build()
 	})
 	autotools.as_needed(src)
 	-- pod2man is in Perl's script directory, which only login shells have
-	-- on PATH (/etc/profile.d/perlbin.sh).
-	sh.run([[export PATH="$PATH:/usr/bin/core_perl" && make -C "$SRC" -j"$(nproc)"]], { SRC = src })
+	-- on PATH (/etc/profile.d/perlbin.sh). Every later make would run
+	-- fixmanpages again and append its sections to the pages again.
+	sh.run(
+		[[
+		export PATH="$PATH:/usr/bin/core_perl"
+		make -C "$SRC" -j"$(nproc)"
+		test -s "$SRC/doc/man/man3/libnet.3"
+		printf '#!/bin/sh\n' > "$SRC/doc/fixmanpages"
+	]],
+		{ SRC = src }
+	)
 end
 
 function package()
