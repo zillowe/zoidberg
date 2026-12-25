@@ -1,0 +1,17 @@
+--- a/src/loader.c
++++ b/src/loader.c
+@@ -981,10 +981,14 @@
+ #pragma GCC diagnostic pop
+     loader = gdk_pixbuf_loader_new();
+     gdk_pixbuf_loader_write(loader, pchunk->buffer, pchunk->size, NULL);
++    /* loaders such as glycin's have no image before the end of the data */
++    gdk_pixbuf_loader_close(loader, NULL);
+     animation = gdk_pixbuf_loader_get_animation(loader);
+     if (!animation || fstatic || gdk_pixbuf_animation_is_static_image(animation)) {
+         pixbuf = gdk_pixbuf_loader_get_pixbuf(loader);
+         if (pixbuf == NULL) {
++            /* let the next loader try */
++            status = SIXEL_FALSE;
+             goto end;
+         }
+         frame->frame_no = 0;

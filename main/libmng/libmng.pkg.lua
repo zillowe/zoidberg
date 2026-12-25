@@ -158,14 +158,16 @@ static mng_ptr MNG_DECL al(mng_size_t n) { return calloc(1, n); }
 static void MNG_DECL fr(mng_ptr p, mng_size_t n) { free(p); }
 int main(int argc, char **argv) {
 	if (strcmp(mng_version_text(), argv[1]) != 0) return 1;
-	if (!mng_supports_func("mng_create_jhdr", NULL, NULL, NULL)) return 2;
+	mng_uint8 major, minor, release;
+	if (!mng_supports_func("mng_putchunk_jhdr", &major, &minor, &release)) return 2;
 	mng_handle h = mng_initialize(MNG_NULL, al, fr, MNG_NULL);
 	if (h == MNG_NULL) return 3;
 	mng_cleanup(&h);
 	return 0;
 }
 EOF
-			cc -o mng-test mng-test.c -I"$SRC" -L"$ROOT/usr/lib" -l:libmng.so.2
+			# (MNG_USE_SO declares what the shared library adds.)
+			cc -DMNG_USE_SO -o mng-test mng-test.c -I"$SRC" -L"$ROOT/usr/lib" -l:libmng.so.2
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./mng-test "$VER"
 		]],
 		dev = [[

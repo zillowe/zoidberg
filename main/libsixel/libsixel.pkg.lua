@@ -16,7 +16,8 @@ local sha512 =
 -- and zsh completions. gd stays off, as in Arch Linux (gdk-pixbuf2 covers
 -- its formats). With Fedora's patches (patches/): the bash completion for
 -- bash-completion 2.12+ (upstream pull request 89) and the fixes for
--- CVE-2025-9300 and CVE-2025-61146 (from saitoha/libsixel). For timg's and
+-- CVE-2025-9300 and CVE-2025-61146 (from saitoha/libsixel), and one of ours:
+-- with glycin's gdk-pixbuf loaders, img2sixel wrote nothing. For timg's and
 -- other terminal programs' sixel output.
 -- Split into main (the library, the converters, manual pages and
 -- completions) and dev (the header, .so link, pkg-config file and
@@ -156,7 +157,6 @@ function package(args)
 	local sub = (args and args.sub) or "main"
 
 	meson.install("build")
-	files.remove({ "usr/lib/*.a" })
 	if sub == "main" then
 		files.remove(dev_files)
 	elseif sub == "dev" then

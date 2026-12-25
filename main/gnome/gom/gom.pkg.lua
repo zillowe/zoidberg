@@ -150,8 +150,18 @@ function package(args)
 	zlicense(src .. "/COPYING")
 end
 
+-- gdk-pixbuf tells image types by the MIME database, which a hook builds on
+-- installed systems; hooks do not run in the build's.
+local mime_database = [[
+	test -s /usr/share/mime/mime.cache ||
+		PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
+]]
+
 function test(args)
 	local sub = (args and args.sub) or "main"
+	if sub == "main" then
+		sh.run(mime_database, {})
+	end
 	local checks = {
 		-- Upstream's tests, as Arch Linux runs them; then the staged library
 		-- and its PyGObject override.

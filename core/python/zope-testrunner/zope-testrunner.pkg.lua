@@ -107,10 +107,9 @@ function test()
 		touch "$w/good/__init__.py" "$w/bad/__init__.py"
 		printf 'import unittest\nclass T(unittest.TestCase):\n    def test_ok(self):\n        self.assertEqual(1 + 1, 2)\n' > "$w/good/tests.py"
 		printf 'import unittest\nclass T(unittest.TestCase):\n    def test_bad(self):\n        self.assertEqual(1 + 1, 3)\n' > "$w/bad/tests.py"
-		PYTHONDONTWRITEBYTECODE=1 "$ROOT/usr/bin/zope-testrunner" --test-path "$w" --package good | grep -F '0 failures, 0 errors'
-		if PYTHONDONTWRITEBYTECODE=1 "$ROOT/usr/bin/zope-testrunner" --test-path "$w" --package bad; then
-			exit 1
-		fi
+		PYTHONDONTWRITEBYTECODE=1 "$ROOT/usr/bin/zope-testrunner" --path "$w" --package good | grep -F '0 failures, 0 errors'
+		out="$(PYTHONDONTWRITEBYTECODE=1 "$ROOT/usr/bin/zope-testrunner" --path "$w" --package bad)" && exit 1
+		printf '%s\n' "$out" | grep -F '1 failures, 0 errors'
 		rm -rf "$w"
 	]=],
 		{ SRC = src, VER = version }
