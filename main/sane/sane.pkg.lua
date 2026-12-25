@@ -158,6 +158,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "saned.socket" },
+	},
+})
+
 local src = "backends-" .. version
 local dev_files = {
 	"usr/include",
