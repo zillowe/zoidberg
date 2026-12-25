@@ -26,6 +26,26 @@
 /usr/lib/sssd/sssd/sssd_sudo	--	system_u:object_r:sssd_exec_t:s0
 /usr/lib/sssd/sssd/selinux_child	--	system_u:object_r:sssd_selinux_manager_exec_t:s0
 
+# Zoi, as DNF and PackageKit. What it installs into its store runs from
+# there as from /usr: a service could not start a program labelled as data.
+/usr/bin/zoi	--	system_u:object_r:rpm_exec_t:s0
+/usr/bin/zoid	--	system_u:object_r:rpm_exec_t:s0
+/var/cache/zoi(/.*)?	system_u:object_r:rpm_var_cache_t:s0
+/var/lib/zoi(/.*)?	system_u:object_r:rpm_var_lib_t:s0
+/var/lib/zoi/pkgs/store(/.*)?	system_u:object_r:usr_t:s0
+/var/lib/zoi/pkgs/store/[^/]+/[^/]+/(bin|sbin|libexec)(/.*)?	system_u:object_r:bin_t:s0
+/var/lib/zoi/pkgs/store/[^/]+/[^/]+/lib(32|64)?(/.*)?	system_u:object_r:lib_t:s0
+
+# Private keys that no service needs (files/parlex.cil has the type).
+/etc/zoi/secure-boot(/.*)?	system_u:object_r:parlex_secret_t:s0
+/var/lib/sbctl/keys(/.*)?	system_u:object_r:parlex_secret_t:s0
+/var/lib/zoi/state/master\.key	--	system_u:object_r:parlex_secret_t:s0
+/var/lib/zoi/secure-boot(/.*)?	system_u:object_r:parlex_secret_t:s0
+
+# A snapshot is a whole system with its own labels, which it needs after a
+# rollback. Fedora labels all of it as snapper's data.
+/\.snapshots/[0-9]+/snapshot(/.*)?	<<none>>
+
 # Programs that others start. (Fedora labels all of /usr/libexec bin_t.)
 /usr/lib/[^/]+-(agent|daemon|helper|service|server|worker)	--	system_u:object_r:bin_t:s0
 /usr/lib/7zip/7z[ar]?	--	system_u:object_r:bin_t:s0
