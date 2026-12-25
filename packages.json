@@ -29432,6 +29432,64 @@
       "maintainer": "Zillowe Foundation",
       "author": "LEONT"
     },
+    "@core/perl/crypt-passwdmd5": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "1.46",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Provide interoperable MD5-based crypt() functions",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/crypt-urandom"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/make",
+              "zoi:@core/perl",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/perl/crypt-urandom"
+        ]
+      },
+      "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "website": "https://metacpan.org/dist/Crypt-PasswdMD5",
+      "tags": [
+        "perl",
+        "library",
+        "crypto",
+        "password"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Ron Savage, Luis E. Muñoz and Poul-Henning Kamp",
+      "compat": {
+        "hints": {
+          "apt": "libcrypt-passwdmd5-perl",
+          "dnf": "perl-Crypt-PasswdMD5",
+          "pacman": "perl-crypt-passwdmd5"
+        }
+      }
+    },
     "@core/perl/crypt-urandom": {
       "repo": "core/perl",
       "repo_type": "official",
@@ -31076,6 +31134,68 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "LEONT"
+    },
+    "@core/perl/moo": {
+      "repo": "core/perl",
+      "repo_type": "official",
+      "version": "2.005005",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Minimalist Object Orientation (with Moose compatibility)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/perl",
+          "zoi:@core/perl/class-method-modifiers",
+          "zoi:@core/perl/role-tiny",
+          "zoi:@core/perl/sub-quote"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/make",
+              "zoi:@core/perl",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/perl/class-method-modifiers",
+          "zoi:@core/perl/role-tiny",
+          "zoi:@core/perl/sub-quote",
+          "zoi:@core/perl/test-fatal"
+        ]
+      },
+      "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "website": "https://metacpan.org/dist/Moo",
+      "tags": [
+        "perl",
+        "library",
+        "oop"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Matt S Trout and the Moo contributors",
+      "compat": {
+        "hints": {
+          "apt": "libmoo-perl",
+          "dnf": "perl-Moo",
+          "pacman": "perl-moo"
+        }
+      }
     },
     "@core/perl/net-http": {
       "repo": "core/perl",
@@ -38409,6 +38529,70 @@
         }
       }
     },
+    "@core/python/pytest-httpserver": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "1.2.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "HTTP server for pytest to test HTTP clients",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/pytest",
+          "zoi:@core/python/werkzeug"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/poetry-core",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest",
+          "zoi:@core/python/werkzeug",
+          "zoi:@core/python/requests"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://pytest-httpserver.readthedocs.io/",
+      "git": "https://github.com/csernazs/pytest-httpserver",
+      "tags": [
+        "python",
+        "library",
+        "testing",
+        "http"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Zsolt Cserna",
+      "compat": {
+        "hints": {
+          "apt": "python3-pytest-httpserver",
+          "dnf": "python3-pytest-httpserver",
+          "pacman": "python-pytest-httpserver"
+        }
+      }
+    },
     "@core/python/pytest-mock": {
       "repo": "core/python",
       "repo_type": "official",
@@ -40802,6 +40986,72 @@
         }
       }
     },
+    "@core/python/xmlschema": {
+      "repo": "core/python",
+      "repo_type": "official",
+      "version": "4.3.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "An XML Schema validator and decoder",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/elementpath"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/elementpath"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://github.com/sissaschool/xmlschema",
+      "git": "https://github.com/sissaschool/xmlschema",
+      "tags": [
+        "python",
+        "library",
+        "xml"
+      ],
+      "bins": [
+        "xmlschema-json2xml",
+        "xmlschema-validate",
+        "xmlschema-xml2json"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Davide Brunato",
+      "compat": {
+        "hints": {
+          "apt": "python3-xmlschema",
+          "dnf": "python3-xmlschema",
+          "pacman": "python-xmlschema"
+        }
+      }
+    },
     "@core/python/zipremove": {
       "repo": "core/python",
       "repo_type": "official",
@@ -42389,6 +42639,72 @@
         "hints": {
           "apt": "ruby-nokogiri",
           "pacman": "ruby-nokogiri"
+        }
+      }
+    },
+    "@core/ruby/ronn-ng": {
+      "repo": "core/ruby",
+      "repo_type": "official",
+      "version": "0.10.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Builds manuals: converts Markdown to roff man pages and HTML",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/ruby",
+          "zoi:@core/ruby/kramdown",
+          "zoi:@core/ruby/kramdown-parser-gfm",
+          "zoi:@core/ruby/mustache",
+          "zoi:@core/ruby/nokogiri"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/ruby"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/ruby/kramdown",
+          "zoi:@core/ruby/kramdown-parser-gfm",
+          "zoi:@core/ruby/mustache",
+          "zoi:@core/ruby/nokogiri"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://github.com/apjanke/ronn-ng",
+      "git": "https://github.com/apjanke/ronn-ng",
+      "tags": [
+        "ruby",
+        "cli",
+        "documentation",
+        "markdown",
+        "man"
+      ],
+      "bins": [
+        "ronn"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Ryan Tomayko and Andrew Janke",
+      "compat": {
+        "hints": {
+          "apt": "ruby-ronn",
+          "dnf": "rubygem-ronn-ng",
+          "pacman": "ruby-ronn-ng"
         }
       }
     },
@@ -76791,6 +77107,68 @@
         }
       }
     },
+    "@main/python/feedgen": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "1.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Feed Generator (ATOM, RSS, Podcasts)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/lxml",
+          "zoi:@main/python/python-dateutil"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/lxml",
+          "zoi:@main/python/python-dateutil"
+        ]
+      },
+      "license": "BSD-2-Clause OR LGPL-3.0-or-later",
+      "website": "https://lkiesow.github.io/python-feedgen/",
+      "git": "https://github.com/lkiesow/python-feedgen",
+      "tags": [
+        "python",
+        "library",
+        "rss",
+        "atom"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Lars Kiesow",
+      "compat": {
+        "hints": {
+          "apt": "python3-feedgen",
+          "dnf": "python3-feedgen",
+          "pacman": "python-feedgen"
+        }
+      }
+    },
     "@main/python/fido2": {
       "repo": "main/python",
       "repo_type": "official",
@@ -78378,6 +78756,72 @@
         }
       }
     },
+    "@main/python/pyqt-builder": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "1.21.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "The PEP 517 compliant PyQt build system",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/packaging",
+          "zoi:@main/python/sip"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/setuptools-scm",
+              "zoi:@core/python/wheel"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/packaging",
+          "zoi:@main/python/sip"
+        ]
+      },
+      "license": "BSD-2-Clause",
+      "website": "https://github.com/Python-PyQt/PyQt-builder",
+      "git": "https://github.com/Python-PyQt/PyQt-builder",
+      "tags": [
+        "python",
+        "qt",
+        "build-tool"
+      ],
+      "bins": [
+        "pyqt-bundle",
+        "pyqt-qt-wheel"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Riverbank Computing",
+      "compat": {
+        "hints": {
+          "apt": "python3-pyqtbuild",
+          "dnf": "python3-pyqt-builder",
+          "pacman": "pyqt-builder"
+        }
+      }
+    },
     "@main/python/pyqt5-sip": {
       "repo": "main/python",
       "repo_type": "official",
@@ -78547,6 +78991,68 @@
         "hints": {
           "dnf": "python3-pysol-cards",
           "pacman": "python-pysol_cards"
+        }
+      }
+    },
+    "@main/python/pytest-expect": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "1.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "py.test plugin to store test expectations and mark tests based on them",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/pytest",
+          "zoi:@main/python/u-msgpack-python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest",
+          "zoi:@main/python/u-msgpack-python"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://github.com/gsnedders/pytest-expect",
+      "git": "https://github.com/gsnedders/pytest-expect",
+      "tags": [
+        "python",
+        "library",
+        "testing"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Geoffrey Sneddon",
+      "compat": {
+        "hints": {
+          "apt": "python3-pytest-expect",
+          "pacman": "python-pytest-expect"
         }
       }
     },
@@ -78783,6 +79289,70 @@
           "apt": "python3-pyxattr",
           "dnf": "python3-pyxattr",
           "pacman": "python-pyxattr"
+        }
+      }
+    },
+    "@main/python/railroad-diagrams": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "4.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Generate SVG and Unicode/ASCII text railroad syntax diagrams",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@main/python/kdl-py"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@main/python/kdl-py"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://github.com/tabatkins/railroad-diagrams",
+      "git": "https://github.com/tabatkins/railroad-diagrams",
+      "tags": [
+        "python",
+        "library",
+        "diagrams",
+        "svg"
+      ],
+      "bins": [
+        "railroad-diagrams"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Tab Atkins Jr.",
+      "compat": {
+        "hints": {
+          "apt": "python3-railroad-diagrams",
+          "pacman": "python-railroad-diagrams"
         }
       }
     },
@@ -79030,6 +79600,72 @@
           "apt": "scour",
           "dnf": "scour",
           "pacman": "scour"
+        }
+      }
+    },
+    "@main/python/secretstorage": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "3.5.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python bindings to FreeDesktop.org Secret Service API",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/cryptography",
+          "zoi:@main/python/jeepney",
+          "zoi:@main/gnome/gnome-keyring:Secret Service provider (GNOME Keyring)",
+          "zoi:@main/kde/kwallet:Secret Service provider (KWallet)"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/cryptography",
+          "zoi:@main/python/jeepney",
+          "zoi:@core/dbus"
+        ]
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/mitya57/secretstorage",
+      "git": "https://github.com/mitya57/secretstorage",
+      "tags": [
+        "python",
+        "library",
+        "dbus",
+        "secrets",
+        "keyring"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Dmitry Shachnev",
+      "compat": {
+        "hints": {
+          "apt": "python3-secretstorage",
+          "dnf": "python3-secretstorage",
+          "pacman": "python-secretstorage"
         }
       }
     },
@@ -79654,6 +80290,66 @@
         }
       }
     },
+    "@main/python/strictyaml": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "1.7.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Strict, typed YAML parser",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@main/python/python-dateutil"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@main/python/python-dateutil"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://hitchdev.com/strictyaml/",
+      "git": "https://github.com/crdoconnor/strictyaml",
+      "tags": [
+        "python",
+        "library",
+        "yaml"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Colm O'Connor",
+      "compat": {
+        "hints": {
+          "apt": "python3-strictyaml",
+          "pacman": "python-strictyaml"
+        }
+      }
+    },
     "@main/python/structlog": {
       "repo": "main/python",
       "repo_type": "official",
@@ -79710,6 +80406,66 @@
           "apt": "python3-structlog",
           "dnf": "python3-structlog",
           "pacman": "python-structlog"
+        }
+      }
+    },
+    "@main/python/tinycss2": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "1.5.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "A tiny CSS parser",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@main/python/webencodings"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/flit-core",
+              "zoi:@core/python/installer"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@main/python/webencodings",
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://doc.courtbouillon.org/tinycss2/",
+      "git": "https://github.com/Kozea/tinycss2",
+      "tags": [
+        "python",
+        "library",
+        "css",
+        "parser"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Simon Sapin, Guillaume Ayoub and CourtBouillon",
+      "compat": {
+        "hints": {
+          "apt": "python3-tinycss2",
+          "dnf": "python3-tinycss2",
+          "pacman": "python-tinycss2"
         }
       }
     },

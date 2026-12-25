@@ -43372,6 +43372,17 @@
         "main": []
       }
     },
+    "@main/libmng": {
+      "version": "2.0.3-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "jng.5",
+          "libmng.3",
+          "mng.5"
+        ]
+      }
+    },
     "@main/libmpeg2": {
       "version": "0.5.1-1",
       "subs": {
