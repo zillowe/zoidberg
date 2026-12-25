@@ -217,6 +217,13 @@ dependencies({
 	},
 })
 
+-- All three: a socket or path left on would start cupsd again.
+service({
+	units = {
+		systemd = { "cups.socket", "cups.path", "cups.service" },
+	},
+})
+
 local src = "cups-" .. version
 local split = {
 	libs = { "usr/lib/libcups.so.*", "usr/lib/libcupsimage.so.*" },

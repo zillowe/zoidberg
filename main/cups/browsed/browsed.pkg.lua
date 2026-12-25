@@ -86,6 +86,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "cups-browsed.service" },
+	},
+})
+
 local src = "cups-browsed-" .. version
 
 function build()

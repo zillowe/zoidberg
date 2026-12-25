@@ -146,6 +146,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "lircd.service" },
+	},
+})
+
 local src = "lirc-" .. version
 local libs_files = {
 	"usr/lib/liblirc.so.*",
