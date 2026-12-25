@@ -5867,7 +5867,7 @@
       "repo_type": "official",
       "version": "1.18.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Documentation system for C++, C, Java, IDL and PHP",
       "scope": "system",
       "scopes": [
@@ -6044,7 +6044,8 @@
               "zoi:@core/meson",
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
-              "zoi:@core/valgrind"
+              "zoi:@core/valgrind",
+              "zoi:@core/valgrind:dev"
             ]
           }
         ],
@@ -13101,7 +13102,6 @@
           {
             "type": "source",
             "packages": [
-              "zoi:@core/docbook-xsl",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/gi-docgen",
@@ -13109,10 +13109,10 @@
               "zoi:@core/glib2:devel",
               "zoi:@core/gobject-introspection",
               "zoi:@core/gobject-introspection:libs",
-              "zoi:@core/libxslt",
               "zoi:@core/meson",
               "zoi:@core/ninja",
-              "zoi:@core/pkgconf"
+              "zoi:@core/pkgconf",
+              "zoi:@core/python/docutils"
             ]
           }
         ],
@@ -34533,6 +34533,7 @@
           }
         ],
         "test": [
+          "zoi:@core/glibc:locales",
           "zoi:@core/python/lxml",
           "zoi:@core/python/pytest"
         ]
@@ -36700,6 +36701,7 @@
             "type": "source",
             "packages": [
               "zoi:@core/gzip",
+              "zoi:@core/patch",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/flit-core",
@@ -41004,7 +41006,10 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/zope-exceptions",
+          "zoi:@core/python/zope-interface"
+        ]
       },
       "license": "ZPL-2.1",
       "website": "https://github.com/zopefoundation/zope.testrunner",
@@ -55620,7 +55625,7 @@
         },
         "main": {
           "libs": [
-            "libcapnp-1.5.0.so"
+            "libcapnp.so.1.5.0"
           ],
           "commands": [
             "capnp"
@@ -56684,7 +56689,9 @@
             "type": "source",
             "packages": [
               "zoi:@core/cmake",
-              "zoi:@core/ninja"
+              "zoi:@core/gcc",
+              "zoi:@core/ninja",
+              "zoi:@core/rust"
             ]
           }
         ],
@@ -60073,7 +60080,7 @@
       "repo_type": "official",
       "version": "2.44.8",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Image loading library",
       "scope": "system",
       "scopes": [
@@ -63884,6 +63891,7 @@
               "zoi:@core/gettext",
               "zoi:@core/meson",
               "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
               "zoi:@core/python"
             ]
           }
@@ -65317,8 +65325,8 @@
       "sub_compat": {
         "main": {
           "libs": [
-            "libcdio.so.19",
-            "libiso9660.so.12"
+            "libcdio.so.21",
+            "libiso9660.so.13"
           ],
           "hints": {
             "apt": "libcdio19t64",
@@ -66563,6 +66571,7 @@
               "zoi:@core/libsodium",
               "zoi:@core/make",
               "zoi:@core/openssl",
+              "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@core/rust"
             ]
@@ -69370,6 +69379,7 @@
             "packages": [
               "zoi:@core/gcc",
               "zoi:@core/make",
+              "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@core/python",
               "zoi:@core/python/cython",
@@ -69444,6 +69454,7 @@
           {
             "type": "source",
             "packages": [
+              "zoi:@core/doxygen",
               "zoi:@core/gcc",
               "zoi:@core/libxml2",
               "zoi:@core/make",
@@ -70789,7 +70800,7 @@
             "packages": [
               "zoi:@core/cmake",
               "zoi:@core/gcc",
-              "zoi:@core/gtest",
+              "zoi:@core/gtest:dev",
               "zoi:@core/libjpeg-turbo",
               "zoi:@core/ninja"
             ]
@@ -72360,7 +72371,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python"
+        ]
       },
       "license": "GPL-2.0-or-later",
       "website": "https://mjpeg.sourceforge.io/",
@@ -76197,7 +76210,8 @@
               "zoi:@core/python/build",
               "zoi:@core/python/flit-core",
               "zoi:@core/python/installer",
-              "zoi:@core/python/jinja2"
+              "zoi:@core/python/jinja2",
+              "zoi:@core/python/setuptools"
             ]
           }
         ],
@@ -78921,6 +78935,8 @@
           }
         ],
         "test": [
+          "zoi:@core/cmake",
+          "zoi:@core/ninja",
           "zoi:@core/python/packaging",
           "zoi:@core/python/pathspec",
           "zoi:@core/gcc",
@@ -78983,7 +78999,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/six"
+        ]
       },
       "license": "Apache-2.0",
       "website": "https://github.com/scour-project/scour",
@@ -87622,8 +87640,7 @@
             "packages": [
               "zoi:@core/cmake",
               "zoi:@core/gcc",
-              "zoi:@core/ninja",
-              "zoi:@core/patch"
+              "zoi:@core/ninja"
             ]
           }
         ],
