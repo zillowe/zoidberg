@@ -149,10 +149,12 @@ dependencies({
 	},
 })
 
+-- A restart ends a mobile connection.
 service({
 	units = {
 		systemd = { "ModemManager.service" },
 	},
+	restart = false,
 })
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
