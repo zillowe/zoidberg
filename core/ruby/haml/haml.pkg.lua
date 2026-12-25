@@ -116,7 +116,7 @@ function test()
 		{ CHECK = [==[
 require 'haml'
 html = Haml::Template.new { "%p.x= 1 + 1" }.render
-exit(html.strip == '<p class=\'x\'>2</p>' ? 0 : 1)]==] }
+exit(html.strip == '<p class="x">2</p>' ? 0 : 1)]==] }
 	)
 	return true
 end
