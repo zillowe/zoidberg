@@ -1,0 +1,9 @@
+# Upstream release tags (GitLab). A new minor version changes the directory
+# in the source URL.
+[vtk]
+source = "gitlab"
+host = "gitlab.kitware.com"
+gitlab = "vtk/vtk"
+use_max_tag = true
+include_regex = "^v\\d+\\.\\d+\\.\\d+$"
+prefix = "v"

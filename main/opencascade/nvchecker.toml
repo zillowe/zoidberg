@@ -1,0 +1,10 @@
+# Upstream release tags of the 7.9 series, which FreeCAD is built with
+# (GitHub): V7_9_3.
+[opencascade]
+source = "github"
+github = "Open-Cascade-SAS/OCCT"
+use_max_tag = true
+include_regex = "^V7_\\d+_\\d+$"
+prefix = "V"
+from_pattern = "_"
+to_pattern = "."
