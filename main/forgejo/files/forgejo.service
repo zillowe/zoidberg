@@ -1,0 +1,44 @@
+[Unit]
+Description=Forgejo, a software forge
+Documentation=https://forgejo.org/docs/latest/
+After=network.target mariadb.service postgresql.service valkey.service
+
+[Service]
+User=forgejo
+Group=forgejo
+WorkingDirectory=/var/lib/forgejo
+ExecStart=/usr/bin/forgejo web --config /etc/forgejo/app.ini
+Restart=always
+RestartSec=2
+RuntimeDirectory=forgejo
+StateDirectory=forgejo
+StateDirectoryMode=0750
+UMask=0027
+
+# The setup page writes the settings.
+ReadWritePaths=-/etc/forgejo/app.ini
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+[forgejo]
+source = "gitea"
+host = "codeberg.org"
+gitea = "forgejo/forgejo"
+use_max_tag = true
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"

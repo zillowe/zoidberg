@@ -1,0 +1,2 @@
+# It has a shell for Git over SSH.
+u! forgejo - "Forgejo" /var/lib/forgejo /bin/bash
