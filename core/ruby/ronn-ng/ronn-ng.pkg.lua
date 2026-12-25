@@ -97,6 +97,11 @@ function build()
 			--no-document --install-dir "inst$gemdir" --bindir inst/usr/bin \
 			"$GEM.gem"
 		rm -rf "inst$gemdir/cache"
+		# mustache 1.1.3 has a list of template directories, not one, and
+		# without this every HTML page fails.
+		f="inst$gemdir/gems/$GEM/lib/ronn/template.rb"
+		grep -qF 'style_path + [Template.template_path]' "$f"
+		sed -i 's/style_path + \[Template\.template_path\]/style_path + Array(Template.template_path)/' "$f"
 		find "inst$gemdir/gems" -type f \( -name '*.o' -o -name '*.c' -o -name '*.so' \
 			-o -name '*.time' -o -name gem.build_complete -o -name Makefile \) -delete
 		if [ -d "inst$gemdir/extensions" ]; then

@@ -69,6 +69,7 @@ dependencies({
 		required = {
 			"zoi:@core/python",
 			"zoi:@core/python/pytest",
+			"zoi:@core/python/six",
 			"zoi:@main/python/u-msgpack-python",
 		},
 	},
@@ -77,6 +78,7 @@ dependencies({
 	test = {
 		required = {
 			"zoi:@core/python/pytest",
+			"zoi:@core/python/six",
 			"zoi:@main/python/u-msgpack-python",
 		},
 	},
