@@ -8,13 +8,18 @@ local sh = REQUIRE("sh")
 local sha256 = "2077156a0464382b36e88cf105e8ac82117ac65ea7dc317c05e70480a28df27d"
 
 -- VTK, the Visualization Toolkit, with its Python module: the modules
--- upstream builds by default. Arch Linux builds all of them, which takes
--- about twenty more libraries (GDAL, OpenVDB, OSPRay, ...), MPI, Java, Qt
--- and Tk; FreeCAD (@main/freecad), the reason for the package, needs none.
+-- upstream builds by default, but for a few file readers (see below). Arch
+-- Linux builds all of them, which takes about twenty more libraries (GDAL,
+-- OpenVDB, OSPRay, ...), MPI, Java, Qt and Tk; FreeCAD (@main/freecad), the
+-- reason for the package, needs none.
 --
 -- The system's libraries are used where they are packaged. HDF5 has to be
 -- the system's: FreeCAD loads it through @main/med too, and two versions
 -- in one process clash. It is found as in Arch, with CMake's own FindHDF5.
+-- The readers for NetCDF, MINC, Exodus and IOSS files are left out:
+-- they need the netCDF 4.9.3 in VTK's source, and netCDF works with HDF5 2
+-- only since 4.10.0. Bring them back with VTK's update of it, or with a
+-- netCDF package.
 --   main: the libraries and the Python module (vtk, vtkmodules)
 --   dev:  the headers, the .so links, the CMake package, the wrapping
 --         tools and vtkpython
@@ -30,7 +35,7 @@ metadata({
 			["linux-amd64"] = "saas-linux-2xlarge-amd64",
 			linux = "saas-linux-2xlarge-amd64",
 		},
-		timeout = "5h",
+		timeout = "3h",
 	},
 	description = "Toolkit for 3D graphics, image processing and visualization",
 	website = "https://vtk.org/",
@@ -208,6 +213,10 @@ function build()
 			"-DVTK_BUILD_TESTING=OFF",
 			"-DVTK_ENABLE_REMOTE_MODULES=OFF",
 			"-DVTK_LEGACY_REMOVE=ON",
+			"-DVTK_MODULE_ENABLE_VTK_IOExodus=NO",
+			"-DVTK_MODULE_ENABLE_VTK_IOIOSS=NO",
+			"-DVTK_MODULE_ENABLE_VTK_IOMINC=NO",
+			"-DVTK_MODULE_ENABLE_VTK_IONetCDF=NO",
 			"-DVTK_PYTHON_VERSION=3",
 			"-DVTK_VERSIONED_INSTALL=OFF",
 			"-DVTK_WRAP_PYTHON=ON",
