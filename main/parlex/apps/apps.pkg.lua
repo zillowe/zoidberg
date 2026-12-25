@@ -8,6 +8,8 @@ local version = ZOI.VERSION or "2026.12"
 --   video:       video editing, recording and streaming, and a player
 --   development: the build toolchain, build systems, debuggers and editors
 --   containers:  containers, and other distributions inside them
+--   virtualization: virtual machines (virt-manager and libvirt with KVM);
+--                they need `zoi service enable libvirt`
 -- Nothing here is in the desktops' own sets (@main/parlex/desktop), but
 -- Git and Toolbx, which the other profiles lack.
 
@@ -35,8 +37,8 @@ metadata({
 	type = "collection",
 	types = { "source" },
 	zoios = true,
-	sub_packages = { "graphics", "video", "development", "containers" },
-	main_subs = { "graphics", "video", "development", "containers" },
+	sub_packages = { "graphics", "video", "development", "containers", "virtualization" },
+	main_subs = { "graphics", "video", "development", "containers", "virtualization" },
 	tags = { "meta", "parlex", "distribution", "applications" },
 })
 
@@ -80,6 +82,12 @@ dependencies({
 					"zoi:@main/podman",
 					"zoi:@main/skopeo",
 					"zoi:@main/toolbox",
+				},
+			},
+			virtualization = {
+				required = {
+					"zoi:@main/libvirt",
+					"zoi:@main/virt-manager",
 				},
 			},
 		},
