@@ -285,6 +285,14 @@ dependencies({
 	},
 })
 
+-- The file server and its NetBIOS names. winbind.service and samba.service
+-- (a domain controller) are for domains.
+service({
+	units = {
+		systemd = { "smb.service", "nmb.service" },
+	},
+})
+
 local src = "samba-" .. version
 
 -- The files of each sub-package but main, which gets the rest (Arch

@@ -20,7 +20,7 @@ local sha256 = "54dd59acf2183dd3e2f35c6417572d2aa68b4528b3c28aa91eb07da4def557bd
 -- As Arch Linux, the SELinux, sosreport and kdump pages are left out (their
 -- tools are not packaged), and root cannot sign in
 -- (/etc/cockpit/disallowed-users). It does not start by itself:
--- `systemctl enable --now cockpit.socket`.
+-- `zoi service enable cockpit`.
 
 metadata({
 	name = "cockpit",
@@ -165,6 +165,13 @@ dependencies({
 				},
 			},
 		},
+	},
+})
+
+-- The socket starts cockpit.service when a browser connects.
+service({
+	units = {
+		systemd = { "cockpit.socket" },
 	},
 })
 

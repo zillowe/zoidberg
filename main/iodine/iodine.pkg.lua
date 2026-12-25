@@ -90,6 +90,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "iodined.service" },
+	},
+})
+
 local src = "iodine-" .. version
 
 function build()

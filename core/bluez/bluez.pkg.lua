@@ -235,6 +235,14 @@ dependencies({
 	},
 })
 
+-- Not bluetooth-mesh.service (in mesh): it takes the adapter from
+-- bluetooth.service.
+service({
+	units = {
+		systemd = { "bluetooth.service" },
+	},
+})
+
 local src = "bluez-" .. version
 
 -- The files of each sub-package but utils, which gets the rest (as Arch

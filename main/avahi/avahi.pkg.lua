@@ -266,6 +266,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "avahi-daemon.socket", "avahi-daemon.service" },
+	},
+})
+
 local src = "avahi-" .. tag
 local dev_files = {
 	"usr/include",

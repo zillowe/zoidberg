@@ -150,6 +150,13 @@ dependencies({
 	},
 })
 
+-- The agent; snmptrapd.service, which receives traps, is separate.
+service({
+	units = {
+		systemd = { "snmpd.service" },
+	},
+})
+
 local src = "net-snmp-" .. version
 local split = {
 	libs = { "usr/lib/libnetsnmp*.so.*" },

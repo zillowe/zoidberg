@@ -153,6 +153,13 @@ dependencies({
 	},
 })
 
+-- The socket starts gpsd.service when a client connects.
+service({
+	units = {
+		systemd = { "gpsd.socket" },
+	},
+})
+
 local src = "gpsd-" .. version
 local dev_files = {
 	"usr/include",
