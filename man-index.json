@@ -1006,7 +1006,7 @@
       }
     },
     "@core/cloc": {
-      "version": "2.12-1",
+      "version": "2.12-3",
       "subs": {
         "": [
           "cloc.1"
@@ -1213,9 +1213,11 @@
       }
     },
     "@core/cryptsetup": {
-      "version": "2.8.9-1",
+      "version": "2.8.9-3",
       "subs": {
-        "": [
+        "dev": [],
+        "libs": [],
+        "main": [
           "cryptsetup-benchmark.8",
           "cryptsetup-bitlkDump.8",
           "cryptsetup-bitlkOpen.8",
@@ -1255,6 +1257,9 @@
           "cryptsetup.8",
           "integritysetup.8",
           "veritysetup.8"
+        ],
+        "ssh": [
+          "cryptsetup-ssh.8"
         ]
       }
     },
@@ -1830,6 +1835,14 @@
         "": [
           "dash.1"
         ]
+      }
+    },
+    "@core/dav1d": {
+      "version": "1.5.5-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
       }
     },
     "@core/db": {
@@ -30613,6 +30626,12 @@
         "": []
       }
     },
+    "@core/python/argon2-cffi-bindings": {
+      "version": "25.1.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/attrs": {
       "version": "26.1.0-2",
       "subs": {
@@ -32412,6 +32431,56 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@core/sndio": {
+      "version": "1.11.0-1",
+      "subs": {
+        "dev": [
+          "mio_close.3",
+          "mio_eof.3",
+          "mio_nfds.3",
+          "mio_open.3",
+          "mio_pollfd.3",
+          "mio_read.3",
+          "mio_revents.3",
+          "mio_write.3",
+          "sio_close.3",
+          "sio_eof.3",
+          "sio_getcap.3",
+          "sio_getpar.3",
+          "sio_initpar.3",
+          "sio_nfds.3",
+          "sio_onmove.3",
+          "sio_onvol.3",
+          "sio_onxrun.3",
+          "sio_open.3",
+          "sio_pollfd.3",
+          "sio_read.3",
+          "sio_revents.3",
+          "sio_setpar.3",
+          "sio_setvol.3",
+          "sio_start.3",
+          "sio_stop.3",
+          "sio_write.3",
+          "sioctl_close.3",
+          "sioctl_eof.3",
+          "sioctl_nfds.3",
+          "sioctl_ondesc.3",
+          "sioctl_onval.3",
+          "sioctl_open.3",
+          "sioctl_pollfd.3",
+          "sioctl_revents.3",
+          "sioctl_setval.3"
+        ],
+        "main": [],
+        "utils": [
+          "aucat.1",
+          "midicat.1",
+          "sndio.7",
+          "sndioctl.1",
+          "sndiod.8"
+        ]
       }
     },
     "@core/sound-theme-freedesktop": {
@@ -36164,6 +36233,12 @@
           "bdftruncate.1",
           "ucs2any.1"
         ]
+      }
+    },
+    "@core/xorg/fonts-encodings": {
+      "version": "1.1.0-1",
+      "subs": {
+        "": []
       }
     },
     "@core/xorg/libfontenc": {
@@ -40416,6 +40491,12 @@
         "": []
       }
     },
+    "@extra/cuda": {
+      "version": "13.5.1-2",
+      "subs": {
+        "": []
+      }
+    },
     "@extra/dotnet": {
       "version": "10.0.16-1",
       "subs": {
@@ -40573,6 +40654,19 @@
         ]
       }
     },
+    "@extra/nvidia-utils": {
+      "version": "620.85.02-1",
+      "subs": {
+        "main": [
+          "nvidia-cuda-mps-control.1",
+          "nvidia-modprobe.1",
+          "nvidia-persistenced.1",
+          "nvidia-smi.1",
+          "nvidia-xconfig.1"
+        ],
+        "opencl": []
+      }
+    },
     "@extra/opencode": {
       "version": "2.5.1-2",
       "subs": {
@@ -40629,6 +40723,78 @@
         "main": [
           "a52dec.1",
           "extract_a52.1"
+        ]
+      }
+    },
+    "@main/aalib": {
+      "version": "1.4rc5-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "aa_attrs.3",
+          "aa_autoinit.3",
+          "aa_autoinitkbd.3",
+          "aa_autoinitmouse.3",
+          "aa_close.3",
+          "aa_createedit.3",
+          "aa_currentfont.3",
+          "aa_defparams.3",
+          "aa_defrenderparams.3",
+          "aa_displayrecommended.3",
+          "aa_dithernames.3",
+          "aa_drivers.3",
+          "aa_edit.3",
+          "aa_editkey.3",
+          "aa_fastrender.3",
+          "aa_fonts.3",
+          "aa_formats.3",
+          "aa_getevent.3",
+          "aa_getkey.3",
+          "aa_getmouse.3",
+          "aa_gotoxy.3",
+          "aa_help.3",
+          "aa_hidecursor.3",
+          "aa_hidemouse.3",
+          "aa_image.3",
+          "aa_imgheight.3",
+          "aa_imgwidth.3",
+          "aa_init.3",
+          "aa_initkbd.3",
+          "aa_initmouse.3",
+          "aa_kbddrivers.3",
+          "aa_kbdrecommended.3",
+          "aa_mmheight.3",
+          "aa_mmwidth.3",
+          "aa_mousedrivers.3",
+          "aa_mouserecommended.3",
+          "aa_parseoptions.3",
+          "aa_printf.3",
+          "aa_putpixel.3",
+          "aa_puts.3",
+          "aa_recommendhi.3",
+          "aa_recommendhidisplay.3",
+          "aa_recommendhikbd.3",
+          "aa_recommendhimouse.3",
+          "aa_recommendlow.3",
+          "aa_recommendlowdisplay.3",
+          "aa_recommendlowkbd.3",
+          "aa_recommendlowmouse.3",
+          "aa_registerfont.3",
+          "aa_render.3",
+          "aa_resize.3",
+          "aa_resizehandler.3",
+          "aa_scrheight.3",
+          "aa_scrwidth.3",
+          "aa_setfont.3",
+          "aa_setsupported.3",
+          "aa_showcursor.3",
+          "aa_showmouse.3",
+          "aa_text.3",
+          "aa_uninitkbd.3",
+          "aa_uninitmouse.3",
+          "aafire.1",
+          "mem_d.3",
+          "save_d.3"
         ]
       }
     },
@@ -40829,6 +40995,14 @@
           "avahi.service.5"
         ],
         "python": []
+      }
+    },
+    "@main/babl": {
+      "version": "0.1.128-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
       }
     },
     "@main/bat": {
@@ -42042,6 +42216,256 @@
         "": []
       }
     },
+    "@main/git/gh": {
+      "version": "2.108.0-1",
+      "subs": {
+        "": [
+          "gh-agent-task-create.1",
+          "gh-agent-task-list.1",
+          "gh-agent-task-view.1",
+          "gh-agent-task.1",
+          "gh-alias-delete.1",
+          "gh-alias-import.1",
+          "gh-alias-list.1",
+          "gh-alias-set.1",
+          "gh-alias.1",
+          "gh-api.1",
+          "gh-attestation-download.1",
+          "gh-attestation-trusted-root.1",
+          "gh-attestation-verify.1",
+          "gh-attestation.1",
+          "gh-auth-login.1",
+          "gh-auth-logout.1",
+          "gh-auth-refresh.1",
+          "gh-auth-setup-git.1",
+          "gh-auth-status.1",
+          "gh-auth-switch.1",
+          "gh-auth-token.1",
+          "gh-auth.1",
+          "gh-browse.1",
+          "gh-cache-delete.1",
+          "gh-cache-list.1",
+          "gh-cache.1",
+          "gh-codespace-code.1",
+          "gh-codespace-cp.1",
+          "gh-codespace-create.1",
+          "gh-codespace-delete.1",
+          "gh-codespace-edit.1",
+          "gh-codespace-jupyter.1",
+          "gh-codespace-list.1",
+          "gh-codespace-logs.1",
+          "gh-codespace-ports-forward.1",
+          "gh-codespace-ports-visibility.1",
+          "gh-codespace-ports.1",
+          "gh-codespace-rebuild.1",
+          "gh-codespace-ssh.1",
+          "gh-codespace-stop.1",
+          "gh-codespace-view.1",
+          "gh-codespace.1",
+          "gh-completion.1",
+          "gh-config-clear-cache.1",
+          "gh-config-get.1",
+          "gh-config-list.1",
+          "gh-config-set.1",
+          "gh-config.1",
+          "gh-copilot.1",
+          "gh-discussion-comment.1",
+          "gh-discussion-create.1",
+          "gh-discussion-edit.1",
+          "gh-discussion-list.1",
+          "gh-discussion-view.1",
+          "gh-discussion.1",
+          "gh-event-listen.1",
+          "gh-event-subscription-create.1",
+          "gh-event-subscription-delete.1",
+          "gh-event-subscription-list.1",
+          "gh-event-subscription-view.1",
+          "gh-event-subscription.1",
+          "gh-event.1",
+          "gh-extension-browse.1",
+          "gh-extension-create.1",
+          "gh-extension-exec.1",
+          "gh-extension-install.1",
+          "gh-extension-list.1",
+          "gh-extension-remove.1",
+          "gh-extension-search.1",
+          "gh-extension-upgrade.1",
+          "gh-extension.1",
+          "gh-gist-clone.1",
+          "gh-gist-create.1",
+          "gh-gist-delete.1",
+          "gh-gist-edit.1",
+          "gh-gist-list.1",
+          "gh-gist-rename.1",
+          "gh-gist-view.1",
+          "gh-gist.1",
+          "gh-gpg-key-add.1",
+          "gh-gpg-key-delete.1",
+          "gh-gpg-key-list.1",
+          "gh-gpg-key.1",
+          "gh-issue-artifact-create.1",
+          "gh-issue-artifact-delete.1",
+          "gh-issue-artifact-download.1",
+          "gh-issue-artifact-edit.1",
+          "gh-issue-artifact-list.1",
+          "gh-issue-artifact-view.1",
+          "gh-issue-artifact.1",
+          "gh-issue-close.1",
+          "gh-issue-comment.1",
+          "gh-issue-create.1",
+          "gh-issue-delete.1",
+          "gh-issue-develop.1",
+          "gh-issue-edit.1",
+          "gh-issue-list.1",
+          "gh-issue-lock.1",
+          "gh-issue-pin.1",
+          "gh-issue-reopen.1",
+          "gh-issue-status.1",
+          "gh-issue-transfer.1",
+          "gh-issue-unlock.1",
+          "gh-issue-unpin.1",
+          "gh-issue-view.1",
+          "gh-issue.1",
+          "gh-label-clone.1",
+          "gh-label-create.1",
+          "gh-label-delete.1",
+          "gh-label-edit.1",
+          "gh-label-list.1",
+          "gh-label.1",
+          "gh-licenses.1",
+          "gh-org-list.1",
+          "gh-org.1",
+          "gh-pr-checkout.1",
+          "gh-pr-checks.1",
+          "gh-pr-close.1",
+          "gh-pr-comment.1",
+          "gh-pr-create.1",
+          "gh-pr-diff.1",
+          "gh-pr-edit.1",
+          "gh-pr-list.1",
+          "gh-pr-lock.1",
+          "gh-pr-merge.1",
+          "gh-pr-ready.1",
+          "gh-pr-reopen.1",
+          "gh-pr-revert.1",
+          "gh-pr-review.1",
+          "gh-pr-status.1",
+          "gh-pr-unlock.1",
+          "gh-pr-update-branch.1",
+          "gh-pr-view.1",
+          "gh-pr.1",
+          "gh-preview-prompter.1",
+          "gh-preview.1",
+          "gh-project-close.1",
+          "gh-project-copy.1",
+          "gh-project-create.1",
+          "gh-project-delete.1",
+          "gh-project-edit.1",
+          "gh-project-field-create.1",
+          "gh-project-field-delete.1",
+          "gh-project-field-list.1",
+          "gh-project-item-add.1",
+          "gh-project-item-archive.1",
+          "gh-project-item-create.1",
+          "gh-project-item-delete.1",
+          "gh-project-item-edit.1",
+          "gh-project-item-list.1",
+          "gh-project-link.1",
+          "gh-project-list.1",
+          "gh-project-mark-template.1",
+          "gh-project-unlink.1",
+          "gh-project-view.1",
+          "gh-project.1",
+          "gh-release-create.1",
+          "gh-release-delete-asset.1",
+          "gh-release-delete.1",
+          "gh-release-download.1",
+          "gh-release-edit.1",
+          "gh-release-list.1",
+          "gh-release-upload.1",
+          "gh-release-verify-asset.1",
+          "gh-release-verify.1",
+          "gh-release-view.1",
+          "gh-release.1",
+          "gh-repo-archive.1",
+          "gh-repo-autolink-create.1",
+          "gh-repo-autolink-delete.1",
+          "gh-repo-autolink-list.1",
+          "gh-repo-autolink-view.1",
+          "gh-repo-autolink.1",
+          "gh-repo-clone.1",
+          "gh-repo-create.1",
+          "gh-repo-delete.1",
+          "gh-repo-deploy-key-add.1",
+          "gh-repo-deploy-key-delete.1",
+          "gh-repo-deploy-key-list.1",
+          "gh-repo-deploy-key.1",
+          "gh-repo-edit.1",
+          "gh-repo-fork.1",
+          "gh-repo-gitignore-list.1",
+          "gh-repo-gitignore-view.1",
+          "gh-repo-gitignore.1",
+          "gh-repo-license-list.1",
+          "gh-repo-license-view.1",
+          "gh-repo-license.1",
+          "gh-repo-list.1",
+          "gh-repo-read-dir.1",
+          "gh-repo-read-file.1",
+          "gh-repo-rename.1",
+          "gh-repo-set-default.1",
+          "gh-repo-sync.1",
+          "gh-repo-unarchive.1",
+          "gh-repo-view.1",
+          "gh-repo.1",
+          "gh-ruleset-check.1",
+          "gh-ruleset-list.1",
+          "gh-ruleset-view.1",
+          "gh-ruleset.1",
+          "gh-run-cancel.1",
+          "gh-run-delete.1",
+          "gh-run-download.1",
+          "gh-run-list.1",
+          "gh-run-rerun.1",
+          "gh-run-view.1",
+          "gh-run-watch.1",
+          "gh-run.1",
+          "gh-search-code.1",
+          "gh-search-commits.1",
+          "gh-search-issues.1",
+          "gh-search-prs.1",
+          "gh-search-repos.1",
+          "gh-search.1",
+          "gh-secret-delete.1",
+          "gh-secret-list.1",
+          "gh-secret-set.1",
+          "gh-secret.1",
+          "gh-skill-install.1",
+          "gh-skill-list.1",
+          "gh-skill-preview.1",
+          "gh-skill-publish.1",
+          "gh-skill-search.1",
+          "gh-skill-update.1",
+          "gh-skill.1",
+          "gh-ssh-key-add.1",
+          "gh-ssh-key-delete.1",
+          "gh-ssh-key-list.1",
+          "gh-ssh-key.1",
+          "gh-status.1",
+          "gh-variable-delete.1",
+          "gh-variable-get.1",
+          "gh-variable-list.1",
+          "gh-variable-set.1",
+          "gh-variable.1",
+          "gh-workflow-disable.1",
+          "gh-workflow-enable.1",
+          "gh-workflow-list.1",
+          "gh-workflow-run.1",
+          "gh-workflow-view.1",
+          "gh-workflow.1",
+          "gh.1"
+        ]
+      }
+    },
     "@main/git/git-crypt": {
       "version": "0.8.0-1",
       "subs": {
@@ -42507,8 +42931,39 @@
         "main": []
       }
     },
+    "@main/gnome/libcloudproviders": {
+      "version": "0.4.2-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/libgee": {
+      "version": "0.20.8-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/gnome/libgtop": {
       "version": "2.41.5-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/libsigc-2.0": {
+      "version": "2.12.1-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/libsigc-3.0": {
+      "version": "3.8.1-2",
       "subs": {
         "dev": [],
         "docs": [],
@@ -43229,6 +43684,13 @@
         ]
       }
     },
+    "@main/lib2geom": {
+      "version": "1.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libaccounts-glib": {
       "version": "1.27-1",
       "subs": {
@@ -43265,6 +43727,22 @@
         "main": [
           "bscalc.1"
         ]
+      }
+    },
+    "@main/libcaca": {
+      "version": "0.99.beta20-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "caca-config.1",
+          "cacademo.1",
+          "cacafire.1",
+          "cacaplay.1",
+          "cacaserver.1",
+          "cacaview.1",
+          "img2txt.1"
+        ],
+        "python": []
       }
     },
     "@main/libcddb": {
@@ -43669,6 +44147,13 @@
         "main": []
       }
     },
+    "@main/libimagequant": {
+      "version": "4.4.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libimobiledevice-glue": {
       "version": "1.3.2-1",
       "subs": {
@@ -43681,6 +44166,14 @@
       "subs": {
         "dev": [],
         "docs": [],
+        "main": [],
+        "python": []
+      }
+    },
+    "@main/libixion": {
+      "version": "0.20.0-1",
+      "subs": {
+        "dev": [],
         "main": [],
         "python": []
       }
@@ -43758,6 +44251,13 @@
         "main": []
       }
     },
+    "@main/libmediainfo": {
+      "version": "26.12-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libmicrodns": {
       "version": "0.2.0-1",
       "subs": {
@@ -43803,6 +44303,13 @@
     },
     "@main/libmusicbrainz5": {
       "version": "5.1.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libmysofa": {
+      "version": "1.3.5-1",
       "subs": {
         "dev": [],
         "main": []
@@ -43908,6 +44415,16 @@
           "plistutil.1"
         ],
         "python": []
+      }
+    },
+    "@main/libqalculate": {
+      "version": "5.13.2-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "qalc.1"
+        ]
       }
     },
     "@main/libqb": {
@@ -44150,6 +44667,13 @@
         "main": []
       }
     },
+    "@main/librice": {
+      "version": "0.4.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/librsync": {
       "version": "1_2.3.4-1",
       "subs": {
@@ -44205,6 +44729,13 @@
     },
     "@main/libtatsu": {
       "version": "1.0.5-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libtiger": {
+      "version": "0.3.4-1",
       "subs": {
         "dev": [],
         "main": []
@@ -44298,6 +44829,152 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/libzip": {
+      "version": "1.12.1-2",
+      "subs": {
+        "dev": [
+          "ZIP_SOURCE_GET_ARGS.3",
+          "libzip.3",
+          "zip_add.3",
+          "zip_add_dir.3",
+          "zip_close.3",
+          "zip_compression_method_supported.3",
+          "zip_delete.3",
+          "zip_dir_add.3",
+          "zip_discard.3",
+          "zip_encryption_method_supported.3",
+          "zip_error_clear.3",
+          "zip_error_code_system.3",
+          "zip_error_code_zip.3",
+          "zip_error_fini.3",
+          "zip_error_get.3",
+          "zip_error_get_sys_type.3",
+          "zip_error_init.3",
+          "zip_error_init_with_code.3",
+          "zip_error_set.3",
+          "zip_error_set_from_source.3",
+          "zip_error_strerror.3",
+          "zip_error_system_type.3",
+          "zip_error_to_data.3",
+          "zip_error_to_str.3",
+          "zip_errors.3",
+          "zip_fclose.3",
+          "zip_fdopen.3",
+          "zip_file_add.3",
+          "zip_file_attributes_init.3",
+          "zip_file_error_clear.3",
+          "zip_file_error_get.3",
+          "zip_file_extra_field_delete.3",
+          "zip_file_extra_field_delete_by_id.3",
+          "zip_file_extra_field_get.3",
+          "zip_file_extra_field_get_by_id.3",
+          "zip_file_extra_field_set.3",
+          "zip_file_extra_fields_count.3",
+          "zip_file_extra_fields_count_by_id.3",
+          "zip_file_get_comment.3",
+          "zip_file_get_error.3",
+          "zip_file_get_external_attributes.3",
+          "zip_file_is_seekable.3",
+          "zip_file_rename.3",
+          "zip_file_replace.3",
+          "zip_file_set_comment.3",
+          "zip_file_set_dostime.3",
+          "zip_file_set_encryption.3",
+          "zip_file_set_external_attributes.3",
+          "zip_file_set_mtime.3",
+          "zip_file_strerror.3",
+          "zip_fopen.3",
+          "zip_fopen_encrypted.3",
+          "zip_fopen_index.3",
+          "zip_fopen_index_encrypted.3",
+          "zip_fread.3",
+          "zip_fseek.3",
+          "zip_ftell.3",
+          "zip_get_archive_comment.3",
+          "zip_get_archive_flag.3",
+          "zip_get_error.3",
+          "zip_get_file_comment.3",
+          "zip_get_name.3",
+          "zip_get_num_entries.3",
+          "zip_get_num_files.3",
+          "zip_libzip_version.3",
+          "zip_name_locate.3",
+          "zip_open.3",
+          "zip_open_from_source.3",
+          "zip_register_cancel_callback_with_state.3",
+          "zip_register_progress_callback.3",
+          "zip_register_progress_callback_with_state.3",
+          "zip_rename.3",
+          "zip_replace.3",
+          "zip_set_archive_comment.3",
+          "zip_set_archive_flag.3",
+          "zip_set_default_password.3",
+          "zip_set_file_comment.3",
+          "zip_set_file_compression.3",
+          "zip_source_at_eof.3",
+          "zip_source_begin_write.3",
+          "zip_source_begin_write_cloning.3",
+          "zip_source_buffer.3",
+          "zip_source_buffer_create.3",
+          "zip_source_buffer_fragment.3",
+          "zip_source_buffer_fragment_create.3",
+          "zip_source_close.3",
+          "zip_source_commit_write.3",
+          "zip_source_error.3",
+          "zip_source_file.3",
+          "zip_source_file_create.3",
+          "zip_source_filep.3",
+          "zip_source_filep_create.3",
+          "zip_source_free.3",
+          "zip_source_function.3",
+          "zip_source_function_create.3",
+          "zip_source_is_deleted.3",
+          "zip_source_is_seekable.3",
+          "zip_source_keep.3",
+          "zip_source_layered.3",
+          "zip_source_layered_create.3",
+          "zip_source_make_command_bitmap.3",
+          "zip_source_open.3",
+          "zip_source_pass_to_lower_layer.3",
+          "zip_source_read.3",
+          "zip_source_rollback_write.3",
+          "zip_source_seek.3",
+          "zip_source_seek_compute_offset.3",
+          "zip_source_seek_write.3",
+          "zip_source_stat.3",
+          "zip_source_tell.3",
+          "zip_source_tell_write.3",
+          "zip_source_win32a.3",
+          "zip_source_win32a_create.3",
+          "zip_source_win32handle.3",
+          "zip_source_win32handle_create.3",
+          "zip_source_win32w.3",
+          "zip_source_win32w_create.3",
+          "zip_source_window_create.3",
+          "zip_source_write.3",
+          "zip_source_zip.3",
+          "zip_source_zip_create.3",
+          "zip_source_zip_file.3",
+          "zip_source_zip_file_create.3",
+          "zip_stat.3",
+          "zip_stat_index.3",
+          "zip_stat_init.3",
+          "zip_strerror.3",
+          "zip_unchange.3",
+          "zip_unchange_all.3",
+          "zip_unchange_archive.3"
+        ],
+        "main": [
+          "zip.5",
+          "zip_error.5",
+          "zip_file.5",
+          "zip_source.5",
+          "zipcmp.1",
+          "zipmerge.1",
+          "ziptool.1"
+        ]
       }
     },
     "@main/litehtml": {
@@ -44949,6 +45626,15 @@
         "main": []
       }
     },
+    "@main/nuspell": {
+      "version": "5.1.9-3",
+      "subs": {
+        "dev": [],
+        "main": [
+          "nuspell.1"
+        ]
+      }
+    },
     "@main/oath-toolkit": {
       "version": "2.6.15-1",
       "subs": {
@@ -45091,6 +45777,14 @@
         ]
       }
     },
+    "@main/onetbb": {
+      "version": "2023.2.0-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "python": []
+      }
+    },
     "@main/openblas": {
       "version": "0.3.34-1",
       "subs": {
@@ -45218,6 +45912,19 @@
         "": [
           "resolvconf.8",
           "resolvconf.conf.5"
+        ]
+      }
+    },
+    "@main/openslide": {
+      "version": "4.0.1-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "openslide-quickhash1sum.1",
+          "openslide-show-properties.1",
+          "openslide-write-png.1",
+          "slidetool.1"
         ]
       }
     },
@@ -45510,6 +46217,13 @@
         "": []
       }
     },
+    "@main/plutosvg": {
+      "version": "0.0.8-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/plutovg": {
       "version": "1.3.3-1",
       "subs": {
@@ -45719,6 +46433,12 @@
         "": []
       }
     },
+    "@main/python/hotdoc": {
+      "version": "0.18.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/html5lib": {
       "version": "1.1-1",
       "subs": {
@@ -45739,6 +46459,12 @@
     },
     "@main/python/kdl-py": {
       "version": "1.5.2-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/keyring": {
+      "version": "25.7.0-1",
       "subs": {
         "": []
       }
@@ -46195,6 +46921,13 @@
         ]
       }
     },
+    "@main/re2": {
+      "version": "2026.12.08-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/recastnavigation": {
       "version": "1.6.0-1",
       "subs": {
@@ -46450,6 +47183,22 @@
         "": []
       }
     },
+    "@main/startup-notification": {
+      "version": "0.12-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/strace": {
+      "version": "7.3-1",
+      "subs": {
+        "": [
+          "strace-log-merge.1",
+          "strace.1"
+        ]
+      }
+    },
     "@main/suitesparse": {
       "version": "7.12.2-1",
       "subs": {
@@ -46470,6 +47219,15 @@
       "subs": {
         "": [
           "symlinks.8"
+        ]
+      }
+    },
+    "@main/talloc": {
+      "version": "2.6.0-2",
+      "subs": {
+        "dev": [],
+        "main": [
+          "talloc.3"
         ]
       }
     },
@@ -46742,6 +47500,12 @@
     },
     "@main/volk": {
       "version": "1.4.341.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/vpl-gpu-rt": {
+      "version": "26.3.5-1",
       "subs": {
         "": []
       }

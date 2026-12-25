@@ -97235,10 +97235,10 @@
       "sub_compat": {
         "main": {
           "libs": [
-            "libZXing.so.3"
+            "libZXing.so.4"
           ],
           "hints": {
-            "apt": "libzxing3",
+            "apt": "libzxing4",
             "dnf": "zxing-cpp",
             "pacman": "zxing-cpp"
           }
