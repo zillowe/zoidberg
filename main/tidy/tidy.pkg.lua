@@ -5,6 +5,11 @@ local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the release tag; the hash matches Gentoo's Manifest
 -- (app-text/htmltidy). Upstream signs nothing.
+--
+-- Fedora's hash (22eb063f...) is another one because upstream moved the tag
+-- on 16 July 2021, before the release, from commit dfad11541738 to
+-- 1ca37471b48a, and Fedora had already fetched the first. The three commits
+-- between change CI, macOS packaging and a Cygwin check, nothing for Linux.
 local sha512 =
 	"f352165bdda5d1fca7bba3365560b64d6f70a4e010821cd246cde43bed5c23cea3408d461d3f889110fd35ec9b68aa2b4e95412b07775eb852b7ee1745007a44"
 
