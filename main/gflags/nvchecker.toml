@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[gflags]
+source = "github"
+github = "gflags/gflags"
+use_latest_release = true
+prefix = "v"

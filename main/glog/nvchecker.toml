@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[glog]
+source = "github"
+github = "google/glog"
+use_latest_release = true
+prefix = "v"
