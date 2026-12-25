@@ -275,6 +275,7 @@ dependencies({
 				optional = {
 					"zoi:@core/gcc:main:for the C library and header checks (cc)",
 					"zoi:@core/curl:main:for the HTTPS check (--network)",
+					"zoi:@core/binutils:for the library and program checks (--deep)",
 				},
 			},
 		},
@@ -420,6 +421,12 @@ function package(args)
 		)
 		-- Parlex Linux's name, logo and front page. An administrator's
 		-- /etc/zoi-software-center/config.yaml is used instead.
+		-- Its daily update notification. Not switched on (upstream's
+		-- timers.target.d drop-in is left out): Discover and GNOME Software
+		-- already tell about updates.
+		for _, unit in ipairs({ "zoi-software-center-notify.service", "zoi-software-center-notify.timer" }) do
+			zcp(data .. "systemd/" .. unit, "${usrroot}/usr/lib/systemd/user/" .. unit)
+		end
 		zcp("${pkgluadir}/files/config.yaml", "${usrroot}/usr/share/zoi-software-center/config.yaml")
 		zcp("${pkgluadir}/files/logo-light.svg", "${usrroot}/usr/share/zoi-software-center/logo-light.svg")
 		zcp(data .. "config.example.yaml", "${usrroot}/usr/share/doc/zoi-software-center/config.example.yaml")
@@ -459,6 +466,7 @@ function package(args)
 		zchmod("${usrroot}/usr/lib/distro-check/distro-check.sh", "0755")
 		zchmod("${usrroot}/usr/lib/distro-check/syscheck.c", "0644")
 		zchmod("${usrroot}/usr/bin/distro-check", "0755")
+		zman(src .. "/dist/man/distro-check.1")
 		zlicense(src .. "/LICENSE")
 		return
 	end
@@ -503,12 +511,13 @@ end
 
 function test(args)
 	if args.sub == "distro-check" then
-		-- A script without a version of its own.
+		-- A script with a version of its own, not Zoi's.
 		cmd(
 			[[
 			test -x "$ROOT/usr/bin/distro-check"
 			test -f "$ROOT/usr/lib/distro-check/syscheck.c"
 			sh "$ROOT/usr/lib/distro-check/distro-check.sh" --help | grep -q "POSIX.1-2024"
+			sh "$ROOT/usr/lib/distro-check/distro-check.sh" --version
 		]],
 			{ check = true }
 		)
