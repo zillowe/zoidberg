@@ -1,0 +1,16 @@
+diff -rupN med-5.0.0/include/H5public_extract.h.in med-5.0.0-new/include/H5public_extract.h.in
+--- med-5.0.0/include/H5public_extract.h.in	2023-06-05 14:14:43.000000000 +0200
++++ med-5.0.0-new/include/H5public_extract.h.in	2026-04-09 14:42:10.601197802 +0200
+@@ -24,9 +24,9 @@ extern "C" {
+ 
+ /* Extraction depuis H5public.h. */
+ 
+-@HDF5_TYPEDEF_HERR_T@
+-@HDF5_TYPEDEF_HID_T@
+-@HDF5_TYPEDEF_HSIZE_T@
++@HDF5_TYPEDEF_HERR_T@;
++@HDF5_TYPEDEF_HID_T@;
++@HDF5_TYPEDEF_HSIZE_T@;
+ 
+ #ifdef __cplusplus
+ }

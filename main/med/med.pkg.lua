@@ -11,7 +11,8 @@ local sha512 =
 
 -- MED, the mesh and field file format of the Salome platform (built on
 -- HDF5), which FreeCAD's finite element workbench needs. Fedora's patches
--- (patches/, also in Arch Linux) let it build with today's HDF5 and GCC.
+-- (patches/, also in Arch Linux) let it build with today's HDF5, GCC and
+-- CMake.
 -- Left out: the Python module and the Fortran library. Upstream's newer 6
 -- is not used yet by the distributions compared.
 --   main: the library and the tools (mdump, medconforme, medimport)
@@ -120,6 +121,7 @@ function prepare()
 			cd "$SRC"
 			patch -Np1 -i "$PKGLUADIR/patches/hdf5-1.14.patch"
 			patch -Np1 -i "$PKGLUADIR/patches/med-gcc15.patch"
+			patch -Np1 -i "$PKGLUADIR/patches/med-cmake43.patch"
 			# The CMake package goes to /usr/lib/cmake, as in Arch Linux.
 			sed -i 's,share/cmake,lib${LIB_SUFFIX}/cmake,g' CMakeLists.txt
 		]], { SRC = src })
