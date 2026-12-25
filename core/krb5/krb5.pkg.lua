@@ -79,7 +79,6 @@ metadata({
 			"libkrad.so.0",
 			"libkrb5.so.3",
 			"libkrb5support.so.0",
-			"libverto.so.0",
 		},
 		hints = { dnf = "krb5-libs libkadm5 krb5-server-ldap", pacman = "krb5" },
 	},
@@ -235,6 +234,13 @@ function test()
 		B="$ROOT/usr/bin"
 		"$B/krb5-config" --version | grep -qF "$VER"
 		test -d "$ROOT/etc/krb5.conf.d"
+		# The KDC links @core/libverto, not the libverto.so.0 an older krb5
+		# in the build environment brings along, as 1.22.4-2 did: it did not
+		# start on a system without that one.
+		if ls "$ROOT"/usr/lib/libverto*; then exit 1; fi
+		readelf -d "$B/krb5kdc" | grep -qF '[libverto.so.1]'
+		if grep -rlF libverto.so.0 "$B" "$ROOT/usr/lib"; then exit 1; fi
+		if ldd "$B/krb5kdc" | grep 'not found'; then exit 1; fi
 		w="$(mktemp -d "$PWD/krb5-test.XXXXXX")"
 		port=$((20000 + $$ % 20000))
 		cat > "$w/krb5.conf" <<EOF
