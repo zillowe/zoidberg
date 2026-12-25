@@ -361,11 +361,12 @@ generate-child:
         "  GIT_DEPTH: \"0\"" \
         '  FF_DISABLE_UMASK_FOR_DOCKER_EXECUTOR: "true"' > generated/child.yml
       # Whether the recipe in PKG_JSON is published under its full version,
-      # [epoch_]version-revision, exactly.
+      # [epoch_]version-revision, exactly. package_name matches parts of names
+      # too: core.python is not among the first 100 of core.python.*.
       full_published() {
         FULL=$(echo "$PKG_JSON" | jq -r '(if (.epoch // 0) > 0 then "\(.epoch)_" else "" end) + (.version // "") + "-" + (if (.revision // "") == "" then "1" else .revision end)')
         UP=$(echo "$PKG_JSON" | jq -r 'if (.repo // "") == "" then .name else (.repo | gsub("/"; ".")) + "." + .name end')
-        curl --silent --fail --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_type=generic&package_name=${UP}&per_page=100" | jq -e --arg f "$FULL" 'any(.[]; .version == $f)' >/dev/null
+        curl --silent --fail --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_type=generic&package_name=${UP}&package_version=$(printf "%s" "$FULL" | jq -sRr @uri)&per_page=100" | jq -e --arg n "$UP" --arg f "$FULL" 'any(.[]; .name == $n and .version == $f)' >/dev/null
       }
       # A [rebuild] push (the staged rebuild) bumps revisions of recipes that
       # other recipes in the same push build with. The builds run side by
