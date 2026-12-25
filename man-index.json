@@ -736,7 +736,7 @@
       }
     },
     "@core/bubblewrap": {
-      "version": "0.13.1-4",
+      "version": "0.13.1-5",
       "subs": {
         "": [
           "bwrap.1"
@@ -1884,7 +1884,7 @@
       }
     },
     "@core/dmraid": {
-      "version": "1.0.0.rc16.3-1",
+      "version": "1.0.0.rc16.3-2",
       "subs": {
         "": [
           "dmevent_tool.8",
@@ -5607,7 +5607,7 @@
       }
     },
     "@core/hicolor-icon-theme": {
-      "version": "0.18-1",
+      "version": "0.18-2",
       "subs": {
         "": []
       }
@@ -6178,7 +6178,7 @@
       }
     },
     "@core/intltool": {
-      "version": "0.51.0-1",
+      "version": "0.51.0-2",
       "subs": {
         "": [
           "intltool-extract.8",
@@ -8309,7 +8309,7 @@
       }
     },
     "@core/libluv": {
-      "version": "1.53.0.1-1",
+      "version": "1.53.0.1-2",
       "subs": {
         "": []
       }
@@ -8800,7 +8800,7 @@
       }
     },
     "@core/libpipeline": {
-      "version": "1.5.8-2",
+      "version": "1.5.8-3",
       "subs": {
         "": [
           "libpipeline.3",
@@ -9559,7 +9559,7 @@
       }
     },
     "@core/libunwind": {
-      "version": "1.8.3-1",
+      "version": "1.8.3-3",
       "subs": {
         "": []
       }
@@ -9978,7 +9978,7 @@
       }
     },
     "@core/linux-firmware": {
-      "version": "20261124-2",
+      "version": "20261124-3",
       "subs": {
         "amd": [],
         "amd_ucode": [],
@@ -10171,7 +10171,7 @@
       }
     },
     "@core/llvm22": {
-      "version": "22.1.8-1",
+      "version": "22.1.8-2",
       "subs": {
         "clang": [
           "scan-build.1"
@@ -10220,7 +10220,7 @@
       }
     },
     "@core/lowdown": {
-      "version": "3.2.1-1",
+      "version": "3.2.1-2",
       "subs": {
         "": [
           "lowdown-diff.1",
@@ -10288,13 +10288,13 @@
       }
     },
     "@core/lua51/lpeg": {
-      "version": "1.1.0-2",
+      "version": "1.1.0-3",
       "subs": {
         "": []
       }
     },
     "@core/lua51/mpack": {
-      "version": "1.0.13-1",
+      "version": "1.0.13-2",
       "subs": {
         "": []
       }
@@ -14986,7 +14986,7 @@
       }
     },
     "@core/msgpack-c": {
-      "version": "7.0.2-1",
+      "version": "7.0.2-2",
       "subs": {
         "": []
       }
@@ -28071,7 +28071,7 @@
       }
     },
     "@core/perl/module-build": {
-      "version": "0.4234-1",
+      "version": "0.4234-2",
       "subs": {
         "": [
           "Module::Build.3pm",
@@ -28265,7 +28265,7 @@
       }
     },
     "@core/perl/text-wrapi18n": {
-      "version": "0.06-1",
+      "version": "0.06-2",
       "subs": {
         "": [
           "Text::WrapI18N.3pm"
@@ -28330,7 +28330,7 @@
       }
     },
     "@core/perl/unicode-linebreak": {
-      "version": "2019.001-1",
+      "version": "2019.001-2",
       "subs": {
         "": [
           "POD2::JA::Text::LineFold.3pm",
@@ -30480,7 +30480,7 @@
       }
     },
     "@core/slang": {
-      "version": "2.3.3-1",
+      "version": "2.3.3-3",
       "subs": {
         "": [
           "slsh.1"
@@ -30510,7 +30510,7 @@
       }
     },
     "@core/spdlog": {
-      "version": "1.17.0-1",
+      "version": "1.17.0-2",
       "subs": {
         "": []
       }
@@ -34006,7 +34006,7 @@
       }
     },
     "@core/wget": {
-      "version": "1.25.0-6",
+      "version": "1.25.0-8",
       "subs": {
         "": []
       }
@@ -38405,7 +38405,7 @@
       }
     },
     "@extra/libisoburn": {
-      "version": "1.5.8.2-1",
+      "version": "1.5.8.2-2",
       "subs": {
         "": [
           "xorrecord.1",
@@ -38429,7 +38429,7 @@
       }
     },
     "@extra/squashfs-tools": {
-      "version": "4.7.5-1",
+      "version": "4.7.5-2",
       "subs": {
         "": [
           "mksquashfs.1",
@@ -38440,7 +38440,7 @@
       }
     },
     "@extra/superfile": {
-      "version": "1.6.1-2",
+      "version": "1.6.1-3",
       "subs": {
         "": []
       }
@@ -38460,7 +38460,7 @@
       }
     },
     "@main/7zip": {
-      "version": "26.06-2",
+      "version": "26.06-3",
       "subs": {
         "": []
       }
@@ -39352,6 +39352,12 @@
         ]
       }
     },
+    "@main/git/gitleaks": {
+      "version": "8.30.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/glab": {
       "version": "1.140.0-1",
       "subs": {
@@ -39941,7 +39947,7 @@
       }
     },
     "@main/jq": {
-      "version": "1.8.2-2",
+      "version": "1.8.2-3",
       "subs": {
         "": [
           "jq.1"
@@ -40483,7 +40489,7 @@
       }
     },
     "@main/luarocks": {
-      "version": "3.13.0-1",
+      "version": "3.13.0-2",
       "subs": {
         "": []
       }
@@ -41404,7 +41410,7 @@
       }
     },
     "@main/whois": {
-      "version": "5.6.6-1",
+      "version": "5.6.6-2",
       "subs": {
         "": [
           "mkpasswd.1",
