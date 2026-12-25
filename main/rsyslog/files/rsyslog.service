@@ -1,0 +1,41 @@
+[Unit]
+Description=System Logging Service
+Documentation=man:rsyslogd(8) https://docs.rsyslog.com/doc/
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/rsyslogd -n
+ExecReload=/usr/bin/kill -HUP $MAINPID
+StateDirectory=rsyslog
+StateDirectoryMode=0700
+# Logs are for root alone.
+UMask=0077
+StandardOutput=null
+Restart=on-failure
+# Many files can be watched.
+LimitNOFILE=16384
+
+# As Fedora's, and a bit more. rsyslogd is root, but gives up the
+# capabilities it does not need.
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=read-only
+PrivateTmp=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=net
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+SystemCallFilter=~@clock @debug @module @raw-io @reboot @swap @cpu-emulation @obsolete
+
+[Install]
+WantedBy=multi-user.target

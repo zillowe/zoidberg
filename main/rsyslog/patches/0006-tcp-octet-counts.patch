@@ -1,0 +1,213 @@
+Description: Malformed octet counts let one sender stop the messages of all (CVE-2026-158904, GHSA-35qq-c6rv-vjmp)
+Origin: upstream, https://github.com/rsyslog/rsyslog/pull/8320
+
+diff --git a/contrib/imhttp/imhttp.c b/contrib/imhttp/imhttp.c
+index 46d15e0199..65952897b7 100644
+--- a/contrib/imhttp/imhttp.c
++++ b/contrib/imhttp/imhttp.c
+@@ -117,6 +117,7 @@ struct data_parse_s {
+     } inputState;
+     size_t iOctetsRemain; /* Number of Octets remaining in message */
+     enum { TCP_FRAMING_OCTET_STUFFING, TCP_FRAMING_OCTET_COUNTING } framingMode;
++    sbool bFramingErrReported; /* octet-count framing errors were reported once for this request */
+ };
+ 
+ struct modConfData_s {
+@@ -607,8 +608,16 @@ static rsRetVal processOctetMsgLen(const instanceConf_t *const inst, struct conn
+                 remoteAddr = (const char *)propGetSzStr(connWrkr->propRemoteAddr);
+             }
+ 
++            /* After the first malformed octet count the body usually is out of sync, so further
++             * reports carry no information. Report the first one of a request only.
++             */
++            const sbool bReportFramingErr = !connWrkr->parseState.bFramingErrReported;
++            if (ch != ' ' || connWrkr->parseState.iOctetsRemain < 1) {
++                connWrkr->parseState.bFramingErrReported = 1;
++            }
++
+             /* handle space delimeter */
+-            if (ch != ' ') {
++            if (ch != ' ' && bReportFramingErr) {
+                 LogError(0, NO_ERRCODE,
+                          "Framing Error in received TCP message "
+                          "from peer: (ip) %s: to input: %s, delimiter is not "
+@@ -617,11 +626,13 @@ static rsRetVal processOctetMsgLen(const instanceConf_t *const inst, struct conn
+             }
+ 
+             if (connWrkr->parseState.iOctetsRemain < 1) {
+-                LogError(0, NO_ERRCODE,
+-                         "Framing Error in received TCP message"
+-                         " from peer: (ip) %s: delimiter is not "
+-                         "SP but has ASCII value %d.",
+-                         remoteAddr, ch);
++                if (bReportFramingErr) {
++                    LogError(0, NO_ERRCODE,
++                             "Framing Error in received TCP message"
++                             " from peer: (ip) %s: delimiter is not "
++                             "SP but has ASCII value %d.",
++                             remoteAddr, ch);
++                }
+             } else if (connWrkr->parseState.iOctetsRemain > s_iMaxLine) {
+                 DBGPRINTF("truncating message with %zu octets - max msg size is %zu\n",
+                           connWrkr->parseState.iOctetsRemain, s_iMaxLine);
+diff --git a/plugins/imptcp/imptcp.c b/plugins/imptcp/imptcp.c
+index 5151b1137d..6edde2a50b 100644
+--- a/plugins/imptcp/imptcp.c
++++ b/plugins/imptcp/imptcp.c
+@@ -340,6 +340,7 @@ struct ptcpsess_s {
+     sbool bSPFramingFix;
+     enum { eAtStrtFram, eInOctetCnt, eInMsg, eInMsgTruncation } inputState; /* our current state */
+     sbool bFrameOversize; /* current frame exceeded maxMessageSize before submit */
++    sbool bFramingErrReported; /* octet-count framing errors were reported once for this session */
+     int iOctetsRemain; /* Number of Octets remaining in message */
+     TCPFRAMINGMODE eFraming;
+     uchar *pMsg; /* message (fragment) received */
+@@ -1266,7 +1267,14 @@ static rsRetVal ATTR_NONNULL(1, 2) processDataRcvd(ptcpsess_t *const __restrict_
+             DBGPRINTF("TCP Message with octet-counter, size %d.\n", pThis->iOctetsRemain);
+             prop.GetString(pThis->peerName, &propPeerName, &lenPeerName);
+             prop.GetString(pThis->peerIP, &propPeerIP, &lenPeerIP);
+-            if (c != ' ') {
++            /* After the first malformed octet count the stream usually is out of sync, so further
++             * reports carry no information. Report the first one of a session only.
++             */
++            const sbool bReportFramingErr = !pThis->bFramingErrReported;
++            if (c != ' ' || pThis->iOctetsRemain < 1 || pThis->iOctetsRemain > pThis->pLstn->pSrv->maxFrameSize) {
++                pThis->bFramingErrReported = 1;
++            }
++            if (c != ' ' && bReportFramingErr) {
+                 LogError(0, NO_ERRCODE,
+                          "imptcp: Framing Error in received TCP message "
+                          "from peer: (hostname) %s, (ip) %s: delimiter is not "
+@@ -1275,19 +1283,24 @@ static rsRetVal ATTR_NONNULL(1, 2) processDataRcvd(ptcpsess_t *const __restrict_
+             }
+             if (pThis->iOctetsRemain < 1) {
+                 /* TODO: handle the case where the octet count is 0! */
+-                LogError(0, NO_ERRCODE,
+-                         "imptcp: Framing Error in received TCP message"
+-                         " from peer: (hostname) %s, (ip) %s: invalid octet count %d.",
+-                         propPeerName, propPeerIP, pThis->iOctetsRemain);
++                if (bReportFramingErr) {
++                    LogError(0, NO_ERRCODE,
++                             "imptcp: Framing Error in received TCP message"
++                             " from peer: (hostname) %s, (ip) %s: invalid octet count %d.",
++                             propPeerName, propPeerIP, pThis->iOctetsRemain);
++                }
+                 pThis->eFraming = TCP_FRAMING_OCTET_STUFFING;
+             } else if (pThis->iOctetsRemain > pThis->max_line) {
+                 pThis->bFrameOversize = 1;
+                 /* while we can not do anything against it, we can at least log an indication
+                  * that something went wrong) -- rgerhards, 2008-03-14
++                 * A frame above maxFrameSize is not consumed as counted (see below), so for it
++                 * this message is limited like the framing errors.
+                  */
+                 DBGPRINTF("truncating message with %d octets - max msg size is %d\n", pThis->iOctetsRemain,
+                           pThis->max_line);
+-                if (oversizeOptsReport(&pThis->pLstn->pSrv->inst->oversize, 1)) {
++                if ((pThis->iOctetsRemain <= pThis->pLstn->pSrv->maxFrameSize || bReportFramingErr) &&
++                    oversizeOptsReport(&pThis->pLstn->pSrv->inst->oversize, 1)) {
+                     LogError(0, NO_ERRCODE,
+                              "imptcp: received oversize message from peer: "
+                              "(hostname) %s, (ip) %s: size is %d bytes, max msg "
+@@ -1296,11 +1309,13 @@ static rsRetVal ATTR_NONNULL(1, 2) processDataRcvd(ptcpsess_t *const __restrict_
+                 }
+             }
+             if (pThis->iOctetsRemain > pThis->pLstn->pSrv->maxFrameSize) {
+-                LogError(0, NO_ERRCODE,
+-                         "imptcp: Framing Error in received TCP message "
+-                         "from peer: (hostname) %s, (ip) %s: frame too large: %d, "
+-                         "change to octet stuffing",
+-                         propPeerName, propPeerIP, pThis->iOctetsRemain);
++                if (bReportFramingErr) {
++                    LogError(0, NO_ERRCODE,
++                             "imptcp: Framing Error in received TCP message "
++                             "from peer: (hostname) %s, (ip) %s: frame too large: %d, "
++                             "change to octet stuffing",
++                             propPeerName, propPeerIP, pThis->iOctetsRemain);
++                }
+                 pThis->eFraming = TCP_FRAMING_OCTET_STUFFING;
+             } else {
+                 pThis->iMsg = 0;
+diff --git a/runtime/tcps_sess.c b/runtime/tcps_sess.c
+index c189e96fb4..ca87e69da1 100644
+--- a/runtime/tcps_sess.c
++++ b/runtime/tcps_sess.c
+@@ -742,7 +742,14 @@ static rsRetVal ATTR_NONNULL(1) processDataRcvd(tcps_sess_t *pThis,
+             const char *const peerName = propGetSzStrOrDefault(pThis->fromHost, "(hostname unknown)");
+             const char *const peerIP = propGetSzStrOrDefault(pThis->fromHostIP, "(IP unknown)");
+             const char *const peerPort = propGetSzStrOrDefault(pThis->fromHostPort, "(port unknown)");
+-            if (c != ' ') {
++            /* After the first malformed octet count the stream usually is out of sync, so further
++             * reports carry no information. Report the first one of a session only.
++             */
++            const sbool bReportFramingErr = !pThis->bFramingErrReported;
++            if (c != ' ' || pThis->iOctetsRemain < 1 || pThis->iOctetsRemain > pThis->pSrv->maxFrameSize) {
++                pThis->bFramingErrReported = 1;
++            }
++            if (c != ' ' && bReportFramingErr) {
+                 LogError(0, NO_ERRCODE,
+                          "imtcp %s: Framing Error in received TCP message from "
+                          "peer: (hostname) %s, (ip) %s, (port) %s: delimiter is not SP but has "
+@@ -750,28 +757,37 @@ static rsRetVal ATTR_NONNULL(1) processDataRcvd(tcps_sess_t *pThis,
+                          cnf_params->pszInputName, peerName, peerIP, peerPort, c);
+             }
+             if (pThis->iOctetsRemain < 1) {
+-                LogError(0, NO_ERRCODE,
+-                         "imtcp %s: Framing Error in received TCP message from "
+-                         "peer: (hostname) %s, (ip) %s, (port) %s: invalid octet count %d.",
+-                         cnf_params->pszInputName, peerName, peerIP, peerPort, pThis->iOctetsRemain);
++                if (bReportFramingErr) {
++                    LogError(0, NO_ERRCODE,
++                             "imtcp %s: Framing Error in received TCP message from "
++                             "peer: (hostname) %s, (ip) %s, (port) %s: invalid octet count %d.",
++                             cnf_params->pszInputName, peerName, peerIP, peerPort, pThis->iOctetsRemain);
++                }
+                 pThis->eFraming = TCP_FRAMING_OCTET_STUFFING;
+             } else if (pThis->iOctetsRemain > pThis->iMaxLine) {
+                 pThis->bFrameOversize = 1;
+                 /* while we can not do anything against it, we can at least log an indication
+                  * that something went wrong) -- rgerhards, 2008-03-14
++                 * A frame above maxFrameSize is not consumed as counted (see below), so for it
++                 * this message is limited like the framing errors.
+                  */
+-                LogError(0, NO_ERRCODE,
+-                         "imtcp %s: received oversize message from peer: "
+-                         "(hostname) %s, (ip) %s, (port) %s: size is %d bytes, max msg size "
+-                         "is %d, truncating...",
+-                         cnf_params->pszInputName, peerName, peerIP, peerPort, pThis->iOctetsRemain, pThis->iMaxLine);
++                if (pThis->iOctetsRemain <= pThis->pSrv->maxFrameSize || bReportFramingErr) {
++                    LogError(0, NO_ERRCODE,
++                             "imtcp %s: received oversize message from peer: "
++                             "(hostname) %s, (ip) %s, (port) %s: size is %d bytes, max msg size "
++                             "is %d, truncating...",
++                             cnf_params->pszInputName, peerName, peerIP, peerPort, pThis->iOctetsRemain,
++                             pThis->iMaxLine);
++                }
+             }
+             if (pThis->iOctetsRemain > pThis->pSrv->maxFrameSize) {
+-                LogError(0, NO_ERRCODE,
+-                         "imtcp %s: Framing Error in received TCP message from "
+-                         "peer: (hostname) %s, (ip) %s, (port) %s: frame too large: %d, change "
+-                         "to octet stuffing",
+-                         cnf_params->pszInputName, peerName, peerIP, peerPort, pThis->iOctetsRemain);
++                if (bReportFramingErr) {
++                    LogError(0, NO_ERRCODE,
++                             "imtcp %s: Framing Error in received TCP message from "
++                             "peer: (hostname) %s, (ip) %s, (port) %s: frame too large: %d, change "
++                             "to octet stuffing",
++                             cnf_params->pszInputName, peerName, peerIP, peerPort, pThis->iOctetsRemain);
++                }
+                 pThis->eFraming = TCP_FRAMING_OCTET_STUFFING;
+             } else {
+                 pThis->iMsg = 0;
+diff --git a/runtime/tcps_sess.h b/runtime/tcps_sess.h
+index f92454a4bf..e44c822705 100644
+--- a/runtime/tcps_sess.h
++++ b/runtime/tcps_sess.h
+@@ -62,6 +62,7 @@ struct tcps_sess_s {
+         } inputState; /* our current state */
+         sbool bFrameOversize; /* current frame exceeded maxMessageSize before submit */
+         sbool bFrameOversizeReported; /* delimiter-framed overflow was reported once for this frame */
++        sbool bFramingErrReported; /* octet-count framing errors were reported once for this session */
+         int iOctetsRemain; /* Number of Octets remaining in message */
+         TCPFRAMINGMODE eFraming;
+         uchar *pMsg; /* message (fragment) received */

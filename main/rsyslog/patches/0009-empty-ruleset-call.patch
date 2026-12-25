@@ -1,0 +1,46 @@
+Description: Calling a ruleset whose first statement was optimized away stopped rsyslogd (CVE-2026-158907, GHSA-4r6j-94jf-j2j3)
+Origin: upstream, https://github.com/rsyslog/rsyslog/pull/8323
+
+diff --git a/grammar/rainerscript.c b/grammar/rainerscript.c
+index 9f6ae25cc2..9a439a49fb 100644
+--- a/grammar/rainerscript.c
++++ b/grammar/rainerscript.c
+@@ -6396,7 +6396,7 @@ static void cnfstmtOptimizeCall(struct cnfstmt *stmt) {
+         stmt->d.s_call.ruleset = pRuleset;
+     } else {
+         stmt->d.s_call.ruleset = NULL;
+-        stmt->d.s_call.stmt = pRuleset->root;
++        stmt->d.s_call.root = &pRuleset->root;
+     }
+ done:
+     free(rsName);
+diff --git a/grammar/rainerscript.h b/grammar/rainerscript.h
+index 27d1450f9e..b7ebbba380 100644
+--- a/grammar/rainerscript.h
++++ b/grammar/rainerscript.h
+@@ -150,7 +150,11 @@ struct cnfstmt {
+         } s_unset;
+         struct {
+             es_str_t *name;
+-            struct cnfstmt *stmt;
++            /* address of the callee's root pointer, not the root itself: the
++             * callee may be optimized after this statement, which can replace
++             * (and free) its first statement. Must be read at call time.
++             */
++            struct cnfstmt **root;
+             ruleset_t *ruleset; /* non-NULL if the ruleset has a queue assigned */
+         } s_call;
+         struct {
+diff --git a/runtime/ruleset.c b/runtime/ruleset.c
+index 374b3ddfbf..499dcc4ce1 100644
+--- a/runtime/ruleset.c
++++ b/runtime/ruleset.c
+@@ -286,7 +286,7 @@ static rsRetVal execCallIndirect(struct cnfstmt *const __restrict__ stmt,
+ static rsRetVal execCall(struct cnfstmt *stmt, smsg_t *pMsg, wti_t *pWti) {
+     DEFiRet;
+     if (stmt->d.s_call.ruleset == NULL) {
+-        CHKiRet(execSynchronousRulesetCall(stmt->d.s_call.stmt, (const char *)es_getBufAddr(stmt->d.s_call.name),
++        CHKiRet(execSynchronousRulesetCall(*stmt->d.s_call.root, (const char *)es_getBufAddr(stmt->d.s_call.name),
+                                            es_strlen(stmt->d.s_call.name), pMsg, pWti));
+     } else {
+         CHKmalloc(pMsg = MsgDup((smsg_t *)pMsg));

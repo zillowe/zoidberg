@@ -1,0 +1,95 @@
+Description: Reads and writes outside of a message (CVE-2026-151657, GHSA-5ffx-w6g8-6wqj)
+Origin: upstream, https://github.com/rsyslog/rsyslog/pull/8231
+
+diff --git a/contrib/pmdb2diag/pmdb2diag.c b/contrib/pmdb2diag/pmdb2diag.c
+index 4bff3cd176..2dc4f23b10 100644
+--- a/contrib/pmdb2diag/pmdb2diag.c
++++ b/contrib/pmdb2diag/pmdb2diag.c
+@@ -209,6 +209,12 @@ BEGINparse2
+ 
+     /* the original raw msg if not altered by the parser */
+ finalize_it:
++    if (iRet == RS_RET_OK) {
++        /* the whole record after PRI is the MSG part; an accepting
++         * parser must set the MSG offset.
++         */
++        MsgSetMSGoffs(pMsg, pMsg->offAfterPRI);
++    }
+ ENDparse2
+ 
+ 
+diff --git a/runtime/msg.c b/runtime/msg.c
+index ce06f1b210..5d0efd14e6 100644
+--- a/runtime/msg.c
++++ b/runtime/msg.c
+@@ -1579,7 +1579,8 @@ void setMSGLen(smsg_t *const pM, int lenMsg) {
+ }
+ 
+ int getMSGLen(smsg_t *const pM) {
+-    return ((pM == NULL) ? 0 : pM->iLenMSG);
++    /* an unset MSG offset (-1) means there is no MSG part yet */
++    return ((pM == NULL || pM->offMSG < 0) ? 0 : pM->iLenMSG);
+ }
+ 
+ uchar *getMSG(smsg_t *const pM) {
+@@ -1587,7 +1588,7 @@ uchar *getMSG(smsg_t *const pM) {
+     if (pM == NULL)
+         ret = UCHAR_CONSTANT("");
+     else {
+-        if (pM->iLenMSG == 0)
++        if (pM->iLenMSG == 0 || pM->offMSG < 0)
+             ret = UCHAR_CONSTANT("");
+         else
+             ret = pM->pszRawMsg + pM->offMSG;
+@@ -2769,6 +2770,14 @@ void MsgSetHOSTNAME(smsg_t *pThis, const uchar *pszHOSTNAME, const int lenHOSTNA
+  */
+ void MsgSetMSGoffs(smsg_t *const pMsg, int offs) {
+     ISOBJ_TYPE_assert(pMsg, msg);
++    if (offs < 0) {
++        /* "not set" (e.g. a deserialized message that was never parsed):
++         * keep the marker and report an empty MSG part.
++         */
++        pMsg->offMSG = -1;
++        pMsg->iLenMSG = 0;
++        return;
++    }
+     pMsg->offMSG = offs;
+     if (offs > pMsg->iLenRawMsg) {
+         assert((int)offs - 1 == pMsg->iLenRawMsg);
+@@ -2863,9 +2872,10 @@ void ATTR_NONNULL() MsgSetRawMsg(smsg_t *const pThis, const char *const pszRawMs
+      * Update cached MSG length. When offMSG already points into the
+      * message (e.g. after initial parsing) adjusting iLenMSG avoids the
+      * need for a costly re-parse in modules like mmexternal which may
+-     * replace the raw message text.
++     * replace the raw message text. While the MSG offset is still unset
++     * (-1) there is no MSG part, so its length must stay 0.
+      */
+-    if (pThis->iLenRawMsg > pThis->offMSG)
++    if (pThis->offMSG >= 0 && pThis->iLenRawMsg > pThis->offMSG)
+         pThis->iLenMSG += deltaSize;
+     else
+         pThis->iLenMSG = 0;
+diff --git a/runtime/parser.c b/runtime/parser.c
+index 4da7a14bd5..6dc3c6b287 100644
+--- a/runtime/parser.c
++++ b/runtime/parser.c
+@@ -758,6 +758,19 @@ static rsRetVal ParseMsg(smsg_t *pMsg) {
+         ABORT_FINALIZE(localRet);
+     }
+ 
++    /* A parser that accepts a message must leave a valid MSG offset. Some
++     * (e.g. pmdb2diag before it was fixed, or out-of-tree parsers) did not,
++     * which left offMSG at its "not set" value. Default the MSG part to the
++     * text after PRI so that all consumers see a consistent message.
++     */
++    if (pMsg->offMSG < 0) {
++        DBGPRINTF(
++            "parser '%s' accepted the message without setting the MSG offset, "
++            "using the offset after PRI\n",
++            pParser->pName);
++        MsgSetMSGoffs(pMsg, pMsg->offAfterPRI);
++    }
++
+     /* "finalize" message object */
+     pMsg->msgFlags &= ~NEEDS_PARSING; /* this message is now parsed */
+ 
