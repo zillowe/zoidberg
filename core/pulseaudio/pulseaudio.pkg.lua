@@ -172,6 +172,13 @@ dependencies({
 	},
 })
 
+-- A service of the users, not of the system.
+service({
+	units = {
+		systemd = { "pulseaudio.socket", "pulseaudio.service" },
+	},
+})
+
 local src = "pulseaudio-" .. version
 
 function build()

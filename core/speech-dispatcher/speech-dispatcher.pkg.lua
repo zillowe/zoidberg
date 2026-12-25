@@ -154,6 +154,14 @@ dependencies({
 	},
 })
 
+-- The users' service; speech-dispatcherd.service is a system-wide server,
+-- which desktops do not use.
+service({
+	units = {
+		systemd = { "speech-dispatcher.socket" },
+	},
+})
+
 local src = "speech-dispatcher-" .. version
 
 function prepare()

@@ -150,6 +150,13 @@ dependencies({
 	},
 })
 
+-- The users' SSH agent, not a service of the system.
+service({
+	units = {
+		systemd = { "gcr-ssh-agent.socket" },
+	},
+})
+
 local src = "gcr-" .. version
 local viewer_files = {
 	"usr/bin/gcr-viewer-gtk4",
