@@ -31332,6 +31332,12 @@
         "": []
       }
     },
+    "@core/python/zope-testrunner": {
+      "version": "8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/qemu-guest-agent": {
       "version": "11.1.4-1",
       "subs": {
@@ -35779,7 +35785,7 @@
       }
     },
     "@core/vim": {
-      "version": "9.2.1528-1",
+      "version": "9.2.1531-1",
       "subs": {
         "": [
           "rview.1",
@@ -42143,6 +42149,14 @@
         "main": []
       }
     },
+    "@main/gnome/gom": {
+      "version": "0.5.6-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gnome/gweather-locations": {
       "version": "2026.2-1",
       "subs": {
@@ -43144,6 +43158,18 @@
         "main": []
       }
     },
+    "@main/libgsf": {
+      "version": "1.14.61-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "gsf-office-thumbnailer.1",
+          "gsf-vba-dump.1",
+          "gsf.1"
+        ]
+      }
+    },
     "@main/libhangul": {
       "version": "0.2.0-1",
       "subs": {
@@ -43687,6 +43713,16 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/libsixel": {
+      "version": "1.10.5-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "img2sixel.1",
+          "sixel2png.1"
+        ]
       }
     },
     "@main/libspiro": {
