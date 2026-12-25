@@ -1,0 +1,6 @@
+[libpathrs]
+source = "github"
+github = "cyphar/libpathrs"
+use_max_tag = true
+include_regex = 'v\d+\.\d+\.\d+'
+prefix = "v"
