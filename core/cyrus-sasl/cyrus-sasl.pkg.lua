@@ -134,6 +134,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "saslauthd.service" },
+	},
+})
+
 local src = "cyrus-sasl-" .. version
 
 function prepare()
