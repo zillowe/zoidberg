@@ -13,10 +13,11 @@ local sha512 =
 -- Makefile races). MLT's opengl module (@main/mlt) uses it. Upstream's
 -- tests render through OpenGL (Arch Linux runs them under Xvfb with
 -- llvmpipe, skipping ten precision-bound ones); they are not run here:
--- test() checks the staged library and shaders. The tarball ships no
--- license text; the README states the license (GPL-2.0-or-later, as
--- every source file's header).
---   main: libmovit and its GLSL shaders
+-- test() checks the staged library, which has the shaders compiled in
+-- (since 1.7; none are installed). The tarball ships no license text; the
+-- README states the license (GPL-2.0-or-later, as every source file's
+-- header).
+--   main: libmovit
 --   dev:  the headers, .so link and pkg-config file
 
 metadata({
@@ -153,7 +154,7 @@ function test(args)
 			for lib in libepoxy libfftw3; do
 				readelf -d "$ROOT/usr/lib/libmovit.so.8" | grep -q "$lib"
 			done
-			test -f "$ROOT/usr/share/movit/header.frag"
+			grep -q 'header\.130\.frag' "$ROOT/usr/lib/libmovit.so.8"
 			test ! -e "$ROOT/usr/include"
 		]],
 		dev = [[

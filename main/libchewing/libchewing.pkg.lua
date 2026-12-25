@@ -11,10 +11,6 @@ local sh = REQUIRE("sh")
 -- 8F4F7AFC2075410D22EE29E2B51BA9A9E9A5AD37).
 local sha512 =
 	"85e68957a495e5f4b0c10a2552c5fdae08ba30c182ba92592329dd8c4275e4d5046a46bee1e43a7f9f7ca96d50a0a5ce1e6aa3771e9496fb12ad4aeb9d989020"
--- Cargo refuses the tarball's Cargo.lock as out of date (--locked): the
--- v0.13.1 tag's own is used, beside this recipe.
-local lock_sha512 =
-	"16ec04ec61df9dd36e251d3c1fc3335136b3195204d9da19f1326ccd0811475afd454624d5eed5e30761515f1bf9a30932067e67c917bc8560ca4b80c7424b0f"
 -- The Libchewing Signing Key <release@chewing.im>.
 local signing_keys = { "083B3CAB64267E5BAB7159673EF0C673DADCC30C" }
 
@@ -23,8 +19,8 @@ local signing_keys = { "083B3CAB64267E5BAB7159673EF0C673DADCC30C" }
 -- written in Rust (built through Corrosion, @main/corrosion) behind the
 -- same C API, with SQLite for the user phrases, the dictionaries built
 -- by its chewing-cli tool, the manual pages and the Info manual. The
--- crates come from Cargo.lock: build() fetches them (cargo fetch
--- --locked) and then builds offline. Fcitx 5's Chewing engine
+-- crates come from Cargo.lock: build() fetches them and then builds
+-- offline. Fcitx 5's Chewing engine
 -- (@main/fcitx5-chewing) is built on it. Upstream's tests run in test(),
 -- one at a time, as Arch Linux's check() runs them (in parallel they
 -- fail; upstream's issue 293).
@@ -86,10 +82,6 @@ metadata({
 			sig = ".asc",
 			keys = signing_keys,
 		},
-		{
-			path = "Cargo.lock",
-			sha512 = lock_sha512,
-		},
 	},
 })
 
@@ -148,9 +140,17 @@ function build()
 		sh.run(
 			[[
 			export CARGO_HOME="$PWD/cargo-home"
-			cp Cargo.lock "$SRC/Cargo.lock"
-			cargo fetch --locked --manifest-path "$SRC/Cargo.toml" \
+			# Upstream's Cargo.lock lacks libsqlite3-sys' dependency on cc
+			# (the sqlite-bundled feature), so --locked refuses it. cc itself
+			# is locked: only that line may change.
+			cp "$SRC/Cargo.lock" Cargo.lock.orig
+			cargo fetch --manifest-path "$SRC/Cargo.toml" \
 				--target "$(rustc -vV | sed -n 's/host: //p')"
+			diff -u Cargo.lock.orig "$SRC/Cargo.lock" || true
+			for f in Cargo.lock.orig "$SRC/Cargo.lock"; do
+				grep -E '^(name|version|checksum) = ' "$f" > "$(basename "$f").pins"
+			done
+			cmp Cargo.lock.orig.pins Cargo.lock.pins
 		]],
 			{ SRC = src }
 		)
@@ -158,11 +158,13 @@ function build()
 			cargo_env
 				.. [[
 			# As Arch Linux: the Info manual, and ncurses.h named by hand
-			# (FindCurses does not find it) for the test tools.
-			cmake -S "$SRC" -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr \
+			# (FindCurses does not find it) for the test tools. The build
+			# directory is in the source tree, where the tests' cargo test
+			# finds Cargo.toml.
+			cmake -S "$SRC" -B "$SRC/build" -G Ninja -DCMAKE_INSTALL_PREFIX=/usr \
 				-DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=None \
 				-DBUILD_INFO=ON -DCURSES_HAVE_NCURSES_H=ON -DUSE_VALGRIND=OFF
-			cmake --build build -j"$(nproc)"
+			cmake --build "$SRC/build" -j"$(nproc)"
 		]],
 			{ SRC = src }
 		)
@@ -172,7 +174,7 @@ end
 function package(args)
 	local sub = (args and args.sub) or "main"
 
-	cmake.install("build")
+	cmake.install(src .. "/build")
 	if sub == "main" then
 		files.remove(dev_files)
 	elseif sub == "dev" then
@@ -188,7 +190,7 @@ function test(args)
 		-- Upstream's tests, one at a time (as Arch Linux's check()), then
 		-- the staged library opens its staged dictionaries.
 		main = cargo_env .. [[
-			ctest --test-dir build --output-on-failure -j1
+			ctest --test-dir "$SRC/build" --output-on-failure -j1
 			test -e "$ROOT/usr/lib/libchewing.so.3"
 			"$ROOT/usr/bin/chewing-cli" --version
 			test -n "$(ls -A "$ROOT/usr/share/libchewing")"

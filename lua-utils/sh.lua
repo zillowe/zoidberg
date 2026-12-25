@@ -21,6 +21,8 @@ end
 function M.run(script, env)
 	-- A `test` or `grep -q` that fails says nothing by itself.
 	local name = [[[ -z "${BASH_VERSION:-}" ] || trap 'echo "failed ($?): $BASH_COMMAND" >&2' ERR
+# Perl's scripts (pod2man, xsubpp): only login shells have them on PATH.
+export PATH="$PATH:/usr/bin/core_perl:/usr/bin/vendor_perl"
 ]]
 	return cmd(name .. script, { check = true, env = env or {} })
 end

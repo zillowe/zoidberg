@@ -164,9 +164,11 @@ function test()
 		[=[
 		export CARGO_HOME="$PWD/cargo-home"
 		skip=""
-		# Root can write into a read-only directory.
+		# Root can write into a read-only directory, and into /dev: there sq
+		# renames its output over /dev/null (a mount in the build's sandbox)
+		# where it copies into it for other users.
 		if [ "$(id -u)" = 0 ]; then
-			skip="--skip sq_key_generate_overwrite"
+			skip="--skip sq_key_generate_overwrite --skip sq_key_generate_dev_null"
 		fi
 		# The unit tests that run the manual's examples look for sq through
 		# this variable, which Cargo sets for integration tests only.

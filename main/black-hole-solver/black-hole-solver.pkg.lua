@@ -123,7 +123,12 @@ function build()
 	once.run("built", function()
 		-- As Arch Linux: no static library.
 		cmake.configure(src, "build", { "-DBUILD_STATIC_LIBRARY=OFF" })
-		cmake.build("build")
+		-- pod2man is in Perl's script directory, which only login shells have
+		-- on PATH.
+		sh.run([[
+			export PATH="$PATH:/usr/bin/core_perl"
+			cmake --build build -j"$(nproc)"
+		]])
 	end)
 end
 
@@ -137,7 +142,7 @@ function package(args)
 		files.keep(dev_files)
 	end
 
-	zlicense(src .. "/LICENSE")
+	zlicense(src .. "/COPYING")
 end
 
 function test(args)
