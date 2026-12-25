@@ -1,0 +1,46 @@
+[Unit]
+Description=CrowdSec, which finds attacks in the logs
+Documentation=https://docs.crowdsec.net/
+Wants=network-online.target
+After=network-online.target remote-fs.target nss-lookup.target
+
+[Service]
+Type=notify
+Environment=LC_ALL=C LANG=C
+# The first time: an account at its own API, and rules for the services found
+# here. It writes to /etc/crowdsec, so it is outside of the sandbox (+).
+ExecStartPre=+/usr/lib/crowdsec/first-start
+ExecStartPre=/usr/bin/crowdsec -c /etc/crowdsec/config.yaml -t -error
+ExecStart=/usr/bin/crowdsec -c /etc/crowdsec/config.yaml
+ExecReload=/usr/bin/crowdsec -c /etc/crowdsec/config.yaml -t -error
+ExecReload=/usr/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=60
+StateDirectory=crowdsec crowdsec/data
+StateDirectoryMode=0750
+UMask=0077
+
+# It is root, to read the logs of every service, but can write nowhere else,
+# and its notification plugins run as nobody.
+CapabilityBoundingSet=CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_KILL CAP_SETGID CAP_SETUID
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
+Also=crowdsec-hubupdate.timer

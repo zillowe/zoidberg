@@ -1,0 +1,5 @@
+d /etc/crowdsec/hub 0755 root root -
+d /var/lib/crowdsec 0750 root root -
+d /var/lib/crowdsec/data 0750 root root -
+# How "cscli setup" recognises services.
+L+ /var/lib/crowdsec/data/detect.yaml - - - - /usr/share/crowdsec/detect.yaml

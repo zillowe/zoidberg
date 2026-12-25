@@ -1,0 +1,27 @@
+#!/bin/sh
+# What upstream's packages do when they are installed, done when
+# crowdsec.service is started for the first time. It does not register at
+# CrowdSec's central API ("cscli capi register"): that one shares the
+# addresses of attackers, so it is for the administrator to decide.
+set -eu
+umask 077
+
+done=/var/lib/crowdsec/first-start-done
+if [ -e "$done" ]; then
+	exit 0
+fi
+
+for f in local_api_credentials.yaml online_api_credentials.yaml; do
+	[ -e "/etc/crowdsec/$f" ] || : > "/etc/crowdsec/$f"
+done
+
+if [ ! -s /etc/crowdsec/local_api_credentials.yaml ]; then
+	cscli --error machines add --auto --force
+fi
+
+# Rules for the services on this system, and which logs they are for.
+# CROWDSEC_SETUP_UNATTENDED_DISABLE=1 (systemctl edit crowdsec) leaves it to
+# the administrator.
+cscli --error hub update
+cscli --error setup unattended
+: > "$done"

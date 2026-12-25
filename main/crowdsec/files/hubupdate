@@ -1,0 +1,9 @@
+#!/bin/sh
+# As upstream's debian/hubupdate.sh: reload CrowdSec only for new rules.
+set -eu
+
+cscli --error hub update >/dev/null
+upgraded="$(cscli --error hub upgrade)"
+if [ -n "$upgraded" ]; then
+	systemctl try-reload-or-restart crowdsec.service
+fi

@@ -1,0 +1,22 @@
+[Unit]
+Description=Update CrowdSec's rules
+Documentation=https://docs.crowdsec.net/
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/var/lib/crowdsec/first-start-done
+
+[Service]
+Type=oneshot
+Environment=LC_ALL=C LANG=C
+ExecStart=/usr/lib/crowdsec/hubupdate
+CapabilityBoundingSet=CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/etc/crowdsec /var/lib/crowdsec
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+UMask=0077
