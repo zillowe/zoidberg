@@ -170,6 +170,15 @@ dependencies({
 	},
 })
 
+-- zoid may be running the very upgrade a restart would end: the
+-- zoid-restart hook restarts it once that is done.
+service({
+	units = {
+		systemd = { "zoid.service" },
+	},
+	restart = false,
+})
+
 -- zoid is the ZoiOS system daemon (`zoi system`, PackageKit), so it starts at
 -- boot once installed. Hooks are shared by both sub-packages; the unit file
 -- exists only when the zoid sub-package is installed.
