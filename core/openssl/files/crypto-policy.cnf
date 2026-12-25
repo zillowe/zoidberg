@@ -1,0 +1,13 @@
+ssl_conf = ssl_module
+
+[ssl_module]
+system_default = crypto_policy
+
+# The system-wide policy, see update-crypto-policies(8).
+[crypto_policy]
+# On by default: OpenSSL refuses an empty section, and the file may be missing.
+Options = SessionTicket
+.include = /etc/crypto-policies/back-ends/opensslcnf.config
+[crypto_policy]
+# Settings of your own, which replace the policy's (SSL_CONF_cmd(3ssl)):
+

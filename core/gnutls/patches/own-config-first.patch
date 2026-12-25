@@ -1,0 +1,24 @@
+The administrator's /etc/gnutls/config, where GnuTLS documents it, comes
+before the system-wide policy this package is built to read
+(/etc/crypto-policies/back-ends/gnutls.config). GnuTLS reads one file only,
+so without this a configuration made there would be ignored.
+
+--- a/lib/priority.c
++++ b/lib/priority.c
+@@ -34,6 +34,7 @@
+ #include <c-strcase.h>
+ #include "fips.h"
+ #include <errno.h>
++#include <unistd.h>
+ #include "ext/compress_certificate.h"
+ #include "ext/srp.h"
+ #include <gnutls/gnutls.h>
+@@ -2563,6 +2564,8 @@
+ 	p = secure_getenv("GNUTLS_SYSTEM_PRIORITY_FILE");
+ 	if (p != NULL)
+ 		system_priority_file = p;
++	else if (access("/etc/gnutls/config", R_OK) == 0)
++		system_priority_file = "/etc/gnutls/config";
+ 
+ 	p = secure_getenv("GNUTLS_SYSTEM_PRIORITY_FAIL_ON_INVALID");
+ 	if (p != NULL && p[0] == '1' && p[1] == 0)
