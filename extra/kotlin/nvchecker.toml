@@ -1,0 +1,6 @@
+# Upstream releases (GitHub), without betas and release candidates.
+[kotlin]
+source = "github"
+github = "JetBrains/kotlin"
+use_latest_release = true
+prefix = "v"
