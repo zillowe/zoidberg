@@ -100,6 +100,14 @@ dependencies({
 	},
 })
 
+-- Not iscsi.service, which logs in to the targets at boot: restarting it
+-- on an upgrade would log out of them, disks in use included.
+service({
+	units = {
+		systemd = { "iscsid.service" },
+	},
+})
+
 local src = "open-iscsi-" .. version
 
 function build()

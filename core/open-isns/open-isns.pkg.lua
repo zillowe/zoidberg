@@ -77,6 +77,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "isnsd.service" },
+	},
+})
+
 local src = "open-isns-" .. version
 
 function build()

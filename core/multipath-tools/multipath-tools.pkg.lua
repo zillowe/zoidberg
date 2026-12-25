@@ -99,6 +99,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "multipathd.service" },
+	},
+})
+
 local src = "multipath-tools-" .. version
 -- Arch Linux's make options.
 local make_opts = [[prefix=/usr/ bindir=/usr/bin etc_prefix= ]]
