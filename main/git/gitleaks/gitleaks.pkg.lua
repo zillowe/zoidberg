@@ -1,8 +1,10 @@
 local version = ZOI.VERSION or "8.30.1"
-local sha512 = "2f48f69bada553d9d51f1b32940eed7deab64c0b106fdefdcda82c3c7baa974a2f2534b38500ef265fce89ad25e41e0fd296c04e21ad6cbe6df03bb5123ef6be"
+local sha512 = "efe8ef4ce3a7d0581b600ae9c8d22bf2473cb85e5cb1336424bef616883b0c1e402e41889092986796b00adb570cb5ebb18ea8e9d894019405490a557d4d21dc"
 -- Upstream publishes no signature or source tarball (its checksum file
 -- covers only the prebuilt binaries). This is GitHub's archive of the
--- v8.30.1 tag, pinned by the sha512 Fedora's `sources` publishes for it.
+-- v8.30.1 tag at commit 83d9cd68. Upstream moved the tag there from 8d1f98c7
+-- before the release; Fedora's `sources` has the older one, which differs
+-- only in .goreleaser.yml.
 
 -- gitleaks, built as Arch Linux builds it: one program, linked with the
 -- system linker, its version stamped in, with completions for bash, zsh and
