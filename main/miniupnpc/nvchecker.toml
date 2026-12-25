@@ -1,0 +1,9 @@
+# Upstream release tags (GitHub).
+[miniupnpc]
+source = "github"
+github = "miniupnp/miniupnp"
+use_max_tag = true
+include_regex = "^miniupnpc_\\d+_\\d+_\\d+$"
+prefix = "miniupnpc_"
+from_pattern = "_"
+to_pattern = "."
