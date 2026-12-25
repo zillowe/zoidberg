@@ -1,0 +1,9 @@
+# Upstream release tags (GitHub), written v3_8_0.
+[opensubdiv]
+source = "github"
+github = "PixarAnimationStudios/OpenSubdiv"
+use_max_tag = true
+include_regex = "^v\\d+_\\d+_\\d+$"
+prefix = "v"
+from_pattern = "_"
+to_pattern = "."

@@ -1,0 +1,7 @@
+# Upstream release tags (GitHub); 4.x when Blender builds with it.
+[manifold]
+source = "github"
+github = "elalish/manifold"
+use_max_tag = true
+include_regex = "^v3\\.\\d+\\.\\d+$"
+prefix = "v"

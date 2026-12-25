@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[openpgl]
+source = "github"
+github = "OpenPathGuidingLibrary/openpgl"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[draco]
+source = "github"
+github = "google/draco"
+use_latest_release = true
