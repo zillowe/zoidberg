@@ -365,6 +365,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "mariadb.service" },
+	},
+})
+
 local src = "mariadb-" .. version
 -- The files of the other sub-packages, by sub-package; `main` keeps the
 -- rest.

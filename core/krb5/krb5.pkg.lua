@@ -135,6 +135,14 @@ dependencies({
 	},
 })
 
+-- The KDC. The administration server (krb5-kadmind.service) runs on the
+-- primary KDC only, krb5-kpropd on replicas.
+service({
+	units = {
+		systemd = { "krb5-kdc.service" },
+	},
+})
+
 local src = "krb5-" .. version
 
 function prepare()

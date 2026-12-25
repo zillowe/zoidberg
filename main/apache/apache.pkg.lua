@@ -152,6 +152,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "httpd.service" },
+	},
+})
+
 local src = "httpd-" .. version
 local dev_files = {
 	"usr/bin/apxs",

@@ -136,6 +136,13 @@ dependencies({
 	},
 })
 
+-- Both a service of the system and one of the users.
+service({
+	units = {
+		systemd = { "llama-server.service" },
+	},
+})
+
 local src = "llama.cpp-" .. version
 local dev_files = {
 	"usr/include",
