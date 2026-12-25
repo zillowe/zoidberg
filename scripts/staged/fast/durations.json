@@ -1,0 +1,13672 @@
+{
+"build-linux-amd64-core-acl": [
+[
+1.5,
+"small"
+],
+[
+1.7,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-acpica": [
+[
+3.4,
+"small"
+],
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-core-alsa-firmware": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-alsa-lib": [
+[
+3.3,
+"small"
+],
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-alsa-tools": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-alsa-topology-conf": [
+[
+2.4,
+"small"
+],
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-alsa-ucm-conf": [
+[
+2.7,
+"small"
+],
+[
+2.2,
+"small"
+]
+],
+"build-linux-amd64-core-alsa-utils": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-amf-headers": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-aom": [
+[
+10.6,
+"small"
+]
+],
+"build-linux-amd64-core-apparmor": [
+[
+25.1,
+"small"
+]
+],
+"build-linux-amd64-core-asciidoc": [
+[
+2.4,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-core-asciidoctor": [
+[
+2.4,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-attr": [
+[
+1.6,
+"small"
+],
+[
+1.6,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-audit": [
+[
+3.8,
+"small"
+],
+[
+7.0,
+"small"
+],
+[
+7.3,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-autoconf": [
+[
+1.2,
+"small"
+],
+[
+1.4,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+14.4,
+"small"
+]
+],
+"build-linux-amd64-core-autoconf-archive": [
+[
+2.3,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-automake": [
+[
+5.0,
+"small"
+],
+[
+1.7,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+30.3,
+"small"
+]
+],
+"build-linux-amd64-core-b43-fwcutter": [
+[
+2.0,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-babeltrace2": [
+[
+10.4,
+"small"
+]
+],
+"build-linux-amd64-core-base": [
+[
+1.6,
+"small"
+],
+[
+1.4,
+"small"
+],
+[
+2.9,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-bash": [
+[
+2.2,
+"small"
+],
+[
+2.1,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-core-bash-completion": [
+[
+2.1,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-bc": [
+[
+1.7,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-bind": [
+[
+9.8,
+"small"
+],
+[
+10.1,
+"small"
+]
+],
+"build-linux-amd64-core-binutils": [
+[
+5.6,
+"xlarge"
+],
+[
+4.8,
+"xlarge"
+],
+[
+8.1,
+"xlarge"
+],
+[
+15.2,
+"xlarge"
+]
+],
+"build-linux-amd64-core-bison": [
+[
+1.7,
+"small"
+],
+[
+2.1,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+20.9,
+"small"
+]
+],
+"build-linux-amd64-core-bluez": [
+[
+7.5,
+"small"
+]
+],
+"build-linux-amd64-core-bmake": [
+[
+3.2,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-bpf": [
+[
+10.3,
+"small"
+],
+[
+11.0,
+"small"
+],
+[
+10.3,
+"small"
+],
+[
+6.1,
+"small"
+]
+],
+"build-linux-amd64-core-brltty": [
+[
+3.7,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-brotli": [
+[
+2.8,
+"small"
+],
+[
+6.7,
+"small"
+],
+[
+7.0,
+"small"
+],
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-btrfs-progs": [
+[
+3.2,
+"small"
+],
+[
+7.6,
+"small"
+]
+],
+"build-linux-amd64-core-bubblewrap": [
+[
+1.5,
+"small"
+],
+[
+1.6,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-bzip2": [
+[
+1.4,
+"small"
+],
+[
+2.1,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-core-c-ares": [
+[
+6.8,
+"small"
+]
+],
+"build-linux-amd64-core-ca-certificates": [
+[
+1.2,
+"small"
+],
+[
+1.5,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+2.2,
+"small"
+]
+],
+"build-linux-amd64-core-ca-certificates-mozilla": [
+[
+1.5,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-core-cargo-c": [
+[
+23.9,
+"small"
+]
+],
+"build-linux-amd64-core-cdrtools": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-check": [
+[
+2.6,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-cloc": [
+[
+2.8,
+"small"
+],
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-cloud-guest-utils": [
+[
+2.4,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-cloud-init": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-cmake": [
+[
+33.2,
+"small"
+],
+[
+36.2,
+"small"
+],
+[
+75.8,
+"small"
+]
+],
+"build-linux-amd64-core-cmocka": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-codec2": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-coreutils": [
+[
+3.7,
+"small"
+],
+[
+3.9,
+"small"
+],
+[
+7.5,
+"small"
+],
+[
+7.8,
+"small"
+]
+],
+"build-linux-amd64-core-cpio": [
+[
+22.5,
+"small"
+],
+[
+2.2,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-cppdap": [
+[
+2.6,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-core-cracklib": [
+[
+5.3,
+"small"
+],
+[
+6.8,
+"small"
+],
+[
+6.4,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-cryptsetup": [
+[
+2.5,
+"small"
+],
+[
+6.2,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-cunit": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-curl": [
+[
+10.7,
+"small"
+],
+[
+10.5,
+"small"
+],
+[
+16.1,
+"small"
+],
+[
+15.4,
+"small"
+]
+],
+"build-linux-amd64-core-cyrus-sasl": [
+[
+2.3,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+6.1,
+"small"
+],
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-darkhttpd": [
+[
+3.1,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-dash": [
+[
+2.0,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.1,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-dav1d": [
+[
+5.8,
+"small"
+]
+],
+"build-linux-amd64-core-db": [
+[
+3.5,
+"small"
+],
+[
+6.9,
+"small"
+],
+[
+7.1,
+"small"
+]
+],
+"build-linux-amd64-core-db5.3": [
+[
+2.8,
+"small"
+],
+[
+6.3,
+"small"
+],
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-dbus": [
+[
+1.9,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.5,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-dbus-broker": [
+[
+1.8,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-ddrescue": [
+[
+2.9,
+"small"
+],
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-debugedit": [
+[
+1.6,
+"small"
+],
+[
+2.1,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-dejagnu": [
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-core-device-mapper": [
+[
+1.7,
+"small"
+],
+[
+1.8,
+"small"
+],
+[
+2.6,
+"small"
+],
+[
+6.1,
+"small"
+]
+],
+"build-linux-amd64-core-dhcpcd": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-diffutils": [
+[
+21.4,
+"small"
+],
+[
+2.3,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-ding-libs": [
+[
+2.3,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-dmidecode": [
+[
+2.5,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-dmraid": [
+[
+1.9,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-dnsmasq": [
+[
+2.6,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-dnssec-anchors": [
+[
+1.8,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-docbook-dsssl": [
+[
+2.0,
+"small"
+]
+],
+"build-linux-amd64-core-docbook-sgml": [
+[
+2.0,
+"small"
+]
+],
+"build-linux-amd64-core-docbook-sgml31": [
+[
+2.0,
+"small"
+]
+],
+"build-linux-amd64-core-docbook-utils": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-docbook-xml": [
+[
+2.2,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-docbook-xsl": [
+[
+2.6,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-docbook5-xml": [
+[
+2.2,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-dosfstools": [
+[
+1.6,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-dotconf": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-doxygen": [
+[
+11.3,
+"small"
+],
+[
+13.3,
+"small"
+],
+[
+18.3,
+"small"
+],
+[
+17.1,
+"small"
+]
+],
+"build-linux-amd64-core-dracut": [
+[
+2.8,
+"small"
+],
+[
+2.6,
+"small"
+],
+[
+6.4,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-dtc": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-duktape": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-dwz": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-e2fsprogs": [
+[
+3.1,
+"small"
+],
+[
+6.6,
+"small"
+],
+[
+6.8,
+"small"
+],
+[
+31.9,
+"small"
+]
+],
+"build-linux-amd64-core-ed": [
+[
+1.5,
+"small"
+],
+[
+3.7,
+"small"
+],
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-edk2-ovmf": [
+[
+29.0,
+"small"
+]
+],
+"build-linux-amd64-core-edk2-shell": [
+[
+4.7,
+"small"
+],
+[
+6.1,
+"small"
+]
+],
+"build-linux-amd64-core-efibootmgr": [
+[
+1.3,
+"small"
+],
+[
+1.1,
+"small"
+],
+[
+1.4,
+"small"
+],
+[
+5.3,
+"small"
+]
+],
+"build-linux-amd64-core-efitools": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-efivar": [
+[
+1.5,
+"small"
+],
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-core-elfutils": [
+[
+4.2,
+"small"
+],
+[
+4.2,
+"small"
+],
+[
+7.7,
+"small"
+],
+[
+12.0,
+"small"
+]
+],
+"build-linux-amd64-core-ell": [
+[
+6.1,
+"small"
+],
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-core-erofs-utils": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-espeak-ng": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-espeakup": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-ethtool": [
+[
+3.8,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-exfatprogs": [
+[
+3.3,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-expat": [
+[
+1.7,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-expect": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-f2fs-tools": [
+[
+4.0,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-fakeroot": [
+[
+2.2,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+2.8,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-ffnvcodec-headers": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-fftw": [
+[
+16.2,
+"small"
+]
+],
+"build-linux-amd64-core-file": [
+[
+1.5,
+"small"
+],
+[
+1.7,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-filesystem": [
+[
+1.1,
+"small"
+],
+[
+1.3,
+"small"
+],
+[
+1.4,
+"small"
+],
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-findutils": [
+[
+2.2,
+"small"
+],
+[
+2.4,
+"small"
+],
+[
+6.1,
+"small"
+],
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-core-flac": [
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-core-flex": [
+[
+6.8,
+"small"
+],
+[
+6.4,
+"small"
+],
+[
+3.1,
+"small"
+],
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-core-fmt": [
+[
+2.4,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+8.1,
+"small"
+]
+],
+"build-linux-amd64-core-fontconfig": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-freetype2": [
+[
+2.7,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-core-frei0r-plugins": [
+[
+6.7,
+"small"
+]
+],
+"build-linux-amd64-core-fribidi": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-fsarchiver": [
+[
+3.1,
+"small"
+],
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-fuse-common": [
+[
+1.3,
+"small"
+],
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-core-fuse2": [
+[
+1.9,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-fuse3": [
+[
+1.8,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-fxload": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-gawk": [
+[
+1.9,
+"small"
+],
+[
+2.5,
+"small"
+],
+[
+6.2,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-gc": [
+[
+1.9,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-gcc": [
+[
+59.1,
+"xlarge"
+],
+[
+49.4,
+"xlarge"
+],
+[
+60.6,
+"xlarge"
+],
+[
+53.6,
+"xlarge"
+]
+],
+"build-linux-amd64-core-gdb": [
+[
+36.4,
+"small"
+]
+],
+"build-linux-amd64-core-gdbm": [
+[
+2.2,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-gettext": [
+[
+7.6,
+"small"
+],
+[
+8.3,
+"small"
+],
+[
+12.6,
+"small"
+],
+[
+10.7,
+"small"
+]
+],
+"build-linux-amd64-core-gi-docgen": [
+[
+2.2,
+"small"
+]
+],
+"build-linux-amd64-core-giflib": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-git": [
+[
+6.1,
+"small"
+],
+[
+6.4,
+"small"
+],
+[
+10.8,
+"small"
+],
+[
+16.2,
+"small"
+]
+],
+"build-linux-amd64-core-glib2": [
+[
+5.3,
+"small"
+],
+[
+6.1,
+"small"
+],
+[
+8.8,
+"small"
+],
+[
+12.4,
+"small"
+]
+],
+"build-linux-amd64-core-glibc": [
+[
+17.9,
+"large"
+],
+[
+14.6,
+"large"
+],
+[
+18.1,
+"large"
+],
+[
+37.5,
+"large"
+]
+],
+"build-linux-amd64-core-glslang": [
+[
+9.0,
+"small"
+]
+],
+"build-linux-amd64-core-gmp": [
+[
+3.6,
+"small"
+],
+[
+4.6,
+"small"
+],
+[
+6.9,
+"small"
+],
+[
+5.7,
+"small"
+]
+],
+"build-linux-amd64-core-gnu-efi": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-gnulib-l10n": [
+[
+1.4,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+4.8,
+"small"
+],
+[
+2.1,
+"small"
+]
+],
+"build-linux-amd64-core-gnupg": [
+[
+7.7,
+"small"
+],
+[
+9.6,
+"small"
+],
+[
+8.5,
+"small"
+],
+[
+5.8,
+"small"
+]
+],
+"build-linux-amd64-core-gnutls": [
+[
+4.8,
+"small"
+],
+[
+8.6,
+"small"
+],
+[
+8.8,
+"small"
+],
+[
+16.0,
+"small"
+]
+],
+"build-linux-amd64-core-go": [
+[
+7.8,
+"small"
+],
+[
+10.1,
+"small"
+],
+[
+8.3,
+"small"
+],
+[
+15.6,
+"large"
+]
+],
+"build-linux-amd64-core-gobject-introspection": [
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-core-gperf": [
+[
+2.6,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-core-gpgme": [
+[
+2.2,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-gpm": [
+[
+1.7,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-gptfdisk": [
+[
+3.6,
+"small"
+],
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-grep": [
+[
+2.1,
+"small"
+],
+[
+2.2,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-groff": [
+[
+3.7,
+"small"
+],
+[
+4.8,
+"small"
+],
+[
+7.5,
+"small"
+],
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-core-grub": [
+[
+9.2,
+"small"
+],
+[
+9.7,
+"small"
+],
+[
+9.6,
+"small"
+],
+[
+10.6,
+"small"
+]
+],
+"build-linux-amd64-core-gsm": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-gssproxy": [
+[
+2.5,
+"small"
+],
+[
+6.6,
+"small"
+]
+],
+"build-linux-amd64-core-gtest": [
+[
+15.4,
+"small"
+]
+],
+"build-linux-amd64-core-gtk-doc": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-guile": [
+[
+42.8,
+"small"
+],
+[
+39.7,
+"small"
+],
+[
+42.9,
+"small"
+],
+[
+44.8,
+"small"
+]
+],
+"build-linux-amd64-core-gzip": [
+[
+1.4,
+"small"
+],
+[
+1.8,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-harfbuzz": [
+[
+17.7,
+"small"
+]
+],
+"build-linux-amd64-core-hdparm": [
+[
+1.7,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-help2man": [
+[
+3.8,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-hicolor-icon-theme": [
+[
+1.5,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+2.3,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-highway": [
+[
+62.7,
+"small"
+]
+],
+"build-linux-amd64-core-hwdata": [
+[
+1.6,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+4.9,
+"small"
+],
+[
+2.0,
+"small"
+]
+],
+"build-linux-amd64-core-hwloc": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-iana-etc": [
+[
+1.4,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+4.8,
+"small"
+],
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-icu": [
+[
+6.8,
+"small"
+],
+[
+7.2,
+"small"
+],
+[
+10.3,
+"small"
+],
+[
+13.2,
+"small"
+]
+],
+"build-linux-amd64-core-ilbc": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-inetutils": [
+[
+2.6,
+"small"
+],
+[
+6.2,
+"small"
+],
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-core-intel-ucode": [
+[
+2.9,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-intltool": [
+[
+4.1,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-iproute2": [
+[
+2.0,
+"small"
+],
+[
+2.4,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-iptables": [
+[
+2.6,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-iputils": [
+[
+1.5,
+"small"
+],
+[
+1.7,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+2.2,
+"small"
+]
+],
+"build-linux-amd64-core-ipxe": [
+[
+9.3,
+"small"
+],
+[
+14.0,
+"small"
+]
+],
+"build-linux-amd64-core-itstool": [
+[
+2.2,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-iw": [
+[
+1.8,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-iwd": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-jansson": [
+[
+1.6,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-jbigkit": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-jemalloc": [
+[
+3.0,
+"small"
+],
+[
+6.6,
+"small"
+],
+[
+7.8,
+"small"
+]
+],
+"build-linux-amd64-core-jfsutils": [
+[
+2.0,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-json-c": [
+[
+1.7,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-json-glib": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-jsoncpp": [
+[
+2.5,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-just": [
+[
+5.7,
+"small"
+],
+[
+8.3,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+8.8,
+"small"
+]
+],
+"build-linux-amd64-core-kbd": [
+[
+1.9,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-kexec-tools": [
+[
+2.5,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-keyutils": [
+[
+1.7,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+2.2,
+"small"
+]
+],
+"build-linux-amd64-core-kmod": [
+[
+2.0,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+6.4,
+"small"
+],
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-krb5": [
+[
+6.8,
+"small"
+],
+[
+6.6,
+"small"
+],
+[
+4.3,
+"small"
+],
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-core-lame": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-latex2man": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-lcms2": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-ldns": [
+[
+3.1,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-core-leancrypto": [
+[
+9.0,
+"small"
+],
+[
+11.7,
+"small"
+],
+[
+16.4,
+"small"
+]
+],
+"build-linux-amd64-core-less": [
+[
+1.9,
+"small"
+],
+[
+1.8,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-core-libaal": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-libabigail": [
+[
+12.4,
+"small"
+]
+],
+"build-linux-amd64-core-libaio": [
+[
+1.9,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-libarchive": [
+[
+2.3,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+5.7,
+"small"
+]
+],
+"build-linux-amd64-core-libaribcaption": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-libass": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-libassuan": [
+[
+1.7,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-libavc1394": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-libavtp": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-libbpf": [
+[
+1.9,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-libbsd": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-libcap": [
+[
+2.0,
+"small"
+],
+[
+2.1,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-libcap-ng": [
+[
+2.1,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-libcbor": [
+[
+3.3,
+"small"
+],
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-libconfig": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-libdaemon": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-libdatrie": [
+[
+2.4,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-libdeflate": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-libdnet": [
+[
+3.1,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-libdovi": [
+[
+6.2,
+"small"
+]
+],
+"build-linux-amd64-core-libdrm": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-libdvdnav": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-libdvdread": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-libeconf": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-libedit": [
+[
+1.6,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-libevent": [
+[
+2.0,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+2.7,
+"small"
+],
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-libfabric": [
+[
+9.7,
+"small"
+]
+],
+"build-linux-amd64-core-libffado": [
+[
+6.4,
+"small"
+]
+],
+"build-linux-amd64-core-libffi": [
+[
+5.5,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+4.9,
+"small"
+],
+[
+8.2,
+"small"
+]
+],
+"build-linux-amd64-core-libfido2": [
+[
+2.9,
+"small"
+],
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-core-libgcrypt": [
+[
+6.2,
+"small"
+],
+[
+3.4,
+"small"
+],
+[
+7.0,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-libgit2": [
+[
+7.5,
+"small"
+],
+[
+3.8,
+"small"
+],
+[
+4.3,
+"small"
+],
+[
+8.8,
+"small"
+]
+],
+"build-linux-amd64-core-libgpg-error": [
+[
+5.6,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-libgudev": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-libical": [
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-core-libidn2": [
+[
+2.0,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-libiec61883": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-libinih": [
+[
+5.6,
+"small"
+],
+[
+6.7,
+"small"
+],
+[
+6.5,
+"small"
+],
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-libipt": [
+[
+2.2,
+"small"
+]
+],
+"build-linux-amd64-core-libiscsi": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-libisl": [
+[
+3.4,
+"small"
+],
+[
+4.0,
+"small"
+],
+[
+7.6,
+"small"
+],
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-libjpeg-turbo": [
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-core-libklvanc": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-libksba": [
+[
+5.6,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+2.7,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-liblouis": [
+[
+6.3,
+"small"
+]
+],
+"build-linux-amd64-core-libluv": [
+[
+1.6,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+2.7,
+"small"
+],
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-libmaxminddb": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-libmbim": [
+[
+3.3,
+"small"
+],
+[
+6.3,
+"small"
+]
+],
+"build-linux-amd64-core-libmd": [
+[
+2.5,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-libmicrohttpd": [
+[
+1.7,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-libmnl": [
+[
+1.6,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+4.9,
+"small"
+],
+[
+2.1,
+"small"
+]
+],
+"build-linux-amd64-core-libmodplug": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-libmpack": [
+[
+2.4,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-libmpc": [
+[
+1.6,
+"small"
+],
+[
+1.8,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-libmspack": [
+[
+2.7,
+"small"
+],
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-libndp": [
+[
+2.5,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-libnetfilter_conntrack": [
+[
+1.5,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+4.9,
+"small"
+],
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-libnfnetlink": [
+[
+1.7,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-core-libnftnl": [
+[
+1.6,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-libnghttp2": [
+[
+1.8,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-libnghttp3": [
+[
+1.6,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-core-libngtcp2": [
+[
+1.6,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-libnl": [
+[
+2.8,
+"small"
+],
+[
+6.4,
+"small"
+],
+[
+3.9,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-libnsl": [
+[
+5.4,
+"small"
+],
+[
+2.6,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-libnvme": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-libogg": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-libpcap": [
+[
+5.5,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-libpciaccess": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-libpfm": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-libpipeline": [
+[
+1.8,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-libpng": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-libpsl": [
+[
+1.8,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-libpwquality": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-libqmi": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-libqrtr-glib": [
+[
+2.6,
+"small"
+],
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-core-libraw1394": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-librist": [
+[
+10.8,
+"small"
+]
+],
+"build-linux-amd64-core-libsamplerate": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-libseccomp": [
+[
+2.3,
+"small"
+],
+[
+6.4,
+"small"
+],
+[
+6.3,
+"small"
+],
+[
+6.5,
+"small"
+]
+],
+"build-linux-amd64-core-libsecret": [
+[
+2.1,
+"small"
+],
+[
+2.5,
+"small"
+],
+[
+5.7,
+"small"
+]
+],
+"build-linux-amd64-core-libslirp": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-libsndfile": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-libsodium": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-libsonic": [
+[
+2.6,
+"small"
+],
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-core-libsoxr": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-libssh": [
+[
+6.0,
+"small"
+]
+],
+"build-linux-amd64-core-libssh2": [
+[
+5.5,
+"small"
+],
+[
+2.7,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-libsysprof-capture": [
+[
+2.2,
+"small"
+]
+],
+"build-linux-amd64-core-libtasn1": [
+[
+1.7,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-libthai": [
+[
+2.6,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-libtheora": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-libtiff": [
+[
+4.7,
+"small"
+],
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-libtirpc": [
+[
+1.7,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-core-libtool": [
+[
+2.5,
+"small"
+],
+[
+2.5,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+15.7,
+"small"
+]
+],
+"build-linux-amd64-core-libtpms": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-core-libtraceevent": [
+[
+5.7,
+"small"
+]
+],
+"build-linux-amd64-core-libudfread": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-libunibreak": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-libunistring": [
+[
+3.6,
+"small"
+],
+[
+7.0,
+"small"
+],
+[
+7.2,
+"small"
+],
+[
+6.4,
+"small"
+]
+],
+"build-linux-amd64-core-libunwind": [
+[
+4.1,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-liburcu": [
+[
+2.6,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-liburing": [
+[
+2.2,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-libusb": [
+[
+1.6,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-libuser": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-libutempter": [
+[
+1.5,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+2.1,
+"small"
+],
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-libuv": [
+[
+2.0,
+"small"
+],
+[
+6.2,
+"small"
+],
+[
+3.4,
+"small"
+],
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-libva": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-libvdpau": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-libverto": [
+[
+1.9,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-libvorbis": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-libvpl": [
+[
+7.7,
+"small"
+]
+],
+"build-linux-amd64-core-libvpx": [
+[
+7.2,
+"small"
+]
+],
+"build-linux-amd64-core-libvterm": [
+[
+1.6,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-libwebp": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-libxcrypt": [
+[
+1.9,
+"small"
+],
+[
+2.2,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-libxkbcommon": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-libxml2": [
+[
+1.6,
+"small"
+],
+[
+4.4,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-libxslt": [
+[
+4.5,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-libyaml": [
+[
+2.4,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-limine": [
+[
+3.4,
+"small"
+],
+[
+5.3,
+"small"
+]
+],
+"build-linux-amd64-core-links": [
+[
+2.8,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+6.2,
+"small"
+]
+],
+"build-linux-amd64-core-linux": [
+[
+44.4,
+"xlarge"
+],
+[
+37.5,
+"xlarge"
+],
+[
+41.3,
+"xlarge"
+],
+[
+41.4,
+"xlarge"
+]
+],
+"build-linux-amd64-core-linux-api-headers": [
+[
+5.2,
+"small"
+],
+[
+8.2,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-linux-firmware": [
+[
+17.6,
+"small"
+],
+[
+22.2,
+"small"
+],
+[
+14.7,
+"small"
+],
+[
+16.8,
+"small"
+]
+],
+"build-linux-amd64-core-linux-tools": [
+[
+6.4,
+"large"
+]
+],
+"build-linux-amd64-core-llhttp": [
+[
+6.4,
+"small"
+],
+[
+6.2,
+"small"
+],
+[
+2.5,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-llvm": [
+[
+50.1,
+"xlarge"
+],
+[
+59.8,
+"xlarge"
+],
+[
+60.9,
+"xlarge"
+],
+[
+82.5,
+"xlarge"
+]
+],
+"build-linux-amd64-core-llvm22": [
+[
+41.2,
+"xlarge"
+],
+[
+44.5,
+"xlarge"
+],
+[
+43.9,
+"xlarge"
+]
+],
+"build-linux-amd64-core-lm_sensors": [
+[
+2.6,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-lmdb": [
+[
+7.0,
+"small"
+],
+[
+7.8,
+"small"
+],
+[
+8.2,
+"small"
+],
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-logrotate": [
+[
+2.2,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-lowdown": [
+[
+3.6,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-lpcnetfreedv": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-core-lsof": [
+[
+2.7,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-lua": [
+[
+1.8,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-lua51": [
+[
+3.6,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-lua51-lpeg": [
+[
+1.7,
+"small"
+],
+[
+2.6,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-lua51-mpack": [
+[
+2.3,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-luajit": [
+[
+1.9,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-lvm2": [
+[
+2.8,
+"small"
+],
+[
+6.7,
+"small"
+],
+[
+4.5,
+"small"
+],
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-lynx": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-lz4": [
+[
+1.6,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-lzip": [
+[
+2.8,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-lzo": [
+[
+2.6,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-m4": [
+[
+21.8,
+"small"
+],
+[
+2.3,
+"small"
+],
+[
+6.1,
+"small"
+],
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-make": [
+[
+1.5,
+"small"
+],
+[
+2.2,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-man-db": [
+[
+2.6,
+"small"
+],
+[
+2.7,
+"small"
+],
+[
+6.4,
+"small"
+],
+[
+5.7,
+"small"
+]
+],
+"build-linux-amd64-core-man-pages": [
+[
+3.5,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+6.1,
+"small"
+],
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-man-pages-posix": [
+[
+1.4,
+"small"
+],
+[
+4.9,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-mandoc": [
+[
+3.9,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-core-mariadb-connector-c": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-maturin": [
+[
+14.7,
+"small"
+],
+[
+17.5,
+"small"
+],
+[
+22.0,
+"small"
+]
+],
+"build-linux-amd64-core-mbrola": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-mdadm": [
+[
+2.6,
+"small"
+],
+[
+6.5,
+"small"
+]
+],
+"build-linux-amd64-core-memtest86plus": [
+[
+3.4,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-meson": [
+[
+2.4,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-mobile-broadband-provider-info": [
+[
+3.2,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-modemmanager": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-mpdecimal": [
+[
+1.6,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-core-mpfr": [
+[
+2.5,
+"small"
+],
+[
+6.2,
+"small"
+],
+[
+4.2,
+"small"
+],
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-mpg123": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-msgpack-c": [
+[
+1.5,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-mtools": [
+[
+3.2,
+"small"
+],
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-mtr": [
+[
+3.0,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-munge": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-nano": [
+[
+2.4,
+"small"
+],
+[
+14.4,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-nasm": [
+[
+2.9,
+"small"
+],
+[
+6.2,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-nbd": [
+[
+4.3,
+"small"
+],
+[
+6.0,
+"small"
+]
+],
+"build-linux-amd64-core-ncurses": [
+[
+3.9,
+"small"
+],
+[
+3.4,
+"small"
+],
+[
+7.0,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-net-tools": [
+[
+2.1,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-netpbm": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-nettle": [
+[
+2.0,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-networkmanager": [
+[
+6.1,
+"small"
+]
+],
+"build-linux-amd64-core-newt": [
+[
+2.9,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-nfs-utils": [
+[
+3.1,
+"small"
+],
+[
+6.5,
+"small"
+]
+],
+"build-linux-amd64-core-nftables": [
+[
+1.8,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-nilfs-utils": [
+[
+2.5,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-ninja": [
+[
+3.2,
+"small"
+],
+[
+6.2,
+"small"
+],
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-nlohmann-json": [
+[
+2.5,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-nodejs": [
+[
+26.7,
+"xlarge"
+],
+[
+29.6,
+"xlarge"
+],
+[
+52.2,
+"xlarge"
+]
+],
+"build-linux-amd64-core-npth": [
+[
+2.0,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-nspr": [
+[
+2.1,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+10.7,
+"small"
+]
+],
+"build-linux-amd64-core-nss": [
+[
+8.2,
+"small"
+],
+[
+7.8,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-ntfs-3g": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-numactl": [
+[
+1.8,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-nvme-cli": [
+[
+6.7,
+"small"
+]
+],
+"build-linux-amd64-core-ocl-icd": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-oniguruma": [
+[
+1.8,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+2.8,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-open-vm-tools": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-openapv": [
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-core-opencl-headers": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-opencore-amr": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-openjade": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-openjpeg2": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-core-openldap": [
+[
+4.9,
+"small"
+],
+[
+8.6,
+"small"
+],
+[
+8.5,
+"small"
+],
+[
+36.2,
+"small"
+]
+],
+"build-linux-amd64-core-openmpi": [
+[
+12.7,
+"small"
+]
+],
+"build-linux-amd64-core-openpmix": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-opensp": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-core-openssh": [
+[
+2.6,
+"small"
+],
+[
+3.0,
+"small"
+],
+[
+7.0,
+"small"
+],
+[
+5.3,
+"small"
+]
+],
+"build-linux-amd64-core-openssl": [
+[
+14.0,
+"small"
+],
+[
+15.2,
+"small"
+],
+[
+9.5,
+"small"
+],
+[
+18.2,
+"small"
+]
+],
+"build-linux-amd64-core-openssl-3": [
+[
+6.0,
+"small"
+],
+[
+10.5,
+"small"
+],
+[
+10.4,
+"small"
+],
+[
+9.2,
+"small"
+]
+],
+"build-linux-amd64-core-opus": [
+[
+6.4,
+"small"
+]
+],
+"build-linux-amd64-core-os-prober": [
+[
+3.0,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-p11-kit": [
+[
+1.6,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-pahole": [
+[
+1.6,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-pam": [
+[
+3.7,
+"small"
+],
+[
+7.8,
+"small"
+],
+[
+8.3,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-pambase": [
+[
+1.0,
+"small"
+],
+[
+1.2,
+"small"
+],
+[
+1.4,
+"small"
+],
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-parallel": [
+[
+3.4,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-parlex": [
+[
+1.3,
+"small"
+],
+[
+1.9,
+"small"
+],
+[
+2.3,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-partclone": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-parted": [
+[
+3.7,
+"small"
+],
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-core-passwdqc": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-patch": [
+[
+1.7,
+"small"
+],
+[
+1.9,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-patchelf": [
+[
+2.7,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-pcaudiolib": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-pciutils": [
+[
+1.3,
+"small"
+],
+[
+1.6,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+2.2,
+"small"
+]
+],
+"build-linux-amd64-core-pcre": [
+[
+3.9,
+"small"
+],
+[
+7.1,
+"small"
+],
+[
+5.5,
+"small"
+]
+],
+"build-linux-amd64-core-pcre2": [
+[
+1.8,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.5,
+"small"
+],
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-core-pcsclite": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-perl": [
+[
+5.9,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+8.9,
+"small"
+],
+[
+14.8,
+"small"
+]
+],
+"build-linux-amd64-core-perl-algorithm-diff": [
+[
+2.9,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-perl-capture-tiny": [
+[
+2.2,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-perl-class-inspector": [
+[
+2.1,
+"small"
+],
+[
+4.8,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-perl-class-method-modifiers": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-perl-clone": [
+[
+2.3,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.0,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-perl-cpan-requirements-dynamic": [
+[
+2.2,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-perl-crypt-passwdmd5": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-perl-crypt-urandom": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-core-perl-devel-checklib": [
+[
+2.2,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-perl-digest-sha1": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-perl-encode-locale": [
+[
+2.1,
+"small"
+],
+[
+4.9,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-perl-error": [
+[
+5.1,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+2.8,
+"small"
+],
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-perl-extutils-config": [
+[
+2.2,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-perl-extutils-helpers": [
+[
+2.2,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-perl-extutils-installpaths": [
+[
+2.3,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-perl-file-listing": [
+[
+2.2,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-perl-file-sharedir": [
+[
+2.1,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-perl-file-sharedir-install": [
+[
+2.1,
+"small"
+],
+[
+4.8,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-perl-file-slurp": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-perl-html-parser": [
+[
+2.4,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-perl-html-tagset": [
+[
+2.2,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-perl-http-cookiejar": [
+[
+2.3,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-perl-http-cookies": [
+[
+2.3,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-perl-http-daemon": [
+[
+2.2,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-perl-http-date": [
+[
+2.1,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-perl-http-message": [
+[
+2.0,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-perl-http-negotiate": [
+[
+2.1,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-perl-inc-latest": [
+[
+2.2,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-perl-io-html": [
+[
+2.3,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-perl-io-socket-ssl": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-perl-io-tty": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-perl-ipc-run": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-perl-libwww": [
+[
+2.4,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-perl-locale-gettext": [
+[
+2.2,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-perl-lwp-mediatypes": [
+[
+2.2,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-perl-mailtools": [
+[
+2.4,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+2.0,
+"small"
+]
+],
+"build-linux-amd64-core-perl-mime-base32": [
+[
+2.4,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-perl-mime-charset": [
+[
+2.1,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-perl-module-build": [
+[
+2.0,
+"small"
+],
+[
+4.9,
+"small"
+],
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-perl-module-build-tiny": [
+[
+2.0,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-perl-moo": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-perl-net-http": [
+[
+2.0,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-perl-net-ssleay": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-perl-parallel-forkmanager": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-perl-pod-parser": [
+[
+2.0,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-perl-regexp-common": [
+[
+2.9,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-perl-role-tiny": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-perl-sgmls": [
+[
+2.2,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-perl-sub-quote": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-perl-sub-uplevel": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-perl-term-readkey": [
+[
+2.3,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-perl-test-fatal": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-perl-test-needs": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-perl-test-pod": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-perl-test-warn": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-perl-text-charwidth": [
+[
+2.3,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-perl-text-wrapi18n": [
+[
+2.3,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-core-perl-timedate": [
+[
+5.0,
+"small"
+],
+[
+4.8,
+"small"
+],
+[
+2.7,
+"small"
+],
+[
+2.0,
+"small"
+]
+],
+"build-linux-amd64-core-perl-try-tiny": [
+[
+2.1,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-perl-unicode-linebreak": [
+[
+2.4,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-perl-uri": [
+[
+2.1,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-perl-www-robotrules": [
+[
+2.2,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-perl-xml-parser": [
+[
+2.5,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-perl-yaml-tiny": [
+[
+2.2,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+2.8,
+"small"
+],
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-pinentry": [
+[
+5.4,
+"small"
+],
+[
+6.3,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-pixman": [
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-core-pkgconf": [
+[
+1.4,
+"small"
+],
+[
+1.9,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-po4a": [
+[
+3.4,
+"small"
+],
+[
+6.4,
+"small"
+],
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-popt": [
+[
+1.6,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-postgresql": [
+[
+12.3,
+"small"
+]
+],
+"build-linux-amd64-core-ppp": [
+[
+2.3,
+"small"
+],
+[
+6.2,
+"small"
+]
+],
+"build-linux-amd64-core-pptpclient": [
+[
+2.1,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-procps-ng": [
+[
+2.0,
+"small"
+],
+[
+6.1,
+"small"
+],
+[
+3.5,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-progsreiserfs": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-prrte": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-psmisc": [
+[
+2.6,
+"small"
+],
+[
+1.7,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+2.1,
+"small"
+]
+],
+"build-linux-amd64-core-python": [
+[
+23.6,
+"small"
+],
+[
+23.5,
+"small"
+],
+[
+22.3,
+"small"
+],
+[
+19.8,
+"small"
+]
+],
+"build-linux-amd64-core-python-alabaster": [
+[
+2.1,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-python-argon2-cffi-bindings": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-attrs": [
+[
+2.9,
+"small"
+],
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-python-autocommand": [
+[
+2.2,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-automat": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-python-babel": [
+[
+2.5,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-bcrypt": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-core-python-beaker": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-blinker": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-python-build": [
+[
+2.0,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-calver": [
+[
+2.3,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-certifi": [
+[
+2.1,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-cffi": [
+[
+1.8,
+"small"
+],
+[
+2.5,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-charset-normalizer": [
+[
+2.4,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-python-cloudpickle": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-python-commonmark": [
+[
+2.1,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-core-python-configobj": [
+[
+2.8,
+"small"
+],
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-constantly": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-crypt-r": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-cryptography": [
+[
+4.0,
+"small"
+],
+[
+4.6,
+"small"
+],
+[
+8.5,
+"small"
+],
+[
+9.2,
+"small"
+]
+],
+"build-linux-amd64-core-python-cython": [
+[
+8.4,
+"small"
+],
+[
+8.8,
+"small"
+],
+[
+6.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-decorator": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-docutils": [
+[
+2.2,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-python-dogpile-cache": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-editables": [
+[
+2.2,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-elementpath": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-execnet": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-python-fastjsonschema": [
+[
+2.1,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-flit-core": [
+[
+2.1,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-python-glad": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-hatch-fancy-pypi-readme": [
+[
+2.3,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-hatch-vcs": [
+[
+2.2,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-hatchling": [
+[
+3.5,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-python-httpretty": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-hyperlink": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-hypothesis": [
+[
+2.2,
+"small"
+]
+],
+"build-linux-amd64-core-python-idna": [
+[
+5.1,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+2.6,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-imagesize": [
+[
+2.3,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-incremental": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-iniconfig": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-installer": [
+[
+2.2,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-python-jaraco.collections": [
+[
+2.3,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-jaraco.context": [
+[
+3.6,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-python-jaraco.functools": [
+[
+2.1,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-python-jaraco.text": [
+[
+2.0,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-jinja2": [
+[
+2.4,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-jsonpatch": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-jsonpath-ng": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-jsonpointer": [
+[
+2.5,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-jsonschema": [
+[
+2.9,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-jsonschema-specifications": [
+[
+3.0,
+"small"
+],
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-python-lark": [
+[
+2.2,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-legacy-cgi": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-librt": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-lxml": [
+[
+8.3,
+"small"
+],
+[
+8.5,
+"small"
+],
+[
+6.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-mako": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-markdown": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-python-markdown-it-py": [
+[
+2.2,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-markupsafe": [
+[
+2.2,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-python-mdit-py-plugins": [
+[
+2.2,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-python-mdurl": [
+[
+2.1,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-meson-python": [
+[
+2.1,
+"small"
+]
+],
+"build-linux-amd64-core-python-mock": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-more-itertools": [
+[
+2.1,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-mypy-extensions": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-python-myst-parser": [
+[
+2.4,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-python-netifaces": [
+[
+2.9,
+"small"
+],
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-nose2": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-python-notify2": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-oauthlib": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-packageurl-python": [
+[
+2.2,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-packaging": [
+[
+1.7,
+"small"
+],
+[
+2.2,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-parameterized": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-pathspec": [
+[
+2.3,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-python-pbr": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-python-pefile": [
+[
+1.5,
+"small"
+],
+[
+2.0,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-pexpect": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-pip": [
+[
+3.2,
+"small"
+],
+[
+2.4,
+"small"
+],
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-core-python-platformdirs": [
+[
+2.2,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.3,
+"small"
+],
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-core-python-pluggy": [
+[
+2.2,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-python-ply": [
+[
+2.2,
+"small"
+]
+],
+"build-linux-amd64-core-python-poetry-core": [
+[
+2.1,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-psutil": [
+[
+1.7,
+"small"
+],
+[
+2.4,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-python-ptyprocess": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-python-pycparser": [
+[
+1.5,
+"small"
+],
+[
+2.2,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-pyelftools": [
+[
+2.2,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-pyfakefs": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-pygments": [
+[
+2.3,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-pyjwt": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-pyproject-hooks": [
+[
+2.1,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-pyproject-metadata": [
+[
+2.1,
+"small"
+]
+],
+"build-linux-amd64-core-python-pyserial": [
+[
+2.6,
+"small"
+],
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-pytest": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-pytest-asyncio": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-python-pytest-httpserver": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-pytest-mock": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-pytest-xdist": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-python-sbom": [
+[
+2.3,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+2.8,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-python-sbom-backend": [
+[
+2.7,
+"small"
+],
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-python-pytz": [
+[
+3.4,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-pyxdg": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-pyyaml": [
+[
+2.7,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+3.1,
+"small"
+],
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-core-python-referencing": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-python-requests": [
+[
+2.1,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-responses": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-roman-numerals": [
+[
+2.0,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-rpds-py": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-scrypt": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-core-python-semantic-version": [
+[
+2.0,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-setuptools": [
+[
+2.2,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-setuptools-rust": [
+[
+2.0,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-setuptools-scm": [
+[
+2.2,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-shtab": [
+[
+5.3,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+3.4,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-six": [
+[
+1.5,
+"small"
+],
+[
+2.2,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-smartypants": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-snowballstemmer": [
+[
+2.2,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-sortedcontainers": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-python-sphinx": [
+[
+2.9,
+"small"
+],
+[
+6.2,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-python-sphinx-copybutton": [
+[
+2.0,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-sphinx-rtd-theme": [
+[
+2.3,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-sphinxcontrib-applehelp": [
+[
+2.2,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-sphinxcontrib-devhelp": [
+[
+2.2,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-python-sphinxcontrib-htmlhelp": [
+[
+2.2,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-sphinxcontrib-jquery": [
+[
+2.3,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-sphinxcontrib-jsmath": [
+[
+2.2,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-sphinxcontrib-qthelp": [
+[
+2.3,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-sphinxcontrib-serializinghtml": [
+[
+2.2,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-python-stevedore": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-tomli-w": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-tomlkit": [
+[
+2.1,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-trove-classifiers": [
+[
+2.3,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-twisted": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-typing-extensions": [
+[
+3.5,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-typogrify": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-urllib3": [
+[
+2.2,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.3,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-vcs-versioning": [
+[
+2.1,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-python-werkzeug": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-python-wheel": [
+[
+2.1,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-python-xkbcommon": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-python-xmlschema": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-python-zipremove": [
+[
+2.1,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-python-zope-exceptions": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-python-zope-interface": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-python-zope-testrunner": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-qemu-guest-agent": [
+[
+3.9,
+"small"
+],
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-qrencode": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-quota-tools": [
+[
+2.5,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-rav1e": [
+[
+11.1,
+"small"
+]
+],
+"build-linux-amd64-core-rdfind": [
+[
+3.7,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-rdma-core": [
+[
+7.0,
+"small"
+]
+],
+"build-linux-amd64-core-readline": [
+[
+1.5,
+"small"
+],
+[
+1.7,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-reiser4progs": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-rhash": [
+[
+2.5,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.0,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-rpcbind": [
+[
+2.1,
+"small"
+],
+[
+5.5,
+"small"
+]
+],
+"build-linux-amd64-core-rpcsvc-proto": [
+[
+2.4,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-rsync": [
+[
+3.1,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+6.0,
+"small"
+]
+],
+"build-linux-amd64-core-ruby": [
+[
+18.8,
+"small"
+],
+[
+15.3,
+"small"
+],
+[
+36.3,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-coderay": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-concurrent-ruby": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-erubi": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-haml": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-kramdown": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-kramdown-parser-gfm": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-mini_portile2": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-mustache": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-nokogiri": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-ronn-ng": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-rouge": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-slim": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-temple": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-thor": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-ruby-tilt": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-rust": [
+[
+39.1,
+"xlarge"
+],
+[
+33.3,
+"xlarge"
+]
+],
+"build-linux-amd64-core-rust-bindgen": [
+[
+4.9,
+"small"
+],
+[
+8.1,
+"small"
+],
+[
+8.2,
+"small"
+]
+],
+"build-linux-amd64-core-rust-nightly": [
+[
+31.7,
+"xlarge"
+],
+[
+36.1,
+"xlarge"
+],
+[
+37.1,
+"xlarge"
+],
+[
+31.1,
+"xlarge"
+]
+],
+"build-linux-amd64-core-rust-stable": [
+[
+39.5,
+"xlarge"
+],
+[
+34.3,
+"xlarge"
+],
+[
+35.1,
+"xlarge"
+]
+],
+"build-linux-amd64-core-s-nail": [
+[
+2.1,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-sbctl": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-sbsigntools": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-scdoc": [
+[
+2.6,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-scons": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-sdparm": [
+[
+2.1,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-seabios": [
+[
+6.1,
+"small"
+]
+],
+"build-linux-amd64-core-sed": [
+[
+1.9,
+"small"
+],
+[
+2.2,
+"small"
+],
+[
+5.7,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-sgml-common": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-shadow": [
+[
+3.3,
+"small"
+],
+[
+9.0,
+"small"
+],
+[
+6.2,
+"small"
+],
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-core-slang": [
+[
+3.8,
+"small"
+],
+[
+7.3,
+"small"
+],
+[
+4.8,
+"small"
+],
+[
+7.0,
+"small"
+]
+],
+"build-linux-amd64-core-smartmontools": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-snappy": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-core-sndio": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-sound-theme-freedesktop": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-source-highlight": [
+[
+6.4,
+"small"
+]
+],
+"build-linux-amd64-core-spdlog": [
+[
+2.7,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+6.5,
+"small"
+]
+],
+"build-linux-amd64-core-speex": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-core-speexdsp": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-core-spirv-headers": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-spirv-tools": [
+[
+16.7,
+"small"
+]
+],
+"build-linux-amd64-core-sqlite": [
+[
+3.1,
+"small"
+],
+[
+6.7,
+"small"
+],
+[
+3.9,
+"small"
+],
+[
+8.8,
+"small"
+]
+],
+"build-linux-amd64-core-srt": [
+[
+7.5,
+"small"
+]
+],
+"build-linux-amd64-core-sudo": [
+[
+2.5,
+"small"
+],
+[
+2.8,
+"small"
+],
+[
+6.3,
+"small"
+],
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-svt-av1": [
+[
+9.7,
+"small"
+]
+],
+"build-linux-amd64-core-swig": [
+[
+3.5,
+"small"
+],
+[
+6.1,
+"small"
+],
+[
+11.0,
+"small"
+]
+],
+"build-linux-amd64-core-syslinux": [
+[
+6.3,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+7.5,
+"small"
+]
+],
+"build-linux-amd64-core-systemd": [
+[
+9.6,
+"small"
+],
+[
+13.1,
+"small"
+],
+[
+15.6,
+"small"
+],
+[
+15.0,
+"small"
+]
+],
+"build-linux-amd64-core-tar": [
+[
+3.1,
+"small"
+],
+[
+3.3,
+"small"
+],
+[
+3.1,
+"small"
+],
+[
+6.5,
+"small"
+]
+],
+"build-linux-amd64-core-tcl": [
+[
+2.9,
+"small"
+],
+[
+6.3,
+"small"
+],
+[
+6.6,
+"small"
+],
+[
+8.9,
+"small"
+]
+],
+"build-linux-amd64-core-tcpdump": [
+[
+3.5,
+"small"
+],
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-core-terminus-font": [
+[
+3.4,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-testdisk": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-texinfo": [
+[
+2.0,
+"small"
+],
+[
+2.1,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-core-thin-provisioning-tools": [
+[
+4.8,
+"small"
+],
+[
+8.4,
+"small"
+],
+[
+16.8,
+"small"
+]
+],
+"build-linux-amd64-core-tk": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-tpm2-tools": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-tpm2-tss": [
+[
+2.4,
+"small"
+],
+[
+6.5,
+"small"
+],
+[
+6.6,
+"small"
+]
+],
+"build-linux-amd64-core-tree-sitter": [
+[
+8.4,
+"small"
+],
+[
+8.3,
+"small"
+],
+[
+8.5,
+"small"
+],
+[
+11.9,
+"small"
+]
+],
+"build-linux-amd64-core-tree-sitter-c": [
+[
+5.3,
+"small"
+],
+[
+6.3,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-core-tree-sitter-lua": [
+[
+1.7,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-tree-sitter-markdown": [
+[
+5.4,
+"small"
+],
+[
+6.8,
+"small"
+],
+[
+6.3,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-tree-sitter-query": [
+[
+1.6,
+"small"
+],
+[
+4.9,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-tree-sitter-vim": [
+[
+1.6,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-tree-sitter-vimdoc": [
+[
+1.5,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+6.6,
+"small"
+],
+[
+5.9,
+"small"
+]
+],
+"build-linux-amd64-core-tzdata": [
+[
+1.3,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-uasm": [
+[
+5.7,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.2,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-ucc": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-uchardet": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-ucx": [
+[
+5.6,
+"small"
+]
+],
+"build-linux-amd64-core-unbound": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-unibilium": [
+[
+1.7,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+2.6,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-unixodbc": [
+[
+2.9,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-unzip": [
+[
+2.6,
+"small"
+],
+[
+4.8,
+"small"
+],
+[
+2.9,
+"small"
+],
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-core-usb-modeswitch-data": [
+[
+2.9,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-usb_modeswitch": [
+[
+2.5,
+"small"
+],
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-usbutils": [
+[
+1.7,
+"small"
+],
+[
+5.5,
+"small"
+]
+],
+"build-linux-amd64-core-utf8proc": [
+[
+1.6,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+2.6,
+"small"
+],
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-util-linux": [
+[
+3.5,
+"small"
+],
+[
+4.2,
+"small"
+],
+[
+4.1,
+"small"
+],
+[
+8.3,
+"small"
+]
+],
+"build-linux-amd64-core-vala": [
+[
+6.2,
+"small"
+]
+],
+"build-linux-amd64-core-valgrind": [
+[
+13.0,
+"small"
+]
+],
+"build-linux-amd64-core-vapoursynth": [
+[
+13.3,
+"small"
+]
+],
+"build-linux-amd64-core-vde2": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-vi": [
+[
+1.9,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+2.2,
+"small"
+]
+],
+"build-linux-amd64-core-vid.stab": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-vim": [
+[
+8.5,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+12.3,
+"small"
+]
+],
+"build-linux-amd64-core-vmaf": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-core-vo-amrwbenc": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-vulkan-headers": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-vulkan-icd-loader": [
+[
+9.0,
+"small"
+]
+],
+"build-linux-amd64-core-waf": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-wayland": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-core-wayland-protocols": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-wget": [
+[
+3.0,
+"small"
+],
+[
+2.5,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+5.7,
+"small"
+]
+],
+"build-linux-amd64-core-which": [
+[
+1.5,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-core-wireless-regdb": [
+[
+1.6,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-wpa_supplicant": [
+[
+7.5,
+"small"
+],
+[
+8.4,
+"small"
+],
+[
+7.8,
+"small"
+],
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-x264": [
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-core-x265": [
+[
+14.7,
+"small"
+]
+],
+"build-linux-amd64-core-xevd": [
+[
+5.3,
+"small"
+]
+],
+"build-linux-amd64-core-xeve": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-core-xfsprogs": [
+[
+4.3,
+"small"
+],
+[
+7.5,
+"small"
+],
+[
+9.2,
+"small"
+],
+[
+8.8,
+"small"
+]
+],
+"build-linux-amd64-core-xkeyboard-config": [
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-core-xmlsec": [
+[
+6.9,
+"small"
+]
+],
+"build-linux-amd64-core-xmlto": [
+[
+2.4,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-font-util": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-fonts-encodings": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libfontenc": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libice": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libsm": [
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libx11": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxau": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxaw": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxcb": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxcomposite": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxcursor": [
+[
+2.5,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxdamage": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxdmcp": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxext": [
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxfixes": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxft": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxi": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxinerama": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxkbfile": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxmu": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxpm": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxrandr": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxrender": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxres": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxshmfence": [
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxss": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxt": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxtst": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxv": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-libxxf86vm": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-mkfontscale": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-util-macros": [
+[
+2.1,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-xauth": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-xcb-proto": [
+[
+2.2,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-xcb-util": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-xcb-util-image": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-xcb-util-keysyms": [
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-xcb-util-renderutil": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-xcb-util-wm": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-xorg-sgml-doctools": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-xorgproto": [
+[
+2.1,
+"small"
+]
+],
+"build-linux-amd64-core-xorg-xtrans": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-core-xvidcore": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-core-xxhash": [
+[
+1.4,
+"small"
+],
+[
+1.6,
+"small"
+],
+[
+5.0,
+"small"
+],
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-core-xz": [
+[
+2.3,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+6.3,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-core-zig": [
+[
+28.5,
+"large"
+],
+[
+29.5,
+"large"
+],
+[
+32.5,
+"large"
+],
+[
+30.9,
+"large"
+]
+],
+"build-linux-amd64-core-zimg": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-core-zlib": [
+[
+2.7,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+7.1,
+"small"
+],
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-core-zoi": [
+[
+12.0,
+"large"
+],
+[
+13.1,
+"large"
+],
+[
+13.1,
+"large"
+],
+[
+12.9,
+"large"
+]
+],
+"build-linux-amd64-core-zoid": [
+[
+1.2,
+"small"
+],
+[
+1.2,
+"small"
+],
+[
+1.4,
+"small"
+],
+[
+1.5,
+"small"
+]
+],
+"build-linux-amd64-core-zram-generator": [
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-core-zstd": [
+[
+2.3,
+"small"
+],
+[
+2.6,
+"small"
+],
+[
+6.2,
+"small"
+],
+[
+26.7,
+"small"
+]
+],
+"build-linux-amd64-extra-astronvim": [
+[
+3.1,
+"small"
+],
+[
+2.8,
+"small"
+],
+[
+2.6,
+"small"
+],
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-extra-bacon": [
+[
+8.7,
+"small"
+],
+[
+10.0,
+"small"
+],
+[
+6.4,
+"small"
+],
+[
+9.9,
+"small"
+]
+],
+"build-linux-amd64-extra-bun": [
+[
+3.1,
+"small"
+],
+[
+3.5,
+"small"
+],
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-extra-cuda": [
+[
+20.1,
+"2xlarge"
+]
+],
+"build-linux-amd64-extra-dotnet": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-extra-fastfetch": [
+[
+6.1,
+"small"
+],
+[
+6.9,
+"small"
+],
+[
+3.8,
+"small"
+],
+[
+6.0,
+"small"
+]
+],
+"build-linux-amd64-extra-git-cliff": [
+[
+7.6,
+"small"
+],
+[
+8.4,
+"small"
+],
+[
+12.3,
+"small"
+],
+[
+11.5,
+"small"
+]
+],
+"build-linux-amd64-extra-intel-media-driver-nonfree": [
+[
+12.6,
+"xlarge"
+]
+],
+"build-linux-amd64-extra-libburn": [
+[
+2.3,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-extra-libfdk-aac": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-extra-libisoburn": [
+[
+2.6,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-extra-libisofs": [
+[
+2.4,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-extra-mbrola-voices": [
+[
+12.8,
+"small"
+]
+],
+"build-linux-amd64-extra-mtools": [
+[
+2.3,
+"small"
+],
+[
+5.5,
+"small"
+]
+],
+"build-linux-amd64-extra-nmap": [
+[
+7.0,
+"small"
+]
+],
+"build-linux-amd64-extra-nvidia-utils": [
+[
+8.3,
+"small"
+]
+],
+"build-linux-amd64-extra-opencode": [
+[
+14.0,
+"large"
+],
+[
+12.5,
+"large"
+],
+[
+10.9,
+"large"
+]
+],
+"build-linux-amd64-extra-squashfs-tools": [
+[
+2.2,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-extra-superfile": [
+[
+7.4,
+"small"
+],
+[
+8.7,
+"small"
+],
+[
+7.6,
+"small"
+],
+[
+6.3,
+"small"
+]
+],
+"build-linux-amd64-extra-unace": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-extra-unrar": [
+[
+6.0,
+"small"
+]
+],
+"build-linux-amd64-extra-yt-dlp-ejs": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-7zip": [
+[
+5.7,
+"small"
+],
+[
+9.1,
+"small"
+],
+[
+6.6,
+"small"
+],
+[
+9.8,
+"small"
+]
+],
+"build-linux-amd64-main-a52dec": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-aalib": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-aardvark-dns": [
+[
+8.4,
+"small"
+]
+],
+"build-linux-amd64-main-abseil-cpp": [
+[
+39.1,
+"small"
+]
+],
+"build-linux-amd64-main-acct": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-ada": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-age": [
+[
+7.3,
+"small"
+]
+],
+"build-linux-amd64-main-aha": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-anthy-unicode": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-main-antiword": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-apache": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-apr": [
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-main-apr-util": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-main-argon2": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-aria2": [
+[
+10.0,
+"small"
+]
+],
+"build-linux-amd64-main-aribb24": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-arj": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-main-asio": [
+[
+14.4,
+"small"
+]
+],
+"build-linux-amd64-main-aspell": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-main-assimp": [
+[
+15.0,
+"small"
+]
+],
+"build-linux-amd64-main-avahi": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-babl": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-bat": [
+[
+9.1,
+"small"
+],
+[
+10.3,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+11.1,
+"small"
+]
+],
+"build-linux-amd64-main-boost": [
+[
+9.8,
+"2xlarge"
+]
+],
+"build-linux-amd64-main-botan": [
+[
+7.1,
+"2xlarge"
+]
+],
+"build-linux-amd64-main-bottom": [
+[
+5.4,
+"small"
+],
+[
+8.5,
+"small"
+],
+[
+10.4,
+"small"
+],
+[
+9.0,
+"small"
+]
+],
+"build-linux-amd64-main-box2d": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-main-btop": [
+[
+3.5,
+"small"
+],
+[
+7.0,
+"small"
+],
+[
+4.3,
+"small"
+],
+[
+5.8,
+"small"
+]
+],
+"build-linux-amd64-main-cabal-install": [
+[
+11.6,
+"small"
+]
+],
+"build-linux-amd64-main-cairo": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-capnproto": [
+[
+11.8,
+"small"
+]
+],
+"build-linux-amd64-main-capstone": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-catatonit": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-catch2": [
+[
+6.8,
+"small"
+]
+],
+"build-linux-amd64-main-catdoc": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-cdparanoia": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-cfitsio": [
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-main-cgif": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-chrono-date": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-main-cjson": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-clinfo": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-clucene": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-cmark": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-main-cmark-gfm": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-coin-or-coinutils": [
+[
+6.4,
+"small"
+]
+],
+"build-linux-amd64-main-coin-or-data-sample": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-main-coin-or-osi": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-containers-common": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-main-corrosion": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-cppunit": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-cpputest": [
+[
+5.7,
+"small"
+]
+],
+"build-linux-amd64-main-cpuinfo": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-cups": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-dbus-c++": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-main-default-cursors": [
+[
+2.0,
+"small"
+]
+],
+"build-linux-amd64-main-desktop-file-utils": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-directx-headers": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-main-discount": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-djvulibre": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-dlpack": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-doctest": [
+[
+6.1,
+"small"
+]
+],
+"build-linux-amd64-main-dos2unix": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-double-conversion": [
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-main-dragonbox": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-dvd+rw-tools": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-dvgrab": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-editorconfig-core-c": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-egl-gbm": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-egl-wayland": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-egl-wayland2": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-egl-x11": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-eglexternalplatform": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-eigen": [
+[
+10.1,
+"small"
+]
+],
+"build-linux-amd64-main-elvish": [
+[
+6.2,
+"small"
+]
+],
+"build-linux-amd64-main-exempi": [
+[
+5.3,
+"small"
+]
+],
+"build-linux-amd64-main-exiftool": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-exiv2": [
+[
+9.0,
+"small"
+]
+],
+"build-linux-amd64-main-eza": [
+[
+4.9,
+"small"
+],
+[
+8.1,
+"small"
+],
+[
+4.4,
+"small"
+],
+[
+6.7,
+"small"
+]
+],
+"build-linux-amd64-main-faac": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-faad2": [
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-main-fast-float": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-fd": [
+[
+3.1,
+"small"
+],
+[
+6.8,
+"small"
+],
+[
+7.8,
+"small"
+],
+[
+6.8,
+"small"
+]
+],
+"build-linux-amd64-main-flatbuffers": [
+[
+8.1,
+"small"
+]
+],
+"build-linux-amd64-main-flite": [
+[
+5.5,
+"small"
+]
+],
+"build-linux-amd64-main-foma": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-adwaita-fonts": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-cantarell-fonts": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-gsfonts": [
+[
+2.1,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-noto-fonts": [
+[
+8.7,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-noto-fonts-cjk": [
+[
+5.7,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-noto-fonts-emoji": [
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-otf-stix": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-ttf-caladea": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-ttf-carlito": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-ttf-comfortaa": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-ttf-dejavu": [
+[
+2.2,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-ttf-droid": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-ttf-hack": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-ttf-liberation": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-ttf-nerd-fonts-symbols": [
+[
+4.3,
+"small"
+],
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-ttf-opensans": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-ttf-symbola": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-fonts-zeno": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-freeglut": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-freetds": [
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-main-frozen": [
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-main-fstrm": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-main-fwupd-efi": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-fzf": [
+[
+6.9,
+"small"
+],
+[
+6.5,
+"small"
+],
+[
+3.3,
+"small"
+],
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-main-galera": [
+[
+10.4,
+"small"
+]
+],
+"build-linux-amd64-main-gavl": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-main-gdk-pixbuf2": [
+[
+4.1,
+"small"
+],
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-gengetopt": [
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-main-ghc": [
+[
+59.4,
+"2xlarge"
+]
+],
+"build-linux-amd64-main-git-delta": [
+[
+27.2,
+"small"
+]
+],
+"build-linux-amd64-main-git-gh": [
+[
+9.4,
+"small"
+]
+],
+"build-linux-amd64-main-git-git-crypt": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-git-git-filter-repo": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-git-gitleaks": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-git-lfs": [
+[
+3.5,
+"small"
+],
+[
+6.6,
+"small"
+],
+[
+7.9,
+"small"
+],
+[
+7.5,
+"small"
+]
+],
+"build-linux-amd64-main-glab": [
+[
+10.6,
+"small"
+],
+[
+9.9,
+"small"
+],
+[
+6.7,
+"small"
+],
+[
+8.4,
+"small"
+]
+],
+"build-linux-amd64-main-glaze": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-glew": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-main-glfw": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-glm": [
+[
+6.2,
+"small"
+]
+],
+"build-linux-amd64-main-glpk": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-glu": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-adwaita-icon-theme": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-adwaita-icon-theme-legacy": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-gnome-app-list": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-gnome-autoar": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-gnome-menus": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-gom": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-gweather-locations": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-js140": [
+[
+10.1,
+"2xlarge"
+]
+],
+"build-linux-amd64-main-gnome-libcloudproviders": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-libgee": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-libgtop": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-libsigc-2.0": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-libsigc-3.0": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-mm-common": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-totem-pl-parser": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-yelp-tools": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-main-gnome-yelp-xsl": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-main-gnustep-make": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-go-md2man": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-gocryptfs": [
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-main-golangci-lint": [
+[
+4.7,
+"2xlarge"
+]
+],
+"build-linux-amd64-main-google-benchmark": [
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-main-graphene": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-graphite": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-graphviz": [
+[
+6.9,
+"small"
+],
+[
+7.1,
+"small"
+]
+],
+"build-linux-amd64-main-gsl": [
+[
+9.2,
+"small"
+]
+],
+"build-linux-amd64-main-gstreamer": [
+[
+6.6,
+"small"
+]
+],
+"build-linux-amd64-main-gstreamer-docs": [
+[
+5.3,
+"small"
+]
+],
+"build-linux-amd64-main-gts": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-gumbo-parser": [
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-main-hidapi": [
+[
+3.3,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-hiredis": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-main-hspell": [
+[
+5.6,
+"small"
+]
+],
+"build-linux-amd64-main-htop": [
+[
+1.9,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+2.9,
+"small"
+],
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-hunspell": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-main-hyperfine": [
+[
+4.8,
+"small"
+],
+[
+7.7,
+"small"
+],
+[
+6.2,
+"small"
+]
+],
+"build-linux-amd64-main-hyphen": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-i2c-tools": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-ijs": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-imath": [
+[
+15.7,
+"small"
+]
+],
+"build-linux-amd64-main-immer": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-iniparser": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-intel-gmmlib": [
+[
+5.9,
+"small"
+]
+],
+"build-linux-amd64-main-intel-media-driver": [
+[
+12.0,
+"xlarge"
+]
+],
+"build-linux-amd64-main-iptstate": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-iso-codes": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-jasper": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-jbig2dec": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-main-jq": [
+[
+6.5,
+"small"
+],
+[
+7.3,
+"small"
+],
+[
+6.7,
+"small"
+],
+[
+5.3,
+"small"
+]
+],
+"build-linux-amd64-main-judy": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-jujutsu": [
+[
+16.9,
+"2xlarge"
+]
+],
+"build-linux-amd64-main-jxrlib": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-kde-extra-cmake-modules": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-kde-plasma-wayland-protocols": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-main-kissfft": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-kyotocabinet": [
+[
+7.8,
+"small"
+]
+],
+"build-linux-amd64-main-l-smash": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-lager": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-lapack": [
+[
+18.6,
+"small"
+]
+],
+"build-linux-amd64-main-lazygit": [
+[
+7.8,
+"small"
+],
+[
+7.4,
+"small"
+],
+[
+4.5,
+"small"
+],
+[
+6.7,
+"small"
+]
+],
+"build-linux-amd64-main-lensfun": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-leptonica": [
+[
+6.9,
+"small"
+]
+],
+"build-linux-amd64-main-lhasa": [
+[
+5.3,
+"small"
+]
+],
+"build-linux-amd64-main-lib2geom": [
+[
+7.3,
+"small"
+]
+],
+"build-linux-amd64-main-libaccounts-glib": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-libasyncns": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-libatomic_ops": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-libb2": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-libbytesize": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-libcaca": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-libcddb": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-main-libcdio": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-libcdio-paranoia": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-libcec": [
+[
+5.6,
+"small"
+]
+],
+"build-linux-amd64-main-libcerf": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-main-libclc": [
+[
+6.0,
+"small"
+]
+],
+"build-linux-amd64-main-libcmis": [
+[
+8.6,
+"small"
+]
+],
+"build-linux-amd64-main-libcue": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-libdc1394": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-main-libdca": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-libdecor": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-libdicom": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-libdisplay-info": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-libdmtx": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-libdv": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-main-libdvbpsi": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-libebml": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-libebur128": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-libeot": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-main-libepoxy": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-libetebase": [
+[
+6.7,
+"small"
+]
+],
+"build-linux-amd64-main-libev": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-libevdev": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-main-libexif": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-main-libexttextcat": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-main-libfakekey": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-libfbclient": [
+[
+5.3,
+"2xlarge"
+]
+],
+"build-linux-amd64-main-libfreeaptx": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-libfyaml": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-main-libglib-testing": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-libglvnd": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-main-libgme": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-libgoom2": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-main-libgsf": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-libhangul": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-main-libid3tag": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-libidn": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-libieee1284": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-libimagequant": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-libimobiledevice-glue": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-libiptcdata": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-libixion": [
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-main-libjuice": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-libkate": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-liblangtag": [
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-main-liblc3": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-libldac": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-liblqr": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-libltc": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-liblzf": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-libmad": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-libmatroska": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-libmediainfo": [
+[
+17.1,
+"small"
+]
+],
+"build-linux-amd64-main-libmicrodns": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-libmms": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-main-libmng": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-libmpcdec": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-libmpeg2": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-main-libmusicbrainz5": [
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-main-libmysofa": [
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-main-libnfs": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-libnotify": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-libntlm": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-main-libnumbertext": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-liboauth": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-libolm": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-libopusenc": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-libotf": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-libpaper": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-libphonenumber": [
+[
+7.8,
+"small"
+]
+],
+"build-linux-amd64-main-libpinyin": [
+[
+7.9,
+"small"
+]
+],
+"build-linux-amd64-main-libplist": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-libqalculate": [
+[
+8.6,
+"small"
+]
+],
+"build-linux-amd64-main-libqb": [
+[
+8.3,
+"small"
+]
+],
+"build-linux-amd64-main-libraqm": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-libraw": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-libreplaygain": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-librevenge": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-librice": [
+[
+13.8,
+"small"
+]
+],
+"build-linux-amd64-main-librsync": [
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-main-libsass": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-libshout": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-libsixel": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-libspiro": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-main-libsrtp": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-libtatsu": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-libtiger": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-libtomcrypt": [
+[
+6.1,
+"small"
+]
+],
+"build-linux-amd64-main-libtommath": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-libtsm": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-libultrahdr": [
+[
+6.2,
+"small"
+]
+],
+"build-linux-amd64-main-libupnp": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-libusb-compat": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-libva-utils": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-libvoikko": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-libwmf": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-libxmlb": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-libyuv": [
+[
+11.6,
+"small"
+]
+],
+"build-linux-amd64-main-libzen": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-libzip": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-litehtml": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-live-media": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-lp_solve": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-lrzip": [
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-main-lrzsz": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-lsb-release": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-lua54": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-luarocks": [
+[
+1.4,
+"small"
+],
+[
+4.8,
+"small"
+],
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-lzop": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-m17n-db": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-mailcap": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-matio": [
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-main-mbedtls3": [
+[
+7.3,
+"small"
+]
+],
+"build-linux-amd64-main-mcelog": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-md4c": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-main-mdds": [
+[
+17.5,
+"small"
+]
+],
+"build-linux-amd64-main-mesa": [
+[
+13.8,
+"xlarge"
+]
+],
+"build-linux-amd64-main-mesa-utils": [
+[
+5.3,
+"small"
+]
+],
+"build-linux-amd64-main-microsoft-gsl": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-minicom": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-miniz": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-minizip-ng": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-mjpegtools": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-mold": [
+[
+5.2,
+"2xlarge"
+]
+],
+"build-linux-amd64-main-most": [
+[
+1.7,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+2.5,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-mpage": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-mtdev": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-mujs": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-mythes": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-mythes-en": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-nauty": [
+[
+5.9,
+"small"
+]
+],
+"build-linux-amd64-main-neon": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-neovim": [
+[
+5.9,
+"small"
+],
+[
+5.5,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+5.6,
+"small"
+]
+],
+"build-linux-amd64-main-net-snmp": [
+[
+6.5,
+"small"
+]
+],
+"build-linux-amd64-main-netavark": [
+[
+15.5,
+"small"
+]
+],
+"build-linux-amd64-main-nss-mdns": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-numen": [
+[
+6.6,
+"small"
+]
+],
+"build-linux-amd64-main-nuspell": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-oath-toolkit": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-onetbb": [
+[
+7.7,
+"2xlarge"
+]
+],
+"build-linux-amd64-main-openblas": [
+[
+31.8,
+"small"
+]
+],
+"build-linux-amd64-main-opencc": [
+[
+6.0,
+"small"
+]
+],
+"build-linux-amd64-main-openfec": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-openfst": [
+[
+50.4,
+"small"
+]
+],
+"build-linux-amd64-main-openh264": [
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-main-openjph": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-openpace": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-openpgm": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-openresolv": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-openslide": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-openxr": [
+[
+9.0,
+"medium"
+]
+],
+"build-linux-amd64-main-opusfile": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-pacrunner": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-pandoc": [
+[
+15.0,
+"2xlarge"
+]
+],
+"build-linux-amd64-main-pango": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-paps": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-par2cmdline": [
+[
+6.4,
+"small"
+]
+],
+"build-linux-amd64-main-pass": [
+[
+1.4,
+"small"
+],
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-main-passt": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-pdfio": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-pegtl": [
+[
+8.5,
+"small"
+]
+],
+"build-linux-amd64-main-perl-appconfig": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-main-perl-dbd-mariadb": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-perl-dbi": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-perl-path-tiny": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-perl-template-toolkit": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-main-pinfo": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-pkcs11-helper": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-plog": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-plutosvg": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-plutovg": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-pnpm": [
+[
+34.5,
+"large"
+],
+[
+28.8,
+"large"
+],
+[
+23.0,
+"large"
+],
+[
+43.2,
+"large"
+]
+],
+"build-linux-amd64-main-poppler-data": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-potrace": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-pps-tools": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-protobuf": [
+[
+23.0,
+"small"
+]
+],
+"build-linux-amd64-main-protobuf-c": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-publicsuffix-list": [
+[
+2.0,
+"small"
+]
+],
+"build-linux-amd64-main-pugixml": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-pv": [
+[
+5.8,
+"small"
+],
+[
+5.5,
+"small"
+]
+],
+"build-linux-amd64-main-pystring": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-python-aaf2": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-python-accessible-pygments": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-python-aiohappyeyeballs": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-appdirs": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-argcomplete": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-main-python-argparse-manpage": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-python-beautifulsoup4": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-main-python-breathe": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-main-python-chardet": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-python-cssselect": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-main-python-dasbus": [
+[
+6.7,
+"small"
+]
+],
+"build-linux-amd64-main-python-dbus-deviation": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-main-python-dbus-python": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-defusedxml": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-python-diagnostic": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-python-distro": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-python-expandvars": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-python-feedgen": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-python-fido2": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-main-python-filelock": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-python-frozenlist": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-main-python-furo": [
+[
+3.9,
+"small"
+]
+],
+"build-linux-amd64-main-python-hotdoc": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-html5lib": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-python-jaraco.classes": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-python-jeepney": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-python-kdl-py": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-keyring": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-python-libevdev": [
+[
+2.1,
+"small"
+]
+],
+"build-linux-amd64-main-python-linux-procfs": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-python-mallard-ducktype": [
+[
+2.1,
+"small"
+]
+],
+"build-linux-amd64-main-python-ml-dtypes": [
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-main-python-msgpack": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-python-multidict": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-python-mutagen": [
+[
+5.1,
+"small"
+]
+],
+"build-linux-amd64-main-python-nanobind": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-main-python-networkx": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-nftables": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-python-nihtest": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-python-nodeenv": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-python-numpy": [
+[
+17.9,
+"small"
+]
+],
+"build-linux-amd64-main-python-pkgconfig": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-python-propcache": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-python-protobuf": [
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-main-python-proton-vpn-local-agent": [
+[
+10.8,
+"small"
+]
+],
+"build-linux-amd64-main-python-pybind11": [
+[
+12.2,
+"small"
+]
+],
+"build-linux-amd64-main-python-pycairo": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-python-pycryptodomex": [
+[
+5.2,
+"small"
+]
+],
+"build-linux-amd64-main-python-pydata-sphinx-theme": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-main-python-pygdbmi": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-pygobject": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-python-pyinotify": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-pynacl": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-main-python-pyopenssl": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-pyparsing": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-python-pyqt-builder": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-python-pyqt5-sip": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-main-python-pyqt6-sip": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-python-pysol-cards": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-pytest-expect": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-python-python-dateutil": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-python-python-dbusmock": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-python-pyudev": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-python-pyxattr": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-python-railroad-diagrams": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-python-rich": [
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-schema": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-python-scikit-build-core": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-main-python-scour": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-secretstorage": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-main-python-sentry-sdk": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-python-setproctitle": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-python-sip": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-soupsieve": [
+[
+2.3,
+"small"
+]
+],
+"build-linux-amd64-main-python-sphinx-basic-ng": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-python-sphinx-hawkmoth": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-python-sphinx-lv2-theme": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-python-sphinx-theme-builder": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-main-python-sphinxext-opengraph": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-python-srt": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-python-strictyaml": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-main-python-structlog": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-tinycss2": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-python-toposort": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-python-tornado": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-main-python-tqdm": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-python-u-msgpack-python": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-python-webencodings": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-python-websockets": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-python-wheezy.template": [
+[
+5.0,
+"small"
+]
+],
+"build-linux-amd64-main-python-zstandard": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-main-qoi": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-main-qpdf": [
+[
+12.1,
+"small"
+]
+],
+"build-linux-amd64-main-qrcodegen": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-ragel": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-range-v3": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-raptor": [
+[
+5.8,
+"small"
+]
+],
+"build-linux-amd64-main-rasqal": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-re2": [
+[
+6.4,
+"small"
+]
+],
+"build-linux-amd64-main-recastnavigation": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-rinutils": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-ripgrep": [
+[
+3.6,
+"small"
+],
+[
+8.0,
+"small"
+],
+[
+9.0,
+"small"
+],
+[
+7.4,
+"small"
+]
+],
+"build-linux-amd64-main-rnnoise": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-robin-map": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-rtmpdump": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-rust-cargo-audit": [
+[
+10.3,
+"small"
+],
+[
+14.3,
+"small"
+],
+[
+17.1,
+"small"
+]
+],
+"build-linux-amd64-main-rust-cargo-deny": [
+[
+6.6,
+"small"
+],
+[
+10.1,
+"small"
+],
+[
+9.0,
+"small"
+]
+],
+"build-linux-amd64-main-rust-cargo-edit": [
+[
+6.7,
+"small"
+],
+[
+6.3,
+"small"
+],
+[
+9.2,
+"small"
+]
+],
+"build-linux-amd64-main-rust-cargo-machete": [
+[
+4.8,
+"small"
+],
+[
+8.7,
+"small"
+],
+[
+7.4,
+"small"
+]
+],
+"build-linux-amd64-main-rust-cbindgen": [
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-main-rust-mdbook": [
+[
+11.5,
+"small"
+]
+],
+"build-linux-amd64-main-rust-rust-analyzer": [
+[
+13.9,
+"large"
+],
+[
+12.5,
+"large"
+],
+[
+13.3,
+"large"
+],
+[
+19.9,
+"large"
+]
+],
+"build-linux-amd64-main-rust-rustup": [
+[
+8.9,
+"small"
+],
+[
+9.4,
+"small"
+],
+[
+12.1,
+"small"
+]
+],
+"build-linux-amd64-main-rust-wasm-bindgen": [
+[
+11.4,
+"small"
+]
+],
+"build-linux-amd64-main-rust-wasm-component-ld": [
+[
+8.4,
+"small"
+]
+],
+"build-linux-amd64-main-rust-wasm-pkg-tools": [
+[
+16.3,
+"small"
+]
+],
+"build-linux-amd64-main-rust-wit-bindgen": [
+[
+13.5,
+"small"
+]
+],
+"build-linux-amd64-main-safeint": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-sassc": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-sbc": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-screen": [
+[
+3.1,
+"small"
+],
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-sdbus-cpp": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-main-shader-slang": [
+[
+6.4,
+"2xlarge"
+]
+],
+"build-linux-amd64-main-shapelib": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-shared-mime-info": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-main-simde": [
+[
+24.8,
+"small"
+]
+],
+"build-linux-amd64-main-simdjson": [
+[
+16.7,
+"small"
+]
+],
+"build-linux-amd64-main-simdutf": [
+[
+12.3,
+"small"
+]
+],
+"build-linux-amd64-main-snowball": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-main-socat": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-soundtouch": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-spandsp": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-spice-protocol": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-spirv-llvm-translator": [
+[
+11.4,
+"small"
+]
+],
+"build-linux-amd64-main-sshpass": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-main-starship": [
+[
+9.5,
+"small"
+],
+[
+15.4,
+"small"
+],
+[
+15.4,
+"small"
+],
+[
+15.9,
+"small"
+]
+],
+"build-linux-amd64-main-startup-notification": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-strace": [
+[
+4.5,
+"2xlarge"
+]
+],
+"build-linux-amd64-main-suitesparse": [
+[
+6.4,
+"2xlarge"
+]
+],
+"build-linux-amd64-main-svt-jpeg-xs": [
+[
+5.5,
+"small"
+]
+],
+"build-linux-amd64-main-symlinks": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-main-taglib": [
+[
+7.7,
+"small"
+]
+],
+"build-linux-amd64-main-talloc": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-tdb": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-tesseract-data": [
+[
+5.6,
+"small"
+]
+],
+"build-linux-amd64-main-time": [
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-tinyxml2": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-tmux": [
+[
+2.4,
+"small"
+],
+[
+5.9,
+"small"
+],
+[
+3.2,
+"small"
+]
+],
+"build-linux-amd64-main-traceroute": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-trash-cli": [
+[
+1.5,
+"small"
+],
+[
+2.5,
+"small"
+],
+[
+5.2,
+"small"
+],
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-tree": [
+[
+5.1,
+"small"
+],
+[
+6.9,
+"small"
+],
+[
+5.8,
+"small"
+],
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-tslib": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-typescript": [
+[
+11.0,
+"small"
+]
+],
+"build-linux-amd64-main-ufw": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-unicode-character-database": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-unicode-cldr": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-unicode-emoji": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-unifdef": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-unittest-cpp": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-universal-ctags": [
+[
+5.8,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-unzip": [
+[
+1.6,
+"small"
+],
+[
+5.6,
+"small"
+]
+],
+"build-linux-amd64-main-uriparser": [
+[
+4.2,
+"small"
+]
+],
+"build-linux-amd64-main-usbredir": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-usrsctp": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-utfcpp": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-uthash": [
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-main-vcdimager": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-virglrenderer": [
+[
+6.4,
+"small"
+]
+],
+"build-linux-amd64-main-voikko-fi": [
+[
+3.3,
+"small"
+]
+],
+"build-linux-amd64-main-volk": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-vpl-gpu-rt": [
+[
+17.0,
+"small"
+]
+],
+"build-linux-amd64-main-vpnc": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-vulkan-tools": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-wasi-compiler-rt": [
+[
+6.6,
+"small"
+]
+],
+"build-linux-amd64-main-wasi-libc": [
+[
+6.7,
+"small"
+]
+],
+"build-linux-amd64-main-wavpack": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-wayland-utils": [
+[
+4.5,
+"small"
+]
+],
+"build-linux-amd64-main-webrtc-audio-processing-1": [
+[
+5.3,
+"small"
+]
+],
+"build-linux-amd64-main-websocketpp": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-whois": [
+[
+1.6,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-wildmidi": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-wl-clipboard": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-woff2": [
+[
+4.8,
+"small"
+]
+],
+"build-linux-amd64-main-words": [
+[
+4.7,
+"small"
+]
+],
+"build-linux-amd64-main-xapian-core": [
+[
+16.4,
+"small"
+]
+],
+"build-linux-amd64-main-xcb-imdkit": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-main-xdg-dbus-proxy": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-xdg-utils": [
+[
+3.0,
+"small"
+]
+],
+"build-linux-amd64-main-xdg-utils-cxx": [
+[
+3.6,
+"small"
+]
+],
+"build-linux-amd64-main-xl2tpd": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-xmltoman": [
+[
+2.5,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-imake": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-libxcvt": [
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-libxfont2": [
+[
+2.7,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-libxpresent": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-setxkbmap": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-x11-ssh-askpass": [
+[
+4.4,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-xdpyinfo": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-xev": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-xhost": [
+[
+4.0,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-xinput": [
+[
+3.4,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-xkbcomp": [
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-xmessage": [
+[
+4.1,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-xmodmap": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-xprop": [
+[
+2.8,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-xrandr": [
+[
+3.8,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-xrdb": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-xsettingsd": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-main-xorg-xvfb": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-main-xsimd": [
+[
+4.6,
+"small"
+]
+],
+"build-linux-amd64-main-yaml-cpp": [
+[
+6.0,
+"small"
+]
+],
+"build-linux-amd64-main-yoga": [
+[
+7.6,
+"small"
+]
+],
+"build-linux-amd64-main-yt-dlp": [
+[
+6.9,
+"small"
+]
+],
+"build-linux-amd64-main-yyjson": [
+[
+6.0,
+"small"
+]
+],
+"build-linux-amd64-main-zellij": [
+[
+16.6,
+"large"
+],
+[
+20.0,
+"large"
+],
+[
+19.5,
+"large"
+],
+[
+20.2,
+"large"
+]
+],
+"build-linux-amd64-main-zint": [
+[
+3.7,
+"small"
+]
+],
+"build-linux-amd64-main-zip": [
+[
+1.7,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+3.1,
+"small"
+]
+],
+"build-linux-amd64-main-zix": [
+[
+4.9,
+"small"
+]
+],
+"build-linux-amd64-main-zoxide": [
+[
+6.5,
+"small"
+],
+[
+6.8,
+"small"
+],
+[
+7.3,
+"small"
+],
+[
+5.8,
+"small"
+]
+],
+"build-linux-amd64-main-zsh": [
+[
+5.3,
+"small"
+],
+[
+7.8,
+"small"
+],
+[
+5.1,
+"small"
+],
+[
+5.8,
+"small"
+]
+],
+"build-linux-amd64-main-zug": [
+[
+2.9,
+"small"
+]
+],
+"build-linux-amd64-main-zvbi": [
+[
+4.3,
+"small"
+]
+],
+"build-linux-amd64-main-zxcvbn-c": [
+[
+3.5,
+"small"
+]
+],
+"build-linux-amd64-main-zxing-cpp": [
+[
+7.3,
+"small"
+]
+],
+"build-linux-amd64-zillowe-distro-check": [
+[
+2.3,
+"small"
+],
+[
+2.6,
+"small"
+],
+[
+2.4,
+"small"
+],
+[
+2.1,
+"small"
+]
+],
+"build-linux-amd64-zillowe-gct": [
+[
+1.5,
+"small"
+],
+[
+2.1,
+"small"
+],
+[
+6.3,
+"small"
+],
+[
+5.4,
+"small"
+]
+],
+"build-linux-amd64-zillowe-hello": [
+[
+1.2,
+"small"
+],
+[
+0.8,
+"small"
+],
+[
+2.9,
+"small"
+],
+[
+7.5,
+"small"
+]
+],
+"build-linux-amd64-zillowe-lct": [
+[
+0.9,
+"small"
+],
+[
+1.3,
+"small"
+],
+[
+5.3,
+"small"
+],
+[
+6.4,
+"small"
+]
+],
+"build-linux-amd64-zillowe-mkparlex": [
+[
+2.4,
+"small"
+],
+[
+2.6,
+"small"
+],
+[
+2.8,
+"small"
+],
+[
+2.4,
+"small"
+]
+],
+"build-linux-amd64-zillowe-rust": [
+[
+1.2,
+"small"
+]
+],
+"build-linux-amd64-zillowe-zbsdiff": [
+[
+1.8,
+"small"
+],
+[
+6.1,
+"small"
+],
+[
+6.0,
+"small"
+],
+[
+5.7,
+"small"
+]
+],
+"build-linux-amd64-zillowe-zeno": [
+[
+6.1,
+"small"
+],
+[
+4.9,
+"small"
+],
+[
+2.7,
+"small"
+],
+[
+2.6,
+"small"
+]
+],
+"build-linux-amd64-zillowe-zfvm": [
+[
+1.3,
+"small"
+],
+[
+5.6,
+"small"
+],
+[
+5.4,
+"small"
+],
+[
+5.8,
+"small"
+]
+],
+"build-linux-amd64-zillowe-zls": [
+[
+1.3,
+"small"
+],
+[
+1.1,
+"small"
+],
+[
+1.0,
+"small"
+]
+],
+"build-linux-amd64-zillowe-zoko": [
+[
+2.2,
+"small"
+],
+[
+2.4,
+"small"
+],
+[
+1.4,
+"small"
+]
+],
+"build-linux-amd64-zillowe-zsm": [
+[
+1.3,
+"small"
+],
+[
+1.1,
+"small"
+],
+[
+3.0,
+"small"
+],
+[
+7.2,
+"small"
+]
+],
+"build-linux-amd64-zillowe-zync": [
+[
+3.5,
+"small"
+],
+[
+8.3,
+"small"
+],
+[
+8.1,
+"small"
+],
+[
+7.7,
+"small"
+]
+]
+}

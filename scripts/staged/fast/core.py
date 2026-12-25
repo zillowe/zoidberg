@@ -1,0 +1,460 @@
+"""What plan.py and simulate.py share: git plumbing, the replay of the staged
+commits, reading recipes with `zoi package inspect`, and the job graph.
+
+Nothing here builds, pushes or talks to CI.
+"""
+
+import concurrent.futures
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PLATFORM = "linux-amd64"
+BASE_PACKAGE = "@core/base:dev"  # zoi package build --pure's --root-package
+
+
+def say(*words):
+    print(*words, file=sys.stderr, flush=True)
+
+
+def git(*args, data=None, env=None, check=True, raw=False):
+    p = subprocess.run(
+        ["git", *args],
+        input=data,
+        capture_output=True,
+        env={**os.environ, **(env or {})},
+    )
+    if check and p.returncode:
+        sys.exit(f"git {' '.join(args)}: {p.stderr.decode()}")
+    if not check:
+        return p
+    return p.stdout if raw else p.stdout.decode().rstrip("\n")
+
+
+def tree(ref):
+    """{path: (mode, blob)} of a commit."""
+    out = {}
+    for line in git("ls-tree", "-r", "-z", ref).split("\0"):
+        if line:
+            meta, path = line.split("\t", 1)
+            mode, _, blob = meta.split()
+            out[path] = (mode, blob)
+    return out
+
+
+# ── Replaying the staged commits (the rules of push-next.sh) ──
+
+
+def staged_commits(main, staged):
+    base = git("merge-base", staged, main)
+    commits = git("rev-list", "--reverse", f"{base}..{staged}").split()
+    subjects = [git("log", "-1", "--format=%s", c) for c in commits]
+    return base, commits, subjects
+
+
+def pushed(main, base, subjects):
+    """How many staged commits are on main (the last one found by subject)."""
+    there = set(git("log", "--format=%s", f"{base}..{main}").split("\n"))
+    return max((i + 1 for i, s in enumerate(subjects) if s in there), default=0)
+
+
+def read_moves(text):
+    return [(d, int(n)) for d, n in (l.split() for l in text.splitlines() if l.strip())]
+
+
+class Replay:
+    """Replays staged commits on a tree as push-next.sh does: a path only the
+    stage changed is taken, one both sides changed is merged, main winning."""
+
+    def __init__(self, main, moves):
+        self.files = tree(main)
+        self.moves = moves
+        self.notes = []
+
+    def blob(self, sha):
+        return git("cat-file", "blob", sha, raw=True)
+
+    def merge(self, base, ours, theirs):
+        with tempfile.TemporaryDirectory(prefix="zb-merge-") as d:
+            for name, sha in (("m", ours), ("b", base), ("t", theirs)):
+                Path(d, name).write_bytes(self.blob(sha))
+            p = subprocess.run(
+                ["git", "merge-file", "-p", "--ours", f"{d}/m", f"{d}/b", f"{d}/t"],
+                capture_output=True,
+            )
+            if p.returncode > 127:
+                sys.exit(f"git merge-file: {p.stderr.decode()}")
+        return git("hash-object", "-w", "--stdin", data=p.stdout)
+
+    def apply(self, commit, number, only=None):
+        """`only`: a predicate on paths (the trial takes a few recipes)."""
+        before, after = tree(f"{commit}^"), tree(commit)
+        old = dict(self.files)
+        files = self.files
+        for path in sorted(before.keys() | after.keys()):
+            b, t = before.get(path), after.get(path)
+            if b == t or (only and not only(path)):
+                continue
+            m = old.get(path)
+            if m == t:
+                continue
+            if m == b:
+                if t is None:
+                    files.pop(path, None)
+                else:
+                    files[path] = t
+            elif b is None or m is None or t is None or m[0] != t[0]:
+                self.notes.append(f"{number}: {path}: kept main's")
+            else:
+                files[path] = (m[0], self.merge(b[1], m[1], t[1]))
+                self.notes.append(f"{number}: {path}: merged with main's changes")
+        for directory, at in self.moves if only is None else []:
+            source = old if number < at else after if number == at else None
+            if source is not None:
+                inside = directory + "/"
+                for path in [p for p in files if p.startswith(inside)]:
+                    del files[path]
+                files.update({p: v for p, v in source.items() if p.startswith(inside)})
+        return files
+
+    def write_tree(self):
+        with tempfile.TemporaryDirectory(prefix="zb-index-") as d:
+            env = {"GIT_INDEX_FILE": f"{d}/index"}
+            data = "".join(f"{m} {b}\t{p}\0" for p, (m, b) in self.files.items())
+            git("update-index", "-z", "--index-info", data=data.encode(), env=env)
+            return git("write-tree", env=env)
+
+
+# ── Fixes for staged recipes (--patches DIR) ──
+
+
+class Patches:
+    """Applies every *.patch of a directory to the staged content: each to the
+    first stage that touches its package and that it fits. Nothing is fuzzy and
+    nothing is left out silently: `finish` exits unless each one is in the
+    result (or was on main already)."""
+
+    def __init__(self, directory, head):
+        self.pending, self.placed = [], []
+        self.why = {}
+        files = sorted(p for p in Path(directory).iterdir() if not p.name.startswith((".", "README")))
+        odd = [p.name for p in files if p.suffix != ".patch"]
+        if odd:
+            sys.exit(f"{directory}: not a .patch: {odd}")
+        for file in files:
+            file = file.resolve()
+            listed = git("apply", "--numstat", "-z", str(file), check=False)
+            paths = [l.split("\t", 2)[2] for l in listed.stdout.decode().split("\0") if l.count("\t") >= 2]
+            if listed.returncode or not paths:
+                sys.exit(f"{file}: not a patch git can read: {listed.stderr.decode().strip()}")
+            groups = {}
+            for path in paths:
+                # A package's files can be in directories below its recipe.
+                groups.setdefault("/".join(path.split("/")[:-1]), []).append(path)
+            tops = [d for d, ps in groups.items() if any(is_recipe(x) for x in ps)]
+            for d in list(groups):
+                top = max((t for t in tops if d.startswith(t + "/")), key=len, default=None)
+                if top:
+                    groups[top] += groups.pop(d)
+            for d, ps in sorted(groups.items()):
+                if not d or d.split("/")[0] not in ("core", "main", "extra", "zillowe"):
+                    sys.exit(f"{file.name}: {ps[0]} is not in a package")
+                part = {"file": file, "dir": d, "paths": ps, "name": f"{file.name} ({d})"}
+                if self.run(tree(head), part, "--reverse") is not None:
+                    say(f"  {part['name']}: on main already")
+                else:
+                    self.pending.append(part)
+
+    def run(self, files, part, *options):
+        """The files with the part applied, or None (and self.why)."""
+        with tempfile.TemporaryDirectory(prefix="zb-patch-") as d:
+            env = {"GIT_INDEX_FILE": f"{d}/index"}
+            here = {p: v for p, v in files.items() if p.startswith(part["dir"] + "/")}
+            data = "".join(f"{m} {b}\t{p}\0" for p, (m, b) in here.items())
+            git("update-index", "-z", "--index-info", data=data.encode(), env=env)
+            include = [f"--include={p}" for p in part["paths"]]
+            p = git("apply", "--cached", *options, *include, str(part["file"]), env=env, check=False)
+            if p.returncode:
+                self.why[part["name"]] = p.stderr.decode().strip()
+                return None
+            out = {}
+            for line in git("ls-files", "-s", "-z", env=env).split("\0"):
+                if line:
+                    meta, path = line.split("\t", 1)
+                    out[path] = tuple(meta.split()[:2])
+        return {**{p: v for p, v in files.items() if p not in here}, **out}
+
+    def apply(self, replay, before, number):
+        """After stage `number` was applied to `before`."""
+        for part in list(self.pending):
+            inside = part["dir"] + "/"
+            keys = {p for p in before.keys() | replay.files.keys() if p.startswith(inside)}
+            if all(before.get(p) == replay.files.get(p) for p in keys):
+                continue
+            result = self.run(replay.files, part)
+            if result is None:
+                continue
+            replay.files.clear()
+            replay.files.update(result)
+            self.pending.remove(part)
+            self.placed.append(part)
+            say(f"  {part['name']}: in staged commit {number}")
+
+    def finish(self, files, only=None):
+        bad = []
+        for part in self.pending:
+            if only and not only(part["dir"] + "/"):
+                continue
+            why = self.why.get(part["name"], "")
+            bad.append(f"{part['name']}: fits no stage that is left. {why}")
+        for part in self.placed:
+            if self.run(files, part, "--reverse") is None:
+                bad.append(f"{part['name']}: a later stage undid it. {self.why.get(part['name'], '')}")
+        if bad:
+            sys.exit("PATCHES NOT APPLIED:\n  " + "\n  ".join(bad))
+
+
+# ── Recipes ──
+
+
+def is_recipe(path):
+    return path.endswith(".pkg.lua") and not path.startswith(".")
+
+
+class Recipes:
+    """`zoi package inspect --json` of recipes at given trees, cached by content.
+
+    zoi runs offline, as the calling user, with a throw-away HOME.
+    """
+
+    def __init__(self, cache):
+        if os.getuid() == 0:
+            sys.exit("not as root: recipes are evaluated by zoi")
+        self.cache = Path(cache)
+        self.cache.mkdir(parents=True, exist_ok=True)
+        self.dir = Path(tempfile.mkdtemp(prefix="zb-inspect-", dir=os.environ.get("TMPDIR")))
+        (self.dir / "home").mkdir()
+        self.at = {}
+        self.zoi = shutil.which("zoi") or sys.exit("zoi is not installed")
+        self.seen = {}
+
+    def close(self):
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def checkout(self, files):
+        """Makes the scratch tree hold what recipes read: themselves, the files
+        next to them and lua-utils."""
+        want = {p: v for p, v in files.items() if p.split("/")[0] not in ("index", ".gitlab")}
+        root = self.dir / "tree"
+        for p in self.at.keys() - want.keys():
+            (root / p).unlink(missing_ok=True)
+        new = [p for p, v in want.items() if self.at.get(p) != v]
+        if new:
+            with tempfile.TemporaryDirectory(prefix="zb-index-") as d:
+                env = {"GIT_INDEX_FILE": f"{d}/index"}
+                data = "".join(f"{want[p][0]} {want[p][1]}\t{p}\0" for p in new)
+                git("update-index", "-z", "--index-info", data=data.encode(), env=env)
+                git("checkout-index", "-a", "-f", f"--prefix={root}/", env=env)
+        self.at = want
+
+    def inspect(self, path):
+        env = {
+            "PATH": "/usr/bin:/bin",
+            "HOME": str(self.dir / "home"),
+            "LANG": "C.UTF-8",
+        }
+        p = subprocess.run(
+            [self.zoi, "package", "inspect", path, "--json", "--offline", "--platform", PLATFORM],
+            capture_output=True,
+            cwd=self.dir / "tree",
+            env=env,
+            timeout=60,
+        )
+        try:
+            return json.loads(p.stdout)
+        except ValueError:
+            return {"error": (p.stderr or p.stdout).decode()[-400:]}
+
+    def load(self, files, paths):
+        """{path: package} for `paths` in the tree `files`."""
+        shared = sorted((p, v[1]) for p, v in files.items() if p.startswith("lua-utils/"))
+        salt = hashlib.sha256(repr(shared).encode()).hexdigest()[:16]
+        out, todo = {}, []
+        for p in paths:
+            key = hashlib.sha256(f"2 {salt} {p} {files[p][1]}".encode()).hexdigest()
+            if key in self.seen:
+                out[p] = self.seen[key]
+                continue
+            f = self.cache / key[:2] / f"{key}.json"
+            if f.exists():
+                out[p] = self.seen[key] = json.loads(f.read_text())
+            else:
+                todo.append((p, key, f))
+        if todo:
+            self.checkout(files)
+            with concurrent.futures.ThreadPoolExecutor(8) as pool:
+                for (p, key, f), pkg in zip(todo, pool.map(lambda t: self.inspect(t[0]), todo)):
+                    out[p] = self.seen[key] = pkg
+                    if "error" not in pkg:
+                        f.parent.mkdir(exist_ok=True)
+                        f.write_text(json.dumps(pkg))
+        return out
+
+
+def full_version(pkg, version=None):
+    epoch = pkg.get("epoch") or 0
+    version = version or pkg.get("version") or default_channel(pkg)
+    return (f"{epoch}_" if epoch > 0 else "") + f"{version}-{pkg.get('revision') or '1'}"
+
+
+def default_channel(pkg):
+    versions = pkg.get("versions") or {}
+    return versions.get("stable") or next(iter(versions.values()), None)
+
+
+def package_id(pkg):
+    """The name the package's archives are uploaded under."""
+    return ".".join(filter(None, [(pkg.get("repo") or "").replace("/", "."), pkg["name"]]))
+
+
+def ref_of(pkg):
+    return f"{pkg['repo']}/{pkg['name']}"
+
+
+def job_name(pkg):
+    return f"build-{PLATFORM}-{pkg['repo']}-{pkg['name']}".replace("/", "-")
+
+
+DEP = re.compile(r"^(?:zoi:)?(?:#[^@]*)?@(?P<ref>[^:@<>=~^ ]+)(?::(?P<sub>[^@<>=~^ ]+))?")
+
+
+def parse_dep(text):
+    """('core/zlib', 'dev' or None) of a dependency string; None if not Zoi's."""
+    m = DEP.match(text.strip())
+    return (m["ref"], m["sub"]) if m else None
+
+
+def group_deps(group, sub=None, unknown=None):
+    """Every dependency a group can bring in: the required ones, every choice
+    of its options and what it recommends. More than an install takes, never
+    less; optional ones are never installed by a build."""
+    if not group:
+        return []
+    if isinstance(group, list):
+        return group
+    out = list(group.get("required") or [])
+    for option in group.get("options") or []:
+        out += option.get("depends") or []
+    out += group.get("recommends") or []
+    if sub:
+        out += group_deps((group.get("sub_packages") or {}).get(sub))
+    return out
+
+
+def flatten(deps):
+    """Dependency strings may hold alternatives: `a or b`, `a if b`."""
+    for text in deps:
+        for part in re.split(r"\s+(?:or|and|if|unless|else|with)\s+|[()|]", text):
+            if part.strip():
+                yield part.strip()
+
+
+def runtime_deps(pkg, sub):
+    group = (pkg.get("dependencies") or {}).get("runtime")
+    subs = [sub] if sub else (pkg.get("main_subs") or (["main"] if pkg.get("sub_packages") else [None]))
+    out = set()
+    for s in subs:
+        out.update(d for d in map(parse_dep, flatten(group_deps(group, s))) if d)
+    return out
+
+
+def build_deps(pkg):
+    """What a `--pure --test` build installs: every build type's build
+    dependencies and the test dependencies of every sub-package."""
+    deps = pkg.get("dependencies") or {}
+    out = []
+    build = deps.get("build")
+    if isinstance(build, dict) and "types" in build:
+        groups = list(build["types"].values())
+    elif isinstance(build, list) and build and isinstance(build[0], dict):
+        groups = [b.get("packages") for b in build]
+    else:
+        groups = [build]
+    groups.append(deps.get("test"))
+    for g in groups:
+        out += group_deps(g)
+        if isinstance(g, dict):
+            for s in g.get("sub_packages") or {}:
+                out += group_deps(g["sub_packages"][s])
+    return {d for d in map(parse_dep, flatten(out)) if d}
+
+
+class View:
+    """The recipes of one tree by name, to follow dependencies in."""
+
+    def __init__(self, packages):
+        self.path = {}
+        self.pkg = {}
+        for path, pkg in packages.items():
+            if "error" not in pkg:
+                self.path[ref_of(pkg)] = path
+                self.pkg[ref_of(pkg)] = pkg
+        self.memo = {}
+
+    def deps(self, node):
+        if node not in self.memo:
+            pkg = self.pkg.get(node[0])
+            self.memo[node] = runtime_deps(pkg, node[1]) if pkg else set()
+        return self.memo[node]
+
+    def closure(self, roots):
+        """Every (package, sub-package) an install of `roots` can bring in."""
+        seen, todo = set(roots), list(roots)
+        while todo:
+            for d in self.deps(todo.pop()):
+                if d not in seen:
+                    seen.add(d)
+                    todo.append(d)
+        return seen
+
+
+# ── The job graph ──
+
+
+def ancestors(needs):
+    """Bitset of all (transitive) needs per job; jobs only need earlier ones."""
+    anc = []
+    for n in needs:
+        bits = 0
+        for d in n:
+            bits |= 1 << d | anc[d]
+        anc.append(bits)
+    return anc
+
+
+def reduce_needs(needs):
+    """Transitive reduction: leaves out needs another need already implies."""
+    anc = ancestors(needs)
+    out = []
+    for n in needs:
+        implied = 0
+        for d in n:
+            implied |= anc[d]
+        out.append(sorted(d for d in n if not implied >> d & 1))
+    return out, anc
+
+
+def bits(value):
+    i = 0
+    while value:
+        if value & 1:
+            yield i
+        value >>= 1
+        i += 1
