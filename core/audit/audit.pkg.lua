@@ -220,6 +220,13 @@ dependencies({
 	},
 })
 
+-- The daemon, and the unit that loads the rules (in rules).
+service({
+	units = {
+		systemd = { "auditd.service", "audit-rules.service" },
+	},
+})
+
 local src = "audit-userspace-" .. version
 
 -- Each sub-package's files but main's (relative to the staged root).

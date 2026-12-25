@@ -203,6 +203,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "vgauthd.service", "vmtoolsd.service", "vmware-vmblock-fuse.service" },
+	},
+})
+
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = {

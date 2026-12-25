@@ -154,6 +154,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "vboxservice.service" },
+	},
+})
+
 local src = "VirtualBox-" .. version
 -- kmk's settings, as Fedora passes them for the additions alone: NASM,
 -- and the system's libraries in place of the removed copies.

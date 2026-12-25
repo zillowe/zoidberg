@@ -98,6 +98,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "atd.service" },
+	},
+})
+
 local src = "at-" .. version
 
 function prepare()

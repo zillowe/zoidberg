@@ -89,6 +89,12 @@ dependencies({
 	},
 })
 
+service({
+	units = {
+		systemd = { "psacct.service" },
+	},
+})
+
 local src = "acct-" .. version
 
 function prepare()
