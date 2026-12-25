@@ -1,0 +1,8 @@
+# Not upstream's newest, but the release that Blender 5.3 is made for: raise
+# it together with Blender.
+[usd]
+source = "github"
+github = "PixarAnimationStudios/OpenUSD"
+use_max_tag = true
+include_regex = "^v26\\.08.*$"
+prefix = "v"

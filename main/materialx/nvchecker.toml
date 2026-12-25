@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[materialx]
+source = "github"
+github = "AcademySoftwareFoundation/MaterialX"
+use_latest_release = true
+prefix = "v"

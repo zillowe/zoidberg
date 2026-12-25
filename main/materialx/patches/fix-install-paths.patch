@@ -1,0 +1,24 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -657,7 +657,6 @@
+
+ # Install root-level documents
+ if(NOT SKBUILD)
+-    install(FILES LICENSE CHANGELOG.md README.md THIRD-PARTY.md DESTINATION "${CMAKE_INSTALL_DOCDIR}")
+
+     set(MATERIALX_GEN_CONFIG_PATH "${CMAKE_INSTALL_LIBDIR}/cmake/${CMAKE_PROJECT_NAME}")
+
+--- a/source/MaterialXTest/CMakeLists.txt
++++ b/source/MaterialXTest/CMakeLists.txt
+@@ -111,11 +111,6 @@
+     add_dependencies(MaterialXTestData MaterialXBuildData)
+ endif()
+
+-if(MATERIALX_BUILD_GEN_MDL)
+-    install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../source/MaterialXGenMdl/mdl/"
+-        DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/${MATERIALX_INSTALL_STDLIB_PATH}/mdl)
+-endif()
+-
+ # Copy resources to build directory - always runs during build
+ add_custom_target(MaterialXTestResources ALL
+     COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
