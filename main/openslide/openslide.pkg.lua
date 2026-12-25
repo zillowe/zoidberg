@@ -171,7 +171,7 @@ function test(args)
 			for n in libdicom libopenjp2 libtiff libcairo libsqlite3 libzstd; do
 				readelf -d "$ROOT/usr/lib/libopenslide.so.1" | grep -q "NEEDED.*$n"
 			done
-			"$ROOT/usr/bin/slidetool" --version | grep -q "$VER"
+			"$ROOT/usr/bin/slidetool" --version 2>&1 | grep -q "$VER"
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/openslide/openslide.h"

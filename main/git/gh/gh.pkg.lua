@@ -184,7 +184,12 @@ function test()
 			rm -f pkg/cmd/auth/login/login_test.go \
 				pkg/cmd/search/shared/shared_test.go \
 				internal/codespaces/rpc/invoker_test.go
-			go test ./...
+			# Root ignores the file modes these use to make a write fail.
+			skip='^$'
+			if [ "$(id -u)" = 0 ]; then
+				skip='^TestMigrationWriteErrors$|^TestRefreshTelemetry$/^(rejected_but_removal_failed|persist_failed)$|^TestActiveTokenWithRefresh$/^skips_the_refresh_when_the_credential_cannot_be_stored$'
+			fi
+			go test -skip "$skip" ./...
 		)
 
 		export HOME="$(mktemp -d "$PWD/gh-home.XXXXXX")" XDG_CONFIG_HOME= GH_CONFIG_DIR=

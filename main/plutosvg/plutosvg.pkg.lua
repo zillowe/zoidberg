@@ -187,8 +187,8 @@ int main(void)
 	return 0;
 }
 EOF
-			cc -I"$ROOT/usr/include/plutosvg" $(pkg-config --cflags plutovg freetype2) \
-				"$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lplutosvg $(pkg-config --libs plutovg)
+			cc -I"$SRC/source" $(pkg-config --cflags plutovg freetype2) \
+				"$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -l:libplutosvg.so.0 $(pkg-config --libs plutovg)
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t"
 			rm -rf "$w"
 		]],

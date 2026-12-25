@@ -73,7 +73,8 @@ end
 
 function package()
 	meson.install("build")
-	-- As Arch Linux: the indexes, written against the installed paths.
+	-- As Arch Linux: the indexes, with paths relative to their directory
+	-- (-r).
 	sh.run([[
 		cd "$ROOT/usr/share/fonts/encodings/large"
 		mkfontscale -b -s -l -n -r -p /usr/share/fonts/encodings/large -e . .
@@ -85,14 +86,14 @@ end
 
 function test()
 	-- Upstream has no tests; the indexes name the installed (compressed)
-	-- files.
+	-- files, relative to their own directory.
 	sh.run([[
 		d="$ROOT/usr/share/fonts/encodings"
 		test -f "$d/iso8859-13.enc.gz"
 		ls "$d"/large/*.enc.gz >/dev/null
-		grep -q ' /usr/share/fonts/encodings/iso8859-13\.enc\.gz$' "$d/encodings.dir"
-		grep -q ' /usr/share/fonts/encodings/large/.*\.enc\.gz$' "$d/encodings.dir"
-		grep -q ' /usr/share/fonts/encodings/large/.*\.enc\.gz$' "$d/large/encodings.dir"
+		grep -q ' \./iso8859-13\.enc\.gz$' "$d/encodings.dir"
+		grep -q ' large/.*\.enc\.gz$' "$d/encodings.dir"
+		grep -q ' \./.*\.enc\.gz$' "$d/large/encodings.dir"
 	]])
 	return true
 end

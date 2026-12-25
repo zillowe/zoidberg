@@ -186,7 +186,7 @@ function test(args)
 		]],
 		python = [[
 			sp="$(ls -d "$ROOT"/usr/lib/python3*/site-packages)"
-			PYTHONPATH="$sp" LD_LIBRARY_PATH="$ROOT/usr/lib" python3 -c 'import ixion; d = ixion.Document(); print(d)'
+			PYTHONPATH="$sp" LD_LIBRARY_PATH="$SRC/src/libixion/.libs" python3 -c 'import ixion; d = ixion.Document(); print(d)'
 		]],
 	}
 	sh.run(checks[sub], { SRC = src, VER = version, API = api })

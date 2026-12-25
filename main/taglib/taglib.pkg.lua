@@ -3,7 +3,9 @@ local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball; the hash matches Gentoo's Manifest. Arch
+-- GitHub's archive of the tag; the hash matches Gentoo's Manifest. It was
+-- also upstream's release tarball until upstream replaced that one on
+-- 2026-12-20, only to fill 3rdparty/utfcpp (which is removed here). Arch
 -- Linux builds the git tag. Upstream publishes no signature.
 local sha512 =
 	"800fe379d22d863111a22257a57d81b8e561722e8baf41dc06719913276c31f80f29dda8afd1b99f02c277d9f22e813c54c3329564bbf0ea3448c0bc6575862a"
@@ -66,7 +68,10 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://taglib.org/releases/taglib-" .. version .. ".tar.gz",
+			url = {
+				"https://github.com/taglib/taglib/archive/v" .. version .. "/taglib-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/a9/taglib-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

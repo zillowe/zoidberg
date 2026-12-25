@@ -44,7 +44,7 @@ metadata({
 	name = "cuda",
 	repo = "extra",
 	version = version,
-	revision = "1",
+	revision = "2",
 	-- NVIDIA's binaries, byte for byte (Arch Linux: !strip !debug).
 	debug = { strip = false },
 	description = "NVIDIA's GPU programming toolkit",
@@ -119,11 +119,11 @@ dependencies({
 
 local env = { RUN = run }
 
-function prepare()
-	sh.run([[sh "$RUN" --target "$PWD" --noexec]], env)
-end
-
 function build()
+	-- Unpacked here, not in prepare(): the source bundle (.zsa) carries what
+	-- prepare() leaves, and the installer with its unpacked files is 8 GB,
+	-- over GitLab's 5 GB limit for a package file.
+	sh.run([[sh "$RUN" --target "$PWD" --noexec]], env)
 	-- Arch Linux's build(), but for the CCCL symlinks (see the top).
 	sh.run([[
 		prep="$PWD/prep"

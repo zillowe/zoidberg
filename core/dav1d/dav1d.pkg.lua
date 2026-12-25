@@ -146,7 +146,7 @@ function test(args)
 		-- code), then the staged tool.
 		main = [[
 			meson test -C build --print-errorlogs --no-rebuild
-			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/dav1d" --version | grep -qF "$VER"
+			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/dav1d" --version 2>&1 | grep -qF "$VER"
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/dav1d/dav1d.h"

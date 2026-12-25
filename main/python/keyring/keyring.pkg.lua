@@ -131,8 +131,8 @@ function test()
 default-keyring=keyring.backends.null.Keyring
 EOF
 		export XDG_CONFIG_HOME="$PWD/cfg"
-		PYTHONPATH="$site" "$ROOT/usr/bin/keyring" --list-backends | grep -q 'SecretService'
-		PYTHONPATH="$site" "$ROOT/usr/bin/keyring" diagnose | grep -q 'null'
+		PYTHONPATH="$site" "$ROOT/usr/bin/keyring" --list-backends | grep -qF 'keyring.backends.fail.Keyring'
+		PYTHONPATH="$site" "$ROOT/usr/bin/keyring" diagnose | grep -qxF "config path: $PWD/cfg/python_keyring/keyringrc.cfg"
 		PYTHONPATH="$site" python3 - "$VER" <<'PY'
 import sys
 from importlib.metadata import version
@@ -141,6 +141,12 @@ import keyring
 from keyring.backends import SecretService, null
 assert isinstance(keyring.get_keyring(), null.Keyring)
 assert keyring.get_password('zoi', 'user') is None
+# Without a running service the backend is unusable, but not for want of
+# SecretStorage.
+try:
+    SecretService.Keyring.priority
+except RuntimeError as e:
+    assert not str(e).startswith('SecretStorage'), e
 PY
 	]=],
 		{ SRC = src, VER = version }

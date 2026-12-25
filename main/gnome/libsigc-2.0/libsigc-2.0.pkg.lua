@@ -171,7 +171,8 @@ int main() {
 	return (s.emit(21) == 42 && seen == 21) ? 0 : 1;
 }
 EOF
-			c++ -std=c++17 -o sigc-test sigc-test.cc -I"$SRC" -Ibuild -L"$ROOT/usr/lib" -lsigc-2.0
+			c++ -std=c++17 -o sigc-test sigc-test.cc -I"$SRC" -I"$SRC/untracked" -Ibuild \
+				-L"$ROOT/usr/lib" -l:libsigc-2.0.so.0
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./sigc-test
 		]],
 		dev = [[

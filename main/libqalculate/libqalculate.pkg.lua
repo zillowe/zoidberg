@@ -170,7 +170,7 @@ function test(args)
 			make -C "$SRC" check
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			test -e "$ROOT/usr/lib/libqalculate.so.23"
-			"$ROOT/usr/bin/qalc" -t '2^100' | grep -q '^1267650600228229401496703205376$'
+			"$ROOT/usr/bin/qalc" -t -s 'exp off' '2^100' | grep -q '^1267650600228229401496703205376$'
 			test -f "$ROOT/usr/share/qalculate/units.xml"
 			test -f "$ROOT/usr/share/man/man1/qalc.1"
 			# Plotting runs the gnuplot command.

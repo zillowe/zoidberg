@@ -165,7 +165,7 @@ int main(void) {
 	return 0;
 }
 EOF
-			cc -o gee-test gee-test.c -I"$SRC/gee" -L"$ROOT/usr/lib" -lgee-0.8 \
+			cc -o gee-test gee-test.c -I"$SRC/gee" -L"$ROOT/usr/lib" -l:libgee-0.8.so.2 \
 				$(pkg-config --cflags --libs gobject-2.0)
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./gee-test
 		]],

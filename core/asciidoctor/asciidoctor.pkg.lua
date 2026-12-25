@@ -14,13 +14,10 @@ local sha512 =
 --         rubygem-asciidoctor-doc)
 -- Upstream's tests run as Arch Linux runs them (rake test, with its check
 -- dependencies: CodeRay, Concurrent Ruby, Erubi, Haml, Nokogiri, Rouge,
--- Slim and Tilt; minitest and rake are Ruby's bundled gems), with the
--- upstream fix Arch applies for Ruby 3.4's Hash#inspect
--- (patches/0001-tests-normalize-inspect-output.patch, upstream commit
--- e5442fc), and without the two tests that need open-uri-cached (not
--- packaged, as in Arch Linux). Arch's cucumber dependency is for the
--- separate `rake features`, not run (as Arch Linux). The installed program
--- is checked too.
+-- Slim and Tilt; minitest and rake are Ruby's bundled gems), without the
+-- two tests that need open-uri-cached (not packaged, as in Arch Linux).
+-- Arch's cucumber dependency is for the separate `rake features`, not run
+-- (as Arch Linux). The installed program is checked too.
 
 metadata({
 	name = "asciidoctor",
@@ -74,7 +71,6 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/patch",
 					"zoi:@core/ruby",
 				},
 			},
@@ -105,15 +101,6 @@ dependencies({
 })
 
 local src = "asciidoctor-" .. version
-
-function prepare()
-	once.run("prepared", function()
-		sh.run(
-			[[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-tests-normalize-inspect-output.patch"]],
-			{ SRC = src }
-		)
-	end)
-end
 
 function build()
 	once.run("built", function()

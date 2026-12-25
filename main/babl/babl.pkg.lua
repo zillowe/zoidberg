@@ -179,7 +179,7 @@ int main(void) {
 	return 0;
 }
 EOF
-			cc -o babl-test babl-test.c -I"$SRC" -Ibuild -Ibuild/babl -L"$ROOT/usr/lib" -lbabl-0.1 -lm
+			cc -o babl-test babl-test.c -I"$SRC" -Ibuild -Ibuild/babl -L"$ROOT/usr/lib" -l:libbabl-0.1.so.0 -lm
 			BABL_PATH="$ROOT/usr/lib/babl-0.1" LD_LIBRARY_PATH="$ROOT/usr/lib" ./babl-test
 		]],
 		dev = [[

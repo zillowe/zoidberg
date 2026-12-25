@@ -118,7 +118,7 @@ function test()
 		w="$(mktemp -d "$PWD/po4a-test.XXXXXX")"
 		cd "$w"
 		printf 'Hello world\n\nSecond paragraph\n' > master.txt
-		"$B/po4a-gettextize" -f text -m master.txt -M UTF-8 -p master.pot
+		"$B/po4a-updatepo" -f text -m master.txt -M UTF-8 -p master.pot
 		grep -qx 'msgid "Hello world"' master.pot
 		grep -qx 'msgid "Second paragraph"' master.pot
 		perl -0pe 's/msgid "Hello world"\nmsgstr ""/msgid "Hello world"\nmsgstr "Hallo Welt"/; s/charset=CHARSET/charset=UTF-8/' \

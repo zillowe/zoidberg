@@ -175,7 +175,7 @@ function test(args)
 		]],
 	}
 	if checks[sub] then
-		sh.run(checks[sub])
+		sh.run(checks[sub], { SRC = src })
 	end
 	return true
 end

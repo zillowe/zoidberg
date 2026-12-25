@@ -109,7 +109,9 @@ local check = [==[
 from importlib.metadata import version
 from _argon2_cffi_bindings import ffi, lib
 out = ffi.new('uint8_t[]', 32)
-assert lib.argon2id_hash_raw(1, 64, 1, b'password', 8, b'somesalt', 8, out, 32) == lib.ARGON2_OK
+rc = lib.argon2_hash(1, 64, 1, b'password', 8, b'somesalt', 8, out, 32,
+    ffi.NULL, 0, lib.Argon2_id, lib.ARGON2_VERSION_13)
+assert rc == lib.ARGON2_OK and any(out), rc
 assert version('argon2-cffi-bindings') == VER, version('argon2-cffi-bindings')]==]
 
 function test()
@@ -121,7 +123,7 @@ function test()
 		export PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}"
 		cd "$SRC"
 		PYTHONDONTWRITEBYTECODE=1 python3 -P -m pytest -p no:cacheprovider --import-mode=importlib tests
-		python3 -c "VER = '$VER'
+		python3 -P -c "VER = '$VER'
 $CHECK"
 	]=],
 		{ SRC = src, VER = version, CHECK = check }

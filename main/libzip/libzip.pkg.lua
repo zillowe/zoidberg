@@ -126,6 +126,8 @@ function build()
 		cmake.configure(src, "build", {
 			"-DBUILD_EXAMPLES=OFF",
 			"-DBUILD_REGRESS=ON",
+			-- CMake takes OpenSSL before GnuTLS when it finds both.
+			"-DENABLE_OPENSSL=OFF",
 			"-Wno-dev",
 		})
 		cmake.build("build")

@@ -12,9 +12,10 @@ local sha256 = "4595a9049928871805149af80f27311fa7c735e3dfe53c91f738e04cddf195f1
 -- default Nettle one (the other default feature, the DANE client, stays
 -- on), its key store over Cap'n Proto and its certificate store in the
 -- system SQLite, with the man pages and the bash, zsh and fish completions
--- its build script writes. Arch also runs upstream's tests (which use
--- Nettle); they are run in test(). The crates are fetched (pinned by
--- Cargo.lock) in prepare(), so the build is offline.
+-- its build script writes. Arch also runs upstream's tests; they are run in
+-- test(), with OpenSSL too: they ask for the Nettle backend, whose bindings
+-- (nettle-sys 2) do not build against Nettle 4. The crates are fetched
+-- (pinned by Cargo.lock) in prepare(), so the build is offline.
 
 metadata({
 	name = "sq",
@@ -68,9 +69,6 @@ dependencies({
 					"zoi:@core/rust",
 					"zoi:@core/sqlite",
 					"zoi:@main/capnproto",
-					-- upstream's tests use the Nettle backend
-					"zoi:@core/gmp",
-					"zoi:@core/nettle",
 				},
 			},
 		},
@@ -113,6 +111,8 @@ function prepare()
 		tar -xf "sequoia-sq-$VER.crate"
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "sequoia-sq-$VER"
+		sed -i 's/^\( *\)"crypto-nettle",$/\1"crypto-openssl",/' Cargo.toml
+		grep -q '^ *"crypto-openssl",$' Cargo.toml
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 	]],
 		opts

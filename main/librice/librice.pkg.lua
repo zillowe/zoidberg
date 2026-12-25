@@ -173,7 +173,8 @@ function package(args)
 		})
 	end
 
-	zlicense("rice-proto-" .. version .. "/LICENSE-MIT")
+	-- The crates carry no licence text: upstream's, from the v0.4.3 tag.
+	zlicense("${pkgluadir}/files/LICENSE-MIT", "LICENSE-MIT")
 end
 
 function test(args)

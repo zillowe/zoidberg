@@ -172,7 +172,10 @@ function test(args)
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/libimagequant.h"
-			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion imagequant)" = "$VER"
+			# The file carries the C crate's own version.
+			sysver="$(sed -n 's/^version = "\(.*\)"$/\1/p' "libimagequant-$VER/imagequant-sys/Cargo.toml" | head -n 1)"
+			test -n "$sysver"
+			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion imagequant)" = "$sysver"
 		]],
 	}
 	if checks[sub] then

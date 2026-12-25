@@ -95,6 +95,11 @@ function test()
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		ls "$site"/frozenlist/_frozenlist*.so >/dev/null
+		# Python 3.14 gives classes with annotations this attribute; the
+		# test compares the attributes of the C and Python classes.
+		grep -q '__annotations_cache__' "$SRC/tests/test_frozenlist.py" ||
+			sed -i 's/^\( *\)SKIP_METHODS = {/&\n\1    "__annotations_cache__",/' "$SRC/tests/test_frozenlist.py"
+		grep -q '__annotations_cache__' "$SRC/tests/test_frozenlist.py"
 		(cd "$SRC/tests" && PYTHONPATH="$site" python3 -P -m pytest -q -p no:cacheprovider \
 			--override-ini="addopts=")
 		PYTHONPATH="$site" python3 -P - "$VER" <<'PY'

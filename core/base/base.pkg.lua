@@ -4,7 +4,7 @@ metadata({
 	name = "base",
 	repo = "core",
 	version = version,
-	revision = "9",
+	revision = "10",
 	description = "Minimal userland for Parlex Linux and isolated (--pure) build roots",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	license = "Apache-2.0",
@@ -77,12 +77,14 @@ dependencies({
 					"zoi:@core/vi",
 				},
 			},
-			-- man and its formatter (man-db, groff); optional, as headless
+			-- man and its formatter (man-db, groff), and info for the manuals
+			-- that man pages of GNU programs point to; optional, as headless
 			-- systems rarely need them.
 			docs = {
 				required = {
 					"zoi:@core/base:main",
 					"zoi:@core/man-db",
+					"zoi:@core/texinfo",
 				},
 			},
 			dev = {

@@ -61,6 +61,8 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
+					-- the headers include Boost's
+					"zoi:@main/boost:dev",
 					"zoi:@main/immer",
 					"zoi:@main/zug",
 				},
@@ -69,6 +71,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
+			"zoi:@main/boost:dev",
 			"zoi:@main/immer",
 			"zoi:@main/zug",
 		},

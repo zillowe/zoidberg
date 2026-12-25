@@ -197,7 +197,9 @@ function test()
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		export PYTHONPATH="$site"
-		python3 -m unittest discover "$site"
+		# From there: a test compares paths made relative to the working
+		# directory without normalizing them.
+		(cd "$site" && python3 -m unittest discover "$site")
 		theme="$site/hotdoc/hotdoc_bootstrap_theme/dist"
 		test -s "$theme/css/light-frontend.css"
 		test -s "$theme/js/bootstrap-toc.min.js"

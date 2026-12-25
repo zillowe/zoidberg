@@ -149,7 +149,7 @@ int main(int argc, char **argv) {
 	return out.GetDataBufferSize() > 0 ? 0 : 2;
 }
 EOF
-			c++ -std=c++17 -o mkv-test mkv-test.cc -I"$ROOT/usr/include" -L"$ROOT/usr/lib" -lmatroska -lebml
+			c++ -std=c++17 -o mkv-test mkv-test.cc -I"$SRC" -Ibuild -L"$ROOT/usr/lib" -l:libmatroska.so.7 -lebml
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./mkv-test "$VER"
 		]==],
 		dev = [==[

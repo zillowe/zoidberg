@@ -80,7 +80,7 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2:devel",
-					"zoi:@core/gtest",
+					"zoi:@core/gtest:dev",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@main/boost:dev",
@@ -172,8 +172,8 @@ int main() {
 	return (r && std::abs(r->width() - 4) < 1e-6) ? 0 : 2;
 }
 EOF
-			c++ -std=c++20 -o 2geom-test 2geom-test.cc -I"$ROOT/usr/include/2geom-$VER.0" \
-				-L"$ROOT/usr/lib" -l2geom $(pkg-config --cflags --libs glib-2.0 gsl)
+			c++ -std=c++20 -o 2geom-test 2geom-test.cc -I"$SRC/include" \
+				-L"$ROOT/usr/lib" -l:lib2geom.so.1.4.0 $(pkg-config --cflags --libs glib-2.0 gsl)
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./2geom-test
 		]],
 		dev = [[
@@ -182,6 +182,6 @@ EOF
 			ls "$ROOT"/usr/lib/cmake/2Geom/*.cmake >/dev/null
 		]],
 	}
-	sh.run(checks[sub], { VER = version })
+	sh.run(checks[sub], { SRC = src, VER = version })
 	return true
 end

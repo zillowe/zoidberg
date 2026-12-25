@@ -13,8 +13,9 @@ local sha512 =
 -- backends (the new one encodes through the system libzint, @main/zint,
 -- not the bundled copy; ZXING_DEPENDENCIES=LOCAL so nothing is fetched),
 -- with the unit tests (against @core/gtest, found locally) and this
--- difference: without the example programs (stb, Qt). main has libZXing;
--- dev the headers, .so link, pkg-config and CMake files.
+-- difference: without the example programs and the C API's test program
+-- (stb, Qt). main has libZXing; dev the headers, .so link, pkg-config and
+-- CMake files.
 
 metadata({
 	name = "zxing-cpp",
@@ -110,6 +111,20 @@ dependencies({
 })
 
 local src = "zxing-cpp-" .. version
+
+function prepare()
+	once.run("prepared", function()
+		-- wrappers/c is only the C API's test program, which needs stb (not
+		-- packaged); the C API itself is part of the library.
+		sh.run(
+			[[
+			sed -i '/add_subdirectory (wrappers\/c)/d' "$SRC/CMakeLists.txt"
+			if grep -q 'wrappers/c)' "$SRC/CMakeLists.txt"; then exit 1; fi
+		]],
+			{ SRC = src }
+		)
+	end)
+end
 local dev_files = { "usr/include", "usr/lib/libZXing.so", "usr/lib/pkgconfig", "usr/lib/cmake" }
 
 function build()

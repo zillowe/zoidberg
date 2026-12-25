@@ -151,6 +151,7 @@ function prepare()
 		sh.run([[
 			patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/libcaca-0.99.beta20-CVE-2022-0856.patch"
 			patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/libcaca-0.99.beta20-config-lto.patch"
+			patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/libcaca-0.99.beta20-common-image-alloc.patch"
 			cd "$SRC" && autoreconf -fiv
 		]], { SRC = src })
 	end)

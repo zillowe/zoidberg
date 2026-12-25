@@ -216,12 +216,24 @@ function test(args)
 	local lib = [[export LD_LIBRARY_PATH="$PWD/$SRC/.libs"]]
 	if sub == "main" then
 		-- Upstream's test suite, as Arch Linux runs it (the tests that need
-		-- root or device-mapper skip themselves). Then the staged
+		-- root skip themselves for a user). Root in a container without
+		-- device-mapper fails the tests that map devices, so there only the
+		-- ones that need none run. Then the staged
 		-- cryptsetup formats a LUKS2 volume in a file and reads it back
 		-- without mapping it (that needs root): its header and cipher, and
 		-- a key that does and one that does not open it. The tool links
 		-- libpwquality.
-		autotools.check(src)
+		sh.run(
+			[[
+			if [ "$(id -u)" = 0 ] && ! dmsetup version > /dev/null 2>&1; then
+				make -C "$SRC/tests" check \
+					TESTS="00modules-test compat-args-test vectors-test run-all-symbols unit-utils-crypt-test"
+			else
+				make -C "$SRC" check
+			fi
+		]],
+			{ SRC = src }
+		)
 		sh.run(
 			lib
 				.. [[
@@ -277,7 +289,7 @@ function test(args)
 #include <libcryptsetup.h>
 int main(void) { puts(crypt_get_default_type()); return 0; }
 C
-			gcc -I"$ROOT/usr/include" cs.c -o cs -L"$ROOT/usr/lib" -lcryptsetup
+			gcc -I"$ROOT/usr/include" cs.c -o cs -L"$ROOT/usr/lib" -L"$SRC/.libs" -lcryptsetup
 			test "$(./cs)" = LUKS2
 		]],
 			{ SRC = src }

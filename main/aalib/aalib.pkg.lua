@@ -63,7 +63,10 @@ metadata({
 	tags = { "c", "library", "graphics", "ascii-art" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/aa-project/aalib-" .. version .. ".tar.gz",
+			url = {
+				"https://downloads.sourceforge.net/aa-project/aalib-" .. version .. ".tar.gz",
+				"https://distfiles.gentoo.org/distfiles/e2/aalib-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

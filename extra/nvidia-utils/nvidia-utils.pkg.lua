@@ -423,7 +423,10 @@ function test(args)
 			test -u "$ROOT/usr/bin/nvidia-modprobe"
 			grep -q -- '--user nvidia-persistenced' "$L/systemd/system/nvidia-persistenced.service"
 			out="$(LD_LIBRARY_PATH="$L" "$ROOT/usr/bin/nvidia-smi" 2>&1 || true)"
-			echo "$out" | grep -qi 'nvidia'
+			echo "$out"
+			# Its own message that there is no driver or GPU, not the
+			# loader's about a missing library.
+			echo "$out" | grep -Eq 'NVIDIA-SMI has failed|NVML|No devices were found'
 			cmp "$PKG/libcuda.so.$VER" "$L/libcuda.so.$VER"
 		]],
 		opencl = [[

@@ -118,7 +118,7 @@ function test()
 		export XLOCALEDIR=/usr/share/X11/locale
 		cd "$SRC"
 		PYTHONDONTWRITEBYTECODE=1 python3 -P -m pytest -p no:cacheprovider --import-mode=importlib
-		python3 -c "VER = '$VER'
+		python3 -P -c "VER = '$VER'
 $CHECK"
 	]=],
 		{ SRC = src, VER = version, CHECK = check }

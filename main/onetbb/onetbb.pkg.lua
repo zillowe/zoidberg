@@ -84,7 +84,7 @@ dependencies({
 				required = {
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
-					"zoi:@core/hwloc",
+					"zoi:@core/hwloc:dev",
 					"zoi:@core/make",
 					"zoi:@core/patch",
 					"zoi:@core/pkgconf",

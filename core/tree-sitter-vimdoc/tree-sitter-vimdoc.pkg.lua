@@ -136,7 +136,9 @@ int main(int argc, char **argv)
 }
 C
 		gcc -DLANG=tree_sitter_vimdoc -I"$ROOT/usr/include" "$w/t.c" -o "$w/tree_sitter_vimdoc" -L"$ROOT/usr/lib" -ltree-sitter-vimdoc -ltree-sitter
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/tree_sitter_vimdoc" "$(printf '%b' '*zoi.txt*  Zoi\n\nSome text.\n')" help_file
+		# A block ends with an empty line, which $() would drop.
+		s="$(printf '*zoi.txt*  Zoi\n\nSome text.\n\n.')"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/tree_sitter_vimdoc" "${s%.}" help_file
 		rm -rf "$w"
 	]],
 		opts

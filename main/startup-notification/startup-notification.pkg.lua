@@ -153,7 +153,7 @@ int main(int argc, char **argv) {
 	return 0;
 }
 EOF
-			cc -o sn-test sn-test.c -I"$SRC" -L"$ROOT/usr/lib" -lstartup-notification-1 \
+			cc -o sn-test sn-test.c -I"$SRC" -L"$ROOT/usr/lib" -l:libstartup-notification-1.so.0 \
 				$(pkg-config --cflags --libs x11 xcb)
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./sn-test
 			nm -D --defined-only "$ROOT/usr/lib/libstartup-notification-1.so.0" | grep -q ' sn_launcher_context_initiate$'

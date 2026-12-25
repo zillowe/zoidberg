@@ -153,7 +153,11 @@ function test(args)
 			site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 			LD_LIBRARY_PATH="$ROOT/usr/lib" PYTHONPATH="$site" python3 -c 'import talloc'
 		]],
-		dev = [[pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" talloc pytalloc-util]],
+		-- pytalloc-util's file is named after the Python ABI.
+		dev = [[
+			py="$(basename "$ROOT"/usr/lib/pkgconfig/pytalloc-util*.pc .pc)"
+			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" talloc "$py"
+		]],
 	}
 	sh.run(checks[sub], { SRC = src, VER = version })
 	return true

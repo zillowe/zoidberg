@@ -84,7 +84,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@main/abseil-cpp:dev",
 					-- upstream's tests and benchmarks
-					"zoi:@core/gtest",
+					"zoi:@core/gtest:dev",
 					"zoi:@main/google-benchmark:dev",
 				},
 			},

@@ -177,7 +177,7 @@ int main(void) {
 	return 0;
 }
 EOF
-			cc -o cp-test cp-test.c -I"$SRC/src" -Ibuild/src -L"$ROOT/usr/lib" -lcloudproviders \
+			cc -o cp-test cp-test.c -I"$SRC/src" -Ibuild/src -L"$ROOT/usr/lib" -l:libcloudproviders.so.0 \
 				$(pkg-config --cflags --libs gio-2.0)
 			LD_LIBRARY_PATH="$ROOT/usr/lib" dbus-run-session -- ./cp-test
 		]],

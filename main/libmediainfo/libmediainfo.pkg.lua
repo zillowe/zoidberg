@@ -9,8 +9,9 @@ local sha512 =
 
 -- MediaInfoLib, the library behind MediaInfo, as Arch Linux builds it: the
 -- autotools project in Project/GNU/Library, shared, with curl (remote
--- files), libmms (mms:// URLs), the system TinyXML-2 and Graphviz (graph
--- output). localsearch's MediaInfo extractor uses it.
+-- files), libmms (mms:// URLs) and Graphviz (graph output). TinyXML-2 is no
+-- longer used: 26.12 has a parser of its own (tfsxml). localsearch's
+-- MediaInfo extractor uses it.
 --   main: libmediainfo.so.0
 --   dev:  the headers, .so link and pkg-config file
 
@@ -85,7 +86,6 @@ dependencies({
 					"zoi:@main/graphviz:dev",
 					"zoi:@main/libmms:dev",
 					"zoi:@main/libzen:dev",
-					"zoi:@main/tinyxml2:dev",
 				},
 			},
 		},
@@ -102,7 +102,6 @@ dependencies({
 					"zoi:@main/graphviz",
 					"zoi:@main/libmms",
 					"zoi:@main/libzen",
-					"zoi:@main/tinyxml2",
 				},
 			},
 			dev = {
@@ -130,7 +129,6 @@ function build()
 				--disable-static \
 				--with-libcurl \
 				--with-libmms \
-				--with-libtinyxml2 \
 				--with-graphviz
 			sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
 			make -j"$(nproc)"
@@ -160,7 +158,7 @@ function test(args)
 		-- C API.
 		main = [[
 			lib="$ROOT/usr/lib/libmediainfo.so.0"
-			for n in libzen libcurl libmms libtinyxml2 libgvc; do
+			for n in libzen libcurl libmms libgvc; do
 				readelf -d "$lib" | grep -q "NEEDED.*$n"
 			done
 			python3 - <<'EOF2'

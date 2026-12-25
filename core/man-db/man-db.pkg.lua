@@ -134,6 +134,8 @@ function test()
 		make -C "man-db-$VER" check
 		test -f "$ROOT/etc/man_db.conf"
 		export LD_LIBRARY_PATH="$ROOT/usr/lib/man-db" MAN_DISABLE_SECCOMP=1
+		# As upstream's tests: no system-wide manpath besides this file.
+		export MAN_TEST_DISABLE_SYSTEM_CONFIG=1
 		B="$ROOT/usr/bin"
 		"$B/man" --version | grep -qF "$VER"
 		w="$(mktemp -d "$PWD/man-db-test.XXXXXX")"

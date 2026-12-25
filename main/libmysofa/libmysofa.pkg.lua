@@ -148,7 +148,8 @@ function test(args)
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/mysofa.h"
-			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libmysofa)" = "$VER"
+			# The file carries only the major and minor version.
+			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libmysofa)" = "${VER%.*}"
 		]],
 	}
 	if checks[sub] then

@@ -62,9 +62,12 @@ metadata({
 	tags = { "c", "library", "game", "cards", "solver" },
 	sources = {
 		{
-			url = "https://fc-solve.shlomifish.org/downloads/fc-solve/black-hole-solver-"
-				.. version
-				.. ".tar.xz",
+			url = {
+				"https://fc-solve.shlomifish.org/downloads/fc-solve/black-hole-solver-"
+					.. version
+					.. ".tar.xz",
+				"https://distfiles.gentoo.org/distfiles/da/black-hole-solver-" .. version .. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},

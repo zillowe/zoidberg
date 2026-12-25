@@ -157,7 +157,8 @@ function test(args)
 			printf 'SET UTF-8\n' > zoi.aff
 			printf '2\nhello\nworld\n' > zoi.dic
 			out="$(echo 'hello wrold' | "$ROOT/usr/bin/nuspell" -d ./zoi.aff)"
-			echo "$out" | grep -q '^\* OK'
+			# The first answer follows the prompt on its line.
+			echo "$out" | grep -q '\* OK'
 			echo "$out" | grep -q 'Wrong: wrold'
 
 			"$ROOT/usr/bin/nuspell" --version | grep -F "$VER"

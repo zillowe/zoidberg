@@ -146,7 +146,9 @@ int main(int argc, char **argv)
 }
 C
 		gcc -DLANG=tree_sitter_vim -I"$ROOT/usr/include" "$w/t.c" -o "$w/tree_sitter_vim" -L"$ROOT/usr/lib" -ltree-sitter-vim -ltree-sitter
-		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/tree_sitter_vim" "$(printf '%b' 'let g:zoi = 1')" script_file
+		# The grammar needs the final newline, which $() would drop.
+		s="$(printf 'let g:zoi = 1\n.')"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/tree_sitter_vim" "${s%.}" script_file
 		rm -rf "$w"
 	]],
 		opts

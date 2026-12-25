@@ -63,6 +63,8 @@ dependencies({
 					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
+					-- pod2man
+					"zoi:@core/perl",
 				},
 			},
 		},
@@ -87,7 +89,9 @@ function build()
 		"--disable-doxygen-dot",
 	})
 	autotools.as_needed(src)
-	autotools.make(src)
+	-- pod2man is in Perl's script directory, which only login shells have
+	-- on PATH (/etc/profile.d/perlbin.sh).
+	sh.run([[export PATH="$PATH:/usr/bin/core_perl" && make -C "$SRC" -j"$(nproc)"]], { SRC = src })
 end
 
 function package()

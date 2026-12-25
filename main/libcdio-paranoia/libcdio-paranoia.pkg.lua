@@ -138,6 +138,12 @@ function test(args)
 		-- Upstream's tests (as Arch Linux's check()), then the staged
 		-- program.
 		main = [[
+			# Four cue files name a BOING.BIN the tarball does not have;
+			# libcdio 2.3 and later open the file named there (upstream's
+			# later fix ships it): name the image beside each.
+			for c in cdda cdda2 cdda-be cdda-le; do
+				sed -i "s/BOING\\.BIN/$c.bin/" "$SRC/test/data/$c.cue"
+			done
 			make -C "$SRC" check
 			test -e "$ROOT/usr/lib/libcdio_paranoia.so.2"
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/cd-paranoia" --version 2>&1 | grep -q 'libcdio'

@@ -152,8 +152,8 @@ int main(void) {
 	return 0;
 }
 EOF
-			cc -o tiger-test tiger-test.c -I"$ROOT/usr/include" $(pkg-config --cflags kate pangocairo) \
-				-L"$ROOT/usr/lib" -ltiger $(pkg-config --libs kate pangocairo)
+			cc -o tiger-test tiger-test.c -I"$SRC/include" $(pkg-config --cflags kate pangocairo) \
+				-L"$ROOT/usr/lib" -l:libtiger.so.5 $(pkg-config --libs kate pangocairo)
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./tiger-test
 		]==],
 		dev = [==[

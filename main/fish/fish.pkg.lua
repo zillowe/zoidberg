@@ -133,6 +133,8 @@ function prepare()
 		[[
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "fish-$VER"
+		# CMake 4.5 refuses SCRIPT without a file name before CODE.
+		sed -i 's/install(SCRIPT CODE "/install(CODE "/' cmake/Install.cmake
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 	]],
 		opts

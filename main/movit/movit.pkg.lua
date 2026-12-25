@@ -79,6 +79,8 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
+					-- epoxy.pc requires x11
+					"zoi:@core/xorg/libx11:dev",
 					"zoi:@main/eigen",
 					"zoi:@main/libepoxy",
 				},
@@ -99,6 +101,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@core/fftw:dev",
+					"zoi:@core/xorg/libx11:dev",
 					"zoi:@main/eigen",
 					"zoi:@main/libepoxy",
 					"zoi:@main/movit",

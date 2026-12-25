@@ -104,6 +104,8 @@ dependencies({
 					"zoi:@core/libraw1394:dev",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
+					-- the build imports distutils, gone from Python 3.12
+					"zoi:@core/python/setuptools",
 					"zoi:@core/scons",
 					-- the D-Bus server and ffado-mixer
 					"zoi:@core/dbus",

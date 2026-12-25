@@ -65,6 +65,8 @@ dependencies({
 					"zoi:@core/perl/algorithm-diff",
 					"zoi:@core/perl/parallel-forkmanager",
 					"zoi:@core/perl/regexp-common",
+					-- the tests' Python wheel
+					"zoi:@core/unzip",
 				},
 			},
 		},

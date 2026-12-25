@@ -109,11 +109,11 @@ end
 
 function test()
 	-- The staged runtime exports the oneVPL entry points the dispatcher
-	-- looks up.
+	-- looks up (with their symbol versions).
 	sh.run([[
 		lib="$ROOT/usr/lib/libmfx-gen.so.1.2"
-		nm -D --defined-only "$lib" | grep -q ' MFXInitialize$'
-		nm -D --defined-only "$lib" | grep -q ' MFXQueryImplsDescription$'
+		nm -D --defined-only "$lib" | grep -q ' MFXInitialize@@'
+		nm -D --defined-only "$lib" | grep -q ' MFXQueryImplsDescription@@'
 		pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" libmfx-gen
 	]])
 	return true
