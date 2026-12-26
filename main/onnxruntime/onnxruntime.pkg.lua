@@ -221,13 +221,18 @@ function build()
 	once.run("built", function()
 		-- Arch Linux's options for onnxruntime-cpu (training aside, see
 		-- above), the system libraries as described above, and Arch Linux's
-		-- -Wno-template-body for GCC 16 with this Abseil.
+		-- -Wno-template-body for GCC 16 with this Abseil. A release build
+		-- (NDEBUG, which the build type None does not set): otherwise the
+		-- operators of ONNX Runtime count as ONNX's own in the system
+		-- libonnx, whose check of their number then refuses every model.
 		cmake.configure(src .. "/cmake", "build", {
 			"--compile-no-warning-as-error",
 			"-Wno-dev",
 			"-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
 			"-DCMAKE_CXX_STANDARD=20",
 			"-DCMAKE_CXX_FLAGS_INIT=-Wno-template-body",
+			"-DCMAKE_C_FLAGS_NONE=-DNDEBUG",
+			"-DCMAKE_CXX_FLAGS_NONE=-DNDEBUG",
 			"-DBUILD_TESTING=OFF",
 			"-DFETCHCONTENT_FULLY_DISCONNECTED=ON",
 			"-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS",
