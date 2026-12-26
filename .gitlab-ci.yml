@@ -1,4 +1,6 @@
 stages: [test]
+variables:
+  BUILD: "19330582073"
 .t:
   stage: test
   image: registry.gitlab.com/zillowe/zillowex/parlex/linux/images:latest
@@ -9,19 +11,35 @@ stages: [test]
   artifacts: {when: always, paths: [out/]}
   after_script:
     - cp -r /out "$CI_PROJECT_DIR/out" || true
-slow:
+# The new Zoi, killed in the middle, then started again.
+killed:
+  extends: .t
+  parallel:
+    matrix:
+      - AT: ["3", "25", "60", "95"]
+  script:
+    - set +o pipefail; set +e
+    - curl -4 -fsSL --retry 5 "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/jobs/$BUILD/artifacts/raw/scripts/release/zoi-linux-amd64" -o /tmp/zoi-new; chmod +x /tmp/zoi-new; Z=/tmp/zoi-new; $Z --version
+    - $Z update --all --yes > /out/run.log 2>&1 & P=$!
+    - for i in $(S seq 6000); do n=$(S grep -c 'Upgrading' /out/run.log); [ "$n" -ge "$AT" ] && break; kill -0 $P 2>/dev/null || break; S sleep 0.05; done; kill -9 $P; wait $P; echo "killed at $n, rc=$?"
+    - S tail -n 5 /out/run.log
+    - state killed
+    - run $Z update --all --yes
+    - state after
+    - run $Z update --all --yes
+    - run $Z doctor
+# It reinstalls what is there already, as in the image.
+reinstall:
   extends: .t
   script:
     - set +o pipefail; set +e
-    - (while sleep 1; do echo y; done) | timeout 1500 script -qec "zoi update --all" /dev/null > /out/run.log 2>&1
-    - tr '\r' '\n' < /out/run.log | grep -v '^y*$' | tail -n 400
-    - zoi --version
+    - curl -4 -fsSL --retry 5 "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/jobs/$BUILD/artifacts/raw/scripts/release/zoi-linux-amd64" -o /tmp/zoi-new; chmod +x /tmp/zoi-new; Z=/tmp/zoi-new; $Z --version
+    - run $Z install --scope system --force --keep-siblings --yes @core/zoi:main
     - state after
-decline:
+    - run $Z update --all --yes
+    - state updated
+build-deps:
   extends: .t
   script:
     - set +o pipefail; set +e
-    - (sleep 5; echo y; while sleep 1; do echo n; done) | timeout 1500 script -qec "zoi update --all" /dev/null > /out/run.log 2>&1
-    - tr '\r' '\n' < /out/run.log | grep -v '^[yn]*$' | tail -n 200
-    - zoi --version
-    - state after
+    - run zoi install --build-deps-only --dry-run --yes --scope system @core/linux
