@@ -139,9 +139,15 @@ dependencies({
 					"zoi:@core/libsndfile",
 				},
 			},
+			-- sndfile.pc requires the codecs' files
 			dev = {
 				required = {
+					"zoi:@core/flac:dev",
+					"zoi:@core/libogg:dev",
 					"zoi:@core/libsndfile",
+					"zoi:@core/libvorbis:dev",
+					"zoi:@core/mpg123:dev",
+					"zoi:@core/opus:dev",
 				},
 			},
 		},

@@ -107,9 +107,11 @@ dependencies({
 					"zoi:@core/hwloc",
 				},
 			},
+			-- TBB's CMake files name libirml, of the python sub-package
 			dev = {
 				required = {
 					"zoi:@main/onetbb",
+					"zoi:@main/onetbb:python",
 				},
 			},
 			python = {
