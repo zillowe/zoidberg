@@ -254,7 +254,8 @@ function test(args)
 		main = [[
 			make -C "$SRC" check
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
-			"$ROOT/usr/bin/udisksctl" help | grep -q 'mount'
+			# Its help needs the daemon; without a command it lists them.
+			{ "$ROOT/usr/bin/udisksctl" 2>&1 || true; } | grep -q 'mount'
 			test -x "$ROOT/usr/lib/udisks2/udisksd"
 			test -f "$ROOT/usr/lib/systemd/system/udisks2.service"
 			test -f "$ROOT/usr/share/dbus-1/system.d/org.freedesktop.UDisks2.conf"
