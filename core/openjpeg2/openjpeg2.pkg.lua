@@ -101,6 +101,8 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@core/openjpeg2",
+					-- its CMake package stops when the tools are missing
+					"zoi:@core/openjpeg2:tools",
 				},
 			},
 			tools = {
