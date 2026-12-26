@@ -63,6 +63,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"zoi:@core/dbus",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
@@ -117,10 +118,16 @@ function package()
 end
 
 function test()
-	-- Upstream's tests (as Alpine Linux's check()), then the staged module.
+	-- Upstream's tests, run as its check target does but with
+	-- dbus-run-session (dbus-test-runner is not packaged) and without a
+	-- display, then the staged module.
 	sh.run(
 		[[
-		QT_QPA_PLATFORM=offscreen make -C "$SRC" check
+		(
+			cd "$SRC/tests"
+			LD_LIBRARY_PATH=mock QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 \
+				timeout 120 dbus-run-session -- ./tst_plugin
+		)
 		d="$ROOT/usr/lib/qt6/qml/SSO/OnlineAccounts"
 		grep -q '^module SSO.OnlineAccounts' "$d/qmldir"
 		readelf -d "$d/libAccounts.so" | grep -q 'libaccounts-qt6'
