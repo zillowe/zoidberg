@@ -243,6 +243,10 @@ function test(args)
 		-- Upstream's tests in a headless Weston (Arch Linux's check()),
 		-- then the staged files.
 		main = [[
+			# Install hooks make the locales and the MIME database, which do
+			# not run here; gtk_test_init() sets en_US.UTF-8.
+			localedef -i en_US -f UTF-8 en_US.UTF-8
+			PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
 			(
 				export XDG_RUNTIME_DIR="$PWD/runtime-dir"
 				mkdir -p -m 700 "$XDG_RUNTIME_DIR"
