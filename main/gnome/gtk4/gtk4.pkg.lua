@@ -29,8 +29,8 @@ local series = version:match("^(%d+%.%d+)")
 -- Broadway-comparison ones; test() also opens a window on the staged
 -- Broadway backend.
 -- Split as Arch Linux, with the development files apart:
---   main:              the library, typelib, tools, gtk4-broadwayd, the
---                      media and print modules and the settings
+--   main:              the library (with the media and print backends),
+--                      typelib, tools, gtk4-broadwayd and the settings
 --   dev:               headers, .so link, pkg-config files and GIR
 --   demos:             gtk4-demo, gtk4-widget-factory, the node and print
 --                      editors (Arch's gtk4-demos)
@@ -416,7 +416,7 @@ function test(args)
 		-- library: a window with a label and a button is shown on a
 		-- Broadway display served by the staged gtk4-broadwayd, and its
 		-- widget tree is checked; a render node is rendered to a PNG with
-		-- gtk4-rendernode-tool; then the modules and the tools.
+		-- gtk4-rendernode-tool; then the tools.
 		main = [[
 			GTK_A11Y=none dbus-run-session -- xvfb-run -a -s '-screen 0 1024x768x24 -noreset' \
 				meson test -C build --print-errorlogs --timeout-multiplier 4 --setup=x11 \
@@ -425,12 +425,11 @@ function test(args)
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			test -e "$ROOT/usr/lib/libgtk-4.so.1"
 			test -s "$ROOT/usr/lib/girepository-1.0/Gtk-4.0.typelib"
+			# The media and print backends are part of the library now.
 			if [ "$FIRST_BUILD" = 0 ]; then
-				test -e "$ROOT/usr/lib/gtk-4.0/4.0.0/media/libmedia-gstreamer.so"
+				readelf -d "$ROOT/usr/lib/libgtk-4.so.1" | grep -q 'libgstplay'
 			fi
-			test -e "$ROOT/usr/lib/gtk-4.0/4.0.0/printbackends/libprintbackend-cups.so"
-			test -e "$ROOT/usr/lib/gtk-4.0/4.0.0/printbackends/libprintbackend-file.so"
-			for l in libtinysparql-3.0 libcloudproviders libvulkan libcolord; do
+			for l in libtinysparql-3.0 libcloudproviders libvulkan libcolord libcups; do
 				readelf -d "$ROOT/usr/lib/libgtk-4.so.1" | grep -q "$l"
 			done
 			grep -q 'Adwaita Sans' "$ROOT/usr/share/gtk-4.0/settings.ini"
