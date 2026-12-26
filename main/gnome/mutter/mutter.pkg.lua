@@ -349,7 +349,7 @@ function test(args)
 			for t in Meta Clutter Cogl Mtk; do
 				test -s "$ROOT/usr/lib/mutter-$MAJOR/$t-$MAJOR.typelib"
 			done
-			readelf -d "$ROOT/usr/lib/libmutter-$MAJOR.so.0" | grep -q 'libei.so'
+			readelf -d "$ROOT/usr/lib/libmutter-$MAJOR.so.0" | grep -q 'libeis.so'
 			readelf -d "$ROOT/usr/lib/libmutter-$MAJOR.so.0" | grep -q 'libpipewire-0.3'
 			readelf -d "$ROOT/usr/lib/libmutter-$MAJOR.so.0" | grep -q 'libcolord'
 			strings "$ROOT/usr/lib/libmutter-$MAJOR.so.0" | grep -q '/usr/bin/Xwayland'
@@ -357,7 +357,10 @@ function test(args)
 			ls "$ROOT"/usr/share/glib-2.0/schemas/org.gnome.mutter.gschema.xml >/dev/null
 			ls "$ROOT"/usr/share/man/man1/gdctl.1* >/dev/null
 		]],
-		devkit = [[test -x "$ROOT/usr/lib/mutter-devkit"]],
+		devkit = [[
+			test -x "$ROOT/usr/lib/mutter-devkit"
+			readelf -d "$ROOT/usr/lib/mutter-devkit" | grep -q 'libei.so'
+		]],
 		dev = [[
 			test -f "$ROOT/usr/include/mutter-$MAJOR/meta/meta-plugin.h"
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libmutter-$MAJOR)" = "$VER"
