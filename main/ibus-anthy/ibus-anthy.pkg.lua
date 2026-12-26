@@ -178,7 +178,7 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
 		-- Upstream's check of the era table (as Fedora's %check), then the
-		-- staged engine, its component with Fedora's settings, the
+		-- staged engine, its description with Fedora's settings, the
 		-- library and typelib.
 		main = [[
 			LANG=C.UTF-8 make -C "$SRC/data" check
@@ -186,8 +186,9 @@ function test(args)
 			test -x "$ROOT/usr/lib/ibus/ibus-setup-anthy"
 			comp="$ROOT/usr/share/ibus/component/anthy.xml"
 			grep -q '/usr/lib/ibus/ibus-engine-anthy' "$comp"
-			grep -q '<layout>default</layout>' "$comp"
-			grep -q '<hotkeys>Control+space,Zenkaku_Hankaku</hotkeys>' "$comp"
+			engines="$ROOT/usr/share/ibus-anthy/engine/default.xml"
+			grep -q '<layout>default</layout>' "$engines"
+			grep -q '<hotkeys>Control+space,Zenkaku_Hankaku</hotkeys>' "$engines"
 			set -- "$ROOT"/usr/lib/libanthygobject-1.0.so.*
 			readelf -d "$1" | grep -q 'libanthy-unicode\.so'
 			test -s "$ROOT/usr/lib/girepository-1.0/Anthy-9000.typelib"
