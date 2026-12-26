@@ -198,7 +198,7 @@ function test(args)
 			skip="--skip display_default_settings"
 			# Root can read files of mode 000.
 			if [ "$(id -u)" = 0 ]; then
-				skip="$skip --skip unreadable_dir --skip unreadable_pyproject_toml"
+				skip="$skip --skip unreadable_dir --skip unreadable_files --skip unreadable_pyproject_toml"
 			fi
 			(cd "$SRC" && cargo test -p ruff --frozen --all-features -- $skip)
 

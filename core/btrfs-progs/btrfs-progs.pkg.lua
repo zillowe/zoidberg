@@ -159,12 +159,15 @@ function test()
 	-- Upstream's tests as Arch Linux runs them: every test that needs root
 	-- (one using the sudo helper, mounting or preparing a device) is
 	-- removed, and the rest run in order (fsck, in both modes, mkfs, misc,
-	-- cli and fuzz suites). Arch finds them with ripgrep; grep here.
+	-- cli and fuzz suites). Arch finds them with ripgrep; grep here. As
+	-- root the suites want the kernel's btrfs module loaded, which none of
+	-- the remaining tests use and a container cannot do.
 	sh.run(
 		[[
 		cd "$SRC"
 		grep -rlE --include='*.sh' -e SUDO_HELPER -e mount -e prepare_test tests |
 			xargs -n1 dirname | grep 'tests/' | sort -u | xargs rm -r
+		sed -i 's/run_check $SUDO_HELPER modprobe btrfs$/true/' tests/common
 		make -j1 -C tests test
 	]],
 		{ SRC = src }
