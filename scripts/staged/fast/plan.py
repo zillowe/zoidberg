@@ -563,14 +563,16 @@ def load_state():
 ACTIVE = {"created", "pending", "running", "preparing", "waiting_for_resource", "waiting_for_callback", "scheduled"}
 
 
-def follow_up(jobs, needs, published, active, failed):
+def follow_up(jobs, needs, published, active, failed, ran=None):
     """Which jobs a new push builds, and which wait for a later one.
 
     published: built and complete. active: jobs of a pipeline that still runs,
     by status. failed: jobs that failed there for good. What waits (directly or
-    not) for a failed job never runs in that pipeline, so it is free."""
+    not) for a failed job never runs in that pipeline, so it is free. `ran`:
+    the needs that pipeline has, when repairs changed them since."""
     anc = ancestors(needs)
-    blocked = {j for j in active if any(anc[j] >> f & 1 for f in failed)}
+    old = ancestors(ran) if ran else anc
+    blocked = {j for j in active if any(old[j] >> f & 1 for f in failed)}
     busy = set(active) - blocked - set(failed)
     todo, later = [], []
     for j in range(len(jobs)):
@@ -714,7 +716,10 @@ def repair(args):
     if complete:
         say(f"failed after they were published, not built again: {', '.join(jobs[n]['ref'] for n in sorted(complete))}")
     published, failed = published | complete, failed - complete
-    todo, later, busy = follow_up(jobs, needs, published, active, failed)
+    # Repairs add and drop dependencies; needs among planned builds follow.
+    ran = [set(n) for n in needs]
+    update_needs(jobs, needs, [n for n in range(len(jobs)) if n not in published], now)
+    todo, later, busy = follow_up(jobs, needs, published, active, failed, ran)
     unfixed = [n for n in todo if n in failed and n not in fixes]
     ready = published | (set(todo) - set(unfixed))
     elsewhere = {recipe for recipe, paths in others.items() if {("*", p) for p in paths} & set(everywhere)}
@@ -739,18 +744,6 @@ def repair(args):
         for n in unfixed:
             say(f"  {jobs[n]['recipe']}")
         todo = [n for n in todo if n not in hold]
-    # A repair can bring new dependencies; needs among planned builds follow.
-    before = [set(n) for n in needs]
-    add_needs(jobs, needs, sorted(fixes), now)
-    if needs != before:
-        ready = set(todo) | published
-        while True:
-            drop = [n for n in todo if any(d not in ready for d in needs[n])]
-            if not drop:
-                break
-            say(f"{len(drop)} build(s) wait for a build that is not done: next time")
-            todo = [n for n in todo if n not in drop]
-            ready -= set(drop)
     say(f"{len(published)} published, {len(busy)} still being built, {len(later)} wait for those, {len(todo)} to build")
     if len(published) == len(jobs):
         sys.exit("everything is published: the plan is done")
@@ -788,21 +781,21 @@ def repaired_elsewhere(others, now, head):
     return out
 
 
-def add_needs(jobs, needs, repaired, packages):
-    """Needs a repair added. Only builds planned before the repaired job can
-    be needed, which keeps the graph free of cycles."""
+def update_needs(jobs, needs, unbuilt, packages):
+    """The needs of the builds still to do, as the recipes are now. Only builds
+    planned before a job can be needed, which keeps the graph free of cycles."""
     view = View({p: v for p, v in packages.items() if "error" not in v})
     refs = {j["ref"]: j["n"] for j in jobs}
-    for n in repaired:
-        for ref in {node[0] for node in view.closure(build_deps(jobs[n]["pkg"]))}:
-            d = refs.get(ref)
-            if d is None or d == n or d in needs[n]:
-                continue
-            if d < n:
-                needs[n].add(d)
-                say(f"  {jobs[n]['ref']} now also needs {ref}")
-            else:
-                say(f"  {jobs[n]['ref']} now uses {ref}, planned after it: it sees its old build, if any")
+    root = parse_dep(BASE_PACKAGE)
+    names = lambda ns: ", ".join(sorted(jobs[d]["ref"].rpartition("/")[2] for d in ns))
+    for n in unbuilt:
+        installs = {node[0] for node in view.closure(build_deps(jobs[n]["pkg"]) | {root})}
+        now = {refs[ref] for ref in installs if ref in refs and refs[ref] < n}
+        more, less = now - needs[n], needs[n] - now
+        if more or less:
+            what = [f"needs {names(more)} too"] * bool(more) + [f"no longer {names(less)}"] * bool(less)
+            say(f"  {jobs[n]['ref']}: {'; '.join(what)}")
+        needs[n] = now
 
 
 # ── Numbers ──
