@@ -8096,6 +8096,7 @@
               "zoi:@core/xvidcore:dev",
               "zoi:@core/xz",
               "zoi:@core/zeromq",
+              "zoi:@main/openpgm:dev",
               "zoi:@core/zimg:dev",
               "zoi:@core/zlib",
               "zoi:@main/aribb24:dev",
@@ -59356,6 +59357,7 @@
               "zoi:@core/gzip",
               "zoi:@core/sed",
               "zoi:@extra/dotnet",
+              "zoi:@extra/dotnet:aspnet-targeting-pack",
               "zoi:@main/jq"
             ]
           }
@@ -85842,7 +85844,13 @@
               "zoi:@main/libcaca:dev",
               "zoi:@main/libcerf:dev",
               "zoi:@main/lua54",
-              "zoi:@main/pango:dev"
+              "zoi:@main/pango:dev",
+              "zoi:@core/libtiff:dev",
+              "zoi:@core/xorg/libxpm:dev",
+              "zoi:@main/libavif:dev",
+              "zoi:@main/libheif:dev",
+              "zoi:@main/libimagequant:dev",
+              "zoi:@main/libraqm:dev"
             ]
           }
         ],
@@ -114772,8 +114780,7 @@
           "zoi:@main/kde/qqc2-breeze-style",
           "zoi:@main/kde/qqc2-desktop-style",
           "zoi:@main/kde/qt6-base",
-          "zoi:@main/kde/qt6-declarative",
-          "zoi:@main/kde/xdg-desktop-portal-kde"
+          "zoi:@main/kde/qt6-declarative"
         ],
         "build": [
           {
@@ -124807,7 +124814,8 @@
         "python"
       ],
       "main_sub_packages": [
-        "main"
+        "main",
+        "ipa"
       ],
       "vuln": [],
       "dependencies": {
@@ -126103,8 +126111,7 @@
         "dev": [],
         "main": [],
         "tools": [
-          "dec265",
-          "enc265"
+          "dec265"
         ]
       },
       "platforms": [
@@ -128293,7 +128300,13 @@
               "zoi:@core/pkgconf",
               "zoi:@core/systemd",
               "zoi:@main/graphviz",
-              "zoi:@main/libexif:dev"
+              "zoi:@main/libexif:dev",
+              "zoi:@core/libwebp:dev",
+              "zoi:@core/xorg/libxpm:dev",
+              "zoi:@main/libavif:dev",
+              "zoi:@main/libheif:dev",
+              "zoi:@main/libimagequant:dev",
+              "zoi:@main/libraqm:dev"
             ]
           }
         ],
@@ -139197,7 +139210,14 @@
               "zoi:@core/xorg/libxt:dev",
               "zoi:@main/anthy-unicode:dev",
               "zoi:@main/libotf:dev",
-              "zoi:@main/m17n-db"
+              "zoi:@main/m17n-db",
+              "zoi:@core/libtiff:dev",
+              "zoi:@core/libwebp:dev",
+              "zoi:@core/xorg/libxpm:dev",
+              "zoi:@main/libavif:dev",
+              "zoi:@main/libheif:dev",
+              "zoi:@main/libimagequant:dev",
+              "zoi:@main/libraqm:dev"
             ]
           }
         ],
@@ -158675,7 +158695,7 @@
       "repo_type": "official",
       "version": "4.25.3",
       "epoch": 0,
-      "revision": "3",
+      "revision": "4",
       "description": "SMB/CIFS file, print and login server and client for Unix",
       "scope": "system",
       "scopes": [

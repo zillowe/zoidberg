@@ -1041,7 +1041,7 @@
       }
     },
     "@core/cloud-init": {
-      "version": "26.2.1-1",
+      "version": "26.2.1-2",
       "subs": {
         "": [
           "cloud-id.1",
@@ -16736,6 +16736,14 @@
         ]
       }
     },
+    "@core/mokutil": {
+      "version": "0.7.2-1",
+      "subs": {
+        "": [
+          "mokutil.1"
+        ]
+      }
+    },
     "@core/mpdecimal": {
       "version": "4.0.1-1",
       "subs": {
@@ -31110,7 +31118,7 @@
       }
     },
     "@core/python/jsonpatch": {
-      "version": "1.49-1",
+      "version": "1.49-3",
       "subs": {
         "": []
       }
@@ -32356,6 +32364,17 @@
         ]
       }
     },
+    "@core/rubberband": {
+      "version": "4.0.0-2",
+      "subs": {
+        "dev": [],
+        "ladspa": [],
+        "lv2": [],
+        "main": [],
+        "utils": [],
+        "vamp": []
+      }
+    },
     "@core/ruby": {
       "version": "3.4.13-3",
       "subs": {
@@ -32563,6 +32582,27 @@
           "scons.1",
           "sconsign.1"
         ]
+      }
+    },
+    "@core/sdl2-compat": {
+      "version": "2.32.76-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@core/sdl2_image": {
+      "version": "2.8.12-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@core/sdl3": {
+      "version": "3.4.22-2",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@core/sdparm": {
@@ -41067,6 +41107,14 @@
         "": []
       }
     },
+    "@extra/opentabletdriver": {
+      "version": "0.6.8.1-2",
+      "subs": {
+        "": [
+          "opentabletdriver.8"
+        ]
+      }
+    },
     "@extra/pipewire-aac": {
       "version": "1.6.12-1",
       "subs": {
@@ -41341,6 +41389,13 @@
     },
     "@main/aribb24": {
       "version": "1.0.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/aribb25": {
+      "version": "0.2.7-1",
       "subs": {
         "dev": [],
         "main": []
@@ -41774,6 +41829,20 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/colord": {
+      "version": "1.4.8-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "libs": [],
+        "main": [
+          "cd-create-profile.1",
+          "cd-fix-profile.1",
+          "cd-it8.1",
+          "colormgr.1"
+        ]
       }
     },
     "@main/composefs": {
@@ -42782,6 +42851,13 @@
         "": []
       }
     },
+    "@main/foomatic-db": {
+      "version": "20260511-1",
+      "subs": {
+        "main": [],
+        "ppds": []
+      }
+    },
     "@main/fprintd": {
       "version": "1.94.5-1",
       "subs": {
@@ -43747,6 +43823,14 @@
         "": []
       }
     },
+    "@main/gnome/atkmm-1.6": {
+      "version": "2.28.5-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gnome/cairomm-1.0": {
       "version": "1.14.6-1",
       "subs": {
@@ -43757,6 +43841,22 @@
     },
     "@main/gnome/cairomm-1.16": {
       "version": "1.18.1-3",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/glibmm-2.4": {
+      "version": "2.66.10-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/glibmm-2.68": {
+      "version": "2.90.0-2",
       "subs": {
         "dev": [],
         "docs": [],
@@ -43883,6 +43983,22 @@
           "mm-common-get.1",
           "mm-common-prepare.1"
         ]
+      }
+    },
+    "@main/gnome/pangomm-1.4": {
+      "version": "2.46.5-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/pangomm-2.48": {
+      "version": "2.58.0-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
       }
     },
     "@main/gnome/totem-pl-parser": {
@@ -44214,6 +44330,36 @@
         ]
       }
     },
+    "@main/ibus": {
+      "version": "1.5.35-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "gtk3": [],
+        "gtk4": [],
+        "libibus": [],
+        "main": [
+          "00-upstream-settings.5",
+          "ibus-daemon.1",
+          "ibus-setup.1",
+          "ibus.1",
+          "ibus.5"
+        ]
+      }
+    },
+    "@main/ibus-anthy": {
+      "version": "1.5.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/iio-sensor-proxy": {
+      "version": "3.9-3",
+      "subs": {
+        "": []
+      }
+    },
     "@main/ijs": {
       "version": "0.35-1",
       "subs": {
@@ -44255,6 +44401,16 @@
       "version": "22.10.2-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/intel-lpmd": {
+      "version": "0.1.1-1",
+      "subs": {
+        "": [
+          "intel_lpmd.8",
+          "intel_lpmd_config.xml.5",
+          "intel_lpmd_control.8"
+        ]
       }
     },
     "@main/intel-media-driver": {
@@ -44850,6 +45006,13 @@
         ]
       }
     },
+    "@main/libappimage": {
+      "version": "1.0.4.5-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libasyncns": {
       "version": "0.8-1",
       "subs": {
@@ -45051,6 +45214,14 @@
           "extract_dca.1",
           "extract_dts.1"
         ]
+      }
+    },
+    "@main/libde265": {
+      "version": "1.1.3-2",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "tools": []
       }
     },
     "@main/libdecor": {
@@ -46417,6 +46588,16 @@
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/libvisual": {
+      "version": "0.4.2-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "tools": [
+          "lv-tool-0.4.1"
+        ]
       }
     },
     "@main/libvncserver": {
@@ -47862,6 +48043,16 @@
         "main": []
       }
     },
+    "@main/opencolorio": {
+      "version": "2.6.0-2",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "ofx": [],
+        "python": [],
+        "tools": []
+      }
+    },
     "@main/openexr": {
       "version": "3.4.19-3",
       "subs": {
@@ -48038,6 +48229,14 @@
           "openslide-write-png.1",
           "slidetool.1"
         ]
+      }
+    },
+    "@main/opentimelineio": {
+      "version": "0.18.1-2",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "python": []
       }
     },
     "@main/openvpn": {
@@ -48427,6 +48626,14 @@
         ]
       }
     },
+    "@main/power-profiles-daemon": {
+      "version": "0.30-3",
+      "subs": {
+        "": [
+          "powerprofilesctl.1"
+        ]
+      }
+    },
     "@main/pps-tools": {
       "version": "1.0.3-1",
       "subs": {
@@ -48788,6 +48995,12 @@
     },
     "@main/python/proton-vpn-local-agent": {
       "version": "1.6.3-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/pyatspi": {
+      "version": "2.58.2-1",
       "subs": {
         "": []
       }
@@ -49226,6 +49439,17 @@
         "": []
       }
     },
+    "@main/roc-toolkit": {
+      "version": "0.4.0-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "roc-copy.1",
+          "roc-recv.1",
+          "roc-send.1"
+        ]
+      }
+    },
     "@main/rtaudio": {
       "version": "6.0.1-1",
       "subs": {
@@ -49503,6 +49727,34 @@
         "dev": [],
         "main": [],
         "tools": []
+      }
+    },
+    "@main/sdl12-compat": {
+      "version": "1.2.78-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/sdl3_image": {
+      "version": "3.4.8-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/sdl3_ttf": {
+      "version": "3.2.2-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/sdl_image": {
+      "version": "1.2.12-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/seatd": {
@@ -49811,6 +50063,40 @@
         ]
       }
     },
+    "@main/strongswan": {
+      "version": "6.2.0-1",
+      "subs": {
+        "": [
+          "charon-cmd.8",
+          "ipsec.8",
+          "ipsec.conf.5",
+          "ipsec.secrets.5",
+          "pki---acert.1",
+          "pki---bundle.1",
+          "pki---dn.1",
+          "pki---est.1",
+          "pki---estca.1",
+          "pki---gen.1",
+          "pki---issue.1",
+          "pki---keyid.1",
+          "pki---ocsp.1",
+          "pki---pkcs12.1",
+          "pki---pkcs7.1",
+          "pki---print.1",
+          "pki---pub.1",
+          "pki---req.1",
+          "pki---scep.1",
+          "pki---scepca.1",
+          "pki---self.1",
+          "pki---signcrl.1",
+          "pki---verify.1",
+          "pki.1",
+          "strongswan.conf.5",
+          "swanctl.8",
+          "swanctl.conf.5"
+        ]
+      }
+    },
     "@main/suitesparse": {
       "version": "7.12.2-1",
       "subs": {
@@ -49890,6 +50176,15 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/thermald": {
+      "version": "2.5.13-1",
+      "subs": {
+        "": [
+          "thermal-conf.xml.5",
+          "thermald.8"
+        ]
       }
     },
     "@main/time": {
@@ -50151,6 +50446,18 @@
           "ctags.1",
           "readtags.1",
           "tags.5"
+        ]
+      }
+    },
+    "@main/upower": {
+      "version": "1.91.6-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "UPower.7",
+          "upower.1",
+          "upowerd.8"
         ]
       }
     },
