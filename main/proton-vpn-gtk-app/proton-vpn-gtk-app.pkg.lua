@@ -91,6 +91,15 @@ dependencies({
 	},
 	test = {
 		required = {
+			-- the typelibs the app loads, and the SVG loader for its icons
+			"zoi:@core/glib2",
+			"zoi:@core/gobject-introspection:runtime",
+			"zoi:@core/networkmanager:libs",
+			"zoi:@main/gdk-pixbuf2",
+			"zoi:@main/gnome/gtk4",
+			"zoi:@main/libnotify",
+			"zoi:@main/librsvg",
+			"zoi:@main/pango",
 			"zoi:@core/python/packaging",
 			"zoi:@core/python/requests",
 			"zoi:@main/python/dbus-python",
