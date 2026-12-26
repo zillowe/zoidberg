@@ -3,10 +3,11 @@ local sh = REQUIRE("sh")
 -- Upstream publishes no source tarball or signature, and nobody publishes
 -- a hash of GitHub's archive of the v0.1.17 tag (Terra builds it online;
 -- the AUR has only -bin and -git packages).
--- TODO: the maintainer computes the sha512 from one download of the
--- archive and replaces the placeholder below; until then the build stops
--- at the hash check.
-local sha512 = "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+-- The hash is of our own downloads, on 2026-12-26: two, 20 minutes apart,
+-- were the same; the commit in the tar's header is the tag's
+-- (7d83e0cad934e53da313b1e4e410695d9706669d), and the archive's files equal
+-- a clone of that commit.
+local sha512 = "f45d5a224736209ef23b058aa32d0491d5dc8b57efca4e72922fe59be31de68afbded67f0a37d3ffbd818160f562334fec367e19a05084371e1fae180841c22d"
 
 -- A source build in the extra tier with prebuilt components (Zoidberg
 -- guidelines, 3.4), as Terra's t3code builds it: upstream's packaging

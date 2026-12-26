@@ -10,10 +10,10 @@ local sh = REQUIRE("sh")
 -- a hash of GitHub's archive of the tag (Flathub's app.fluxer.Fluxer pins
 -- the tag's commit, c486c52f73b3b124da8f0fb2225cfbbf8554ab2d, Terra builds
 -- online, the AUR has only -bin and -git packages).
--- TODO: the maintainer computes the sha512 from one download of the
--- archive and replaces the placeholder below; until then the build stops
--- at the hash check.
-local sha512 = "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+-- The hash is of our own downloads, on 2026-12-26: two, 20 minutes apart,
+-- were the same; the commit in the tar's header is the tag's and the one
+-- Flathub pins, and the archive's files equal a clone of that commit.
+local sha512 = "d43aa92f13f378658f46184ab22170de862449362dd6e2b62ac305749f59aa679a22ae74a8d1272664a9a7fe15db10cd2269e2566fe729bfa7b1403b7e4ee352"
 
 -- A source build in the extra tier with prebuilt components (Zoidberg
 -- guidelines, 3.4), following upstream's guide for distributions
