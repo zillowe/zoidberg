@@ -21,8 +21,9 @@ local sha512 =
 --         the unit, D-Bus, sysusers and tmpfiles files
 --   dev:  libgeoclue's headers, .so link, pkg-config files, GIR and Vala API
 --   docs: the API reference
--- The geoclue user comes from usr/lib/sysusers.d/geoclue.conf and its home
--- /var/lib/geoclue from usr/lib/tmpfiles.d/geoclue.conf (as Arch Linux).
+-- The geoclue user comes from usr/lib/sysusers.d/geoclue-sysusers.conf and
+-- its home /var/lib/geoclue from usr/lib/tmpfiles.d/geoclue.conf (as Arch
+-- Linux).
 
 metadata({
 	name = "geoclue",
@@ -205,7 +206,7 @@ function test(args)
 			test -x "$ROOT/usr/lib/geoclue-2.0/demos/agent"
 			test -e "$ROOT/usr/lib/libgeoclue-2.so.0"
 			readelf -d "$ROOT/usr/lib/geoclue" | grep -q 'libavahi'
-			grep -qx 'u! geoclue - - /var/lib/geoclue' "$ROOT/usr/lib/sysusers.d/geoclue.conf"
+			grep -qx 'u! geoclue - - /var/lib/geoclue' "$ROOT/usr/lib/sysusers.d/geoclue-sysusers.conf"
 			test -f "$ROOT/usr/lib/tmpfiles.d/geoclue.conf"
 			test -f "$ROOT/usr/lib/systemd/system/geoclue.service"
 			test -f "$ROOT/etc/geoclue/geoclue.conf"

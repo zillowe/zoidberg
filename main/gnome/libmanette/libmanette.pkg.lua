@@ -167,7 +167,7 @@ function test(args)
 			test -x "$ROOT/usr/bin/manette-test"
 		]],
 		dev = [[
-			test -f "$ROOT/usr/include/libmanette/manette.h"
+			test -f "$ROOT/usr/include/libmanette/libmanette.h"
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion manette-0.2)" = "$VER"
 			test -s "$ROOT/usr/share/gir-1.0/Manette-0.2.gir"
 			test -f "$ROOT/usr/share/vala/vapi/manette-0.2.vapi"
