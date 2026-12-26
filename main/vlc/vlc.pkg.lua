@@ -2065,7 +2065,7 @@ function test(args)
 		-- build tree), then the staged cache generator indexes the build's
 		-- plugins.
 		libvlc = [[
-			make -C "$SRC" check
+			LD_PRELOAD="$PWD/not-root.so" make -C "$SRC" check || { cat "$SRC/test-suite.log"; exit 1; }
 			test -e "$ROOT/usr/lib/libvlc.so.5"
 			test -e "$ROOT/usr/lib/libvlccore.so.9"
 			test -x "$ROOT/usr/lib/vlc/vlc-cache-gen"
@@ -2078,7 +2078,7 @@ function test(args)
 		-- The build tree's VLC reports this release; the staged CLI wrappers
 		-- are there.
 		cli = [[
-			"$SRC/vlc" --version 2>/dev/null | grep -q "VLC media player $VER"
+			LD_PRELOAD="$PWD/not-root.so" "$SRC/vlc" --version 2>/dev/null | grep -q "VLC media player $VER"
 			test -x "$ROOT/usr/bin/cvlc"
 		]],
 		main = [[
@@ -2088,6 +2088,11 @@ function test(args)
 		]],
 	}
 	if checks[sub] then
+		-- VLC refuses to run as root, which the build is.
+		sh.run([[
+			printf '%s\n' 'int getuid(void) { return 1000; }' 'int geteuid(void) { return 1000; }' > not-root.c
+			gcc -shared -fPIC -o not-root.so not-root.c
+		]])
 		sh.run(checks[sub], { SRC = src, VER = version })
 	elseif split[sub] then
 		-- Every plugin of the sub-package is a loadable VLC module of this
