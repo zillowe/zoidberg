@@ -663,7 +663,6 @@ function build()
 				--enable-sdl \
 				--enable-sdl-image \
 				--enable-opengl \
-				--enable-gbm \
 				--enable-dbus-display \
 				--enable-pipewire \
 				--enable-virglrenderer \
