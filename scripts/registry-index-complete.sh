@@ -33,7 +33,6 @@ previous=${3:-}
 public=${ZOIDBERG_PACKAGES_API:-https://gitlab.com/api/v4/projects/71125308/packages/generic}
 index=index/$platform.jsonl
 no_deps=index/$platform.no-deps
-plan=scripts/staged/fast/plan.tsv
 
 now() { date +%s; }
 deadline=${ZOI_INDEX_DEADLINE:-$(($(now) + 480))}
@@ -112,17 +111,15 @@ else
 fi
 jq -c 'reduce .packages[] as $p ({}; .[$p.path] = ($p.files | map_values(1)))' "$work/lists.json" >"$work/listed.json"
 if [ -f "$no_deps" ]; then cp "$no_deps" "$work/no-deps"; else : >"$work/no-deps"; fi
-# Recipes a running plan has yet to build come last.
-if [ -f "$plan" ]; then awk -F '\t' '$1 == "job" { print $4 }' "$plan" >"$work/planned"; else : >"$work/planned"; fi
 
 # One JSON line per archive to ask about, with its number. `have` is what the
 # index says of it (null when it was left out).
 tail -n +2 "$index" | jq -cn \
 	--slurpfile listed "$work/listed.json" --rawfile none "$work/no-deps" \
-	--rawfile planned "$work/planned" --arg platform "$platform" \
+	--arg platform "$platform" \
 	--arg public "$public" --argjson with_lists $with_lists '
 	def set: split("\n") | map(select(. != "") | {(.): 1}) | add // {};
-	($none | set) as $none | ($planned | set) as $planned
+	($none | set) as $none
 	| [inputs | .path as $path | .package as $p | .archives as $a
 		| (if ($p.sub_packages // []) | length > 0 then $p.sub_packages[] else "" end) as $key
 		| $a[$key] as $have
@@ -137,10 +134,9 @@ tail -n +2 "$index" | jq -cn \
 		| (if ($p.repo // "") == "" then "" else ($p.repo | gsub("/"; ".")) + "." end + $p.name) as $id
 		| {path: $path, key: $key, have: $have, full: $full,
 			list_only: ($basic and ($no_deps | not)),
-			names: ([$full, $plain] | map("\($p.name)-\(.)-\($platform)\(if $key == "" then "" else "." + $key end).zpa")),
-			planned: ($planned[$path] // 0)}
+			names: ([$full, $plain] | map("\($p.name)-\(.)-\($platform)\(if $key == "" then "" else "." + $key end).zpa"))}
 		| .urls = [([$full, .names[0]], [$plain, .names[1]]) | "\($public)/\($id | @uri)/\(.[0] | @uri)/\(.[1] | @uri)"]
-		] | sort_by(.planned) | to_entries[] | .value + {n: .key}' >"$work/todo"
+		] | to_entries[] | .value + {n: .key}' >"$work/todo"
 
 if [ ! -s "$work/todo" ]; then
 	echo "Index of $platform: complete"

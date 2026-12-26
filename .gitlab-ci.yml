@@ -292,48 +292,14 @@ appstream-catalog:
 generate-child:
   stage: generate
   image: $PARLEX_IMAGE
-  # Planned builds need nothing of the stages before: they see the registry
-  # as of their own commits, with the index lines the plan brings
-  # (scripts/staged/fast/job.sh). So they start at once, and the audit and the
-  # metadata run beside them. Other pushes wait for both (the rule's needs).
-  # Not the other way round: GitLab ignores an empty needs in a rule.
-  needs: []
   rules:
     - *not_scheduled
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /\[planned-build\]/
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-      needs:
-        - job: registry-audit
-          artifacts: false
-          optional: true
-        - job: metadata-generation
-          artifacts: false
-          optional: true
   before_script:
-    - zoi --version
-    # A planned child.yml is only copied, which takes no registry.
-    - if printf "%s" "${CI_COMMIT_MESSAGE:-}" | grep -qF "[planned-build]"; then echo "Planned builds, not syncing"; else zoi sync --full-history; fi
-    - *gpg_setup
+    - *common_before_script
   script:
     - *detect_changes
     - |
-      # [planned-build]: the jobs were planned beforehand, each with the builds
-      # it needs (scripts/staged/fast/plan.py). child.yml only lacks what every
-      # child pipeline starts with, written below.
-      PLANNED=""
-      if printf "%s" "${CI_COMMIT_MESSAGE:-}" | grep -qF "[planned-build]"; then
-        PLANNED=scripts/staged/fast/child.yml
-        if [ ! -s "$PLANNED" ]; then echo "[planned-build] without $PLANNED"; exit 1; fi
-        CHANGED_FILES=""
-      elif [ -s scripts/staged/fast/plan.tsv ] && [ "${IGNORE_PLAN:-}" != "1" ]; then
-        # Any other push while a plan runs: the recipes in it are left to it
-        # (plan.py repair), or they would be built twice and in no order.
-        # IGNORE_PLAN=1 on a pipeline run by hand builds them here.
-        LEFT=$(awk -F '\t' '$1 == "job" { print $4 }' scripts/staged/fast/plan.tsv)
-        PLANNED_ALREADY=$(printf '%s\n' $CHANGED_FILES | grep -xF -e "$LEFT" || true)
-        if [ -n "$PLANNED_ALREADY" ]; then echo "Left to scripts/staged/fast/plan.py repair:"; echo "$PLANNED_ALREADY"; fi
-        CHANGED_FILES=$(printf '%s\n' $CHANGED_FILES | grep -vxF -e "$LEFT" || true)
-      fi
       # Only recipes whose epoch, version or revision changed (and new ones)
       # are built: other changes (conflicts, descriptions, how sources are
       # fetched) reach the registry's metadata and index now, and the
@@ -369,7 +335,7 @@ generate-child:
           echo "Could not check out $BASE: building every changed recipe."
         fi
       fi
-      if [ -z "$CHANGED_FILES" ] && [ -z "$PLANNED" ]; then
+      if [ -z "$CHANGED_FILES" ]; then
         echo "No packages changed."
         mkdir -p generated
         printf '%s\n' \
@@ -406,7 +372,7 @@ generate-child:
         UP=$(echo "$PKG_JSON" | jq -r 'if (.repo // "") == "" then .name else (.repo | gsub("/"; ".")) + "." + .name end')
         curl --silent --fail --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_type=generic&package_name=${UP}&package_version=$(printf "%s" "$FULL" | jq -sRr @uri)&per_page=100" | jq -e --arg n "$UP" --arg f "$FULL" 'any(.[]; .name == $n and .version == $f)' >/dev/null
       }
-      # A [rebuild] push (the staged rebuild) bumps revisions of recipes that
+      # A [rebuild] push bumps revisions of recipes that
       # other recipes in the same push build with. The builds run side by
       # side, so those revisions are not published yet, and Zoi's fallback
       # to the last published build only covers a new version, not a new
@@ -414,8 +380,7 @@ generate-child:
       # this push that are not published yet as they were before it, where
       # they name a published build (ZOI_DEPS_REVERT, from ZOI_DEPS_AT).
       # Not for REBUILD=1 runs: they rebuild against what is current.
-      if [ -z "$PLANNED" ] \
-        && printf "%s" "${CI_COMMIT_MESSAGE:-}" | grep -qF "[rebuild]" \
+      if printf "%s" "${CI_COMMIT_MESSAGE:-}" | grep -qF "[rebuild]" \
         && [ "${REBUILD:-}" != "1" ] \
         && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
         REVERT=""
@@ -456,8 +421,7 @@ generate-child:
         '      rm -rf /var/cache/zoi/archives' \
         '      ln -s "$CI_PROJECT_DIR/.zoi-cache/archives" /var/cache/zoi/archives' \
         "      zoi --version" \
-        '      # PLAN_JOB (a planned build): the registry as this job has to see it.' \
-        '      if [ -n "${PLAN_JOB:-}" ]; then export PLAN_DIR="${TMPDIR:-/tmp}/zoi-plan-$CI_JOB_ID"; sh scripts/staged/fast/job.sh view || exit $?; else zoi sync --full-history; fi' \
+        "      zoi sync --full-history" \
         '      # ZOI_DEPS_AT (set by generate-child for a [rebuild] push): the registry' \
         '      # as it was before the push, re-indexed offline from that tree.' \
         '      if [ -n "${ZOI_DEPS_AT:-}" ] && [ -n "${ZOI_DEPS_REVERT:-}" ]; then R=/var/lib/zoi/pkgs/db/zoidberg; for F in $ZOI_DEPS_REVERT; do if git -C "$R" cat-file -e "$ZOI_DEPS_AT:$F" 2>/dev/null; then git -C "$R" checkout -q "$ZOI_DEPS_AT" -- "$F" || exit 1; else rm -f "$R/$F"; fi; done; rm -f "$R.db"; zoi --offline sync || exit 1; echo "Not published yet, so resolved as before this push ($ZOI_DEPS_AT): $ZOI_DEPS_REVERT"; fi' \
@@ -474,8 +438,6 @@ generate-child:
         '      if [ -n "$GPG_PASSWORD" ]; then export GPG_PASSWORD=$(echo "$GPG_PASSWORD" | base32 -d); fi' \
         "  script:" \
         "    - |" \
-        '      # A planned build that is published (a retry, a resumed run) is not made again.' \
-        '      if [ -n "${PLAN_JOB:-}" ] && sh "$PLAN_DIR/job.sh" published; then echo "$PKG_FILE is published already: nothing to build"; exit 0; fi' \
         '      mkdir -p built_packages' \
         '      GPG_KEY_ID=$(cat gpg_key_id.txt 2>/dev/null || echo "")' \
         '      # A Zoi with `zoi pgp generate` takes key files for --sign; an older one a gpg key ID.' \
@@ -506,19 +468,7 @@ generate-child:
         '      # dependencies no longer have, which stops libtool. Without any in the' \
         '      # sysroot it links the libraries themselves, as on Arch Linux.' \
         '      ( while kill -0 $$; do rm -f /var/tmp/zoi-pure-*/usr/lib/lib*.la; sleep 1; done ) >/dev/null 2>&1 &' \
-        '      if [ -n "${PLAN_JOB:-}" ]; then' \
-        '        # A download error before the recipe'"'"'s own steps (GitLab answering 502)' \
-        '        # passes: up to three more tries here, then GitLab retries the job' \
-        '        # (exit code 75). A failed build (1) is not made again.' \
-        '        for TRY in 1 2 3 4; do' \
-        '          if zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG $SECRET_ARG 2>&1 | sed -u "/^  Included fetch: /d" | tee "$PLAN_DIR/build.log"; then break; fi' \
-        '          sh "$PLAN_DIR/job.sh" network "$PLAN_DIR/build.log" || exit 1' \
-        '          if [ "$TRY" = 4 ]; then echo "Still a download error."; exit 75; fi' \
-        '          echo "That looks like a download error: trying again in $((TRY * 20)) s"; sleep "$((TRY * 20))"' \
-        '        done' \
-        '      else' \
-        '        zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG $SECRET_ARG | sed "/^  Included fetch: /d"' \
-        '      fi' \
+        '      zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG $SECRET_ARG | sed "/^  Included fetch: /d"' \
         '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json $OVERRIDE_ARG)' \
         '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
         '      PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")' \
@@ -576,12 +526,10 @@ generate-child:
         '      # .hash separately, so a job installing this package while it uploads' \
         '      # must not find a new archive next to an old hash for long; uploading' \
         '      # in find order put minutes between them for large packages.' \
-        '      if [ -n "${PLAN_JOB:-}" ] && sh "$PLAN_DIR/job.sh" published; then echo "Another pipeline published $PKG_FILE meanwhile: not uploading over it"; exit 0; fi' \
         '      UPLOADED=$(mktemp)' \
         '      for FILE in $(find built_packages -name "${PKG_NAME}-*" -type f ! -name "*.hash" ! -name "*.sig" ! -name "*.size" ! -name "*.files" ! -name "*.deps" | while read -r F; do echo "$(wc -c < "$F") $F"; done | sort -n | awk "{print \$2}"); do for DEST in "$PKG_VERSION"; do for F in "$FILE" "$FILE.hash" "$FILE.sig" "$FILE.size" "$FILE.files" "$FILE.deps"; do [ -f "$F" ] || continue; FILENAME=$(basename "$F"); echo "Uploading $FILENAME to $DEST..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$F" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${DEST}/${FILENAME}"; echo "$F" >> "$UPLOADED"; done; done; done' \
         '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r F; do grep -qxF "$F" "$UPLOADED" && continue; FILENAME=$(basename "$F"); for DEST in "$PKG_VERSION"; do echo "Uploading $FILENAME to $DEST..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$F" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${DEST}/${FILENAME}"; done; done' \
         '      rm -f "$UPLOADED"' \
-        '      if [ -n "${PLAN_JOB:-}" ]; then sh "$PLAN_DIR/job.sh" done; fi' \
         '      # Per channel: versions of the same shape (digits and revision aside),' \
         '      # so a run of nightlies never prunes the stable builds.' \
         '      echo "Pruning old versions for ${PKG_ID_UPLOAD} (keeping last 3 of this channel)..."' \
@@ -607,11 +555,6 @@ generate-child:
         "      - built_packages/*.sig" \
         "    expire_in: 1 day" \
         "" >> generated/child.yml
-      if [ -n "$PLANNED" ]; then
-        cat "$PLANNED" >> generated/child.yml
-        echo "$(grep -c '^build-' "$PLANNED") planned build(s), $(wc -c < generated/child.yml) bytes"
-        exit 0
-      fi
       JOBS=0
       LINUX_AMD64_JOBS=0
       # repo/name of every package this pipeline builds, for the cache job.
