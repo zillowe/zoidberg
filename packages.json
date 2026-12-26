@@ -58280,6 +58280,7 @@
               "zoi:@core/openssl",
               "zoi:@core/pkgconf",
               "zoi:@core/rust",
+              "zoi:@core/rust:src",
               "zoi:@core/sed",
               "zoi:@core/systemd:libs",
               "zoi:@core/unzip",
@@ -104976,6 +104977,7 @@
               "zoi:@main/kde/kguiaddons:dev",
               "zoi:@main/kde/ki18n:dev",
               "zoi:@main/kde/kio:dev",
+              "zoi:@main/kde/ktextwidgets:dev",
               "zoi:@main/kde/kwidgetsaddons:dev",
               "zoi:@main/kde/kxmlgui:dev",
               "zoi:@main/kde/libksane:dev",
@@ -114492,6 +114494,7 @@
               "zoi:@main/kde/kservice:dev",
               "zoi:@main/kde/ksvg:dev",
               "zoi:@main/kde/kwidgetsaddons:dev",
+              "zoi:@main/kde/kwin:dev",
               "zoi:@main/kde/kwindowsystem:dev",
               "zoi:@main/kde/kxmlgui:dev",
               "zoi:@main/kde/libaccounts-qt:dev",
@@ -144434,6 +144437,7 @@
               "zoi:@core/ocl-icd",
               "zoi:@core/opencl-headers",
               "zoi:@core/openjpeg2:dev",
+              "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@core/python",
               "zoi:@core/python/setuptools",
@@ -167814,6 +167818,7 @@
               "zoi:@core/python/pytest",
               "zoi:@core/umockdev:dev",
               "zoi:@main/gst-plugins-good",
+              "zoi:@main/librsvg",
               "zoi:@main/python/dbus-python",
               "zoi:@main/python/pygobject",
               "zoi:@main/python/python-dbusmock"
@@ -170013,7 +170018,8 @@
               "zoi:@main/gnome/gtk3:dev",
               "zoi:@main/graphicsmagick:dev",
               "zoi:@main/kde/qt5-base:dev",
-              "zoi:@main/kde/qt5-x11extras:dev"
+              "zoi:@main/kde/qt5-x11extras:dev",
+              "zoi:@main/python/pygobject"
             ]
           }
         ],

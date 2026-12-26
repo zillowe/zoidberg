@@ -85,6 +85,21 @@
         "main": []
       }
     },
+    "@core/alsa/plugins": {
+      "version": "1.2.12-1",
+      "subs": {
+        "a52": [],
+        "avtp": [],
+        "jack": [],
+        "lavrate": [],
+        "maemo": [],
+        "main": [],
+        "pulse": [],
+        "pulse-default": [],
+        "samplerate": [],
+        "speex": []
+      }
+    },
     "@core/alsa/sof-firmware": {
       "version": "2026.09.2-1",
       "subs": {
@@ -2532,6 +2547,38 @@
         "": [
           "faked.1",
           "fakeroot.1"
+        ]
+      }
+    },
+    "@core/ffmpeg": {
+      "version": "9.1-6",
+      "subs": {
+        "dev": [
+          "libavcodec.3",
+          "libavdevice.3",
+          "libavfilter.3",
+          "libavformat.3",
+          "libavutil.3",
+          "libswresample.3",
+          "libswscale.3"
+        ],
+        "libs": [],
+        "main": [
+          "ffmpeg-all.1",
+          "ffmpeg-bitstream-filters.1",
+          "ffmpeg-codecs.1",
+          "ffmpeg-devices.1",
+          "ffmpeg-filters.1",
+          "ffmpeg-formats.1",
+          "ffmpeg-protocols.1",
+          "ffmpeg-resampler.1",
+          "ffmpeg-scaler.1",
+          "ffmpeg-utils.1",
+          "ffmpeg.1",
+          "ffplay-all.1",
+          "ffplay.1",
+          "ffprobe-all.1",
+          "ffprobe.1"
         ]
       }
     },
@@ -41787,6 +41834,13 @@
         "main": []
       }
     },
+    "@main/chromaprint": {
+      "version": "1.6.2-3",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/chrono-date": {
       "version": "3.0.6-1",
       "subs": {
@@ -44789,6 +44843,12 @@
         ]
       }
     },
+    "@main/gst-libav": {
+      "version": "1.28.10-2",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gst-plugins-base": {
       "version": "1.28.10-4",
       "subs": {
@@ -45638,6 +45698,12 @@
         "": []
       }
     },
+    "@main/kde/kde-inotify-survey": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/kdecoration": {
       "version": "6.8.4-1",
       "subs": {
@@ -45846,6 +45912,13 @@
     },
     "@main/kde/kpeople": {
       "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kpipewire": {
+      "version": "6.8.4-1",
       "subs": {
         "dev": [],
         "main": []
@@ -52841,6 +52914,13 @@
       "version": "0.8.2-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/whisper-cpp": {
+      "version": "1.9.6-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/whois": {
