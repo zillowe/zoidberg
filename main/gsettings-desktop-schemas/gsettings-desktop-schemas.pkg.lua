@@ -26,7 +26,7 @@ metadata({
 	name = "gsettings-desktop-schemas",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "GSettings schemas shared by the desktop components",
 	website = "https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas",
 	git = "https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas",
@@ -120,6 +120,21 @@ dependencies({
 			},
 		},
 	},
+})
+
+-- @core/glib2's global hook compiles all schemas after a transaction, but
+-- --pure build environments run no global hooks: every program that starts an
+-- HTTP session there (glib-networking's proxy module reads the system
+-- schemas) aborted. They come with this package compiled.
+local compile = [[
+	if [ -x /usr/bin/glib-compile-schemas ]; then
+		/usr/bin/glib-compile-schemas /usr/share/glib-2.0/schemas
+	fi
+]]
+
+hooks({
+	post_install = { compile },
+	post_upgrade = { compile },
 })
 
 local src = "gsettings-desktop-schemas-" .. version
