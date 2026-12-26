@@ -213,7 +213,12 @@ function test(args)
 	local checks = {
 		-- Upstream's tests on a private session bus and an Xvfb display
 		-- (Arch Linux's check()), then the staged libraries and typelibs.
+		-- The build environment runs no hooks, so its schemas are not
+		-- compiled.
 		main = [[
+			export GSETTINGS_SCHEMA_DIR="$PWD/schemas"
+			mkdir "$GSETTINGS_SCHEMA_DIR"
+			glib-compile-schemas --targetdir="$GSETTINGS_SCHEMA_DIR" /usr/share/glib-2.0/schemas
 			dbus-run-session xvfb-run -a -s '-nolisten local' \
 				meson test -C build --print-errorlogs
 			for l in bg desktop qr qr-gtk; do

@@ -289,8 +289,12 @@ function test(args)
 	local checks = {
 		-- Upstream's tests (Arch Linux's check()), then the staged
 		-- program, its panels' desktop entries, the search provider, the
-		-- polkit helpers and the manual page.
+		-- polkit helpers and the manual page. The build environment runs
+		-- no hooks, so its schemas are not compiled.
 		main = [[
+			export GSETTINGS_SCHEMA_DIR="$PWD/schemas"
+			mkdir "$GSETTINGS_SCHEMA_DIR"
+			glib-compile-schemas --targetdir="$GSETTINGS_SCHEMA_DIR" /usr/share/glib-2.0/schemas
 			GTK_A11Y=none dbus-run-session xvfb-run -a -s '-nolisten local +iglx -noreset' \
 				meson test -C build --print-errorlogs
 			test -x "$ROOT/usr/bin/gnome-control-center"

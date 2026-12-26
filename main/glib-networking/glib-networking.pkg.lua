@@ -113,9 +113,13 @@ end
 
 function test()
 	-- Upstream's tests (Arch Linux's check()), then the staged modules and
-	-- the proxy resolver service.
-	meson.test("build", { "-v" })
+	-- the proxy resolver service. The build environment runs no hooks, so
+	-- the schemas the GNOME proxy test reads are not compiled there.
 	sh.run([[
+		export GSETTINGS_SCHEMA_DIR="$PWD/schemas"
+		mkdir "$GSETTINGS_SCHEMA_DIR"
+		glib-compile-schemas --targetdir="$GSETTINGS_SCHEMA_DIR" /usr/share/glib-2.0/schemas
+		meson test -C build --print-errorlogs -v
 		for m in libgiognutls libgiolibproxy libgiognomeproxy; do
 			test -f "$ROOT/usr/lib/gio/modules/$m.so"
 		done

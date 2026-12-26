@@ -157,8 +157,12 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
 		-- Upstream's tests (Arch Linux's check()), then the proxy program
-		-- answers from the environment configuration module.
+		-- answers from the environment configuration module. The build
+		-- environment runs no hooks, so its schemas are not compiled.
 		main = [[
+			export GSETTINGS_SCHEMA_DIR="$PWD/schemas"
+			mkdir "$GSETTINGS_SCHEMA_DIR"
+			glib-compile-schemas --targetdir="$GSETTINGS_SCHEMA_DIR" /usr/share/glib-2.0/schemas
 			meson test -C build --print-errorlogs
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			test -e "$ROOT/usr/lib/libproxy.so.1"
