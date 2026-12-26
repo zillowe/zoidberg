@@ -173,6 +173,14 @@ function build()
 			mv "rapidjson-$RJ" "$SRC/src/deps/rapidjson"
 			# As Arch Linux: CMake comes from the system, not PyPI.
 			sed -e '/cmake/d' -i "$SRC/pyproject.toml"
+			# The system's pybind11, not the submodule (which the tarball
+			# lacks), found where every directory sees its targets.
+			sed -e 's/^set(DEPS_SUBMODULES pybind11)/set(DEPS_SUBMODULES)/' \
+				-e '/^ *add_subdirectory(pybind11)/d' -i "$SRC/src/deps/CMakeLists.txt"
+			sed -e 's/^add_subdirectory(src\/deps)/if(OTIO_PYTHON_INSTALL)\n    find_package(pybind11 CONFIG REQUIRED)\nendif()\n&/' \
+				-i "$SRC/CMakeLists.txt"
+			grep -q 'find_package(pybind11' "$SRC/CMakeLists.txt"
+			! grep -q pybind11 "$SRC/src/deps/CMakeLists.txt"
 		]],
 			{ SRC = src, RJ = rapidjson }
 		)
@@ -188,8 +196,9 @@ function build()
 		})
 		cmake.build("build")
 		-- The Python package; as Arch Linux, Imath's headers by their own
-		-- directory too (the wheel's build system expects them there).
-		sh.run([[export CXXFLAGS="$CXXFLAGS -I/usr/include/Imath"; cd "$SRC" && python -m build --wheel --no-isolation]], { SRC = src })
+		-- directory too (the wheel's build system expects them there). The
+		-- wheel's own CMake run needs the options for system libraries again.
+		sh.run([[export CXXFLAGS="$CXXFLAGS -I/usr/include/Imath"; export CMAKE_ARGS="-DOTIO_FIND_IMATH=ON -DOTIO_AUTOMATIC_SUBMODULES=OFF"; cd "$SRC" && python -m build --wheel --no-isolation]], { SRC = src })
 	end)
 end
 
