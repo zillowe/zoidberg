@@ -29,8 +29,7 @@ local signing_keys = { "1038AFCA745D84B3B422AE2E6F0ADE6E8BB76242" }
 -- suite; test() opens an input method of the database with the built
 -- library.
 -- Split into main (the libraries, modules and tools) and dev (headers,
--- .so links, pkg-config files and the m17n-config script; Arch keeps them
--- in the one package).
+-- .so links and pkg-config files; Arch keeps them in the one package).
 
 metadata({
 	name = "m17n-lib",
@@ -55,7 +54,7 @@ metadata({
 	main_subs = { "main" },
 	sub_bins = {
 		main = { "m17n-conv", "m17n-date", "m17n-dump", "m17n-edit", "m17n-view" },
-		dev = { "m17n-config" },
+		dev = {},
 	},
 	sub_provides = {
 		main = { "libm17n.so", "libm17n-core.so", "libm17n-flt.so", "libm17n-gui.so" },
@@ -148,7 +147,6 @@ dependencies({
 
 local src = "m17n-lib-" .. version
 local dev_files = {
-	"usr/bin/m17n-config",
 	"usr/include",
 	"usr/lib/libm17n*.so",
 	"usr/lib/pkgconfig",
