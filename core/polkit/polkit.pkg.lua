@@ -23,7 +23,7 @@ local sha512 =
 --   distribution is never autodetected.
 -- - No examples (Arch builds them but installs none).
 -- The polkitd user comes from usr/lib/sysusers.d/polkit.conf and
--- /etc/polkit-1/rules.d from usr/lib/tmpfiles.d/polkit.conf (systemd's
+-- /etc/polkit-1/rules.d from usr/lib/tmpfiles.d/polkit-tmpfiles.conf (systemd's
 -- hooks); pkexec and polkit-agent-helper-1 are setuid root.
 
 metadata({
@@ -175,7 +175,7 @@ function test()
 		grep -q 'unix-group:wheel' "$ROOT/usr/share/polkit-1/rules.d/50-default.rules"
 		test -f "$ROOT/usr/share/polkit-1/actions/org.freedesktop.policykit.policy"
 		test -f "$ROOT/usr/lib/sysusers.d/polkit.conf"
-		test -f "$ROOT/usr/lib/tmpfiles.d/polkit.conf"
+		test -f "$ROOT/usr/lib/tmpfiles.d/polkit-tmpfiles.conf"
 		test -f "$ROOT/usr/lib/systemd/system/polkit.service"
 		ls "$ROOT"/usr/share/man/man8/polkit.8* >/dev/null
 		pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" \
