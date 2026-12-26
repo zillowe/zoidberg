@@ -1,0 +1,6 @@
+main/appstream/appstream.pkg.lua
+main/gnome/gtk4/gtk4.pkg.lua
+main/gnome/gtksourceview5/gtksourceview5.pkg.lua
+main/libinput/libinput.pkg.lua
+main/gnome/gtkmm-4.0/gtkmm-4.0.pkg.lua
+main/weston/weston.pkg.lua
