@@ -107,6 +107,46 @@
         "": []
       }
     },
+    "@core/alsa/utils": {
+      "version": "1.2.16-2",
+      "subs": {
+        "bat": [
+          "alsabat.1"
+        ],
+        "main": [
+          "aconnect.1",
+          "alsa-info.sh.8",
+          "alsactl.1",
+          "alsactl_init.7",
+          "alsaloop.1",
+          "alsamixer.1",
+          "alsaunmute.1",
+          "amidi.1",
+          "amixer.1",
+          "aplay.1",
+          "aplaymidi.1",
+          "aplaymidi2.1",
+          "arecord.1",
+          "arecordmidi.1",
+          "arecordmidi2.1",
+          "aseqdump.1",
+          "aseqnet.1",
+          "aseqsend.1",
+          "axfer-list.1",
+          "axfer-transfer.1",
+          "axfer.1",
+          "iecset.1",
+          "nhlt-dmic-info.1",
+          "speaker-test.1"
+        ],
+        "topology": [
+          "alsatplg.1"
+        ],
+        "ucm": [
+          "alsaucm.1"
+        ]
+      }
+    },
     "@core/amf-headers": {
       "version": "1.5.3-1",
       "subs": {
@@ -1868,7 +1908,7 @@
       }
     },
     "@core/dhcpcd": {
-      "version": "10.5.3-1",
+      "version": "10.5.3-2",
       "subs": {
         "": [
           "dhcpcd-run-hooks.8",
@@ -6549,7 +6589,7 @@
       }
     },
     "@core/iwd": {
-      "version": "3.12-1",
+      "version": "3.12-4",
       "subs": {
         "": [
           "ead.8",
@@ -6561,6 +6601,17 @@
           "iwd.debug.7",
           "iwd.network.5",
           "iwmon.1"
+        ]
+      }
+    },
+    "@core/jack2": {
+      "version": "1.9.22-3",
+      "subs": {
+        "dbus": [],
+        "dev": [],
+        "doc": [],
+        "main": [
+          "jackd.1"
         ]
       }
     },
@@ -8738,6 +8789,18 @@
           "jpegtran.1",
           "rdjpgcom.1",
           "wrjpgcom.1"
+        ]
+      }
+    },
+    "@core/libjxl": {
+      "version": "0.12.0-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [],
+        "tools": [
+          "cjxl.1",
+          "djxl.1"
         ]
       }
     },
@@ -10980,7 +11043,7 @@
       }
     },
     "@core/libtraceevent": {
-      "version": "1.9.1-1",
+      "version": "1.9.1-2",
       "subs": {
         "": [
           "kbuffer_alloc.3",
@@ -16659,6 +16722,51 @@
         "": [
           "mtr-packet.8",
           "mtr.8"
+        ]
+      }
+    },
+    "@core/multipath-tools": {
+      "version": "0.15.1-1",
+      "subs": {
+        "": [
+          "dmmp_context_free.3",
+          "dmmp_context_log_func_set.3",
+          "dmmp_context_log_priority_get.3",
+          "dmmp_context_log_priority_set.3",
+          "dmmp_context_new.3",
+          "dmmp_context_timeout_get.3",
+          "dmmp_context_timeout_set.3",
+          "dmmp_context_userdata_get.3",
+          "dmmp_context_userdata_set.3",
+          "dmmp_flush_mpath.3",
+          "dmmp_last_error_msg.3",
+          "dmmp_log_priority_str.3",
+          "dmmp_mpath_array_free.3",
+          "dmmp_mpath_array_get.3",
+          "dmmp_mpath_kdev_name_get.3",
+          "dmmp_mpath_name_get.3",
+          "dmmp_mpath_wwid_get.3",
+          "dmmp_path_array_get.3",
+          "dmmp_path_blk_name_get.3",
+          "dmmp_path_group_array_get.3",
+          "dmmp_path_group_id_get.3",
+          "dmmp_path_group_priority_get.3",
+          "dmmp_path_group_selector_get.3",
+          "dmmp_path_group_status_get.3",
+          "dmmp_path_group_status_str.3",
+          "dmmp_path_status_get.3",
+          "dmmp_path_status_str.3",
+          "dmmp_reconfig.3",
+          "dmmp_strerror.3",
+          "kpartx.8",
+          "libdmmp.h.3",
+          "mpath_persistent_reserve_in.3",
+          "mpath_persistent_reserve_out.3",
+          "mpathpersist.8",
+          "multipath.8",
+          "multipath.conf.5",
+          "multipathc.8",
+          "multipathd.8"
         ]
       }
     },
@@ -30593,8 +30701,20 @@
         "": []
       }
     },
+    "@core/python/argon2-cffi": {
+      "version": "25.1.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/python/argon2-cffi-bindings": {
       "version": "25.1.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/ast-serialize": {
+      "version": "0.13.1-1",
       "subs": {
         "": []
       }
@@ -31021,6 +31141,12 @@
     },
     "@core/python/parameterized": {
       "version": "0.9.0-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/passlib": {
+      "version": "1.9.6-2",
       "subs": {
         "": []
       }
@@ -32339,6 +32465,14 @@
         ]
       }
     },
+    "@core/shaderc": {
+      "version": "2026.1-1",
+      "subs": {
+        "": [
+          "glslc.1"
+        ]
+      }
+    },
     "@core/shadow": {
       "version": "4.20.5-2",
       "subs": {
@@ -32389,7 +32523,7 @@
       }
     },
     "@core/smartmontools": {
-      "version": "7.5-1",
+      "version": "7.5-2",
       "subs": {
         "": [
           "smartctl.8",
@@ -35535,6 +35669,15 @@
         "": []
       }
     },
+    "@core/twolame": {
+      "version": "0.4.0-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "twolame.1"
+        ]
+      }
+    },
     "@core/tzdata": {
       "version": "2026f-3",
       "subs": {
@@ -36097,7 +36240,7 @@
       }
     },
     "@core/xfsprogs": {
-      "version": "7.3.0-1",
+      "version": "7.3.0-2",
       "subs": {
         "": [
           "attr_list_by_handle.3",
@@ -40291,6 +40434,13 @@
         "main": []
       }
     },
+    "@core/xorg/xcb-util-cursor": {
+      "version": "0.1.6-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/xorg/xcb-util-image": {
       "version": "0.4.1-1",
       "subs": {
@@ -40386,6 +40536,83 @@
         ]
       }
     },
+    "@core/zeromq": {
+      "version": "4.3.5-2",
+      "subs": {
+        "": [
+          "zmq.7",
+          "zmq_atomic_counter_dec.3",
+          "zmq_atomic_counter_destroy.3",
+          "zmq_atomic_counter_inc.3",
+          "zmq_atomic_counter_new.3",
+          "zmq_atomic_counter_set.3",
+          "zmq_atomic_counter_value.3",
+          "zmq_bind.3",
+          "zmq_close.3",
+          "zmq_connect.3",
+          "zmq_connect_peer.3",
+          "zmq_ctx_get.3",
+          "zmq_ctx_new.3",
+          "zmq_ctx_set.3",
+          "zmq_ctx_shutdown.3",
+          "zmq_ctx_term.3",
+          "zmq_curve.7",
+          "zmq_curve_keypair.3",
+          "zmq_curve_public.3",
+          "zmq_disconnect.3",
+          "zmq_errno.3",
+          "zmq_getsockopt.3",
+          "zmq_gssapi.7",
+          "zmq_has.3",
+          "zmq_inproc.7",
+          "zmq_ipc.7",
+          "zmq_msg_close.3",
+          "zmq_msg_copy.3",
+          "zmq_msg_data.3",
+          "zmq_msg_get.3",
+          "zmq_msg_gets.3",
+          "zmq_msg_init.3",
+          "zmq_msg_init_buffer.3",
+          "zmq_msg_init_data.3",
+          "zmq_msg_init_size.3",
+          "zmq_msg_more.3",
+          "zmq_msg_move.3",
+          "zmq_msg_recv.3",
+          "zmq_msg_routing_id.3",
+          "zmq_msg_send.3",
+          "zmq_msg_set.3",
+          "zmq_msg_set_routing_id.3",
+          "zmq_msg_size.3",
+          "zmq_null.7",
+          "zmq_pgm.7",
+          "zmq_plain.7",
+          "zmq_poll.3",
+          "zmq_poller.3",
+          "zmq_ppoll.3",
+          "zmq_proxy.3",
+          "zmq_proxy_steerable.3",
+          "zmq_recv.3",
+          "zmq_recvmsg.3",
+          "zmq_send.3",
+          "zmq_send_const.3",
+          "zmq_sendmsg.3",
+          "zmq_setsockopt.3",
+          "zmq_socket.3",
+          "zmq_socket_monitor.3",
+          "zmq_socket_monitor_versioned.3",
+          "zmq_strerror.3",
+          "zmq_tcp.7",
+          "zmq_timers.3",
+          "zmq_tipc.7",
+          "zmq_udp.7",
+          "zmq_unbind.3",
+          "zmq_version.3",
+          "zmq_vmci.7",
+          "zmq_z85_decode.3",
+          "zmq_z85_encode.3"
+        ]
+      }
+    },
     "@core/zig": {
       "version": "0.17.1-2",
       "subs": {
@@ -40426,7 +40653,7 @@
       }
     },
     "@core/zram-generator": {
-      "version": "1.2.1-1",
+      "version": "1.2.1-2",
       "subs": {
         "": [
           "zram-generator.8",
@@ -40937,6 +41164,21 @@
         "main": []
       }
     },
+    "@main/at": {
+      "version": "3.2.5-1",
+      "subs": {
+        "": [
+          "at.1",
+          "at.allow.5",
+          "at.deny.5",
+          "atd.8",
+          "atq.1",
+          "atrm.1",
+          "atrun.8",
+          "batch.1"
+        ]
+      }
+    },
     "@main/avahi": {
       "version": "0.9rc5-4",
       "subs": {
@@ -41158,6 +41400,13 @@
         ]
       }
     },
+    "@main/coin-or-clp": {
+      "version": "1.17.11-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/coin-or-coinutils": {
       "version": "2.11.13-2",
       "subs": {
@@ -41288,6 +41537,23 @@
         "": []
       }
     },
+    "@main/criu": {
+      "version": "4.3.1-1",
+      "subs": {
+        "dev": [
+          "compel.1"
+        ],
+        "libs": [],
+        "main": [
+          "criu-amdgpu-plugin.1",
+          "criu-ns.1",
+          "criu.8"
+        ],
+        "python": [
+          "crit.1"
+        ]
+      }
+    },
     "@main/cups": {
       "version": "2.4.21-1",
       "subs": {
@@ -41355,6 +41621,27 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/dconf": {
+      "version": "51.0-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "dconf-service.1",
+          "dconf.1",
+          "dconf.7"
+        ]
+      }
+    },
+    "@main/ddcutil": {
+      "version": "3.0.2-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "ddcutil.1"
+        ]
       }
     },
     "@main/default-cursors": {
@@ -41546,6 +41833,22 @@
       "version": "0.21.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/enchant": {
+      "version": "2.8.22-2",
+      "subs": {
+        "aspell": [],
+        "dev": [],
+        "hspell": [],
+        "hunspell": [],
+        "main": [
+          "enchant-2.1",
+          "enchant-lsmod-2.1",
+          "enchant.5"
+        ],
+        "nuspell": [],
+        "voikko": []
       }
     },
     "@main/exempi": {
@@ -42890,6 +43193,22 @@
         "": []
       }
     },
+    "@main/gnome/cairomm-1.0": {
+      "version": "1.14.6-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/cairomm-1.16": {
+      "version": "1.18.1-3",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gnome/gnome-app-list": {
       "version": "2026.08-1",
       "subs": {
@@ -42904,11 +43223,23 @@
         "main": []
       }
     },
+    "@main/gnome/gnome-backgrounds": {
+      "version": "51.0.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gnome/gnome-menus": {
       "version": "3.38.1-1",
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/gnome/gnome-user-share": {
+      "version": "48.3-1",
+      "subs": {
+        "": []
       }
     },
     "@main/gnome/gom": {
@@ -43131,6 +43462,14 @@
         ]
       }
     },
+    "@main/grpc": {
+      "version": "1.85.4-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "plugins": []
+      }
+    },
     "@main/gsl": {
       "version": "2.9-1",
       "subs": {
@@ -43309,11 +43648,44 @@
         "": []
       }
     },
+    "@main/intel-media-sdk": {
+      "version": "23.2.2-1",
+      "subs": {
+        "libmfx": [],
+        "main": []
+      }
+    },
+    "@main/iodine": {
+      "version": "0.9.1-1",
+      "subs": {
+        "": [
+          "iodine.8",
+          "iodined.8"
+        ]
+      }
+    },
+    "@main/ipp-usb": {
+      "version": "0.9.34-1",
+      "subs": {
+        "": [
+          "ipp-usb.8"
+        ]
+      }
+    },
     "@main/iptstate": {
       "version": "2.3.0-1",
       "subs": {
         "": [
           "iptstate.8"
+        ]
+      }
+    },
+    "@main/irqbalance": {
+      "version": "1.9.5-1",
+      "subs": {
+        "": [
+          "irqbalance-ui.1",
+          "irqbalance.1"
         ]
       }
     },
@@ -43705,6 +44077,14 @@
         "main": []
       }
     },
+    "@main/libabw": {
+      "version": "0.1.4-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libaccounts-glib": {
       "version": "1.27-1",
       "subs": {
@@ -43715,6 +44095,13 @@
     },
     "@main/libasyncns": {
       "version": "0.8-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libatasmart": {
+      "version": "0.19-1",
       "subs": {
         "dev": [],
         "main": []
@@ -43850,6 +44237,13 @@
         "main": []
       }
     },
+    "@main/libdatachannel": {
+      "version": "0.24.8-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libdc1394": {
       "version": "2.2.7-1",
       "subs": {
@@ -43919,6 +44313,14 @@
         "main": []
       }
     },
+    "@main/libe-book": {
+      "version": "0.1.5-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libebml": {
       "version": "1.4.7-1",
       "subs": {
@@ -43930,6 +44332,13 @@
       "version": "1.2.6-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@main/libei": {
+      "version": "1.6.0-2",
+      "subs": {
+        "docs": [],
         "main": []
       }
     },
@@ -43947,10 +44356,26 @@
         "main": []
       }
     },
+    "@main/libepubgen": {
+      "version": "0.1.2-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libetebase": {
       "version": "0.5.8-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@main/libetonyek": {
+      "version": "0.1.15-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
         "main": []
       }
     },
@@ -44005,6 +44430,14 @@
       "version": "0.2.2-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@main/libfreehand": {
+      "version": "0.1.4-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
         "main": []
       }
     },
@@ -44350,6 +44783,14 @@
         "main": []
       }
     },
+    "@main/libmwaw": {
+      "version": "0.3.23-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libmysofa": {
       "version": "1.3.5-1",
       "subs": {
@@ -44427,10 +44868,26 @@
         "main": []
       }
     },
+    "@main/liborcus": {
+      "version": "0.21.0-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "python": []
+      }
+    },
     "@main/libotf": {
       "version": "0.9.16-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@main/libpagemaker": {
+      "version": "0.0.5-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
         "main": []
       }
     },
@@ -44689,6 +45146,14 @@
         ]
       }
     },
+    "@main/libqxp": {
+      "version": "0.0.3-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libraqm": {
       "version": "0.10.2-1",
       "subs": {
@@ -44710,6 +45175,76 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/libreswan": {
+      "version": "5.4.2-1",
+      "subs": {
+        "": [
+          "ipsec-_plutorun.8",
+          "ipsec-_updown.8",
+          "ipsec-_updown.xfrm.8",
+          "ipsec-add.8",
+          "ipsec-addconn.8",
+          "ipsec-algparse.8",
+          "ipsec-briefconnectionstatus.8",
+          "ipsec-briefstatus.8",
+          "ipsec-certutil.8",
+          "ipsec-checkconfig.8",
+          "ipsec-checknflog.8",
+          "ipsec-checknss.8",
+          "ipsec-connectionstatus.8",
+          "ipsec-crlutil.8",
+          "ipsec-delete.8",
+          "ipsec-down.8",
+          "ipsec-ecdsasigkey.8",
+          "ipsec-eddsasigkey.8",
+          "ipsec-fetchcrls.8",
+          "ipsec-fipsstatus.8",
+          "ipsec-globalstatus.8",
+          "ipsec-import.8",
+          "ipsec-initnss.8",
+          "ipsec-letsencrypt.8",
+          "ipsec-listall.8",
+          "ipsec-listcacerts.8",
+          "ipsec-listcerts.8",
+          "ipsec-listcrls.8",
+          "ipsec-listen.8",
+          "ipsec-listpubkeys.8",
+          "ipsec-modutil.8",
+          "ipsec-newhostkey.8",
+          "ipsec-ondemand.8",
+          "ipsec-pk12util.8",
+          "ipsec-pluto.8",
+          "ipsec-purgeocsp.8",
+          "ipsec-readwriteconf.8",
+          "ipsec-redirect.8",
+          "ipsec-replace.8",
+          "ipsec-rereadall.8",
+          "ipsec-rereadcerts.8",
+          "ipsec-rereadsecrets.8",
+          "ipsec-restart.8",
+          "ipsec-route.8",
+          "ipsec-rsasigkey.8",
+          "ipsec-setup.8",
+          "ipsec-showhostkey.8",
+          "ipsec-showroute.8",
+          "ipsec-showstates.8",
+          "ipsec-shuntstatus.8",
+          "ipsec-start.8",
+          "ipsec-status.8",
+          "ipsec-stop.8",
+          "ipsec-trafficstatus.8",
+          "ipsec-unroute.8",
+          "ipsec-up.8",
+          "ipsec-vfychain.8",
+          "ipsec-whack.8",
+          "ipsec.8",
+          "ipsec.conf.5",
+          "ipsec.secrets.5",
+          "libreswan.7",
+          "pluto.8"
+        ]
       }
     },
     "@main/librevenge": {
@@ -44780,6 +45315,14 @@
         "main": []
       }
     },
+    "@main/libstaroffice": {
+      "version": "0.0.8-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libtatsu": {
       "version": "1.0.5-1",
       "subs": {
@@ -44836,10 +45379,35 @@
         "main": []
       }
     },
+    "@main/libusbmuxd": {
+      "version": "2.1.1-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "inetcat.1",
+          "iproxy.1"
+        ]
+      }
+    },
     "@main/libva-utils": {
       "version": "2.24.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/libvisio": {
+      "version": "0.1.12-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/libvncserver": {
+      "version": "0.9.15-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/libvoikko": {
@@ -44858,6 +45426,22 @@
       "version": "0.2.17-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@main/libwpd": {
+      "version": "0.10.3-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/libwps": {
+      "version": "0.4.15-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
         "main": []
       }
     },
@@ -45030,6 +45614,14 @@
         ]
       }
     },
+    "@main/libzmf": {
+      "version": "0.0.3-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/litehtml": {
       "version": "0.10-1",
       "subs": {
@@ -45083,6 +45675,30 @@
         ]
       }
     },
+    "@main/lttng-ust": {
+      "version": "2.16.0-1",
+      "subs": {
+        "main": [
+          "do_tracepoint.3",
+          "lttng-gen-tp.1",
+          "lttng-ust-cyg-profile.3",
+          "lttng-ust-dl.3",
+          "lttng-ust.3",
+          "lttng_ust_do_tracepoint.3",
+          "lttng_ust_tracef.3",
+          "lttng_ust_tracelog.3",
+          "lttng_ust_tracepoint.3",
+          "lttng_ust_tracepoint_enabled.3",
+          "lttng_ust_vtracef.3",
+          "lttng_ust_vtracelog.3",
+          "tracef.3",
+          "tracelog.3",
+          "tracepoint.3",
+          "tracepoint_enabled.3"
+        ],
+        "python": []
+      }
+    },
     "@main/lua54": {
       "version": "5.4.9-1",
       "subs": {
@@ -45118,6 +45734,237 @@
         "": [
           "mailcap.5"
         ]
+      }
+    },
+    "@main/mariadb": {
+      "version": "13.1.2-3",
+      "subs": {
+        "clients": [
+          "mariadb-admin.1",
+          "mariadb-binlog.1",
+          "mariadb-check.1",
+          "mariadb-conv.1",
+          "mariadb-dump.1",
+          "mariadb-import.1",
+          "mariadb-plugin.1",
+          "mariadb-show.1",
+          "mariadb-slap.1",
+          "mariadb-test.1",
+          "mariadb-upgrade.1",
+          "mariadb.1",
+          "mysql.1",
+          "mysql_plugin.1",
+          "mysql_upgrade.1",
+          "mysqladmin.1",
+          "mysqlbinlog.1",
+          "mysqlcheck.1",
+          "mysqldump.1",
+          "mysqlimport.1",
+          "mysqlshow.1",
+          "mysqlslap.1",
+          "mysqltest.1"
+        ],
+        "dev": [],
+        "libs": [],
+        "main": [
+          "aria_chk.1",
+          "aria_dump_log.1",
+          "aria_ftdump.1",
+          "aria_pack.1",
+          "aria_read_log.1",
+          "aria_s3_copy.1",
+          "galera_new_cluster.1",
+          "galera_recovery.1",
+          "innochecksum.1",
+          "mariabackup.1",
+          "mariadb-access.1",
+          "mariadb-backup.1",
+          "mariadb-client-test-embedded.1",
+          "mariadb-client-test.1",
+          "mariadb-convert-table-format.1",
+          "mariadb-dumpslow.1",
+          "mariadb-embedded.1",
+          "mariadb-find-rows.1",
+          "mariadb-fix-extensions.1",
+          "mariadb-hotcopy.1",
+          "mariadb-install-db.1",
+          "mariadb-ldb.1",
+          "mariadb-secure-installation.1",
+          "mariadb-service-convert.1",
+          "mariadb-setpermission.1",
+          "mariadb-test-embedded.1",
+          "mariadb-tzinfo-to-sql.1",
+          "mariadb-waitpid.1",
+          "mariadb_cancel.3",
+          "mariadb_connection.3",
+          "mariadb_dyncol_check.3",
+          "mariadb_dyncol_column_cmp_named.3",
+          "mariadb_dyncol_column_count.3",
+          "mariadb_dyncol_create_many_named.3",
+          "mariadb_dyncol_create_many_num.3",
+          "mariadb_dyncol_exists_named.3",
+          "mariadb_dyncol_exists_num.3",
+          "mariadb_dyncol_free.3",
+          "mariadb_dyncol_list_named.3",
+          "mariadb_dyncol_list_num.3",
+          "mariadb_dyncol_unpack.3",
+          "mariadb_dyncol_update_many_named.3",
+          "mariadb_dyncol_update_many_num.3",
+          "mariadb_get_infov.3",
+          "mariadb_reconnect.3",
+          "mariadb_rpl_close.3",
+          "mariadb_rpl_fetch.3",
+          "mariadb_rpl_get_optionsv.3",
+          "mariadb_rpl_open.3",
+          "mariadb_rpl_optionsv.3",
+          "mariadb_stmt_execute_direct.3",
+          "mariadb_stmt_fetch_fields.3",
+          "mariadbd-multi.1",
+          "mariadbd-safe-helper.1",
+          "mariadbd-safe.1",
+          "mariadbd.8",
+          "mbstream.1",
+          "msql2mysql.1",
+          "my_print_defaults.1",
+          "my_safe_process.1",
+          "myisam_ftdump.1",
+          "myisamchk.1",
+          "myisamlog.1",
+          "myisampack.1",
+          "myrocks_hotbackup.1",
+          "mysql-stress-test.pl.1",
+          "mysql.server.1",
+          "mysql_affected_rows.3",
+          "mysql_autocommit.3",
+          "mysql_change_user.3",
+          "mysql_client_test.1",
+          "mysql_client_test_embedded.1",
+          "mysql_close.3",
+          "mysql_commit.3",
+          "mysql_convert_table_format.1",
+          "mysql_data_seek.3",
+          "mysql_embedded.1",
+          "mysql_errno.3",
+          "mysql_error.3",
+          "mysql_fetch_field.3",
+          "mysql_fetch_field_direct.3",
+          "mysql_fetch_fields.3",
+          "mysql_fetch_lengths.3",
+          "mysql_fetch_row.3",
+          "mysql_field_count.3",
+          "mysql_field_seek.3",
+          "mysql_field_tell.3",
+          "mysql_find_rows.1",
+          "mysql_fix_extensions.1",
+          "mysql_free_result.3",
+          "mysql_get_character_set_info.3",
+          "mysql_get_client_info.3",
+          "mysql_get_client_version.3",
+          "mysql_get_host_info.3",
+          "mysql_get_proto_info.3",
+          "mysql_get_server_info.3",
+          "mysql_get_server_version.3",
+          "mysql_get_socket.3",
+          "mysql_get_ssl_cipher.3",
+          "mysql_hex_string.3",
+          "mysql_info.3",
+          "mysql_init.3",
+          "mysql_install_db.1",
+          "mysql_kill.3",
+          "mysql_ldb.1",
+          "mysql_more_results.3",
+          "mysql_next_result.3",
+          "mysql_num_fields.3",
+          "mysql_num_rows.3",
+          "mysql_options.3",
+          "mysql_options4.3",
+          "mysql_optionsv.3",
+          "mysql_ping.3",
+          "mysql_query.3",
+          "mysql_read_query_result.3",
+          "mysql_real_connect.3",
+          "mysql_real_escape_string.3",
+          "mysql_real_query.3",
+          "mysql_refresh.3",
+          "mysql_reset_connection.3",
+          "mysql_rollback.3",
+          "mysql_row_seek.3",
+          "mysql_row_tell.3",
+          "mysql_secure_installation.1",
+          "mysql_select_db.3",
+          "mysql_send_query.3",
+          "mysql_server_end.3",
+          "mysql_server_init.3",
+          "mysql_session_track_get_first.3",
+          "mysql_session_track_get_next.3",
+          "mysql_set_character_set.3",
+          "mysql_set_server_option.3",
+          "mysql_setpermission.1",
+          "mysql_shutdown.3",
+          "mysql_sqlstate.3",
+          "mysql_ssl_set.3",
+          "mysql_stat.3",
+          "mysql_stmt_affected_rows.3",
+          "mysql_stmt_attr_get.3",
+          "mysql_stmt_attr_set.3",
+          "mysql_stmt_bind_param.3",
+          "mysql_stmt_bind_result.3",
+          "mysql_stmt_close.3",
+          "mysql_stmt_data_seek.3",
+          "mysql_stmt_errno.3",
+          "mysql_stmt_error.3",
+          "mysql_stmt_execute.3",
+          "mysql_stmt_fetch.3",
+          "mysql_stmt_fetch_column.3",
+          "mysql_stmt_field_count.3",
+          "mysql_stmt_free_result.3",
+          "mysql_stmt_init.3",
+          "mysql_stmt_insert_id.3",
+          "mysql_stmt_more_results.3",
+          "mysql_stmt_next_result.3",
+          "mysql_stmt_num_rows.3",
+          "mysql_stmt_param_count.3",
+          "mysql_stmt_param_metadata.3",
+          "mysql_stmt_prepare.3",
+          "mysql_stmt_reset.3",
+          "mysql_stmt_result_metadata.3",
+          "mysql_stmt_row_seek.3",
+          "mysql_stmt_row_tell.3",
+          "mysql_stmt_send_long_data.3",
+          "mysql_stmt_sqlstate.3",
+          "mysql_stmt_store_result.3",
+          "mysql_stmt_warning_count.3",
+          "mysql_store_result.3",
+          "mysql_thread_end.3",
+          "mysql_thread_id.3",
+          "mysql_thread_init.3",
+          "mysql_tzinfo_to_sql.1",
+          "mysql_use_result.3",
+          "mysql_waitpid.1",
+          "mysql_warning_count.3",
+          "mysqlaccess.1",
+          "mysqld.8",
+          "mysqld_multi.1",
+          "mysqld_safe.1",
+          "mysqld_safe_helper.1",
+          "mysqldumpslow.1",
+          "mysqlhotcopy.1",
+          "mysqltest_embedded.1",
+          "perror.1",
+          "replace.1",
+          "resolve_stack_dump.1",
+          "resolveip.1",
+          "wsrep_sst_backup.1",
+          "wsrep_sst_common.1",
+          "wsrep_sst_mariabackup.1",
+          "wsrep_sst_mysqldump.1",
+          "wsrep_sst_rsync.1",
+          "wsrep_sst_rsync_wan.1"
+        ],
+        "mytop": [
+          "mytop.1"
+        ],
+        "pam": []
       }
     },
     "@main/matio": {
@@ -45229,6 +46076,14 @@
         ]
       }
     },
+    "@main/minisign": {
+      "version": "2.0.1-1",
+      "subs": {
+        "": [
+          "minisign.1"
+        ]
+      }
+    },
     "@main/miniz": {
       "version": "3.1.2-1",
       "subs": {
@@ -45281,6 +46136,12 @@
           "yuvscaler.1",
           "yuvycsnoise.1"
         ]
+      }
+    },
+    "@main/mod_dnssd": {
+      "version": "0.6-1",
+      "subs": {
+        "": []
       }
     },
     "@main/mold": {
@@ -45845,6 +46706,14 @@
         "python": []
       }
     },
+    "@main/onnx": {
+      "version": "1.23.2-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "python": []
+      }
+    },
     "@main/openblas": {
       "version": "0.3.34-1",
       "subs": {
@@ -45865,6 +46734,14 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/openfortivpn": {
+      "version": "1.24.2-1",
+      "subs": {
+        "": [
+          "openfortivpn.1"
+        ]
       }
     },
     "@main/openfst": {
@@ -45988,6 +46865,15 @@
         ]
       }
     },
+    "@main/openvpn": {
+      "version": "2.7.10-1",
+      "subs": {
+        "": [
+          "openvpn-examples.5",
+          "openvpn.8"
+        ]
+      }
+    },
     "@main/openxr": {
       "version": "1.1.60-1",
       "subs": {
@@ -46003,6 +46889,14 @@
       "version": "0.12-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@main/orc": {
+      "version": "0.4.44-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
         "main": []
       }
     },
@@ -46382,6 +47276,18 @@
         "": []
       }
     },
+    "@main/python/aiohttp": {
+      "version": "3.14.5-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/aiosignal": {
+      "version": "1.4.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/appdirs": {
       "version": "1.4.4-1",
       "subs": {
@@ -46673,6 +47579,12 @@
         "": []
       }
     },
+    "@main/python/pycups": {
+      "version": "2.0.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/pydata-sphinx-theme": {
       "version": "0.25.0-1",
       "subs": {
@@ -46758,6 +47670,13 @@
         "": []
       }
     },
+    "@main/python/python-systemd": {
+      "version": "236-1",
+      "subs": {
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/python/pyudev": {
       "version": "0.24.5-1",
       "subs": {
@@ -46772,6 +47691,12 @@
     },
     "@main/python/railroad-diagrams": {
       "version": "4.0.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/rdflib": {
+      "version": "7.6.0-1",
       "subs": {
         "": []
       }
@@ -46922,6 +47847,12 @@
     },
     "@main/python/wheezy.template": {
       "version": "3.2.8-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/yarl": {
+      "version": "1.25.1-1",
       "subs": {
         "": []
       }
@@ -47150,6 +48081,15 @@
         "dev": [],
         "main": [],
         "tools": []
+      }
+    },
+    "@main/seatd": {
+      "version": "0.9.3-1",
+      "subs": {
+        "": [
+          "seatd-launch.1",
+          "seatd.1"
+        ]
       }
     },
     "@main/shader-slang": {
@@ -47412,10 +48352,24 @@
         ]
       }
     },
+    "@main/tesseract": {
+      "version": "5.5.5-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/tesseract-data": {
       "version": "4.1.0-1",
       "subs": {
         "langs": [],
+        "main": []
+      }
+    },
+    "@main/tevent": {
+      "version": "0.17.4-1",
+      "subs": {
+        "dev": [],
         "main": []
       }
     },
@@ -47639,6 +48593,14 @@
         "": []
       }
     },
+    "@main/uv": {
+      "version": "0.14.0-1",
+      "subs": {
+        "build": [],
+        "main": [],
+        "python": []
+      }
+    },
     "@main/vcdimager": {
       "version": "2.0.1-1",
       "subs": {
@@ -47673,6 +48635,13 @@
         "": []
       }
     },
+    "@main/vosk-api": {
+      "version": "0.3.50-1",
+      "subs": {
+        "main": [],
+        "python": []
+      }
+    },
     "@main/vpl-gpu-rt": {
       "version": "26.3.5-1",
       "subs": {
@@ -47704,6 +48673,12 @@
     },
     "@main/wasi-libc": {
       "version": "34-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/wasi-libc++abi": {
+      "version": "23.1.8-1",
       "subs": {
         "": []
       }
@@ -47837,6 +48812,18 @@
       "subs": {
         "": [
           "xdg-dbus-proxy.1"
+        ]
+      }
+    },
+    "@main/xdg-user-dirs": {
+      "version": "0.20-1",
+      "subs": {
+        "": [
+          "user-dirs.conf.5",
+          "user-dirs.defaults.5",
+          "user-dirs.dirs.5",
+          "xdg-user-dir.1",
+          "xdg-user-dirs-update.1"
         ]
       }
     },
@@ -48112,6 +49099,14 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/zoios-installer-gui": {
+      "version": "1.38.0-1",
+      "subs": {
+        "": [
+          "zoios-installer-gui.8"
+        ]
       }
     },
     "@main/zoxide": {
