@@ -179,6 +179,19 @@ local config_files = { "usr/bin/alsoft-config" }
 local example_files = { "usr/bin/al*" }
 local dev_files = { "usr/include", "usr/lib/libopenal.so", "usr/lib/pkgconfig", "usr/lib/cmake" }
 
+function prepare()
+	once.run("prepared", function()
+		-- GCC 16's own std module tests macros that are not defined.
+		sh.run(
+			[[
+			grep -q -e '-Werror=undef' "$SRC/CMakeLists.txt"
+			sed -i 's/-Werror=undef/-Wundef/' "$SRC/CMakeLists.txt"
+		]],
+			{ SRC = src }
+		)
+	end)
+end
+
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
