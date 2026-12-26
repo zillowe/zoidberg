@@ -148,7 +148,7 @@ function package()
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYING.LIB")
 	zdoc(src .. "/NEWS")
-	zdoc(src .. "/README")
+	zdoc(src .. "/README.md")
 end
 
 function test()
