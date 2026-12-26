@@ -179,6 +179,8 @@ dependencies({
 					"zoi:@main/kde/libplasma",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
+					-- Its CMake package looks for it.
+					"zoi:@main/kde/kirigami:dev",
 				},
 			},
 		},

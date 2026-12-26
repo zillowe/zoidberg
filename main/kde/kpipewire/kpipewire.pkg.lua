@@ -155,6 +155,8 @@ dependencies({
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/libepoxy",
 					"zoi:@main/pipewire:dev",
+					-- Its CMake package looks for it.
+					"zoi:@main/kde/qt6-declarative:dev",
 				},
 			},
 		},

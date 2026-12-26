@@ -124,6 +124,8 @@ dependencies({
 				required = {
 					"zoi:@main/kde/kwindowsystem",
 					"zoi:@main/kde/qt6-base:dev",
+					-- Its CMake package looks for it.
+					"zoi:@core/xorg/libx11:dev",
 				},
 			},
 		},
