@@ -1,0 +1,24 @@
+From: Zaid Al Shareef <zillowez@proton.me>
+Subject: [PATCH] testsuite: Focus the window of the tree test
+
+GTK sends active-descendant-changed only while the tree view has the focus,
+and without a window manager (Xvfb) nothing gives it to the window.
+
+---
+--- a/testsuite/a11y/tree-relationships.c
++++ b/testsuite/a11y/tree-relationships.c
+@@ -250,6 +250,14 @@
+ 
+   gtk_widget_show (window);
+ 
++  /* The signal is only sent while the tree view has the focus, which no
++   * window manager gives the window here.
++   */
++  gtk_widget_grab_focus (GTK_WIDGET (tv));
++  gtk_window_present (GTK_WINDOW (window));
++  while (!gtk_widget_has_focus (GTK_WIDGET (tv)))
++    gtk_main_iteration ();
++
+   gtk_tree_view_get_cursor (tv, &path, &focus_column);
+   gtk_tree_path_down (path);
+   data.count = 0;
