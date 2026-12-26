@@ -180,7 +180,7 @@ function test(args)
 		-- starts it, with the one setting its launcher reads.
 		main = [[
 			bus="$PWD/test-bus"
-			meson setup "$SRC" "$bus" --prefix="$bus/root" \
+			meson setup "$SRC" "$bus" --prefix="$bus/root" --libdir=lib \
 				-Ddefault_bus=dbus-daemon -Duse_systemd=false \
 				-Dintrospection=disabled -Dgtk2_atk_adaptor=false
 			meson install -C "$bus"
@@ -193,6 +193,7 @@ function test(args)
 			glib-compile-schemas "$bus/schemas"
 			env -u NO_AT_BRIDGE GSETTINGS_BACKEND=memory GSETTINGS_SCHEMA_DIR="$bus/schemas" \
 				XDG_RUNTIME_DIR="$bus/run" XDG_DATA_DIRS="$bus/root/share:/usr/share" \
+				LD_LIBRARY_PATH="$bus/root/lib" \
 				dbus-run-session -- meson test -C build --print-errorlogs
 			for lib in libatspi.so.0 libatk-1.0.so.0 libatk-bridge-2.0.so.0; do
 				test -e "$ROOT/usr/lib/$lib"
