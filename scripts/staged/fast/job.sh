@@ -71,6 +71,19 @@ own_line() {
 	done
 }
 
+# repair LIST GIT: the files in LIST as this pipeline's commit has them; what it
+# no longer has is removed.
+repair() {
+	[ -s "$DIR/$1" ] || return 0
+	"$2" ls-tree -r --name-only "$CI_COMMIT_SHA" >"$DIR/there"
+	awk -v out="$DIR" '
+		FILENAME == ARGV[1] { there[$0] = 1; next }
+		{ print > (out (($0 in there) ? "/take" : "/drop")) }' "$DIR/there" "$DIR/$1"
+	if [ -s "$DIR/take" ]; then "$2" checkout -q "$CI_COMMIT_SHA" --pathspec-from-file="$DIR/take"; fi
+	if [ -s "$DIR/drop" ]; then "$2" rm -q -f --ignore-unmatch --pathspec-from-file="$DIR/drop"; fi
+	rm -f "$DIR/there" "$DIR/take" "$DIR/drop"
+}
+
 view() {
 	rm -rf "$DIR"
 	mkdir -p "$DIR"
@@ -117,7 +130,7 @@ view() {
 	if [ -s "$DIR/restore" ]; then r checkout -q "$base" --pathspec-from-file="$DIR/restore"; fi
 	# Needs a repair added within this job's stage come with COMMIT itself.
 	if [ -s "$DIR/same" ]; then r checkout -q "$commit" --pathspec-from-file="$DIR/same"; fi
-	if [ -s "$DIR/fixes" ]; then r checkout -q "$CI_COMMIT_SHA" --pathspec-from-file="$DIR/fixes"; fi
+	repair fixes r
 	add_index
 	# HEAD stays the signed commit, which `zoi sync` verifies.
 	head=$(r rev-parse HEAD)
@@ -146,7 +159,7 @@ view() {
 	# The recipe itself, and the scripts next to it, as of its commit.
 	cd "$CI_PROJECT_DIR"
 	git checkout -q --detach "$commit"
-	if [ -s "$DIR/own" ]; then git checkout -q "$CI_COMMIT_SHA" --pathspec-from-file="$DIR/own"; fi
+	repair own git
 	echo "Checkout: $(git log -1 --format='%h %s')$([ -s "$DIR/own" ] && echo ", with repairs from $CI_COMMIT_SHA")"
 }
 
