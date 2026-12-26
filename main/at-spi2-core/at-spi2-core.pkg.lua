@@ -125,6 +125,10 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@core/glib2:devel",
+					-- atspi-2.pc requires their pkg-config files
+					"zoi:@core/xorg/libx11:dev",
+					"zoi:@core/xorg/libxi:dev",
+					"zoi:@core/xorg/libxtst:dev",
 					"zoi:@main/at-spi2-core",
 				},
 			},
