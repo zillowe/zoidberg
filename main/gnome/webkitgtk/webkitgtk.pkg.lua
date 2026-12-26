@@ -20,9 +20,9 @@ local x86 = SYSTEM.ARCH == "amd64"
 -- each with its JavaScriptCore library. Arch Linux's options: Clang and lld
 -- (upstream's preferred compiler), the API reference (gi-docgen),
 -- MiniBrowser, WebRTC (GStreamer's webrtcbin with librice), the bubblewrap
--- sandbox with xdg-dbus-proxy, JPEG XL, AVIF, WOFF2, hyphenation, gamepads
--- (libmanette), journald logging; speech synthesis (Flite, libspiel) and
--- libbacktrace are off, as in Arch Linux.
+-- sandbox with xdg-dbus-proxy, JPEG XL, AVIF, WOFF2 (through FreeType),
+-- hyphenation, gamepads (libmanette), journald logging; speech synthesis
+-- (Flite, libspiel) and libbacktrace are off, as in Arch Linux.
 -- Differences from Arch Linux:
 --   * The debug information is -g1 (line tables): full debug info for
 --     WebKit takes more memory to link than the runner has, as core/llvm.
@@ -196,7 +196,6 @@ local common_runtime = {
 	"zoi:@main/libsoup3",
 	"zoi:@main/mesa",
 	"zoi:@main/pango",
-	"zoi:@main/woff2",
 	"zoi:@main/xdg-dbus-proxy",
 }
 -- Arch Linux's optdepends of both.
@@ -292,7 +291,6 @@ dependencies({
 					"zoi:@main/mesa",
 					"zoi:@main/pango:dev",
 					"zoi:@main/unifdef",
-					"zoi:@main/woff2",
 					"zoi:@main/xdg-dbus-proxy",
 				},
 			},
