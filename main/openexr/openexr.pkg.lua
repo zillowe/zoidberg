@@ -286,13 +286,13 @@ function test(args)
 		-- exrinfo reads one of the sample images with the just-built
 		-- libraries.
 		tools = [[
-			export LD_LIBRARY_PATH="$(dirname "$(find "$PWD/build" -name 'libOpenEXRCore-3_4.so.33' | head -1)")"
+			export LD_LIBRARY_PATH="$(find "$PWD/build" -name 'lib*.so.33' -printf '%h\n' | sort -u | paste -sd:)"
 			"$ROOT/usr/bin/exrinfo" "$IMAGES/ScanLines/Desk.exr" | grep -qi 'dataWindow'
 			"$ROOT/usr/bin/exrheader" "$IMAGES/ScanLines/Desk.exr" | grep -q 'compression'
 		]],
 		-- The staged module reads a sample image's header.
 		python = [[
-			export LD_LIBRARY_PATH="$(dirname "$(find "$PWD/build" -name 'libOpenEXRCore-3_4.so.33' | head -1)")"
+			export LD_LIBRARY_PATH="$(find "$PWD/build" -name 'lib*.so.33' -printf '%h\n' | sort -u | paste -sd:)"
 			site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 			PYTHONPATH="$site" python3 -c "import OpenEXR, sys; f = OpenEXR.File(sys.argv[1]); assert 'dataWindow' in f.header()" \
 				"$IMAGES/ScanLines/Desk.exr"
