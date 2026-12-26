@@ -52,6 +52,7 @@ metadata({
 				.. ".tar.gz",
 			sha512 = sha512,
 		},
+		{ path = "patches/doxygen-1.18.patch" },
 	},
 })
 
@@ -61,6 +62,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gzip",
+					"zoi:@core/patch",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -89,6 +91,10 @@ dependencies({
 })
 
 local src = "sphinxygen-v" .. version
+
+function prepare()
+	sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/doxygen-1.18.patch"]], { SRC = src })
+end
 
 function build()
 	python.build(src)

@@ -1,0 +1,30 @@
+Upstream commits fe0130fb (Fix use with Doxygen 1.18; without its new
+version number) and 23ac4742 (Remove troublesome string in test input
+header).
+
+--- a/src/sphinxygen/sphinxygen.py
++++ b/src/sphinxygen/sphinxygen.py
+@@ -709,6 +709,11 @@ def read_member_doc(index, lang, member):
+         args_text = member.find("argsstring").text
+         target_text = plain_text(member.find("type"))
+         if args_text is not None:  # Function pointer
++            if target_text[-2:] == "*)" and args_text[0] == "(":
++                # Doxygen >= 1.18 emits "void(*)" in <type> and "(...)" in
++                # <argsstring> instead of "void(*" and ")(...)" as before.
++                target_text = target_text[:-1]  # "void(*)" -> "void(*"
++                args_text = ")" + args_text  # "(...)"  -> ")(...)"
+             assert target_text[-2:] == "(*" and args_text[0] == ")"
+             record["type"] = target_text + args_text
+             record["definition"] = target_text + name + args_text
+--- a/test/c/include/testlib.h
++++ b/test/c/include/testlib.h
+@@ -180,9 +180,6 @@ typedef struct {
+    @{
+ */
+ 
+-/// A string
+-static const char* const testlib_manifesto = "A spectre is haunting Doxygen";
+-
+ /// A version as an array of integers
+ static const int testlib_version[3] = {1, 2, 3};
+ 
