@@ -288,7 +288,7 @@ function test(args)
 			# compiles them, which does not run here.
 			glib-compile-schemas /usr/share/glib-2.0/schemas
 			meson test -C build --print-errorlogs
-			export LD_LIBRARY_PATH="$ROOT/usr/lib"
+			export LD_LIBRARY_PATH="$ROOT/usr/lib:$ROOT/usr/lib/fwupd-$VER"
 			"$ROOT/usr/bin/fwupdmgr" --version | grep -F "$VER"
 			test -x "$ROOT/usr/lib/fwupd/fwupd"
 			test -f "$ROOT/usr/lib/systemd/system/fwupd.service"
