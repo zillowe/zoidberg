@@ -1,0 +1,20 @@
+XEVE returns XEVE_OK_OUT_NOT_AVAILABLE for a while after the last frame,
+until its B-frames are ordered; XEVE's own program calls it again then. The
+wrapper returned without a packet instead, which FFmpeg takes for the end:
+the last frames were lost, and all of a clip of a few frames.
+Upstream does not have this fix yet (master, 2026-12-26).
+
+--- a/libavcodec/libxeve.c
++++ b/libavcodec/libxeve.c
+@@ -456,7 +456,10 @@
+     }
+     if (xectx->state == STATE_ENCODING || xectx->state == STATE_BUMPING) {
+         /* encoding */
+-        ret = xeve_encode(xectx->id, &(xectx->bitb), &(xectx->stat));
++        do {
++            ret = xeve_encode(xectx->id, &(xectx->bitb), &(xectx->stat));
++            // The end of the drain is XEVE_OK_NO_MORE_FRM, not "not yet".
++        } while (ret == XEVE_OK_OUT_NOT_AVAILABLE && xectx->state == STATE_BUMPING);
+         if (XEVE_FAILED(ret)) {
+             av_log(avctx, AV_LOG_ERROR, "xeve_encode() failed\n");
+             return AVERROR_EXTERNAL;
