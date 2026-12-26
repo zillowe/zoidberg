@@ -969,6 +969,7 @@ fix	293	main/gnome/gtkmm-3.0/gtkmm-3.0.pkg.lua
 fix	294	main/gnome/gtkmm-4.0/gtkmm-4.0.pkg.lua
 fix	296	main/gnome/libshumate/libshumate.pkg.lua
 fix	305	main/libinput/libinput.pkg.lua
+fix	306	main/nvidia-settings/nvidia-settings.pkg.lua
 fix	312	main/cdrdao/cdrdao.pkg.lua
 fix	313	main/gnome/gsound/gsound.pkg.lua
 fix	32	core/tpm2-tss/tpm2-tss.pkg.lua
@@ -990,6 +991,7 @@ fix	44	main/conmon/conmon.pkg.lua
 fix	452	core/cloud-image-utils/cloud-image-utils.pkg.lua
 fix	453	core/ffmpeg/ffmpeg.pkg.lua
 fix	454	core/qemu/qemu.pkg.lua
+fix	455	main/firefox/firefox.pkg.lua
 fix	456	main/gnome/orca/orca.pkg.lua
 fix	46	main/cronie/cronie.pkg.lua
 fix	480	main/libheif/libheif.pkg.lua
