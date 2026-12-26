@@ -225,6 +225,8 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/libxml2",
 					"zoi:@core/libxslt",
+					-- llvm-config: the generator asks it for Clang's own headers.
+					"zoi:@core/llvm",
 					"zoi:@core/llvm:clang-libs",
 					"zoi:@core/llvm:libs",
 					"zoi:@core/python",
