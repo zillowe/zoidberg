@@ -3,10 +3,11 @@ local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
 -- The release tarball (it carries its VERSION file and a generated
 -- configure, so nothing has to be bootstrapped as Arch Linux does for
--- GitHub's tag archive); the hash matches Fedora's sources file (sha512),
--- and the release is checked against its signature.
+-- GitHub's tag archive), checked against its signature. Upstream moved the
+-- 3.1.0 tag from 2026-10-11 to 2026-10-19: Fedora's hash is of the first
+-- cut, this one is of the release, whose sources are the tag's.
 local sha512 =
-	"ca6aca385566a27653ac2007dfc1df7de6a1a5eaf2985bae49ff7e0c05a4c2824dd78ba3426dce1c3b986168a74e1347d9af3fad1d05fb8cfc65d90fdedb9a68"
+	"700c1a9e954d3424b5ed8696cfdf141b6d9aefb75be568e073b05ed3f7b0897d355bac2998ba876c8ae8d67a253136c52b148deeac92a00fa3d9aadcb65f1101"
 -- Philip Tricca, who signed and published 3.1.0 (with his signing subkey
 -- 3BDADE45DDE44AFD4120298032F77E75C2E1D3BA; taken from keys.openpgp.org).
 local signing_key = "42007E876F248E04A3F2FE25AE4548D043DEC7C3"
