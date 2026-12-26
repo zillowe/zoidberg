@@ -164,13 +164,11 @@ end
 function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
-		-- Upstream's tests (the location database, time zones, METAR
-		-- parsing), as Arch Linux runs them; then the staged library.
+		-- Upstream's tests (the location database, time zones) but the one
+		-- that needs the network; then the staged library.
 		main = [[
-			# GLib looks up the proxy in the settings schemas; an install hook
-			# compiles them, which does not run here.
-			glib-compile-schemas /usr/share/glib-2.0/schemas
-			meson test -C build --print-errorlogs
+			# metar compares the stations with a list it downloads, which changes.
+			meson test -C build --print-errorlogs --exclude metar
 			test -e "$ROOT/usr/lib/libgweather-4.so.0"
 			test -s "$ROOT/usr/lib/girepository-1.0/GWeather-4.0.typelib"
 			test -f "$ROOT/usr/share/glib-2.0/schemas/org.gnome.GWeather4.gschema.xml"
