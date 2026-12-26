@@ -237,9 +237,11 @@ function test(args)
 		main = [[
 			ctest --test-dir build --output-on-failure -j"$(nproc)"
 			test -e "$ROOT/usr/lib/libheif.so.1"
-			for lib in libaom libdav1d libde265 libx265 libopenh264; do
+			for lib in libaom libde265 libx265 libopenh264; do
 				readelf -d "$ROOT/usr/lib/libheif.so.1" | grep -q "$lib"
 			done
+			# dav1d is a plugin.
+			readelf -d "$ROOT/usr/lib/libheif/libheif-dav1d.so" | grep -q 'libdav1d'
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/libheif/heif.h"
@@ -248,7 +250,7 @@ function test(args)
 		-- heif-enc writes an AVIF and an HEIC image from upstream's example
 		-- JPEG; heif-info reads them back.
 		tools = [[
-			export LD_LIBRARY_PATH="$PWD/build/libheif"
+			export LD_LIBRARY_PATH="$PWD/build/libheif" LIBHEIF_PLUGIN_PATH="$PWD/build/libheif/plugins"
 			jpg="$(ls "$SRC"/examples/*.jpg "$SRC"/fuzzing/data/*.jpg 2>/dev/null | head -1)"
 			if [ -z "$jpg" ]; then
 				"$ROOT/usr/bin/heif-info" --version
