@@ -6,49 +6,90 @@
 """
 
 import concurrent.futures
+import gzip
+import http.client
 import json
+import os
 import socket
 import sys
+import threading
 import time
 import urllib.error
-import urllib.request
+from pathlib import Path
 
-API = "https://gitlab.com/api/v4/projects/71125308/"
+HOST = "gitlab.com"
+API = "/api/v4/projects/71125308/"
+# A pipeline that ended: its jobs stay as they are until its updated_at changes.
+ENDED = {"success", "failed", "canceled", "skipped"}
+_open = threading.local()
 _lookup = socket.getaddrinfo
 socket.getaddrinfo = lambda *a, **k: [r for r in _lookup(*a, **k) if r[0] == socket.AF_INET]
 
 
+def request(path):
+    """(status, headers, body) over this thread's open connection."""
+    if getattr(_open, "to", None) is None:
+        _open.to = http.client.HTTPSConnection(HOST, timeout=60)
+    try:
+        _open.to.request("GET", path, headers={"Accept-Encoding": "gzip", "User-Agent": "plan.py"})
+        r = _open.to.getresponse()
+        body = r.read()
+    except BaseException:
+        _open.to.close()
+        _open.to = None
+        raise
+    if r.headers.get("Content-Encoding") == "gzip":
+        body = gzip.decompress(body)
+    return r.status, r.headers, body
+
+
 def get(path):
     for attempt in range(7):
+        wait = 0
         try:
-            with urllib.request.urlopen(API + path, timeout=60) as r:
-                return json.load(r), r.headers
-        except urllib.error.HTTPError as e:
-            if e.code not in (429, 500, 502, 503, 504):
-                raise
-            error, wait = e, int(e.headers.get("Retry-After") or 0)
-        except (OSError, ValueError) as e:
-            error, wait = e, 0
+            status, headers, body = request(API + path)
+            if status == 200:
+                return json.loads(body), headers
+            error = urllib.error.HTTPError(f"https://{HOST}{API}{path}", status, body[:200].decode(errors="replace"), headers, None)
+            if status not in (429, 500, 502, 503, 504):
+                raise error
+            wait = int(headers.get("Retry-After") or 0)
+        except urllib.error.HTTPError:
+            raise
+        except (OSError, EOFError, ValueError, http.client.HTTPException) as e:
+            error = e
         time.sleep(min(60, max(wait, 2 * (attempt + 1))))
     raise error
 
 
 def pages(path, limit=1000):
+    """All entries of a list. New ones move the others to later pages while
+    they are read: read again until every entry is there."""
+    for _ in range(5):
+        found, total = read_pages(path, limit)
+        unique = list({e["id"]: e for e in found}.values())
+        if total is None or len(unique) >= total:
+            return unique
+    sys.exit(f"{path}: the list keeps changing: try again later")
+
+
+def read_pages(path, limit):
+    """(entries, how many there are or None)"""
     join = "&" if "?" in path else "?"
     first, headers = get(f"{path}{join}per_page=100&page=1")
     total = headers.get("x-total-pages")
     if total and int(total) > 1:
         rest = range(2, min(limit, int(total)) + 1)
-        with concurrent.futures.ThreadPoolExecutor(6) as pool:
+        with concurrent.futures.ThreadPoolExecutor(12) as pool:
             for part, _ in pool.map(lambda n: get(f"{path}{join}per_page=100&page={n}"), rest):
                 first += part
-        return first
+        return first, int(headers["x-total"]) if int(total) <= limit else None
     page = headers.get("x-next-page")
     while page and int(page) <= limit:
         part, headers = get(f"{path}{join}per_page=100&page={page}")
         first += part
         page = headers.get("x-next-page")
-    return first
+    return first, None
 
 
 def published():
@@ -75,12 +116,38 @@ def job(j, pipeline, child):
     }
 
 
-def pipeline_jobs(pipeline):
-    out = [job(j, pipeline, 0) for j in pages(f"pipelines/{pipeline}/jobs?include_retried=true")]
+def raw_jobs(pipeline, cache):
+    """A pipeline's jobs. Whether it ended, and when it last changed, is always
+    asked; its jobs only when that differs from what `cache` has."""
+    read = lambda: pages(f"pipelines/{pipeline}/jobs?include_retried=true")
+    if not cache:
+        return read()
+    now, _ = get(f"pipelines/{pipeline}")
+    key = [now["status"], now["updated_at"]]
+    f = Path(cache, f"{pipeline}.json")
+    if now["status"] in ENDED and f.exists():
+        try:
+            old = json.loads(f.read_text())
+            if old["key"] == key:
+                return old["jobs"]
+        except (ValueError, KeyError, TypeError):
+            pass  # cut off by a crash
+    jobs = read()
+    if now["status"] in ENDED:
+        keep = ("id", "name", "status", "duration", "tag_list", "started_at", "finished_at", "failure_reason", "allow_failure")
+        Path(cache).mkdir(parents=True, exist_ok=True)
+        part = f.with_suffix(f".{os.getpid()}")
+        part.write_text(json.dumps({"key": key, "jobs": [{k: j.get(k) for k in keep} for j in jobs]}))
+        part.replace(f)
+    return jobs
+
+
+def pipeline_jobs(pipeline, cache=None):
+    out = [job(j, pipeline, 0) for j in raw_jobs(pipeline, cache)]
     for b in get(f"pipelines/{pipeline}/bridges")[0]:
         child = (b.get("downstream_pipeline") or {}).get("id")
         if child:
-            out += [job(j, pipeline, child) for j in pages(f"pipelines/{child}/jobs?include_retried=true")]
+            out += [job(j, pipeline, child) for j in raw_jobs(child, cache)]
     return out
 
 

@@ -22,6 +22,7 @@ Both only write commits to HEAD of this work tree. Nothing is pushed.
 
 import argparse
 import collections
+import concurrent.futures
 import json
 import os
 import statistics
@@ -413,13 +414,13 @@ def reduce_needs_among(needs, build):
     return reduce_needs(only)
 
 
-def write_plan(base, jobs, needs, build, fixes, info, message, trial=False):
+def write_plan(base, jobs, needs, build, fixes, info, message, cache, trial=False):
     anc = ancestors(needs)
     # What planned jobs see outside the plan: base, and repairs from HEAD.
     seen = tree(base)
     now = tree("HEAD")
     seen.update({path: now[path] for n, path in fixes if n == "*"})
-    lines = index_lines(seen, base)
+    lines = index_lines(seen, base, Path(cache).parent / "fast-lines")
     here = Path(git("rev-parse", "--show-toplevel"), REL)
     here.mkdir(parents=True, exist_ok=True)
     child = render_yaml(jobs, needs, build, trial)
@@ -543,7 +544,7 @@ def build(args):
         "needs are published, and sees the registry as of right before its stage.\n"
     )
     info = {"trial": bool(only), "skipped": sorted(skip), "staged": git("rev-parse", args.staged)}
-    tip = write_plan(head, jobs, needs, todo, [], info, message, trial=bool(only))
+    tip = write_plan(head, jobs, needs, todo, [], info, message, args.cache, trial=bool(only))
     say(f"tip: {tip}")
     report(None)
 
@@ -583,7 +584,7 @@ def changed_since(state, head, tip=None):
     """Repairs on main since the plan's commits, or since `tip`:
     ({job: [paths]}, {recipe: [paths]}), the second of packages that are not
     planned."""
-    tip = tip or max((j["commit"] for j in state["jobs"]), key=lambda c: int(git("rev-list", "--count", c)))
+    tip = tip or max(sorted({j["commit"] for j in state["jobs"]}), key=lambda c: int(git("rev-list", "--count", c)))
     lines = git("diff", "--no-renames", "--name-only", "--diff-filter=AM", tip, head).split("\n")
     recipes = {str(Path(p).parent) + "/": p for p in tree(head) if is_recipe(p)}
     number = {j["recipe"]: j["n"] for j in state["jobs"]}
@@ -622,16 +623,20 @@ def outcome(results):
     return "active" if status in ACTIVE else status
 
 
-def read_runs(pushes, now):
+def read_runs(pushes, now, cache):
     """({job number: outcome}, {job number: commit of its last push}) of the
     builds of the versions the recipes have now."""
     runs, last = collections.defaultdict(list), {}
-    for commit, full in pushes:
-        pipelines = api.pages(f"pipelines?sha={commit}")
+
+    def read(commit):
+        return [(p, api.pipeline_jobs(p["id"], cache)) for p in api.pages(f"pipelines?sha={commit}")]
+
+    with concurrent.futures.ThreadPoolExecutor(12) as pool:
+        read_all = list(pool.map(read, [commit for commit, _ in pushes]))
+    for (commit, full), pipelines in zip(pushes, read_all):
         if not pipelines:
             sys.exit(f"no pipeline for {commit[:8]} yet: wait for it")
-        for p in pipelines:
-            jobs = api.pipeline_jobs(p["id"])
+        for p, jobs in pipelines:
             if p["status"] in ACTIVE and not any(j["child"] for j in jobs):
                 sys.exit(f"pipeline {p['id']} has not started its builds yet: wait for them")
             for j in sorted(jobs, key=lambda j: j["id"]):
@@ -687,7 +692,7 @@ def repair(args):
         j["version"], j["full"] = pkg["version"], full_version(pkg)
     everywhere = [("*", path) for path in repaired_elsewhere(others, now, head)]
     known = {"by_name": {j["name"]: j["n"] for j in jobs}, "full": {j["n"]: j["full"] for j in jobs}}
-    state_of, last = read_runs(planned_pushes(state, head), known)
+    state_of, last = read_runs(planned_pushes(state, head), known, Path(args.cache).parent / "fast-pipelines")
     pick = lambda what: {n for n, o in state_of.items() if o == what}
     published, active, failed = pick("published"), pick("active"), pick("failed")
     todo, later, busy = follow_up(jobs, needs, published, active, failed)
@@ -735,21 +740,24 @@ def repair(args):
     keep = {k: state[k] for k in ("trial", "skipped", "staged")}
     all_fixes = {tuple(f) for f in state["fixes"]} | {(n, p) for n, ps in fixes.items() for p in ps} | set(everywhere)
     all_fixes = sorted(all_fixes, key=str)
-    say(f"tip: {write_plan(state['base'], jobs, needs, todo, all_fixes, keep, message)}")
+    say(f"tip: {write_plan(state['base'], jobs, needs, todo, all_fixes, keep, message, args.cache)}")
 
 
 def repaired_elsewhere(others, now, head):
     """Files of packages outside the plan that changed on main since: planned
     builds see them too, once their build is published."""
-    pushed = tree("origin/main")
+    pushed, here = tree("origin/main"), tree(head)
+    asked = [r for r in sorted(others) if "error" not in now[r]]
+    with concurrent.futures.ThreadPoolExecutor(12) as pool:
+        is_published = dict(zip(asked, pool.map(lambda r: exactly_published(now[r]), asked)))
     out = []
     for recipe, paths in sorted(others.items()):
         pkg = now[recipe]
         if "error" in pkg:
             sys.exit(f"{recipe}: {pkg['error']}")
-        if pkg.get("zpa") is False or pkg.get("versions") or exactly_published(pkg):
+        if pkg.get("zpa") is False or pkg.get("versions") or is_published[recipe]:
             out += paths
-        elif pushed.get(recipe) != tree(head).get(recipe):
+        elif pushed.get(recipe) != here.get(recipe):
             sys.exit(f"{recipe} is not planned: push it by itself first, a planned push would not build it")
         else:
             say(f"  {recipe}: {full_version(pkg)} is not published, planned builds keep seeing its old build")
