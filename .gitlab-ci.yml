@@ -9,38 +9,19 @@ stages: [test]
   artifacts: {when: always, paths: [out/]}
   after_script:
     - cp -r /out "$CI_PROJECT_DIR/out" || true
-all-yes:
+slow:
   extends: .t
   script:
-    - run zoi update --all --yes
+    - set +o pipefail; set +e
+    - (while sleep 1; do echo y; done) | timeout 1500 script -qec "zoi update --all" /dev/null > /out/run.log 2>&1
+    - tr '\r' '\n' < /out/run.log | grep -v '^y*$' | tail -n 400
+    - zoi --version
     - state after
-all-terminal:
+decline:
   extends: .t
   script:
-    - yes y | timeout 1200 script -qec "zoi update --all --verbose" /dev/null 2>&1 | tee /out/run.log | tr '\r' '\n' | grep -v '^\s*$' | tail -n 200 || true
+    - set +o pipefail; set +e
+    - (sleep 5; echo y; while sleep 1; do echo n; done) | timeout 1500 script -qec "zoi update --all" /dev/null > /out/run.log 2>&1
+    - tr '\r' '\n' < /out/run.log | grep -v '^[yn]*$' | tail -n 200
+    - zoi --version
     - state after
-zoi-terminal:
-  extends: .t
-  script:
-    - yes y | timeout 1200 script -qec "zoi install --verbose --scope system --force --keep-siblings @core/zoi:main" /dev/null 2>&1 | tee /out/run.log | tr '\r' '\n' | grep -v '^\s*$' | tail -n 200 || true
-    - state after
-keep-siblings:
-  extends: .t
-  script:
-    - run zoi install --scope system --force --keep-siblings --yes @core/zoi:main
-    - state after
-release-dry:
-  extends: .t
-  script:
-    - rel 1.40.0
-    - run $Z update --all --yes --dry-run
-    - run $Z update --all --yes
-    - state after
-release-overwrite:
-  extends: .t
-  script:
-    - rel 1.40.0
-    - run $Z update --all --yes --overwrite '*'
-    - state after
-    - run $Z update --all --yes
-    - run $Z doctor
