@@ -90,6 +90,7 @@ dependencies({
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@core/xorg/libxext:dev",
 					"zoi:@core/xorg/libxv:dev",
+					"zoi:@core/xorg/libxxf86vm:dev",
 					"zoi:@main/gnome/gtk3:dev",
 				},
 			},
@@ -105,6 +106,8 @@ dependencies({
 					"zoi:@core/xorg/libx11",
 					"zoi:@core/xorg/libxext",
 					"zoi:@core/xorg/libxv",
+					-- Gamma ramps.
+					"zoi:@core/xorg/libxxf86vm",
 					"zoi:@main/gnome/gtk3",
 				},
 				optional = {
