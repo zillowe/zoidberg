@@ -13,7 +13,7 @@ local series = version:match("^(%d+)")
 -- GNOME Maps, as Arch Linux builds gnome-maps: a GJS application on
 -- libshumate (vector and raster tiles), GeoClue, geocode-glib, libgweather,
 -- librest (OpenStreetMap editing), libportal, with the GNOME Shell search
--- provider and the user help.
+-- provider.
 
 local sources = {
 	{
@@ -148,7 +148,6 @@ function test()
 		ls "$ROOT"/usr/share/*/org.gnome.Maps.*.gresource >/dev/null
 		test -f "$ROOT/usr/share/applications/org.gnome.Maps.desktop"
 		test -f "$ROOT/usr/share/metainfo/org.gnome.Maps.metainfo.xml"
-		test -f "$ROOT/usr/share/help/C/gnome-maps/index.page"
 	]]
 	)
 	return true

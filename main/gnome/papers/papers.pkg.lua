@@ -243,7 +243,7 @@ function test(args)
 			test -d "$ROOT/usr/include/papers"
 			pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --exists papers-view-4.0
 		]],
-		docs = [[ls -d "$ROOT"/usr/share/doc/*papers* >/dev/null || ls -d "$ROOT"/usr/share/doc/Pps* >/dev/null]],
+		docs = [[test -s "$ROOT/usr/share/doc/libppsdocument/index.html"]],
 	}
 	sh.run(checks[sub], { VER = version })
 	return true

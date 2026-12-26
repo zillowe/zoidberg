@@ -261,7 +261,7 @@ function test(args)
 			"$ostree" --repo=ostree-repo checkout -U zoi/test ostree-co
 			grep -q zoi ostree-co/sub/file
 			test -s "$ROOT/usr/lib/girepository-1.0/OSTree-1.0.typelib"
-			test -d "$ROOT/usr/lib/dracut/modules.d/98ostree"
+			test -d "$ROOT/usr/lib/dracut/modules.d/50ostree"
 			test -x "$ROOT/usr/bin/rofiles-fuse"
 			readelf -d "$ROOT/usr/lib/libostree-1.so.1" | grep -q 'libcomposefs'
 		]],

@@ -11,7 +11,8 @@ local sha256 = "39e71de3ce06762b342749f1dc7cba6817738f7bf4d322c1bb9ab10b8569ab80
 -- in libcupsfilters and libppd since 2.0), as Arch Linux builds them, with
 -- Arch's GCC 15 fix (patches/): one CUPS filter per conversion
 -- (--enable-individual-cups-filters), no universal filter, Avahi for the
--- driverless printer discovery (driverless, the implicitclass backend).
+-- driverless printer discovery (driverless; the implicitclass
+-- backend is part of @main/cups-browsed now).
 -- It is a single package, like Arch's: the filters, backends, driverless
 -- tools, their manual pages and the MIME rules.
 -- The MuPDF filter (mupdftopwg and its MIME rules) runs mutool
@@ -132,7 +133,6 @@ function test()
 	autotools.check(src)
 	sh.run([[
 		test -x "$ROOT/usr/lib/cups/filter/foomatic-rip"
-		test -x "$ROOT/usr/lib/cups/backend/implicitclass"
 		test -x "$ROOT/usr/bin/driverless"
 		ls "$ROOT"/usr/share/cups/mime/*.convs >/dev/null
 		test -x "$ROOT/usr/lib/cups/filter/mupdftopwg"

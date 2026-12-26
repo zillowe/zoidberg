@@ -162,7 +162,7 @@ function test(args)
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion gsound)" = "$VER"
 			test -s "$ROOT/usr/share/gir-1.0/GSound-1.0.gir"
 		]],
-		docs = [[test -d "$ROOT/usr/share/gtk-doc/html/gsound"]],
+		docs = [[test -d "$ROOT/usr/share/gtk-doc/html/gsound-$VER"]],
 	}
 	sh.run(checks[sub], { VER = version })
 	return true

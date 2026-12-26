@@ -880,7 +880,7 @@ function test(args)
 			grep -q '/usr/lib/qemu/vhost-user-gpu' "$ROOT/usr/share/qemu/vhost-user/50-qemu-gpu.json"
 		]],
 		docs = [[
-			test -f "$ROOT/usr/share/doc/qemu/index.html"
+			test -f "$ROOT/usr/share/doc/qemu/qemu/index.html"
 		]],
 	}
 	if checks[sub] then

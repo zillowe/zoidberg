@@ -151,7 +151,7 @@ function test(args)
 			test -x "$ROOT/usr/bin/switcherooctl"
 			test -f "$ROOT/usr/lib/systemd/system/switcheroo-control.service"
 			test -f "$ROOT/usr/share/dbus-1/system.d/net.hadess.SwitcherooControl.conf"
-			ls "$ROOT"/usr/lib/udev/hwdb.d/*switcheroo* >/dev/null
+			test -f "$ROOT/usr/lib/udev/hwdb.d/30-pci-intel-gpu.hwdb"
 		]],
 		docs = [[test -d "$ROOT/usr/share/gtk-doc/html/switcheroo-control"]],
 	}
