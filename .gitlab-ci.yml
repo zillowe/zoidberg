@@ -200,15 +200,18 @@ registry-index:
 #
 # What GNOME Software and KDE Discover show of this registry: AppStream
 # catalog data (names, summaries, icons, screenshots, categories) for every
-# application, font, codec and add-on its packages ship MetaInfo for.
+# application, font, codec and add-on its packages ship MetaInfo for, and
+# every application with a desktop entry. The log ends with the applications
+# that still lack something, such as a screenshot.
 # scripts/appstream-catalog.sh composes it with `appstreamcli
 # compose` (main/appstream's compose sub-package) from the unpacked
 # linux-amd64 archives, origin "zoidberg" (the registry's handle, which Zoi
 # requires), each component's <pkgname> being the package as zoid's
 # PackageKit backend names it: the package name, or name:sub when the files
-# are in a sub-package's archive. Only archives whose hash changed since the
-# last catalog are composed again (appstream/catalog.json records which
-# archive each package's components came from); the rest are reused.
+# are in a sub-package's archive. Only archives whose hash, or whose
+# recipe's description of them, changed since the last catalog are composed
+# again (appstream/catalog.json records what each package's components came
+# from); the rest are reused.
 #
 # The catalog (<origin>-<digest>.xml.gz) and its icons
 # (<origin>-icons-<digest>.tar.gz, <size>/<file>.png) are uploaded as

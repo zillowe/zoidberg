@@ -105,6 +105,16 @@ CI compares every build with the previous one (`zoi package abi-diff`). When a l
 1. Publish the library on purpose: put `[abi-break]` in the message of the commit that changes its recipe, or run a pipeline on `main` with `ALLOW_ABI_BREAK=1` and `CHANGED_SINCE` set to the commit before your push.
 2. In the next push, bump the `revision` of every listed dependent, so it is rebuilt against the new library.
 
+### 6. Applications in Software Centers
+
+The Software Center, Discover and GNOME Software show an application from the MetaInfo file (`/usr/share/metainfo`) and desktop entry it installs. Install upstream's when it has them. For what is missing, set `title`, `long_description`, `icon`, `screenshots` and `categories` in `metadata()` (see [Creating Packages](/docs/zds/zoi/creating-packages)); no revision bump is needed for these.
+
+- An application with a desktop entry but no MetaInfo needs none of its own: `scripts/appstream-catalog.py` makes it from the entry and the recipe.
+- Take screenshots from upstream's own site or repository, at a tag or commit when possible, and look at them first. Without a good one, set none.
+- A desktop entry that is not an application (a helper or demo) goes into `HELPERS` in that script; what to show of a package with several goes into `APPLICATIONS`.
+
+The CI job `appstream-catalog` ends with a list of the applications that still lack something.
+
 ## Reporting Security Vulnerabilities
 
 If you discover a security vulnerability in a Zoidberg package, please report it by following the [Security Advisories guide](/docs/zds/zoi/guides/security-advisories).
