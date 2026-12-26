@@ -199,7 +199,7 @@ function test(args)
 			export LD_LIBRARY_PATH="$ROOT/usr/lib:$ROOT/usr/lib/tinysparql-3.0"
 			test -e "$ROOT/usr/lib/libtinysparql-3.0.so.0"
 			test -s "$ROOT/usr/lib/girepository-1.0/Tsparql-3.0.typelib"
-			readelf -d "$ROOT/usr/lib/libtinysparql-3.0.so.0" | grep -q 'libstemmer'
+			readelf -d "$ROOT/usr/lib/tinysparql-3.0/libtracker-parser-libicu.so" | grep 'libstemmer'
 			ls "$ROOT"/usr/share/man/man1/tinysparql*.1* >/dev/null
 			"$ROOT/usr/bin/tinysparql" --version | grep -q "$VER"
 			"$ROOT/usr/bin/tinysparql" query --help | grep -q -- '--database'
