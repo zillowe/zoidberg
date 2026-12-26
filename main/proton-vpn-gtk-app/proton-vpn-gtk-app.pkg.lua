@@ -23,6 +23,9 @@ local sha256 = "75b944d7248574eb89096659a1aa058c64688352e5c5e1525e9f0ab3f1b597b9
 -- NetworkManager) and the Python libraries. The password store is any
 -- Secret Service provider, optional: GNOME Keyring, or KWallet's Secret
 -- Service on Plasma.
+-- "Share anonymous crash reports" in its settings is off by default,
+-- unlike upstream: the default is @main/python/proton-vpn-api-core's, which
+-- is patched there; the app has none of its own.
 -- Upstream's unit tests run in test() on an Xvfb display, as Debian runs
 -- them.
 
@@ -31,7 +34,7 @@ metadata({
 	repo = "main",
 	version = version,
 	revision = "1",
-	description = "Proton VPN GTK app",
+	description = "Proton VPN GTK app (anonymous crash reports are off by default)",
 	website = "https://protonvpn.com/",
 	git = "https://github.com/ProtonVPN/proton-vpn-gtk-app",
 	license = "GPL-3.0-or-later",
