@@ -261,6 +261,8 @@ local env = {
 	ELECTRON_SKIP_BINARY_DOWNLOAD = "1",
 	pnpm_config_pm_on_fail = "ignore",
 	pnpm_config_verify_deps_before_run = "false",
+	-- node-pty: otherwise its install script keeps the binary it brings.
+	npm_config_build_from_source = "true",
 	CI = "true",
 }
 
@@ -383,6 +385,7 @@ function test()
 		test -f "$L/resources/app.asar"
 		test "$(cat "$L/version")" = "$EVER"
 		find "$L/resources" -path '*/node-pty/build/Release/pty.node' | grep -q .
+		test -z "$(find "$L/resources" -path '*/node-pty/prebuilds/*' -name '*.node')"
 		for h in resource-monitor/t3-resource-monitor kde-capture/t3-kde-snap-shot \
 			hyprland-capture/t3-hyprland-snap-shot browser-secret/t3-browser-secret; do
 			find "$L/resources" -path "*/$h" -type f | grep -q . || {
