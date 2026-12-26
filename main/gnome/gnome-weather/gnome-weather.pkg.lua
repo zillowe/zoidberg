@@ -136,7 +136,7 @@ end
 
 function package()
 	meson.install("build")
-	zlicense(src .. "/COPYING")
+	zlicense(src .. "/COPYING.md")
 end
 
 function test()

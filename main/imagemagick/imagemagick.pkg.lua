@@ -325,7 +325,7 @@ function package(args)
 		files.keep(perl_files)
 	end
 
-	zlicense(src .. "/LICENSE")
+	zlicense(src .. "/LICENSE.md")
 	zlicense(src .. "/NOTICE")
 end
 
