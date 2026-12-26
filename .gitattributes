@@ -1,0 +1,8 @@
+# Patches are highlighted as diffs by GitLab's server-side highlighter
+# (Rouge): "udiff" is Rouge's name for its diff lexer that GitLab's
+# in-browser highlighter (highlight.js) does not know, so GitLab falls back
+# to Rouge, whose added/removed line colours every GitLab theme styles.
+# With "diff", highlight.js is used, and GitLab's stylesheet has no colours
+# for its added/removed lines.
+*.patch gitlab-language=udiff
+*.diff gitlab-language=udiff
