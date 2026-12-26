@@ -247,8 +247,11 @@ function test()
 	sh.run(
 		[[
 		make -C "$SRC" -j"$(nproc)" check
-		"$ROOT/usr/bin/swanctl" --version | grep -q "$VER"
-		"$ROOT/usr/bin/pki" --help 2>&1 | grep -q 'strongSwan'
+		export LD_LIBRARY_PATH="$ROOT/usr/lib/ipsec"
+		: > test.conf
+		export STRONGSWAN_CONF="$PWD/test.conf"
+		"$ROOT/usr/bin/swanctl" --help 2>&1 | grep "$VER"
+		"$ROOT/usr/bin/pki" --help 2>&1 | grep 'strongSwan'
 		test -x "$ROOT/usr/lib/strongswan/charon"
 		test -x "$ROOT/usr/lib/strongswan/charon-nm"
 		readelf -d "$ROOT/usr/lib/strongswan/charon-nm" | grep -q 'libnm\.so'
