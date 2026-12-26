@@ -117,6 +117,8 @@ dependencies({
 				required = {
 					"zoi:@main/libetonyek",
 					"zoi:@main/librevenge:dev",
+					-- Its .pc files require these.
+					"zoi:@main/liblangtag:dev",
 				},
 			},
 			docs = {},

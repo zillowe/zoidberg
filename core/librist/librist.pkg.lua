@@ -110,6 +110,8 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@core/librist",
+					-- Its .pc files require these.
+					"zoi:@main/cjson:dev",
 				},
 			},
 			tools = {

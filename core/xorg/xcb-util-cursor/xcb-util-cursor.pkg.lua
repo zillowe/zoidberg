@@ -106,6 +106,9 @@ dependencies({
 				required = {
 					"zoi:@core/xorg/libxcb:dev",
 					"zoi:@core/xorg/xcb-util-cursor",
+					-- Its .pc files require these.
+					"zoi:@core/xorg/xcb-util-image:dev",
+					"zoi:@core/xorg/xcb-util-renderutil:dev",
 				},
 			},
 		},

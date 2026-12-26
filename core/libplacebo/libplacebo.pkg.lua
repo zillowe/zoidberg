@@ -124,6 +124,8 @@ dependencies({
 					-- its headers include Vulkan's and libdovi's
 					"zoi:@core/libdovi:dev",
 					"zoi:@core/vulkan-headers",
+					-- Its .pc files require these.
+					"zoi:@core/lcms2:dev",
 				},
 			},
 		},

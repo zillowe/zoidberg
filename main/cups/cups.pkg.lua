@@ -209,6 +209,8 @@ dependencies({
 					"zoi:@main/cups:libs",
 					"zoi:@core/gnutls",
 					"zoi:@core/zlib",
+					-- Its .pc files require these.
+					"zoi:@main/avahi:dev",
 				},
 			},
 		},

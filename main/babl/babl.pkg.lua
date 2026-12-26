@@ -112,6 +112,8 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/babl",
+					-- Its .pc files require these.
+					"zoi:@core/lcms2:dev",
 				},
 			},
 			docs = {},

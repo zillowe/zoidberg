@@ -117,6 +117,10 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@core/libopenmpt",
+					-- Its .pc files require these.
+					"zoi:@core/libogg:dev",
+					"zoi:@core/libvorbis:dev",
+					"zoi:@core/mpg123:dev",
 				},
 			},
 			utils = {

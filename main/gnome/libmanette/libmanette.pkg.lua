@@ -113,6 +113,8 @@ dependencies({
 				required = {
 					"zoi:@core/glib2:devel",
 					"zoi:@main/gnome/libmanette",
+					-- Its .pc files require these.
+					"zoi:@main/hidapi:dev",
 				},
 			},
 			docs = {},

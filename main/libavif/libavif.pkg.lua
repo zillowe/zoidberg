@@ -128,6 +128,12 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/libavif",
+					-- Its .pc files require these.
+					"zoi:@core/aom:dev",
+					"zoi:@core/dav1d:dev",
+					"zoi:@core/libwebp:dev",
+					"zoi:@core/rav1e:dev",
+					"zoi:@core/svt-av1:dev",
 				},
 			},
 			tools = {

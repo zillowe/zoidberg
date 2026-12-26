@@ -130,6 +130,8 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/usbguard",
+					-- Its .pc files require these.
+					"zoi:@main/libqb:dev",
 				},
 			},
 		},

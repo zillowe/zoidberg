@@ -122,6 +122,11 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/openslide",
+					-- Its .pc files require these.
+					"zoi:@core/libtiff:dev",
+					"zoi:@core/openjpeg2:dev",
+					"zoi:@main/cairo:dev",
+					"zoi:@main/libdicom:dev",
 				},
 			},
 			docs = {},
