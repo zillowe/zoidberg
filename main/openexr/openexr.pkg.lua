@@ -242,7 +242,15 @@ function package(args)
 	local sub = (args and args.sub) or "main"
 
 	cmake.install("build")
-	sh.run([[rm -rf "$ROOT/usr/share/doc"]])
+	-- Upstream installs the Python module where only its wheel build
+	-- looks for it.
+	sh.run([[
+		rm -rf "$ROOT/usr/share/doc"
+		site="$ROOT$(python3 -c 'import sysconfig; print(sysconfig.get_path("platlib"))')"
+		mkdir -p "$site"
+		mv "$ROOT"/usr/python/OpenEXR/* "$site/"
+		rm -r "$ROOT/usr/python"
+	]])
 	if sub == "main" then
 		files.remove(dev_files)
 		files.remove({ "usr/bin", "usr/lib/python3*" })
