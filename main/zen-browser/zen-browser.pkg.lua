@@ -69,6 +69,10 @@ metadata({
 	},
 	debug = { sub_package = true },
 	description = "Calm and private web browser that is built on Firefox",
+	screenshots = {
+		{ url = "https://raw.githubusercontent.com/zen-browser/flatpak/30b2d4b17760cc294fc203352c9bd674cf089da0/assets/browser.png", caption = "Tabs at the side" },
+		{ url = "https://raw.githubusercontent.com/zen-browser/flatpak/30b2d4b17760cc294fc203352c9bd674cf089da0/assets/browser-splitview.png", caption = "Two pages next to each other" },
+	},
 	website = "https://zen-browser.app",
 	git = "https://github.com/zen-browser/desktop",
 	license = "MPL-2.0",

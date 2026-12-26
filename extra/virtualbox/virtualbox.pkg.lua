@@ -124,6 +124,11 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Powerful x86 virtualization for enterprise as well as home use",
+	long_description = "Runs other operating systems in windows on this computer, with snapshots, shared folders, USB devices and virtual networks.",
+	screenshots = {
+		{ url = "https://www.virtualbox.org/raw-attachment/wiki/Screenshots/OpenSuse13.2_on_Windows_7.png", caption = "The manager and a running machine" },
+	},
+	categories = { "system" },
 	website = "https://www.virtualbox.org/",
 	git = "https://github.com/VirtualBox/virtualbox",
 	license = "GPL-3.0-only AND (GPL-3.0-only OR CDDL-1.0)",

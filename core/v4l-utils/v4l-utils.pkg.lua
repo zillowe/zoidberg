@@ -29,6 +29,8 @@ metadata({
 	revision = "2",
 	debug = { sub_package = true },
 	description = "Userspace tools and conversion libraries for Video 4 Linux",
+	long_description = "Shows and changes the settings of webcams, TV cards and other video devices. The Qt V4L2 test utility does so in a window with the live picture.",
+	categories = { "media", "system" },
 	website = "https://linuxtv.org/",
 	git = "https://git.linuxtv.org/v4l-utils.git",
 	license = "GPL-2.0-or-later AND LGPL-2.1-or-later",

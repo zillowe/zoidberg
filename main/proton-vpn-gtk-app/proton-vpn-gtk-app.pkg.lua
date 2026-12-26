@@ -32,6 +32,8 @@ metadata({
 	version = version,
 	revision = "1",
 	description = "Proton VPN GTK app",
+	long_description = "Connects to Proton VPN's servers, so that sites see one of their addresses instead of this computer's. A Proton account is needed; there is a free plan.",
+	categories = { "internet" },
 	website = "https://protonvpn.com/",
 	git = "https://github.com/ProtonVPN/proton-vpn-gtk-app",
 	license = "GPL-3.0-or-later",
