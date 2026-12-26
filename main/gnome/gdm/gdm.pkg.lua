@@ -259,7 +259,8 @@ function test(args)
 			if test -e "$ROOT/usr/lib/gdm-x-session" || test -e "$ROOT/etc/gdm/Xsession"; then
 				exit 1
 			fi
-			readelf -d "$ROOT/usr/bin/gdm" | grep -q 'libply-boot-client'
+			# gdm runs Plymouth's program, it does not link the library.
+			grep -q 'plymouth quit' "$ROOT/usr/bin/gdm"
 			test -f "$ROOT/usr/lib/sysusers.d/gdm.conf"
 		]],
 		libgdm = [[
