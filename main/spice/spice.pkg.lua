@@ -131,7 +131,6 @@ dependencies({
 					"zoi:@core/opus",
 					"zoi:@core/pixman",
 					"zoi:@core/zlib",
-					"zoi:@main/libcacard",
 				},
 			},
 			dev = {
@@ -215,8 +214,9 @@ function test(args)
 		sh.run([[
 			lib="$ROOT/usr/lib/libspice-server.so.1"
 			test -e "$lib"
-			for dep in libopus liblz4 libsasl2 libcacard libjpeg libssl; do
-				readelf -d "$lib" | grep -q "NEEDED.*$dep"
+			# (Of libcacard only the protocol headers are used.)
+			for dep in libopus liblz4 libsasl2 libjpeg libssl; do
+				readelf -d "$lib" | grep "NEEDED.*$dep"
 			done
 			nm -D --defined-only "$lib" | grep -qw spice_server_new
 		]])
