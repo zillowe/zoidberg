@@ -830,7 +830,7 @@ function test(args)
 		]],
 		["alsa-card-profiles"] = [[
 			test -d "$ROOT/usr/share/alsa-card-profile/mixer"
-			ls "$ROOT"/usr/lib/udev/rules.d/*alsa-card-profile*.rules >/dev/null
+			test -f "$ROOT/usr/lib/udev/rules.d/90-pipewire-alsa.rules"
 		]],
 		["gst-plugin"] = [[
 			test -f "$ROOT/usr/lib/gstreamer-1.0/libgstpipewire.so"
