@@ -336,9 +336,16 @@ function test(args)
 		-- staged broadwayd, and its widget tree is checked; then the print
 		-- backends, the TinySPARQL search engine and the tools.
 		main = [[
+			# gdk-pixbuf tells image formats by the MIME database; an install
+			# hook makes it, which does not run here.
+			PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
+			# The icon theme test wants SVG icons, which gdk-pixbuf reads
+			# with glycin only (not in its first build).
+			skip=
+			readelf -d /usr/lib/libgdk_pixbuf-2.0.so.0 | grep -q 'libglycin-2' || skip='--exclude icontheme'
 			GTK_A11Y=none NO_AT_BRIDGE=1 dbus-run-session xvfb-run -a -s '-screen 0 1024x768x24 -noreset' \
 				meson test -C build --print-errorlogs --timeout-multiplier 4 \
-					--no-suite flaky --no-suite failing --no-suite reftest
+					--no-suite flaky --no-suite failing --no-suite reftest $skip
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			for l in gtk-3 gdk-3 gailutil-3; do test -e "$ROOT/usr/lib/lib$l.so.0"; done
 			test -s "$ROOT/usr/lib/girepository-1.0/Gtk-3.0.typelib"
