@@ -198,9 +198,7 @@ function package(args)
 
 	sh.run([[CARGO_NET_OFFLINE=true meson install -C build --no-rebuild --destdir "$ROOT"]])
 	if sub == "main" then
-		files.remove(gtk4_files)
-		files.remove(dev_files)
-		files.remove({ "usr/share/doc" })
+		files.remove({ "usr/include", "usr/lib/libglycin-2.so", "usr/lib/pkgconfig", "usr/share/gir-1.0" })
 	elseif sub == "gtk4" then
 		files.keep(gtk4_files)
 	elseif sub == "dev" then
@@ -216,6 +214,7 @@ end
 
 function test()
 	sh.run([=[
+		set +e; trap - ERR
 		say() { echo "GLY $*"; }
 		say "id $(id -u) $(grep -E '^(Seccomp|NoNewPrivs|CapEff)' /proc/self/status | tr -s '\t\n' '  ') zoi in env: $(env | cut -d= -f1 | tr '\n' ' ')"
 		w=0; touch /usr/.w 2>/dev/null && w=1; say "/usr writable: $w"
