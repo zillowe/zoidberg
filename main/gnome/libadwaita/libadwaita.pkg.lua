@@ -197,6 +197,9 @@ function test(args)
 		-- view and a status page is shown on a Broadway display, and the
 		-- style manager is up.
 		main = [[
+			# An install hook makes the locales, which does not run here;
+			# gtk_test_init() sets en_US.UTF-8.
+			localedef -i en_US -f UTF-8 en_US.UTF-8
 			(
 				export XDG_RUNTIME_DIR="$PWD/runtime-dir"
 				mkdir -p -m 700 "$XDG_RUNTIME_DIR"
