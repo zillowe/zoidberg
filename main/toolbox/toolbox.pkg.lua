@@ -106,10 +106,13 @@ local go_env = {
 }
 
 --- Exports Go's environment (with absolute cache paths) before `script`.
+--- Without -z now: upstream links lazily (-z lazy), as go-nvml only has its
+--- functions where NVIDIA's library is installed.
 local function with_go(script)
 	return [[
 		export GOPATH="$PWD/gopath" GOCACHE="$PWD/gocache" GOPROXY="$GOPROXY" GOFLAGS="$GOFLAGS"
-		export CGO_LDFLAGS="${LDFLAGS:-}" CGO_CFLAGS="${CFLAGS:-}" CGO_CPPFLAGS="${CPPFLAGS:-}"
+		ldflags="${LDFLAGS:-}"
+		export CGO_LDFLAGS="${ldflags//-Wl,-z,now/}" CGO_CFLAGS="${CFLAGS:-}" CGO_CPPFLAGS="${CPPFLAGS:-}"
 	]] .. script
 end
 
