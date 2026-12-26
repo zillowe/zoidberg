@@ -958,7 +958,9 @@ fix	27	core/rpcbind/rpcbind.pkg.lua
 fix	270	main/libosinfo/keys/pgp/206D3B352F566F3B0E6572E997D9123DE37A484F.asc
 fix	274	extra/opentabletdriver/opentabletdriver.pkg.lua
 fix	276	main/gnome/gtk3/gtk3.pkg.lua
+fix	276	main/gnome/gtk3/patches/0002-testsuite-Focus-the-window-of-the-tree-test.patch
 fix	277	main/gnome/gtk4/gtk4.pkg.lua
+fix	277	main/gnome/gtk4/patches/0001-Fix-the-documentation-checks-and-the-udmabuf-suite.patch
 fix	280	main/ibus-anthy/ibus-anthy.pkg.lua
 fix	291	main/gnome/gnome-desktop/gnome-desktop.pkg.lua
 fix	293	main/gnome/gtkmm-3.0/gtkmm-3.0.pkg.lua
