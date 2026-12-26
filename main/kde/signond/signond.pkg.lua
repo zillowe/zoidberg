@@ -153,7 +153,14 @@ end
 function package(args)
 	local sub = (args and args.sub) or "main"
 
-	sh.run([[make -C "$SRC" INSTALL_ROOT="$ROOT" install]], { SRC = src })
+	sh.run(
+		[[
+		make -C "$SRC" INSTALL_ROOT="$ROOT" install
+		# The example plugin's source, as Arch Linux.
+		rm -r "$ROOT/usr/share/doc"
+	]],
+		{ SRC = src }
+	)
 	if sub == "main" then
 		files.remove(dev_files)
 	elseif sub == "dev" then
