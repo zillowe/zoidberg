@@ -226,7 +226,11 @@ function test(args)
 		main = [[
 			ctest --test-dir build --output-on-failure -E 'py_' -j"$(nproc)"
 			test -e "$ROOT/usr/lib/libopentimelineio.so.18"
-			readelf -d "$ROOT/usr/lib/libopentimelineio.so.18" | grep -q 'libopentime\.so'
+			# Every symbol is found. It only uses the inline part of
+			# libopentime, so --as-needed leaves that library out.
+			LD_LIBRARY_PATH="$ROOT/usr/lib" ldd -r "$ROOT/usr/lib/libopentimelineio.so.18" > otio.ldd 2>&1
+			cat otio.ldd
+			if grep -E 'undefined symbol|not found' otio.ldd; then exit 1; fi
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/opentimelineio/timeline.h"
