@@ -1,0 +1,4 @@
+main/libheif/libheif.pkg.lua
+main/graphicsmagick/graphicsmagick.pkg.lua
+main/zbar/zbar.pkg.lua
+main/openal/openal.pkg.lua

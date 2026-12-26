@@ -1,0 +1,6 @@
+480	main/libheif	main/libheif/libheif.pkg.lua	1.23.7	main.libheif/1.23.7-2/libheif-1.23.7-2-linux-amd64.complete	
+482	main/opencv	main/opencv/opencv.pkg.lua	4.13.0	main.opencv/4.13.0-1/opencv-4.13.0-1-linux-amd64.complete	
+493	main/graphicsmagick	main/graphicsmagick/graphicsmagick.pkg.lua	1.3.50	main.graphicsmagick/1.3.50-2/graphicsmagick-1.3.50-2-linux-amd64.complete	main/libheif
+513	main/zbar	main/zbar/zbar.pkg.lua	0.23.95	main.zbar/0.23.95-3/zbar-0.23.95-3-linux-amd64.complete	main/libheif main/graphicsmagick
+481	main/openal	main/openal/openal.pkg.lua	1.25.2	main.openal/1.25.2-3/openal-1.25.2-3-linux-amd64.complete	
+515	main/gst-plugins-bad	main/gst-plugins-bad/gst-plugins-bad.pkg.lua	1.28.10	main.gst-plugins-bad/1.28.10-6/gst-plugins-bad-1.28.10-6-linux-amd64.complete	main/libheif main/openal main/opencv main/graphicsmagick main/zbar
