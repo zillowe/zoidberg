@@ -66,14 +66,16 @@ metadata({
 		["installer-gui"] = { "zoios-installer-gui", "zoios-installer-gui-launch" },
 		["software-center"] = { "zoi-software-center" },
 		["distro-check"] = { "distro-check" },
+		["media-writer"] = { "zoios-media-writer" },
 	},
 	types = { "source" },
 	-- installer: zoios-installer, the guided installer the live image runs;
 	-- installer-gui: the graphical one of the desktop live images;
 	-- software-center: Zoi's graphical software center;
+	-- media-writer: writes Parlex Linux and ISO files to USB drives;
 	-- distro-check: a script that checks a distribution against
 	-- freedesktop.org, FHS 3.0, POSIX.1-2024 and common practice.
-	sub_packages = { "main", "zoid", "installer", "installer-gui", "software-center", "distro-check" },
+	sub_packages = { "main", "zoid", "installer", "installer-gui", "software-center", "media-writer", "distro-check" },
 	main_subs = { "main" },
 	-- These were packages of their own.
 	sub_replaces = {
@@ -252,6 +254,28 @@ dependencies({
 					"zoi:@core/binutils:for the library and program checks (--deep)",
 				},
 			},
+			-- It works without zoi. udisks2 lists, opens, ejects and formats
+			-- the drives, and asks polkit.
+			["media-writer"] = {
+				required = {
+					"zoi:@core/gcc:libgcc",
+					"zoi:@core/glibc",
+					"zoi:@core/wayland",
+					"zoi:@core/libxkbcommon",
+					"zoi:@core/libxkbcommon:x11",
+					"zoi:@core/xorg/libxcb",
+					"zoi:@core/fontconfig",
+					"zoi:@core/freetype2",
+					-- GPUI draws with Vulkan, loading the driver at run time.
+					"zoi:@core/vulkan-icd-loader",
+					"zoi:@main/udisks2",
+				},
+				optional = {
+					"zoi:@main/mesa:Vulkan drivers (lavapipe in virtual machines)",
+					"zoi:@main/fonts/zeno:the interface's typeface",
+					"zoi:@main/xdg-desktop-portal:choosing an ISO file (with the desktop's own portal)",
+				},
+			},
 		},
 	},
 })
@@ -305,7 +329,7 @@ function build()
 
 		# The graphical programs, in a second build so that GPUI does not
 		# change what the command line programs are linked with.
-		./configure --prefix=/usr --with-bin=zoios-installer-gui,zoi-software-center
+		./configure --prefix=/usr --with-bin=zoios-installer-gui,zoi-software-center,zoios-media-writer
 		just build
 		# The installer's desktop entry, named after the distribution and
 		# with its logo (@core/filesystem's parlex-logo.svg).
@@ -440,6 +464,26 @@ function package(args)
 		return
 	end
 
+	if args.sub == "media-writer" then
+		local data = src .. "/crates/media-writer/data/"
+		zcp(src .. "/target/release/zoios-media-writer", "${usrroot}/usr/bin/zoios-media-writer")
+		zcp(
+			data .. "org.zillowe.MediaWriter.desktop",
+			"${usrroot}/usr/share/applications/org.zillowe.MediaWriter.desktop"
+		)
+		zcp(
+			data .. "org.zillowe.MediaWriter.metainfo.xml",
+			"${usrroot}/usr/share/metainfo/org.zillowe.MediaWriter.metainfo.xml"
+		)
+		zcp(
+			data .. "org.zillowe.MediaWriter.svg",
+			"${usrroot}/usr/share/icons/hicolor/scalable/apps/org.zillowe.MediaWriter.svg"
+		)
+		zman(src .. "/dist/man/zoios-media-writer.1")
+		zlicense(src .. "/LICENSE")
+		return
+	end
+
 	local bin = src .. "/target/release/zoi"
 	zcp(bin, "${usrroot}/usr/bin/zoi")
 
@@ -499,6 +543,7 @@ function test(args)
 		installer = "zoios-installer",
 		["installer-gui"] = "zoios-installer-gui",
 		["software-center"] = "zoi-software-center",
+		["media-writer"] = "zoios-media-writer",
 	})[args.sub] or "zoi"
 	cmd([["$ROOT/usr/bin/$BIN" --version | grep -qF "$VER"]], { check = true, env = { BIN = bin, VER = version } })
 	if args.sub == "installer" then
@@ -523,6 +568,15 @@ function test(args)
 			grep -qx 'distribution: Parlex Linux' \
 				"$ROOT/usr/share/zoi-software-center/config.yaml"
 			test -s "$ROOT/usr/share/zoi-software-center/logo-light.svg"
+		]],
+			{ check = true }
+		)
+	elseif args.sub == "media-writer" then
+		cmd(
+			[[
+			grep -qx 'Exec=zoios-media-writer %f' \
+				"$ROOT/usr/share/applications/org.zillowe.MediaWriter.desktop"
+			test -s "$ROOT/usr/share/icons/hicolor/scalable/apps/org.zillowe.MediaWriter.svg"
 		]],
 			{ check = true }
 		)
