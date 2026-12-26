@@ -288,8 +288,9 @@ function test(args)
 			# compiles them, which does not run here.
 			glib-compile-schemas /usr/share/glib-2.0/schemas
 			meson test -C build --print-errorlogs
-			export LD_LIBRARY_PATH="$ROOT/usr/lib"
-			"$ROOT/usr/bin/fwupdmgr" --version | grep -F "$VER"
+			export LD_LIBRARY_PATH="$ROOT/usr/lib:$ROOT/usr/lib/fwupd-$VER"
+			# Not --version, which asks the daemon.
+			"$ROOT/usr/bin/fwupdmgr" --help | grep get-devices
 			test -x "$ROOT/usr/lib/fwupd/fwupd"
 			test -f "$ROOT/usr/lib/systemd/system/fwupd.service"
 			grep -q 'User=fwupd' "$ROOT/usr/lib/systemd/system/fwupd-refresh.service"
@@ -303,7 +304,7 @@ function test(args)
 			ls "$ROOT"/usr/share/man/man1/fwupdmgr.1* >/dev/null
 		]],
 		dev = [[
-			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" fwupd
+			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion fwupd)" = "$VER"
 			test -s "$ROOT/usr/share/gir-1.0/Fwupd-2.0.gir"
 		]],
 		docs = [[ls -d "$ROOT"/usr/share/doc/*/ >/dev/null]],
