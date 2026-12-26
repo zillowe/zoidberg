@@ -1,0 +1,7 @@
+base	49b43da3065313dddcf021ecabd4a274eb501737
+job	0	build-linux-amd64-core-fuse3	core/fuse3/fuse3.pkg.lua	401763f4a803fc8c4406a34efd9080f3b31d427c	-	core/fuse3/fuse3.pkg.lua	core.fuse3/3.18.3-3/fuse3-3.18.3-3-linux-amd64.complete
+job	1	build-linux-amd64-core-python-rpds-py	core/python/rpds-py/rpds-py.pkg.lua	401763f4a803fc8c4406a34efd9080f3b31d427c	0	core/python/rpds-py/rpds-py.pkg.lua	core.python.rpds-py/2026.9.1-2/rpds-py-2026.9.1-2-linux-amd64.complete
+job	2	build-linux-amd64-core-python-referencing	core/python/referencing/referencing.pkg.lua	85024a429ce5a6b090c20fb1f45f09a1b8f930f5	01	core/python/referencing/referencing.pkg.lua	core.python.referencing/0.37.0-2/referencing-0.37.0-2-linux-amd64.complete
+job	3	build-linux-amd64-main-python-fuse-python	main/python/fuse-python/fuse-python.pkg.lua	85024a429ce5a6b090c20fb1f45f09a1b8f930f5	100	-	main.python.fuse-python/1.0.9-1/fuse-python-1.0.9-1-linux-amd64.complete
+job	4	build-linux-amd64-core-python-jsonschema-specifications	core/python/jsonschema-specifications/jsonschema-specifications.pkg.lua	b9af831b0785dce8f6267dcdf09f339da603344f	0110	core/python/jsonschema-specifications/jsonschema-specifications.pkg.lua	core.python.jsonschema-specifications/2025.9.1-2/jsonschema-specifications-2025.9.1-2-linux-amd64.complete
+job	5	build-linux-amd64-core-python-jsonschema	core/python/jsonschema/jsonschema.pkg.lua	62507456f079d494308b118ca3dad14c64e08061	01101	core/python/jsonschema/jsonschema.pkg.lua	core.python.jsonschema/4.26.0-3/jsonschema-4.26.0-3-linux-amd64.complete

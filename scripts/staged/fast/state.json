@@ -1,0 +1,132 @@
+{
+"base": "49b43da3065313dddcf021ecabd4a274eb501737",
+"build": [
+0,
+1,
+2,
+3,
+4,
+5
+],
+"fixes": [],
+"jobs": [
+{
+"commit": "401763f4a803fc8c4406a34efd9080f3b31d427c",
+"full": "3.18.3-3",
+"kind": "meson",
+"measured": true,
+"minutes": 3.8,
+"n": 0,
+"name": "build-linux-amd64-core-fuse3",
+"recipe": "core/fuse3/fuse3.pkg.lua",
+"ref": "core/fuse3",
+"size": "small",
+"stage": 46,
+"timeout": 25,
+"version": "3.18.3",
+"was": "core/fuse3/fuse3.pkg.lua"
+},
+{
+"commit": "401763f4a803fc8c4406a34efd9080f3b31d427c",
+"full": "2026.9.1-2",
+"kind": "rust",
+"measured": true,
+"minutes": 3.7,
+"n": 1,
+"name": "build-linux-amd64-core-python-rpds-py",
+"recipe": "core/python/rpds-py/rpds-py.pkg.lua",
+"ref": "core/python/rpds-py",
+"size": "small",
+"stage": 46,
+"timeout": 25,
+"version": "2026.9.1",
+"was": "core/python/rpds-py/rpds-py.pkg.lua"
+},
+{
+"commit": "85024a429ce5a6b090c20fb1f45f09a1b8f930f5",
+"full": "0.37.0-2",
+"kind": "script",
+"measured": true,
+"minutes": 3.1,
+"n": 2,
+"name": "build-linux-amd64-core-python-referencing",
+"recipe": "core/python/referencing/referencing.pkg.lua",
+"ref": "core/python/referencing",
+"size": "small",
+"stage": 48,
+"timeout": 25,
+"version": "0.37.0",
+"was": "core/python/referencing/referencing.pkg.lua"
+},
+{
+"commit": "85024a429ce5a6b090c20fb1f45f09a1b8f930f5",
+"full": "1.0.9-1",
+"kind": "script",
+"measured": false,
+"minutes": 3.7,
+"n": 3,
+"name": "build-linux-amd64-main-python-fuse-python",
+"recipe": "main/python/fuse-python/fuse-python.pkg.lua",
+"ref": "main/python/fuse-python",
+"size": "small",
+"stage": 48,
+"timeout": 90,
+"version": "1.0.9",
+"was": "-"
+},
+{
+"commit": "b9af831b0785dce8f6267dcdf09f339da603344f",
+"full": "2025.9.1-2",
+"kind": "script",
+"measured": true,
+"minutes": 3.1,
+"n": 4,
+"name": "build-linux-amd64-core-python-jsonschema-specifications",
+"recipe": "core/python/jsonschema-specifications/jsonschema-specifications.pkg.lua",
+"ref": "core/python/jsonschema-specifications",
+"size": "small",
+"stage": 50,
+"timeout": 25,
+"version": "2025.9.1",
+"was": "core/python/jsonschema-specifications/jsonschema-specifications.pkg.lua"
+},
+{
+"commit": "62507456f079d494308b118ca3dad14c64e08061",
+"full": "4.26.0-3",
+"kind": "script",
+"measured": true,
+"minutes": 3.15,
+"n": 5,
+"name": "build-linux-amd64-core-python-jsonschema",
+"recipe": "core/python/jsonschema/jsonschema.pkg.lua",
+"ref": "core/python/jsonschema",
+"size": "small",
+"stage": 51,
+"timeout": 25,
+"version": "4.26.0",
+"was": "core/python/jsonschema/jsonschema.pkg.lua"
+}
+],
+"needs": [
+[],
+[],
+[
+1
+],
+[
+0
+],
+[
+1,
+2
+],
+[
+1,
+2,
+4
+]
+],
+"skipped": [],
+"staged": "993f8414de88fd68555e95c1705dda612b2b7dec",
+"trial": true
+}

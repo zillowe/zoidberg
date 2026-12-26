@@ -1,0 +1,101 @@
+# Made by scripts/staged/fast/plan.py; appended to generate-child's header and
+# .linux-build.
+.planned-build:
+  extends: .linux-build
+  timeout: 1h
+  # Only after a download error (75, see job.sh) or a runner that broke: a
+  # failed compile or test fails again.
+  retry:
+    max: 1
+    exit_codes: [75]
+    when: [runner_system_failure, runner_interrupted, scheduler_failure, api_failure]
+  variables:
+    ZOI_BUILD_PLATFORM: linux-amd64
+    PKG_VERSION_OVERRIDE: ""
+
+build-linux-amd64-core-fuse3:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 25m
+  needs: []
+  variables:
+    PLAN_JOB: "0"
+    PKG_FILE: "core/fuse3/fuse3.pkg.lua"
+    PKG_VERSION: "3.18.3"
+
+build-linux-amd64-core-python-rpds-py:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 25m
+  needs: []
+  variables:
+    PLAN_JOB: "1"
+    PKG_FILE: "core/python/rpds-py/rpds-py.pkg.lua"
+    PKG_VERSION: "2026.9.1"
+
+build-linux-amd64-core-python-referencing:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 25m
+  needs:
+    - {job: build-linux-amd64-core-python-rpds-py, artifacts: false}
+  variables:
+    PLAN_JOB: "2"
+    PKG_FILE: "core/python/referencing/referencing.pkg.lua"
+    PKG_VERSION: "0.37.0"
+
+build-linux-amd64-main-python-fuse-python:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-core-fuse3, artifacts: false}
+  variables:
+    PLAN_JOB: "3"
+    PKG_FILE: "main/python/fuse-python/fuse-python.pkg.lua"
+    PKG_VERSION: "1.0.9"
+
+build-linux-amd64-core-python-jsonschema-specifications:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 25m
+  needs:
+    - {job: build-linux-amd64-core-python-referencing, artifacts: false}
+  variables:
+    PLAN_JOB: "4"
+    PKG_FILE: "core/python/jsonschema-specifications/jsonschema-specifications.pkg.lua"
+    PKG_VERSION: "2025.9.1"
+
+build-linux-amd64-core-python-jsonschema:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 25m
+  needs:
+    - {job: build-linux-amd64-core-python-jsonschema-specifications, artifacts: false}
+  variables:
+    PLAN_JOB: "5"
+    PKG_FILE: "core/python/jsonschema/jsonschema.pkg.lua"
+    PKG_VERSION: "4.26.0"
+
+.trial-check:
+  stage: build
+  image: alpine:latest
+  tags: [saas-linux-small-amd64]
+  timeout: 5m
+  variables:
+    GIT_STRATEGY: none
+
+trial-fails-first:
+  extends: .trial-check
+  needs: []
+  retry:
+    max: 1
+    exit_codes: [75]
+  script:
+    - AGE=$(($(date +%s) - $(date -d "$(echo "$CI_PIPELINE_CREATED_AT" | tr T ' ' | tr -d Z)" +%s)))
+    - echo "The pipeline is $AGE s old"; [ "$AGE" -gt 360 ] || exit 75
+
+trial-blocked:
+  extends: .trial-check
+  needs: [{job: trial-fails-first, artifacts: false}]
+  script: echo "Started once trial-fails-first had passed"
