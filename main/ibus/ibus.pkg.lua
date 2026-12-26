@@ -274,7 +274,8 @@ function build()
 			first_build and "--disable-appindicator" or "--enable-appindicator",
 			"--disable-memconf",
 			first_build and "--disable-ui" or "--enable-ui",
-			"--enable-emoji-dict",
+			-- Its dialog needs GTK 3.
+			first_build and "--disable-emoji-dict" or "--enable-emoji-dict",
 			"--enable-unicode-dict",
 			"--enable-introspection",
 			"--enable-vala",
@@ -324,10 +325,10 @@ function test(args)
 			export LD_LIBRARY_PATH="$SRC/src/.libs"
 			"$ROOT/usr/bin/ibus-daemon" --version | grep -F "$VER"
 			"$ROOT/usr/bin/ibus" version | grep -F "$VER"
-			test -s "$ROOT/usr/share/ibus/dicts/emoji-en.dict"
 			test -s "$ROOT/usr/share/ibus/dicts/unicode-names.dict"
 			if [ "$FIRST_BUILD" = 0 ]; then
 				test -x "$ROOT/usr/lib/ibus/ibus-ui-gtk3"
+				test -s "$ROOT/usr/share/ibus/dicts/emoji-en.dict"
 			fi
 			test -x "$ROOT/usr/lib/ibus/ibus-wayland"
 			test -f "$ROOT/usr/share/glib-2.0/schemas/org.freedesktop.ibus.gschema.xml"
