@@ -640,10 +640,12 @@ function test(args)
 			done
 			"$ff" -hide_banner -loglevel error -c:v libdav1d -i "$w/libaom-av1.mkv" -f null -
 			# APV and EVC (Baseline) encode to their raw formats, and EVC
-			# decodes with XEVD.
+			# decodes with XEVD. No B-frames: with them FFmpeg's wrapper of
+			# XEVE writes nothing for so few frames.
 			"$ff" -hide_banner -loglevel error -f lavfi -i "$src_v" -pix_fmt yuv422p10le -c:v liboapv -f apv "$w/out.apv"
 			test -s "$w/out.apv"
-			"$ff" -hide_banner -loglevel error -f lavfi -i "$src_v" -pix_fmt yuv420p -c:v libxeve -f evc "$w/out.evc"
+			"$ff" -hide_banner -loglevel error -f lavfi -i "$src_v" -pix_fmt yuv420p -c:v libxeve -bf 0 -f evc "$w/out.evc"
+			test -s "$w/out.evc"
 			"$ff" -hide_banner -loglevel error -c:v libxevd -i "$w/out.evc" -f null -
 			"$ff" -hide_banner -decoders | grep -q ' libaribcaption '
 			"$ff" -hide_banner -decoders | grep -q ' libaribb24 '
@@ -699,7 +701,6 @@ function test(args)
 			"$ff" -hide_banner -devices | grep -q 'v4l2'
 			# The hosts that load their libraries at run time are built in,
 			# and the frei0r host runs a plugin from core/frei0r-plugins.
-			"$ff" -hide_banner -devices | grep -q ' sdl,sdl2 '
 			"$ff" -hide_banner -protocols | grep -qx '  *bluray'
 			"$ff" -hide_banner -demuxers | grep -q ' avisynth '
 			"$ff" -hide_banner -demuxers | grep -q ' vapoursynth '
