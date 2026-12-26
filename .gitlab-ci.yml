@@ -559,7 +559,7 @@ generate-child:
         '      # Per channel: versions of the same shape (digits and revision aside),' \
         '      # so a run of nightlies never prunes the stable builds.' \
         '      echo "Pruning old versions for ${PKG_ID_UPLOAD} (keeping last 3 of this channel)..."' \
-        '      VERSIONS_JSON=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
+        '      VERSIONS_JSON=$(curl --silent --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at") || { echo "GitLab did not list the versions: pruning them next time" >&2; VERSIONS_JSON="[]"; }' \
         '      ALL_VERSIONS=$(echo "$VERSIONS_JSON" | jq -r --arg cur "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and ((.version | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")) == (\$cur | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")))) | .version" | uniq)' \
         '      KEEP_VERSIONS=$(echo "$ALL_VERSIONS" | head -n 3)' \
         '      for V in $ALL_VERSIONS; do' \
@@ -785,7 +785,7 @@ generate-child:
             '      find built_packages -name "${PKG_NAME}-*" -type f | while read -r F; do grep -qxF "$F" "$UPLOADED" && continue; FILENAME=$(basename "$F"); for DEST in "$PKG_VERSION"; do echo "Uploading $FILENAME to $DEST..."; curl --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$F" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${DEST}/${FILENAME}"; done; done' \
             '      rm -f "$UPLOADED"' \
             '      echo "Pruning old versions for ${PKG_ID_UPLOAD} (keeping last 3)..."' \
-            '      VERSIONS_JSON=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
+            '      VERSIONS_JSON=$(curl --silent --fail --retry 5 --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at") || { echo "GitLab did not list the versions: pruning them next time" >&2; VERSIONS_JSON="[]"; }' \
             '      ALL_VERSIONS=$(echo "$VERSIONS_JSON" | jq -r ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\") | .version" | uniq)' \
             '      KEEP_VERSIONS=$(echo "$ALL_VERSIONS" | head -n 3)' \
             '      for V in $ALL_VERSIONS; do' \
