@@ -17,6 +17,7 @@ no two pipelines work on one. It prints how long all of it takes.
 
 import argparse
 import collections
+import hashlib
 import heapq
 import json
 import os
@@ -37,7 +38,9 @@ from core import (
     Recipes,
     View,
     ancestors,
+    archive_keys,
     bits,
+    blobs,
     build_deps,
     full_version,
     git,
@@ -134,8 +137,33 @@ def check(args):
             installs += 1
     recipes.close()
     say(f"{len(jobs)} jobs: each installs what the staged order gives it ({installs} packages looked at), all published by then")
+    nothing_to_look_up(top, base)
     if not state["trial"]:
         same_tree(args, state, base)
+
+
+def nothing_to_look_up(top, base):
+    """zoi sync finds a line for every recipe of base, with every archive."""
+    lines = {}
+    for text in git("show", f"{base}:index/linux-amd64.jsonl").splitlines()[1:] + (top / "index.jsonl").read_text().splitlines():
+        line = json.loads(text)
+        lines[line["path"]] = line
+    files = tree(base)
+    recipes = [p for p in files if is_recipe(p)]
+    contents = blobs({files[p][1] for p in recipes})
+    left = {}
+    for p in recipes:
+        digest = "sha512-" + hashlib.sha512(contents[files[p][1]]).hexdigest()
+        line = lines.get(p)
+        if line is None or line["recipe"] != digest:
+            left[p] = "no line"
+        elif any(k not in line["archives"] for k in archive_keys(line["package"])):
+            left[p] = "an archive was never looked up"
+        elif any(v and not (v.get("hash") and v.get("size")) for v in line["archives"].values()):
+            left[p] = "no hash or size"
+    assert not left, f"{len(left)} package(s) every job would look up: {list(left.items())[:5]}"
+    null = [p for p in recipes if any(v is None for v in lines[p]["archives"].values())]
+    say(f"index: {len(recipes)} recipes, nothing left to look up; not published: {null}")
 
 
 def ref_of_job(state, n):

@@ -30,24 +30,26 @@ job() { awk -F '\t' -v j="$PLAN_JOB" -v f="$1" '$1 == "job" && $2 == j { print $
 
 marker() { echo "$PACKAGES/$(job 8)"; }
 
-# A marker holds the package's line of index/<platform>.jsonl. Adding those of
-# the needed builds spares `zoi sync` some ten requests for each. A line that
-# is missing or not for this recipe does no harm: Zoi then looks it up itself.
+# index/<platform>.jsonl spares `zoi sync` four requests for each archive. It
+# gets the lines the index of the plan's base lacked (index.jsonl, see
+# plan.py), then those of the needed builds, which their markers hold. A line
+# that is missing or not for this recipe does no harm: Zoi looks it up itself.
 add_index() {
 	index=$REGISTRY/index/$PLATFORM.jsonl
-	[ -s "$index" ] && [ -s "$DIR/markers" ] || return 0
+	[ -s "$index" ] || return 0
 	mkdir -p "$DIR/lines"
 	awk -F '\t' -v u="$PACKAGES/" -v d="$DIR/lines/" '{ printf "url = \"%s%s\"\noutput = \"%s%s\"\n", u, $2, d, $1 }' "$DIR/markers" >"$DIR/curl.conf"
-	curl -sfL --retry 3 --connect-timeout 20 --max-time 120 --parallel --parallel-max 16 -K "$DIR/curl.conf" || true
-	find "$DIR/lines" -type f -exec cat {} + | jq -cR 'fromjson? | select(type == "object" and (.path | type) == "string" and (.recipe | type) == "string")' >"$DIR/lines.jsonl"
+	if [ -s "$DIR/markers" ]; then curl -sfL --retry 3 --connect-timeout 20 --max-time 120 --parallel --parallel-max 16 -K "$DIR/curl.conf" || true; fi
+	find "$DIR/lines" -type f -exec cat {} + | jq -cR 'fromjson? | select(type == "object" and (.path | type) == "string" and (.recipe | type) == "string")' >"$DIR/built.jsonl"
+	jq -cn 'reduce inputs as $line ({}; .[$line.path] = $line) | .[]' "$DIR/index.jsonl" "$DIR/built.jsonl" >"$DIR/lines.jsonl"
 	{
 		head -n 1 "$index"
 		tail -n +2 "$index" | jq -c --slurpfile new "$DIR/lines.jsonl" '($new | map({(.path): 1}) | add // {}) as $have | select($have[.path] | not)'
 		cat "$DIR/lines.jsonl"
-	} >"$DIR/index.jsonl"
-	cp "$DIR/index.jsonl" "$index"
+	} >"$DIR/merged.jsonl"
+	cp "$DIR/merged.jsonl" "$index"
 	r add -f "index/$PLATFORM.jsonl"
-	echo "Index: $(wc -l <"$DIR/lines.jsonl") of $(wc -l <"$DIR/markers") needed build(s) have their line"
+	echo "Index: $(wc -l <"$DIR/index.jsonl") line(s) from the plan, $(wc -l <"$DIR/built.jsonl") of $(wc -l <"$DIR/markers") needed build(s) have their line"
 }
 
 # The line itself, looked up right after the upload.
@@ -58,14 +60,21 @@ own_line() {
 	cp -r lua-utils "$one/"
 	cp "$(dirname "$PKG_FILE")"/*.lua "$one/$(dirname "$PKG_FILE")/"
 	(cd "$one" && zoi reg gen-meta --index "$PLATFORM" --filelists-url 'https://localhost/{file}' --filelists-out "$DIR/lists") >"$DIR/line.log" 2>&1 || return 1
-	jq -c --arg p "$PKG_FILE" 'select(.path == $p and (.archives | length) > 0 and all(.archives[]; . != null and .hash != null))' "$one/index/$PLATFORM.jsonl" >"$DIR/complete"
-	[ -s "$DIR/complete" ]
+	jq -c --arg p "$PKG_FILE" 'select(.path == $p and (.archives | length) > 0 and all(.archives[]; . != null and .hash != null and .size != null))' "$one/index/$PLATFORM.jsonl" >"$DIR/complete"
+	[ -s "$DIR/complete" ] || return 1
+	# A lookup that failed leaves its field out: compare with what was built.
+	for f in built_packages/*.zpa.deps; do
+		[ -f "$f" ] || continue
+		case $f in *.debug.zpa.deps) continue ;; esac
+		jq -e --arg n "$(basename "$f" .deps)" 'any(.archives[]; .name == $n and .deps != null)' "$DIR/complete" >/dev/null || return 1
+	done
 }
 
 view() {
 	rm -rf "$DIR"
 	mkdir -p "$DIR"
 	cp "$CI_PROJECT_DIR"/scripts/staged/fast/job.sh "$CI_PROJECT_DIR"/scripts/staged/fast/plan.tsv "$DIR/"
+	cp "$CI_PROJECT_DIR"/scripts/staged/fast/index.jsonl "$DIR/" 2>/dev/null || : >"$DIR/index.jsonl"
 	commit=$(job 5)
 	[ -n "$commit" ] || { echo "job $PLAN_JOB is not in plan.tsv" >&2; exit 1; }
 	base=$(awk -F '\t' '$1 == "base" { print $2; exit }' "$DIR/plan.tsv")
@@ -122,7 +131,9 @@ view() {
 	config=${PLAN_GITCONFIG:---system}
 	git config "$config" "url.file://$REGISTRY/.git.insteadOf" "$URL"
 	git config "$config" --add "url.file://$REGISTRY/.git.insteadOf" "$URL.git"
+	began=$(date +%s)
 	zoi sync --full-history >"$DIR/sync.log" 2>&1 || ok=$?
+	echo "zoi sync took $(($(date +%s) - began)) s"
 	git config "$config" --unset-all "url.file://$REGISTRY/.git.insteadOf"
 	grep -v '[│├└┌╞]' "$DIR/sync.log" | tail -n 5
 	if [ "$ok" != 0 ]; then echo "zoi sync failed"; exit 75; fi

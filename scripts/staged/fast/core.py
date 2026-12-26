@@ -13,6 +13,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -306,6 +310,155 @@ class Recipes:
                         f.parent.mkdir(exist_ok=True)
                         f.write_text(json.dumps(pkg))
         return out
+
+
+# ── Index lines every job can use ──
+
+PACKAGES = "https://gitlab.com/api/v4/projects/71125308/packages/generic"
+
+
+def archive_keys(pkg):
+    return pkg.get("sub_packages") or [""]
+
+
+def blobs(shas):
+    """{sha: content}, read in one go."""
+    shas = sorted(shas)
+    data = git("cat-file", "--batch", data=("\n".join(shas) + "\n").encode(), raw=True)
+    out, at = {}, 0
+    for sha in shas:
+        end = data.index(b"\n", at)
+        size = int(data[at:end].split()[2])
+        out[sha] = data[end + 1 : end + 1 + size]
+        at = end + size + 2
+    return out
+
+
+def published_text(pkg, key, suffix):
+    """What is published as the archive's .hash, .size or .deps; None only when
+    the server says there is none (under neither name, as Zoi tries them)."""
+    plain = str(pkg["version"])
+    for version in dict.fromkeys((full_version(pkg), plain)):
+        name = f"{pkg['name']}-{version}-{PLATFORM}{'.' + key if key else ''}.zpa.{suffix}"
+        url = "/".join([PACKAGES, *(urllib.parse.quote(x) for x in (package_id(pkg), version, name))])
+        for attempt in range(8):
+            try:
+                with urllib.request.urlopen(url, timeout=60) as r:
+                    return r.read().decode()
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    break
+                error, wait = e, int(e.headers.get("Retry-After") or 0)
+            except OSError as e:
+                error, wait = e, 0
+            time.sleep(min(90, max(wait, 3 * 2**attempt)))
+        else:
+            sys.exit(f"{url}: {error}: try again later")
+    return None
+
+
+def look_up(pkg, key, known):
+    """The archive's part of an index line (as crates/sync does it), keeping
+    what `known` has. Every field left out is one the server does not have."""
+    info = dict(known or {})
+    if not info.get("hash"):
+        text = published_text(pkg, key, "hash")
+        words = (text or "").split()
+        digest = next((w.lower() for w in words if re.fullmatch(r"[0-9a-fA-F]{128}|[0-9a-fA-F]{64}", w)), None)
+        if digest:
+            info["hash"] = digest
+            if len(words) > 1 and words[1].lstrip("*").endswith(".zpa"):
+                info["name"] = words[1].lstrip("*")
+    if not info.get("size"):
+        text = published_text(pkg, key, "size")
+        size = dict(re.findall(r"^(down|install):\s*(\d+)\s*$", text or "", re.M))
+        if size:
+            info["size"] = [int(size.get("down", 0)), int(size.get("install", 0))]
+    if not info.get("deps"):
+        text = published_text(pkg, key, "deps")
+        if text:
+            info["deps"] = json.loads(text)
+    if not info:
+        return None
+    info.setdefault("name", f"{pkg['name']}-{full_version(pkg)}-{PLATFORM}{'.' + key if key else ''}.zpa")
+    return info
+
+
+def index_lines(files, head):
+    """The index lines to put in place of head's, for the recipes in `files`.
+
+    `zoi sync` looks up what the index lacks, in every job: recipes without a
+    line for their content, and archives without an entry (a lookup that failed
+    when the index was made). It does not notice an entry that lacks only a
+    field for the same reason. So everything missing is asked for here, once;
+    what is not published stays null, which Zoi does not look up."""
+    lines = {}
+    for text in git("show", f"{head}:index/{PLATFORM}.jsonl").splitlines()[1:]:
+        line = json.loads(text)
+        lines[line["path"]] = line
+    recipes = [p for p in files if is_recipe(p)]
+    contents = blobs({files[p][1] for p in recipes})
+    digest = {p: "sha512-" + hashlib.sha512(contents[files[p][1]]).hexdigest() for p in recipes}
+    fresh = [p for p in recipes if p not in lines or lines[p]["recipe"] != digest[p]]
+    lines = {p: lines[p] for p in recipes if p not in fresh}
+    made = evaluate(files, fresh) if fresh else {}
+    lines.update(made)
+    todo = []
+    for path, line in lines.items():
+        if line["package"].get("zpa") is False:
+            continue
+        for key in archive_keys(line["package"]):
+            have = line["archives"].get(key)
+            if not have or not all(have.get(f) for f in ("hash", "size", "deps")):
+                todo.append((path, key, have))
+    say(f"index/: {len(fresh)} recipe(s) without a line, asking for what {len(todo)} archive(s) lack")
+    changed = set(made)
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        found = pool.map(lambda t: look_up(lines[t[0]]["package"], t[1], t[2]), todo)
+        for (path, key, have), info in zip(todo, found):
+            if key in lines[path]["archives"] and info == have:
+                continue
+            lines[path]["archives"][key] = info
+            changed.add(path)
+    say(f"index/: {len(changed)} line(s) completed")
+    for path in changed:
+        for key, info in lines[path]["archives"].items():
+            if info and not (info.get("hash") and info.get("size")):
+                say(f"  {path} {key}: published without its .hash or .size")
+    return [lines[p] for p in sorted(changed)]
+
+
+def evaluate(files, paths):
+    """{path: line} of recipes, as Zoi writes them, without their archives."""
+    zoi = shutil.which("zoi") or sys.exit("zoi is not installed")
+    if os.getuid() == 0:
+        sys.exit("not as root: recipes are evaluated by zoi")
+    with tempfile.TemporaryDirectory(prefix="zb-lines-") as d:
+        root = Path(d, "tree")
+        dirs = {str(Path(p).parent) + "/" for p in paths}
+        want = {
+            p: v
+            for p, v in files.items()
+            if p == "repo.yaml"
+            or p.startswith("lua-utils/")
+            or p in paths
+            or (not is_recipe(p) and str(Path(p).parent) + "/" in dirs)
+        }
+        env = {"GIT_INDEX_FILE": f"{d}/index"}
+        data = "".join(f"{m} {b}\t{p}\0" for p, (m, b) in want.items())
+        git("update-index", "-z", "--index-info", data=data.encode(), env=env)
+        git("checkout-index", "-a", "-f", f"--prefix={root}/", env=env)
+        p = subprocess.run(
+            [zoi, "reg", "gen-meta", "--index", PLATFORM],
+            cwd=root,
+            env={"PATH": "/usr/bin:/bin", "HOME": d, "LANG": "C.UTF-8"},
+            capture_output=True,
+            text=True,
+        )
+        if p.returncode:
+            sys.exit(f"zoi reg gen-meta: {p.stderr[-500:]}{p.stdout[-500:]}")
+        made = [json.loads(t) for t in Path(root, "index", f"{PLATFORM}.jsonl").read_text().splitlines()[1:]]
+    return {line["path"]: {**line, "archives": {}} for line in made}
 
 
 def full_version(pkg, version=None):

@@ -46,6 +46,7 @@ from core import (
     build_deps,
     full_version,
     git,
+    index_lines,
     is_recipe,
     job_name,
     package_id,
@@ -186,6 +187,9 @@ def choose_runners(jobs, needs, durations):
         if not grown:
             break
     for j in jobs:
+        # What the trial's six jobs took beyond the estimates, without the
+        # lookups index.jsonl has since made unnecessary.
+        j["minutes"] += 0.9
         # Generous: a wrong guess must not kill a good build, a hang must not
         # use up three hours.
         room = 2.5 if j["measured"] else 4
@@ -411,11 +415,17 @@ def reduce_needs_among(needs, build):
 
 def write_plan(base, jobs, needs, build, fixes, info, message, trial=False):
     anc = ancestors(needs)
+    # What planned jobs see outside the plan: base, and repairs from HEAD.
+    seen = tree(base)
+    now = tree("HEAD")
+    seen.update({path: now[path] for n, path in fixes if n == "*"})
+    lines = index_lines(seen, base)
     here = Path(git("rev-parse", "--show-toplevel"), REL)
     here.mkdir(parents=True, exist_ok=True)
     child = render_yaml(jobs, needs, build, trial)
     (here / "plan.tsv").write_text(render_tsv(base, jobs, anc, fixes))
     (here / "child.yml").write_text(child)
+    (here / "index.jsonl").write_text("".join(json.dumps(l, separators=(",", ":")) + "\n" for l in lines))
     keep = ("n", "name", "recipe", "stage", "commit", "ref", "version", "full", "was")
     keep += ("size", "minutes", "measured", "timeout", "kind")
     state = {
