@@ -118,6 +118,8 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@core/glib2:devel",
+					-- gmmproc runs m4 and perl
+					"zoi:@core/m4",
 					"zoi:@core/perl",
 					"zoi:@main/gnome/glibmm-2.68",
 					"zoi:@main/gnome/libsigc-3.0:dev",
@@ -160,6 +162,8 @@ function package(args)
 		files.remove(doc_files)
 	elseif sub == "dev" then
 		files.keep(dev_files)
+		-- The tarball's templates are not executable (as Fedora).
+		sh.run([[chmod 755 "$ROOT/usr/lib/glibmm-2.68/proc/gmmproc" "$ROOT/usr/lib/glibmm-2.68/proc/generate_wrap_init.pl"]])
 	elseif sub == "docs" then
 		files.keep(doc_files)
 	end
