@@ -135,6 +135,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/vala",
 					"zoi:@main/graphviz",
+					"zoi:@main/graphviz:dev",
 				},
 			},
 		},

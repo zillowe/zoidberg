@@ -207,6 +207,7 @@ dependencies({
 			},
 			dev = {
 				required = {
+					"zoi:@core/xorg/libx11:dev",
 					"zoi:@main/gst-plugins-base:libs",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/orc:dev",
