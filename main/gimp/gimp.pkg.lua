@@ -131,6 +131,8 @@ dependencies({
 					"zoi:@core/libtiff:dev",
 					"zoi:@core/libunwind",
 					"zoi:@core/libwebp:dev",
+					-- xsltproc, which meson.build requires
+					"zoi:@core/libxslt",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/openjpeg2:dev",
