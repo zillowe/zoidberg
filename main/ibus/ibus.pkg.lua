@@ -141,6 +141,8 @@ dependencies({
 					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
+					-- the directory of the user units (systemd.pc)
+					"zoi:@core/systemd",
 					"zoi:@core/vala",
 					"zoi:@core/wayland",
 					"zoi:@core/wayland-protocols",
