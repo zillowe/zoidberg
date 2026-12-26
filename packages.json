@@ -14445,7 +14445,7 @@
       "repo_type": "official",
       "version": "1.22.4",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "The Kerberos network authentication system",
       "scope": "system",
       "scopes": [
@@ -14541,8 +14541,7 @@
           "libkdb_ldap.so.1",
           "libkrad.so.0",
           "libkrb5.so.3",
-          "libkrb5support.so.0",
-          "libverto.so.0"
+          "libkrb5support.so.0"
         ],
         "hints": {
           "dnf": "krb5-libs libkadm5 krb5-server-ldap",
@@ -78504,6 +78503,7 @@
           "zoi:@main/gnome/libadwaita",
           "zoi:@core/gcc:libgcc",
           "zoi:@core/json-glib",
+          "zoi:@core/libsecret",
           "zoi:@core/libxml2",
           "zoi:@core/sqlite",
           "zoi:@main/cairo",
@@ -78530,6 +78530,7 @@
               "zoi:@core/gobject-introspection:libs",
               "zoi:@core/itstool",
               "zoi:@core/json-glib:dev",
+              "zoi:@core/libsecret",
               "zoi:@core/libxml2",
               "zoi:@core/meson",
               "zoi:@core/ninja",
@@ -83118,10 +83119,8 @@
           "zoi:@main/gnome/tinysparql",
           "zoi:@main/gnome/totem-pl-parser",
           "zoi:@main/libcue",
-          "zoi:@main/libexif",
           "zoi:@main/libgsf",
           "zoi:@main/libgxps",
-          "zoi:@main/libiptcdata",
           "zoi:@main/libmediainfo",
           "zoi:@main/libosinfo",
           "zoi:@main/libzip",
@@ -83161,10 +83160,8 @@
               "zoi:@main/gnome/tinysparql:dev",
               "zoi:@main/gnome/totem-pl-parser:dev",
               "zoi:@main/libcue:dev",
-              "zoi:@main/libexif:dev",
               "zoi:@main/libgsf:dev",
               "zoi:@main/libgxps:dev",
-              "zoi:@main/libiptcdata:dev",
               "zoi:@main/libmediainfo:dev",
               "zoi:@main/libosinfo:dev",
               "zoi:@main/libzip:dev",
@@ -87801,6 +87798,9 @@
               "zoi:@main/gnome/gtk3:dev",
               "zoi:@main/opencv:dev",
               "zoi:@main/gst-plugins-base:dev",
+              "zoi:@main/gst-plugins-base",
+              "zoi:@main/gst-plugins-good",
+              "zoi:@main/libnice:gst-plugin",
               "zoi:@main/gstreamer:dev",
               "zoi:@main/libdc1394:dev",
               "zoi:@main/libdca:dev",
@@ -92377,7 +92377,7 @@
       "repo_type": "official",
       "version": "1.4.9",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Open source implementation of jpegxr",
       "scope": "system",
       "scopes": [
@@ -101192,6 +101192,7 @@
           {
             "type": "source",
             "packages": [
+              "zoi:@core/attr:dev",
               "zoi:@core/cmake",
               "zoi:@core/ffmpeg:dev",
               "zoi:@core/gcc",
@@ -148958,7 +148959,7 @@
       "version": "4.15.3",
       "epoch": 0,
       "revision": "1",
-      "description": "Proton VPN GTK app",
+      "description": "Proton VPN GTK app (anonymous crash reports are off by default)",
       "scope": "system",
       "scopes": [
         "system"
@@ -149002,6 +149003,14 @@
           }
         ],
         "test": [
+          "zoi:@core/glib2",
+          "zoi:@core/gobject-introspection:runtime",
+          "zoi:@core/networkmanager:libs",
+          "zoi:@main/gdk-pixbuf2",
+          "zoi:@main/gnome/gtk4",
+          "zoi:@main/libnotify",
+          "zoi:@main/librsvg",
+          "zoi:@main/pango",
           "zoi:@core/python/packaging",
           "zoi:@core/python/requests",
           "zoi:@main/python/dbus-python",
@@ -151848,7 +151857,7 @@
       "repo_type": "official",
       "version": "1.1.7",
       "epoch": 0,
-      "revision": "1",
+      "revision": "3",
       "description": "Python bindings for libnftables",
       "scope": "system",
       "scopes": [
