@@ -92,6 +92,8 @@ dependencies({
 			"zoi:@core/dbus",
 			"zoi:@main/gnome/gtk4",
 			"zoi:@main/gnome/libadwaita",
+			-- the compiler reads typelibs with it
+			"zoi:@main/python/pygobject",
 			"zoi:@main/xorg/xvfb",
 		},
 	},

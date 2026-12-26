@@ -124,6 +124,11 @@ dependencies({
 			"zoi:@core/python/pytest",
 			"zoi:@core/python/pytest-mock",
 			"zoi:@main/xorg/xvfb",
+			-- what Orca's modules import
+			"zoi:@core/python/babel",
+			"zoi:@core/python/psutil",
+			"zoi:@main/python/dbus-python",
+			"zoi:@main/python/setproctitle",
 		},
 	},
 })

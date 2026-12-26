@@ -95,6 +95,8 @@ dependencies({
 					"zoi:@core/python",
 					"zoi:@core/systemd",
 					"zoi:@core/zlib",
+					-- a font for upstream's tests
+					"zoi:@main/fonts/ttf-dejavu",
 					"zoi:@main/libglvnd",
 					"zoi:@main/libtsm:dev",
 					"zoi:@main/mesa",

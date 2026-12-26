@@ -83,6 +83,16 @@ dependencies({
 			"zoi:@core/python/typing-extensions",
 		},
 	},
+	-- The staged mypy runs with its dependencies.
+	test = {
+		required = {
+			"zoi:@core/python/ast-serialize",
+			"zoi:@core/python/librt",
+			"zoi:@core/python/mypy-extensions",
+			"zoi:@core/python/pathspec",
+			"zoi:@core/python/typing-extensions",
+		},
+	},
 })
 
 local src = "mypy-" .. version
