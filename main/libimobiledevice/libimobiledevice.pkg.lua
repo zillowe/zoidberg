@@ -136,6 +136,12 @@ dependencies({
 			},
 		},
 	},
+	-- The staged Python module imports plist.
+	test = {
+		required = {
+			"zoi:@main/libplist:python",
+		},
+	},
 })
 
 local src = "libimobiledevice-" .. version
