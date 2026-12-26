@@ -168,7 +168,7 @@ function build()
 			"-DCMAKE_BUILD_TYPE=RelWithDebInfo",
 			"-DCMAKE_MESSAGE_LOG_LEVEL=STATUS",
 		})
-		cmake.build("build")
+		sh.run([[cmake --build build -j"$(nproc)" >b.log 2>&1 || { grep -a -n -i -A6 'error' b.log | tr -cd '\11\12\40-\176' | cut -c1-300 | head -60; exit 1; }]])
 	end)
 end
 
