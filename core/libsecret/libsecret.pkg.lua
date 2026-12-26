@@ -180,14 +180,15 @@ function test(args)
 		return true
 	end
 	-- Upstream's tests, as Arch Linux's check(): a session bus with
-	-- tpm2-abrmd in front of a fresh swtpm.
+	-- tpm2-abrmd in front of a fresh swtpm; both want to be told that the
+	-- build runs as root.
 	sh.run([=[
 		dbus-run-session -- sh -ec '
 			export TPM_PATH="$PWD/tpm"
 			rm -rf "$TPM_PATH"
 			mkdir -p "$TPM_PATH"
 			export XDG_CONFIG_HOME="$PWD/tpm-config"
-			swtpm_setup --create-config-files overwrite
+			swtpm_setup --create-config-files overwrite,root
 			swtpm_setup --tpm2 --tpm-state "$TPM_PATH" --createek --allow-signing \
 				--decryption --overwrite --display
 			swtpm socket --tpm2 --flags startup-clear \
@@ -195,7 +196,7 @@ function test(args)
 				--ctrl type=unixio,path="$TPM_PATH/socket.ctrl" &
 			p1=$!
 			sleep 1
-			tpm2-abrmd --tcti=swtpm:path="$TPM_PATH/socket" --session --flush-all &
+			tpm2-abrmd --allow-root --tcti=swtpm:path="$TPM_PATH/socket" --session --flush-all &
 			p2=$!
 			trap "kill $p1 $p2; wait" EXIT
 			export TCTI=tabrmd:bus_type=session
