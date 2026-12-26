@@ -72,6 +72,8 @@ dependencies({
 					"zoi:@core/swtpm",
 					"zoi:@core/util-linux:libs",
 					"zoi:@core/vim",
+					-- Upstream's check target always fails without it.
+					"zoi:@main/pandoc",
 					"zoi:@main/tpm2-abrmd",
 				},
 			},
@@ -140,8 +142,7 @@ function test()
 		for tool in tpm2_getrandom tpm2_pcrread tpm2_createprimary tpm2_eventlog; do
 			test -L "$ROOT/usr/bin/$tool"
 		done
-		# The release tarball brings the manual pages: configure's warning
-		# without pandoc is about making them again.
+		# Every manual page of the release tarball is installed.
 		for page in "tpm2-tools-$VER"/man/man1/*.1; do
 			ls "$ROOT/usr/share/man/man1/${page##*/}"* >/dev/null
 		done
