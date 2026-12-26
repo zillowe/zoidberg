@@ -1,0 +1,4 @@
+85	main/librsvg	main/librsvg/librsvg.pkg.lua	2.63.4	main.librsvg/2_2.63.4-3/librsvg-2_2.63.4-3-linux-amd64.complete
+154	main/gsettings-desktop-schemas	main/gsettings-desktop-schemas/gsettings-desktop-schemas.pkg.lua	51.0	main.gsettings-desktop-schemas/51.0-2/gsettings-desktop-schemas-51.0-2-linux-amd64.complete
+277	main/gnome/gtk4	main/gnome/gtk4/gtk4.pkg.lua	4.24.2	main.gnome.gtk4/4.24.2-2/gtk4-4.24.2-2-linux-amd64.complete
+295	main/gnome/gtksourceview5	main/gnome/gtksourceview5/gtksourceview5.pkg.lua	5.22.1	main.gnome.gtksourceview5/5.22.1-2/gtksourceview5-5.22.1-2-linux-amd64.complete

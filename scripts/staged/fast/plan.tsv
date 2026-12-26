@@ -84,7 +84,7 @@ job	81	build-linux-amd64-main-liborcus	main/liborcus/liborcus.pkg.lua	d1ba66c176
 job	82	build-linux-amd64-main-libpagemaker	main/libpagemaker/libpagemaker.pkg.lua	d1ba66c17674a277f4222cf05d0682c7a1c90642	0000000000000000000000000000000000000000000000000000000000000000000000000000000000	-	main.libpagemaker/0.0.5-1/libpagemaker-0.0.5-1-linux-amd64.complete
 job	83	build-linux-amd64-main-libqxp	main/libqxp/libqxp.pkg.lua	d1ba66c17674a277f4222cf05d0682c7a1c90642	00000000000000000000000000000000000000000000000000000000000000000000000000000000000	-	main.libqxp/0.0.3-1/libqxp-0.0.3-1-linux-amd64.complete
 job	84	build-linux-amd64-main-libreswan	main/libreswan/libreswan.pkg.lua	d1ba66c17674a277f4222cf05d0682c7a1c90642	000000000000000000000000000000000000000000000000000000000000000000000000000000000000	-	main.libreswan/5.4.2-1/libreswan-5.4.2-1-linux-amd64.complete
-job	85	build-linux-amd64-main-librsvg	main/librsvg/librsvg.pkg.lua	d1ba66c17674a277f4222cf05d0682c7a1c90642	0000000000000000000000000000000100001000000000000000000000000000000000000000000000000	-	main.librsvg/2_2.63.4-2/librsvg-2_2.63.4-2-linux-amd64.complete
+job	85	build-linux-amd64-main-librsvg	main/librsvg/librsvg.pkg.lua	d1ba66c17674a277f4222cf05d0682c7a1c90642	0000000000000000000000000000000100001000000000000000000000000000000000000000000000000	-	main.librsvg/2_2.63.4-3/librsvg-2_2.63.4-3-linux-amd64.complete
 job	86	build-linux-amd64-main-libstaroffice	main/libstaroffice/libstaroffice.pkg.lua	d1ba66c17674a277f4222cf05d0682c7a1c90642	00000000000000000000000000000000000000000000000000000000000000000000000000000000000000	-	main.libstaroffice/0.0.8-1/libstaroffice-0.0.8-1-linux-amd64.complete
 job	87	build-linux-amd64-main-libusbmuxd	main/libusbmuxd/libusbmuxd.pkg.lua	d1ba66c17674a277f4222cf05d0682c7a1c90642	000000000000000000000000000000010000100000000000000000000000000000000000000000000000000	-	main.libusbmuxd/2.1.1-1/libusbmuxd-2.1.1-1-linux-amd64.complete
 job	88	build-linux-amd64-main-libvisio	main/libvisio/libvisio.pkg.lua	d1ba66c17674a277f4222cf05d0682c7a1c90642	0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	-	main.libvisio/0.1.12-1/libvisio-0.1.12-1-linux-amd64.complete
@@ -967,6 +967,7 @@ fix	288	main/gnome/gcr-4/gcr-4.pkg.lua
 fix	291	main/gnome/gnome-desktop/gnome-desktop.pkg.lua
 fix	293	main/gnome/gtkmm-3.0/gtkmm-3.0.pkg.lua
 fix	294	main/gnome/gtkmm-4.0/gtkmm-4.0.pkg.lua
+fix	295	main/gnome/gtksourceview5/gtksourceview5.pkg.lua
 fix	296	main/gnome/libshumate/libshumate.pkg.lua
 fix	305	main/libinput/libinput.pkg.lua
 fix	312	main/cdrdao/cdrdao.pkg.lua
@@ -1032,6 +1033,7 @@ fix	678	main/kde/libplasma/libplasma.pkg.lua
 fix	68	main/kmscon/kmscon.pkg.lua
 fix	682	main/media-player-info/media-player-info.pkg.lua
 fix	683	main/toolbox/toolbox.pkg.lua
+fix	686	main/gnome/libadwaita/libadwaita.pkg.lua
 fix	709	main/kde/krdc/krdc.pkg.lua
 fix	71	main/libavif/libavif.pkg.lua
 fix	710	main/kde/krdp/krdp.pkg.lua
@@ -1052,6 +1054,7 @@ fix	80	main/libmwaw/libmwaw.pkg.lua
 fix	801	main/gnome/mutter/mutter.pkg.lua
 fix	806	main/kde/plasma-integration/plasma-integration.pkg.lua
 fix	818	main/gnome/gnome-control-center/gnome-control-center.pkg.lua
+fix	824	main/gnome/nautilus/nautilus.pkg.lua
 fix	840	main/gnome/papers/papers.pkg.lua
 fix	85	main/librsvg/librsvg.pkg.lua
 fix	87	main/libusbmuxd/libusbmuxd.pkg.lua
