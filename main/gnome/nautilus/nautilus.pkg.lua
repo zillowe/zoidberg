@@ -124,6 +124,8 @@ dependencies({
 					"zoi:@main/gnome/gtk4:dev",
 					"zoi:@main/gnome/libadwaita:dev",
 					"zoi:@main/gnome/libcloudproviders:dev",
+					-- meson looks for it for the tests (-Dtests=headless)
+					"zoi:@main/gnome/localsearch",
 					"zoi:@main/gnome/tinysparql:dev",
 					"zoi:@main/graphene:dev",
 					"zoi:@main/gst-plugins-base:dev",
