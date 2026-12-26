@@ -211,7 +211,8 @@ dependencies({
 					"zoi:@main/gnome/gtk3:dev",
 					"zoi:@main/opencv:dev",
 					"zoi:@main/gst-plugins-base:dev",
-					-- rtpbin, udpsink, splitmuxsink and nicesrc for the tests
+					-- opusenc, rtpbin, udpsink, splitmuxsink and nicesrc for the tests
+					"zoi:@main/gst-plugins-base",
 					"zoi:@main/gst-plugins-good",
 					"zoi:@main/libnice:gst-plugin",
 					"zoi:@main/gstreamer:dev",
