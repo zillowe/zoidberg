@@ -165,7 +165,13 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
-		meson.setup(src, "build", { "-Dcrypto=gnutls", "-Dgtk4=true", "-Dgtk_doc=true" })
+		meson.setup(src, "build", {
+			"-Dcrypto=gnutls",
+			-- Set, not looked up: gnupg needs pinentry, which needs GCR.
+			"-Dgpg_path=/usr/bin/gpg",
+			"-Dgtk4=true",
+			"-Dgtk_doc=true",
+		})
 		meson.compile("build")
 	end)
 end

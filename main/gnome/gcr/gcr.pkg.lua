@@ -155,7 +155,12 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
-		meson.setup(src, "build", { "-Dssh_agent=false", "-Dgtk_doc=true" })
+		meson.setup(src, "build", {
+			-- Set, not looked up: gnupg needs pinentry, which needs GCR.
+			"-Dgpg_path=/usr/bin/gpg",
+			"-Dgtk_doc=true",
+			"-Dssh_agent=false",
+		})
 		meson.compile("build")
 	end)
 end
