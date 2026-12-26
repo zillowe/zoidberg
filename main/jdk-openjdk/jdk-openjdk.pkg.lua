@@ -540,10 +540,13 @@ public class Hello {
 }
 JAVA
 			"$PWD/$IMAGES/jdk/bin/javac" -d "$w" "$w/Hello.java"
-			test "$("$d/bin/java" -Djava.awt.headless=true -cp "$w" Hello)" = "ok $MAJOR"
-			"$d/bin/keytool" -genkeypair -keystore "$w/ks.p12" -storepass changeit \
+			# A copy whose configuration link leads to the staged /etc.
+			cp -a "$d" "$w/jvm"
+			ln -sfn "$ROOT/etc/java-$MAJOR-openjdk" "$w/jvm/conf"
+			test "$("$w/jvm/bin/java" -Djava.awt.headless=true -cp "$w" Hello)" = "ok $MAJOR"
+			"$w/jvm/bin/keytool" -genkeypair -keystore "$w/ks.p12" -storepass changeit \
 				-alias t -dname CN=test -keyalg EC -validity 1 >/dev/null 2>&1
-			"$d/bin/keytool" -list -keystore "$w/ks.p12" -storepass changeit | grep -q PrivateKeyEntry
+			"$w/jvm/bin/keytool" -list -keystore "$w/ks.p12" -storepass changeit | grep -q PrivateKeyEntry
 			rm -rf "$w"
 			test "$(readlink "$d/conf")" = "/etc/java-$MAJOR-openjdk"
 			test -f "$ROOT/etc/java-$MAJOR-openjdk/security/java.security"
