@@ -728,7 +728,8 @@ function package(args)
 
 	sh.run(
 		[[
-		meson install -C build --destdir "$ROOT"
+		# Quiet: once per sub-package, the lists are more than a CI log takes.
+		meson install -C build --quiet --destdir "$ROOT"
 		find "$ROOT" -name .buildinfo -delete
 		# Installed with the main package's directory, made at run time.
 		rm -rf "$ROOT/var"
