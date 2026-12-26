@@ -174,9 +174,26 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
 		-- Upstream's tests on a private session bus (Arch Linux's check()),
-		-- then the staged libraries and daemons.
+		-- then the staged libraries and daemons. The tests ask D-Bus for
+		-- the accessibility bus. Arch Linux has its last at-spi2-core
+		-- installed for that; here a second build, in a prefix of its own,
+		-- starts it, with the one setting its launcher reads.
 		main = [[
-			dbus-run-session -- meson test -C build --print-errorlogs
+			bus="$PWD/test-bus"
+			meson setup "$SRC" "$bus" --prefix="$bus/root" \
+				-Ddefault_bus=dbus-daemon -Duse_systemd=false \
+				-Dintrospection=disabled -Dgtk2_atk_adaptor=false
+			meson install -C "$bus"
+			mkdir "$bus/schemas"
+			install -d -m700 "$bus/run"
+			printf '%s\n' '<schemalist>' \
+				'<schema id="org.gnome.desktop.interface" path="/org/gnome/desktop/interface/">' \
+				'<key name="toolkit-accessibility" type="b"><default>false</default></key>' \
+				'</schema></schemalist>' > "$bus/schemas/interface.gschema.xml"
+			glib-compile-schemas "$bus/schemas"
+			env -u NO_AT_BRIDGE GSETTINGS_BACKEND=memory GSETTINGS_SCHEMA_DIR="$bus/schemas" \
+				XDG_RUNTIME_DIR="$bus/run" XDG_DATA_DIRS="$bus/root/share:/usr/share" \
+				dbus-run-session -- meson test -C build --print-errorlogs
 			for lib in libatspi.so.0 libatk-1.0.so.0 libatk-bridge-2.0.so.0; do
 				test -e "$ROOT/usr/lib/$lib"
 			done
@@ -199,7 +216,7 @@ function test(args)
 		docs = [[ls "$ROOT"/usr/share/doc/libatspi/index.html "$ROOT"/usr/share/doc/atk/index.html >/dev/null]],
 	}
 	if checks[sub] then
-		sh.run(checks[sub], { VER = version })
+		sh.run(checks[sub], { SRC = src, VER = version })
 	end
 	return true
 end
