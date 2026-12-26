@@ -16,8 +16,8 @@ local series = version:match("^(%d+%.%d+)")
 -- system miner (fanotify), the extractor sandboxed with seccomp and
 -- Landlock, writeback, battery detection with UPower, ICU charset
 -- detection, systemd user units, bash completion and the manual pages,
--- with these extractors, as Arch Linux: FFmpeg (audio and video), MediaInfo
--- (libmediainfo), CUE sheets (libcue), EXIF, IPTC (libiptcdata), GIF,
+-- with these extractors, as Arch Linux: MediaInfo (libmediainfo; audio and
+-- video, which upstream builds instead of the FFmpeg one), CUE sheets (libcue), EXIF, IPTC (libiptcdata), GIF,
 -- JPEG, PNG, TIFF, WebP, PDF (Poppler), RAW (gexiv2), XMP (exempi), Office
 -- documents (libgsf), EPUB, OOXML and OpenDocument (libzip), playlists
 -- (totem-pl-parser), XPS (libgxps), disc images (libosinfo), XML, and the
@@ -76,7 +76,6 @@ dependencies({
 					"zoi:@core/asciidoc",
 					"zoi:@core/bash-completion",
 					"zoi:@core/docbook-xsl",
-					"zoi:@core/ffmpeg:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/giflib:dev",
@@ -118,7 +117,6 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/ffmpeg:libs",
 			"zoi:@core/gcc:libgcc",
 			"zoi:@core/gcc:libstdc++",
 			"zoi:@core/giflib",
@@ -190,7 +188,7 @@ function test()
 		test -x "$ROOT/usr/lib/localsearch-3"
 		test -x "$ROOT/usr/lib/localsearch-extractor-3"
 		m="$ROOT/usr/lib/localsearch-3.0/extract-modules"
-		for e in libav mediainfo disc-generic iso pdf jpeg png tiff gif raw msoffice msoffice-xml oasis epub playlist xps; do
+		for e in mediainfo disc-generic iso pdf jpeg png tiff gif raw msoffice msoffice-xml oasis epub playlist xps; do
 			ls "$m"/libextract-$e.so >/dev/null
 		done
 		# XMP (exempi) is parsed by the extractor's shared library.
@@ -199,7 +197,7 @@ function test()
 		find "$ROOT/usr/lib/localsearch-3.0" -name '*.so' -exec readelf -d {} + | grep -q 'libiptcdata'
 		readelf -d "$m/libextract-mediainfo.so" | grep -q 'libmediainfo'
 		readelf -d "$m/libextract-iso.so" | grep -q 'libosinfo'
-		readelf -d "$m/libextract-libav.so" | grep -q 'libcue'
+		readelf -d "$m/libextract-mediainfo.so" | grep -q 'libcue'
 		ls "$ROOT"/usr/lib/systemd/user/localsearch*.service >/dev/null
 		ls "$ROOT"/usr/share/man/man1/localsearch* >/dev/null
 	]], { VER = version })
