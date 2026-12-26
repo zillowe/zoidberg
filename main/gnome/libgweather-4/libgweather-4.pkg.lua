@@ -120,8 +120,13 @@ dependencies({
 			},
 			dev = {
 				required = {
+					-- its .pc file requires theirs
 					"zoi:@core/glib2:devel",
+					"zoi:@core/json-glib:dev",
+					"zoi:@core/libxml2",
+					"zoi:@main/geocode-glib:dev",
 					"zoi:@main/gnome/libgweather-4",
+					"zoi:@main/libsoup3:dev",
 				},
 			},
 			docs = {},
