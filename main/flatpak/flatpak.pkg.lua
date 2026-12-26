@@ -282,7 +282,8 @@ function test(args)
 			"$flatpak" --user remotes --columns=name | grep -qx flathub
 			grep -q '^u! flatpak ' "$ROOT/usr/lib/sysusers.d/flatpak.conf"
 			readelf -d "$ROOT/usr/lib/libflatpak.so.0" | grep -q 'libostree-1'
-			readelf -d "$ROOT/usr/lib/libflatpak.so.0" | grep -q 'libappstream'
+			# Only the command uses AppStream, not the library.
+			readelf -d "$flatpak" | grep -q 'libappstream'
 			test -x "$ROOT/usr/lib/flatpak-system-helper"
 			test -s "$ROOT/usr/lib/girepository-1.0/Flatpak-1.0.typelib"
 			test -f "$ROOT/etc/profile.d/flatpak-bindir.sh"
