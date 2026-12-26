@@ -737,11 +737,11 @@ def add_needs(jobs, needs, repaired, packages):
             d = refs.get(ref)
             if d is None or d == n or d in needs[n]:
                 continue
-            if jobs[d]["stage"] < jobs[n]["stage"]:
+            if d < n:
                 needs[n].add(d)
                 say(f"  {jobs[n]['ref']} now also needs {ref}")
             else:
-                say(f"  {jobs[n]['ref']} now uses {ref}, of the same or a later stage: it sees its old build, if any")
+                say(f"  {jobs[n]['ref']} now uses {ref}, planned after it: it sees its old build, if any")
 
 
 # ── Numbers ──
