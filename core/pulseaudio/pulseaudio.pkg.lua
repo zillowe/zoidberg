@@ -11,8 +11,9 @@ local sha512 =
 -- the sound server is PipeWire's, as on Rocky and Arch Linux): libpulse,
 -- libpulse-simple and the GLib main loop, the pactl, pacat and padsp tools,
 -- split as Rocky's pulseaudio-libs, pulseaudio-libs-glib2, pulseaudio-libs-
--- devel and pulseaudio-utils. With X11 (libX11-xcb in libpulsecommon and
--- pax11publish; libICE, libSM and libXtst are for daemon modules only).
+-- devel and pulseaudio-utils. With X11 (the server's address on the root window,
+-- through libxcb in libpulsecommon and pax11publish; libX11, libICE, libSM
+-- and libXtst are for daemon modules only).
 -- With asyncns (@main/libasyncns, as Arch Linux), so libpulsecommon's
 -- socket client resolves server host names without blocking; padsp's
 -- preload path is Arch Linux's.
@@ -141,7 +142,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/libsndfile",
 					"zoi:@core/pulseaudio:libs",
-					"zoi:@core/xorg/libx11",
+					"zoi:@core/xorg/libxcb",
 				},
 			},
 			libs = {
@@ -150,7 +151,6 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/libsndfile",
 					"zoi:@core/systemd:libs",
-					"zoi:@core/xorg/libx11",
 					"zoi:@core/xorg/libxcb",
 					"zoi:@main/libasyncns",
 				},
@@ -238,7 +238,7 @@ function test(args)
 			test -x "$ROOT/usr/bin/pax11publish"
 		]],
 		libs = [[
-			readelf -d "$ROOT"/usr/lib/pulseaudio/libpulsecommon-*.so | grep -q 'NEEDED.*libX11-xcb'
+			readelf -d "$ROOT"/usr/lib/pulseaudio/libpulsecommon-*.so | grep -q 'NEEDED.*libxcb'
 			readelf -d "$ROOT"/usr/lib/pulseaudio/libpulsecommon-*.so | grep -q 'NEEDED.*libasyncns'
 		]],
 		dev = [[
