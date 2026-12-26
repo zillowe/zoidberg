@@ -41316,6 +41316,12 @@
         "": []
       }
     },
+    "@extra/t3code": {
+      "version": "0.1.17-2",
+      "subs": {
+        "": []
+      }
+    },
     "@extra/unace": {
       "version": "2.5-1",
       "subs": {
@@ -43419,6 +43425,14 @@
         ]
       }
     },
+    "@main/gegl": {
+      "version": "0.4.72-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gengetopt": {
       "version": "2.23-1",
       "subs": {
@@ -44573,6 +44587,15 @@
         "main": []
       }
     },
+    "@main/gnome/libadwaita": {
+      "version": "1.10.0-2",
+      "subs": {
+        "demos": [],
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gnome/libcloudproviders": {
       "version": "0.4.2-1",
       "subs": {
@@ -45087,6 +45110,17 @@
       "version": "1.28.10-2",
       "subs": {
         "": []
+      }
+    },
+    "@main/gst-plugins-bad": {
+      "version": "1.28.10-6",
+      "subs": {
+        "dev": [],
+        "gtk": [],
+        "libs": [],
+        "main": [],
+        "onnx": [],
+        "opencv": []
       }
     },
     "@main/gst-plugins-base": {
@@ -52134,6 +52168,12 @@
         "compiler": [],
         "dev": [],
         "main": []
+      }
+    },
+    "@main/proton-vpn-gtk-app": {
+      "version": "4.15.3-1",
+      "subs": {
+        "": []
       }
     },
     "@main/publicsuffix-list": {
