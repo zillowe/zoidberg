@@ -66,7 +66,12 @@ metadata({
 	tags = { "c", "cli", "filesystem", "erofs" },
 	sources = {
 		{
-			url = "https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/snapshot/erofs-utils-" .. version .. ".tar.gz",
+			-- The project's GitHub mirror has the same file; kernel.org
+			-- often sends CI an empty one.
+			url = {
+				"https://github.com/erofs/erofs-utils/archive/v" .. version .. "/erofs-utils-" .. version .. ".tar.gz",
+				"https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/snapshot/erofs-utils-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},
