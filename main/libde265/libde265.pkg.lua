@@ -8,11 +8,13 @@ local sh = REQUIRE("sh")
 local sha512 =
 	"2068396658d43f0b1a52f96d6ffc6836271cc39e0fad89ce21980445be04da2792e2191bfc49130b2c6f640c7592010594dce1d5928c9eaa7e3290cc3e4f81d8"
 
--- H.265 decoder, as Arch Linux builds it (with the enc265 encoder), for
--- @main/libheif. dec265 has its SDL display (core/sdl2-compat, optional
+-- H.265 decoder, for @main/libheif and @main/gst-plugins-bad. The encoder
+-- and its program enc265 (Arch Linux builds them from the git tag) are not
+-- built: upstream leaves them out of its release tarballs, and nothing uses
+-- them. dec265 has its SDL display (core/sdl2-compat, optional
 -- in Arch Linux, required by the tools sub-package here).
 -- Split into main (libde265), dev (headers, .so link, pkg-config and CMake
--- files) and tools (dec265 and enc265, Alpine Linux's examples).
+-- files) and tools (dec265).
 
 metadata({
 	name = "libde265",
@@ -38,7 +40,7 @@ metadata({
 	sub_bins = {
 		main = {},
 		dev = {},
-		tools = { "dec265", "enc265" },
+		tools = { "dec265" },
 	},
 	sub_provides = {
 		main = { "libde265.so" },
@@ -124,7 +126,7 @@ function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
 			"-DBUILD_SHARED_LIBS=ON",
-			"-DENABLE_ENCODER=ON",
+			"-DENABLE_ENCODER=OFF",
 			"-DENABLE_SDL=ON",
 		})
 		cmake.build("build")
@@ -163,7 +165,6 @@ function test(args)
 		tools = [[
 			export LD_LIBRARY_PATH="$PWD/build/libde265"
 			"$ROOT/usr/bin/dec265" -h 2>&1 | grep -qi 'usage'
-			"$ROOT/usr/bin/enc265" -h 2>&1 | grep -qi 'usage'
 			readelf -d "$ROOT/usr/bin/dec265" | grep -q 'libSDL2'
 		]],
 	}
