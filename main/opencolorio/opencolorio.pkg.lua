@@ -239,6 +239,8 @@ end
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
+			-- as Arch Linux; it refuses None
+			"-DCMAKE_BUILD_TYPE=Release",
 			"-DCMAKE_SKIP_INSTALL_RPATH=YES",
 			"-DOCIO_INSTALL_EXT_PACKAGES=NONE",
 			"-DOCIO_BUILD_APPS=ON",
