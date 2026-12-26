@@ -72,6 +72,8 @@ dependencies({
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/itstool",
 					"zoi:@core/json-glib:dev",
+					-- the Secret typelib, which upstream's tests load with the app
+					"zoi:@core/libsecret",
 					"zoi:@core/libxml2",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
@@ -105,6 +107,7 @@ dependencies({
 			"zoi:@main/gnome/libadwaita",
 			"zoi:@core/gcc:libgcc",
 			"zoi:@core/json-glib",
+			"zoi:@core/libsecret",
 			"zoi:@core/libxml2",
 			"zoi:@core/sqlite",
 			"zoi:@main/cairo",
