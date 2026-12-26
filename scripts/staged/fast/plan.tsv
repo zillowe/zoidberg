@@ -1013,6 +1013,7 @@ fix	378	main/kde/doxywizard/doxywizard.pkg.lua
 fix	379	main/kde/qt6-declarative/qt6-declarative.pkg.lua
 fix	38	core/xorg/xcb-util-cursor/xcb-util-cursor.pkg.lua
 fix	382	main/pipewire/pipewire.pkg.lua
+fix	384	extra/fluxer/fluxer.pkg.lua
 fix	386	main/fluidsynth/fluidsynth.pkg.lua
 fix	398	main/kde/qt6-wayland/qt6-wayland.pkg.lua
 fix	401	main/wireplumber/wireplumber.pkg.lua
@@ -1050,9 +1051,11 @@ fix	491	main/glycin/glycin.pkg.lua
 fix	493	main/graphicsmagick/graphicsmagick.pkg.lua
 fix	494	main/hunspell-en/hunspell-en.pkg.lua
 fix	495	main/imagemagick/imagemagick.pkg.lua
+fix	498	main/kde/qt6-webview/qt6-webview.pkg.lua
 fix	50	main/ebook-tools/ebook-tools.pkg.lua
 fix	502	main/obs-studio/obs-studio.pkg.lua
 fix	503	main/weston/weston.pkg.lua
+fix	506	extra/t3code/t3code.pkg.lua
 fix	509	main/gnuplot/gnuplot.pkg.lua
 fix	510	main/libgphoto2/libgphoto2.pkg.lua
 fix	511	main/m17n-lib/m17n-lib.pkg.lua
@@ -1069,6 +1072,7 @@ fix	540	main/kde/knotifications/knotifications.pkg.lua
 fix	541	main/kde/kstatusnotifieritem/kstatusnotifieritem.pkg.lua
 fix	542	main/kde/kunitconversion/kunitconversion.pkg.lua
 fix	543	main/kde/kwidgetsaddons/kwidgetsaddons.pkg.lua
+fix	551	main/kde/kdeclarative/kdeclarative.pkg.lua
 fix	553	main/kde/kjobwidgets/kjobwidgets.pkg.lua
 fix	557	main/kde/kpipewire/kpipewire.pkg.lua
 fix	565	main/distrobox/distrobox.pkg.lua
@@ -1122,6 +1126,7 @@ fix	77	main/libetonyek/libetonyek.pkg.lua
 fix	770	main/gnome/decibels/decibels.pkg.lua
 fix	773	main/gnome/gnome-maps/gnome-maps.pkg.lua
 fix	777	main/gnome/sysprof/sysprof.pkg.lua
+fix	779	main/kde/digikam/digikam.pkg.lua
 fix	79	main/libmtp/libmtp.pkg.lua
 fix	798	main/gnome/evolution-data-server/evolution-data-server.pkg.lua
 fix	799	main/gnome/grilo-plugins/grilo-plugins.pkg.lua
