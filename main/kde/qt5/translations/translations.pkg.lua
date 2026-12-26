@@ -27,6 +27,7 @@ metadata({
 		name = "The Qt Company, the Qt Project and the KDE Community",
 		website = "https://www.qt.io",
 	},
+	replaces = { "@main/kde/qt5-translations<=5.15.18" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

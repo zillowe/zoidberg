@@ -37,6 +37,7 @@ metadata({
 		name = "OASIS DocBook Technical Committee",
 		website = "https://docbook.org/",
 	},
+	replaces = { "@core/docbook-xml<=4.5" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -66,15 +67,18 @@ dependencies({
 
 -- As Arch Linux's docbook-xml.install: the system catalog delegates DocBook
 -- XML lookups to this package's catalog.
+-- Without "file://", which the entries of @core/docbook-xml (this package's
+-- old name) have: its pre_remove deletes those after this package has
+-- registered its own.
 local register = [[
 [ -e /etc/xml/catalog ] || xmlcatalog --noout --create /etc/xml/catalog
-xmlcatalog --noout --add delegatePublic "-//OASIS//ENTITIES DocBook XML" file:///etc/xml/docbook-xml /etc/xml/catalog
-xmlcatalog --noout --add delegatePublic "-//OASIS//DTD DocBook XML" file:///etc/xml/docbook-xml /etc/xml/catalog
-xmlcatalog --noout --add delegateSystem "http://www.oasis-open.org/docbook/" file:///etc/xml/docbook-xml /etc/xml/catalog
-xmlcatalog --noout --add delegateURI "http://www.oasis-open.org/docbook/" file:///etc/xml/docbook-xml /etc/xml/catalog
+xmlcatalog --noout --add delegatePublic "-//OASIS//ENTITIES DocBook XML" /etc/xml/docbook-xml /etc/xml/catalog
+xmlcatalog --noout --add delegatePublic "-//OASIS//DTD DocBook XML" /etc/xml/docbook-xml /etc/xml/catalog
+xmlcatalog --noout --add delegateSystem "http://www.oasis-open.org/docbook/" /etc/xml/docbook-xml /etc/xml/catalog
+xmlcatalog --noout --add delegateURI "http://www.oasis-open.org/docbook/" /etc/xml/docbook-xml /etc/xml/catalog
 ]]
 local unregister = [[
-[ ! -e /etc/xml/catalog ] || xmlcatalog --noout --del file:///etc/xml/docbook-xml /etc/xml/catalog
+[ ! -e /etc/xml/catalog ] || xmlcatalog --noout --del /etc/xml/docbook-xml /etc/xml/catalog
 ]]
 
 hooks({

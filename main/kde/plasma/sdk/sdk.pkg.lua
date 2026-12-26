@@ -53,6 +53,7 @@ metadata({
 		website = "https://kde.org/",
 	},
 	bins = { "iconexplorer", "kqml", "lookandfeelexplorer", "plasmaengineexplorer", "plasmathemeexplorer", "plasmoidviewer" },
+	replaces = { "@main/kde/plasma-sdk<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

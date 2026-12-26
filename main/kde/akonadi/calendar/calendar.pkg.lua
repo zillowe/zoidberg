@@ -63,6 +63,7 @@ metadata({
 		},
 		dev = {},
 	},
+	replaces = { "@main/kde/akonadi-calendar<=26.12.0" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

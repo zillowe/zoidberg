@@ -45,6 +45,7 @@ metadata({
 		name = "The GStreamer developers",
 		website = "https://gstreamer.freedesktop.org/",
 	},
+	replaces = { "@main/gst-plugin-qsv<=1.28.10" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

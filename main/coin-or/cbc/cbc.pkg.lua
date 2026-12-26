@@ -48,6 +48,7 @@ metadata({
 		main = { "libCbc.so", "libCbcSolver.so", "libOsiCbc.so" },
 		dev = {},
 	},
+	replaces = { "@main/coin-or-cbc<=2.10.13" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

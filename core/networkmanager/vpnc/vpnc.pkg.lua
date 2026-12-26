@@ -49,6 +49,7 @@ metadata({
 		main = {},
 		gnome = {},
 	},
+	replaces = { "@main/networkmanager-vpnc<=1.4.0" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

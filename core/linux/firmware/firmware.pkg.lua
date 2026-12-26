@@ -53,6 +53,7 @@ metadata({
 		"ti",
 	},
 	main_subs = { "main" },
+	replaces = { "@core/linux-firmware<=20261124" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

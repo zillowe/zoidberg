@@ -42,6 +42,7 @@ metadata({
 		name = "The DocBook Project",
 		website = "https://github.com/docbook/xslt10-stylesheets",
 	},
+	replaces = { "@core/docbook-xsl<=1.79.2" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -75,22 +76,25 @@ dependencies({
 -- As Arch Linux's docbook-xsl.install: the system catalog maps the
 -- stylesheets' URLs, for this version and "current", to the installed
 -- copies. Adding an entry that exists updates it, so upgrades re-point them.
-local dir = "/usr/share/xml/docbook/xsl-stylesheets-" .. version
+-- With "file://", which the entries of @core/docbook-xsl (this package's old
+-- name) lack: its pre_remove deletes those after this package has registered
+-- its own.
+local uri = "file:///usr/share/xml/docbook/xsl-stylesheets-" .. version
 local register = [[
 [ -e /etc/xml/catalog ] || xmlcatalog --noout --create /etc/xml/catalog
 for ver in ]] .. version .. [[ current; do
 	for kind in rewriteSystem rewriteURI; do
-		xmlcatalog --noout --add "$kind" "http://cdn.docbook.org/release/xsl/$ver" "]] .. dir .. [[" /etc/xml/catalog
-		xmlcatalog --noout --add "$kind" "http://cdn.docbook.org/release/xsl-nons/$ver" "]] .. dir .. [[-nons" /etc/xml/catalog
-		xmlcatalog --noout --add "$kind" "http://docbook.sourceforge.net/release/xsl-ns/$ver" "]] .. dir .. [[" /etc/xml/catalog
-		xmlcatalog --noout --add "$kind" "http://docbook.sourceforge.net/release/xsl/$ver" "]] .. dir .. [[-nons" /etc/xml/catalog
+		xmlcatalog --noout --add "$kind" "http://cdn.docbook.org/release/xsl/$ver" "]] .. uri .. [[" /etc/xml/catalog
+		xmlcatalog --noout --add "$kind" "http://cdn.docbook.org/release/xsl-nons/$ver" "]] .. uri .. [[-nons" /etc/xml/catalog
+		xmlcatalog --noout --add "$kind" "http://docbook.sourceforge.net/release/xsl-ns/$ver" "]] .. uri .. [[" /etc/xml/catalog
+		xmlcatalog --noout --add "$kind" "http://docbook.sourceforge.net/release/xsl/$ver" "]] .. uri .. [[-nons" /etc/xml/catalog
 	done
 done
 ]]
 local unregister = [[
 if [ -e /etc/xml/catalog ]; then
-	xmlcatalog --noout --del "]] .. dir .. [[" /etc/xml/catalog
-	xmlcatalog --noout --del "]] .. dir .. [[-nons" /etc/xml/catalog
+	xmlcatalog --noout --del "]] .. uri .. [[" /etc/xml/catalog
+	xmlcatalog --noout --del "]] .. uri .. [[-nons" /etc/xml/catalog
 fi
 ]]
 

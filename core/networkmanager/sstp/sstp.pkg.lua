@@ -52,6 +52,7 @@ metadata({
 		main = {},
 		gnome = {},
 	},
+	replaces = { "@main/networkmanager-sstp<=1.3.3" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

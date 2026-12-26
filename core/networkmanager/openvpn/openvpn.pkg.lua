@@ -50,6 +50,7 @@ metadata({
 		main = {},
 		gnome = {},
 	},
+	replaces = { "@main/networkmanager-openvpn<=1.12.5" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

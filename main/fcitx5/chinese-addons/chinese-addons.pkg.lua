@@ -66,6 +66,7 @@ metadata({
 		gui = {},
 		dev = {},
 	},
+	replaces = { "@main/fcitx5-chinese-addons<=5.1.16" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

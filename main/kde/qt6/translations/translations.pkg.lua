@@ -29,6 +29,7 @@ metadata({
 		name = "The Qt Company and the Qt Project",
 		website = "https://www.qt.io",
 	},
+	replaces = { "@main/kde/qt6-translations<=6.12.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

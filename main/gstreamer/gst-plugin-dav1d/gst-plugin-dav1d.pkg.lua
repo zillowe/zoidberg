@@ -38,6 +38,7 @@ metadata({
 		name = "Philippe Normand, Sebastian Dröge and the gst-plugins-rs contributors",
 		website = "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs",
 	},
+	replaces = { "@main/gst-plugin-dav1d<=0.15.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

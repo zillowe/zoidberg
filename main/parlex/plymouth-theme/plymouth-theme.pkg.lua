@@ -48,6 +48,7 @@ metadata({
 		website = "https://zillowe.qzz.io",
 		email = "contact@zillowe.qzz.io",
 	},
+	replaces = { "@main/parlex-plymouth-theme<=2026.12" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -112,6 +113,11 @@ fi
 -- default (bgrt): an administrator's choice is kept. @core/dracut's hook
 -- then builds the initramfs images with it.
 local make_default = [[
+# Replacing @main/parlex-plymouth-theme (the old name, removed only afterwards)
+# is an update: the user's choice stays.
+for d in /var/lib/zoi/pkgs/store/*-parlex-plymouth-theme; do
+	[ ! -d "$d" ] || exit 0
+done
 if [ -f ]] .. theme_dir .. [[/parlex.plymouth ] && command -v plymouth-set-default-theme >/dev/null 2>&1 &&
 	[ "$(plymouth-set-default-theme)" = bgrt ]; then
 	plymouth-set-default-theme parlex

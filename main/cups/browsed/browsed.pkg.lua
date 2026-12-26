@@ -32,6 +32,7 @@ metadata({
 		website = "https://openprinting.github.io/",
 	},
 	backup = { "${usrroot}/etc/cups/cups-browsed.conf" },
+	replaces = { "@main/cups-browsed<=2.1.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

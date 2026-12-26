@@ -38,6 +38,7 @@ metadata({
 		website = "https://gitlab.freedesktop.org/spice/spice-protocol",
 	},
 	bins = {},
+	replaces = { "@main/spice-protocol<=0.14.5" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -51,6 +51,7 @@ metadata({
 		main = {},
 		gnome = {},
 	},
+	replaces = { "@main/networkmanager-pptp<=1.2.12" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

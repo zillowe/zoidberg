@@ -65,6 +65,7 @@ metadata({
 		website = "https://kde.org/",
 	},
 	bins = { "plasma-login-wallpaper", "plasmalogin", "startplasma-login-wayland" },
+	replaces = { "@main/kde/plasma-login-manager<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

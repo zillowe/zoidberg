@@ -24,6 +24,7 @@ metadata({
 		website = "https://github.com/tree-sitter-grammars/tree-sitter-lua",
 	},
 	provides = { "libtree-sitter-lua.so" },
+	replaces = { "@core/tree-sitter-lua<=0.5.0" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

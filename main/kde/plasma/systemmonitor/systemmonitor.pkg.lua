@@ -53,6 +53,7 @@ metadata({
 		website = "https://kde.org/",
 	},
 	bins = { "plasma-systemmonitor" },
+	replaces = { "@main/kde/plasma-systemmonitor<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

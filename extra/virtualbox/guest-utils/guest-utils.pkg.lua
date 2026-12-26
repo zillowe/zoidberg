@@ -78,6 +78,7 @@ metadata({
 		website = "https://www.virtualbox.org/",
 	},
 	bins = { "VBoxAudioTest", "VBoxClient", "VBoxClient-all", "VBoxControl", "VBoxDRMClient", "VBoxService" },
+	replaces = { "@extra/virtualbox-guest-utils<=7.2.24" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

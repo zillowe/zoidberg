@@ -61,6 +61,7 @@ metadata({
 		},
 		dev = {},
 	},
+	replaces = { "@main/kde/qt6-quick3d<=6.12.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

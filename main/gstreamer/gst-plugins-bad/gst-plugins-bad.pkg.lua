@@ -103,6 +103,7 @@ metadata({
 		opencv = { "libgstopencv-1.0.so" },
 		onnx = {},
 	},
+	replaces = { "@main/gst-plugins-bad<=1.28.10" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

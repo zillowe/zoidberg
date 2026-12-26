@@ -40,6 +40,7 @@ metadata({
 		website = "https://openprinting.github.io/",
 	},
 	bins = { "driverless", "driverless-fax", "foomatic-rip" },
+	replaces = { "@main/cups-filters<=2.0.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -52,6 +52,7 @@ metadata({
 		main = {},
 		gnome = {},
 	},
+	replaces = { "@main/networkmanager-strongswan<=1.6.6" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

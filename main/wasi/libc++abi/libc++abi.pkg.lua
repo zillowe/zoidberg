@@ -49,6 +49,7 @@ metadata({
 		name = "The LLVM Project",
 		website = "https://llvm.org/",
 	},
+	replaces = { "@main/wasi-libc++abi<=23.1.8" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

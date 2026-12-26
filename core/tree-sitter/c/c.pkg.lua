@@ -25,6 +25,7 @@ metadata({
 		website = "https://github.com/tree-sitter/tree-sitter-c",
 	},
 	provides = { "libtree-sitter-c.so" },
+	replaces = { "@core/tree-sitter-c<=0.24.2" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

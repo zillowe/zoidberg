@@ -46,6 +46,7 @@ metadata({
 		main = { "libOsi.so", "libOsiCommonTests.so" },
 		dev = {},
 	},
+	replaces = { "@main/coin-or-osi<=0.108.12" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

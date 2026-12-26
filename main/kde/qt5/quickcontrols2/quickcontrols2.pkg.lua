@@ -44,6 +44,7 @@ metadata({
 		},
 		dev = {},
 	},
+	replaces = { "@main/kde/qt5-quickcontrols2<=5.15.18" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

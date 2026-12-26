@@ -95,6 +95,7 @@ metadata({
 		},
 		dev = {},
 	},
+	replaces = { "@main/kde/plasma-workspace<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -56,6 +56,7 @@ metadata({
 		gtk3 = {},
 		gtk4 = {},
 	},
+	replaces = { "@main/fcitx5-gtk<=5.1.8" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

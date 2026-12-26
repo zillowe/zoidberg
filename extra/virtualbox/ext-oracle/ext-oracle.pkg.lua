@@ -52,6 +52,7 @@ metadata({
 		name = "Oracle",
 		website = "https://www.virtualbox.org/",
 	},
+	replaces = { "@extra/virtualbox-ext-oracle<=7.2.24" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -47,6 +47,7 @@ metadata({
 		website = "https://github.com/mike-fabian/ibus-typing-booster",
 	},
 	bins = { "emoji-picker" },
+	replaces = { "@main/ibus-typing-booster<=2.31.6" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

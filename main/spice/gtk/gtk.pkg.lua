@@ -77,6 +77,7 @@ metadata({
 		dev = {},
 		docs = {},
 	},
+	replaces = { "@main/gnome/spice-gtk<=0.43" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

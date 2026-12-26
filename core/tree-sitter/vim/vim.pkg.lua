@@ -24,6 +24,7 @@ metadata({
 		website = "https://github.com/tree-sitter-grammars/tree-sitter-vim",
 	},
 	provides = { "libtree-sitter-vim.so" },
+	replaces = { "@core/tree-sitter-vim<=0.8.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

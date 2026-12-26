@@ -53,6 +53,7 @@ metadata({
 		},
 		dev = {},
 	},
+	replaces = { "@main/kde/qt6-wayland<=6.12.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

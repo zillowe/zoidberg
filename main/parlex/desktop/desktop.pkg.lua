@@ -72,6 +72,7 @@ metadata({
 		website = "https://zillowe.qzz.io",
 		email = "contact@zillowe.qzz.io",
 	},
+	replaces = { "@main/parlex-desktop<=2026.12" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -582,6 +583,15 @@ dependencies({
 -- the hosts entry while it is installed, and take it out once it is gone.
 local preset = "/usr/lib/systemd/system-preset/80-parlex-desktop.preset"
 
+-- Leaves a hook when this install replaces @main/parlex-desktop (the old
+-- name, removed only afterwards): that is an update for the user, whose own
+-- choice of services and firewall zone stays, as on any other update.
+local unless_moved = [=[
+for d in /var/lib/zoi/pkgs/store/*-parlex-desktop; do
+	[ ! -d "$d" ] || exit 0
+done
+]=]
+
 -- Adds mdns_minimal [NOTFOUND=return] before resolve (or else dns) on the
 -- hosts line, unless an mdns module is already there. (Level-1 long
 -- strings: the bracket expressions hold "]]".)
@@ -661,7 +671,12 @@ fi
 ]]
 
 hooks({
-	post_install = { nsswitch_add, resolv_link, firewall_add, apply_preset },
+	post_install = {
+		unless_moved .. nsswitch_add,
+		unless_moved .. resolv_link,
+		unless_moved .. firewall_add,
+		unless_moved .. apply_preset,
+	},
 	post_remove = { nsswitch_remove, firewall_remove },
 })
 

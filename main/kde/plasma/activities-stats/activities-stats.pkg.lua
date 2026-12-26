@@ -65,6 +65,7 @@ metadata({
 		main = { "libPlasmaActivitiesStats.so" },
 		dev = {},
 	},
+	replaces = { "@main/kde/plasma-activities-stats<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

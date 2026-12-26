@@ -24,6 +24,7 @@ metadata({
 		website = "https://github.com/tree-sitter-grammars/tree-sitter-markdown",
 	},
 	provides = { "libtree-sitter-markdown.so", "libtree-sitter-markdown-inline.so" },
+	replaces = { "@core/tree-sitter-markdown<=0.5.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

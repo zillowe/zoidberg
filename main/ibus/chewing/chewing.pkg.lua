@@ -40,6 +40,7 @@ metadata({
 		name = "The Chewing Project",
 		website = "https://chewing.im/",
 	},
+	replaces = { "@main/ibus-chewing<=2.2.0" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

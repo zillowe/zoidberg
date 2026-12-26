@@ -63,6 +63,7 @@ metadata({
 		ffmpeg = {},
 		gstreamer = {},
 	},
+	replaces = { "@main/kde/qt6-multimedia<=6.12.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

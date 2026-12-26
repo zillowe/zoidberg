@@ -32,6 +32,7 @@ metadata({
 		website = "https://www.qt.io",
 	},
 	bins = { "qqem6" },
+	replaces = { "@main/kde/qt6-quickeffectmaker<=6.12.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

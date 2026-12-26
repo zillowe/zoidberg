@@ -50,6 +50,7 @@ metadata({
 		website = "https://kde.org/",
 	},
 	bins = { "plasma-browser-integration-host" },
+	replaces = { "@main/kde/plasma-browser-integration<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -37,6 +37,7 @@ metadata({
 		name = "Bilal Elmoussaoui, Jordan Petridis, Sebastian Dröge and the gst-plugins-rs contributors",
 		website = "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs",
 	},
+	replaces = { "@main/gnome/gst-plugin-gtk4<=0.15.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

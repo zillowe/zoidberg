@@ -31,6 +31,7 @@ metadata({
 		name = "Vincent Untz and the cups-pk-helper contributors",
 		website = "https://www.freedesktop.org/wiki/Software/cups-pk-helper/",
 	},
+	replaces = { "@main/cups-pk-helper<=0.2.7" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

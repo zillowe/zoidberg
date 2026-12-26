@@ -73,6 +73,7 @@ metadata({
 		"tastenbrett",
 	},
 	provides = { "libkglobalaccelmodel.so" },
+	replaces = { "@main/kde/plasma-desktop<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

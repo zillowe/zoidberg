@@ -43,6 +43,7 @@ metadata({
 		name = "The KDE Community",
 		website = "https://kde.org/",
 	},
+	replaces = { "@main/kde/kio-fuse<=5.1.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

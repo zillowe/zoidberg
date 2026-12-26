@@ -82,6 +82,7 @@ metadata({
 		main = { "libkioarchive6.so" },
 		dev = {},
 	},
+	replaces = { "@main/kde/kio-extras<=26.12.0" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -101,7 +101,7 @@ metadata({
 	-- core/bpf was a package of its own.
 	-- Zoi before 1.35.5 only knows `replaces`, and moves it to the whole
 	-- package.
-	replaces = { "@core/bpf<=7.3.9" },
+	replaces = { "@core/linux-tools<=7.3.9", "@core/bpf<=7.3.9" },
 	sub_replaces = {
 		bpf = { "@core/bpf<=7.3.9" },
 	},
