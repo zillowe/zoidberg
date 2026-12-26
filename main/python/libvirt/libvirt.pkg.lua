@@ -17,7 +17,7 @@ metadata({
 	name = "libvirt",
 	repo = "main/python",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Python bindings for libvirt",
 	website = "https://libvirt.org/python.html",
