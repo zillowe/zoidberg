@@ -123,6 +123,8 @@ dependencies({
 				required = {
 					"zoi:@main/gnome/gtk4:dev",
 					"zoi:@main/gnome/libadwaita",
+					-- libadwaita-1.pc requires it.
+					"zoi:@main/gnome/ministream:dev",
 				},
 			},
 			demos = {
