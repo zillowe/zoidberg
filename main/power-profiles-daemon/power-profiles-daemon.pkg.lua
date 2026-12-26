@@ -150,7 +150,7 @@ function test()
 		grep -q powerprofilesctl "$ROOT/usr/share/bash-completion/completions/powerprofilesctl"
 		test -s "$ROOT/usr/share/zsh/site-functions/_powerprofilesctl"
 		grep -q '^\.TH' "$ROOT/usr/share/man/man1/powerprofilesctl.1"
-		"$ROOT/usr/lib/power-profiles-daemon" --help | grep -q 'verbose'
+		"$ROOT/usr/lib/power-profiles-daemon" --help-debug | grep 'verbose'
 	]])
 	return true
 end
