@@ -81,6 +81,7 @@ dependencies({
 				required = {
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
+					"zoi:@core/gtest:dev",
 					"zoi:@core/ninja",
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@main/kde/kcolorpicker:dev",
