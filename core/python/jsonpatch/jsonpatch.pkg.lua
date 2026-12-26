@@ -6,6 +6,11 @@ local sh = REQUIRE("sh")
 -- published sha256.
 local sha512 =
 	"47f98b7cc1fb61cbcd46adcf29896a31f0e015824722752e8f23d41f028a9a8bfdd84eb85d0a1c44ab8bb1ad1bcad2040e7bbcb3946acad95c7859f8bff3c37f"
+-- simplejson is only for the examples of the tutorial, which upstream's tests
+-- run. PyPI's sdist; the hash is Fedora's and Gentoo's too.
+local simplejson_version = "4.3.0"
+local simplejson_sha512 =
+	"584a3c60e7aedfb6bb80d905201ec4cc717d922384fecda46ed088449beac5a28367e5441200247818e767a6ed76d49efbd4cf2b3ab5b537cdd59e374a2769da"
 
 -- As Arch Linux's python-jsonpatch and Rocky Linux's python3-jsonpatch: a
 -- wheel built from the sdist and installed with installer.
@@ -45,6 +50,10 @@ metadata({
 		{
 			url = "https://files.pythonhosted.org/packages/source/j/jsonpatch/jsonpatch-" .. version .. ".tar.gz",
 			sha512 = sha512,
+		},
+		{
+			url = "https://files.pythonhosted.org/packages/source/s/simplejson/simplejson-" .. simplejson_version .. ".tar.gz",
+			sha512 = simplejson_sha512,
 		},
 	},
 })
@@ -99,8 +108,9 @@ function test()
 	sh.run(
 		[[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		simplejson="$PWD/$SIMPLEJSON"
 		cd "$SRC"
-		PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}" python3 -m unittest discover -vs .
+		PYTHONPATH="$site:$simplejson${PYTHONPATH:+:$PYTHONPATH}" python3 -m unittest discover -vs .
 		PYTHONPATH="$site${PYTHONPATH:+:$PYTHONPATH}" python3 property_tests.py
 		env="$(mktemp -d)/env"
 		python3 -m venv --system-site-packages --without-pip "$env"
@@ -109,7 +119,7 @@ function test()
 		(cd typetests && "$env/bin/python" -m mypy --config-file ../pyproject.toml --cache-dir=/dev/null usage.py)
 		rm -rf "$(dirname "$env")"
 	]],
-		{ SRC = src }
+		{ SRC = src, SIMPLEJSON = "simplejson-" .. simplejson_version }
 	)
 	python.test_import({ "jsonpatch" })
 	-- The module works, from the staged root.
