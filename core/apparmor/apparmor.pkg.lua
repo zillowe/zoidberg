@@ -219,9 +219,8 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 				},
-				recommends = {
-					"zoi:@core/apparmor:profiles",
-				},
+				-- The profiles need this package, so they come with main_subs: Zoi
+				-- before 1.40 installs no circle, not even a recommended one.
 			},
 			profiles = {
 				required = {
