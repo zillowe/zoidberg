@@ -18,7 +18,12 @@ local sha512 =
 --                client tools, libsmbclient, libnetapi and the shared Samba
 --                libraries, and the smb CUPS backend (Arch's smbclient)
 --   libwbclient: the winbind client library (Arch's libwbclient)
---   ldb:         the LDAP-like database library and its tools (Arch's ldb)
+--   ldb:         the LDAP-like database library, its tools, back ends and
+--                modules (Arch's ldb), with the private libraries they
+--                link. Arch leaves those in smbclient, and in ldb the two
+--                modules that link Samba itself (ildap, ldbsamba_extensions):
+--                each package then needs the other, which Zoi before 1.40
+--                refuses to install.
 -- Built as Arch Linux builds it (FHS layout, ADS, LDAP, winbind, ACLs,
 -- systemd units, PAM with pam_winbind, the idmap, pdb and auth modules Arch
 -- lists, io_uring, profiling data, the system talloc, tdb, tevent and popt,
@@ -63,7 +68,7 @@ metadata({
 	name = "samba",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "SMB/CIFS file, print and login server and client for Unix",
 	website = "https://www.samba.org/",
@@ -298,7 +303,18 @@ local ldb_files = {
 	"usr/bin/ldbrename",
 	"usr/bin/ldbsearch",
 	"usr/lib/libldb*",
-	"usr/lib/samba/ldb",
+	"usr/lib/samba/ldb/asq.so",
+	"usr/lib/samba/ldb/ldap.so",
+	"usr/lib/samba/ldb/ldb.so",
+	"usr/lib/samba/ldb/mdb.so",
+	"usr/lib/samba/ldb/paged_searches.so",
+	"usr/lib/samba/ldb/rdn_name.so",
+	"usr/lib/samba/ldb/sample.so",
+	"usr/lib/samba/ldb/server_sort.so",
+	"usr/lib/samba/ldb/skel.so",
+	"usr/lib/samba/ldb/tdb.so",
+	"usr/lib/samba/libldb-*-private-samba.so",
+	"usr/lib/samba/libpyldb-util.*-private-samba.so",
 	"usr/lib/pkgconfig/ldb.pc",
 	"usr/include/samba-4.0/ldb.h",
 	"usr/include/samba-4.0/ldb_errors.h",
@@ -323,6 +339,8 @@ local smbclient_files = {
 	"usr/bin/smbtar",
 	"usr/lib/lib*.so*",
 	"usr/lib/samba/lib*.so*",
+	-- the modules that link Samba's libraries
+	"usr/lib/samba/ldb",
 	"usr/lib/pkgconfig/smbclient.pc",
 	"usr/lib/pkgconfig/netapi.pc",
 	"usr/share/man/man1/smbclient.1*",
@@ -447,6 +465,8 @@ function test(args)
 			test -e "$ROOT/usr/lib/libsmbclient.so.0"
 			test -L "$ROOT/usr/lib/cups/backend/smb"
 			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" smbclient
+			test -f "$ROOT/usr/lib/samba/ldb/ildap.so"
+			test -f "$ROOT/usr/lib/samba/ldb/ldbsamba_extensions.so"
 			# Samba's replacement library links libbsd.
 			find "$ROOT/usr/lib" -name '*.so*' -type f -exec readelf -d {} + 2>/dev/null | grep -q 'libbsd'
 		]],
@@ -458,6 +478,15 @@ function test(args)
 			test -e "$ROOT/usr/lib/libldb.so.2"
 			test -x "$ROOT/usr/bin/ldbsearch"
 			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" ldb
+			# Complete without smbclient: a database with only its own files.
+			export LD_LIBRARY_PATH="$ROOT/usr/lib:$ROOT/usr/lib/samba" LDB_MODULES_PATH="$ROOT/usr/lib/samba/ldb"
+			for f in "$ROOT"/usr/bin/ldb* "$ROOT"/usr/lib/samba/ldb/*.so "$ROOT"/usr/lib/samba/*.so "$ROOT"/usr/lib/python3*/site-packages/*.so; do
+				libs="$(ldd "$f")"
+				if echo "$libs" | grep 'not found'; then echo "$f"; exit 1; fi
+			done
+			printf 'dn: cn=zoi\ncn: zoi\n' > ldb-test.ldif
+			"$ROOT/usr/bin/ldbadd" -H "tdb://$PWD/ldb-test.tdb" ldb-test.ldif
+			"$ROOT/usr/bin/ldbsearch" -H "tdb://$PWD/ldb-test.tdb" cn=zoi | grep -q '^cn: zoi$'
 		]],
 	}
 	sh.run(checks[sub], { SRC = src, VER = version })
