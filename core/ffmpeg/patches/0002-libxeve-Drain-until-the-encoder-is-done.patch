@@ -1,0 +1,21 @@
+Until XEVE has ordered its B-frames it answers XEVE_OK_OUT_NOT_AVAILABLE;
+XEVE's own program calls it again then. The wrapper returned without a
+packet, which FFmpeg takes for the end once the input has ended: of a clip
+shorter than the encoder's delay (5 frames with the default of 15 B-frames)
+nothing was written. Upstream does not have this fix yet (master,
+2026-12-26).
+
+--- a/libavcodec/libxeve.c
++++ b/libavcodec/libxeve.c
+@@ -456,7 +456,10 @@
+     }
+     if (xectx->state == STATE_ENCODING || xectx->state == STATE_BUMPING) {
+         /* encoding */
+-        ret = xeve_encode(xectx->id, &(xectx->bitb), &(xectx->stat));
++        do {
++            ret = xeve_encode(xectx->id, &(xectx->bitb), &(xectx->stat));
++            // The end of the drain is XEVE_OK_NO_MORE_FRM, not "not yet".
++        } while (ret == XEVE_OK_OUT_NOT_AVAILABLE && xectx->state == STATE_BUMPING);
+         if (XEVE_FAILED(ret)) {
+             av_log(avctx, AV_LOG_ERROR, "xeve_encode() failed\n");
+             return AVERROR_EXTERNAL;
