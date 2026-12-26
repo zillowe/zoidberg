@@ -157,6 +157,7 @@ dependencies({
 					"zoi:@core/rust-bindgen",
 					"zoi:@main/jdk-openjdk:jre",
 					"zoi:@main/python/pyparsing",
+					"zoi:@core/brotli",
 					-- the libraries libcef links (headers and .so links)
 					"zoi:@core/alsa/lib:dev",
 					"zoi:@core/brotli:dev",
