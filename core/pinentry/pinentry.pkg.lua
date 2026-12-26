@@ -1,3 +1,4 @@
+-- TRIAL-REDUCED: without the Qt front-end. Never for main.
 local version = ZOI.VERSION or "1.3.3"
 local sha512 = "3562d6a83af01ab9c12fb3e4710e3233078296c1275a69c6ac5ebe7461e95404d6504c4fde82f501f861b3ae960b7d13052bcb359a62dfc078ade29e08b86735"
 -- Release signing key (Werner Koch, dist signing 2020), matches Arch Linux's
@@ -48,7 +49,7 @@ metadata({
 		name = "The GnuPG Project",
 		website = "https://www.gnupg.org",
 	},
-	sub_packages = { "main", "gnome3", "qt" },
+	sub_packages = { "main", "gnome3" },
 	main_subs = { "main" },
 	sub_bins = {
 		main = {
@@ -58,7 +59,6 @@ metadata({
 			"pinentry-tty",
 		},
 		gnome3 = { "pinentry-gnome3" },
-		qt = { "pinentry-qt" },
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -75,10 +75,6 @@ metadata({
 		gnome3 = {
 			commands = { "pinentry-gnome3" },
 			hints = { dnf = "pinentry-gnome3", pacman = "pinentry" },
-		},
-		qt = {
-			commands = { "pinentry-qt" },
-			hints = { dnf = "pinentry-qt", pacman = "pinentry" },
 		},
 	},
 	tags = { "c", "cli", "gnupg", "password", "gui" },
@@ -113,10 +109,6 @@ dependencies({
 					"zoi:@core/tar",
 					-- the gnome3 front-end
 					"zoi:@main/gnome/gcr-4:dev",
-					-- the qt front-end
-					"zoi:@main/kde/kguiaddons:dev",
-					"zoi:@main/kde/kwindowsystem:dev",
-					"zoi:@main/kde/qt6-base:dev",
 				},
 			},
 		},
@@ -137,7 +129,6 @@ dependencies({
 				},
 				optional = {
 					"zoi:@core/pinentry:gnome3: the GNOME 3 front-end (gcr-4)",
-					"zoi:@core/pinentry:qt: the Qt 6 front-end",
 				},
 			},
 			gnome3 = {
@@ -150,22 +141,6 @@ dependencies({
 					"zoi:@core/ncurses",
 					"zoi:@core/pinentry",
 					"zoi:@main/gnome/gcr-4",
-				},
-			},
-			qt = {
-				required = {
-					"zoi:@core/gcc:libgcc",
-					"zoi:@core/gcc:libstdc++",
-					"zoi:@core/glib2",
-					"zoi:@core/glibc",
-					"zoi:@core/libassuan",
-					"zoi:@core/libgpg-error",
-					"zoi:@core/libsecret",
-					"zoi:@core/ncurses",
-					"zoi:@core/pinentry",
-					"zoi:@main/kde/kguiaddons",
-					"zoi:@main/kde/kwindowsystem",
-					"zoi:@main/kde/qt6-base",
 				},
 			},
 		},
@@ -191,7 +166,7 @@ function build()
 				--enable-fallback-curses \
 				--enable-pinentry-emacs \
 				--enable-pinentry-gnome3 \
-				--enable-pinentry-qt \
+				--disable-pinentry-qt \
 				--disable-pinentry-gtk2 \
 				--disable-pinentry-qt5 \
 				--disable-pinentry-qt4 \
@@ -223,7 +198,6 @@ function package(args)
 	)
 	if sub == "main" then
 		files.remove(gnome3_files)
-		files.remove(qt_files)
 	elseif sub == "gnome3" then
 		files.keep(gnome3_files)
 	elseif sub == "qt" then
