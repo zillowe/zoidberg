@@ -340,9 +340,11 @@ function test(args)
 			# hook makes it, which does not run here.
 			PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
 			# The icon theme test wants SVG icons, which gdk-pixbuf reads
-			# with glycin only (not in its first build).
+			# with librsvg's loader or glycin.
 			skip=
-			readelf -d /usr/lib/libgdk_pixbuf-2.0.so.0 | grep -q 'libglycin-2' || skip='--exclude icontheme'
+			printf '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>' > svg-test.svg
+			gdk-pixbuf-csource svg-test.svg > svg-test.h || skip='--exclude icontheme'
+			echo "Left out for want of SVG: ${skip:-nothing}"
 			GTK_A11Y=none NO_AT_BRIDGE=1 dbus-run-session xvfb-run -a -s '-screen 0 1024x768x24 -noreset' \
 				meson test -C build --print-errorlogs --timeout-multiplier 4 \
 					--no-suite flaky --no-suite failing --no-suite reftest $skip

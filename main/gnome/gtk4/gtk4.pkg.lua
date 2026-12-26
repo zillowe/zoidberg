@@ -462,10 +462,12 @@ function test(args)
 				--exclude 'svg renderer text-text-03-b.svg'
 				--exclude 'compare vulkan globals-stress mask'
 			)
-			# These two load SVG images, which gdk-pixbuf reads with glycin
-			# only (not in its first build).
-			readelf -d /usr/lib/libgdk_pixbuf-2.0.so.0 | grep -q 'libglycin-2' ||
+			# These two load SVG images, which gdk-pixbuf reads with
+			# librsvg's loader or glycin.
+			printf '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>' > svg-test.svg
+			gdk-pixbuf-csource svg-test.svg > svg-test.h ||
 				leave_out+=(--exclude builderparser --exclude 'reftest data-url.ui')
+			echo "Left out: ${leave_out[*]}"
 			suite --exclude image "${leave_out[@]}"
 			# One of its broken images claims 8 GB, which is only ever used
 			# when Meson has malloc fill what it returns.
