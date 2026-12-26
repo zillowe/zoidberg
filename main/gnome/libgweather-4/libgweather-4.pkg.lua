@@ -167,6 +167,9 @@ function test(args)
 		-- Upstream's tests (the location database, time zones, METAR
 		-- parsing), as Arch Linux runs them; then the staged library.
 		main = [[
+			# GLib looks up the proxy in the settings schemas; an install hook
+			# compiles them, which does not run here.
+			glib-compile-schemas /usr/share/glib-2.0/schemas
 			meson test -C build --print-errorlogs
 			test -e "$ROOT/usr/lib/libgweather-4.so.0"
 			test -s "$ROOT/usr/lib/girepository-1.0/GWeather-4.0.typelib"

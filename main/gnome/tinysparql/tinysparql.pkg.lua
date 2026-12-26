@@ -192,6 +192,9 @@ function test(args)
 		-- Upstream's tests on a private session bus, as Arch Linux runs
 		-- them; then the staged library, typelibs and command.
 		main = [[
+			# GLib looks up the proxy in the settings schemas; an install hook
+			# compiles them, which does not run here.
+			glib-compile-schemas /usr/share/glib-2.0/schemas
 			dbus-run-session -- meson test -C build --print-errorlogs -t 3
 			export LD_LIBRARY_PATH="$ROOT/usr/lib:$ROOT/usr/lib/tinysparql-3.0"
 			test -e "$ROOT/usr/lib/libtinysparql-3.0.so.0"

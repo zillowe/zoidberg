@@ -185,6 +185,9 @@ function test(args)
 		-- Upstream's tests but the spice-webdavd one (it needs a virtio port),
 		-- as Arch Linux's check(), then the staged files.
 		main = [[
+			# GLib looks up the proxy in the settings schemas; an install hook
+			# compiles them, which does not run here.
+			glib-compile-schemas /usr/share/glib-2.0/schemas
 			meson test -C build --print-errorlogs --exclude test-spice-webdavd
 			readelf -d "$ROOT/usr/lib/libphodav-3.0.so.0" | grep -q 'libsoup-3.0'
 			readelf -d "$ROOT/usr/bin/chezdav" | grep -q 'libavahi'

@@ -284,6 +284,9 @@ function test(args)
 	local checks = {
 		-- Upstream's tests (as Arch Linux runs them), then the staged files.
 		main = [[
+			# GLib looks up the proxy in the settings schemas; an install hook
+			# compiles them, which does not run here.
+			glib-compile-schemas /usr/share/glib-2.0/schemas
 			meson test -C build --print-errorlogs
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			"$ROOT/usr/bin/fwupdmgr" --version | grep -F "$VER"
