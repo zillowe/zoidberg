@@ -163,6 +163,7 @@ dependencies({
 					"zoi:@core/gzip",
 					"zoi:@core/sed",
 					"zoi:@extra/dotnet",
+					"zoi:@extra/dotnet:aspnet-targeting-pack",
 					-- generate-rules.sh
 					"zoi:@main/jq",
 				},
@@ -255,9 +256,12 @@ EOF
 		# The tests first: restoring them rewrites the shared projects'
 		# assets without the runtime identifier, which the programs'
 		# restore then adds back.
-		dotnet restore OpenTabletDriver.Tests
+		# (dotnet writes its errors to stdout, which prepare() does not show.)
+		dotnet restore OpenTabletDriver.Tests >&2
 		for p in OpenTabletDriver.Daemon OpenTabletDriver.Console OpenTabletDriver.UX.Gtk; do
-			dotnet restore "$p" --runtime "$RID"
+			# Without the runtime's own packages: the programs use the
+			# installed runtime.
+			dotnet restore "$p" --runtime "$RID" -p:EnableRuntimePackDownload=false >&2
 		done
 	]==],
 		env
@@ -275,7 +279,7 @@ function build()
 				--configuration Release --runtime "$RID" --output dist \
 				--no-self-contained -p:PublishTrimmed=false \
 				-p:DebugType=embedded -p:SuppressNETCoreSdkPreviewMessage=true \
-				-p:VersionSuffix= -p:PublishSingleFile=true
+				-p:VersionSuffix= -p:PublishSingleFile=true >&2
 		done
 		# Upstream's Generic packaging without its build step: the
 		# wrapper scripts, units, modprobe.d and modules-load.d files,
