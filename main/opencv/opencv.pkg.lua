@@ -297,9 +297,11 @@ function build()
 			table.insert(flags, "-DCPU_BASELINE_REQUIRE=SSE2")
 		end
 		sh.run(
+			-- Release, upstream's default (as Arch Linux): None leaves debug
+			-- checks on whose code only a debug build has.
 			[[export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/default}"
 			cmake -S "$SRC" -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr \
-				-DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=None ]] .. sh.words(flags),
+				-DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release ]] .. sh.words(flags),
 			{ SRC = src }
 		)
 		cmake.build("build")
