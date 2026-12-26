@@ -71,11 +71,16 @@ metadata({
 	tags = { "c", "library", "input", "wayland" },
 	sources = {
 		{
-			url = "https://gitlab.freedesktop.org/libinput/libinput/-/archive/"
-				.. version
-				.. "/libinput-"
-				.. version
-				.. ".tar.bz2",
+			-- GitLab there may send the archive with another compression, which
+			-- fails the hash; Gentoo keeps the original.
+			url = {
+				"https://gitlab.freedesktop.org/libinput/libinput/-/archive/"
+					.. version
+					.. "/libinput-"
+					.. version
+					.. ".tar.bz2",
+				"https://distfiles.gentoo.org/distfiles/3e/libinput-" .. version .. ".tar.bz2",
+			},
 			sha512 = sha512,
 		},
 	},

@@ -47,11 +47,16 @@ metadata({
 	tags = { "data", "udev", "hardware", "audio", "desktop" },
 	sources = {
 		{
-			url = "https://gitlab.freedesktop.org/media-player-info/media-player-info/-/archive/"
-				.. version
-				.. "/media-player-info-v"
-				.. version
-				.. ".tar.bz2",
+			-- GitLab there may send the archive with another compression, which
+			-- fails the hash; Gentoo keeps the original.
+			url = {
+				"https://gitlab.freedesktop.org/media-player-info/media-player-info/-/archive/"
+					.. version
+					.. "/media-player-info-v"
+					.. version
+					.. ".tar.bz2",
+				"https://distfiles.gentoo.org/distfiles/f2/media-player-info-v" .. version .. ".tar.bz2",
+			},
 			sha512 = sha512,
 			-- GitLab names the top directory after the tag and commit
 			extract = "mpi",

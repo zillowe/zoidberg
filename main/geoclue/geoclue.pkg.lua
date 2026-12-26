@@ -78,11 +78,16 @@ metadata({
 	tags = { "c", "daemon", "dbus", "geolocation", "library" },
 	sources = {
 		{
-			url = "https://gitlab.freedesktop.org/geoclue/geoclue/-/archive/"
-				.. version
-				.. "/geoclue-"
-				.. version
-				.. ".tar.bz2",
+			-- GitLab there may send the archive with another compression, which
+			-- fails the hash; Gentoo keeps the original.
+			url = {
+				"https://gitlab.freedesktop.org/geoclue/geoclue/-/archive/"
+					.. version
+					.. "/geoclue-"
+					.. version
+					.. ".tar.bz2",
+				"https://distfiles.gentoo.org/distfiles/f8/geoclue-" .. version .. ".tar.bz2",
+			},
 			sha512 = sha512,
 		},
 	},
