@@ -140,6 +140,11 @@ function test()
 		for tool in tpm2_getrandom tpm2_pcrread tpm2_createprimary tpm2_eventlog; do
 			test -L "$ROOT/usr/bin/$tool"
 		done
+		# The release tarball brings the manual pages: configure's warning
+		# without pandoc is about making them again.
+		for page in "tpm2-tools-$VER"/man/man1/*.1; do
+			ls "$ROOT/usr/share/man/man1/${page##*/}"* >/dev/null
+		done
 	]],
 		opts
 	)
