@@ -108,7 +108,8 @@ end
 
 function build()
 	once.run("built", function()
-		sh.run([[make -C "$SRC/src" -j"$(nproc)"]], { SRC = src })
+		-- Zoi's source bundle leaves out the tarball's empty directories.
+		sh.run([[mkdir -p "$SRC/bin" "$SRC/plugins"; make -C "$SRC/src" -j"$(nproc)"]], { SRC = src })
 	end)
 end
 
