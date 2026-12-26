@@ -247,7 +247,7 @@ function test(args)
 	local checks = {
 		main = [[
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
-			"$ROOT/usr/bin/plymouth" --version | grep -F "$VER"
+			"$ROOT/usr/bin/plymouth" --help | grep "display-message"
 			grep -q '^Theme=bgrt$' "$ROOT/usr/share/plymouth/plymouthd.defaults"
 			for p in two-step label-pango label-freetype script details text renderers/drm renderers/frame-buffer; do
 				test -e "$ROOT/usr/lib/plymouth/$p.so"
@@ -262,6 +262,7 @@ function test(args)
 		dev = [[
 			test -f "$ROOT/usr/include/plymouth-1/ply/ply-utils.h"
 			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" ply-splash-core
+			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion ply-splash-core)" = "$VER"
 		]],
 		x11 = [[readelf -d "$ROOT/usr/lib/plymouth/renderers/x11.so" | grep -q 'libgtk-3']],
 	}
