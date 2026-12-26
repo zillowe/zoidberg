@@ -62,10 +62,13 @@ dependencies({
 					"zoi:@core/tpm2-tss",
 					-- what configure requires for --enable-unit (Arch
 					-- Linux's checkdepends): CMocka, expect, ss, swtpm,
-					-- tpm2-abrmd, libuuid and xxd
+					-- tpm2-abrmd, libuuid, PyYAML,
+					-- shasum (Perl) and xxd
 					"zoi:@core/cmocka",
 					"zoi:@core/expect",
 					"zoi:@core/iproute2",
+					"zoi:@core/perl",
+					"zoi:@core/python/pyyaml",
 					"zoi:@core/swtpm",
 					"zoi:@core/util-linux:libs",
 					"zoi:@core/vim",
@@ -111,6 +114,8 @@ function build()
 	cmd(
 		[[
 		cd "tpm2-tools-$VER"
+		# The tests need Perl's shasum, which only login shells have on PATH.
+		export PATH="$PATH:/usr/bin/core_perl"
 		./configure --prefix=/usr --with-efivar=yes --enable-unit
 		make
 	]],
@@ -129,6 +134,7 @@ function test()
 	-- swtpm); then the staged version and links.
 	cmd(
 		[[
+		export PATH="$PATH:/usr/bin/core_perl"
 		make -k -C "tpm2-tools-$VER" check || { cat "tpm2-tools-$VER"/test-suite.log; exit 1; }
 		"$ROOT/usr/bin/tpm2" --version | grep -F "$VER"
 		for tool in tpm2_getrandom tpm2_pcrread tpm2_createprimary tpm2_eventlog; do
