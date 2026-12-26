@@ -14,7 +14,6 @@ import socket
 import sys
 import threading
 import time
-import urllib.error
 from pathlib import Path
 
 HOST = "gitlab.com"
@@ -43,23 +42,31 @@ def request(path):
     return r.status, r.headers, body
 
 
-def get(path):
+def ask(path):
+    """(status, headers, body), once GitLab answers: 200 or a definite no."""
     for attempt in range(7):
         wait = 0
         try:
             status, headers, body = request(API + path)
-            if status == 200:
-                return json.loads(body), headers
-            error = urllib.error.HTTPError(f"https://{HOST}{API}{path}", status, body[:200].decode(errors="replace"), headers, None)
             if status not in (429, 500, 502, 503, 504):
-                raise error
-            wait = int(headers.get("Retry-After") or 0)
-        except urllib.error.HTTPError:
-            raise
-        except (OSError, EOFError, ValueError, http.client.HTTPException) as e:
+                return status, headers, body
+            error, wait = f"HTTP {status}", int(headers.get("Retry-After") or 0)
+        except (OSError, EOFError, http.client.HTTPException) as e:
             error = e
         time.sleep(min(60, max(wait, 2 * (attempt + 1))))
-    raise error
+    sys.exit(f"{path}: {error}: try again later")
+
+
+def get(path):
+    for _ in range(3):
+        status, headers, body = ask(path)
+        if status != 200:
+            sys.exit(f"{path}: HTTP {status}")
+        try:
+            return json.loads(body), headers
+        except ValueError:
+            time.sleep(5)  # a page of HTML instead
+    sys.exit(f"{path}: no JSON: try again later")
 
 
 def pages(path, limit=1000):

@@ -306,12 +306,16 @@ def gate_needs(needs):
     return out, gates
 
 
+def marker(j):
+    """What job.sh uploads once all files of a build are published."""
+    return f"{package_id(j['pkg'])}/{j['full']}/{j['pkg']['name']}-{j['full']}-{PLATFORM}.complete"
+
+
 def render_tsv(base, jobs, anc, fixes):
     lines = [f"base\t{base}"]
     for j, a in zip(jobs, anc):
         row = "".join("1" if a >> m & 1 else "0" for m in range(j["n"])) or "-"
-        marker = f"{package_id(j['pkg'])}/{j['full']}/{j['pkg']['name']}-{j['full']}-{PLATFORM}.complete"
-        lines.append("\t".join(["job", str(j["n"]), j["name"], j["recipe"], j["commit"], row, j["was"], marker]))
+        lines.append("\t".join(["job", str(j["n"]), j["name"], j["recipe"], j["commit"], row, j["was"], marker(j)]))
     lines += [f"fix\t{n}\t{path}" for n, path in fixes]
     return "\n".join(lines) + "\n"
 
@@ -647,6 +651,17 @@ def read_runs(pushes, now, cache):
     return {n: outcome(r) for n, r in runs.items()}, last
 
 
+def failed_after_publishing(jobs, failed):
+    """Failed jobs whose package is complete: they failed after the upload."""
+
+    def complete(n):
+        status, _, _ = api.ask(f"packages/generic/{marker(jobs[n])}")
+        return status == 200
+
+    with concurrent.futures.ThreadPoolExecutor(12) as pool:
+        return {n for n, there in zip(failed, pool.map(complete, failed)) if there}
+
+
 def repaired_below(state, head, now, unfixed, last, ready, elsewhere):
     """{job: [recipes]} of the failed jobs nobody changed whose fix can be in
     what they install: a package repaired since the push they failed in, which
@@ -695,6 +710,10 @@ def repair(args):
     state_of, last = read_runs(planned_pushes(state, head), known, Path(args.cache).parent / "fast-pipelines")
     pick = lambda what: {n for n, o in state_of.items() if o == what}
     published, active, failed = pick("published"), pick("active"), pick("failed")
+    complete = failed_after_publishing(jobs, sorted(failed))
+    if complete:
+        say(f"failed after they were published, not built again: {', '.join(jobs[n]['ref'] for n in sorted(complete))}")
+    published, failed = published | complete, failed - complete
     todo, later, busy = follow_up(jobs, needs, published, active, failed)
     unfixed = [n for n in todo if n in failed and n not in fixes]
     ready = published | (set(todo) - set(unfixed))
