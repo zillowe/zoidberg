@@ -345,8 +345,9 @@ function build()
 	once.run("built", function()
 		sh.run(
 			[[
-			install -m755 "$YAPP/yapp" -Dt yapp-bin
-			export PATH="$PWD/yapp-bin:$PATH" PERL5LIB="$PWD/$YAPP/lib"
+			# Not named YAPP: configure takes the program from there.
+			install -m755 "$YAPP_SRC/yapp" -Dt yapp-bin
+			export PATH="$PWD/yapp-bin:$PATH" PERL5LIB="$PWD/$YAPP_SRC/lib"
 			cd "$SRC"
 			./configure --enable-fhs \
 				--prefix=/usr \
@@ -378,7 +379,7 @@ function build()
 				--with-profiling-data
 			make -j"$(nproc)"
 		]],
-			{ SRC = src, YAPP = "Parse-Yapp-" .. yapp_version }
+			{ SRC = src, YAPP_SRC = "Parse-Yapp-" .. yapp_version }
 		)
 	end)
 end
