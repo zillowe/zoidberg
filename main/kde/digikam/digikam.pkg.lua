@@ -287,7 +287,8 @@ dependencies({
 	},
 })
 
-local src = "digiKam-" .. version
+-- The archive is digiKam-, the directory in it digikam-.
+local src = "digikam-" .. version
 local dev_files = {
 	"usr/include",
 	"usr/lib/cmake",
