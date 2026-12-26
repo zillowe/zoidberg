@@ -136,6 +136,16 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
+		-- Builds run as root, who may write a read-only mailbox.
+		sh.run(
+			[[
+			t="$SRC/autotests/mboxtest.cpp"
+			sed -i -e '1i #include <unistd.h>' \
+				-e '/^void MboxTest::testReadOnlyMbox()$/{n;s/^{$/{\n    if (::geteuid() == 0) QSKIP("root may write it");/}' "$t"
+			grep -q 'QSKIP("root may write it")' "$t"
+		]],
+			{ SRC = src }
+		)
 		cmake.configure(src, "build", { "-DBUILD_TESTING=ON" })
 		cmake.build("build")
 	end)
