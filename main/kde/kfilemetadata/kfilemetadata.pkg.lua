@@ -162,6 +162,8 @@ function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
 			"-DBUILD_TESTING=ON",
+			-- libappimage's CMake package asks for a version before 3.5.
+			"-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
 		})
 		cmake.build("build")
 	end)
