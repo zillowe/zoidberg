@@ -66,6 +66,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"zoi:@core/automake",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
@@ -105,6 +106,8 @@ local patches = {
 
 function prepare()
 	once.run("prepared", function()
+		-- The release's own copy needs Python's module imp, gone since 3.12.
+		sh.run([[cp "$(ls -d /usr/share/automake-* | tail -n1)"/py-compile "$SRC/py-compile"]], { SRC = src })
 		for _, p in ipairs(patches) do
 			sh.run([[cd "$SRC" && patch -Np1 -i "../$P"]], { SRC = src, P = p })
 		end
