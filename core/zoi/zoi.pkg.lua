@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "1.38.0"
-local sha512 = "bc60e28d5233e7857f6ba083506be02ed513a05042c5fa679b96045b20316e465bf2705e26a26be80865d8b4e63e17c37c3339af385cd74ebe38283ece77b939"
+local version = ZOI.VERSION or "1.40.0"
+local sha512 = "5bc24f5cf00b1dfe346e8c7e9266dca4621124398284d7feb101a8dcd1bc0d2fe80b66bcf803f4867b7e37ca31dc1ff02e437d7ef174cf56641f7899e592873a"
 -- The signed list of every release file's SHA-512: SHA512SUMS (signed
 -- SHA512SUMS.asc and SHA512SUMS.sig.pq) since 1.35.7, checksums.txt before.
 local function sums_file(v)
@@ -20,7 +20,7 @@ local sums = sums_file(version)
 -- Its hash: it lists every asset's SHA-512 (the tarball's above among them)
 -- and is the file releases sign (since 1.35.2; before, each asset had its
 -- own signature).
-local sums_sha512 = "11574e2ffec187e392a06a5d7e9089dba1437922b3ee4c986311c2bce6599f8b72134af81dca95a73f87bba3f4c0d06a5e7e60824c5ebfe2083034763bd8e153"
+local sums_sha512 = "99290ffb4a24c052195796f032c7788dd20fbf5c5c741391326401c513c25837f3ad3d1ad8313065fb0f9dac52696302e91f20571c310082950f23a8d4d72eae"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
 -- https://zillowe.pages.dev/keys/zillowe-main.asc.
@@ -63,11 +63,23 @@ metadata({
 	sub_bins = {
 		zoid = { "zoid" },
 		installer = { "zoios-installer", "parlex-installer", "zoiosinstall", "parlexinstall" },
+		["installer-gui"] = { "zoios-installer-gui", "zoios-installer-gui-launch" },
+		["software-center"] = { "zoi-software-center" },
+		["distro-check"] = { "distro-check" },
 	},
 	types = { "source" },
-	-- installer: zoios-installer, the guided installer the live image runs.
-	sub_packages = { "main", "zoid", "installer" },
+	-- installer: zoios-installer, the guided installer the live image runs;
+	-- installer-gui: the graphical one of the desktop live images;
+	-- software-center: Zoi's graphical software center;
+	-- distro-check: a script that checks a distribution against
+	-- freedesktop.org, FHS 3.0, POSIX.1-2024 and common practice.
+	sub_packages = { "main", "zoid", "installer", "installer-gui", "software-center", "distro-check" },
 	main_subs = { "main" },
+	-- These were packages of their own.
+	sub_replaces = {
+		["installer-gui"] = { "@main/zoios-installer-gui<=1.38.0" },
+		["distro-check"] = { "@zillowe/distro-check<=1.38.0" },
+	},
 	scope = "system",
 	scopes = { "system" },
 	zoios = true,
@@ -83,7 +95,7 @@ metadata({
 	},
 	platforms = { "linux-amd64" },
 	ci = {
-		-- A release Rust build: 28 minutes on the default 2-vCPU runner.
+		-- A release Rust build, GPUI included.
 		tags = {
 			["linux-amd64"] = "saas-linux-large-amd64",
 			linux = "saas-linux-large-amd64",
@@ -118,6 +130,14 @@ dependencies({
 					"zoi:@core/perl",
 					"zoi:@core/pkgconf",
 					"zoi:@core/rust",
+					-- GPUI's windowing, keyboard and font libraries, for the
+					-- graphical programs.
+					"zoi:@core/wayland",
+					"zoi:@core/libxkbcommon",
+					"zoi:@core/libxkbcommon:x11",
+					"zoi:@core/xorg/libxcb:dev",
+					"zoi:@core/fontconfig",
+					"zoi:@core/freetype2",
 				},
 			},
 		},
@@ -166,12 +186,82 @@ dependencies({
 					"zoi:@core/curl",
 				},
 			},
+			["installer-gui"] = {
+				required = {
+					-- It installs through zoios-installer's library, which
+					-- runs zoi and the tools that sub-package pulls in.
+					"zoi:@core/zoi:installer",
+					"zoi:@core/gcc:libgcc",
+					"zoi:@core/glibc",
+					"zoi:@core/wayland",
+					"zoi:@core/libxkbcommon",
+					"zoi:@core/libxkbcommon:x11",
+					"zoi:@core/xorg/libxcb",
+					"zoi:@core/fontconfig",
+					"zoi:@core/freetype2",
+					-- GPUI draws with Vulkan, loading the driver at run time.
+					"zoi:@core/vulkan-icd-loader",
+					-- cfdisk, for partitioning by hand.
+					"zoi:@core/util-linux",
+				},
+				optional = {
+					"zoi:@main/mesa:Vulkan drivers (lavapipe in virtual machines)",
+					"zoi:@main/fonts/zeno:the interface's typeface",
+					"zoi:@core/sudo:starting it as root without a prompt (live systems)",
+					"zoi:@core/polkit:starting it as root through the desktop's polkit agent",
+				},
+			},
+			["software-center"] = {
+				required = {
+					-- Every change is made by the zoi command, through pkexec
+					-- for the system.
+					"zoi:@core/zoi:main",
+					"zoi:@core/polkit",
+					"zoi:@core/gcc:libgcc",
+					"zoi:@core/gcc:libstdc++",
+					"zoi:@core/glibc",
+					"zoi:@core/wayland",
+					"zoi:@core/libxkbcommon",
+					"zoi:@core/libxkbcommon:x11",
+					"zoi:@core/xorg/libxcb",
+					"zoi:@core/fontconfig",
+					"zoi:@core/freetype2",
+					-- GPUI draws with Vulkan, loading the driver at run time.
+					"zoi:@core/vulkan-icd-loader",
+				},
+				optional = {
+					"zoi:@main/mesa:Vulkan drivers (lavapipe in virtual machines)",
+					"zoi:@main/fonts/zeno:the interface's typeface",
+				},
+			},
+			-- A POSIX shell and the utilities the script itself runs; every
+			-- other tool it looks for is what it checks, not what it needs.
+			["distro-check"] = {
+				required = {
+					"zoi:@core/bash",
+					"zoi:@core/coreutils",
+					"zoi:@core/findutils",
+					"zoi:@core/gawk",
+					"zoi:@core/glibc",
+					"zoi:@core/grep",
+					"zoi:@core/sed",
+				},
+				optional = {
+					"zoi:@core/gcc:main:for the C library and header checks (cc)",
+					"zoi:@core/curl:main:for the HTTPS check (--network)",
+					"zoi:@core/binutils:for the library and program checks (--deep)",
+				},
+			},
 		},
 	},
 })
 
+-- No service() for zoid: Zoi 1.38 and 1.39 ignore its `restart = false` and
+-- restart zoid at once, which ends an upgrade that zoid itself is running
+-- (Discover, GNOME Software). The zoid-restart hook does it afterwards.
+
 -- zoid is the ZoiOS system daemon (`zoi system`, PackageKit), so it starts at
--- boot once installed. Hooks are shared by both sub-packages; the unit file
+-- boot once installed. Hooks are shared by all sub-packages; the unit file
 -- exists only when the zoid sub-package is installed.
 hooks({
 	post_install = {
@@ -207,6 +297,16 @@ function build()
 		just build
 		just man
 		just completions
+
+		# The graphical programs, in a second build so that GPUI does not
+		# change what the command line programs are linked with.
+		./configure --prefix=/usr --with-bin=zoios-installer-gui,zoi-software-center
+		just build
+		# The installer's desktop entry, named after the distribution and
+		# with its logo (@core/filesystem's parlex-logo.svg).
+		sed -e 's/@DISTRO_NAME@/Parlex Linux/' -e 's/@ICON@/parlex-logo/' \
+			crates/installer-gui/data/org.zillowe.ZoiosInstaller.desktop.in \
+			>org.zillowe.ZoiosInstaller.desktop
 	]],
 		{ check = true, env = env }
 	)
@@ -251,7 +351,86 @@ function package(args)
 		for _, name in ipairs({ "parlex-installer", "zoiosinstall", "parlexinstall" }) do
 			zln("zoios-installer", "${usrroot}/usr/bin/" .. name)
 		end
+		-- Read by both installers instead of their built-in definition, which
+		-- names packages this registry does not have yet.
+		zcp("${pkgluadir}/files/distro.yaml", "${usrroot}/usr/share/zoios-installer/distro.yaml")
 		zman(src .. "/dist/man/zoios-installer.8")
+		zlicense(src .. "/LICENSE")
+		return
+	end
+
+	if args.sub == "installer-gui" then
+		local data = src .. "/crates/installer-gui/data/"
+		zcp(src .. "/target/release/zoios-installer-gui", "${usrroot}/usr/bin/zoios-installer-gui")
+		zcp(data .. "zoios-installer-gui-launch", "${usrroot}/usr/bin/zoios-installer-gui-launch")
+		zcp(
+			src .. "/org.zillowe.ZoiosInstaller.desktop",
+			"${usrroot}/usr/share/applications/org.zillowe.ZoiosInstaller.desktop"
+		)
+		zcp(
+			data .. "org.zillowe.ZoiosInstaller.metainfo.xml",
+			"${usrroot}/usr/share/metainfo/org.zillowe.ZoiosInstaller.metainfo.xml"
+		)
+		-- The previews of the desktops, as distros/parlex.yaml names them.
+		for _, name in ipairs({
+			"plasma-desktop.webp",
+			"plasma-launcher.webp",
+			"plasma-files.webp",
+			"gnome-activities.webp",
+			"gnome-calendar.webp",
+			"gnome-maps.webp",
+			"CREDITS.md",
+		}) do
+			zcp(data .. "screenshots/" .. name, "${usrroot}/usr/share/zoios-installer/screenshots/" .. name)
+		end
+		zman(src .. "/dist/man/zoios-installer-gui.8")
+		zlicense(src .. "/LICENSE")
+		return
+	end
+
+	if args.sub == "software-center" then
+		local data = src .. "/crates/software-center/data/"
+		zcp(src .. "/target/release/zoi-software-center", "${usrroot}/usr/bin/zoi-software-center")
+		zcp(
+			data .. "org.zillowe.SoftwareCenter.desktop",
+			"${usrroot}/usr/share/applications/org.zillowe.SoftwareCenter.desktop"
+		)
+		zcp(
+			data .. "org.zillowe.SoftwareCenter.metainfo.xml",
+			"${usrroot}/usr/share/metainfo/org.zillowe.SoftwareCenter.metainfo.xml"
+		)
+		zcp(
+			data .. "org.zillowe.SoftwareCenter.svg",
+			"${usrroot}/usr/share/icons/hicolor/scalable/apps/org.zillowe.SoftwareCenter.svg"
+		)
+		-- Parlex Linux's name, logo and front page. An administrator's
+		-- /etc/zoi-software-center/config.yaml is used instead.
+		-- Its daily update notification. Not switched on (upstream's
+		-- timers.target.d drop-in is left out): Discover and GNOME Software
+		-- already tell about updates.
+		for _, unit in ipairs({ "zoi-software-center-notify.service", "zoi-software-center-notify.timer" }) do
+			zcp(data .. "systemd/" .. unit, "${usrroot}/usr/lib/systemd/user/" .. unit)
+		end
+		zcp("${pkgluadir}/files/config.yaml", "${usrroot}/usr/share/zoi-software-center/config.yaml")
+		zcp("${pkgluadir}/files/logo-light.svg", "${usrroot}/usr/share/zoi-software-center/logo-light.svg")
+		zcp(data .. "config.example.yaml", "${usrroot}/usr/share/doc/zoi-software-center/config.example.yaml")
+		zman(src .. "/dist/man/zoi-software-center.1")
+		zlicense(src .. "/LICENSE")
+		return
+	end
+
+	if args.sub == "distro-check" then
+		-- The script compiles its C helper from syscheck.c in its own
+		-- directory (inside the checked root with --root), so both stay
+		-- together and /usr/bin gets a small wrapper.
+		local scripts = src .. "/scripts/distro-check/"
+		zcp(scripts .. "distro-check.sh", "${usrroot}/usr/lib/distro-check/distro-check.sh")
+		zcp(scripts .. "syscheck.c", "${usrroot}/usr/lib/distro-check/syscheck.c")
+		zcp("${pkgluadir}/files/distro-check", "${usrroot}/usr/bin/distro-check")
+		zchmod("${usrroot}/usr/lib/distro-check/distro-check.sh", "0755")
+		zchmod("${usrroot}/usr/lib/distro-check/syscheck.c", "0644")
+		zchmod("${usrroot}/usr/bin/distro-check", "0755")
+		zman(src .. "/dist/man/distro-check.1")
 		zlicense(src .. "/LICENSE")
 		return
 	end
@@ -279,6 +458,15 @@ function package(args)
 		zcp(hooks .. "command-not-found.elv", "${usrroot}/usr/share/elvish/lib/zoi-command-not-found.elv")
 	end
 
+	-- The daily look for updates, told at login (since 1.40); off until
+	-- zoi-update-notice.timer is enabled, as the installer does.
+	local units = src .. "/crates/cli/systemd/"
+	for _, unit in ipairs({ "zoi-update-notice.service", "zoi-update-notice.timer" }) do
+		if UTILS.FS.exists(units .. unit) then
+			zcp(units .. unit, "${usrroot}/usr/lib/systemd/system/" .. unit)
+		end
+	end
+
 	zman(src .. "/dist/man/zoi.1")
 	zman(src .. "/dist/man/zoi-rs.3")
 	zman(src .. "/dist/man/zoi-lua.5")
@@ -286,12 +474,53 @@ function package(args)
 end
 
 function test(args)
+	if args.sub == "distro-check" then
+		-- A script with a version of its own, not Zoi's.
+		cmd(
+			[[
+			test -x "$ROOT/usr/bin/distro-check"
+			test -f "$ROOT/usr/lib/distro-check/syscheck.c"
+			sh "$ROOT/usr/lib/distro-check/distro-check.sh" --help | grep -q "POSIX.1-2024"
+			sh "$ROOT/usr/lib/distro-check/distro-check.sh" --version
+		]],
+			{ check = true }
+		)
+		return true
+	end
+
 	-- Each sub-package ships its own binary.
-	local bin = ({ zoid = "zoid", installer = "zoios-installer" })[args.sub] or "zoi"
-	cmd([["$ROOT/usr/bin/$BIN" --version]], { check = true, env = { BIN = bin } })
+	local bin = ({
+		zoid = "zoid",
+		installer = "zoios-installer",
+		["installer-gui"] = "zoios-installer-gui",
+		["software-center"] = "zoi-software-center",
+	})[args.sub] or "zoi"
+	cmd([["$ROOT/usr/bin/$BIN" --version | grep -qF "$VER"]], { check = true, env = { BIN = bin, VER = version } })
 	if args.sub == "installer" then
 		-- The symlinked names run it too.
 		cmd([["$ROOT/usr/bin/parlexinstall" --help >/dev/null]], { check = true })
+		cmd([[grep -qx 'id: parlex' "$ROOT/usr/share/zoios-installer/distro.yaml"]], { check = true })
+	elseif args.sub == "installer-gui" then
+		cmd(
+			[[
+			test -x "$ROOT/usr/bin/zoios-installer-gui-launch"
+			d="$ROOT/usr/share/applications/org.zillowe.ZoiosInstaller.desktop"
+			grep -qx 'Name=Install Parlex Linux' "$d"
+			! grep -q '@' "$d"
+		]],
+			{ check = true }
+		)
+	elseif args.sub == "software-center" then
+		cmd(
+			[[
+			grep -qx 'Exec=zoi-software-center' \
+				"$ROOT/usr/share/applications/org.zillowe.SoftwareCenter.desktop"
+			grep -qx 'distribution: Parlex Linux' \
+				"$ROOT/usr/share/zoi-software-center/config.yaml"
+			test -s "$ROOT/usr/share/zoi-software-center/logo-light.svg"
+		]],
+			{ check = true }
+		)
 	end
 	return true
 end
