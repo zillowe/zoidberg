@@ -2,8 +2,9 @@ local version = ZOI.VERSION or "1.1.25"
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball; the hash matches Fedora's sources file and
--- Alpine Linux's APKBUILD (sha512). Upstream signs nothing.
+-- Upstream's first upload of the release, from Fedora's copy (sha512 as in
+-- Fedora's sources file). Upstream's server now has a second one: the same
+-- files without the plocate-1.1.25 directory. Upstream signs nothing.
 local sha512 =
 	"ad0bb2df0f7552bca1e498a161dfad6cfed55cf49658469da657e1f7f828bf14fafd46969552e8c1d126c32ab76aa4490e60793bf735f41e2526e7767b86a308"
 
@@ -56,7 +57,11 @@ metadata({
 	tags = { "c++", "cli", "search", "filesystem" },
 	sources = {
 		{
-			url = "https://plocate.sesse.net/download/plocate-" .. version .. ".tar.gz",
+			url = "https://src.fedoraproject.org/repo/pkgs/rpms/plocate/plocate-" .. version .. ".tar.gz/sha512/"
+				.. sha512
+				.. "/plocate-"
+				.. version
+				.. ".tar.gz",
 			sha512 = sha512,
 		},
 	},
