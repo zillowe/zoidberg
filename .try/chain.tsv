@@ -1,0 +1,11 @@
+544	core/pinentry	core/pinentry/pinentry.pkg.lua	1.3.3	core.pinentry/1.3.3-4/pinentry-1.3.3-4-linux-amd64.complete	
+566	main/gpgmepp	main/gpgmepp/gpgmepp.pkg.lua	2.2.0	main.gpgmepp/2.2.0-1/gpgmepp-2.2.0-1-linux-amd64.complete	core/pinentry
+579	main/libjcat	main/libjcat/libjcat.pkg.lua	0.2.6	main.libjcat/0.2.6-1/libjcat-0.2.6-1-linux-amd64.complete	core/pinentry
+584	main/python/python-gnupg	main/python/python-gnupg/python-gnupg.pkg.lua	0.5.7	main.python.python-gnupg/0.5.7-1/python-gnupg-0.5.7-1-linux-amd64.complete	core/pinentry
+586	main/volume_key	main/volume_key/volume_key.pkg.lua	0.3.12	main.volume_key/0.3.12-1/volume_key-0.3.12-1-linux-amd64.complete	core/pinentry
+580	main/ostree	main/ostree/ostree.pkg.lua	2026.4	main.ostree/2026.4-1/ostree-2026.4-1-linux-amd64.complete	core/pinentry
+600	main/libblockdev	main/libblockdev/libblockdev.pkg.lua	3.6.0	main.libblockdev/3.6.0-1/libblockdev-3.6.0-1-linux-amd64.complete	core/pinentry main/volume_key
+624	main/udisks2	main/udisks2/udisks2.pkg.lua	2.12.0	main.udisks2/2.12.0-1/udisks2-2.12.0-1-linux-amd64.complete	core/pinentry main/volume_key main/libblockdev
+601	main/poppler	main/poppler/poppler.pkg.lua	26.09.0	main.poppler/26.09.0-3/poppler-26.09.0-3-linux-amd64.complete	core/pinentry main/gpgmepp
+620	main/libcupsfilters	main/libcupsfilters/libcupsfilters.pkg.lua	2.2.1.r125.gc13d9e8	main.libcupsfilters/2.2.1.r125.gc13d9e8-1/libcupsfilters-2.2.1.r125.gc13d9e8-1-linux-amd64.complete	core/pinentry main/gpgmepp main/poppler
+630	main/libppd	main/libppd/libppd.pkg.lua	2.1.1	main.libppd/2.1.1-1/libppd-2.1.1-1-linux-amd64.complete	core/pinentry main/gpgmepp main/poppler main/libcupsfilters
