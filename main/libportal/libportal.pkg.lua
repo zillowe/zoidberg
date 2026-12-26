@@ -12,8 +12,7 @@ local sha512 =
 -- GIO-style asynchronous APIs for the desktop portals, as Arch Linux
 -- builds it: the GLib library with its introspection data and Vala
 -- bindings, the GTK 3, GTK 4, Qt 5 and Qt 6 backends (window parents for
--- portal dialogs), and the API reference (gi-docgen), with the upstream fix for
--- Qt 6.9 Arch Linux applies (patches/0001). Split as Arch Linux splits it
+-- portal dialogs), and the API reference (gi-docgen). Split as Arch Linux splits it
 -- (Arch's package names in brackets):
 --   main: libportal and its typelib [libportal]
 --   dev:  libportal's headers, .so link, pkg-config file, GIR and Vala
@@ -106,7 +105,6 @@ metadata({
 				.. ".tar.xz",
 			sha512 = sha512,
 		},
-		{ path = "patches/0001-qt6-Fix-build-against-Qt-6.9.patch" },
 	},
 })
 
@@ -244,12 +242,6 @@ local dev_files = {
 	"usr/share/vala/vapi/libportal.*",
 }
 local docs_files = { "usr/share/doc" }
-
-function prepare()
-	once.run("prepared", function()
-		sh.run([[cd "$SRC" && patch -Np1 -i ../0001-qt6-Fix-build-against-Qt-6.9.patch]], { SRC = src })
-	end)
-end
 
 function build()
 	once.run("built", function()
