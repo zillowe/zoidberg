@@ -159936,7 +159936,7 @@
       "repo_type": "official",
       "version": "2.5.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Freedesktop.org shared MIME info database",
       "scope": "system",
       "scopes": [

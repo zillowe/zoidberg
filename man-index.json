@@ -41357,6 +41357,13 @@
         ]
       }
     },
+    "@main/appmenu-gtk-module": {
+      "version": "26.11.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/apr": {
       "version": "1.7.6-1",
       "subs": {
@@ -42678,6 +42685,14 @@
         "main": []
       }
     },
+    "@main/fcitx5-qt": {
+      "version": "5.1.17-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "qt5": []
+      }
+    },
     "@main/fcitx5-table-extra": {
       "version": "5.1.13-1",
       "subs": {
@@ -42858,6 +42873,24 @@
         "ppds": []
       }
     },
+    "@main/foomatic-db-engine": {
+      "version": "4.0.13-1",
+      "subs": {
+        "": [
+          "foomatic-addpjloptions.8",
+          "foomatic-combo-xml.1",
+          "foomatic-compiledb.1",
+          "foomatic-configure.1",
+          "foomatic-getpjloptions.8",
+          "foomatic-kitload.8",
+          "foomatic-perl-data.1",
+          "foomatic-ppd-options.1",
+          "foomatic-ppdfile.1",
+          "foomatic-preferred-driver.8",
+          "foomatic-printjob.1"
+        ]
+      }
+    },
     "@main/fprintd": {
       "version": "1.94.5-1",
       "subs": {
@@ -43020,6 +43053,22 @@
         ]
       }
     },
+    "@main/fwupd": {
+      "version": "2.1.10-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "fwupd-dbxtool.1",
+          "fwupd-refresh.service.8",
+          "fwupd-remotes.d.5",
+          "fwupd.conf.5",
+          "fwupdmgr.1",
+          "fwupdtool.1"
+        ],
+        "modemmanager": []
+      }
+    },
     "@main/fwupd-efi": {
       "version": "1.9-1",
       "subs": {
@@ -43112,6 +43161,37 @@
           "ghc.1"
         ],
         "prof": []
+      }
+    },
+    "@main/ghostscript": {
+      "version": "10.08.1-3",
+      "subs": {
+        "dev": [],
+        "gtk": [],
+        "main": [
+          "dvipdf.1",
+          "eps2eps.1",
+          "ghostscript.1",
+          "gs.1",
+          "gsbj.1",
+          "gsdj.1",
+          "gsdj500.1",
+          "gslj.1",
+          "gslp.1",
+          "gsnd.1",
+          "pdf2ps.1",
+          "pf2afm.1",
+          "pfbtopfa.1",
+          "printafm.1",
+          "ps2ascii.1",
+          "ps2epsi.1",
+          "ps2pdf.1",
+          "ps2pdf12.1",
+          "ps2pdf13.1",
+          "ps2pdf14.1",
+          "ps2pdfwr.1",
+          "ps2ps.1"
+        ]
       }
     },
     "@main/git-lfs": {
@@ -43865,6 +43945,22 @@
         "main": []
       }
     },
+    "@main/gnome/gcr-4": {
+      "version": "4.4.1-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [],
+        "viewer": []
+      }
+    },
+    "@main/gnome/gjs": {
+      "version": "1.90.2-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/gnome/glibmm-2.4": {
       "version": "2.66.10-1",
       "subs": {
@@ -43901,11 +43997,40 @@
         "": []
       }
     },
+    "@main/gnome/gnome-color-manager": {
+      "version": "3.36.2-2",
+      "subs": {
+        "": [
+          "gcm-import.1",
+          "gcm-inspect.1",
+          "gcm-picker.1",
+          "gcm-viewer.1"
+        ]
+      }
+    },
+    "@main/gnome/gnome-desktop": {
+      "version": "51.0-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gnome/gnome-menus": {
       "version": "3.38.1-1",
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/gnome/gnome-session": {
+      "version": "51.0-1",
+      "subs": {
+        "": [
+          "gnome-session-inhibit.1",
+          "gnome-session-quit.1",
+          "gnome-session.1"
+        ]
       }
     },
     "@main/gnome/gnome-shell-extensions": {
@@ -43943,6 +44068,63 @@
           "grilo-test-ui-0.3.1",
           "grl-inspect-0.3.1",
           "grl-launch-0.3.1"
+        ]
+      }
+    },
+    "@main/gnome/gtk-vnc": {
+      "version": "1.6.1-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "gvnccapture.1"
+        ]
+      }
+    },
+    "@main/gnome/gtk3": {
+      "version": "3.24.52-2",
+      "subs": {
+        "demos": [
+          "gtk3-demo-application.1",
+          "gtk3-demo.1",
+          "gtk3-icon-browser.1",
+          "gtk3-widget-factory.1"
+        ],
+        "dev": [],
+        "docs": [],
+        "main": [
+          "broadwayd.1",
+          "gtk-builder-tool.1",
+          "gtk-encode-symbolic-svg.1",
+          "gtk-launch.1",
+          "gtk-query-immodules-3.0.1",
+          "gtk-query-settings.1"
+        ]
+      }
+    },
+    "@main/gnome/gtk4": {
+      "version": "4.24.2-2",
+      "subs": {
+        "demos": [
+          "gtk4-demo-application.1",
+          "gtk4-demo.1",
+          "gtk4-node-editor.1",
+          "gtk4-widget-factory.1"
+        ],
+        "dev": [],
+        "docs": [],
+        "main": [
+          "gtk4-broadwayd.1",
+          "gtk4-builder-tool.1",
+          "gtk4-image-tool.1",
+          "gtk4-launch.1",
+          "gtk4-path-tool.1",
+          "gtk4-query-settings.1",
+          "gtk4-rendernode-tool.1"
+        ],
+        "update-icon-cache": [
+          "gtk-update-icon-cache.1",
+          "gtk4-update-icon-cache.1"
         ]
       }
     },
@@ -44013,6 +44195,14 @@
         "main": []
       }
     },
+    "@main/gnome/libshumate": {
+      "version": "1.7.1-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gnome/libsigc-2.0": {
       "version": "2.12.1-1",
       "subs": {
@@ -44029,12 +44219,28 @@
         "main": []
       }
     },
+    "@main/gnome/libwnck3": {
+      "version": "43.3-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gnome/mm-common": {
       "version": "1.0.8-2",
       "subs": {
         "": [
           "mm-common-get.1",
           "mm-common-prepare.1"
+        ]
+      }
+    },
+    "@main/gnome/orca": {
+      "version": "51.2-2",
+      "subs": {
+        "": [
+          "orca.1"
         ]
       }
     },
@@ -44052,6 +44258,16 @@
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/gnome/spice-gtk": {
+      "version": "0.43-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "spice-client.1"
+        ]
       }
     },
     "@main/gnome/tinysparql": {
@@ -44076,6 +44292,24 @@
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/gnome/vte": {
+      "version": "0.84.3-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "gtk3": [],
+        "gtk3-utils": [],
+        "gtk4": [],
+        "gtk4-utils": [],
+        "main": []
+      }
+    },
+    "@main/gnome/xdg-user-dirs-gtk": {
+      "version": "0.16-1",
+      "subs": {
+        "": []
       }
     },
     "@main/gnome/yelp-tools": {
@@ -44256,7 +44490,7 @@
       }
     },
     "@main/gsettings-desktop-schemas": {
-      "version": "51.0-1",
+      "version": "51.0-2",
       "subs": {
         "dev": [],
         "main": [],
@@ -44273,6 +44507,17 @@
         "main": [
           "gsl-histogram.1",
           "gsl-randist.1"
+        ]
+      }
+    },
+    "@main/gssdp": {
+      "version": "1.6.6-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [],
+        "sniffer": [
+          "gssdp-device-sniffer.1"
         ]
       }
     },
@@ -44334,6 +44579,23 @@
     },
     "@main/gumbo-parser": {
       "version": "0.14.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/gupnp": {
+      "version": "1.6.10-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "gupnp-binding-tool-1.6.1"
+        ]
+      }
+    },
+    "@main/gupnp-igd": {
+      "version": "1.6.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -44885,10 +45147,158 @@
         ]
       }
     },
+    "@main/kde/kcolorpicker": {
+      "version": "0.3.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kdsingleapplication": {
+      "version": "1.2.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kdsoap": {
+      "version": "2.3.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/libaccounts-qt": {
+      "version": "1.17-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/ocean-sound-theme": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/oxygen-sounds": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/plasma-wayland-protocols": {
       "version": "1.23.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/kde/plasma-workspace-wallpapers": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/polkit-qt6": {
+      "version": "0.201.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/pulseaudio-qt": {
+      "version": "1.9.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt5-base": {
+      "version": "5.15.18-2",
+      "subs": {
+        "dev": [],
+        "gtk3": [],
+        "ibase": [],
+        "main": [],
+        "mysql": [],
+        "odbc": [],
+        "psql": [],
+        "tds": []
+      }
+    },
+    "@main/kde/qt5-svg": {
+      "version": "5.15.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt5-x11extras": {
+      "version": "5.15.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-base": {
+      "version": "6.12.1-2",
+      "subs": {
+        "dev": [],
+        "gtk3": [],
+        "ibase": [],
+        "main": [],
+        "mysql": [],
+        "odbc": [],
+        "psql": [],
+        "xcb-private-headers": []
+      }
+    },
+    "@main/kde/qt6-connectivity": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-imageformats": {
+      "version": "6.12.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/qt6-networkauth": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-serialbus": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-serialport": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-shadertools": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-svg": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/kissfft": {
@@ -45184,6 +45594,16 @@
         "main": []
       }
     },
+    "@main/libcamera": {
+      "version": "0.8.0-1",
+      "subs": {
+        "gst-plugin": [],
+        "ipa": [],
+        "main": [],
+        "python": [],
+        "tools": []
+      }
+    },
     "@main/libcddb": {
       "version": "1.3.2-1",
       "subs": {
@@ -45287,6 +45707,15 @@
       "version": "0.24.8-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@main/libdbusmenu": {
+      "version": "18.10.20180917-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "gtk3": [],
         "main": []
       }
     },
@@ -45577,6 +46006,20 @@
         "main": []
       }
     },
+    "@main/libgxps": {
+      "version": "0.3.2-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "xpstojpeg.1",
+          "xpstopdf.1",
+          "xpstopng.1",
+          "xpstops.1",
+          "xpstosvg.1"
+        ]
+      }
+    },
     "@main/libhangul": {
       "version": "0.2.0-1",
       "subs": {
@@ -45743,6 +46186,41 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/libinput": {
+      "version": "1.33.1-2",
+      "subs": {
+        "debug-gui": [
+          "libinput-debug-gui.1"
+        ],
+        "main": [],
+        "tools": [
+          "libinput-analyze-buttons.1",
+          "libinput-analyze-per-slot-delta.1",
+          "libinput-analyze-recording.1",
+          "libinput-analyze-touch-down-state.1",
+          "libinput-analyze.1",
+          "libinput-debug-events.1",
+          "libinput-debug-tablet-pad.1",
+          "libinput-debug-tablet.1",
+          "libinput-list-devices.1",
+          "libinput-list-kernel-devices.1",
+          "libinput-measure-fuzz.1",
+          "libinput-measure-touch-size.1",
+          "libinput-measure-touchpad-pressure.1",
+          "libinput-measure-touchpad-size.1",
+          "libinput-measure-touchpad-tap.1",
+          "libinput-measure.1",
+          "libinput-quirks-list.1",
+          "libinput-quirks-validate.1",
+          "libinput-quirks.1",
+          "libinput-record.1",
+          "libinput-replay.1",
+          "libinput-test-suite.1",
+          "libinput-test.1",
+          "libinput.1"
+        ]
       }
     },
     "@main/libiptcdata": {
@@ -46056,6 +46534,15 @@
           "nfs-cp.1",
           "nfs-ls.1"
         ]
+      }
+    },
+    "@main/libnice": {
+      "version": "0.1.24-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "gst-plugin": [],
+        "main": []
       }
     },
     "@main/libnotify": {
@@ -46588,6 +47075,13 @@
       "subs": {
         "dev": [],
         "docs": [],
+        "main": []
+      }
+    },
+    "@main/libspectre": {
+      "version": "0.2.12-1",
+      "subs": {
+        "dev": [],
         "main": []
       }
     },
@@ -49561,6 +50055,13 @@
         "storage-virtuoso": []
       }
     },
+    "@main/renderdoc": {
+      "version": "1.46-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/rinutils": {
       "version": "0.10.3-1",
       "subs": {
@@ -50052,6 +50553,15 @@
         "": []
       }
     },
+    "@main/spice-vdagent": {
+      "version": "0.23.0-1",
+      "subs": {
+        "": [
+          "spice-vdagent.1",
+          "spice-vdagentd.1"
+        ]
+      }
+    },
     "@main/spirv-llvm-translator": {
       "version": "23.1.1-1",
       "subs": {
@@ -50201,6 +50711,18 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/stoken": {
+      "version": "0.93-1",
+      "subs": {
+        "dev": [],
+        "gui": [
+          "stoken-gui.1"
+        ],
+        "main": [
+          "stoken.1"
+        ]
       }
     },
     "@main/strace": {
@@ -51181,6 +51703,12 @@
     },
     "@main/zellij": {
       "version": "0.46.1-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/zen-browser": {
+      "version": "1.27b-1",
       "subs": {
         "": []
       }
