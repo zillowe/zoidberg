@@ -101,6 +101,8 @@ dependencies({
 					"zoi:@core/libwebp:dev",
 					"zoi:@core/ninja",
 					"zoi:@core/openjpeg2:dev",
+					-- OpenJPEG's CMake package stops without its tools
+					"zoi:@core/openjpeg2:tools",
 					"zoi:@core/pkgconf",
 					"zoi:@core/rav1e:dev",
 					"zoi:@core/svt-av1:dev",

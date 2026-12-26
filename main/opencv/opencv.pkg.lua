@@ -151,6 +151,8 @@ dependencies({
 					"zoi:@core/ocl-icd",
 					"zoi:@core/opencl-headers",
 					"zoi:@core/openjpeg2:dev",
+					-- OpenJPEG's CMake package stops without its tools
+					"zoi:@core/openjpeg2:tools",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
 					"zoi:@core/python/setuptools",

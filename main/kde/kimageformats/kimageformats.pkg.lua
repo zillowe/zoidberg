@@ -87,6 +87,8 @@ dependencies({
 					"zoi:@core/libjxl:dev",
 					"zoi:@core/ninja",
 					"zoi:@core/openjpeg2:dev",
+					-- OpenJPEG's CMake package stops without its tools
+					"zoi:@core/openjpeg2:tools",
 					"zoi:@core/pkgconf",
 					"zoi:@main/imath:dev",
 					"zoi:@main/jxrlib:dev",
