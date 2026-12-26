@@ -121,9 +121,16 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
-		cmake.configure(src, "build", {})
-		-- The interface descriptions, by absolute path.
-		sh.run([[cmake -S "$SRC" -B build -DPK_INTERFACES_DIR="$PWD/$PK/src"]], { SRC = src, PK = pk_src })
+		-- As cmake.configure() does it, with the interface descriptions by
+		-- absolute path: without them it does not configure at all.
+		sh.run(
+			[[
+			cmake -S "$SRC" -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr \
+				-DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=None \
+				-DPK_INTERFACES_DIR="$PWD/$PK/src"
+		]],
+			{ SRC = src, PK = pk_src }
+		)
 		cmake.build("build")
 	end)
 end
