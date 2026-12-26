@@ -39757,7 +39757,13 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/ast-serialize",
+          "zoi:@core/python/librt",
+          "zoi:@core/python/mypy-extensions",
+          "zoi:@core/python/pathspec",
+          "zoi:@core/python/typing-extensions"
+        ]
       },
       "license": "MIT",
       "website": "https://www.mypy-lang.org/",
@@ -64457,7 +64463,6 @@
               "zoi:@core/libseccomp",
               "zoi:@core/make",
               "zoi:@core/nettle",
-              "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@core/tar",
               "zoi:@main/pps-tools:dev"
@@ -65696,7 +65701,6 @@
         "runtime": [
           "zoi:@core/glib2",
           "zoi:@core/glibc",
-          "zoi:@core/libseccomp",
           "zoi:@core/systemd:libs"
         ],
         "build": [
@@ -75387,6 +75391,7 @@
           "zoi:@core/dbus",
           "zoi:@main/gnome/gtk4",
           "zoi:@main/gnome/libadwaita",
+          "zoi:@main/python/pygobject",
           "zoi:@main/xorg/xvfb"
         ]
       },
@@ -83898,7 +83903,11 @@
           "zoi:@core/dbus",
           "zoi:@core/python/pytest",
           "zoi:@core/python/pytest-mock",
-          "zoi:@main/xorg/xvfb"
+          "zoi:@main/xorg/xvfb",
+          "zoi:@core/python/babel",
+          "zoi:@core/python/psutil",
+          "zoi:@main/python/dbus-python",
+          "zoi:@main/python/setproctitle"
         ]
       },
       "license": "LGPL-2.1-or-later",
@@ -122841,6 +122850,7 @@
               "zoi:@core/python",
               "zoi:@core/systemd",
               "zoi:@core/zlib",
+              "zoi:@main/fonts/ttf-dejavu",
               "zoi:@main/libglvnd",
               "zoi:@main/libtsm:dev",
               "zoi:@main/mesa",
@@ -145618,7 +145628,6 @@
           "zoi:@core/flac:libs",
           "zoi:@core/glibc",
           "zoi:@core/libogg",
-          "zoi:@core/libpcap",
           "zoi:@core/opus",
           "zoi:@main/libopusenc",
           "zoi:@main/opusfile"
@@ -145630,7 +145639,6 @@
               "zoi:@core/flac:dev",
               "zoi:@core/gcc",
               "zoi:@core/libogg:dev",
-              "zoi:@core/libpcap",
               "zoi:@core/make",
               "zoi:@core/opus:dev",
               "zoi:@core/pkgconf",
@@ -155524,6 +155532,7 @@
             "type": "source",
             "packages": [
               "zoi:@core/gzip",
+              "zoi:@core/patch",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
