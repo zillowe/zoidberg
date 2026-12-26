@@ -1,0 +1,36 @@
+stages: [test]
+.t:
+  stage: test
+  image: registry.gitlab.com/zillowe/zillowex/parlex/linux/images:latest
+  timeout: 30m
+  before_script:
+    - zoi sync >/dev/null
+.after: &after
+  - hash -r; zoi --version; zoi --version | grep -q '1\.40\.0'
+  - zoi sync >/dev/null
+  - zoi update --all --yes 2>&1 | tail -n 70; test "${PIPESTATUS[0]}" = 0
+  - zoi list | grep -E 'zoi|dbus|pinentry'
+  - zoi update --all --yes 2>&1 | tail -n 15; test "${PIPESTATUS[0]}" = 0
+  - zoi install --scope system --yes @core/zoi:software-center 2>&1 | tail -n 25; test "${PIPESTATUS[0]}" = 0
+  - zoi-software-center --version
+  - 'zoi doctor || echo "doctor rc=$?"'
+  - zoi update zoi --yes
+# 1.38 replaces only itself
+keep-siblings:
+  extends: .t
+  script:
+    - zoi install --scope system --force --keep-siblings --yes @core/zoi:main 2>&1 | tail -n 40; test "${PIPESTATUS[0]}" = 0
+    - *after
+# 1.38 in a terminal, every question answered with y
+terminal:
+  extends: .t
+  script:
+    - 'yes y | timeout 900 script -qec "zoi update --all" /dev/null 2>&1 | tail -n 70 || true'
+    - *after
+# the release's own binary does the update
+release-binary:
+  extends: .t
+  script:
+    - 'cd /tmp; B=https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-1.40.0/downloads; curl -fsSL "$B/zoi-linux-amd64.tar.zst" -o z.tar.zst; mkdir z; tar -xf z.tar.zst -C z; Z=$(find /tmp/z -type f -name zoi | head -1); $Z --version'
+    - $Z update --all --yes 2>&1 | tail -n 70; test "${PIPESTATUS[0]}" = 0
+    - *after
