@@ -1,8 +1,8 @@
 -- Versioning: <upstream>.parlex.<N>. N counts Parlex patchset releases for
 -- one upstream kernel (the patch's EXTRAVERSION, -parlex.<N>, so `uname -r`
--- is 7.3.10-parlex.2) and starts again at 1 for a new upstream version.
+-- is 7.3.10-parlex.3) and starts again at 1 for a new upstream version.
 -- `revision` goes up with every change to this recipe or the patchset.
-local version = ZOI.VERSION or "7.3.10.parlex.2"
+local version = ZOI.VERSION or "7.3.10.parlex.3"
 local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.10"
 local base_ver = string.match(upstream_ver, "^(%d+%.%d+)") or "7.3"
 local once = REQUIRE("once")
@@ -21,13 +21,16 @@ local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
 -- EXTRAVERSION), downloaded from the release of the Parlex kernel repository
 -- (https://gitlab.com/zillowe/zillowex/parlex/linux/kernel) and checked
 -- against this hash. The release tag is the version with a "-" before
--- "parlex": 7.3.10.parlex.2 -> v7.3.10-parlex.2. The patch is the kernel
--- project's seven patches: Arch's v7.3.10-arch1 patch in full, as three, with
--- Parlex's EXTRAVERSION, two 32-bit UEFI fixes, and two of Fedora's for
--- Secure Boot.
+-- "parlex": 7.3.10.parlex.3 -> v7.3.10-parlex.3. The patch is the kernel
+-- project's eight patches: Arch's v7.3.10-arch1 patch in full, as three, with
+-- Parlex's EXTRAVERSION, two 32-bit UEFI fixes, two of Fedora's for Secure
+-- Boot, and Parlex's panic screen. The kernel's configuration comes from the
+-- same release.
 local parlex_tag = "v" .. string.gsub(version, "%.parlex%.", "-parlex.")
 local parlex_patch_sha512 =
-	"e0b2e46d41de40c62448c46086f18974d0630a2222716b26c07d70f94eebde2cdd565a2c4029d3f2eab6c3f2f9b43243987be7094c2e7d3a6d3a2eac72288935"
+	"7fab8d3487f53fdb860acd9b4eb092aac25b027dc3002a6ec589f47d4e9f1e4452f86988df06e4060854f9326f2a3f8169cfbb4972f1c52c65a52d883c0174d3"
+local parlex_config_sha512 =
+	"58f3a5952be56ccf4daac1b75a20dc15a818c8ff5d2bb5bae1ac708fef6254952fc001e7fa8445f9b92b446b7df35e12e208dc4341696fa2263585c8c78d9d9c"
 local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/" .. parlex_tag
 -- NVIDIA's open GPU kernel modules (open-gpu-kernel-modules, MIT and GPL),
 -- built in this recipe against this kernel as the nvidia-open sub-package,
@@ -102,6 +105,10 @@ end
 table.insert(kernel_sources, {
 	url = parlex_release .. "/linux-" .. parlex_tag .. ".patch",
 	sha512 = parlex_patch_sha512,
+})
+table.insert(kernel_sources, {
+	url = parlex_release .. "/linux-" .. parlex_tag .. ".amd64.config",
+	sha512 = parlex_config_sha512,
 })
 table.insert(kernel_sources, {
 	url = "https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/" .. nvidia_src .. ".tar.xz",
@@ -345,78 +352,24 @@ function prepare()
 			# The Parlex patchset: Arch's linux-v<upstream>-arch1 patch (i915
 			# eDP wake, the unprivileged_userns_clone sysctl) with Parlex's
 			# EXTRAVERSION, fixes for 32-bit UEFI with memory above 4 GiB,
-			# and from Fedora: lockdown under Secure Boot, and modules signed
-			# with a key of the firmware or of shim.
+			# from Fedora lockdown under Secure Boot and modules signed with
+			# a key of the firmware or of shim, and Parlex's panic screen.
 			patch -Np1 -i "../linux-$PARLEX_TAG.patch"
 
-			# Arch's config.x86_64 with these differences only:
-			# - Parlex's hostname and panic QR-code URL;
-			# - AppArmor in CONFIG_LSM (Parlex's MAC, enforced by default;
-			#   Arch builds it but leaves it off unless lsm= asks);
-			# - CONFIG_SECURITY_LOCKDOWN_LSM_EARLY, so lockdown starts
-			#   before the other LSMs; it stays off (FORCE_NONE) unless
-			#   the command line asks or Secure Boot is on;
-			# - As Fedora, with the patchset's options: under UEFI Secure
-			#   Boot the kernel locks itself down, whatever the command
-			#   line says (CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT), and it
-			#   accepts modules signed with a key of the firmware or of
-			#   shim (CONFIG_MODULE_SIG_PLATFORM_KEYRING), as the machine's
-			#   own key that Zoi signs DKMS modules with. Without Secure
-			#   Boot nothing is locked and any module loads.
-			# - As Fedora: SBAT data in the kernel image (kernel.sbat,
-			#   made below), so that shim can refuse kernels with a known
-			#   hole; I3C (CONFIG_I3C, the successor of I2C that newer
-			#   laptops connect sensors with) with its controllers and
-			#   sensors; and no injected errors
-			#   (CONFIG_BPF_KPROBE_OVERRIDE,
-			#   CONFIG_FUNCTION_ERROR_INJECTION,
-			#   CONFIG_BLK_ERROR_INJECTION), which only test the kernel and
-			#   let root make its functions fail.
-			# - CONFIG_SYSTEM_EXTRA_CERTIFICATE (8192 bytes, enough for an
-			#   ML-DSA-87 one): space in vmlinux for a machine's module
-			#   certificate, inserted later with scripts/insert-sys-cert
-			#   (empty until then).
-			# - No efifb or vesafb (CONFIG_FB_EFI, CONFIG_FB_VESA), as
-			#   Fedora: simpledrm drives the firmware's framebuffer
-			#   (CONFIG_SYSFB_SIMPLEFB), so the boot splash and console
-			#   hand over to the GPU driver without a second fbdev.
-			# - Hardening Arch leaves off, the first four as Fedora: random
-			#   and unmerged slab caches (CONFIG_KMALLOC_PARTITION_RANDOM, no
-			#   CONFIG_SLAB_MERGE_DEFAULT), a halt on corrupted kernel lists
-			#   (CONFIG_BUG_ON_DATA_CORRUPTION), array bounds checks that
-			#   report (CONFIG_UBSAN_BOUNDS), no vsyscall page (needed only
-			#   by static programs from before 2012; vsyscall=xonly brings it
-			#   back), and device memory unmapped at once rather than in
-			#   batches (CONFIG_IOMMU_DEFAULT_DMA_STRICT; iommu.strict=0
-			#   undoes it). Intel's IOMMU stays off unless the firmware or
-			#   intel_iommu=on asks, as in Arch and Fedora: it breaks the
-			#   graphics of some older laptops.
-			# - As Fedora: IMA and EVM (file integrity; without a policy
-			#   from the command line, as ima_policy=tcb, or from
-			#   /etc/ima, they only follow the architecture's policy under
-			#   Secure Boot), live patching (CONFIG_LIVEPATCH, with
-			#   its certificate in CONFIG_SYSTEM_TRUSTED_KEYS) and
-			#   module signatures with a post-quantum key (ML-DSA-87).
-			# - As Fedora: no x32 programs (CONFIG_X86_X32_ABI), a third set
-			#   of system calls that nothing in Zoidberg is built for and
-			#   that had security holes of its own (32-bit programs are not
-			#   affected), and transparent huge pages only for programs that
-			#   ask with madvise (CONFIG_TRANSPARENT_HUGEPAGE_MADVISE):
-			#   "always" makes others use more memory, and wait while the
-			#   kernel looks for a free huge page.
-			#   transparent_hugepage=always brings that back.
+			# The configuration, from the kernel repository too: its
+			# configs/README.md lists what differs from Arch Linux's.
 			# LOCALVERSION stays empty as in Arch; the version suffix comes
 			# from the patch's EXTRAVERSION alone. Modules are signed at
 			# build time with a key generated for this build
 			# (CONFIG_MODULE_SIG_ALL, certs/signing_key.pem) and compressed
 			# with zstd, as Arch's are.
-			cp "$PKGLUADIR/files/config.x86_64" .config
+			cp "../linux-$PARLEX_TAG.amd64.config" .config
 			# Trusted for live patches (@core/linux/livepatch), which are
 			# signed after the kernel is published: this build's own module
 			# key is gone by then. Its private key is only in Zoidberg's CI.
 			cp "$PKGLUADIR/files/livepatch.pem" certs/livepatch.pem
 			make olddefconfig
-			diff -u "$PKGLUADIR/files/config.x86_64" .config || :
+			diff -u "../linux-$PARLEX_TAG.amd64.config" .config || :
 			make -s kernelrelease > version
 			# Built into the kernel image (CONFIG_EFI_SBAT_FILE): shim refuses
 			# a kernel.parlex generation below the one it was told to accept.
@@ -711,6 +664,9 @@ local expected_config = {
 	"# CONFIG_X86_X32_ABI is not set",
 	"CONFIG_TRANSPARENT_HUGEPAGE_MADVISE=y",
 	"CONFIG_RUST=y",
+	-- The panic screen (the patchset's).
+	"CONFIG_DRM_PANIC_SCREEN_QR_CODE=y",
+	"CONFIG_DRM_PANIC_BACKGROUND_COLOR=0x000000",
 	'CONFIG_DEFAULT_HOSTNAME="parlex"',
 	-- simpledrm in place of efifb and vesafb.
 	"CONFIG_SYSFB_SIMPLEFB=y",

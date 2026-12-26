@@ -3,9 +3,9 @@
 -- recipe follows core/linux's; keep the two alike.
 -- Versioning: <upstream>.hardened<H>.parlex.<N>. H is linux-hardened's
 -- release and N the Parlex patchset's (its patch's EXTRAVERSION,
--- -hardened<H>-parlex.<N>, so `uname -r` is 7.3.10-hardened1-parlex.2).
+-- -hardened<H>-parlex.<N>, so `uname -r` is 7.3.10-hardened1-parlex.3).
 -- `revision` goes up with every change to this recipe or the patchset.
-local version = ZOI.VERSION or "7.3.10.hardened1.parlex.2"
+local version = ZOI.VERSION or "7.3.10.hardened1.parlex.3"
 local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.10"
 local base_ver = string.match(upstream_ver, "^(%d+%.%d+)") or "7.3"
 local once = REQUIRE("once")
@@ -35,13 +35,16 @@ local hardened_url = "https://github.com/anthraxx/linux-hardened/releases/downlo
 -- EXTRAVERSION), downloaded from the release of the Parlex kernel repository
 -- (https://gitlab.com/zillowe/zillowex/parlex/linux/kernel) and checked
 -- against this hash, from the same release as @core/linux's patch
--- (v7.3.10-parlex.2). It is that patchset over linux-hardened's patch
--- (patches/hardened/series there): Arch's eDP fix, the two 32-bit UEFI fixes
--- and Fedora's two for Secure Boot; linux-hardened has the
--- unprivileged_userns_clone sysctl itself.
-local parlex_tag = "v" .. upstream_ver .. "-" .. (string.match(version, "parlex%.%d+") or "parlex.2")
+-- (v7.3.10-parlex.3). It is that patchset over linux-hardened's patch
+-- (patches/hardened/series there): Arch's eDP fix, the two 32-bit UEFI fixes,
+-- Fedora's two for Secure Boot and Parlex's panic screen; linux-hardened has
+-- the unprivileged_userns_clone sysctl itself. The kernel's configuration
+-- comes from the same release.
+local parlex_tag = "v" .. upstream_ver .. "-" .. (string.match(version, "parlex%.%d+") or "parlex.3")
 local parlex_patch_sha512 =
-	"52b55d88c072e4993ef0a583b222607f250d710e9ebee573f28a11f130b936bbe47ad4fc7bba1b07649b67a5e86f67071b60d72c03c64044e66e7ca33c345bf3"
+	"053928f7cf1fd7eb223316b07c2dbfbbc1d92e95a7a5a68884eb4cbc2704a4e63fe50fde4e005fbeb25ef2832889610e7e7ca423412bf63ea81903bbe37c4be6"
+local parlex_config_sha512 =
+	"9b936ff84bb9d91a18155ddce76a4516ba1baa7680e4191b123ec97a46fb6dfc72c48721f1b7a5ad6a88785f3877772ac3d8bb580be4b99502b3d84c549bd7c1"
 local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/" .. parlex_tag
 -- NVIDIA's open GPU kernel modules (open-gpu-kernel-modules, MIT and GPL),
 -- built in this recipe against this kernel as the nvidia-open sub-package,
@@ -122,6 +125,10 @@ table.insert(kernel_sources, {
 table.insert(kernel_sources, {
 	url = parlex_release .. "/linux-hardened-" .. parlex_tag .. ".patch",
 	sha512 = parlex_patch_sha512,
+})
+table.insert(kernel_sources, {
+	url = parlex_release .. "/linux-hardened-" .. parlex_tag .. ".amd64.config",
+	sha512 = parlex_config_sha512,
 })
 table.insert(kernel_sources, {
 	url = "https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/" .. nvidia_src .. ".tar.xz",
@@ -218,6 +225,11 @@ dependencies({
 					"zoi:@core/patch",
 					"zoi:@core/perl",
 					"zoi:@core/python",
+					-- CONFIG_RUST (the DRM panic QR code) is silently dropped
+					-- by olddefconfig without these.
+					"zoi:@core/rust",
+					"zoi:@core/rust-bindgen",
+					"zoi:@core/rust:src",
 					"zoi:@core/tar",
 					"zoi:@core/xxhash",
 					"zoi:@core/xz",
@@ -358,44 +370,25 @@ function prepare()
 			cd "$SRC"
 			# linux-hardened, then Parlex's patches over it: Arch's i915 eDP
 			# wake, Parlex's EXTRAVERSION, fixes for 32-bit UEFI with memory
-			# above 4 GiB, and Fedora's lockdown under Secure Boot and keys
-			# for modules.
+			# above 4 GiB, Fedora's lockdown under Secure Boot and keys for
+			# modules, and Parlex's panic screen.
 			patch -Np1 -i "../linux-hardened-$HARDENED_TAG.patch"
 			patch -Np1 -i "../linux-hardened-$PARLEX_TAG.patch"
 
-			# Arch's linux-hardened config.x86_64 with these differences only:
-			# - what core/linux's configuration changes in Arch's (its recipe
-			#   explains each): the hostname, AppArmor, early lockdown,
-			#   lockdown and the machine's keys under Secure Boot, SBAT,
-			#   I3C, no error injection, the space for a machine's
-			#   certificate, simpledrm instead of efifb
-			#   and vesafb, random slab caches, array bounds checks, IMA and
-			#   EVM, live patching with its certificate and ML-DSA-87 module
-			#   signatures;
-			# - no latent entropy plugin (CONFIG_GCC_PLUGIN_LATENT_ENTROPY):
-			#   klp-build cannot make live patches for a kernel built with
-			#   it. It adds boot-time randomness that is not
-			#   cryptographically secure, for devices with few sources of it;
-			# - user namespaces for everyone (CONFIG_USER_NS_UNPRIVILEGED),
-			#   which Flatpak, rootless Podman and browsers' sandboxes need;
-			#   kernel.unprivileged_userns_clone=0 turns them off;
-			# - Intel's IOMMU on by default (intel_iommu=off undoes it), as
-			#   AMD's is, so devices only reach the memory given to them.
-			# As in Arch's: no hibernation, kexec, /dev/mem, /proc/kcore,
-			# 16-bit segments (modify_ldt), USB gadgets or Rust drivers (so
-			# no QR code on the panic screen either).
+			# The configuration, from the kernel repository too: its
+			# configs/README.md lists what differs from Arch Linux's.
 			# LOCALVERSION stays empty as in Arch; the version suffix comes
 			# from the patch's EXTRAVERSION alone. Modules are signed at
 			# build time with a key generated for this build
 			# (CONFIG_MODULE_SIG_ALL, certs/signing_key.pem) and compressed
 			# with zstd, as Arch's are.
-			cp "$PKGLUADIR/files/config.x86_64" .config
+			cp "../linux-hardened-$PARLEX_TAG.amd64.config" .config
 			# Trusted for live patches (@core/linux/livepatch), which are
 			# signed after the kernel is published: this build's own module
 			# key is gone by then. Its private key is only in Zoidberg's CI.
 			cp "$PKGLUADIR/files/livepatch.pem" certs/livepatch.pem
 			make olddefconfig
-			diff -u "$PKGLUADIR/files/config.x86_64" .config || :
+			diff -u "../linux-hardened-$PARLEX_TAG.amd64.config" .config || :
 			make -s kernelrelease > version
 			# Built into the kernel image (CONFIG_EFI_SBAT_FILE): shim refuses
 			# a kernel.parlex generation below the one it was told to accept.
@@ -693,6 +686,10 @@ local expected_config = {
 	"CONFIG_INTEL_IOMMU_DEFAULT_ON=y",
 	"CONFIG_USER_NS_UNPRIVILEGED=y",
 	'CONFIG_DEFAULT_HOSTNAME="parlex"',
+	-- The panic screen (the patchset's), whose QR code needs Rust.
+	"CONFIG_RUST=y",
+	"CONFIG_DRM_PANIC_SCREEN_QR_CODE=y",
+	"CONFIG_DRM_PANIC_BACKGROUND_COLOR=0x000000",
 	-- simpledrm in place of efifb and vesafb.
 	"CONFIG_SYSFB_SIMPLEFB=y",
 	"CONFIG_DRM_SIMPLEDRM=y",
