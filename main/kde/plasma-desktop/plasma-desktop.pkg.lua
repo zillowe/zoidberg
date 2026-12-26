@@ -165,6 +165,7 @@ dependencies({
 					"zoi:@main/kde/kservice:dev",
 					"zoi:@main/kde/ksvg:dev",
 					"zoi:@main/kde/kwidgetsaddons:dev",
+					"zoi:@main/kde/kwin:dev",
 					"zoi:@main/kde/kwindowsystem:dev",
 					"zoi:@main/kde/kxmlgui:dev",
 					"zoi:@main/kde/libaccounts-qt:dev",
