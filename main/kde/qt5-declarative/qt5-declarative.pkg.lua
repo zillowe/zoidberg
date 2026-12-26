@@ -206,7 +206,9 @@ function test(args)
 			import QtQml 2.15
 			QtObject { Component.onCompleted: { console.log("zoi-" + (6 * 7)); Qt.quit() } }
 			EOF
-			LD_LIBRARY_PATH="$ROOT/usr/lib" QT_QPA_PLATFORM=offscreen QML2_IMPORT_PATH="$ROOT/usr/lib/qt/qml" "$ROOT/usr/bin/qml" t.qml 2>&1 | grep -q zoi-42
+			# Without a terminal, Qt writes messages to the journal.
+			QT_FORCE_STDERR_LOGGING=1 LD_LIBRARY_PATH="$ROOT/usr/lib" QT_QPA_PLATFORM=offscreen QML2_IMPORT_PATH="$ROOT/usr/lib/qt/qml" "$ROOT/usr/bin/qml" t.qml 2>&1 | tee qml.log
+			grep zoi-42 qml.log
 			test -L "$ROOT/usr/bin/qml-qt5"
 			test ! -e "$ROOT/usr/include/qt"
 		]],
