@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[parallel-hashmap]
+source = "github"
+github = "greg7mdp/parallel-hashmap"
+use_latest_release = true
