@@ -72,7 +72,6 @@ dependencies({
 		required = {
 			"zoi:@core/glib2",
 			"zoi:@core/glibc",
-			"zoi:@core/libseccomp",
 			"zoi:@core/systemd:libs",
 		},
 	},
@@ -89,9 +88,10 @@ function build()
 		cd "$SRC"
 		make PREFIX=/usr LIBEXECDIR=/usr/lib GIT_COMMIT="v$VER"
 		make docs
-		# The optional parts were found (the Makefile tests for them).
+		# The optional parts were found (the Makefile tests for them);
+		# seccomp notification uses libseccomp's headers only.
 		readelf -d bin/conmon | grep -q 'libsystemd\.so'
-		readelf -d bin/conmon | grep -q 'libseccomp\.so'
+		grep -q 'Failed to initialize seccomp notify plugins' bin/conmon
 	]],
 		opts
 	)
