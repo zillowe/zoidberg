@@ -181,17 +181,19 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
 		main = [[
-			# Upstream's tests, as Alpine Linux runs them, without the calendar
-			# event tests (they compare time zone names), on Qt's offscreen
-			# platform with a private home and runtime directory.
+			# Upstream's tests, without the two deletion tests Alpine Linux
+			# leaves out, on Qt's offscreen platform with a private home and
+			# runtime directory.
 			export QT_QPA_PLATFORM=offscreen HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-run"
 			rm -rf "$HOME" "$XDG_RUNTIME_DIR" && mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
 			# The tests look for their data next to their sources, by __FILE__,
 			# which the build's -ffile-prefix-map changes, or next to themselves.
 			cp -r "$SRC"/autotests/data "$SRC"/autotests/*/data build/bin/
+			# libical writes the same rule in another order.
+			sed -i 's/BYMONTHDAY=20;BYMONTH=4/BYMONTH=4;BYMONTHDAY=20/' build/bin/data/event2_*_request.txt
 			# The Akonadi tests against a private MariaDB or PostgreSQL server
 			# are left out (those servers are not build dependencies).
-			ctest --test-dir build --output-on-failure -j"$(nproc)" -E 'calendar-(event*job|calendardeletejobtest|eventdeletejobtest)|akonadi-(mysql|pgsql)-'
+			ctest --test-dir build --output-on-failure -j"$(nproc)" -E 'calendar-(calendardeletejobtest|eventdeletejobtest)|akonadi-(mysql|pgsql)-'
 			# The staged files.
 			test -e "$ROOT/usr/lib/libKPim6GAPIBlogger.so.6.9"
 			test -e "$ROOT/usr/lib/libKPim6GAPICalendar.so.6.9"
