@@ -243,6 +243,18 @@ function prepare()
 				"https://api.nuget.org/v3-flatcontainer/$lid/$lver/$lid.$lver.nupkg"
 			echo "$sum  $f" | sha512sum -c --quiet -
 		done
+	]==],
+		env
+	)
+end
+
+function build()
+	-- eng/bash/lib.sh's build(): framework-dependent single-file programs.
+	sh.run(
+		setup
+			.. [[
+		# Here and not in prepare(), which runs in another directory: restoring
+		# notes the packages' full paths.
 		# Only the pinned folder is a package source.
 		cat > "$S/nuget.config" <<EOF
 <configuration>
@@ -256,24 +268,13 @@ EOF
 		# The tests first: restoring them rewrites the shared projects'
 		# assets without the runtime identifier, which the programs'
 		# restore then adds back.
-		# (dotnet writes its errors to stdout, which prepare() does not show.)
+		# (dotnet writes its errors to stdout, which the log does not show.)
 		dotnet restore OpenTabletDriver.Tests >&2
 		for p in OpenTabletDriver.Daemon OpenTabletDriver.Console OpenTabletDriver.UX.Gtk; do
 			# Without the runtime's own packages: the programs use the
 			# installed runtime.
 			dotnet restore "$p" --runtime "$RID" -p:EnableRuntimePackDownload=false >&2
 		done
-	]==],
-		env
-	)
-end
-
-function build()
-	-- eng/bash/lib.sh's build(): framework-dependent single-file programs.
-	sh.run(
-		setup
-			.. [[
-		cd "$S"
 		for p in OpenTabletDriver.Daemon OpenTabletDriver.Console OpenTabletDriver.UX.Gtk; do
 			dotnet publish "$p" --no-restore --framework net10.0 \
 				--configuration Release --runtime "$RID" --output dist \
