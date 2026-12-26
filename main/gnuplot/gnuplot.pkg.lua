@@ -91,6 +91,13 @@ dependencies({
 					"zoi:@main/libcerf:dev",
 					"zoi:@main/lua54",
 					"zoi:@main/pango:dev",
+					-- gdlib.pc requires these.
+					"zoi:@core/libtiff:dev",
+					"zoi:@core/xorg/libxpm:dev",
+					"zoi:@main/libavif:dev",
+					"zoi:@main/libheif:dev",
+					"zoi:@main/libimagequant:dev",
+					"zoi:@main/libraqm:dev",
 				},
 			},
 		},

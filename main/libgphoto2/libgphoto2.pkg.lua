@@ -109,6 +109,13 @@ dependencies({
 					"zoi:@core/systemd",
 					"zoi:@main/graphviz",
 					"zoi:@main/libexif:dev",
+					-- gdlib.pc requires these.
+					"zoi:@core/libwebp:dev",
+					"zoi:@core/xorg/libxpm:dev",
+					"zoi:@main/libavif:dev",
+					"zoi:@main/libheif:dev",
+					"zoi:@main/libimagequant:dev",
+					"zoi:@main/libraqm:dev",
 				},
 			},
 		},

@@ -258,6 +258,8 @@ dependencies({
 					"zoi:@core/xvidcore:dev",
 					"zoi:@core/xz",
 					"zoi:@core/zeromq",
+					-- libzmq.pc requires it.
+					"zoi:@main/openpgm:dev",
 					"zoi:@core/zimg:dev",
 					"zoi:@core/zlib",
 					"zoi:@main/aribb24:dev",
