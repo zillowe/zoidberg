@@ -4,6 +4,7 @@ commits, reading recipes with `zoi package inspect`, and the job graph.
 Nothing here builds, pushes or talks to CI.
 """
 
+import collections
 import concurrent.futures
 import hashlib
 import json
@@ -18,6 +19,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+import api
 
 HERE = Path(__file__).resolve().parent
 PLATFORM = "linux-amd64"
@@ -384,7 +387,7 @@ def look_up(pkg, key, known):
     return info
 
 
-def index_lines(files, head):
+def index_lines(files, head, cache):
     """The index lines to put in place of head's, for the recipes in `files`.
 
     `zoi sync` looks up what the index lacks, in every job: recipes without a
@@ -401,19 +404,27 @@ def index_lines(files, head):
     digest = {p: "sha512-" + hashlib.sha512(contents[files[p][1]]).hexdigest() for p in recipes}
     fresh = [p for p in recipes if p not in lines or lines[p]["recipe"] != digest[p]]
     lines = {p: lines[p] for p in recipes if p not in fresh}
-    made = evaluate(files, fresh) if fresh else {}
+    made = evaluate(files, fresh, cache)
     lines.update(made)
+    # What is not in the list of all published versions has no files to ask for.
+    versions, unpublished = api.published(), set()
     todo = []
     for path, line in lines.items():
         if line["package"].get("zpa") is False:
             continue
-        for key in archive_keys(line["package"]):
+        pkg = line["package"]
+        there = {full_version(pkg), str(pkg["version"])} & set(versions.get(package_id(pkg), ()))
+        for key in archive_keys(pkg):
             have = line["archives"].get(key)
-            if not have or not all(have.get(f) for f in ("hash", "size", "deps")):
+            if not there and not have:
+                if key not in line["archives"] or have is not None:
+                    line["archives"][key] = None
+                    unpublished.add(path)
+            elif not have or not all(have.get(f) for f in ("hash", "size", "deps")):
                 todo.append((path, key, have))
     say(f"index/: {len(fresh)} recipe(s) without a line, asking for what {len(todo)} archive(s) lack")
-    changed = set(made)
-    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+    changed = set(made) | unpublished
+    with concurrent.futures.ThreadPoolExecutor(16) as pool:
         found = pool.map(lambda t: look_up(lines[t[0]]["package"], t[1], t[2]), todo)
         for (path, key, have), info in zip(todo, found):
             if key in lines[path]["archives"] and info == have:
@@ -428,7 +439,37 @@ def index_lines(files, head):
     return [lines[p] for p in sorted(changed)]
 
 
-def evaluate(files, paths):
+def evaluate(files, paths, cache):
+    """`evaluate_now`, cached by all it reads: Zoi, repo.yaml, lua-utils, the
+    recipe and the files next to it."""
+    if not paths:
+        return {}
+    zoi = subprocess.run(["zoi", "--version"], capture_output=True, text=True).stdout
+    beside = collections.defaultdict(list)
+    for p, v in sorted(files.items()):
+        if p == "repo.yaml" or p.startswith("lua-utils/"):
+            beside[""].append((p, v))
+        elif not is_recipe(p):
+            beside[str(Path(p).parent)].append((p, v))
+    out, at = {}, {}
+    for p in paths:
+        read = [zoi, PLATFORM, beside[""], p, files[p], beside[str(Path(p).parent)]]
+        at[p] = Path(cache, hashlib.sha256(repr(read).encode()).hexdigest() + ".json")
+        try:
+            out[p] = json.loads(at[p].read_text())
+        except (OSError, ValueError):
+            pass
+    made = evaluate_now(files, [p for p in paths if p not in out]) if len(out) < len(paths) else {}
+    Path(cache).mkdir(parents=True, exist_ok=True)
+    for p, line in made.items():
+        part = at[p].with_suffix(f".{os.getpid()}")
+        part.write_text(json.dumps(line))
+        part.replace(at[p])
+    out.update(made)
+    return out
+
+
+def evaluate_now(files, paths):
     """{path: line} of recipes, as Zoi writes them, without their archives."""
     zoi = shutil.which("zoi") or sys.exit("zoi is not installed")
     if os.getuid() == 0:
