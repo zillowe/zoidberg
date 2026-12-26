@@ -184,7 +184,9 @@ function package(args)
 		files.keep(dev_files)
 	end
 
-	zlicense(src .. "/COPYING")
+	-- The release tarball has no license file: this is LICENSE.txt of its git
+	-- tag.
+	zlicense("${pkgluadir}/files/COPYING", "COPYING")
 end
 
 function test(args)
