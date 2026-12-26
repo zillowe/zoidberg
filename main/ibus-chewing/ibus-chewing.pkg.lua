@@ -82,7 +82,8 @@ dependencies({
 					"zoi:@main/gnome/libadwaita:dev",
 					"zoi:@main/ibus:dev",
 					"zoi:@main/libchewing:dev",
-					-- Tests (Arch Linux's checkdepends).
+					-- Tests: IBus's settings schemas, and Arch Linux's checkdepends.
+					"zoi:@main/ibus",
 					"zoi:@main/xorg/xvfb",
 				},
 			},
@@ -127,6 +128,8 @@ function test()
 	-- the build tree, a display and a session bus), then the staged
 	-- engine, setup tool and component.
 	sh.run([[
+		# An install hook compiles IBus's schemas, which does not run here.
+		glib-compile-schemas /usr/share/glib-2.0/schemas
 		export GSETTINGS_SCHEMA_DIR="$PWD/build/bin"
 		glib-compile-schemas "$SRC/src/setup" --targetdir "$GSETTINGS_SCHEMA_DIR"
 		xvfb-run -a dbus-run-session -- ctest --test-dir build --output-on-failure
