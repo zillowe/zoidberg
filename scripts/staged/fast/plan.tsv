@@ -891,6 +891,7 @@ fix	162	main/libwpg/libwpg.pkg.lua
 fix	163	main/mupdf/mupdf.pkg.lua
 fix	164	main/onnxruntime/onnxruntime.pkg.lua
 fix	167	main/python/cachecontrol/cachecontrol.pkg.lua
+fix	169	main/roc-toolkit/roc-toolkit.pkg.lua
 fix	173	main/squashfuse/squashfuse.pkg.lua
 fix	179	main/xorg/xwayland/xwayland.pkg.lua
 fix	18	core/nfs-utils/nfs-utils.pkg.lua
@@ -909,18 +910,23 @@ fix	215	main/samba/samba.pkg.lua
 fix	218	main/switcheroo-control/switcheroo-control.pkg.lua
 fix	219	main/tpm2-abrmd/tpm2-abrmd.pkg.lua
 fix	22	core/pulseaudio/pulseaudio.pkg.lua
+fix	221	main/upower/upower.pkg.lua
 fix	225	core/modemmanager/modemmanager.pkg.lua
 fix	230	main/coin-or-mp/coin-or-mp.pkg.lua
 fix	232	main/glib-networking/glib-networking.pkg.lua
 fix	234	main/libssc/libssc.pkg.lua
 fix	235	main/lv2/lv2.pkg.lua
+fix	236	main/power-profiles-daemon/power-profiles-daemon.pkg.lua
+fix	246	main/iio-sensor-proxy/iio-sensor-proxy.pkg.lua
 fix	25	core/python/mypy/mypy.pkg.lua
 fix	252	main/geoclue/geoclue.pkg.lua
 fix	259	main/gnome/tinysparql/tinysparql.pkg.lua
+fix	267	main/uhttpmock/uhttpmock.pkg.lua
 fix	27	core/rpcbind/rpcbind.pkg.lua
 fix	274	extra/opentabletdriver/opentabletdriver.pkg.lua
 fix	277	main/gnome/gtk4/gtk4.pkg.lua
 fix	291	main/gnome/gnome-desktop/gnome-desktop.pkg.lua
+fix	305	main/libinput/libinput.pkg.lua
 fix	312	main/cdrdao/cdrdao.pkg.lua
 fix	313	main/gnome/gsound/gsound.pkg.lua
 fix	32	core/tpm2-tss/tpm2-tss.pkg.lua
@@ -928,6 +934,7 @@ fix	34	core/umockdev/umockdev.pkg.lua
 fix	36	core/util-linux/util-linux.pkg.lua
 fix	376	extra/pipewire-aac/pipewire-aac.pkg.lua
 fix	382	main/pipewire/pipewire.pkg.lua
+fix	401	main/wireplumber/wireplumber.pkg.lua
 fix	42	main/chrony/chrony.pkg.lua
 fix	44	main/conmon/conmon.pkg.lua
 fix	452	core/cloud-image-utils/cloud-image-utils.pkg.lua
@@ -952,6 +959,7 @@ fix	580	main/ostree/ostree.pkg.lua
 fix	586	main/volume_key/volume_key.pkg.lua
 fix	6	core/btrfs-progs/btrfs-progs.pkg.lua
 fix	60	main/gnustep-base/gnustep-base.pkg.lua
+fix	601	main/poppler/poppler.pkg.lua
 fix	605	main/gnome/localsearch/localsearch.pkg.lua
 fix	625	main/appstream/appstream.pkg.lua
 fix	627	main/kde/kosmindoormap/kosmindoormap.pkg.lua
@@ -961,6 +969,7 @@ fix	645	main/hplip/hplip.pkg.lua
 fix	66	main/jdk-openjdk/jdk-openjdk.pkg.lua
 fix	67	main/kitty/kitty.pkg.lua
 fix	68	main/kmscon/kmscon.pkg.lua
+fix	682	main/media-player-info/media-player-info.pkg.lua
 fix	683	main/toolbox/toolbox.pkg.lua
 fix	709	main/kde/krdc/krdc.pkg.lua
 fix	71	main/libavif/libavif.pkg.lua
