@@ -260,6 +260,7 @@ local env = {
 	T3CODE_RELAY_URL = "https://relay.t3.codes",
 	ELECTRON_SKIP_BINARY_DOWNLOAD = "1",
 	pnpm_config_pm_on_fail = "ignore",
+	pnpm_config_verify_deps_before_run = "false",
 	CI = "true",
 }
 
@@ -301,10 +302,11 @@ function prepare()
 		for m in resource-monitor kde-snap-shot hyprland-snap-shot; do
 			cargo fetch --locked --manifest-path "native/$m/Cargo.toml"
 		done
-		gyp="$(echo "$w/$SRC"/node_modules/.pnpm/node-gyp@*/node_modules/node-gyp/bin/node-gyp.js | cut -d' ' -f1)"
+		gyp="$(echo node_modules/.pnpm/node-gyp@*/node_modules/node-gyp/bin/node-gyp.js | cut -d' ' -f1)"
 		test -f "$gyp"
 		mkdir -p "$w/tools"
-		printf '#!/bin/sh\nexec node "%s" "$@"\n' "$gyp" > "$w/tools/node-gyp"
+		# By its own place: build() runs in another directory.
+		printf '#!/bin/sh\nexec node "$(dirname "$0")/../%s/%s" "$@"\n' "$SRC" "$gyp" > "$w/tools/node-gyp"
 		chmod 755 "$w/tools/node-gyp"
 		install -m644 "$PKGLUADIR/files/zoi-stage-manifest.ts" scripts/zoi-stage-manifest.ts
 		rm -rf "$w/t3-stage"
