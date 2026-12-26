@@ -213,6 +213,7 @@ function test(args)
 			test -s "$ROOT/usr/share/fcitx5/spell/en_dict.fscd"
 			test -e "$ROOT/usr/lib/fcitx5/libclassicui.so"
 			readelf -d "$ROOT/usr/lib/fcitx5/libclassicui.so" | grep -q 'libyogacore'
+			readelf -d "$ROOT/usr/lib/fcitx5/libclassicui.so" | grep -q 'librsvg-2'
 			test -e "$ROOT/usr/lib/fcitx5/libspell.so"
 			readelf -d "$ROOT/usr/lib/fcitx5/libspell.so" | grep -q 'libenchant-2'
 			test -e "$ROOT/usr/lib/fcitx5/libwaylandim.so"

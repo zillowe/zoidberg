@@ -25,7 +25,7 @@ metadata({
 	version = version,
 	-- As in Arch Linux, whose earlier librsvg versions had larger numbers.
 	epoch = 2,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "SVG rendering library",
 	website = "https://gitlab.gnome.org/GNOME/librsvg",
@@ -131,6 +131,9 @@ dependencies({
 			},
 			dev = {
 				required = {
+					-- librsvg-2.0.pc requires dav1d.pc: without it
+					-- pkg-config gives no compiler flags.
+					"zoi:@core/dav1d:dev",
 					"zoi:@core/glib2:devel",
 					"zoi:@main/cairo:dev",
 					"zoi:@main/gdk-pixbuf2:dev",
