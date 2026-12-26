@@ -255,6 +255,7 @@ local env = {
 	ELECTRON_SKIP_BINARY_DOWNLOAD = "1",
 	pnpm_config_pm_on_fail = "ignore",
 	pnpm_config_trust_lockfile = "true",
+	pnpm_config_verify_deps_before_run = "false",
 	CI = "true",
 }
 
@@ -297,12 +298,16 @@ function prepare()
 		ln -s "$(rustc --print sysroot)/lib/rustlib/$host" "wasm-sysroot/lib/rustlib/$host"
 		install -Dm755 "$PKGLUADIR/files/rustc-wasm-sysroot.sh" tools/rustc-wasm-sysroot
 		mkdir -p pnpm-bin
-		printf '#!/bin/sh\nexec node "%s/pnpm-%s/package/bin/pnpm.mjs" "$@"\n' "$w" "$PNPM_VER" > pnpm-bin/pnpm
+		# By its own place: build() runs in another directory.
+		printf '#!/bin/sh\nexec node "$(dirname "$0")/../pnpm-%s/package/bin/pnpm.mjs" "$@"\n' "$PNPM_VER" > pnpm-bin/pnpm
 		chmod 755 pnpm-bin/pnpm
 		test "$(pnpm --version)" = "$PNPM_VER"
 		cd fluxer-src
 		grep -q "\"electron\": \"$EVER\"" fluxer_desktop/package.json
-		pnpm install --frozen-lockfile --filter 'fluxer_desktop...' --filter 'fluxer_app...'
+		# This fills the store. build() installs from it: node_modules
+		# remembers the directory it was made in.
+		pnpm install --frozen-lockfile --ignore-scripts --filter 'fluxer_desktop...' --filter 'fluxer_app...'
+		find . -name node_modules -type d -prune -exec rm -rf {} +
 		cargo fetch --locked
 	]],
 		env
