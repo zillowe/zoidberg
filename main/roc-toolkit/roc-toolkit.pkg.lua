@@ -117,6 +117,9 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/roc-toolkit",
+					-- Its .pc files require these.
+					"zoi:@core/speexdsp:dev",
+					"zoi:@main/openfec:dev",
 				},
 			},
 		},

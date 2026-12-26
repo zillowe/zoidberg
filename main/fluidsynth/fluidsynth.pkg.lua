@@ -140,6 +140,14 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/fluidsynth",
+					-- Its .pc files require these.
+					"zoi:@core/alsa/lib:dev",
+					"zoi:@core/jack2:dev",
+					"zoi:@core/libsndfile:dev",
+					"zoi:@core/pulseaudio:dev",
+					"zoi:@core/sdl3:dev",
+					"zoi:@main/pipewire:dev",
+					"zoi:@main/portaudio:dev",
 				},
 			},
 		},

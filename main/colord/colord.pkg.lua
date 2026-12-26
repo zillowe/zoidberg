@@ -186,6 +186,8 @@ dependencies({
 					"zoi:@core/lcms2:dev",
 					"zoi:@main/colord",
 					"zoi:@main/colord:libs",
+					-- Its .pc files require these.
+					"zoi:@main/libgusb:dev",
 				},
 			},
 			sane = full_build_only({

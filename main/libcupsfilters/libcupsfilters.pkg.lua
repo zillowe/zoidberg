@@ -127,6 +127,8 @@ dependencies({
 				required = {
 					"zoi:@main/cups:dev",
 					"zoi:@main/libcupsfilters",
+					-- Its .pc files require these.
+					"zoi:@main/pdfio:dev",
 				},
 			},
 		},

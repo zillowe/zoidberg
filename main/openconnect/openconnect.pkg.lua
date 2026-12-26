@@ -137,6 +137,10 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/openconnect",
+					-- Its .pc files require these.
+					"zoi:@main/libproxy:dev",
+					"zoi:@main/oath-toolkit:dev",
+					"zoi:@main/stoken:dev",
 				},
 			},
 		},

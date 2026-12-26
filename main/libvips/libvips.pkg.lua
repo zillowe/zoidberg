@@ -217,6 +217,23 @@ dependencies({
 				required = {
 					"zoi:@core/glib2:devel",
 					"zoi:@main/libvips",
+					-- Its .pc files require these.
+					"zoi:@core/fftw:dev",
+					"zoi:@core/highway:dev",
+					"zoi:@core/lcms2:dev",
+					"zoi:@core/libtiff:dev",
+					"zoi:@core/libwebp:dev",
+					"zoi:@core/openjpeg2:dev",
+					"zoi:@main/cairo:dev",
+					"zoi:@main/cfitsio:dev",
+					"zoi:@main/cgif:dev",
+					"zoi:@main/libexif:dev",
+					"zoi:@main/libimagequant:dev",
+					"zoi:@main/libraw:dev",
+					"zoi:@main/librsvg:dev",
+					"zoi:@main/matio:dev",
+					"zoi:@main/openexr:dev",
+					"zoi:@main/pango:dev",
 				},
 			},
 			heif = {

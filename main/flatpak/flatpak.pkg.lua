@@ -196,6 +196,11 @@ dependencies({
 					"zoi:@core/glib2:devel",
 					"zoi:@main/flatpak",
 					"zoi:@main/ostree:dev",
+					-- Its .pc files require these.
+					"zoi:@core/json-glib:dev",
+					"zoi:@core/xorg/libxau:dev",
+					"zoi:@main/dconf:dev",
+					full_build_only("zoi:@main/malcontent:dev"),
 				},
 			},
 			docs = {},

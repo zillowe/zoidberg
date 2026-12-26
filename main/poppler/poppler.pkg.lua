@@ -247,6 +247,11 @@ dependencies({
 					"zoi:@main/cairo:dev",
 					"zoi:@main/poppler",
 					"zoi:@main/poppler:glib",
+					-- Its .pc files require these.
+					"zoi:@core/lcms2:dev",
+					"zoi:@core/libtiff:dev",
+					"zoi:@core/openjpeg2:dev",
+					"zoi:@main/gpgmepp:dev",
 				},
 			},
 			docs = {},

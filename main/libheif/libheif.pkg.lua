@@ -139,6 +139,13 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/libheif",
+					-- Its .pc files require these.
+					"zoi:@core/aom:dev",
+					"zoi:@core/libwebp:dev",
+					"zoi:@core/x264:dev",
+					"zoi:@core/x265:dev",
+					"zoi:@main/libde265:dev",
+					"zoi:@main/openh264:dev",
 				},
 			},
 			tools = {

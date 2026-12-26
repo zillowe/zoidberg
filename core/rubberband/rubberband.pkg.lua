@@ -118,6 +118,9 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@core/rubberband",
+					-- Its .pc files require these.
+					"zoi:@core/fftw:dev",
+					"zoi:@core/libsamplerate:dev",
 				},
 			},
 			utils = {
