@@ -93,6 +93,8 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@core/vulkan-headers",
 					"zoi:@core/wayland",
+					-- for EGL/eglplatform.h
+					"zoi:@core/xorg/libx11:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-svg:dev",
