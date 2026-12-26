@@ -99,6 +99,7 @@ view() {
 				if (substr(bits, k + 1, 1) == "1") {
 					print path[k] > (out "/needed")
 					print k "\t" marker[k] > (out "/markers")
+					if (!(at[k] in before)) print path[k] > (out "/same")
 					continue
 				}
 				if (!(at[k] in before)) continue
@@ -110,9 +111,11 @@ view() {
 				if (fixed[i] == j) print file[i] > (out "/own")
 			}
 		}' "$DIR/before" "$DIR/plan.tsv"
-	for f in needed markers remove restore fixes own; do [ -f "$DIR/$f" ] || : >"$DIR/$f"; done
+	for f in needed same markers remove restore fixes own; do [ -f "$DIR/$f" ] || : >"$DIR/$f"; done
 	if [ -s "$DIR/remove" ]; then r rm -q -r -f --ignore-unmatch --pathspec-from-file="$DIR/remove"; fi
 	if [ -s "$DIR/restore" ]; then r checkout -q "$base" --pathspec-from-file="$DIR/restore"; fi
+	# Needs a repair added within this job's stage come with COMMIT itself.
+	if [ -s "$DIR/same" ]; then r checkout -q "$commit" --pathspec-from-file="$DIR/same"; fi
 	if [ -s "$DIR/fixes" ]; then r checkout -q "$CI_COMMIT_SHA" --pathspec-from-file="$DIR/fixes"; fi
 	add_index
 	# HEAD stays the signed commit, which `zoi sync` verifies.
