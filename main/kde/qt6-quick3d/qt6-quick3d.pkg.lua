@@ -108,6 +108,8 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@core/vulkan-headers",
+					-- for EGL/eglplatform.h
+					"zoi:@core/xorg/libx11:dev",
 					"zoi:@core/zlib",
 					"zoi:@main/assimp:dev",
 					"zoi:@main/kde/qt6-base:dev",
