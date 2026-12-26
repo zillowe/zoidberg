@@ -102,6 +102,7 @@ dependencies({
 })
 
 local src = "LanguageTool-" .. version
+local xml_limits = "-Djdk.xml.totalEntitySizeLimit=0 -Djdk.xml.maxGeneralEntitySizeLimit=0 -Djdk.xml.entityExpansionLimit=0"
 
 function prepare()
 	sh.run([[
@@ -119,8 +120,9 @@ function package()
 		cp -a "$SRC"/. "$share"/
 		# The Windows scripts are of no use here.
 		rm -f "$share/testrules.bat"
+		# Its rule files are larger than Java's limits for XML entities.
 		launcher() {
-			printf '#!/bin/bash\n# %s\nexec java %s "$@"\n' "$2" "$3" > "$ROOT/usr/bin/$1"
+			printf '#!/bin/bash\n# %s\nexec java %s %s "$@"\n' "$2" "$XML" "$3" > "$ROOT/usr/bin/$1"
 			chmod 755 "$ROOT/usr/bin/$1"
 		}
 		launcher languagetool "LanguageTool's desktop program." \
@@ -132,7 +134,7 @@ function package()
 		install -Dm644 "$PKGLUADIR/files/languagetool.service" \
 			"$ROOT/usr/lib/systemd/system/languagetool.service"
 	]],
-		{ SRC = src }
+		{ SRC = src, XML = xml_limits }
 	)
 	zlicense(src .. "/COPYING.txt")
 	zlicense(src .. "/third-party-licenses")
@@ -147,14 +149,15 @@ function test()
 		[[
 		share="$ROOT/usr/share/languagetool"
 		out="$(echo 'This is a example sentence.' \
-			| java -jar "$share/languagetool-commandline.jar" -l en-US -)"
+			| java $XML -jar "$share/languagetool-commandline.jar" -l en-US -)"
 		printf '%s\n' "$out" | grep -q 'EN_A_VS_AN'
 		unzip -l "$share/languagetool-server.jar" | grep -q 'org/languagetool/server/HTTPServer.class'
 		for b in languagetool languagetool-commandline languagetool-http-server; do
 			test -x "$ROOT/usr/bin/$b"
 		done
 		test -f "$ROOT/usr/lib/systemd/system/languagetool.service"
-	]]
+	]],
+		{ XML = xml_limits }
 	)
 	return true
 end
