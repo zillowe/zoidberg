@@ -93,6 +93,8 @@ dependencies({
 			},
 			dev = {
 				required = {
+					-- libusbmuxd-2.0.pc requires its pkg-config file
+					"zoi:@main/libimobiledevice-glue:dev",
 					"zoi:@main/libplist:dev",
 					"zoi:@main/libusbmuxd",
 				},
