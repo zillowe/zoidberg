@@ -1,0 +1,60 @@
+From: Zaid Al Shareef <zillowez@proton.me>
+Subject: [PATCH] Fix the documentation checks and the udmabuf suite
+
+GskPorterDuff's values were not marked as such, GdkDevicePad has no public
+class, and the dmabuf-mipmap render test opens /dev/udmabuf too.
+
+---
+--- a/docs/reference/gdk/gdk4.toml.in
++++ b/docs/reference/gdk/gdk4.toml.in
+@@ -121,3 +121,7 @@
+ [[object]]
+ pattern = "KEY_*"
+ check_ignore = true
++
++[[object]]
++name = "DevicePadClass"
++check_ignore = true
+--- a/gsk/gskenums.h
++++ b/gsk/gskenums.h
+@@ -276,18 +276,18 @@
+ 
+ /**
+  * GskPorterDuff:
+- * GSK_PORTER_DUFF_SOURCE:
+- * GSK_PORTER_DUFF_DEST:
+- * GSK_PORTER_DUFF_SOURCE_OVER_DEST:
+- * GSK_PORTER_DUFF_DEST_OVER_SOURCE:
+- * GSK_PORTER_DUFF_SOURCE_IN_DEST:
+- * GSK_PORTER_DUFF_DEST_IN_SOURCE:
+- * GSK_PORTER_DUFF_SOURCE_OUT_DEST:
+- * GSK_PORTER_DUFF_DEST_OUT_SOURCE:
+- * GSK_PORTER_DUFF_SOURCE_ATOP_DEST:
+- * GSK_PORTER_DUFF_DEST_ATOP_SOURCE:
+- * GSK_PORTER_DUFF_XOR:
+- * GSK_PORTER_DUFF_CLEAR:
++ * @GSK_PORTER_DUFF_SOURCE: The source only
++ * @GSK_PORTER_DUFF_DEST: The destination only
++ * @GSK_PORTER_DUFF_SOURCE_OVER_DEST: The source over the destination
++ * @GSK_PORTER_DUFF_DEST_OVER_SOURCE: The destination over the source
++ * @GSK_PORTER_DUFF_SOURCE_IN_DEST: The source where the destination is
++ * @GSK_PORTER_DUFF_DEST_IN_SOURCE: The destination where the source is
++ * @GSK_PORTER_DUFF_SOURCE_OUT_DEST: The source where the destination is not
++ * @GSK_PORTER_DUFF_DEST_OUT_SOURCE: The destination where the source is not
++ * @GSK_PORTER_DUFF_SOURCE_ATOP_DEST: The source where the destination is, over the destination
++ * @GSK_PORTER_DUFF_DEST_ATOP_SOURCE: The destination where the source is, over the source
++ * @GSK_PORTER_DUFF_XOR: The source and the destination where only one of them is
++ * @GSK_PORTER_DUFF_CLEAR: Nothing
+  *
+  * The 12 compositing modes defined by the seminal paper
+  * by Thomas Porter and Tom Duff.
+--- a/testsuite/gsk/meson.build
++++ b/testsuite/gsk/meson.build
+@@ -314,6 +314,7 @@
+ # For that purpose we add them to the 'needs-udmabuf' suite
+ # with this list
+ needs_udmabuf = [
++  'dmabuf-mipmap',
+   'yuv-matrix-dmabuf-nv12',
+   'yuv-matrix-dmabuf-rgba',
+   'yuv-matrix-dmabuf-yuyv',
