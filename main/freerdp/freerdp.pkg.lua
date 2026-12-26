@@ -203,6 +203,19 @@ local dev_files = {
 	"usr/lib/pkgconfig",
 }
 
+function prepare()
+	once.run("prepared", function()
+		-- These events come with SDL 3.6, not 3.4.22 (upstream's 1b67e1ef6e).
+		sh.run(
+			[[
+			grep -q 'SDL_VERSION_ATLEAST(3, 4, 22)' "$SRC/client/SDL/SDL3/sdl_utils.cpp"
+			sed -i 's/SDL_VERSION_ATLEAST(3, 4, 22)/SDL_VERSION_ATLEAST(3, 5, 0)/' "$SRC/client/SDL/SDL3/sdl_utils.cpp"
+		]],
+			{ SRC = src }
+		)
+	end)
+end
+
 function build()
 	once.run("built", function()
 		-- Arch Linux's flags: older plugin code still passes mismatched
