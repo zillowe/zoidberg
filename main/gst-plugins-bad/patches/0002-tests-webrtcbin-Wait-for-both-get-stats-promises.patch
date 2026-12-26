@@ -1,0 +1,43 @@
+Source: https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/12187
+(applied to 1.28.10 by hand: its hunks land in other tests there)
+
+From a9aabe0c81666bf9299f18e43ee5aacab1bdc26a Mon Sep 17 00:00:00 2001
+From: Thibault Saunier <tsaunier@igalia.com>
+Date: Wed, 29 Jul 2026 00:20:36 -0400
+Subject: [PATCH] tests: webrtcbin: Wait for both get-stats promises before
+ teardown
+
+test_session_stats and test_stats_with_stream fire two get-stats
+promises but only waited for a single STATE_CUSTOM signal before tearing
+down. The still-pending promise was then answered during webrtcbin
+shutdown with an "application/x-gst-promise, error=..." structure whose
+"error" field is not a nested structure, tripping the
+GST_VALUE_HOLDS_STRUCTURE assertion in validate_stats_foreach().
+
+Wait for STATE_CUSTOM twice so both promises are answered while the
+elements are still running.
+
+Part-of: <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/12187>
+---
+--- a/tests/check/elements/webrtcbin.c
++++ b/tests/check/elements/webrtcbin.c
+@@ -1949,6 +1949,9 @@
+   p = gst_promise_new_with_change_func (_on_stats, &state, NULL);
+   g_signal_emit_by_name (t->webrtc2, "get-stats", NULL, p);
+ 
++  /* Wait for both get-stats promises: tearing down with one still pending
++   * answers it with an error structure that fails validate_stats(). */
++  test_webrtc_wait_for_state_mask (t, 1 << STATE_CUSTOM);
+   test_webrtc_wait_for_state_mask (t, 1 << STATE_CUSTOM);
+ 
+   test_webrtc_free (t);
+@@ -1996,6 +1999,9 @@
+   p = gst_promise_new_with_change_func (_on_stats, &state, NULL);
+   g_signal_emit_by_name (t->webrtc2, "get-stats", NULL, p);
+ 
++  /* Wait for both get-stats promises: tearing down with one still pending
++   * answers it with an error structure that fails validate_stats(). */
++  test_webrtc_wait_for_state_mask (t, 1 << STATE_CUSTOM);
+   test_webrtc_wait_for_state_mask (t, 1 << STATE_CUSTOM);
+ 
+   test_webrtc_free (t);

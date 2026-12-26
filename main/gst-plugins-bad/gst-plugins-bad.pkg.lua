@@ -441,6 +441,9 @@ function prepare()
 			[[
 			# Arch Linux's patch: the tests it disables as broken.
 			patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-HACK-meson-Disable-broken-tests.patch"
+			# Upstream's fix, not in 1.28: two webrtcbin tests did not wait for
+			# their second answer and failed now and then.
+			patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0002-tests-webrtcbin-Wait-for-both-get-stats-promises.patch"
 			# A test makes a string of its data's path with a macro, and GCC
 			# defines linux as 1: that word is in the build directory's name.
 			sed -i "s|^  '-DDASH_MPD_DATADIR='|  '-Ulinux',\n&|" "$SRC/tests/check/meson.build"
@@ -568,7 +571,7 @@ function test(args)
 				test -f "$ROOT/usr/lib/gstreamer-1.0/libgst$p.so"
 			done
 			gst-launch-1.0 -q videotestsrc num-buffers=5 ! video/x-raw,width=64,height=48 ! x265enc ! h265parse ! fakesink
-			gst-launch-1.0 -q videotestsrc num-buffers=5 ! video/x-raw,width=64,height=48 ! svtav1enc ! av1parse ! fakesink
+			gst-launch-1.0 -q videotestsrc num-buffers=5 ! video/x-raw,width=128,height=128 ! svtav1enc ! av1parse ! fakesink
 			gst-launch-1.0 -q audiotestsrc num-buffers=20 ! audioconvert ! sbcenc ! sbcdec ! fakesink
 			gst-launch-1.0 -q videotestsrc num-buffers=5 ! video/x-raw,width=64,height=48 ! openh264enc ! h264parse ! openh264dec ! fakesink
 			gst-launch-1.0 -q audiotestsrc num-buffers=20 ! audioconvert ! faac ! aacparse ! fakesink
@@ -577,7 +580,7 @@ function test(args)
 			gst-inspect-1.0 rtmpsink | grep -q 'rtmpsink'
 			gst-inspect-1.0 neonhttpsrc | grep -q 'neonhttpsrc'
 			gst-inspect-1.0 teletextdec | grep -q 'teletextdec'
-			gst-launch-1.0 -q videotestsrc num-buffers=5 ! video/x-raw,width=64,height=48 ! mpegtsmux ! tsdemux ! fakesink
+			gst-launch-1.0 -q videotestsrc num-buffers=5 ! video/x-raw,width=64,height=48 ! x265enc ! h265parse ! mpegtsmux ! tsdemux ! fakesink
 			gst-inspect-1.0 webrtcbin | grep -q 'webrtcbin'
 			rm -f "registry-$SUB.bin"
 			test ! -e "$ROOT/usr/lib/gstreamer-1.0/libgstgtkwayland.so"
