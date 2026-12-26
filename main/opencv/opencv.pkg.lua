@@ -320,14 +320,15 @@ function package(args)
 
 	cmake.install("build")
 	if sub == "main" then
-		for _, s in ipairs({ "dev", "python", "java" }) do
+		-- java before dev: libopencv_java*.so matches the .so links' pattern.
+		for _, s in ipairs({ "python", "java", "dev" }) do
 			files.remove(split_files[s])
 		end
 	else
 		files.keep(split_files[sub])
 		if sub == "dev" then
 			-- libopencv_java*.so matches the .so links' pattern.
-			files.remove(split_files.java)
+			files.remove({ "usr/lib/libopencv_java*.so" })
 		end
 	end
 
