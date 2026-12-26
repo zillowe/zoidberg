@@ -28,7 +28,7 @@ metadata({
 	name = "llama-cpp",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "LLM inference in C/C++",
 	website = "https://github.com/ggml-org/llama.cpp",

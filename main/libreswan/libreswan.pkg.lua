@@ -24,7 +24,7 @@ metadata({
 	name = "libreswan",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "IPsec implementation with IKEv1 and IKEv2 keying protocols",
 	website = "https://libreswan.org/",

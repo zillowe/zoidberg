@@ -33,7 +33,7 @@ metadata({
 	name = "open-vm-tools",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "Open source implementation of VMware Tools, for VMware guests",
 	website = "https://github.com/vmware/open-vm-tools",

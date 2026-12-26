@@ -22,7 +22,7 @@ metadata({
 	name = "multipath-tools",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Multipath tools for Linux (including kpartx)",
 	website = "https://github.com/opensvc/multipath-tools",

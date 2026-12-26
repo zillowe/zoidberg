@@ -7,7 +7,7 @@ metadata({
 	name = "nftables",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Netfilter tables userspace tools",
 	website = "https://www.netfilter.org/projects/nftables/",

@@ -54,7 +54,7 @@ metadata({
 	name = "cups",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "OpenPrinting CUPS, the standards-based printing system",
 	website = "https://openprinting.github.io/cups/",

@@ -22,7 +22,7 @@ metadata({
 	name = "pulseaudio",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "PulseAudio client libraries and tools (libpulse, pactl, pacat, padsp)",
 	website = "https://www.freedesktop.org/wiki/Software/PulseAudio/",

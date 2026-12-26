@@ -19,7 +19,7 @@ metadata({
 	name = "seatd",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Minimal seat management daemon, and a universal seat management library",
 	website = "https://sr.ht/~kennylevinsen/seatd/",

@@ -59,7 +59,7 @@ metadata({
 	name = "firefox",
 	repo = "main",
 	version = version,
-	revision = "4",
+	revision = "5",
 	-- No link-time optimisation, as Arch Linux (options=(!lto)).
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },

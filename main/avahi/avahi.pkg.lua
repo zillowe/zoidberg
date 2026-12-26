@@ -62,7 +62,7 @@ metadata({
 	name = "avahi",
 	repo = "main",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "Service discovery for Linux using mDNS/DNS-SD (compatible with Bonjour)",
 	long_description = "Finds the printers, shared folders and other services on the local network, and announces those of this computer. The graphical browser lists all that were found.",

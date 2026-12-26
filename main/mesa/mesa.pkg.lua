@@ -19,7 +19,7 @@ local signing_keys = {
 	"71C4B75620BC75708B4BDB254C95FAAB3EB073EC", -- Dylan Baker
 	"57551DE15B968F6341C248F68D8E31AFC32428A6", -- Eric Engestrom
 }
-local revision = "2"
+local revision = "3"
 -- The Venus protocol generator, which Mesa wants in exactly the version its
 -- subprojects/venus-protocol.wrap names. Arch Linux packages it; as only
 -- Mesa's build uses it (it makes headers for the virtio Vulkan driver), it is

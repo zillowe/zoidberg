@@ -23,7 +23,7 @@ metadata({
 	name = "speech-dispatcher",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "High-level device independent layer for speech synthesis interface",
 	website = "https://freebsoft.org/speechd",

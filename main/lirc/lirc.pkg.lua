@@ -28,7 +28,7 @@ metadata({
 	name = "lirc",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Linux Infrared Remote Control utilities",
 	website = "https://www.lirc.org/",

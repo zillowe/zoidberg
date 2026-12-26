@@ -9,7 +9,7 @@ metadata({
 	name = "rpcbind",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "portmap replacement which supports RPC over various protocols",
 	website = "https://rpcbind.sourceforge.net/",

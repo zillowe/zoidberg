@@ -15,7 +15,7 @@ metadata({
 	name = "modemmanager",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "Mobile broadband modem management service",
 	website = "https://www.freedesktop.org/wiki/Software/ModemManager/",
