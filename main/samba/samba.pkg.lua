@@ -52,6 +52,13 @@ local function full_build_only(...)
 	return ...
 end
 
+-- Parse::Yapp, which samba's configure wants for its IDL compiler (not
+-- packaged); only used during the build. The hash matches Fedora's sources
+-- file (sha512).
+local yapp_version = "1.21"
+local yapp_sha512 =
+	"dbf6182d4813ff7e355ea1713c748bfdf8290040a93f123acec645c7a1733fe457ab6e0ab51c4ec83cf82bc43d7fb35cbf89875df7b5c2ffc9635e85458cfeee"
+
 metadata({
 	name = "samba",
 	repo = "main",
@@ -140,6 +147,10 @@ metadata({
 				"https://www.samba.org/ftp/samba/stable/samba-" .. version .. ".tar.gz",
 			},
 			sha512 = sha512,
+		},
+		{
+			url = "https://cpan.metacpan.org/authors/id/W/WB/WBRASWELL/Parse-Yapp-" .. yapp_version .. ".tar.gz",
+			sha512 = yapp_sha512,
 		},
 	},
 })
@@ -334,6 +345,8 @@ function build()
 	once.run("built", function()
 		sh.run(
 			[[
+			install -m755 "$YAPP/yapp" -Dt yapp-bin
+			export PATH="$PWD/yapp-bin:$PATH" PERL5LIB="$PWD/$YAPP/lib"
 			cd "$SRC"
 			./configure --enable-fhs \
 				--prefix=/usr \
@@ -365,7 +378,7 @@ function build()
 				--with-profiling-data
 			make -j"$(nproc)"
 		]],
-			{ SRC = src }
+			{ SRC = src, YAPP = "Parse-Yapp-" .. yapp_version }
 		)
 	end)
 end
