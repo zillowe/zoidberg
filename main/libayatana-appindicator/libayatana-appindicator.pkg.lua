@@ -181,6 +181,9 @@ function test(args)
 		-- falls back to a status icon): its properties read back.
 		main = [=[
 			test -e "$ROOT/usr/lib/libayatana-appindicator3.so.1"
+			# An install hook makes it, which does not run here; GTK needs it to
+			# load icons.
+			PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			export GI_TYPELIB_PATH="$ROOT/usr/lib/girepository-1.0"
 			xvfb-run -a -s '-nolisten local' dbus-run-session -- python3 - <<'PY'
