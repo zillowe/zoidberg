@@ -247,6 +247,7 @@ function test()
 	sh.run(
 		[[
 		make -C "$SRC" -j"$(nproc)" check
+		export LD_LIBRARY_PATH="$ROOT/usr/lib/ipsec"
 		"$ROOT/usr/bin/swanctl" --version | grep -q "$VER"
 		"$ROOT/usr/bin/pki" --help 2>&1 | grep -q 'strongSwan'
 		test -x "$ROOT/usr/lib/strongswan/charon"
