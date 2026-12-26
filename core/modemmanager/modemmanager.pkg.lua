@@ -93,7 +93,6 @@ dependencies({
 					"zoi:@core/linux-api-headers",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
-					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					-- Authorization (-Dpolkit=permissive).
 					"zoi:@core/polkit",
@@ -169,26 +168,12 @@ local docs_files = [[
 	usr/share/gtk-doc
 ]]
 
-function prepare()
-	once.run("prepared", function()
-		cmd(
-			[[
-			cd "ModemManager-$VER"
-			# Arch Linux's cherry-picked fix for the gtk-doc build (upstream
-			# commit 1ec2b862 on the 1.24 branch).
-			patch -Np1 -i "$PKGLUADIR/patches/0001-docs-Fix-gtk-doc-build.patch"
-		]],
-			opts
-		)
-	end)
-end
-
 function build()
 	-- Options as Arch Linux: polkit (permissive), GObject introspection
 	-- data, the Vala bindings and the gtk-doc API reference. The unit tests
 	-- are built for test() (Arch Linux does not run them); none is
 	-- installed. Arch Linux's cherry-picked fix for Fibocom modems is not
-	-- carried (the gtk-doc one is, in prepare()).
+	-- carried (the gtk-doc one is in 1.24.2).
 	-- Built once, for every sub-package's run (a second meson setup of the
 	-- same directory fails).
 	once.run("built", function()
