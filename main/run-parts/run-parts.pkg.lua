@@ -80,7 +80,8 @@ dependencies({
 
 -- The directory the tarball unpacks to (debianutils-<version> or, for
 -- some native uploads, debianutils).
-local find_src = [[SRC="$(ls -d debianutils*/ | head -n 1)"; test -n "$SRC"]]
+-- Debian's tarballs name their directory differently ("work" here).
+local find_src = [[SRC="$(dirname "$(ls */run-parts.c | head -n 1)")"; test -f "$SRC/run-parts.c"]]
 
 function prepare()
 	once.run("prepared", function()
@@ -121,9 +122,13 @@ function test()
 	-- run-parts runs the executables of a directory in lexical order,
 	-- skips names with dots (Debian's naming rule) and lists with --test.
 	sh.run(
-		[[
+		find_src .. [[
+
 		R="$ROOT/usr/bin/run-parts"
-		"$R" --version | grep -F "$VER"
+		# The version upstream's build files give (5.23.1 in 5.23.2).
+		own="$(sed -n 's/^define(DEBIANUTILS_VERSION, *\(.*\))$/\1/p' "$SRC/acinclude.m4")"
+		test -n "$own"
+		"$R" --version | grep -F "$own"
 		w="$(mktemp -d "$PWD/run-parts-test.XXXXXX")"
 		mkdir "$w/d"
 		printf '#!/bin/sh\necho b >> "%s/out"\n' "$w" > "$w/d/20-b"
