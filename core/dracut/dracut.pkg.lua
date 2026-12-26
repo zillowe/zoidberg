@@ -104,7 +104,7 @@ end
 
 function package()
 	-- The initramfs is built by the hooks in hooks/ (Zoi runs their
-	-- commands itself). /usr/lib/dracut/dracut-install is dracut's own
+	-- commands itself). /usr/bin/dracut-install is dracut's own
 	-- helper program, which dracut uses to copy files into the image.
 	autotools.install(src)
 
@@ -132,7 +132,7 @@ function test()
 			"$lib"/modules.d/*/module-setup.sh; do
 			bash -n "$f"
 		done
-		"$lib/dracut-install" --help > /dev/null
+		"$ROOT/usr/bin/dracut-install" --help > /dev/null
 		ls -d "$lib"/modules.d/*kernel-modules > /dev/null
 		grep -qx 'early_microcode="yes"' "$lib/dracut.conf.d/10-parlex-microcode.conf"
 	]],
