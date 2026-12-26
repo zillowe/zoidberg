@@ -177,6 +177,9 @@ function test(args)
 		-- Upstream's tests (as Arch Linux's check()), then the staged
 		-- libraries and tools.
 		main = [[
+			# GLib looks up the proxy in the settings schemas; an install hook
+			# compiles them, which does not run here.
+			glib-compile-schemas /usr/share/glib-2.0/schemas
 			meson test -C build --print-errorlogs
 			readelf -d "$ROOT/usr/lib/libgrlnet-0.3.so.0" | grep -q 'libsoup-3.0'
 			readelf -d "$ROOT/usr/lib/libgrlpls-0.3.so.0" | grep -q 'libtotem-plparser'

@@ -163,6 +163,9 @@ function test(args)
 		-- Upstream's tests (Arch Linux's check()), then the staged library
 		-- and typelib.
 		main = [[
+			# GLib looks up the proxy in the settings schemas; an install hook
+			# compiles them, which does not run here.
+			glib-compile-schemas /usr/share/glib-2.0/schemas
 			meson test -C build --print-errorlogs
 			test -e "$ROOT/usr/lib/libuhttpmock-1.0.so.1"
 			readelf -d "$ROOT/usr/lib/libuhttpmock-1.0.so.1" | grep -q 'libsoup-3.0'
