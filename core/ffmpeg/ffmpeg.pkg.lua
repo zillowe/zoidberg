@@ -16,7 +16,7 @@ local sha512 =
 -- is named too, so the build does not change with the build host.
 --
 -- ffplay is built and installed, as in Arch Linux (SDL2 through
--- core/sdl2-compat, which also backs the sdl2 output device). The frei0r,
+-- core/sdl2-compat; FFmpeg 9 has no SDL output device). The frei0r,
 -- AviSynth+ and VapourSynth hosts load core/frei0r-plugins,
 -- libavisynth.so and libvapoursynth-script.so at run time, so those
 -- packages are optional (Arch Linux makes VapourSynth required; nothing
@@ -354,7 +354,6 @@ dependencies({
 					"zoi:@core/qrencode",
 					"zoi:@core/rav1e",
 					"zoi:@core/rubberband",
-					"zoi:@core/sdl2-compat",
 					"zoi:@core/snappy",
 					"zoi:@core/sndio",
 					"zoi:@core/speex",
@@ -547,7 +546,8 @@ local configure_flags = {
 
 function prepare()
 	once.run("prepared", function()
-		-- Arch Linux's patch: an accessor Chromium uses.
+		-- Arch Linux's patch: an accessor Chromium uses. Ours: the EVC
+		-- encoder wrote nothing for a clip of a few frames.
 		sh.run([[
 			for p in "$PKGLUADIR"/patches/*.patch; do
 				patch -d "$SRC" -Np1 -i "$p"
@@ -610,7 +610,7 @@ function test(args)
 		libs = [[
 			for lib in libaom libdav1d libx264 libx265 libvpx libSvtAv1Enc librav1e libjxl libopus \
 				libvorbisenc libmp3lame libva libvdpau libplacebo libass libzimg libsoxr libsrt \
-				librist libdvdnav libv4l2 libpulse libxcb libvpl libbluray libSDL2-2.0 librsvg-2 \
+				librist libdvdnav libv4l2 libpulse libxcb libvpl libbluray librsvg-2 \
 				libaribb24 libaribcaption libcodec2 libilbc libklvanc liboapv libvo-amrwbenc \
 				libxevdb libxeveb libcaca libcdio_paranoia libdc1394 libgme liblc3 libmysofa \
 				libopenh264 libqrencode librtmp libtwolame libzvbi liblilv-0 libflite; do
@@ -640,13 +640,11 @@ function test(args)
 			done
 			"$ff" -hide_banner -loglevel error -c:v libdav1d -i "$w/libaom-av1.mkv" -f null -
 			# APV and EVC (Baseline) encode to their raw formats, and EVC
-			# decodes with XEVD. No B-frames: with them FFmpeg's wrapper of
-			# XEVE writes nothing for so few frames.
+			# decodes with XEVD: all five frames (patches/0002).
 			"$ff" -hide_banner -loglevel error -f lavfi -i "$src_v" -pix_fmt yuv422p10le -c:v liboapv -f apv "$w/out.apv"
 			test -s "$w/out.apv"
-			"$ff" -hide_banner -loglevel error -f lavfi -i "$src_v" -pix_fmt yuv420p -c:v libxeve -bf 0 -f evc "$w/out.evc"
-			test -s "$w/out.evc"
-			"$ff" -hide_banner -loglevel error -c:v libxevd -i "$w/out.evc" -f null -
+			"$ff" -hide_banner -loglevel error -f lavfi -i "$src_v" -pix_fmt yuv420p -c:v libxeve -f evc "$w/out.evc"
+			test "$("$ff" -hide_banner -loglevel error -c:v libxevd -i "$w/out.evc" -f framecrc - | grep -vc '^#')" = 5
 			"$ff" -hide_banner -decoders | grep -q ' libaribcaption '
 			"$ff" -hide_banner -decoders | grep -q ' libaribb24 '
 			for enc in libopus:48000 libvorbis:48000 libmp3lame:44100 libspeex:16000; do
