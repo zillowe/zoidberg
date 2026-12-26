@@ -13,7 +13,7 @@ local series = version:match("^(%d+)")
 -- GNOME's system-wide profiler: the GTK 4 application, libsysprof, the
 -- sysprofd privileged helper (D-Bus system service, systemd unit, polkit
 -- policy), the live unwinder, the LD_PRELOAD collectors and the
--- sysprof-cli, sysprof-agent, sysprof-cat and sysprof-diff tools, with its
+-- sysprof-cli, sysprof-agent and sysprof-cat tools, with its
 -- Yelp help, built as Arch Linux builds it (debuginfod symbolizing through
 -- @core/elfutils, polkit agent, libunwind, libdex and libpanel); upstream's
 -- tests run in test() as Arch runs them.
@@ -48,7 +48,7 @@ metadata({
 	sub_packages = { "main", "dev" },
 	main_subs = { "main" },
 	sub_bins = {
-		main = { "sysprof", "sysprof-agent", "sysprof-cat", "sysprof-cli", "sysprof-diff" },
+		main = { "sysprof", "sysprof-agent", "sysprof-cat", "sysprof-cli" },
 		dev = {},
 	},
 	sub_provides = {
@@ -202,7 +202,7 @@ function test(args)
 		-- capture library's files.
 		main = [[
 			meson test -C build --print-errorlogs
-			for b in sysprof sysprof-agent sysprof-cat sysprof-cli sysprof-diff; do
+			for b in sysprof sysprof-agent sysprof-cat sysprof-cli; do
 				test -x "$ROOT/usr/bin/$b"
 			done
 			"$ROOT/usr/bin/sysprof-cli" --help | grep -q 'sysprof-cli'
