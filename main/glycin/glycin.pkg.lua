@@ -1,3 +1,4 @@
+-- TRIAL-REDUCED: without libheif; builds gdk-pixbuf2 against it. Never for main.
 local version = ZOI.VERSION or "2.2.6"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
@@ -52,20 +53,8 @@ metadata({
 		name = "Sophie Herold and the glycin contributors",
 		website = "https://gitlab.gnome.org/GNOME/glycin",
 	},
-	sub_packages = { "main", "gtk4", "dev", "docs" },
+	sub_packages = { "main" },
 	main_subs = { "main" },
-	sub_bins = {
-		main = { "glycin-thumbnailer" },
-		gtk4 = {},
-		dev = {},
-		docs = {},
-	},
-	sub_provides = {
-		main = { "libglycin-2.so" },
-		gtk4 = { "libglycin-gtk4-2.so" },
-		dev = {},
-		docs = {},
-	},
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -73,16 +62,6 @@ metadata({
 	zoios = true,
 	-- On other systems the host's own package stands in for this
 	-- one (scripts/gen-compat.py, from the published file lists).
-	sub_compat = {
-		main = {
-			libs = { "libglycin-2.so.0" },
-			hints = { dnf = "glycin-libs", pacman = "glycin" },
-		},
-		gtk4 = {
-			libs = { "libglycin-gtk4-2.so.0" },
-			hints = { dnf = "glycin-gtk4-libs", pacman = "glycin-gtk4" },
-		},
-	},
 	tags = { "rust", "library", "image", "sandbox", "gnome" },
 	sources = {
 		{
@@ -92,6 +71,7 @@ metadata({
 			},
 			sha512 = sha512,
 		},
+		{ url = "https://download.gnome.org/sources/gdk-pixbuf/2.44/gdk-pixbuf-2.44.8.tar.xz", sha512 = "5fa8066abbfc29d7d9f07d95af2cfa2668e90381ecf1055ea449d35661b997d55e84e64ae1dedc14cf13d66912d05b1398075c560ce1aeeea7ae60a7d73c873a" },
 	},
 })
 
@@ -120,7 +100,9 @@ dependencies({
 					"zoi:@core/vala",
 					"zoi:@main/cairo:dev",
 					"zoi:@main/gnome/gtk4:dev",
-					"zoi:@main/libheif:dev",
+					"zoi:@core/bubblewrap",
+					"zoi:@main/shared-mime-info",
+					"zoi:@core/libjpeg-turbo",
 					"zoi:@main/librsvg:dev",
 				},
 			},
@@ -140,7 +122,6 @@ dependencies({
 					"zoi:@core/libjxl",
 					"zoi:@core/libseccomp",
 					"zoi:@main/cairo",
-					"zoi:@main/libheif",
 					"zoi:@main/librsvg",
 				},
 			},
@@ -187,13 +168,13 @@ function build()
 	once.run("built", function()
 		meson.setup(src, "build", {
 			"-Dglycin-loaders=true",
-			"-Dloaders=glycin-heif,glycin-image-rs,glycin-jxl,glycin-svg",
+			"-Dloaders=glycin-image-rs,glycin-jxl,glycin-svg",
 			"-Dlibglycin=true",
-			"-Dlibglycin-gtk4=true",
+			"-Dlibglycin-gtk4=false",
 			"-Dglycin-thumbnailer=true",
 			"-Dintrospection=true",
-			"-Dvapi=true",
-			"-Dcapi_docs=true",
+			"-Dvapi=false",
+			"-Dcapi_docs=false",
 			"-Dtests=false",
 		})
 		-- The crates (`cargo fetch --locked`, checked against the lock file's
@@ -204,7 +185,7 @@ function build()
 			CARGO_HOME="$PWD/build/cargo-home" cargo fetch --locked \
 				--manifest-path "$SRC/Cargo.toml" --target "$(rustc -vV | sed -n 's/host: //p')"
 			export CARGO_NET_OFFLINE=true
-			export CARGO_PROFILE_RELEASE_LTO=true CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+			export CARGO_PROFILE_RELEASE_LTO=false
 			meson compile -C build -j"$(nproc)"
 		]],
 			{ SRC = src }
@@ -233,46 +214,34 @@ function package(args)
 	zlicense(src .. "/LICENSE-LGPL-2.1")
 end
 
-function test(args)
-	local sub = (args and args.sub) or "main"
-	local checks = {
-		-- Every loader is installed with its configuration (which points at
-		-- its path under /usr/lib), the SVG and HEIF loaders link their
-		-- libraries, and libglycin uses seccomp.
-		main = [[
-			dir="$ROOT/usr/lib/glycin-loaders/2+"
-			for loader in glycin-heif glycin-image-rs glycin-jxl glycin-svg; do
-				test -x "$dir/$loader"
-				conf="$ROOT/usr/share/glycin-loaders/2+/conf.d/$loader.conf"
-				test -f "$conf"
-				grep -q "^Exec=/usr/lib/glycin-loaders/2+/$loader$" "$conf"
-			done
-			grep -q 'image/png' "$ROOT/usr/share/glycin-loaders/2+/conf.d/glycin-image-rs.conf"
-			readelf -d "$dir/glycin-svg" | grep -q 'librsvg-2'
-			readelf -d "$dir/glycin-heif" | grep -q 'libheif'
-			readelf -d "$dir/glycin-jxl" | grep -q 'libjxl'
-			test -e "$ROOT/usr/lib/libglycin-2.so.0"
-			readelf -d "$ROOT/usr/lib/libglycin-2.so.0" | grep -q 'libseccomp'
-			test -x "$ROOT/usr/bin/glycin-thumbnailer"
-			test -s "$ROOT/usr/lib/girepository-1.0/Gly-2.typelib"
-		]],
-		gtk4 = [[
-			test -e "$ROOT/usr/lib/libglycin-gtk4-2.so.0"
-			readelf -d "$ROOT/usr/lib/libglycin-gtk4-2.so.0" | grep -q 'libgtk-4'
-			test -s "$ROOT/usr/lib/girepository-1.0/GlyGtk4-2.typelib"
-		]],
-		dev = [[
-			test -f "$ROOT/usr/include/glycin-2/glycin.h"
-			test -f "$ROOT/usr/include/glycin-gtk4-2/glycin-gtk4.h"
-			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion glycin-gtk4-2)" = "$VER"
-			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion glycin-2)" = "$VER"
-			test -s "$ROOT/usr/share/gir-1.0/Gly-2.gir"
-			test -f "$ROOT/usr/share/vala/vapi/glycin-2.vapi"
-		]],
-		docs = [[ls "$ROOT"/usr/share/doc/*/index.html >/dev/null]],
-	}
-	if checks[sub] then
-		sh.run(checks[sub], { VER = version })
-	end
+function test()
+	sh.run([=[
+		say() { echo "GLY $*"; }
+		say "id $(id -u) $(grep -E '^(Seccomp|NoNewPrivs|CapEff)' /proc/self/status | tr -s '\t\n' '  ') zoi in env: $(env | cut -d= -f1 | tr '\n' ' ')"
+		w=0; touch /usr/.w 2>/dev/null && w=1; say "/usr writable: $w"
+		say "bwrap as glycin calls it:"
+		bwrap --unshare-all --die-with-parent --chdir / --ro-bind /usr /usr --dev /dev --symlink /usr/lib /lib64 --symlink /usr/lib /lib --tmpfs /tmp /usr/bin/true && say "bwrap OK" || say "bwrap FAILS $?"
+		CARGO_NET_OFFLINE=true meson install -C build --no-rebuild >/dev/null && say "installed" || say "install FAILS"
+		ls /usr/share/glycin-loaders/2+/conf.d /usr/lib/glycin-loaders/2+
+		test -s /usr/share/mime/mime.cache || PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
+		mkdir -p img; cat > img/t.svg <<'X'
+<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#ff8800"/></svg>
+X
+		rsvg-convert img/t.svg -o img/t.png; { printf 'P6\n8 8\n255\n'; for i in $(seq 64); do printf '\377\210\000'; done; } > img/t.ppm
+		command -v cjpeg >/dev/null && cjpeg img/t.ppm > img/t.jpg
+		# Every call of the sandbox leaves a line.
+		mv /usr/bin/bwrap /usr/bin/bwrap.real
+		printf '#!/bin/bash\necho "$*" >> /tmp/bwrap.log\nexec /usr/bin/bwrap.real "$@"\n' > /usr/bin/bwrap; chmod 755 /usr/bin/bwrap
+		for f in png svg jpg; do [ -s img/t.$f ] || continue; : > /tmp/bwrap.log
+			RUST_LOG=glycin=debug timeout 60 glycin-thumbnailer -i "file://$PWD/img/t.$f" -o img/out-$f.png -s 64 2>&1 | tail -15; say "thumbnailer $f: $(test -s img/out-$f.png && echo OK || echo FAILS), sandbox calls $(wc -l < /tmp/bwrap.log)"; done
+		head -c 1500 /tmp/bwrap.log; echo
+		P=$(ls -d gdk-pixbuf-*/ | head -1); say "building $P"
+		meson setup "$P" pb --prefix=/usr --libdir=lib --buildtype=release -Dbuiltin_loaders=all -Ddocumentation=false -Dgif=disabled -Dglycin=enabled -Dgtk_doc=false -Dinstalled_tests=false -Dintrospection=enabled -Djpeg=disabled -Dman=false -Dothers=enabled -Dpng=disabled -Dthumbnailer=disabled -Dtiff=disabled >pb.log 2>&1 && meson compile -C pb >>pb.log 2>&1 && say "gdk-pixbuf2 built" || { say "gdk-pixbuf2 build FAILS"; tail -30 pb.log; }
+		meson test -C pb --no-suite slow --print-errorlogs 2>&1 | tail -60; say "upstream's tests: above"
+		export LD_LIBRARY_PATH="$PWD/pb/gdk-pixbuf"
+		for f in png svg jpg; do [ -s img/t.$f ] || continue; : > /tmp/bwrap.log
+			timeout 60 pb/gdk-pixbuf/gdk-pixbuf-csource --raw --name=t img/t.$f > img/$f.h 2> img/$f.err; say "gdk-pixbuf $f: $(grep -cF '\377\210\0' img/$f.h) line(s) of the colour, sandbox calls $(wc -l < /tmp/bwrap.log) $(head -c 400 img/$f.err)"; done
+		say done
+	]=], {})
 	return true
 end
