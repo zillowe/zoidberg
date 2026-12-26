@@ -151,6 +151,7 @@ dependencies({
 					"zoi:@core/ocl-icd",
 					"zoi:@core/opencl-headers",
 					"zoi:@core/openjpeg2:dev",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
 					"zoi:@core/python/setuptools",
@@ -252,6 +253,12 @@ local split_files = {
 		"usr/lib/libopencv_java*.so",
 	},
 }
+
+function prepare()
+	once.run("prepared", function()
+		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-videoio-fix-build-with-FFmpeg-9.patch"]], { SRC = src })
+	end)
+end
 
 function build()
 	once.run("built", function()
