@@ -49,6 +49,7 @@ metadata({
 		main = {},
 		dev = {},
 	},
+	replaces = { "@main/fcitx5-lua<=5.0.18" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -70,6 +70,7 @@ metadata({
 		},
 		dev = {},
 	},
+	replaces = { "@main/kde/qt6-webengine<=6.140.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

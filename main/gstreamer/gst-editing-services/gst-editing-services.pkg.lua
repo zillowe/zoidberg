@@ -56,6 +56,7 @@ metadata({
 		main = { "libges-1.0.so" },
 		dev = {},
 	},
+	replaces = { "@main/gst-editing-services<=1.28.10" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -48,6 +48,7 @@ metadata({
 		main = { "ibus-table-createdb" },
 		dev = {},
 	},
+	replaces = { "@main/ibus-table<=1.19.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

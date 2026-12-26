@@ -38,6 +38,7 @@ metadata({
 		name = "Weng Xuetian and the fcitx contributors",
 		website = "https://fcitx-im.org/",
 	},
+	replaces = { "@main/fcitx5-table-other<=5.1.8" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

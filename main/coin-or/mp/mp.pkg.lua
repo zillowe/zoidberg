@@ -47,6 +47,7 @@ metadata({
 		main = { "libCoinMP.so" },
 		dev = {},
 	},
+	replaces = { "@main/coin-or-mp<=1.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

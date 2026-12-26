@@ -47,6 +47,7 @@ metadata({
 		main = { "libCoinUtils.so" },
 		dev = {},
 	},
+	replaces = { "@main/coin-or-coinutils<=2.11.13" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

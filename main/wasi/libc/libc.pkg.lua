@@ -46,6 +46,7 @@ metadata({
 		name = "The WebAssembly Community Group",
 		website = "https://github.com/WebAssembly/wasi-libc",
 	},
+	replaces = { "@main/wasi-libc<=34" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

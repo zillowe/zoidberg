@@ -53,6 +53,7 @@ metadata({
 		main = {},
 		gnome = {},
 	},
+	replaces = { "@main/networkmanager-openconnect<=1.2.10" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

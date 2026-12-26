@@ -60,6 +60,7 @@ metadata({
 		qmlgl = {},
 		qml6 = {},
 	},
+	replaces = { "@main/gst-plugins-good<=1.28.10" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

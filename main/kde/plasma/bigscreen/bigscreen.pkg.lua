@@ -65,6 +65,7 @@ metadata({
 		"plasma-bigscreen-webapp",
 		"plasma-bigscreen-inputhandler",
 	},
+	replaces = { "@main/kde/plasma-bigscreen<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

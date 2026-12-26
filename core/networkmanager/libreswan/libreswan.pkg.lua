@@ -52,6 +52,7 @@ metadata({
 		main = {},
 		gnome = {},
 	},
+	replaces = { "@main/networkmanager-libreswan<=1.2.31" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

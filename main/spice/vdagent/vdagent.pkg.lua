@@ -47,6 +47,7 @@ metadata({
 	},
 	bins = { "spice-vdagent", "spice-vdagentd" },
 	backup = { "${usrroot}/etc/conf.d/spice-vdagentd" },
+	replaces = { "@main/spice-vdagent<=0.23.0" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

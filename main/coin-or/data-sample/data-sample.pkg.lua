@@ -32,6 +32,7 @@ metadata({
 		name = "The COIN-OR Foundation",
 		website = "https://www.coin-or.org/",
 	},
+	replaces = { "@main/coin-or-data-sample<=1.2.13" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -34,6 +34,7 @@ metadata({
 		name = "Daiki Ueno, Peng Huang, Mike Fabian and the ibus-m17n contributors",
 		website = "https://github.com/ibus/ibus-m17n",
 	},
+	replaces = { "@main/ibus-m17n<=1.4.42" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

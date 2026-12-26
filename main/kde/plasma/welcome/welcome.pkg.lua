@@ -51,6 +51,7 @@ metadata({
 		website = "https://kde.org/",
 	},
 	bins = { "plasma-welcome" },
+	replaces = { "@main/kde/plasma-welcome<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

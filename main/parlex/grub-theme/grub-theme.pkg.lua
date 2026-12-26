@@ -50,6 +50,7 @@ metadata({
 		website = "https://zillowe.qzz.io",
 		email = "contact@zillowe.qzz.io",
 	},
+	replaces = { "@main/parlex-grub-theme<=2026.12" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

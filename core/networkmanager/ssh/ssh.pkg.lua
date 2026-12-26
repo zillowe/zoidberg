@@ -50,6 +50,7 @@ metadata({
 		main = {},
 		gnome = {},
 	},
+	replaces = { "@main/networkmanager-ssh<=1.4.6" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

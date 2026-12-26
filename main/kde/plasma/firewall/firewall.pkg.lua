@@ -53,6 +53,7 @@ metadata({
 		name = "The KDE Community",
 		website = "https://kde.org/",
 	},
+	replaces = { "@main/kde/plasma-firewall<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

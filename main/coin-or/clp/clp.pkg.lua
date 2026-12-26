@@ -49,6 +49,7 @@ metadata({
 		main = { "libClp.so", "libClpSolver.so", "libOsiClp.so" },
 		dev = {},
 	},
+	replaces = { "@main/coin-or-clp<=1.17.11" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

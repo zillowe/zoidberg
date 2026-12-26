@@ -45,6 +45,7 @@ metadata({
 		main = { "libCgl.so" },
 		dev = {},
 	},
+	replaces = { "@main/coin-or-cgl<=0.60.10" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

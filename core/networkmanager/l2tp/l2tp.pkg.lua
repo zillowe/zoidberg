@@ -50,6 +50,7 @@ metadata({
 		main = {},
 		gnome = {},
 	},
+	replaces = { "@main/networkmanager-l2tp<=1.52.6" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

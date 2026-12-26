@@ -123,6 +123,7 @@ metadata({
 		tds = {},
 		ibase = {},
 	},
+	replaces = { "@main/kde/qt5-base<=5.15.18" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

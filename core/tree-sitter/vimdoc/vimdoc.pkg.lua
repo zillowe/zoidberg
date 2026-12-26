@@ -24,6 +24,7 @@ metadata({
 		website = "https://github.com/neovim/tree-sitter-vimdoc",
 	},
 	provides = { "libtree-sitter-vimdoc.so" },
+	replaces = { "@core/tree-sitter-vimdoc<=4.3.0" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

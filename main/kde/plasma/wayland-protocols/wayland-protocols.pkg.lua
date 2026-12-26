@@ -38,6 +38,7 @@ metadata({
 		name = "The KDE Community",
 		website = "https://kde.org/",
 	},
+	replaces = { "@main/kde/plasma-wayland-protocols<=1.23.0" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -50,6 +50,7 @@ metadata({
 		dev = {},
 		flite = {},
 	},
+	replaces = { "@main/kde/qt6-speech<=6.12.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

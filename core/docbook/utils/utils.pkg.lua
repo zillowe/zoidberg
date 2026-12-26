@@ -56,6 +56,7 @@ metadata({
 		"jw",
 		"sgmldiff",
 	},
+	replaces = { "@core/docbook-utils<=0.6.15" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

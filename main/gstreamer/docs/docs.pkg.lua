@@ -38,6 +38,7 @@ metadata({
 		name = "The GStreamer developers",
 		website = "https://gstreamer.freedesktop.org/",
 	},
+	replaces = { "@main/gstreamer-docs<=1.28.10" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

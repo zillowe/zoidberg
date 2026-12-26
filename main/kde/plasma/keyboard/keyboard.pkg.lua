@@ -57,6 +57,7 @@ metadata({
 		website = "https://kde.org/",
 	},
 	bins = { "plasma-keyboard" },
+	replaces = { "@main/kde/plasma-keyboard<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

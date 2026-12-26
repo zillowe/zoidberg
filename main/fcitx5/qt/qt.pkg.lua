@@ -54,6 +54,7 @@ metadata({
 		qt5 = { "libFcitx5Qt5DBusAddons.so", "libFcitx5Qt5WidgetsAddons.so" },
 		dev = {},
 	},
+	replaces = { "@main/fcitx5-qt<=5.1.17" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -29,6 +29,7 @@ metadata({
 		name = "OASIS DocBook Technical Committee",
 		website = "https://www.docbook.org/",
 	},
+	replaces = { "@core/docbook-sgml<=4.5" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -55,6 +55,7 @@ metadata({
 		main = { "libanthygobject-1.0.so" },
 		dev = {},
 	},
+	replaces = { "@main/ibus-anthy<=1.5.18" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -40,6 +40,7 @@ metadata({
 		name = "Peng Wu, Peng Huang and the ibus-libpinyin contributors",
 		website = "https://github.com/libpinyin/ibus-libpinyin",
 	},
+	replaces = { "@main/ibus-libpinyin<=1.16.6" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

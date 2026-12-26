@@ -123,6 +123,7 @@ metadata({
 		"wubi-jidian",
 		"yong",
 	},
+	replaces = { "@main/ibus-table-chinese<=1.8.15" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

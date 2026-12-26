@@ -68,6 +68,7 @@ metadata({
 		},
 		dev = {},
 	},
+	replaces = { "@main/kde/akonadi-import-wizard<=26.12.0" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

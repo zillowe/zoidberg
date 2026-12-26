@@ -26,6 +26,7 @@ metadata({
 		name = "Linus Torvalds and Linux Kernel Contributors",
 		website = "https://kernel.org",
 	},
+	replaces = { "@core/linux-api-headers<=7.3" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

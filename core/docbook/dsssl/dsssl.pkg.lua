@@ -29,6 +29,7 @@ metadata({
 		website = "https://docbook.sourceforge.net/",
 	},
 	bins = { "collateindex.pl" },
+	replaces = { "@core/docbook-dsssl<=1.79" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

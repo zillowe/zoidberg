@@ -100,6 +100,7 @@ metadata({
 		ibase = {},
 		["xcb-private-headers"] = {},
 	},
+	replaces = { "@main/kde/qt6-base<=6.12.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

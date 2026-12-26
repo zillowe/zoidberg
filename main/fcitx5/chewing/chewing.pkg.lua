@@ -34,6 +34,7 @@ metadata({
 		name = "Weng Xuetian and the fcitx contributors",
 		website = "https://fcitx-im.org/",
 	},
+	replaces = { "@main/fcitx5-chewing<=5.1.13" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

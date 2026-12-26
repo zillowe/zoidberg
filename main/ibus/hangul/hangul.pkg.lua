@@ -36,6 +36,7 @@ metadata({
 		name = "Choe Hwanjin, Peng Huang and the ibus-hangul contributors",
 		website = "https://github.com/libhangul/ibus-hangul",
 	},
+	replaces = { "@main/ibus-hangul<=1.5.5" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

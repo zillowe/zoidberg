@@ -24,6 +24,7 @@ metadata({
 		website = "https://github.com/tree-sitter-grammars/tree-sitter-query",
 	},
 	provides = { "libtree-sitter-query.so" },
+	replaces = { "@core/tree-sitter-query<=0.8.0" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

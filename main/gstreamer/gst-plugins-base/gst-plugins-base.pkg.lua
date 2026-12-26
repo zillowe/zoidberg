@@ -78,6 +78,7 @@ metadata({
 		},
 		dev = {},
 	},
+	replaces = { "@main/gst-plugins-base<=1.28.10" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
