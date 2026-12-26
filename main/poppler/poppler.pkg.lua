@@ -310,7 +310,7 @@ function build()
 			"-DBUILD_CPP_TESTS=ON",
 		})
 		-- The test documents, by absolute path.
-		sh.run([[cmake -B build -DTESTDATADIR="$PWD/$TESTDATA"]], { TESTDATA = testdata })
+		sh.run([[cmake -S "$SRC" -B build -DTESTDATADIR="$PWD/$TESTDATA"]], { SRC = src, TESTDATA = testdata })
 		cmake.build("build")
 	end)
 end
