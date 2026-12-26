@@ -8759,7 +8759,7 @@
       "repo_type": "official",
       "version": "3.18.3",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Interface for userspace programs to export a filesystem to the Linux kernel",
       "scope": "system",
       "scopes": [
@@ -36957,7 +36957,7 @@
       "repo_type": "official",
       "version": "4.26.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "3",
       "description": "An implementation of JSON Schema validation",
       "scope": "system",
       "scopes": [
@@ -36991,7 +36991,12 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/idna",
+          "zoi:@core/python/jsonpath-ng",
+          "zoi:@core/python/jsonpointer",
+          "zoi:@core/python/pytest"
+        ]
       },
       "license": "MIT",
       "website": "https://github.com/python-jsonschema/jsonschema",
@@ -37025,7 +37030,7 @@
       "repo_type": "official",
       "version": "2025.9.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "The JSON Schema meta-schemas and vocabularies, exposed as a registry",
       "scope": "system",
       "scopes": [
@@ -37052,7 +37057,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/pytest"
+        ]
       },
       "license": "MIT",
       "website": "https://github.com/python-jsonschema/jsonschema-specifications",
@@ -40037,7 +40044,7 @@
       "repo_type": "official",
       "version": "0.37.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "JSON reference resolution (cross-document references, $ref)",
       "scope": "system",
       "scopes": [
@@ -40066,7 +40073,10 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/jsonschema",
+          "zoi:@core/python/pytest"
+        ]
       },
       "license": "MIT",
       "website": "https://github.com/python-jsonschema/referencing",
@@ -40272,7 +40282,7 @@
       "repo_type": "official",
       "version": "2026.9.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Python bindings to the Rust rpds crate: persistent data structures",
       "scope": "system",
       "scopes": [
@@ -40300,7 +40310,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/pytest"
+        ]
       },
       "license": "MIT",
       "website": "https://github.com/crate-py/rpds",
@@ -84065,6 +84077,67 @@
           "apt": "furo",
           "dnf": "python3-furo",
           "pacman": "python-sphinx-furo"
+        }
+      }
+    },
+    "@main/python/fuse-python": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "1.0.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python bindings for FUSE",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/fuse2",
+          "zoi:@core/glibc",
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/fuse2",
+              "zoi:@core/gcc",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later",
+      "website": "https://github.com/libfuse/python-fuse",
+      "git": "https://github.com/libfuse/python-fuse",
+      "tags": [
+        "python",
+        "library",
+        "fuse",
+        "filesystem"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Jeff Epler, Csaba Henk and the libfuse project",
+      "compat": {
+        "hints": {
+          "apt": "python3-fuse",
+          "pacman": "python-fuse"
         }
       }
     },
