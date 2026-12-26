@@ -25,6 +25,13 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Qt-based user interface for CMake",
+	title = "CMake",
+	long_description = "Chooses the source and build folders of a project, shows its CMake options to change them, and generates the build files.",
+	screenshots = {
+		{ url = "https://gitlab.kitware.com/cmake/cmake/-/raw/v" .. version .. "/Help/guide/user-interaction/GUI-Source-Binary.png", caption = "Choosing the source and build folders" },
+		{ url = "https://gitlab.kitware.com/cmake/cmake/-/raw/v" .. version .. "/Help/guide/user-interaction/GUI-Configure-Dialog.png", caption = "Choosing the generator" },
+	},
+	categories = { "develop" },
 	website = "https://cmake.org/",
 	git = "https://gitlab.kitware.com/cmake/cmake",
 	license = "BSD-3-Clause AND MIT",

@@ -44,6 +44,8 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "The KDE crash handler",
+	long_description = "Offers to report a KDE application that crashed, and lists past crashes with their details.",
+	categories = { "system", "develop" },
 	website = "https://kde.org/plasma-desktop/",
 	git = "https://invent.kde.org/plasma/drkonqi",
 	license = "BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.1-only AND LGPL-3.0-only AND LGPL-3.0-or-later AND LicenseRef-KDE-Accepted-GPL AND LicenseRef-KDE-Accepted-LGPL",

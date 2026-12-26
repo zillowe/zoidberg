@@ -39,6 +39,11 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Import data from other mail clients to KMail",
+	long_description = "Brings mail, filters, settings and address books from Thunderbird, Evolution and other mail programs to KMail.",
+	screenshots = {
+		{ url = "https://invent.kde.org/pim/akonadi-import-wizard/-/raw/v" .. version .. "/doc/import-selection.png", caption = "Choosing what to import" },
+	},
+	categories = { "office", "internet" },
 	website = "https://kontact.kde.org",
 	git = "https://invent.kde.org/pim/akonadi-import-wizard",
 	license = "BSD-3-Clause AND CC0-1.0 AND GFDL-1.2-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND MIT",

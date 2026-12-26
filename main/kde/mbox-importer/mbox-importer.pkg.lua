@@ -33,6 +33,8 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Import mbox files to KMail",
+	long_description = "Copies the messages of mbox files, which many mail programs can export, to a folder of KMail.",
+	categories = { "office", "internet" },
 	website = "https://kontact.kde.org",
 	git = "https://invent.kde.org/pim/mbox-importer",
 	license = "BSD-3-Clause AND CC0-1.0 AND GPL-2.0-or-later AND MIT",
