@@ -1,0 +1,29 @@
+Do not read past the end of an empty string in split()
+
+libstdc++'s assertions abort at it; the test of it failed. Fedora's
+qgpgme-2.2.0-ftbfs.patch.
+
+diff --git a/src/util.h b/src/util.h
+index 3062c0b..30b184e 100644
+--- a/src/util.h
++++ b/src/util.h
+@@ -71,14 +71,17 @@ static inline std::vector<std::string_view> split(const std::string_view s, char
+     std::vector<std::string_view> result;
+     std::string_view::size_type start = 0;
+     std::string_view::size_type end;
+-    do {
++    while (start < s.size()) {
+         end = s.find(delimiter, start);
+         if (end == s.npos) {
+             end = s.size();
+         }
+         result.emplace_back(std::addressof(s[start]), end - start);
+         start = end + 1;
+-    } while (end != s.size());
++    }
++    if (start == s.size()) {
++        result.emplace_back();
++    }
+     return result;
+ }
+ 

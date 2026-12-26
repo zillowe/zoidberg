@@ -92,6 +92,7 @@ dependencies({
 					"zoi:@core/gpgme",
 					"zoi:@core/libgpg-error",
 					"zoi:@core/ninja",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@main/gpgmepp:dev",
 					"zoi:@main/kde/qt6-base:dev",
@@ -133,6 +134,20 @@ local dev_files = {
 	"usr/lib/cmake",
 	"usr/lib/libqgpgmeqt6.so",
 }
+
+function prepare()
+	once.run("prepared", function()
+		sh.run(
+			[[
+			patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-Do-not-read-past-the-end-of-an-empty-string.patch"
+			# The default FreePG's patches give @core/gnupg.
+			grep -qF 'QStringLiteral("gnupg")' "$SRC/tests/t-config.cpp"
+			sed -i 's/QStringLiteral("gnupg")/QStringLiteral("openpgp")/' "$SRC/tests/t-config.cpp"
+		]],
+			{ SRC = src }
+		)
+	end)
+end
 
 function build()
 	once.run("built", function()
