@@ -10,9 +10,8 @@ local sha512 =
 	"d056154c9b9d23e4eb661946dd59ed97e116903a3afcff9d9e29258408082f33dcbb69958724143f6bf191a3da488a03b6c02af287790990ed6459e29d66553c"
 
 -- As Arch Linux builds it (cryptsetup, GPGME, NSS and the Python 3
--- bindings made with SWIG), from the shipped configure (Arch runs
--- autoreconf only to refresh libtool). Split as Arch Linux splits it, with
--- the headers apart:
+-- bindings made with SWIG), with configure made anew. Split as Arch Linux
+-- splits it, with the headers apart:
 --   main:   libvolume_key.so.1 and the volume_key tool
 --   dev:    its headers and libvolume_key.so
 --   python: the Python bindings (Arch's python-volume_key)
@@ -86,12 +85,15 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"zoi:@core/autoconf",
+					"zoi:@core/automake",
 					"zoi:@core/cryptsetup:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
 					"zoi:@core/glib2:devel",
 					"zoi:@core/gpgme",
+					"zoi:@core/libtool",
 					"zoi:@core/make",
 					"zoi:@core/nspr",
 					"zoi:@core/nss",
@@ -149,6 +151,9 @@ function build()
 		sh.run(
 			[[
 			cd "$SRC"
+			# The shipped configure looks for gpgme-config, which GPGME 2 no
+			# longer has, and then goes on without GPGME.
+			autoreconf -fiv
 			export CFLAGS="${CFLAGS:-} $(python3-config --includes)"
 			./configure --prefix=/usr --disable-static --without-python --with-python3
 		]],
