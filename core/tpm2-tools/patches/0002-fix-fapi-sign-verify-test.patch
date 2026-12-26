@@ -5,7 +5,8 @@ Subject: [PATCH] fapi test: fix fapi-verify-sign.sh
 
 https://github.com/tpm2-software/tpm2-tools/pull/3612, only its change of
 the test, and the same for the _ecc copy, which upstream's bootstrap makes
-from it and the release tarball already contains.
+from it and the release tarball already contains. The program it links goes to $TEMP_DIR
+instead of /tmp, because the two tests can run at the same time.
 
 diff --git a/test/integration/fapi/fapi-sign-verify.sh b/test/integration/fapi/fapi-sign-verify.sh
 --- a/test/integration/fapi/fapi-sign-verify.sh
@@ -20,7 +21,7 @@ diff --git a/test/integration/fapi/fapi-sign-verify.sh b/test/integration/fapi/f
 +if printf '%s\n' \
 +    'extern void Fapi_DigestAndSign(void);' \
 +    'int main(void) { Fapi_DigestAndSign(); return 0; }' |
-+   "${CC:-cc}" -x c - -L/usr/local/lib -ltss2-fapi -o /tmp/check-fapi
++   "${CC:-cc}" -x c - -L/usr/local/lib -ltss2-fapi -o $TEMP_DIR/check-fapi
  then
      tss2 sign --data=$DATA_FILE --keyPath=$KEY_PATH $PADDING \
           --signature=$SIGNATURE_FILE --publicKey=$PUBLIC_KEY_FILE -f
@@ -54,7 +55,7 @@ diff --git a/test/integration/fapi/fapi-sign-verify_ecc.sh b/test/integration/fa
 +if printf '%s\n' \
 +    'extern void Fapi_DigestAndSign(void);' \
 +    'int main(void) { Fapi_DigestAndSign(); return 0; }' |
-+   "${CC:-cc}" -x c - -L/usr/local/lib -ltss2-fapi -o /tmp/check-fapi
++   "${CC:-cc}" -x c - -L/usr/local/lib -ltss2-fapi -o $TEMP_DIR/check-fapi
  then
      tss2 sign --data=$DATA_FILE --keyPath=$KEY_PATH $PADDING \
           --signature=$SIGNATURE_FILE --publicKey=$PUBLIC_KEY_FILE -f

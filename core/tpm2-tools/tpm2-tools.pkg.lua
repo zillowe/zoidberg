@@ -137,7 +137,8 @@ function test()
 	cmd(
 		[[
 		export PATH="$PATH:/usr/bin/core_perl"
-		make -k -C "tpm2-tools-$VER" check || { cat "tpm2-tools-$VER"/test-suite.log; exit 1; }
+		# In parallel, as upstream's CI: one after the other takes 20 minutes.
+		make -k -j"$(nproc)" -C "tpm2-tools-$VER" check || { cat "tpm2-tools-$VER"/test-suite.log; exit 1; }
 		"$ROOT/usr/bin/tpm2" --version | grep -F "$VER"
 		for tool in tpm2_getrandom tpm2_pcrread tpm2_createprimary tpm2_eventlog; do
 			test -L "$ROOT/usr/bin/$tool"
