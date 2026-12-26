@@ -104,6 +104,8 @@ dependencies({
 					"zoi:@core/python/pytest",
 					"zoi:@core/umockdev:dev",
 					"zoi:@main/gst-plugins-good",
+					-- gdk-pixbuf's SVG loader: the tests' icons are SVG.
+					"zoi:@main/librsvg",
 					"zoi:@main/python/dbus-python",
 					"zoi:@main/python/pygobject",
 					"zoi:@main/python/python-dbusmock",
