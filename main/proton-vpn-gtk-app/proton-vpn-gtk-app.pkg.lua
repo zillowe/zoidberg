@@ -135,6 +135,11 @@ dependencies({
 
 local src = "proton-vpn-gtk-app-" .. version
 
+function prepare()
+	-- Debian's copy unpacks into ProtonVPN-<name>-<commit>.
+	sh.run([[[ -d "$SRC" ] || mv ProtonVPN-*/ "$SRC"]], { SRC = src })
+end
+
 function build()
 	python.build(src)
 end
