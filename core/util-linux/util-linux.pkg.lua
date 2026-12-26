@@ -405,15 +405,50 @@ function package(args)
 	zlicense(src .. "/Documentation/licenses")
 end
 
-function test()
+function test(args)
+	local sub = (args and args.sub) or "main"
+	if sub == "libs" then
+		cmd(
+			[[
+			for lib in blkid fdisk lastlog2 mount smartcols uuid; do
+				test -e "$ROOT/usr/lib/lib$lib.so"
+				test "$(PKG_CONFIG_PATH="$ROOT/usr/lib/pkgconfig" pkg-config --modversion "$lib" | cut -d. -f1)" -ge 2
+			done
+		]],
+			opts
+		)
+		return true
+	elseif sub == "python" then
+		cmd(
+			[[
+			export LD_LIBRARY_PATH="$PWD/build/libblkid:$PWD/build/libfdisk:$PWD/build/liblastlog2:$PWD/build/libmount:$PWD/build/libsmartcols:$PWD/build/libuuid"
+			PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$(echo "$ROOT"/usr/lib/python3*/site-packages)" python3 -c '
+import libmount
+assert libmount.__file__.startswith("'"$ROOT"'")
+assert libmount.Fs().source is None'
+		]],
+			opts
+		)
+		return true
+	end
+
 	-- Upstream's test suite from the build directory, as Arch Linux's
-	-- check() runs it (tests that need root or devices skip themselves);
-	-- then the libraries Arch leaves out are linked, and a few staged tools
-	-- run on known input.
+	-- check() runs it, as a user: there the tests excluded here skip
+	-- themselves. For root in the build's sandbox they fail, because it has
+	-- no loop devices (lsfd/mkfds-ro-block-device, mount/fallback), hardware
+	-- clock (hwclock/show) or real-time scheduling (chrt/chrt), and ignores
+	-- setuid bits (misc/canonicalize); mount/special expects mount helpers
+	-- in /sbin, not in the /usr/bin of -Dfs-search-path.
+	-- Then the libraries Arch leaves out are linked, and a few staged tools
+	-- run on known input, with the built libraries.
 	cmd(
 		[[
-		(cd build && "../util-linux-$VER/tests/run.sh" --show-diff)
-		export LD_LIBRARY_PATH="$ROOT/usr/lib"
+		exclude=""
+		if [ "$(id -u)" = 0 ]; then
+			exclude="chrt/chrt hwclock/show lsfd/mkfds-ro-block-device misc/canonicalize mount/fallback mount/special"
+		fi
+		(cd build && "../util-linux-$VER/tests/run.sh" --show-diff --exclude="$exclude")
+		export LD_LIBRARY_PATH="$PWD/build/libblkid:$PWD/build/libfdisk:$PWD/build/liblastlog2:$PWD/build/libmount:$PWD/build/libsmartcols:$PWD/build/libuuid"
 		B="$ROOT/usr/bin"
 		"$B/lsblk" --version | grep -qF "$VER"
 		readelf -d "$B/login" | grep -F 'libeconf.so'
