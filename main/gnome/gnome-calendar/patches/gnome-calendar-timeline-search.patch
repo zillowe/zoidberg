@@ -58,7 +58,7 @@ index ec0f0f361..8afeee405 100644
    G_OBJECT_CLASS (gcal_shell_search_provider_parent_class)->finalize (object);
  }
  
-@@ -473,14 +478,20 @@ gcal_shell_search_provider_constructed (GObject *object)
+@@ -473,12 +478,18 @@ gcal_shell_search_provider_constructed (GObject *object)
  
    GcalContext *context = gcal_application_get_context (GCAL_DEFAULT_APPLICATION);
    GcalManager *manager = gcal_context_get_manager (context);
@@ -68,9 +68,7 @@ index ec0f0f361..8afeee405 100644
 +  self->range_start = g_date_time_add_weeks (now, -1);
 +  self->range_end = g_date_time_add_weeks (now, 3);
  
-   self->timeline = g_object_new (GCAL_TYPE_TIMELINE,
-                                  "expand-recurrences", FALSE,
-                                  NULL);
+   self->timeline = gcal_timeline_new ();
    g_signal_connect (self->timeline, "notify::complete", G_CALLBACK (on_timeline_completed_cb), self);
 +  gcal_timeline_add_subscriber (self->timeline, GCAL_TIMELINE_SUBSCRIBER (self));
  

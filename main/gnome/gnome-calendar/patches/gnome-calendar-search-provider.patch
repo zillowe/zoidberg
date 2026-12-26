@@ -103,7 +103,7 @@ index ec0f0f361..ef9e7f4ac 100644
 +      g_variant_builder_add (&builder, "{sv}", "id", g_variant_new_string (results[i]));
        g_variant_builder_add (&builder, "{sv}", "name", g_variant_new_string (gcal_event_get_summary (event)));
  
-       paintable = gcal_util_get_circle_paintable_from_color (gcal_event_get_color (event), 96);
+       paintable = get_circle_paintable_from_color (gcal_event_get_color (event), 96);
        texture = paintable_to_texture (paintable);
 -      icon_variant = g_icon_serialize (G_ICON (texture));
 -      g_variant_builder_add (&builder, "{sv}", "icon", icon_variant);
