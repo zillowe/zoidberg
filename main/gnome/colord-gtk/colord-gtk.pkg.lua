@@ -3,12 +3,13 @@ local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball; the hash matches Fedora's sources file
--- (sha512), and the tarball is checked against its signature with the key
--- Arch Linux lists for the git tag it builds.
+-- Upstream's release tarball; the hash matches Fedora's sources file (sha512).
 local sha512 = "d8ac4e6f32a0672cd4e87585a03e82ecfc359ae4b99a4a6529ad81025f9beec5a3b479e94dff9a7e49db03e99671099b7f8370f6f87791e5a9fc008da859b238"
--- Richard Hughes, who signs the releases (listed by Arch Linux).
-local signing_keys = { "163EB50119225DB3DF8F49EA17ACBA8DFA970E17" }
+-- Upstream signs it with 163EB50119225DB3DF8F49EA17ACBA8DFA970E17 (Richard
+-- Hughes, listed by Arch Linux), but the key had only SHA-1 self-signatures
+-- before April 2024, so Zoi's verifier (Sequoia's standard policy) rejects
+-- signatures from before; the pinned hash is the trust anchor. GnuPG accepts
+-- the signature of 0.3.1. Check later releases with the key.
 
 -- GTK integration for colord (colour-managed widgets and the colord
 -- sensor/profile helpers), as Arch Linux builds its colord-gtk pkgbase:
@@ -80,8 +81,6 @@ metadata({
 		{
 			url = "https://www.freedesktop.org/software/colord/releases/colord-gtk-" .. version .. ".tar.xz",
 			sha512 = sha512,
-			sig = ".asc",
-			keys = signing_keys,
 		},
 	},
 })
