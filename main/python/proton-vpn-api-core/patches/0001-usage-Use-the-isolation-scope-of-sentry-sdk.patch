@@ -1,0 +1,29 @@
+Zoidberg's own, not sent upstream: sentry-sdk 3 removed configure_scope, so
+every error report failed. In sentry-sdk 2 it yielded the isolation scope.
+See https://github.com/getsentry/sentry-python/blob/master/MIGRATION_GUIDE.md
+
+--- a/proton/vpn/core/usage.py
++++ b/proton/vpn/core/usage.py
+@@ -178,14 +178,14 @@
+         """
+         import sentry_sdk  # pylint: disable=import-outside-toplevel
+ 
+-        # Using configure_scope to set a tag works with older versions of
+-        # sentry (0.12.2) and so works on ubuntu 20.
+-        with sentry_sdk.configure_scope() as scope:
+-            scope.set_tag("distro_name", DISTRIBUTION_ID)
+-            scope.set_tag("distro_version", DISTRIBUTION_VERSION)
+-            scope.set_tag("desktop_environment", self._desktop_environment)
+-            if self._user_id and hasattr(scope, "set_user"):
+-                scope.set_user({"id": self._user_id})
++        # configure_scope was removed in sentry-sdk 3; in 2 it yielded the
++        # isolation scope.
++        scope = sentry_sdk.get_isolation_scope()
++        scope.set_tag("distro_name", DISTRIBUTION_ID)
++        scope.set_tag("distro_version", DISTRIBUTION_VERSION)
++        scope.set_tag("desktop_environment", self._desktop_environment)
++        if self._user_id and hasattr(scope, "set_user"):
++            scope.set_user({"id": self._user_id})
+ 
+     def _start_sentry(self):
+         """Starts the sentry SDK with the appropriate configuration."""
