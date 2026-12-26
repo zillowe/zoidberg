@@ -103,7 +103,7 @@ function package()
 	meson.install("build")
 	zlicense(src .. "/COPYING")
 	zdoc(src .. "/NEWS")
-	zdoc(src .. "/README")
+	zdoc(src .. "/README.md")
 end
 
 function test()
