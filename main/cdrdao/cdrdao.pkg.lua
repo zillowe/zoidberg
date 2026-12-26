@@ -23,6 +23,11 @@ metadata({
 	revision = "2",
 	debug = { sub_package = true },
 	description = "Records audio/data CD-Rs in disk-at-once (DAO) mode",
+	long_description = "cdrdao records audio and data CDs in one go (disc-at-once), with exact control over gaps, CD-Text and track marks. Gnome CD Master, its graphical program, shows the audio of a disc to cut, arrange and record.",
+	screenshots = {
+		{ url = "https://a.fsdn.com/con/app/proj/cdrdao/screenshots/27496.jpg/max/max/1", caption = "Gnome CD Master" },
+	},
+	categories = { "media" },
 	website = "https://cdrdao.sourceforge.net/",
 	git = "https://github.com/cdrdao/cdrdao",
 	license = "GPL-2.0-or-later",

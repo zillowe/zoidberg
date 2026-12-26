@@ -17,7 +17,7 @@ metadata({
 	name = "f2fs-tools",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Tools for Flash-Friendly File System (F2FS)",
 	website = "https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git/about/",
@@ -75,6 +75,7 @@ dependencies({
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
 					"zoi:@core/gcc",
+					"zoi:@core/libselinux",
 					"zoi:@core/libtool",
 					"zoi:@core/lz4",
 					"zoi:@core/make",
@@ -87,6 +88,7 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/glibc",
+			"zoi:@core/libselinux",
 			"zoi:@core/lz4",
 			"zoi:@core/util-linux:libs",
 		},
@@ -109,7 +111,7 @@ function build()
 		"--disable-static",
 		"--with-lz4",
 		"--without-lzo2",
-		"--without-selinux",
+		"--with-selinux",
 	})
 	autotools.make(src)
 end

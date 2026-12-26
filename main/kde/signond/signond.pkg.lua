@@ -89,7 +89,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},
@@ -101,12 +101,12 @@ dependencies({
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/signond",
 				},
 			},

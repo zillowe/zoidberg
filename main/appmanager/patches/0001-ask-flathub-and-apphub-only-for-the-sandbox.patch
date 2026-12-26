@@ -1,0 +1,42 @@
+Do not tell Flathub or AppHub which apps are installed until the sandbox is
+used: Flathub is asked when the user opens an app's sandbox settings, and
+AppHub on an update only for an app whose sandbox is on.
+
+--- a/src/core/flathub_permissions.vala
++++ b/src/core/flathub_permissions.vala
+@@ -93,8 +93,10 @@
+         }
+ 
+         /** Whether a lookup could offer anything. For an AppHub app it is only a second choice. */
+-        public static bool should_check(InstallationRecord record) {
+-            return !record.flathub_checked && AppPaths.sandbox_available
++        public static bool should_check(InstallationRecord record, bool user_asked = false) {
++            // The lookup tells Flathub which app is installed: never after an install,
++            // only once the user opens the app's sandbox settings.
++            return user_asked && !record.flathub_checked && AppPaths.sandbox_available
+                 && SandboxConfig.supports_record(record) && candidate_ids(record).length > 0;
+         }
+ 
+--- a/src/core/installer.vala
++++ b/src/core/installer.vala
+@@ -384,7 +384,8 @@
+             // Parameters are borrowed; a freshly fetched template needs an owned
+             // local reference through the uninstall/reinstall sequence.
+             AppHubPolicy? resolved_policy = policy;
+-            if (resolved_policy == null && old_record.apphub_id != null) {
++            // The request names the app, so only an app that uses the sandbox makes it.
++            if (resolved_policy == null && old_record.apphub_id != null && old_record.sandbox_enabled()) {
+                 resolved_policy = AppHubPolicy.resolve(null, incoming_checksum, old_record.apphub_id, null, policy_fetch);
+             }
+             if (resolved_policy != null && resolved_policy.sha256 != null && resolved_policy.sha256 != incoming_checksum) {
+--- a/src/windows/details_window.vala
++++ b/src/windows/details_window.vala
+@@ -2249,7 +2249,7 @@
+ 
+             // Installs from before the check, or made offline, are looked up once
+             // here, quietly: the notice dots are only for fresh installs.
+-            if (Core.FlathubPermissions.should_check(record)) {
++            if (Core.FlathubPermissions.should_check(record, true)) {
+                 lookup_flathub.begin(Core.FlathubPermissions.candidate_ids(record), (obj, res) => {
+                     try {
+                         var found = lookup_flathub.end(res);

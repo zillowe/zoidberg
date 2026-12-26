@@ -1,0 +1,107 @@
+# Merge requests for the updates ticked in the Packages Dashboard (updates.py).
+# Without a tick nothing is opened. Off unless the CI/CD variable
+# UPDATES is `on`, or `try`: then nothing is opened, and the job log of
+# updates-prepare shows what would be.
+
+# Downloads upstream's new files, as a user without rights and without any of
+# the job's variables. It leaves only updates.json.
+updates-prepare:
+  stage: lint
+  image: $PARLEX_IMAGE
+  needs: []
+  resource_group: updates
+  timeout: 1h
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && ($UPDATES == "on" || $UPDATES == "try")
+  allow_failure: true
+  script:
+    - |
+      command -v python3 >/dev/null || { zoi sync && zoi install @core/python --scope system --yes --keep-siblings; }
+      command -v patch >/dev/null || { zoi sync && zoi install @core/patch --scope system --yes --keep-siblings; }
+      # The checkout's .git, and the runner's files beside it, hold tokens.
+      chmod 700 .git; if [ -e "$CI_PROJECT_DIR.tmp" ]; then chmod 700 "$CI_PROJECT_DIR.tmp"; fi
+      WORK=$(mktemp -d); mkdir "$WORK/home" "$WORK/tree"
+      git archive HEAD | tar -x -C "$WORK/tree"
+      chown -R 65534:65534 "$WORK"
+      setpriv --reuid=65534 --regid=65534 --clear-groups --no-new-privs --inh-caps=-all --bounding-set=-all \
+        env -i PATH=/usr/bin HOME="$WORK/home" TMPDIR="$WORK/home" LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 \
+        python3 -I "$WORK/tree/scripts/updates/updates.py" prepare --output "$WORK/home/updates.json"
+      # Not through a link it may have left there.
+      [ -f "$WORK/home/updates.json" ] && [ ! -L "$WORK/home/updates.json" ]
+      cp "$WORK/home/updates.json" updates.json
+      python3 -I scripts/updates/updates.py show --input updates.json
+  artifacts:
+    paths:
+      - updates.json
+    expire_in: 1 week
+
+# Has the token and the key, and never contacts upstream. Checks who ticked.
+updates-open:
+  stage: metagen
+  image: $PARLEX_IMAGE
+  needs:
+    - updates-prepare
+  resource_group: updates
+  interruptible: false
+  timeout: 15m
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $UPDATES == "on"
+  allow_failure: true
+  script:
+    - |
+      command -v python3 >/dev/null || { zoi sync && zoi install @core/python --scope system --yes --keep-siblings; }
+      git config --global user.email "contact@zillowe.qzz.io"
+      git config --global user.name "ZSA Registrar Bot"
+      # Never a commit without a signature.
+      [ -n "$GPG_PRIVATE_KEY" ]
+      mkdir -p ~/.gnupg; chmod 700 ~/.gnupg
+      echo "allow-loopback-pinentry" > ~/.gnupg/gpg-agent.conf
+      echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --import
+      gpgconf --kill gpg-agent
+      git config --global user.signingkey "$(gpg --list-secret-keys --with-colons | grep '^sec' | cut -d: -f5 | head -n 1)"
+      if [ -n "$GPG_PASSWORD" ]; then
+        GPG_PASS=$(echo "$GPG_PASSWORD" | base32 -d); export GPG_PASS
+        printf '#!/bin/sh\nexec gpg --batch --passphrase "$GPG_PASS" --pinentry-mode loopback "$@"\n' > /tmp/git-gpg-wrapper
+        chmod +x /tmp/git-gpg-wrapper
+        git config --global gpg.program /tmp/git-gpg-wrapper
+      fi
+      git remote set-url origin "https://oauth2:${PROJECT_ACCESS_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+      git fetch -q origin "+refs/heads/$CI_DEFAULT_BRANCH:refs/remotes/origin/$CI_DEFAULT_BRANCH"
+      python3 -I scripts/updates/updates.py open --input updates.json
+
+# Builds and tests the update of a merge request, also of the security
+# advisories' ones. This runs upstream's new code: it gets no secrets, and
+# stops if it finds any. They have to be Protected variables, which GitLab
+# gives to protected branches only.
+updates-build:
+  stage: build
+  image: $PARLEX_IMAGE
+  needs: []
+  timeout: 2h
+  interruptible: true
+  variables:
+    # The runner's own checkout would leave a token in .git/config.
+    GIT_STRATEGY: none
+  rules:
+    - if: $UPDATES != "on" && $UPDATES != "try"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_PROJECT_ID == $CI_PROJECT_ID && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ /^(update|security-update)\//
+  script:
+    - |
+      for NAME in GPG_PRIVATE_KEY GPG_PASSWORD PROJECT_ACCESS_TOKEN ZOI_PQ_SIGNING_KEY ZOI_PQ_SIGNING_PASSWORD; do
+        if [ -n "$(printenv "$NAME")" ]; then
+          echo "$NAME is in this job, which runs upstream's code. Mark it as Protected in the project's CI/CD variables."
+          exit 1
+        fi
+      done
+      WORK=$(mktemp -d)
+      git clone -q --filter=blob:none --no-checkout "https://$CI_SERVER_HOST/$CI_PROJECT_PATH.git" "$WORK/tree"
+      git -C "$WORK/tree" fetch -q origin "$CI_COMMIT_SHA"
+      git -C "$WORK/tree" checkout -q "$CI_COMMIT_SHA"
+      BASE=$(git -C "$WORK/tree" merge-base "origin/$CI_DEFAULT_BRANCH" "$CI_COMMIT_SHA")
+      # CI_JOB_TOKEN, which every job gets, stays in this shell's environment:
+      # the build sees neither that nor this process.
+      cd /
+      unshare --mount --pid --fork --kill-child --mount-proc \
+        env -i PATH=/usr/bin HOME=/root LANG=C.UTF-8 BUILD_ALL="${BUILD_ALL:-}" \
+        bash "$WORK/tree/scripts/updates/build.sh" "$BASE"

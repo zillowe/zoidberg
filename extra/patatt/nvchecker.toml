@@ -1,0 +1,5 @@
+# Upstream releases (git tags).
+[patatt]
+source = "git"
+git = "https://git.kernel.org/pub/scm/utils/patatt/patatt.git"
+prefix = "v"

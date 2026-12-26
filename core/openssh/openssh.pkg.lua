@@ -7,7 +7,7 @@ metadata({
 	name = "openssh",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "SSH protocol implementation for remote login, command execution and file transfer",
 	website = "https://www.openssh.com/portable.html",
@@ -48,6 +48,7 @@ metadata({
 	},
 	backup = {
 		"${usrroot}/etc/pam.d/sshd",
+		"${usrroot}/etc/ssh/ssh_config.d/50-crypto-policies.conf",
 		"${usrroot}/etc/ssh/ssh_config",
 		"${usrroot}/etc/ssh/sshd_config",
 	},
@@ -74,6 +75,7 @@ dependencies({
 					"zoi:@core/krb5",
 					"zoi:@core/libedit",
 					"zoi:@core/libfido2",
+					"zoi:@core/libselinux",
 					"zoi:@core/libxcrypt",
 					"zoi:@core/make",
 					"zoi:@core/openssl",
@@ -93,6 +95,7 @@ dependencies({
 			"zoi:@core/libedit",
 			-- FIDO/U2F security keys (built-in support, as Arch Linux)
 			"zoi:@core/libfido2",
+			"zoi:@core/libselinux",
 			"zoi:@core/libxcrypt",
 			"zoi:@core/openssl",
 			"zoi:@core/pam",
@@ -103,6 +106,13 @@ dependencies({
 			"zoi:@main/xorg/x11-ssh-askpass: passphrase dialog for ssh-add under X11",
 			"zoi:@core/xorg/xauth: X11 forwarding (ssh -X, X11Forwarding in sshd)",
 		},
+	},
+})
+
+-- The server. Users' ssh-agent.socket is a service of its own.
+service({
+	units = {
+		systemd = { "sshd.service" },
 	},
 })
 
@@ -118,6 +128,17 @@ function prepare()
 
 		printf "# Include drop-in configurations\nInclude /etc/ssh/sshd_config.d/*.conf\n" | cat - sshd_config > sshd_config.tmp && mv sshd_config.tmp sshd_config
 		printf "# Include drop-in configurations\nInclude /etc/ssh/ssh_config.d/*.conf\n" | cat - ssh_config > ssh_config.tmp && mv ssh_config.tmp ssh_config
+
+		# The system-wide policy (core/crypto-policies). The first value of
+		# an option counts in sshd, so it comes after the drop-ins and the
+		# options above, where Fedora has it before them.
+		sed -i '/^# Example of overriding settings on a per-user basis$/{
+			i # The system-wide cryptographic policy: update-crypto-policies(8).
+			i # Ciphers, MACs, KexAlgorithms and the like count only above this line
+			i # or in /etc/ssh/sshd_config.d/. Nothing happens if there is no policy.
+			i Include /etc/crypto-policies/back-ends/opensshserver.config\n
+		}' sshd_config
+		grep -q '^Include /etc/crypto-policies/' sshd_config
 	]],
 		opts
 	)
@@ -142,6 +163,7 @@ function build()
 			--disable-strip \
 			--disable-lastlog \
 			--with-pam \
+			--with-selinux \
 			--with-kerberos5=/usr \
 			--with-libedit \
 			--with-security-key-builtin \
@@ -169,6 +191,7 @@ function package()
 		mkdir -p "$ROOT"/usr/lib/systemd/system "$ROOT"/usr/lib/systemd/user "$ROOT"/usr/lib/tmpfiles.d "$ROOT"/usr/share/man/man1
 
 		install -m644 "$PKGLUADIR/files/99-parlex.conf" "$ROOT"/etc/ssh/sshd_config.d/99-parlex.conf
+		install -m644 "$PKGLUADIR/files/50-crypto-policies.conf" "$ROOT"/etc/ssh/ssh_config.d/50-crypto-policies.conf
 		install -m644 "$PKGLUADIR/files/sshd.pam" "$ROOT"/etc/pam.d/sshd
 		install -m644 "$PKGLUADIR/files/sshdgenkeys.service" "$ROOT"/usr/lib/systemd/system/
 		install -m644 "$PKGLUADIR/files/sshd.service" "$ROOT"/usr/lib/systemd/system/
@@ -219,6 +242,7 @@ function test()
 		printf 'zoi@test %s\n' "$(cat "$w/user.pub")" > "$w/allowed"
 		"$B/ssh-keygen" -Y verify -f "$w/allowed" -I zoi@test -n file -s "$w/msg.sig" < "$w/msg"
 		"$B/ssh-keygen" -q -t ed25519 -N '' -f "$w/hostkey"
+		"$B/ssh" -G -F "$ROOT/etc/ssh/ssh_config.d/50-crypto-policies.conf" localhost | grep -q '^ciphers '
 		sed "s|^Include /etc/ssh/sshd_config.d/|Include $ROOT/etc/ssh/sshd_config.d/|" \
 			"$ROOT/etc/ssh/sshd_config" > "$w/sshd_config"
 		printf 'HostKey %s\n' "$w/hostkey" >> "$w/sshd_config"
@@ -230,9 +254,18 @@ function test()
 		if [ "$(id -u)" != 0 ] || [ -d /usr/share/empty.sshd ]; then
 			"$B/sshd" -t "$@"
 			"$B/sshd" -T "$@" > "$w/effective"
+			# (OpenSSH 10.6 writes the options' names as the manual does.)
 			grep -qix 'usepam yes' "$w/effective"
 			grep -qix 'kbdinteractiveauthentication no' "$w/effective"
 			grep -qix 'printmotd no' "$w/effective"
+			# The system-wide policy: followed, and below what is set here.
+			printf 'Ciphers aes128-ctr\nRequiredRSASize 3072\n' > "$w/policy"
+			sed -i "s|^Include /etc/crypto-policies/.*|Include $w/policy|" "$w/sshd_config"
+			"$B/sshd" -T "$@" | grep -qix 'ciphers aes128-ctr'
+			sed -i '1i Ciphers aes256-ctr' "$w/sshd_config"
+			"$B/sshd" -T "$@" > "$w/effective"
+			grep -qix 'ciphers aes256-ctr' "$w/effective"
+			grep -qix 'requiredrsasize 3072' "$w/effective"
 		else
 			echo "openssh: no /usr/share/empty.sshd here, sshd -t skipped" >&2
 		fi

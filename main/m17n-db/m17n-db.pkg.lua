@@ -18,7 +18,7 @@ local signing_keys = { "1038AFCA745D84B3B422AE2E6F0ADE6E8BB76242" }
 -- maps (built from glibc's /usr/share/i18n/charmaps) and font layout
 -- tables that m17n-lib (@main/m17n-lib) reads, as Arch Linux builds it
 -- (it removes hu-rovas-post.mim, as Arch Linux does). Fcitx 5's m17n
--- engine (@main/fcitx5-m17n) and IBus's offer its input methods. Data
+-- engine (@main/fcitx5/m17n) and IBus's offer its input methods. Data
 -- only, with the m17n-db helper script and its pkg-config file.
 -- Upstream has no tests; test() checks the staged data.
 

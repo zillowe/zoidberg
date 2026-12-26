@@ -31,7 +31,7 @@ metadata({
 	name = "gnome-software",
 	repo = "main/gnome",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "GNOME Software Tools",
 	website = "https://apps.gnome.org/Software/",
@@ -96,7 +96,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
@@ -212,6 +212,12 @@ function package(args)
 	if sub == "main" then
 		files.remove(dev_files)
 		files.remove(docs_files)
+		-- It tells about updates; downloading and installing them is the
+		-- user's choice (Preferences > Automatic Updates).
+		sh.run([[
+			install -Dm644 "$PKGLUADIR/files/20-parlex-gnome-software.gschema.override" \
+				"$ROOT/usr/share/glib-2.0/schemas/20-parlex-gnome-software.gschema.override"
+		]])
 	elseif sub == "dev" then
 		files.keep(dev_files)
 	elseif sub == "docs" then
@@ -229,6 +235,9 @@ function test(args)
 		main = [[
 			dbus-run-session -- meson test -C build --print-errorlogs
 			test -x "$ROOT/usr/bin/gnome-software"
+			# The override names a real setting.
+			s="$ROOT/usr/share/glib-2.0/schemas"
+			grep -q 'name="download-updates"' "$s/org.gnome.software.gschema.xml"
 			for p in packagekit flatpak fwupd malcontent; do
 				ls "$ROOT"/usr/lib/gnome-software/plugins-*/libgs_plugin_$p.so >/dev/null
 			done

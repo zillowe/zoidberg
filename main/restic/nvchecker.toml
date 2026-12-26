@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases).
+[restic]
+source = "github"
+github = "restic/restic"
+use_latest_release = true
+prefix = "v"

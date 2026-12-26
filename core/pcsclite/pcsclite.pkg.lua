@@ -11,7 +11,7 @@ metadata({
 	name = "pcsclite",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "PC/SC Architecture smartcard middleware library",
 	website = "https://pcsclite.apdu.fr/",
@@ -82,6 +82,12 @@ dependencies({
 		optional = {
 			"zoi:@core/python:for pcsc-spy, the API call trace logger",
 		},
+	},
+})
+
+service({
+	units = {
+		systemd = { "pcscd.socket", "pcscd.service" },
 	},
 })
 

@@ -21,7 +21,7 @@ metadata({
 	name = "coreutils",
 	repo = "core",
 	version = version,
-	revision = "9",
+	revision = "10",
 	debug = { sub_package = true },
 	description = "The basic file, shell and text manipulation utilities of the GNU operating system",
 	website = "https://www.gnu.org/software/coreutils/",
@@ -171,6 +171,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/gmp",
 					"zoi:@core/libcap",
+					"zoi:@core/libselinux",
 					"zoi:@core/make",
 					"zoi:@core/openssl",
 					"zoi:@core/patch",
@@ -188,6 +189,7 @@ dependencies({
 			"zoi:@core/glibc",
 			"zoi:@core/gmp",
 			"zoi:@core/libcap",
+			"zoi:@core/libselinux",
 			"zoi:@core/openssl",
 		},
 	},
@@ -209,7 +211,7 @@ function build()
 		[[
 		cd "$SRC"
 		export FORCE_UNSAFE_CONFIGURE=1
-		./configure --prefix=/usr --libexecdir=/usr/lib --with-openssl \
+		./configure --prefix=/usr --libexecdir=/usr/lib --with-openssl --with-selinux \
 			--enable-no-install-program=kill,uptime
 	]],
 		{ SRC = src }

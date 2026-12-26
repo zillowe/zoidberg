@@ -28,7 +28,7 @@ metadata({
 	name = "kmscon",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "KMS/DRM based virtual console emulator",
 	website = "https://github.com/kmscon/kmscon",
@@ -79,14 +79,14 @@ dependencies({
 				required = {
 					"zoi:@core/check",
 					"zoi:@core/dbus",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/fontconfig",
 					"zoi:@core/freetype2",
 					"zoi:@core/gcc",
 					"zoi:@core/libdrm",
 					"zoi:@core/libxkbcommon",
 					"zoi:@core/libxslt",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/meson",
 					-- tic, for the terminfo entry
 					"zoi:@core/ncurses",
@@ -130,6 +130,14 @@ dependencies({
 			terminfo = {},
 		},
 	},
+})
+
+-- A restart would end what runs on the console.
+service({
+	units = {
+		systemd = { "kmscon.service" },
+	},
+	restart = false,
 })
 
 local src = "kmscon-" .. version

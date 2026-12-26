@@ -8,7 +8,11 @@ trigger:
 action:
   when: PostTransaction
   exec: |
-    if [ -x /usr/lib/systemd/systemd-hook ]; then
+    if [ ! -d /run/systemd/system ] && [ -x /usr/bin/systemd-tmpfiles ]; then
+      # A new or mounted system: /dev, /proc, /run and /sys are those of the
+      # one it is installed from.
+      /usr/bin/systemd-tmpfiles --create -E
+    elif [ -x /usr/lib/systemd/systemd-hook ]; then
       /usr/lib/systemd/systemd-hook tmpfiles
     elif [ -x /usr/bin/systemd-tmpfiles ]; then
       /usr/bin/systemd-tmpfiles --create

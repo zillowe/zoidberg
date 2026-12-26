@@ -12,6 +12,8 @@ metadata({
 	revision = "4",
 	debug = { sub_package = true },
 	description = "Checks and undeletes partitions, plus PhotoRec, a signature based file recovery tool",
+	long_description = "TestDisk brings back lost partitions and makes disks start again. PhotoRec recovers deleted pictures, documents and other files; QPhotoRec does so in a window.",
+	categories = { "system", "utilities" },
 	website = "https://www.cgsecurity.org/wiki/TestDisk",
 	git = "https://github.com/cgsecurity/testdisk",
 	license = "GPL-2.0-or-later",
@@ -72,8 +74,8 @@ dependencies({
 					"zoi:@core/util-linux",
 					"zoi:@core/zlib",
 					-- qphotorec (moc, rcc, lrelease)
-					"zoi:@main/kde/qt5-base:dev",
-					"zoi:@main/kde/qt5-tools",
+					"zoi:@main/kde/qt5/base:dev",
+					"zoi:@main/kde/qt5/tools",
 				},
 			},
 		},
@@ -103,7 +105,7 @@ dependencies({
 					"zoi:@core/progsreiserfs",
 					"zoi:@core/util-linux:libs",
 					"zoi:@core/zlib",
-					"zoi:@main/kde/qt5-base",
+					"zoi:@main/kde/qt5/base",
 				},
 			},
 		},
@@ -131,7 +133,7 @@ function build()
 	-- Differences: qphotorec, the Qt front end, is built (Arch Linux has no
 	-- Qt in the build; Fedora builds it, in its own qphotorec package, as
 	-- here). Release 7.2's configure only knows Qt 5, so it uses
-	-- main/kde/qt5-base. Also unlike Arch Linux, ReiserFS 3 is read through
+	-- main/kde/qt5/base. Also unlike Arch Linux, ReiserFS 3 is read through
 	-- libreiserfs (@core/progsreiserfs, --with-reiserfs; Gentoo's reiserfs
 	-- USE flag).
 	once.run("built", function()

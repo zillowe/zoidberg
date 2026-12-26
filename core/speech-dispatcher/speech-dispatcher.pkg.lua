@@ -23,7 +23,7 @@ metadata({
 	name = "speech-dispatcher",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "High-level device independent layer for speech synthesis interface",
 	website = "https://freebsoft.org/speechd",
@@ -151,6 +151,14 @@ dependencies({
 				},
 			},
 		},
+	},
+})
+
+-- The users' service; speech-dispatcherd.service is a system-wide server,
+-- which desktops do not use.
+service({
+	units = {
+		systemd = { "speech-dispatcher.socket" },
 	},
 })
 

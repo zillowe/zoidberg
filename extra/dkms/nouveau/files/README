@@ -1,0 +1,61 @@
+nouveau-dkms on Parlex Linux
+============================
+
+A modified nouveau driver for NVIDIA's Fermi cards (GeForce 400 and 500, and
+the GeForce 600 to 800 cards with a GF1xx chip, such as many GT 730). It can
+raise the clocks of the card, which the kernel's nouveau cannot do for them.
+https://github.com/Twilight0/nouveau-dkms
+
+It is experimental and comes from a small project, not from the kernel's
+developers. It is Linux 6.18's nouveau with the project's changes: fixes the
+kernel's own nouveau received since July 2026 are missing. It takes over every
+card nouveau drives, so do not install it for newer cards.
+
+Nothing is reclocked until you ask for it, but the driver starts the card
+differently from the kernel's. Remove the package if the computer freezes.
+
+Raising the clocks
+------------------
+
+    cat /sys/kernel/debug/dri/*/pstate            # the states: 03, 07, 0f
+    echo 0f | sudo tee /sys/kernel/debug/dri/0000:01:00.0/pstate
+
+This raises the core and shader clocks, and the voltage, until the next
+restart. The memory keeps its slow clock, and with it most of the card's
+speed, unless its reclocking is turned on too.
+
+Memory reclocking (off by default)
+----------------------------------
+
+It changes the memory's clock while the screen is being drawn from it. On an
+untested card it can corrupt the screen or freeze the computer, which can cost
+you unsaved work. It supports DDR3 only. In /etc/modprobe.d/nouveau.conf:
+
+    options nouveau config=NvFermiMemReclock=true
+
+Then `sudo zoi system boot regenerate`, and restart. To undo it for one start,
+add this to the kernel's command line in the boot menu:
+
+    nouveau.config=NvFermiMemReclock=false nouveau_clocks=off
+
+Leave NvFermiSynthClocks alone: it overclocks one model of laptop.
+
+At every start
+--------------
+
+nouveau-clocks.service sets a state 20 seconds after the desktop starts. Set
+the card and the state in /etc/nouveau-clocks.conf, once you know that the
+state is stable, and enable the service:
+
+    sudo systemctl enable nouveau-clocks.service
+
+It leaves other cards, and the kernel's own nouveau, alone.
+
+What it does not work with
+--------------------------
+
+- Secure Boot, lockdown=, and module.sig_enforce=1: the kernel refuses modules
+  that were not built with it. It then uses its own nouveau.
+- debugfs=off (Parlex's "kernel" hardening): the driver works, but there is no
+  pstate file, so the clocks cannot be set and the service fails.
+- NVIDIA's driver: @extra/nvidia-utils keeps nouveau from loading.

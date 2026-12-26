@@ -83,6 +83,9 @@ metadata({
 	-- Electron's and the npm packages' binaries stay as upstream ships them.
 	debug = { strip = false },
 	description = "Desktop GUI for coding agents",
+	screenshots = {
+		{ url = "https://raw.githubusercontent.com/pingdotgg/t3code/v" .. version .. "/apps/marketing/src/assets/app-desktop.webp", caption = "A project with a coding agent" },
+	},
 	website = "https://t3.codes",
 	git = "https://github.com/pingdotgg/t3code",
 	-- T3 Code is MIT, as is the Electron runtime it ships (with Chromium's

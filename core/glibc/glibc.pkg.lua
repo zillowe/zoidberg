@@ -19,7 +19,7 @@ metadata({
 	name = "glibc",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	-- The dynamic loader, libc and libthread_db keep their symbols and debug
 	-- info: valgrind needs the loader's symbols and gdb needs libthread_db's
 	-- to debug threads.
@@ -80,7 +80,9 @@ metadata({
 	-- suite and is not needed for the libraries (--enable-fortify-source
 	-- builds the fortified functions).
 	build_flags = {
-		cflags = { remove = { "-Wp,-D_FORTIFY_SOURCE=3" } },
+		-- Nor link-time optimisation, as Arch Linux (options=(!lto)).
+		cflags = { remove = { "-Wp,-D_FORTIFY_SOURCE=3", "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
 	},
 	-- Parlex builds no 32-bit (multilib) glibc (Arch Linux's lib32-glibc).
 	sub_packages = { "main", "locales" },
@@ -135,7 +137,7 @@ dependencies({
 		required = {
 			"zoi:@core/filesystem",
 			"zoi:@core/iana-etc",
-			"zoi:@core/linux-api-headers",
+			"zoi:@core/linux/api-headers",
 		},
 		sub_packages = {
 			locales = {
@@ -335,7 +337,7 @@ local skipped_tests = {
 -- fails on the build machine rather than in glibc.
 local known_test_failures = {
 	-- Compares glibc's pidfd constants with the kernel headers', and fails
-	-- when the headers (core/linux-api-headers, newer than glibc 2.44)
+	-- when the headers (core/linux/api-headers, newer than glibc 2.44)
 	-- define new ones. Rocky Linux allows it for the same reason.
 	{ "misc/tst-pidfd-consts", "kernel headers newer than glibc" },
 	-- The loader fails as they expect (status 127, "cannot open shared

@@ -4,7 +4,7 @@ metadata({
 	name = "filesystem",
 	repo = "core",
 	version = version,
-	revision = "9",
+	revision = "10",
 	description = "Base Parlex Linux files",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	license = "0BSD",
@@ -173,6 +173,10 @@ function package()
 		["etc/parlex-release"] = { "parlex-release", "0644", "root", "root" },
 		["usr/lib/os-release"] = { "os-release", "0644", "root", "root" },
 		["usr/lib/sysctl.d/15-parlex.conf"] = { "sysctl", "0644", "root", "root" },
+		["usr/lib/systemd/networkd.conf.d/15-parlex.conf"] = { "networkd.conf", "0644", "root", "root" },
+		["usr/lib/systemd/oomd.conf.d/10-parlex.conf"] = { "oomd.conf", "0644", "root", "root" },
+		["usr/lib/systemd/system/system.slice.d/10-parlex-oomd.conf"] = { "oomd-slice.conf", "0644", "root", "root" },
+		["usr/lib/systemd/user/slice.d/10-parlex-oomd.conf"] = { "oomd-slice.conf", "0644", "root", "root" },
 		["usr/lib/sysusers.d/parlex.conf"] = { "filesystem.sysusers", "0644", "root", "root" },
 		["usr/lib/tmpfiles.d/parlex.conf"] = { "filesystem.tmpfiles", "0644", "root", "root" },
 		["usr/lib/systemd/system-environment-generators/10-parlex"] = { "env-generator", "0755", "root", "root" },
@@ -244,12 +248,16 @@ function test()
 		cd "$PKGLUADIR/files"
 		for f in crypttab fstab group gshadow host.conf hosts issue ld.so.conf \
 			nsswitch.conf passwd profile resolv.conf securetty shadow shells \
-			subgid subuid parlex-release os-release locale.sh sysctl \
-			filesystem.sysusers filesystem.tmpfiles env-generator; do
+			subgid subuid parlex-release os-release locale.sh sysctl networkd.conf \
+			filesystem.sysusers filesystem.tmpfiles env-generator \
+			oomd.conf oomd-slice.conf; do
 			test -f "$f"
 		done
 		grep -q '^root:x:0:0:' passwd
 		grep -q '^ID=' os-release
+		# Every line a comment, empty or a setting: systemd-sysctl skips a
+		# malformed one with only a warning.
+		! grep -Evq '^(#.*|[a-z0-9_.]+ = [0-9]+)?$' sysctl
 	]],
 		{ check = true }
 	)

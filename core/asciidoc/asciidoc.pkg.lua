@@ -76,8 +76,8 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/autoconf",
-					"zoi:@core/docbook-xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xml",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/libxml2",
 					"zoi:@core/libxslt",
 					"zoi:@core/make",
@@ -94,7 +94,7 @@ dependencies({
 		sub_packages = {
 			main = {
 				required = {
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/libxslt",
 					"zoi:@core/python",
 				},

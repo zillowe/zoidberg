@@ -525,7 +525,7 @@ dependencies({
 					"zoi:@core/liburing",
 					"zoi:@core/libusb",
 					"zoi:@core/libxkbcommon",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/lzo",
 					"zoi:@core/make",
 					"zoi:@core/meson",
@@ -574,7 +574,7 @@ dependencies({
 					"zoi:@core/lvm2:device-mapper",
 					-- SPICE, virglrenderer, USB redirection and smartcards
 					"zoi:@main/libcacard:dev",
-					"zoi:@main/spice-protocol",
+					"zoi:@main/spice/protocol",
 					"zoi:@main/spice:dev",
 					"zoi:@main/usbredir:dev",
 					"zoi:@main/virglrenderer:dev",
@@ -638,6 +638,7 @@ function build()
 				--enable-oss \
 				--enable-pa \
 				--enable-attr \
+				--enable-virtfs \
 				--enable-brlapi \
 				--enable-bpf \
 				--enable-cap-ng \
@@ -843,6 +844,9 @@ function test(args)
 			"$q" -netdev help | grep -qx 'vde'
 			"$q" -netdev help | grep -qx 'af-xdp'
 			"$q" -machine help | grep -q '^q35'
+			# folders shared with machines: 9p, and virtiofs (@main/virtiofsd)
+			"$q" -device help | grep -q '"virtio-9p-pci"'
+			"$q" -device help | grep -q '"vhost-user-fs-pci"'
 			printf 'info status\nquit\n' | "$q" -M q35 -accel tcg -display none -nodefaults -S \
 				-monitor stdio -L "$ROOT/usr/share/qemu" -L /usr/share/qemu | grep -q 'VM status: paused'
 			"$ROOT/usr/bin/qemu-system-i386" --version | grep -F "$VER"

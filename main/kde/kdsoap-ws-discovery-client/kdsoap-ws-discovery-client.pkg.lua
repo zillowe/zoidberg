@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- signature, made with the key Arch Linux lists.
 local sha512 =
 	"485e0319d986743183e82dd3a7576f0fc473122867e5e820a57f63b2fa2fde0721d8a7ee30d4399c01b11b51634db452174841a887b6685db9ab33e310866dda"
--- Jonathan Esk-Riddell's key, the copy @main/kde/plasma-systemmonitor uses.
+-- Jonathan Esk-Riddell's key, the copy @main/kde/plasma/systemmonitor uses.
 local signing_keys = {
 	"E0A3EB202F8E57528E13E72FD7574483BB57B18D", -- Jonathan Esk-Riddell
 }
@@ -98,8 +98,8 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kdsoap:dev",
-					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/base:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},
@@ -111,14 +111,14 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/kde/kdsoap",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 			},
 			dev = {
 				required = {
 					"zoi:@main/kde/kdsoap-ws-discovery-client",
 					"zoi:@main/kde/kdsoap:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

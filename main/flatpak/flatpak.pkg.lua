@@ -12,7 +12,7 @@ local sha512 =
 
 -- Flatpak, as Arch Linux builds it: the system's bwrap (@core/bubblewrap)
 -- and xdg-dbus-proxy (@main/xdg-dbus-proxy) instead of the bundled copies,
--- no SELinux module, the system helper (polkit), dconf, libsystemd,
+-- no SELinux module (its helper runs unconfined), the system helper (polkit), dconf, libsystemd,
 -- parental controls (libmalcontent, @main/malcontent), zstd, seccomp, Xauth,
 -- the Wayland security-context protocol, the introspection data, the
 -- manual pages, the DocBook and gtk-doc documentation, and Arch Linux's
@@ -112,8 +112,8 @@ dependencies({
 					"zoi:@core/bubblewrap",
 					"zoi:@core/curl",
 					-- The manual pages and the DocBook manual.
-					"zoi:@core/docbook-xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xml",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/fuse3",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",

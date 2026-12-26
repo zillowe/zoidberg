@@ -23,7 +23,7 @@ metadata({
 	name = "cyrus-sasl",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "Cyrus Simple Authentication Service Layer (SASL) library",
 	website = "https://www.cyrusimap.org/sasl/",
@@ -131,6 +131,12 @@ dependencies({
 				},
 			},
 		},
+	},
+})
+
+service({
+	units = {
+		systemd = { "saslauthd.service" },
 	},
 })
 

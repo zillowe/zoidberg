@@ -1,0 +1,12 @@
+#!/usr/bin/bash
+# Writes USBGuard's rules from the USB devices plugged in now.
+set -euo pipefail
+new=$(mktemp /etc/usbguard/.rules.XXXXXX)
+trap 'rm -f "$new"' EXIT
+# Without -P, a keyboard without a serial number would only work in the port
+# it is in now.
+usbguard generate-policy -P >"$new"
+# A computer without USB gets a rule too, so this runs once.
+[ -s "$new" ] || echo '# No USB device was plugged in at the first start.' >"$new"
+chmod 600 "$new"
+mv -f "$new" /etc/usbguard/rules.conf

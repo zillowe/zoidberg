@@ -11,6 +11,12 @@ metadata({
 	revision = "2",
 	debug = { sub_package = true },
 	description = "A terminal multiplexer",
+	title = "Zellij",
+	long_description = "Splits a terminal into panes and tabs, keeps sessions running when the terminal is closed, and shows the keys that can be used at the bottom of the screen. Layouts and plugins adapt it to the work at hand.",
+	screenshots = {
+		{ url = "https://zellij.dev/img/panes-tabs.png", caption = "Panes and tabs" },
+	},
+	categories = { "develop", "utilities" },
 	website = "https://zellij.dev",
 	git = "https://github.com/zellij-org/zellij",
 	license = "MIT",

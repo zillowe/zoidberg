@@ -1,0 +1,81 @@
+# Programs that Parlex Linux has at other paths than Fedora, for
+# parlex-contexts.py, which adds those that only moved from /usr/libexec to
+# /usr/lib by itself. Without a label of its own, a service would not run
+# in its domain.
+
+# OpenSSH's processes: /usr/libexec/openssh on Fedora.
+/usr/lib/ssh(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/ssh/ssh-keysign	--	system_u:object_r:ssh_keysign_exec_t:s0
+/usr/lib/ssh/ssh-pkcs11-helper	--	system_u:object_r:ssh_agent_exec_t:s0
+/usr/lib/ssh/ssh-sk-helper	--	system_u:object_r:ssh_agent_exec_t:s0
+/usr/lib/ssh/sshd-auth	--	system_u:object_r:sshd_auth_exec_t:s0
+/usr/lib/ssh/sshd-session	--	system_u:object_r:sshd_session_exec_t:s0
+
+/usr/lib/dbus-daemon-launch-helper	--	system_u:object_r:dbusd_exec_t:s0
+/usr/lib/dhcpcd/dhcpcd-run-hooks	--	system_u:object_r:dhcpc_hook_exec_t:s0
+/usr/lib/iwd/iwd	--	system_u:object_r:NetworkManager_exec_t:s0
+
+# SSSD: one directory deeper than on Fedora.
+/usr/lib/sssd/sssd/sssd_autofs	--	system_u:object_r:sssd_exec_t:s0
+/usr/lib/sssd/sssd/sssd_ifp	--	system_u:object_r:sssd_exec_t:s0
+/usr/lib/sssd/sssd/sssd_kcm	--	system_u:object_r:sssd_exec_t:s0
+/usr/lib/sssd/sssd/sssd_nss	--	system_u:object_r:sssd_exec_t:s0
+/usr/lib/sssd/sssd/sssd_pac	--	system_u:object_r:sssd_exec_t:s0
+/usr/lib/sssd/sssd/sssd_pam	--	system_u:object_r:sssd_exec_t:s0
+/usr/lib/sssd/sssd/sssd_ssh	--	system_u:object_r:sssd_exec_t:s0
+/usr/lib/sssd/sssd/sssd_sudo	--	system_u:object_r:sssd_exec_t:s0
+/usr/lib/sssd/sssd/selinux_child	--	system_u:object_r:sssd_selinux_manager_exec_t:s0
+
+# QEMU's modules and helpers: /usr/libexec/qemu.* is QEMU itself on Fedora,
+# which has the modules in /usr/lib64/qemu.
+/usr/lib/qemu(/.*)?	system_u:object_r:lib_t:s0
+/usr/lib/qemu/qemu-bridge-helper	--	system_u:object_r:virt_bridgehelper_exec_t:s0
+/usr/lib/qemu/vhost-user-gpu	--	system_u:object_r:bin_t:s0
+
+# Shared folders (@main/virtiofsd).
+/usr/lib/virtiofsd	--	system_u:object_r:bin_t:s0
+
+# libvirt's helpers. (virtqemud and the other daemons are in /usr/bin.)
+/usr/lib/libvirt-guests\.sh	--	system_u:object_r:bin_t:s0
+/usr/lib/libvirt-ssh-proxy	--	system_u:object_r:bin_t:s0
+/usr/lib/libvirt_(iohelper|leaseshelper|parthelper)	--	system_u:object_r:bin_t:s0
+
+# Zoi, as DNF and PackageKit. What it installs into its store runs from
+# there as from /usr: a service could not start a program labelled as data.
+/usr/bin/zoi	--	system_u:object_r:rpm_exec_t:s0
+/usr/bin/zoid	--	system_u:object_r:rpm_exec_t:s0
+/var/cache/zoi(/.*)?	system_u:object_r:rpm_var_cache_t:s0
+/var/lib/zoi(/.*)?	system_u:object_r:rpm_var_lib_t:s0
+/var/lib/zoi/pkgs/store(/.*)?	system_u:object_r:usr_t:s0
+/var/lib/zoi/pkgs/store/[^/]+/[^/]+/(bin|sbin|libexec)(/.*)?	system_u:object_r:bin_t:s0
+/var/lib/zoi/pkgs/store/[^/]+/[^/]+/lib(32|64)?(/.*)?	system_u:object_r:lib_t:s0
+
+# Private keys that no service needs (files/parlex.cil has the type).
+/etc/zoi/secure-boot(/.*)?	system_u:object_r:parlex_secret_t:s0
+/var/lib/sbctl/keys(/.*)?	system_u:object_r:parlex_secret_t:s0
+/var/lib/zoi/state/master\.key	--	system_u:object_r:parlex_secret_t:s0
+/var/lib/zoi/secure-boot(/.*)?	system_u:object_r:parlex_secret_t:s0
+
+# A snapshot is a whole system with its own labels, which it needs after a
+# rollback. Fedora labels all of it as snapper's data.
+/\.snapshots/[0-9]+/snapshot(/.*)?	<<none>>
+
+# Programs that others start. (Fedora labels all of /usr/libexec bin_t.)
+/usr/lib/[^/]+-(agent|daemon|helper|service|server|worker)	--	system_u:object_r:bin_t:s0
+/usr/lib/7zip/7z[ar]?	--	system_u:object_r:bin_t:s0
+/usr/lib/cloud-init(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/e2fsprogs(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/gio-launch-desktop	--	system_u:object_r:bin_t:s0
+/usr/lib/gvfsd?[^/.]*	--	system_u:object_r:bin_t:s0
+/usr/lib/git-core(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/kf6/[^/]+	--	system_u:object_r:bin_t:s0
+/usr/lib/man-db/(globbing|manconv|zsoelim)	--	system_u:object_r:bin_t:s0
+/usr/lib/os-prober/newns	--	system_u:object_r:bin_t:s0
+/usr/lib/(linux-boot-probes|os-probes)(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/p11-kit(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/parlex(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/podman(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/resolvconf(/.*)?	system_u:object_r:bin_t:s0
+/usr/lib/sssd/sssd/[^/.]+	--	system_u:object_r:bin_t:s0
+/usr/lib/xdg-(desktop|document|permission)-[^/]+	--	system_u:object_r:bin_t:s0
+/usr/lib/xfsprogs(/.*)?	system_u:object_r:bin_t:s0

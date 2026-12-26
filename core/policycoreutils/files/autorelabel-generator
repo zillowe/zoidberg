@@ -1,0 +1,9 @@
+#!/usr/bin/bash
+# Starts selinux-autorelabel.target instead of the usual target when every
+# file has to be labelled (systemd.generator(7)).
+early=${2:-/tmp}
+
+[ -e /sys/fs/selinux/enforce ] || exit 0
+if [ -f /.autorelabel ] || grep -qw autorelabel /proc/cmdline; then
+	ln -sf /usr/lib/systemd/system/selinux-autorelabel.target "$early/default.target"
+fi

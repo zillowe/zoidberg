@@ -86,6 +86,8 @@ metadata({
 	-- Electron's binaries stay as upstream ships them.
 	debug = { strip = false },
 	description = "Free and open source instant messaging and VoIP app for friends, groups and communities",
+	long_description = "Messages, voice and video calls for friends, groups and communities. Fluxer is free and open source.",
+	categories = { "internet" },
 	website = "https://fluxer.app",
 	git = "https://github.com/fluxerapp/fluxer",
 	-- Fluxer is AGPL-3.0-or-later; the Electron runtime it ships is MIT,

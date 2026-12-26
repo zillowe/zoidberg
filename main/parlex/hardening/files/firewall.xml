@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The strict default zone of @main/parlex/hardening:firewall: other computers
+  cannot connect to this one, and it does not answer pings.
+-->
+<zone>
+  <short>Parlex Strict</short>
+  <description>All unsolicited incoming connections are rejected, and pings are not answered. Outgoing connections are allowed.</description>
+  <service name="dhcpv6-client"/>
+  <icmp-block name="echo-request"/>
+</zone>

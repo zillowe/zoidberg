@@ -8,7 +8,7 @@ local sha256 = "4b1c49f0fec133a7ff229561b807d9990b14b73432839d65730b1e10f311bb27
 -- Linux builds it: xl2tpd, xl2tpd-control and pfc (the pcap filter
 -- compiler, with libpcap), plus Arch's client and server example
 -- configurations, pppd options file, systemd unit and tmpfiles file
--- (files/). NetworkManager's L2TP plugin (@main/networkmanager-l2tp) runs
+-- (files/). NetworkManager's L2TP plugin (@core/networkmanager/l2tp) runs
 -- it. Upstream has no test suite.
 
 metadata({

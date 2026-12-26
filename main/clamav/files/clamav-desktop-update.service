@@ -1,0 +1,48 @@
+[Unit]
+Description=Update the virus signatures for the daily scan
+Documentation=man:freshclam(1) file:/etc/clamav/desktop-scan.conf
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Not over metered connections, nor beside clamav-freshclam.service.
+ExecCondition=/usr/bin/python3 -I /usr/lib/clamav/desktop-scan update-wanted
+ExecStart=/usr/bin/freshclam --stdout
+TimeoutStartSec=1h
+
+Nice=19
+CPUSchedulingPolicy=idle
+CPUWeight=idle
+IOSchedulingClass=idle
+IOWeight=10
+# It loads new signatures once to test them.
+MemoryHigh=2G
+MemoryMax=2500M
+OOMScoreAdjust=900
+
+User=clamav
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ReadWritePaths=/var/lib/clamav /var/log/clamav
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+ProtectProc=invisible
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM

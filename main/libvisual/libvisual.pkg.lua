@@ -13,7 +13,7 @@ local sha512 =
 -- regenerated autotools, with Fedora's patches (patches/: the library
 -- honours LDFLAGS, and C99 prototypes upstream merged on its 0.4 branch),
 -- the translations and lv-tool, which shows a visualisation in an SDL 1.2
--- window (@main/sdl12-compat). @main/gst-plugins-base builds its libvisual
+-- window (@main/sdl12-compat). @main/gstreamer/gst-plugins-base builds its libvisual
 -- element on it, as Fedora's does. The 0.4 visualisation plugins
 -- (libvisual-plugins) are not packaged: no maintained distribution ships
 -- them any more. Split:

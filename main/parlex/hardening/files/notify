@@ -1,0 +1,153 @@
+#!/usr/bin/python3
+"""Desktop notifications for security events in the journal.
+
+What programs are refused (AppArmor, SELinux, blocked outgoing connections),
+new USB devices that USBGuard blocks, services that fail, changes to the
+security log, another user's files opened with administrator rights, and
+what parlex-checkup finds. Part of @main/parlex/hardening:notify.
+"""
+
+import html
+import json
+import re
+import subprocess
+import sys
+import time
+
+# The same notification is not shown again for this long (seconds).
+QUIET = 600
+# At most this many notifications a minute, whatever happens.
+PER_MINUTE = 6
+
+UNIT_FAILED = "d9b373ed55a64feb8242e02dbe79a49c"
+MATCHES = [
+    "_TRANSPORT=kernel",
+    "+",
+    "_TRANSPORT=audit",
+    "+",
+    f"MESSAGE_ID={UNIT_FAILED}",
+    "+",
+    "SYSLOG_IDENTIFIER=parlex-checkup",
+    "_UID=0",
+]
+AUDIT_KEYS = {
+    "parlex-log": "The security log or its settings were touched",
+    "parlex-home": "Administrator rights were used on another user's files",
+}
+
+
+def text(record, name):
+    """A field as text: journalctl gives odd bytes as a list of numbers."""
+    value = record.get(name)
+    if isinstance(value, list):
+        if value and isinstance(value[0], str):
+            return value[0]
+        try:
+            return bytes(value).decode(errors="replace")
+        except (TypeError, ValueError):
+            return ""
+    return value if isinstance(value, str) else ""
+
+
+def pairs(message):
+    """The key=value pairs of a kernel or audit message."""
+    found = re.findall(r'([\w-]+)=("[^"]*"|\S*)', message)
+    return {key: value.strip('"') for key, value in found}
+
+
+def describe(record):
+    """(title, body, urgency) of an event to show, or None."""
+    message = text(record, "MESSAGE")
+    if text(record, "SYSLOG_IDENTIFIER") == "parlex-checkup":
+        if text(record, "PRIORITY") not in ("0", "1", "2", "3", "4"):
+            return None
+        return "Security check", message, "normal"
+    if text(record, "MESSAGE_ID") == UNIT_FAILED:
+        # Only systemd's word counts: any program can log this.
+        if text(record, "_COMM") != "systemd":
+            return None
+        unit = text(record, "UNIT") or text(record, "USER_UNIT")
+        return "A service failed", unit, "normal"
+    if text(record, "_TRANSPORT") not in ("kernel", "audit"):
+        return None
+
+    fields = pairs(message)
+    if message.startswith("parlex-outgoing blocked:"):
+        where = f"{fields.get('DST', '?')} port {fields.get('DPT', '?')}"
+        # Multicast and broadcast: programs looking around the network.
+        if re.match(r"(22[4-9]|23\d)\.|255\.|.*\.255 |ff", where):
+            return None
+        return "Outgoing connection blocked", where, "low"
+    if fields.get("apparmor") == "DENIED":
+        what = fields.get("operation", "")
+        name = fields.get("name", "")
+        who = fields.get("profile", "a program")
+        return "AppArmor refused a program", f"{who}: {what} {name}", "low"
+    if "avc:" in message and "denied" in message:
+        what = " ".join(re.findall(r"\{ (.*?) \}", message))
+        who = fields.get("comm", "a program")
+        name = fields.get("path") or fields.get("name", "")
+        return "SELinux refused a program", f"{who}: {what} {name}", "low"
+    if "Device is not authorized for usage" in message:
+        return (
+            "USB device blocked",
+            "Allow it with usbguard allow-device, if it is yours",
+            "normal",
+        )
+    title = AUDIT_KEYS.get(fields.get("key", ""))
+    if title:
+        return title, fields.get("exe", ""), "critical"
+    return None
+
+
+def events():
+    """The journal's new entries."""
+    command = ["journalctl", "--follow", "--lines=0", "--output=json"]
+    with subprocess.Popen(
+        [*command, *MATCHES], stdout=subprocess.PIPE
+    ) as journal:
+        for line in journal.stdout:
+            try:
+                record = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(record, dict):
+                yield record
+        return journal.wait()
+
+
+def main():
+    """Shows events until the journal ends."""
+    shown = {}
+    recent = []
+    for record in events():
+        event = describe(record)
+        if event is None:
+            continue
+        now = time.monotonic()
+        shown = {e: t for e, t in shown.items() if now - t < QUIET}
+        recent = [t for t in recent if now - t < 60]
+        if event in shown or len(recent) >= PER_MINUTE:
+            continue
+        shown[event] = now
+        recent.append(now)
+        title, body, urgency = event
+        subprocess.run(
+            [
+                "notify-send",
+                "--app-name=Security",
+                "--icon=security-medium",
+                f"--urgency={urgency}",
+                "--",
+                title,
+                # Text from programs, not markup.
+                html.escape(body[:500]),
+            ],
+            check=False,
+            timeout=30,
+        )
+    sys.exit("journalctl ended")
+
+
+if __name__ == "__main__":
+    main()

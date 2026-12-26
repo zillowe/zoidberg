@@ -1,0 +1,4 @@
+# Upstream releases (published on crates.io, which the recipe builds).
+[mdevctl]
+source = "cratesio"
+cratesio = "mdevctl"

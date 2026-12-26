@@ -11,7 +11,7 @@ local sha512 =
 
 -- As Arch Linux builds it: QtKeychain for Qt 6, storing passwords through
 -- the Secret Service (libsecret, loaded at run time) or KWallet over
--- D-Bus, with its translations (lrelease from @main/kde/qt6-tools).
+-- D-Bus, with its translations (lrelease from @main/kde/qt6/tools).
 --   main: libqt6keychain and the translations
 --   dev:  the headers, .so link, CMake package and qmake module file
 
@@ -77,8 +77,8 @@ dependencies({
 					"zoi:@core/libsecret",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
-					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/base:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},
@@ -93,12 +93,12 @@ dependencies({
 					"zoi:@core/glibc",
 					-- loaded at run time for the Secret Service
 					"zoi:@core/libsecret",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qtkeychain-qt6",
 				},
 			},

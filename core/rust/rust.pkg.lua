@@ -34,7 +34,12 @@ metadata({
 	-- by default): installing an archive reads it from here.
 	version = version,
 	versions = { stable = stable_version, nightly = nightly_version },
-	revision = "3",
+	revision = "4",
+	-- No link-time optimisation, as Arch Linux (options=(!lto)).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	description = "Systems programming language focused on safety, speed and concurrency",
 	website = "https://www.rust-lang.org/",
 	git = "https://github.com/rust-lang/rust",

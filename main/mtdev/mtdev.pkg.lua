@@ -54,7 +54,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gcc",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 				},
 			},

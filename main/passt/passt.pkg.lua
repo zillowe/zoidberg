@@ -11,7 +11,8 @@ local sha512 =
 -- Makefile picks them from the compiler's target, so other architectures
 -- build without them). Rootless podman connects its containers with pasta.
 -- Parlex confines them with upstream's AppArmor profiles (as Debian
--- installs them); the SELinux policy is left out (Parlex uses AppArmor).
+-- installs them); the SELinux policy is left out, so with
+-- SELinux they run in the domain of what starts them.
 
 metadata({
 	name = "passt",

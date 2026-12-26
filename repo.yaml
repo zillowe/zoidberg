@@ -2,6 +2,16 @@ name: Zoidberg
 description: Official Zoi packages repository
 handle: zoidberg
 advisory_prefix: ZSA
+# Link-time optimisation for everything GCC builds, as Fedora: static
+# libraries keep ordinary code beside the LTO data, so they link without it
+# too. A recipe it breaks removes these flags with its own build_flags.
+build_flags:
+  platforms:
+    linux:
+      cflags:
+        append: -flto=auto -ffat-lto-objects
+      ldflags:
+        append: -flto=auto
 git:
   - type: main
     url: https://gitlab.com/zillowe/zillwen/zusty/zoidberg.git

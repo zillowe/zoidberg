@@ -20,7 +20,7 @@ local sha512 =
 -- serially, as Arch Linux and Fedora build it (upstream's makefiles race).
 -- Upstream's tests are not run (Arch Linux does not run them either):
 -- test() synthesizes speech with the staged command. Qt's Flite speech
--- engine (@main/kde/qt6-speech:flite) uses it.
+-- engine (@main/kde/qt6/speech:flite) uses it.
 --   main: the libraries and the flite commands
 --   dev:  the headers and the .so links
 

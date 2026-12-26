@@ -10,17 +10,17 @@ local sha512 =
 
 -- iodine, which tunnels IPv4 through DNS (the iodine client and the
 -- iodined server), built with Meson as Arch Linux builds it: zlib,
--- libcap-ng capability checks and systemd socket activation, without
--- SELinux; plus Arch's iodined service, its /etc/conf.d/iodined settings
+-- libcap-ng capability checks, systemd socket activation and SELinux
+-- (Fedora); plus Arch's iodined service, its /etc/conf.d/iodined settings
 -- (files/) and upstream's iodined.socket. Upstream's tests (check) run in
--- test(). NetworkManager's iodine plugin (@main/networkmanager-iodine)
+-- test(). NetworkManager's iodine plugin (@core/networkmanager/iodine)
 -- runs the client.
 
 metadata({
 	name = "iodine",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Tunnel IPv4 data through a DNS server",
 	website = "https://code.kryo.se/iodine/",
@@ -69,6 +69,7 @@ dependencies({
 					"zoi:@core/check",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap-ng",
+					"zoi:@core/libselinux",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
@@ -82,9 +83,16 @@ dependencies({
 		required = {
 			"zoi:@core/glibc",
 			"zoi:@core/libcap-ng",
+			"zoi:@core/libselinux",
 			"zoi:@core/systemd:libs",
 			"zoi:@core/zlib",
 		},
+	},
+})
+
+service({
+	units = {
+		systemd = { "iodined.service" },
 	},
 })
 
@@ -92,7 +100,7 @@ local src = "iodine-" .. version
 
 function build()
 	once.run("built", function()
-		meson.setup(src, "build", { "-Dselinux=disabled" })
+		meson.setup(src, "build", { "-Dselinux=enabled" })
 		meson.compile("build")
 	end)
 end

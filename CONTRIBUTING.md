@@ -85,6 +85,8 @@ See existing examples:
 - [`@zillowe/zbsdiff`](./zillowe/zbsdiff/nvchecker.toml) (GitLab)
 - [`@zillowe/hello`](./zillowe/hello/nvchecker.toml) (GitHub)
 
+New versions are listed in the "Packages Dashboard" issue. While updates are switched on (the CI/CD variable `UPDATES`), a maintainer can tick a version there to get a merge request with it. Without a tick nothing is opened. If the merge request can't be made, the reason appears next to the entry. A maintainer reviews and merges every update. Groups that are updated together, and packages updated by hand only, are in [`scripts/updates/updates.toml`](./scripts/updates/updates.toml).
+
 ### 4. Submitting
 
 Create a Merge Request on [GitLab](https://gitlab.com/zillowe/zillwen/zusty/zoidberg/-/merge_requests). Issues for package requests can also be opened on any of the [Zoidberg mirrors](./README.md#mirrors).
@@ -102,6 +104,23 @@ CI compares every build with the previous one (`zoi package abi-diff`). When a l
 
 1. Publish the library on purpose: put `[abi-break]` in the message of the commit that changes its recipe, or run a pipeline on `main` with `ALLOW_ABI_BREAK=1` and `CHANGED_SINCE` set to the commit before your push.
 2. In the next push, bump the `revision` of every listed dependent, so it is rebuilt against the new library.
+
+### 6. Applications in Software Centers
+
+The Software Center, Discover and GNOME Software show an application from the MetaInfo file (`/usr/share/metainfo`) and desktop entry it installs. Install upstream's when it has them. For what is missing, set `title`, `long_description`, `icon`, `screenshots` and `categories` in `metadata()` (see [Creating Packages](/docs/zds/zoi/creating-packages)); no revision bump is needed for these.
+
+- An application with a desktop entry but no MetaInfo needs none of its own: `scripts/appstream-catalog.py` makes it from the entry and the recipe.
+- Take screenshots from upstream's own site or repository, at a tag or commit when possible, and look at them first. Without a good one, set none.
+- A desktop entry that is not an application (a helper or demo) goes into `HELPERS` in that script; what to show of a package with several goes into `APPLICATIONS`.
+
+The CI job `appstream-catalog` ends with a list of the applications that still lack something.
+
+### 7. Moving or Renaming a Package
+
+A package that moves to another repository, is renamed or is merged into another one needs an entry for its old ID in the new recipe, up to the last version published under it: `replaces = { "@core/old-name<=1.2.3" }`, or `sub_replaces` if it becomes a sub-package. Without it, installed copies stay on their last build. A package without a successor goes into `obsolete.yaml`.
+
+- `python3 -I scripts/check-moved.py` names what is missing, compared with `origin/main`. CI runs it too, as a warning.
+- For Zoi a move is a first install of the new package, followed by the removal of the old one: `post_install` runs again, and then the old recipe's `pre_remove` and `post_remove`. Make sure the new hooks keep what the user has chosen, and that the old ones don't undo what the new ones did (see `core/docbook/xml` and `main/parlex/desktop`).
 
 ## Reporting Security Vulnerabilities
 

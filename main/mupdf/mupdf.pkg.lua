@@ -33,6 +33,8 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Lightweight PDF, XPS and E-book viewer and toolkit",
+	long_description = "Opens PDF, XPS, EPUB and other e-books quickly, in a window with no more than the page. Its tools convert, repair and inspect such files.",
+	categories = { "office" },
 	website = "https://mupdf.com/",
 	git = "https://github.com/ArtifexSoftware/mupdf",
 	license = "AGPL-3.0-or-later",

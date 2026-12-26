@@ -26,7 +26,7 @@ metadata({
 	name = "chrony",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Lightweight NTP client and server",
 	website = "https://chrony-project.org",
@@ -96,6 +96,12 @@ dependencies({
 			"zoi:@core/nettle",
 			"zoi:@core/systemd",
 		},
+	},
+})
+
+service({
+	units = {
+		systemd = { "chronyd.service" },
 	},
 })
 

@@ -98,7 +98,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					-- dot, for the documentation's graphs.
 					"zoi:@main/graphviz",
-					"zoi:@main/gst-plugins-base:dev",
+					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/gupnp-igd:dev",
 				},
@@ -119,7 +119,7 @@ dependencies({
 				required = {
 					"zoi:@core/glib2",
 					"zoi:@core/glibc",
-					"zoi:@main/gst-plugins-base:libs",
+					"zoi:@main/gstreamer/gst-plugins-base:libs",
 					"zoi:@main/gstreamer",
 					"zoi:@main/libnice",
 				},

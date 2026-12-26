@@ -18,7 +18,7 @@ metadata({
 	name = "nfs-utils",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Support programs for Network File Systems",
 	website = "https://linux-nfs.org/",
@@ -182,6 +182,13 @@ dependencies({
 				},
 			},
 		},
+	},
+})
+
+-- The server; mounting NFS shares needs no service enabled.
+service({
+	units = {
+		systemd = { "nfs-server.service" },
 	},
 })
 

@@ -1,0 +1,5 @@
+# Upstream releases (the download directory).
+[libvirt-glib]
+source = "regex"
+url = "https://download.libvirt.org/glib/"
+regex = 'libvirt-glib-(\d+\.\d+\.\d+)\.tar\.xz"'

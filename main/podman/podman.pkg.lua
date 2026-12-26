@@ -31,7 +31,7 @@ metadata({
 	name = "podman",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Tool and library for running OCI-based containers in pods",
 	website = "https://podman.io/",
@@ -146,6 +146,13 @@ dependencies({
 				},
 			},
 		},
+	},
+})
+
+-- The API socket, both of the system and of the users.
+service({
+	units = {
+		systemd = { "podman.socket" },
 	},
 })
 

@@ -1,0 +1,22 @@
+# Drivers that few computers need and that had many security holes are not
+# loaded (@main/parlex/hardening:kernel). To allow one again, copy this file
+# to /etc/modprobe.d under the same name and delete its line there.
+
+# Network protocols for clusters and telephone networks. A program could
+# otherwise make the kernel load them.
+install sctp /usr/bin/false
+install rds /usr/bin/false
+install tipc /usr/bin/false
+install n_hdlc /usr/bin/false
+install atm /usr/bin/false
+install can /usr/bin/false
+
+# File systems of old or embedded devices, which a USB stick can carry.
+install cramfs /usr/bin/false
+install jffs2 /usr/bin/false
+install hfs /usr/bin/false
+install hfsplus /usr/bin/false
+
+# FireWire, whose devices can read the computer's memory.
+install firewire_core /usr/bin/false
+install firewire_ohci /usr/bin/false

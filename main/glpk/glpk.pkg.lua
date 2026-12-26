@@ -17,7 +17,7 @@ local sha512 =
 -- regenerates the build system after it; the patch touches only C code, so
 -- the shipped configure is used. Upstream bundles AMD, COLAMD, zlib and
 -- MiniSat and has no option to use system copies (Fedora patches them out;
--- Arch Linux keeps them). COIN-OR's CoinUtils (@main/coin-or-coinutils)
+-- Arch Linux keeps them). COIN-OR's CoinUtils (@main/coin-or/coinutils)
 -- reads GMPL models with it. Upstream's make check solves its example
 -- models with glpsol.
 --   main: libglpk and glpsol

@@ -77,7 +77,12 @@ metadata({
 	name = "webkitgtk",
 	repo = "main/gnome",
 	version = version,
-	revision = "1",
+	revision = "2",
+	-- No link-time optimisation: the link needs more memory than CI has.
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "Web content engine for GTK",
 	website = "https://webkitgtk.org/",
@@ -185,8 +190,8 @@ local common_runtime = {
 	"zoi:@main/fonts/ttf-dejavu",
 	"zoi:@main/gdk-pixbuf2",
 	"zoi:@main/gnome/libmanette",
-	"zoi:@main/gst-plugins-bad:libs",
-	"zoi:@main/gst-plugins-base:libs",
+	"zoi:@main/gstreamer/gst-plugins-bad:libs",
+	"zoi:@main/gstreamer/gst-plugins-base:libs",
 	"zoi:@main/gstreamer",
 	"zoi:@main/hyphen",
 	"zoi:@main/libavif",
@@ -202,9 +207,9 @@ local common_runtime = {
 -- Arch Linux's optdepends of both.
 local common_optional = {
 	"zoi:@main/geoclue: geolocation",
-	"zoi:@main/gst-libav: more media decoding (FFmpeg)",
-	"zoi:@main/gst-plugins-bad: media decoding, WebRTC",
-	"zoi:@main/gst-plugins-good: media decoding, WebRTC",
+	"zoi:@main/gstreamer/gst-libav: more media decoding (FFmpeg)",
+	"zoi:@main/gstreamer/gst-plugins-bad: media decoding, WebRTC",
+	"zoi:@main/gstreamer/gst-plugins-good: media decoding, WebRTC",
 }
 
 --- The common runtime dependencies and `extra`.
@@ -279,9 +284,9 @@ dependencies({
 					"zoi:@main/gnome/gtk3:dev",
 					"zoi:@main/gnome/gtk4:dev",
 					"zoi:@main/gnome/libmanette:dev",
-					"zoi:@main/gst-plugins-bad",
-					"zoi:@main/gst-plugins-bad:dev",
-					"zoi:@main/gst-plugins-base:dev",
+					"zoi:@main/gstreamer/gst-plugins-bad",
+					"zoi:@main/gstreamer/gst-plugins-bad:dev",
+					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/hyphen",
 					"zoi:@main/libavif:dev",

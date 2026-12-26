@@ -8,7 +8,7 @@ metadata({
 	name = "fastfetch",
 	repo = "extra",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "A feature-rich and performance oriented neofetch like system information tool",
 	website = "https://github.com/fastfetch-cli/fastfetch",
@@ -53,6 +53,7 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					-- Generates the full man page and minifies help.json.
 					"zoi:@core/python",
@@ -121,6 +122,18 @@ local opts = {
 	check = true,
 	env = { VER = version },
 }
+
+-- The Packages module also counts Zoi's packages, as zoi-system and zoi-user
+-- (patches/0001; not upstream yet).
+function prepare()
+	cmd(
+		[[
+		cd "fastfetch-$VER"
+		patch -Np1 -i "$PKGLUADIR/patches/0001-packages-count-Zoi-s-packages.patch"
+	]],
+		opts
+	)
+end
 
 function build()
 	-- Options follow Arch Linux's PKGBUILD, with the system yyjson
@@ -214,6 +227,13 @@ function test()
 		for f in wayland xcb-randr xrandr drm gio dbus zlib sqlite3 libelf imagemagick7 chafa; do
 			echo "$features" | grep -qx "$f"
 		done
+		# A user's Zoi store with one package in it.
+		mkdir -p zoi-test/zoi/pkgs/store/0-hello/1-1
+		touch zoi-test/zoi/pkgs/store/0-hello/1-1/manifest.json
+		ln -s 1-1 zoi-test/zoi/pkgs/store/0-hello/latest
+		XDG_DATA_HOME="$PWD/zoi-test" "$F" --config none --logo none -s packages --format json |
+			grep -q '"zoiUser": 1'
+		rm -rf zoi-test
 	]],
 		opts
 	)

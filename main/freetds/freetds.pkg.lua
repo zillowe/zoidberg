@@ -15,7 +15,7 @@ local sha256 = "503b357ccc3fd7ed1531c0b658f92d248e54906098eeab6f3f231adab1c232d5
 -- /etc/freetds; libtool links with --as-needed. Static libraries are not
 -- built (Arch Linux removes them). Upstream's tests need a database
 -- server: test() checks the staged tools' compile-time settings instead.
--- Qt 5's TDS SQL driver (@main/kde/qt5-base:tds) links db-lib.
+-- Qt 5's TDS SQL driver (@main/kde/qt5/base:tds) links db-lib.
 --   main: the libraries, the ODBC driver, the tools, configuration and
 --         manual pages
 --   dev:  the headers and the .so links

@@ -23,7 +23,7 @@ local signing_keys = { "F554A3687412CFFEBDEFE0A312F5F7B42F2B01E7" }
 -- /usr/share/openvpn. The release tarball carries the prebuilt manual
 -- page (Arch's git build makes it with docutils). Upstream's unit tests
 -- run in test(). NetworkManager's OpenVPN plugin
--- (@main/networkmanager-openvpn) drives it.
+-- (@core/networkmanager/openvpn) drives it.
 
 metadata({
 	name = "openvpn",

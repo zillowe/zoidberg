@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-dkimpy]
+source = "pypi"
+pypi = "dkimpy"

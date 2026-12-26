@@ -16,7 +16,7 @@ local major = version:match("^(%d+)")
 -- gnome-autoar, cloud provider accounts (libcloudproviders), portals
 -- (libportal), the file chooser GNOME's portal backend uses, the
 -- extension interface libnautilus-extension with its introspection data
--- and the API reference (gi-docgen). No SELinux (ZoiOS uses AppArmor).
+-- and the API reference (gi-docgen). SELinux as Fedora.
 -- Upstream's tests (the headless set, without the Tracker ones that cannot
 -- set up their inner sandbox) run under a headless Weston, as Arch Linux's
 -- check(); test() also checks the staged files.
@@ -32,7 +32,7 @@ metadata({
 	name = "nautilus",
 	repo = "main/gnome",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Default file manager for GNOME",
 	website = "https://apps.gnome.org/Nautilus/",
@@ -107,6 +107,7 @@ dependencies({
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/icu",
+					"zoi:@core/libselinux",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
@@ -126,7 +127,7 @@ dependencies({
 					"zoi:@main/gnome/libcloudproviders:dev",
 					"zoi:@main/gnome/tinysparql:dev",
 					"zoi:@main/graphene:dev",
-					"zoi:@main/gst-plugins-base:dev",
+					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/libportal:dev",
 					"zoi:@main/pango:dev",
@@ -143,6 +144,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/hicolor-icon-theme",
 					"zoi:@core/icu",
+					"zoi:@core/libselinux",
 					"zoi:@core/wayland",
 					"zoi:@core/xorg/libx11",
 					"zoi:@main/cairo",
@@ -162,7 +164,7 @@ dependencies({
 					"zoi:@main/gnome/tinysparql",
 					"zoi:@main/gnome/xdg-user-dirs-gtk",
 					"zoi:@main/graphene",
-					"zoi:@main/gst-plugins-base:libs",
+					"zoi:@main/gstreamer/gst-plugins-base:libs",
 					"zoi:@main/gstreamer",
 					"zoi:@main/libportal",
 					"zoi:@main/libportal:gtk4",
@@ -211,7 +213,7 @@ function build()
 	once.run("built", function()
 		meson.setup(src, "build", {
 			"-Ddocs=true",
-			"-Dselinux=disabled",
+			"-Dselinux=enabled",
 			"-Dtests=headless",
 		})
 		meson.compile("build")

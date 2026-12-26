@@ -9,7 +9,7 @@ metadata({
 	name = "logrotate",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Rotates system logs automatically",
 	website = "https://github.com/logrotate/logrotate",
@@ -61,6 +61,7 @@ dependencies({
 					"zoi:@core/acl:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/gzip",
+					"zoi:@core/libselinux",
 					"zoi:@core/make",
 					"zoi:@core/popt",
 				},
@@ -72,6 +73,7 @@ dependencies({
 			"zoi:@core/acl:libs",
 			"zoi:@core/glibc",
 			"zoi:@core/gzip",
+			"zoi:@core/libselinux",
 			"zoi:@core/popt",
 		},
 	},
@@ -108,7 +110,8 @@ function build()
 				--with-compress-command=/usr/bin/gzip \
 				--with-uncompress-command=/usr/bin/gunzip \
 				--with-default-mail-command=/usr/bin/mail \
-				--with-acl
+				--with-acl \
+				--with-selinux
 			make
 		]],
 			{ SRC = src }

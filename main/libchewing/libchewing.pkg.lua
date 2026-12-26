@@ -21,7 +21,7 @@ local signing_keys = { "083B3CAB64267E5BAB7159673EF0C673DADCC30C" }
 -- by its chewing-cli tool, the manual pages and the Info manual. The
 -- crates come from Cargo.lock: build() fetches them and then builds
 -- offline. Fcitx 5's Chewing engine
--- (@main/fcitx5-chewing) is built on it. Upstream's tests run in test(),
+-- (@main/fcitx5/chewing) is built on it. Upstream's tests run in test(),
 -- one at a time, as Arch Linux's check() runs them (in parallel they
 -- fail; upstream's issue 293).
 -- Split into main (the library, its dictionaries, chewing-cli and the

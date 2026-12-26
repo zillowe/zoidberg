@@ -111,7 +111,7 @@ dependencies({
 					"zoi:@core/zlib",
 					"zoi:@main/cups",
 					"zoi:@main/cups:libs",
-					"zoi:@main/cups-filters",
+					"zoi:@main/cups/filters",
 				},
 				optional = {
 					"zoi:@core/libusb:for the drivers using the gutenprint53usb backend",

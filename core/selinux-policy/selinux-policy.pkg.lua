@@ -1,0 +1,261 @@
+local version = ZOI.VERSION or "45.34"
+local files = REQUIRE("files")
+local once = REQUIRE("once")
+local sh = REQUIRE("sh")
+-- The commit Fedora's selinux-policy of this version is built from, and the
+-- container-selinux release for it. The hashes match Fedora's sources files
+-- (sha512); upstream signs neither.
+local commit = "0bc1f569f730774761087e08377b1a6cc29f33a4"
+local container = "2.251.0"
+
+-- Fedora's SELinux policy, targeted: services run confined to what they
+-- need, users and their programs do not. Built as Fedora builds it, with the
+-- policy for containers (container-selinux) in it, and with labels for the
+-- places Parlex Linux has programs in and Fedora does not
+-- (files/parlex-contexts.py and files/parlex.fc).
+--   main:  the policy, its modules (which semodule and semanage add local
+--          changes to) and /etc/selinux/config
+--   devel: the interfaces and Makefile to build modules with
+-- SELinux is only on when the kernel starts with it, which is up to Zoi
+-- (security() in system.lua).
+
+metadata({
+	name = "selinux-policy",
+	repo = "core",
+	version = version,
+	revision = "1",
+	description = "SELinux policy (targeted)",
+	website = "https://github.com/fedora-selinux/selinux-policy",
+	git = "https://github.com/fedora-selinux/selinux-policy",
+	license = "GPL-2.0-or-later",
+	maintainer = {
+		name = "Zillowe Foundation",
+		website = "https://zillowe.qzz.io",
+		email = "contact@zillowe.qzz.io",
+	},
+	author = {
+		name = "The Fedora SELinux team and the reference policy's authors",
+		website = "https://github.com/fedora-selinux/selinux-policy",
+	},
+	sub_packages = { "main", "devel" },
+	main_subs = { "main" },
+	sub_backup = {
+		main = {
+			"${usrroot}/etc/selinux/config",
+			"${usrroot}/etc/selinux/targeted/setrans.conf",
+			"${usrroot}/etc/selinux/targeted/seusers",
+			"${usrroot}/etc/selinux/targeted/contexts/files/file_contexts.local",
+			"${usrroot}/etc/selinux/targeted/contexts/files/file_contexts.subs",
+		},
+		devel = {},
+	},
+	scope = "system",
+	scopes = { "system" },
+	platforms = { "linux-amd64" },
+	types = { "source" },
+	zoios = true,
+	tags = { "security", "selinux", "configuration" },
+	sources = {
+		{
+			url = "https://github.com/fedora-selinux/selinux-policy/archive/" .. commit .. ".tar.gz",
+			name = "selinux-policy-" .. commit .. ".tar.gz",
+			sha512 = "33cf5d89b5942a02c37c70c047308f3f18d65ec461767dde2be5d5a59894d5b6537ba5df57590510ef1fb6b9facc503ae75155b16c5fee6d681a4b07761e70ef",
+		},
+		{
+			url = "https://github.com/containers/container-selinux/archive/v" .. container .. ".tar.gz",
+			name = "container-selinux-" .. container .. ".tar.gz",
+			sha512 = "e67d88f2ba005744d33d6b91a7c4c389b5359a8125addff7adbb9360c37e2ce2a9df0f817baf6f771c761e4f6c1595fe389aed13c9a4a81becf740b5a4f29034",
+		},
+	},
+})
+
+dependencies({
+	build = {
+		types = {
+			source = {
+				required = {
+					"zoi:@core/checkpolicy",
+					"zoi:@core/gawk",
+					"zoi:@core/m4",
+					"zoi:@core/make",
+					"zoi:@core/policycoreutils",
+					"zoi:@core/python",
+				},
+			},
+		},
+	},
+	test = {
+		required = {
+			"zoi:@core/libselinux",
+		},
+	},
+	runtime = {
+		sub_packages = {
+			main = {
+				required = {
+					"zoi:@core/policycoreutils",
+				},
+			},
+			devel = {
+				required = {
+					"zoi:@core/checkpolicy",
+					"zoi:@core/m4",
+					"zoi:@core/make",
+					"zoi:@core/policycoreutils",
+					"zoi:@core/python",
+					"zoi:@core/selinux-policy",
+				},
+			},
+		},
+	},
+})
+
+-- Keeps the old labels' list, to find the files whose label changes.
+local save_contexts = [=[
+if [ -x /usr/bin/selinuxenabled ] && selinuxenabled; then
+	contexts=/etc/selinux/targeted/contexts/files/file_contexts
+	[ ! -f "$contexts" ] || cp "$contexts" /run/selinux-policy-contexts
+fi
+]=]
+
+-- Puts local modules and settings (semodule, semanage) into the new policy,
+-- loads it, and labels the files that get another label with it.
+local update_policy = [=[
+if [ -x /usr/bin/semodule ] && [ -f /etc/selinux/targeted/contexts/files/file_contexts ]; then
+	semodule --refresh -n -s targeted
+	if selinuxenabled; then
+		load_policy
+		if [ -f /run/selinux-policy-contexts ]; then
+			fixfiles -C /run/selinux-policy-contexts restore >/dev/null
+		fi
+	fi
+fi
+rm -f /run/selinux-policy-contexts
+]=]
+
+hooks({
+	pre_upgrade = { save_contexts },
+	post_install = { update_policy },
+	post_upgrade = { update_policy },
+})
+
+local src = "selinux-policy-" .. commit
+local container_src = "container-selinux-" .. container
+local devel_files = { "usr/share/selinux/devel" }
+-- Fedora's settings (its spec file), for the targeted policy.
+local env = {
+	SRC = src,
+	CONTAINER = container_src,
+	SETTINGS = "DISTRO=redhat UBAC=n DIRECT_INITRC=n MONOLITHIC=n MLS_CATS=1024 MCS_CATS=1024"
+		.. " UNK_PERMS=allow NAME=targeted TYPE=mcs",
+}
+
+function prepare()
+	once.run("prepared", function()
+		sh.run([[cp "$CONTAINER"/container.te "$CONTAINER"/container.if "$CONTAINER"/container.fc "$SRC/policy/modules/contrib/"]], env)
+	end)
+end
+
+function build()
+	once.run("built", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			make -j"$(nproc)" $SETTINGS bare
+			make -j"$(nproc)" $SETTINGS conf
+			for f in booleans.conf modules.conf users; do
+				install -m644 "dist/targeted/$f" "policy/$f"
+			done
+			# Fedora builds this one as a package of its own.
+			printf '\\ncontainer = module\\n' >> policy/modules.conf
+			make -j"$(nproc)" $SETTINGS base.pp
+			make -j"$(nproc)" $SETTINGS modules
+		]],
+			env
+		)
+	end)
+end
+
+function package(args)
+	local sub = (args and args.sub) or "main"
+	sh.run(
+		[[
+		cd "$SRC"
+		install -d "$ROOT/etc/selinux" "$ROOT/usr/share/selinux/targeted" "$ROOT/var/lib/selinux/targeted"
+		make $SETTINGS DESTDIR="$ROOT" install
+		make $SETTINGS DESTDIR="$ROOT" install-headers
+		install -d "$ROOT/usr/share/selinux/devel"
+		mv "$ROOT/usr/share/selinux/targeted/include" "$ROOT/usr/share/selinux/devel/include"
+		install -m644 "$PKGLUADIR/files/Makefile.devel" "$ROOT/usr/share/selinux/devel/Makefile"
+	]],
+		env
+	)
+	if sub == "devel" then
+		files.keep(devel_files)
+	else
+		sh.run(
+			[[
+			cd "$SRC"
+			make $SETTINGS DESTDIR="$ROOT" install-appconfig
+			# The kernel's policy, from all modules together.
+			make $SETTINGS DESTDIR="$ROOT" SEMODULE="semodule -p $ROOT -X 100 " load
+			etc="$ROOT/etc/selinux/targeted"
+			install -m644 config/file_contexts.subs_dist "$etc/contexts/files/"
+			python3 "$PKGLUADIR/files/parlex-contexts.py" "$etc/contexts/files/file_contexts" \
+				"$PKGLUADIR/files/parlex.fc" | cat "$PKGLUADIR/files/parlex.cil" - > ../parlex.cil
+			semodule -p "$ROOT" -X 100 -s targeted -i dist/permissivedomains.cil ../parlex.cil
+
+			install -Dm644 "$PKGLUADIR/files/config" "$ROOT/etc/selinux/config"
+			install -d "$etc/logins"
+			install -m644 dist/targeted/setrans.conf dist/booleans.subs_dist "$etc/"
+			install -m644 dist/customizable_types "$etc/contexts/"
+			install -m644 "../$CONTAINER/container_u" "$etc/contexts/users/"
+			install -Dm644 "../$CONTAINER/container_contexts" "$ROOT/usr/share/containers/selinux/contexts"
+			touch "$etc/contexts/files/file_contexts.local" "$etc/contexts/files/file_contexts.subs"
+			# What only the build needs: the modules are in /var/lib/selinux.
+			rm -r "$ROOT/usr/share/selinux" "$etc/contexts/netfilter_contexts"
+			rm -rf "$ROOT/var/lib/selinux/targeted/previous" "$ROOT/var/lib/selinux/final"
+			rm -f "$ROOT"/var/lib/selinux/targeted/active/*.linked
+		]],
+			env
+		)
+	end
+	zlicense(src .. "/COPYING")
+end
+
+function test(args)
+	local sub = (args and args.sub) or "main"
+	if sub == "devel" then
+		sh.run([[
+			test -s "$ROOT/usr/share/selinux/devel/include/services/ssh.if"
+			test -s "$ROOT/usr/share/selinux/devel/Makefile"
+		]])
+		return true
+	end
+	sh.run([[
+		contexts="$ROOT/etc/selinux/targeted/contexts/files/file_contexts"
+		label() {
+			selabel_lookup -b file -f "$contexts" -k "$1" -t file | grep -qF ":$2:s0" || {
+				echo "$1 is not $2" >&2
+				exit 1
+			}
+		}
+		label /etc/shadow shadow_t
+		label /usr/bin/sshd sshd_exec_t
+		label /usr/sbin/sshd sshd_exec_t
+		label /usr/lib/libc.so.6 lib_t
+		label /usr/lib/systemd/systemd init_exec_t
+		# Where Parlex Linux has them.
+		label /usr/lib/ssh/sshd-session sshd_session_exec_t
+		label /usr/lib/polkit-1/polkitd policykit_exec_t
+		label /usr/lib/bluetooth/bluetoothd bluetooth_exec_t
+		label /usr/lib/nm-dispatcher NetworkManager_dispatcher_exec_t
+		label /usr/bin/podman container_runtime_exec_t
+
+		checkpolicy -b -M -o /dev/null "$(ls "$ROOT"/etc/selinux/targeted/policy/policy.*)"
+		semodule -p "$ROOT" -s targeted -l | grep -qx container
+		semodule -p "$ROOT" -s targeted -l | grep -qx parlex
+		grep -q '^__default__:unconfined_u' "$ROOT/etc/selinux/targeted/seusers"
+	]])
+	return true
+end

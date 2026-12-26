@@ -18,7 +18,7 @@ metadata({
 	name = "systemd",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "System and service manager for Linux",
 	website = "https://systemd.io",
@@ -167,11 +167,12 @@ dependencies({
 					"zoi:@core/audit:dev",
 					"zoi:@core/bzip2",
 					"zoi:@core/bash-completion",
-					"zoi:@core/linux-tools:bpf",
+					"zoi:@core/libselinux",
+					"zoi:@core/linux/tools:bpf",
 					"zoi:@core/llvm:clang",
 					"zoi:@core/cryptsetup:dev",
 					"zoi:@core/diffutils",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gnutls",
 					"zoi:@core/gperf",
 					"zoi:@core/intltool",
@@ -191,7 +192,7 @@ dependencies({
 					"zoi:@core/libxcrypt",
 					"zoi:@core/libxkbcommon",
 					"zoi:@core/libxslt",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/linux:headers",
 					"zoi:@core/llvm",
 					"zoi:@core/lz4",
@@ -252,6 +253,7 @@ dependencies({
 					"zoi:@core/libidn2",
 					"zoi:@core/libmicrohttpd",
 					"zoi:@core/libseccomp",
+					"zoi:@core/libselinux",
 					"zoi:@core/libxcrypt",
 					"zoi:@core/lz4",
 					"zoi:@core/openssl",
@@ -368,7 +370,8 @@ function build()
 	-- they are optional at run time; polkit is only spoken to over D-Bus
 	-- (the build installs its policy files and needs no polkit). passwdqc
 	-- is off: systemd uses either it or libpwquality, and prefers
-	-- libpwquality, as Arch builds it. Disabled: SELinux and Xen; dbus and
+	-- libpwquality, as Arch builds it. SELinux as Fedora (PID 1 loads the
+	-- policy). Disabled: Xen; dbus and
 	-- glib are only used by the test suite.
 	--
 	-- As Arch Linux: the tests are built (not installed) for test(); the BPF
@@ -436,7 +439,7 @@ function build()
 				-Dlibidn2=enabled \
 				-Dlz4=enabled \
 				-Dman=true \
-				-Dselinux=disabled \
+				-Dselinux=enabled \
 				-Dsshdprivsepdir=/usr/share/empty.sshd \
 				-Dsysupdated=enabled \
 				-Dcompat-sysv-interfaces=false \

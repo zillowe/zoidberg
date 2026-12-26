@@ -104,8 +104,8 @@ dependencies({
 			"zoi:@main/gnome/libwnck3",
 			"zoi:@main/gsettings-desktop-schemas",
 			-- playbin, audiotestsrc and the basic decoders; pulsesink.
-			"zoi:@main/gst-plugins-base",
-			"zoi:@main/gst-plugins-good",
+			"zoi:@main/gstreamer/gst-plugins-base",
+			"zoi:@main/gstreamer/gst-plugins-good",
 			"zoi:@main/gstreamer",
 			"zoi:@main/pango",
 			"zoi:@main/python/dasbus",

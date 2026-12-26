@@ -9,7 +9,7 @@ local sha512 =
 -- cpio for boot loaders) with iucode-tool. Parlex boots with a dracut
 -- initramfs, whose early-microcode support picks up the files in
 -- /usr/lib/firmware/intel-ucode itself, so only those are installed (like
--- the AMD microcode files in @core/linux-firmware's amd_ucode).
+-- the AMD microcode files in @core/linux/firmware's amd_ucode).
 metadata({
 	name = "intel-ucode",
 	repo = "core",

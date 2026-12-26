@@ -33,7 +33,7 @@ metadata({
 	name = "open-vm-tools",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "Open source implementation of VMware Tools, for VMware guests",
 	website = "https://github.com/vmware/open-vm-tools",
@@ -115,7 +115,7 @@ dependencies({
 					"zoi:@core/libmspack",
 					"zoi:@core/libtirpc",
 					"zoi:@core/libxml2",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 					"zoi:@core/openssl",
 					"zoi:@core/pam",
@@ -200,6 +200,12 @@ dependencies({
 			},
 			docs = {},
 		},
+	},
+})
+
+service({
+	units = {
+		systemd = { "vgauthd.service", "vmtoolsd.service", "vmware-vmblock-fuse.service" },
 	},
 })
 

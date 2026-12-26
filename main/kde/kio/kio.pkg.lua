@@ -38,6 +38,8 @@ local licenses = {
 -- and libxslt), the URI filters and web shortcuts, with ACL support and
 -- libmount. Its tests need network services and a session (Alpine Linux
 -- does not run them either), so the staged files are checked instead.
+-- One patch of our own: an AppImage opens in the application registered for
+-- AppImages (@main/appmanager), if there is one, instead of being run.
 --   main: the libraries, programs, plugins and data
 --   dev:  the headers, .so links, CMake package and KDevelop templates
 
@@ -45,7 +47,7 @@ metadata({
 	name = "kio",
 	repo = "main/kde",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Resource and network access abstraction",
 	website = "https://develop.kde.org/products/frameworks/",
@@ -115,6 +117,7 @@ dependencies({
 					"zoi:@core/libxml2",
 					"zoi:@core/libxslt",
 					"zoi:@core/ninja",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
 					"zoi:@core/util-linux:libs",
@@ -138,8 +141,8 @@ dependencies({
 					"zoi:@main/kde/kwallet:dev",
 					"zoi:@main/kde/kwidgetsaddons:dev",
 					"zoi:@main/kde/kwindowsystem:dev",
-					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/base:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/kde/solid:dev",
 				},
 			},
@@ -174,7 +177,7 @@ dependencies({
 					"zoi:@main/kde/kwallet",
 					"zoi:@main/kde/kwidgetsaddons",
 					"zoi:@main/kde/kwindowsystem",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/solid",
 				},
 				optional = {
@@ -203,7 +206,7 @@ dependencies({
 					"zoi:@main/kde/kwallet:dev",
 					"zoi:@main/kde/kwidgetsaddons:dev",
 					"zoi:@main/kde/kwindowsystem:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/solid:dev",
 				},
 			},
@@ -218,6 +221,10 @@ local dev_files = {
 	"usr/lib/libKF6*.so",
 	"usr/share/kdevappwizard",
 }
+
+function prepare()
+	sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/appimage-preferred-app.patch"]], { SRC = src })
+end
 
 function build()
 	once.run("built", function()

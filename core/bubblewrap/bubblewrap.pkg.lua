@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 local sha512 =
 	"8c8b7e2ec0362e60e88674a1ffb001a9cc7e4107d754ba0db262fe4f14453df2c9a2f0f18a9267f56f0c89d97cdf7f2e244315e86d03b1404477f21e8184dd1c"
 
--- As Arch Linux builds it: no SELinux, and the oldest kernel bwrap must
+-- As Arch Linux builds it, with SELinux as Fedora, and the oldest kernel bwrap must
 -- run on set to linux-lts's. Not setuid, as both Arch Linux and Rocky
 -- Linux ship it: it relies on unprivileged user namespaces. Rocky Linux's
 -- CVE-2026-87766 patch for 0.10.0 is upstream since 0.12.
@@ -15,7 +15,7 @@ metadata({
 	name = "bubblewrap",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "Unprivileged sandboxing tool",
 	website = "https://github.com/containers/bubblewrap",
@@ -56,9 +56,10 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bash-completion",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap",
+					"zoi:@core/libselinux",
 					"zoi:@core/libxslt",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
@@ -73,6 +74,7 @@ dependencies({
 			"zoi:@core/gcc:libgcc",
 			"zoi:@core/glibc",
 			"zoi:@core/libcap",
+			"zoi:@core/libselinux",
 		},
 	},
 })
@@ -89,7 +91,7 @@ function build()
 		"-Doptimization=2",
 		"-Ddebug=true",
 		"-Dassume_kernel=6.18.0",
-		"-Dselinux=disabled",
+		"-Dselinux=enabled",
 	})
 	meson.compile("build")
 end

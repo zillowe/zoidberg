@@ -108,8 +108,8 @@ dependencies({
 					"zoi:@core/openssl",
 					"zoi:@core/pkgconf",
 					"zoi:@main/botan:dev",
-					"zoi:@main/kde/qt6-5compat:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/5compat:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/pkcs11-helper:dev",
 				},
 			},
@@ -128,8 +128,8 @@ dependencies({
 					"zoi:@core/nspr",
 					"zoi:@core/nss",
 					"zoi:@core/openssl",
-					"zoi:@main/kde/qt6-5compat",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/5compat",
+					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
 					"zoi:@core/gnupg: GnuPG plugin",
@@ -140,7 +140,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/qca-qt6",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 			botan = {
@@ -149,7 +149,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@main/botan",
 					"zoi:@main/kde/qca-qt6",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 			},
 			pkcs11 = {
@@ -158,7 +158,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/openssl",
 					"zoi:@main/kde/qca-qt6",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/pkcs11-helper",
 				},
 			},

@@ -1,0 +1,71 @@
+[Unit]
+Description=Scan the users' files for viruses
+Documentation=file:/etc/clamav/desktop-scan.conf
+# With today's signatures if they can be had, else with those there are.
+Wants=clamav-desktop-update.service
+After=clamav-desktop-update.service
+
+[Service]
+# Through python3, for SELinux: started by itself, the script would stay
+# systemd's (init_t), and clamscan become antivirus_t, which may not read home
+# directories (unless the boolean antivirus_can_scan_system is on).
+ExecStart=/usr/bin/python3 -I /usr/lib/clamav/desktop-scan scan
+# On battery, without signatures or with too little memory it tries again.
+SuccessExitStatus=75
+RestartForceExitStatus=75
+RestartSec=30min
+RuntimeMaxSec=12h
+TimeoutStopSec=30s
+
+# What is left over for it: the rest of the system does not notice.
+Nice=19
+CPUSchedulingPolicy=idle
+CPUWeight=idle
+IOSchedulingClass=idle
+IOWeight=10
+MemoryHigh=2G
+MemoryMax=2500M
+OOMScoreAdjust=900
+# A file that makes clamscan use too much is left out, the scan goes on.
+OOMPolicy=continue
+
+# A user of its own that may read all files, and nothing else: ClamAV takes
+# apart files of any origin, and had many holes in doing so.
+User=clamav-scan
+AmbientCapabilities=CAP_DAC_READ_SEARCH
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+# clamscan asks with access(), which forgets capabilities without this.
+SecureBits=no-setuid-fixup
+NoNewPrivileges=yes
+StateDirectory=clamav-desktop-scan
+StateDirectoryMode=0755
+UMask=0077
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+# No way to pass on what it reads.
+PrivateNetwork=yes
+RestrictAddressFamilies=none
+IPAddressDeny=any
+ProtectProc=invisible
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+# Secrets of the system it has no use for.
+InaccessiblePaths=-/root -/boot -/efi -/etc/shadow -/etc/shadow- -/etc/gshadow -/etc/gshadow-
+InaccessiblePaths=-/etc/ssh -/etc/NetworkManager -/etc/wireguard -/etc/cryptsetup-keys.d
+InaccessiblePaths=-/var/lib/systemd/coredump -/var/lib/NetworkManager -/var/lib/sbctl

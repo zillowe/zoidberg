@@ -25,7 +25,7 @@ local sha512 =
 -- let TuneD answer the desktop's power profile switch, as Fedora
 -- Workstation does since Fedora 41.
 -- PyGObject runs the daemon's D-Bus main loop; perf's Python module comes
--- from core/linux-tools.
+-- from core/linux/tools.
 
 metadata({
 	name = "tuned",
@@ -33,6 +33,8 @@ metadata({
 	version = version,
 	revision = "2",
 	description = "Daemon that monitors and adaptively tunes system devices",
+	long_description = "Adapts the settings of the system to what it is used for, with ready-made profiles for power saving, throughput, low latency and more. The graphical program chooses and edits the profiles.",
+	categories = { "system" },
 	website = "https://tuned-project.org/",
 	git = "https://github.com/redhat-performance/tuned",
 	license = "GPL-2.0-or-later",
@@ -123,7 +125,7 @@ dependencies({
 					"zoi:@core/ethtool",
 					"zoi:@core/gawk",
 					"zoi:@core/hdparm",
-					"zoi:@core/linux-tools:perf",
+					"zoi:@core/linux/tools:perf",
 					"zoi:@core/polkit",
 					"zoi:@core/python",
 					"zoi:@core/python/configobj",

@@ -13,7 +13,7 @@ local sha512 =
 -- Built as Arch Linux builds it: PRODUCTION, a shared libxdp
 -- (DYNAMIC_LIBXDP), the system @core/libbpf (FORCE_SYSTEM_LIBBPF), BPF
 -- programs compiled with Clang, libpcap for xdpdump, and bpftool
--- (@core/linux-tools:bpf) for xdp-bench, xdp-forward, xdp-monitor and
+-- (@core/linux/tools:bpf) for xdp-bench, xdp-forward, xdp-monitor and
 -- xdp-trafficgen. Upstream's tests load programs into network namespaces
 -- as root; test() checks the staged tools, library and BPF objects.
 -- Split as Arch Linux's pkgbase:
@@ -94,8 +94,8 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/libbpf",
 					"zoi:@core/libpcap",
-					"zoi:@core/linux-api-headers",
-					"zoi:@core/linux-tools:bpf",
+					"zoi:@core/linux/api-headers",
+					"zoi:@core/linux/tools:bpf",
 					"zoi:@core/llvm",
 					"zoi:@core/llvm:clang",
 					"zoi:@core/m4",

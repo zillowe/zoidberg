@@ -1,0 +1,34 @@
+--- a/crypto-policies.7.txt
++++ b/crypto-policies.7.txt
+@@ -99,6 +99,8 @@
+   protocols or later. The algorithms *DSA* and *3DES* are allowed,
+   while *RSA* and *Diffie-Hellman* parameters are accepted if larger than 1024 bits.
+   This policy provides at least 64-bit security.
++  *OpenSSL* allows *TLS* before 1.2 only at its security level 0, so programs
++  that use it accept smaller *RSA* keys and *DH* parameters as well.
+ 
+   * MACs: all *HMAC* with *SHA-1* or better + all modern MACs (*Poly1305*
+     etc.)
+--- a/python/policygenerators/openssl.py
++++ b/python/policygenerators/openssl.py
+@@ -240,7 +240,9 @@
+         # We cannot separate RSA strength from DH params.
+         min_dh_size = policy.integers['min_dh_size']
+         min_rsa_size = policy.integers['min_rsa_size']
+-        if min_dh_size < 1023 or min_rsa_size < 1023:
++        # TLS 1.1 and older sign with SHA-1, which only level 0 allows.
++        old_tls = {'TLS1.0', 'TLS1.1', 'DTLS1.0'} & set(p['protocol'])
++        if min_dh_size < 1023 or min_rsa_size < 1023 or old_tls:
+             s = cls.append(s, '@SECLEVEL=0')
+         elif min_dh_size < 2048 or min_rsa_size < 2048:
+             s = cls.append(s, '@SECLEVEL=1')
+@@ -356,6 +358,9 @@
+         default_rsa_size = max(policy.integers['min_rsa_size'], 2048)
+         s += f'\n[req]\ndefault_bits = {default_rsa_size}\n'
+ 
++        # What local.d adds is about TLS, as in the other back ends.
++        s += '\n[crypto_policy]\n'
++
+         return s
+ 
+     @classmethod

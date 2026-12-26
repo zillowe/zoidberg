@@ -95,8 +95,8 @@ dependencies({
 					-- kpackagetool6's manual pages
 					"zoi:@main/kde/kdoctools:dev",
 					"zoi:@main/kde/ki18n:dev",
-					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/base:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},
@@ -110,7 +110,7 @@ dependencies({
 					"zoi:@main/kde/karchive",
 					"zoi:@main/kde/kcoreaddons",
 					"zoi:@main/kde/ki18n",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 			},
 			dev = {
@@ -119,7 +119,7 @@ dependencies({
 					"zoi:@main/kde/kcoreaddons:dev",
 					"zoi:@main/kde/ki18n:dev",
 					"zoi:@main/kde/kpackage",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

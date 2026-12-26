@@ -19,14 +19,14 @@ local signing_keys = {
 
 -- As Arch Linux builds it: the CMake modules, find modules, KDE modules
 -- and toolchain files, with the reference as manual pages, HTML and a Qt
--- Help file (Sphinx; qhelpgenerator from @main/kde/qt6-tools). Upstream's
+-- Help file (Sphinx; qhelpgenerator from @main/kde/qt6/tools). Upstream's
 -- tests need Qt and KDE projects to configure against; Arch Linux does not
 -- run them either, so a small project using the staged modules is
 -- configured instead.
 --   main: share/ECM and the manual pages
 --   docs: the HTML reference and the Qt Help file
 
--- First build: while true, the build goes without @main/kde/qt6-tools
+-- First build: while true, the build goes without @main/kde/qt6/tools
 -- (Qt is built with this package's modules, a cycle among packages never
 -- published before): the docs sub-package has no Qt Help file
 -- (-DBUILD_QTHELP_DOCS=OFF). The dependencies only the full build has are
@@ -113,7 +113,7 @@ dependencies({
 					"zoi:@core/python",
 					"zoi:@core/python/sphinx",
 					-- qhelpgenerator, for the Qt Help file
-					full_build_only("zoi:@main/kde/qt6-tools:dev"),
+					full_build_only("zoi:@main/kde/qt6/tools:dev"),
 				},
 			},
 		},

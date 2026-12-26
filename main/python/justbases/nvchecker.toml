@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[justbases]
+source = "git"
+git = "https://github.com/mulkieran/justbases.git"
+prefix = "v"
+include_regex = 'v[\d.]+'

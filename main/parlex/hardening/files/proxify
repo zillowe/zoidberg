@@ -1,0 +1,15 @@
+#!/usr/bin/bash
+# Runs a program that may reach the internet: `proxify git pull`,
+# `sudo proxify zoi update` (@main/parlex/hardening:outgoing).
+if [ $# -eq 0 ]; then
+	echo "Usage: proxify <program> [arguments]" >&2
+	exit 2
+fi
+
+http=http://127.0.0.1:8080
+export http_proxy=$http https_proxy=$http ftp_proxy=$http rsync_proxy=127.0.0.1:8080
+export HTTP_PROXY=$http HTTPS_PROXY=$http FTP_PROXY=$http RSYNC_PROXY=127.0.0.1:8080
+export all_proxy=socks5h://127.0.0.1:8080 ALL_PROXY=socks5h://127.0.0.1:8080
+export no_proxy=localhost,127.0.0.1,::1 NO_PROXY=localhost,127.0.0.1,::1
+
+exec "$@"

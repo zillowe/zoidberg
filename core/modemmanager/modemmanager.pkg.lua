@@ -15,7 +15,7 @@ metadata({
 	name = "modemmanager",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "Mobile broadband modem management service",
 	website = "https://www.freedesktop.org/wiki/Software/ModemManager/",
@@ -90,7 +90,7 @@ dependencies({
 					"zoi:@core/libqmi",
 					"zoi:@core/libqrtr-glib",
 					"zoi:@core/libxslt",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
@@ -147,6 +147,14 @@ dependencies({
 			docs = {},
 		},
 	},
+})
+
+-- A restart ends a mobile connection.
+service({
+	units = {
+		systemd = { "ModemManager.service" },
+	},
+	restart = false,
 })
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with

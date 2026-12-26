@@ -9,7 +9,7 @@ metadata({
 	name = "rsync",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A fast and versatile file copying tool for remote and local files",
 	website = "https://rsync.samba.org/",
@@ -82,6 +82,12 @@ dependencies({
 		optional = {
 			"zoi:@core/python:for rrsync",
 		},
+	},
+})
+
+service({
+	units = {
+		systemd = { "rsyncd.service" },
 	},
 })
 

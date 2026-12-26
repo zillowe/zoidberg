@@ -1,0 +1,13 @@
+[Unit]
+Description=Load the live patch for the running kernel
+Documentation=man:zoi(1)
+ConditionPathExists=/sys/kernel/livepatch
+ConditionVirtualization=!container
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/zoi system livepatch load --boot
+
+[Install]
+WantedBy=multi-user.target

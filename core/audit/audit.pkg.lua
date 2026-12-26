@@ -37,7 +37,7 @@ metadata({
 	name = "audit",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "Userspace components of the Linux audit framework",
 	website = "https://people.redhat.com/sgrubb/audit/",
@@ -147,7 +147,7 @@ dependencies({
 					"zoi:@core/libcap-ng",
 					"zoi:@core/liburing",
 					"zoi:@core/libtool",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 					"zoi:@core/openldap:libs",
 					"zoi:@core/openssl",
@@ -218,6 +218,15 @@ dependencies({
 			},
 		},
 	},
+})
+
+-- The daemon, and the unit that loads the rules (in rules).
+-- auditd refuses to be stopped by systemctl, so that no records are lost.
+service({
+	units = {
+		systemd = { "auditd.service", "audit-rules.service" },
+	},
+	restart = false,
 })
 
 local src = "audit-userspace-" .. version

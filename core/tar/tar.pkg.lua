@@ -9,7 +9,7 @@ metadata({
 	name = "tar",
 	repo = "core",
 	version = version,
-	revision = "8",
+	revision = "9",
 	debug = { sub_package = true },
 	description = "Utility used to store, backup, and transport files",
 	website = "https://www.gnu.org/software/tar/",
@@ -62,6 +62,7 @@ dependencies({
 					"zoi:@core/attr:dev",
 					"zoi:@core/diffutils",
 					"zoi:@core/gcc",
+					"zoi:@core/libselinux",
 					"zoi:@core/make",
 					"zoi:@core/patch",
 					"zoi:@core/tar",
@@ -73,6 +74,7 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/glibc",
+			"zoi:@core/libselinux",
 		},
 		sub_packages = {
 			main = {
@@ -114,6 +116,7 @@ function build()
 			--prefix=/usr \
 			--sbindir=/usr/bin \
 			--libexecdir=/usr/lib/tar \
+			--with-selinux \
 			--enable-backup-scripts
 		make -j"$(nproc)" WERROR_CFLAGS=""
 	]],

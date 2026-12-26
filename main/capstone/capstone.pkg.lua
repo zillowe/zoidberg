@@ -13,7 +13,7 @@ local sha512 =
 --   main:   libcapstone, the headers and cstool [capstone]
 --   python: the Python bindings (with the copy of the library they load)
 --           [python-capstone]
--- perf (@core/linux-tools) and QEMU (@core/qemu) disassemble with it.
+-- perf (@core/linux/tools) and QEMU (@core/qemu) disassemble with it.
 
 metadata({
 	name = "capstone",

@@ -11,9 +11,12 @@ metadata({
 	name = "vim",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Vi Improved, a highly configurable, improved version of the vi text editor",
+	title = "Vim",
+	long_description = "An editor for every kind of text, driven by the keyboard. It highlights and completes code, undoes without limit, splits windows, and is extended with scripts and plugins.",
+	categories = { "develop", "utilities" },
 	website = "https://www.vim.org",
 	license = "Vim",
 	maintainer = {
@@ -62,6 +65,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/gpm",
 					"zoi:@core/libgcrypt",
+					"zoi:@core/libselinux",
 					"zoi:@core/make",
 					"zoi:@core/ncurses",
 					"zoi:@core/zlib",
@@ -85,6 +89,7 @@ dependencies({
 			"zoi:@core/glibc",
 			"zoi:@core/gpm",
 			"zoi:@core/libgcrypt",
+			"zoi:@core/libselinux",
 			"zoi:@core/ncurses",
 			"zoi:@core/zlib",
 		},
@@ -129,6 +134,7 @@ function build()
 			--with-wayland=no \
 			--enable-gpm \
 			--enable-acl \
+			--enable-selinux \
 			--with-x=no \
 			--disable-gui \
 			--disable-pixman \

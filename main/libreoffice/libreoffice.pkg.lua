@@ -217,15 +217,23 @@ for _, e in ipairs(externals) do
 end
 
 -- Also the build ID (--with-extra-buildid), which Help > About shows.
-local revision = "2"
+local revision = "3"
 
 metadata({
 	name = "libreoffice",
 	repo = "main",
 	version = version,
 	revision = revision,
+	-- No link-time optimisation: the link needs more memory than CI has.
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "LibreOffice office suite: word processor, spreadsheet, presentations, drawing, math and databases",
+	title = "LibreOffice",
+	long_description = "An office suite with a word processor (Writer), spreadsheets (Calc), presentations (Impress), drawings (Draw), databases (Base) and formulas (Math). It opens and saves Microsoft Office files.",
+	categories = { "office" },
 	website = "https://www.libreoffice.org/",
 	git = "https://git.libreoffice.org/core",
 	license = "MPL-2.0 AND LGPL-3.0-or-later",
@@ -335,7 +343,7 @@ dependencies({
 					"zoi:@main/boost:dev",
 					"zoi:@main/cairo:dev",
 					"zoi:@main/clucene:dev",
-					"zoi:@main/coin-or-mp:dev",
+					"zoi:@main/coin-or/mp:dev",
 					"zoi:@main/cppunit:dev",
 					"zoi:@main/cups:dev",
 					"zoi:@main/dragonbox",
@@ -349,7 +357,7 @@ dependencies({
 					"zoi:@main/gnome/gtk4:dev",
 					"zoi:@main/gpgmepp:dev",
 					"zoi:@main/graphite",
-					"zoi:@main/gst-plugins-base:dev",
+					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					"zoi:@main/hunspell:dev",
 					"zoi:@main/hyphen",
 					"zoi:@main/jdk-openjdk:jdk",
@@ -358,8 +366,8 @@ dependencies({
 					"zoi:@main/kde/ki18n:dev",
 					"zoi:@main/kde/kio:dev",
 					"zoi:@main/kde/kwindowsystem:dev",
-					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-multimedia:dev",
+					"zoi:@main/kde/qt6/base:dev",
+					"zoi:@main/kde/qt6/multimedia:dev",
 					"zoi:@main/libabw:dev",
 					"zoi:@main/libatomic_ops:dev",
 					"zoi:@main/libcdr:dev",
@@ -458,7 +466,7 @@ dependencies({
 						"zoi:@main/cups:libs",
 						"zoi:@main/gpgmepp",
 						"zoi:@main/graphite",
-						"zoi:@main/gst-plugins-base:libs",
+						"zoi:@main/gstreamer/gst-plugins-base:libs",
 						"zoi:@main/hunspell",
 						"zoi:@main/hyphen",
 						"zoi:@main/libabw",
@@ -507,7 +515,7 @@ dependencies({
 						"zoi:@main/libreoffice:gtk3: GNOME (GTK 3) integration",
 						"zoi:@main/libreoffice:gtk4: GTK 4 integration (experimental)",
 						"zoi:@main/jdk-openjdk:jre: Java (Base's HSQLDB and wizards, BeanShell and JavaScript macros, extensions)",
-						"zoi:@main/coin-or-mp: the CoinMP solver of Calc",
+						"zoi:@main/coin-or/mp: the CoinMP solver of Calc",
 						"zoi:@main/sane: scanner access",
 						"zoi:@core/unixodbc: ODBC database connections",
 						"zoi:@core/postgresql:libs: the PostgreSQL connector",
@@ -551,8 +559,8 @@ dependencies({
 						"zoi:@main/kde/ki18n",
 						"zoi:@main/kde/kio",
 						"zoi:@main/kde/kwindowsystem",
-						"zoi:@main/kde/qt6-base",
-						"zoi:@main/kde/qt6-multimedia",
+						"zoi:@main/kde/qt6/base",
+						"zoi:@main/kde/qt6/multimedia",
 						"zoi:@main/libreoffice",
 					},
 				},

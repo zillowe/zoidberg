@@ -60,7 +60,7 @@ dependencies({
 					-- The Btrfs ioctl and tree headers.
 					"zoi:@core/btrfs-progs",
 					"zoi:@core/gcc",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 					"zoi:@core/patch",
 					"zoi:@core/tar",

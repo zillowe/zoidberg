@@ -1,0 +1,46 @@
+#!/bin/sh
+# Sets the performance state in /etc/nouveau-clocks.conf (see
+# nouveau-clocks.service), on that card and with this driver only.
+set -eu
+sys="${SYSFS:-/sys}"
+
+if [ -z "${CARD:-}" ] || [ -z "${STATE:-}" ]; then
+	echo "CARD and STATE are not set in /etc/nouveau-clocks.conf: nothing to do"
+	exit 0
+fi
+case "$STATE" in
+[0-9a-f][0-9a-f]) ;;
+*)
+	echo "STATE=$STATE is not a performance state such as 0f" >&2
+	exit 1
+	;;
+esac
+sleep "${DELAY:-20}"
+
+# O: a module from outside the kernel.
+if ! grep -qs O "$sys/module/nouveau/taint"; then
+	echo "The kernel's own nouveau, or none, is loaded: leaving the clocks alone"
+	exit 0
+fi
+
+found=
+for dev in "$sys"/bus/pci/drivers/nouveau/*:*:*.*; do
+	[ -e "$dev/vendor" ] || continue
+	read -r vendor < "$dev/vendor"
+	read -r device < "$dev/device"
+	[ "${vendor#0x}:${device#0x}" = "$CARD" ] || continue
+	found=1
+	pstate="$sys/kernel/debug/dri/${dev##*/}/pstate"
+	if [ ! -w "$pstate" ]; then
+		echo "$pstate cannot be written: debugfs is off (debugfs=off, or lockdown)" >&2
+		exit 1
+	fi
+	if ! grep -q "^$STATE:" "$pstate"; then
+		echo "The card has no state $STATE:" >&2
+		cat "$pstate" >&2
+		exit 1
+	fi
+	echo "$STATE" > "$pstate"
+	grep '^[AD]C:' "$pstate" || :
+done
+[ -n "$found" ] || echo "No card $CARD uses nouveau: nothing to do"

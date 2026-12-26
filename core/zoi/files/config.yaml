@@ -1,0 +1,36 @@
+# The Software Center of Parlex Linux. To change it, copy this file to
+# /etc/zoi-software-center/config.yaml, which is then used instead; see
+# /usr/share/doc/zoi-software-center/config.example.yaml.
+name: Software Center
+distribution: Parlex Linux
+logo: /usr/share/pixmaps/parlex-logo.svg
+# The same on a dark tile: it is too pale for the light theme.
+logo_light: /usr/share/zoi-software-center/logo-light.svg
+
+# No "featured": every application with a screenshot gets its day.
+
+sections:
+  - title: Good to have
+    packages:
+      - main/firefox
+      - main/libreoffice
+      - main/vlc
+      - main/obs-studio
+      - main/kde/okular
+      - main/kde/digikam
+  - title: Make something
+    packages:
+      - main/kde/krita
+      - main/gimp
+      - main/inkscape
+      - main/kde/kdenlive
+      - main/kde/kate
+      - main/kde/kolourpaint
+  - title: For your terminal
+    packages:
+      - main/btop
+      - main/neovim
+      - core/git
+      - main/fzf
+      - main/ripgrep
+      - main/tmux

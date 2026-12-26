@@ -28,7 +28,7 @@ metadata({
 	name = "gcr-4",
 	repo = "main/gnome",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Library for bits of crypto UI and parsing (GCR 4)",
 	website = "https://gitlab.gnome.org/GNOME/gcr",
@@ -147,6 +147,13 @@ dependencies({
 		required = {
 			"zoi:@core/dbus",
 		},
+	},
+})
+
+-- The users' SSH agent, not a service of the system.
+service({
+	units = {
+		systemd = { "gcr-ssh-agent.socket" },
 	},
 })
 

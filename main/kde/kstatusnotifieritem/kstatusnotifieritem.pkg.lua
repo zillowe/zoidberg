@@ -97,8 +97,8 @@ dependencies({
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kwindowsystem:dev",
 					"zoi:@main/kde/pyside6:dev",
-					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/base:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},
@@ -111,7 +111,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/xorg/libx11",
 					"zoi:@main/kde/kwindowsystem",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
 					"zoi:@main/kde/pyside6: Python bindings",
@@ -121,7 +121,7 @@ dependencies({
 				required = {
 					"zoi:@main/kde/kstatusnotifieritem",
 					"zoi:@main/kde/kwindowsystem:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

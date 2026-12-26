@@ -26,8 +26,8 @@ local signing_keys = {
 -- GNOME Shell search provider) and the /usr/bin/firefox wrapper. The
 -- WebAssembly sandbox for third-party libraries (RLBox: Graphite, Hunspell,
 -- expat, ogg, Woff2 and others compiled to wasm with the WASI sysroot of
--- @main/wasi-libc, @main/wasi-compiler-rt, @main/wasi-libc++ and
--- @main/wasi-libc++abi, then back to C with wasm2c) is on, as Arch Linux.
+-- @main/wasi/libc, @main/wasi/compiler-rt, @main/wasi/libc++ and
+-- @main/wasi/libc++abi, then back to C with wasm2c) is on, as Arch Linux.
 -- As Arch Linux, libonnxruntime.so in Firefox's directory links the system
 -- ONNX Runtime (@main/onnxruntime, optional), which Firefox loads at run
 -- time for its local machine-learning features (smart tab groups and
@@ -59,7 +59,12 @@ metadata({
 	name = "firefox",
 	repo = "main",
 	version = version,
-	revision = "4",
+	revision = "5",
+	-- No link-time optimisation, as Arch Linux (options=(!lto)).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "Fast, Private & Safe Web Browser",
 	website = "https://www.firefox.com/",
@@ -160,10 +165,10 @@ dependencies({
 					"zoi:@main/pango:dev",
 					"zoi:@main/rust/cbindgen",
 					-- the WASI sysroot of the RLBox sandbox
-					"zoi:@main/wasi-compiler-rt",
-					"zoi:@main/wasi-libc",
-					"zoi:@main/wasi-libc++",
-					"zoi:@main/wasi-libc++abi",
+					"zoi:@main/wasi/compiler-rt",
+					"zoi:@main/wasi/libc",
+					"zoi:@main/wasi/libc++",
+					"zoi:@main/wasi/libc++abi",
 					"zoi:@main/zip",
 				},
 			},

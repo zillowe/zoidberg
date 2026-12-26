@@ -1,0 +1,7 @@
+[Unit]
+Description=Label every file for SELinux, then restart
+DefaultDependencies=no
+Requires=sysinit.target selinux-autorelabel.service
+Conflicts=shutdown.target
+After=sysinit.target selinux-autorelabel.service
+ConditionSecurity=selinux

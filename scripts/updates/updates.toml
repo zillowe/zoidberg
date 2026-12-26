@@ -1,0 +1,115 @@
+# Settings of the updates ticked in the Packages Dashboard. nvchecker-runner,
+# which writes that issue, reads the groups and `by_hand` too. updates.py runs
+# only while the CI/CD variable UPDATES is `try` (prepare only) or `on`.
+
+project = 71125308
+
+# Merge requests of this job that may be open at once.
+open_limit = 10
+max_download_gib = 3
+
+# A merge request warns when its version was first seen fewer days ago.
+new_days = 3
+
+# In a merge request's build job: direct dependents to build and test, and
+# how many packages of a group (all with BUILD_ALL=1).
+dependents = 3
+group_builds = 12
+
+# The issue, by the ID of the bot that writes it. A new access token of the
+# group means a new bot, and a new ID here.
+[dashboard]
+title = "Packages Dashboard"
+author = 39797536
+
+# Packages this job leaves alone, and why. They get no box.
+[by_hand]
+"core/linux" = "the kernels follow Parlex's own tags, and pin NVIDIA's version"
+"core/linux/api-headers" = "goes with the kernel"
+"core/linux/hardened" = "the kernels follow Parlex's own tags"
+"core/linux/livepatch" = "goes with the kernel"
+"core/linux/tools" = "goes with the kernel"
+"extra/nvidia-utils" = "has to be the version core/linux pins"
+"main/nvidia-settings" = "has to be the version core/linux pins"
+"core/binutils" = "everything is built with it, so the rebuilds need a plan"
+"core/gcc" = "everything is built with it, so the rebuilds need a plan"
+"core/glibc" = "everything is built with it, so the rebuilds need a plan"
+"core/llvm" = "much is built with it, so the rebuilds need a plan"
+"core/llvm22" = "much is built with it, so the rebuilds need a plan"
+"core/rust" = "has more than one version"
+"core/zoi" = "is updated with Zoi's releases"
+
+# Packages that get one merge request.
+#   source        members are the recipes with this address in them
+#   members       further members
+#   without       recipes the address finds that are not members
+#   same_version  all have the same version, so they have one box together.
+#                 Without it each has its own, and those ticked go together.
+[[group]]
+name = "kde-gear"
+source = "https://download.kde.org/stable/release-service/"
+same_version = true
+
+[[group]]
+name = "kde-frameworks"
+source = "https://download.kde.org/stable/frameworks/"
+same_version = true
+
+[[group]]
+name = "kde-plasma"
+source = "https://download.kde.org/stable/plasma/"
+same_version = true
+
+[[group]]
+name = "qt6"
+source = "https://download.qt.io/official_releases/qt/"
+same_version = true
+
+[[group]]
+name = "selinux"
+source = "https://github.com/SELinuxProject/selinux/"
+same_version = true
+
+[[group]]
+name = "vulkan"
+members = ["core/vulkan-headers", "core/vulkan-icd-loader", "main/vulkan-tools"]
+same_version = true
+
+[[group]]
+name = "spirv"
+members = ["core/glslang", "core/spirv-headers", "core/spirv-tools", "main/volk"]
+same_version = true
+
+[[group]]
+name = "libvirt"
+members = ["main/libvirt", "main/python/libvirt"]
+same_version = true
+
+[[group]]
+name = "virtualbox"
+members = ["extra/virtualbox", "extra/virtualbox/ext-oracle", "extra/virtualbox/guest-utils"]
+same_version = true
+
+[[group]]
+name = "protobuf"
+members = ["main/protobuf", "main/python/protobuf"]
+
+# What makes up the desktop. GNOME's other libraries and applications have
+# their own versions and work with each other's older ones.
+[[group]]
+name = "gnome"
+members = [
+	"main/gnome/gdm",
+	"main/gnome/gjs",
+	"main/gnome/gnome-control-center",
+	"main/gnome/gnome-desktop",
+	"main/gnome/gnome-remote-desktop",
+	"main/gnome/gnome-session",
+	"main/gnome/gnome-settings-daemon",
+	"main/gnome/gnome-shell",
+	"main/gnome/gnome-shell-extensions",
+	"main/gnome/libadwaita",
+	"main/gnome/mutter",
+	"main/gnome/xdg-desktop-portal-gnome",
+	"main/gsettings-desktop-schemas",
+]

@@ -16,7 +16,7 @@ metadata({
 	name = "gssproxy",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "GSSAPI Proxy",
 	website = "https://github.com/gssapi/gssproxy",
@@ -68,10 +68,11 @@ dependencies({
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
 					"zoi:@core/ding-libs",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
 					"zoi:@core/krb5",
+					"zoi:@core/libselinux",
 					"zoi:@core/libtool",
 					"zoi:@core/libverto",
 					"zoi:@core/libxslt",
@@ -89,6 +90,7 @@ dependencies({
 			"zoi:@core/ding-libs",
 			"zoi:@core/glibc",
 			"zoi:@core/krb5",
+			"zoi:@core/libselinux",
 			-- Arch Linux's libverto-module-base: libverto with its
 			-- libevent module.
 			"zoi:@core/libverto",
@@ -124,7 +126,7 @@ function build()
 		"--with-pubconf-path=/etc/gssproxy",
 		"--sbindir=/usr/bin",
 		"--localstatedir=/var",
-		"--without-selinux",
+		"--with-selinux",
 		"--with-initscript=systemd",
 		"--with-gpp-default-behavior=REMOTE_FIRST",
 	})

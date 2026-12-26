@@ -10,7 +10,7 @@ metadata({
 	name = "nss",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Network Security Services",
 	website = "https://firefox-source-docs.mozilla.org/security/nss/index.html",
@@ -148,8 +148,10 @@ function build()
 	-- needs gyp): optimized, 64-bit, with the system NSPR, SQLite and zlib,
 	-- libpkix (the default) and no gtests. Then the root certificate bundle:
 	-- certdata2pem.py and bundle.sh come from Fedora's ca-certificates
-	-- packaging, by way of Arch Linux's nss package. Once, for both
-	-- sub-packages' runs.
+	-- packaging, by way of Arch Linux's nss package. As Fedora, NSS reads
+	-- the system-wide policy (core/crypto-policies), and p11-kit's modules
+	-- with it, when the file exists; NSS_IGNORE_SYSTEM_POLICY=1 turns that
+	-- off for a program. Once, for both sub-packages' runs.
 	once.run("built", function()
 		sh.run(
 			[[
@@ -161,6 +163,7 @@ function build()
 			export NSDISTMODE=copy FREEBL_NO_DEPEND=1 FREEBL_LOWHASH=1 NSS_SEED_ONLY_DEV_URANDOM=1
 			export NSPR_INCLUDE_DIR="$(pkg-config --variable=includedir nspr)"
 			export NSPR_LIB_DIR=/usr/lib
+			export POLICY_FILE=nss.config POLICY_PATH=/etc/crypto-policies/back-ends
 			make -C coreconf
 			make
 			make -C lib/dbm
@@ -266,6 +269,7 @@ function test(args)
 		test -f "$ROOT/usr/lib/libnss3.so"
 		test -f "$ROOT/usr/include/nss/nss.h"
 		test -L "$ROOT/usr/lib/libnssckbi.so"
+		grep -qaF /etc/crypto-policies/back-ends/nss.config "$ROOT/usr/lib/libnss3.so"
 		"$ROOT/usr/bin/nss-config" --version | grep -q "^$VER"
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		B="$ROOT/usr/bin"
