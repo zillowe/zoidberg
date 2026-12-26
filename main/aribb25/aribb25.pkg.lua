@@ -11,9 +11,9 @@ local sha512 =
 
 -- aribb25, the ARIB STD-B25 descrambler for Japanese digital TV transport
 -- streams (with a B-CAS card through PC/SC), as Arch Linux builds it: the
--- library and the b25 tool. VLC's ARIB CAM stream filter uses it
--- (@main/vlc:plugin-aribb25).
--- Split into main (the library and b25) and dev (headers, .so link and
+-- library only (upstream's build has no b25 tool). VLC's ARIB CAM stream
+-- filter uses it (@main/vlc:plugin-aribb25).
+-- Split into main (the library) and dev (headers, .so link and
 -- pkg-config file; Arch keeps them in the one package).
 
 metadata({
@@ -38,7 +38,7 @@ metadata({
 	sub_packages = { "main", "dev" },
 	main_subs = { "main" },
 	sub_bins = {
-		main = { "b25" },
+		main = {},
 		dev = {},
 	},
 	sub_provides = {
@@ -142,10 +142,9 @@ end
 function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
-		-- The staged b25 tool is there, and a descrambler instance is created
-		-- and released with the staged library (no card is needed for that).
+		-- A descrambler instance is created and released with the staged
+		-- library (no card is needed for that).
 		main = [==[
-			test -x "$ROOT/usr/bin/b25"
 			cat > b25-test.c <<'EOF'
 #include <arib_std_b25.h>
 int main(void) {
