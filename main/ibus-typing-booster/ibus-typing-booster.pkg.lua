@@ -154,7 +154,8 @@ function package()
 		gzip -nf --best ./*.txt ./*.json annotations/*.xml annotationsDerived/*.xml
 	]])
 	zlicense(src .. "/COPYING")
-	zlicense(src .. "/APACHE-LICENSE-2.0")
+	-- In the git tag, but not in the release tarball.
+	zlicense("${pkgluadir}/files/APACHE-LICENSE-2.0", "APACHE-LICENSE-2.0")
 end
 
 function test()
