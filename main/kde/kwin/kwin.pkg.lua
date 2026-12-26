@@ -359,7 +359,7 @@ function test(args)
 			test -e "$ROOT/usr/lib/libkwin.so.6"
 			readelf -d "$ROOT/usr/lib/libkwin.so.6" | grep -q 'liblcms2'
 			readelf -d "$ROOT/usr/lib/libkwin.so.6" | grep -q 'libdisplay-info'
-			readelf -d "$ROOT/usr/lib/libkwin.so.6" | grep -q 'libei'
+			readelf -d "$ROOT/usr/lib/qt6/plugins/kwin/plugins/eis.so" | grep -q 'libeis\.so\.1'
 			test -x "$ROOT/usr/bin/kwin_wayland"
 			test -x "$ROOT/usr/bin/kwin_wayland_wrapper"
 			test -x "$ROOT/usr/bin/kwindowprop"
