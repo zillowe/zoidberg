@@ -282,6 +282,9 @@ function build()
 			"--disable-python2",
 			"--with-python=python3",
 			"--with-ucd-dir=/usr/share/unicode/",
+			-- The ibus tool and a test use libX11 without XIM too, but only
+			-- XIM's check for it sets X11_LIBS.
+			first_build and "LIBS=-lX11" or nil,
 		})
 		autotools.as_needed(src)
 		autotools.make(src)
