@@ -218,6 +218,8 @@ function test(args)
 			import QtQml
 			QtObject { Component.onCompleted: { console.log("zoi-" + (6 * 7)); Qt.quit() } }
 			EOF
+			# Without a terminal Qt logs to the journal.
+			export QT_FORCE_STDERR_LOGGING=1
 			QT_QPA_PLATFORM=offscreen QML_IMPORT_PATH="$ROOT/usr/lib/qt6/qml" QML2_IMPORT_PATH="$ROOT/usr/lib/qt6/qml" "$ROOT/usr/lib/qt6/bin/qml" t.qml 2>&1 | grep -q zoi-42
 			"$ROOT/usr/lib/qt6/bin/qmllint" t.qml
 			test ! -e "$ROOT/usr/include/qt6"
