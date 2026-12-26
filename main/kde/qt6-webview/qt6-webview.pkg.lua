@@ -25,7 +25,7 @@ metadata({
 	description = "Provides a way to display web content in a QML application",
 	website = "https://www.qt.io",
 	git = "https://code.qt.io/qt/qtwebview.git",
-	license = "LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0 OR LicenseRef-Qt-Commercial",
+	license = "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only OR LicenseRef-Qt-Commercial",
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
@@ -147,7 +147,7 @@ function package(args)
 		files.keep(dev_files)
 	end
 
-	for _, l in ipairs({ "GPL-3.0-only", "LGPL-3.0-only", "LicenseRef-Qt-Commercial", "Qt-GPL-exception-1.0" }) do
+	for _, l in ipairs({ "GPL-2.0-only", "GPL-3.0-only", "LGPL-3.0-only", "LicenseRef-Qt-Commercial" }) do
 		zlicense(src .. "/LICENSES/" .. l .. ".txt")
 	end
 end
