@@ -1,0 +1,25 @@
+Zoidberg's own, not for upstream: anonymous crash reports are sent only to
+those who turn them on in the app's settings. A saved choice is kept.
+
+--- a/proton/vpn/core/settings/settings.py
++++ b/proton/vpn/core/settings/settings.py
+@@ -45,7 +45,7 @@
+ 
+ DEFAULT_PROTOCOL = "wireguard"
+ DEFAULT_KILLSWITCH = KillSwitchState.OFF.value
+-DEFAULT_ANONYMOUS_CRASH_REPORTS = True
++DEFAULT_ANONYMOUS_CRASH_REPORTS = False
+ 
+ 
+ @dataclass
+--- a/tests/core/test_settings.py
++++ b/tests/core/test_settings.py
+@@ -39,7 +39,7 @@
+             "ip_list": []
+         },
+         "ipv6": True,
+-        "anonymous_crash_reports": True,
++        "anonymous_crash_reports": False,
+         "features": {
+             "netshield": NetShield.NO_BLOCK.value,
+             "moderate_nat": False,
