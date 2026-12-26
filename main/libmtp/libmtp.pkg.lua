@@ -5,12 +5,12 @@ local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball (SourceForge), as Arch Linux downloads it; the
 -- hash matches Alpine Linux's APKBUILD and Fedora's sources file (sha512),
--- published for 1.1.22 (Arch Linux has 1.1.23), and the tarball is checked
--- against its signature with the key Arch Linux lists.
+-- published for 1.1.22 (Arch Linux has 1.1.23). The signature is only on
+-- SourceForge, which often sends CI something else; checked once, it is a
+-- good one of the key Arch Linux lists (Marcus Meißner's,
+-- 7C4AFD61D8AAE7570796A5172209D6902F969C95).
 local sha512 =
 	"97094b29073681da0c714b6c4aea2e5f35253a8d06229e60c0af46727413470e9da6be422d873449fc4dec6f9b8efce6d3edc657b9251182cc0a709859e99baa"
--- Marcus Meißner, who signs the releases (listed by Arch Linux).
-local signing_keys = { "7C4AFD61D8AAE7570796A5172209D6902F969C95" }
 
 -- The Media Transfer Protocol library (phones and media players: gvfs-mtp,
 -- KDE's kio-extras), as Arch Linux builds it: libgcrypt for the encrypted
@@ -78,8 +78,6 @@ metadata({
 					.. ".tar.gz",
 			},
 			sha512 = sha512,
-			sig = ".asc",
-			keys = signing_keys,
 		},
 	},
 })

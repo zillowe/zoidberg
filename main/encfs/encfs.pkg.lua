@@ -3,11 +3,11 @@ local cmake = REQUIRE("cmake")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball (GitHub release asset); the hash is the one
--- Arch Linux's PKGBUILD and Void Linux's template list (SHA256), and the
--- tarball is checked against its signature with the key Arch Linux lists
--- (Jakob Unterwurzacher's, the key @main/gocryptfs uses).
+-- Arch Linux's PKGBUILD and Void Linux's template list (SHA256). Its
+-- signature uses SHA-1, which Zoi refuses; checked once with GnuPG, it is a
+-- good one of the key Arch Linux lists (Jakob Unterwurzacher's,
+-- FFF3E01444FED7C316A3545A895F5BC123A02740).
 local sha256 = "4709f05395ccbad6c0a5b40a4619d60aafe3473b1a79bafb3aa700b1f756fd63"
-local signing_keys = { "FFF3E01444FED7C316A3545A895F5BC123A02740" }
 
 -- EncFS, an encrypted FUSE file system, as Arch Linux builds it: against
 -- the system TinyXML-2 (@main/tinyxml2), OpenSSL and FUSE 2, with libencfs
@@ -57,8 +57,6 @@ metadata({
 				.. version
 				.. ".tar.gz",
 			sha256 = sha256,
-			sig = ".asc",
-			keys = signing_keys,
 		},
 	},
 })
