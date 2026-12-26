@@ -108,6 +108,8 @@ dependencies({
 			},
 			dev = {
 				required = {
+					-- its .pc file requires theirs
+					"zoi:@main/gdk-pixbuf2:dev",
 					"zoi:@main/libsixel",
 				},
 			},

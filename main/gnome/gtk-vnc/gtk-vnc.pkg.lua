@@ -129,6 +129,8 @@ dependencies({
 			},
 			dev = {
 				required = {
+					-- its .pc files require theirs
+					"zoi:@core/pulseaudio:dev",
 					"zoi:@main/gnome/gtk-vnc",
 					"zoi:@main/gnome/gtk3:dev",
 				},

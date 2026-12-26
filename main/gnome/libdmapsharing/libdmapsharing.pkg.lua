@@ -109,9 +109,12 @@ dependencies({
 			},
 			dev = {
 				required = {
+					-- its .pc file requires theirs
 					"zoi:@core/glib2:devel",
 					"zoi:@main/gdk-pixbuf2:dev",
 					"zoi:@main/gnome/libdmapsharing",
+					"zoi:@main/gst-plugins-base:dev",
+					"zoi:@main/gstreamer:dev",
 					"zoi:@main/libsoup3:dev",
 				},
 			},
