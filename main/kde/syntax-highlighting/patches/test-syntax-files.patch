@@ -1,0 +1,41 @@
+From 84906a7ee076780d8c9f866d57f6097bdcd57c1a Mon Sep 17 00:00:00 2001
+From: Christoph Cullmann <cullmann@kde.org>
+Date: Wed, 23 Dec 2026 11:48:58 +0100
+Subject: [PATCH] fix auto tests in HAS_SYNTAX_RESOURCE mode use exactly the
+ same files that will go to the resource
+
+---
+ autotests/test-config.h.in | 3 +--
+ data/CMakeLists.txt        | 2 +-
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/autotests/test-config.h.in b/autotests/test-config.h.in
+index 43d814c24..e0bbf5c40 100644
+--- a/autotests/test-config.h.in
++++ b/autotests/test-config.h.in
+@@ -32,8 +32,7 @@ inline void initRepositorySearchPaths(KSyntaxHighlighting::Repository &repositor
+ 
+     // handle no-resources case
+ #ifndef HAS_SYNTAX_RESOURCE
+-    repository.addCustomSearchPath(QStringLiteral("@CMAKE_SOURCE_DIR@/data"));
+-    repository.addCustomSearchPath(QStringLiteral("@CMAKE_BINARY_DIR@/data/generated"));
++    repository.addCustomSearchPath(QStringLiteral("@CMAKE_BINARY_DIR@/data/generated/compressed"));
+ #endif
+ }
+ 
+diff --git a/data/CMakeLists.txt b/data/CMakeLists.txt
+index e53da5615..c3b74399e 100644
+--- a/data/CMakeLists.txt
++++ b/data/CMakeLists.txt
+@@ -110,7 +110,7 @@ add_library(SyntaxHighlightingData OBJECT)
+ target_sources(SyntaxHighlightingData PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/themes/theme-data.qrc)
+ 
+ # generate the resource file
+-set(compressed_xml_dir ${CMAKE_CURRENT_BINARY_DIR}/generated/compressed-syntax)
++set(compressed_xml_dir ${CMAKE_CURRENT_BINARY_DIR}/generated/compressed/syntax)
+ set(qrc_xml_file ${CMAKE_CURRENT_BINARY_DIR}/syntax-data-xml.qrc)
+ set(qrc_file ${CMAKE_CURRENT_BINARY_DIR}/syntax-data.qrc)
+ set(qrc_xml_body "")
+-- 
+GitLab
+

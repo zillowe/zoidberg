@@ -87,6 +87,7 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
+					"zoi:@core/patch",
 					"zoi:@core/perl",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
@@ -129,6 +130,9 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
+		-- Upstream commit 84906a7e: without the bundled syntax files the
+		-- tests did not use the ones that get installed.
+		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/test-syntax-files.patch"]], { SRC = src })
 		cmake.configure(src, "build", {
 			"-DBUILD_TESTING=ON",
 			"-DQRC_SYNTAX=OFF",
