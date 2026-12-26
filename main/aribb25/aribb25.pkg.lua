@@ -120,7 +120,9 @@ end
 
 function build()
 	once.run("built", function()
-		autotools.configure(src, { "--disable-static" })
+		-- Upstream sets PCSC_LIBS, which the library is linked with, only
+		-- for macOS.
+		autotools.configure(src, { "--disable-static", "PCSC_LIBS=-lpcsclite" })
 		autotools.make(src)
 	end)
 end
@@ -145,6 +147,7 @@ function test(args)
 		-- A descrambler instance is created and released with the staged
 		-- library (no card is needed for that).
 		main = [==[
+			readelf -d "$ROOT/usr/lib/libaribb25.so.0" | grep -q 'NEEDED.*libpcsclite'
 			cat > b25-test.c <<'EOF'
 #include <arib_std_b25.h>
 int main(void) {
