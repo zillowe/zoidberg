@@ -168,6 +168,12 @@ dependencies({
 			"zoi:@core/lua: the Lua shell",
 		},
 	},
+	test = {
+		required = {
+			-- lavapipe, for the Vulkan renderer's tests.
+			"zoi:@main/mesa:vulkan-swrast",
+		},
+	},
 })
 
 local src = "weston-" .. version
@@ -194,14 +200,18 @@ function test()
 		[[
 		export XDG_RUNTIME_DIR="$(mktemp -d)"
 		chmod 700 "$XDG_RUNTIME_DIR"
+		# The X server's sockets, for the Xwayland test.
+		mkdir -p -m 1777 /tmp/.X11-unix
 		meson test -C build --print-errorlogs
+		# Weston looks for its library and modules where it gets installed.
+		export LD_LIBRARY_PATH="$ROOT/usr/lib/weston:$ROOT/usr/lib"
+		export WESTON_MODULE_MAP="headless-backend.so=$ROOT/usr/lib/libweston-16/headless-backend.so;kiosk-shell.so=$ROOT/usr/lib/weston/kiosk-shell.so"
 		"$ROOT/usr/bin/weston" --version | grep -q "$VER"
 		for b in drm headless wayland x11 rdp pipewire; do
 			test -f "$ROOT/usr/lib/libweston-16/$b-backend.so"
 		done
 		test ! -e "$ROOT/usr/lib/libweston-16/vnc-backend.so"
 		readelf -d "$ROOT/usr/lib/libweston-16/drm-backend.so" | grep -q libseat
-		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		"$ROOT/usr/bin/weston" --backend=headless --socket=zoi-probe \
 				--shell=kiosk-shell.so --idle-time=0 &
 		pid=$!
