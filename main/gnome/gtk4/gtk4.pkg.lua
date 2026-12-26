@@ -82,7 +82,6 @@ metadata({
 		main = {
 			"gtk4-broadwayd",
 			"gtk4-builder-tool",
-			"gtk4-encode-symbolic-svg",
 			"gtk4-image-tool",
 			"gtk4-launch",
 			"gtk4-path-tool",

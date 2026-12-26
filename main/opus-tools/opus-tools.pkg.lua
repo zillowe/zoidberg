@@ -33,7 +33,7 @@ metadata({
 		name = "Xiph.Org Foundation",
 		website = "https://opus-codec.org/",
 	},
-	bins = { "opusdec", "opusenc", "opusinfo", "opusrtp" },
+	bins = { "opusdec", "opusenc", "opusinfo" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
