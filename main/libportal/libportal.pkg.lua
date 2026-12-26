@@ -304,7 +304,7 @@ int main(void) {
 EOF
 			cc -o portal-test portal-test.c -I"$SRC" -Ibuild \
 				-Lbuild/libportal -lportal $(pkg-config --cflags --libs gio-2.0)
-			./portal-test
+			dbus-run-session -- ./portal-test
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/libportal/portal.h"
