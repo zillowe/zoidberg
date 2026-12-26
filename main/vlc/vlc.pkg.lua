@@ -951,6 +951,7 @@ dependencies({
 					"zoi:@main/vlc:plugins-base",
 				},
 			},
+			-- not plugins-base, which needs this one
 			["plugin-matroska"] = {
 				required = {
 					"zoi:@core/gcc:libgcc",
@@ -960,7 +961,6 @@ dependencies({
 					"zoi:@main/libebml",
 					"zoi:@main/libmatroska",
 					"zoi:@main/vlc:libvlc",
-					"zoi:@main/vlc:plugins-base",
 				},
 			},
 			["plugin-mdns"] = {
