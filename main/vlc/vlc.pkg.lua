@@ -2079,7 +2079,7 @@ function test(args)
 		-- The build tree's VLC reports this release; the staged CLI wrappers
 		-- are there.
 		cli = [[
-			LD_PRELOAD="$PWD/not-root.so" "$SRC/vlc" --version 2>/dev/null | grep -q "VLC media player $VER"
+			LD_PRELOAD="$PWD/not-root.so" "$SRC/vlc" --version 2>/dev/null | grep -q "^VLC version $VER"
 			test -x "$ROOT/usr/bin/cvlc"
 		]],
 		main = [[
