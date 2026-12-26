@@ -295,7 +295,7 @@ function prepare()
 		pnpm install --frozen-lockfile --ignore-scripts --filter 'fluxer_desktop...' --filter 'fluxer_app...'
 		find . -name node_modules -type d -prune -exec rm -rf {} +
 		cargo fetch --locked
-		cargo fetch --locked --manifest-path "$rust_src/sysroot/Cargo.toml"
+		RUSTC_BOOTSTRAP=1 cargo fetch --locked --manifest-path "$rust_src/sysroot/Cargo.toml"
 	]],
 		env
 	)
