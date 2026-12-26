@@ -310,8 +310,6 @@ function package(args)
 	local sub = (args and args.sub) or "main"
 
 	cmake.install("build")
-	-- The samples (Arch Linux's opencv-samples) are not packaged.
-	files.remove({ "usr/share/opencv4/samples" })
 	if sub == "main" then
 		for _, s in ipairs({ "dev", "python", "java" }) do
 			files.remove(split_files[s])
