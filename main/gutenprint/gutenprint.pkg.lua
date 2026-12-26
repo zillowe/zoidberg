@@ -200,6 +200,9 @@ function test(args)
 			test -e "$ROOT/usr/lib/libgutenprint.so.9"
 			test -x "$ROOT/usr/lib/cups/filter/rastertogutenprint.5.3"
 			test -x "$ROOT/usr/lib/cups/driver/gutenprint.5.3"
+			# The paths of its data and modules are compiled in.
+			export STP_DATA_PATH="$ROOT/usr/share/gutenprint/5.3/xml"
+			export STP_MODULE_PATH="$ROOT/usr/lib/gutenprint/5.3/modules"
 			"$ROOT/usr/lib/cups/driver/gutenprint.5.3" list | grep -q 'gutenprint.5.3://escp2-'
 			"$ROOT/usr/bin/escputil" --help 2>&1 | grep -qi 'usage'
 		]],
