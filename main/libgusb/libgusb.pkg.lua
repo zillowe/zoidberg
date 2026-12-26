@@ -85,6 +85,8 @@ dependencies({
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
+					"zoi:@core/python",
+					"zoi:@core/python/packaging",
 					-- upstream's tests
 					"zoi:@core/umockdev:dev",
 					"zoi:@core/vala",
@@ -118,6 +120,20 @@ dependencies({
 local src = "libgusb-" .. version
 local dev_files = { "usr/include", "usr/lib/libgusb.so", "usr/lib/pkgconfig", "usr/share/gir-1.0", "usr/share/vala" }
 local docs_files = { "usr/share/doc" }
+
+function prepare()
+	once.run("prepared", function()
+		-- setuptools has no pkg_resources any more; as upstream since 0.4.9.
+		sh.run(
+			[[
+			f="$SRC/contrib/generate-version-script.py"
+			sed -i 's/^from pkg_resources import parse_version$/from packaging.version import parse as parse_version/' "$f"
+			grep -q '^from packaging' "$f"
+		]],
+			{ SRC = src }
+		)
+	end)
+end
 
 function build()
 	once.run("built", function()
