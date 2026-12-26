@@ -87,6 +87,8 @@ dependencies({
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
 					"zoi:@core/zeromq",
+					-- libzmq.pc requires its pkg-config file
+					"zoi:@main/openpgm:dev",
 				},
 			},
 		},

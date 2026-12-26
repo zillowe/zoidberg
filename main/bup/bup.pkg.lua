@@ -106,6 +106,9 @@ dependencies({
 })
 
 local src = "bup-" .. version
+-- The commit of the 0.34.1 tag.
+local tag_commit = "cb44e4d6915d5351379ed4766597439079fceffd"
+local tag_date = "2026-11-16 19:41:33 +0000"
 
 function build()
 	once.run("built", function()
@@ -113,10 +116,12 @@ function build()
 			[[
 			cd "$SRC"
 			sed -e 's|-Werror||' -i configure GNUmakefile
+			# git archive fills these in; Debian's tarball has them empty.
+			sed -e "s/\$Format:%H\$/$COMMIT/" -e "s/\$Format:%ci\$/$DATE/" -i lib/bup/source_info.py
 			./configure
 			make -j"$(nproc)"
 		]],
-			{ SRC = src }
+			{ SRC = src, COMMIT = tag_commit, DATE = tag_date }
 		)
 	end)
 end

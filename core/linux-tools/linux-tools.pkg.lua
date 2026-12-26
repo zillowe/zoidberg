@@ -423,7 +423,10 @@ function package(args)
 		-- needs no manual enabling (Arch Linux leaves that to the user).
 		cmd(
 			[[
-			make -C "linux-$VER/tools/hv" install DESTDIR="$ROOT" sbindir=/usr/bin libexecdir=/usr/lib
+			# With build()'s flags: others make it compile again, without
+			# the scripts' path.
+			CFLAGS="${CFLAGS:-} -DKVP_SCRIPTS_PATH=\\\"/usr/lib/hypervkvpd/\\\"" \
+				make -C "linux-$VER/tools/hv" install DESTDIR="$ROOT" sbindir=/usr/bin libexecdir=/usr/lib
 			rmdir "$ROOT/var/lib" "$ROOT/var" 2>/dev/null || true
 			for unit in hv_kvp_daemon hv_vss_daemon; do
 				install -Dm644 "$PKGLUADIR/files/$unit.service" \

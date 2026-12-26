@@ -163,6 +163,9 @@ local doc_files = { "usr/share/doc" }
 
 function build()
 	once.run("built", function()
+		-- Without Doxygen's API documentation this line has no directory to
+		-- enter, and links over doc/index.html in the sources instead.
+		sh.run([[sed -i '/api-docs; ln -sf html\/index.html \.$/d' "$SRC/doc/Makefile.in"]], { SRC = src })
 		autotools.configure(src, {
 			"--sbindir=/usr/bin",
 			"--sysconfdir=/etc",

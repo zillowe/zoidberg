@@ -134,6 +134,8 @@ function package(args)
 	local sub = (args and args.sub) or "main"
 
 	autotools.install(src)
+	-- It is built with FUSE 3; upstream's pkg-config file names FUSE 2.
+	sh.run([[sed -i 's/^Requires.private: fuse$/Requires.private: fuse3/' "$ROOT/usr/lib/pkgconfig/squashfuse_ll.pc"]])
 	-- The internal headers too, as Arch Linux installs them.
 	sh.run([[install -Dm644 "$SRC"/*.h -t "$ROOT/usr/include/squashfuse"]], { SRC = src })
 	files.remove({ "usr/lib/*.la" })

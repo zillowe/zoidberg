@@ -125,8 +125,7 @@ function package()
 		install -Dm644 "$PKGLUADIR/files/updatedb.conf" "$ROOT/etc/updatedb.conf"
 		ln -sf plocate "$ROOT/usr/bin/mlocate"
 		ln -sf plocate "$ROOT/usr/bin/locate"
-		m="$(ls "$ROOT"/usr/share/man/man1/locate.1* | head -n 1)"
-		ln -sf "$(basename "$m")" "$ROOT/usr/share/man/man1/plocate.${m##*/locate.}"
+		ln -s plocate.1 "$ROOT/usr/share/man/man1/locate.1"
 		install -d "$ROOT/usr/lib/systemd/system/timers.target.wants"
 		ln -s ../plocate-updatedb.timer "$ROOT/usr/lib/systemd/system/timers.target.wants/plocate-updatedb.timer"
 	]])

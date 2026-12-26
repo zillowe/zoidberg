@@ -117,13 +117,14 @@ dependencies({
 local src = "apache-ant-" .. version
 
 function build()
-	-- As Arch Linux, without fetch.xml (see above).
+	-- As Arch Linux, without fetch.xml (see above) and so without the API
+	-- documentation, which needs JUnit.
 	sh.run(
 		[[
 		cd "$SRC"
 		export JAVA_HOME=/usr/lib/jvm/default
 		./bootstrap.sh
-		bootstrap/bin/ant dist
+		bootstrap/bin/ant dist -Djavadoc.notrequired=true
 	]],
 		{ SRC = src }
 	)

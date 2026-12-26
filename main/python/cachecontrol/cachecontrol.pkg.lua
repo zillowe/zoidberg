@@ -85,6 +85,9 @@ dependencies({
 local src = "cachecontrol-" .. version
 
 function build()
+	-- Its bound on uv_build is only caution about newer versions.
+	sh.run([[sed -i 's/"uv_build\(>=[0-9.]*\),<[0-9.]*"/"uv_build\1"/' "$SRC/pyproject.toml"]], { SRC = src })
+	sh.run([[grep -q '"uv_build>=[0-9.]*"' "$SRC/pyproject.toml"]], { SRC = src })
 	python.build(src)
 end
 

@@ -100,7 +100,7 @@ function build()
 		-- Everything that is not needed for the Bluetooth plugin is off;
 		-- the options that default to enabled are turned off by name.
 		meson.setup(src, "build", {
-			"-Dauto_features=disabled",
+			"--auto-features=disabled",
 			"-Dspa-plugins=enabled",
 			"-Ddbus=enabled",
 			"-Dbluez5=enabled",

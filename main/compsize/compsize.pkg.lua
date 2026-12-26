@@ -77,6 +77,8 @@ dependencies({
 local src = "compsize-" .. version
 
 function build()
+	-- compsize.c uses strcmp and others without their header.
+	sh.run([[sed -i '1i #include <string.h>' "$SRC/compsize.c"]], { SRC = src })
 	sh.run([[make -C "$SRC" -j"$(nproc)"]], { SRC = src })
 end
 

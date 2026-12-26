@@ -152,7 +152,7 @@ function package(args)
 				"$ROOT/usr/share/doc/foomatic-db/Kyocera/ReadMe.htm"
 		]])
 		-- What Arch Linux leaves to foomatic-db-ppds.
-		files.remove({ "usr/share/cups/model/foomatic-db-ppds", "usr/share/foomatic/db/source/PPD" })
+		files.remove({ "usr/share/foomatic/db/source/PPD" })
 	elseif sub == "ppds" then
 		sh.run([[make -C ppds-tree DESTDIR="$ROOT" install]])
 		-- What Arch Linux leaves to foomatic-db.
