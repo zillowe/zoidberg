@@ -15,9 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 import api
@@ -317,7 +315,7 @@ class Recipes:
 
 # ── Index lines every job can use ──
 
-PACKAGES = "https://gitlab.com/api/v4/projects/71125308/packages/generic"
+PACKAGES = "packages/generic"
 
 
 def archive_keys(pkg):
@@ -344,20 +342,42 @@ def published_text(pkg, key, suffix):
     for version in dict.fromkeys((full_version(pkg), plain)):
         name = f"{pkg['name']}-{version}-{PLATFORM}{'.' + key if key else ''}.zpa.{suffix}"
         url = "/".join([PACKAGES, *(urllib.parse.quote(x) for x in (package_id(pkg), version, name))])
-        for attempt in range(8):
-            try:
-                with urllib.request.urlopen(url, timeout=60) as r:
-                    return r.read().decode()
-            except urllib.error.HTTPError as e:
-                if e.code == 404:
-                    break
-                error, wait = e, int(e.headers.get("Retry-After") or 0)
-            except OSError as e:
-                error, wait = e, 0
-            time.sleep(min(90, max(wait, 3 * 2**attempt)))
-        else:
-            sys.exit(f"{url}: {error}: try again later")
+        status, _, body = api.ask(url)
+        if status == 200:
+            return body.decode()
+        if status != 404:
+            sys.exit(f"{url}: HTTP {status}")
     return None
+
+
+def look_up_cached(pkg, key, known, cache):
+    """`look_up`, with .size and .deps from `cache` when the .hash, which is
+    always asked for, is the one they were read with. What the base's index
+    has (`known`) was published before the plan: what it lacks, most often
+    .deps, is asked for once a day."""
+    f = Path(cache, f"{package_id(pkg)}-{full_version(pkg)}-{key}.json")
+    try:
+        old = json.loads(f.read_text())
+    except (OSError, ValueError):
+        old = None
+    if known:
+        if old and old.get("known") == known and time.time() - f.stat().st_mtime < 86400:
+            return old["found"]
+        found = look_up(pkg, key, known)
+        part = f.with_suffix(f".{os.getpid()}")
+        part.write_text(json.dumps({"known": known, "found": found}))
+        part.replace(f)
+        return found
+    if old and all(old.get(k) for k in ("hash", "size", "deps")):
+        now = look_up(pkg, key, {k: v for k, v in old.items() if k not in ("hash", "name")})
+        if now.get("hash") == old["hash"]:
+            return now
+    info = look_up(pkg, key, known)
+    if info and all(info.get(k) for k in ("hash", "size", "deps")):
+        part = f.with_suffix(f".{os.getpid()}")
+        part.write_text(json.dumps(info))
+        part.replace(f)
+    return info
 
 
 def look_up(pkg, key, known):
@@ -424,8 +444,10 @@ def index_lines(files, head, cache):
                 todo.append((path, key, have))
     say(f"index/: {len(fresh)} recipe(s) without a line, asking for what {len(todo)} archive(s) lack")
     changed = set(made) | unpublished
+    archives = Path(cache).parent / "fast-archives"
+    archives.mkdir(parents=True, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(16) as pool:
-        found = pool.map(lambda t: look_up(lines[t[0]]["package"], t[1], t[2]), todo)
+        found = pool.map(lambda t: look_up_cached(lines[t[0]]["package"], t[1], t[2], archives), todo)
         for (path, key, have), info in zip(todo, found):
             if key in lines[path]["archives"] and info == have:
                 continue
