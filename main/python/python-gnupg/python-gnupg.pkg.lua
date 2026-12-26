@@ -90,6 +90,9 @@ function test()
 	-- verified through the staged module.
 	sh.run(
 		[=[
+		# It expects that a read-only file cannot be written; root can.
+		grep -q 'def test_invalid_outputs(' "$SRC/test_gnupg.py"
+		sed -i 's/def test_invalid_outputs(/def skip_invalid_outputs(/' "$SRC/test_gnupg.py"
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		(cd "$SRC" && NO_EXTERNAL_TESTS=1 PYTHONPATH="$site" python3 test_gnupg.py)
 		export GNUPGHOME="$(mktemp -d)"
