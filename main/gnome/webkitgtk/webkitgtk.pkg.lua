@@ -451,7 +451,7 @@ function test(args)
 			lib="$(echo "$ROOT"/usr/lib/"$WEBKIT".so.*.*)"
 			test -e "$lib"
 			test -e "$(echo "$ROOT"/usr/lib/"$JSC".so.*.*)"
-			for l in libsoup-3.0 libgstwebrtc-1.0 librice-proto libhyphen libjxl libavif libwoff2dec libmanette-0.2 libenchant-2 libseccomp; do
+			for l in libsoup-3.0 libgstwebrtc-1.0 librice-proto libhyphen libjxl libavif libfreetype libmanette-0.2 libenchant-2 libseccomp; do
 				readelf -d "$lib" | grep -q "NEEDED.*$l" || { echo "not linked: $l" >&2; exit 1; }
 			done
 			ls "$ROOT"/usr/lib/girepository-1.0/JavaScriptCore-"$API".typelib >/dev/null
