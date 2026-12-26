@@ -98,6 +98,8 @@ dependencies({
 					"zoi:@main/libheif:dev",
 					"zoi:@main/libimagequant:dev",
 					"zoi:@main/libraqm:dev",
+					-- a font for the tests
+					"zoi:@main/fonts/ttf-liberation",
 				},
 			},
 		},
@@ -183,7 +185,7 @@ function test()
 	sh.run(
 		[[
 		mkdir -p tmp
-		TMP="$PWD/tmp" TMPDIR="$PWD/tmp" make -C "$SRC" check
+		TMP="$PWD/tmp" TMPDIR="$PWD/tmp" make -C "$SRC" check || { cat "$SRC/tests/test-suite.log"; exit 1; }
 		rm -r tmp
 		grep -q 'GD_FLIP_HORIZONTAL' "$ROOT/usr/include/gd.h"
 		test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion gdlib)" = "$VER"
