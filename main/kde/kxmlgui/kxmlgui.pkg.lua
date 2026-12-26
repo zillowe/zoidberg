@@ -103,10 +103,6 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
-					-- The Python bindings.
-					"zoi:@core/python",
-					"zoi:@core/python/build",
-					"zoi:@core/python/setuptools",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kconfig:dev",
 					"zoi:@main/kde/kconfigwidgets:dev",
@@ -117,7 +113,6 @@ dependencies({
 					"zoi:@main/kde/kiconthemes:dev",
 					"zoi:@main/kde/kitemviews:dev",
 					"zoi:@main/kde/kwidgetsaddons:dev",
-					"zoi:@main/kde/pyside6:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
@@ -141,9 +136,6 @@ dependencies({
 					"zoi:@main/kde/kitemviews",
 					"zoi:@main/kde/kwidgetsaddons",
 					"zoi:@main/kde/qt6-base",
-				},
-				optional = {
-					"zoi:@main/kde/pyside6: Python bindings",
 				},
 			},
 			dev = {
@@ -175,6 +167,9 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
+			-- TODO: no Python bindings until pyside6 is published; then ON
+			-- again, with revision 3.
+			"-DBUILD_PYTHON_BINDINGS=OFF",
 			-- As Arch Linux: helpers in /usr/lib/kf6, not /usr/libexec/kf6.
 			"-DCMAKE_INSTALL_LIBEXECDIR=lib",
 			"-DBUILD_TESTING=ON",
@@ -218,10 +213,6 @@ function test(args)
 			test -e "$ROOT/usr/lib/libKF6XmlGui.so.6"
 			readelf -d "$ROOT/usr/lib/libKF6XmlGui.so.6" | grep -q 'libKF6GlobalAccel'
 			test -f "$ROOT/usr/lib/qt6/plugins/designer/kxmlgui6widgets.so"
-			# The Python module.
-			py="$(ls "$ROOT"/usr/lib/python3*/site-packages/KXmlGui.*.so)"
-			readelf -d "$py" | grep -q 'libKF6XmlGui\.so\.6'
-			readelf -d "$py" | grep -q 'libpyside6\.abi3\.so'
 			test ! -e "$ROOT/usr/lib/libKF6XmlGui.so"
 		]],
 		dev = [[
