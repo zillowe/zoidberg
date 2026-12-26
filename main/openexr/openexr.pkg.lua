@@ -19,7 +19,8 @@ local images_sha512 =
 -- system OpenJPH (@main/openjph, for the HTJ2K compression, as Arch
 -- Linux's 3.5) instead of the copy upstream bundles in external/openjph.
 -- patches/ has the upstream fix for CVE-2026-88384 that Alpine Linux applies
--- to 3.4.19 (the same sha512 as in its APKBUILD). In main: @core/libjxl
+-- to 3.4.19 (the same sha512 as in its APKBUILD), and a fix for writing
+-- from Python with pybind11 3.1. In main: @core/libjxl
 -- is built without OpenEXR (Arch Linux's libjxl links it; if core/libjxl
 -- turns it on, imath and openexr have to move to core).
 -- Split as Fedora splits it: main (the libraries), dev (headers, .so links,

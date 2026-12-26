@@ -1,0 +1,18 @@
+PyPart::height() copies references to numpy arrays, so it needs the GIL;
+pybind11 3.1 raises an error otherwise. Upstream 3.5 takes the height before
+releasing it as well.
+
+--- a/src/wrappers/python/PyOpenEXR.cpp
++++ b/src/wrappers/python/PyOpenEXR.cpp
+@@ -742,9 +742,10 @@
+     {
+         OutputPart part(outfile, part_index);
+         part.setFrameBuffer (frameBuffer);
++        const int numScanLines = static_cast<int> (height());
+         {
+             py::gil_scoped_release release;
+-            part.writePixels (height());
++            part.writePixels (numScanLines);
+         }
+     }
+     else
