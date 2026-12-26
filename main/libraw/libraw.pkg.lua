@@ -113,6 +113,8 @@ dependencies({
 			},
 			dev = {
 				required = {
+					-- libraw.pc requires lcms2.pc
+					"zoi:@core/lcms2:dev",
 					"zoi:@main/libraw",
 				},
 			},
