@@ -157,17 +157,7 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
-		-- The tests look for their data next to their sources, by __FILE__,
-		-- which the build's -ffile-prefix-map changes: not for them.
-		sh.run(
-			[[
-			t="$PWD/$SRC/autotests"
-			CXXFLAGS="${CXXFLAGS:-} -fmacro-prefix-map=$t=$t" \
-				cmake -S "$SRC" -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib \
-				-DCMAKE_BUILD_TYPE=None -DBUILD_TESTING=ON
-		]],
-			{ SRC = src }
-		)
+		cmake.configure(src, "build", { "-DBUILD_TESTING=ON" })
 		cmake.build("build")
 	end)
 end
@@ -196,6 +186,9 @@ function test(args)
 			# platform with a private home and runtime directory.
 			export QT_QPA_PLATFORM=offscreen HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-run"
 			rm -rf "$HOME" "$XDG_RUNTIME_DIR" && mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
+			# The tests look for their data next to their sources, by __FILE__,
+			# which the build's -ffile-prefix-map changes, or next to themselves.
+			cp -r "$SRC"/autotests/data "$SRC"/autotests/*/data build/bin/
 			# The Akonadi tests against a private MariaDB or PostgreSQL server
 			# are left out (those servers are not build dependencies).
 			ctest --test-dir build --output-on-failure -j"$(nproc)" -E 'calendar-(event*job|calendardeletejobtest|eventdeletejobtest)|akonadi-(mysql|pgsql)-'
@@ -226,7 +219,7 @@ function test(args)
 		]],
 	}
 	if checks[sub] then
-		sh.run(checks[sub], { VER = version })
+		sh.run(checks[sub], { VER = version, SRC = src })
 	end
 	return true
 end
