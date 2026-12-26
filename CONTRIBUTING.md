@@ -115,6 +115,13 @@ The Software Center, Discover and GNOME Software show an application from the Me
 
 The CI job `appstream-catalog` ends with a list of the applications that still lack something.
 
+### 7. Moving or Renaming a Package
+
+A package that moves to another repository, is renamed or is merged into another one needs an entry for its old ID in the new recipe, up to the last version published under it: `replaces = { "@core/old-name<=1.2.3" }`, or `sub_replaces` if it becomes a sub-package. Without it, installed copies stay on their last build. A package without a successor goes into `obsolete.yaml`.
+
+- `python3 -I scripts/check-moved.py` names what is missing, compared with `origin/main`. CI runs it too, as a warning.
+- For Zoi a move is a first install of the new package, followed by the removal of the old one: `post_install` runs again, and then the old recipe's `pre_remove` and `post_remove`. Make sure the new hooks keep what the user has chosen, and that the old ones don't undo what the new ones did (see `core/docbook/xml` and `main/parlex/desktop`).
+
 ## Reporting Security Vulnerabilities
 
 If you discover a security vulnerability in a Zoidberg package, please report it by following the [Security Advisories guide](/docs/zds/zoi/guides/security-advisories).

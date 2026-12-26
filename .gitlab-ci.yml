@@ -85,6 +85,15 @@ registry-audit:
   script:
     - zoi reg check
 
+# Recipes that were moved, renamed or deleted without telling Zoi what replaces
+# them: installed copies would be stuck. Only a warning.
+moved-packages:
+  stage: lint
+  image: $PARLEX_IMAGE
+  allow_failure: true
+  script:
+    - python3 -I scripts/check-moved.py "${CI_MERGE_REQUEST_DIFF_BASE_SHA:-$CI_COMMIT_BEFORE_SHA}"
+
 metadata-generation:
   stage: metagen
   image: $PARLEX_IMAGE
