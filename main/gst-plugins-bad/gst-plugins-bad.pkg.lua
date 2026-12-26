@@ -435,9 +435,18 @@ local dev_files = {
 }
 
 function prepare()
-	-- Arch Linux's patch: the tests it disables as broken.
 	once.run("prepared", function()
-		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-HACK-meson-Disable-broken-tests.patch"]], { SRC = src })
+		sh.run(
+			[[
+			# Arch Linux's patch: the tests it disables as broken.
+			patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-HACK-meson-Disable-broken-tests.patch"
+			# A test makes a string of its data's path with a macro, and GCC
+			# defines linux as 1: that word is in the build directory's name.
+			sed -i "s|^  '-DDASH_MPD_DATADIR='|  '-Ulinux',\n&|" "$SRC/tests/check/meson.build"
+			grep -q "'-Ulinux'" "$SRC/tests/check/meson.build"
+		]],
+			{ SRC = src }
+		)
 	end)
 end
 
