@@ -98,11 +98,15 @@ function build()
 	once.run("built", function()
 		meson.setup(src, "build", {})
 		-- Arch Linux's Cargo profile; the vendored crates, offline.
+		-- Cargo looks for the configuration that names them from where it
+		-- runs (build) upwards, not beside Cargo.toml.
 		sh.run([[
+			ln -s "$SRC/.cargo" .cargo
+			ln -s "$SRC/vendor" vendor
 			export CARGO_NET_OFFLINE=true
 			export CARGO_PROFILE_RELEASE_LTO=true CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
 			meson compile -C build -j"$(nproc)"
-		]])
+		]], { SRC = src })
 	end)
 end
 
