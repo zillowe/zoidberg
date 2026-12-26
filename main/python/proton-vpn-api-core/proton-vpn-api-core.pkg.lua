@@ -1,4 +1,5 @@
 local version = ZOI.VERSION or "5.2.5"
+local once = REQUIRE("once")
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the release tag, as Debian took it (its orig
@@ -129,8 +130,15 @@ dependencies({
 local src = "python-proton-vpn-api-core-" .. version
 
 function prepare()
-	-- Debian's copy unpacks into ProtonVPN-<name>-<commit>.
-	sh.run([[[ -d "$SRC" ] || mv ProtonVPN-*/ "$SRC"]], { SRC = src })
+	once.run("prepared", function()
+		-- Debian's copy unpacks into ProtonVPN-<name>-<commit>. The patch
+		-- replaces a call sentry-sdk 3 no longer has, without which no error
+		-- report could be sent.
+		sh.run([[
+			[ -d "$SRC" ] || mv ProtonVPN-*/ "$SRC"
+			patch -Np1 -d "$SRC" -i "$PKGLUADIR/patches/0001-usage-Use-the-isolation-scope-of-sentry-sdk.patch"
+		]], { SRC = src })
+	end)
 end
 
 function build()
