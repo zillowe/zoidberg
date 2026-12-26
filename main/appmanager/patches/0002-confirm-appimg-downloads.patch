@@ -1,0 +1,32 @@
+Ask before an appimg:// link downloads anything, and show the host, the file
+and the size the link declares.
+
+--- a/src/application.vala
++++ b/src/application.vala
+@@ -587,6 +587,26 @@
+                 return;
+             }
+ 
++            // Any web page can open a link, so nothing is requested before the user agrees.
++            var details = _("A link wants to download “%s”.").printf(link.display_name)
++                + "\n\n" + _("From: %s").printf(link.host)
++                + "\n" + _("File: %s").printf(link.filename)
++                + "\n" + _("Size: %s").printf(link.size > 0 ? format_size(link.size) : _("unknown"));
++            var dialog = new Adw.AlertDialog(_("Download This AppImage?"), details);
++            dialog.add_response("cancel", _("Cancel"));
++            dialog.add_response("download", _("Download"));
++            dialog.set_default_response("cancel");
++            dialog.set_close_response("cancel");
++            // A parentless dialog is not an application window, so hold the app.
++            this.hold();
++            dialog.response.connect((response) => {
++                if (response == "download") start_appimg_download(link);
++                this.release();
++            });
++            KwinFrames.present_dialog(dialog, this.get_active_window());
++        }
++
++        private void start_appimg_download(AppimgLink link) {
+             string download_dir;
+             try {
+                 download_dir = Utils.FileUtils.create_temp_dir("appimg-download-");
