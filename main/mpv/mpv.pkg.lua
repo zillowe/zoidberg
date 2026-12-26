@@ -302,14 +302,15 @@ function test(args)
 	local checks = {
 		-- Upstream's unit tests (as Arch's check()), then the features the
 		-- library was built with: its links, and mpv itself listing the
-		-- outputs and decoders.
+		-- outputs and decoders. libmujs has no soname, so it is linked by
+		-- its path.
 		libs = [[
 			meson test -C build --print-errorlogs --no-rebuild
 			for lib in libavcodec libplacebo libass libluajit libmujs libvapoursynth libwayland-client \
 				libX11 libXpresent libvulkan libva libvdpau libpipewire libpulse libasound libjack \
 				liblcms2 libuchardet libarchive libbluray libcdio librubberband libzimg libsixel \
 				libcaca libSDL2-2.0 libopenal libdvdnav libdisplay-info libgbm libEGL libcurl libjpeg; do
-				readelf -d "$ROOT"/usr/lib/libmpv.so.* | grep -q "NEEDED.*\[$lib[.-]" \
+				readelf -d "$ROOT"/usr/lib/libmpv.so.* | grep -q "NEEDED.*[[/]$lib[.-]" \
 					|| { echo "not linked: $lib" >&2; exit 1; }
 			done
 		]],
