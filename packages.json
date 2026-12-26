@@ -3477,8 +3477,7 @@
         "build": [],
         "test": [
           "zoi:@core/cdrtools",
-          "zoi:@core/python",
-          "zoi:@core/qemu:img"
+          "zoi:@core/python"
         ]
       },
       "license": "GPL-3.0-only",
@@ -26600,7 +26599,6 @@
               "zoi:@core/linux-api-headers",
               "zoi:@core/meson",
               "zoi:@core/ninja",
-              "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@core/polkit",
               "zoi:@core/python",
@@ -30718,6 +30716,7 @@
               "zoi:@core/nilfs-utils",
               "zoi:@core/ntfs-3g:libs",
               "zoi:@core/openssl",
+              "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@core/progsreiserfs",
               "zoi:@core/util-linux",
@@ -135242,7 +135241,7 @@
       "repo_type": "official",
       "version": "2.63.4",
       "epoch": 2,
-      "revision": "1",
+      "revision": "2",
       "description": "SVG rendering library",
       "scope": "system",
       "scopes": [
@@ -135974,7 +135973,10 @@
               "zoi:@core/vala",
               "zoi:@main/protobuf",
               "zoi:@main/protobuf-c:compiler",
-              "zoi:@main/protobuf-c:dev"
+              "zoi:@main/protobuf-c:dev",
+              "zoi:@core/python",
+              "zoi:@main/python/protobuf",
+              "zoi:@main/python/pygobject"
             ]
           }
         ],

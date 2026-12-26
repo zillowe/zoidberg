@@ -441,6 +441,13 @@
         ]
       }
     },
+    "@core/avisynthplus": {
+      "version": "3.7.6-3",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/b43-fwcutter": {
       "version": "021-2",
       "subs": {
@@ -1020,6 +1027,16 @@
       "subs": {
         "": [
           "growpart.1"
+        ]
+      }
+    },
+    "@core/cloud-image-utils": {
+      "version": "0.34-1",
+      "subs": {
+        "": [
+          "cloud-localds.1",
+          "resize-part-image.1",
+          "write-mime-multipart.1"
         ]
       }
     },
@@ -2405,7 +2422,7 @@
       }
     },
     "@core/erofs-utils": {
-      "version": "1.9.4-1",
+      "version": "1.9.4-2",
       "subs": {
         "fuse": [
           "erofsfuse.1"
@@ -2419,15 +2436,20 @@
       }
     },
     "@core/espeak-ng": {
-      "version": "1.52.0-1",
+      "version": "1.52.0-4",
       "subs": {
-        "": []
+        "": [
+          "espeak-ng.1",
+          "speak-ng.1"
+        ]
       }
     },
     "@core/espeakup": {
-      "version": "0.90-1",
+      "version": "0.90-3",
       "subs": {
-        "": []
+        "": [
+          "espeakup.8"
+        ]
       }
     },
     "@core/ethtool": {
@@ -7552,6 +7574,13 @@
         "main": []
       }
     },
+    "@core/libbluray": {
+      "version": "1.5.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/libbpf": {
       "version": "1.8.0-3",
       "subs": {
@@ -10194,6 +10223,16 @@
         "main": []
       }
     },
+    "@core/libopenmpt": {
+      "version": "0.8.10-2",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "utils": [
+          "openmpt123.1"
+        ]
+      }
+    },
     "@core/libpcap": {
       "version": "1.11.1-3",
       "subs": {
@@ -10880,6 +10919,19 @@
       "version": "4.21.0-4",
       "subs": {
         "": []
+      }
+    },
+    "@core/libteam": {
+      "version": "1.32-2",
+      "subs": {
+        "docs": [],
+        "main": [
+          "bond2team.1",
+          "teamd.8",
+          "teamd.conf.5",
+          "teamdctl.8",
+          "teamnl.8"
+        ]
       }
     },
     "@core/libthai": {
@@ -11721,7 +11773,7 @@
       }
     },
     "@core/linux-tools": {
-      "version": "7.3.9-1",
+      "version": "7.3.9-4",
       "subs": {
         "bpf": [
           "bpftool-btf.8",
@@ -11749,6 +11801,7 @@
           "cpupower-set.1",
           "cpupower.1"
         ],
+        "hyperv": [],
         "perf": [
           "perf-amd-ibs.1",
           "perf-annotate.1",
@@ -28223,7 +28276,7 @@
       }
     },
     "@core/partclone": {
-      "version": "0.3.56-1",
+      "version": "0.3.56-2",
       "subs": {
         "": [
           "partclone.8",
@@ -28251,6 +28304,8 @@
           "partclone.ntfs.8",
           "partclone.ntfsfixboot.8",
           "partclone.ntfsreloc.8",
+          "partclone.reiser4.8",
+          "partclone.reiserfs.8",
           "partclone.restore.8",
           "partclone.vfat.8",
           "partclone.xfs.8"
@@ -28302,7 +28357,7 @@
       }
     },
     "@core/pcaudiolib": {
-      "version": "1.3-1",
+      "version": "1.3-2",
       "subs": {
         "": []
       }
@@ -30735,6 +30790,25 @@
         ]
       }
     },
+    "@core/pulseaudio": {
+      "version": "17.0-3",
+      "subs": {
+        "dev": [],
+        "glib2": [],
+        "libs": [],
+        "main": [
+          "pacat.1",
+          "pactl.1",
+          "padsp.1",
+          "pamon.1",
+          "paplay.1",
+          "parec.1",
+          "parecord.1",
+          "pax11publish.1",
+          "pulse-client.conf.5"
+        ]
+      }
+    },
     "@core/python": {
       "version": "3.14.11-3",
       "subs": {
@@ -31137,6 +31211,12 @@
     },
     "@core/python/more-itertools": {
       "version": "11.2.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@core/python/mypy": {
+      "version": "2.4.0-1",
       "subs": {
         "": []
       }
@@ -36302,6 +36382,23 @@
         "main": []
       }
     },
+    "@core/xdp-tools": {
+      "version": "1.6.3-1",
+      "subs": {
+        "libxdp": [
+          "libxdp.3"
+        ],
+        "main": [
+          "xdp-bench.8",
+          "xdp-filter.8",
+          "xdp-forward.8",
+          "xdp-loader.8",
+          "xdp-monitor.8",
+          "xdp-trafficgen.8",
+          "xdpdump.8"
+        ]
+      }
+    },
     "@core/xevd": {
       "version": "0.8.0-1",
       "subs": {
@@ -40817,6 +40914,12 @@
         "": []
       }
     },
+    "@extra/languagetool": {
+      "version": "6.3-1",
+      "subs": {
+        "": []
+      }
+    },
     "@extra/libburn": {
       "version": "1.5.8-2",
       "subs": {
@@ -40993,6 +41096,12 @@
         "main": []
       }
     },
+    "@extra/virtualbox-guest-utils": {
+      "version": "7.2.24-1",
+      "subs": {
+        "": []
+      }
+    },
     "@extra/yt-dlp-ejs": {
       "version": "0.9.0-1",
       "subs": {
@@ -41147,6 +41256,13 @@
         ]
       }
     },
+    "@main/ant": {
+      "version": "1.10.18-1",
+      "subs": {
+        "doc": [],
+        "main": []
+      }
+    },
     "@main/anthy-unicode": {
       "version": "1.0.0.20260213-1",
       "subs": {
@@ -41276,6 +41392,14 @@
         ]
       }
     },
+    "@main/at-spi2-core": {
+      "version": "2.62.2-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/avahi": {
       "version": "0.9rc5-4",
       "subs": {
@@ -41380,6 +41504,54 @@
         ]
       }
     },
+    "@main/bup": {
+      "version": "0.34.1-3",
+      "subs": {
+        "": [
+          "bup-bloom.1",
+          "bup-cat-file.1",
+          "bup-config.5",
+          "bup-daemon.1",
+          "bup-damage.1",
+          "bup-demux.1",
+          "bup-drecurse.1",
+          "bup-features.1",
+          "bup-fsck.1",
+          "bup-ftp.1",
+          "bup-fuse.1",
+          "bup-gc.1",
+          "bup-get.1",
+          "bup-help.1",
+          "bup-import-duplicity.1",
+          "bup-import-rdiff-backup.1",
+          "bup-import-rsnapshot.1",
+          "bup-index.1",
+          "bup-init.1",
+          "bup-join.1",
+          "bup-ls.1",
+          "bup-margin.1",
+          "bup-memtest.1",
+          "bup-meta.1",
+          "bup-midx.1",
+          "bup-mux.1",
+          "bup-on.1",
+          "bup-prune-older.1",
+          "bup-random.1",
+          "bup-restore.1",
+          "bup-rm.1",
+          "bup-save.1",
+          "bup-server.1",
+          "bup-split.1",
+          "bup-tag.1",
+          "bup-tick.1",
+          "bup-validate-object-links.1",
+          "bup-validate-ref-links.1",
+          "bup-validate-refs.1",
+          "bup-web.1",
+          "bup.1"
+        ]
+      }
+    },
     "@main/cabal-install": {
       "version": "3.18.2.0-1",
       "subs": {
@@ -41477,6 +41649,16 @@
         "main": []
       }
     },
+    "@main/chrony": {
+      "version": "4.9-1",
+      "subs": {
+        "": [
+          "chrony.conf.5",
+          "chronyc.1",
+          "chronyd.8"
+        ]
+      }
+    },
     "@main/cjson": {
       "version": "1.7.19-1",
       "subs": {
@@ -41520,6 +41702,20 @@
         ]
       }
     },
+    "@main/coin-or-cbc": {
+      "version": "2.10.13-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/coin-or-cgl": {
+      "version": "0.60.10-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/coin-or-clp": {
       "version": "1.17.11-2",
       "subs": {
@@ -41540,6 +41736,13 @@
         "": []
       }
     },
+    "@main/coin-or-mp": {
+      "version": "1.8.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/coin-or-osi": {
       "version": "0.108.12-1",
       "subs": {
@@ -41552,6 +41755,14 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/conmon": {
+      "version": "2.2.1-1",
+      "subs": {
+        "": [
+          "conmon.8"
+        ]
       }
     },
     "@main/containers-common": {
@@ -41692,6 +41903,23 @@
           "cronnext.1",
           "crontab.1",
           "crontab.5"
+        ]
+      }
+    },
+    "@main/crun": {
+      "version": "1.32-1",
+      "subs": {
+        "": [
+          "crun.1"
+        ]
+      }
+    },
+    "@main/cryfs": {
+      "version": "1.0.3-1",
+      "subs": {
+        "": [
+          "cryfs-unmount.1",
+          "cryfs.1"
         ]
       }
     },
@@ -41852,6 +42080,27 @@
         ]
       }
     },
+    "@main/distrobox": {
+      "version": "1.8.2.6-1",
+      "subs": {
+        "": [
+          "distrobox-assemble.1",
+          "distrobox-compatibility.1",
+          "distrobox-create.1",
+          "distrobox-enter.1",
+          "distrobox-ephemeral.1",
+          "distrobox-export.1",
+          "distrobox-generate-entry.1",
+          "distrobox-host-exec.1",
+          "distrobox-init.1",
+          "distrobox-list.1",
+          "distrobox-rm.1",
+          "distrobox-stop.1",
+          "distrobox-upgrade.1",
+          "distrobox.1"
+        ]
+      }
+    },
     "@main/djvulibre": {
       "version": "3.5.30-1",
       "subs": {
@@ -41994,6 +42243,16 @@
       "version": "0.21.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/encfs": {
+      "version": "1.9.5-1",
+      "subs": {
+        "": [
+          "encfs.1",
+          "encfsctl.1",
+          "encfssh.1"
+        ]
       }
     },
     "@main/enchant": {
@@ -42653,6 +42912,15 @@
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/ggml": {
+      "version": "1.2.0-1",
+      "subs": {
+        "blas": [],
+        "dev": [],
+        "main": [],
+        "vulkan": []
       }
     },
     "@main/ghc": {
@@ -43352,6 +43620,12 @@
         "main": []
       }
     },
+    "@main/glib-networking": {
+      "version": "1_2.90.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/glm": {
       "version": "1.0.3-1",
       "subs": {
@@ -43485,6 +43759,14 @@
     },
     "@main/gnome/libgtop": {
       "version": "2.41.5-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/libmanette": {
+      "version": "0.2.13-1",
       "subs": {
         "dev": [],
         "docs": [],
@@ -44280,6 +44562,98 @@
         "main": []
       }
     },
+    "@main/kitty": {
+      "version": "0.51.1-1",
+      "subs": {
+        "main": [
+          "kitten-@-action.1",
+          "kitten-@-close-tab.1",
+          "kitten-@-close-window.1",
+          "kitten-@-create-marker.1",
+          "kitten-@-detach-tab.1",
+          "kitten-@-detach-window.1",
+          "kitten-@-disable-ligatures.1",
+          "kitten-@-env.1",
+          "kitten-@-focus-tab.1",
+          "kitten-@-focus-window.1",
+          "kitten-@-get-colors.1",
+          "kitten-@-get-text.1",
+          "kitten-@-goto-layout.1",
+          "kitten-@-kitten.1",
+          "kitten-@-last-used-layout.1",
+          "kitten-@-launch.1",
+          "kitten-@-load-config.1",
+          "kitten-@-ls.1",
+          "kitten-@-new-window.1",
+          "kitten-@-remove-marker.1",
+          "kitten-@-resize-os-window.1",
+          "kitten-@-resize-window-edge.1",
+          "kitten-@-resize-window.1",
+          "kitten-@-run.1",
+          "kitten-@-screenshot.1",
+          "kitten-@-scroll-window.1",
+          "kitten-@-select-window.1",
+          "kitten-@-send-key.1",
+          "kitten-@-send-text.1",
+          "kitten-@-set-background-image.1",
+          "kitten-@-set-background-opacity.1",
+          "kitten-@-set-colors.1",
+          "kitten-@-set-enabled-layouts.1",
+          "kitten-@-set-font-size.1",
+          "kitten-@-set-os-window-title.1",
+          "kitten-@-set-spacing.1",
+          "kitten-@-set-tab-color.1",
+          "kitten-@-set-tab-title.1",
+          "kitten-@-set-user-vars.1",
+          "kitten-@-set-window-logo.1",
+          "kitten-@-set-window-title.1",
+          "kitten-@-signal-child.1",
+          "kitten-@.1",
+          "kitten-ask.1",
+          "kitten-broadcast.1",
+          "kitten-choose-files.1",
+          "kitten-choose-fonts.1",
+          "kitten-clipboard.1",
+          "kitten-command-palette.1",
+          "kitten-desktop-ui.1",
+          "kitten-diff.1",
+          "kitten-dnd.1",
+          "kitten-edit-in-kitty.1",
+          "kitten-hints.1",
+          "kitten-hyperlinked-grep.1",
+          "kitten-icat.1",
+          "kitten-mouse-demo.1",
+          "kitten-notify.1",
+          "kitten-panel.1",
+          "kitten-query-terminal.1",
+          "kitten-quick-access-terminal.1",
+          "kitten-remote-file.1",
+          "kitten-resize-window.1",
+          "kitten-run-shell.1",
+          "kitten-show-key.1",
+          "kitten-ssh.1",
+          "kitten-themes.1",
+          "kitten-transfer.1",
+          "kitten-unicode-input.1",
+          "kitten-update-self.1",
+          "kitten.1",
+          "kitty.1",
+          "kitty.conf.5"
+        ],
+        "shell-integration": [],
+        "terminfo": []
+      }
+    },
+    "@main/kmscon": {
+      "version": "10.1.3-1",
+      "subs": {
+        "main": [
+          "kmscon.1",
+          "kmscon.conf.5"
+        ],
+        "terminfo": []
+      }
+    },
     "@main/kyotocabinet": {
       "version": "1.2.80-1",
       "subs": {
@@ -44378,6 +44752,15 @@
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/libao": {
+      "version": "1.2.2-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "libao.conf.5"
+        ]
       }
     },
     "@main/libasyncns": {
@@ -44746,6 +45129,14 @@
         "main": []
       }
     },
+    "@main/libfprint": {
+      "version": "1.94.100-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libfreeaptx": {
       "version": "0.2.2-1",
       "subs": {
@@ -44821,6 +45212,14 @@
     },
     "@main/libgsystemservice": {
       "version": "0.3.0-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/libgusb": {
+      "version": "0.4.9-1",
       "subs": {
         "dev": [],
         "docs": [],
@@ -44950,6 +45349,37 @@
         "main": []
       }
     },
+    "@main/libimobiledevice": {
+      "version": "1.4.0-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "afcclient.1",
+          "idevice_id.1",
+          "idevicebackup.1",
+          "idevicebackup2.1",
+          "idevicebtlogger.1",
+          "idevicecrashreport.1",
+          "idevicedate.1",
+          "idevicedebug.1",
+          "idevicedebugserverproxy.1",
+          "idevicedevmodectl.1",
+          "idevicediagnostics.1",
+          "ideviceenterrecovery.1",
+          "ideviceimagemounter.1",
+          "ideviceinfo.1",
+          "idevicename.1",
+          "idevicenotificationproxy.1",
+          "idevicepair.1",
+          "ideviceprovision.1",
+          "idevicescreenshot.1",
+          "idevicesetlocation.1",
+          "idevicesyslog.1"
+        ],
+        "python": []
+      }
+    },
     "@main/libimobiledevice-glue": {
       "version": "1.3.2-1",
       "subs": {
@@ -45018,6 +45448,13 @@
     },
     "@main/liblqr": {
       "version": "0.4.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/liblrdf": {
+      "version": "0.6.1-1",
       "subs": {
         "dev": [],
         "main": []
@@ -45108,6 +45545,113 @@
       "version": "0.1.6-1",
       "subs": {
         "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/libmtp": {
+      "version": "1.1.22-1",
+      "subs": {
+        "dev": [
+          "LIBMTP_album_struct.3",
+          "LIBMTP_allowed_values_struct.3",
+          "LIBMTP_device_entry_struct.3",
+          "LIBMTP_device_extension_struct.3",
+          "LIBMTP_devicestorage_struct.3",
+          "LIBMTP_error_struct.3",
+          "LIBMTP_file_struct.3",
+          "LIBMTP_filesampledata_struct.3",
+          "LIBMTP_folder_struct.3",
+          "LIBMTP_mtpdevice_struct.3",
+          "LIBMTP_playlist_struct.3",
+          "LIBMTP_raw_device_struct.3",
+          "LIBMTP_track_struct.3",
+          "PTPFDHandlerPrivate.3",
+          "PTPMemHandlerPrivate.3",
+          "[struct].ptp_errors.3",
+          "[struct].ptp_event_codes.3",
+          "[struct].ptp_ofc_mtp_trans.3",
+          "[struct].ptp_ofc_trans.3",
+          "[struct].ptp_opc_trans.3",
+          "_MTPDataHandler.3",
+          "_MTPObjectFormat.3",
+          "_MTPProperties.3",
+          "_MTPPropertyDesc.3",
+          "_PTPCANONFolderEntry.3",
+          "_PTPCanonEOSDeviceInfo.3",
+          "_PTPCanon_New_Object.3",
+          "_PTPCanon_Property.3",
+          "_PTPCanon_changes_entry.3",
+          "_PTPCanon_changes_entry_[union].u.3",
+          "_PTPCanon_directtransfer_entry.3",
+          "_PTPContainer.3",
+          "_PTPDataHandler.3",
+          "_PTPDeviceInfo.3",
+          "_PTPDevicePropDesc.3",
+          "_PTPDevicePropDesc_[union].FORM.3",
+          "_PTPDeviceProperty.3",
+          "_PTPEKTextParams.3",
+          "_PTPIPHeader.3",
+          "_PTPNIKONCoordinatePair.3",
+          "_PTPNIKONCurveData.3",
+          "_PTPNIKONWifiProfile.3",
+          "_PTPNTCCoordinatePair.3",
+          "_PTPObject.3",
+          "_PTPObjectFilesystemInfo.3",
+          "_PTPObjectHandles.3",
+          "_PTPObjectInfo.3",
+          "_PTPObjectPropDesc.3",
+          "_PTPObjectPropDesc_[union].FORM.3",
+          "_PTPParams.3",
+          "_PTPPropDescArrayLengthForm.3",
+          "_PTPPropDescEnumForm.3",
+          "_PTPPropDescRangeForm.3",
+          "_PTPPropDescStringForm.3",
+          "_PTPPropertyValue.3",
+          "_PTPPropertyValue_array.3",
+          "_PTPStorageIDs.3",
+          "_PTPStorageInfo.3",
+          "_PTPStreamInfo.3",
+          "_PTPUSBBulkContainer.3",
+          "_PTPUSBBulkContainer_[struct].payload.params.3",
+          "_PTPUSBBulkContainer_[union].payload.3",
+          "_PTPUSBEventContainer.3",
+          "_PTP_USB.3",
+          "albums.3",
+          "basic.3",
+          "custom.3",
+          "device-flags.h.3",
+          "event_cb_data_struct.3",
+          "filemap_struct.3",
+          "files.3",
+          "folders.3",
+          "internals.3",
+          "libmtp.c.3",
+          "libmtp.h.3",
+          "libusb-glue.h.3",
+          "lv_data_header.3",
+          "lv_framebuffer_desc.3",
+          "mtpdevice_list_struct.3",
+          "mtpz.c.3",
+          "mtpz.h.3",
+          "mtpz_rsa_struct.3",
+          "music-players.h.3",
+          "objects.3",
+          "playlists.3",
+          "propertymap_struct.3",
+          "ptp_chdk_rc_chunk.3",
+          "ptp_chdk_script_msg.3",
+          "ptp_event_cb_data.3",
+          "ptp_opcode_trans_t.3",
+          "structar.3",
+          "tagptp_chdk_videosettings.3",
+          "text_struct.3",
+          "tracks.3",
+          "types.3",
+          "unicode.c.3",
+          "unicode.h.3",
+          "util.c.3"
+        ],
         "docs": [],
         "main": []
       }
@@ -45276,6 +45820,16 @@
           "plistutil.1"
         ],
         "python": []
+      }
+    },
+    "@main/libproxy": {
+      "version": "0.5.12-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "proxy.8"
+        ]
       }
     },
     "@main/libqalculate": {
@@ -45676,6 +46230,13 @@
         "main": []
       }
     },
+    "@main/libssc": {
+      "version": "0.4.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libstaroffice": {
       "version": "0.0.8-1",
       "subs": {
@@ -46001,6 +46562,60 @@
         "main": []
       }
     },
+    "@main/lilv": {
+      "version": "0.28.0-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [],
+        "python": [],
+        "tools": [
+          "lv2apply.1",
+          "lv2bench.1",
+          "lv2info.1",
+          "lv2ls.1"
+        ]
+      }
+    },
+    "@main/lirc": {
+      "version": "0.10.2-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "libs": [],
+        "main": [
+          "ircat.1",
+          "irdb-get.1",
+          "irexec.1",
+          "irpipe.1",
+          "irpty.1",
+          "irrecord.1",
+          "irsend.1",
+          "irsimreceive.1",
+          "irsimsend.1",
+          "irtestcase.1",
+          "irtext2udp.1",
+          "irw.1",
+          "irxevent.1",
+          "lirc-config-tool.1",
+          "lirc-lsplugins.1",
+          "lirc-lsremotes.1",
+          "lirc-make-devinput.1",
+          "lirc-postinstall.1",
+          "lirc-setup.1",
+          "lircd-setup.8",
+          "lircd-uinput.8",
+          "lircd.8",
+          "lircd.conf.5",
+          "lircmd.8",
+          "lircrc.5",
+          "lircrcd.8",
+          "mode2.1",
+          "pronto2lirc.1",
+          "xmode2.1"
+        ]
+      }
+    },
     "@main/litehtml": {
       "version": "0.10-1",
       "subs": {
@@ -46010,6 +46625,13 @@
     },
     "@main/live-media": {
       "version": "2026.12.08-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/llama-cpp": {
+      "version": "1.1.1-1",
       "subs": {
         "dev": [],
         "main": []
@@ -46091,6 +46713,14 @@
       "version": "3.13.0-2",
       "subs": {
         "": []
+      }
+    },
+    "@main/lv2": {
+      "version": "1.18.10-2",
+      "subs": {
+        "docs": [],
+        "example-plugins": [],
+        "main": []
       }
     },
     "@main/lzop": {
@@ -47237,6 +47867,39 @@
         ]
       }
     },
+    "@main/opensc": {
+      "version": "0.27.1-1",
+      "subs": {
+        "": [
+          "cardos-tool.1",
+          "cryptoflex-tool.1",
+          "dnie-tool.1",
+          "dtrust-tool.1",
+          "egk-tool.1",
+          "eidenv.1",
+          "gids-tool.1",
+          "goid-tool.1",
+          "iasecc-tool.1",
+          "netkey-tool.1",
+          "npa-tool.1",
+          "openpgp-tool.1",
+          "opensc-asn1.1",
+          "opensc-explorer.1",
+          "opensc-notify.1",
+          "opensc-tool.1",
+          "opensc.conf.5",
+          "piv-tool.1",
+          "pkcs11-register.1",
+          "pkcs11-tool.1",
+          "pkcs15-crypt.1",
+          "pkcs15-init.1",
+          "pkcs15-profile.5",
+          "pkcs15-tool.1",
+          "sc-hsm-tool.1",
+          "westcos-tool.1"
+        ]
+      }
+    },
     "@main/openslide": {
       "version": "4.0.1-1",
       "subs": {
@@ -47576,6 +48239,18 @@
         ]
       }
     },
+    "@main/plocate": {
+      "version": "1.1.25-1",
+      "subs": {
+        "": [
+          "locate.1",
+          "plocate-build.8",
+          "plocate.1",
+          "updatedb.8",
+          "updatedb.conf.5"
+        ]
+      }
+    },
     "@main/plog": {
       "version": "1.1.11-1",
       "subs": {
@@ -47734,6 +48409,12 @@
     },
     "@main/python/breathe": {
       "version": "5.1.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/cachecontrol": {
+      "version": "0.15.0-1",
       "subs": {
         "": []
       }
@@ -48374,6 +49055,23 @@
         "main": []
       }
     },
+    "@main/redland": {
+      "version": "1.0.17-1",
+      "subs": {
+        "dev": [
+          "redland-config.1"
+        ],
+        "main": [
+          "rdfproc.1",
+          "redland-db-upgrade.1",
+          "redland.3"
+        ],
+        "storage-mysql": [],
+        "storage-postgresql": [],
+        "storage-sqlite": [],
+        "storage-virtuoso": []
+      }
+    },
     "@main/rinutils": {
       "version": "0.10.3-1",
       "subs": {
@@ -48399,6 +49097,14 @@
       "version": "1.4.1-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/rtaudio": {
+      "version": "6.0.1-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
       }
     },
     "@main/rtkit": {
@@ -48641,6 +49347,32 @@
         "main": []
       }
     },
+    "@main/sox": {
+      "version": "14.9.0.1-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "libsox.3",
+          "libsox_ng.3",
+          "libsoxeffect.3",
+          "libsoxeffect_ng.3",
+          "libsoxformat.3",
+          "libsoxformat_ng.3",
+          "play.1",
+          "play_ng.1",
+          "rec.1",
+          "rec_ng.1",
+          "sox.1",
+          "sox_ng.1",
+          "soxeffect.7",
+          "soxeffect_ng.7",
+          "soxformat.7",
+          "soxformat_ng.7",
+          "soxi.1",
+          "soxi_ng.1"
+        ]
+      }
+    },
     "@main/spandsp": {
       "version": "0.0.6-1",
       "subs": {
@@ -48750,6 +49482,24 @@
         ]
       }
     },
+    "@main/squashfuse": {
+      "version": "0.6.5-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "squashfuse.1",
+          "squashfuse_ll.1"
+        ]
+      }
+    },
+    "@main/sratom": {
+      "version": "0.6.22-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/sshfs": {
       "version": "3.7.7-1",
       "subs": {
@@ -48809,6 +49559,15 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/switcheroo-control": {
+      "version": "3.0-2",
+      "subs": {
+        "docs": [],
+        "main": [
+          "switcherooctl.1"
+        ]
       }
     },
     "@main/symlinks": {
@@ -48886,6 +49645,16 @@
       "subs": {
         "": [
           "tmux.1"
+        ]
+      }
+    },
+    "@main/tpm2-abrmd": {
+      "version": "3.1.0-1",
+      "subs": {
+        "": [
+          "Tss2_Tcti_Tabrmd_Init.3",
+          "tpm2-abrmd.8",
+          "tss2-tcti-tabrmd.7"
         ]
       }
     },
@@ -49115,6 +49884,14 @@
         ]
       }
     },
+    "@main/usbmuxd": {
+      "version": "1.1.1.r87.gf4d2e5f-1",
+      "subs": {
+        "": [
+          "usbmuxd.8"
+        ]
+      }
+    },
     "@main/usbredir": {
       "version": "0.15.0-1",
       "subs": {
@@ -49149,6 +49926,13 @@
         "build": [],
         "main": [],
         "python": []
+      }
+    },
+    "@main/vamp-plugin-sdk": {
+      "version": "2.10-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/vcdimager": {
@@ -49594,6 +50378,15 @@
         "": [
           "Xvfb.1",
           "xvfb-run.1"
+        ]
+      }
+    },
+    "@main/xorg/xwayland": {
+      "version": "26.1.0-1",
+      "subs": {
+        "": [
+          "Xserver.1",
+          "Xwayland.1"
         ]
       }
     },
