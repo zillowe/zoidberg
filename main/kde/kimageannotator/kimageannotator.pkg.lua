@@ -83,6 +83,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/gtest:dev",
 					"zoi:@core/ninja",
+					"zoi:@core/patch",
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@main/kde/kcolorpicker:dev",
 					"zoi:@main/kde/qt6-base:dev",
@@ -125,6 +126,7 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
+		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/test-image-format.patch"]], { SRC = src })
 		cmake.configure(src, "build", {
 			"-DBUILD_TESTS=ON",
 			"-DBUILD_SHARED_LIBS=ON",

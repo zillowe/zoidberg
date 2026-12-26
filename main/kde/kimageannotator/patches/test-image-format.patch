@@ -1,0 +1,14 @@
+The opaque pixmap is RGB32 and the exported image has an alpha channel;
+QImages of different formats are not equal: compare the pixels.
+
+--- a/tests/annotations/core/AnnotationAreaTest.cpp
++++ b/tests/annotations/core/AnnotationAreaTest.cpp
+@@ -61,7 +61,7 @@
+ 
+ 	auto resultImage = annotationArea.image();
+ 
+-	QCOMPARE(resultImage, pixmap.toImage());
++	QCOMPARE(resultImage, pixmap.toImage().convertToFormat(resultImage.format()));
+ }
+ 
+ void AnnotationAreaTest::AddAnnotationItem_Should_AddAnnotationItemToScene()
