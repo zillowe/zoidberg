@@ -99,6 +99,7 @@ dependencies({
 					"zoi:@main/kde/kguiaddons:dev",
 					"zoi:@main/kde/ki18n:dev",
 					"zoi:@main/kde/kio:dev",
+					"zoi:@main/kde/ktextwidgets:dev",
 					"zoi:@main/kde/kwidgetsaddons:dev",
 					"zoi:@main/kde/kxmlgui:dev",
 					"zoi:@main/kde/libksane:dev",
