@@ -271,6 +271,11 @@ function test(args)
 	local checks = {
 		-- Upstream's tests (as Arch Linux runs them), then the staged files.
 		main = [[
+			# They look up a monitor's vendor and content types; the databases
+			# come from install hooks, which do not run here.
+			test -s /etc/udev/hwdb.bin || systemd-hwdb update
+			test -s /usr/share/mime/mime.cache ||
+				PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
 			meson test -C build --print-errorlogs
 			test -x "$ROOT/usr/lib/colord"
 			test -x "$ROOT/usr/bin/colormgr"
