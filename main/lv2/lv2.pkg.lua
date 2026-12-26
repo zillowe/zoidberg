@@ -178,12 +178,12 @@ end
 function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
-		-- The core specification's Turtle data validates against its own
-		-- schema.
+		-- The specifications' Turtle data is valid, by upstream's test
+		-- (all of it at once: the files use each other's terms).
 		main = [[
 			test -f "$ROOT/usr/include/lv2/core/lv2.h"
 			test -f "$ROOT/usr/lib/lv2/core.lv2/lv2core.ttl"
-			sord_validate "$ROOT"/usr/lib/lv2/core.lv2/*.ttl
+			find "$ROOT/usr/lib/lv2" -name '*.ttl' -exec sord_validate {} +
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion lv2)" = "$VER"
 		]],
 		["example-plugins"] = [[
