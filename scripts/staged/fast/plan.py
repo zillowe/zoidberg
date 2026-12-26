@@ -579,10 +579,11 @@ def follow_up(jobs, needs, published, active, failed):
     return todo, later, sorted(busy)
 
 
-def changed_since(state, head):
-    """Repairs on main since the plan's commits: ({job: [paths]}, {recipe: [paths]}),
-    the second of packages that are not planned."""
-    tip = max((j["commit"] for j in state["jobs"]), key=lambda c: int(git("rev-list", "--count", c)))
+def changed_since(state, head, tip=None):
+    """Repairs on main since the plan's commits, or since `tip`:
+    ({job: [paths]}, {recipe: [paths]}), the second of packages that are not
+    planned."""
+    tip = tip or max((j["commit"] for j in state["jobs"]), key=lambda c: int(git("rev-list", "--count", c)))
     lines = git("diff", "--no-renames", "--name-only", "--diff-filter=AM", tip, head).split("\n")
     recipes = {str(Path(p).parent) + "/": p for p in tree(head) if is_recipe(p)}
     number = {j["recipe"]: j["n"] for j in state["jobs"]}
@@ -622,8 +623,9 @@ def outcome(results):
 
 
 def read_runs(pushes, now):
-    """{job number: outcome} of the builds of the versions the recipes have now."""
-    runs = collections.defaultdict(list)
+    """({job number: outcome}, {job number: commit of its last push}) of the
+    builds of the versions the recipes have now."""
+    runs, last = collections.defaultdict(list), {}
     for commit, full in pushes:
         pipelines = api.pages(f"pipelines?sha={commit}")
         if not pipelines:
@@ -636,7 +638,26 @@ def read_runs(pushes, now):
                 n = now["by_name"].get(j["name"])
                 if n is not None and full.get(n) == now["full"][n]:
                     runs[n].append(j)
-    return {n: outcome(r) for n, r in runs.items()}
+                    last[n] = commit
+    return {n: outcome(r) for n, r in runs.items()}, last
+
+
+def repaired_below(state, head, now, unfixed, last, ready, elsewhere):
+    """{job: [recipes]} of the failed jobs nobody changed whose fix can be in
+    what they install: a package repaired since the push they failed in, which
+    is published (planned: in `ready`, not planned: in `elsewhere`)."""
+    view = View({p: v for p, v in now.items() if "error" not in v})
+    since, out = {}, {}
+    for n in unfixed:
+        c = last[n]
+        if c not in since:
+            planned, others = changed_since(state, head, c)
+            since[c] = {state["jobs"][d]["recipe"] for d in planned if d in ready} | (set(others) & elsewhere)
+        installs = {view.path.get(node[0]) for node in view.closure(build_deps(now[state["jobs"][n]["recipe"]]))}
+        found = sorted(since[c] & installs)
+        if found:
+            out[n] = found
+    return out
 
 
 def exactly_published(pkg):
@@ -666,11 +687,19 @@ def repair(args):
         j["version"], j["full"] = pkg["version"], full_version(pkg)
     everywhere = [("*", path) for path in repaired_elsewhere(others, now, head)]
     known = {"by_name": {j["name"]: j["n"] for j in jobs}, "full": {j["n"]: j["full"] for j in jobs}}
-    state_of = read_runs(planned_pushes(state, head), known)
+    state_of, last = read_runs(planned_pushes(state, head), known)
     pick = lambda what: {n for n, o in state_of.items() if o == what}
     published, active, failed = pick("published"), pick("active"), pick("failed")
     todo, later, busy = follow_up(jobs, needs, published, active, failed)
     unfixed = [n for n in todo if n in failed and n not in fixes]
+    ready = published | (set(todo) - set(unfixed))
+    elsewhere = {recipe for recipe, paths in others.items() if {("*", p) for p in paths} & set(everywhere)}
+    below = repaired_below(state, head, now, unfixed, last, ready, elsewhere)
+    if below:
+        say("failed, and something they install was repaired since:")
+        for n, found in sorted(below.items()):
+            say(f"  {jobs[n]['recipe']}: {', '.join(found)}")
+        unfixed = [n for n in unfixed if n not in below]
     if everywhere and unfixed:
         say("packages outside the plan were repaired; if that fixes a failed build here, pass --again")
     if unfixed and not args.again:
