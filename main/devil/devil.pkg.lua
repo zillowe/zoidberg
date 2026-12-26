@@ -62,7 +62,11 @@ metadata({
 	tags = { "c", "library", "image" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/openil/DevIL-" .. version .. ".tar.gz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/openil/DevIL-" .. version .. ".tar.gz",
+				"https://distfiles.macports.org/libdevil/DevIL-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

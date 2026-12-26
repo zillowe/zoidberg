@@ -68,7 +68,15 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/project/libebook/libe-book-" .. version .. "/libe-book-" .. version .. ".tar.xz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/project/libebook/libe-book-" .. version .. "/libe-book-" .. version .. ".tar.xz",
+				"https://src.fedoraproject.org/repo/pkgs/rpms/libe-book/libe-book-" .. version .. ".tar.xz/sha512/"
+					.. sha512
+					.. "/libe-book-"
+					.. version
+					.. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},

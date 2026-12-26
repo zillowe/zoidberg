@@ -67,7 +67,15 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/project/libepubgen/libepubgen-" .. version .. "/libepubgen-" .. version .. ".tar.xz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/project/libepubgen/libepubgen-" .. version .. "/libepubgen-" .. version .. ".tar.xz",
+				"https://src.fedoraproject.org/repo/pkgs/rpms/libepubgen/libepubgen-" .. version .. ".tar.xz/sha512/"
+					.. sha512
+					.. "/libepubgen-"
+					.. version
+					.. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},

@@ -53,7 +53,15 @@ metadata({
 	tags = { "c", "plotting", "graphics", "science" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/gnuplot/gnuplot-" .. version .. ".tar.gz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/gnuplot/gnuplot-" .. version .. ".tar.gz",
+				"https://src.fedoraproject.org/repo/pkgs/rpms/gnuplot/gnuplot-" .. version .. ".tar.gz/sha512/"
+					.. sha512
+					.. "/gnuplot-"
+					.. version
+					.. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

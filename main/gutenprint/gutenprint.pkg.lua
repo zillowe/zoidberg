@@ -64,7 +64,15 @@ metadata({
 	tags = { "c", "printing", "cups", "driver" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/gimp-print/gutenprint-" .. version .. ".tar.xz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/gimp-print/gutenprint-" .. version .. ".tar.xz",
+				"https://src.fedoraproject.org/repo/pkgs/rpms/gutenprint/gutenprint-" .. version .. ".tar.xz/sha512/"
+					.. sha512
+					.. "/gutenprint-"
+					.. version
+					.. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},

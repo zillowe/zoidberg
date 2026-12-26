@@ -63,7 +63,11 @@ metadata({
 	tags = { "c", "library", "epub", "ebook" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/ebook-tools/ebook-tools-" .. version .. ".tar.gz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/ebook-tools/ebook-tools-" .. version .. ".tar.gz",
+				"https://distfiles.macports.org/ebook-tools/ebook-tools-" .. version .. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},

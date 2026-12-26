@@ -62,7 +62,15 @@ metadata({
 	tags = { "cd-burning", "audio-cd", "cli" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/cdrdao/cdrdao-" .. version .. ".tar.bz2",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/cdrdao/cdrdao-" .. version .. ".tar.bz2",
+				"https://src.fedoraproject.org/repo/pkgs/rpms/cdrdao/cdrdao-" .. version .. ".tar.bz2/sha512/"
+					.. sha512
+					.. "/cdrdao-"
+					.. version
+					.. ".tar.bz2",
+			},
 			sha512 = sha512,
 		},
 	},

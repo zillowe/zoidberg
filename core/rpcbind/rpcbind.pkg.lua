@@ -44,7 +44,11 @@ metadata({
 	tags = { "c", "daemon", "rpc", "networking" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/sourceforge/rpcbind/rpcbind-" .. version .. ".tar.bz2",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/sourceforge/rpcbind/rpcbind-" .. version .. ".tar.bz2",
+				"https://sources.buildroot.net/rpcbind/rpcbind-" .. version .. ".tar.bz2",
+			},
 			sha512 = sha512,
 		},
 	},

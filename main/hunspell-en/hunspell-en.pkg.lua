@@ -57,13 +57,23 @@ local dicts = {
 local sources = {}
 for _, lang in ipairs({ "en_US", "en_AU", "en_CA", "en_GB" }) do
 	table.insert(sources, {
-		url = "https://downloads.sourceforge.net/project/wordlist/speller/"
-			.. version
-			.. "/hunspell-"
-			.. lang
-			.. "-large-"
-			.. version
-			.. ".zip",
+		-- SourceForge often sends CI another file.
+		url = {
+			"https://downloads.sourceforge.net/project/wordlist/speller/"
+				.. version
+				.. "/hunspell-"
+				.. lang
+				.. "-large-"
+				.. version
+				.. ".zip",
+			"https://github.com/en-wl/wordlist/releases/download/rel-"
+				.. version
+				.. "/hunspell-"
+				.. lang
+				.. "-large-"
+				.. version
+				.. ".zip",
+		},
 		sha512 = sha512[lang],
 		-- Each archive in its own directory (their READMEs share names).
 		extract = lang,

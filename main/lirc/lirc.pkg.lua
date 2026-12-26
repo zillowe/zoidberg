@@ -76,7 +76,15 @@ metadata({
 	tags = { "infrared", "remote-control", "daemon", "cli" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/lirc/lirc-" .. version .. ".tar.gz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/lirc/lirc-" .. version .. ".tar.gz",
+				"https://src.fedoraproject.org/repo/pkgs/rpms/lirc/lirc-" .. version .. ".tar.gz/sha512/"
+					.. sha512
+					.. "/lirc-"
+					.. version
+					.. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 		{ path = "files/lirc.tmpfiles" },

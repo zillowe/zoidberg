@@ -69,7 +69,15 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/project/libmwaw/libmwaw/libmwaw-" .. version .. "/libmwaw-" .. version .. ".tar.xz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/project/libmwaw/libmwaw/libmwaw-" .. version .. "/libmwaw-" .. version .. ".tar.xz",
+				"https://src.fedoraproject.org/repo/pkgs/rpms/libmwaw/libmwaw-" .. version .. ".tar.xz/sha512/"
+					.. sha512
+					.. "/libmwaw-"
+					.. version
+					.. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},

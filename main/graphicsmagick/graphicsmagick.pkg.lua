@@ -76,11 +76,15 @@ metadata({
 	tags = { "c", "c++", "image", "graphics", "conversion", "cli" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/"
-				.. version
-				.. "/GraphicsMagick-"
-				.. version
-				.. ".tar.xz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/"
+					.. version
+					.. "/GraphicsMagick-"
+					.. version
+					.. ".tar.xz",
+				"https://distfiles.macports.org/GraphicsMagick/GraphicsMagick-" .. version .. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},

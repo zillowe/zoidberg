@@ -70,7 +70,15 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/project/libwpd/libodfgen/libodfgen-" .. version .. "/libodfgen-" .. version .. ".tar.xz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/project/libwpd/libodfgen/libodfgen-" .. version .. "/libodfgen-" .. version .. ".tar.xz",
+				"https://src.fedoraproject.org/repo/pkgs/rpms/libodfgen/libodfgen-" .. version .. ".tar.xz/sha512/"
+					.. sha512
+					.. "/libodfgen-"
+					.. version
+					.. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},

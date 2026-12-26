@@ -84,7 +84,11 @@ metadata({
 	tags = { "c++", "python", "printing", "scanning", "driver" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/hplip/hplip-" .. version .. ".tar.gz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/hplip/hplip-" .. version .. ".tar.gz",
+				"https://master.dl.sourceforge.net/project/hplip/hplip/" .. version .. "/hplip-" .. version .. ".tar.gz?viasf=1",
+			},
 			sha512 = sha512,
 		},
 	},

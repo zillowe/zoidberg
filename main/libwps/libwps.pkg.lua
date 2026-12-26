@@ -69,7 +69,15 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/project/libwps/libwps/libwps-" .. version .. "/libwps-" .. version .. ".tar.xz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/project/libwps/libwps/libwps-" .. version .. "/libwps-" .. version .. ".tar.xz",
+				"https://src.fedoraproject.org/repo/pkgs/rpms/libwps/libwps-" .. version .. ".tar.xz/sha512/"
+					.. sha512
+					.. "/libwps-"
+					.. version
+					.. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},

@@ -68,7 +68,15 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/project/libwpg/libwpg/libwpg-" .. version .. "/libwpg-" .. version .. ".tar.xz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/project/libwpg/libwpg/libwpg-" .. version .. "/libwpg-" .. version .. ".tar.xz",
+				"https://src.fedoraproject.org/repo/pkgs/rpms/libwpg/libwpg-" .. version .. ".tar.xz/sha512/"
+					.. sha512
+					.. "/libwpg-"
+					.. version
+					.. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},

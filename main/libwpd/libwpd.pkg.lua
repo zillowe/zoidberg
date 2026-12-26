@@ -70,7 +70,15 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/project/libwpd/libwpd/libwpd-" .. version .. "/libwpd-" .. version .. ".tar.xz",
+			-- SourceForge often sends CI another file.
+			url = {
+				"https://downloads.sourceforge.net/project/libwpd/libwpd/libwpd-" .. version .. "/libwpd-" .. version .. ".tar.xz",
+				"https://src.fedoraproject.org/repo/pkgs/rpms/libwpd/libwpd-" .. version .. ".tar.xz/sha512/"
+					.. sha512
+					.. "/libwpd-"
+					.. version
+					.. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},

@@ -65,7 +65,15 @@ metadata({
 	tags = { "printing", "cups", "ppd", "data" },
 	sources = {
 		{
-			url = "https://www.openprinting.org/download/foomatic/foomatic-db-4.0-" .. version .. ".tar.gz",
+			-- Upstream deletes old snapshots.
+			url = {
+				"https://www.openprinting.org/download/foomatic/foomatic-db-4.0-" .. version .. ".tar.gz",
+				"https://src.fedoraproject.org/repo/pkgs/rpms/foomatic-db/foomatic-db-4.0-" .. version .. ".tar.gz/sha512/"
+					.. sha512
+					.. "/foomatic-db-4.0-"
+					.. version
+					.. ".tar.gz",
+			},
 			sha512 = sha512,
 		},
 	},
