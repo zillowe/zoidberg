@@ -14,6 +14,9 @@ metadata({
 	revision = "2",
 	debug = { sub_package = true },
 	description = "Vi Improved, a highly configurable, improved version of the vi text editor",
+	title = "Vim",
+	long_description = "An editor for every kind of text, driven by the keyboard. It highlights and completes code, undoes without limit, splits windows, and is extended with scripts and plugins.",
+	categories = { "develop", "utilities" },
 	website = "https://www.vim.org",
 	license = "Vim",
 	maintainer = {

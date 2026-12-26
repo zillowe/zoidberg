@@ -33,6 +33,8 @@ metadata({
 	version = version,
 	revision = "2",
 	description = "Daemon that monitors and adaptively tunes system devices",
+	long_description = "Adapts the settings of the system to what it is used for, with ready-made profiles for power saving, throughput, low latency and more. The graphical program chooses and edits the profiles.",
+	categories = { "system" },
 	website = "https://tuned-project.org/",
 	git = "https://github.com/redhat-performance/tuned",
 	license = "GPL-2.0-or-later",

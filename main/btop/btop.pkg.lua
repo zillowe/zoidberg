@@ -11,6 +11,12 @@ metadata({
 	revision = "2",
 	debug = { sub_package = true },
 	description = "A monitor of system resources, bpytop ported to C++",
+	title = "btop++",
+	long_description = "Shows the use of the processor, memory, disks, network and processes, with graphs and mouse support. Processes can be filtered, sorted, shown as a tree and sent signals.",
+	screenshots = {
+		{ url = "https://raw.githubusercontent.com/aristocratos/btop/v" .. version .. "/Img/normal.png", caption = "Processor, memory, disks, network and processes" },
+	},
+	categories = { "system" },
 	website = "https://github.com/aristocratos/btop",
 	git = "https://github.com/aristocratos/btop",
 	license = "Apache-2.0",

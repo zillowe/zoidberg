@@ -24,6 +24,9 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Vi Improved, a highly configurable, improved version of the vi text editor (with advanced features, such as a GUI)",
+	title = "GVim",
+	long_description = "Vim in a window of its own, with menus, a toolbar and the mouse.",
+	categories = { "develop", "utilities" },
 	website = "https://www.vim.org",
 	license = "Vim",
 	maintainer = {
