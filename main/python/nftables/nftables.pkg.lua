@@ -18,7 +18,7 @@ metadata({
 	name = "nftables",
 	repo = "main/python",
 	version = version,
-	revision = "1",
+	revision = "3",
 	description = "Python bindings for libnftables",
 	website = "https://www.netfilter.org/projects/nftables/",
 	git = "https://git.netfilter.org/nftables",
