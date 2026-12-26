@@ -187,7 +187,7 @@ EOF
 			# untracked: the headers the release tarball brings generated.
 			c++ -std=c++17 -o pangomm-test pangomm-test.cc -I"$SRC" -I"$SRC/pango" \
 				-I"$SRC/untracked/pango" -Ibuild -Ibuild/pango \
-				-L"$ROOT/usr/lib" -l:libpangomm-2.48.so.1 $(pkg-config --cflags --libs cairomm-1.16 glibmm-2.68 pangocairo)
+				-L"$ROOT/usr/lib" -l:libpangomm-2.48.so.1 $(pkg-config --cflags --libs cairomm-1.16 giomm-2.68 pangocairo)
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./pangomm-test
 		]],
 		dev = [[
