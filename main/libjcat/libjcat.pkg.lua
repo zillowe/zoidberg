@@ -134,8 +134,8 @@ function build()
 			"-Dintrospection=true",
 			"-Dvapi=true",
 			"-Dgpg=true",
-			"-Dpkcs7=true",
-			"-Ded25519=true",
+			"-Dgnutls_pkcs7=true",
+			"-Dgnutls_ed25519=true",
 			"-Dman=true",
 			"-Dtests=true",
 		})
