@@ -89,6 +89,10 @@ dependencies({
 					"zoi:@main/protobuf",
 					"zoi:@main/protobuf-c:compiler",
 					"zoi:@main/protobuf-c:dev",
+					-- The mock server of the tests.
+					"zoi:@core/python",
+					"zoi:@main/python/protobuf",
+					"zoi:@main/python/pygobject",
 				},
 			},
 		},
@@ -136,8 +140,9 @@ function package(args)
 	local sub = (args and args.sub) or "main"
 
 	meson.install("build")
-	-- Upstream's installed tests and mock server are for its own CI.
-	sh.run([[rm -rf "$ROOT/usr/lib/installed-tests" "$ROOT/usr/share/installed-tests"]])
+	-- Upstream's installed tests and mock server (with its Python module,
+	-- ssc_server) are for its own CI.
+	sh.run([[rm -r "$ROOT/usr/lib/installed-tests" "$ROOT"/usr/lib/python*]])
 	if sub == "main" then
 		files.remove(dev_files)
 	elseif sub == "dev" then
@@ -150,8 +155,9 @@ end
 function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
-		-- Upstream's tests against the mock SSC server (as Alpine Linux),
-		-- then the staged library and tool.
+		-- Upstream's tests against the mock SSC server (as Alpine Linux;
+		-- skipped on a kernel without QRTR sockets), then the staged library
+		-- and tool.
 		main = [[
 			meson test -C build --print-errorlogs
 			test -e "$ROOT/usr/lib/libssc.so.2"
