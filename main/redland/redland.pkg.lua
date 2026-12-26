@@ -217,7 +217,9 @@ function test(args)
 		-- Turtle file into the in-memory store and printing it.
 		sh.run(
 			[[
-			make -C "$SRC" check
+			# Into a file: the tests write bytes that are not UTF-8, at which
+			# Zoi 1.39 stops reading a command's output.
+			make -C "$SRC" check > redland-check.log 2>&1 || { iconv -c -f UTF-8 -t UTF-8 redland-check.log; exit 1; }
 			printf '@prefix e: <http://example.org/> .\ne:a e:name "office" .\n' > redland-test.ttl
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/rdfproc" -s memory test \
 				parse "file://$PWD/redland-test.ttl" turtle
