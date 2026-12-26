@@ -127,6 +127,22 @@ local src = "libjcat-" .. version
 local dev_files = { "usr/include", "usr/lib/libjcat.so", "usr/lib/pkgconfig", "usr/share/gir-1.0", "usr/share/vala" }
 local docs_files = { "usr/share/gtk-doc" }
 
+function prepare()
+	once.run("prepared", function()
+		-- The post-quantum self test signs with a timestamp, which GnuTLS
+		-- cannot do (https://gitlab.com/gnutls/gnutls/-/issues/1982): it
+		-- signs and verifies without one.
+		sh.run(
+			[[
+			f="$SRC/libjcat/jcat-self-test.c"
+			grep -q 'JCAT_SIGN_FLAG_ADD_TIMESTAMP | JCAT_SIGN_FLAG_USE_PQ' "$f"
+			sed -i 's/JCAT_SIGN_FLAG_ADD_TIMESTAMP | JCAT_SIGN_FLAG_USE_PQ/JCAT_SIGN_FLAG_USE_PQ/' "$f"
+		]],
+			{ SRC = src }
+		)
+	end)
+end
+
 function build()
 	once.run("built", function()
 		meson.setup(src, "build", {
