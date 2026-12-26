@@ -114,6 +114,7 @@ local module_subs = {
 -- A library each module links, which test() checks (Arch Linux's
 -- dependencies of its qemu-* module packages). Of hw-display-virtio-gl,
 -- only virtio-gpu-gl links virglrenderer (test() checks it).
+-- ui-egl-headless leaves OpenGL to ui-opengl, which it loads.
 local module_needs = {
 	["audio-pipewire"] = "libpipewire-0.3.so.0",
 	["audio-sdl"] = "libSDL2-2.0.so.0",
@@ -123,7 +124,6 @@ local module_needs = {
 	["hw-display-qxl"] = "libspice-server.so.1",
 	["hw-usb-redirect"] = "libusbredirparser.so.1",
 	["hw-usb-smartcard"] = "libcacard.so.0",
-	["ui-egl-headless"] = "libepoxy.so.0",
 	["ui-gtk"] = "libgtk-3.so.0",
 	["ui-opengl"] = "libepoxy.so.0",
 	["ui-sdl"] = "libSDL2_image-2.0.so.0",
