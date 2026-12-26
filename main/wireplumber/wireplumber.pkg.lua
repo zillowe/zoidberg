@@ -245,7 +245,7 @@ function test(args)
 			test -f "$ROOT/usr/share/wireplumber/wireplumber.conf"
 			test -L "$ROOT/usr/lib/systemd/user/pipewire-session-manager.service"
 			test -L "$ROOT/usr/lib/systemd/user/pipewire.service.wants/wireplumber.service"
-			readelf -d "$ROOT/usr/bin/wireplumber" | grep -q 'liblua'
+			readelf -d "$ROOT/usr/lib/wireplumber-$SERIES/libwireplumber-module-lua-scripting.so" | grep -q 'liblua'
 		]],
 		libs = [[
 			test -e "$ROOT/usr/lib/libwireplumber-$SERIES.so.0"
