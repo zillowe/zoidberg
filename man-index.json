@@ -72,55 +72,6 @@
         ]
       }
     },
-    "@core/alsa-lib": {
-      "version": "1.2.16.1-1",
-      "subs": {
-        "": []
-      }
-    },
-    "@core/alsa-topology-conf": {
-      "version": "1.2.5.1-1",
-      "subs": {
-        "": []
-      }
-    },
-    "@core/alsa-ucm-conf": {
-      "version": "1.2.16.1-1",
-      "subs": {
-        "": []
-      }
-    },
-    "@core/alsa-utils": {
-      "version": "1.2.16-1",
-      "subs": {
-        "": [
-          "aconnect.1",
-          "alsa-info.sh.8",
-          "alsactl.1",
-          "alsactl_init.7",
-          "alsamixer.1",
-          "alsatplg.1",
-          "alsaucm.1",
-          "amidi.1",
-          "amixer.1",
-          "aplay.1",
-          "aplaymidi.1",
-          "aplaymidi2.1",
-          "arecord.1",
-          "arecordmidi.1",
-          "arecordmidi2.1",
-          "aseqdump.1",
-          "aseqnet.1",
-          "aseqsend.1",
-          "axfer-list.1",
-          "axfer-transfer.1",
-          "axfer.1",
-          "iecset.1",
-          "nhlt-dmic-info.1",
-          "speaker-test.1"
-        ]
-      }
-    },
     "@core/alsa/firmware": {
       "version": "1.2.4-1",
       "subs": {
@@ -747,7 +698,7 @@
       }
     },
     "@core/btrfs-progs": {
-      "version": "7.3-1",
+      "version": "7.3-2",
       "subs": {
         "": [
           "btrfs-balance.8",
@@ -2082,7 +2033,7 @@
       }
     },
     "@core/dracut": {
-      "version": "113-6",
+      "version": "113-7",
       "subs": {
         "": [
           "dracut-catimages.8",
@@ -2196,7 +2147,7 @@
       }
     },
     "@core/efibootmgr": {
-      "version": "18-4",
+      "version": "18-5",
       "subs": {
         "": [
           "efibootdump.8",
@@ -2219,7 +2170,7 @@
       }
     },
     "@core/efivar": {
-      "version": "39-1",
+      "version": "39-3",
       "subs": {
         "": [
           "efi_append_variable.3",
@@ -2865,7 +2816,7 @@
       }
     },
     "@core/fuse3": {
-      "version": "3.18.3-2",
+      "version": "3.18.3-3",
       "subs": {
         "common": [],
         "main": [
@@ -4213,7 +4164,7 @@
       }
     },
     "@core/gnupg": {
-      "version": "2.4.9-3",
+      "version": "2.4.9-5",
       "subs": {
         "": [
           "addgnupghome.8",
@@ -5501,7 +5452,7 @@
       }
     },
     "@core/gpgme": {
-      "version": "2.3.1-2",
+      "version": "2.3.1-3",
       "subs": {
         "": [
           "gpgme-json.1"
@@ -5603,7 +5554,7 @@
       }
     },
     "@core/grub": {
-      "version": "2.16-9",
+      "version": "2.16-10",
       "subs": {
         "": [
           "grub-bios-setup.8",
@@ -5653,7 +5604,7 @@
       }
     },
     "@core/gssproxy": {
-      "version": "0.9.3-1",
+      "version": "0.9.3-2",
       "subs": {
         "": [
           "gssproxy-mech.8",
@@ -30931,13 +30882,13 @@
       }
     },
     "@core/python/jsonschema": {
-      "version": "4.26.0-1",
+      "version": "4.26.0-3",
       "subs": {
         "": []
       }
     },
     "@core/python/jsonschema-specifications": {
-      "version": "2025.9.1-1",
+      "version": "2025.9.1-2",
       "subs": {
         "": []
       }
@@ -31249,7 +31200,7 @@
       }
     },
     "@core/python/referencing": {
-      "version": "0.37.0-1",
+      "version": "0.37.0-2",
       "subs": {
         "": []
       }
@@ -31273,7 +31224,7 @@
       }
     },
     "@core/python/rpds-py": {
-      "version": "2026.9.1-1",
+      "version": "2026.9.1-2",
       "subs": {
         "": []
       }
@@ -32120,7 +32071,7 @@
       }
     },
     "@core/rpcbind": {
-      "version": "1.3.1-1",
+      "version": "1.3.1-2",
       "subs": {
         "": [
           "rpcbind.8",
@@ -32612,7 +32563,7 @@
       }
     },
     "@core/syslinux": {
-      "version": "6.04.pre3.r3.g05ac953c-2",
+      "version": "6.04.pre3.r3.g05ac953c-3",
       "subs": {
         "": [
           "extlinux.1",
@@ -32627,7 +32578,7 @@
       }
     },
     "@core/systemd": {
-      "version": "262.2-3",
+      "version": "262.2-5",
       "subs": {
         "libs": [
           "SD_ALERT.3",
@@ -35764,7 +35715,7 @@
       }
     },
     "@core/util-linux": {
-      "version": "2.42.4-11",
+      "version": "2.42.4-12",
       "subs": {
         "libs": [
           "lastlog2.3",
@@ -46104,7 +46055,7 @@
       }
     },
     "@main/pass": {
-      "version": "1.7.4-1",
+      "version": "1.7.4-2",
       "subs": {
         "": [
           "pass.1"
@@ -46544,6 +46495,12 @@
     },
     "@main/python/furo": {
       "version": "2025.12.19-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/fuse-python": {
+      "version": "1.0.9-1",
       "subs": {
         "": []
       }
