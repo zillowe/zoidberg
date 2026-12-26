@@ -1,8 +1,8 @@
 -- Versioning: <upstream>.parlex.<N>. N counts Parlex patchset releases for
 -- one upstream kernel (the patch's EXTRAVERSION, -parlex.<N>, so `uname -r`
--- is 7.3.10-parlex.1) and starts again at 1 for a new upstream version.
+-- is 7.3.10-parlex.2) and starts again at 1 for a new upstream version.
 -- `revision` goes up with every change to this recipe or the patchset.
-local version = ZOI.VERSION or "7.3.10.parlex.1"
+local version = ZOI.VERSION or "7.3.10.parlex.2"
 local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.10"
 local base_ver = string.match(upstream_ver, "^(%d+%.%d+)") or "7.3"
 local once = REQUIRE("once")
@@ -21,13 +21,13 @@ local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
 -- EXTRAVERSION), downloaded from the release of the Parlex kernel repository
 -- (https://gitlab.com/zillowe/zillowex/parlex/linux/kernel) and checked
 -- against this hash. The release tag is the version with a "-" before
--- "parlex": 7.3.10.parlex.1 -> v7.3.10-parlex.1. The patch is the kernel
--- project's five patches (Arch's v7.3.10-arch1 patch in full, as three, with
--- Parlex's EXTRAVERSION, and two 32-bit UEFI fixes), compared line for line
--- with that repository and with Arch's patch when this hash was pinned.
+-- "parlex": 7.3.10.parlex.2 -> v7.3.10-parlex.2. The patch is the kernel
+-- project's seven patches: Arch's v7.3.10-arch1 patch in full, as three, with
+-- Parlex's EXTRAVERSION, two 32-bit UEFI fixes, and two of Fedora's for
+-- Secure Boot.
 local parlex_tag = "v" .. string.gsub(version, "%.parlex%.", "-parlex.")
 local parlex_patch_sha512 =
-	"e45576526e5c5023dc427fc45f3277a4f398e90ea0f9354cc87deb26f03c6be26d78e219ad2a240f52978809f861638c3f349faa2dc93ae2c67469d930d5ebda"
+	"e0b2e46d41de40c62448c46086f18974d0630a2222716b26c07d70f94eebde2cdd565a2c4029d3f2eab6c3f2f9b43243987be7094c2e7d3a6d3a2eac72288935"
 local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/" .. parlex_tag
 -- NVIDIA's open GPU kernel modules (open-gpu-kernel-modules, MIT and GPL),
 -- built in this recipe against this kernel as the nvidia-open sub-package,
@@ -344,7 +344,9 @@ function prepare()
 			cd "$SRC"
 			# The Parlex patchset: Arch's linux-v<upstream>-arch1 patch (i915
 			# eDP wake, the unprivileged_userns_clone sysctl) with Parlex's
-			# EXTRAVERSION, and fixes for 32-bit UEFI with memory above 4 GiB.
+			# EXTRAVERSION, fixes for 32-bit UEFI with memory above 4 GiB,
+			# and from Fedora: lockdown under Secure Boot, and modules signed
+			# with a key of the firmware or of shim.
 			patch -Np1 -i "../linux-$PARLEX_TAG.patch"
 
 			# Arch's config.x86_64 with these differences only:
@@ -353,7 +355,23 @@ function prepare()
 			#   Arch builds it but leaves it off unless lsm= asks);
 			# - CONFIG_SECURITY_LOCKDOWN_LSM_EARLY, so lockdown starts
 			#   before the other LSMs; it stays off (FORCE_NONE) unless
-			#   the command line asks, which Zoi does under Secure Boot;
+			#   the command line asks or Secure Boot is on;
+			# - As Fedora, with the patchset's options: under UEFI Secure
+			#   Boot the kernel locks itself down, whatever the command
+			#   line says (CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT), and it
+			#   accepts modules signed with a key of the firmware or of
+			#   shim (CONFIG_MODULE_SIG_PLATFORM_KEYRING), as the machine's
+			#   own key that Zoi signs DKMS modules with. Without Secure
+			#   Boot nothing is locked and any module loads.
+			# - As Fedora: SBAT data in the kernel image (kernel.sbat,
+			#   made below), so that shim can refuse kernels with a known
+			#   hole; I3C (CONFIG_I3C, the successor of I2C that newer
+			#   laptops connect sensors with) with its controllers and
+			#   sensors; and no injected errors
+			#   (CONFIG_BPF_KPROBE_OVERRIDE,
+			#   CONFIG_FUNCTION_ERROR_INJECTION,
+			#   CONFIG_BLK_ERROR_INJECTION), which only test the kernel and
+			#   let root make its functions fail.
 			# - CONFIG_SYSTEM_EXTRA_CERTIFICATE (8192 bytes, enough for an
 			#   ML-DSA-87 one): space in vmlinux for a machine's module
 			#   certificate, inserted later with scripts/insert-sys-cert
@@ -400,6 +418,14 @@ function prepare()
 			make olddefconfig
 			diff -u "$PKGLUADIR/files/config.x86_64" .config || :
 			make -s kernelrelease > version
+			# Built into the kernel image (CONFIG_EFI_SBAT_FILE): shim refuses
+			# a kernel.parlex generation below the one it was told to accept.
+			# Raise the 1 when a hole that breaks Secure Boot is fixed. A
+			# unified kernel image gets this line next to its stub's own.
+			printf '%s\n' \
+				'sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md' \
+				"kernel.parlex,1,Parlex Linux,linux,$(cat version),mailto:contact@zillowe.qzz.io" \
+				> kernel.sbat
 			echo "Prepared linux version $(cat version)"
 			cd ..
 			# As Arch Linux: the build date from the tree, for reproducible
@@ -614,6 +640,9 @@ function package(args)
 			install -Dm644 "$(make -s image_name)" "$MODULES_DIR/vmlinuz"
 			# Names the kernel for initramfs generators.
 			echo linux | install -Dm644 /dev/stdin "$MODULES_DIR/pkgbase"
+			# Its configuration, where dracut looks for it and Zoi sees
+			# whether the kernel locks itself down under Secure Boot.
+			install -Dm644 .config "$MODULES_DIR/config"
 
 			# -j: the modules are compressed (zstd -19) in parallel. depmod
 			# runs when the package is installed.
@@ -627,8 +656,10 @@ end
 -- Options test() expects in the built kernel's embedded configuration:
 -- what Parlex depends on (module signing and zstd modules, TPM2, EROFS,
 -- compressed firmware, the hardening Arch enables), Parlex's differences
--- from Arch (AppArmor active, early lockdown, the reserved certificate
--- space; the UEFI and machine keyrings Secure Boot relies on are Arch's)
+-- from Arch (AppArmor active, early lockdown, lockdown and the machine's
+-- keys under Secure Boot, SBAT, I3C, no error injection, the reserved
+-- certificate space; the UEFI, platform and machine keyrings Secure Boot
+-- relies on are Arch's)
 -- and the branding.
 local expected_config = {
 	"CONFIG_IKCONFIG_PROC=y",
@@ -651,6 +682,18 @@ local expected_config = {
 	"CONFIG_SECURITY_LOCKDOWN_LSM=y",
 	"CONFIG_SECURITY_LOCKDOWN_LSM_EARLY=y",
 	"CONFIG_LOCK_DOWN_KERNEL_FORCE_NONE=y",
+	-- Locked down under Secure Boot only, and the machine's own keys
+	-- accepted for modules (the patchset's options).
+	"CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT=y",
+	"CONFIG_INTEGRITY_PLATFORM_KEYRING=y",
+	"CONFIG_MODULE_SIG_PLATFORM_KEYRING=y",
+	'CONFIG_EFI_SBAT_FILE="kernel.sbat"',
+	"# CONFIG_FUNCTION_ERROR_INJECTION is not set",
+	"# CONFIG_BLK_ERROR_INJECTION is not set",
+	"CONFIG_I3C=m",
+	"CONFIG_DW_I3C_MASTER=m",
+	"CONFIG_MIPI_I3C_HCI_PCI=m",
+	"CONFIG_REGMAP_I3C=m",
 	"CONFIG_SECURITY_APPARMOR=y",
 	'CONFIG_LSM="landlock,lockdown,yama,integrity,apparmor,bpf"',
 	"CONFIG_SYSTEM_EXTRA_CERTIFICATE=y",
@@ -792,11 +835,14 @@ C
 		test "$(cat "$M/pkgbase")" = linux
 		"$SRC/scripts/extract-ikconfig" "$M/vmlinuz" > ikconfig
 		diff ikconfig "$SRC/.config"
+		cmp "$M/config" "$SRC/.config"
 		# A line each: one that is not set has spaces.
 		printf '%s\n' "$EXPECTED" | while IFS= read -r opt; do
 			grep -qxF -e "$opt" ikconfig || { echo "missing $opt" >&2; exit 1; }
 		done
 		rm ikconfig
+		# The image's SBAT section, which holds the file as it is.
+		grep -aqxF "$(tail -n 1 "$SRC/kernel.sbat")" "$M/vmlinuz"
 		# The live patch certificate is built in.
 		grep -aqF 'Parlex Linux live patch signing key' "$SRC/vmlinux"
 		# The space reserved for a machine certificate, where
