@@ -61,6 +61,8 @@ metadata({
 		{
 			url = "https://github.com/cryfs/cryfs/releases/download/" .. version .. "/cryfs-" .. version .. ".tar.xz",
 			sha512 = sha512,
+			-- The tarball has no top directory.
+			extract = "cryfs-" .. version,
 		},
 	},
 })
