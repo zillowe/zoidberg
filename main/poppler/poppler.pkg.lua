@@ -164,6 +164,8 @@ dependencies({
 					"zoi:@core/nspr",
 					"zoi:@core/nss",
 					"zoi:@core/openjpeg2:dev",
+					-- OpenJPEG's CMake package stops without its tools
+					"zoi:@core/openjpeg2:tools",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
 					"zoi:@core/zlib",
@@ -287,6 +289,8 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
+			-- Poppler refuses the build type None; this one is -O2 -g.
+			"-DCMAKE_BUILD_TYPE=RelWithDebInfo",
 			"-DENABLE_UNSTABLE_API_ABI_HEADERS=ON",
 			"-DENABLE_GTK_DOC=ON",
 			"-DENABLE_GLIB=ON",
