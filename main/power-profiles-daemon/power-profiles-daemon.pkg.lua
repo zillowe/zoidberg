@@ -58,11 +58,16 @@ metadata({
 	tags = { "c", "daemon", "dbus", "power" },
 	sources = {
 		{
-			url = "https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/archive/"
-				.. version
-				.. "/power-profiles-daemon-"
-				.. version
-				.. ".tar.bz2",
+			-- GitLab there may send the archive with another compression, which
+			-- fails the hash; Gentoo keeps the original.
+			url = {
+				"https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/archive/"
+					.. version
+					.. "/power-profiles-daemon-"
+					.. version
+					.. ".tar.bz2",
+				"https://distfiles.gentoo.org/distfiles/17/power-profiles-daemon-" .. version .. ".tar.bz2",
+			},
 			sha512 = sha512,
 		},
 	},

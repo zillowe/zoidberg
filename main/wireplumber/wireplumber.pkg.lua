@@ -88,11 +88,16 @@ metadata({
 	},
 	sources = {
 		{
-			url = "https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/"
-				.. version
-				.. "/wireplumber-"
-				.. version
-				.. ".tar.bz2",
+			-- GitLab there may send the archive with another compression, which
+			-- fails the hash; Gentoo keeps the original.
+			url = {
+				"https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/"
+					.. version
+					.. "/wireplumber-"
+					.. version
+					.. ".tar.bz2",
+				"https://distfiles.gentoo.org/distfiles/75/wireplumber-" .. version .. ".tar.bz2",
+			},
 			sha512 = sha512,
 		},
 	},

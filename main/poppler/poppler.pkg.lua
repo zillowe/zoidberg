@@ -124,11 +124,16 @@ metadata({
 			keys = signing_keys,
 		},
 		{
-			url = "https://gitlab.freedesktop.org/poppler/test/-/archive/"
-				.. test_commit
-				.. "/test-"
-				.. test_commit
-				.. ".tar.bz2",
+			-- GitLab there may send the archive with another compression, which
+			-- fails the hash; Gentoo keeps the original.
+			url = {
+				"https://gitlab.freedesktop.org/poppler/test/-/archive/"
+					.. test_commit
+					.. "/test-"
+					.. test_commit
+					.. ".tar.bz2",
+				"https://distfiles.gentoo.org/distfiles/21/poppler-test-" .. test_commit .. ".tar.bz2",
+			},
 			sha512 = test_sha512,
 		},
 	},
