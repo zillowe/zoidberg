@@ -167,6 +167,7 @@ dependencies({
 					"zoi:@core/glib2:devel",
 					"zoi:@main/ostree",
 					-- Its .pc files require these.
+					"zoi:@main/avahi:dev",
 					"zoi:@main/composefs:dev",
 				},
 			},
