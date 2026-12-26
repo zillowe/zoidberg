@@ -230,7 +230,7 @@ function prepare()
 			mkdir -p ../mozbuild
 			cat > .mozconfig <<END
 ac_add_options --enable-application=browser
-mk_add_options MOZ_OBJDIR=$PWD/obj
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj
 
 ac_add_options --prefix=/usr
 ac_add_options --enable-release
