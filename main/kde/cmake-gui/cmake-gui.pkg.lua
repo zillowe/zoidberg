@@ -148,7 +148,7 @@ function package()
 	files.keep({
 		"usr/bin/cmake-gui",
 		"usr/share/applications/cmake-gui.desktop",
-		"usr/share/mime/packages/cmakecache-gui.xml",
+		"usr/share/mime/packages/cmakecache.xml",
 		"usr/share/icons/hicolor/*/apps/CMakeSetup.png",
 		"usr/share/man/man1/cmake-gui.1",
 	})
@@ -166,7 +166,7 @@ function test()
 		QT_QPA_PLATFORM=offscreen "$g" --version | grep -F "$VER"
 		readelf -d "$g" | grep -q 'libQt6Widgets'
 		grep -q '^Exec=cmake-gui' "$ROOT/usr/share/applications/cmake-gui.desktop"
-		grep -q 'application/x-cmakecache' "$ROOT/usr/share/mime/packages/cmakecache-gui.xml"
+		grep -q 'application/x-cmakecache' "$ROOT/usr/share/mime/packages/cmakecache.xml"
 		test -f "$ROOT/usr/share/man/man1/cmake-gui.1"
 		test ! -e "$ROOT/usr/bin/cmake"
 	]],
