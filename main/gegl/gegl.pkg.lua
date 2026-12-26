@@ -15,9 +15,10 @@ local series = version:match("^(%d+%.%d+)")
 -- operation's dependency found (cairo and Pango text, GdkPixbuf, JasPer,
 -- Little CMS, lensfun lens correction, LibRaw, librsvg, libspiro paths,
 -- libtiff, libwebp, OpenEXR, Poppler PDF, UMFPACK (SuiteSparse) for
--- seamless cloning, LuaJIT scripted operations, gexiv2 metadata, V4L2
--- capture, the SDL 3 display, OpenMP), introspection data, Vala API and
--- the gi-docgen reference. Left off as in Arch Linux: maxflow (not
+-- seamless cloning, LuaJIT scripted operations, V4L2 capture, the SDL 3
+-- display, OpenMP), introspection data, Vala API and the gi-docgen
+-- reference. gexiv2 is needed only to build: without mrg, just an example
+-- and a tool that are not installed use it. Left off as in Arch Linux: maxflow (not
 -- packaged by Arch), mrg (the old microraptor UI) and SDL 2 (SDL 3 is
 -- used); libav stays off (its default, as Arch).
 -- Upstream's test suite runs in test() and, as Arch Linux's check()
@@ -167,7 +168,6 @@ dependencies({
 				optional = {
 					"zoi:@core/sdl3:the SDL 3 display operation",
 					"zoi:@core/v4l-utils:video capture (the v4l2 operation)",
-					"zoi:@main/gexiv2:metadata of saved images",
 					"zoi:@main/graphviz:gegl-introspect's graphs",
 				},
 			},
