@@ -130,11 +130,12 @@ dependencies({
 local src = "nvidia-settings-" .. version
 -- Arch Linux's make options.
 local make_opts = "PREFIX=/usr OUTPUTDIR=out NV_USE_BUNDLED_LIBJANSSON=0"
-local env = { SRC = src, OPTS = make_opts }
+-- Not SRC: the Makefile adds its sources to a variable of that name.
+local env = { TREE = src, OPTS = make_opts }
 
 function prepare()
 	once.run("prepared", function()
-		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-build-shared-libxnvctrl.patch"]], env)
+		sh.run([[patch -d "$TREE" -Np1 -i "$PKGLUADIR/patches/0001-build-shared-libxnvctrl.patch"]], env)
 	end)
 end
 
@@ -143,7 +144,7 @@ function build()
 		sh.run(
 			[[
 			export CFLAGS="${CFLAGS:-} -ffat-lto-objects"
-			make -C "$SRC" $OPTS
+			make -C "$TREE" $OPTS
 		]],
 			env
 		)
@@ -156,9 +157,9 @@ function package(args)
 	if sub == "main" then
 		sh.run(
 			[[
-			make -C "$SRC" $OPTS DESTDIR="$ROOT" install
-			install -Dm644 "$SRC/doc/nvidia-settings.desktop" "$ROOT/usr/share/applications/nvidia-settings.desktop"
-			install -Dm644 "$SRC/doc/nvidia-settings.png" "$ROOT/usr/share/pixmaps/nvidia-settings.png"
+			make -C "$TREE" $OPTS DESTDIR="$ROOT" install
+			install -Dm644 "$TREE/doc/nvidia-settings.desktop" "$ROOT/usr/share/applications/nvidia-settings.desktop"
+			install -Dm644 "$TREE/doc/nvidia-settings.png" "$ROOT/usr/share/pixmaps/nvidia-settings.png"
 			sed -e 's:__UTILS_PATH__:/usr/bin:' \
 				-e 's:__PIXMAP_PATH__:/usr/share/pixmaps:' \
 				-e 's/__NVIDIA_SETTINGS_DESKTOP_CATEGORIES__/Settings;HardwareSettings;/' \
@@ -175,13 +176,13 @@ function package(args)
 	-- the top of NVCtrl.c.
 	sh.run(
 		[[
-		install -Dm644 "$SRC"/doc/NV-CONTROL-API.txt "$SRC"/doc/FRAMELOCK.txt -t "$ROOT/usr/share/doc/libxnvctrl"
-		install -Dm644 "$SRC"/samples/Makefile "$SRC"/samples/README "$SRC"/samples/*.c "$SRC"/samples/*.h \
-			"$SRC"/samples/*.mk -t "$ROOT/usr/share/doc/libxnvctrl/samples"
-		install -Dm644 "$SRC"/src/libXNVCtrl/*.h -t "$ROOT/usr/include/NVCtrl"
+		install -Dm644 "$TREE"/doc/NV-CONTROL-API.txt "$TREE"/doc/FRAMELOCK.txt -t "$ROOT/usr/share/doc/libxnvctrl"
+		install -Dm644 "$TREE"/samples/Makefile "$TREE"/samples/README "$TREE"/samples/*.c "$TREE"/samples/*.h \
+			"$TREE"/samples/*.mk -t "$ROOT/usr/share/doc/libxnvctrl/samples"
+		install -Dm644 "$TREE"/src/libXNVCtrl/*.h -t "$ROOT/usr/include/NVCtrl"
 		install -d "$ROOT/usr/lib"
-		cp -P "$SRC"/src/out/libXNVCtrl.* "$ROOT/usr/lib/"
-		sed -n '/Copyright/,/^ \*\//{/^ \*\//d;s/^ \*\( \|$\)//;p}' "$SRC/src/libXNVCtrl/NVCtrl.c" > LICENSE.libxnvctrl
+		cp -P "$TREE"/src/out/libXNVCtrl.* "$ROOT/usr/lib/"
+		sed -n '/Copyright/,/^ \*\//{/^ \*\//d;s/^ \*\( \|$\)//;p}' "$TREE/src/libXNVCtrl/NVCtrl.c" > LICENSE.libxnvctrl
 	]],
 		env
 	)
