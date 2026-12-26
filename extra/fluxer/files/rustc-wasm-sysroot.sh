@@ -2,7 +2,7 @@
 # A RUSTC_WRAPPER for @extra/fluxer's build: cargo runs it as
 # `rustc-wasm-sysroot.sh rustc <args>`. Compilations for
 # wasm32-unknown-unknown get the sysroot holding Rust's standard library
-# for that target (ZOI_WASM_SYSROOT, which @core/rust does not ship);
+# for that target (ZOI_WASM_SYSROOT, built by the recipe);
 # everything else runs on the system sysroot unchanged. A wrapper, not
 # RUSTFLAGS, so the per-target flags Fluxer's build sets itself
 # (CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS) still apply.
