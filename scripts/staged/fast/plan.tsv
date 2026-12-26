@@ -933,6 +933,7 @@ fix	220	main/udev-hid-bpf/patches/0001-raise-the-inline-limit-for-LLVM-23.patch
 fix	220	main/udev-hid-bpf/udev-hid-bpf.pkg.lua
 fix	221	main/upower/upower.pkg.lua
 fix	225	core/modemmanager/modemmanager.pkg.lua
+fix	225	core/modemmanager/patches/0001-docs-Fix-gtk-doc-build.patch
 fix	226	core/mokutil/mokutil.pkg.lua
 fix	227	core/sdl2-compat/sdl2-compat.pkg.lua
 fix	228	core/tpm2-tools/patches/0002-fix-fapi-sign-verify-test.patch
@@ -973,6 +974,7 @@ fix	280	main/ibus-anthy/ibus-anthy.pkg.lua
 fix	283	core/libcanberra/libcanberra.pkg.lua
 fix	285	main/fcitx5-gtk/fcitx5-gtk.pkg.lua
 fix	287	main/gnome/colord-gtk/colord-gtk.pkg.lua
+fix	287	main/gnome/colord-gtk/keys/pgp/163EB50119225DB3DF8F49EA17ACBA8DFA970E17.asc
 fix	288	main/gnome/gcr-4/gcr-4.pkg.lua
 fix	291	main/gnome/gnome-desktop/gnome-desktop.pkg.lua
 fix	292	main/gnome/gtk-vnc/gtk-vnc.pkg.lua
@@ -989,6 +991,7 @@ fix	310	core/libsecret/libsecret.pkg.lua
 fix	312	main/cdrdao/cdrdao.pkg.lua
 fix	313	main/gnome/gsound/gsound.pkg.lua
 fix	32	core/tpm2-tss/tpm2-tss.pkg.lua
+fix	322	main/openconnect/keys/pgp/BE07D9FD54809AB2C4B0FF5F63762CDA67E2F359.asc
 fix	322	main/openconnect/openconnect.pkg.lua
 fix	324	main/gnome/gcr/gcr.pkg.lua
 fix	326	main/gpsd/gpsd.pkg.lua
@@ -1008,12 +1011,15 @@ fix	368	main/kde/qt6-languageserver/qt6-languageserver.pkg.lua
 fix	373	main/kde/signond/signond.pkg.lua
 fix	374	main/libcamera/libcamera.pkg.lua
 fix	375	main/libportal/libportal.pkg.lua
+fix	375	main/libportal/patches/0001-qt6-Fix-build-against-Qt-6.9.patch
 fix	376	extra/pipewire-aac/pipewire-aac.pkg.lua
 fix	378	main/kde/doxywizard/doxywizard.pkg.lua
 fix	379	main/kde/qt6-declarative/qt6-declarative.pkg.lua
 fix	38	core/xorg/xcb-util-cursor/xcb-util-cursor.pkg.lua
 fix	382	main/pipewire/pipewire.pkg.lua
+fix	384	extra/fluxer/files/rustc-wasm-sysroot.sh
 fix	384	extra/fluxer/fluxer.pkg.lua
+fix	385	main/cef/patches/0014-chromium-151-dont-depends-on-histograms.xml-if-it-is-not-git-checkout.patch
 fix	386	main/fluidsynth/fluidsynth.pkg.lua
 fix	398	main/kde/qt6-wayland/qt6-wayland.pkg.lua
 fix	401	main/wireplumber/wireplumber.pkg.lua
@@ -1023,6 +1029,7 @@ fix	412	main/kde/kdbusaddons/kdbusaddons.pkg.lua
 fix	413	main/kde/kddockwidgets/kddockwidgets.pkg.lua
 fix	418	main/kde/kglobalaccel/kglobalaccel.pkg.lua
 fix	42	main/chrony/chrony.pkg.lua
+fix	42	main/chrony/patches/0001-Fix-build-with-nettle-4.0.patch
 fix	420	main/kde/ki18n/ki18n.pkg.lua
 fix	422	main/kde/kimageannotator/kimageannotator.pkg.lua
 fix	422	main/kde/kimageannotator/patches/test-image-format.patch
@@ -1043,9 +1050,13 @@ fix	458	main/gst-plugins-good/gst-plugins-good.pkg.lua
 fix	46	main/cronie/cronie.pkg.lua
 fix	463	main/kde/kopeninghours/kopeninghours.pkg.lua
 fix	466	main/kde/kseexpr/kseexpr.pkg.lua
+fix	475	main/freerdp/freerdp.pkg.lua
 fix	480	main/libheif/libheif.pkg.lua
+fix	481	main/openal/openal.pkg.lua
 fix	482	main/opencv/opencv.pkg.lua
+fix	482	main/opencv/patches/0001-videoio-fix-build-with-FFmpeg-9.patch
 fix	483	main/vlc/vlc.pkg.lua
+fix	485	main/xdg-desktop-portal/xdg-desktop-portal.pkg.lua
 fix	49	main/devil/devil.pkg.lua
 fix	491	main/glycin/glycin.pkg.lua
 fix	493	main/graphicsmagick/graphicsmagick.pkg.lua
@@ -1059,6 +1070,7 @@ fix	506	extra/t3code/t3code.pkg.lua
 fix	509	main/gnuplot/gnuplot.pkg.lua
 fix	510	main/libgphoto2/libgphoto2.pkg.lua
 fix	511	main/m17n-lib/m17n-lib.pkg.lua
+fix	513	main/zbar/zbar.pkg.lua
 fix	517	main/ibus-typing-booster/files/APACHE-LICENSE-2.0
 fix	517	main/ibus-typing-booster/ibus-typing-booster.pkg.lua
 fix	52	main/foomatic-db/foomatic-db.pkg.lua
@@ -1072,11 +1084,13 @@ fix	540	main/kde/knotifications/knotifications.pkg.lua
 fix	541	main/kde/kstatusnotifieritem/kstatusnotifieritem.pkg.lua
 fix	542	main/kde/kunitconversion/kunitconversion.pkg.lua
 fix	543	main/kde/kwidgetsaddons/kwidgetsaddons.pkg.lua
+fix	544	core/pinentry/pinentry.pkg.lua
 fix	551	main/kde/kdeclarative/kdeclarative.pkg.lua
 fix	553	main/kde/kjobwidgets/kjobwidgets.pkg.lua
 fix	557	main/kde/kpipewire/kpipewire.pkg.lua
 fix	565	main/distrobox/distrobox.pkg.lua
 fix	566	main/gpgmepp/gpgmepp.pkg.lua
+fix	569	main/kde/kde-inotify-survey/kde-inotify-survey.pkg.lua
 fix	576	main/kde/libkdepim/libkdepim.pkg.lua
 fix	579	main/libjcat/libjcat.pkg.lua
 fix	580	main/ostree/ostree.pkg.lua
@@ -1085,6 +1099,7 @@ fix	586	main/volume_key/volume_key.pkg.lua
 fix	589	main/python/proton-vpn-api-core/proton-vpn-api-core.pkg.lua
 fix	590	main/proton-vpn-gtk-app/proton-vpn-gtk-app.pkg.lua
 fix	593	main/kde/kxmlgui/kxmlgui.pkg.lua
+fix	595	main/kde/libkmahjongg/libkmahjongg.pkg.lua
 fix	6	core/btrfs-progs/btrfs-progs.pkg.lua
 fix	60	main/gnustep-base/gnustep-base.pkg.lua
 fix	601	main/poppler/poppler.pkg.lua
@@ -1093,6 +1108,7 @@ fix	605	main/gnome/localsearch/localsearch.pkg.lua
 fix	607	main/kde/akonadi/akonadi.pkg.lua
 fix	620	main/libcupsfilters/libcupsfilters.pkg.lua
 fix	621	main/libvips/libvips.pkg.lua
+fix	624	main/udisks2/udisks2.pkg.lua
 fix	625	main/appstream/appstream.pkg.lua
 fix	627	main/kde/kosmindoormap/kosmindoormap.pkg.lua
 fix	635	main/cups-filters/cups-filters.pkg.lua
@@ -1107,6 +1123,7 @@ fix	68	main/kmscon/kmscon.pkg.lua
 fix	682	main/media-player-info/media-player-info.pkg.lua
 fix	683	main/toolbox/toolbox.pkg.lua
 fix	686	main/gnome/libadwaita/libadwaita.pkg.lua
+fix	705	main/kde/kolourpaint/kolourpaint.pkg.lua
 fix	709	main/kde/krdc/krdc.pkg.lua
 fix	71	main/libavif/libavif.pkg.lua
 fix	710	main/kde/krdp/krdp.pkg.lua
@@ -1141,6 +1158,7 @@ fix	818	main/gnome/gnome-control-center/gnome-control-center.pkg.lua
 fix	819	main/gnome/gnome-music/gnome-music.pkg.lua
 fix	826	main/kde/akonadi-calendar/akonadi-calendar.pkg.lua
 fix	827	main/kde/akregator/akregator.pkg.lua
+fix	834	main/kde/plasma-desktop/plasma-desktop.pkg.lua
 fix	840	main/gnome/papers/papers.pkg.lua
 fix	85	main/librsvg/librsvg.pkg.lua
 fix	853	main/kde/korganizer/korganizer.pkg.lua
