@@ -28,7 +28,8 @@ local version = ZOI.VERSION or "2026.12"
 --   gnome:       gnome-live and the applications Fedora Workstation
 --                installs (LibreOffice, ...): the installer's gnome profile
 -- The live sets leave out the large applications, which the installer
--- installs from the registry. The full sets add Fedora's standard tools.
+-- installs from the registry. The full sets add Fedora's standard tools
+-- and AppManager.
 --
 -- The settings, all in main:
 -- - A systemd preset file (presets decide which units `systemctl preset`
@@ -451,7 +452,7 @@ local gnome_live = {
 
 -- What both full sets add: Fedora's standard tools, containers,
 -- LibreOffice's fonts, dictionaries and Java runtime (Base and its
--- wizards).
+-- wizards), and AppImages.
 local full = {
 	"zoi:@main/toolbox",
 	"zoi:@main/fonts/ttf-carlito",
@@ -501,6 +502,10 @@ local full = {
 	"zoi:@main/whois",
 	"zoi:@main/words",
 	"zoi:@main/zip",
+	-- AppImages: opening one offers to install it. FUSE 2 runs those made
+	-- with the older runtime, which can't use FUSE 3.
+	"zoi:@main/appmanager",
+	"zoi:@core/fuse2",
 }
 
 -- plasma: the rest of Fedora 45's KDE edition (its kde-desktop, kde-apps,
