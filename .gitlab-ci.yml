@@ -1,0 +1,11 @@
+workflow: {rules: [{if: '$CI_COMMIT_BRANCH =~ /^try\//'}]}
+arch-readelf:
+  image: archlinux:latest
+  tags: [saas-linux-small-amd64]
+  timeout: 50m
+  variables: {GIT_DEPTH: "1"}
+  script:
+    - unset CI_JOB_TOKEN CI_REGISTRY_PASSWORD CI_DEPENDENCY_PROXY_PASSWORD CI_DEPLOY_PASSWORD CI_REPOSITORY_URL
+    - pacman -Syu --noconfirm --needed python binutils pkgconf >/dev/null
+    - python3 run.py 2>&1 | tee result.txt
+  artifacts: {when: always, expire_in: 1 week, paths: [result.txt, needed.txt.xz]}

@@ -1,0 +1,67 @@
+main/gnome/webkitgtk	2.54.5	webkitgtk-6.0 webkit2gtk-4.1
+main/libgphoto2	2.5.33	libgphoto2
+main/gnome/gnome-online-accounts	3.58.1	gnome-online-accounts libgoa
+main/sane	1.4.0	sane
+main/flatpak	1.18.6	flatpak
+main/gnome/glade	3.40.0	glade
+main/gnome/evolution-data-server	3.62.2	evolution-data-server libedataserverui4
+main/libmypaint	1.6.1	libmypaint
+main/m17n-lib	1.8.7	m17n-lib
+main/malcontent	0.14.0	malcontent libmalcontent
+main/python/pyqt6	6.12.1	python-pyqt6
+main/gimp	3.2.8	gimp
+main/gnome/libhandy	1.8.3	libhandy
+main/gnome/mutter	51.2	mutter mutter-devkit
+main/gnome/nautilus	51.2	nautilus libnautilus-extension
+main/vlc	3.0.24	vlc libvlc vlc-cli vlc-gui-ncurses vlc-gui-qt vlc-gui-skins2 vlc-plugin-a52dec vlc-plugin-aalib vlc-plugin-alsa vlc-plugin-aom vlc-plugin-archive vlc-plugin-aribb24 vlc-plugin-aribb25 vlc-plugin-ass vlc-plugin-avahi vlc-plugin-bluray vlc-plugin-caca vlc-plugin-cddb vlc-plugin-chromecast vlc-plugin-dav1d vlc-plugin-dbus vlc-plugin-dbus-screensaver vlc-plugin-dca vlc-plugin-dvb vlc-plugin-dvd vlc-plugin-faad2 vlc-plugin-ffmpeg vlc-plugin-firewire vlc-plugin-flac vlc-plugin-fluidsynth vlc-plugin-freetype vlc-plugin-gme vlc-plugin-gnutls vlc-plugin-gstreamer vlc-plugin-inflate vlc-plugin-jack vlc-plugin-journal vlc-plugin-jpeg vlc-plugin-kate vlc-plugin-libsecret vlc-plugin-lirc vlc-plugin-live555 vlc-plugin-lua vlc-plugin-mad vlc-plugin-matroska vlc-plugin-mdns vlc-plugin-modplug vlc-plugin-mpeg2 vlc-plugin-mpg123 vlc-plugin-mtp vlc-plugin-musepack vlc-plugin-nfs vlc-plugin-notify vlc-plugin-ogg vlc-plugin-opus vlc-plugin-png vlc-plugin-pulse vlc-plugin-qsv vlc-plugin-samplerate vlc-plugin-sdl vlc-plugin-sftp vlc-plugin-shout vlc-plugin-smb vlc-plugin-soxr vlc-plugin-speex vlc-plugin-srt vlc-plugin-svg vlc-plugin-tag vlc-plugin-theora vlc-plugin-twolame vlc-plugin-udev vlc-plugin-upnp vlc-plugin-vorbis vlc-plugin-vpx vlc-plugin-x264 vlc-plugin-x265 vlc-plugin-xml vlc-plugin-zvbi vlc-plugins-all vlc-plugins-base vlc-plugins-extra vlc-plugins-video-output vlc-plugins-visualization
+main/cef	151.3.24	cef
+main/gmic	4.1.1	gmic gimp-plugin-gmic
+main/gnome/folks	0.15.12	folks
+main/gnome/gnome-bluetooth-3.0	47.2	gnome-bluetooth-3.0
+main/gnome/grilo-plugins	0.3.18	grilo-plugins
+main/gnome/gtksourceview4	4.8.4	gtksourceview4
+main/gnome/msgraph	0.3.5	msgraph
+main/gnome/papers	51.1	papers
+main/python/pyenchant	3.3.0	
+main/python/pyqt5	5.15.11	python-pyqt5
+main/fcitx5-m17n	5.1.9	fcitx5-m17n
+main/firewalld	2.5.2	firewalld python-firewall firewall-config firewall-applet firewalld-test
+main/gnome/decibels	49.6.1	decibels
+main/gnome/epiphany	51.3	epiphany
+main/gnome/gnome-calculator	51.1	gnome-calculator
+main/gnome/gnome-calendar	51.0	gnome-calendar
+main/gnome/gnome-characters	51.0	gnome-characters
+main/gnome/gnome-clocks	51.0	gnome-clocks
+main/gnome/gnome-connections	51.0	gnome-connections
+main/gnome/gnome-console	51.0	gnome-console
+main/gnome/gnome-contacts	51.0	gnome-contacts
+main/gnome/gnome-control-center	51.2.1	gnome-control-center gnome-keybindings
+main/gnome/gnome-disk-utility	46.1	gnome-disk-utility
+main/gnome/gnome-initial-setup	51.1	gnome-initial-setup
+main/gnome/gnome-music	51.0	gnome-music
+main/gnome/gnome-shell	51.2	gnome-shell
+main/gnome/gnome-software	51.1	gnome-software
+main/gnome/gnome-text-editor	51.0	gnome-text-editor
+main/gnome/gnome-weather	50.0	gnome-weather
+main/gnome/gst-plugin-gtk4	0.15.4	gst-plugin-gtk4
+main/gnome/gvfs	1.62.0	gvfs gvfs-afc gvfs-dnssd gvfs-goa gvfs-gphoto2 gvfs-mtp gvfs-nfs gvfs-onedrive gvfs-smb gvfs-wsdd
+main/gnome/loupe	51.2	loupe
+main/gnome/simple-scan	50.0	simple-scan
+main/gnome/snapshot	51.0	snapshot
+main/gnome/sushi	51.2	sushi
+main/gnome/xdg-desktop-portal-gnome	51.0	xdg-desktop-portal-gnome
+main/gnome/yelp	49.2	yelp
+main/gnuplot	6.0.6	gnuplot gnuplot-demos
+main/gst-editing-services	1.28.10	gst-editing-services
+main/gst-plugin-dav1d	0.15.4	gst-plugin-dav1d
+main/gst-plugin-msdk	1.28.10	gst-plugin-msdk
+main/gst-plugin-qsv	1.28.10	gst-plugin-qsv
+main/gst-python	1.28.10	gst-python
+main/hplip	3.26.10	hplip
+main/ibus-m17n	1.4.42	
+main/ibus-typing-booster	2.31.6	ibus-typing-booster
+main/inkscape	1.4.4	inkscape
+main/libreoffice	26.8.3	libreoffice-fresh-sdk libreoffice-fresh
+main/networkmanager-openconnect	1.2.10	networkmanager-openconnect networkmanager-vpn-plugin-openconnect
+main/obs-studio	33.0.3	obs-studio
+main/sane-airscan	0.99.38	sane-airscan
