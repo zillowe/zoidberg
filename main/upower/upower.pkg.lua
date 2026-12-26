@@ -190,7 +190,8 @@ function test(args)
 		main = [[
 			meson test -C build --print-errorlogs
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
-			"$ROOT/usr/bin/upower" --version | grep -F "$VER"
+			# --version asks the running daemon.
+			"$ROOT/usr/bin/upower" --help >/dev/null
 			test -x "$ROOT/usr/lib/upowerd"
 			readelf -d "$ROOT/usr/lib/upowerd" | grep -q 'libimobiledevice'
 			test -f "$ROOT/usr/lib/systemd/system/upower.service"
@@ -200,6 +201,7 @@ function test(args)
 		]],
 		dev = [[
 			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" upower-glib
+			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion upower-glib)" = "$VER"
 			test -s "$ROOT/usr/share/gir-1.0/UPowerGlib-1.0.gir"
 		]],
 		docs = [[test -d "$ROOT/usr/share/gtk-doc/html/UPower"]],
