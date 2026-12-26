@@ -1,0 +1,7 @@
+main/gnome/gtk3/gtk3.pkg.lua
+main/gnome/gtk4/gtk4.pkg.lua
+main/libinput/libinput.pkg.lua
+main/kde/qt5-base/qt5-base.pkg.lua
+main/kde/qt5-svg/qt5-svg.pkg.lua
+main/kde/qt5-x11extras/qt5-x11extras.pkg.lua
+main/renderdoc/renderdoc.pkg.lua

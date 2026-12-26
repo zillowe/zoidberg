@@ -971,8 +971,11 @@ fix	32	core/tpm2-tss/tpm2-tss.pkg.lua
 fix	322	main/openconnect/openconnect.pkg.lua
 fix	34	core/umockdev/umockdev.pkg.lua
 fix	36	core/util-linux/util-linux.pkg.lua
+fix	362	main/kde/packagekit-qt6/packagekit-qt6.pkg.lua
+fix	368	main/kde/qt6-languageserver/qt6-languageserver.pkg.lua
 fix	374	main/libcamera/libcamera.pkg.lua
 fix	376	extra/pipewire-aac/pipewire-aac.pkg.lua
+fix	379	main/kde/qt6-declarative/qt6-declarative.pkg.lua
 fix	38	core/xorg/xcb-util-cursor/xcb-util-cursor.pkg.lua
 fix	382	main/pipewire/pipewire.pkg.lua
 fix	386	main/fluidsynth/fluidsynth.pkg.lua
@@ -999,6 +1002,7 @@ fix	509	main/gnuplot/gnuplot.pkg.lua
 fix	510	main/libgphoto2/libgphoto2.pkg.lua
 fix	511	main/m17n-lib/m17n-lib.pkg.lua
 fix	52	main/foomatic-db/foomatic-db.pkg.lua
+fix	525	main/kde/qt6-multimedia/qt6-multimedia.pkg.lua
 fix	53	main/freecell-solver/freecell-solver.pkg.lua
 fix	54	main/gexiv2/gexiv2.pkg.lua
 fix	557	main/kde/kpipewire/kpipewire.pkg.lua
