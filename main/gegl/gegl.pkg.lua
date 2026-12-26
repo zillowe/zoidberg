@@ -196,6 +196,14 @@ local dev_files = {
 }
 local doc_files = { "usr/share/doc" }
 
+-- Upstream's commit 8de190fd, not in a release yet: 0.4.72 looks only for
+-- gexiv2 0.14's pkg-config name and API, @main/gexiv2 is 0.16.
+function prepare()
+	once.run("prepared", function()
+		sh.run([[patch -Np1 -d "$SRC" -i "$PKGLUADIR/patches/0001-support-gexiv2-0.16.patch"]], { SRC = src })
+	end)
+end
+
 function build()
 	once.run("built", function()
 		meson.setup(src, "build", {
