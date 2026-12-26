@@ -16726,8 +16726,9 @@
       }
     },
     "@core/modemmanager": {
-      "version": "1.24.2-1",
+      "version": "1.24.2-3",
       "subs": {
+        "docs": [],
         "libs": [],
         "main": [
           "ModemManager.8",
@@ -17891,8 +17892,9 @@
       }
     },
     "@core/networkmanager": {
-      "version": "1.58.1-1",
+      "version": "1.58.1-5",
       "subs": {
+        "docs": [],
         "libs": [],
         "main": [
           "NetworkManager-dispatcher.8",
@@ -41065,6 +41067,12 @@
         "": []
       }
     },
+    "@extra/pipewire-aac": {
+      "version": "1.6.12-1",
+      "subs": {
+        "": []
+      }
+    },
     "@extra/squashfs-tools": {
       "version": "4.7.5-2",
       "subs": {
@@ -41659,6 +41667,24 @@
         ]
       }
     },
+    "@main/cifs-utils": {
+      "version": "7.9-1",
+      "subs": {
+        "": [
+          "cifs.idmap.8",
+          "cifs.upcall.8",
+          "cifscreds.1",
+          "getcifsacl.1",
+          "idmapwb.8",
+          "mount.cifs.8",
+          "mount.smb3.8",
+          "pam_cifscreds.8",
+          "setcifsacl.1",
+          "smb2-quota.1",
+          "smbinfo.1"
+        ]
+      }
+    },
     "@main/cjson": {
       "version": "1.7.19-1",
       "subs": {
@@ -41755,6 +41781,14 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/compsize": {
+      "version": "1.5-1",
+      "subs": {
+        "": [
+          "compsize.8"
+        ]
       }
     },
     "@main/conmon": {
@@ -42543,6 +42577,50 @@
         "": []
       }
     },
+    "@main/fcitx5": {
+      "version": "5.1.25-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/fcitx5-anthy": {
+      "version": "5.1.12-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/fcitx5-chewing": {
+      "version": "5.1.13-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/fcitx5-hangul": {
+      "version": "5.1.11-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/fcitx5-lua": {
+      "version": "5.0.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/fcitx5-table-extra": {
+      "version": "5.1.13-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/fcitx5-table-other": {
+      "version": "5.1.8-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/fd": {
       "version": "10.5.2-2",
       "subs": {
@@ -42702,6 +42780,15 @@
       "version": "1.8.2-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/fprintd": {
+      "version": "1.94.5-1",
+      "subs": {
+        "": [
+          "fprintd.1",
+          "pam_fprintd.8"
+        ]
       }
     },
     "@main/freecell-solver": {
@@ -45349,6 +45436,13 @@
         "main": []
       }
     },
+    "@main/libime": {
+      "version": "1.1.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libimobiledevice": {
       "version": "1.4.0-1",
       "subs": {
@@ -46168,7 +46262,7 @@
       }
     },
     "@main/librsvg": {
-      "version": "2_2.63.4-1",
+      "version": "2_2.63.4-2",
       "subs": {
         "dev": [],
         "docs": [],
@@ -47197,6 +47291,22 @@
         "": []
       }
     },
+    "@main/mupdf": {
+      "version": "1.28.7-1",
+      "subs": {
+        "dev": [],
+        "gl": [
+          "mupdf-gl.1"
+        ],
+        "main": [],
+        "tools": [
+          "mutool.1"
+        ],
+        "viewer": [
+          "mupdf.1"
+        ]
+      }
+    },
     "@main/mypaint-brushes": {
       "version": "2.0.2-1",
       "subs": {
@@ -47729,6 +47839,14 @@
         "python": []
       }
     },
+    "@main/onnxruntime": {
+      "version": "1.32.0-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "python": []
+      }
+    },
     "@main/openblas": {
       "version": "0.3.34-1",
       "subs": {
@@ -47742,6 +47860,15 @@
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/openexr": {
+      "version": "3.4.19-3",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "python": [],
+        "tools": []
       }
     },
     "@main/openfec": {
@@ -49219,6 +49346,136 @@
         "": []
       }
     },
+    "@main/samba": {
+      "version": "4.25.3-3",
+      "subs": {
+        "ldb": [
+          "ldb.3",
+          "ldbadd.1",
+          "ldbdel.1",
+          "ldbedit.1",
+          "ldbmodify.1",
+          "ldbrename.1",
+          "ldbsearch.1"
+        ],
+        "libwbclient": [],
+        "main": [
+          "cifsdd.8",
+          "dbwrap_tool.1",
+          "eventlogadm.8",
+          "gentest.1",
+          "idmap_ad.8",
+          "idmap_autorid.8",
+          "idmap_hash.8",
+          "idmap_ldap.8",
+          "idmap_nss.8",
+          "idmap_rfc2307.8",
+          "idmap_rid.8",
+          "idmap_script.8",
+          "idmap_tdb.8",
+          "idmap_tdb2.8",
+          "lmhosts.5",
+          "locktest.1",
+          "log2pcap.1",
+          "masktest.1",
+          "mdsearch.1",
+          "mvxattr.1",
+          "ndrdump.1",
+          "nmbd.8",
+          "ntlm_auth.1",
+          "oLschema2ldif.1",
+          "pam_winbind.8",
+          "pam_winbind.conf.5",
+          "pdbedit.8",
+          "profiles.1",
+          "regdiff.1",
+          "regpatch.1",
+          "regshell.1",
+          "regtree.1",
+          "samba-bgqd.8",
+          "samba-dcerpcd.8",
+          "samba-gpupdate.8",
+          "samba-log-parser.1",
+          "samba-regedit.8",
+          "samba-tool.8",
+          "samba.7",
+          "samba.8",
+          "samba_downgrade_db.8",
+          "sharesec.1",
+          "smb.conf.5",
+          "smbcontrol.1",
+          "smbd.8",
+          "smbpasswd.5",
+          "smbpasswd.8",
+          "smbspool_krb5_wrapper.8",
+          "smbstatus.1",
+          "smbtorture.1",
+          "testparm.1",
+          "traffic_learner.7",
+          "traffic_replay.7",
+          "vfs_acl_tdb.8",
+          "vfs_acl_xattr.8",
+          "vfs_aio_fork.8",
+          "vfs_aio_pthread.8",
+          "vfs_aio_ratelimit.8",
+          "vfs_audit.8",
+          "vfs_btrfs.8",
+          "vfs_cap.8",
+          "vfs_catia.8",
+          "vfs_commit.8",
+          "vfs_crossrename.8",
+          "vfs_default_quota.8",
+          "vfs_dirsort.8",
+          "vfs_expand_msdfs.8",
+          "vfs_extd_audit.8",
+          "vfs_fake_perms.8",
+          "vfs_fileid.8",
+          "vfs_fruit.8",
+          "vfs_full_audit.8",
+          "vfs_glusterfs_fuse.8",
+          "vfs_gpfs.8",
+          "vfs_io_uring.8",
+          "vfs_linux_xfs_sgid.8",
+          "vfs_media_harmony.8",
+          "vfs_offline.8",
+          "vfs_preopen.8",
+          "vfs_readahead.8",
+          "vfs_readonly.8",
+          "vfs_recycle.8",
+          "vfs_shadow_copy.8",
+          "vfs_shadow_copy2.8",
+          "vfs_shell_snap.8",
+          "vfs_snapper.8",
+          "vfs_streams_depot.8",
+          "vfs_streams_xattr.8",
+          "vfs_syncops.8",
+          "vfs_time_audit.8",
+          "vfs_unityed_media.8",
+          "vfs_virusfilter.8",
+          "vfs_widelinks.8",
+          "vfs_worm.8",
+          "vfs_xattr_tdb.8",
+          "wbinfo.1",
+          "winbind_krb5_localauth.8",
+          "winbind_krb5_locator.8",
+          "winbindd.8",
+          "wspsearch.1"
+        ],
+        "smbclient": [
+          "libsmbclient.7",
+          "net.8",
+          "nmblookup.1",
+          "rpcclient.1",
+          "smbcacls.1",
+          "smbclient.1",
+          "smbcquotas.1",
+          "smbget.1",
+          "smbspool.8",
+          "smbtar.1",
+          "smbtree.1"
+        ]
+      }
+    },
     "@main/sassc": {
       "version": "3.6.2-1",
       "subs": {
@@ -49377,6 +49634,14 @@
       "version": "0.0.6-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@main/spice": {
+      "version": "0.16.0-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
         "main": []
       }
     },
@@ -49648,6 +49913,23 @@
         ]
       }
     },
+    "@main/toolbox": {
+      "version": "0.4-1",
+      "subs": {
+        "": [
+          "toolbox-create.1",
+          "toolbox-enter.1",
+          "toolbox-help.1",
+          "toolbox-init-container.1",
+          "toolbox-list.1",
+          "toolbox-rm.1",
+          "toolbox-rmi.1",
+          "toolbox-run.1",
+          "toolbox.1",
+          "toolbox.conf.5"
+        ]
+      }
+    },
     "@main/tpm2-abrmd": {
       "version": "3.1.0-1",
       "subs": {
@@ -49761,6 +50043,14 @@
       "version": "7.1.2-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/udev-hid-bpf": {
+      "version": "2.3.0.20260703-1",
+      "subs": {
+        "": [
+          "udev-hid-bpf.1"
+        ]
       }
     },
     "@main/ufw": {

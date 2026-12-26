@@ -65651,6 +65651,7 @@
               "zoi:@core/gcc",
               "zoi:@core/linux-api-headers",
               "zoi:@core/make",
+              "zoi:@core/patch",
               "zoi:@core/tar"
             ]
           }
@@ -141502,6 +141503,7 @@
               "zoi:@core/pkgconf",
               "zoi:@core/xorg/libx11:dev",
               "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxrandr:dev",
               "zoi:@core/zlib",
               "zoi:@main/desktop-file-utils",
               "zoi:@main/freeglut",
@@ -157463,7 +157465,6 @@
               "zoi:@core/libsndfile:dev",
               "zoi:@core/libunwind",
               "zoi:@core/libuv",
-              "zoi:@core/openssl",
               "zoi:@core/pkgconf",
               "zoi:@core/pulseaudio:dev",
               "zoi:@core/python",
@@ -163636,6 +163637,7 @@
               "zoi:@core/make",
               "zoi:@core/meson",
               "zoi:@core/ninja",
+              "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@core/python",
               "zoi:@core/rust",
