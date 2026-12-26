@@ -728,14 +728,20 @@
       }
     },
     "@core/brltty": {
-      "version": "6.9.1-2",
+      "version": "6.9.1-5",
       "subs": {
+        "dracut": [],
         "main": [
           "brltty.1",
           "eutp.1",
           "vstp.1"
         ],
-        "udev-generic": []
+        "python": [],
+        "tcl": [],
+        "udev-generic": [],
+        "x11": [
+          "xbrlapi.1"
+        ]
       }
     },
     "@core/brotli": {
@@ -44795,6 +44801,15 @@
         "main": []
       }
     },
+    "@main/gst-plugins-good": {
+      "version": "1.28.10-3",
+      "subs": {
+        "gtk": [],
+        "main": [],
+        "qml6": [],
+        "qmlgl": []
+      }
+    },
     "@main/gst-plugins-ugly": {
       "version": "1.28.10-2",
       "subs": {
@@ -45512,6 +45527,27 @@
         "main": []
       }
     },
+    "@main/kde/kauth": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kbookmarks": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kcalendarcore": {
+      "version": "6.33.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kcodecs": {
       "version": "6.33.0-1",
       "subs": {
@@ -45526,6 +45562,20 @@
         "main": []
       }
     },
+    "@main/kde/kcolorscheme": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kcompletion": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kconfig": {
       "version": "6.33.0-1",
       "subs": {
@@ -45533,7 +45583,35 @@
         "main": []
       }
     },
+    "@main/kde/kconfigwidgets": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kcontacts": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kcoreaddons": {
+      "version": "6.33.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kcrash": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kdav": {
       "version": "6.33.0-1",
       "subs": {
         "dev": [],
@@ -45554,6 +45632,12 @@
         "main": []
       }
     },
+    "@main/kde/kde-gtk-config": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/kdecoration": {
       "version": "6.8.4-1",
       "subs": {
@@ -45561,8 +45645,24 @@
         "main": []
       }
     },
+    "@main/kde/kded": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "kded6.8"
+        ]
+      }
+    },
     "@main/kde/kdegraphics-mobipocket": {
       "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kdesu": {
+      "version": "6.33.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -45622,6 +45722,13 @@
         "main": []
       }
     },
+    "@main/kde/kguiaddons": {
+      "version": "6.33.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kholidays": {
       "version": "6.33.0-1",
       "subs": {
@@ -45636,6 +45743,13 @@
         "main": []
       }
     },
+    "@main/kde/kiconthemes": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kidletime": {
       "version": "6.33.0-1",
       "subs": {
@@ -45643,8 +45757,22 @@
         "main": []
       }
     },
+    "@main/kde/kimageannotator": {
+      "version": "0.7.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kirigami": {
       "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kirigami-app-components": {
+      "version": "1.1.1-1",
       "subs": {
         "dev": [],
         "main": []
@@ -45664,6 +45792,13 @@
         "main": []
       }
     },
+    "@main/kde/kjobwidgets": {
+      "version": "6.33.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kmime": {
       "version": "6.33.0-1",
       "subs": {
@@ -45671,8 +45806,46 @@
         "main": []
       }
     },
+    "@main/kde/knewstuff": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/knighttime": {
+      "version": "6.8.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/knotifications": {
       "version": "6.33.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kopeninghours": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "python": []
+      }
+    },
+    "@main/kde/kpackage": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "kpackagetool6.1"
+        ]
+      }
+    },
+    "@main/kde/kpeople": {
+      "version": "6.33.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -45686,6 +45859,20 @@
       }
     },
     "@main/kde/kplotting": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kpmcore": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kpty": {
       "version": "6.33.0-1",
       "subs": {
         "dev": [],
@@ -45706,11 +45893,35 @@
         "main": []
       }
     },
+    "@main/kde/krunner": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kseexpr": {
       "version": "6.0.0.0-1",
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/kservice": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "kbuildsycoca6.8"
+        ]
+      }
+    },
+    "@main/kde/ksshaskpass": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": [
+          "ksshaskpass.1"
+        ]
       }
     },
     "@main/kde/kstatusnotifieritem": {
@@ -45720,8 +45931,29 @@
         "main": []
       }
     },
+    "@main/kde/ksvg": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/ktexttemplate": {
       "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/ktnef": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kunitconversion": {
+      "version": "6.33.0-2",
       "subs": {
         "dev": [],
         "main": []
@@ -45741,11 +45973,24 @@
         "main": []
       }
     },
+    "@main/kde/kwidgetsaddons": {
+      "version": "6.33.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kwindowsystem": {
       "version": "6.33.0-1",
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/kwrited": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/kxkb2locale1": {
@@ -45768,7 +46013,21 @@
         "main": []
       }
     },
+    "@main/kde/libgravatar": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/libkdcraw": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/libkdepim": {
       "version": "26.12.0-1",
       "subs": {
         "dev": [],
@@ -45843,6 +46102,20 @@
         "main": []
       }
     },
+    "@main/kde/plasma-activities": {
+      "version": "6.8.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/plasma-activities-stats": {
+      "version": "6.8.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/plasma-wayland-protocols": {
       "version": "1.23.0-1",
       "subs": {
@@ -45850,6 +46123,12 @@
       }
     },
     "@main/kde/plasma-workspace-wallpapers": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/polkit-kde-agent": {
       "version": "6.8.4-1",
       "subs": {
         "": []
@@ -45882,6 +46161,19 @@
     },
     "@main/kde/qcoro": {
       "version": "0.13.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qqc2-breeze-style": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/qqc2-desktop-style": {
+      "version": "6.33.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -46218,6 +46510,13 @@
     },
     "@main/kde/threadweaver": {
       "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/union": {
+      "version": "6.8.4-1",
       "subs": {
         "dev": [],
         "main": []
@@ -52583,6 +52882,20 @@
           "wildmidi.1",
           "wildmidi.cfg.5"
         ]
+      }
+    },
+    "@main/wireplumber": {
+      "version": "0.5.21-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "libs": [],
+        "main": [
+          "wireplumber.1",
+          "wpctl.1",
+          "wpexec.1"
+        ],
+        "system-services": []
       }
     },
     "@main/wl-clipboard": {
