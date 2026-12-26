@@ -80700,6 +80700,7 @@
         ],
         "test": [
           "zoi:@core/dbus",
+          "zoi:@main/mesa:vulkan-swrast",
           "zoi:@main/xorg/xvfb"
         ]
       },
@@ -87065,7 +87066,7 @@
       "repo_type": "official",
       "version": "51.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "GSettings schemas shared by the desktop components",
       "scope": "system",
       "scopes": [
@@ -131618,6 +131619,7 @@
               "zoi:@core/ninja",
               "zoi:@core/patch",
               "zoi:@core/pkgconf",
+              "zoi:@main/graphviz",
               "zoi:@main/gst-plugins-base:dev",
               "zoi:@main/gstreamer:dev",
               "zoi:@main/gupnp-igd:dev"

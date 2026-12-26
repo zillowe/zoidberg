@@ -35645,7 +35645,7 @@
       }
     },
     "@core/tpm2-tools": {
-      "version": "5.8-1",
+      "version": "5.8-2",
       "subs": {
         "": [
           "tpm2.1",
@@ -43934,6 +43934,18 @@
         "main": []
       }
     },
+    "@main/gnome/grilo": {
+      "version": "0.3.19-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "grilo-test-ui-0.3.1",
+          "grl-inspect-0.3.1",
+          "grl-launch-0.3.1"
+        ]
+      }
+    },
     "@main/gnome/gweather-locations": {
       "version": "2026.2-1",
       "subs": {
@@ -43979,6 +43991,14 @@
     },
     "@main/gnome/libgtop": {
       "version": "2.41.5-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/libgweather-4": {
+      "version": "4.6.0-1",
       "subs": {
         "dev": [],
         "docs": [],
@@ -44032,6 +44052,22 @@
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/gnome/tinysparql": {
+      "version": "3.12.0-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "tinysparql-endpoint.1",
+          "tinysparql-export.1",
+          "tinysparql-import.1",
+          "tinysparql-introspect.1",
+          "tinysparql-query.1",
+          "tinysparql-sql.1",
+          "tinysparql-xdg-portal-3.1"
+        ]
       }
     },
     "@main/gnome/totem-pl-parser": {
@@ -46084,6 +46120,18 @@
         "dev": [],
         "main": [],
         "python": []
+      }
+    },
+    "@main/libosinfo": {
+      "version": "1.12.0-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "osinfo-detect.1",
+          "osinfo-install-script.1",
+          "osinfo-query.1"
+        ]
       }
     },
     "@main/libotf": {
@@ -48349,6 +48397,12 @@
         "main": []
       }
     },
+    "@main/osinfo-db": {
+      "version": "20260812-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/osinfo-db-tools": {
       "version": "1.12.0-1",
       "subs": {
@@ -48630,6 +48684,16 @@
           "Template::View.3pm",
           "tpage.1p",
           "ttree.1p"
+        ]
+      }
+    },
+    "@main/phodav": {
+      "version": "3.2-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "chezdav.1"
         ]
       }
     },
@@ -50440,6 +50504,14 @@
           "ufw-framework.8",
           "ufw.8"
         ]
+      }
+    },
+    "@main/uhttpmock": {
+      "version": "0.11.0-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
       }
     },
     "@main/unarchiver": {
