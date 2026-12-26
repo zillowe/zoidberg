@@ -188,7 +188,8 @@ function test(args)
 		-- The manufacturer PPDs are offered to CUPS and are PPD files.
 		ppds = [[
 			test -d "$ROOT/usr/share/foomatic/db/source/PPD"
-			test -e "$ROOT/usr/share/cups/model/foomatic-db-ppds"
+			# An absolute link, which dangles in the staged root.
+			test "$(readlink "$ROOT/usr/share/cups/model/foomatic-db-ppds")" = /usr/share/foomatic/db/source/PPD
 			p="$(find -L "$ROOT/usr/share/foomatic/db/source/PPD" -name '*.ppd*' | head -n1)"
 			test -n "$p"
 			case "$p" in
