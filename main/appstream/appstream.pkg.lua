@@ -85,7 +85,7 @@ metadata({
 			hints = { dnf = "appstream", pacman = "appstream", apt = "appstream" },
 		},
 		compose = {
-			libs = { "libappstream-compose.so.0" },
+			libs = { "libappstream-compose.so.1" },
 			hints = { dnf = "appstream-compose", pacman = "appstream", apt = "appstream-compose" },
 		},
 		qt = {
@@ -309,7 +309,7 @@ EOF
 			test -x "$ROOT/usr/lib/appstreamcli-compose"
 			test -x "$ROOT/usr/lib/ascompose/asc-mediaworker"
 			readelf -d "$ROOT/usr/lib/ascompose/asc-mediaworker" | grep -q 'libvips'
-			readelf -d "$ROOT/usr/lib/libappstream-compose.so.0" | grep -q 'libblake3'
+			readelf -d "$ROOT/usr/lib/libappstream-compose.so.1" | grep -q 'libblake3'
 			test -s "$ROOT/usr/lib/girepository-1.0/AppStreamCompose-1.0.typelib"
 			test -f "$ROOT/usr/include/appstream-compose/appstream-compose.h"
 		]],
