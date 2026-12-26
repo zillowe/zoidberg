@@ -3,10 +3,10 @@ local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GNOME's release tarball, which carries the vendored crates (upstream's
--- dist-vendor.py), so the build needs no network; the hash matches
--- Fedora's sources file (sha512). GNOME publishes no signature for it
--- (Arch Linux builds the git tag, unsigned, and fetches the crates).
+-- GNOME's release tarball; the hash matches Fedora's sources file (sha512).
+-- GNOME publishes no signature for it (Arch Linux builds the git tag,
+-- unsigned). It no longer carries the crates: build() fetches those of
+-- Cargo.lock, as Arch Linux does, and then runs offline.
 local sha512 =
 	"96bc2d7f15f71e4011858a4b457e8c5621a8f4ccf8ea8f44868b32c01abf1ee84beb3fbe8cb1844fbad20c77e9012a39a5c0cf6aee39150caf42baf21bd54b73"
 local series = version:match("^(%d+%.%d+)")
@@ -196,13 +196,18 @@ function build()
 			"-Dcapi_docs=true",
 			"-Dtests=false",
 		})
-		-- Arch Linux's Cargo profile; the vendored crates, offline.
+		-- The crates (`cargo fetch --locked`, checked against the lock file's
+		-- hashes) into the cargo-home Meson's Cargo uses; then Arch Linux's
+		-- Cargo profile, offline.
 		sh.run(
 			[[
+			CARGO_HOME="$PWD/build/cargo-home" cargo fetch --locked \
+				--manifest-path "$SRC/Cargo.toml" --target "$(rustc -vV | sed -n 's/host: //p')"
 			export CARGO_NET_OFFLINE=true
 			export CARGO_PROFILE_RELEASE_LTO=true CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
 			meson compile -C build -j"$(nproc)"
-		]]
+		]],
+			{ SRC = src }
 		)
 	end)
 end
