@@ -179,10 +179,18 @@ dependencies({
 			},
 			dev = {
 				required = {
+					-- its .pc files require theirs
+					"zoi:@core/json-glib:dev",
+					"zoi:@core/opus:dev",
 					"zoi:@main/gnome/gtk3:dev",
 					"zoi:@main/gnome/spice-gtk",
+					"zoi:@main/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
+					"zoi:@main/libcacard:dev",
+					"zoi:@main/libsoup3:dev",
+					"zoi:@main/phodav:dev",
 					"zoi:@main/spice-protocol",
+					"zoi:@main/usbredir:dev",
 				},
 			},
 			docs = {},

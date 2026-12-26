@@ -142,8 +142,10 @@ dependencies({
 			},
 			dev = {
 				required = {
+					-- its .pc files require theirs
 					"zoi:@core/brotli:dev",
 					"zoi:@core/highway:dev",
+					"zoi:@core/lcms2:dev",
 					"zoi:@core/libjxl",
 				},
 			},

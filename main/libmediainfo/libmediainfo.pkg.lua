@@ -106,6 +106,8 @@ dependencies({
 			},
 			dev = {
 				required = {
+					-- its .pc file requires theirs
+					"zoi:@main/graphviz:dev",
 					"zoi:@main/libmediainfo",
 					"zoi:@main/libzen:dev",
 				},

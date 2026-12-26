@@ -103,7 +103,9 @@ dependencies({
 			},
 			dev = {
 				required = {
+					-- its .pc file requires theirs
 					"zoi:@core/sdl3:dev",
+					"zoi:@main/plutosvg:dev",
 					"zoi:@main/sdl3_ttf",
 				},
 			},
