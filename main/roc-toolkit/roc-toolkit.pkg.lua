@@ -9,12 +9,13 @@ local sha512 =
 	"51763287ee825b6617273ededd9e77560f4223b8ba4a577855c3225908e848895a4f925163862cf6d19a8215245ec26f33d07d6cb80c51768d37eaa06ac02063"
 
 -- Roc, real-time audio streaming over the network, as Arch Linux builds it
--- (SCons): the system OpenFEC, SpeexDSP, OpenSSL, libunwind and libuv, the
+-- (SCons): the system OpenFEC, SpeexDSP, libunwind and libuv, the
 -- ALSA and PulseAudio backends, the command-line tools (option parsers
 -- from gengetopt, address parsers from ragel) and upstream's tests
 -- (CppUTest). Difference: SoX is not packaged, so its backend is off
 -- (--disable-sox, as Alpine Linux) and the tools read and write files
--- through libsndfile instead (as Alpine Linux). PipeWire's ROC modules
+-- through libsndfile instead (as Alpine Linux). OpenSSL is off: this version
+-- does not use it yet. PipeWire's ROC modules
 -- (libpipewire-module-roc-sink/-source) link it.
 --   main: libroc.so.0.4 and roc-copy, roc-recv, roc-send
 --   dev:  the headers, .so link and pkg-config file
@@ -84,7 +85,6 @@ dependencies({
 					"zoi:@core/libsndfile:dev",
 					"zoi:@core/libunwind",
 					"zoi:@core/libuv",
-					"zoi:@core/openssl",
 					"zoi:@core/pkgconf",
 					"zoi:@core/pulseaudio:dev",
 					"zoi:@core/python",
@@ -109,7 +109,6 @@ dependencies({
 					"zoi:@core/libsndfile",
 					"zoi:@core/libunwind",
 					"zoi:@core/libuv",
-					"zoi:@core/openssl",
 					"zoi:@core/pulseaudio:libs",
 					"zoi:@core/speexdsp",
 					"zoi:@main/openfec",
@@ -126,7 +125,7 @@ dependencies({
 
 local src = "roc-toolkit-" .. version
 local dev_files = { "usr/include", "usr/lib/libroc.so", "usr/lib/pkgconfig" }
-local scons_opts = "--prefix=/usr --libdir=/usr/lib --disable-sox"
+local scons_opts = "--prefix=/usr --libdir=/usr/lib --disable-sox --disable-openssl"
 
 function build()
 	once.run("built", function()
@@ -157,8 +156,8 @@ function test(args)
 			(cd "$SRC" && scons -j"$(nproc)" ]] .. scons_opts .. [[ --enable-tests --enable-examples test)
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			lib="$(ls "$ROOT"/usr/lib/libroc.so.0.* | head -n1)"
-			for n in libopenfec libspeexdsp libuv libssl; do
-				readelf -d "$lib" | grep -q "NEEDED.*$n"
+			for n in libopenfec libspeexdsp libuv; do
+				readelf -d "$lib" | grep "NEEDED.*$n"
 			done
 			"$ROOT/usr/bin/roc-send" --version | grep -q "$VER"
 			"$ROOT/usr/bin/roc-recv" --help >/dev/null
