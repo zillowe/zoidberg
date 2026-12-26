@@ -122,6 +122,7 @@ dependencies({
 			},
 			dev = {
 				required = {
+					"zoi:@main/kde/kcompletion:dev",
 					"zoi:@main/kde/ki18n:dev",
 					"zoi:@main/kde/kwidgetsaddons:dev",
 					"zoi:@main/kde/libkdepim",
