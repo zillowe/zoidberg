@@ -177,7 +177,9 @@ int main() {
 	return (t != 0 && g_type_is_a(t, G_TYPE_OBJECT) && Atk::Component::get_type() != 0) ? 0 : 1;
 }
 EOF
-			c++ -std=c++17 -o atkmm-test atkmm-test.cc -I"$SRC" -I"$SRC/atk" -Ibuild -Ibuild/atk \
+			# untracked: the headers the release tarball brings generated.
+			c++ -std=c++17 -o atkmm-test atkmm-test.cc -I"$SRC" -I"$SRC/atk" \
+				-I"$SRC/untracked/atk" -Ibuild -Ibuild/atk \
 				-L"$ROOT/usr/lib" -l:libatkmm-1.6.so.1 $(pkg-config --cflags --libs atk glibmm-2.4)
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./atkmm-test
 		]],

@@ -185,7 +185,9 @@ int main() {
 	return (layout->get_text() == "Zoi" && h > 0) ? 0 : 1;
 }
 EOF
-			c++ -std=c++17 -o pangomm-test pangomm-test.cc -I"$SRC" -I"$SRC/pango" -Ibuild -Ibuild/pango \
+			# untracked: the headers the release tarball brings generated.
+			c++ -std=c++17 -o pangomm-test pangomm-test.cc -I"$SRC" -I"$SRC/pango" \
+				-I"$SRC/untracked/pango" -Ibuild -Ibuild/pango \
 				-L"$ROOT/usr/lib" -l:libpangomm-1.4.so.1 $(pkg-config --cflags --libs cairomm-1.0 glibmm-2.4 pangocairo)
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./pangomm-test
 		]],

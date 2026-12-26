@@ -234,7 +234,9 @@ int main(int argc, char **argv) {
 	return r != 0 ? r : status;
 }
 EOF
-			c++ -std=c++17 -o gtkmm-test gtkmm-test.cc -I"$SRC" -I"$SRC/gtk" -I"$SRC/gdk" -Ibuild -Ibuild/gtk -Ibuild/gdk \
+			# untracked: the headers the release tarball brings generated.
+			c++ -std=c++17 -o gtkmm-test gtkmm-test.cc -I"$SRC" -I"$SRC/gtk" -I"$SRC/gdk" \
+				-I"$SRC/untracked/gtk" -I"$SRC/untracked/gdk" -Ibuild -Ibuild/gtk -Ibuild/gdk \
 				-L"$ROOT/usr/lib" -l:libgtkmm-3.0.so.1 -l:libgdkmm-3.0.so.1 $(pkg-config --cflags --libs gtk+-3.0 atkmm-1.6 pangomm-1.4 cairomm-1.0 giomm-2.4)
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			export XDG_RUNTIME_DIR="$PWD/broadway-run"
