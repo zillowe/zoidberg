@@ -125,6 +125,21 @@ local dev_files = {
 	"usr/lib/pkgconfig",
 }
 
+function prepare()
+	once.run("prepared", function()
+		-- Outside of git, upstream calls every version "-unknown", also in
+		-- the pkg-config file and the CMake package.
+		sh.run(
+			[[
+			f="$SRC/cmake/modules/G10GetFullVersion.cmake"
+			grep -qF 'set(version "${version}-unknown")' "$f"
+			sed -i 's/set(version "${version}-unknown")/set(version "${version}")/' "$f"
+		]],
+			{ SRC = src }
+		)
+	end)
+end
+
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", { "-DBUILD_TESTING=OFF" })
@@ -153,8 +168,8 @@ function test(args)
 			test -e "$ROOT/usr/lib/libgpgmepp.so.7"
 			readelf -d "$ROOT/usr/lib/libgpgmepp.so.7" | grep -q 'libgpgme\.so'
 		]],
-		-- A program built against the staged headers and library
-		-- initialises GPGME.
+		-- A program built against the staged headers and the library of the
+		-- build tree (main has the staged one) initialises GPGME.
 		dev = [[
 			test -f "$ROOT/usr/include/gpgme++/context.h"
 			test -f "$ROOT/usr/lib/cmake/Gpgmepp/GpgmeppConfig.cmake"
@@ -170,8 +185,8 @@ int main()
 	return e.code() == 0 ? 0 : 1;
 }
 EOF
-			g++ gpgmepp-test/t.cpp -o gpgmepp-test/t -I"$ROOT/usr/include" -L"$ROOT/usr/lib" -lgpgmepp -lgpgme
-			LD_LIBRARY_PATH="$ROOT/usr/lib" ./gpgmepp-test/t
+			g++ gpgmepp-test/t.cpp -o gpgmepp-test/t -I"$ROOT/usr/include" -Lbuild/src -lgpgmepp -lgpgme
+			LD_LIBRARY_PATH="$PWD/build/src" ./gpgmepp-test/t
 		]],
 	}
 	if checks[sub] then
