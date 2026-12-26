@@ -13,8 +13,10 @@ local series = version:match("^(%d+%.%d+)")
 -- As Arch Linux builds it: the C library (built with cargo-c), the GdkPixbuf
 -- API, embedded AVIF images (dav1d), rsvg-convert with its manual page,
 -- the introspection data, the Vala API and the API reference (gi-docgen),
--- with upstream's tests; the gdk-pixbuf loader is off, as Arch Linux
--- (gdk-pixbuf loads SVG through glycin).
+-- with upstream's tests. Unlike Arch Linux's, with the gdk-pixbuf loader:
+-- there gdk-pixbuf loads SVG through glycin, which @main/gdk-pixbuf2 is built
+-- without so far, and GTK's own icons are SVG images. Its thumbnailer is
+-- left out, as gdk-pixbuf2's program for it is not built.
 -- Build cycle with glycin and gdk-pixbuf2: see @main/glycin.
 -- Split into main (librsvg, the typelib and rsvg-convert), dev (headers,
 -- .so link, pkg-config file, GIR and vapi) and docs (Arch's librsvg-docs).
@@ -25,7 +27,7 @@ metadata({
 	version = version,
 	-- As in Arch Linux, whose earlier librsvg versions had larger numbers.
 	epoch = 2,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "SVG rendering library",
 	website = "https://gitlab.gnome.org/GNOME/librsvg",
@@ -146,6 +148,20 @@ dependencies({
 	},
 })
 
+-- @main/gdk-pixbuf2's global hook refreshes the loader cache when loaders
+-- are installed, upgraded or removed, but --pure build environments run no
+-- global hooks.
+local refresh = [[
+	if [ -x /usr/bin/gdk-pixbuf-query-loaders ]; then
+		/usr/bin/gdk-pixbuf-query-loaders --update-cache
+	fi
+]]
+
+hooks({
+	post_install = { refresh },
+	post_upgrade = { refresh },
+})
+
 local src = "librsvg-" .. version
 local dev_files = {
 	"usr/include",
@@ -179,7 +195,7 @@ function build()
 		meson.setup(src, "build", {
 			"-Davif=enabled",
 			"-Dpixbuf=enabled",
-			"-Dpixbuf-loader=disabled",
+			"-Dpixbuf-loader=enabled",
 			"-Drsvg-convert=enabled",
 			"-Ddocs=enabled",
 			"-Dintrospection=enabled",
@@ -193,7 +209,11 @@ end
 function package(args)
 	local sub = (args and args.sub) or "main"
 
-	sh.run(cargo_env .. [[meson install -C build --no-rebuild --destdir "$ROOT"]])
+	sh.run(cargo_env .. [[meson install -C build --no-rebuild --destdir "$ROOT"
+		rm -r "$ROOT/usr/share/thumbnailers"
+		# Made on the installed system.
+		rm -f "$ROOT/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+	]])
 	if sub == "main" then
 		files.remove(dev_files)
 		files.remove({ "usr/share/doc" })
@@ -210,7 +230,8 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
 		-- Upstream's tests (Arch Linux's check()), then rsvg-convert renders
-		-- an SVG with text to PNG and PDF with the staged library.
+		-- an SVG with text to PNG and PDF with the staged library, and
+		-- gdk-pixbuf reads it with the staged loader.
 		main = cargo_env .. [[
 			meson test -C build --print-errorlogs --no-rebuild
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
@@ -229,6 +250,14 @@ EOF
 			"$ROOT/usr/bin/rsvg-convert" -f pdf -o rsvg-test.pdf rsvg-test.svg
 			head -c 5 rsvg-test.pdf | grep -q '%PDF'
 			"$ROOT/usr/bin/rsvg-convert" --version | grep -q "$VER"
+			# gdk-pixbuf tells image formats by the MIME database.
+			PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
+			GDK_PIXBUF_MODULEDIR="$ROOT/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders" \
+				gdk-pixbuf-query-loaders > rsvg-loaders.cache
+			grep -q 'image/svg+xml' rsvg-loaders.cache
+			GDK_PIXBUF_MODULE_FILE="$PWD/rsvg-loaders.cache" \
+				gdk-pixbuf-csource --raw --name=rsvg_test rsvg-test.svg > rsvg-test.h
+			grep -qF '\377\210\0\377' rsvg-test.h
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/librsvg-2.0/librsvg/rsvg.h"
