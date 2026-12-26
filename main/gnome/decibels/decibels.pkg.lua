@@ -140,7 +140,7 @@ end
 function package()
 	meson.install("build")
 	sh.run([[ln -s org.gnome.Decibels "$ROOT/usr/bin/decibels"]])
-	zlicense(src .. "/COPYING")
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
