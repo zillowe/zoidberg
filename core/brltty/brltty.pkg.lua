@@ -368,7 +368,8 @@ function package(args)
 	sh.run(
 		[[
 		cd "$SRC"
-		make -j1 INSTALL_ROOT="$ROOT" install
+		# Tcl loads the bindings, and with them libbrlapi, to write their index.
+		LD_LIBRARY_PATH="$PWD/Programs" make -j1 INSTALL_ROOT="$ROOT" install
 		make -j1 INSTALL_ROOT="$ROOT" install-systemd
 		make -j1 INSTALL_ROOT="$ROOT" install-udev
 		make -j1 INSTALL_ROOT="$ROOT" install-dracut
