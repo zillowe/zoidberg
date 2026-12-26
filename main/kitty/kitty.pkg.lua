@@ -218,13 +218,17 @@ function build()
 		sh.run(go_env .. [[
 			export GOPROXY=off
 			cd "$SRC"
+			# As Fedora: no -Werror, which fails on a GCC format-truncation
+			# warning that _FORTIFY_SOURCE brings up.
 			python3 setup.py linux-package \
 				--update-check-interval=0 \
+				--ignore-compiler-warnings \
 				--disable-link-time-optimization \
 				--verbose
 			# The launcher in the source tree, for upstream's tests.
 			python3 setup.py build-launcher \
 				--update-check-interval=0 \
+				--ignore-compiler-warnings \
 				--disable-link-time-optimization
 			# As Arch Linux: completions from kitten (the ones in
 			# shell-integration/ are older and miss some).
