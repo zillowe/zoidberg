@@ -18,9 +18,8 @@ local signing_key = "8F375C7E8D0EE125A3D3BD51537E2B76F7680DAC"
 -- RTC file in /etc/adjtime. The configuration is Parlex's own
 -- (files/chrony.conf): NTS servers only, so the time is authenticated,
 -- with the leap second list, makestep and rtcsync as Arch enables them in
--- upstream's example3, and /etc/chrony.d for local additions. With
--- Arch's backport of upstream commit fee12ec (patches/): building with
--- Nettle 4.0. chronyd.service conflicts with systemd-timesyncd, so
+-- upstream's example3, and /etc/chrony.d for local additions.
+-- chronyd.service conflicts with systemd-timesyncd, so
 -- enabling it replaces timesyncd; ntp-units.d lists it for timedatectl.
 
 metadata({
@@ -80,7 +79,6 @@ dependencies({
 					"zoi:@core/libseccomp",
 					"zoi:@core/make",
 					"zoi:@core/nettle",
-					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/tar",
 					"zoi:@main/pps-tools:dev",
@@ -107,7 +105,6 @@ function prepare()
 	once.run("prepared", function()
 		sh.run(
 			[[
-			patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-Fix-build-with-nettle-4.0.patch"
 			cd "$SRC"
 			sed 's|/usr/sbin|/usr/bin|g' -i examples/*.service
 		]],
