@@ -1,0 +1,55 @@
+Source: https://github.com/libgd/libgd/commit/c3c8c20db9 (not in a release yet;
+without its tests and the part that takes back 52b4da0967, which 2.3.3 lacks)
+
+From c3c8c20db990c568b2d4eb00b57d839016063f8e Mon Sep 17 00:00:00 2001
+From: Pierre Joye <pierre.php@gmail.com>
+Date: Fri, 29 May 2026 16:36:04 +0700
+Subject: [PATCH] fix #996 Bounding box, advance and related not correct, or
+ ignored, when RAQM is enabled. Bump to raqm-0.10. raqm specific rendering
+ path/flow
+
+---
+diff --git a/src/gdft.c b/src/gdft.c
+index c186b3631..088216547 100644
+--- a/src/gdft.c
++++ b/src/gdft.c
+@@ -1220,8 +1220,14 @@ BGD_DECLARE(char *) gdImageStringFTEx (gdImagePtr im, int *brect, int fg, const
+ 	matrix.xy = -matrix.yx;
+ 	matrix.yy = matrix.xx;
+ 
++	/* Keep RAQM layout in text space; apply transform later only for
++	 * the render glyph load. */
++#ifdef HAVE_LIBRAQM
++	FT_Set_Transform (face, NULL, NULL);
++#else
+ 	/* set rotation transform */
+ 	FT_Set_Transform (face, &matrix, NULL);
++#endif
+ 
+ 	FT_New_Size (face, &platform_independent);
+ 	FT_Activate_Size (platform_independent);
+@@ -1460,6 +1466,11 @@ BGD_DECLARE(char *) gdImageStringFTEx (gdImagePtr im, int *brect, int fg, const
+ 		}
+ 		oldpenf.x = penf.x;
+ 
++#ifdef HAVE_LIBRAQM
++		/* Keep RAQM brect/layout metrics in unrotated text space. */
++		FT_Set_Transform (face, NULL, NULL);
++#endif
++
+ 		/* load glyph image into the slot (erase previous one) */
+ 		err = FT_Load_Glyph (face, glyph_index, render_mode);
+ 		if (err) {
+@@ -1510,6 +1521,12 @@ BGD_DECLARE(char *) gdImageStringFTEx (gdImagePtr im, int *brect, int fg, const
+ 		if (render) {
+ 			FT_Activate_Size (platform_specific);
+ 
++#ifdef HAVE_LIBRAQM
++			/* Render rotated glyph bitmaps while RAQM pen advances remain in
++			 * layout space. */
++			FT_Set_Transform (face, &matrix, NULL);
++#endif
++
+ 			/* load glyph again into the slot (erase previous one)  - this time with scaling */
+ 			err = FT_Load_Glyph (face, glyph_index, render_mode);
+ 			if (err) {
