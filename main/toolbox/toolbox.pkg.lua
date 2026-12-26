@@ -107,12 +107,14 @@ local go_env = {
 
 --- Exports Go's environment (with absolute cache paths) before `script`.
 --- Without -z now: upstream links lazily (-z lazy), as go-nvml only has its
---- functions where NVIDIA's library is installed.
+--- functions where NVIDIA's library is installed. Without -fno-plt too: it
+--- makes the program look up every function when it starts, lazy or not.
 local function with_go(script)
 	return [[
 		export GOPATH="$PWD/gopath" GOCACHE="$PWD/gocache" GOPROXY="$GOPROXY" GOFLAGS="$GOFLAGS"
 		ldflags="${LDFLAGS:-}"
-		export CGO_LDFLAGS="${ldflags//-Wl,-z,now/}" CGO_CFLAGS="${CFLAGS:-}" CGO_CPPFLAGS="${CPPFLAGS:-}"
+		cflags="${CFLAGS:-}"
+		export CGO_LDFLAGS="${ldflags//-Wl,-z,now/}" CGO_CFLAGS="${cflags//-fno-plt/}" CGO_CPPFLAGS="${CPPFLAGS:-}"
 	]] .. script
 end
 
@@ -135,15 +137,23 @@ end
 
 function test()
 	-- Upstream's unit tests (meson test runs `go test`; the bats system
-	-- tests need podman and a session), then the staged program.
+	-- tests need podman and a session), then the staged program. Its
+	-- dynamic linker is below /run/host, which its tmpfiles.d entry makes,
+	-- so it is started with the build system's own. It opens libsubid
+	-- at run time.
 	sh.run(with_go([[
-		meson test -C build --print-errorlogs
-		"$ROOT/usr/bin/toolbox" --version | grep -qF "toolbox version $VER"
-		readelf -d "$ROOT/usr/bin/toolbox" | grep -q 'libsubid\.so'
+		meson test -C build --print-errorlogs "go vet" "go test"
+		# "go fmt" without the vendored modules, which upstream's git lacks.
+		unformatted="$(gofmt -l "$SRC/src/cmd" "$SRC/src/pkg" "$SRC"/src/*.go)"
+		test -z "$unformatted"
+		interp="$(readelf -l "$ROOT/usr/bin/toolbox" | sed -n 's|.*interpreter: /run/host\(/.*\)\]|\1|p')"
+		test -x "$interp"
+		"$interp" "$ROOT/usr/bin/toolbox" --version | grep -qF "toolbox version $VER"
+		grep -qa 'libsubid\.so' "$ROOT/usr/bin/toolbox"
 		test -f "$ROOT/etc/profile.d/toolbox.sh"
 		test -s "$ROOT/usr/share/man/man1/toolbox.1"
 		ls "$ROOT"/usr/share/fish/*/toolbox.fish >/dev/null
 		test -f "$ROOT/usr/share/zsh/site-functions/_toolbox"
-	]]), { VER = version, GOPROXY = go_env.GOPROXY, GOFLAGS = go_env.GOFLAGS })
+	]]), { SRC = src, VER = version, GOPROXY = go_env.GOPROXY, GOFLAGS = go_env.GOFLAGS })
 	return true
 end
