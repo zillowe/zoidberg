@@ -1,3 +1,4 @@
+-- TRIAL-REDUCED (notes/fast/try.py): only for a trial, never for main.
 local version = ZOI.VERSION or "1.2.3"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
@@ -55,20 +56,16 @@ metadata({
 		name = "Matthias Klumpp and the AppStream contributors",
 		website = "https://www.freedesktop.org/wiki/Distributions/AppStream/",
 	},
-	sub_packages = { "main", "dev", "compose", "qt", "docs" },
+	sub_packages = { "main", "dev", "docs" },
 	main_subs = { "main" },
 	sub_bins = {
 		main = { "appstreamcli" },
 		dev = {},
-		compose = {},
-		qt = {},
 		docs = {},
 	},
 	sub_provides = {
 		main = { "libappstream.so" },
 		dev = {},
-		compose = { "libappstream-compose.so" },
-		qt = { "libAppStreamQt.so" },
 		docs = {},
 	},
 	scope = "system",
@@ -83,14 +80,6 @@ metadata({
 			libs = { "libappstream.so.5" },
 			commands = { "appstreamcli" },
 			hints = { dnf = "appstream", pacman = "appstream", apt = "appstream" },
-		},
-		compose = {
-			libs = { "libappstream-compose.so.1" },
-			hints = { dnf = "appstream-compose", pacman = "appstream", apt = "appstream-compose" },
-		},
-		qt = {
-			libs = { "libAppStreamQt.so.3" },
-			hints = { dnf = "appstream-qt", pacman = "appstream-qt", apt = "libappstreamqt3" },
 		},
 	},
 	tags = { "c", "library", "metadata", "software-center", "desktop" },
@@ -136,10 +125,8 @@ dependencies({
 					"zoi:@core/wayland",
 					"zoi:@core/zstd",
 					"zoi:@main/cairo:dev",
-					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/libblake3:dev",
 					"zoi:@main/libfyaml:dev",
-					"zoi:@main/libvips:dev",
 					"zoi:@main/libxmlb:dev",
 					"zoi:@main/pango:dev",
 					"zoi:@main/snowball:dev",
@@ -167,31 +154,6 @@ dependencies({
 				required = {
 					"zoi:@core/glib2:devel",
 					"zoi:@main/appstream",
-				},
-			},
-			compose = {
-				required = {
-					"zoi:@core/fontconfig",
-					"zoi:@core/freetype2",
-					"zoi:@core/gcc:libgcc",
-					"zoi:@core/glib2",
-					"zoi:@core/glibc",
-					"zoi:@main/appstream",
-					"zoi:@main/cairo",
-					"zoi:@main/libblake3",
-					"zoi:@main/libfyaml",
-					"zoi:@main/libvips",
-					"zoi:@main/pango",
-				},
-			},
-			qt = {
-				required = {
-					"zoi:@core/gcc:libgcc",
-					"zoi:@core/gcc:libstdc++",
-					"zoi:@core/glib2",
-					"zoi:@core/glibc",
-					"zoi:@main/appstream",
-					"zoi:@main/kde/qt6-base",
 				},
 			},
 			docs = {},
@@ -227,14 +189,13 @@ local docs_files = { "usr/share/doc" }
 function build()
 	once.run("built", function()
 		meson.setup(src, "build", {
-			"-Dqt=true",
+			"-Dqt=false",
 			"-Dvapi=true",
-			"-Dcompose=true",
+			"-Dcompose=false",
 			"-Dstemming=true",
 			"-Dsystemd=true",
 			"-Dgir=true",
 			"-Dzstd-support=true",
-			"-Dblake3-support=true",
 			"-Ddisplay-detection=wayland",
 			"-Dapidocs=true",
 			"-Dman=true",
@@ -249,8 +210,6 @@ function package(args)
 
 	meson.install("build")
 	if sub == "main" then
-		files.remove(compose_files)
-		files.remove(qt_files)
 		files.remove(dev_files)
 		files.remove(docs_files)
 		zcp("${pkgluadir}/hooks/update-appstream-cache.hook.yaml", "${pkgstore}/hooks/update-appstream-cache.hook.yaml")

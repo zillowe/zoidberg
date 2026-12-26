@@ -1,3 +1,4 @@
+-- TRIAL-REDUCED (notes/fast/try.py): only for a trial, never for main.
 local version = ZOI.VERSION or "16.0.0"
 local meson = REQUIRE("meson")
 local sh = REQUIRE("sh")
@@ -109,7 +110,6 @@ dependencies({
 					"zoi:@core/xorg/xcb-util-cursor:dev",
 					"zoi:@main/cairo:dev",
 					"zoi:@main/colord:dev",
-					"zoi:@main/freerdp:dev",
 					"zoi:@main/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/libdisplay-info",
@@ -119,7 +119,6 @@ dependencies({
 					"zoi:@main/mesa",
 					"zoi:@main/mtdev",
 					"zoi:@main/pango:dev",
-					"zoi:@main/pipewire:dev",
 					"zoi:@main/seatd",
 					"zoi:@main/xorg/xwayland",
 				},
@@ -162,8 +161,6 @@ dependencies({
 		},
 		optional = {
 			"zoi:@main/xorg/xwayland: the X11 clients of the Xwayland module",
-			"zoi:@main/pipewire:libs: the PipeWire backend",
-			"zoi:@main/freerdp: the RDP backend",
 			"zoi:@core/vulkan-icd-loader: the Vulkan renderer",
 			"zoi:@core/lua: the Lua shell",
 		},
@@ -183,6 +180,8 @@ function build()
 		"--libexecdir=lib/weston",
 		"-Db_lto=false",
 		"-Dbackend-vnc=false",
+		"-Dbackend-rdp=false",
+		"-Dbackend-pipewire=false",
 	})
 	meson.compile("build")
 end
@@ -207,7 +206,7 @@ function test()
 		export LD_LIBRARY_PATH="$ROOT/usr/lib/weston:$ROOT/usr/lib"
 		export WESTON_MODULE_MAP="headless-backend.so=$ROOT/usr/lib/libweston-16/headless-backend.so;kiosk-shell.so=$ROOT/usr/lib/weston/kiosk-shell.so"
 		"$ROOT/usr/bin/weston" --version | grep -q "$VER"
-		for b in drm headless wayland x11 rdp pipewire; do
+		for b in drm headless wayland x11; do
 			test -f "$ROOT/usr/lib/libweston-16/$b-backend.so"
 		done
 		test ! -e "$ROOT/usr/lib/libweston-16/vnc-backend.so"
