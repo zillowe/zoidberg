@@ -83,6 +83,8 @@ dependencies({
 					"zoi:@main/criu:dev",
 					"zoi:@main/go-md2man",
 					"zoi:@main/libblake3:dev",
+					-- criu.h includes its header
+					"zoi:@main/protobuf-c:dev",
 				},
 			},
 		},
