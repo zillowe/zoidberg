@@ -1,3 +1,4 @@
+-- TRIAL-REDUCED
 local version = ZOI.VERSION or "1.16.2"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
@@ -122,7 +123,6 @@ dependencies({
 					"zoi:@main/kde/ksvg:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
-					"zoi:@main/kde/qt6-multimedia:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/kde/sonnet:dev",
 				},
@@ -149,7 +149,6 @@ dependencies({
 					"zoi:@main/kde/ksvg",
 					"zoi:@main/kde/qt6-base",
 					"zoi:@main/kde/qt6-declarative",
-					"zoi:@main/kde/qt6-multimedia",
 					"zoi:@main/kde/sonnet",
 				},
 			},

@@ -1,3 +1,4 @@
+-- TRIAL-REDUCED
 local version = ZOI.VERSION or "6.33.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
@@ -93,7 +94,6 @@ dependencies({
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
-					"zoi:@main/kde/qt6-multimedia:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/libdmtx:dev",
 					"zoi:@main/zxing-cpp:dev",
@@ -110,7 +110,6 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/qrencode",
 					"zoi:@main/kde/qt6-base",
-					"zoi:@main/kde/qt6-multimedia",
 					"zoi:@main/libdmtx",
 					"zoi:@main/zxing-cpp",
 				},
@@ -122,7 +121,6 @@ dependencies({
 				required = {
 					"zoi:@main/kde/prison",
 					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-multimedia:dev",
 				},
 			},
 		},
@@ -139,6 +137,7 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
+			"-DWITH_MULTIMEDIA=OFF",
 			"-DBUILD_TESTING=ON",
 		})
 		cmake.build("build")

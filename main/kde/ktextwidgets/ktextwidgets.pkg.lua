@@ -1,3 +1,4 @@
+-- TRIAL-REDUCED
 local version = ZOI.VERSION or "6.33.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
@@ -107,7 +108,6 @@ dependencies({
 					"zoi:@main/kde/ki18n:dev",
 					"zoi:@main/kde/kwidgetsaddons:dev",
 					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-speech:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/kde/sonnet:dev",
 				},
@@ -126,7 +126,6 @@ dependencies({
 					"zoi:@main/kde/ki18n",
 					"zoi:@main/kde/kwidgetsaddons",
 					"zoi:@main/kde/qt6-base",
-					"zoi:@main/kde/qt6-speech",
 					"zoi:@main/kde/sonnet",
 				},
 			},
@@ -138,7 +137,6 @@ dependencies({
 					"zoi:@main/kde/ktextwidgets",
 					"zoi:@main/kde/kwidgetsaddons:dev",
 					"zoi:@main/kde/qt6-base:dev",
-					"zoi:@main/kde/qt6-speech:dev",
 					"zoi:@main/kde/sonnet:dev",
 				},
 			},
@@ -156,6 +154,7 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
+			"-DWITH_TEXT_TO_SPEECH=OFF",
 			-- As Arch Linux: helpers in /usr/lib/kf6, not /usr/libexec/kf6.
 			"-DCMAKE_INSTALL_LIBEXECDIR=lib",
 			"-DBUILD_TESTING=ON",
@@ -197,7 +196,6 @@ function test(args)
 	local checks = {
 		main = [[
 			test -e "$ROOT/usr/lib/libKF6TextWidgets.so.6"
-			readelf -d "$ROOT/usr/lib/libKF6TextWidgets.so.6" | grep -q 'libQt6TextToSpeech'
 			test -f "$ROOT/usr/lib/qt6/plugins/designer/ktextwidgets6widgets.so"
 			test ! -e "$ROOT/usr/lib/libKF6TextWidgets.so"
 		]],

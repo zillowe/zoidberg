@@ -1,3 +1,4 @@
+-- TRIAL-REDUCED
 local version = ZOI.VERSION or "26.12.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
@@ -143,7 +144,6 @@ dependencies({
 					"zoi:@main/kde/qt6-declarative",
 					"zoi:@main/kde/signon-kwallet-extension",
 					"zoi:@main/kde/signon-plugin-oauth2",
-					"zoi:@main/kde/signon-ui",
 					"zoi:@main/kde/signond",
 				},
 			},
