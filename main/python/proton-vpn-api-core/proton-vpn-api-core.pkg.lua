@@ -22,6 +22,9 @@ local sha256 = "b0331d62b49aef3bd2103e36a5caaadddc1e004a1d8ec8ea11e553ec710a772e
 -- @main/networkmanager-openvpn (its service only, not the GNOME editor
 -- plugin, so nothing GNOME is required). The local agent
 -- (@main/python/proton-vpn-local-agent) talks to the VPN servers.
+-- Anonymous crash reports, which upstream sends to Proton unless they are
+-- turned off, are off by default here (0002): nothing is reported before
+-- somebody turns them on in the app's settings, and a saved choice is kept.
 -- Upstream's unit tests run in test() against the staged package.
 
 metadata({
@@ -136,7 +139,10 @@ function prepare()
 		-- report could be sent.
 		sh.run([[
 			[ -d "$SRC" ] || mv ProtonVPN-*/ "$SRC"
-			patch -Np1 -d "$SRC" -i "$PKGLUADIR/patches/0001-usage-Use-the-isolation-scope-of-sentry-sdk.patch"
+			for p in 0001-usage-Use-the-isolation-scope-of-sentry-sdk \
+				0002-settings-Turn-crash-reports-off-by-default; do
+				patch -Np1 -d "$SRC" -i "$PKGLUADIR/patches/$p.patch"
+			done
 		]], { SRC = src })
 	end)
 end
@@ -174,6 +180,45 @@ from gi.repository import NM
 from proton.vpn.backend.networkmanager.protocol.openvpn import OpenVPNUDP, OpenVPNTCP
 from proton.vpn.backend.networkmanager.protocol.wireguard import Wireguard
 from proton.vpn.core.api import ProtonVPNAPI
+
+# Crash reports: off by default and before the settings are read, on once
+# the user turns them on, and a saved choice is kept.
+import asyncio
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
+from proton.vpn.core.session_holder import ClientTypeMetadata
+from proton.vpn.core.settings import Settings, SettingsPersistence
+from proton.vpn.core.usage import UsageReporting
+for tier in (0, 2):
+    assert Settings.default(tier).anonymous_crash_reports is False
+    assert Settings.from_dict({}, tier).anonymous_crash_reports is False
+    for choice in (True, False):
+        saved = Settings.from_dict({'anonymous_crash_reports': choice}, tier)
+        assert saved.anonymous_crash_reports is choice
+
+async def crash_reports():
+    sent = []
+    usage = UsageReporting(ClientTypeMetadata('test', '1.0.0'))
+    api = object.__new__(ProtonVPNAPI)
+    api._usage_reporting = usage
+    api._session_holder = SimpleNamespace(user_tier=None)
+    api._settings_persistence = SettingsPersistence(Mock(load=Mock(return_value=None)))
+    api._vpn_connector = AsyncMock()
+    usage.report_error(ValueError('before the settings are read'))
+    assert usage._capture_exception is None, 'sentry was started'
+    settings = await api.load_settings()
+    usage.report_error(ValueError('with the default settings'))
+    assert not usage.enabled and usage._capture_exception is None, 'sentry was started'
+    # In place of sentry's, so that this test sends nothing.
+    usage._capture_exception = sent.append
+    settings.anonymous_crash_reports = True
+    await api.save_settings(settings)
+    usage.report_error('on')
+    settings.anonymous_crash_reports = False
+    await api.save_settings(settings)
+    usage.report_error('off again')
+    assert sent == ['on'], sent
+asyncio.run(crash_reports())
 PY
 	]=],
 		{ SRC = src, VER = version }
