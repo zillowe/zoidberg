@@ -929,6 +929,8 @@ fix	221	main/upower/upower.pkg.lua
 fix	225	core/modemmanager/modemmanager.pkg.lua
 fix	226	core/mokutil/mokutil.pkg.lua
 fix	227	core/sdl2-compat/sdl2-compat.pkg.lua
+fix	228	core/tpm2-tools/patches/0002-fix-fapi-sign-verify-test.patch
+fix	228	core/tpm2-tools/tpm2-tools.pkg.lua
 fix	230	main/coin-or-mp/coin-or-mp.pkg.lua
 fix	232	main/glib-networking/glib-networking.pkg.lua
 fix	234	main/libssc/libssc.pkg.lua
@@ -943,12 +945,17 @@ fix	25	core/python/mypy/mypy.pkg.lua
 fix	250	main/spice/spice.pkg.lua
 fix	252	main/geoclue/geoclue.pkg.lua
 fix	254	main/gnome/atkmm-1.6/atkmm-1.6.pkg.lua
+fix	255	main/gnome/grilo/grilo.pkg.lua
 fix	257	main/gnome/pangomm-1.4/pangomm-1.4.pkg.lua
 fix	258	main/gnome/pangomm-2.48/pangomm-2.48.pkg.lua
 fix	259	main/gnome/tinysparql/tinysparql.pkg.lua
+fix	262	main/osinfo-db-tools/keys/pgp/206D3B352F566F3B0E6572E997D9123DE37A484F.asc
+fix	264	main/phodav/phodav.pkg.lua
 fix	266	main/strongswan/strongswan.pkg.lua
 fix	267	main/uhttpmock/uhttpmock.pkg.lua
+fix	268	main/gnome/libgweather-4/libgweather-4.pkg.lua
 fix	27	core/rpcbind/rpcbind.pkg.lua
+fix	270	main/libosinfo/keys/pgp/206D3B352F566F3B0E6572E997D9123DE37A484F.asc
 fix	274	extra/opentabletdriver/opentabletdriver.pkg.lua
 fix	276	main/gnome/gtk3/gtk3.pkg.lua
 fix	277	main/gnome/gtk4/gtk4.pkg.lua
@@ -972,6 +979,7 @@ fix	386	main/fluidsynth/fluidsynth.pkg.lua
 fix	401	main/wireplumber/wireplumber.pkg.lua
 fix	42	main/chrony/chrony.pkg.lua
 fix	431	main/kde/kwindowsystem/kwindowsystem.pkg.lua
+fix	436	main/kde/libqaccessibilityclient/keys/pgp/39FFA93CAE9C6AFC212AD00202325448204E452A.asc
 fix	44	main/conmon/conmon.pkg.lua
 fix	452	core/cloud-image-utils/cloud-image-utils.pkg.lua
 fix	453	core/ffmpeg/ffmpeg.pkg.lua
@@ -1001,6 +1009,7 @@ fix	586	main/volume_key/volume_key.pkg.lua
 fix	6	core/btrfs-progs/btrfs-progs.pkg.lua
 fix	60	main/gnustep-base/gnustep-base.pkg.lua
 fix	601	main/poppler/poppler.pkg.lua
+fix	603	main/fwupd/fwupd.pkg.lua
 fix	605	main/gnome/localsearch/localsearch.pkg.lua
 fix	620	main/libcupsfilters/libcupsfilters.pkg.lua
 fix	621	main/libvips/libvips.pkg.lua
@@ -1011,6 +1020,7 @@ fix	636	main/flatpak/flatpak.pkg.lua
 fix	644	main/gutenprint/gutenprint.pkg.lua
 fix	645	main/hplip/hplip.pkg.lua
 fix	66	main/jdk-openjdk/jdk-openjdk.pkg.lua
+fix	665	main/kde/kio-fuse/keys/pgp/21EC3FD75D26B39E820BE6FBD27C2C1AF21D8BAD.asc
 fix	67	main/kitty/kitty.pkg.lua
 fix	678	main/kde/libplasma/libplasma.pkg.lua
 fix	68	main/kmscon/kmscon.pkg.lua

@@ -1,0 +1,12 @@
+259	main/gnome/tinysparql	main/gnome/tinysparql/tinysparql.pkg.lua	3.12.0	main.gnome.tinysparql/3.12.0-1/tinysparql-3.12.0-1-linux-amd64.complete
+276	main/gnome/gtk3	main/gnome/gtk3/gtk3.pkg.lua	3.24.52	main.gnome.gtk3/3.24.52-2/gtk3-3.24.52-2-linux-amd64.complete
+277	main/gnome/gtk4	main/gnome/gtk4/gtk4.pkg.lua	4.24.2	main.gnome.gtk4/4.24.2-2/gtk4-4.24.2-2-linux-amd64.complete
+288	main/gnome/gcr-4	main/gnome/gcr-4/gcr-4.pkg.lua	4.4.1	main.gnome.gcr-4/4.4.1-1/gcr-4-4.4.1-1-linux-amd64.complete
+300	main/gssdp	main/gssdp/gssdp.pkg.lua	1.6.6	main.gssdp/1.6.6-2/gssdp-1.6.6-2-linux-amd64.complete
+283	core/libcanberra	core/libcanberra/libcanberra.pkg.lua	0.30	core.libcanberra/0.30-3/libcanberra-0.30-3-linux-amd64.complete
+289	main/gnome/gjs	main/gnome/gjs/gjs.pkg.lua	1.90.2	main.gnome.gjs/1.90.2-2/gjs-1.90.2-2-linux-amd64.complete
+305	main/libinput	main/libinput/libinput.pkg.lua	1.33.1	main.libinput/1.33.1-2/libinput-1.33.1-2-linux-amd64.complete
+316	main/gupnp	main/gupnp/gupnp.pkg.lua	1.6.10	main.gupnp/1.6.10-1/gupnp-1.6.10-1-linux-amd64.complete
+327	main/gupnp-igd	main/gupnp-igd/gupnp-igd.pkg.lua	1.6.0	main.gupnp-igd/1.6.0-1/gupnp-igd-1.6.0-1-linux-amd64.complete
+336	main/libnice	main/libnice/libnice.pkg.lua	0.1.24	main.libnice/0.1.24-2/libnice-0.1.24-2-linux-amd64.complete
+310	core/libsecret	core/libsecret/libsecret.pkg.lua	0.21.8.2	core.libsecret/0.21.8.2-5/libsecret-0.21.8.2-5-linux-amd64.complete
