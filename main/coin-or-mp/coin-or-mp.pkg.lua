@@ -89,6 +89,8 @@ dependencies({
 					"zoi:@main/coin-or-coinutils:dev",
 					"zoi:@main/coin-or-data-sample",
 					"zoi:@main/coin-or-osi:dev",
+					-- clp.pc links CHOLMOD and AMD
+					"zoi:@main/suitesparse:dev",
 				},
 			},
 		},
