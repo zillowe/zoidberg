@@ -223,8 +223,9 @@ function test(args)
 			export LD_LIBRARY_PATH="$PWD/build"
 			img="$SRC/tests/data/paris_exif_xmp_icc.jpg"
 			[ -f "$img" ] || img="$(ls "$SRC"/tests/data/*.png | head -1)"
+			# SVT-AV1 encodes 4:2:0 only.
 			for codec in aom rav1e svt; do
-				"$ROOT/usr/bin/avifenc" -c "$codec" -s 10 "$img" "avif-test-$codec.avif"
+				"$ROOT/usr/bin/avifenc" -c "$codec" -y 420 -s 10 "$img" "avif-test-$codec.avif"
 				"$ROOT/usr/bin/avifdec" -c dav1d "avif-test-$codec.avif" "avif-test-$codec.png"
 				head -c 8 "avif-test-$codec.png" | grep -q 'PNG'
 			done

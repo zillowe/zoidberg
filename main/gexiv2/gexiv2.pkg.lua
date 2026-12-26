@@ -173,7 +173,7 @@ function test(args)
 			test -s "$ROOT/usr/share/gir-1.0/GExiv2-0.16.gir"
 			ls "$ROOT"/usr/share/vala/vapi/gexiv2-0.16.vapi >/dev/null
 		]],
-		docs = [[ls "$ROOT"/usr/share/doc/*/index.html >/dev/null]],
+		docs = [[ls "$ROOT"/usr/share/doc/gexiv2-0.16/reference/GExiv2/index.html >/dev/null]],
 	}
 	if checks[sub] then
 		sh.run(checks[sub])

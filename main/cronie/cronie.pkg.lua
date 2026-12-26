@@ -180,7 +180,7 @@ function test()
 		fi
 		test -x "$B/crond"
 		test -x "$B/anacron"
-		"$B/anacron" -T -t "$ROOT/etc/anacrontab"
+		"$B/anacron" -T -S "$ROOT/var/spool/anacron" -t "$ROOT/etc/anacrontab"
 		grep -q 'run-parts /etc/cron.hourly' "$ROOT/etc/cron.d/0hourly"
 		grep -q '^ExecStart=.*crond -n' "$ROOT/usr/lib/systemd/system/cronie.service"
 		test -f "$ROOT/etc/pam.d/crond"

@@ -152,6 +152,8 @@ function build()
 		sh.run([[
 			export PATH="$PATH:/usr/bin/core_perl"
 			cmake --build build -j"$(nproc)"
+			# Microsoft FreeCell's deal 24, for test().
+			cmake --build build --target 24.board
 		]])
 	end)
 end

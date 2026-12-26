@@ -339,7 +339,9 @@ function test(args)
 			[[
 			make -C "nfs-utils-$VER" check
 			"$ROOT/usr/bin/nfsstat" --version
-			"$ROOT/usr/bin/mount.nfs" -V | grep -qF "$VER"
+			# 3.2.1 still calls itself 3.1.1 (upstream's configure.ac).
+			own="$(sed -n "s/^PACKAGE_VERSION='\(.*\)'/\1/p" "nfs-utils-$VER/configure")"
+			"$ROOT/usr/bin/mount.nfs" -V | grep -F "nfs-utils $own"
 			test -f "$ROOT/usr/lib/systemd/system/nfs-server.service"
 			test -f "$ROOT/usr/lib/sysusers.d/rpcuser.conf"
 			c="$(mktemp "$PWD/nfs-conf.XXXXXX")"
