@@ -1,7 +1,7 @@
 #!/bin/sh
 # Updates index/<platform>.jsonl: every package evaluated for the platform,
 # with its archives' hash and sizes, so `zoi sync` needs neither to
-# evaluate recipes nor to fetch each archive's .hash/.size/.files (three
+# evaluate recipes nor to fetch each archive's .hash/.size/.files/.deps (four
 # requests per archive). Older Zoi ignores it; packages.json is unchanged.
 #
 # Usage: registry-index.sh [RECIPE...]   (in the registry's root)
@@ -9,7 +9,9 @@
 # The RECIPEs given (paths like core/acl/acl.pkg.lua: packages this pipeline
 # rebuilt) have their archives looked up again. Otherwise only recipes that
 # changed, and archives not published yet, are looked up (zoi keeps the
-# rest from the previous index), like man-index.sh.
+# rest from the previous index), like man-index.sh. Lookups that failed are
+# made again by registry-index-complete.sh, for at most
+# ZOI_INDEX_LOOKUP_SECONDS (480).
 #
 # The file lists (tens of MB uncompressed) stay out of the Git tree: they
 # are uploaded as generic package zoi-index/<digest>/<platform>-<digest>.files.json.zst,
@@ -56,6 +58,15 @@ done
 zoi reg gen-meta $args \
 	--filelists-url "$public/zoi-index/{digest}/{file}" \
 	--filelists-out "$out" || restore "generation failed"
+
+# Zoi asks for everything once, and under load some requests fail.
+ZOI_INDEX_DEADLINE=$(($(date +%s) + ${ZOI_INDEX_LOOKUP_SECONDS:-480}))
+export ZOI_INDEX_DEADLINE
+for p in $platforms; do
+	[ -f "index/$p.jsonl" ] || continue
+	sh "$(dirname "$0")/registry-index-complete.sh" "$p" "$out" "$backup/index" ||
+		restore "completing $p failed"
+done
 
 # Upload the file lists the index now names (unchanged ones are already
 # there: same content, same name).

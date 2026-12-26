@@ -126,8 +126,9 @@ metadata-generation:
         sh scripts/man-index.sh || echo "man-index.sh failed, keeping the previous man-index.json"
         # The per-platform index zoi sync reads instead of evaluating every
         # recipe and fetching every archive's .hash/.size/.files (index/).
-        # Never blocks the metadata update.
-        sh scripts/registry-index.sh || echo "registry-index.sh failed, keeping the previous index"
+        # Never blocks the metadata update. The builds wait for this job, so
+        # failed lookups get little time here; registry-index has more.
+        ZOI_INDEX_LOOKUP_SECONDS=90 sh scripts/registry-index.sh || echo "registry-index.sh failed, keeping the previous index"
         if [ -z "$(git status --porcelain)" ]; then exit 0; fi
         git add .
         git commit -S -m "Security: Update metadata index [skip ci]"
