@@ -99,9 +99,9 @@ function prepare()
 		[[
 		cd "tpm2-tools-$VER"
 		patch -Np1 -i "$PKGLUADIR/patches/0001-include-openssl-err-h.patch"
-		# As Arch Linux: two FAPI tests that fail upstream
-		# (tpm2-software/tpm2-tools#3606).
-		rm -f test/integration/fapi/fapi-sign-verify.sh test/integration/fapi/fapi-sign-verify_ecc.sh
+		# Upstream's fix for two FAPI tests that fail in 5.8 (#3606; Arch
+		# Linux removes them): they looked for libtss2-fapi with ldconfig.
+		patch -Np1 -i "$PKGLUADIR/patches/0002-fix-fapi-sign-verify-test.patch"
 	]],
 		opts
 	)
