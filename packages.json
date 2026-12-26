@@ -9766,7 +9766,8 @@
               "zoi:@main/libavif:dev",
               "zoi:@main/libheif:dev",
               "zoi:@main/libimagequant:dev",
-              "zoi:@main/libraqm:dev"
+              "zoi:@main/libraqm:dev",
+              "zoi:@main/fonts/ttf-liberation"
             ]
           }
         ],
@@ -63984,6 +63985,7 @@
               "zoi:@core/rust-bindgen",
               "zoi:@main/jdk-openjdk:jre",
               "zoi:@main/python/pyparsing",
+              "zoi:@core/brotli",
               "zoi:@core/alsa/lib:dev",
               "zoi:@core/brotli:dev",
               "zoi:@core/dav1d:dev",
@@ -117422,6 +117424,7 @@
               "zoi:@core/gpgme",
               "zoi:@core/libgpg-error",
               "zoi:@core/ninja",
+              "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@main/gpgmepp:dev",
               "zoi:@main/kde/qt6-base:dev"

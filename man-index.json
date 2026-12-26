@@ -30372,9 +30372,11 @@
       }
     },
     "@core/pinentry": {
-      "version": "1.3.3-2",
+      "version": "1.3.3-4",
       "subs": {
-        "": []
+        "gnome3": [],
+        "main": [],
+        "qt": []
       }
     },
     "@core/pixman": {
@@ -40953,15 +40955,24 @@
       }
     },
     "@core/zoi": {
-      "version": "1.38.0-1",
+      "version": "1.40.0-1",
       "subs": {
+        "distro-check": [
+          "distro-check.1"
+        ],
         "installer": [
           "zoios-installer.8"
+        ],
+        "installer-gui": [
+          "zoios-installer-gui.8"
         ],
         "main": [
           "zoi-lua.5",
           "zoi-rs.3",
           "zoi.1"
+        ],
+        "software-center": [
+          "zoi-software-center.1"
         ],
         "zoid": [
           "zoid.8"
@@ -41031,7 +41042,7 @@
       }
     },
     "@extra/fastfetch": {
-      "version": "2.72.0-2",
+      "version": "2.72.0-5",
       "subs": {
         "": [
           "fastfetch.1"
@@ -41472,6 +41483,20 @@
         "main": []
       }
     },
+    "@main/appstream": {
+      "version": "1.2.3-1",
+      "subs": {
+        "compose": [
+          "appstreamcli-compose.1"
+        ],
+        "dev": [],
+        "docs": [],
+        "main": [
+          "appstreamcli.1"
+        ],
+        "qt": []
+      }
+    },
     "@main/apr": {
       "version": "1.7.6-1",
       "subs": {
@@ -41832,6 +41857,16 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/chafa": {
+      "version": "1.18.3-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "chafa.1"
+        ]
       }
     },
     "@main/chromaprint": {
@@ -42221,6 +42256,24 @@
           "ppdpo.1",
           "printers.conf.5",
           "subscriptions.conf.5"
+        ]
+      }
+    },
+    "@main/cups-browsed": {
+      "version": "2.1.1-1",
+      "subs": {
+        "": [
+          "cups-browsed.8",
+          "cups-browsed.conf.5"
+        ]
+      }
+    },
+    "@main/cups-filters": {
+      "version": "2.0.1-2",
+      "subs": {
+        "": [
+          "driverless.1",
+          "foomatic-rip.1"
         ]
       }
     },
@@ -43245,6 +43298,17 @@
         ]
       }
     },
+    "@main/gamemode": {
+      "version": "1.8.2-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "gamemoded.8",
+          "gamemodelist.1",
+          "gamemoderun.1"
+        ]
+      }
+    },
     "@main/gavl": {
       "version": "1.4.0-1",
       "subs": {
@@ -44061,6 +44125,15 @@
         "": []
       }
     },
+    "@main/glycin": {
+      "version": "2.2.6-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "gtk4": [],
+        "main": []
+      }
+    },
     "@main/gnome/adwaita-icon-theme": {
       "version": "51.0-1",
       "subs": {
@@ -44446,6 +44519,14 @@
         "main": []
       }
     },
+    "@main/gnome/libmediaart": {
+      "version": "1.9.7-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gnome/libnma": {
       "version": "1.10.6-2",
       "subs": {
@@ -44493,6 +44574,13 @@
       "subs": {
         "dev": [],
         "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/ministream": {
+      "version": "0.99.1-1",
+      "subs": {
+        "dev": [],
         "main": []
       }
     },
@@ -44662,6 +44750,13 @@
     },
     "@main/google-benchmark": {
       "version": "1.10.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/gpgmepp": {
+      "version": "2.2.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -45105,6 +45200,35 @@
           "ijs-config.1"
         ],
         "main": []
+      }
+    },
+    "@main/imagemagick": {
+      "version": "7.1.2.38-3",
+      "subs": {
+        "dev": [],
+        "main": [
+          "ImageMagick.1",
+          "Magick++-config.1",
+          "MagickCore-config.1",
+          "MagickWand-config.1",
+          "animate.1",
+          "compare.1",
+          "composite.1",
+          "conjure.1",
+          "convert.1",
+          "display.1",
+          "identify.1",
+          "import.1",
+          "magick-script.1",
+          "magick.1",
+          "mogrify.1",
+          "montage.1",
+          "stream.1"
+        ],
+        "perl": [
+          "Image::Magick.3pm",
+          "Image::Magick::Q16HDRI.3pm"
+        ]
       }
     },
     "@main/imath": {
@@ -45601,11 +45725,23 @@
         "main": []
       }
     },
+    "@main/kde/kcalc": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/kcalendarcore": {
       "version": "6.33.0-2",
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/kcharselect": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/kcodecs": {
@@ -45702,6 +45838,13 @@
       "version": "26.12.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/kde/kdeclarative": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/kde/kdecoration": {
@@ -45858,6 +46001,13 @@
         "main": []
       }
     },
+    "@main/kde/kitinerary": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kjobwidgets": {
       "version": "6.33.0-2",
       "subs": {
@@ -45966,6 +46116,12 @@
         "main": []
       }
     },
+    "@main/kde/krfb": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/krunner": {
       "version": "6.33.0-1",
       "subs": {
@@ -46039,6 +46195,21 @@
         "main": []
       }
     },
+    "@main/kde/kwallet": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "kwallet-query.1"
+        ]
+      }
+    },
+    "@main/kde/kwallet-pam": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/kwayland": {
       "version": "6.8.4-1",
       "subs": {
@@ -46070,6 +46241,13 @@
       "version": "0.1-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/kde/kxmlgui": {
+      "version": "6.33.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/kde/layer-shell-qt": {
@@ -46108,6 +46286,13 @@
       }
     },
     "@main/kde/libkexiv2": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/libkmahjongg": {
       "version": "26.12.0-1",
       "subs": {
         "dev": [],
@@ -46234,6 +46419,13 @@
     },
     "@main/kde/qcoro": {
       "version": "0.13.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qgpgme": {
+      "version": "2.2.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -46518,6 +46710,13 @@
         "main": []
       }
     },
+    "@main/kde/qt6-webengine": {
+      "version": "6.140.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt6-websockets": {
       "version": "6.12.1-1",
       "subs": {
@@ -46537,6 +46736,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/signon-kwallet-extension": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/signon-plugin-oauth2": {
@@ -46864,6 +47069,25 @@
         "main": []
       }
     },
+    "@main/libblockdev": {
+      "version": "3.6.0-1",
+      "subs": {
+        "btrfs": [],
+        "crypto": [],
+        "dm": [],
+        "fs": [],
+        "loop": [],
+        "lvm": [],
+        "main": [],
+        "mdraid": [],
+        "mpath": [],
+        "nvme": [],
+        "part": [],
+        "python": [],
+        "smart": [],
+        "swap": []
+      }
+    },
     "@main/libbytesize": {
       "version": "2.12-1",
       "subs": {
@@ -47000,6 +47224,13 @@
     },
     "@main/libcue": {
       "version": "2.4.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libcupsfilters": {
+      "version": "2.2.1.r125.gc13d9e8-1",
       "subs": {
         "dev": [],
         "main": []
@@ -47329,6 +47560,19 @@
         "main": []
       }
     },
+    "@main/libheif": {
+      "version": "1.23.7-2",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "tools": [
+          "heif-dec.1",
+          "heif-enc.1",
+          "heif-info.1"
+        ],
+        "view": []
+      }
+    },
     "@main/libid3tag": {
       "version": "0.16.4-1",
       "subs": {
@@ -47540,6 +47784,16 @@
         "dev": [],
         "main": [],
         "python": []
+      }
+    },
+    "@main/libjcat": {
+      "version": "0.2.6-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "jcat-tool.1"
+        ]
       }
     },
     "@main/libjuice": {
@@ -47991,6 +48245,13 @@
         "main": [],
         "qt5": [],
         "qt6": []
+      }
+    },
+    "@main/libppd": {
+      "version": "2.1.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/libproxy": {
@@ -48501,6 +48762,24 @@
       "version": "2.24.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/libvips": {
+      "version": "8.19.0-4",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "heif": [],
+        "jxl": [],
+        "magick": [],
+        "main": [
+          "vips.1",
+          "vipsedit.1",
+          "vipsheader.1",
+          "vipsthumbnail.1"
+        ],
+        "openslide": [],
+        "poppler": []
       }
     },
     "@main/libvisio": {
@@ -49237,6 +49516,12 @@
     },
     "@main/mdds": {
       "version": "3.2.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/media-player-info": {
+      "version": "26-1",
       "subs": {
         "": []
       }
@@ -50031,6 +50316,15 @@
         "python": []
       }
     },
+    "@main/openal": {
+      "version": "1.25.2-3",
+      "subs": {
+        "config": [],
+        "dev": [],
+        "examples": [],
+        "main": []
+      }
+    },
     "@main/openblas": {
       "version": "0.3.34-1",
       "subs": {
@@ -50310,6 +50604,65 @@
           "osinfo-db-import.1",
           "osinfo-db-path.1",
           "osinfo-db-validate.1"
+        ]
+      }
+    },
+    "@main/ostree": {
+      "version": "2026.4-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "ostree-admin-cleanup.1",
+          "ostree-admin-config-diff.1",
+          "ostree-admin-deploy.1",
+          "ostree-admin-init-fs.1",
+          "ostree-admin-instutil.1",
+          "ostree-admin-lock-finalization.1",
+          "ostree-admin-os-init.1",
+          "ostree-admin-pin.1",
+          "ostree-admin-post-copy.1",
+          "ostree-admin-prepare-soft-reboot.1",
+          "ostree-admin-set-default.1",
+          "ostree-admin-set-origin.1",
+          "ostree-admin-stateroot-init.1",
+          "ostree-admin-status.1",
+          "ostree-admin-switch.1",
+          "ostree-admin-undeploy.1",
+          "ostree-admin-unlock.1",
+          "ostree-admin-upgrade.1",
+          "ostree-admin.1",
+          "ostree-cat.1",
+          "ostree-checkout.1",
+          "ostree-checksum.1",
+          "ostree-commit.1",
+          "ostree-config.1",
+          "ostree-create-usb.1",
+          "ostree-diff.1",
+          "ostree-export.1",
+          "ostree-find-remotes.1",
+          "ostree-fsck.1",
+          "ostree-gpg-sign.1",
+          "ostree-init.1",
+          "ostree-log.1",
+          "ostree-ls.1",
+          "ostree-prepare-root.1",
+          "ostree-prune.1",
+          "ostree-pull-local.1",
+          "ostree-pull.1",
+          "ostree-refs.1",
+          "ostree-remote.1",
+          "ostree-reset.1",
+          "ostree-rev-parse.1",
+          "ostree-show.1",
+          "ostree-sign.1",
+          "ostree-state-overlay@.service.8",
+          "ostree-static-delta.1",
+          "ostree-summary.1",
+          "ostree.1",
+          "ostree.repo-config.5",
+          "ostree.repo.5",
+          "rofiles-fuse.1"
         ]
       }
     },
@@ -50819,6 +51172,528 @@
         "": []
       }
     },
+    "@main/podman": {
+      "version": "6.2.1-1",
+      "subs": {
+        "docker": [
+          "docker-artifact-add.1",
+          "docker-artifact-extract.1",
+          "docker-artifact-inspect.1",
+          "docker-artifact-ls.1",
+          "docker-artifact-pull.1",
+          "docker-artifact-push.1",
+          "docker-artifact-rm.1",
+          "docker-artifact.1",
+          "docker-attach.1",
+          "docker-auto-update.1",
+          "docker-build.1",
+          "docker-commit.1",
+          "docker-completion.1",
+          "docker-compose.1",
+          "docker-container-attach.1",
+          "docker-container-checkpoint.1",
+          "docker-container-cleanup.1",
+          "docker-container-clone.1",
+          "docker-container-commit.1",
+          "docker-container-cp.1",
+          "docker-container-create.1",
+          "docker-container-diff.1",
+          "docker-container-exec.1",
+          "docker-container-exists.1",
+          "docker-container-export.1",
+          "docker-container-init.1",
+          "docker-container-inspect.1",
+          "docker-container-kill.1",
+          "docker-container-list.1",
+          "docker-container-logs.1",
+          "docker-container-ls.1",
+          "docker-container-mount.1",
+          "docker-container-pause.1",
+          "docker-container-port.1",
+          "docker-container-prune.1",
+          "docker-container-ps.1",
+          "docker-container-rename.1",
+          "docker-container-restart.1",
+          "docker-container-restore.1",
+          "docker-container-rm.1",
+          "docker-container-run.1",
+          "docker-container-runlabel.1",
+          "docker-container-start.1",
+          "docker-container-stats.1",
+          "docker-container-stop.1",
+          "docker-container-top.1",
+          "docker-container-umount.1",
+          "docker-container-unmount.1",
+          "docker-container-unpause.1",
+          "docker-container-update.1",
+          "docker-container-wait.1",
+          "docker-container.1",
+          "docker-cp.1",
+          "docker-create.1",
+          "docker-diff.1",
+          "docker-events.1",
+          "docker-exec.1",
+          "docker-export.1",
+          "docker-farm-build.1",
+          "docker-farm-create.1",
+          "docker-farm-list.1",
+          "docker-farm-remove.1",
+          "docker-farm-update.1",
+          "docker-farm.1",
+          "docker-generate-kube.1",
+          "docker-generate-spec.1",
+          "docker-generate-systemd.1",
+          "docker-generate.1",
+          "docker-healthcheck-run.1",
+          "docker-healthcheck.1",
+          "docker-help.1",
+          "docker-history.1",
+          "docker-image-build.1",
+          "docker-image-diff.1",
+          "docker-image-exists.1",
+          "docker-image-history.1",
+          "docker-image-import.1",
+          "docker-image-inspect.1",
+          "docker-image-list.1",
+          "docker-image-load.1",
+          "docker-image-ls.1",
+          "docker-image-mount.1",
+          "docker-image-prune.1",
+          "docker-image-pull.1",
+          "docker-image-push.1",
+          "docker-image-rm.1",
+          "docker-image-save.1",
+          "docker-image-scp.1",
+          "docker-image-search.1",
+          "docker-image-sign.1",
+          "docker-image-tag.1",
+          "docker-image-tree.1",
+          "docker-image-trust.1",
+          "docker-image-umount.1",
+          "docker-image-unmount.1",
+          "docker-image-untag.1",
+          "docker-image.1",
+          "docker-images.1",
+          "docker-import.1",
+          "docker-info.1",
+          "docker-init.1",
+          "docker-inspect.1",
+          "docker-kill.1",
+          "docker-kube-apply.1",
+          "docker-kube-down.1",
+          "docker-kube-generate.1",
+          "docker-kube-play.1",
+          "docker-kube.1",
+          "docker-load.1",
+          "docker-login.1",
+          "docker-logout.1",
+          "docker-logs.1",
+          "docker-machine-cp.1",
+          "docker-machine-info.1",
+          "docker-machine-init.1",
+          "docker-machine-inspect.1",
+          "docker-machine-list.1",
+          "docker-machine-ls.1",
+          "docker-machine-os-apply.1",
+          "docker-machine-os-upgrade.1",
+          "docker-machine-os.1",
+          "docker-machine-reset.1",
+          "docker-machine-restart.1",
+          "docker-machine-rm.1",
+          "docker-machine-set.1",
+          "docker-machine-ssh.1",
+          "docker-machine-start.1",
+          "docker-machine-stop.1",
+          "docker-machine.1",
+          "docker-manifest-add.1",
+          "docker-manifest-annotate.1",
+          "docker-manifest-create.1",
+          "docker-manifest-exists.1",
+          "docker-manifest-inspect.1",
+          "docker-manifest-push.1",
+          "docker-manifest-remove.1",
+          "docker-manifest-rm.1",
+          "docker-manifest.1",
+          "docker-mount.1",
+          "docker-network-connect.1",
+          "docker-network-create.1",
+          "docker-network-disconnect.1",
+          "docker-network-exists.1",
+          "docker-network-inspect.1",
+          "docker-network-ls.1",
+          "docker-network-prune.1",
+          "docker-network-reload.1",
+          "docker-network-rm.1",
+          "docker-network-update.1",
+          "docker-network.1",
+          "docker-pause.1",
+          "docker-play-kube.1",
+          "docker-pod-clone.1",
+          "docker-pod-create.1",
+          "docker-pod-exists.1",
+          "docker-pod-inspect.1",
+          "docker-pod-kill.1",
+          "docker-pod-logs.1",
+          "docker-pod-pause.1",
+          "docker-pod-prune.1",
+          "docker-pod-ps.1",
+          "docker-pod-restart.1",
+          "docker-pod-rm.1",
+          "docker-pod-start.1",
+          "docker-pod-stats.1",
+          "docker-pod-stop.1",
+          "docker-pod-top.1",
+          "docker-pod-unpause.1",
+          "docker-pod.1",
+          "docker-port.1",
+          "docker-ps.1",
+          "docker-pull.1",
+          "docker-push.1",
+          "docker-quadlet-install.1",
+          "docker-quadlet-list.1",
+          "docker-quadlet-print.1",
+          "docker-quadlet-rm.1",
+          "docker-quadlet.1",
+          "docker-remote.1",
+          "docker-rename.1",
+          "docker-restart.1",
+          "docker-rm.1",
+          "docker-rmi.1",
+          "docker-run.1",
+          "docker-save.1",
+          "docker-search.1",
+          "docker-secret-create.1",
+          "docker-secret-exists.1",
+          "docker-secret-inspect.1",
+          "docker-secret-ls.1",
+          "docker-secret-rm.1",
+          "docker-secret.1",
+          "docker-start.1",
+          "docker-stats.1",
+          "docker-stop.1",
+          "docker-system-check.1",
+          "docker-system-connection-add.1",
+          "docker-system-connection-default.1",
+          "docker-system-connection-list.1",
+          "docker-system-connection-remove.1",
+          "docker-system-connection-rename.1",
+          "docker-system-connection.1",
+          "docker-system-df.1",
+          "docker-system-events.1",
+          "docker-system-hyperv-prep.1",
+          "docker-system-info.1",
+          "docker-system-migrate.1",
+          "docker-system-prune.1",
+          "docker-system-renumber.1",
+          "docker-system-reset.1",
+          "docker-system-service.1",
+          "docker-system.1",
+          "docker-tag.1",
+          "docker-top.1",
+          "docker-umount.1",
+          "docker-unmount.1",
+          "docker-unpause.1",
+          "docker-unshare.1",
+          "docker-untag.1",
+          "docker-update.1",
+          "docker-version.1",
+          "docker-volume-create.1",
+          "docker-volume-exists.1",
+          "docker-volume-export.1",
+          "docker-volume-import.1",
+          "docker-volume-inspect.1",
+          "docker-volume-ls.1",
+          "docker-volume-mount.1",
+          "docker-volume-prune.1",
+          "docker-volume-reload.1",
+          "docker-volume-rename.1",
+          "docker-volume-rm.1",
+          "docker-volume-unmount.1",
+          "docker-volume.1",
+          "docker-wait.1",
+          "docker.1",
+          "dockerfile.5",
+          "dockerignore.5",
+          "dockersh.1"
+        ],
+        "main": [
+          "podman-artifact-add.1",
+          "podman-artifact-extract.1",
+          "podman-artifact-inspect.1",
+          "podman-artifact-ls.1",
+          "podman-artifact-pull.1",
+          "podman-artifact-push.1",
+          "podman-artifact-rm.1",
+          "podman-artifact.1",
+          "podman-attach.1",
+          "podman-auto-update.1",
+          "podman-build.1",
+          "podman-build.unit.5",
+          "podman-commit.1",
+          "podman-completion.1",
+          "podman-compose.1",
+          "podman-container-attach.1",
+          "podman-container-checkpoint.1",
+          "podman-container-cleanup.1",
+          "podman-container-clone.1",
+          "podman-container-commit.1",
+          "podman-container-cp.1",
+          "podman-container-create.1",
+          "podman-container-diff.1",
+          "podman-container-exec.1",
+          "podman-container-exists.1",
+          "podman-container-export.1",
+          "podman-container-init.1",
+          "podman-container-inspect.1",
+          "podman-container-kill.1",
+          "podman-container-list.1",
+          "podman-container-logs.1",
+          "podman-container-ls.1",
+          "podman-container-mount.1",
+          "podman-container-pause.1",
+          "podman-container-port.1",
+          "podman-container-prune.1",
+          "podman-container-ps.1",
+          "podman-container-rename.1",
+          "podman-container-restart.1",
+          "podman-container-restore.1",
+          "podman-container-rm.1",
+          "podman-container-run.1",
+          "podman-container-runlabel.1",
+          "podman-container-start.1",
+          "podman-container-stats.1",
+          "podman-container-stop.1",
+          "podman-container-top.1",
+          "podman-container-umount.1",
+          "podman-container-unmount.1",
+          "podman-container-unpause.1",
+          "podman-container-update.1",
+          "podman-container-wait.1",
+          "podman-container.1",
+          "podman-container.unit.5",
+          "podman-cp.1",
+          "podman-create.1",
+          "podman-diff.1",
+          "podman-events.1",
+          "podman-exec.1",
+          "podman-export.1",
+          "podman-farm-build.1",
+          "podman-farm-create.1",
+          "podman-farm-list.1",
+          "podman-farm-remove.1",
+          "podman-farm-update.1",
+          "podman-farm.1",
+          "podman-generate-kube.1",
+          "podman-generate-spec.1",
+          "podman-generate-systemd.1",
+          "podman-generate.1",
+          "podman-healthcheck-run.1",
+          "podman-healthcheck.1",
+          "podman-help.1",
+          "podman-history.1",
+          "podman-image-build.1",
+          "podman-image-diff.1",
+          "podman-image-exists.1",
+          "podman-image-history.1",
+          "podman-image-import.1",
+          "podman-image-inspect.1",
+          "podman-image-list.1",
+          "podman-image-load.1",
+          "podman-image-ls.1",
+          "podman-image-mount.1",
+          "podman-image-prune.1",
+          "podman-image-pull.1",
+          "podman-image-push.1",
+          "podman-image-rm.1",
+          "podman-image-save.1",
+          "podman-image-scp.1",
+          "podman-image-search.1",
+          "podman-image-sign.1",
+          "podman-image-tag.1",
+          "podman-image-tree.1",
+          "podman-image-trust.1",
+          "podman-image-umount.1",
+          "podman-image-unmount.1",
+          "podman-image-untag.1",
+          "podman-image.1",
+          "podman-image.unit.5",
+          "podman-images.1",
+          "podman-import.1",
+          "podman-info.1",
+          "podman-init.1",
+          "podman-inspect.1",
+          "podman-kill.1",
+          "podman-kube-apply.1",
+          "podman-kube-down.1",
+          "podman-kube-generate.1",
+          "podman-kube-play.1",
+          "podman-kube.1",
+          "podman-kube.unit.5",
+          "podman-load.1",
+          "podman-login.1",
+          "podman-logout.1",
+          "podman-logs.1",
+          "podman-machine-cp.1",
+          "podman-machine-info.1",
+          "podman-machine-init.1",
+          "podman-machine-inspect.1",
+          "podman-machine-list.1",
+          "podman-machine-ls.1",
+          "podman-machine-os-apply.1",
+          "podman-machine-os-upgrade.1",
+          "podman-machine-os.1",
+          "podman-machine-reset.1",
+          "podman-machine-restart.1",
+          "podman-machine-rm.1",
+          "podman-machine-set.1",
+          "podman-machine-ssh.1",
+          "podman-machine-start.1",
+          "podman-machine-stop.1",
+          "podman-machine.1",
+          "podman-manifest-add.1",
+          "podman-manifest-annotate.1",
+          "podman-manifest-create.1",
+          "podman-manifest-exists.1",
+          "podman-manifest-inspect.1",
+          "podman-manifest-push.1",
+          "podman-manifest-remove.1",
+          "podman-manifest-rm.1",
+          "podman-manifest.1",
+          "podman-mount.1",
+          "podman-network-connect.1",
+          "podman-network-create.1",
+          "podman-network-disconnect.1",
+          "podman-network-exists.1",
+          "podman-network-inspect.1",
+          "podman-network-ls.1",
+          "podman-network-prune.1",
+          "podman-network-reload.1",
+          "podman-network-rm.1",
+          "podman-network-update.1",
+          "podman-network.1",
+          "podman-network.unit.5",
+          "podman-pause.1",
+          "podman-play-kube.1",
+          "podman-pod-clone.1",
+          "podman-pod-create.1",
+          "podman-pod-exists.1",
+          "podman-pod-inspect.1",
+          "podman-pod-kill.1",
+          "podman-pod-logs.1",
+          "podman-pod-pause.1",
+          "podman-pod-prune.1",
+          "podman-pod-ps.1",
+          "podman-pod-restart.1",
+          "podman-pod-rm.1",
+          "podman-pod-start.1",
+          "podman-pod-stats.1",
+          "podman-pod-stop.1",
+          "podman-pod-top.1",
+          "podman-pod-unpause.1",
+          "podman-pod.1",
+          "podman-pod.unit.5",
+          "podman-port.1",
+          "podman-ps.1",
+          "podman-pull.1",
+          "podman-push.1",
+          "podman-quadlet-basic-usage.7",
+          "podman-quadlet-install.1",
+          "podman-quadlet-list.1",
+          "podman-quadlet-print.1",
+          "podman-quadlet-rm.1",
+          "podman-quadlet.1",
+          "podman-remote.1",
+          "podman-rename.1",
+          "podman-restart.1",
+          "podman-rm.1",
+          "podman-rmi.1",
+          "podman-rootless.7",
+          "podman-run.1",
+          "podman-save.1",
+          "podman-search.1",
+          "podman-secret-create.1",
+          "podman-secret-exists.1",
+          "podman-secret-inspect.1",
+          "podman-secret-ls.1",
+          "podman-secret-rm.1",
+          "podman-secret.1",
+          "podman-start.1",
+          "podman-stats.1",
+          "podman-stop.1",
+          "podman-system-check.1",
+          "podman-system-connection-add.1",
+          "podman-system-connection-default.1",
+          "podman-system-connection-list.1",
+          "podman-system-connection-remove.1",
+          "podman-system-connection-rename.1",
+          "podman-system-connection.1",
+          "podman-system-df.1",
+          "podman-system-events.1",
+          "podman-system-hyperv-prep.1",
+          "podman-system-info.1",
+          "podman-system-migrate.1",
+          "podman-system-prune.1",
+          "podman-system-renumber.1",
+          "podman-system-reset.1",
+          "podman-system-service.1",
+          "podman-system.1",
+          "podman-systemd.unit.5",
+          "podman-tag.1",
+          "podman-top.1",
+          "podman-troubleshooting.7",
+          "podman-umount.1",
+          "podman-unmount.1",
+          "podman-unpause.1",
+          "podman-unshare.1",
+          "podman-untag.1",
+          "podman-update.1",
+          "podman-version.1",
+          "podman-volume-create.1",
+          "podman-volume-exists.1",
+          "podman-volume-export.1",
+          "podman-volume-import.1",
+          "podman-volume-inspect.1",
+          "podman-volume-ls.1",
+          "podman-volume-mount.1",
+          "podman-volume-prune.1",
+          "podman-volume-reload.1",
+          "podman-volume-rename.1",
+          "podman-volume-rm.1",
+          "podman-volume-unmount.1",
+          "podman-volume.1",
+          "podman-volume.unit.5",
+          "podman-wait.1",
+          "podman.1",
+          "podmansh.1",
+          "quadlet.5"
+        ]
+      }
+    },
+    "@main/poppler": {
+      "version": "26.09.0-3",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "glib": [],
+        "main": [
+          "pdfattach.1",
+          "pdfdetach.1",
+          "pdffonts.1",
+          "pdfimages.1",
+          "pdfinfo.1",
+          "pdfseparate.1",
+          "pdfsig.1",
+          "pdftocairo.1",
+          "pdftohtml.1",
+          "pdftoppm.1",
+          "pdftops.1",
+          "pdftotext.1",
+          "pdfunite.1"
+        ],
+        "qt5": [],
+        "qt6": []
+      }
+    },
     "@main/poppler-data": {
       "version": "0.4.12-1",
       "subs": {
@@ -51220,6 +52095,12 @@
         "": []
       }
     },
+    "@main/python/proton-core": {
+      "version": "0.7.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/proton-vpn-local-agent": {
       "version": "1.6.3-1",
       "subs": {
@@ -51324,6 +52205,12 @@
         "": []
       }
     },
+    "@main/python/pysmbc": {
+      "version": "1.0.25.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/pysol-cards": {
       "version": "0.24.0-1",
       "subs": {
@@ -51348,6 +52235,12 @@
         "": []
       }
     },
+    "@main/python/python-gnupg": {
+      "version": "0.5.7-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/python-systemd": {
       "version": "236-1",
       "subs": {
@@ -51357,6 +52250,12 @@
     },
     "@main/python/pyudev": {
       "version": "0.24.5-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/pyvips": {
+      "version": "3.2.0-1",
       "subs": {
         "": []
       }
@@ -52056,6 +52955,25 @@
         ]
       }
     },
+    "@main/skopeo": {
+      "version": "1.25.2-1",
+      "subs": {
+        "": [
+          "skopeo-copy.1",
+          "skopeo-delete.1",
+          "skopeo-generate-sigstore-key.1",
+          "skopeo-inspect.1",
+          "skopeo-list-tags.1",
+          "skopeo-login.1",
+          "skopeo-logout.1",
+          "skopeo-manifest-digest.1",
+          "skopeo-standalone-sign.1",
+          "skopeo-standalone-verify.1",
+          "skopeo-sync.1",
+          "skopeo.1"
+        ]
+      }
+    },
     "@main/snowball": {
       "version": "3.2.1-1",
       "subs": {
@@ -52603,6 +53521,21 @@
         ]
       }
     },
+    "@main/udisks2": {
+      "version": "2.12.0-1",
+      "subs": {
+        "btrfs": [],
+        "docs": [],
+        "lvm2": [],
+        "main": [
+          "udisks.8",
+          "udisks2.conf.5",
+          "udisksctl.1",
+          "udisksd.8",
+          "umount.udisks2.8"
+        ]
+      }
+    },
     "@main/ufw": {
       "version": "0.36.2-1",
       "subs": {
@@ -52610,6 +53543,12 @@
           "ufw-framework.8",
           "ufw.8"
         ]
+      }
+    },
+    "@main/uget": {
+      "version": "2.2.3-1",
+      "subs": {
+        "": []
       }
     },
     "@main/uhttpmock": {
@@ -52829,6 +53768,16 @@
         "": []
       }
     },
+    "@main/volume_key": {
+      "version": "0.3.12-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "volume_key.8"
+        ],
+        "python": []
+      }
+    },
     "@main/vosk-api": {
       "version": "0.3.50-1",
       "subs": {
@@ -53042,6 +53991,20 @@
         "": [
           "xdg-dbus-proxy.1"
         ]
+      }
+    },
+    "@main/xdg-desktop-portal": {
+      "version": "1.22.2-2",
+      "subs": {
+        "": [
+          "portals.conf.5"
+        ]
+      }
+    },
+    "@main/xdg-desktop-portal-gtk": {
+      "version": "1.15.3-1",
+      "subs": {
+        "": []
       }
     },
     "@main/xdg-user-dirs": {
