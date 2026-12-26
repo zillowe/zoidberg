@@ -214,7 +214,7 @@ function test(args)
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion rubberband)" = "$VER"
 		]],
 		-- One second of silence (16-bit mono WAV) stretched to twice its
-		-- length by the staged program.
+		-- length by the staged program (--tempo 2 would halve it).
 		utils = [[
 			export LD_LIBRARY_PATH="$PWD/build"
 			w="$(mktemp -d "$PWD/rb-test.XXXXXX")"
@@ -222,7 +222,7 @@ function test(args)
 				printf 'RIFF\044\161\002\000WAVEfmt \020\000\000\000\001\000\001\000\104\254\000\000\210\130\001\000\002\000\020\000data\000\161\002\000'
 				head -c 160000 /dev/zero
 			} > "$w/in.wav"
-			"$ROOT/usr/bin/rubberband" -T 2 "$w/in.wav" "$w/out.wav"
+			"$ROOT/usr/bin/rubberband" --time 2 "$w/in.wav" "$w/out.wav"
 			test "$(wc -c < "$w/out.wav")" -gt 300000
 			rm -rf "$w"
 		]],
