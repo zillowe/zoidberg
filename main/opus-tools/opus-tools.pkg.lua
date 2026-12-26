@@ -10,10 +10,10 @@ local sha512 =
 
 -- Xiph.Org's command-line Opus tools, as Arch Linux builds them: opusenc
 -- (WAV, AIFF, FLAC and raw input, through @main/libopusenc), opusdec
--- (through @main/opusfile), opusinfo and opusrtp, which captures RTP
--- streams with libpcap (core/libpcap; Arch Linux's build does not find
--- it). Kdenlive and audiocd-kio (@main/kde/audiocd-kio) run opusenc to
--- write Opus files. With their manual pages.
+-- (through @main/opusfile) and opusinfo; upstream builds opusrtp, a
+-- debugging tool, but does not install it. Kdenlive and audiocd-kio
+-- (@main/kde/audiocd-kio) run opusenc to write Opus files. With their
+-- manual pages.
 
 metadata({
 	name = "opus-tools",
@@ -61,7 +61,6 @@ dependencies({
 					"zoi:@core/flac:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/libogg:dev",
-					"zoi:@core/libpcap",
 					"zoi:@core/make",
 					"zoi:@core/opus:dev",
 					"zoi:@core/pkgconf",
@@ -76,7 +75,6 @@ dependencies({
 			"zoi:@core/flac:libs",
 			"zoi:@core/glibc",
 			"zoi:@core/libogg",
-			"zoi:@core/libpcap",
 			"zoi:@core/opus",
 			"zoi:@main/libopusenc",
 			"zoi:@main/opusfile",
@@ -106,7 +104,7 @@ end
 
 function test()
 	-- Two seconds of a 48 kHz stereo tone (WAV) through opusenc, opusinfo
-	-- and opusdec, and opusrtp is built with libpcap.
+	-- and opusdec.
 	sh.run([[
 		w="$(mktemp -d "$PWD/opus-tools-test.XXXXXX")"
 		python3 -c '
@@ -121,7 +119,6 @@ with wave.open(sys.argv[1], "wb") as f:
 		"$ROOT/usr/bin/opusinfo" "$w/out.opus" | grep -q 'title=Zoi'
 		"$ROOT/usr/bin/opusdec" --quiet "$w/out.opus" "$w/back.wav"
 		test "$(stat -c %s "$w/back.wav")" -gt 300000
-		readelf -d "$ROOT/usr/bin/opusrtp" | grep -q 'NEEDED.*\[libpcap\.so'
 		test -f "$ROOT/usr/share/man/man1/opusenc.1"
 		rm -rf "$w"
 	]])
