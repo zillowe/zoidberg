@@ -19,7 +19,7 @@ metadata({
 	name = "shared-mime-info",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Freedesktop.org shared MIME info database",
 	website = "https://www.freedesktop.org/wiki/Specifications/shared-mime-info-spec/",
@@ -88,6 +88,18 @@ dependencies({
 			"zoi:@core/libxml2",
 		},
 	},
+})
+
+-- The global hook below rebuilds the database after a transaction, but --pure
+-- build environments run no global hooks: gdk-pixbuf, and so GTK's tests,
+-- recognised no image there. It comes with this package made.
+local rebuild = [[
+	PKGSYSTEM_ENABLE_FSYNC=0 /usr/bin/update-mime-database /usr/share/mime
+]]
+
+hooks({
+	post_install = { rebuild },
+	post_upgrade = { rebuild },
 })
 
 local src = "shared-mime-info-" .. version
