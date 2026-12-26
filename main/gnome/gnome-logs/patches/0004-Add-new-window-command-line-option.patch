@@ -9,6 +9,8 @@ window instead of opening another one.
 
 Open a new default journal in each new window, rather than reusing
 the journal from the existing window.
+
+[Zoi: adapted to patch 0003, which Arch Linux leaves to git's three-way merge]
 ---
  data/org.gnome.Logs.desktop.in |  5 +++++
  src/gl-application.c           | 35 ++++++++++++++++++++++++++++++----
@@ -55,7 +57,7 @@ index d7e7d88..7dbb3ba 100644
      gtk_window_present (GTK_WINDOW (window));
  }
  
-@@ -265,14 +270,25 @@ static void
+@@ -265,18 +270,29 @@ static void
  gl_application_activate (GApplication *application)
  {
      GlApplicationPrivate *priv;
@@ -71,7 +73,11 @@ index d7e7d88..7dbb3ba 100644
 +    }
 +
      priv->journal = gl_journal_new (NULL);
-     launch_window (application);
+ 
+     if (priv->journal)
+     {
+         launch_window (application);
+     }
  }
  
  static const GOptionEntry options[] =
