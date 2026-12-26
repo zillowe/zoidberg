@@ -969,11 +969,13 @@ fix	293	main/gnome/gtkmm-3.0/gtkmm-3.0.pkg.lua
 fix	294	main/gnome/gtkmm-4.0/gtkmm-4.0.pkg.lua
 fix	296	main/gnome/libshumate/libshumate.pkg.lua
 fix	305	main/libinput/libinput.pkg.lua
+fix	306	main/nvidia-settings/nvidia-settings.pkg.lua
 fix	312	main/cdrdao/cdrdao.pkg.lua
 fix	313	main/gnome/gsound/gsound.pkg.lua
 fix	32	core/tpm2-tss/tpm2-tss.pkg.lua
 fix	322	main/openconnect/openconnect.pkg.lua
 fix	324	main/gnome/gcr/gcr.pkg.lua
+fix	328	main/kde/qt5-declarative/qt5-declarative.pkg.lua
 fix	336	main/libnice/libnice.pkg.lua
 fix	34	core/umockdev/umockdev.pkg.lua
 fix	36	core/util-linux/util-linux.pkg.lua
