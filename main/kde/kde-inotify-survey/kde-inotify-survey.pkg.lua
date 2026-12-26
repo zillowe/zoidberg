@@ -114,6 +114,19 @@ dependencies({
 
 local src = "kde-inotify-survey-" .. version
 
+function prepare()
+	once.run("prepared", function()
+		-- The test's own process runs as root in the build.
+		sh.run(
+			[[
+			grep -qF 'QVERIFY(entries[0].uid > 0);' "$SRC/autotests/entriestest.cpp"
+			sed -i '/QVERIFY(entries\[0\]\.uid > 0);/d' "$SRC/autotests/entriestest.cpp"
+		]],
+			{ SRC = src }
+		)
+	end)
+end
+
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
