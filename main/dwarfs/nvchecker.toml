@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[dwarfs]
+source = "github"
+github = "mhx/dwarfs"
+use_latest_release = true
+prefix = "v"
