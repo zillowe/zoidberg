@@ -163,6 +163,7 @@ dependencies({
 					"zoi:@core/gzip",
 					"zoi:@core/sed",
 					"zoi:@extra/dotnet",
+					"zoi:@extra/dotnet:aspnet-targeting-pack",
 					-- generate-rules.sh
 					"zoi:@main/jq",
 				},
@@ -255,9 +256,10 @@ EOF
 		# The tests first: restoring them rewrites the shared projects'
 		# assets without the runtime identifier, which the programs'
 		# restore then adds back.
-		dotnet restore OpenTabletDriver.Tests
+		# (dotnet writes its errors to stdout, which prepare() does not show.)
+		dotnet restore OpenTabletDriver.Tests >&2
 		for p in OpenTabletDriver.Daemon OpenTabletDriver.Console OpenTabletDriver.UX.Gtk; do
-			dotnet restore "$p" --runtime "$RID"
+			dotnet restore "$p" --runtime "$RID" >&2
 		done
 	]==],
 		env
