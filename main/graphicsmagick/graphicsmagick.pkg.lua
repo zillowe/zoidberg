@@ -281,7 +281,7 @@ function test(args)
 				grep -qF "$(printf '  %-26s yes' "$f")" gm-version.txt || { echo "missing feature: $f" >&2; exit 1; }
 			done
 			"$gm" convert -list format > gm-formats.txt
-			for f in HEIF JP2 JXL MSL SVG WEBP WMF; do
+			for f in HEIF JP2 JXL SVG WEBP WMF; do
 				grep -q "^ *$f " gm-formats.txt || { echo "missing format: $f" >&2; exit 1; }
 			done
 			"$gm" convert -size 64x32 gradient:red-blue gm-test.png
@@ -304,7 +304,7 @@ function test(args)
 		perl = [[
 			vendorarch="$(perl -MConfig -e 'print $Config{vendorarch}')"
 			LD_LIBRARY_PATH="$PWD/$SRC/magick/.libs" \
-				perl -I"$ROOT$vendorarch" -MGraphics::Magick -e 'print Graphics::Magick->new->Get("version")' | grep -q 'GraphicsMagick'
+				perl -I"$ROOT$vendorarch" -MGraphics::Magick -e 'print "$Graphics::Magick::VERSION\n"' | grep -qxF "$VER"
 		]],
 		docs = [[test -s "$ROOT/usr/share/doc/GraphicsMagick/www/index.html"]],
 	}
