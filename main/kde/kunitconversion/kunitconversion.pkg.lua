@@ -24,7 +24,7 @@ metadata({
 	name = "kunitconversion",
 	repo = "main/kde",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Support for unit conversion",
 	website = "https://develop.kde.org/products/frameworks/",
@@ -89,8 +89,13 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
+					-- The Python bindings.
+					"zoi:@core/python",
+					"zoi:@core/python/build",
+					"zoi:@core/python/setuptools",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/ki18n:dev",
+					"zoi:@main/kde/pyside6:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
@@ -105,6 +110,9 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@main/kde/ki18n",
 					"zoi:@main/kde/qt6-base",
+				},
+				optional = {
+					"zoi:@main/kde/pyside6: Python bindings",
 				},
 			},
 			dev = {
@@ -128,9 +136,6 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
-			-- TODO: no Python bindings until pyside6 is published; then ON
-			-- again, with revision 3.
-			"-DBUILD_PYTHON_BINDINGS=OFF",
 			"-DBUILD_TESTING=ON",
 		})
 		cmake.build("build")
@@ -166,6 +171,10 @@ function test(args)
 			# The staged files.
 			test -e "$ROOT/usr/lib/libKF6UnitConversion.so.6"
 			readelf -d "$ROOT/usr/lib/libKF6UnitConversion.so.6" | grep -q 'libQt6Core\.so\.6'
+			# The Python module.
+			py="$(ls "$ROOT"/usr/lib/python3*/site-packages/KUnitConversion.*.so)"
+			readelf -d "$py" | grep -q 'libKF6UnitConversion\.so\.6'
+			readelf -d "$py" | grep -q 'libpyside6\.abi3\.so'
 			test ! -e "$ROOT/usr/include"
 		]],
 		dev = [[

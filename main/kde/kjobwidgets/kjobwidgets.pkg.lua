@@ -25,7 +25,7 @@ metadata({
 	name = "kjobwidgets",
 	repo = "main/kde",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Widgets for tracking KJob instances",
 	website = "https://develop.kde.org/products/frameworks/",
@@ -89,12 +89,17 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
+					-- The Python bindings.
+					"zoi:@core/python",
+					"zoi:@core/python/build",
+					"zoi:@core/python/setuptools",
 					-- for Qt's private/qtx11extras_p.h, which includes xcb.h
 					"zoi:@core/xorg/libxcb:dev",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kcoreaddons:dev",
 					"zoi:@main/kde/knotifications:dev",
 					"zoi:@main/kde/kwidgetsaddons:dev",
+					"zoi:@main/kde/pyside6:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
@@ -111,6 +116,9 @@ dependencies({
 					"zoi:@main/kde/knotifications",
 					"zoi:@main/kde/kwidgetsaddons",
 					"zoi:@main/kde/qt6-base",
+				},
+				optional = {
+					"zoi:@main/kde/pyside6: Python bindings",
 				},
 			},
 			dev = {
@@ -136,9 +144,6 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
-			-- TODO: no Python bindings until pyside6 is published; then ON
-			-- again, with revision 3.
-			"-DBUILD_PYTHON_BINDINGS=OFF",
 			"-DBUILD_TESTING=OFF",
 		})
 		cmake.build("build")
@@ -168,6 +173,10 @@ function test(args)
 		main = [[
 			test -e "$ROOT/usr/lib/libKF6JobWidgets.so.6"
 			readelf -d "$ROOT/usr/lib/libKF6JobWidgets.so.6" | grep -q 'libQt6Core\.so\.6'
+			# The Python module.
+			py="$(ls "$ROOT"/usr/lib/python3*/site-packages/KJobWidgets.*.so)"
+			readelf -d "$py" | grep -q 'libKF6JobWidgets\.so\.6'
+			readelf -d "$py" | grep -q 'libpyside6\.abi3\.so'
 			test ! -e "$ROOT/usr/include"
 		]],
 		dev = [[
