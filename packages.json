@@ -3475,7 +3475,11 @@
           "zoi:@core/mtools: cloud-localds --filesystem=vfat (mcopy)"
         ],
         "build": [],
-        "test": []
+        "test": [
+          "zoi:@core/cdrtools",
+          "zoi:@core/python",
+          "zoi:@core/qemu:img"
+        ]
       },
       "license": "GPL-3.0-only",
       "website": "https://github.com/canonical/cloud-utils",
@@ -21689,7 +21693,8 @@
               "zoi:@core/linux-api-headers",
               "zoi:@core/make",
               "zoi:@core/pkgconf",
-              "zoi:@core/zeromq"
+              "zoi:@core/zeromq",
+              "zoi:@main/openpgm:dev"
             ]
           }
         ],
@@ -61332,7 +61337,7 @@
       "sub_compat": {
         "compose": {
           "libs": [
-            "libappstream-compose.so.0"
+            "libappstream-compose.so.1"
           ],
           "hints": {
             "apt": "appstream-compose",
@@ -61788,9 +61793,7 @@
       ],
       "sub_bins": {
         "dev": [],
-        "main": [
-          "b25"
-        ]
+        "main": []
       },
       "platforms": [
         "linux-amd64"
@@ -64972,7 +64975,8 @@
               "zoi:@main/coin-or-coinutils:dev",
               "zoi:@main/coin-or-data-sample",
               "zoi:@main/coin-or-osi:dev",
-              "zoi:@main/nauty:dev"
+              "zoi:@main/nauty:dev",
+              "zoi:@main/suitesparse:dev"
             ]
           }
         ],
@@ -65049,7 +65053,8 @@
               "zoi:@main/coin-or-clp:dev",
               "zoi:@main/coin-or-coinutils:dev",
               "zoi:@main/coin-or-data-sample",
-              "zoi:@main/coin-or-osi:dev"
+              "zoi:@main/coin-or-osi:dev",
+              "zoi:@main/suitesparse:dev"
             ]
           }
         ],
@@ -65324,7 +65329,8 @@
               "zoi:@main/coin-or-clp:dev",
               "zoi:@main/coin-or-coinutils:dev",
               "zoi:@main/coin-or-data-sample",
-              "zoi:@main/coin-or-osi:dev"
+              "zoi:@main/coin-or-osi:dev",
+              "zoi:@main/suitesparse:dev"
             ]
           }
         ],
@@ -66276,7 +66282,8 @@
               "zoi:@core/systemd",
               "zoi:@main/criu:dev",
               "zoi:@main/go-md2man",
-              "zoi:@main/libblake3:dev"
+              "zoi:@main/libblake3:dev",
+              "zoi:@main/protobuf-c:dev"
             ]
           }
         ],
@@ -77970,8 +77977,7 @@
         "main": {
           "libs": [
             "libgnome-desktop-4.so.2",
-            "libgnome-bg-4.so.2",
-            "libgnome-rr-4.so.2"
+            "libgnome-bg-4.so.2"
           ],
           "hints": {
             "apt": "libgnome-desktop-4-2t64",
@@ -80718,7 +80724,6 @@
         "main": [
           "gtk4-broadwayd",
           "gtk4-builder-tool",
-          "gtk4-encode-symbolic-svg",
           "gtk4-image-tool",
           "gtk4-launch",
           "gtk4-path-tool",
@@ -83067,7 +83072,6 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/ffmpeg:libs",
           "zoi:@core/gcc:libgcc",
           "zoi:@core/gcc:libstdc++",
           "zoi:@core/giflib",
@@ -83104,7 +83108,6 @@
               "zoi:@core/asciidoc",
               "zoi:@core/bash-completion",
               "zoi:@core/docbook-xsl",
-              "zoi:@core/ffmpeg:dev",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/giflib:dev",
@@ -84760,8 +84763,7 @@
           "sysprof",
           "sysprof-agent",
           "sysprof-cat",
-          "sysprof-cli",
-          "sysprof-diff"
+          "sysprof-cli"
         ]
       },
       "platforms": [
@@ -84918,6 +84920,7 @@
         ],
         "test": [
           "zoi:@core/dbus",
+          "zoi:@core/man-db",
           "zoi:@main/python/dbus-python",
           "zoi:@main/python/pygobject"
         ]
@@ -89647,6 +89650,7 @@
               "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@core/python",
+              "zoi:@core/systemd",
               "zoi:@core/vala",
               "zoi:@core/wayland",
               "zoi:@core/wayland-protocols",
@@ -105698,7 +105702,7 @@
       "sub_bins": {
         "dev": [],
         "main": [
-          "kosmindoormap-app"
+          "kosmindoormap"
         ]
       },
       "platforms": [
@@ -128528,6 +128532,8 @@
               "zoi:@core/meson",
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/packaging",
               "zoi:@core/umockdev:dev",
               "zoi:@core/vala"
             ]
@@ -129241,7 +129247,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@main/libplist:python"
+        ]
       },
       "license": "LGPL-2.1-or-later AND GPL-2.0-or-later",
       "website": "https://libimobiledevice.org/",
@@ -139203,9 +139211,7 @@
         "text"
       ],
       "sub_bins": {
-        "dev": [
-          "m17n-config"
-        ],
+        "dev": [],
         "main": [
           "m17n-conv",
           "m17n-date",
@@ -141502,9 +141508,7 @@
               "zoi:@main/jbig2dec:dev",
               "zoi:@main/leptonica:dev",
               "zoi:@main/libglvnd",
-              "zoi:@main/tesseract:dev",
-              "zoi:@main/zint:dev",
-              "zoi:@main/zxing-cpp:dev"
+              "zoi:@main/tesseract:dev"
             ]
           }
         ],
@@ -145664,8 +145668,7 @@
       "bins": [
         "opusdec",
         "opusenc",
-        "opusinfo",
-        "opusrtp"
+        "opusinfo"
       ],
       "platforms": [
         "linux-amd64"

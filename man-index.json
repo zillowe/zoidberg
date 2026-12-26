@@ -85,6 +85,13 @@
         "main": []
       }
     },
+    "@core/alsa/sof-firmware": {
+      "version": "2026.09.2-1",
+      "subs": {
+        "ldc": [],
+        "main": []
+      }
+    },
     "@core/alsa/tools": {
       "version": "1.2.15-1",
       "subs": {
@@ -727,12 +734,15 @@
     "@core/brotli": {
       "version": "1.2.1-4",
       "subs": {
-        "main": [
-          "brotli.1",
+        "dev": [
           "constants.h.3",
           "decode.h.3",
           "encode.h.3",
           "types.h.3"
+        ],
+        "libs": [],
+        "main": [
+          "brotli.1"
         ],
         "python": []
       }
@@ -4156,6 +4166,7 @@
           "gtester-report.1",
           "gtester.1"
         ],
+        "docs": [],
         "main": [
           "gapplication.1",
           "gdbus.1",
@@ -6850,6 +6861,13 @@
         ]
       }
     },
+    "@core/ladspa": {
+      "version": "1.17-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/lame": {
       "version": "4.0-1",
       "subs": {
@@ -7538,6 +7556,14 @@
       "version": "1.8.0-3",
       "subs": {
         "": []
+      }
+    },
+    "@core/libbs2b": {
+      "version": "3.1.0-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "utils": []
       }
     },
     "@core/libbsd": {
@@ -8640,9 +8666,10 @@
       }
     },
     "@core/libgudev": {
-      "version": "238-1",
+      "version": "238-3",
       "subs": {
-        "": []
+        "docs": [],
+        "main": []
       }
     },
     "@core/libical": {
@@ -10460,6 +10487,13 @@
         ]
       }
     },
+    "@core/libplacebo": {
+      "version": "7.387.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@core/libpng": {
       "version": "1.6.59-1",
       "subs": {
@@ -10493,9 +10527,10 @@
       }
     },
     "@core/libqmi": {
-      "version": "1.38.0-1",
+      "version": "1.38.0-3",
       "subs": {
-        "": [
+        "docs": [],
+        "main": [
           "qmi-firmware-update.1",
           "qmi-network.1",
           "qmicli.1"
@@ -28512,7 +28547,7 @@
       }
     },
     "@core/pcsclite": {
-      "version": "2.5.5-1",
+      "version": "2.5.5-2",
       "subs": {
         "": [
           "pcsc-spy.1",
@@ -30283,6 +30318,21 @@
         ]
       }
     },
+    "@core/polkit": {
+      "version": "128-2",
+      "subs": {
+        "": [
+          "pkaction.1",
+          "pkcheck.1",
+          "pkexec.1",
+          "pkttyagent.1",
+          "polkit-agent-helper.8",
+          "polkit.8",
+          "polkitd.8",
+          "polkitd.conf.5"
+        ]
+      }
+    },
     "@core/popt": {
       "version": "1.19-2",
       "subs": {
@@ -31122,7 +31172,7 @@
       }
     },
     "@core/python/oauthlib": {
-      "version": "4.0.1-1",
+      "version": "4.0.1-2",
       "subs": {
         "": []
       }
@@ -32393,7 +32443,7 @@
       }
     },
     "@core/sbctl": {
-      "version": "0.18-1",
+      "version": "0.18-2",
       "subs": {
         "": [
           "sbctl.8",
@@ -32694,6 +32744,26 @@
       "version": "4.5.1-1",
       "subs": {
         "": []
+      }
+    },
+    "@core/swtpm": {
+      "version": "0.10.2-2",
+      "subs": {
+        "": [
+          "swtpm-create-tpmca.8",
+          "swtpm-localca.8",
+          "swtpm-localca.conf.5",
+          "swtpm-localca.options.5",
+          "swtpm.8",
+          "swtpm_bios.8",
+          "swtpm_cert.8",
+          "swtpm_cuse.8",
+          "swtpm_ioctl.8",
+          "swtpm_ioctls.3",
+          "swtpm_localca.8",
+          "swtpm_setup.8",
+          "swtpm_setup.conf.5"
+        ]
       }
     },
     "@core/syslinux": {
@@ -35600,7 +35670,7 @@
       }
     },
     "@core/tpm2-tss": {
-      "version": "4.2.3-1",
+      "version": "4.2.3-2",
       "subs": {
         "": [
           "Tss2_TctiLdr_Finalize.3",
@@ -35718,6 +35788,13 @@
       "subs": {
         "dev": [],
         "libs": [],
+        "main": []
+      }
+    },
+    "@core/umockdev": {
+      "version": "0.20.0-2",
+      "subs": {
+        "dev": [],
         "main": []
       }
     },
@@ -36199,7 +36276,7 @@
       }
     },
     "@core/wpa_supplicant": {
-      "version": "2.12.2-1",
+      "version": "2.12.2-3",
       "subs": {
         "": [
           "eapol_test.8",
@@ -40708,6 +40785,12 @@
         "targeting-pack": []
       }
     },
+    "@extra/equibop": {
+      "version": "3.3.6-2",
+      "subs": {
+        "": []
+      }
+    },
     "@extra/fastfetch": {
       "version": "2.72.0-2",
       "subs": {
@@ -40718,6 +40801,12 @@
     },
     "@extra/git-cliff": {
       "version": "2.14.2-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@extra/helium-browser": {
+      "version": "0.23.4.1-1",
       "subs": {
         "": []
       }
@@ -41011,6 +41100,14 @@
         "main": []
       }
     },
+    "@main/accountsservice": {
+      "version": "26.27.3-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/acct": {
       "version": "6.6.4-1",
       "subs": {
@@ -41237,6 +41334,15 @@
         ]
       }
     },
+    "@main/bolt": {
+      "version": "0.9.11-1",
+      "subs": {
+        "": [
+          "boltctl.1",
+          "boltd.8"
+        ]
+      }
+    },
     "@main/boost": {
       "version": "1.92.0-2",
       "subs": {
@@ -41325,6 +41431,20 @@
           "wordview.1",
           "xls2csv.1"
         ]
+      }
+    },
+    "@main/ccache": {
+      "version": "4.14.4-1",
+      "subs": {
+        "": [
+          "ccache.1"
+        ]
+      }
+    },
+    "@main/ccid": {
+      "version": "1.8.4-1",
+      "subs": {
+        "": []
       }
     },
     "@main/cdparanoia": {
@@ -41422,6 +41542,13 @@
     },
     "@main/coin-or-osi": {
       "version": "0.108.12-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/composefs": {
+      "version": "1.0.8-1",
       "subs": {
         "dev": [],
         "main": []
@@ -41554,6 +41681,20 @@
         ]
       }
     },
+    "@main/cronie": {
+      "version": "1.7.2-1",
+      "subs": {
+        "": [
+          "anacron.8",
+          "anacrontab.5",
+          "cron.8",
+          "crond.8",
+          "cronnext.1",
+          "crontab.1",
+          "crontab.5"
+        ]
+      }
+    },
     "@main/cups": {
       "version": "2.4.21-1",
       "subs": {
@@ -41616,6 +41757,12 @@
         ]
       }
     },
+    "@main/cups-pk-helper": {
+      "version": "0.2.7-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/dbus-c++": {
       "version": "0.9.0-1",
       "subs": {
@@ -41659,6 +41806,13 @@
           "desktop-file-validate.1",
           "update-desktop-database.1"
         ]
+      }
+    },
+    "@main/devil": {
+      "version": "1.8.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/directx-headers": {
@@ -41778,6 +41932,13 @@
         "": [
           "dvgrab.1"
         ]
+      }
+    },
+    "@main/ebook-tools": {
+      "version": "0.2.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/editorconfig-core-c": {
@@ -42284,6 +42445,22 @@
         "": []
       }
     },
+    "@main/freecell-solver": {
+      "version": "6.16.0-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "dbm-fc-solver.6",
+          "fc-solve-board_gen.6",
+          "fc-solve.6",
+          "freecell-solver-range-parallel-solve.6",
+          "gen-multiple-pysol-layouts.6",
+          "make_pysol_freecell_board.py.6",
+          "pi-make-microsoft-freecell-board.6",
+          "transpose-freecell-board.py.6"
+        ]
+      }
+    },
     "@main/freeglut": {
       "version": "3.8.0-1",
       "subs": {
@@ -42413,6 +42590,14 @@
         ]
       }
     },
+    "@main/fuse-overlayfs": {
+      "version": "1.18-1",
+      "subs": {
+        "": [
+          "fuse-overlayfs.1"
+        ]
+      }
+    },
     "@main/fwupd-efi": {
       "version": "1.9-1",
       "subs": {
@@ -42460,6 +42645,14 @@
         "": [
           "gengetopt.1"
         ]
+      }
+    },
+    "@main/gexiv2": {
+      "version": "0.16.2-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
       }
     },
     "@main/ghc": {
@@ -43236,6 +43429,18 @@
         "main": []
       }
     },
+    "@main/gnome/gnome-shell-extensions": {
+      "version": "51.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gnome/gnome-user-docs": {
+      "version": "51.2-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gnome/gnome-user-share": {
       "version": "48.3-1",
       "subs": {
@@ -43331,6 +43536,25 @@
         "": []
       }
     },
+    "@main/gnustep-base": {
+      "version": "1.32.0-1",
+      "subs": {
+        "": [
+          "HTMLLinker.1",
+          "autogsdoc.1",
+          "cvtenc.1",
+          "defaults.1",
+          "gdnc.1",
+          "gdomap.8",
+          "gspath.1",
+          "make_strings.1",
+          "pldes.1",
+          "plutil.1",
+          "sfparse.1",
+          "xmlparse.1"
+        ]
+      }
+    },
     "@main/gnustep-make": {
       "version": "2.9.4-1",
       "subs": {
@@ -43372,6 +43596,13 @@
       "version": "1.10.0-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@main/grammalecte": {
+      "version": "2.3.0-1",
+      "subs": {
+        "libreoffice": [],
         "main": []
       }
     },
@@ -43468,6 +43699,14 @@
         "dev": [],
         "main": [],
         "plugins": []
+      }
+    },
+    "@main/gsettings-desktop-schemas": {
+      "version": "51.0-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "system": []
       }
     },
     "@main/gsl": {
@@ -43623,6 +43862,13 @@
         "python": []
       }
     },
+    "@main/imhex": {
+      "version": "1.38.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/immer": {
       "version": "0.9.1-1",
       "subs": {
@@ -43715,6 +43961,47 @@
         "main": [
           "jbig2dec.1"
         ]
+      }
+    },
+    "@main/jdk-openjdk": {
+      "version": "25.0.5.1-2",
+      "subs": {
+        "doc": [],
+        "jdk": [
+          "jar-openjdk25.1",
+          "jarsigner-openjdk25.1",
+          "javac-openjdk25.1",
+          "javadoc-openjdk25.1",
+          "javap-openjdk25.1",
+          "jcmd-openjdk25.1",
+          "jconsole-openjdk25.1",
+          "jdb-openjdk25.1",
+          "jdeprscan-openjdk25.1",
+          "jdeps-openjdk25.1",
+          "jhsdb-openjdk25.1",
+          "jinfo-openjdk25.1",
+          "jlink-openjdk25.1",
+          "jmap-openjdk25.1",
+          "jmod-openjdk25.1",
+          "jnativescan-openjdk25.1",
+          "jpackage-openjdk25.1",
+          "jps-openjdk25.1",
+          "jshell-openjdk25.1",
+          "jstack-openjdk25.1",
+          "jstat-openjdk25.1",
+          "jstatd-openjdk25.1",
+          "serialver-openjdk25.1"
+        ],
+        "jre": [],
+        "main": [
+          "java-openjdk25.1",
+          "jfr-openjdk25.1",
+          "jrunscript-openjdk25.1",
+          "jwebserver-openjdk25.1",
+          "keytool-openjdk25.1",
+          "rmiregistry-openjdk25.1"
+        ],
+        "src": []
       }
     },
     "@main/jq": {
@@ -44114,8 +44401,26 @@
         "main": []
       }
     },
+    "@main/libavif": {
+      "version": "1.4.2-3",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "tools": [
+          "avifdec.1",
+          "avifenc.1"
+        ]
+      }
+    },
     "@main/libb2": {
       "version": "0.98.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libblake3": {
+      "version": "1.8.9-2",
       "subs": {
         "dev": [],
         "main": []
@@ -44146,6 +44451,13 @@
         "python": []
       }
     },
+    "@main/libcacard": {
+      "version": "2.8.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libcddb": {
       "version": "1.3.2-1",
       "subs": {
@@ -44173,6 +44485,14 @@
         "main": [
           "cd-paranoia.1"
         ]
+      }
+    },
+    "@main/libcdr": {
+      "version": "0.1.11-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
       }
     },
     "@main/libcec": {
@@ -44499,6 +44819,14 @@
         ]
       }
     },
+    "@main/libgsystemservice": {
+      "version": "0.3.0-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libhangul": {
       "version": "0.2.0-1",
       "subs": {
@@ -44776,6 +45104,14 @@
         ]
       }
     },
+    "@main/libmspub": {
+      "version": "0.1.6-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libmusicbrainz5": {
       "version": "5.1.0-1",
       "subs": {
@@ -44853,6 +45189,14 @@
         ]
       }
     },
+    "@main/libodfgen": {
+      "version": "0.1.9-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libolm": {
       "version": "3.2.16-1",
       "subs": {
@@ -44878,6 +45222,13 @@
     },
     "@main/libotf": {
       "version": "0.9.16-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/libpackagekit-glib": {
+      "version": "1.4.1-1",
       "subs": {
         "dev": [],
         "main": []
@@ -45262,6 +45613,16 @@
         "main": []
       }
     },
+    "@main/librsvg": {
+      "version": "2_2.63.4-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "rsvg-convert.1"
+        ]
+      }
+    },
     "@main/librsync": {
       "version": "1_2.3.4-1",
       "subs": {
@@ -45422,6 +45783,16 @@
         ]
       }
     },
+    "@main/libwacom": {
+      "version": "2.20.1-1",
+      "subs": {
+        "": [
+          "libwacom-list-devices.1",
+          "libwacom-list-local-devices.1",
+          "libwacom-show-stylus.1"
+        ]
+      }
+    },
     "@main/libwmf": {
       "version": "0.2.17-1",
       "subs": {
@@ -45431,6 +45802,14 @@
     },
     "@main/libwpd": {
       "version": "0.10.3-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/libwpg": {
+      "version": "0.3.5-1",
       "subs": {
         "dev": [],
         "docs": [],
@@ -46188,6 +46567,12 @@
         "": []
       }
     },
+    "@main/mypaint-brushes": {
+      "version": "2.0.2-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/mythes": {
       "version": "1.2.7-1",
       "subs": {
@@ -46885,6 +47270,16 @@
         ]
       }
     },
+    "@main/opus-tools": {
+      "version": "0.2-1",
+      "subs": {
+        "": [
+          "opusdec.1",
+          "opusenc.1",
+          "opusinfo.1"
+        ]
+      }
+    },
     "@main/opusfile": {
       "version": "0.12-1",
       "subs": {
@@ -46946,6 +47341,22 @@
           "par2repair.1",
           "par2verify.1"
         ]
+      }
+    },
+    "@main/parlex-desktop": {
+      "version": "2026.12-2",
+      "subs": {
+        "gnome": [],
+        "gnome-live": [],
+        "main": [],
+        "plasma": [],
+        "plasma-live": []
+      }
+    },
+    "@main/parlex-grub-theme": {
+      "version": "2026.12-1",
+      "subs": {
+        "": []
       }
     },
     "@main/pass": {
@@ -47195,6 +47606,13 @@
       "version": "0.4.12-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/portaudio": {
+      "version": "19.7.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/potrace": {
@@ -47536,6 +47954,12 @@
         "": []
       }
     },
+    "@main/python/pillow": {
+      "version": "13.0.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/pkgconfig": {
       "version": "1.6.0-1",
       "subs": {
@@ -47556,6 +47980,12 @@
     },
     "@main/python/proton-vpn-local-agent": {
       "version": "1.6.3-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/pyaudio": {
+      "version": "0.2.14-1",
       "subs": {
         "": []
       }
@@ -47785,6 +48215,12 @@
         "": []
       }
     },
+    "@main/python/sphinxygen": {
+      "version": "1.0.12-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/srt": {
       "version": "3.5.3-1",
       "subs": {
@@ -47965,6 +48401,14 @@
         "": []
       }
     },
+    "@main/rtkit": {
+      "version": "0.14-1",
+      "subs": {
+        "": [
+          "rtkitctl.8"
+        ]
+      }
+    },
     "@main/rtmpdump": {
       "version": "2.6-1",
       "subs": {
@@ -47973,6 +48417,21 @@
           "librtmp.3",
           "rtmpdump.1",
           "rtmpgw.8"
+        ]
+      }
+    },
+    "@main/ruff": {
+      "version": "0.17.8-1",
+      "subs": {
+        "main": [],
+        "python": []
+      }
+    },
+    "@main/run-parts": {
+      "version": "5.23.2-1",
+      "subs": {
+        "": [
+          "run-parts.8"
         ]
       }
     },
@@ -48092,6 +48551,16 @@
         ]
       }
     },
+    "@main/serd": {
+      "version": "0.32.10-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "serdi.1"
+        ]
+      }
+    },
     "@main/shader-slang": {
       "version": "2026.22.1-1",
       "subs": {
@@ -48152,6 +48621,16 @@
         "": [
           "socat.1",
           "socat1.1"
+        ]
+      }
+    },
+    "@main/sord": {
+      "version": "0.16.22-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "sord_validate.1",
+          "sordi.1"
         ]
       }
     },
@@ -48271,11 +48750,27 @@
         ]
       }
     },
+    "@main/sshfs": {
+      "version": "3.7.7-1",
+      "subs": {
+        "": [
+          "sshfs.1"
+        ]
+      }
+    },
     "@main/sshpass": {
       "version": "1.10-1",
       "subs": {
         "": [
           "sshpass.1"
+        ]
+      }
+    },
+    "@main/sstp-client": {
+      "version": "1.0.21-1",
+      "subs": {
+        "": [
+          "sstpc.8"
         ]
       }
     },
@@ -48460,6 +48955,39 @@
         ]
       }
     },
+    "@main/tuned": {
+      "version": "2.29.0-2",
+      "subs": {
+        "gui": [
+          "tuned-gui.8"
+        ],
+        "main": [
+          "diskdevstat.8",
+          "netdevstat.8",
+          "scomes.8",
+          "tuned-adm.8",
+          "tuned-main.conf.5",
+          "tuned-profiles-atomic.7",
+          "tuned-profiles-compat.7",
+          "tuned-profiles-cpu-partitioning.7",
+          "tuned-profiles-mssql.7",
+          "tuned-profiles-nfv-guest.7",
+          "tuned-profiles-nfv-host.7",
+          "tuned-profiles-openshift.7",
+          "tuned-profiles-oracle.7",
+          "tuned-profiles-postgresql.7",
+          "tuned-profiles-realtime.7",
+          "tuned-profiles-sap-hana.7",
+          "tuned-profiles-sap.7",
+          "tuned-profiles-spectrumscale-ece.7",
+          "tuned-profiles.7",
+          "tuned.8",
+          "tuned.conf.5",
+          "varnetload.8"
+        ],
+        "ppd": []
+      }
+    },
     "@main/typescript": {
       "version": "7.1.2-1",
       "subs": {
@@ -48472,6 +49000,15 @@
         "": [
           "ufw-framework.8",
           "ufw.8"
+        ]
+      }
+    },
+    "@main/unarchiver": {
+      "version": "1.10.8-1",
+      "subs": {
+        "": [
+          "lsar.1",
+          "unar.1"
         ]
       }
     },
@@ -48563,6 +49100,19 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/usbguard": {
+      "version": "1.1.4-2",
+      "subs": {
+        "dev": [],
+        "main": [
+          "usbguard-daemon.8",
+          "usbguard-daemon.conf.5",
+          "usbguard-dbus.8",
+          "usbguard-rules.conf.5",
+          "usbguard.1"
+        ]
       }
     },
     "@main/usbredir": {
@@ -48677,6 +49227,12 @@
         "": []
       }
     },
+    "@main/wasi-libc++": {
+      "version": "23.1.8-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/wasi-libc++abi": {
       "version": "23.1.8-1",
       "subs": {
@@ -48777,6 +49333,14 @@
       "version": "2.1-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/wsdd": {
+      "version": "0.9-2",
+      "subs": {
+        "": [
+          "wsdd.8"
+        ]
       }
     },
     "@main/xapian-core": {
@@ -49196,7 +49760,7 @@
       }
     },
     "@zillowe/mkparlex": {
-      "version": "2026.12.18-1",
+      "version": "2026.12.18-2",
       "subs": {
         "": []
       }
