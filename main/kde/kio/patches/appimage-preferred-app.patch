@@ -1,0 +1,24 @@
+Open AppImages in the application registered for application/vnd.appimage.
+The type is a kind of application/x-executable, so KIO offered to run them
+without looking at the association.
+
+--- a/src/gui/openurljob.cpp
++++ b/src/gui/openurljob.cpp
+@@ -622,6 +622,17 @@
+         return;
+     }
+ 
++    // AppImages: open them in the application that registered for them, if there is one.
++    // Remote ones are still refused below. mimeTypes() leaves out inherited types, so other
++    // handlers of executables do not count.
++    if (mimeType.name() == QLatin1String("application/vnd.appimage") && m_url.isLocalFile()) {
++        const KService::Ptr service = KApplicationTrader::preferredService(mimeType.name());
++        if (service && service->mimeTypes().contains(mimeType.name())) {
++            openInPreferredApp();
++            return;
++        }
++    }
++
+     // Binaries (e.g. /usr/bin/{konsole,ls}) and .exe files
+     if (isBinary(mimeType)) {
+         handleBinaries(mimeType);
