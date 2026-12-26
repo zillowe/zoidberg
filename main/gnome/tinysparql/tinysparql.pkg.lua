@@ -141,6 +141,8 @@ dependencies({
 	test = {
 		required = {
 			"zoi:@core/dbus",
+			-- "tinysparql help" opens the manual pages.
+			"zoi:@core/man-db",
 			-- The functional tests are Python scripts on PyGObject.
 			"zoi:@main/python/dbus-python",
 			"zoi:@main/python/pygobject",
