@@ -110,7 +110,16 @@ function test()
 	-- Upstream's tests on a private session bus (as Arch Linux's check()),
 	-- then the staged module: it imports with the Atspi typelib and knows
 	-- the AT-SPI roles and states.
-	sh.run([[dbus-run-session -- meson test -C build --print-errorlogs]])
+	-- The accessibility bus wants compiled settings schemas, which come from
+	-- an install hook that does not run here.
+	sh.run([[
+		install -d test-schemas
+		glib-compile-schemas --targetdir=test-schemas /usr/share/glib-2.0/schemas
+		install -d -m700 test-run
+		env -u NO_AT_BRIDGE GSETTINGS_BACKEND=memory GSETTINGS_SCHEMA_DIR="$PWD/test-schemas" \
+			XDG_RUNTIME_DIR="$PWD/test-run" \
+			dbus-run-session -- meson test -C build --print-errorlogs
+	]])
 	sh.run([=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		PYTHONPATH="$site" python3 - <<'PY'
