@@ -89866,6 +89866,7 @@
               "zoi:@main/gnome/libadwaita:dev",
               "zoi:@main/ibus:dev",
               "zoi:@main/libchewing:dev",
+              "zoi:@main/ibus",
               "zoi:@main/xorg/xvfb"
             ]
           }
@@ -98628,6 +98629,7 @@
               "zoi:@core/gcc",
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libxcb:dev",
               "zoi:@main/kde/extra-cmake-modules",
               "zoi:@main/kde/qt6-base:dev",
               "zoi:@main/kde/qt6-tools:dev"
@@ -98704,6 +98706,7 @@
               "zoi:@core/ninja",
               "zoi:@core/nlohmann-json",
               "zoi:@core/spdlog",
+              "zoi:@core/xorg/libxcb:dev",
               "zoi:@main/kde/qt6-base:dev",
               "zoi:@main/kde/qt6-declarative:dev",
               "zoi:@main/kde/qt6-tools:dev"
@@ -101366,6 +101369,7 @@
               "zoi:@core/gcc",
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libxcb:dev",
               "zoi:@main/kde/extra-cmake-modules",
               "zoi:@main/kde/qt6-base:dev",
               "zoi:@main/kde/qt6-tools:dev"
@@ -101784,7 +101788,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@main/iso-codes"
+        ]
       },
       "license": "BSD-3-Clause AND CC0-1.0 AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-3.0-only AND ODbL-1.0",
       "website": "https://develop.kde.org/products/frameworks/",
@@ -102090,6 +102096,7 @@
             "packages": [
               "zoi:@core/cmake",
               "zoi:@core/gcc",
+              "zoi:@core/gtest:dev",
               "zoi:@core/ninja",
               "zoi:@core/xorg/libx11:dev",
               "zoi:@main/kde/kcolorpicker:dev",
@@ -103368,6 +103375,7 @@
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/setuptools",
+              "zoi:@core/xorg/libxcb:dev",
               "zoi:@main/kde/extra-cmake-modules",
               "zoi:@main/kde/kcoreaddons:dev",
               "zoi:@main/kde/knotifications:dev",
@@ -109911,6 +109919,7 @@
               "zoi:@core/xorg/libxcb:dev",
               "zoi:@core/xorg/libxfixes:dev",
               "zoi:@core/xorg/xcb-util-keysyms:dev",
+              "zoi:@core/xorg/xcb-util-wm:dev",
               "zoi:@main/kde/extra-cmake-modules",
               "zoi:@main/kde/plasma-wayland-protocols",
               "zoi:@main/kde/qt6-base:dev",
@@ -118324,6 +118333,7 @@
               "zoi:@core/vulkan-headers",
               "zoi:@core/wayland",
               "zoi:@core/xorg/libxcomposite:dev",
+              "zoi:@core/xorg/libxext:dev",
               "zoi:@main/kde/qt5-base:dev",
               "zoi:@main/kde/qt5-declarative:dev",
               "zoi:@main/libglvnd",
@@ -119740,6 +119750,7 @@
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
               "zoi:@core/vulkan-headers",
+              "zoi:@core/xorg/libx11:dev",
               "zoi:@core/zlib",
               "zoi:@main/assimp:dev",
               "zoi:@main/kde/qt6-base:dev",
@@ -120762,6 +120773,7 @@
               "zoi:@core/pkgconf",
               "zoi:@core/vulkan-headers",
               "zoi:@core/wayland",
+              "zoi:@core/xorg/libx11:dev",
               "zoi:@main/kde/qt6-base:dev",
               "zoi:@main/kde/qt6-declarative:dev",
               "zoi:@main/kde/qt6-svg:dev",
@@ -122080,6 +122092,7 @@
               "zoi:@core/cmake",
               "zoi:@core/gcc",
               "zoi:@core/ninja",
+              "zoi:@core/patch",
               "zoi:@core/perl",
               "zoi:@core/pkgconf",
               "zoi:@core/python",

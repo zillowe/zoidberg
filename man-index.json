@@ -7838,6 +7838,13 @@
         "main": []
       }
     },
+    "@core/libcanberra": {
+      "version": "0.30-3",
+      "subs": {
+        "gtk3": [],
+        "main": []
+      }
+    },
     "@core/libcap": {
       "version": "2.78-5",
       "subs": {
@@ -10655,9 +10662,10 @@
       }
     },
     "@core/libsecret": {
-      "version": "0.21.8.2-2",
+      "version": "0.21.8.2-5",
       "subs": {
-        "": [
+        "docs": [],
+        "main": [
           "secret-tool.1"
         ]
       }
@@ -20297,9 +20305,11 @@
       }
     },
     "@core/open-vm-tools": {
-      "version": "13.1.10-1",
+      "version": "13.1.10-4",
       "subs": {
-        "": []
+        "desktop": [],
+        "docs": [],
+        "main": []
       }
     },
     "@core/openapv": {
@@ -35160,12 +35170,15 @@
       }
     },
     "@core/testdisk": {
-      "version": "7.2-1",
+      "version": "7.2-4",
       "subs": {
-        "": [
+        "main": [
           "fidentify.8",
           "photorec.8",
           "testdisk.8"
+        ],
+        "qphotorec": [
+          "qphotorec.8"
         ]
       }
     },
@@ -36226,6 +36239,33 @@
           "zramctl.8"
         ],
         "python": []
+      }
+    },
+    "@core/v4l-utils": {
+      "version": "1.32.0-2",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "qt": [
+          "qv4l2.1",
+          "qvidcap.1"
+        ],
+        "utils": [
+          "cec-compliance.1",
+          "cec-ctl.1",
+          "cec-follower.1",
+          "dvb-fe-tool.1",
+          "dvb-format-convert.1",
+          "dvbv5-scan.1",
+          "dvbv5-zap.1",
+          "edid-decode.1",
+          "ir-ctl.1",
+          "ir-keytable.1",
+          "rc_keymap.5",
+          "v4l2-compliance.1",
+          "v4l2-ctl.1",
+          "v4l2-tracer.1"
+        ]
       }
     },
     "@core/vala": {
@@ -41152,6 +41192,14 @@
         "main": []
       }
     },
+    "@extra/virtualbox": {
+      "version": "7.2.24-1",
+      "subs": {
+        "ext-vnc": [],
+        "main": [],
+        "sdk": []
+      }
+    },
     "@extra/virtualbox-guest-utils": {
       "version": "7.2.24-1",
       "subs": {
@@ -42672,6 +42720,15 @@
         "": []
       }
     },
+    "@main/fcitx5-gtk": {
+      "version": "5.1.8-1",
+      "subs": {
+        "dev": [],
+        "gtk3": [],
+        "gtk4": [],
+        "main": []
+      }
+    },
     "@main/fcitx5-hangul": {
       "version": "5.1.11-1",
       "subs": {
@@ -42711,6 +42768,12 @@
         "": [
           "fd.1"
         ]
+      }
+    },
+    "@main/firefox": {
+      "version": "162.0.1-4",
+      "subs": {
+        "": []
       }
     },
     "@main/fish": {
@@ -43945,6 +44008,25 @@
         "main": []
       }
     },
+    "@main/gnome/colord-gtk": {
+      "version": "0.3.1-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "gtk3": [
+          "cd-convert.1"
+        ],
+        "main": []
+      }
+    },
+    "@main/gnome/gcr": {
+      "version": "3.41.2-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gnome/gcr-4": {
       "version": "4.4.1-1",
       "subs": {
@@ -44016,6 +44098,16 @@
         "main": []
       }
     },
+    "@main/gnome/gnome-keyring": {
+      "version": "51.1-1",
+      "subs": {
+        "": [
+          "gnome-keyring-3.1",
+          "gnome-keyring-daemon.1",
+          "gnome-keyring.1"
+        ]
+      }
+    },
     "@main/gnome/gnome-menus": {
       "version": "3.38.1-1",
       "subs": {
@@ -44068,6 +44160,16 @@
           "grilo-test-ui-0.3.1",
           "grl-inspect-0.3.1",
           "grl-launch-0.3.1"
+        ]
+      }
+    },
+    "@main/gnome/gsound": {
+      "version": "1.0.3-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "gsound-play.1"
         ]
       }
     },
@@ -44125,6 +44227,50 @@
         "update-icon-cache": [
           "gtk-update-icon-cache.1",
           "gtk4-update-icon-cache.1"
+        ]
+      }
+    },
+    "@main/gnome/gtkmm-3.0": {
+      "version": "3.24.11-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/gtkmm-4.0": {
+      "version": "4.24.0-3",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/gtksourceview5": {
+      "version": "5.22.1-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/gvim": {
+      "version": "9.2.1531-1",
+      "subs": {
+        "": [
+          "eview.1",
+          "evim.1",
+          "gview.1",
+          "gvim.1",
+          "gvimdiff.1",
+          "rgview.1",
+          "rgvim.1",
+          "rview.1",
+          "rvim.1",
+          "vim.1",
+          "vimdiff.1",
+          "vimtutor.1",
+          "xxd.1"
         ]
       }
     },
@@ -44195,6 +44341,16 @@
         "main": []
       }
     },
+    "@main/gnome/libnma": {
+      "version": "1.10.6-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "gtk3": [],
+        "gtk4": [],
+        "main": []
+      }
+    },
     "@main/gnome/libshumate": {
       "version": "1.7.1-2",
       "subs": {
@@ -44213,6 +44369,14 @@
     },
     "@main/gnome/libsigc-3.0": {
       "version": "3.8.1-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/libspelling": {
+      "version": "0.4.11-1",
       "subs": {
         "dev": [],
         "docs": [],
@@ -44385,6 +44549,48 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/gpsd": {
+      "version": "3.28-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "cgps.1",
+          "gegps.1",
+          "gps.1",
+          "gps2udp.1",
+          "gpscat.1",
+          "gpscsv.1",
+          "gpsctl.1",
+          "gpsd.8",
+          "gpsd_json.5",
+          "gpsdctl.8",
+          "gpsdebuginfo.1",
+          "gpsdecode.1",
+          "gpsfake.1",
+          "gpsinit.8",
+          "gpslogntp.1",
+          "gpsmon.1",
+          "gpspipe.1",
+          "gpsplot.1",
+          "gpsprof.1",
+          "gpsrinex.1",
+          "gpssnmp.1",
+          "gpssubframe.1",
+          "gpxlogger.1",
+          "lcdgps.1",
+          "libQgpsmm.3",
+          "libgps.3",
+          "libgpsmm.3",
+          "ntpshmmon.1",
+          "ppscheck.8",
+          "ubxtool.1",
+          "xgps.1",
+          "xgpsspeed.1",
+          "zerk.1"
+        ],
+        "qt": []
       }
     },
     "@main/grammalecte": {
@@ -44601,6 +44807,18 @@
         "main": []
       }
     },
+    "@main/gutenprint": {
+      "version": "5.3.5-1",
+      "subs": {
+        "main": [
+          "cups-calibrate.8",
+          "cups-genppd.8",
+          "cups-genppdupdate.8",
+          "escputil.1"
+        ],
+        "ppds": []
+      }
+    },
     "@main/hidapi": {
       "version": "0.15.0-1",
       "subs": {
@@ -44703,10 +44921,44 @@
         "main": []
       }
     },
+    "@main/ibus-hangul": {
+      "version": "1.5.5-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/ibus-libpinyin": {
       "version": "1.16.6-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/ibus-table": {
+      "version": "1.19.1-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "ibus-table-createdb.1"
+        ]
+      }
+    },
+    "@main/ibus-table-chinese": {
+      "version": "1.8.15-1",
+      "subs": {
+        "array": [],
+        "cangjie": [],
+        "cantonese": [],
+        "cantonyale": [],
+        "easy": [],
+        "erbi": [],
+        "main": [],
+        "quick": [],
+        "scj": [],
+        "stroke5": [],
+        "wu": [],
+        "wubi-haifeng": [],
+        "wubi-jidian": [],
+        "yong": []
       }
     },
     "@main/iio-sensor-proxy": {
@@ -45133,6 +45385,56 @@
         "main": []
       }
     },
+    "@main/kde/attica": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/bluez-qt": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/breeze-icons": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/breeze-plymouth": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/cmake-gui": {
+      "version": "4.5.1-1",
+      "subs": {
+        "": [
+          "cmake-gui.1"
+        ]
+      }
+    },
+    "@main/kde/cxx-rust-cssparser": {
+      "version": "1.1.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/doxywizard": {
+      "version": "1.18.0-1",
+      "subs": {
+        "": [
+          "doxywizard.1"
+        ]
+      }
+    },
     "@main/kde/extra-cmake-modules": {
       "version": "6.33.0-1",
       "subs": {
@@ -45147,8 +45449,50 @@
         ]
       }
     },
+    "@main/kde/karchive": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kcodecs": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kcolorpicker": {
       "version": "0.3.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kdbusaddons": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kdegraphics-mobipocket": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kdiagram": {
+      "version": "3.0.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kdnssd": {
+      "version": "6.33.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -45168,8 +45512,169 @@
         "main": []
       }
     },
+    "@main/kde/kdsoap-ws-discovery-client": {
+      "version": "0.4.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kglobalaccel": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kholidays": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/ki18n": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kidletime": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kirigami": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kitemmodels": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kitemviews": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kmime": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kpkpass": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kplotting": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kquickcharts": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/ktexttemplate": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kuserfeedback": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kwayland": {
+      "version": "6.8.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kwindowsystem": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/layer-shell-qt": {
+      "version": "6.8.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/libaccounts-qt": {
       "version": "1.17-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/libkdcraw": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/libkexiv2": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/libkscreen": {
+      "version": "6.8.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/libqaccessibilityclient": {
+      "version": "0.6.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/modemmanager-qt": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/networkmanager-qt": {
+      "version": "6.33.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -45181,10 +45686,31 @@
         "": []
       }
     },
+    "@main/kde/oxygen-icons": {
+      "version": "6.33.0-1",
+      "subs": {
+        "main": [],
+        "svg": []
+      }
+    },
     "@main/kde/oxygen-sounds": {
       "version": "6.8.4-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/kde/packagekit-qt6": {
+      "version": "1.1.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/phonon": {
+      "version": "4.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/kde/plasma-wayland-protocols": {
@@ -45213,6 +45739,24 @@
         "main": []
       }
     },
+    "@main/kde/qca-qt6": {
+      "version": "2.3.12-2",
+      "subs": {
+        "botan": [],
+        "dev": [],
+        "main": [
+          "qcatool-qt6.1"
+        ],
+        "pkcs11": []
+      }
+    },
+    "@main/kde/qcoro": {
+      "version": "0.13.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt5-base": {
       "version": "5.15.18-2",
       "subs": {
@@ -45226,6 +45770,20 @@
         "tds": []
       }
     },
+    "@main/kde/qt5-declarative": {
+      "version": "5.15.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt5-quickcontrols2": {
+      "version": "5.15.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt5-svg": {
       "version": "5.15.18-1",
       "subs": {
@@ -45233,8 +45791,35 @@
         "main": []
       }
     },
+    "@main/kde/qt5-tools": {
+      "version": "5.15.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt5-translations": {
+      "version": "5.15.18-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/qt5-x11extras": {
       "version": "5.15.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-3d": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-5compat": {
+      "version": "6.12.1-1",
       "subs": {
         "dev": [],
         "main": []
@@ -45253,7 +45838,35 @@
         "xcb-private-headers": []
       }
     },
+    "@main/kde/qt6-charts": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt6-connectivity": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-datavis3d": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-declarative": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-httpserver": {
       "version": "6.12.1-1",
       "subs": {
         "dev": [],
@@ -45266,7 +45879,62 @@
         "": []
       }
     },
+    "@main/kde/qt6-languageserver": {
+      "version": "6.12.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/qt6-location": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-lottie": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt6-networkauth": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-positioning": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-quicktimeline": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-remoteobjects": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-scxml": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-sensors": {
       "version": "6.12.1-1",
       "subs": {
         "dev": [],
@@ -45296,6 +45964,96 @@
     },
     "@main/kde/qt6-svg": {
       "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-tools": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-translations": {
+      "version": "6.12.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/qt6-webchannel": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6-websockets": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qtkeychain-qt6": {
+      "version": "0.18.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/quazip": {
+      "version": "1.7.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/signon-plugin-oauth2": {
+      "version": "0.25+fab6988-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/signond": {
+      "version": "8.61+c8ad982-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/solid": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/sonnet": {
+      "version": "6.33.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/syndication": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/syntax-highlighting": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/threadweaver": {
+      "version": "6.33.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -46679,6 +47437,18 @@
         "python": []
       }
     },
+    "@main/libportal": {
+      "version": "0.11.0-3",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "gtk3": [],
+        "gtk4": [],
+        "main": [],
+        "qt5": [],
+        "qt6": []
+      }
+    },
     "@main/libproxy": {
       "version": "0.5.12-1",
       "subs": {
@@ -47025,7 +47795,7 @@
       }
     },
     "@main/librsvg": {
-      "version": "2_2.63.4-2",
+      "version": "2_2.63.4-3",
       "subs": {
         "dev": [],
         "docs": [],
@@ -48447,6 +49217,78 @@
         ]
       }
     },
+    "@main/networkmanager-fortisslvpn": {
+      "version": "1.4.0-1",
+      "subs": {
+        "gnome": [],
+        "main": []
+      }
+    },
+    "@main/networkmanager-iodine": {
+      "version": "1.4.0-1",
+      "subs": {
+        "gnome": [],
+        "main": []
+      }
+    },
+    "@main/networkmanager-l2tp": {
+      "version": "1.52.6-1",
+      "subs": {
+        "gnome": [],
+        "main": []
+      }
+    },
+    "@main/networkmanager-libreswan": {
+      "version": "1.2.31-1",
+      "subs": {
+        "gnome": [
+          "nm-settings-libreswan.5"
+        ],
+        "main": []
+      }
+    },
+    "@main/networkmanager-openvpn": {
+      "version": "1.12.5-1",
+      "subs": {
+        "gnome": [],
+        "main": []
+      }
+    },
+    "@main/networkmanager-pptp": {
+      "version": "1.2.12-1",
+      "subs": {
+        "gnome": [],
+        "main": []
+      }
+    },
+    "@main/networkmanager-ssh": {
+      "version": "1.4.6-1",
+      "subs": {
+        "gnome": [],
+        "main": []
+      }
+    },
+    "@main/networkmanager-sstp": {
+      "version": "1.3.3-1",
+      "subs": {
+        "gnome": [],
+        "main": []
+      }
+    },
+    "@main/networkmanager-strongswan": {
+      "version": "1.6.6-1",
+      "subs": {
+        "gnome": [],
+        "main": []
+      }
+    },
+    "@main/networkmanager-vpnc": {
+      "version": "1.4.0-1",
+      "subs": {
+        "gnome": [],
+        "main": []
+      }
+    },
     "@main/nss-mdns": {
       "version": "0.15.1-1",
       "subs": {
@@ -48466,6 +49308,16 @@
         "dev": [],
         "main": [
           "nuspell.1"
+        ]
+      }
+    },
+    "@main/nvidia-settings": {
+      "version": "620.85.02-1",
+      "subs": {
+        "dev": [],
+        "libxnvctrl": [],
+        "main": [
+          "nvidia-settings.1"
         ]
       }
     },
@@ -48658,6 +49510,15 @@
         "ofx": [],
         "python": [],
         "tools": []
+      }
+    },
+    "@main/openconnect": {
+      "version": "9.21-2",
+      "subs": {
+        "dev": [],
+        "main": [
+          "openconnect.8"
+        ]
       }
     },
     "@main/openexr": {
@@ -48972,6 +49833,12 @@
         "": []
       }
     },
+    "@main/parlex-plymouth-theme": {
+      "version": "2026.12-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/pass": {
       "version": "1.7.4-2",
       "subs": {
@@ -49240,6 +50107,19 @@
         "main": []
       }
     },
+    "@main/plymouth": {
+      "version": "26.134.222-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "plymouth-set-default-theme.1",
+          "plymouth.1",
+          "plymouth.8",
+          "plymouthd.8"
+        ],
+        "x11": []
+      }
+    },
     "@main/pnpm": {
       "version": "12.29.0-1",
       "subs": {
@@ -49282,6 +50162,17 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/projectm": {
+      "version": "3.1.12-1",
+      "subs": {
+        "dev": [],
+        "main": [],
+        "pulseaudio": [
+          "projectM-pulseaudio.1"
+        ],
+        "sdl": []
       }
     },
     "@main/protobuf": {
