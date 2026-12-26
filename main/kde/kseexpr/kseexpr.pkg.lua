@@ -161,7 +161,8 @@ function test(args)
 			readelf -d "$ROOT/usr/lib/libKSeExprUI.so.6" | grep -q 'libKF6I18n'
 			test ! -e "$ROOT/usr/include"
 		]],
-		-- A program built with the staged headers evaluates an expression.
+		-- A program built with the staged headers evaluates an expression
+		-- (with the build tree's library: the staged one is in main).
 		dev = [[
 			test -f "$ROOT/usr/include/KSeExpr/Expression.h"
 			test -f "$ROOT/usr/lib/cmake/KSeExpr/kseexpr-config.cmake"
@@ -176,8 +177,9 @@ int main()
 }
 CPP
 			g++ -std=c++17 -I"$ROOT/usr/include" kseexpr-test.cpp -o kseexpr-test \
-				-L"$ROOT/usr/lib" -lKSeExpr
-			LD_LIBRARY_PATH="$ROOT/usr/lib" ./kseexpr-test
+				-L"$PWD/build/src/KSeExpr" -lKSeExpr
+			LD_LIBRARY_PATH="$PWD/build/src/KSeExpr" ./kseexpr-test
+			test -L "$ROOT/usr/lib/libKSeExpr.so"
 		]],
 	}
 	if checks[sub] then
