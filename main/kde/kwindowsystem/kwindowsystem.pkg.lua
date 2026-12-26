@@ -94,6 +94,7 @@ dependencies({
 					"zoi:@core/xorg/libxcb:dev",
 					"zoi:@core/xorg/libxfixes:dev",
 					"zoi:@core/xorg/xcb-util-keysyms:dev",
+					"zoi:@core/xorg/xcb-util-wm:dev",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/plasma-wayland-protocols",
 					"zoi:@main/kde/qt6-base:dev",
