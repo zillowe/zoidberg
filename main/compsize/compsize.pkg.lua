@@ -62,6 +62,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/linux-api-headers",
 					"zoi:@core/make",
+					"zoi:@core/patch",
 					"zoi:@core/tar",
 				},
 			},
@@ -76,9 +77,16 @@ dependencies({
 
 local src = "compsize-" .. version
 
+function prepare()
+	-- As Fedora: use the bundled kerncompat.h, for btrfs-progs dropped from
+	-- its own what the radix tree needs (upstream's pull request 54).
+	sh.run(
+		[[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-fix-build-with-btrfs-progs-6.10.1.patch"]],
+		{ SRC = src }
+	)
+end
+
 function build()
-	-- compsize.c lacks the headers of strcmp and errno.
-	sh.run([[sed -i '1i #include <errno.h>\n#include <string.h>' "$SRC/compsize.c"]], { SRC = src })
 	sh.run([[make -C "$SRC" -j"$(nproc)"]], { SRC = src })
 end
 
