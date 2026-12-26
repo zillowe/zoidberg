@@ -168,8 +168,11 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
 		-- Upstream's tests (as Arch Linux runs them), then the staged library.
+		-- Of gusb-self-test only the case that emulates a device: the others
+		-- want a real one, or do nothing without it.
 		main = [[
-			meson test -C build --print-errorlogs
+			meson test -C build --print-errorlogs gusb-exported-api gusb-umockdev-test
+			"$(find "$PWD/build" -name gusb-self-test -type f)" -p '/gusb/device[json]'
 			test -e "$ROOT/usr/lib/libgusb.so.2"
 			readelf -d "$ROOT/usr/lib/libgusb.so.2" | grep -q 'libusb-1.0'
 			test -s "$ROOT/usr/lib/girepository-1.0/GUsb-1.0.typelib"
