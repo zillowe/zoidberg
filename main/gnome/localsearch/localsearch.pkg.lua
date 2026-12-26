@@ -17,9 +17,10 @@ local series = version:match("^(%d+%.%d+)")
 -- Landlock, writeback, battery detection with UPower, ICU charset
 -- detection, systemd user units, bash completion and the manual pages,
 -- with these extractors, as Arch Linux: MediaInfo (libmediainfo; audio and
--- video, which upstream builds instead of the FFmpeg one), CUE sheets (libcue), EXIF, IPTC (libiptcdata), GIF,
--- JPEG, PNG, TIFF, WebP, PDF (Poppler), RAW (gexiv2), XMP (exempi), Office
--- documents (libgsf), EPUB, OOXML and OpenDocument (libzip), playlists
+-- video, which upstream builds instead of the FFmpeg one), CUE sheets
+-- (libcue), EXIF and IPTC (both gexiv2, since 3.12), GIF, JPEG, PNG,
+-- TIFF, WebP, PDF (Poppler), RAW (gexiv2), XMP (exempi), Office documents
+-- (libgsf), EPUB, OOXML and OpenDocument (libzip), playlists
 -- (totem-pl-parser), XPS (libgxps), disc images (libosinfo), XML, and the
 -- built-in ones (AbiWord, icons, MP3, PostScript, text). Upstream's
 -- functional and sandbox tests are not built (Arch Linux does not run them
@@ -102,10 +103,8 @@ dependencies({
 					"zoi:@main/gnome/tinysparql:dev",
 					"zoi:@main/gnome/totem-pl-parser:dev",
 					"zoi:@main/libcue:dev",
-					"zoi:@main/libexif:dev",
 					"zoi:@main/libgsf:dev",
 					"zoi:@main/libgxps:dev",
-					"zoi:@main/libiptcdata:dev",
 					"zoi:@main/libmediainfo:dev",
 					"zoi:@main/libosinfo:dev",
 					"zoi:@main/libzip:dev",
@@ -136,10 +135,8 @@ dependencies({
 			"zoi:@main/gnome/tinysparql",
 			"zoi:@main/gnome/totem-pl-parser",
 			"zoi:@main/libcue",
-			"zoi:@main/libexif",
 			"zoi:@main/libgsf",
 			"zoi:@main/libgxps",
-			"zoi:@main/libiptcdata",
 			"zoi:@main/libmediainfo",
 			"zoi:@main/libosinfo",
 			"zoi:@main/libzip",
@@ -193,8 +190,9 @@ function test()
 		done
 		# XMP (exempi) is parsed by the extractor's shared library.
 		find "$ROOT/usr/lib/localsearch-3.0" -name '*.so' -exec readelf -d {} + | grep -q 'libexempi'
-		# IPTC (libiptcdata) likewise; CUE sheets in the media extractors.
-		find "$ROOT/usr/lib/localsearch-3.0" -name '*.so' -exec readelf -d {} + | grep -q 'libiptcdata'
+		# EXIF and IPTC (gexiv2) likewise, looked for in that library alone, as
+		# the RAW module links gexiv2 too; CUE sheets in the media extractors.
+		find "$ROOT/usr/lib/localsearch-3.0" -name 'libtracker-extract.so' -exec readelf -d {} + | grep -q 'libgexiv2'
 		readelf -d "$m/libextract-mediainfo.so" | grep -q 'libmediainfo'
 		readelf -d "$m/libextract-iso.so" | grep -q 'libosinfo'
 		readelf -d "$m/libextract-mediainfo.so" | grep -q 'libcue'
