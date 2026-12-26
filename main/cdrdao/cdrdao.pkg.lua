@@ -1,6 +1,5 @@
 local version = ZOI.VERSION or "1.2.6"
 local autotools = REQUIRE("autotools")
-local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- SourceForge's release tarball; the hash matches Fedora's sources file
@@ -164,7 +163,6 @@ function package(args)
 	elseif sub == "gcdmaster" then
 		autotools.install(src .. "/gcdmaster")
 	end
-	files.remove({ "usr/share/glib-2.0/schemas/gschemas.compiled" })
 	zlicense(src .. "/COPYING")
 end
 
