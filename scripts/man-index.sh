@@ -23,7 +23,8 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 [ -s "$index" ] || printf '{"version":1,"packages":{}}\n' > "$index"
 
-# One line per archive whose package is new or changed:
+# One line per archive whose package is new or changed, or was recorded
+# without one of its archives:
 # id, registry name, name, full version, version, sub-package ("-" for none).
 jq -r --slurpfile idx "$index" '
   .packages | to_entries[] | .key as $id | .value as $p
@@ -33,8 +34,10 @@ jq -r --slurpfile idx "$index" '
   | ((if ($p.epoch // 0) > 0 then "\($p.epoch)_" else "" end)
      + $p.version + "-"
      + (if ($p.revision // "") == "" then "1" else $p.revision end)) as $full
-  | select($idx[0].packages[$id].version != $full)
-  | (if ($p.sub_packages // []) | length > 0 then $p.sub_packages[] else "-" end) as $sub
+  | (if ($p.sub_packages // []) | length > 0 then $p.sub_packages else ["-"] end) as $subs
+  | $idx[0].packages[$id] as $old
+  | select($old.version != $full or ($old.subs | keys) != ($subs | map(if . == "-" then "" else . end) | unique))
+  | $subs[] as $sub
   | [$id, $reg, $name, $full, $p.version, $sub] | @tsv
 ' packages.json > "$work/stale"
 
@@ -75,10 +78,16 @@ wait
 cat "$work"/found.* 2>/dev/null > "$work/found" || : > "$work/found"
 
 # Merge: the looked-up packages replace their entries, and packages no
-# longer in the registry are dropped.
-jq -Rn --slurpfile idx "$index" --slurpfile pkgs packages.json '
-  ([inputs | split("\t") | {id: .[0], full: .[1], sub: .[2], page: .[3]}]
+# longer in the registry are dropped. A package only counts as looked up when
+# every one of its archives was found: one that is still being uploaded is
+# looked up again on the next run.
+jq -Rn --slurpfile idx "$index" --slurpfile pkgs packages.json \
+	--rawfile stale "$work/stale" '
+  ([$stale | split("\n")[] | select(. != "") | split("\t")[0]]
+   | group_by(.) | map({key: .[0], value: length}) | from_entries) as $archives
+  | ([inputs | split("\t") | {id: .[0], full: .[1], sub: .[2], page: .[3]}]
    | group_by(.id)
+   | map(select((map(.sub) | unique | length) == $archives[.[0].id]))
    | map({key: .[0].id, value: {
        version: .[0].full,
        subs: (group_by(.sub) | map({key: .[0].sub,

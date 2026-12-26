@@ -273,9 +273,18 @@ generate-child:
   image: $PARLEX_IMAGE
   rules:
     - *not_scheduled
+    # Planned builds need nothing of the stages before: they see the registry
+    # as of their own commits, with the index lines the plan brings
+    # (scripts/staged/fast/job.sh). So they start at once, and the audit and
+    # the metadata run beside them.
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_MESSAGE =~ /\[planned-build\]/
+      needs: []
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   before_script:
-    - *common_before_script
+    - zoi --version
+    # A planned child.yml is only copied, which takes no registry.
+    - if printf "%s" "${CI_COMMIT_MESSAGE:-}" | grep -qF "[planned-build]"; then echo "Planned builds, not syncing"; else zoi sync --full-history; fi
+    - *gpg_setup
   script:
     - *detect_changes
     - |
