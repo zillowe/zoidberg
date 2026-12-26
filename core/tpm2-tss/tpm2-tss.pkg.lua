@@ -203,8 +203,9 @@ function test()
 			cat "tpm2-tss-$VER"/test-suite.log >&2 || true
 			exit 1
 		}
-		for l in esys fapi mu rc sys tctildr tcti-device tcti-libtpms tcti-mssim tcti-swtpm; do
-			test -e "$ROOT/usr/lib/libtss2-$l.so.0" || { echo "missing libtss2-$l" >&2; exit 1; }
+		for l in esys.so.0 fapi.so.1 mu.so.0 rc.so.0 sys.so.1 tctildr.so.0 \
+			tcti-device.so.0 tcti-libtpms.so.0 tcti-mssim.so.0 tcti-swtpm.so.0; do
+			test -e "$ROOT/usr/lib/libtss2-$l" || { echo "missing libtss2-$l" >&2; exit 1; }
 		done
 		test -f "$ROOT/usr/lib/pkgconfig/tss2-esys.pc"
 		test -f "$ROOT/etc/tpm2-tss/fapi-config.json"
