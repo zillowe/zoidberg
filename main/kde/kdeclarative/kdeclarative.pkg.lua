@@ -184,7 +184,8 @@ function test(args)
 		main = [[
 			test -e "$ROOT/usr/lib/libKF6CalendarEvents.so.6"
 			test -e "$ROOT/usr/lib/libkquickcontrolsprivate.so.0"
-			readelf -d "$ROOT/usr/lib/libKF6CalendarEvents.so.6" | grep -q 'libQt6Qml'
+			readelf -d "$ROOT/usr/lib/libKF6CalendarEvents.so.6" | grep -q 'libQt6Core\.so\.6'
+			readelf -d "$ROOT/usr/lib/libkquickcontrolsprivate.so.0" | grep -q 'libQt6Qml\.so\.6'
 			test -f "$ROOT/usr/lib/qt6/qml/org/kde/kquickcontrols/qmldir"
 			test -f "$ROOT/usr/lib/qt6/qml/org/kde/kquickcontrolsaddons/qmldir"
 			test ! -e "$ROOT/usr/lib/libKF6CalendarEvents.so"
