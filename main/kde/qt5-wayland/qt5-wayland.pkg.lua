@@ -87,6 +87,8 @@ dependencies({
 					"zoi:@core/vulkan-headers",
 					"zoi:@core/wayland",
 					"zoi:@core/xorg/libxcomposite:dev",
+					-- Qt 5's mkspecs link everything that uses X11 with -lXext.
+					"zoi:@core/xorg/libxext:dev",
 					"zoi:@main/kde/qt5-base:dev",
 					"zoi:@main/kde/qt5-declarative:dev",
 					"zoi:@main/libglvnd",
