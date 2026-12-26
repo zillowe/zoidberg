@@ -45,7 +45,7 @@ local sha512 =
 --
 -- From Fedora's list (its ffmpeg-free), the libraries it adds that are
 -- packaged here: ARIB captions (@main/aribb24, core/libaribcaption),
--- Codec 2, iLBC, Kernel Labs' VANC (core/libklvanc), APV encoding
+-- Codec 2, iLBC, APV encoding
 -- (core/openapv), VisualOn's AMR-WB encoder and MPEG-5 EVC in its
 -- Baseline profile (core/xevd, core/xeve: --enable-libxevdb and
 -- --enable-libxeveb, as Fedora, not the Main profile's patented tools),
@@ -197,7 +197,6 @@ dependencies({
 					"zoi:@core/libdvdnav:dev",
 					"zoi:@core/libdvdread:dev",
 					"zoi:@core/libiec61883:dev",
-					"zoi:@core/libklvanc:dev",
 					"zoi:@core/libjxl:dev",
 					"zoi:@core/libmodplug:dev",
 					"zoi:@core/libopenmpt:dev",
@@ -329,7 +328,6 @@ dependencies({
 					"zoi:@core/libdvdread",
 					"zoi:@core/libiec61883",
 					"zoi:@core/libjxl",
-					"zoi:@core/libklvanc",
 					"zoi:@core/libmodplug",
 					"zoi:@core/libopenmpt",
 					"zoi:@core/libplacebo",
@@ -504,7 +502,6 @@ local configure_flags = {
 	"--enable-libaribcaption",
 	"--enable-libcodec2",
 	"--enable-libilbc",
-	"--enable-libklvanc",
 	"--enable-liboapv",
 	"--enable-libvo-amrwbenc",
 	"--enable-libxevdb",
@@ -611,12 +608,13 @@ function test(args)
 			for lib in libaom libdav1d libx264 libx265 libvpx libSvtAv1Enc librav1e libjxl libopus \
 				libvorbisenc libmp3lame libva libvdpau libplacebo libass libzimg libsoxr libsrt \
 				librist libdvdnav libv4l2 libpulse libxcb libvpl libbluray librsvg-2 \
-				libaribb24 libaribcaption libcodec2 libilbc libklvanc liboapv libvo-amrwbenc \
+				libaribb24 libaribcaption libcodec2 libilbc liboapv libvo-amrwbenc \
 				libxevdb libxeveb libcaca libcdio_paranoia libdc1394 libgme liblc3 libmysofa \
 				libopenh264 libqrencode librtmp libtwolame libzvbi liblilv-0 libflite; do
 				readelf -d "$ROOT"/usr/lib/lib*.so.* | grep -q "NEEDED.*\[$lib\.so" \
-					|| { echo "not linked: $lib" >&2; exit 1; }
+					|| { echo "not linked: $lib" >&2; missing=1; }
 			done
+			test -z "${missing:-}"
 			if [ "$FIRST_BUILD" = 0 ]; then
 				for lib in libopenal libchromaprint; do
 					readelf -d "$ROOT"/usr/lib/lib*.so.* | grep -q "NEEDED.*\[$lib\.so" \
