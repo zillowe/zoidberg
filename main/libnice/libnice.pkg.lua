@@ -96,6 +96,8 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
+					-- dot, for the documentation's graphs.
+					"zoi:@main/graphviz",
 					"zoi:@main/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/gupnp-igd:dev",
