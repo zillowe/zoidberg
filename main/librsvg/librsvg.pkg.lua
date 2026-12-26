@@ -3,9 +3,8 @@ local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GNOME's release tarball, which carries the vendored crates, so the build
--- needs no network; the hash matches Alpine Linux's APKBUILD and Fedora's
--- sources file (sha512). Upstream signs its git tags with SSH keys only
+-- GNOME's release tarball; the hash matches Alpine Linux's APKBUILD and
+-- Fedora's sources file (sha512). Upstream signs its git tags with SSH keys only
 -- (Arch Linux builds 2.63.5 from git, with no published tarball hash).
 local sha512 =
 	"ef9c4beedbff41678e870d0e55cd07164a01f3c9bbf5b4ddd24ab9772d0831e6a6fe13723503f2cbd7529cc4b9f1ebbc5b29f01deb23b45af27b73c3f8477df3"
@@ -153,9 +152,23 @@ local dev_files = {
 }
 -- Arch Linux's Cargo profile; the vendored crates, offline.
 local cargo_env = [[
-	export CARGO_NET_OFFLINE=true
+	export CARGO_HOME="$PWD/cargo-home" CARGO_NET_OFFLINE=true
 	export CARGO_PROFILE_RELEASE_LTO=true CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
 ]]
+
+function prepare()
+	once.run("prepared", function()
+		-- The crates of Cargo.lock (`cargo fetch --locked`, checked against the
+		-- lock file's hashes), so the build runs offline.
+		sh.run(
+			[[
+			export CARGO_HOME="$PWD/cargo-home"
+			cargo fetch --locked --manifest-path "$SRC/Cargo.toml" --target "$(rustc -vV | sed -n 's/host: //p')"
+		]],
+			{ SRC = src }
+		)
+	end)
+end
 
 function build()
 	once.run("built", function()
