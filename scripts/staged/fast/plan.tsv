@@ -974,6 +974,7 @@ fix	313	main/gnome/gsound/gsound.pkg.lua
 fix	32	core/tpm2-tss/tpm2-tss.pkg.lua
 fix	322	main/openconnect/openconnect.pkg.lua
 fix	324	main/gnome/gcr/gcr.pkg.lua
+fix	326	main/gpsd/gpsd.pkg.lua
 fix	336	main/libnice/libnice.pkg.lua
 fix	34	core/umockdev/umockdev.pkg.lua
 fix	36	core/util-linux/util-linux.pkg.lua
