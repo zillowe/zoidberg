@@ -128,6 +128,9 @@ dependencies({
 					"zoi:@main/gnome/gtk4:dev",
 					"zoi:@main/gnome/libshumate",
 					"zoi:@main/libsoup3:dev",
+					-- Its .pc files require these.
+					"zoi:@core/json-glib:dev",
+					"zoi:@main/protobuf-c:dev",
 				},
 			},
 			docs = {},

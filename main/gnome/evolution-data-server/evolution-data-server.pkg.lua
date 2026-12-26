@@ -220,6 +220,8 @@ dependencies({
 					"zoi:@main/gnome/evolution-data-server",
 					"zoi:@main/gnome/evolution-data-server:ui4",
 					"zoi:@main/libsoup3:dev",
+					-- Its .pc files require these.
+					"zoi:@core/json-glib:dev",
 				},
 			},
 			docs = {},

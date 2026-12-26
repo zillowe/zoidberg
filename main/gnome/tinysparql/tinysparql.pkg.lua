@@ -133,6 +133,8 @@ dependencies({
 					"zoi:@core/glib2:devel",
 					"zoi:@core/json-glib:dev",
 					"zoi:@main/gnome/tinysparql",
+					-- Its .pc files require these.
+					"zoi:@main/avahi:dev",
 				},
 			},
 			docs = {},

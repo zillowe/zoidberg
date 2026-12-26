@@ -206,6 +206,15 @@ dependencies({
 					"zoi:@main/gdk-pixbuf2:dev",
 					"zoi:@main/gnome/gtk3",
 					"zoi:@main/pango:dev",
+					-- Its .pc files require these.
+					"zoi:@core/xorg/libxcomposite:dev",
+					"zoi:@core/xorg/libxcursor:dev",
+					"zoi:@core/xorg/libxdamage:dev",
+					"zoi:@core/xorg/libxfixes:dev",
+					"zoi:@core/xorg/libxi:dev",
+					"zoi:@core/xorg/libxinerama:dev",
+					"zoi:@core/xorg/libxrandr:dev",
+					"zoi:@main/gnome/libcloudproviders:dev",
 				},
 			},
 			demos = {
