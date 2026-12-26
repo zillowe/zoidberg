@@ -85,6 +85,7 @@ dependencies({
 					"zoi:@core/nilfs-utils",
 					"zoi:@core/ntfs-3g:libs",
 					"zoi:@core/openssl",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					-- reiserfs
 					"zoi:@core/progsreiserfs",
@@ -118,6 +119,11 @@ dependencies({
 -- these variables. `$ROOT` (the staged system root) is always set by cmd().
 local opts = { check = true, env = { VER = version } }
 
+function prepare()
+	-- Upstream only knows the API of progsreiserfs 0.3.0.
+	cmd([[patch -d "partclone-$VER" -Np1 -i "$PKGLUADIR/patches/0001-progsreiserfs-0.3.1.patch"]], opts)
+end
+
 function build()
 	-- The release tarball ships no configure script, so it is generated
 	-- first, as Arch Linux does. Options follow Arch's PKGBUILD: the same
@@ -128,7 +134,8 @@ function build()
 	-- JFS (@core/jfsutils installs no library) and ZFS (CDDL); APFS and
 	-- the FUSE image mounter are left out, as in Arch. NTFS goes through
 	-- libntfs-3g, and configure only warns when it or reiser4's libraries
-	-- are missing, so package() checks that their tools were built. The tests need root and loop devices and are not run.
+	-- are missing, so package() checks that their tools were built. The
+	-- tests need root and loop devices and are not run.
 	cmd(
 		[[
 		cd "partclone-$VER"
