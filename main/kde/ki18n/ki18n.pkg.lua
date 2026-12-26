@@ -123,6 +123,11 @@ dependencies({
 			},
 		},
 	},
+	test = {
+		required = {
+			"zoi:@main/iso-codes",
+		},
+	},
 })
 
 local src = "ki18n-" .. version
@@ -168,6 +173,12 @@ function test(args)
 			# and country tests.
 			export QT_QPA_PLATFORM=offscreen HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-run"
 			mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
+			# An install hook makes the locales, which does not run here. The
+			# tests translate to French and Catalan; in the C locale, gettext
+			# does not translate at all.
+			for l in en_US fr_FR ca_ES; do localedef -i "$l" -f UTF-8 "$l.UTF-8"; done
+			unset LC_ALL LANGUAGE
+			export LANG=en_US.UTF-8
 			ctest --test-dir build --output-on-failure -j"$(nproc)" -E '(kcatalog|kcountry|kcountrysubdivision)test'
 			# The staged files.
 			test -e "$ROOT/usr/lib/libKF6I18n.so.6"
