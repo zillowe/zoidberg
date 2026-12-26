@@ -29,6 +29,12 @@ metadata({
 	-- Upstream's binaries, as they are.
 	debug = { strip = false },
 	description = "Code editor: VS Code without Microsoft's branding, telemetry and licensing",
+	title = "VSCodium",
+	long_description = "Edits, searches, runs and debugs code in almost any language, with Git built in. VSCodium is VS Code built from its source, without Microsoft's telemetry; its extensions come from Open VSX.",
+	screenshots = {
+		{ url = "https://raw.githubusercontent.com/VSCodium/vscodium.github.io/bddcfae719ea5a3edcba6d9225f3b42cee76f6a4/img/vscodium.png", caption = "Editing a C file" },
+	},
+	categories = { "develop" },
 	website = "https://vscodium.com/",
 	git = "https://github.com/VSCodium/vscodium",
 	license = "MIT",
