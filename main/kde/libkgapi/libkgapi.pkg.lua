@@ -157,7 +157,17 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
-		cmake.configure(src, "build", { "-DBUILD_TESTING=ON" })
+		-- The tests look for their data next to their sources, by __FILE__,
+		-- which the build's -ffile-prefix-map changes: not for them.
+		sh.run(
+			[[
+			t="$PWD/$SRC/autotests"
+			CXXFLAGS="${CXXFLAGS:-} -fmacro-prefix-map=$t=$t" \
+				cmake -S "$SRC" -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib \
+				-DCMAKE_BUILD_TYPE=None -DBUILD_TESTING=ON
+		]],
+			{ SRC = src }
+		)
 		cmake.build("build")
 	end)
 end
