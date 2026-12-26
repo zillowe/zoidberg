@@ -226,7 +226,7 @@ function build()
 		})
 		-- As Arch Linux: the static helper libraries keep regular object
 		-- code next to LTO bytecode.
-		sh.run([[cmake -B build -DCMAKE_CXX_FLAGS="${CXXFLAGS:-} -ffat-lto-objects"]])
+		sh.run([[cmake -S "$SRC" -B build -DCMAKE_CXX_FLAGS="${CXXFLAGS:-} -ffat-lto-objects"]], { SRC = src })
 		cmake.build("build")
 	end)
 end

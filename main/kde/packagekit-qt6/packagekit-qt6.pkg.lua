@@ -123,7 +123,7 @@ function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {})
 		-- The interface descriptions, by absolute path.
-		sh.run([[cmake -B build -DPK_INTERFACES_DIR="$PWD/$PK/src"]], { PK = pk_src })
+		sh.run([[cmake -S "$SRC" -B build -DPK_INTERFACES_DIR="$PWD/$PK/src"]], { SRC = src, PK = pk_src })
 		cmake.build("build")
 	end)
 end
