@@ -24,7 +24,7 @@ metadata({
 	name = "jxrlib",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Open source implementation of jpegxr",
 	website = "https://github.com/mircomir/jxrlib",
@@ -124,6 +124,8 @@ function package(args)
 
 	sh.run(
 		[[
+		# Made anew for each sub-package: it names that one's staged root.
+		rm -f "$SRC/build/libjxr.pc"
 		make -C "$SRC" SHARED=1 DIR_INSTALL="$ROOT/usr" install
 		# As Arch Linux: the pkg-config file names /usr, not the staged root.
 		sed -e "s|$ROOT||" -i "$ROOT/usr/lib/pkgconfig/libjxr.pc"
@@ -156,7 +158,7 @@ function test(args)
 		dev = [[
 			test -f "$ROOT/usr/include/libjxr/glue/JXRGlue.h"
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libjxr)" = "$VER"
-			! grep -q "$ROOT" "$ROOT/usr/lib/pkgconfig/libjxr.pc"
+			grep -qx 'prefix=/usr' "$ROOT/usr/lib/pkgconfig/libjxr.pc"
 		]],
 	}
 	sh.run(checks[sub], { VER = version })
