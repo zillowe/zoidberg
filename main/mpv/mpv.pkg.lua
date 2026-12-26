@@ -306,13 +306,16 @@ function test(args)
 		-- its path.
 		libs = [[
 			meson test -C build --print-errorlogs --no-rebuild
-			for lib in libavcodec libplacebo libass libluajit libmujs libvapoursynth libwayland-client \
+			for lib in libavcodec libplacebo libass libluajit libmujs libwayland-client \
 				libX11 libXpresent libvulkan libva libvdpau libpipewire libpulse libasound libjack \
 				liblcms2 libuchardet libarchive libbluray libcdio librubberband libzimg libsixel \
 				libcaca libSDL2-2.0 libopenal libdvdnav libdisplay-info libgbm libEGL libcurl libjpeg; do
 				readelf -d "$ROOT"/usr/lib/libmpv.so.* | grep -q "NEEDED.*[[/]$lib[.-]" \
-					|| { echo "not linked: $lib" >&2; exit 1; }
+					|| { echo "not linked: $lib" >&2; missing=1; }
 			done
+			test -z "${missing:-}"
+			# VapourSynth is opened at run time.
+			grep -qaF 'getVSScriptAPI' "$ROOT"/usr/lib/libmpv.so.*
 		]],
 		main = [[
 			export HOME="$(mktemp -d "$PWD/mpv-home.XXXXXX")"
