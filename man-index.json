@@ -50441,7 +50441,7 @@
       }
     },
     "@main/shared-mime-info": {
-      "version": "2.5.1-1",
+      "version": "2.5.1-2",
       "subs": {
         "": [
           "update-mime-database.1"

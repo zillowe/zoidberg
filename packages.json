@@ -89928,6 +89928,7 @@
           {
             "type": "source",
             "packages": [
+              "zoi:@core/automake",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/glib2",
@@ -135260,7 +135261,7 @@
       "repo_type": "official",
       "version": "2.63.4",
       "epoch": 2,
-      "revision": "2",
+      "revision": "3",
       "description": "SVG rendering library",
       "scope": "system",
       "scopes": [
@@ -143392,6 +143393,7 @@
               "zoi:@core/xorg/libx11:dev",
               "zoi:@core/xorg/libxext:dev",
               "zoi:@core/xorg/libxv:dev",
+              "zoi:@core/xorg/libxxf86vm:dev",
               "zoi:@main/gnome/gtk3:dev"
             ]
           }
@@ -166900,7 +166902,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@main/mesa:vulkan-swrast"
+        ]
       },
       "license": "MIT",
       "website": "https://wayland.freedesktop.org/",
