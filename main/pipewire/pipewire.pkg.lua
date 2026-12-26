@@ -796,7 +796,8 @@ function test(args)
 			test -L "$ROOT/etc/alsa/conf.d/99-pipewire-default.conf"
 		]],
 		pulse = [[
-			test -x "$ROOT/usr/bin/pipewire-pulse"
+			# A link to the daemon, which is in main.
+			test "$(readlink "$ROOT/usr/bin/pipewire-pulse")" = pipewire
 			test -f "$ROOT/usr/lib/pipewire-0.3/libpipewire-module-protocol-pulse.so"
 			test -L "$ROOT/usr/lib/systemd/user/sockets.target.wants/pipewire-pulse.socket"
 		]],
