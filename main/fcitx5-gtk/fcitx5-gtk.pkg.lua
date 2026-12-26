@@ -173,6 +173,8 @@ function build()
 			"-DENABLE_GTK3_IM_MODULE=ON",
 			"-DENABLE_GTK4_IM_MODULE=ON",
 			"-DENABLE_GIR=ON",
+			-- Upstream sets it nowhere: Fcitx5GClient.pc has no version without it.
+			"-DFCITX5_GTK_VERSION=" .. version,
 		})
 		cmake.build("build")
 	end)
