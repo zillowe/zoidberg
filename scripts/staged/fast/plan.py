@@ -423,7 +423,11 @@ def write_plan(base, jobs, needs, build, fixes, info, message, cache, trial=Fals
     # What planned jobs see outside the plan: base, and repairs from HEAD.
     seen = tree(base)
     now = tree("HEAD")
-    seen.update({path: now[path] for n, path in fixes if n == "*"})
+    for path in (path for n, path in fixes if n == "*"):
+        if path in now:
+            seen[path] = now[path]
+        else:
+            seen.pop(path, None)
     lines = index_lines(seen, base, Path(cache).parent / "fast-lines")
     here = Path(git("rev-parse", "--show-toplevel"), REL)
     here.mkdir(parents=True, exist_ok=True)
@@ -591,7 +595,7 @@ def changed_since(state, head, tip=None):
     ({job: [paths]}, {recipe: [paths]}), the second of packages that are not
     planned."""
     tip = tip or max(sorted({j["commit"] for j in state["jobs"]}), key=lambda c: int(git("rev-list", "--count", c)))
-    lines = git("diff", "--no-renames", "--name-only", "--diff-filter=AM", tip, head).split("\n")
+    lines = git("diff", "--no-renames", "--name-only", "--diff-filter=AMD", tip, head).split("\n")
     recipes = {str(Path(p).parent) + "/": p for p in tree(head) if is_recipe(p)}
     number = {j["recipe"]: j["n"] for j in state["jobs"]}
     planned, others = collections.defaultdict(list), collections.defaultdict(list)
