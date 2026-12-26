@@ -1,0 +1,5 @@
+480	main/libheif	main/libheif/libheif.pkg.lua	1.23.7	main.libheif/1.23.7-2/libheif-1.23.7-2-linux-amd64.complete	
+493	main/graphicsmagick	main/graphicsmagick/graphicsmagick.pkg.lua	1.3.50	main.graphicsmagick/1.3.50-2/graphicsmagick-1.3.50-2-linux-amd64.complete	main/libheif
+513	main/zbar	main/zbar/zbar.pkg.lua	0.23.95	main.zbar/0.23.95-3/zbar-0.23.95-3-linux-amd64.complete	main/libheif main/graphicsmagick
+495	main/imagemagick	main/imagemagick/imagemagick.pkg.lua	7.1.2.38	main.imagemagick/7.1.2.38-3/imagemagick-7.1.2.38-3-linux-amd64.complete	main/libheif
+506	extra/t3code	extra/t3code/t3code.pkg.lua	0.1.17	extra.t3code/0.1.17-2/t3code-0.1.17-2-linux-amd64.complete	main/libheif main/imagemagick
