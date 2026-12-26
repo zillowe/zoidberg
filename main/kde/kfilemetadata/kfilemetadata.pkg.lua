@@ -87,6 +87,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"zoi:@core/attr:dev",
 					"zoi:@core/cmake",
 					"zoi:@core/ffmpeg:dev",
 					"zoi:@core/gcc",
