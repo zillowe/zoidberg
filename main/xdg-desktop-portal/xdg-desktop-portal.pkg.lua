@@ -189,7 +189,8 @@ function test()
 			test -x "$ROOT/usr/lib/$p"
 		done
 		readelf -d "$ROOT/usr/lib/xdg-desktop-portal" | grep -q 'libpipewire-0.3'
-		readelf -d "$ROOT/usr/lib/xdg-desktop-portal" | grep -q 'libgeoclue-2'
+		# It talks to GeoClue over D-Bus, with only constants of the library.
+		grep -qaF 'org.freedesktop.GeoClue2.Location' "$ROOT/usr/lib/xdg-desktop-portal"
 		grep -q '^Requires=dbus.service' "$ROOT/usr/lib/systemd/user/xdg-desktop-portal.service"
 		test -f "$ROOT/usr/share/dbus-1/services/org.freedesktop.portal.Desktop.service"
 		test -f "$ROOT/usr/share/dbus-1/interfaces/org.freedesktop.portal.FileChooser.xml"
