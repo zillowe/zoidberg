@@ -13,56 +13,6 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-opencolorio:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "165"
-    PKG_FILE: "main/opencolorio/opencolorio.pkg.lua"
-    PKG_VERSION: "2.6.0"
-
-build-linux-amd64-main-libappimage:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs: []
-  variables:
-    PLAN_JOB: "201"
-    PKG_FILE: "main/libappimage/libappimage.pkg.lua"
-    PKG_VERSION: "1.0.4.5"
-
-build-linux-amd64-main-python-pyatspi:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs: []
-  variables:
-    PLAN_JOB: "213"
-    PKG_FILE: "main/python/pyatspi/pyatspi.pkg.lua"
-    PKG_VERSION: "2.58.2"
-
-build-linux-amd64-main-samba:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 90m
-  needs: []
-  variables:
-    PLAN_JOB: "215"
-    PKG_FILE: "main/samba/samba.pkg.lua"
-    PKG_VERSION: "4.25.3"
-
-build-linux-amd64-core-mokutil:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs: []
-  variables:
-    PLAN_JOB: "226"
-    PKG_FILE: "core/mokutil/mokutil.pkg.lua"
-    PKG_VERSION: "0.7.2"
-
 build-linux-amd64-core-tpm2-tools:
   extends: .planned-build
   tags: [saas-linux-small-amd64]
@@ -73,193 +23,51 @@ build-linux-amd64-core-tpm2-tools:
     PKG_FILE: "core/tpm2-tools/tpm2-tools.pkg.lua"
     PKG_VERSION: "5.8"
 
-build-linux-amd64-main-power-profiles-daemon:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs: []
-  variables:
-    PLAN_JOB: "236"
-    PKG_FILE: "main/power-profiles-daemon/power-profiles-daemon.pkg.lua"
-    PKG_VERSION: "0.30"
-
-build-linux-amd64-main-iio-sensor-proxy:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs: []
-  variables:
-    PLAN_JOB: "246"
-    PKG_FILE: "main/iio-sensor-proxy/iio-sensor-proxy.pkg.lua"
-    PKG_VERSION: "3.9"
-
-build-linux-amd64-main-libde265:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs: []
-  variables:
-    PLAN_JOB: "247"
-    PKG_FILE: "main/libde265/libde265.pkg.lua"
-    PKG_VERSION: "1.1.3"
-
-build-linux-amd64-main-libsoup3:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-samba, artifacts: false}
-  variables:
-    PLAN_JOB: "248"
-    PKG_FILE: "main/libsoup3/libsoup3.pkg.lua"
-    PKG_VERSION: "3.8.2"
-
-build-linux-amd64-main-sdl12-compat:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 90m
-  needs: []
-  variables:
-    PLAN_JOB: "249"
-    PKG_FILE: "main/sdl12-compat/sdl12-compat.pkg.lua"
-    PKG_VERSION: "1.2.78"
-
-build-linux-amd64-main-geoclue:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-libsoup3, artifacts: false}
-  variables:
-    PLAN_JOB: "252"
-    PKG_FILE: "main/geoclue/geoclue.pkg.lua"
-    PKG_VERSION: "2.8.2"
-
-build-linux-amd64-main-geocode-glib:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-libsoup3, artifacts: false}
-  variables:
-    PLAN_JOB: "253"
-    PKG_FILE: "main/geocode-glib/geocode-glib.pkg.lua"
-    PKG_VERSION: "3.26.4"
-
 build-linux-amd64-main-gnome-grilo:
   extends: .planned-build
   tags: [saas-linux-small-amd64]
   timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-libsoup3, artifacts: false}
+  needs: []
   variables:
     PLAN_JOB: "255"
     PKG_FILE: "main/gnome/grilo/grilo.pkg.lua"
     PKG_VERSION: "0.3.19"
 
-build-linux-amd64-main-gnome-libdex:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-libsoup3, artifacts: false}
-  variables:
-    PLAN_JOB: "256"
-    PKG_FILE: "main/gnome/libdex/libdex.pkg.lua"
-    PKG_VERSION: "1.2.1"
-
-build-linux-amd64-main-gnome-pangomm-2.48:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs: []
-  variables:
-    PLAN_JOB: "258"
-    PKG_FILE: "main/gnome/pangomm-2.48/pangomm-2.48.pkg.lua"
-    PKG_VERSION: "2.58.0"
-
 build-linux-amd64-main-gnome-tinysparql:
   extends: .planned-build
   tags: [saas-linux-small-amd64]
   timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-libsoup3, artifacts: false}
+  needs: []
   variables:
     PLAN_JOB: "259"
     PKG_FILE: "main/gnome/tinysparql/tinysparql.pkg.lua"
     PKG_VERSION: "3.12.0"
 
-build-linux-amd64-main-libvisual:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-sdl12-compat, artifacts: false}
-  variables:
-    PLAN_JOB: "260"
-    PKG_FILE: "main/libvisual/libvisual.pkg.lua"
-    PKG_VERSION: "0.4.2"
-
 build-linux-amd64-main-osinfo-db-tools:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-libsoup3, artifacts: false}
-  variables:
-    PLAN_JOB: "262"
-    PKG_FILE: "main/osinfo-db-tools/osinfo-db-tools.pkg.lua"
-    PKG_VERSION: "1.12.0"
-
-build-linux-amd64-main-passim:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-libsoup3, artifacts: false}
-  variables:
-    PLAN_JOB: "263"
-    PKG_FILE: "main/passim/passim.pkg.lua"
-    PKG_VERSION: "0.1.13"
-
-build-linux-amd64-main-phodav:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-libsoup3, artifacts: false}
-  variables:
-    PLAN_JOB: "264"
-    PKG_FILE: "main/phodav/phodav.pkg.lua"
-    PKG_VERSION: "3.2"
-
-build-linux-amd64-main-sdl_image:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-sdl12-compat, artifacts: false}
-  variables:
-    PLAN_JOB: "265"
-    PKG_FILE: "main/sdl_image/sdl_image.pkg.lua"
-    PKG_VERSION: "1.2.12"
-
-build-linux-amd64-main-strongswan:
   extends: .planned-build
   tags: [saas-linux-small-amd64]
   timeout: 90m
   needs: []
   variables:
-    PLAN_JOB: "266"
-    PKG_FILE: "main/strongswan/strongswan.pkg.lua"
-    PKG_VERSION: "6.2.0"
+    PLAN_JOB: "262"
+    PKG_FILE: "main/osinfo-db-tools/osinfo-db-tools.pkg.lua"
+    PKG_VERSION: "1.12.0"
+
+build-linux-amd64-main-phodav:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 90m
+  needs: []
+  variables:
+    PLAN_JOB: "264"
+    PKG_FILE: "main/phodav/phodav.pkg.lua"
+    PKG_VERSION: "3.2"
 
 build-linux-amd64-main-uhttpmock:
   extends: .planned-build
   tags: [saas-linux-small-amd64]
   timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-libsoup3, artifacts: false}
+  needs: []
   variables:
     PLAN_JOB: "267"
     PKG_FILE: "main/uhttpmock/uhttpmock.pkg.lua"
@@ -269,30 +77,17 @@ build-linux-amd64-main-gnome-libgweather-4:
   extends: .planned-build
   tags: [saas-linux-small-amd64]
   timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-geocode-glib, artifacts: false}
+  needs: []
   variables:
     PLAN_JOB: "268"
     PKG_FILE: "main/gnome/libgweather-4/libgweather-4.pkg.lua"
     PKG_VERSION: "4.6.0"
 
-build-linux-amd64-main-gst-plugins-base:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-libvisual, artifacts: false}
-  variables:
-    PLAN_JOB: "269"
-    PKG_FILE: "main/gst-plugins-base/gst-plugins-base.pkg.lua"
-    PKG_VERSION: "1.28.10"
-
 build-linux-amd64-main-libosinfo:
   extends: .planned-build
   tags: [saas-linux-small-amd64]
   timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-libsoup3, artifacts: false}
+  needs: []
   variables:
     PLAN_JOB: "270"
     PKG_FILE: "main/libosinfo/libosinfo.pkg.lua"
@@ -308,16 +103,6 @@ build-linux-amd64-main-osinfo-db:
     PLAN_JOB: "271"
     PKG_FILE: "main/osinfo-db/osinfo-db.pkg.lua"
     PKG_VERSION: "20260812"
-
-build-linux-amd64-extra-opentabletdriver:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs: []
-  variables:
-    PLAN_JOB: "274"
-    PKG_FILE: "extra/opentabletdriver/opentabletdriver.pkg.lua"
-    PKG_VERSION: "0.6.8.1"
 
 build-linux-amd64-main-gnome-gtk3:
   extends: .planned-build
@@ -336,55 +121,10 @@ build-linux-amd64-main-gnome-gtk4:
   timeout: 90m
   needs:
     - {job: build-linux-amd64-main-gnome-tinysparql, artifacts: false}
-    - {job: build-linux-amd64-main-gst-plugins-base, artifacts: false}
   variables:
     PLAN_JOB: "277"
     PKG_FILE: "main/gnome/gtk4/gtk4.pkg.lua"
     PKG_VERSION: "4.24.2"
-
-build-linux-amd64-main-gnome-libdmapsharing:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-libsoup3, artifacts: false}
-    - {job: build-linux-amd64-main-gst-plugins-base, artifacts: false}
-  variables:
-    PLAN_JOB: "278"
-    PKG_FILE: "main/gnome/libdmapsharing/libdmapsharing.pkg.lua"
-    PKG_VERSION: "3.9.14"
-
-build-linux-amd64-main-gst-plugins-ugly:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-gst-plugins-base, artifacts: false}
-  variables:
-    PLAN_JOB: "279"
-    PKG_FILE: "main/gst-plugins-ugly/gst-plugins-ugly.pkg.lua"
-    PKG_VERSION: "1.28.10"
-
-build-linux-amd64-main-ibus-anthy:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs: []
-  variables:
-    PLAN_JOB: "280"
-    PKG_FILE: "main/ibus-anthy/ibus-anthy.pkg.lua"
-    PKG_VERSION: "1.5.18"
-
-build-linux-amd64-main-ibus-libpinyin:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-libsoup3, artifacts: false}
-  variables:
-    PLAN_JOB: "281"
-    PKG_FILE: "main/ibus-libpinyin/ibus-libpinyin.pkg.lua"
-    PKG_VERSION: "1.16.6"
 
 build-linux-amd64-core-libcanberra:
   extends: .planned-build
@@ -521,7 +261,6 @@ build-linux-amd64-main-gnome-gtkmm-4.0:
   tags: [saas-linux-small-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-gnome-pangomm-2.48, artifacts: false}
     - {job: build-linux-amd64-main-gnome-gtk4, artifacts: false}
   variables:
     PLAN_JOB: "294"
@@ -1441,7 +1180,6 @@ build-linux-amd64-main-gnome-gnome-settings-daemon:
   tags: [saas-linux-small-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-geoclue, artifacts: false}
     - {job: build-linux-amd64-main-gnome-libgweather-4, artifacts: false}
     - {job: build-linux-amd64-core-libcanberra, artifacts: false}
     - {job: build-linux-amd64-main-gnome-gcr-4, artifacts: false}
@@ -2587,7 +2325,6 @@ build-linux-amd64-main-libheif:
   tags: [saas-linux-small-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-libde265, artifacts: false}
     - {job: build-linux-amd64-core-ffmpeg, artifacts: false}
   variables:
     PLAN_JOB: "480"
@@ -2622,7 +2359,6 @@ build-linux-amd64-main-vlc:
   tags: [saas-linux-2xlarge-amd64]
   timeout: 180m
   needs:
-    - {job: build-linux-amd64-main-sdl_image, artifacts: false}
     - {job: build-linux-amd64-core-libsecret, artifacts: false}
     - {job: build-linux-amd64-main-projectm, artifacts: false}
     - {job: build-linux-amd64-main-fluidsynth, artifacts: false}
@@ -2649,7 +2385,6 @@ build-linux-amd64-main-xdg-desktop-portal:
   tags: [saas-linux-small-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-geoclue, artifacts: false}
     - {job: build-linux-amd64-main-pipewire, artifacts: false}
     - {job: build-linux-amd64-main-gst-plugins-good, artifacts: false}
   variables:
@@ -3029,17 +2764,6 @@ build-linux-amd64-main-gnome-webkitgtk:
     PLAN_JOB: "519"
     PKG_FILE: "main/gnome/webkitgtk/webkitgtk.pkg.lua"
     PKG_VERSION: "2.54.5"
-
-build-linux-amd64-main-gst-editing-services:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-gst-plugins-base, artifacts: false}
-  variables:
-    PLAN_JOB: "520"
-    PKG_FILE: "main/gst-editing-services/gst-editing-services.pkg.lua"
-    PKG_VERSION: "1.28.10"
 
 build-linux-amd64-main-gst-plugin-dav1d:
   extends: .planned-build
@@ -4073,8 +3797,7 @@ build-linux-amd64-main-fwupd:
   extends: .planned-build
   tags: [saas-linux-small-amd64]
   timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-passim, artifacts: false}
+  needs: []
   variables:
     PLAN_JOB: "603"
     PKG_FILE: "main/fwupd/fwupd.pkg.lua"
@@ -4165,7 +3888,6 @@ build-linux-amd64-main-kde-kfilemetadata:
   tags: [saas-linux-large-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-libappimage, artifacts: false}
     - {job: build-linux-amd64-main-kde-karchive, artifacts: false}
     - {job: build-linux-amd64-main-kde-kcodecs, artifacts: false}
     - {job: build-linux-amd64-main-kde-kconfig, artifacts: false}
@@ -4927,7 +4649,6 @@ build-linux-amd64-main-kde-krita:
   tags: [saas-linux-2xlarge-amd64]
   timeout: 180m
   needs:
-    - {job: build-linux-amd64-main-opencolorio, artifacts: false}
     - {job: build-linux-amd64-main-kde-qt6-wayland, artifacts: false}
     - {job: build-linux-amd64-main-kde-kitemviews, artifacts: false}
     - {job: build-linux-amd64-main-kde-libkdcraw, artifacts: false}
@@ -5322,7 +5043,6 @@ build-linux-amd64-main-kde-kio-extras:
   tags: [saas-linux-large-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-libappimage, artifacts: false}
     - {job: build-linux-amd64-main-kde-kdnssd, artifacts: false}
     - {job: build-linux-amd64-main-kde-kdsoap-ws-discovery-client, artifacts: false}
     - {job: build-linux-amd64-main-kde-libkexiv2, artifacts: false}
@@ -5716,7 +5436,6 @@ build-linux-amd64-main-gnome-gnome-clocks:
   tags: [saas-linux-small-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-geoclue, artifacts: false}
     - {job: build-linux-amd64-main-gnome-libgweather-4, artifacts: false}
     - {job: build-linux-amd64-main-gnome-gnome-desktop, artifacts: false}
     - {job: build-linux-amd64-main-libportal, artifacts: false}
@@ -5788,7 +5507,6 @@ build-linux-amd64-main-gnome-gnome-weather:
   tags: [saas-linux-small-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-geoclue, artifacts: false}
     - {job: build-linux-amd64-main-gnome-libgweather-4, artifacts: false}
     - {job: build-linux-amd64-main-gnome-libadwaita, artifacts: false}
   variables:
@@ -6224,7 +5942,6 @@ build-linux-amd64-main-gnome-gnome-maps:
   tags: [saas-linux-small-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-geoclue, artifacts: false}
     - {job: build-linux-amd64-main-gnome-libgweather-4, artifacts: false}
     - {job: build-linux-amd64-main-gnome-libshumate, artifacts: false}
     - {job: build-linux-amd64-main-libportal, artifacts: false}
@@ -6275,7 +5992,6 @@ build-linux-amd64-main-gnome-sysprof:
   tags: [saas-linux-small-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-gnome-libdex, artifacts: false}
     - {job: build-linux-amd64-main-gnome-libpanel, artifacts: false}
   variables:
     PLAN_JOB: "777"
@@ -6610,7 +6326,6 @@ build-linux-amd64-main-gnome-grilo-plugins:
   timeout: 90m
   needs:
     - {job: build-linux-amd64-main-gnome-grilo, artifacts: false}
-    - {job: build-linux-amd64-main-gnome-libdmapsharing, artifacts: false}
     - {job: build-linux-amd64-main-gst-plugins-good, artifacts: false}
     - {job: build-linux-amd64-main-gnome-libmediaart, artifacts: false}
     - {job: build-linux-amd64-main-gnome-localsearch, artifacts: false}
@@ -6793,7 +6508,6 @@ build-linux-amd64-main-kde-plasma-workspace:
   tags: [saas-linux-2xlarge-amd64]
   timeout: 180m
   needs:
-    - {job: build-linux-amd64-main-iio-sensor-proxy, artifacts: false}
     - {job: build-linux-amd64-main-wireplumber, artifacts: false}
     - {job: build-linux-amd64-main-kde-kuserfeedback, artifacts: false}
     - {job: build-linux-amd64-main-kde-libkexiv2, artifacts: false}
@@ -6861,7 +6575,6 @@ build-linux-amd64-main-gnome-gnome-calendar:
   tags: [saas-linux-small-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-geoclue, artifacts: false}
     - {job: build-linux-amd64-main-gnome-blueprint-compiler, artifacts: false}
     - {job: build-linux-amd64-main-gnome-evolution-data-server, artifacts: false}
   variables:
@@ -6874,7 +6587,6 @@ build-linux-amd64-main-gnome-gnome-console:
   tags: [saas-linux-small-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-iio-sensor-proxy, artifacts: false}
     - {job: build-linux-amd64-main-gnome-vte, artifacts: false}
     - {job: build-linux-amd64-main-gnome-mutter, artifacts: false}
   variables:
@@ -6930,7 +6642,6 @@ build-linux-amd64-main-gnome-gnome-shell:
   tags: [saas-linux-small-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-iio-sensor-proxy, artifacts: false}
     - {job: build-linux-amd64-main-gnome-evolution-data-server, artifacts: false}
     - {job: build-linux-amd64-main-gnome-mutter, artifacts: false}
   variables:
