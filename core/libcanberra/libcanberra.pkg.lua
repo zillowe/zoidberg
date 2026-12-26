@@ -254,7 +254,11 @@ int main(void)
 }
 C
 		gcc -I"$ROOT/usr/include" "$w/t.c" -o "$w/t" -L"$ROOT/usr/lib" -lcanberra
-		LD_LIBRARY_PATH="$ROOT/usr/lib" LTDL_LIBRARY_PATH="$(echo "$ROOT"/usr/lib/libcanberra-*)" "$w/t"
+		# The path of the backends is compiled in.
+		d="$(basename "$ROOT"/usr/lib/libcanberra-*/)"
+		ln -s "$ROOT/usr/lib/$d" "/usr/lib/$d"
+		LD_LIBRARY_PATH="$ROOT/usr/lib" "$w/t"
+		rm "/usr/lib/$d"
 		rm -rf "$w"
 		pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" libcanberra
 		readelf -d "$ROOT/usr/lib/libcanberra.so.0" | grep -q 'libtdb'
