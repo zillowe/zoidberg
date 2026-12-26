@@ -112,6 +112,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@core/xorg/libxext:dev",
+					"zoi:@core/xorg/libxrandr:dev",
 					"zoi:@core/zlib",
 					"zoi:@main/desktop-file-utils",
 					"zoi:@main/freeglut",
@@ -185,9 +186,12 @@ dependencies({
 
 local src = "mupdf-" .. version .. "-source"
 local make_args = [[shared=yes build=release prefix=/usr VENV_FLAG=]]
--- Arch Linux's user.make, with the bundled cmark-gfm.
+-- Arch Linux's user.make, with the bundled cmark-gfm. HAVE_GLUT: otherwise
+-- the Makefile leaves mupdf-gl out silently when gl.pc, x11.pc or xrandr.pc
+-- is missing.
 local user_make = [[
 LINUX_OR_OPENBSD := yes
+HAVE_GLUT := yes
 USE_SYSTEM_CMARK_GFM := no
 USE_SYSTEM_CURL := yes
 USE_SYSTEM_FREETYPE := yes
