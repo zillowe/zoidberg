@@ -117,7 +117,7 @@ end
 function package()
 	sh.run([[make -C "$SRC" DESTDIR="$ROOT" install]], { SRC = src })
 	zlicense(src .. "/COPYING")
-	zdoc(src .. "/README.md")
+	zdoc(src .. "/README")
 end
 
 function test()
