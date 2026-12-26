@@ -85,6 +85,8 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/nlohmann-json",
 					"zoi:@core/spdlog",
+					-- for Qt's private/qtx11extras_p.h, which includes xcb.h
+					"zoi:@core/xorg/libxcb:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
