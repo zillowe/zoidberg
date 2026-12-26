@@ -93,6 +93,8 @@ dependencies({
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/setuptools",
+					-- for Qt's private/qtx11extras_p.h, which includes xcb.h
+					"zoi:@core/xorg/libxcb:dev",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kcoreaddons:dev",
 					"zoi:@main/kde/knotifications:dev",
