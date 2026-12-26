@@ -124,6 +124,13 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
+		-- The column resizer test gives the new layout two rounds of the event
+		-- loop, which can be too few: it waits for the result instead.
+		sh.run([[
+			t="$SRC/autotests/kcolumnresizertest.cpp"
+			grep -q 'QCOMPARE(widget1->x(), widget2x);' "$t"
+			sed -i 's/QCOMPARE(widget\([12]\)->x(), widget2x);/QTRY_COMPARE(widget\1->x(), widget2x);/' "$t"
+		]], { SRC = src })
 		cmake.configure(src, "build", {
 			-- TODO: no Python bindings until pyside6 is published; then ON
 			-- again, with revision 3.
