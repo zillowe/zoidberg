@@ -195,7 +195,9 @@ int main() {
 	return ok ? 0 : 1;
 }
 EOF
-			c++ -std=c++17 -o glibmm-test glibmm-test.cc -I"$SRC/glib" -I"$SRC/gio" -Ibuild/glib -Ibuild/gio \
+			# untracked: the headers the release tarball brings generated.
+			c++ -std=c++17 -o glibmm-test glibmm-test.cc -I"$SRC/glib" -I"$SRC/gio" \
+				-I"$SRC/untracked/glib" -I"$SRC/untracked/gio" -Ibuild/glib -Ibuild/gio \
 				-L"$ROOT/usr/lib" -l:libgiomm-2.4.so.1 -l:libglibmm-2.4.so.1 $(pkg-config --cflags --libs sigc++-2.0 gio-2.0)
 			LD_LIBRARY_PATH="$ROOT/usr/lib" ./glibmm-test
 		]],
