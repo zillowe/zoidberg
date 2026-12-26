@@ -11,7 +11,7 @@ local sha512 =
 -- to D-Bus for screen rotation and automatic brightness, as Arch Linux
 -- builds it (units and udev rules in /usr/lib, D-Bus configuration under
 -- /usr/share), with Qualcomm Snapdragon Sensor Core support through
--- libssc (@main/libssc, -Dssc-support=true, as Arch Linux). Difference from
+-- libssc (@main/libssc, -Dssc-support=enabled, as Arch Linux). Difference from
 -- Arch Linux:
 -- - Upstream's integration tests are built and run (-Dtests=true, with
 --   Arch Linux's checkdepends: python-dbusmock, PyGObject, psutil and
@@ -106,7 +106,7 @@ function build()
 		"-Dsystemdsystemunitdir=/usr/lib/systemd/system",
 		"-Dudevrulesdir=/usr/lib/udev/rules.d",
 		"--sysconfdir=/usr/share",
-		"-Dssc-support=true",
+		"-Dssc-support=enabled",
 		"-Dgtk-tests=false",
 		"-Dtests=true",
 	})
@@ -120,9 +120,15 @@ end
 
 function test()
 	-- Upstream's integration tests (umockdev mocks the IIO devices, the
-	-- buses are python-dbusmock's), then the staged files.
-	meson.test("build")
+	-- buses are python-dbusmock's), then the staged files. Two of them
+	-- need the kernel's QRTR sockets, which a build machine may not have.
 	sh.run([[
+		if python3 -c 'import socket as s; s.socket(42, s.SOCK_DGRAM)' 2>/dev/null; then
+			meson test -C build --print-errorlogs
+		else
+			meson test -C build --print-errorlogs $(meson test -C build --no-rebuild --list |
+				sed -n 's/.*\(Tests\.test_\)/\1/p' | grep -vx 'Tests.test_ssc_\(light\|compass\)')
+		fi
 		test -x "$ROOT/usr/lib/iio-sensor-proxy"
 		readelf -d "$ROOT/usr/lib/iio-sensor-proxy" | grep -q 'libssc'
 		test -x "$ROOT/usr/bin/monitor-sensor"
