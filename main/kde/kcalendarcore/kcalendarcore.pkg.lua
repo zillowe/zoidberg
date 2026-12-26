@@ -1,3 +1,4 @@
+-- TRIAL-REDUCED: no Python bindings
 local version = ZOI.VERSION or "6.33.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
@@ -100,10 +101,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					-- The Python bindings.
 					"zoi:@core/python",
-					"zoi:@core/python/build",
-					"zoi:@core/python/setuptools",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/pyside6:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
@@ -121,7 +119,6 @@ dependencies({
 					"zoi:@main/kde/qt6-base",
 				},
 				optional = {
-					"zoi:@main/kde/pyside6: Python bindings",
 					"zoi:@main/kde/qt6-declarative: QML bindings",
 				},
 			},
@@ -148,6 +145,7 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
+			"-DBUILD_PYTHON_BINDINGS=OFF",
 			"-DBUILD_TESTING=ON",
 		})
 		cmake.build("build")
@@ -187,9 +185,6 @@ function test(args)
 			readelf -d "$ROOT/usr/lib/libKF6CalendarCore.so.6" | grep -q 'libQt6Core\.so\.6'
 			test -f "$ROOT/usr/lib/qt6/qml/org/kde/calendarcore/qmldir"
 			# The Python module.
-			py="$(ls "$ROOT"/usr/lib/python3*/site-packages/KCalendarCore.*.so)"
-			readelf -d "$py" | grep -q 'libKF6CalendarCore\.so\.6'
-			readelf -d "$py" | grep -q 'libpyside6\.abi3\.so'
 			test ! -e "$ROOT/usr/include"
 			test ! -e "$ROOT/usr/lib/libKF6CalendarCore.so"
 		]],
@@ -199,8 +194,6 @@ function test(args)
 			grep -q "$VER" "$ROOT/usr/lib/cmake/KF6CalendarCore/KF6CalendarCoreConfigVersion.cmake"
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion KF6CalendarCore)" = "$VER"
 			test -L "$ROOT/usr/lib/libKF6CalendarCore.so"
-			test -f "$ROOT/usr/include/PySide6/KCalendarCore/kcalendarcore_python.h"
-			test -f "$ROOT/usr/share/PySide6/typesystems/typesystem_kcalendarcore.xml"
 		]],
 	}
 	if checks[sub] then

@@ -1,3 +1,4 @@
+-- TRIAL-REDUCED: no Python bindings
 local version = ZOI.VERSION or "6.33.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
@@ -91,12 +92,9 @@ dependencies({
 					"zoi:@core/pkgconf",
 					-- The Python bindings.
 					"zoi:@core/python",
-					"zoi:@core/python/build",
-					"zoi:@core/python/setuptools",
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kwindowsystem:dev",
-					"zoi:@main/kde/pyside6:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
@@ -112,9 +110,6 @@ dependencies({
 					"zoi:@core/xorg/libx11",
 					"zoi:@main/kde/kwindowsystem",
 					"zoi:@main/kde/qt6-base",
-				},
-				optional = {
-					"zoi:@main/kde/pyside6: Python bindings",
 				},
 			},
 			dev = {
@@ -138,6 +133,7 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
+			"-DBUILD_PYTHON_BINDINGS=OFF",
 			"-DBUILD_TESTING=OFF",
 		})
 		cmake.build("build")
@@ -165,9 +161,6 @@ function test(args)
 			test -e "$ROOT/usr/lib/libKF6StatusNotifierItem.so.6"
 			readelf -d "$ROOT/usr/lib/libKF6StatusNotifierItem.so.6" | grep -q 'libQt6Core\.so\.6'
 			# The Python module.
-			py="$(ls "$ROOT"/usr/lib/python3*/site-packages/KStatusNotifierItem.*.so)"
-			readelf -d "$py" | grep -q 'libKF6StatusNotifierItem\.so\.6'
-			readelf -d "$py" | grep -q 'libpyside6\.abi3\.so'
 			test ! -e "$ROOT/usr/include"
 		]],
 		dev = [[

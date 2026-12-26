@@ -1,3 +1,4 @@
+-- TRIAL-REDUCED: no Python bindings
 local version = ZOI.VERSION or "26.12.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
@@ -125,8 +126,6 @@ dependencies({
 					"zoi:@core/postgresql",
 					-- The Python bindings.
 					"zoi:@core/python",
-					"zoi:@core/python/build",
-					"zoi:@core/python/setuptools",
 					"zoi:@core/xz",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kcolorscheme:dev",
@@ -139,7 +138,6 @@ dependencies({
 					"zoi:@main/kde/kitemmodels:dev",
 					"zoi:@main/kde/kwidgetsaddons:dev",
 					"zoi:@main/kde/kxmlgui:dev",
-					"zoi:@main/kde/pyside6:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/mariadb",
@@ -172,7 +170,6 @@ dependencies({
 				optional = {
 					"zoi:@core/postgresql: the PostgreSQL database backend",
 					"zoi:@main/kde/kirigami-addons: QML bindings",
-					"zoi:@main/kde/pyside6: Python bindings",
 					"zoi:@main/kde/qt6-base:mysql: the MariaDB database backend (Qt's SQL driver)",
 					"zoi:@main/kde/qt6-base:psql: the PostgreSQL database backend (Qt's SQL driver)",
 					"zoi:@main/mariadb: the MariaDB database backend",
@@ -221,6 +218,7 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
+			"-DBUILD_PYTHON_BINDINGS=OFF",
 			"-DBUILD_TESTING=ON",
 		})
 		cmake.build("build")
@@ -287,9 +285,6 @@ function test(args)
 			test -f "$ROOT/etc/apparmor.d/usr.bin.akonadiserver"
 			test -f "$ROOT/etc/apparmor.d/mariadbd_akonadi"
 			# The Python module.
-			py="$(ls "$ROOT"/usr/lib/python3*/site-packages/AkonadiCore.*.so)"
-			readelf -d "$py" | grep -q 'libKPim6AkonadiCore\.so\.6'
-			readelf -d "$py" | grep -q 'libpyside6\.abi3\.so'
 			test ! -e "$ROOT/usr/include"
 			test ! -e "$ROOT/usr/lib/libKPim6AkonadiAgentBase.so"
 		]],
@@ -302,8 +297,6 @@ function test(args)
 			test -L "$ROOT/usr/lib/libKPim6AkonadiPrivate.so"
 			test -L "$ROOT/usr/lib/libKPim6AkonadiWidgets.so"
 			test -L "$ROOT/usr/lib/libKPim6AkonadiXml.so"
-			test -f "$ROOT/usr/include/PySide6/AkonadiCore/akonadicore_python.h"
-			test -f "$ROOT/usr/share/PySide6/typesystems/typesystem_akonadi.xml"
 		]],
 	}
 	if checks[sub] then

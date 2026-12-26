@@ -165,6 +165,9 @@ function test(args)
 			# highlighter output tests.
 			export QT_QPA_PLATFORM=offscreen HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-run"
 			mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
+			echo "DIAG jit off"; QT_ENABLE_REGEXP_JIT=0 build/bin/folding_test 2>&1 | grep -E '^(FAIL|Totals)' || true
+			echo "DIAG log"; QT_FORCE_STDERR_LOGGING=1 QT_LOGGING_RULES="*.debug=true" build/bin/folding_test 2>&1 | grep -vE '^(PASS|[-+ @])' | cut -c1-300 | sort | uniq -c | sort -rn | head -60 || true
+			printf '```js\nfoo\n```\n\n<table>\n</table>\n' > t.md; build/bin/ksyntaxhighlighter6 -f ansi -S all -s Markdown t.md 2>&1 | cut -c1-300 | head -60 || true
 			ctest --test-dir build --output-on-failure -j"$(nproc)" -E '(test|html)highlighter_test'
 			# The staged files.
 			test -e "$ROOT/usr/lib/libKF6SyntaxHighlighting.so.6"

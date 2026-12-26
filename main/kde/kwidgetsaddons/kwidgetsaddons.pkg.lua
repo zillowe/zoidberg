@@ -1,3 +1,4 @@
+-- TRIAL-REDUCED: no Python bindings
 local version = ZOI.VERSION or "6.33.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
@@ -91,10 +92,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					-- The Python bindings.
 					"zoi:@core/python",
-					"zoi:@core/python/build",
-					"zoi:@core/python/setuptools",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/pyside6:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
@@ -108,9 +106,6 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/kde/qt6-base",
-				},
-				optional = {
-					"zoi:@main/kde/pyside6: Python bindings",
 				},
 			},
 			dev = {
@@ -134,6 +129,7 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
+			"-DBUILD_PYTHON_BINDINGS=OFF",
 			"-DBUILD_TESTING=ON",
 		})
 		cmake.build("build")
@@ -175,17 +171,12 @@ function test(args)
 			readelf -d "$ROOT/usr/lib/libKF6WidgetsAddons.so.6" | grep -q 'libQt6Core\.so\.6'
 			test -f "$ROOT/usr/lib/qt6/plugins/designer/kwidgetsaddons6widgets.so"
 			# The Python module.
-			py="$(ls "$ROOT"/usr/lib/python3*/site-packages/KWidgetsAddons.*.so)"
-			readelf -d "$py" | grep -q 'libKF6WidgetsAddons\.so\.6'
-			readelf -d "$py" | grep -q 'libpyside6\.abi3\.so'
 			test ! -e "$ROOT/usr/include"
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/KF6/KWidgetsAddons/kacceleratormanager.h"
 			test -f "$ROOT/usr/lib/cmake/KF6WidgetsAddons/KF6WidgetsAddonsConfig.cmake"
 			test -L "$ROOT/usr/lib/libKF6WidgetsAddons.so"
-			test -f "$ROOT/usr/include/PySide6/KWidgetsAddons/kwidgetsaddons_python.h"
-			test -f "$ROOT/usr/share/PySide6/typesystems/typesystem_kwidgetsaddons.xml"
 		]],
 	}
 	if checks[sub] then

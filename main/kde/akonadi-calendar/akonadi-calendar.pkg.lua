@@ -1,3 +1,4 @@
+-- TRIAL-REDUCED: no Python bindings
 local version = ZOI.VERSION or "26.12.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
@@ -103,8 +104,6 @@ dependencies({
 					"zoi:@core/pkgconf",
 					-- The Python bindings.
 					"zoi:@core/python",
-					"zoi:@core/python/build",
-					"zoi:@core/python/setuptools",
 					"zoi:@main/gpgmepp:dev",
 					"zoi:@main/kde/akonadi-contacts:dev",
 					"zoi:@main/kde/akonadi-mime:dev",
@@ -129,7 +128,6 @@ dependencies({
 					"zoi:@main/kde/kxmlgui:dev",
 					"zoi:@main/kde/libkleo:dev",
 					"zoi:@main/kde/messagelib:dev",
-					"zoi:@main/kde/pyside6:dev",
 					"zoi:@main/kde/qgpgme:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
@@ -169,9 +167,6 @@ dependencies({
 					"zoi:@main/kde/messagelib",
 					"zoi:@main/kde/qgpgme",
 					"zoi:@main/kde/qt6-base",
-				},
-				optional = {
-					"zoi:@main/kde/pyside6: Python bindings",
 				},
 			},
 			dev = {
@@ -220,6 +215,7 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
+			"-DBUILD_PYTHON_BINDINGS=OFF",
 			"-DBUILD_TESTING=OFF",
 		})
 		cmake.build("build")
@@ -252,9 +248,6 @@ function test(args)
 			test -f "$ROOT/usr/lib/qt6/plugins/akonadi_serializer_kcalcore.so"
 			test -f "$ROOT/usr/lib/qt6/plugins/kf6/org.kde.kcalendarcore.calendars/libakonadicalendarplugin.so"
 			# The Python module.
-			py="$(ls "$ROOT"/usr/lib/python3*/site-packages/AkonadiCalendar.*.so)"
-			readelf -d "$py" | grep -q 'libKPim6AkonadiCalendar\.so\.6'
-			readelf -d "$py" | grep -q 'libpyside6\.abi3\.so'
 			test ! -e "$ROOT/usr/include"
 			test ! -e "$ROOT/usr/lib/libKPim6AkonadiCalendar.so"
 		]],
@@ -264,8 +257,6 @@ function test(args)
 			test -f "$ROOT/usr/lib/cmake/KPim6AkonadiCalendarCore/KPim6AkonadiCalendarCoreConfig.cmake"
 			test -L "$ROOT/usr/lib/libKPim6AkonadiCalendar.so"
 			test -L "$ROOT/usr/lib/libKPim6AkonadiCalendarCore.so"
-			test -f "$ROOT/usr/include/PySide6/AkonadiCalendar/akonadicalendar_python.h"
-			test -f "$ROOT/usr/share/PySide6/typesystems/typesystem_akonadi_calendar.xml"
 		]],
 	}
 	if checks[sub] then
