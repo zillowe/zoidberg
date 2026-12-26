@@ -3,11 +3,12 @@ local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- KDE's release tarball; the hash matches Fedora's sources file (SHA512),
--- and the release is checked against its signature, made with a key Arch
--- Linux lists.
+-- KDE's release tarball; the hash matches Gentoo's Manifest (SHA512), and the
+-- release is checked against its signature, made with a key Arch Linux lists.
+-- Fedora's sources file has the first 6.33.0 (4 December 2026), which KDE
+-- replaced on 11 December: it changed how variables in values are expanded.
 local sha512 =
-	"c88914246cdbc4bc3fb79565cbc05db472e249fabe5f569906aa0363f4bb6a486685b1b2d75833650c27e0148312fd440638448745d8415d25c3c128471b2af1"
+	"e06277d45a3318d3caf790b62faa2772517df227459d522e30067ab78e03e0fa2083344910b4044596299af31e452784108d6fb474e3d73d25b7f899867c40db"
 -- KDE Frameworks' release managers (listed by Arch Linux), the keys
 -- @main/kde/extra-cmake-modules uses.
 local signing_keys = {
