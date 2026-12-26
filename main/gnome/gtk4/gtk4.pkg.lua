@@ -300,6 +300,8 @@ dependencies({
 		required = {
 			-- the test suite's session bus and display
 			"zoi:@core/dbus",
+			-- lavapipe, for the Vulkan renderer's tests.
+			"zoi:@main/mesa:vulkan-swrast",
 			"zoi:@main/xorg/xvfb",
 		},
 	},
@@ -341,6 +343,15 @@ local guic_files = {
 	"usr/bin/gtk4-update-icon-cache",
 	"usr/share/man/man1/gtk4-update-icon-cache.1*",
 }
+
+function prepare()
+	once.run("prepared", function()
+		sh.run(
+			[[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-Fix-the-documentation-checks-and-the-udmabuf-suite.patch"]],
+			{ SRC = src }
+		)
+	end)
+end
 
 function build()
 	once.run("built", function()
@@ -417,10 +428,48 @@ function test(args)
 		-- widget tree is checked; a render node is rendered to a PNG with
 		-- gtk4-rendernode-tool; then the tools.
 		main = [[
-			GTK_A11Y=none dbus-run-session -- xvfb-run -a -s '-screen 0 1024x768x24 -noreset' \
-				meson test -C build --print-errorlogs --timeout-multiplier 4 --setup=x11 \
-					--no-suite failing --no-suite x11_failing --no-suite flaky \
-					--no-suite headless --no-suite gsk-compare-broadway
+			# Install hooks make the locales and the MIME database, which do
+			# not run here. The tests set the locale en_US.UTF-8.
+			localedef -i en_US -f UTF-8 en_US.UTF-8
+			PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
+			# needs-udmabuf: containers have no /dev/udmabuf. The other
+			# suites are those upstream's CI leaves out. The output of the
+			# 9000 tests goes to a file; what failed is shown.
+			suite() {
+				local rc=0
+				GTK_A11Y=none dbus-run-session -- xvfb-run -a -s '-screen 0 1024x768x24 -noreset' \
+					meson test -C build --print-errorlogs --timeout-multiplier 4 --setup=x11 \
+						--no-suite failing --no-suite x11_failing --no-suite flaky \
+						--no-suite headless --no-suite gsk-compare-broadway \
+						--no-suite needs-udmabuf "$@" > tests.log 2>&1 || rc=$?
+				[ "$rc" = 0 ] || awk '/^ *[0-9]+\/[0-9]+ /{ show = / (FAIL|ERROR|TIMEOUT|UNEXPECTEDPASS) /; n = 0 }
+					show && n++ < 40 { print substr($0, 1, 300) }' tests.log | head -c 500000
+				grep -E '^ *[0-9]+/[0-9]+ .* (FAIL|ERROR|TIMEOUT|UNEXPECTEDPASS) ' tests.log |
+					sed -E 's/^ *[0-9]+\/[0-9]+ .* - gtk://; s/ +/ /g' | sort -u > failed-tests.txt || :
+				echo "Failed tests: $(wc -l < failed-tests.txt)"
+				cut -c1-150 failed-tests.txt
+				tail -n 12 tests.log
+				return "$rc"
+			}
+			# clipboard-x11 is a race, and upstream has dropped it since.
+			# The references of the two text tests were made with an older
+			# Pango and fontconfig (upstream renewed them after 4.24.2,
+			# commit 44a202ec7). Mesa's software Vulkan driver crashes in
+			# the one globals-stress test.
+			leave_out=(
+				--exclude clipboard-x11
+				--exclude 'svg renderer text-decorations-galore.svg'
+				--exclude 'svg renderer text-text-03-b.svg'
+				--exclude 'compare vulkan globals-stress mask'
+			)
+			# These two load SVG images, which gdk-pixbuf reads with glycin
+			# only (not in its first build).
+			readelf -d /usr/lib/libgdk_pixbuf-2.0.so.0 | grep -q 'libglycin-2' ||
+				leave_out+=(--exclude builderparser --exclude 'reftest data-url.ui')
+			suite --exclude image "${leave_out[@]}"
+			# One of its broken images claims 8 GB, which is only ever used
+			# when Meson has malloc fill what it returns.
+			MALLOC_PERTURB_=0 suite image
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			test -e "$ROOT/usr/lib/libgtk-4.so.1"
 			test -s "$ROOT/usr/lib/girepository-1.0/Gtk-4.0.typelib"
