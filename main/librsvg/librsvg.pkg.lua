@@ -131,13 +131,14 @@ dependencies({
 			},
 			dev = {
 				required = {
-					-- librsvg-2.0.pc requires dav1d.pc: without it
-					-- pkg-config gives no compiler flags.
+					-- librsvg-2.0.pc requires dav1d.pc and Pango's: without
+					-- them pkg-config gives no compiler flags.
 					"zoi:@core/dav1d:dev",
 					"zoi:@core/glib2:devel",
 					"zoi:@main/cairo:dev",
 					"zoi:@main/gdk-pixbuf2:dev",
 					"zoi:@main/librsvg",
+					"zoi:@main/pango:dev",
 				},
 			},
 			docs = {},
