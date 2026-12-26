@@ -321,10 +321,10 @@ PLANNED = """\
 .planned-build:
   extends: .linux-build
   timeout: 1h
-  # Only after a download error (75, see job.sh) or a runner that broke: a
-  # failed compile or test fails again.
+  # Only after download errors (75, see job.sh; the job itself tried again
+  # before) or a runner that broke: a failed compile or test fails again.
   retry:
-    max: 1
+    max: 2
     exit_codes: [75]
     when: [runner_system_failure, runner_interrupted, scheduler_failure, api_failure]
   variables:

@@ -4,7 +4,8 @@
 #   job.sh view            the registry and the checkout this job builds with
 #   job.sh published       whether this job's build is published completely
 #   job.sh done            marks it as published completely
-#   job.sh network LOG     whether LOG ends in a download error, not a build one
+#   job.sh network LOG     whether a passing download error ended LOG before the
+#                          recipe's own steps began
 #
 # plan.tsv (tab-separated) has
 #   base  COMMIT                          main before the planned commits
@@ -165,13 +166,17 @@ done)
 	echo
 	;;
 network)
-	# The last lines only: a test suite may print any of these and go on.
+	# Only before the recipe's own steps: what those print (a test suite's
+	# "connection refused") and how they fail says nothing about downloads.
+	if grep -qE -e '^ *Running (prepare|build|package|test)\(\)' -e '^stack traceback:' -e '^failed \([0-9]+\): ' "$2"; then exit 1; fi
+	# Not a wrong hash or signature, nor a file that is not there (404).
+	if tail -n 25 "$2" | grep -qiE 'mismatch|no good signature'; then exit 1; fi
 	tail -n 25 "$2" | grep -qiE \
 		-e 'could not resolve host|temporary failure in name resolution|dns error|failed to lookup address' \
-		-e 'connection (reset|refused|closed|timed out)|operation timed out|network is unreachable|broken pipe while downloading' \
-		-e 'HTTP (status )?(server )?error.{0,20}(429|50[0-4])|error: (429|50[0-4])|(429 Too Many Requests|50[234] [A-Z][a-z]+)' \
+		-e 'connection (reset|refused|closed|timed out)|(operation|request) timed out|network is unreachable|broken pipe while downloading' \
+		-e 'HTTP (status )?(server )?error.{0,20}(429|50[0-4])|error: (429|50[0-4])|HTTP (429|5[0-9][0-9])|(429 Too Many Requests|50[234] [A-Z][a-z]+)' \
 		-e 'error sending request|error decoding response body|unexpected EOF during|early EOF|RPC failed|TLS (handshake|connect)' \
-		-e 'Failed to download|Unable to obtain the required checksum|unable to handle this request due to load'
+		-e 'unable to handle this request due to load'
 	;;
 *)
 	echo "usage: job.sh view|published|done|network LOG" >&2

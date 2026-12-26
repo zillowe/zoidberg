@@ -481,9 +481,15 @@ generate-child:
         '      # sysroot it links the libraries themselves, as on Arch Linux.' \
         '      ( while kill -0 $$; do rm -f /var/tmp/zoi-pure-*/usr/lib/lib*.la; sleep 1; done ) >/dev/null 2>&1 &' \
         '      if [ -n "${PLAN_JOB:-}" ]; then' \
-        '        # Exit code 75 is retried once, a failed build (1) is not.' \
-        '        if ! zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG 2>&1 | sed -u "/^  Included fetch: /d" | tee "$PLAN_DIR/build.log"; then' \
-        '          if sh "$PLAN_DIR/job.sh" network "$PLAN_DIR/build.log"; then echo "That looks like a download error."; exit 75; fi; exit 1; fi' \
+        '        # A download error before the recipe'"'"'s own steps (GitLab answering 502)' \
+        '        # passes: up to three more tries here, then GitLab retries the job' \
+        '        # (exit code 75). A failed build (1) is not made again.' \
+        '        for TRY in 1 2 3 4; do' \
+        '          if zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG 2>&1 | sed -u "/^  Included fetch: /d" | tee "$PLAN_DIR/build.log"; then break; fi' \
+        '          sh "$PLAN_DIR/job.sh" network "$PLAN_DIR/build.log" || exit 1' \
+        '          if [ "$TRY" = 4 ]; then echo "Still a download error."; exit 75; fi' \
+        '          echo "That looks like a download error: trying again in $((TRY * 20)) s"; sleep "$((TRY * 20))"' \
+        '        done' \
         '      else' \
         '        zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG | sed "/^  Included fetch: /d"' \
         '      fi' \
