@@ -3923,6 +3923,12 @@
         ]
       }
     },
+    "@core/gd": {
+      "version": "2.3.3-3",
+      "subs": {
+        "": []
+      }
+    },
     "@core/gdb": {
       "version": "18.1-2",
       "subs": {
@@ -44679,6 +44685,24 @@
         "main": []
       }
     },
+    "@main/gnome/localsearch": {
+      "version": "3.12.0-3",
+      "subs": {
+        "": [
+          "localsearch-3.1",
+          "localsearch-extract.1",
+          "localsearch-index.1",
+          "localsearch-info.1",
+          "localsearch-inhibit.1",
+          "localsearch-reset.1",
+          "localsearch-search.1",
+          "localsearch-status.1",
+          "localsearch-tag.1",
+          "localsearch-writeback-3.1",
+          "localsearch.1"
+        ]
+      }
+    },
     "@main/gnome/ministream": {
       "version": "0.99.1-1",
       "subs": {
@@ -46107,6 +46131,13 @@
         ]
       }
     },
+    "@main/kde/kfilemetadata": {
+      "version": "6.33.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kglobalaccel": {
       "version": "6.33.0-1",
       "subs": {
@@ -46549,6 +46580,13 @@
         "main": []
       }
     },
+    "@main/kde/libkgapi": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/libkleo": {
       "version": "26.12.0-1",
       "subs": {
@@ -46579,6 +46617,13 @@
     },
     "@main/kde/libktorrent": {
       "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/libplasma": {
+      "version": "6.8.4-1",
       "subs": {
         "dev": [],
         "main": []
@@ -49976,6 +50021,16 @@
       "subs": {
         "": [
           "mpage.1"
+        ]
+      }
+    },
+    "@main/mpv": {
+      "version": "1_0.42.0-2",
+      "subs": {
+        "dev": [],
+        "libs": [],
+        "main": [
+          "mpv.1"
         ]
       }
     },
