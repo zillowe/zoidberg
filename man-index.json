@@ -43069,6 +43069,24 @@
         ]
       }
     },
+    "@main/geoclue": {
+      "version": "2.8.2-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "geoclue.5"
+        ]
+      }
+    },
+    "@main/geocode-glib": {
+      "version": "3.26.4-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gexiv2": {
       "version": "0.16.2-2",
       "subs": {
@@ -43937,6 +43955,21 @@
         "main": []
       }
     },
+    "@main/gnome/libdex": {
+      "version": "1.2.1-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/libdmapsharing": {
+      "version": "3.9.14-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/gnome/libgee": {
       "version": "0.20.8-1",
       "subs": {
@@ -44207,6 +44240,24 @@
         ]
       }
     },
+    "@main/gst-plugins-base": {
+      "version": "1.28.10-4",
+      "subs": {
+        "dev": [],
+        "libs": [
+          "gst-device-monitor-1.0.1",
+          "gst-discoverer-1.0.1",
+          "gst-play-1.0.1"
+        ],
+        "main": []
+      }
+    },
+    "@main/gst-plugins-ugly": {
+      "version": "1.28.10-2",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gstreamer": {
       "version": "1.28.10-1",
       "subs": {
@@ -44352,6 +44403,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/ibus-libpinyin": {
+      "version": "1.16.6-1",
+      "subs": {
+        "": []
       }
     },
     "@main/iio-sensor-proxy": {
@@ -46478,6 +46535,14 @@
         ]
       }
     },
+    "@main/libsoup3": {
+      "version": "3.8.2-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libspiro": {
       "version": "20261208-1",
       "subs": {
@@ -48284,6 +48349,17 @@
         "main": []
       }
     },
+    "@main/osinfo-db-tools": {
+      "version": "1.12.0-1",
+      "subs": {
+        "": [
+          "osinfo-db-export.1",
+          "osinfo-db-import.1",
+          "osinfo-db-path.1",
+          "osinfo-db-validate.1"
+        ]
+      }
+    },
     "@main/pacrunner": {
       "version": "0.19-1",
       "subs": {
@@ -48353,6 +48429,15 @@
       "subs": {
         "": [
           "pass.1"
+        ]
+      }
+    },
+    "@main/passim": {
+      "version": "0.1.13-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "passim.1"
         ]
       }
     },
@@ -49571,7 +49656,7 @@
       }
     },
     "@main/samba": {
-      "version": "4.25.3-3",
+      "version": "4.25.3-4",
       "subs": {
         "ldb": [
           "ldb.3",

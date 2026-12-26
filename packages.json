@@ -50069,9 +50069,12 @@
               "zoi:@core/cmocka",
               "zoi:@core/expect",
               "zoi:@core/iproute2",
+              "zoi:@core/perl",
+              "zoi:@core/python/pyyaml",
               "zoi:@core/swtpm",
               "zoi:@core/util-linux:libs",
               "zoi:@core/vim",
+              "zoi:@main/pandoc",
               "zoi:@main/tpm2-abrmd"
             ]
           }
