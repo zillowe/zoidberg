@@ -1,6 +1,6 @@
 stages: [test]
 variables:
-  BUILD: "19330582073"
+  BUILD: "19330916416"
 .t:
   stage: test
   image: registry.gitlab.com/zillowe/zillowex/parlex/linux/images:latest
@@ -34,7 +34,7 @@ reinstall:
   script:
     - set +o pipefail; set +e
     - curl -4 -fsSL --retry 5 "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/jobs/$BUILD/artifacts/raw/scripts/release/zoi-linux-amd64" -o /tmp/zoi-new; chmod +x /tmp/zoi-new; Z=/tmp/zoi-new; $Z --version
-    - run $Z install --scope system --force --keep-siblings --yes @core/zoi:main
+    - run $Z install --scope system --force --keep-siblings --yes @core/linux-api-headers
     - state after
     - run $Z update --all --yes
     - state updated
@@ -42,4 +42,6 @@ build-deps:
   extends: .t
   script:
     - set +o pipefail; set +e
-    - run zoi install --build-deps-only --dry-run --yes --scope system @core/linux
+    - curl -4 -fsSL --retry 5 "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/jobs/$BUILD/artifacts/raw/scripts/release/zoi-linux-amd64" -o /tmp/zoi-new; chmod +x /tmp/zoi-new; Z=/tmp/zoi-new; $Z --version
+    - run $Z update --all --yes
+    - run $Z install --build-deps-only --dry-run --yes --scope system @core/linux
