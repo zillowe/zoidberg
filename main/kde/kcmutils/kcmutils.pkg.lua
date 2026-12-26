@@ -224,7 +224,8 @@ function test(args)
 			test -e "$ROOT/usr/lib/libKF6KCMUtils.so.6"
 			test -e "$ROOT/usr/lib/libKF6KCMUtilsCore.so.6"
 			test -e "$ROOT/usr/lib/libKF6KCMUtilsQuick.so.6"
-			readelf -d "$ROOT/usr/lib/libKF6KCMUtils.so.6" | grep -q 'libKF6KIOWidgets'
+			readelf -d "$ROOT/usr/lib/libKF6KCMUtils.so.6" | grep -q 'libKF6KCMUtilsQuick\.so\.6'
+			readelf -d "$ROOT/usr/lib/qt6/qml/org/kde/kcmutils/private/libkcmutilsprivateqmlplugin.so" | grep -q 'libKF6KIOGui\.so\.6'
 			test -x "$ROOT/usr/bin/kcmshell6"
 			test -x "$ROOT/usr/lib/kf6/kcmdesktopfilegenerator"
 			test -f "$ROOT/usr/lib/qt6/qml/org/kde/kcmutils/qmldir"
