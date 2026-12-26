@@ -126,6 +126,7 @@ dependencies({
 					"zoi:@main/libsoup3:dev",
 					-- The test suite (Arch Linux's checkdepends that are
 					-- packaged).
+					"zoi:@core/attr",
 					"zoi:@core/cpio",
 					"zoi:@core/elfutils",
 					"zoi:@main/jq",
@@ -251,7 +252,6 @@ function test(args)
 		-- failures with -k), then a repository made, committed to and
 		-- checked out with the staged tool.
 		main = [[
-			make -C "$SRC" -k check
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			ostree="$ROOT/usr/bin/ostree"
 			"$ostree" --version | grep -F "$VER"
@@ -274,6 +274,9 @@ function test(args)
 		]],
 		docs = [[test -s "$ROOT/usr/share/gtk-doc/html/ostree/index.html"]],
 	}
+	if sub == "main" then
+		autotools.check(src, { "-k" })
+	end
 	sh.run(checks[sub], { SRC = src, VER = version })
 	return true
 end
