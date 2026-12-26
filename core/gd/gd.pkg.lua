@@ -142,9 +142,9 @@ function prepare()
 					git apply -p1 "$PKGLUADIR/patches/0002-heif-stride.patch"
 			)
 			patch -d "$SRC" -p1 -i "$PKGLUADIR/patches/0003-heif-bug788-segfault.patch"
-			# From upstream: raqm 0.9 and later rotates the text itself, so gd
+			# From upstream: raqm 0.9 and later rotates what it lays out, so gd
 			# turned it twice and drew the letters too close.
-			patch -d "$SRC" -p1 -i "$PKGLUADIR/patches/0004-raqm-do-not-rotate-glyph-positions.patch"
+			patch -d "$SRC" -p1 -i "$PKGLUADIR/patches/0004-raqm-lay-text-out-unrotated.patch"
 			# As Arch Linux: these fail with current libtiff.
 			for f in tiff_read_bw tiff_im2im tiff_dpi; do
 				echo 'int main() { return 0; }' > "$SRC/tests/tiff/$f.c"
