@@ -266,10 +266,10 @@ local docs_files = { "usr/share/gtk-doc" }
 
 function prepare()
 	once.run("prepared", function()
-		sh.run(
-			[[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-Allow-disabling-legacy-Tracker-search.patch"]],
-			{ SRC = src }
-		)
+		sh.run([[
+			patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-Allow-disabling-legacy-Tracker-search.patch"
+			patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0002-testsuite-Focus-the-window-of-the-tree-test.patch"
+		]], { SRC = src })
 	end)
 end
 
