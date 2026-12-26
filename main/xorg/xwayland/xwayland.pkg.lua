@@ -157,7 +157,7 @@ function test()
 		done
 		test -f "$ROOT/usr/lib/xorg/protocol.txt"
 		ls "$ROOT"/usr/share/man/man1/Xwayland.1* "$ROOT"/usr/share/man/man1/Xserver.1* >/dev/null
-		pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" xwayland
+		pkg-config --exists --print-errors --with-path="$ROOT/usr/share/pkgconfig" xwayland
 	]],
 		{ VER = version }
 	)

@@ -238,10 +238,10 @@ function test(args)
 			ls "$ROOT"/usr/lib/ggml/libggml-cpu-*.so >/dev/null
 			test ! -e "$ROOT/usr/lib/ggml/libggml-vulkan.so"
 			printf '%s\n' "$PROBE" > probe.c
-			cc probe.c -I"$SRC/include" -Lbuild/bin -lggml -lggml-base -o probe
+			cc probe.c -I"$SRC/include" -Lbuild/src -lggml -lggml-base -o probe
 			mkdir -p backends
 			cp "$ROOT"/usr/lib/ggml/libggml-cpu-*.so build/bin/libggml-blas.so backends/
-			LD_LIBRARY_PATH="$PWD/build/bin" ./probe "$PWD/backends" blas
+			LD_LIBRARY_PATH="$PWD/build/src" ./probe "$PWD/backends" blas
 		]],
 		blas = [[
 			test -f "$ROOT/usr/lib/ggml/libggml-blas.so"
