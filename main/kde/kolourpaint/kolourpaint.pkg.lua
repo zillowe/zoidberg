@@ -153,7 +153,7 @@ function test(args)
 			readelf -d "$ROOT/usr/lib/libkolourpaint_lgpl.so.5" | grep -q 'libQt6Core\.so\.6'
 			test -x "$ROOT/usr/bin/kolourpaint"
 			test -f "$ROOT/usr/share/applications/org.kde.kolourpaint.desktop"
-			readelf -d "$ROOT/usr/bin/kolourpaint" | grep -q 'libKF6Sane'
+			readelf -d "$ROOT/usr/bin/kolourpaint" | grep -q 'libKSaneWidgets6\.so\.6'
 		]],
 	}
 	if checks[sub] then

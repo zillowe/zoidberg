@@ -223,7 +223,8 @@ function test(args)
 		main = [[
 			test -e "$ROOT/usr/lib/libKF6Purpose.so.6"
 			test -e "$ROOT/usr/lib/libKF6PurposeWidgets.so.6"
-			readelf -d "$ROOT/usr/lib/libKF6Purpose.so.6" | grep -q 'libKF6KIOCore'
+			readelf -d "$ROOT/usr/lib/libKF6Purpose.so.6" | grep -q 'libKF6CoreAddons\.so\.6'
+			readelf -d "$ROOT/usr/lib/qt6/plugins/kf6/kfileitemaction/sharefileitemaction.so" | grep -q 'libKF6KIOWidgets\.so\.6'
 			test -x "$ROOT/usr/lib/kf6/purposeprocess"
 			test -f "$ROOT/usr/lib/qt6/plugins/kf6/kfileitemaction/sharefileitemaction.so"
 			test -f "$ROOT/usr/lib/qt6/plugins/kf6/purpose/barcodeplugin.so"

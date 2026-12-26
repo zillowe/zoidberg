@@ -168,7 +168,9 @@ function test()
 	sh.run(
 		[[
 		test -x "$ROOT/usr/bin/khelpcenter"
-		readelf -d "$ROOT/usr/bin/khelpcenter" | grep -q 'libxapian'
+		# Only its search helpers use Xapian.
+		readelf -d "$ROOT/usr/lib/khc_xapianindexer" | grep -q 'libxapian'
+		readelf -d "$ROOT/usr/lib/khc_xapiansearch" | grep -q 'libxapian'
 		test -f "$ROOT/usr/share/applications/org.kde.khelpcenter.desktop"
 	]],
 		{ VER = version }
