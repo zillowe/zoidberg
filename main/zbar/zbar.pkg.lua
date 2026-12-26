@@ -115,6 +115,8 @@ dependencies({
 					"zoi:@main/graphicsmagick:dev",
 					"zoi:@main/kde/qt5-base:dev",
 					"zoi:@main/kde/qt5-x11extras:dev",
+					-- the test of the typelib
+					"zoi:@main/python/pygobject",
 				},
 			},
 		},
@@ -195,7 +197,8 @@ function build()
 			"-Dlibrary_type=shared",
 			"-Ddoc=true",
 			"-Dbuild_tests=true",
-			"-Dimagemagick=disabled",
+			-- zbarimg: "disabled" leaves it out, with GraphicsMagick too
+			"-Dimagemagick=auto",
 			"-Dgraphicsmagick=enabled",
 			"-Dgtk=gtk3",
 			"-Dgir=true",
@@ -237,10 +240,10 @@ end
 function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
-		-- Upstream's tests, then zbarimg on one of upstream's barcode
-		-- images.
+		-- Upstream's tests, less those that open an X display, then zbarimg
+		-- on one of upstream's barcode images.
 		main = [[
-			meson test -C build --print-errorlogs
+			meson test -C build --print-errorlogs --no-suite display
 			test -e "$ROOT/usr/lib/libzbar.so.0"
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/zbarimg" --version
 			readelf -d "$ROOT/usr/bin/zbarimg" | grep -q 'libGraphicsMagick'
