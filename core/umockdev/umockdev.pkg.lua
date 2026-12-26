@@ -160,8 +160,16 @@ function test(args)
 	if sub == "main" then
 		-- Upstream's test suite, as Arch Linux runs it (it mocks /sys and
 		-- /dev with the preload library, so it needs no hardware), the
-		-- typelib's Python test included.
-		meson.test("build")
+		-- typelib's Python test included, which needs libgudev's typelib:
+		-- libgudev is built after this package (its tests need umockdev),
+		-- and its first published build has none.
+		sh.run([[
+			tests=""
+			if [ ! -e /usr/lib/girepository-1.0/GUdev-1.0.typelib ]; then
+				tests="umockdev-vala ioctl-tree umockdev umockdev-run static-code umockdev-record"
+			fi
+			meson test -C build --print-errorlogs $tests
+		]])
 		sh.run([[test -s "$ROOT/usr/lib/girepository-1.0/UMockdev-1.0.typelib"]])
 		-- umockdev-run mocks a device for a command that reads it.
 		sh.run([[
