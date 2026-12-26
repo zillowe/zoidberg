@@ -207,12 +207,13 @@ function build()
 	once.run("built", function()
 		-- Arch Linux's flags: older plugin code still passes mismatched
 		-- pointer types, an error in GCC 14 and later.
+		-- FreeRDP refuses the build type None; this one is -O2 -g.
 		sh.run(
 			[[
 			export CFLAGS="${CFLAGS:-} -Wno-incompatible-pointer-types"
 			export CXXFLAGS="${CXXFLAGS:-} -Wno-incompatible-pointer-types"
 			cmake -S "$SRC" -B build -G Ninja -Wno-dev \
-				-DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=None \
+				-DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=RelWithDebInfo \
 				-DCMAKE_SKIP_INSTALL_RPATH=ON \
 				-DCHANNEL_RDPECAM_CLIENT=ON \
 				-DCHANNEL_RDPEWA=ON \
