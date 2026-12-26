@@ -165,6 +165,9 @@ local doc_files = { "usr/share/devhelp", "usr/share/doc" }
 
 function build()
 	once.run("built", function()
+		-- An install hook makes it, which does not run here; gdk-pixbuf needs
+		-- it to read the images of the demos.
+		sh.run([[PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime]])
 		meson.setup(src, "build", {
 			"-Dbuild-documentation=true",
 			"-Dbuild-demos=false",
