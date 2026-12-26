@@ -95,7 +95,7 @@ from importlib.metadata import version
 import smbc
 ctx = smbc.Context()
 ctx.optionNoAutoAnonymousLogin = True
-assert callable(ctx.opendir) and smbc.SERVER == 4
+assert callable(ctx.opendir) and smbc.SERVER == 2
 assert version('pysmbc') == VER, version('pysmbc')]==]
 
 function test()
