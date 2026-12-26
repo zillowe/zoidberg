@@ -90,13 +90,8 @@ dependencies({
 					"zoi:@core/libcanberra",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
-					-- The Python bindings.
-					"zoi:@core/python",
-					"zoi:@core/python/build",
-					"zoi:@core/python/setuptools",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kconfig:dev",
-					"zoi:@main/kde/pyside6:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
@@ -115,7 +110,6 @@ dependencies({
 					"zoi:@main/kde/qt6-base",
 				},
 				optional = {
-					"zoi:@main/kde/pyside6: Python bindings",
 					"zoi:@main/kde/qt6-declarative: QML bindings",
 				},
 			},
@@ -140,6 +134,9 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
+			-- TODO: no Python bindings until pyside6 is published; then ON
+			-- again, with revision 3.
+			"-DBUILD_PYTHON_BINDINGS=OFF",
 			"-DBUILD_TESTING=OFF",
 		})
 		cmake.build("build")
@@ -173,10 +170,6 @@ function test(args)
 			test -e "$ROOT/usr/lib/libKF6Notifications.so.6"
 			readelf -d "$ROOT/usr/lib/libKF6Notifications.so.6" | grep -q 'libQt6Core\.so\.6'
 			test -f "$ROOT/usr/lib/qt6/qml/org/kde/notification/qmldir"
-			# The Python module.
-			py="$(ls "$ROOT"/usr/lib/python3*/site-packages/KNotifications.*.so)"
-			readelf -d "$py" | grep -q 'libKF6Notifications\.so\.6'
-			readelf -d "$py" | grep -q 'libpyside6\.abi3\.so'
 			test ! -e "$ROOT/usr/include"
 		]],
 		dev = [[
