@@ -160,6 +160,8 @@ function test(args)
 			# access).
 			export QT_QPA_PLATFORM=offscreen HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-run"
 			mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
+			# It copies its table here (Qt's test mode) and does not make it.
+			mkdir -p "$HOME/.qttest/share/libkunitconversion"
 			ctest --test-dir build --output-on-failure -j1 -E 'valuetest|categorytest|convertertest'
 			# The staged files.
 			test -e "$ROOT/usr/lib/libKF6UnitConversion.so.6"
