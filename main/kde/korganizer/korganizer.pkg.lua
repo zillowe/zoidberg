@@ -2,11 +2,12 @@ local version = ZOI.VERSION or "26.12.0"
 local cmake = REQUIRE("cmake")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- KDE's release tarball; the hash matches Fedora's sources file (SHA512),
--- and the release is checked against its signature, made with a key Arch
--- Linux lists.
+-- KDE's release tarball; its SHA256 matches KDE's .sha256 file and Arch Linux,
+-- and the release is checked against its signature, made with a key Arch Linux
+-- lists. Fedora's sources file has the first 26.12.0, which KDE replaced on
+-- 10 December 2026.
 local sha512 =
-	"7661ea486df2dfe2e3eb24eb4875af02c95b2cc03cf99d13ca865cb5746fac4c09df6dce5bd007ec2ea9ac67ef038327b7b5c3346c8d212272724a8cf1499c90"
+	"6721ad4aa7bdf7ac3704253db051322b8d50e61fe4314fd86e6642b2ae117646a5b88c8d95aa61fde9e61542dc008e21131a7182dde6d3c606acc9b64653ffe0"
 -- KDE Gear's release managers (listed by Arch Linux), the copies
 -- @main/kde/kaccounts-integration uses.
 local signing_keys = {
