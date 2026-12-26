@@ -160,7 +160,6 @@ dependencies({
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@core/lcms2",
 					"zoi:@core/zlib",
 					"zoi:@main/imath",
 					"zoi:@main/minizip-ng",
@@ -239,6 +238,8 @@ end
 function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
+			-- as Arch Linux; it refuses None
+			"-DCMAKE_BUILD_TYPE=Release",
 			"-DCMAKE_SKIP_INSTALL_RPATH=YES",
 			"-DOCIO_INSTALL_EXT_PACKAGES=NONE",
 			"-DOCIO_BUILD_APPS=ON",
@@ -283,9 +284,11 @@ function test(args)
 	local checks = {
 		-- Upstream's CPU tests (the C++ and Python suites).
 		main = [[
-			ctest --test-dir build --output-on-failure -j"$(nproc)"
+			# One at a time: the variants for each instruction set use the same
+			# temporary files.
+			ctest --test-dir build --output-on-failure -j1
 			test -e "$ROOT/usr/lib/libOpenColorIO.so.2.6"
-			for lib in libyaml-cpp libpystring libminizip-ng libexpat liblcms2; do
+			for lib in libyaml-cpp libpystring libminizip-ng libexpat; do
 				readelf -d "$ROOT/usr/lib/libOpenColorIO.so.2.6" | grep -q "$lib"
 			done
 		]],
@@ -298,6 +301,7 @@ function test(args)
 		tools = [[
 			export LD_LIBRARY_PATH="$PWD/build/src/OpenColorIO"
 			"$ROOT/usr/bin/ociocheck" --iconfig ocio://studio-config-latest | grep -q 'Tests complete'
+			readelf -d "$ROOT/usr/bin/ociobakelut" | grep -q 'liblcms2'
 			readelf -d "$ROOT/usr/bin/ociodisplay" | grep -q 'libGLEW'
 		]],
 		-- The bundle where OFX hosts look, its binary in the spec's
