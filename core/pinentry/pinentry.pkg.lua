@@ -243,7 +243,7 @@ function test(args)
 		main = [[
 			for f in tty curses; do
 				out="$(printf 'GETINFO version\nGETINFO flavor\nBYE\n' | "$ROOT/usr/bin/pinentry-$f")"
-				printf '%s\n' "$out" | grep -qx 'OK Pleased to meet you'
+				printf '%s\n' "$out" | grep -qE '^OK Pleased to meet you(, process [0-9]+)?$'
 				printf '%s\n' "$out" | grep -q "^D $VER"
 				printf '%s\n' "$out" | grep -qx "D $f"
 				readelf -d "$ROOT/usr/bin/pinentry-$f" | grep -qF '[libsecret-1.so.0]'
@@ -255,7 +255,7 @@ function test(args)
 		gnome3 = [[
 			f="$ROOT/usr/bin/pinentry-gnome3"
 			out="$(env -u DISPLAY -u WAYLAND_DISPLAY sh -c 'printf "GETINFO version\nBYE\n" | "$1"' sh "$f")"
-			printf '%s\n' "$out" | grep -qx 'OK Pleased to meet you'
+			printf '%s\n' "$out" | grep -qE '^OK Pleased to meet you(, process [0-9]+)?$'
 			printf '%s\n' "$out" | grep -q "^D $VER"
 			readelf -d "$f" | grep -qF '[libgcr-4.so.4]'
 			readelf -d "$f" | grep -qF '[libsecret-1.so.0]'
@@ -263,7 +263,7 @@ function test(args)
 		qt = [[
 			f="$ROOT/usr/bin/pinentry-qt"
 			out="$(env -u DISPLAY -u WAYLAND_DISPLAY sh -c 'printf "GETINFO version\nBYE\n" | "$1"' sh "$f")"
-			printf '%s\n' "$out" | grep -qx 'OK Pleased to meet you'
+			printf '%s\n' "$out" | grep -qE '^OK Pleased to meet you(, process [0-9]+)?$'
 			printf '%s\n' "$out" | grep -q "^D $VER"
 			readelf -d "$f" | grep -qF '[libQt6Widgets.so.6]'
 			readelf -d "$f" | grep -qF '[libKF6GuiAddons.so.6]'
