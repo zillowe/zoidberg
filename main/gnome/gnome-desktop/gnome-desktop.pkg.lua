@@ -15,10 +15,9 @@ local major = version:match("^(%d+)")
 -- gnome-desktop pkgbase: libgnome-desktop-4 (the sandboxed thumbnailer,
 -- through bubblewrap and seccomp, locale and keyboard layout data from
 -- iso-codes and xkeyboard-config, the wall clock, the idle monitor),
--- libgnome-bg-4 (backgrounds), libgnome-rr-4 (display configuration),
--- libgnome-qr-4 and libgnome-qr-gtk-4 (QR codes), their introspection
--- data, the desktop-wide help pages, the API reference (gtk-doc) and the
--- translations. Without the debug tools, as Arch.
+-- libgnome-bg-4 (backgrounds), libgnome-qr-4 and libgnome-qr-gtk-4 (QR
+-- codes), their introspection data, the desktop-wide help pages, the API
+-- reference (gtk-doc) and the translations. Without the debug tools, as Arch.
 -- Not built: the legacy GTK 3 library libgnome-desktop-3 (Arch's
 -- gnome-desktop package), which nothing in Zoidberg uses
 -- (-Dlegacy_library=false); add a gtk3 sub-package when something needs it.
@@ -61,7 +60,6 @@ metadata({
 			"libgnome-desktop-4.so",
 			"libgnome-qr-4.so",
 			"libgnome-qr-gtk-4.so",
-			"libgnome-rr-4.so",
 		},
 		dev = {},
 		docs = {},
@@ -75,7 +73,7 @@ metadata({
 	-- one (scripts/gen-compat.py, from the published file lists).
 	sub_compat = {
 		main = {
-			libs = { "libgnome-desktop-4.so.2", "libgnome-bg-4.so.2", "libgnome-rr-4.so.2" },
+			libs = { "libgnome-desktop-4.so.2", "libgnome-bg-4.so.2" },
 			hints = { dnf = "gnome-desktop4", pacman = "gnome-desktop-4", apt = "libgnome-desktop-4-2t64" },
 		},
 	},
@@ -176,7 +174,6 @@ local dev_files = {
 	"usr/lib/libgnome-desktop-4.so",
 	"usr/lib/libgnome-qr-4.so",
 	"usr/lib/libgnome-qr-gtk-4.so",
-	"usr/lib/libgnome-rr-4.so",
 	"usr/lib/pkgconfig",
 	"usr/share/gir-1.0",
 }
@@ -219,10 +216,10 @@ function test(args)
 		main = [[
 			dbus-run-session xvfb-run -a -s '-nolisten local' \
 				meson test -C build --print-errorlogs
-			for l in bg desktop qr qr-gtk rr; do
+			for l in bg desktop qr qr-gtk; do
 				ls "$ROOT"/usr/lib/libgnome-$l-4.so.* >/dev/null
 			done
-			for t in GnomeBG GnomeDesktop GnomeRR; do
+			for t in GnomeBG GnomeDesktop GnomeQR; do
 				test -s "$ROOT/usr/lib/girepository-1.0/$t-4.0.typelib"
 			done
 			if ls "$ROOT"/usr/lib/libgnome-desktop-3.so* >/dev/null 2>&1; then
