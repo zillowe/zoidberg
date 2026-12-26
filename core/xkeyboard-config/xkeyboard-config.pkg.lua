@@ -22,7 +22,7 @@ local sha512 =
 -- the pytest suite (meson test 'verify group names'). The dependencies only
 -- the full build has are wrapped in full_build_only(...), last in their
 -- lists. Set false after the first publish (history rewrite second pass).
-local first_build = true
+local first_build = false
 
 -- Its arguments, or nothing while first_build is true.
 local function full_build_only(...)
@@ -36,7 +36,7 @@ metadata({
 	name = "xkeyboard-config",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	description = "X keyboard configuration files",
 	website = "https://www.freedesktop.org/wiki/Software/XKeyboardConfig/",
 	git = "https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config",

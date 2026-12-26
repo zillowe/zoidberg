@@ -37,7 +37,7 @@ local signing_keys = { "163EB50119225DB3DF8F49EA17ACBA8DFA970E17" }
 -- The dependencies only the full build has are wrapped in
 -- full_build_only(...), last in their lists. Set false after the first
 -- publish (history rewrite second pass).
-local first_build = true
+local first_build = false
 
 -- Its arguments, or nothing while first_build is true.
 local function full_build_only(...)
@@ -51,7 +51,7 @@ metadata({
 	name = "colord",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "System daemon for managing color devices",
 	website = "https://www.freedesktop.org/software/colord/",

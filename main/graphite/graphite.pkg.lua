@@ -22,7 +22,7 @@ local sha256 = "c6bc8b4252724665297f7cad0c55897285c673f9b8e6db3522ace833593fe0b1
 -- (Doxygen's HAVE_DOT = NO). The dependencies only the full build has are
 -- wrapped in full_build_only(...), last in their lists. Set false after
 -- the first publish (history rewrite second pass).
-local first_build = true
+local first_build = false
 
 -- Its arguments, or nothing while first_build is true.
 local function full_build_only(...)
@@ -36,7 +36,7 @@ metadata({
 	name = "graphite",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Smart font system for the complex scripts of lesser-known languages",
 	website = "https://graphite.sil.org/",

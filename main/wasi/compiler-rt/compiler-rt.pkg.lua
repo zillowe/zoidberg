@@ -38,7 +38,7 @@ local major = version:match("^(%d+)")
 -- itself does not use it). The dependencies only the full build has are
 -- wrapped in full_build_only(...), last in their lists. Set false after
 -- the first publish (history rewrite second pass).
-local first_build = true
+local first_build = false
 
 -- Its arguments, or nothing while first_build is true.
 local function full_build_only(...)
@@ -52,7 +52,7 @@ metadata({
 	name = "compiler-rt",
 	repo = "main/wasi",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { strip = "none" },
 	description = "Compiler runtime libraries for clang (WASI)",
 	website = "https://compiler-rt.llvm.org/",

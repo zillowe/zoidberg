@@ -32,7 +32,7 @@ local signing_keys = {
 -- (-DBUILD_QTHELP_DOCS=OFF). The dependencies only the full build has are
 -- wrapped in full_build_only(...), last in their lists. Set false after
 -- the first publish (history rewrite second pass).
-local first_build = true
+local first_build = false
 
 -- Its arguments, or nothing while first_build is true.
 local function full_build_only(...)
@@ -46,7 +46,7 @@ metadata({
 	name = "extra-cmake-modules",
 	repo = "main/kde",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Extra modules and scripts for CMake",
 	website = "https://develop.kde.org/products/frameworks/",
 	git = "https://invent.kde.org/frameworks/extra-cmake-modules",

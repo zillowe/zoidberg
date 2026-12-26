@@ -48,7 +48,7 @@ local sha512 =
 -- The dependencies only the full build has are wrapped in
 -- full_build_only(...), last in their lists. Set false after the first
 -- publish (history rewrite second pass).
-local first_build = true
+local first_build = false
 
 -- Its arguments, or nothing while first_build is true.
 local function full_build_only(...)
@@ -62,7 +62,7 @@ metadata({
 	name = "avahi",
 	repo = "main",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "Service discovery for Linux using mDNS/DNS-SD (compatible with Bonjour)",
 	long_description = "Finds the printers, shared folders and other services on the local network, and announces those of this computer. The graphical browser lists all that were found.",

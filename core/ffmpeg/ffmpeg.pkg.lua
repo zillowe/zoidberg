@@ -70,7 +70,7 @@ local sha512 =
 -- The dependencies only the full build has are wrapped in
 -- full_build_only(...), last in their lists. Set false after the first
 -- publish (history rewrite second pass).
-local first_build = true
+local first_build = false
 
 -- Its arguments, or nothing while first_build is true.
 local function full_build_only(...)
@@ -84,7 +84,7 @@ metadata({
 	name = "ffmpeg",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "7",
 	debug = { sub_package = true },
 	description = "Audio and video converter, player and streaming libraries",
 	website = "https://ffmpeg.org/",

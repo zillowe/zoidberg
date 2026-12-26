@@ -24,7 +24,7 @@ local series = version:match("^(%d+)")
 -- dependencies only the full build has are wrapped in
 -- full_build_only(...), last in their lists. Set false after the first
 -- publish (history rewrite second pass).
-local first_build = true
+local first_build = false
 
 -- Its arguments, or nothing while first_build is true.
 local function full_build_only(...)
@@ -38,7 +38,7 @@ metadata({
 	name = "gi-docgen",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	description = "Documentation generator for GObject-based libraries",
 	website = "https://gnome.pages.gitlab.gnome.org/gi-docgen/",
 	git = "https://gitlab.gnome.org/GNOME/gi-docgen",
