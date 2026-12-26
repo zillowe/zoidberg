@@ -1,0 +1,9 @@
+main/kde/prison/prison.pkg.lua
+core/pinentry/pinentry.pkg.lua
+main/gpgmepp/gpgmepp.pkg.lua
+main/volume_key/volume_key.pkg.lua
+main/libblockdev/libblockdev.pkg.lua
+main/kde/kxmlgui/kxmlgui.pkg.lua
+main/udisks2/udisks2.pkg.lua
+main/kde/kwallet/kwallet.pkg.lua
+main/kde/signon-kwallet-extension/signon-kwallet-extension.pkg.lua
