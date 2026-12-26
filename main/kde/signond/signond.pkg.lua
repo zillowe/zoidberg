@@ -127,9 +127,10 @@ function prepare()
 		sh.run(
 			[[
 			sed -i 's|^SUBDIRS   = lib src server tests$|SUBDIRS   = lib src server|' "$SRC/signon.pro"
-			sed -i '/include( doc\/doc.pri )/d' "$SRC/signon.pro"
+			# Each library has its own, too.
+			find "$SRC" -name '*.pro' -exec sed -i '/include( *doc\/doc.pri *)/d' {} +
 			grep -q '^SUBDIRS   = lib src server$' "$SRC/signon.pro"
-			! grep -q 'doc.pri' "$SRC/signon.pro"
+			! grep -rq --include='*.pro' 'doc\.pri' "$SRC"
 		]],
 			{ SRC = src }
 		)
