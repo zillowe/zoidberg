@@ -106,6 +106,8 @@ dependencies({
 				required = {
 					"zoi:@core/sdl2-compat",
 					"zoi:@core/sdl3:dev",
+					-- SDL_syswm.h includes Xlib's header
+					"zoi:@core/xorg/libx11:dev",
 				},
 			},
 		},
