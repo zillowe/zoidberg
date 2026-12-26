@@ -4,12 +4,15 @@ local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- The release tarball; the hash matches Fedora's sources file (sha512) and
--- Arch Linux's PKGBUILD (sha256), and the tarball is checked against its
--- signature with the key Arch Linux lists.
+-- Arch Linux's PKGBUILD (sha256).
 local sha512 =
 	"1442139e8a15be604cab7be552a3e7fe9ed68a678c9253f5cb335cd8ae28493ae1296b5481e93db4873d7d45135f8345276c81295961c73c5865cc481cb7d1e4"
--- David Woodhouse (listed by Arch Linux).
-local signing_keys = { "BE07D9FD54809AB2C4B0FF5F63762CDA67E2F359" }
+-- No signature check for 9.21 only: its signature is good by GnuPG, made
+-- 2026-06-16 with BE07D9FD54809AB2C4B0FF5F63762CDA67E2F359 (David Woodhouse,
+-- listed by Arch Linux and Fedora), but Zoi's verifier refuses the key, whose
+-- self-signatures at that time were SHA-1. The pinned hash is the trust anchor.
+-- The key has a newer self-signature since 2026-12-02: the next upstream
+-- release brings the check back (sig, keys and the key file).
 
 -- OpenConnect, the client for Cisco AnyConnect, Juniper/Pulse, Palo Alto
 -- GlobalProtect, Fortinet, F5 and Array SSL VPNs, as Arch Linux builds it:
@@ -72,8 +75,6 @@ metadata({
 		{
 			url = "https://www.infradead.org/openconnect/download/openconnect-" .. version .. ".tar.gz",
 			sha512 = sha512,
-			sig = ".asc",
-			keys = signing_keys,
 		},
 	},
 })
