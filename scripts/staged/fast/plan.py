@@ -726,6 +726,11 @@ def repair(args):
         unfixed = [n for n in unfixed if n not in below]
     if everywhere and unfixed:
         say("packages outside the plan were repaired; if that fixes a failed build here, pass --again")
+    held = [n for n in todo if jobs[n]["ref"] in args.hold]
+    if held:
+        say(f"held back: {', '.join(jobs[n]['ref'] for n in held)}")
+        above = ancestors(needs)
+        todo = [n for n in todo if not any(n == h or above[n] >> h & 1 for h in held)]
     if unfixed and not args.again:
         # Build neither them nor what needs them.
         anc = ancestors(needs)
@@ -842,6 +847,7 @@ def main():
             c.add_argument("--allow-unpublished", action="store_true")
         if name == "repair":
             c.add_argument("--again", action="store_true", help="also build failed recipes nobody changed")
+            c.add_argument("--hold", action="append", default=[], metavar="REPO/NAME", help="leave out this one, known to fail, and what needs it")
     args = p.parse_args()
     args.run(args)
 
