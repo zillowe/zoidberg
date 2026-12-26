@@ -120,6 +120,17 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
+		-- Two tests look for their data beside __FILE__, which the build's
+		-- prefix map turns into a path that does not exist.
+		sh.run(
+			[[
+			cd "$SRC/autotests"
+			sed -i 's/fromUtf8(__FILE__)/fromUtf8(DATA_DIR)/' testcrosssigning.cpp testkeyimport.cpp
+			grep -q 'fromUtf8(DATA_DIR)' testcrosssigning.cpp
+			grep -q 'fromUtf8(DATA_DIR)' testkeyimport.cpp
+		]],
+			{ SRC = src }
+		)
 		cmake.configure(src, "build", {
 			-- As Arch Linux.
 			"-DBUILD_SHARED_LIBS=ON",
@@ -145,12 +156,13 @@ end
 function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
-		-- Upstream's unit tests (quotest itself needs a homeserver), on
-		-- Qt's offscreen platform with a private home.
+		-- Upstream's unit tests but testolmaccount, which needs a
+		-- homeserver as quotest does (so Alpine Linux too), on Qt's
+		-- offscreen platform with a private home.
 		main = [[
 			rm -rf test-home && mkdir -p test-home/run && chmod 0700 test-home/run
 			HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-home/run" QT_QPA_PLATFORM=offscreen \
-				ctest --test-dir build --output-on-failure
+				ctest --test-dir build --output-on-failure -E '^testolmaccount$'
 			test -e "$ROOT/usr/lib/libQuotientQt6.so.0.9"
 			readelf -d "$ROOT/usr/lib/libQuotientQt6.so.0.9" | grep -q 'libolm\.so\.3'
 			readelf -d "$ROOT/usr/lib/libQuotientQt6.so.0.9" | grep -q 'libqt6keychain'
