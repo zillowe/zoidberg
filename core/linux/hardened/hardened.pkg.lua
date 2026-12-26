@@ -3,9 +3,9 @@
 -- recipe follows core/linux's; keep the two alike.
 -- Versioning: <upstream>.hardened<H>.parlex.<N>. H is linux-hardened's
 -- release and N the Parlex patchset's (its patch's EXTRAVERSION,
--- -hardened<H>-parlex.<N>, so `uname -r` is 7.3.10-hardened1-parlex.1).
+-- -hardened<H>-parlex.<N>, so `uname -r` is 7.3.10-hardened1-parlex.2).
 -- `revision` goes up with every change to this recipe or the patchset.
-local version = ZOI.VERSION or "7.3.10.hardened1.parlex.1"
+local version = ZOI.VERSION or "7.3.10.hardened1.parlex.2"
 local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.10"
 local base_ver = string.match(upstream_ver, "^(%d+%.%d+)") or "7.3"
 local once = REQUIRE("once")
@@ -35,12 +35,13 @@ local hardened_url = "https://github.com/anthraxx/linux-hardened/releases/downlo
 -- EXTRAVERSION), downloaded from the release of the Parlex kernel repository
 -- (https://gitlab.com/zillowe/zillowex/parlex/linux/kernel) and checked
 -- against this hash, from the same release as @core/linux's patch
--- (v7.3.10-parlex.1). It is that patchset over linux-hardened's patch
--- (patches/hardened/series there): Arch's eDP fix and the two 32-bit UEFI
--- fixes; linux-hardened has the unprivileged_userns_clone sysctl itself.
-local parlex_tag = "v" .. upstream_ver .. "-" .. (string.match(version, "parlex%.%d+") or "parlex.1")
+-- (v7.3.10-parlex.2). It is that patchset over linux-hardened's patch
+-- (patches/hardened/series there): Arch's eDP fix, the two 32-bit UEFI fixes
+-- and Fedora's two for Secure Boot; linux-hardened has the
+-- unprivileged_userns_clone sysctl itself.
+local parlex_tag = "v" .. upstream_ver .. "-" .. (string.match(version, "parlex%.%d+") or "parlex.2")
 local parlex_patch_sha512 =
-	"3698c2ef4ab63a71caa24ba410738cdd57ce424466e2100dc25adca279964f03c1d2a997dfa18bc0a81a3701d7156d51850be4a78ae723b0b6125f4f566c4235"
+	"52b55d88c072e4993ef0a583b222607f250d710e9ebee573f28a11f130b936bbe47ad4fc7bba1b07649b67a5e86f67071b60d72c03c64044e66e7ca33c345bf3"
 local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/" .. parlex_tag
 -- NVIDIA's open GPU kernel modules (open-gpu-kernel-modules, MIT and GPL),
 -- built in this recipe against this kernel as the nvidia-open sub-package,
@@ -356,15 +357,18 @@ function prepare()
 			fi
 			cd "$SRC"
 			# linux-hardened, then Parlex's patches over it: Arch's i915 eDP
-			# wake, Parlex's EXTRAVERSION, and fixes for 32-bit UEFI with
-			# memory above 4 GiB.
+			# wake, Parlex's EXTRAVERSION, fixes for 32-bit UEFI with memory
+			# above 4 GiB, and Fedora's lockdown under Secure Boot and keys
+			# for modules.
 			patch -Np1 -i "../linux-hardened-$HARDENED_TAG.patch"
 			patch -Np1 -i "../linux-hardened-$PARLEX_TAG.patch"
 
 			# Arch's linux-hardened config.x86_64 with these differences only:
 			# - what core/linux's configuration changes in Arch's (its recipe
-			#   explains each): the hostname, AppArmor, early lockdown, the
-			#   space for a machine's certificate, simpledrm instead of efifb
+			#   explains each): the hostname, AppArmor, early lockdown,
+			#   lockdown and the machine's keys under Secure Boot, SBAT,
+			#   I3C, no error injection, the space for a machine's
+			#   certificate, simpledrm instead of efifb
 			#   and vesafb, random slab caches, array bounds checks, IMA and
 			#   EVM, live patching with its certificate and ML-DSA-87 module
 			#   signatures;
@@ -393,6 +397,14 @@ function prepare()
 			make olddefconfig
 			diff -u "$PKGLUADIR/files/config.x86_64" .config || :
 			make -s kernelrelease > version
+			# Built into the kernel image (CONFIG_EFI_SBAT_FILE): shim refuses
+			# a kernel.parlex generation below the one it was told to accept.
+			# Raise the 1 when a hole that breaks Secure Boot is fixed. A
+			# unified kernel image gets this line next to its stub's own.
+			printf '%s\n' \
+				'sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md' \
+				"kernel.parlex,1,Parlex Linux,linux-hardened,$(cat version),mailto:contact@zillowe.qzz.io" \
+				> kernel.sbat
 			echo "Prepared linux version $(cat version)"
 			cd ..
 			# As Arch Linux: the build date from the tree, for reproducible
@@ -602,6 +614,9 @@ function package(args)
 			install -Dm644 "$(make -s image_name)" "$MODULES_DIR/vmlinuz"
 			# Names the kernel for initramfs generators.
 			echo linux-hardened | install -Dm644 /dev/stdin "$MODULES_DIR/pkgbase"
+			# Its configuration, where dracut looks for it and Zoi sees
+			# whether the kernel locks itself down under Secure Boot.
+			install -Dm644 .config "$MODULES_DIR/config"
 
 			# -j: the modules are compressed (zstd -19) in parallel. depmod
 			# runs when the package is installed.
@@ -641,6 +656,18 @@ local expected_config = {
 	"CONFIG_SECURITY_LOCKDOWN_LSM=y",
 	"CONFIG_SECURITY_LOCKDOWN_LSM_EARLY=y",
 	"CONFIG_LOCK_DOWN_KERNEL_FORCE_NONE=y",
+	-- Locked down under Secure Boot only, and the machine's own keys
+	-- accepted for modules (the patchset's options).
+	"CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT=y",
+	"CONFIG_INTEGRITY_PLATFORM_KEYRING=y",
+	"CONFIG_MODULE_SIG_PLATFORM_KEYRING=y",
+	'CONFIG_EFI_SBAT_FILE="kernel.sbat"',
+	"# CONFIG_FUNCTION_ERROR_INJECTION is not set",
+	"# CONFIG_BLK_ERROR_INJECTION is not set",
+	"CONFIG_I3C=m",
+	"CONFIG_DW_I3C_MASTER=m",
+	"CONFIG_MIPI_I3C_HCI_PCI=m",
+	"CONFIG_REGMAP_I3C=m",
 	"CONFIG_SECURITY_APPARMOR=y",
 	'CONFIG_LSM="landlock,lockdown,yama,integrity,apparmor,bpf"',
 	"CONFIG_SYSTEM_EXTRA_CERTIFICATE=y",
@@ -785,11 +812,14 @@ C
 		test "$(cat "$M/pkgbase")" = linux-hardened
 		"$SRC/scripts/extract-ikconfig" "$M/vmlinuz" > ikconfig
 		diff ikconfig "$SRC/.config"
+		cmp "$M/config" "$SRC/.config"
 		# A line each: one that is not set has spaces.
 		printf '%s\n' "$EXPECTED" | while IFS= read -r opt; do
 			grep -qxF -e "$opt" ikconfig || { echo "missing $opt" >&2; exit 1; }
 		done
 		rm ikconfig
+		# The image's SBAT section, which holds the file as it is.
+		grep -aqxF "$(tail -n 1 "$SRC/kernel.sbat")" "$M/vmlinuz"
 		# The live patch certificate is built in.
 		grep -aqF 'Parlex Linux live patch signing key' "$SRC/vmlinux"
 		# The space reserved for a machine certificate, where
