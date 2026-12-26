@@ -165,7 +165,9 @@ function package(args)
 		files.remove(plugin_files)
 	end
 
-	zlicense(src .. "/COPYING")
+	-- The tarball has no license file: this is COPYING of strongSwan's
+	-- repository, which the plugin is part of.
+	zlicense("${pkgluadir}/files/COPYING", "COPYING")
 end
 
 function test(args)
