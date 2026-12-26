@@ -157,7 +157,9 @@ function test(args)
 			(cd "$SRC/engine" && python3 it_util.py -v)
 			test -x "$ROOT/usr/lib/ibus/ibus-engine-table"
 			test -x "$ROOT/usr/lib/ibus/ibus-setup-table"
-			grep -q '/usr/share/ibus-table/engine' "$ROOT/usr/bin/ibus-table-createdb"
+			# A shell script, with configure's variables.
+			grep -qx 'prefix=/usr' "$ROOT/usr/bin/ibus-table-createdb"
+			grep -qF '${prefix}/share/ibus-table/engine/tabcreatedb.py' "$ROOT/usr/bin/ibus-table-createdb"
 			grep -q '/usr/lib/ibus/ibus-engine-table' "$ROOT/usr/share/ibus/component/table.xml"
 			test -s "$ROOT/usr/share/ibus-table/engine/tabcreatedb.py"
 			ls "$ROOT"/usr/share/man/man1/ibus-table-createdb.1* >/dev/null
