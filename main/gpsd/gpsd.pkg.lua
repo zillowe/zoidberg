@@ -187,6 +187,9 @@ end
 
 function build()
 	once.run("built", function()
+		-- As Arch Linux, both: only the default targets make the files from
+		-- templates, such as the systemd units.
+		scons("")
 		scons("build")
 	end)
 end
