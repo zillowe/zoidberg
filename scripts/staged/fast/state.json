@@ -1,15 +1,7 @@
 {
 "base": "67f508eedc75d25bd1746e31109e4a6235543c32",
 "build": [
-228,
-255,
-259,
-262,
-264,
-267,
-268,
-270,
-271,
+154,
 276,
 277,
 283,
@@ -718,6 +710,10 @@
 "main/ggml/ggml.pkg.lua"
 ],
 [
+154,
+"main/gsettings-desktop-schemas/gsettings-desktop-schemas.pkg.lua"
+],
+[
 155,
 "main/ibus/ibus.pkg.lua"
 ],
@@ -986,12 +982,24 @@
 "main/gnome/gtk3/gtk3.pkg.lua"
 ],
 [
+276,
+"main/gnome/gtk3/patches/0002-testsuite-Focus-the-window-of-the-tree-test.patch"
+],
+[
 277,
 "main/gnome/gtk4/gtk4.pkg.lua"
 ],
 [
+277,
+"main/gnome/gtk4/patches/0001-Fix-the-documentation-checks-and-the-udmabuf-suite.patch"
+],
+[
 280,
 "main/ibus-anthy/ibus-anthy.pkg.lua"
+],
+[
+288,
+"main/gnome/gcr-4/gcr-4.pkg.lua"
 ],
 [
 291,
@@ -1028,6 +1036,14 @@
 [
 322,
 "main/openconnect/openconnect.pkg.lua"
+],
+[
+324,
+"main/gnome/gcr/gcr.pkg.lua"
+],
+[
+336,
+"main/libnice/libnice.pkg.lua"
 ],
 [
 34,
@@ -3837,7 +3853,7 @@
 },
 {
 "commit": "aaa710c4b6746736b28f0d01ca5bb8329292f7ed",
-"full": "51.0-1",
+"full": "51.0-2",
 "kind": "meson",
 "measured": false,
 "minutes": 5.5,
