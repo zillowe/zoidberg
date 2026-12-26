@@ -164,9 +164,9 @@ function test(args)
 			mkdir "$GSETTINGS_SCHEMA_DIR"
 			glib-compile-schemas --targetdir="$GSETTINGS_SCHEMA_DIR" /usr/share/glib-2.0/schemas
 			meson test -C build --print-errorlogs
-			export LD_LIBRARY_PATH="$ROOT/usr/lib"
+			export LD_LIBRARY_PATH="$ROOT/usr/lib:$ROOT/usr/lib/libproxy"
 			test -e "$ROOT/usr/lib/libproxy.so.1"
-			readelf -d "$ROOT/usr/lib/libproxy.so.1" | grep -q 'libduktape'
+			readelf -d "$ROOT/usr/lib/libproxy/libpxbackend-1.0.so" | grep -q 'libduktape'
 			test -s "$ROOT/usr/lib/girepository-1.0/Libproxy-1.0.typelib"
 			out="$(PX_FORCE_CONFIG=config-env http_proxy=http://proxy.invalid:3128 \
 				"$ROOT/usr/bin/proxy" http://example.invalid/)"
