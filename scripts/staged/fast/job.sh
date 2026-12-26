@@ -169,8 +169,13 @@ network)
 	# Only before the recipe's own steps: what those print (a test suite's
 	# "connection refused") and how they fail says nothing about downloads.
 	if grep -qE -e '^ *Running (prepare|build|package|test)\(\)' -e '^stack traceback:' -e '^failed \([0-9]+\): ' "$2"; then exit 1; fi
-	# Not a wrong hash or signature, nor a file that is not there (404).
+	# Not a wrong hash or signature.
 	if tail -n 25 "$2" | grep -qiE 'mismatch|no good signature'; then exit 1; fi
+	# An archive that is not there (404) is one, too: every need is published
+	# before this job starts. Zoi asks for an archive's new name first, then for
+	# the one from before revisions were in it, and takes an error (a 502) as a
+	# yes: it then looks for a new name that was never published.
+	if tail -n 25 "$2" | grep -qE '^Error: failed to install .*Failed to download package archive from .*HTTP 404'; then exit 0; fi
 	tail -n 25 "$2" | grep -qiE \
 		-e 'could not resolve host|temporary failure in name resolution|dns error|failed to lookup address' \
 		-e 'connection (reset|refused|closed|timed out)|(operation|request) timed out|network is unreachable|broken pipe while downloading' \
