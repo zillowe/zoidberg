@@ -141,7 +141,8 @@ function test(args)
 			# Upstream's tests, offscreen.
 			export QT_QPA_PLATFORM=offscreen HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-run"
 			mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
-			ctest --test-dir build --output-on-failure -j"$(nproc)"
+			# Without dupe, which needs fdupes (not packaged).
+			ctest --test-dir build --output-on-failure -j"$(nproc)" -E '^dupe$'
 			# The staged files.
 			test -f "$ROOT/usr/share/icons/oxygen/index.theme"
 			test -f "$ROOT/usr/share/icons/oxygen/base/16x16/actions/document-open.png"
