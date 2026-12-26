@@ -110,13 +110,14 @@ function package()
 end
 
 function test()
-	-- The staged doxywizard links Qt 6 (Widgets, Svg, Xml) and is of this
+	-- The staged doxywizard links Qt 6 (Widgets, Xml; it uses nothing of
+	-- Svg itself, so --as-needed leaves that out) and is of this
 	-- release; it has no non-interactive mode to run (even --version opens
 	-- a dialog). Doxygen itself is tested by @core/doxygen.
 	sh.run(
 		[[
 		w="$ROOT/usr/bin/doxywizard"
-		for lib in libQt6Widgets libQt6Svg libQt6Xml; do
+		for lib in libQt6Widgets libQt6Xml; do
 			readelf -d "$w" | grep -q "$lib"
 		done
 		grep -aqF "$VER" "$w"
