@@ -284,7 +284,8 @@ function test(args)
 				rm -f kitty_tests/child.py kitty_tests/crypto.py kitty_tests/remote_control.py \
 					kitty_tests/file_transmission.py kitty_tests/sessions.py kitty_tests/utmp.py \
 					kitty_tests/shell_integration.py kitty_tests/ssh.py \
-					tools/utils/tpmfile_test.go tools/watch/api_test.go
+					tools/utils/tpmfile_test.go tools/watch/api_test.go \
+					tools/utils/machine_id/api_test.go
 				./kitty/launcher/kitty +launch test.py
 			)
 
