@@ -174,7 +174,6 @@ dependencies({
 local src = "audiocd-kio-" .. version
 local dev_files = {
 	"usr/include",
-	"usr/lib/cmake",
 	"usr/lib/libaudiocdplugins.so",
 }
 

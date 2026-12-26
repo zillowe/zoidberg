@@ -236,7 +236,6 @@ dependencies({
 local src = "k3b-" .. version
 local dev_files = {
 	"usr/include",
-	"usr/lib/cmake",
 	"usr/lib/libk3bdevice.so",
 	"usr/lib/libk3blib.so",
 }

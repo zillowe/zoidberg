@@ -159,7 +159,6 @@ local dev_files = {
 	"usr/include",
 	"usr/lib/libopentime.so",
 	"usr/lib/libopentimelineio.so",
-	"usr/lib/cmake",
 	"usr/share/opentime",
 	"usr/share/opentimelineio",
 }

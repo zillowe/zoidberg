@@ -194,7 +194,6 @@ dependencies({
 local src = "krdc-" .. version
 local dev_files = {
 	"usr/include",
-	"usr/lib/cmake",
 	"usr/lib/libkrdccore.so",
 }
 
