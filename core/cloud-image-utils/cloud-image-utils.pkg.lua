@@ -74,6 +74,14 @@ dependencies({
 			"zoi:@core/mtools: cloud-localds --filesystem=vfat (mcopy)",
 		},
 	},
+	-- test() makes seeds with the staged scripts.
+	test = {
+		required = {
+			"zoi:@core/cdrtools",
+			"zoi:@core/python",
+			"zoi:@core/qemu:img",
+		},
+	},
 })
 
 local src = "cloud-utils-" .. version

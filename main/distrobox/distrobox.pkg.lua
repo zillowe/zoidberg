@@ -95,12 +95,13 @@ end
 
 function test()
 	-- No test suite upstream: every staged command reports the version (as
-	-- Fedora's check), and the shell scripts parse.
+	-- Fedora's check; 1.8.2.6's still say 1.8.2.5), and the shell scripts
+	-- parse.
 	cmd(
 		[[
 		b="$ROOT/usr/bin"
 		for c in distrobox distrobox-create distrobox-enter distrobox-export distrobox-init distrobox-list distrobox-rm distrobox-stop distrobox-host-exec; do
-			"$b/$c" -V 2>&1 | grep -qF "$VER"
+			"$b/$c" -V 2>&1 | grep -qF "distrobox: ${VER%.*}."
 		done
 		for c in "$b"/distrobox*; do
 			sh -n "$c"

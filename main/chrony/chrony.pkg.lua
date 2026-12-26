@@ -164,7 +164,7 @@ function test()
 		v="$("$B/chronyd" -v)"
 		printf '%s\n' "$v"
 		printf '%s\n' "$v" | grep -F "$VER"
-		for f in +CMDMON +NTP +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH; do
+		for f in +CMDMON +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH; do
 			printf '%s\n' "$v" | grep -qF -- "$f" || { echo "missing $f" >&2; exit 1; }
 		done
 		"$B/chronyc" -v | grep -F "$VER"

@@ -191,7 +191,7 @@ function test(args)
 #include <avisynth_c.h>
 int main(void)
 {
-	AVS_ScriptEnvironment *env = avs_create_script_environment(AVS_INTERFACE_25);
+	AVS_ScriptEnvironment *env = avs_create_script_environment(AVISYNTH_INTERFACE_VERSION);
 	if (!env)
 		return 1;
 	AVS_Value arg = avs_new_value_string("BlankClip(length=10, width=64, height=48, pixel_type=\"YV12\").FlipVertical()");

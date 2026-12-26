@@ -148,9 +148,11 @@ end
 function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
-		-- Upstream's tests (reading the bundled LADSPA RDF examples).
+		-- Upstream's tests (reading the bundled LADSPA RDF examples),
+		-- without remove_test, which wants swh-plugins' data in
+		-- /usr/local.
 		main = [[
-			make -C "$SRC" check
+			make -C "$SRC" check TESTS="showtaxonomy dumpstatements export_test subclass_test add_test instances_test multi_test setting_test scale_test"
 			test -e "$ROOT/usr/lib/liblrdf.so.2"
 			test -f "$ROOT/usr/share/ladspa/rdf/ladspa.rdfs"
 		]],

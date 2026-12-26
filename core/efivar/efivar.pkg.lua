@@ -109,7 +109,14 @@ function test()
 	-- The libraries' ABI against upstream's dumps, as Rocky Linux checks
 	-- it: the dumps are x86_64's.
 	if SYSTEM.ARCH == "amd64" then
-		sh.run([[make -C "$SRC" ERRORS='' abicheck]], { SRC = src })
+		-- glibc's own FILE has changed since the dumps were made.
+		sh.run(
+			[[
+			printf '\n[suppress_type]\n  name = _IO_FILE\n  type_kind = struct\n' >> "$SRC/src/abignore"
+			make -C "$SRC" ERRORS='' abicheck
+		]],
+			{ SRC = src }
+		)
 	end
 	sh.run([[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"

@@ -139,7 +139,7 @@ function test(args)
 		main = [[
 			export LD_LIBRARY_PATH="$ROOT/usr/lib" VAMP_PATH="$ROOT/usr/lib/vamp"
 			host="$ROOT/usr/bin/vamp-simple-host"
-			"$host" --list | grep -q 'vamp-example-plugins:percussiononsets'
+			"$host" --list-ids | grep -q 'vamp-example-plugins:percussiononsets'
 			python3 - <<'EOF2'
 import math, struct, wave
 with wave.open("t.wav", "wb") as w:

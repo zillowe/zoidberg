@@ -165,7 +165,7 @@ function test(args)
 	if sub == "terminfo" then
 		sh.run([[
 			ls "$ROOT"/usr/share/terminfo/k/kmscon >/dev/null
-			TERMINFO="$ROOT/usr/share/terminfo" infocmp kmscon | grep -q 'colors#'
+			infocmp -A "$ROOT/usr/share/terminfo" kmscon | grep -q 'colors#'
 		]])
 		return true
 	end

@@ -91,7 +91,7 @@ function build()
 		# The optional parts were found (the Makefile tests for them);
 		# seccomp notification uses libseccomp's headers only.
 		readelf -d bin/conmon | grep -q 'libsystemd\.so'
-		grep -q 'Failed to initialize seccomp notify plugins' bin/conmon
+		grep -q 'Failed to read notification from' bin/conmon
 	]],
 		opts
 	)
