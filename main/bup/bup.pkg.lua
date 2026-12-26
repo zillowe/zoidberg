@@ -117,7 +117,7 @@ function build()
 			cd "$SRC"
 			sed -e 's|-Werror||' -i configure GNUmakefile
 			# git archive fills these in; Debian's tarball has them empty.
-			sed -e "s/\$Format:%H\$/$COMMIT/" -e "s/\$Format:%ci\$/$DATE/" -i lib/bup/source_info.py
+			sed -e "s/[$]Format:%H[$]/$COMMIT/" -e "s/[$]Format:%ci[$]/$DATE/" -i lib/bup/source_info.py
 			./configure
 			make -j"$(nproc)"
 		]],
