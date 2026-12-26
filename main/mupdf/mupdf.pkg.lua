@@ -10,8 +10,8 @@ local sha512 =
 
 -- MuPDF, as Arch Linux builds it: a shared libmupdf with the system
 -- Brotli, curl, FreeType, freeglut, Gumbo, HarfBuzz, jbig2dec, libjpeg,
--- OpenJPEG, zlib, Tesseract and Leptonica (OCR), zxing-cpp and Zint
--- (barcodes), and upstream's bundled MuJS, lcms2 fork (lcms2mt) and
+-- OpenJPEG, zlib, Tesseract and Leptonica (OCR), without barcodes
+-- (upstream's default, barcode=no), and upstream's bundled MuJS, lcms2 fork (lcms2mt) and
 -- extract, as Arch Linux keeps them; Arch's pkg-config file, desktop file
 -- and icon (files/); built single-job as Arch Linux does. Differences:
 -- cmark-gfm is not packaged, so the bundled copy is used (Arch Linux
@@ -121,8 +121,6 @@ dependencies({
 					"zoi:@main/leptonica:dev",
 					"zoi:@main/libglvnd",
 					"zoi:@main/tesseract:dev",
-					"zoi:@main/zint:dev",
-					"zoi:@main/zxing-cpp:dev",
 				},
 			},
 		},
@@ -144,8 +142,6 @@ dependencies({
 					"zoi:@main/jbig2dec",
 					"zoi:@main/leptonica",
 					"zoi:@main/tesseract",
-					"zoi:@main/zint",
-					"zoi:@main/zxing-cpp",
 				},
 			},
 			dev = {
@@ -270,7 +266,7 @@ function test(args)
 		main = [[
 			so="$ROOT/usr/lib/libmupdf.so.28"
 			readelf -d "$so" | grep -q 'SONAME.*libmupdf.so.28'
-			for n in libfreetype libharfbuzz libjbig2dec libopenjp2 libgumbo libtesseract libzxing; do
+			for n in libfreetype libharfbuzz libjbig2dec libopenjp2 libgumbo libtesseract; do
 				readelf -d "$so" | grep -q "NEEDED.*$n"
 			done
 		]],
