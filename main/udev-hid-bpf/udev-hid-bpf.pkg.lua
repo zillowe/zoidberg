@@ -82,6 +82,7 @@ dependencies({
 					"zoi:@core/make",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					-- tools/generate-hwdb.py
 					"zoi:@core/python",
@@ -114,6 +115,9 @@ function prepare()
 		sh.run(
 			[[
 			cd "$SRC"
+			# Upstream's fix (after this release): LLVM 23 leaves large
+			# memcpy calls in BPF programs, which have no libc.
+			patch -Np1 -i "$PKGLUADIR/patches/0001-raise-the-inline-limit-for-LLVM-23.patch"
 			awk -v ver="$TAG" '
 				/^name = "udev-hid-bpf"$/ { inpkg = 1; print; next }
 				inpkg && /^version = / { print "version = \"" ver "\""; inpkg = 0; next }
