@@ -284,9 +284,9 @@ local dev_files = {
 	"usr/lib/pkgconfig",
 }
 local browser_files = {
-	"usr/lib/obs-plugins/obs-browser.so",
-	"usr/lib/obs-plugins/obs-browser-page",
-	"usr/share/obs/obs-plugins/obs-browser",
+	"usr/lib/obs-modules/core/obs-browser.so",
+	"usr/lib/obs-modules/core/obs-browser-page",
+	"usr/share/obs/obs-modules/core/obs-browser",
 }
 
 function prepare()
@@ -407,29 +407,29 @@ function test(args)
 			needs() {
 				readelf -d "$1" | grep -q "NEEDED.*\[$2" || { echo "$1 does not link $2"; exit 1; }
 			}
-			needs "$lib/obs-plugins/obs-webrtc.so" libdatachannel.so
-			needs "$lib/obs-plugins/obs-ffmpeg.so" librist.so
-			needs "$lib/obs-plugins/obs-ffmpeg.so" libsrt.so
-			needs "$lib/obs-plugins/obs-ffmpeg.so" libva.so
-			needs "$lib/obs-plugins/obs-outputs.so" libmbedtls.so
-			needs "$lib/obs-plugins/obs-filters.so" librnnoise.so
-			needs "$lib/obs-plugins/obs-filters.so" libspeexdsp.so
-			needs "$lib/obs-plugins/obs-x264.so" libx264.so
-			needs "$lib/obs-plugins/linux-pipewire.so" libpipewire-0.3.so
-			needs "$lib/obs-plugins/obs-websocket.so" libqrcodegencpp.so
-			needs "$lib/obs-plugins/obs-qsv11.so" libvpl.so
-			test -e "$lib/obs-plugins/vlc-video.so"
-			test -e "$lib/obs-plugins/obs-nvenc.so"
-			test -e "$lib/obs-plugins/decklink.so"
-			test -e "$lib/obs-plugins/linux-jack.so"
-			test -e "$lib/obs-plugins/sndio.so"
+			needs "$lib/obs-modules/core/obs-webrtc.so" libdatachannel.so
+			needs "$lib/obs-modules/core/obs-ffmpeg.so" librist.so
+			needs "$lib/obs-modules/core/obs-ffmpeg.so" libsrt.so
+			needs "$lib/obs-modules/core/obs-ffmpeg.so" libva.so
+			needs "$lib/obs-modules/core/obs-outputs.so" libmbedtls.so
+			needs "$lib/obs-modules/core/obs-filters.so" librnnoise.so
+			needs "$lib/obs-modules/core/obs-filters.so" libspeexdsp.so
+			needs "$lib/obs-modules/core/obs-x264.so" libx264.so
+			needs "$lib/obs-modules/core/linux-pipewire.so" libpipewire-0.3.so
+			needs "$lib/obs-modules/core/obs-websocket.so" libqrcodegencpp.so
+			needs "$lib/obs-modules/core/obs-qsv11.so" libvpl.so
+			test -e "$lib/obs-modules/core/vlc-video.so"
+			test -e "$lib/obs-modules/core/obs-nvenc.so"
+			test -e "$lib/obs-modules/core/decklink.so"
+			test -e "$lib/obs-modules/core/linux-jack.so"
+			test -e "$lib/obs-modules/core/sndio.so"
 			test -e "$lib/obs-scripting/obslua.so"
 			test -e "$lib/obs-scripting/_obspython.so"
-			! test -e "$lib/obs-plugins/obs-browser.so"
+			! test -e "$lib/obs-modules/core/obs-browser.so"
 			desktop-file-validate "$ROOT/usr/share/applications/com.obsproject.Studio.desktop"
 		]=],
 		browser = [[
-			lib="$ROOT/usr/lib/obs-plugins"
+			lib="$ROOT/usr/lib/obs-modules/core"
 			test -x "$lib/obs-browser-page"
 			readelf -d "$lib/obs-browser.so" | grep -q 'NEEDED.*\[libcef.so\]'
 			readelf -d "$lib/obs-browser.so" | grep -E 'R(UN)?PATH' | grep -q '/usr/lib/cef'
