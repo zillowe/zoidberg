@@ -482,6 +482,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/libcamera",
+					"zoi:@main/libcamera:ipa",
 					"zoi:@main/pipewire",
 					"zoi:@main/pipewire:libs",
 				},

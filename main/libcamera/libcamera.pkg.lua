@@ -53,7 +53,8 @@ metadata({
 		website = "https://libcamera.org/",
 	},
 	sub_packages = { "main", "ipa", "tools", "gst-plugin", "python" },
-	main_subs = { "main" },
+	-- ipa needs main, so what uses cameras asks for both.
+	main_subs = { "main", "ipa" },
 	sub_bins = {
 		main = { "libcamera-v4l2" },
 		ipa = {},
@@ -153,7 +154,6 @@ dependencies({
 					"zoi:@core/libunwind",
 					"zoi:@core/libyaml",
 					"zoi:@core/systemd:libs",
-					"zoi:@main/libcamera:ipa",
 					"zoi:@main/libglvnd",
 					"zoi:@main/libyuv",
 				},
@@ -184,6 +184,7 @@ dependencies({
 					"zoi:@core/sdl2-compat",
 					"zoi:@main/kde/qt6-base",
 					"zoi:@main/libcamera",
+					"zoi:@main/libcamera:ipa",
 				},
 			},
 			["gst-plugin"] = {
@@ -195,6 +196,7 @@ dependencies({
 					"zoi:@main/gst-plugins-base:libs",
 					"zoi:@main/gstreamer",
 					"zoi:@main/libcamera",
+					"zoi:@main/libcamera:ipa",
 				},
 			},
 			python = {
@@ -204,6 +206,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/python",
 					"zoi:@main/libcamera",
+					"zoi:@main/libcamera:ipa",
 				},
 			},
 		},
