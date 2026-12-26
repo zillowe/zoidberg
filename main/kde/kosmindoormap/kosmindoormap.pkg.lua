@@ -32,7 +32,7 @@ local licenses = {
 -- KOSMIndoorRouting), their QML modules (with the KPublicTransport
 -- integration), opening hours from @main/kde/kopeninghours, routing on
 -- @main/recastnavigation, and the stand-alone demo application
--- (kosmindoormap-app). Protobuf builds the OSM PBF reader of upstream's
+-- (kosmindoormap). Protobuf builds the OSM PBF reader of upstream's
 -- data tools, which are not installed; the dependencies otherwise follow
 -- Arch Linux's. The OsmTools line
 -- metadata regeneration is upstream's maintenance tool and stays off, as
@@ -63,7 +63,7 @@ metadata({
 	sub_packages = { "main", "dev" },
 	main_subs = { "main" },
 	sub_bins = {
-		main = { "kosmindoormap-app" },
+		main = { "kosmindoormap" },
 		dev = {},
 	},
 	sub_provides = {
@@ -221,7 +221,7 @@ function test(args)
 			map="$ROOT/usr/lib/libKOSMIndoorMap.so.1"
 			readelf -d "$map" | grep -q 'libKOpeningHours\.so\.1'
 			readelf -d "$ROOT/usr/lib/libKOSMIndoorRouting.so.1" | grep -q 'libDetour\.so\.1'
-			test -x "$ROOT/usr/bin/kosmindoormap-app"
+			test -x "$ROOT/usr/bin/kosmindoormap"
 			test -f "$ROOT/usr/lib/qt6/qml/org/kde/kosmindoormap/qmldir"
 			test -f "$ROOT/usr/lib/qt6/qml/org/kde/kosmindoormap/kpublictransport/qmldir"
 			test -f "$ROOT/usr/lib/qt6/qml/org/kde/kosmindoorrouting/qmldir"
