@@ -131,7 +131,8 @@ function build()
 		sh.run([[
 			cd "$SRC"
 			export LUA_CFLAGS="$(pkg-config --cflags lua54)" LUA_LIBS="$(pkg-config --libs lua54)"
-			./configure --prefix=/usr \
+			# configure picks gnu++11 with GCC 16; Qt 6 needs C++17.
+			./configure CXX='g++ -std=gnu++17' --prefix=/usr \
 				--libexecdir=/usr/bin \
 				--with-gihdir=/usr/share/gnuplot \
 				--with-readline=gnu \
