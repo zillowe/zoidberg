@@ -114,6 +114,8 @@ dependencies({
 					"zoi:@core/pkgconf",
 					-- The Python overrides.
 					"zoi:@core/python",
+					-- The tests ask its .pc file for the plugins' folder.
+					"zoi:@main/gst-plugins-bad:dev",
 					"zoi:@main/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/python/pygobject",
