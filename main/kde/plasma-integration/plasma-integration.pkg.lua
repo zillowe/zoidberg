@@ -31,8 +31,9 @@ local licenses = {
 
 -- The KDE platform theme Qt 6 applications load in Plasma (file dialogs,
 -- icons, colours and fonts from the Plasma settings), as Arch Linux builds
--- its plasma-integration package, with the Noto and Hack fonts and the KDE
--- portal backend as runtime dependencies.
+-- its plasma-integration package, with the Noto and Hack fonts as runtime
+-- dependencies. The KDE portal backend is not one (nor at Arch Linux any
+-- more): it needs plasma-workspace, which needs this package.
 -- The Qt 5 half (Arch Linux's plasma5-integration, -DBUILD_QT5) is left
 -- out: it needs KDE Frameworks 5, which Zoidberg does not have.
 -- Upstream's tests need a running session (Arch Linux builds without them),
@@ -149,7 +150,6 @@ dependencies({
 			"zoi:@main/kde/qqc2-desktop-style",
 			"zoi:@main/kde/qt6-base",
 			"zoi:@main/kde/qt6-declarative",
-			"zoi:@main/kde/xdg-desktop-portal-kde",
 		},
 	},
 })
