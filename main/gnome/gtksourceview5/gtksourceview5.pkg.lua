@@ -187,6 +187,11 @@ function test(args)
 		-- staged language specs, a buffer gets the C language, and the
 		-- style schemes load.
 		main = [[
+			# Install hooks make the locales and the MIME database, which do
+			# not run here: gtk_test_init() sets the locale en_US.UTF-8, and
+			# the file loader tells compressed files by their type.
+			localedef -i en_US -f UTF-8 en_US.UTF-8
+			PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
 			GTK_A11Y=none dbus-run-session xvfb-run -a -s '-nolisten local' \
 				meson test -C build --print-errorlogs
 			test -e "$ROOT/usr/lib/libgtksourceview-5.so.0"
@@ -197,8 +202,8 @@ function test(args)
 int main(int argc, char **argv) {
 	gtk_source_init();
 	GtkSourceLanguageManager *lm = gtk_source_language_manager_new();
-	const char *lpath[] = { argv[1], NULL };
-	gtk_source_language_manager_set_search_path(lm, (char **)lpath);
+	const char *const lpath[] = { argv[1], NULL };
+	gtk_source_language_manager_set_search_path(lm, lpath);
 	GtkSourceLanguage *c = gtk_source_language_manager_get_language(lm, "c");
 	if (c == NULL) return 1;
 	GtkSourceLanguage *py = gtk_source_language_manager_guess_language(lm, "zoi.py", NULL);
@@ -206,8 +211,8 @@ int main(int argc, char **argv) {
 	GtkSourceBuffer *b = gtk_source_buffer_new_with_language(c);
 	gtk_text_buffer_set_text(GTK_TEXT_BUFFER(b), "int main(void) { return 0; }", -1);
 	GtkSourceStyleSchemeManager *sm = gtk_source_style_scheme_manager_new();
-	const char *spath[] = { argv[2], NULL };
-	gtk_source_style_scheme_manager_set_search_path(sm, (char **)spath);
+	const char *const spath[] = { argv[2], NULL };
+	gtk_source_style_scheme_manager_set_search_path(sm, spath);
 	if (gtk_source_style_scheme_manager_get_scheme(sm, "Adwaita") == NULL) return 3;
 	g_object_unref(b);
 	return 0;
