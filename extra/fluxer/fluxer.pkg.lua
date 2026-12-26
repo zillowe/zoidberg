@@ -26,6 +26,11 @@ local sha512 = "d43aa92f13f378658f46184ab22170de862449362dd6e2b62ac305749f59aa67
 -- --locked`, crates.io checksums). It stays in extra because Electron is
 -- upstream's binary: Zoidberg does not build Chromium.
 --
+-- Rust's standard library for wasm32-unknown-unknown, linked into the
+-- three .wasm files, is built here from @core/rust:src: @core/rust has only
+-- the host's, and rustc refuses rust-lang's own build of it, as that comes
+-- from a compiler with another version string.
+--
 -- These come prebuilt:
 --
 -- * Electron 44.10.0, the release fluxer_desktop/package.json pins, pinned
@@ -40,10 +45,6 @@ local sha512 = "d43aa92f13f378658f46184ab22170de862449362dd6e2b62ac305749f59aa67
 -- * Shipped, in the source tree as data: DeepFilterNet 3 (df_bg.wasm and
 --   its ONNX weights, noise suppression) and MediaPipe's selfie
 --   segmentation model (camera effects), as PACKAGING.md lists.
--- * Rust's standard library for wasm32-unknown-unknown 1.100.1 (rust-lang's
---   rust-std component, linked into the three .wasm files): @core/rust
---   builds only the host target. Pinned by the sha256 rust-lang publishes
---   next to it (static.rust-lang.org), equal to Flathub's.
 -- * Used only while building, not shipped: pnpm 11.27.0 (upstream's
 --   packageManager; its npm package, pinned by the registry's sha512,
 --   equal to Flathub's), and the native build tools from npm (rspack and
@@ -55,10 +56,6 @@ local electron_sha256 = {
 	x64 = "62df9375ef035f2835a18cd7f9bff1959a185da22f2ecba1daa37cd9caee1dc5",
 	arm64 = "558ae899d98b70236325d81da44bb6b2c988dd9a7bd16be17cea25f06e56cc14",
 }
--- The Rust release @core/rust builds; the wasm32 standard library must be
--- the same one.
-local rust_version = "1.100.1"
-local rust_std_wasm32_sha256 = "8021de8ffd8f11cd1f745fc9ea3cb3f48f6f4de453684aea7fd6e6d75c37a1f1"
 -- Upstream's (electron-builder's) architecture names.
 local farch = ({ amd64 = "x64", arm64 = "arm64" })[SYSTEM.ARCH] or "x64"
 local unpacked = farch == "x64" and "linux-unpacked" or "linux-arm64-unpacked"
@@ -145,10 +142,6 @@ metadata({
 			sha256 = electron_sha256[farch],
 			extract = false,
 		},
-		{
-			url = "https://static.rust-lang.org/dist/rust-std-" .. rust_version .. "-wasm32-unknown-unknown.tar.xz",
-			sha256 = rust_std_wasm32_sha256,
-		},
 	},
 })
 
@@ -170,6 +163,7 @@ dependencies({
 					"zoi:@core/openssl",
 					"zoi:@core/pkgconf",
 					"zoi:@core/rust",
+					"zoi:@core/rust:src",
 					"zoi:@core/sed",
 					"zoi:@core/systemd:libs",
 					"zoi:@core/unzip",
@@ -242,7 +236,6 @@ local env = {
 	VER = version,
 	PNPM_VER = pnpm_version,
 	EVER = electron_version,
-	RUST_VER = rust_version,
 	FARCH = farch,
 	UNPACKED = unpacked,
 	ZIP = electron_zip,
@@ -269,16 +262,16 @@ local prelude = [[
 	export PATH="$w/pnpm-bin:$PATH"
 	export ZOI_WASM_SYSROOT="$w/wasm-sysroot"
 	export RUSTC_WRAPPER="$w/tools/rustc-wasm-sysroot"
+	rust_src=/usr/lib/rustlib/src/rust/library
 ]]
 
 function prepare()
 	-- The archive's top directory renamed to fluxer-src; Electron unpacked
-	-- for electron-builder; a sysroot with the wasm32 standard library
-	-- next to the system's host one and the rustc wrapper that uses it
+	-- for electron-builder; the rustc wrapper for the wasm32 sysroot
 	-- (files/rustc-wasm-sysroot.sh); pnpm 11 as `pnpm` (upstream's build
 	-- runs it by name); then the npm packages of the desktop app and the
-	-- web app exactly as pnpm-lock.yaml pins them, and the crates
-	-- Cargo.lock pins.
+	-- web app exactly as pnpm-lock.yaml pins them, and the crates its and
+	-- the standard library's Cargo.lock pin.
 	sh.run(
 		prelude
 			.. [[
@@ -289,13 +282,6 @@ function prepare()
 		unzip -q "$ZIP" -d electron-dist
 		test -x electron-dist/electron
 		test "$(cat electron-dist/version)" = "$EVER"
-		test "$(rustc -V | cut -d' ' -f2)" = "$RUST_VER"
-		host="$(rustc -vV | sed -n 's/host: //p')"
-		rm -rf wasm-sysroot
-		mkdir -p wasm-sysroot/lib/rustlib
-		cp -a "rust-std-$RUST_VER-wasm32-unknown-unknown/rust-std-wasm32-unknown-unknown/lib/rustlib/wasm32-unknown-unknown" \
-			wasm-sysroot/lib/rustlib/
-		ln -s "$(rustc --print sysroot)/lib/rustlib/$host" "wasm-sysroot/lib/rustlib/$host"
 		install -Dm755 "$PKGLUADIR/files/rustc-wasm-sysroot.sh" tools/rustc-wasm-sysroot
 		mkdir -p pnpm-bin
 		# By its own place: build() runs in another directory.
@@ -309,12 +295,30 @@ function prepare()
 		pnpm install --frozen-lockfile --ignore-scripts --filter 'fluxer_desktop...' --filter 'fluxer_app...'
 		find . -name node_modules -type d -prune -exec rm -rf {} +
 		cargo fetch --locked
+		cargo fetch --locked --manifest-path "$rust_src/sysroot/Cargo.toml"
 	]],
 		env
 	)
 end
 
 function build()
+	-- A sysroot with the wasm32 standard library, built as Rust's bootstrap
+	-- builds it, next to the system's host one.
+	sh.run(
+		prelude
+			.. [[
+		host="$(rustc -vV | sed -n 's/^host: //p')"
+		mkdir -p "$ZOI_WASM_SYSROOT/lib/rustlib/wasm32-unknown-unknown/lib"
+		ln -sfn "$(rustc --print sysroot)/lib/rustlib/$host" "$ZOI_WASM_SYSROOT/lib/rustlib/$host"
+		RUSTC_BOOTSTRAP=1 __CARGO_DEFAULT_LIB_METADATA=zoi RUSTFLAGS=-Zforce-unstable-if-unmarked \
+			cargo build --locked --offline --profile dist --features backtrace \
+			--target wasm32-unknown-unknown --target-dir "$w/wasm-std" \
+			--manifest-path "$rust_src/sysroot/Cargo.toml"
+		cp "$w"/wasm-std/wasm32-unknown-unknown/dist/deps/*.rlib \
+			"$ZOI_WASM_SYSROOT/lib/rustlib/wasm32-unknown-unknown/lib/"
+	]],
+		env
+	)
 	-- PACKAGING.md's offline build: fluxer-ci, the native modules, the web
 	-- app with its WebAssembly crates, the shell's bundles, then
 	-- electron-builder with the pinned Electron.
