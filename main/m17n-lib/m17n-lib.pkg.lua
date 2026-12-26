@@ -199,6 +199,7 @@ function test(args)
 			readelf -d "$ROOT/usr/lib/libm17n-gui.so.0" | grep -q 'libotf'
 			cat > m17n-test.c <<'EOF'
 #include <m17n.h>
+#include <m17n-misc.h>
 int main(void) {
 	M17N_INIT();
 	if (merror_code != MERROR_NONE) return 1;
