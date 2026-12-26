@@ -103,7 +103,17 @@ metadata({
 			sha512 = sha512,
 		},
 		{
-			url = "https://www.corpit.ru/mjt/tinycdb/tinycdb-" .. tinycdb_version .. ".tar.gz",
+			-- Upstream's server does not always answer; Fedora has the file.
+			url = {
+				"https://src.fedoraproject.org/repo/pkgs/rpms/malcontent/tinycdb-"
+					.. tinycdb_version
+					.. ".tar.gz/sha512/"
+					.. tinycdb_sha512
+					.. "/tinycdb-"
+					.. tinycdb_version
+					.. ".tar.gz",
+				"https://www.corpit.ru/mjt/tinycdb/tinycdb-" .. tinycdb_version .. ".tar.gz",
+			},
 			sha512 = tinycdb_sha512,
 			extract = false,
 		},

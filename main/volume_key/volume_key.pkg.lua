@@ -65,7 +65,17 @@ metadata({
 	tags = { "c", "library", "storage", "encryption" },
 	sources = {
 		{
-			url = "https://releases.pagure.org/volume_key/volume_key-" .. version .. ".tar.xz",
+			-- pagure.io no longer has the tarball; Fedora does.
+			url = {
+				"https://src.fedoraproject.org/repo/pkgs/rpms/volume_key/volume_key-"
+					.. version
+					.. ".tar.xz/sha512/"
+					.. sha512
+					.. "/volume_key-"
+					.. version
+					.. ".tar.xz",
+				"https://releases.pagure.org/volume_key/volume_key-" .. version .. ".tar.xz",
+			},
 			sha512 = sha512,
 		},
 	},
