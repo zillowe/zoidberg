@@ -265,8 +265,13 @@ function test(args)
 			# Upstream's tests, as Alpine Linux runs them, on a private session
 			# bus, on Qt's offscreen platform with a private home and runtime
 			# directory.
-			export QT_QPA_PLATFORM=offscreen HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-run"
-			rm -rf "$HOME" "$XDG_RUNTIME_DIR" && mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
+			# The server's socket is below the runtime directory, and the path
+			# of a socket has at most 107 characters: keep it short. Without a
+			# terminal Qt logs to the journal.
+			export QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 HOME="$PWD/test-home"
+			export XDG_RUNTIME_DIR="$(mktemp -d /tmp/ak.XXXXXX)"
+			trap 'rm -rf "$XDG_RUNTIME_DIR"' EXIT
+			rm -rf "$HOME" && mkdir -p "$HOME"
 			# The Akonadi tests against a private MariaDB or PostgreSQL server
 			# are left out (those servers are not build dependencies).
 			dbus-run-session -- ctest --test-dir build --output-on-failure -j"$(nproc)" -E '(akonadi-mysql-filterimportthunderbird|akonadi-sqlite-filterimportthunderbird|akonadi-sqlite-filterimportbalsa|akonadi-mysql-filterimportsylpheed|mailcommon-filter-filteractionencrypt|akonadi-mysql-foldertreewidget|akonadi-sqlite-foldertreewidget|akonadi-mysql-favorites|akonadi-sqlite-favorites)test|akonadi-(mysql|pgsql)-'
