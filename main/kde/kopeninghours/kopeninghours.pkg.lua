@@ -178,7 +178,8 @@ function package(args)
 	cmake.install("build")
 	if sub == "main" then
 		files.remove(dev_files)
-		files.remove(python_files)
+		-- with the directories above the module
+		files.remove({ "usr/lib/python3.*" })
 	elseif sub == "python" then
 		files.keep(python_files)
 	elseif sub == "dev" then
