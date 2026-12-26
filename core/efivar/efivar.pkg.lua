@@ -109,11 +109,31 @@ function test()
 	-- The libraries' ABI against upstream's dumps, as Rocky Linux checks
 	-- it: the dumps are x86_64's.
 	if SYSTEM.ARCH == "amd64" then
-		-- glibc's own FILE has changed since the dumps were made.
+		-- glibc's own FILE has changed since the dumps were made. The
+		-- others are anonymous structs that the dumps name after their
+		-- typedefs and today's compiler does not, as upstream's abignore
+		-- has it for efi_guid_t; their sizes are checked here instead.
 		sh.run(
 			[[
-			printf '\n[suppress_type]\n  name = _IO_FILE\n  type_kind = struct\n' >> "$SRC/src/abignore"
+			cat >> "$SRC/src/abignore" <<'EOF'
+
+[suppress_type]
+  name = _IO_FILE
+  type_kind = struct
+
+[suppress_type]
+  name_regexp = ^efi_(time|cert_x509_sha(256|384|512))_t$
+  type_kind = struct
+EOF
 			make -C "$SRC" ERRORS='' abicheck
+			cat > abi-sizes.c <<'EOF'
+#include <efivar/efisec.h>
+_Static_assert(sizeof(efi_time_t) == 16, "efi_time_t");
+_Static_assert(sizeof(efi_cert_x509_sha256_t) == 48, "sha256");
+_Static_assert(sizeof(efi_cert_x509_sha384_t) == 64, "sha384");
+_Static_assert(sizeof(efi_cert_x509_sha512_t) == 80, "sha512");
+EOF
+			cc -fsyntax-only -I"$ROOT/usr/include" -I"$ROOT/usr/include/efivar" abi-sizes.c
 		]],
 			{ SRC = src }
 		)
