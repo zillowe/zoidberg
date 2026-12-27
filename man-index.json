@@ -47278,6 +47278,12 @@
         "main": []
       }
     },
+    "@main/kde/kscreen": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/kscreenlocker": {
       "version": "6.8.4-2",
       "subs": {
@@ -53873,6 +53879,12 @@
     },
     "@main/python/python-gnupg": {
       "version": "0.5.7-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/python-nftables": {
+      "version": "1.1.7-1",
       "subs": {
         "": []
       }

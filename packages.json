@@ -78262,6 +78262,8 @@
               "zoi:@core/polkit",
               "zoi:@core/systemd",
               "zoi:@main/accountsservice:dev",
+              "zoi:@main/appstream:dev",
+              "zoi:@main/flatpak:dev",
               "zoi:@main/gdk-pixbuf2:dev",
               "zoi:@main/geoclue:dev",
               "zoi:@main/geocode-glib:dev",
@@ -79220,6 +79222,7 @@
               "zoi:@main/gnome/gcr-4:dev",
               "zoi:@main/gnome/gjs",
               "zoi:@main/gnome/gjs:dev",
+              "zoi:@main/gnome/gnome-autoar:dev",
               "zoi:@main/gnome/gnome-desktop:dev",
               "zoi:@main/gnome/gtk4:dev",
               "zoi:@main/gnome/mutter:dev",
@@ -80139,6 +80142,7 @@
         "test": [
           "zoi:@core/dbus",
           "zoi:@main/gnome/localsearch",
+          "zoi:@main/gst-plugins-bad",
           "zoi:@main/gst-plugins-base",
           "zoi:@main/gst-plugins-good",
           "zoi:@main/python/pygobject"
@@ -132486,7 +132490,7 @@
       "repo_type": "official",
       "version": "1.4.1",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "GLib library for accessing PackageKit",
       "scope": "system",
       "scopes": [
