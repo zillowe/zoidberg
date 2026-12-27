@@ -59836,7 +59836,10 @@
         "test": [
           "zoi:@core/git",
           "zoi:@core/python/pytest",
-          "zoi:@core/python/pytest-asyncio"
+          "zoi:@core/python/pytest-asyncio",
+          "zoi:@extra/patatt",
+          "zoi:@main/git/git-filter-repo",
+          "zoi:@main/python/pynacl"
         ]
       },
       "license": "GPL-2.0-or-later",
@@ -61704,7 +61707,8 @@
         "test": [
           "zoi:@core/gnupg",
           "zoi:@core/openssh",
-          "zoi:@core/python/pytest"
+          "zoi:@core/python/pytest",
+          "zoi:@main/python/pynacl"
         ]
       },
       "license": "MIT-0",
@@ -61914,7 +61918,15 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/psutil",
+          "zoi:@main/python/dbus-client-gen",
+          "zoi:@main/python/dbus-python",
+          "zoi:@main/python/dbus-python-client-gen",
+          "zoi:@main/python/justbytes",
+          "zoi:@main/python/wcwidth"
+        ]
       },
       "license": "Apache-2.0",
       "website": "https://stratis-storage.github.io",
@@ -62238,7 +62250,12 @@
         ],
         "test": [
           "zoi:@core/apparmor",
-          "zoi:@core/apparmor:profiles"
+          "zoi:@core/apparmor:profiles",
+          "zoi:@core/gnupg",
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/requests",
+          "zoi:@main/kde/pyside6",
+          "zoi:@main/python/gpg"
         ]
       },
       "license": "MIT",
@@ -137318,10 +137335,13 @@
               "zoi:@core/unixodbc",
               "zoi:@core/unzip",
               "zoi:@core/xmlsec",
+              "zoi:@core/xorg/libice:dev",
+              "zoi:@core/xorg/libsm:dev",
               "zoi:@core/xorg/libx11:dev",
               "zoi:@core/xorg/libxext:dev",
               "zoi:@core/xorg/libxinerama:dev",
               "zoi:@core/xorg/libxrandr:dev",
+              "zoi:@core/xorg/libxt:dev",
               "zoi:@core/zlib",
               "zoi:@main/abseil-cpp:dev",
               "zoi:@main/ant",
@@ -137329,6 +137349,8 @@
               "zoi:@main/boost:dev",
               "zoi:@main/cairo:dev",
               "zoi:@main/clucene:dev",
+              "zoi:@main/coin-or/cbc:dev",
+              "zoi:@main/coin-or/coinutils:dev",
               "zoi:@main/coin-or/mp:dev",
               "zoi:@main/cppunit:dev",
               "zoi:@main/cups:dev",
@@ -137546,6 +137568,8 @@
           "lobase",
           "localc",
           "lodraw",
+          "loffice",
+          "lofromtemplate",
           "loimpress",
           "lomath",
           "loweb",
@@ -153450,7 +153474,10 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@main/python/dbus-python",
+          "zoi:@main/python/into-dbus-python"
+        ]
       },
       "license": "MPL-2.0",
       "website": "https://github.com/stratis-storage/dbus-python-client-gen",
@@ -153500,7 +153527,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@main/python/pyparsing"
+        ]
       },
       "license": "Apache-2.0",
       "website": "https://github.com/stratis-storage/dbus-signature-pyparsing",
@@ -154276,6 +154305,7 @@
               "zoi:@core/gpgme",
               "zoi:@core/libgpg-error",
               "zoi:@core/make",
+              "zoi:@core/patch",
               "zoi:@core/python",
               "zoi:@core/python/build",
               "zoi:@core/python/installer",
@@ -154504,7 +154534,10 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@main/python/dbus-python",
+          "zoi:@main/python/dbus-signature-pyparsing"
+        ]
       },
       "license": "Apache-2.0",
       "website": "https://github.com/stratis-storage/into-dbus-python",
@@ -154722,7 +154755,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@main/python/justbases"
+        ]
       },
       "license": "LGPL-2.1-or-later",
       "website": "https://github.com/mulkieran/justbytes",

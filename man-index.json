@@ -6863,7 +6863,7 @@
       }
     },
     "@core/krb5": {
-      "version": "1.22.4-3",
+      "version": "1.22.4-4",
       "subs": {
         "": [
           ".k5identity.5",
@@ -11764,13 +11764,14 @@
       }
     },
     "@core/linux": {
-      "version": "7.3.9.parlex.2-7",
+      "version": "7.3.10.parlex.3-1",
       "subs": {
         "docs": [],
         "headers": [],
         "main": [],
         "nvidia-open": [],
-        "virtualbox-host": []
+        "virtualbox-host": [],
+        "zfs": []
       }
     },
     "@core/linux/api-headers": {
@@ -11805,6 +11806,98 @@
         "whence": []
       }
     },
+    "@core/linux/hardened": {
+      "version": "7.3.10.hardened1.parlex.3-1",
+      "subs": {
+        "headers": [],
+        "main": [],
+        "nvidia-open": [],
+        "virtualbox-host": [],
+        "zfs": []
+      }
+    },
+    "@core/linux/tools": {
+      "version": "7.3.9-4",
+      "subs": {
+        "bpf": [
+          "bpftool-btf.8",
+          "bpftool-cgroup.8",
+          "bpftool-feature.8",
+          "bpftool-gen.8",
+          "bpftool-iter.8",
+          "bpftool-link.8",
+          "bpftool-map.8",
+          "bpftool-net.8",
+          "bpftool-perf.8",
+          "bpftool-prog.8",
+          "bpftool-struct_ops.8",
+          "bpftool-token.8",
+          "bpftool.8"
+        ],
+        "cpupower": [
+          "cpupower-frequency-info.1",
+          "cpupower-frequency-set.1",
+          "cpupower-idle-info.1",
+          "cpupower-idle-set.1",
+          "cpupower-info.1",
+          "cpupower-monitor.1",
+          "cpupower-powercap-info.1",
+          "cpupower-set.1",
+          "cpupower.1"
+        ],
+        "hyperv": [],
+        "perf": [
+          "perf-amd-ibs.1",
+          "perf-annotate.1",
+          "perf-archive.1",
+          "perf-arm-spe.1",
+          "perf-bench.1",
+          "perf-buildid-cache.1",
+          "perf-buildid-list.1",
+          "perf-c2c.1",
+          "perf-check.1",
+          "perf-config.1",
+          "perf-daemon.1",
+          "perf-data.1",
+          "perf-diff.1",
+          "perf-dlfilter.1",
+          "perf-evlist.1",
+          "perf-ftrace.1",
+          "perf-help.1",
+          "perf-inject.1",
+          "perf-intel-pt.1",
+          "perf-iostat.1",
+          "perf-kallsyms.1",
+          "perf-kmem.1",
+          "perf-kvm.1",
+          "perf-kwork.1",
+          "perf-list.1",
+          "perf-lock.1",
+          "perf-mem.1",
+          "perf-probe.1",
+          "perf-record.1",
+          "perf-report.1",
+          "perf-sched.1",
+          "perf-script-perl.1",
+          "perf-script-python.1",
+          "perf-script.1",
+          "perf-stat.1",
+          "perf-test.1",
+          "perf-timechart.1",
+          "perf-top.1",
+          "perf-trace.1",
+          "perf-version.1",
+          "perf.1"
+        ],
+        "turbostat": [
+          "turbostat.8"
+        ],
+        "usbip": [
+          "usbip.8",
+          "usbipd.8"
+        ]
+      }
+    },
     "@core/llhttp": {
       "version": "9.5.0-1",
       "subs": {
@@ -11812,7 +11905,7 @@
       }
     },
     "@core/llvm": {
-      "version": "23.1.8-2",
+      "version": "23.1.8-3",
       "subs": {
         "clang": [
           "clang.1",
@@ -28407,6 +28500,12 @@
         "": [
           "patchelf.1"
         ]
+      }
+    },
+    "@core/patchutils": {
+      "version": "0.4.5-1",
+      "subs": {
+        "": []
       }
     },
     "@core/pcaudiolib": {
@@ -46341,6 +46440,13 @@
         "": []
       }
     },
+    "@main/kde/calendarsupport": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/cmake-gui": {
       "version": "4.5.1-1",
       "subs": {
@@ -46424,6 +46530,13 @@
         "": []
       }
     },
+    "@main/kde/eventviews": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/extra-cmake-modules": {
       "version": "6.33.0-1",
       "subs": {
@@ -46487,6 +46600,13 @@
       "version": "26.12.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/kde/incidenceeditor": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/kde/k3b": {
@@ -47024,6 +47144,12 @@
         "": []
       }
     },
+    "@main/kde/kmail": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/kmail-account-wizard": {
       "version": "26.12.0-1",
       "subs": {
@@ -47136,6 +47262,12 @@
         "dev": [],
         "main": [],
         "python": []
+      }
+    },
+    "@main/kde/korganizer": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/kosmindoormap": {
@@ -47652,6 +47784,18 @@
         "qt": []
       }
     },
+    "@main/kde/mbox-importer": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/merkuro": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/messagelib": {
       "version": "26.12.0-1",
       "subs": {
@@ -47751,6 +47895,12 @@
     },
     "@main/kde/phonon-qt6-vlc": {
       "version": "0.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/pim-data-exporter": {
+      "version": "26.12.0-1",
       "subs": {
         "": []
       }
