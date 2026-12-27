@@ -88,7 +88,7 @@ metadata({
 		"image-processing",
 		"qt",
 	},
-	ci = { tags = { ["linux-amd64"] = "saas-linux-2xlarge-amd64", linux = "saas-linux-2xlarge-amd64" }, timeout = "5h" },
+	ci = { tags = { ["linux-amd64"] = "saas-linux-2xlarge-amd64", linux = "saas-linux-2xlarge-amd64" }, timeout = "3h" },
 	sources = {
 		{
 			url = {

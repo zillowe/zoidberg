@@ -96,7 +96,7 @@ metadata({
 			["linux-amd64"] = "saas-linux-2xlarge-amd64",
 			linux = "saas-linux-2xlarge-amd64",
 		},
-		timeout = "6h",
+		timeout = "3h",
 	},
 	types = { "source" },
 	quiet = { "build" },

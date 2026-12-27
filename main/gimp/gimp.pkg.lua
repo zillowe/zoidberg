@@ -69,12 +69,12 @@ metadata({
 	platforms = { "linux-amd64" },
 	ci = {
 		-- A large build (the core, hundreds of plug-ins, the image data and
-		-- the references): the largest runner, with a longer timeout.
+		-- the references): the largest runner.
 		tags = {
 			["linux-amd64"] = "saas-linux-2xlarge-amd64",
 			linux = "saas-linux-2xlarge-amd64",
 		},
-		timeout = "5h",
+		timeout = "3h",
 	},
 	types = { "source" },
 	zoios = true,
