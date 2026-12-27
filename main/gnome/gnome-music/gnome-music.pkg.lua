@@ -85,6 +85,8 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
 					"zoi:@main/appstream",
+					-- py3cairo.pc requires it.
+					"zoi:@main/cairo:dev",
 					"zoi:@main/desktop-file-utils",
 					"zoi:@main/glycin:dev",
 					"zoi:@main/gnome/blueprint-compiler",
