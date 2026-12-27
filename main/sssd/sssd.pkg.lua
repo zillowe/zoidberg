@@ -208,6 +208,9 @@ function build()
 		sh.run(
 			[[
 			cd "$SRC"
+			# Empty in the tarball, and the Makefile wants it; Zoi's source
+			# bundles have no empty directories.
+			mkdir -p src/m4
 			sed -i '/AM_PROG_CC_C_O/ i AC_PROG_CPP' configure.ac
 			sed -i 's/^u  *sssd/u! sssd/' contrib/sssd.sysusers
 			sed -i 's#/var/run/#/run/#' src/examples/logrotate* || true
