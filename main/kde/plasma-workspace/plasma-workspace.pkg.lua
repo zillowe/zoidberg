@@ -439,7 +439,8 @@ function test(args)
 			test -x "$ROOT/usr/bin/krunner"
 			test -x "$ROOT/usr/bin/ksmserver"
 			test -x "$ROOT/usr/bin/ksplashqml"
-			test -x "$ROOT/usr/bin/lookandfeeltool"
+			# An absolute link, which leads nowhere in the staged root.
+			test "$(readlink "$ROOT/usr/bin/lookandfeeltool")" = /usr/bin/plasma-apply-lookandfeel
 			test -x "$ROOT/usr/bin/plasma-apply-colorscheme"
 			test -x "$ROOT/usr/bin/plasma-apply-cursortheme"
 			test -x "$ROOT/usr/bin/plasma-apply-desktoptheme"
