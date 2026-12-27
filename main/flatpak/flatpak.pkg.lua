@@ -38,7 +38,7 @@ local sha512 =
 -- The dependencies only the full build has are wrapped in
 -- full_build_only(...), last in their lists. Set false after the first
 -- publish (history rewrite second pass).
-local first_build = true
+local first_build = false
 
 -- Its arguments, or nothing while first_build is true.
 local function full_build_only(...)
@@ -52,7 +52,7 @@ metadata({
 	name = "flatpak",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Linux application sandboxing and distribution framework",
 	website = "https://flatpak.org",
@@ -284,6 +284,8 @@ function test(args)
 			readelf -d "$ROOT/usr/lib/libflatpak.so.0" | grep -q 'libostree-1'
 			# Only the command uses AppStream, not the library.
 			readelf -d "$flatpak" | grep -q 'libappstream'
+			# The parental controls checks.
+			readelf -d "$ROOT/usr/lib/libflatpak.so.0" | grep -q 'libmalcontent-0'
 			test -x "$ROOT/usr/lib/flatpak-system-helper"
 			test -s "$ROOT/usr/lib/girepository-1.0/Flatpak-1.0.typelib"
 			test -f "$ROOT/etc/profile.d/flatpak-bindir.sh"
