@@ -509,6 +509,9 @@ generate-child:
         '      # A --pure build sees only the recipe'"'"'s directory (Zoi up to 1.35.8), not the' \
         '      # registry root: REQUIRE then finds the shared modules next to the recipe.' \
         '      if grep -q "REQUIRE" "$PKG_FILE" && [ ! -e "$(dirname "$PKG_FILE")/lua-utils" ]; then cp -r lua-utils "$(dirname "$PKG_FILE")/lua-utils"; fi' \
+        '      # The scripts used below, as this pipeline has them: a planned build' \
+        '      # checks out the commit of its recipe, which can be from before them.' \
+        '      CI_SCRIPTS=$(mktemp -d)' \
         '      # Kernels only take live patches signed with their built-in key under' \
         '      # Secure Boot: never publish unsigned ones.' \
         '      SECRET_ARG=""; if [ "${PKG_FILE#./}" = core/linux/livepatch/livepatch.pkg.lua ]; then LIVEPATCH_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/livepatch.key"; if [ ! -s "$LIVEPATCH_KEY_FILE" ]; then echo "LIVEPATCH_SIGNING_KEY is not set"; exit 1; fi; SECRET_ARG="--secret livepatch.key=$LIVEPATCH_KEY_FILE"; fi' \
@@ -535,7 +538,7 @@ generate-child:
         '      # Packaging checks on the built archives (zoi package lint). Some findings' \
         '      # stop the job here, before anything is published (exit code 43, which' \
         '      # GitLab does not retry). The recipe'"'"'s lint_ignore waives checks.' \
-        '      LINT_ZPAS=$(find built_packages -name "${PKG_NAME}-*.zpa" ! -name "*.debug.zpa"); if [ -n "$LINT_ZPAS" ]; then sh scripts/lint-archives.sh "$PKG_FILE" $LINT_ZPAS || exit $?; fi' \
+        '      LINT_ZPAS=$(find built_packages -name "${PKG_NAME}-*.zpa" ! -name "*.debug.zpa"); if [ -n "$LINT_ZPAS" ]; then git show "$CI_COMMIT_SHA:scripts/lint-archives.sh" > "$CI_SCRIPTS/lint-archives.sh" || exit 1; sh "$CI_SCRIPTS/lint-archives.sh" "$PKG_FILE" $LINT_ZPAS || exit $?; fi' \
         '      if [ -z "$PKG_REPO" ] || [ "$PKG_REPO" = "null" ]; then PKG_ID_UPLOAD="$PKG_NAME"; else PKG_ID_UPLOAD="$(echo "$PKG_REPO" | tr "/" ".").$PKG_NAME"; fi' \
         '      # A newer Zoi names archives after the full version, [epoch_]version-revision;' \
         '      # upload under whichever name this build has.' \
