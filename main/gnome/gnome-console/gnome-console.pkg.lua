@@ -132,8 +132,11 @@ function package()
 end
 
 function test()
-	-- Upstream's tests, as Arch Linux's check().
+	-- Upstream's tests, as Arch Linux's check(). Mutter and the tests read
+	-- the system's schemas, which an install hook compiles; hooks do not run
+	-- here.
 	sh.run([[
+		glib-compile-schemas /usr/share/glib-2.0/schemas
 		export XDG_RUNTIME_DIR="$PWD/runtime-dir"
 		mkdir -p -m 700 "$XDG_RUNTIME_DIR"
 		dbus-run-session -- mutter --headless --wayland --no-x11 --virtual-monitor 1024x768 -- \
