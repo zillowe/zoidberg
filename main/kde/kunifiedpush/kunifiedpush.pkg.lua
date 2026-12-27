@@ -194,7 +194,8 @@ function test(args)
 			# runtime directory.
 			export QT_QPA_PLATFORM=offscreen HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-run"
 			rm -rf "$HOME" "$XDG_RUNTIME_DIR" && mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
-			dbus-run-session -- ctest --test-dir build --output-on-failure -j"$(nproc)"
+			# One at a time: two of them register the same name on the bus.
+			dbus-run-session -- ctest --test-dir build --output-on-failure -j1
 			# The staged files.
 			test -e "$ROOT/usr/lib/libKUnifiedPush.so.1"
 			readelf -d "$ROOT/usr/lib/libKUnifiedPush.so.1" | grep -q 'libQt6Core\.so\.6'
