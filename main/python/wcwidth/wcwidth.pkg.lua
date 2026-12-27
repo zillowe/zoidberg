@@ -87,7 +87,7 @@ function test()
 		python3 -c 'import sys; from importlib.metadata import version; assert version("wcwidth") == sys.argv[1]' "$VER"
 		python3 - <<'PY'
 from wcwidth import wcswidth, wcwidth
-import wcwidth._wcwidth_c
+from wcwidth import _wcwidth_c
 assert wcwidth('a') == 1 and wcwidth('コ') == 2
 assert wcswidth('コンニチハ') == 10
 PY
