@@ -32,7 +32,7 @@ metadata({
 	name = "gegl",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Graph based image processing framework",
 	website = "https://gegl.org/",
@@ -185,11 +185,11 @@ dependencies({
 })
 
 local src = "gegl-" .. version
+-- Not libgegl-npd-0.4.so and libgegl-sc-0.4.so: libraries without a version
+-- in their name, which operations in main load (as Fedora).
 local dev_files = {
 	"usr/include",
 	"usr/lib/libgegl-0.4.so",
-	"usr/lib/libgegl-npd-0.4.so",
-	"usr/lib/libgegl-sc-0.4.so",
 	"usr/lib/pkgconfig",
 	"usr/share/gir-1.0",
 	"usr/share/vala",
@@ -249,6 +249,13 @@ function test(args)
 			"$ROOT/usr/bin/gegl" -o cb.png -- gegl:checkerboard x=8 y=8 gegl:crop width=64 height=64 gegl:gaussian-blur std-dev-x=2 std-dev-y=2
 			head -c 8 cb.png | grep -q PNG
 			ls "$GEGL_PATH"/*.so >/dev/null
+			# Every library the operations need is in here or a dependency.
+			for f in "$GEGL_PATH"/*.so "$ROOT"/usr/lib/libgegl-*.so*; do
+				if ldd "$f" | grep 'not found'; then
+					echo "missing for $f" >&2
+					exit 1
+				fi
+			done
 			GI_TYPELIB_PATH="$ROOT/usr/lib/girepository-1.0" python3 - <<'PY'
 import gi
 gi.require_version('Gegl', '0.4')
