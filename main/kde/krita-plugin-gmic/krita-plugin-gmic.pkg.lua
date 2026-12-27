@@ -112,11 +112,25 @@ end
 
 function build()
 	once.run("built", function()
-		cmake.configure(src .. "/gmic-qt", "build", {
-			"-DENABLE_SYSTEM_GMIC=ON",
-			"-DBUILD_WITH_QT6=ON",
-			"-DGMIC_QT_HOST=krita-plugin",
-		})
+		-- Not cmake.configure(): upstream refuses the build type None. Release
+		-- is its default, which Arch Linux uses. As Arch Linux also Qt's
+		-- directory on PATH: configuring makes the translations with a script
+		-- that looks for lrelease there, and the build fails without them.
+		sh.run(
+			[[
+			export PATH="$PATH:/usr/lib/qt6/bin"
+			cmake -S "$SRC/gmic-qt" -B build -G Ninja \
+				-DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib \
+				-DCMAKE_BUILD_TYPE=Release \
+				-DENABLE_SYSTEM_GMIC=ON \
+				-DBUILD_WITH_QT6=ON \
+				-DGMIC_QT_HOST=krita-plugin
+			for l in translations/uk translations/filters/de; do
+				test -s "$SRC/gmic-qt/$l.qm"
+			done
+		]],
+			{ SRC = src }
+		)
 		cmake.build("build")
 	end)
 end
