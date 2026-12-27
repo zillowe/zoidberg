@@ -176,7 +176,12 @@ function test(args)
 		main = [[
 			# Upstream's test: encode its test sound and compare (as Arch Linux).
 			make -C "$SRC" test
-			"$ROOT/usr/bin/lame" --version | grep -F "$VER"
+			# Installed, they find the library in /usr/lib: it is in libs, which
+			# is not staged here, so it comes from the build.
+			for p in lame mp3rtp; do
+				readelf -d "$ROOT/usr/bin/$p" | grep 'NEEDED.*libmp3lame\.so\.0'
+			done
+			LD_LIBRARY_PATH="$PWD/$SRC/libmp3lame/.libs" "$ROOT/usr/bin/lame" --version | grep -F "$VER"
 			if readelf -d "$ROOT"/usr/bin/* | grep -E 'R(UN)?PATH.*zoi-build'; then exit 1; fi
 		]],
 		dev = [[
