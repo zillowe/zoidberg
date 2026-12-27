@@ -146,7 +146,8 @@ function test()
 	meson.test("build")
 	sh.run(
 		[[
-		test -e "$ROOT/usr/bin/gnome-weather"
+		# A link to its absolute path, not there yet.
+		test -L "$ROOT/usr/bin/gnome-weather"
 		test -f "$ROOT/usr/share/org.gnome.Weather/org.gnome.Weather"
 		ls "$ROOT"/usr/share/org.gnome.Weather/*.gresource >/dev/null
 		test -f "$ROOT/usr/share/applications/org.gnome.Weather.desktop"
