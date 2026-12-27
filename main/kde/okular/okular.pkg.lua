@@ -150,6 +150,7 @@ dependencies({
 					"zoi:@main/kde/threadweaver:dev",
 					"zoi:@main/libspectre:dev",
 					"zoi:@main/poppler:dev",
+					"zoi:@main/poppler:qt6",
 				},
 			},
 		},
