@@ -191,6 +191,20 @@ local dev_files = {
 }
 local docs_files = { "usr/share/gtk-doc" }
 
+function prepare()
+	once.run("prepared", function()
+		sh.run(
+			[[
+			cd "$SRC"
+			# A plugin that queued a reload while it was shut down aborted the
+			# program (and the flatpak test, by chance).
+			patch -Np1 -i "$PKGLUADIR/patches/0001-gs-plugin-Clear-pending-signals-after-shutdown.patch"
+		]],
+			{ SRC = src }
+		)
+	end)
+end
+
 function build()
 	once.run("built", function()
 		meson.setup(src, "build", {

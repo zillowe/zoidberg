@@ -1,0 +1,74 @@
+gs-plugin: Clear pending signal emissions after shutdown as well
+
+gs_plugin_shutdown_async() drops the queued reload and updates-changed
+emissions before the plugin stops its worker threads. Until they have stopped,
+they can queue another one: the flatpak plugin's file monitor runs in its worker
+thread and calls gs_plugin_reload(). Nothing removed that one, and
+gs_plugin_dispose() aborted:
+
+    gs_plugin_dispose: assertion failed: (priv->reload_source == NULL)
+
+Seen in the flatpak plugin's app-with-runtime test. Since 46642405 (51); not
+fixed in main on 2026-12-27, and not reported upstream yet.
+
+diff --git a/lib/gs-plugin.c b/lib/gs-plugin.c
+index a8cdd37..eabf1a8 100644
+--- a/lib/gs-plugin.c
++++ b/lib/gs-plugin.c
+@@ -565,6 +565,22 @@ gs_plugin_adopt_app (GsPlugin *plugin,
+ 		plugin_class->adopt_app (plugin, app);
+ }
+ 
++static void
++clear_pending_signal_emissions (GsPlugin *plugin)
++{
++	GsPluginPrivate *priv = gs_plugin_get_instance_private (plugin);
++
++	if (priv->updates_changed_source != NULL) {
++		g_source_destroy (priv->updates_changed_source);
++		g_clear_pointer (&priv->updates_changed_source, g_source_unref);
++	}
++
++	if (priv->reload_source != NULL) {
++		g_source_destroy (priv->reload_source);
++		g_clear_pointer (&priv->reload_source, g_source_unref);
++	}
++}
++
+ /**
+  * gs_plugin_shutdown_async:
+  * @plugin: a #GsPlugin
+@@ -587,21 +603,10 @@ gs_plugin_shutdown_async (GsPlugin            *plugin,
+                           GAsyncReadyCallback  callback,
+                           void                *user_data)
+ {
+-	GsPluginPrivate *priv = gs_plugin_get_instance_private (plugin);
+-
+ 	g_return_if_fail (GS_IS_PLUGIN (plugin));
+ 	g_return_if_fail (cancellable == NULL || G_IS_CANCELLABLE (cancellable));
+ 
+-	/* Clear any pending signal emissions */
+-	if (priv->updates_changed_source != NULL) {
+-		g_source_destroy (priv->updates_changed_source);
+-		g_clear_pointer (&priv->updates_changed_source, g_source_unref);
+-	}
+-
+-	if (priv->reload_source != NULL) {
+-		g_source_destroy (priv->reload_source);
+-		g_clear_pointer (&priv->reload_source, g_source_unref);
+-	}
++	clear_pending_signal_emissions (plugin);
+ 
+ 	if (GS_PLUGIN_GET_CLASS (plugin)->shutdown_async != NULL) {
+ 		GS_PLUGIN_GET_CLASS (plugin)->shutdown_async (plugin, cancellable,
+@@ -632,6 +637,10 @@ gs_plugin_shutdown_finish (GsPlugin      *plugin,
+ 	g_return_val_if_fail (GS_IS_PLUGIN (plugin), FALSE);
+ 	g_return_val_if_fail (error == NULL || *error == NULL, FALSE);
+ 
++	/* The plugin’s worker threads may have queued further signal emissions
++	 * until they were stopped, for example from a file monitor. */
++	clear_pending_signal_emissions (plugin);
++
+ 	if (GS_PLUGIN_GET_CLASS (plugin)->shutdown_finish != NULL)
+ 		return GS_PLUGIN_GET_CLASS (plugin)->shutdown_finish (plugin, result, error);
+ 	else
