@@ -42450,7 +42450,7 @@
       }
     },
     "@main/boost": {
-      "version": "1.92.0-2",
+      "version": "1.92.0-3",
       "subs": {
         "dev": [],
         "main": []
@@ -44214,7 +44214,7 @@
       }
     },
     "@main/fwupd": {
-      "version": "2.1.10-2",
+      "version": "2.1.10-3",
       "subs": {
         "dev": [],
         "docs": [],
@@ -46597,7 +46597,7 @@
       }
     },
     "@main/ibus": {
-      "version": "1.5.35-1",
+      "version": "1.5.35-2",
       "subs": {
         "dev": [],
         "docs": [],
@@ -46607,6 +46607,7 @@
         "main": [
           "00-upstream-settings.5",
           "ibus-daemon.1",
+          "ibus-emoji.7",
           "ibus-setup.1",
           "ibus.1",
           "ibus.5"
@@ -47723,6 +47724,12 @@
           "kdenlive.1",
           "kdenlive_render.1"
         ]
+      }
+    },
+    "@main/kde/kdepim-runtime": {
+      "version": "26.12.0-2",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/kdeplasma-addons": {
@@ -48849,6 +48856,12 @@
       }
     },
     "@main/kde/plasma/pa": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma/setup": {
       "version": "6.8.4-1",
       "subs": {
         "": []
@@ -54330,7 +54343,7 @@
       }
     },
     "@main/projectm": {
-      "version": "3.1.12-1",
+      "version": "3.1.12-2",
       "subs": {
         "dev": [],
         "main": [],
