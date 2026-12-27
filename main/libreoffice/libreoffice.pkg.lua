@@ -226,7 +226,8 @@ metadata({
 	repo = "main",
 	version = version,
 	revision = revision,
-	-- No link-time optimisation: the link needs more memory than CI has.
+	-- Without the registry's flags for link-time optimisation: LibreOffice's
+	-- build adds its own (--enable-lto).
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
 		ldflags = { remove = { "-flto=auto" } },
