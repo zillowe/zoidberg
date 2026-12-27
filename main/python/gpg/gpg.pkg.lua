@@ -57,6 +57,7 @@ dependencies({
 					"zoi:@core/gpgme",
 					"zoi:@core/libgpg-error",
 					"zoi:@core/make",
+					"zoi:@core/patch",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -85,10 +86,12 @@ local src = "gpgmepy-" .. version
 
 function build()
 	-- As Arch Linux: configure writes the version into setup.py, and swig
-	-- comes from the system, not from PyPI.
+	-- comes from the system, not from PyPI. Fedora's patch: SWIG 4.5 no
+	-- longer has the Python 2 macros gpgme.i uses.
 	sh.run(
 		[[
 		cd "$SRC"
+		patch -Np1 -i "$PKGLUADIR/patches/0001-Drop-Python-2-compatibility.patch"
 		sed -i 's/, "swig"//' pyproject.toml
 		./configure --prefix=/usr
 		mv src gpg
