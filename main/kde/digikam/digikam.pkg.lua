@@ -109,9 +109,12 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- bison and flex: digiKam leaves its panorama tool out without them.
+					"zoi:@core/bison",
 					"zoi:@core/cmake",
 					"zoi:@core/expat",
 					"zoi:@core/ffmpeg:dev",
+					"zoi:@core/flex",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2:devel",
@@ -342,6 +345,7 @@ function test(args)
 			test -f "$ROOT/usr/lib/qt6/plugins/digikam/bqm/Bqm_AntiVignetting_Plugin.so"
 			test -f "$ROOT/usr/lib/qt6/plugins/digikam/dimg/DImg_HEIF_Plugin.so"
 			test -f "$ROOT/usr/lib/qt6/plugins/digikam/editor/Editor_AdjustCurvesTool_Plugin.so"
+			test -f "$ROOT/usr/lib/qt6/plugins/digikam/generic/Generic_Panorama_Plugin.so"
 			test -f "$ROOT/usr/share/applications/org.kde.digikam.desktop"
 			test -f "$ROOT/usr/share/applications/org.kde.showfoto.desktop"
 			readelf -d "$ROOT/usr/lib/libdigikamcore.so.9.2.0" | grep -q 'libopencv_dnn'
