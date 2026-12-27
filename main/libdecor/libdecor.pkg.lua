@@ -3,12 +3,12 @@ local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitLab's archive of the 0.2.5 tag, pinned by hash. GitLab now answers
--- with this bzip2 file for the .tar.gz too; the tar inside, compressed with
--- gzip, is the archive in Arch Linux's sha512sums (c696ed38...). Upstream
--- publishes no signature.
+-- The archive upstream uploads with each release (its .sha256sum and Fedora's
+-- sources file agree with the hash). Not GitLab's archive of the tag: that
+-- address answers with a gzip or a bzip2 file, whichever it made first.
 local sha512 =
-	"3d2ece5aea28afce1fb51f6f3a700828642945928f5a0f01e7684f0ddb6a1c61a9a0dbc4a89966a2b5905eb1f7b17dca5ac518073569749d38c51fd32ab26f30"
+	"fb74c047ba6fb53cb892c0fb19b4dfdfe0fe33746392f624e179f874e23e6e52e893909544ed7751680c522fb34926fd79765a61e119db0678f02d8ae3bdea74"
+local archive = "libdecor-" .. version .. ".tar.xz"
 
 -- As Arch Linux: libdecor with its Cairo plugin (Pango titles, the cursor
 -- settings read over D-Bus) and its GTK 3 plugin, without the demo. Arch
@@ -80,11 +80,10 @@ metadata({
 	tags = { "c", "library", "wayland", "decorations", "gui" },
 	sources = {
 		{
-			url = "https://gitlab.freedesktop.org/libdecor/libdecor/-/archive/"
-				.. version
-				.. "/libdecor-"
-				.. version
-				.. ".tar.bz2",
+			url = {
+				"https://gitlab.freedesktop.org/libdecor/libdecor/-/releases/" .. version .. "/downloads/" .. archive,
+				"https://src.fedoraproject.org/repo/pkgs/libdecor/" .. archive .. "/sha512/" .. sha512 .. "/" .. archive,
+			},
 			sha512 = sha512,
 		},
 	},
