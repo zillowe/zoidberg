@@ -7,7 +7,10 @@ local sh = REQUIRE("sh")
 local sha256 = "ad8373f7cefe19892d507b17e6dd9f688f9aab271b1e655038f5210ffcc6acf8"
 
 -- Joins a computer to an Active Directory domain and manages its accounts
--- there; realmd runs it. As Arch Linux's recipe (AUR), without SELinux.
+-- there; realmd runs it. As Arch Linux's recipe (AUR), but with SELinux, as
+-- Fedora: it labels the keytabs it writes, and its policy module, with the
+-- labels for further keytabs, is in /usr/share/selinux/packages/targeted (not
+-- loaded by itself).
 
 metadata({
 	name = "adcli",
@@ -70,6 +73,8 @@ dependencies({
 					"zoi:@core/make",
 					"zoi:@core/openldap",
 					"zoi:@core/pkgconf",
+					-- The policy module is built with its Makefile.
+					"zoi:@core/selinux-policy:devel",
 					"zoi:@core/util-linux",
 					"zoi:@core/xmlto",
 					"zoi:@main/samba:smbclient",
@@ -117,6 +122,8 @@ function test()
 		[[
 		"$ROOT/usr/bin/adcli" --version | grep -qF "$VER"
 		ls "$ROOT"/usr/share/man/man8/adcli.8* >/dev/null
+		readelf -d "$ROOT/usr/bin/adcli" | grep -F 'libselinux.so.1'
+		test -s "$ROOT/usr/share/selinux/packages/targeted/adcli.pp"
 	]],
 		{ VER = version }
 	)
