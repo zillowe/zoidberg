@@ -191,7 +191,7 @@ function test()
 	sh.run([[
 		rm -rf test-home && mkdir -p test-home/run && chmod 0700 test-home/run
 		HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-home/run" QT_QPA_PLATFORM=offscreen \
-			ctest --test-dir build/kate --output-on-failure -j1 -E 'kateapp-(session(_manager|s_action)|filetree_model|bytearraysplitter|diffwidget|location_history|kate_view_mgmt|kate_doc_manager|file_history)_test(|s)|kateapp-basic_ui_tests'
+			ctest --test-dir build --output-on-failure -j1 -E 'kateapp-(session(_manager|s_action)|filetree_model|bytearraysplitter|diffwidget|location_history|kate_view_mgmt|kate_doc_manager|file_history)_test(|s)|kateapp-basic_ui_tests'
 	]])
 	-- The staged files, and what the programs link.
 	sh.run(
