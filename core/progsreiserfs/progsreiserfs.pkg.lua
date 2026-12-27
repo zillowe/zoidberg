@@ -35,7 +35,7 @@ metadata({
 	name = "progsreiserfs",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Library for accessing and manipulating ReiserFS partitions",
 	website = "https://packages.gentoo.org/packages/sys-fs/progsreiserfs",
@@ -99,7 +99,8 @@ function build()
 		# Its own flags turn -Wformat off, which -Wformat-security needs.
 		export CFLAGS="${CFLAGS:-} -std=gnu17 -Wno-format-security -Wno-error=format-security"
 		cd "$SRC"
-		./configure --prefix=/usr --libdir=/usr/lib --disable-static --disable-nls \
+		# Its default for the manual pages is /usr/man, which package() missed.
+		./configure --prefix=/usr --libdir=/usr/lib --mandir=/usr/share/man --disable-static --disable-nls \
 			--disable-Werror --disable-debug
 		make
 	]],
@@ -113,7 +114,7 @@ function package()
 		# libreiserfs is linked again here, against the libdal just staged.
 		LIBRARY_PATH="$ROOT/usr/lib" make -C "$SRC" DESTDIR="$ROOT" install
 		find "$ROOT" -name '*.la' -delete
-		# As Gentoo: the libraries only.
+		# As Gentoo: the libraries only, without the tools' manual pages.
 		rm -rf "$ROOT/usr/sbin" "$ROOT/usr/bin" "$ROOT/usr/share/man"
 	]],
 		{ SRC = src }
@@ -125,6 +126,8 @@ function test()
 	-- The staged libraries export the file system and device layers, and a
 	-- program including the staged headers links against them.
 	sh.run([[
+		# With a /usr/man, mandb looks there first and can fail on it.
+		test ! -e "$ROOT/usr/man"
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		rfs="$(ls "$ROOT"/usr/lib/libreiserfs*.so.* | head -n1)"
 		dal="$(ls "$ROOT"/usr/lib/libdal*.so.* | head -n1)"
