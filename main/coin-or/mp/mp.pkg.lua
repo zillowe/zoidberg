@@ -22,7 +22,7 @@ metadata({
 	name = "mp",
 	repo = "main/coin-or",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "C API library for the COIN-OR CLP, CBC and CGL solvers",
 	website = "https://github.com/coin-or/CoinMP",
@@ -131,6 +131,11 @@ function build()
 		sh.run(
 			[[
 			cd "$SRC"
+			# The example's directory has DESTDIR in it already, so the example
+			# landed in $ROOT/$ROOT. It belongs where the rules install to.
+			sed -i -e 's|^addlibsdir = $(DESTDIR)|addlibsdir = |' \
+				-e 's|(mkdir_p) "$(addlibsdir)"|(mkdir_p) "$(DESTDIR)$(addlibsdir)"|' \
+				-e 's|> $(addlibsdir)/|> $(DESTDIR)$(addlibsdir)/|' CoinMP/Makefile.in
 			export CXXFLAGS="${CXXFLAGS:-} -Wp,-U_GLIBCXX_ASSERTIONS"
 			./configure --prefix=/usr --disable-static '--with-cbc-lib=-lCbcSolver -lCbc' --with-cbc-incdir=/usr/include/coin/
 		]],
@@ -163,6 +168,9 @@ function test(args)
 		main = [[
 			make -C "$SRC" test
 			test -e "$ROOT/usr/lib/libCoinMP.so.1"
+			test -f "$ROOT/usr/share/coin/doc/CoinMP/example.c"
+			# Nothing beside /usr (see build()).
+			test "$(ls "$ROOT")" = usr
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/coin/CoinMP.h"
