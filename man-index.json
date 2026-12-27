@@ -48712,6 +48712,12 @@
         "": []
       }
     },
+    "@main/kde/plasma/desktop": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/plasma/disks": {
       "version": "6.8.4-1",
       "subs": {
@@ -48731,6 +48737,12 @@
       }
     },
     "@main/kde/plasma/login-manager": {
+      "version": "6.8.4-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma/nm": {
       "version": "6.8.4-2",
       "subs": {
         "": []
@@ -55946,6 +55958,41 @@
       "subs": {
         "": [
           "sshpass.1"
+        ]
+      }
+    },
+    "@main/sssd": {
+      "version": "2.13.3-2",
+      "subs": {
+        "": [
+          "idmap_sss.8",
+          "pam_sss.8",
+          "pam_sss_gss.8",
+          "sss-certmap.5",
+          "sss_cache.8",
+          "sss_debuglevel.8",
+          "sss_obfuscate.8",
+          "sss_override.8",
+          "sss_rpcidmapd.5",
+          "sss_seed.8",
+          "sss_ssh_authorizedkeys.1",
+          "sss_ssh_knownhosts.1",
+          "sssctl.8",
+          "sssd-ad.5",
+          "sssd-idp.5",
+          "sssd-ifp.5",
+          "sssd-ipa.5",
+          "sssd-kcm.8",
+          "sssd-krb5.5",
+          "sssd-ldap-attributes.5",
+          "sssd-ldap.5",
+          "sssd-session-recording.5",
+          "sssd-simple.5",
+          "sssd-sudo.5",
+          "sssd.8",
+          "sssd.conf.5",
+          "sssd_krb5_localauth_plugin.8",
+          "sssd_krb5_locator_plugin.8"
         ]
       }
     },
