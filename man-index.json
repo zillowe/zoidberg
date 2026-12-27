@@ -31003,6 +31003,62 @@
         ]
       }
     },
+    "@core/policycoreutils": {
+      "version": "3.12.1-1",
+      "subs": {
+        "main": [
+          "fixfiles.8",
+          "genhomedircon.8",
+          "load_policy.8",
+          "restorecon.8",
+          "restorecon_xattr.8",
+          "secon.1",
+          "selinux_config.5",
+          "semodule.8",
+          "semodule_expand.8",
+          "semodule_link.8",
+          "semodule_package.8",
+          "semodule_unpackage.8",
+          "sestatus.8",
+          "sestatus.conf.5",
+          "setfiles.8",
+          "setsebool.8",
+          "unsetfiles.1"
+        ],
+        "python": [
+          "audit2allow.1",
+          "audit2why.1",
+          "chcat.8",
+          "semanage-boolean.8",
+          "semanage-dontaudit.8",
+          "semanage-export.8",
+          "semanage-fcontext.8",
+          "semanage-ibendport.8",
+          "semanage-ibpkey.8",
+          "semanage-import.8",
+          "semanage-interface.8",
+          "semanage-login.8",
+          "semanage-module.8",
+          "semanage-node.8",
+          "semanage-permissive.8",
+          "semanage-port.8",
+          "semanage-user.8",
+          "semanage.8",
+          "sepolgen.8",
+          "sepolicy-booleans.8",
+          "sepolicy-communicate.8",
+          "sepolicy-generate.8",
+          "sepolicy-interface.8",
+          "sepolicy-manpage.8",
+          "sepolicy-network.8",
+          "sepolicy-transition.8",
+          "sepolicy.8"
+        ],
+        "restorecond": [
+          "restorecond.8"
+        ]
+      }
+    },
     "@core/polkit": {
       "version": "128-2",
       "subs": {
@@ -33319,6 +33375,13 @@
         "": [
           "sed.1"
         ]
+      }
+    },
+    "@core/selinux-policy": {
+      "version": "45.34-1",
+      "subs": {
+        "devel": [],
+        "main": []
       }
     },
     "@core/sgml-common": {
@@ -43813,7 +43876,7 @@
       }
     },
     "@main/flatpak": {
-      "version": "1.18.6-1",
+      "version": "1.18.6-2",
       "subs": {
         "dev": [],
         "docs": [],
@@ -45366,6 +45429,14 @@
         "": [
           "gnome-disk-image-mounter.1",
           "gnome-disks.1"
+        ]
+      }
+    },
+    "@main/gnome/gnome-firmware": {
+      "version": "49.0-1",
+      "subs": {
+        "": [
+          "gnome-firmware.1"
         ]
       }
     },
@@ -47724,6 +47795,12 @@
           "kdenlive.1",
           "kdenlive_render.1"
         ]
+      }
+    },
+    "@main/kde/kdepim-addons": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/kdepim-runtime": {

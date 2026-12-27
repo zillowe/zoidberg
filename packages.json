@@ -24343,6 +24343,10 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://links.twibright.com/",
+      "long_description": "A small and fast web browser for the terminal, with menus, tables, frames and downloads. Its graphical variant also shows images and fonts.",
+      "categories": [
+        "internet"
+      ],
       "tags": [
         "c",
         "cli",
@@ -51848,6 +51852,11 @@
       "license": "GPL-2.0-or-later",
       "website": "https://www.cgsecurity.org/wiki/TestDisk",
       "git": "https://github.com/cgsecurity/testdisk",
+      "long_description": "TestDisk brings back lost partitions and makes disks start again. PhotoRec recovers deleted pictures, documents and other files; QPhotoRec does so in a window.",
+      "categories": [
+        "system",
+        "utilities"
+      ],
       "tags": [
         "c",
         "cli",
@@ -53996,6 +54005,11 @@
       "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
       "website": "https://linuxtv.org/",
       "git": "https://git.linuxtv.org/v4l-utils.git",
+      "long_description": "Shows and changes the settings of webcams, TV cards and other video devices. The Qt V4L2 test utility does so in a window with the live picture.",
+      "categories": [
+        "media",
+        "system"
+      ],
       "tags": [
         "c++",
         "library",
@@ -54590,6 +54604,12 @@
       },
       "license": "Vim",
       "website": "https://www.vim.org",
+      "title": "Vim",
+      "long_description": "An editor for every kind of text, driven by the keyboard. It highlights and completes code, undoes without limit, splits windows, and is extended with scripts and plugins.",
+      "categories": [
+        "develop",
+        "utilities"
+      ],
       "tags": [
         "c",
         "cli",
@@ -60354,6 +60374,10 @@
       "license": "GPL-3.0-or-later AND MIT",
       "website": "https://equicord.org",
       "git": "https://github.com/Equicord/Equibop",
+      "long_description": "A Discord application of its own, with the Equicord add-ons built in and screen sharing with sound on Linux.",
+      "categories": [
+        "internet"
+      ],
       "tags": [
         "discord",
         "chat",
@@ -60545,6 +60569,10 @@
       "license": "AGPL-3.0-or-later AND MIT",
       "website": "https://fluxer.app",
       "git": "https://github.com/fluxerapp/fluxer",
+      "long_description": "Messages, voice and video calls for friends, groups and communities. Fluxer is free and open source.",
+      "categories": [
+        "internet"
+      ],
       "tags": [
         "chat",
         "voip",
@@ -61639,6 +61667,17 @@
       "license": "LGPL-3.0-or-later",
       "website": "https://opentabletdriver.net",
       "git": "https://github.com/OpenTabletDriver/OpenTabletDriver",
+      "long_description": "A driver for drawing tablets of many makers. It sets the area of the tablet and screen, what the pen and its buttons do, and filters that smooth or speed up the pen.",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/OpenTabletDriver/OpenTabletDriver.Web/808fbb261b340cc60ef0935551b7a089738bedd4/OpenTabletDriver.Web/wwwroot/images/opentabletdriver-gui-gnome40.png",
+          "caption": "The area of the tablet and the screen"
+        }
+      ],
+      "categories": [
+        "system",
+        "create"
+      ],
       "tags": [
         "tablet",
         "driver",
@@ -62190,6 +62229,12 @@
       "license": "MIT",
       "website": "https://t3.codes",
       "git": "https://github.com/pingdotgg/t3code",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/pingdotgg/t3code/v0.1.17/apps/marketing/src/assets/app-desktop.webp",
+          "caption": "A project with a coding agent"
+        }
+      ],
       "tags": [
         "ai",
         "agent",
@@ -62510,6 +62555,16 @@
       "license": "GPL-3.0-only AND (GPL-3.0-only OR CDDL-1.0)",
       "website": "https://www.virtualbox.org/",
       "git": "https://github.com/VirtualBox/virtualbox",
+      "long_description": "Runs other operating systems in windows on this computer, with snapshots, shared folders, USB devices and virtual networks.",
+      "screenshots": [
+        {
+          "url": "https://www.virtualbox.org/raw-attachment/wiki/Screenshots/OpenSuse13.2_on_Windows_7.png",
+          "caption": "The manager and a running machine"
+        }
+      ],
+      "categories": [
+        "system"
+      ],
       "tags": [
         "c++",
         "qt",
@@ -65176,6 +65231,11 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://avahi.org/",
       "git": "https://github.com/avahi/avahi",
+      "long_description": "Finds the printers, shared folders and other services on the local network, and announces those of this computer. The graphical browser lists all that were found.",
+      "categories": [
+        "system",
+        "internet"
+      ],
       "tags": [
         "c",
         "daemon",
@@ -65856,6 +65916,17 @@
       "license": "Apache-2.0",
       "website": "https://github.com/aristocratos/btop",
       "git": "https://github.com/aristocratos/btop",
+      "title": "btop++",
+      "long_description": "Shows the use of the processor, memory, disks, network and processes, with graphs and mouse support. Processes can be filtered, sorted, shown as a tree and sent signals.",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/aristocratos/btop/v1.4.8/Img/normal.png",
+          "caption": "Processor, memory, disks, network and processes"
+        }
+      ],
+      "categories": [
+        "system"
+      ],
       "tags": [
         "cpp",
         "cli",
@@ -66722,6 +66793,16 @@
       "license": "GPL-2.0-or-later",
       "website": "https://cdrdao.sourceforge.net/",
       "git": "https://github.com/cdrdao/cdrdao",
+      "long_description": "cdrdao records audio and data CDs in one go (disc-at-once), with exact control over gaps, CD-Text and track marks. Gnome CD Master, its graphical program, shows the audio of a disc to cut, arrange and record.",
+      "screenshots": [
+        {
+          "url": "https://a.fsdn.com/con/app/proj/cdrdao/screenshots/27496.jpg/max/max/1",
+          "caption": "Gnome CD Master"
+        }
+      ],
+      "categories": [
+        "media"
+      ],
       "tags": [
         "cd-burning",
         "audio-cd",
@@ -78386,6 +78467,10 @@
       "license": "CECILL-C",
       "website": "https://gmic.eu/",
       "git": "https://github.com/GreycLab/gmic",
+      "long_description": "Hundreds of filters and effects for pictures, on the command line (gmic), in a window of their own (G'MIC-Qt) and as a plug-in for GIMP.",
+      "categories": [
+        "create"
+      ],
       "tags": [
         "c++",
         "library",
@@ -84781,6 +84866,12 @@
       },
       "license": "Vim",
       "website": "https://www.vim.org",
+      "title": "GVim",
+      "long_description": "Vim in a window of its own, with menus, a toolbar and the mouse.",
+      "categories": [
+        "develop",
+        "utilities"
+      ],
       "tags": [
         "c",
         "gui",
@@ -89713,6 +89804,10 @@
       "license": "BSD-2-Clause",
       "website": "https://gpsd.gitlab.io/gpsd/",
       "git": "https://gitlab.com/gpsd/gpsd",
+      "long_description": "Reads GPS and other satellite navigation receivers and passes their position on to programs. xgps shows the position, speed and the satellites in view.",
+      "categories": [
+        "system"
+      ],
       "tags": [
         "c",
         "daemon",
@@ -92573,6 +92668,16 @@
       "license": "GPL-2.0-or-later",
       "website": "https://htop.dev/",
       "git": "https://github.com/htop-dev/htop",
+      "long_description": "Shows the running processes and the use of the processor and memory. Processes can be searched, filtered, sorted, shown as a tree and stopped with the keyboard or mouse.",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/htop-dev/htop/3.5.3/docs/images/screenshot.png",
+          "caption": "The list of processes"
+        }
+      ],
+      "categories": [
+        "system"
+      ],
       "tags": [
         "c",
         "cli",
@@ -96295,6 +96400,17 @@
       "license": "BSD-3-Clause AND CC0-1.0 AND GFDL-1.2-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND MIT",
       "website": "https://kontact.kde.org",
       "git": "https://invent.kde.org/pim/akonadi-import-wizard",
+      "long_description": "Brings mail, filters, settings and address books from Thunderbird, Evolution and other mail programs to KMail.",
+      "screenshots": [
+        {
+          "url": "https://invent.kde.org/pim/akonadi-import-wizard/-/raw/v26.12.0/doc/import-selection.png",
+          "caption": "Choosing what to import"
+        }
+      ],
+      "categories": [
+        "office",
+        "internet"
+      ],
       "tags": [
         "kde",
         "qt6",
@@ -97794,6 +97910,21 @@
       "license": "BSD-3-Clause AND MIT",
       "website": "https://cmake.org/",
       "git": "https://gitlab.kitware.com/cmake/cmake",
+      "title": "CMake",
+      "long_description": "Chooses the source and build folders of a project, shows its CMake options to change them, and generates the build files.",
+      "screenshots": [
+        {
+          "url": "https://gitlab.kitware.com/cmake/cmake/-/raw/v4.5.1/Help/guide/user-interaction/GUI-Source-Binary.png",
+          "caption": "Choosing the source and build folders"
+        },
+        {
+          "url": "https://gitlab.kitware.com/cmake/cmake/-/raw/v4.5.1/Help/guide/user-interaction/GUI-Configure-Dialog.png",
+          "caption": "Choosing the generator"
+        }
+      ],
+      "categories": [
+        "develop"
+      ],
       "tags": [
         "cpp",
         "build-tool",
@@ -98503,6 +98634,17 @@
       "license": "GPL-2.0-or-later",
       "website": "https://www.doxygen.nl/",
       "git": "https://github.com/doxygen/doxygen",
+      "title": "Doxywizard",
+      "long_description": "Sets up Doxygen, which makes documentation from the comments in source code, step by step or option by option, and runs it.",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/doxygen/doxygen/Release_1_18_0/doc/doxywizard_expert.png",
+          "caption": "Every option of Doxygen"
+        }
+      ],
+      "categories": [
+        "develop"
+      ],
       "tags": [
         "cpp",
         "documentation",
@@ -98801,6 +98943,11 @@
       "license": "BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.1-only AND LGPL-3.0-only AND LGPL-3.0-or-later AND LicenseRef-KDE-Accepted-GPL AND LicenseRef-KDE-Accepted-LGPL",
       "website": "https://kde.org/plasma-desktop/",
       "git": "https://invent.kde.org/plasma/drkonqi",
+      "long_description": "Offers to report a KDE application that crashed, and lists past crashes with their details.",
+      "categories": [
+        "system",
+        "develop"
+      ],
       "tags": [
         "kde",
         "plasma",
@@ -99152,6 +99299,17 @@
       "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
       "website": "https://fcitx-im.org/",
       "git": "https://github.com/fcitx/fcitx5-configtool",
+      "long_description": "Chooses the input methods and keyboard layouts of Fcitx 5, for typing Chinese, Japanese, Korean and other languages, and changes its keys and add-ons.",
+      "screenshots": [
+        {
+          "url": "https://fcitx-im.org/images/7/7d/Configtool_QWidgets_UI.png",
+          "caption": "Choosing input methods"
+        }
+      ],
+      "categories": [
+        "system",
+        "utilities"
+      ],
       "tags": [
         "c++",
         "input-method",
@@ -99601,6 +99759,12 @@
       "license": "BSD-3-Clause AND CC0-1.0 AND GFDL-1.2-or-later AND GPL-2.0-or-later AND MIT",
       "website": "https://kontact.kde.org/",
       "git": "https://invent.kde.org/pim/grantlee-editor",
+      "title": "KDE PIM Theme Editors",
+      "long_description": "Changes how KMail shows the header of messages, and how KAddressBook shows and prints contacts, with a preview.",
+      "categories": [
+        "office",
+        "develop"
+      ],
       "tags": [
         "kde",
         "qt6",
@@ -115609,6 +115773,11 @@
       "license": "BSD-3-Clause AND CC0-1.0 AND GPL-2.0-or-later AND MIT",
       "website": "https://kontact.kde.org",
       "git": "https://invent.kde.org/pim/mbox-importer",
+      "long_description": "Copies the messages of mbox files, which many mail programs can export, to a folder of KMail.",
+      "categories": [
+        "office",
+        "internet"
+      ],
       "tags": [
         "kde",
         "qt6",
@@ -118913,6 +119082,11 @@
       "license": "BSD-2-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.0-only AND LGPL-2.0-or-later",
       "website": "https://kde.org/plasma-desktop/",
       "git": "https://invent.kde.org/plasma/plasma-sdk",
+      "title": "Plasma SDK",
+      "long_description": "Programs for making widgets and themes for KDE Plasma: a viewer for widgets, explorers for icons, themes and looks, and tools for the command line.",
+      "categories": [
+        "develop"
+      ],
       "tags": [
         "kde",
         "plasma",
@@ -123989,6 +124163,11 @@
       "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0",
       "website": "https://www.qt.io",
       "git": "https://code.qt.io/qt/qttools",
+      "title": "Qt Tools",
+      "long_description": "The programs for developing with Qt: Designer draws windows and dialogs, Linguist translates applications, Assistant shows the documentation, and the D-Bus viewer inspects services.",
+      "categories": [
+        "develop"
+      ],
       "tags": [
         "qt",
         "qt6",
@@ -125923,6 +126102,20 @@
       "license": "GPL-3.0-only AND ISC AND LGPL-2.1-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT AND Unlicense AND OFL-1.1",
       "website": "https://docs.vicinae.com",
       "git": "https://github.com/vicinaehq/vicinae",
+      "long_description": "Opens applications, finds files, calculates, switches windows, and keeps a history of the clipboard and a list of emoji, all from the keyboard. Extensions, including many of Raycast's, add more.",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/vicinaehq/vicinae/v0.31.2/.github/assets/clipboard-history-gruvbox.png",
+          "caption": "The history of the clipboard"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/vicinaehq/vicinae/v0.31.2/.github/assets/theme-view.png",
+          "caption": "Choosing a theme"
+        }
+      ],
+      "categories": [
+        "utilities"
+      ],
       "tags": [
         "launcher",
         "wayland",
@@ -126304,6 +126497,17 @@
       "license": "GPL-3.0-only",
       "website": "https://sw.kovidgoyal.net/kitty/",
       "git": "https://github.com/kovidgoyal/kitty",
+      "long_description": "A fast terminal that draws with the graphics card. It has tabs and tiled windows, shows images, supports ligatures and Unicode, and can be controlled from scripts, also over SSH.",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/kovidgoyal/kitty/v0.51.1/docs/screenshots/screenshot.png",
+          "caption": "Several windows in one tab"
+        }
+      ],
+      "categories": [
+        "utilities",
+        "develop"
+      ],
       "tags": [
         "c",
         "python",
@@ -137523,6 +137727,11 @@
       "license": "MPL-2.0 AND LGPL-3.0-or-later",
       "website": "https://www.libreoffice.org/",
       "git": "https://git.libreoffice.org/core",
+      "title": "LibreOffice",
+      "long_description": "An office suite with a word processor (Writer), spreadsheets (Calc), presentations (Impress), drawings (Draw), databases (Base) and formulas (Math). It opens and saves Microsoft Office files.",
+      "categories": [
+        "office"
+      ],
       "tags": [
         "office",
         "word-processor",
@@ -145500,6 +145709,10 @@
       "license": "AGPL-3.0-or-later",
       "website": "https://mupdf.com/",
       "git": "https://github.com/ArtifexSoftware/mupdf",
+      "long_description": "Opens PDF, XPS, EPUB and other e-books quickly, in a window with no more than the page. Its tools convert, repair and inspect such files.",
+      "categories": [
+        "office"
+      ],
       "tags": [
         "c",
         "library",
@@ -146359,6 +146572,10 @@
       "license": "GPL-2.0-only AND MIT",
       "website": "https://github.com/NVIDIA/nvidia-settings",
       "git": "https://github.com/NVIDIA/nvidia-settings",
+      "long_description": "Shows and changes the settings of NVIDIA graphics cards that use NVIDIA's own driver: displays, colors, performance, temperature and fans.",
+      "categories": [
+        "system"
+      ],
       "tags": [
         "c",
         "gtk",
@@ -151945,6 +152162,19 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://github.com/projectM-visualizer/projectm",
       "git": "https://github.com/projectM-visualizer/projectm",
+      "long_description": "Draws moving pictures that follow the music, and plays the presets of Milkdrop. Its PulseAudio program listens to whatever the computer plays.",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/projectM-visualizer/projectm/v3.1.12/src/projectM-MusicPlugin/projectM%20screenshots/Screen%20Shot%202014-07-18%20at%202.16.09%20PM.png",
+          "caption": "One of the presets"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/projectM-visualizer/projectm/v3.1.12/src/projectM-MusicPlugin/projectM%20screenshots/Screen%20Shot%202014-07-18%20at%202.15.51%20PM.png"
+        }
+      ],
+      "categories": [
+        "media"
+      ],
       "tags": [
         "visualization",
         "audio",
@@ -152208,6 +152438,10 @@
       "license": "GPL-3.0-or-later",
       "website": "https://protonvpn.com/",
       "git": "https://github.com/ProtonVPN/proton-vpn-gtk-app",
+      "long_description": "Connects to Proton VPN's servers, so that sites see one of their addresses instead of this computer's. A Proton account is needed; there is a free plan.",
+      "categories": [
+        "internet"
+      ],
       "tags": [
         "vpn",
         "proton",
@@ -161139,6 +161373,19 @@
       "license": "MIT",
       "website": "https://renderdoc.org/",
       "git": "https://github.com/baldurk/renderdoc",
+      "long_description": "Captures single frames of applications that use Vulkan, OpenGL or OpenGL ES, to look at every draw call, texture, buffer and shader of them.",
+      "screenshots": [
+        {
+          "url": "https://renderdoc.org/fp/screen1.jpg",
+          "caption": "A captured frame"
+        },
+        {
+          "url": "https://renderdoc.org/fp/screen2.png"
+        }
+      ],
+      "categories": [
+        "develop"
+      ],
       "tags": [
         "c++",
         "graphics",
@@ -165998,6 +166245,11 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://github.com/cernekee/stoken",
       "git": "https://github.com/cernekee/stoken",
+      "long_description": "Makes the codes of RSA SecurID 128-bit tokens on this computer, instead of a hardware token, on the command line or in a window.",
+      "categories": [
+        "system",
+        "utilities"
+      ],
       "tags": [
         "c",
         "securid",
@@ -167935,6 +168187,10 @@
       "license": "GPL-2.0-or-later",
       "website": "https://tuned-project.org/",
       "git": "https://github.com/redhat-performance/tuned",
+      "long_description": "Adapts the settings of the system to what it is used for, with ready-made profiles for power saving, throughput, low latency and more. The graphical program chooses and edits the profiles.",
+      "categories": [
+        "system"
+      ],
       "tags": [
         "python",
         "daemon",
@@ -174687,6 +174943,18 @@
       "license": "MIT",
       "website": "https://zellij.dev",
       "git": "https://github.com/zellij-org/zellij",
+      "title": "Zellij",
+      "long_description": "Splits a terminal into panes and tabs, keeps sessions running when the terminal is closed, and shows the keys that can be used at the bottom of the screen. Layouts and plugins adapt it to the work at hand.",
+      "screenshots": [
+        {
+          "url": "https://zellij.dev/img/panes-tabs.png",
+          "caption": "Panes and tabs"
+        }
+      ],
+      "categories": [
+        "develop",
+        "utilities"
+      ],
       "tags": [
         "rust",
         "cli",
@@ -174819,6 +175087,16 @@
       "license": "MPL-2.0",
       "website": "https://zen-browser.app",
       "git": "https://github.com/zen-browser/desktop",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/zen-browser/flatpak/30b2d4b17760cc294fc203352c9bd674cf089da0/assets/browser.png",
+          "caption": "Tabs at the side"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/zen-browser/flatpak/30b2d4b17760cc294fc203352c9bd674cf089da0/assets/browser-splitview.png",
+          "caption": "Two pages next to each other"
+        }
+      ],
       "tags": [
         "c++",
         "rust",
