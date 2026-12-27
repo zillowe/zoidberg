@@ -1,0 +1,14 @@
+# Settings of tailscaled.service. After a change:
+# systemctl restart tailscaled
+
+# The UDP port for packets from the other computers. They learn it by
+# themselves; it matters only for a firewall that should let them in directly.
+PORT="41641"
+
+# More options for tailscaled (tailscaled --help).
+#
+# Without --no-logs-no-support, tailscaled sends its log to log.tailscale.com
+# from its start, even before you log in. Tailscale's support needs that log,
+# and so do a network's flow logs. A network that requires logging refuses a
+# computer that sends none. To send it, use FLAGS="".
+FLAGS="--no-logs-no-support"

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub releases; only stable versions get one).
+[tailscale]
+source = "github"
+github = "tailscale/tailscale"
+use_latest_release = true
+prefix = "v"
