@@ -88,8 +88,8 @@ while read -r KIND HOW RECIPE <&3; do
 			continue
 		fi
 		abi "$RECIPE" "$OUT/$N" || echo "abi-diff failed, continuing."
-		zoi package lint --recipe "$RECIPE" $(find "$OUT/$N" -name '*.zpa' ! -name '*.debug.zpa') \
-			|| echo "zoi package lint found errors (not blocking)."
+		sh scripts/lint-archives.sh "$RECIPE" $(find "$OUT/$N" -name '*.zpa' ! -name '*.debug.zpa') \
+			|| FAILED+=("$RECIPE (lint)")
 		# For the packages after it. A failure shows in those that need it.
 		while read -r ARCHIVE <&4; do
 			zoi package install "$ARCHIVE" --scope system --yes </dev/null || FAILED+=("installing ${ARCHIVE##*/}")
