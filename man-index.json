@@ -28903,6 +28903,12 @@
         "main": []
       }
     },
+    "@core/parlex/installer": {
+      "version": "2026.12-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/partclone": {
       "version": "0.3.56-2",
       "subs": {
@@ -44073,7 +44079,7 @@
       }
     },
     "@main/fonts/zeno": {
-      "version": "1.8.2-1",
+      "version": "1.11.0-1",
       "subs": {
         "": []
       }
@@ -49929,7 +49935,7 @@
       }
     },
     "@main/libdecor": {
-      "version": "0.2.5-1",
+      "version": "0.2.5-2",
       "subs": {
         "gtk": [],
         "main": []
