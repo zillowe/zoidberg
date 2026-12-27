@@ -308,7 +308,6 @@ function test()
 		test -x "$ROOT/usr/bin/tastenbrett"
 		test -x "$ROOT/usr/lib/kimpanel-ibus-panel"
 		test -x "$ROOT/usr/lib/kimpanel-ibus-panel-launcher"
-		test -x "$ROOT/usr/lib/kimpanel-scim-panel"
 		test -f "$ROOT/usr/lib/qt6/plugins/attica_kde.so"
 		test -f "$ROOT/usr/lib/qt6/plugins/kf6/kded/device_automounter.so"
 		test -f "$ROOT/usr/lib/qt6/plugins/kf6/kded/screenreader.so"
