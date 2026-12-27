@@ -13,32 +13,23 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-kde-akonadi-contacts:
+build-linux-amd64-main-kde-plasma-workspace:
   extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 120m
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
   needs: []
   variables:
-    PLAN_JOB: "256"
-    PKG_FILE: "main/kde/akonadi/contacts/contacts.pkg.lua"
-    PKG_VERSION: "26.12.0"
-
-build-linux-amd64-main-kde-plasma-systemmonitor:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "267"
-    PKG_FILE: "main/kde/plasma/systemmonitor/systemmonitor.pkg.lua"
+    PLAN_JOB: "318"
+    PKG_FILE: "main/kde/plasma/workspace/workspace.pkg.lua"
     PKG_VERSION: "6.8.4"
 
-build-linux-amd64-main-kde-plasma-vault:
+build-linux-amd64-main-kde-plasma-login-manager:
   extends: .planned-build
   tags: [saas-linux-large-amd64]
   timeout: 120m
-  needs: []
+  needs:
+    - {job: build-linux-amd64-main-kde-plasma-workspace, artifacts: false}
   variables:
-    PLAN_JOB: "330"
-    PKG_FILE: "main/kde/plasma/vault/vault.pkg.lua"
+    PLAN_JOB: "326"
+    PKG_FILE: "main/kde/plasma/login-manager/login-manager.pkg.lua"
     PKG_VERSION: "6.8.4"
