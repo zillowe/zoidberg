@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "1.40.1"
-local sha512 = "c7355abd430340e2d91b4a9135e6cf9863f7541e23835cd299ed9354052bbac088bd7f5bd9c89b4f04c0885df88999920f39229e718519790f5ce80c6b48d384"
+local version = ZOI.VERSION or "1.41.0"
+local sha512 = "434e8d0e286302825aaa0f5d74c428adfb762a2ce494f3a5184ad4e65680f2c64a3cc317f3652f7f9ecb6c29ebe121f68999ddbacc0e347cdd6716d57271d1fd"
 -- The signed list of every release file's SHA-512: SHA512SUMS (signed
 -- SHA512SUMS.asc and SHA512SUMS.sig.pq) since 1.35.7, checksums.txt before.
 local function sums_file(v)
@@ -20,7 +20,7 @@ local sums = sums_file(version)
 -- Its hash: it lists every asset's SHA-512 (the tarball's above among them)
 -- and is the file releases sign (since 1.35.2; before, each asset had its
 -- own signature).
-local sums_sha512 = "1c0d55b394336042fa46e066c1cab909ac5700f9cc5638689e13814c063901b354f20709a28a944bdf881da55516e6cf3ee1e3f1ab98f584ab78b41a6ab8fdeb"
+local sums_sha512 = "425ba8a0d3acdca2275b384806e89bc5b1e66a553e13079850f2e1384a730b6d47313ebd018d103012d65be83172f9124060e6c733c38bc4502175bfae8a38ce"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
 -- https://zillowe.pages.dev/keys/zillowe-main.asc.
@@ -42,7 +42,7 @@ metadata({
 	name = "zoi",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Advanced Package Manager & Environment Orchestrator",
 	website = "https://zillowe.qzz.io/zds/zoi",
@@ -161,6 +161,7 @@ dependencies({
 				},
 				optional = {
 					"zoi:@core/bubblewrap:for building pure packages and running isolated apps",
+					"zoi:@main/fwupd:for updating the devices' firmware (zoi system firmware)",
 				},
 			},
 			zoid = {
@@ -237,6 +238,7 @@ dependencies({
 					"zoi:@core/vulkan-icd-loader",
 				},
 				optional = {
+					"zoi:@main/flatpak:applications from Flathub and other Flatpak remotes",
 					"zoi:@main/mesa:Vulkan drivers (lavapipe in virtual machines)",
 					"zoi:@main/fonts/zeno:the interface's typeface",
 				},
@@ -598,7 +600,7 @@ function test(args)
 	elseif args.sub == "software-center" then
 		cmd(
 			[[
-			grep -qx 'Exec=zoi-software-center' \
+			grep -qx 'Exec=zoi-software-center %u' \
 				"$ROOT/usr/share/applications/org.zillowe.SoftwareCenter.desktop"
 			grep -qx 'distribution: Parlex Linux' \
 				"$ROOT/usr/share/zoi-software-center/config.yaml"
