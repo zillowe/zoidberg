@@ -132,7 +132,7 @@ function test()
 		python3 -c '
 import sys
 sys.path.insert(0, sys.argv[1])
-import gi
+import gi.overrides
 gi.overrides.__path__.insert(0, sys.argv[1] + "/gi/overrides")
 gi.require_version("Gst", "1.0")
 from gi.repository import Gst
