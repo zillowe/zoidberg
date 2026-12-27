@@ -12,9 +12,9 @@ local sha256 = "75edac80b2ea682612fb59f746f27a699e63ea478a0ab4cc35548922508a53cc
 -- shared library (with OpenMP, PNG, JPEG, TIFF, FFTW, curl and X11
 -- display support), the gmic command-line tool linked to it, its manual
 -- page and bash completion, and G'MIC-Qt twice, as Arch: the standalone
--- gmic_qt program and the GIMP 3 plug-in. Arch also passes ENABLE_OPENCV
--- and lists OpenCV, OpenEXR and GraphicsMagick: upstream's CMake build
--- (since 4.0) no longer looks for them, so they are not dependencies here.
+-- gmic_qt program and the GIMP 3 plug-in. As Arch also with OpenCV (video
+-- and cameras), OpenEXR and GraphicsMagick, which upstream's
+-- cmake/FindCImg.cmake looks for and silently does without.
 -- Arch's opencv-5.patch is for OpenCV 5 (@main/opencv is 4.x) and unused.
 -- No test suite: test() runs the staged tools. Krita's G'MIC plugin is
 -- @main/kde/krita-plugin-gmic (its own source, as Arch's krita-plugin-gmic).
@@ -90,8 +90,8 @@ metadata({
 	sources = {
 		{
 			url = {
-				"https://gmic.eu/files/source/gmic_" .. version .. ".tar.gz",
 				"https://gmic.eu/get_file.php?file=source/gmic_" .. version .. ".tar.gz",
+				"https://gmic.eu/files/source/gmic_" .. version .. ".tar.gz",
 			},
 			name = "gmic_" .. version .. ".tar.gz",
 			sha256 = sha256,
@@ -118,8 +118,11 @@ dependencies({
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@core/zlib",
 					"zoi:@main/gimp:dev",
+					"zoi:@main/graphicsmagick:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/opencv:dev",
+					"zoi:@main/openexr:dev",
 				},
 			},
 		},
@@ -139,6 +142,10 @@ dependencies({
 					"zoi:@core/libtiff",
 					"zoi:@core/xorg/libx11",
 					"zoi:@core/zlib",
+					"zoi:@main/graphicsmagick",
+					"zoi:@main/imath",
+					"zoi:@main/opencv",
+					"zoi:@main/openexr",
 				},
 				optional = {
 					"zoi:@main/gmic:qt: the G'MIC-Qt interface",
@@ -221,6 +228,7 @@ function build()
 		cmake.configure(src, "build", {
 			"-DENABLE_DYNAMIC_LINKING=ON",
 			"-DBUILD_LIB_STATIC=OFF",
+			"-DENABLE_OPENCV=ON",
 		})
 		cmake.build("build")
 		sh.run([[DESTDIR="$PWD/tmp-install" cmake --install build]])
@@ -294,7 +302,9 @@ function test(args)
 			test -s "$t/probe.png"
 			"$ROOT/usr/bin/gmic" input "$t/probe.png" echo '{w},{h},{s}' 2>&1 | grep -q '64,64,3'
 			readelf -d "$ROOT/usr/bin/gmic" | grep -q 'libgmic\.so\.1'
-			readelf -d "$ROOT/usr/lib/libgmic.so.1" | grep -q 'libfftw3'
+			for l in libfftw3 libopencv_core libOpenEXR libGraphicsMagick++; do
+				readelf -d "$ROOT/usr/lib/libgmic.so.1" | grep -qF "$l"
+			done
 			test -f "$ROOT/usr/share/gmic/gmic_cluts.gmz"
 			test -f "$ROOT/usr/share/man/man1/gmic.1"
 			rm -r "$t"
@@ -302,6 +312,7 @@ function test(args)
 		dev = [[
 			test -f "$ROOT/usr/include/gmic.h"
 			test -f "$ROOT/usr/include/gmic.cpp"
+			test -f "$ROOT/usr/include/CImg.h"
 			test -f "$ROOT/usr/lib/cmake/gmic/GmicConfig.cmake"
 		]],
 		qt = [[
