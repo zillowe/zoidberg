@@ -29,9 +29,11 @@ function M.compile(build)
 	sh.run([[meson compile -C "$BUILD" -j"$(nproc)"]], { BUILD = build })
 end
 
---- Installs `build` into the staged root.
+--- Installs `build` into the staged root, without a line for every file: a
+--- package() that runs once per sub-package fills the CI log's 4 MB with them,
+--- and what comes after that is lost. Errors are still printed.
 function M.install(build)
-	sh.run([[meson install -C "$BUILD" --destdir "$ROOT"]], { BUILD = build })
+	sh.run([[meson install -C "$BUILD" --quiet --destdir "$ROOT"]], { BUILD = build })
 end
 
 --- Runs upstream's tests in `build`, with `args` (such as --no-suite).
