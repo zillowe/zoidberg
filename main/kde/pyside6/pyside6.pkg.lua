@@ -308,7 +308,8 @@ function package(args)
 		files.keep(dev_files)
 	elseif sub == "shiboken6" then
 		install("shiboken6", "shiboken6.egg-info")
-		files.remove(dev_files)
+		-- Of dev_files, all but PySide6's own folder.
+		files.remove({ "usr/include", "usr/lib/cmake", "usr/lib/pkgconfig", "usr/lib/lib*.so" })
 	elseif sub == "generator" then
 		install("shiboken6_generator", "shiboken6_generator.egg-info")
 	elseif sub == "tools" then
