@@ -123,7 +123,7 @@ dependencies({
 					"zoi:@main/kde/kwindowsystem:dev",
 					"zoi:@main/kde/kxmlgui:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-multimedia:dev",
+					"zoi:@main/kde/qt6/multimedia:dev",
 					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
@@ -159,7 +159,7 @@ dependencies({
 			"zoi:@main/kde/kwindowsystem",
 			"zoi:@main/kde/kxmlgui",
 			"zoi:@main/kde/qt6/base",
-			"zoi:@main/kde/qt6-multimedia",
+			"zoi:@main/kde/qt6/multimedia",
 		},
 		optional = {
 			"zoi:@main/kde/keditbookmarks: managing bookmarks",

@@ -25,8 +25,8 @@ local sha512 =
 -- private implementation library, as in Arch Linux.
 
 metadata({
-	name = "qt6-multimedia",
-	repo = "main/kde",
+	name = "multimedia",
+	repo = "main/kde/qt6",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -63,6 +63,7 @@ metadata({
 		ffmpeg = {},
 		gstreamer = {},
 	},
+	replaces = { "@main/kde/qt6-multimedia<=6.12.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -140,7 +141,7 @@ dependencies({
 				required = {
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
-					"zoi:@main/kde/qt6-multimedia",
+					"zoi:@main/kde/qt6/multimedia",
 				},
 			},
 			ffmpeg = {
@@ -155,7 +156,7 @@ dependencies({
 					"zoi:@core/xorg/libxrandr",
 					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6/declarative",
-					"zoi:@main/kde/qt6-multimedia",
+					"zoi:@main/kde/qt6/multimedia",
 					"zoi:@main/libglvnd",
 				},
 			},
@@ -172,7 +173,7 @@ dependencies({
 					"zoi:@main/gstreamer/gst-plugins-good",
 					"zoi:@main/gstreamer",
 					"zoi:@main/kde/qt6/base",
-					"zoi:@main/kde/qt6-multimedia",
+					"zoi:@main/kde/qt6/multimedia",
 					"zoi:@main/libglvnd",
 				},
 			},

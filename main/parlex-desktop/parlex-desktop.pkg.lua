@@ -161,7 +161,7 @@ local base = {
 	"zoi:@main/gstreamer/gst-plugins-bad",
 	"zoi:@main/gstreamer/gst-plugins-ugly",
 	"zoi:@main/gstreamer/gst-libav",
-	"zoi:@main/gst-plugin-dav1d",
+	"zoi:@main/gstreamer/gst-plugin-dav1d",
 	-- X11 programs, in an Xwayland server per session.
 	"zoi:@main/xorg/xwayland",
 	-- The boot: Plymouth's graphical splash with the Parlex theme (the
@@ -301,7 +301,7 @@ local plasma_live = {
 	"zoi:@main/fonts/ttf-hack",
 	-- Files: KIO's network and archive workers, admin:// and FUSE access,
 	-- the file index and search, thumbnails, DNS-SD browsing.
-	"zoi:@main/kde/kio-extras",
+	"zoi:@main/kde/kio/extras",
 	"zoi:@main/kde/kio/admin",
 	"zoi:@main/kde/kio/fuse",
 	"zoi:@main/kde/kdnssd",

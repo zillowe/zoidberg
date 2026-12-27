@@ -13,7 +13,7 @@ local sha512 =
 -- gstreamer1-plugin-dav1d). gst-plugins-bad no longer has a dav1d
 -- decoder; this is GStreamer's software AV1 decoder on core/dav1d, ranked
 -- above the aom one. Only this plugin's crate is built here (cargo-c, as
--- @main/gnome/gst-plugin-gtk4 builds its own), with Arch's patch that
+-- @main/gstreamer/gst-plugin-gtk4 builds its own), with Arch's patch that
 -- moves the gtk-rs crates from git branches to crates.io releases
 -- (patches/; the workspace's lockfile is shared). The crates are fetched
 -- in prepare() with the lockfile pinning each by its checksum (cargo
@@ -21,7 +21,7 @@ local sha512 =
 
 metadata({
 	name = "gst-plugin-dav1d",
-	repo = "main",
+	repo = "main/gstreamer",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -38,6 +38,7 @@ metadata({
 		name = "Philippe Normand, Sebastian Dröge and the gst-plugins-rs contributors",
 		website = "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs",
 	},
+	replaces = { "@main/gst-plugin-dav1d<=0.15.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

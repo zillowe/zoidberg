@@ -294,7 +294,7 @@ dependencies({
 					"zoi:@main/kde/kiconthemes",
 					"zoi:@main/kde/kidletime",
 					"zoi:@main/kde/kio",
-					"zoi:@main/kde/kio-extras",
+					"zoi:@main/kde/kio/extras",
 					"zoi:@main/kde/kio/fuse",
 					"zoi:@main/kde/kirigami",
 					"zoi:@main/kde/kirigami-addons",

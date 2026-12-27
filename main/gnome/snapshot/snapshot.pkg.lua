@@ -103,7 +103,7 @@ dependencies({
 			"zoi:@core/libseccomp",
 			"zoi:@main/glycin",
 			"zoi:@main/glycin:gtk4",
-			"zoi:@main/gnome/gst-plugin-gtk4",
+			"zoi:@main/gstreamer/gst-plugin-gtk4",
 			"zoi:@main/graphene",
 			"zoi:@main/pango",
 			"zoi:@main/pipewire:gst-plugin",

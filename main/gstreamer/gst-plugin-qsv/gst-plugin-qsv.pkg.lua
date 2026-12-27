@@ -27,7 +27,7 @@ local signing_keys = {
 
 metadata({
 	name = "gst-plugin-qsv",
-	repo = "main",
+	repo = "main/gstreamer",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -45,6 +45,7 @@ metadata({
 		name = "The GStreamer developers",
 		website = "https://gstreamer.freedesktop.org/",
 	},
+	replaces = { "@main/gst-plugin-qsv<=1.28.10" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

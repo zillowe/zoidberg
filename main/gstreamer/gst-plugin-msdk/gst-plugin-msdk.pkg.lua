@@ -26,7 +26,7 @@ local signing_keys = {
 
 metadata({
 	name = "gst-plugin-msdk",
-	repo = "main",
+	repo = "main/gstreamer",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -43,6 +43,7 @@ metadata({
 		name = "The GStreamer developers",
 		website = "https://gstreamer.freedesktop.org/",
 	},
+	replaces = { "@main/gst-plugin-msdk<=1.28.10" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

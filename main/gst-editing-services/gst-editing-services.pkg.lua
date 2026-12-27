@@ -17,7 +17,7 @@ local signing_keys = {
 -- Linux builds the gst-editing-services subproject: libges, the nle and
 -- ges plugins, ges-launch and its bash completion, the introspection data,
 -- the deprecated xptv formatter and the PyGObject overrides (GES.py); as
--- Arch Linux, it depends on @main/gst-python, whose plugin loader runs the
+-- Arch Linux, it depends on @main/gstreamer/gst-python, whose plugin loader runs the
 -- Python formatters (gesotioformatter.py, which that package installs).
 -- Left off: GstValidate integration (gst-devtools, not packaged yet) and
 -- the documentation (hotdoc). Upstream's unit tests run under Xvfb, as
@@ -134,7 +134,7 @@ dependencies({
 					"zoi:@main/gstreamer",
 					-- The Python formatters and overrides, as Arch Linux.
 					"zoi:@core/python",
-					"zoi:@main/gst-python",
+					"zoi:@main/gstreamer/gst-python",
 					"zoi:@main/python/pygobject",
 				},
 				optional = {

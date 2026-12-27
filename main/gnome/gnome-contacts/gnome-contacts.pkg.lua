@@ -112,7 +112,7 @@ dependencies({
 			"zoi:@main/gnome/folks",
 			"zoi:@main/gnome/gnome-online-accounts",
 			"zoi:@main/gnome/gnome-online-accounts:libgoa",
-			"zoi:@main/gnome/gst-plugin-gtk4",
+			"zoi:@main/gstreamer/gst-plugin-gtk4",
 			"zoi:@main/gnome/libgee",
 			"zoi:@main/gstreamer/gst-plugins-base",
 			"zoi:@main/gstreamer",

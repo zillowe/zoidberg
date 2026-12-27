@@ -95,7 +95,7 @@ dependencies({
 					"zoi:@core/speech-dispatcher",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
-					"zoi:@main/kde/qt6-multimedia:dev",
+					"zoi:@main/kde/qt6/multimedia:dev",
 					"zoi:@main/flite:dev",
 				},
 			},
@@ -108,7 +108,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/kde/qt6/base",
-					"zoi:@main/kde/qt6-multimedia",
+					"zoi:@main/kde/qt6/multimedia",
 				},
 				optional = {
 					"zoi:@core/speech-dispatcher: speech-dispatcher TTS engine",
@@ -119,7 +119,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-multimedia:dev",
+					"zoi:@main/kde/qt6/multimedia:dev",
 					"zoi:@main/kde/qt6-speech",
 				},
 			},
@@ -130,7 +130,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@main/flite",
 					"zoi:@main/kde/qt6/base",
-					"zoi:@main/kde/qt6-multimedia",
+					"zoi:@main/kde/qt6/multimedia",
 					"zoi:@main/kde/qt6-speech",
 				},
 			},

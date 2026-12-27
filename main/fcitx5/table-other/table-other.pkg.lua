@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "5.1.13"
+local version = ZOI.VERSION or "5.1.8"
 local cmake = REQUIRE("cmake")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
@@ -6,26 +6,29 @@ local sh = REQUIRE("sh")
 -- (sha512), and the tarball is checked against its signature with the key
 -- Arch Linux lists for the git tag it builds.
 local sha512 =
-	"3046ab40044143daf0f1ab3f76aca3e6306ae53a14898c403d41b71f8fb2e2a6187b858474c7098358abdaec5b7a7ccb8afa16271dc18202af389e2868aa7ffb"
+	"42000302f49cf50dbb63c527545d183e159a2d197e78c3ec2d63e051d7e5a56e7c61e95b4d8941c2b8732c04d8ebac638899acd04ed097f6aaaa1b906ae9cc54"
 -- Weng Xuetian, who signs fcitx releases (listed by Arch Linux).
 local signing_keys = { "2CC8A0609AD2A479C65B6D5C8E8B898CBF2412F9" }
 
--- Extra Chinese tables for Fcitx 5's table input method, as Arch Linux
--- builds them: Array 30, Boshiamy, Cangjie 3 and 5, Quick, Scj6, Wubi
--- 98, Zhengma and others, compiled with libime's table tool
--- (@main/libime), with their input method entries, icons and
--- translations. The table engine is in @main/fcitx5/chinese-addons.
+-- Tables for Fcitx 5's table input method in scripts other than Chinese,
+-- as Arch Linux builds them: Amharic, Arabic, Malayalam, Tamil, Russian
+-- and Ukrainian transliteration, Thai, Vietnamese (VIQR), LaTeX, IPA
+-- (X-SAMPA), emoji, compose sequences and CNS 11643 codes,
+-- compiled with libime's table tool (@main/libime), with their input
+-- method entries, icons and translations (the deprecated tables stay
+-- off, as upstream's default). The table engine is in
+-- @main/fcitx5/chinese-addons.
 -- Data only; upstream has no tests, so test() checks the staged tables.
 
 metadata({
-	name = "fcitx5-table-extra",
-	repo = "main",
+	name = "table-other",
+	repo = "main/fcitx5",
 	version = version,
 	revision = "1",
-	description = "Extra tables for Fcitx5",
+	description = "Other tables for Fcitx5",
 	website = "https://fcitx-im.org/",
-	git = "https://github.com/fcitx/fcitx5-table-extra",
-	license = "GPL-3.0-or-later",
+	git = "https://github.com/fcitx/fcitx5-table-other",
+	license = "GPL-3.0-only",
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
@@ -35,6 +38,7 @@ metadata({
 		name = "Weng Xuetian and the fcitx contributors",
 		website = "https://fcitx-im.org/",
 	},
+	replaces = { "@main/fcitx5-table-other<=5.1.8" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -43,12 +47,12 @@ metadata({
 	-- On other systems the host's own package stands in for this
 	-- one (scripts/gen-compat.py, from the published file lists).
 	compat = {
-		hints = { dnf = "fcitx5-table-extra", pacman = "fcitx5-table-extra", apt = "fcitx5-table-extra" },
+		hints = { dnf = "fcitx5-table-other", pacman = "fcitx5-table-other", apt = "fcitx5-table-other" },
 	},
-	tags = { "data", "input-method", "i18n", "chinese" },
+	tags = { "data", "input-method", "i18n", "multilingual" },
 	sources = {
 		{
-			url = "https://download.fcitx-im.org/fcitx5/fcitx5-table-extra/fcitx5-table-extra-"
+			url = "https://download.fcitx-im.org/fcitx5/fcitx5-table-other/fcitx5-table-other-"
 				.. version
 				.. ".tar.zst",
 			sha512 = sha512,
@@ -82,7 +86,7 @@ dependencies({
 	},
 })
 
-local src = "fcitx5-table-extra-" .. version
+local src = "fcitx5-table-other-" .. version
 
 function build()
 	once.run("built", function()
@@ -93,19 +97,19 @@ end
 
 function package()
 	cmake.install("build")
-	zlicense(src .. "/LICENSES/GPL-3.0-or-later.txt")
+	zlicense(src .. "/LICENSES/GPL-3.0-only.txt")
 end
 
 function test()
 	-- The staged tables, each with its input method entry.
 	sh.run([[
-		test -s "$ROOT/usr/share/fcitx5/table/cangjie5.main.dict"
-		test -s "$ROOT/usr/share/fcitx5/inputmethod/cangjie5.conf"
+		test -s "$ROOT/usr/share/fcitx5/table/latex.main.dict"
+		test -s "$ROOT/usr/share/fcitx5/inputmethod/latex.conf"
 		for conf in "$ROOT"/usr/share/fcitx5/inputmethod/*.conf; do
 			name="$(basename "$conf" .conf)"
 			test -s "$ROOT/usr/share/fcitx5/table/$name.main.dict"
 		done
-		test -s "$ROOT/usr/share/metainfo/org.fcitx.Fcitx5.Addon.TableExtra.metainfo.xml"
+		test -s "$ROOT/usr/share/metainfo/org.fcitx.Fcitx5.Addon.TableOther.metainfo.xml"
 	]])
 	return true
 end

@@ -20,7 +20,7 @@ local sha512 =
 
 metadata({
 	name = "gst-plugin-gtk4",
-	repo = "main/gnome",
+	repo = "main/gstreamer",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -37,6 +37,7 @@ metadata({
 		name = "Bilal Elmoussaoui, Jordan Petridis, Sebastian Dröge and the gst-plugins-rs contributors",
 		website = "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs",
 	},
+	replaces = { "@main/gnome/gst-plugin-gtk4<=0.15.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

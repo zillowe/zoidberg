@@ -1,5 +1,5 @@
 # Upstream releases of gst-plugins-rs (freedesktop.org GitLab tags).
-[gnome-gst-plugin-gtk4]
+[gstreamer-gst-plugin-dav1d]
 source = "gitlab"
 host = "gitlab.freedesktop.org"
 gitlab = "gstreamer/gst-plugins-rs"

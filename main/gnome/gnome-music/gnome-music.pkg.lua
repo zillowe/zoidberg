@@ -121,7 +121,7 @@ dependencies({
 			"zoi:@main/gnome/localsearch",
 			"zoi:@main/gnome/tinysparql",
 			"zoi:@main/graphene",
-			"zoi:@main/gst-python",
+			"zoi:@main/gstreamer/gst-python",
 			"zoi:@main/gstreamer/gst-plugins-base",
 			"zoi:@main/gstreamer/gst-plugins-base:libs",
 			"zoi:@main/gstreamer/gst-plugins-good",

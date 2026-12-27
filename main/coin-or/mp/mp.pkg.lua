@@ -19,8 +19,8 @@ local sha256 = "ec03a5110d9d79da950669e3400f3b81c4391747b14821d8997f9f8755873150
 -- dev:  the headers, .so links and pkg-config files
 
 metadata({
-	name = "coin-or-mp",
-	repo = "main",
+	name = "mp",
+	repo = "main/coin-or",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -47,6 +47,7 @@ metadata({
 		main = { "libCoinMP.so" },
 		dev = {},
 	},
+	replaces = { "@main/coin-or-mp<=1.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -111,7 +112,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/coin-or-mp",
+					"zoi:@main/coin-or/mp",
 				},
 			},
 		},

@@ -54,8 +54,8 @@ local licenses = {
 --   dev:  the archive worker base headers and CMake package
 
 metadata({
-	name = "kio-extras",
-	repo = "main/kde",
+	name = "extras",
+	repo = "main/kde/kio",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -82,6 +82,7 @@ metadata({
 		main = { "libkioarchive6.so" },
 		dev = {},
 	},
+	replaces = { "@main/kde/kio-extras<=26.12.0" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -211,7 +212,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/karchive:dev",
-					"zoi:@main/kde/kio-extras",
+					"zoi:@main/kde/kio/extras",
 					"zoi:@main/kde/kio:dev",
 					"zoi:@main/kde/qt6/base:dev",
 				},
