@@ -143,6 +143,10 @@ function build()
 		cmake.configure(src, "build", {
 			"-DBUILD_TESTING=ON",
 			"-DKIMAGEFORMATS_HEIF=ON",
+			-- Upstream's switches for tests of codecs libheif is built without,
+			-- as on Arch Linux: uncompressed images, and writing JPEG 2000.
+			"-DKIMAGEFORMATS_HEIF_TEST=OFF",
+			"-DKIMAGEFORMATS_HEJ2_TEST=READ_ONLY",
 		})
 		cmake.build("build")
 	end)
