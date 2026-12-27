@@ -232,6 +232,8 @@ function build()
 			-- As Arch Linux: helpers in /usr/lib, not /usr/libexec.
 			"-DCMAKE_INSTALL_LIBEXECDIR=lib",
 			"-DBUILD_TESTING=ON",
+			-- libappimage's CMake package asks for a version before 3.5.
+			"-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
 			-- As Arch Linux passes it (a leftover: the AppImage thumbnailer links
 			-- libappimage's CMake target either way).
 			"-DLIBAPPIMAGE_LIBRARIES=libappimage.so",
