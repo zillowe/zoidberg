@@ -17,7 +17,7 @@ metadata({
 	name = "lame",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "MP3 encoder (LAME Ain't an MP3 Encoder) and its library",
 	website = "https://lame.sourceforge.io/",
@@ -140,7 +140,10 @@ function build()
 			[[
 			export CFLAGS="${CFLAGS:-} $(cat .extra-cflags)"
 			cd "$SRC"
-			./configure --prefix=/usr --disable-static --enable-mp3rtp
+			# Without --enable-dynamic-frontends the programs are linked with
+			# libtool's -static, which leaves the build directory in their
+			# run path.
+			./configure --prefix=/usr --disable-static --enable-mp3rtp --enable-dynamic-frontends
 		]],
 			{ SRC = src }
 		)
@@ -174,6 +177,7 @@ function test(args)
 			# Upstream's test: encode its test sound and compare (as Arch Linux).
 			make -C "$SRC" test
 			"$ROOT/usr/bin/lame" --version | grep -F "$VER"
+			if readelf -d "$ROOT"/usr/bin/* | grep -E 'R(UN)?PATH.*zoi-build'; then exit 1; fi
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/lame/lame.h"
