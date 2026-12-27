@@ -193,6 +193,7 @@ function test(args)
 			cat > mypaint-test.c <<'C'
 #include <libmypaint/mypaint-brush.h>
 #include <libmypaint/mypaint-fixed-tiled-surface.h>
+#include <stddef.h>
 int main(void)
 {
 	MyPaintBrush *brush = mypaint_brush_new();
