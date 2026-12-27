@@ -96,6 +96,11 @@ dependencies({
 					"zoi:@core/polkit",
 					"zoi:@core/systemd",
 					"zoi:@main/accountsservice:dev",
+					-- malcontent-ui-1.pc requires appstream.pc and flatpak.pc
+					-- privately. malcontent:dev cannot depend on flatpak:dev,
+					-- which depends on malcontent:dev itself.
+					"zoi:@main/appstream:dev",
+					"zoi:@main/flatpak:dev",
 					"zoi:@main/gdk-pixbuf2:dev",
 					"zoi:@main/geoclue:dev",
 					"zoi:@main/geocode-glib:dev",
