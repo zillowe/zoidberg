@@ -72,7 +72,7 @@ dependencies({
 			"zoi:@core/gzip: for mkparlex wsl",
 			"zoi:@core/mtools: for mkparlex vm",
 			"zoi:@core/dosfstools: for mkparlex vm",
-			"zoi:@extra/libisoburn: xorriso, for mkparlex remaster",
+			"zoi:@main/libisoburn: xorriso, for mkparlex remaster",
 			"zoi:@core/dnsmasq: for mkparlex serve",
 			"zoi:@core/darkhttpd: for mkparlex serve",
 			"zoi:@core/ipxe: for mkparlex serve",

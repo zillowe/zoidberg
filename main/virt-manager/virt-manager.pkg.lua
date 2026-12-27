@@ -122,7 +122,7 @@ dependencies({
 					"zoi:@core/python",
 					"zoi:@core/python/requests",
 					-- xorriso, for files from installation media
-					"zoi:@extra/libisoburn",
+					"zoi:@main/libisoburn",
 					"zoi:@main/libosinfo",
 					"zoi:@main/python/python-libvirt",
 					"zoi:@main/python/pygobject",

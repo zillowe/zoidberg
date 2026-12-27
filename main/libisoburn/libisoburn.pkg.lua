@@ -13,9 +13,9 @@ local sha512 = "ad602c4f3c635a9d982d3a902027b68a273105123967e5ef483f2fe7fd349662
 
 metadata({
 	name = "libisoburn",
-	repo = "extra",
+	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Frontend for libraries libburn & libisofs",
 	website = "https://dev.lovelyhq.com/libburnia/libisoburn",
@@ -39,6 +39,7 @@ metadata({
 		"xorrisofs",
 	},
 	provides = { "libisoburn.so", "xorriso", "xorriso-tcltk" },
+	replaces = { "@extra/libisoburn<=1.5.8.2" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -68,10 +69,10 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gcc",
-					"zoi:@extra/libburn",
-					"zoi:@extra/libisofs",
 					"zoi:@core/make",
 					"zoi:@core/readline",
+					"zoi:@main/libburn",
+					"zoi:@main/libisofs",
 				},
 			},
 		},
@@ -81,8 +82,8 @@ dependencies({
 			"zoi:@core/bash",
 			"zoi:@core/glibc",
 			"zoi:@core/readline",
-			"zoi:@extra/libburn",
-			"zoi:@extra/libisofs",
+			"zoi:@main/libburn",
+			"zoi:@main/libisofs",
 		},
 		-- As Arch Linux.
 		optional = {
