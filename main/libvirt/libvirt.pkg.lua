@@ -427,7 +427,7 @@ dependencies({
 					"zoi:@core/python",
 					"zoi:@core/python/cryptography",
 					"zoi:@core/python/lxml",
-					"zoi:@main/python/libvirt",
+					"zoi:@main/python/python-libvirt",
 				},
 			},
 			common = {

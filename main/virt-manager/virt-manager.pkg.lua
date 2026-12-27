@@ -124,7 +124,7 @@ dependencies({
 					-- xorriso, for files from installation media
 					"zoi:@extra/libisoburn",
 					"zoi:@main/libosinfo",
-					"zoi:@main/python/libvirt",
+					"zoi:@main/python/python-libvirt",
 					"zoi:@main/python/pygobject",
 				},
 				optional = {
@@ -145,7 +145,7 @@ dependencies({
 			"zoi:@main/gnome/vte:gtk3",
 			"zoi:@main/libosinfo",
 			"zoi:@main/libvirt/glib",
-			"zoi:@main/python/libvirt",
+			"zoi:@main/python/python-libvirt",
 			"zoi:@main/python/pygobject",
 			"zoi:@main/spice/gtk",
 		},

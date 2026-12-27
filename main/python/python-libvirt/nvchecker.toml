@@ -1,5 +1,5 @@
 # Upstream releases (follows @main/libvirt).
-[python-libvirt]
+[python-python-libvirt]
 source = "regex"
 url = "https://download.libvirt.org/python/"
 regex = 'libvirt_python-(\d+\.\d+\.\d+)\.tar\.gz"'

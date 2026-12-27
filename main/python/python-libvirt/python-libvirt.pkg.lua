@@ -12,9 +12,13 @@ local signing_keys = { "453B65310595562855471199CA68BE8010084C9C" }
 -- libvirt_lxc and libvirtaio), as Arch Linux builds libvirt-python: a wheel,
 -- with code generated from the API description of @main/libvirt, so update
 -- both together. virt-manager and virt-install are written with it.
+--
+-- Not named libvirt: Zoi before 1.40 takes two packages of one name and
+-- version for one, whatever their repositories, and this one needs the other
+-- ("Cycle detected in dependency graph").
 
 metadata({
-	name = "libvirt",
+	name = "python-libvirt",
 	repo = "main/python",
 	version = version,
 	revision = "1",

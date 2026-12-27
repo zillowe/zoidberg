@@ -82,7 +82,7 @@ same_version = true
 
 [[group]]
 name = "libvirt"
-members = ["main/libvirt", "main/python/libvirt"]
+members = ["main/libvirt", "main/python/python-libvirt"]
 same_version = true
 
 [[group]]
