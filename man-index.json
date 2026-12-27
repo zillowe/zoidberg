@@ -44261,6 +44261,20 @@
         "main": []
       }
     },
+    "@main/gnome/baobab": {
+      "version": "50.0-1",
+      "subs": {
+        "": [
+          "baobab.1"
+        ]
+      }
+    },
+    "@main/gnome/blueprint-compiler": {
+      "version": "0.22.2-3",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gnome/cairomm-1.0": {
       "version": "1.14.6-1",
       "subs": {
@@ -44356,6 +44370,16 @@
         "": []
       }
     },
+    "@main/gnome/gnome-bluetooth-3.0": {
+      "version": "47.2-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "bluetooth-sendto.1"
+        ]
+      }
+    },
     "@main/gnome/gnome-color-manager": {
       "version": "3.36.2-2",
       "subs": {
@@ -44375,6 +44399,12 @@
         "main": []
       }
     },
+    "@main/gnome/gnome-font-viewer": {
+      "version": "50.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gnome/gnome-keyring": {
       "version": "51.1-1",
       "subs": {
@@ -44382,6 +44412,14 @@
           "gnome-keyring-3.1",
           "gnome-keyring-daemon.1",
           "gnome-keyring.1"
+        ]
+      }
+    },
+    "@main/gnome/gnome-logs": {
+      "version": "50.0-1",
+      "subs": {
+        "": [
+          "gnome-logs.1"
         ]
       }
     },
@@ -44419,6 +44457,24 @@
     },
     "@main/gnome/gnome-shell-extensions": {
       "version": "51.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gnome/gnome-system-monitor": {
+      "version": "51.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gnome/gnome-text-editor": {
+      "version": "51.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gnome/gnome-tour": {
+      "version": "50.0-1",
       "subs": {
         "": []
       }
@@ -44471,6 +44527,12 @@
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/gnome/gst-plugin-gtk4": {
+      "version": "0.15.4-1",
+      "subs": {
+        "": []
       }
     },
     "@main/gnome/gtk-vnc": {
@@ -44668,6 +44730,23 @@
         "main": []
       }
     },
+    "@main/gnome/libpanel": {
+      "version": "1.10.4-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/librest": {
+      "version": "0.10.2-1",
+      "subs": {
+        "demos": [],
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/gnome/libshumate": {
       "version": "1.7.1-2",
       "subs": {
@@ -44726,6 +44805,12 @@
         ]
       }
     },
+    "@main/gnome/loupe": {
+      "version": "51.2-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gnome/ministream": {
       "version": "0.99.1-1",
       "subs": {
@@ -44777,6 +44862,18 @@
         "main": []
       }
     },
+    "@main/gnome/showtime": {
+      "version": "50.1.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gnome/snapshot": {
+      "version": "51.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gnome/spice-gtk": {
       "version": "0.43-1",
       "subs": {
@@ -44785,6 +44882,19 @@
         "main": [
           "spice-client.1"
         ]
+      }
+    },
+    "@main/gnome/sysprof": {
+      "version": "51.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/gnome/tecla": {
+      "version": "51.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/gnome/tinysparql": {
@@ -44823,6 +44933,12 @@
         "main": []
       }
     },
+    "@main/gnome/xdg-desktop-portal-gnome": {
+      "version": "51.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gnome/xdg-user-dirs-gtk": {
       "version": "0.16-1",
       "subs": {
@@ -44839,6 +44955,14 @@
       "version": "49.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/gnome/zenity": {
+      "version": "4.2.2-1",
+      "subs": {
+        "": [
+          "zenity.1"
+        ]
       }
     },
     "@main/gnustep-base": {
@@ -45112,6 +45236,18 @@
         "": []
       }
     },
+    "@main/gst-plugin-dav1d": {
+      "version": "0.15.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gst-plugin-qsv": {
+      "version": "1.28.10-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gst-plugins-bad": {
       "version": "1.28.10-6",
       "subs": {
@@ -45333,6 +45469,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/ibus-chewing": {
+      "version": "2.2.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/ibus-hangul": {
@@ -45822,14 +45964,42 @@
       }
     },
     "@main/jxrlib": {
-      "version": "1.4.9-1",
+      "version": "1.4.9-2",
       "subs": {
         "dev": [],
         "main": []
       }
     },
+    "@main/kde/accounts-qml-module": {
+      "version": "0.7+05e79eb-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/ark": {
+      "version": "26.12.0-4",
+      "subs": {
+        "": [
+          "ark.1"
+        ]
+      }
+    },
     "@main/kde/attica": {
       "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/baloo": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/baloo-widgets": {
+      "version": "26.12.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -46172,6 +46342,14 @@
         "main": []
       }
     },
+    "@main/kde/kfind": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": [
+          "kfind.1"
+        ]
+      }
+    },
     "@main/kde/kglobalaccel": {
       "version": "6.33.0-1",
       "subs": {
@@ -46261,6 +46439,13 @@
         "main": []
       }
     },
+    "@main/kde/kirigami-addons": {
+      "version": "1.16.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kirigami-app-components": {
       "version": "1.1.1-1",
       "subs": {
@@ -46297,6 +46482,20 @@
       }
     },
     "@main/kde/kldap": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kmailtransport": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kmbox": {
       "version": "26.12.0-1",
       "subs": {
         "dev": [],
@@ -46496,6 +46695,13 @@
         "main": []
       }
     },
+    "@main/kde/ktextwidgets": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/ktnef": {
       "version": "26.12.0-1",
       "subs": {
@@ -46670,6 +46876,19 @@
         "main": []
       }
     },
+    "@main/kde/libquotient": {
+      "version": "0.9.6.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/milou": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/modemmanager-qt": {
       "version": "6.33.0-1",
       "subs": {
@@ -46743,6 +46962,12 @@
         "": []
       }
     },
+    "@main/kde/plasma-nano": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/plasma-wayland-protocols": {
       "version": "1.23.0-1",
       "subs": {
@@ -46763,6 +46988,13 @@
     },
     "@main/kde/polkit-qt6": {
       "version": "0.201.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/prison": {
+      "version": "6.33.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -46969,6 +47201,15 @@
         "main": []
       }
     },
+    "@main/kde/qt6-multimedia": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "ffmpeg": [],
+        "gstreamer": [],
+        "main": []
+      }
+    },
     "@main/kde/qt6-networkauth": {
       "version": "6.12.1-1",
       "subs": {
@@ -47045,6 +47286,14 @@
         "main": []
       }
     },
+    "@main/kde/qt6-speech": {
+      "version": "6.12.1-2",
+      "subs": {
+        "dev": [],
+        "flite": [],
+        "main": []
+      }
+    },
     "@main/kde/qt6-svg": {
       "version": "6.12.1-1",
       "subs": {
@@ -47063,6 +47312,13 @@
       "version": "6.12.1-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/kde/qt6-virtualkeyboard": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/kde/qt6-wayland": {
@@ -52461,7 +52717,7 @@
       }
     },
     "@main/python/nftables": {
-      "version": "1.1.7-1",
+      "version": "1.1.7-3",
       "subs": {
         "": []
       }

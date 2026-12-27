@@ -83700,6 +83700,7 @@
               "zoi:@main/gnome/gtk4:dev",
               "zoi:@main/gnome/libadwaita:dev",
               "zoi:@main/gnome/libcloudproviders:dev",
+              "zoi:@main/gnome/localsearch",
               "zoi:@main/gnome/tinysparql:dev",
               "zoi:@main/graphene:dev",
               "zoi:@main/gst-plugins-base:dev",
@@ -85288,7 +85289,6 @@
               "zoi:@main/mesa",
               "zoi:@main/pango:dev",
               "zoi:@main/unifdef",
-              "zoi:@main/woff2",
               "zoi:@main/xdg-dbus-proxy"
             ]
           }
@@ -87353,6 +87353,7 @@
               "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@core/python",
+              "zoi:@main/gst-plugins-bad:dev",
               "zoi:@main/gst-plugins-base:dev",
               "zoi:@main/gstreamer:dev",
               "zoi:@main/python/pygobject"
@@ -92470,6 +92471,7 @@
           {
             "type": "source",
             "packages": [
+              "zoi:@core/dbus",
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/pkgconf",
