@@ -167,7 +167,7 @@ function build()
 				install -m644 "dist/targeted/$f" "policy/$f"
 			done
 			# Fedora builds this one as a package of its own.
-			printf '\\ncontainer = module\\n' >> policy/modules.conf
+			printf '\ncontainer = module\n' >> policy/modules.conf
 			make -j"$(nproc)" $SETTINGS base.pp
 			make -j"$(nproc)" $SETTINGS modules
 		]],
@@ -213,7 +213,7 @@ function package(args)
 			install -Dm644 "../$CONTAINER/container_contexts" "$ROOT/usr/share/containers/selinux/contexts"
 			touch "$etc/contexts/files/file_contexts.local" "$etc/contexts/files/file_contexts.subs"
 			# What only the build needs: the modules are in /var/lib/selinux.
-			rm -r "$ROOT/usr/share/selinux" "$etc/contexts/netfilter_contexts"
+			rm -r "$ROOT/usr/share/selinux"
 			rm -rf "$ROOT/var/lib/selinux/targeted/previous" "$ROOT/var/lib/selinux/final"
 			rm -f "$ROOT"/var/lib/selinux/targeted/active/*.linked
 		]],
