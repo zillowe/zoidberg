@@ -13,12 +13,12 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-core-linux-livepatch:
+build-linux-amd64-main-parlex-desktop:
   extends: .planned-build
-  tags: [saas-linux-xlarge-amd64]
-  timeout: 180m
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
   needs: []
   variables:
-    PLAN_JOB: "19"
-    PKG_FILE: "core/linux/livepatch/livepatch.pkg.lua"
-    PKG_VERSION: "2026.12.24"
+    PLAN_JOB: "341"
+    PKG_FILE: "main/parlex/desktop/desktop.pkg.lua"
+    PKG_VERSION: "2026.12"

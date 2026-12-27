@@ -204,7 +204,7 @@ job	201	build-linux-amd64-core-util-linux	core/util-linux/util-linux.pkg.lua	7db
 job	202	build-linux-amd64-core-vim	core/vim/vim.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	0100001110101011000000000000000000001101110000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000011000111000000000000000000000000000000000000000000000000000000000000	core/vim/vim.pkg.lua	core.vim/9.2.1531-2/vim-9.2.1531-2-linux-amd64.complete
 job	203	build-linux-amd64-extra-b4	extra/b4/b4.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	01000011101010010000000000000000000011011100000000000000000001000100000000000000000000000000000000000000000000000000000010000000000000110001100000000000000000000000000000100000000000000000000000000000000	-	extra.b4/0.15.2-1/b4-0.15.2-1-linux-amd64.complete
 job	204	build-linux-amd64-extra-stratisd	extra/stratisd/stratisd.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	010010111010100100000100000000000000110111000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000001100111000000000000000000000000000000000000000000000000000000000000000	-	extra.stratisd/3.9.5-1/stratisd-3.9.5-1-linux-amd64.complete
-job	205	build-linux-amd64-main-adcli	main/adcli/adcli.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	0100101110101011000000000000000000001101110000000000000000000000011000000100000000000000000000000000000000000000000000000000000000000011001111000000000000000000000000000000000000000000000000000000000000000	-	main.adcli/0.9.3.1-2/adcli-0.9.3.1-2-linux-amd64.complete
+job	205	build-linux-amd64-main-adcli	main/adcli/adcli.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	0100101110101011000000000000000000001101110000000000000000000000011000000100000000000000000000000000000000000000000000000000000000000011101111000000000000000000000000000000000000000000000000000000000000000	-	main.adcli/0.9.3.1-2/adcli-0.9.3.1-2-linux-amd64.complete
 job	206	build-linux-amd64-main-appmanager	main/appmanager/appmanager.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	01000011101010010000010000000000000011011100000000010000000000000110000001000000000010000000100000000000000000010000000000000000000000110001100000000000000000000000000000000000000000000000000000000000000000	-	main.appmanager/4.0.2-1/appmanager-4.0.2-1-linux-amd64.complete
 job	207	build-linux-amd64-main-at	main/at/at.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	010000111010101100000000000000000000110111000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000001100011100000000000000000000000000000000000000000000000000000000000000000	main/at/at.pkg.lua	main.at/3.2.5-2/at-3.2.5-2-linux-amd64.complete
 job	208	build-linux-amd64-main-coin-or-osi	main/coin-or/osi/osi.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	0100001110101001000000000000000000001101110000000000000000000000010000100000000000000000000000000000000000000000000000000000000000000011000110000000100000000000000000000000000000000000000000000000000000000000	-	main.coin-or.osi/0.108.12-1/osi-0.108.12-1-linux-amd64.complete
@@ -352,17 +352,23 @@ fix	*	core/lame/lame.pkg.lua
 fix	*	core/less/less.pkg.lua
 fix	*	core/man-db/man-db.pkg.lua
 fix	*	core/mpdecimal/mpdecimal.pkg.lua
+fix	*	core/parlex/installer/files/LICENSE.Apache-2.0
+fix	*	core/parlex/installer/files/distro.yaml
+fix	*	core/parlex/installer/installer.pkg.lua
 fix	*	core/sdl3/sdl3.pkg.lua
 fix	*	main/boost/boost.pkg.lua
 fix	*	main/cifs-utils/cifs-utils.pkg.lua
 fix	*	main/colord/colord.pkg.lua
 fix	*	main/flatpak/flatpak.pkg.lua
+fix	*	main/fonts/zeno/nvchecker.toml
+fix	*	main/fonts/zeno/zeno.pkg.lua
 fix	*	main/fwupd/fwupd.pkg.lua
 fix	*	main/gnome/gnome-firmware/gnome-firmware.pkg.lua
 fix	*	main/gnome/gnome-firmware/nvchecker.toml
 fix	*	main/gnome/gnome-firmware/patches/0001-do-not-install-a-cancelled-release.patch
 fix	*	main/gnome/libgtop/libgtop.pkg.lua
 fix	*	main/ibus/ibus.pkg.lua
+fix	*	main/libdecor/libdecor.pkg.lua
 fix	*	main/libgsystemservice/libgsystemservice.pkg.lua
 fix	*	main/malcontent/malcontent.pkg.lua
 fix	*	main/projectm/projectm.pkg.lua
@@ -371,6 +377,7 @@ fix	*	main/tailscale/nvchecker.toml
 fix	*	main/tailscale/tailscale.pkg.lua
 fix	10	core/gnutls/gnutls.pkg.lua
 fix	110	main/mdevctl/mdevctl.pkg.lua
+fix	114	main/parlex/grub-theme/grub-theme.pkg.lua
 fix	119	main/python/dbus-signature-pyparsing/dbus-signature-pyparsing.pkg.lua
 fix	12	core/krb5/krb5.pkg.lua
 fix	121	main/python/gpg/gpg.pkg.lua
@@ -389,6 +396,7 @@ fix	198	core/sudo/sudo.pkg.lua
 fix	20	core/linux/tools/tools.pkg.lua
 fix	200	core/tar/tar.pkg.lua
 fix	203	extra/b4/b4.pkg.lua
+fix	205	main/adcli/adcli.pkg.lua
 fix	212	main/gnome/gnome-software/gnome-software.pkg.lua
 fix	212	main/gnome/gnome-software/patches/0001-gs-plugin-Clear-pending-signals-after-shutdown.patch
 fix	224	main/python/dbus-python-client-gen/dbus-python-client-gen.pkg.lua

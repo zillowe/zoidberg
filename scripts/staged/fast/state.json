@@ -1,7 +1,7 @@
 {
 "base": "4624f8dbfb03cfa22fd6daee567caa7047e7cc36",
 "build": [
-19
+341
 ],
 "fixes": [
 [
@@ -26,6 +26,18 @@
 ],
 [
 "*",
+"core/parlex/installer/files/LICENSE.Apache-2.0"
+],
+[
+"*",
+"core/parlex/installer/files/distro.yaml"
+],
+[
+"*",
+"core/parlex/installer/installer.pkg.lua"
+],
+[
+"*",
 "core/sdl3/sdl3.pkg.lua"
 ],
 [
@@ -43,6 +55,14 @@
 [
 "*",
 "main/flatpak/flatpak.pkg.lua"
+],
+[
+"*",
+"main/fonts/zeno/nvchecker.toml"
+],
+[
+"*",
+"main/fonts/zeno/zeno.pkg.lua"
 ],
 [
 "*",
@@ -67,6 +87,10 @@
 [
 "*",
 "main/ibus/ibus.pkg.lua"
+],
+[
+"*",
+"main/libdecor/libdecor.pkg.lua"
 ],
 [
 "*",
@@ -99,6 +123,10 @@
 [
 110,
 "main/mdevctl/mdevctl.pkg.lua"
+],
+[
+114,
+"main/parlex/grub-theme/grub-theme.pkg.lua"
 ],
 [
 119,
@@ -171,6 +199,10 @@
 [
 203,
 "extra/b4/b4.pkg.lua"
+],
+[
+205,
+"main/adcli/adcli.pkg.lua"
 ],
 [
 212,
@@ -7332,6 +7364,7 @@
 73,
 134,
 135,
+136,
 138,
 139,
 140,
