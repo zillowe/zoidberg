@@ -54,8 +54,8 @@ metadata({
 	tags = { "zillowe", "zeno", "font", "ttf" },
 	platforms = { "linux-amd64", "macos" },
 	-- Parlex Linux's own typeface: its installer and boot themes use it, and
-	-- the desktops install it (main/parlex/desktop).
-	zoios = true,
+	-- the desktops install it (main/parlex/desktop). Fonts work on every
+	-- system, so it installs on others too.
 	sources = {
 		{
 			url = url,
