@@ -8,6 +8,8 @@ which the old "*" paths entry resolved against baseUrl, to their files
 with paths relative to this file. "rootDir" keeps the compiled files
 directly in the output directory (TypeScript 6 and later default it to
 the directory of tsconfig.json, which would add a src/ level).
+The "gi://" modules, which gi-types declares, must not reach the "*"
+entry: TypeScript 7.1 panics on their "?version=".
 
 Upstream's main branch replaced gi-types with ts-for-gir's @girs npm
 packages (35361382), which cannot be used offline, so this is a
@@ -15,7 +17,7 @@ standalone change for 49.6.1.
 ---
 --- a/tsconfig.json	2026-12-18 22:34:09.183767359 +0300
 +++ b/tsconfig.json	2026-12-18 22:34:09.205797554 +0300
-@@ -7,15 +7,14 @@
+@@ -7,15 +7,17 @@
      ],
      "allowJs": true,
      "checkJs": true,
@@ -26,6 +28,9 @@ standalone change for 49.6.1.
 -    "baseUrl": ".",
 +    "moduleResolution": "bundler",
      "paths": {
++      "gi://*": [
++        "./gi-types/gi.d.ts/declares-them"
++      ],
        "*": [
 -        "*",
 -        "types",
