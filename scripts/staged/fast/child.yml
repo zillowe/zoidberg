@@ -13,110 +13,509 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-kde-kimageformats:
+build-linux-amd64-main-gnome-gtksourceview4:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 90m
+  needs: []
+  variables:
+    PLAN_JOB: "532"
+    PKG_FILE: "main/gnome/gtksourceview4/gtksourceview4.pkg.lua"
+    PKG_VERSION: "4.8.4"
+
+build-linux-amd64-main-inkscape:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-gnome-gtksourceview4, artifacts: false}
+  variables:
+    PLAN_JOB: "606"
+    PKG_FILE: "main/inkscape/inkscape.pkg.lua"
+    PKG_VERSION: "1.4.4"
+
+build-linux-amd64-main-kde-akonadi:
   extends: .planned-build
   tags: [saas-linux-large-amd64]
   timeout: 90m
   needs: []
   variables:
-    PLAN_JOB: "496"
-    PKG_FILE: "main/kde/kimageformats/kimageformats.pkg.lua"
-    PKG_VERSION: "6.33.0"
+    PLAN_JOB: "607"
+    PKG_FILE: "main/kde/akonadi/akonadi.pkg.lua"
+    PKG_VERSION: "26.12.0"
 
-build-linux-amd64-main-kde-kscreen:
+build-linux-amd64-main-libmypaint:
   extends: .planned-build
-  tags: [saas-linux-large-amd64]
+  tags: [saas-linux-small-amd64]
   timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-kde-kimageformats, artifacts: false}
-  variables:
-    PLAN_JOB: "788"
-    PKG_FILE: "main/kde/kscreen/kscreen.pkg.lua"
-    PKG_VERSION: "6.8.4"
-
-build-linux-amd64-main-kde-plasma-workspace:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
   needs: []
   variables:
-    PLAN_JOB: "812"
-    PKG_FILE: "main/kde/plasma-workspace/plasma-workspace.pkg.lua"
-    PKG_VERSION: "6.8.4"
+    PLAN_JOB: "629"
+    PKG_FILE: "main/libmypaint/libmypaint.pkg.lua"
+    PKG_VERSION: "1.6.1"
 
-build-linux-amd64-main-kde-kdeplasma-addons:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-kde-plasma-workspace, artifacts: false}
-  variables:
-    PLAN_JOB: "829"
-    PKG_FILE: "main/kde/kdeplasma-addons/kdeplasma-addons.pkg.lua"
-    PKG_VERSION: "6.8.4"
-
-build-linux-amd64-main-kde-plasma-bigscreen:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-kde-plasma-workspace, artifacts: false}
-  variables:
-    PLAN_JOB: "832"
-    PKG_FILE: "main/kde/plasma-bigscreen/plasma-bigscreen.pkg.lua"
-    PKG_VERSION: "6.8.4"
-
-build-linux-amd64-main-kde-plasma-browser-integration:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 90m
-  needs:
-    - {job: build-linux-amd64-main-kde-plasma-workspace, artifacts: false}
-  variables:
-    PLAN_JOB: "833"
-    PKG_FILE: "main/kde/plasma-browser-integration/plasma-browser-integration.pkg.lua"
-    PKG_VERSION: "6.8.4"
-
-build-linux-amd64-main-kde-plasma-desktop:
+build-linux-amd64-main-gimp:
   extends: .planned-build
   tags: [saas-linux-2xlarge-amd64]
   timeout: 180m
   needs:
-    - {job: build-linux-amd64-main-kde-plasma-workspace, artifacts: false}
+    - {job: build-linux-amd64-main-libmypaint, artifacts: false}
   variables:
-    PLAN_JOB: "834"
-    PKG_FILE: "main/kde/plasma-desktop/plasma-desktop.pkg.lua"
-    PKG_VERSION: "6.8.4"
+    PLAN_JOB: "639"
+    PKG_FILE: "main/gimp/gimp.pkg.lua"
+    PKG_VERSION: "3.2.8"
 
-build-linux-amd64-main-kde-plasma-login-manager:
+build-linux-amd64-main-hplip:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs: []
+  variables:
+    PLAN_JOB: "645"
+    PKG_FILE: "main/hplip/hplip.pkg.lua"
+    PKG_VERSION: "3.26.10"
+
+build-linux-amd64-main-kde-akonadi-mime:
   extends: .planned-build
   tags: [saas-linux-large-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-kde-plasma-workspace, artifacts: false}
+    - {job: build-linux-amd64-main-kde-akonadi, artifacts: false}
   variables:
-    PLAN_JOB: "835"
-    PKG_FILE: "main/kde/plasma-login-manager/plasma-login-manager.pkg.lua"
-    PKG_VERSION: "6.8.4"
+    PLAN_JOB: "646"
+    PKG_FILE: "main/kde/akonadi-mime/akonadi-mime.pkg.lua"
+    PKG_VERSION: "26.12.0"
 
-build-linux-amd64-main-kde-plasma-setup:
+build-linux-amd64-main-kde-krita:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-libmypaint, artifacts: false}
+  variables:
+    PLAN_JOB: "672"
+    PKG_FILE: "main/kde/krita/krita.pkg.lua"
+    PKG_VERSION: "6.0.5.1"
+
+build-linux-amd64-main-gmic:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-gimp, artifacts: false}
+  variables:
+    PLAN_JOB: "685"
+    PKG_FILE: "main/gmic/gmic.pkg.lua"
+    PKG_VERSION: "4.1.1"
+
+build-linux-amd64-main-kde-akonadi-search:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-kde-akonadi-mime, artifacts: false}
+  variables:
+    PLAN_JOB: "687"
+    PKG_FILE: "main/kde/akonadi-search/akonadi-search.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-akonadi-contacts:
   extends: .planned-build
   tags: [saas-linux-large-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-kde-plasma-workspace, artifacts: false}
+    - {job: build-linux-amd64-main-kde-akonadi, artifacts: false}
   variables:
-    PLAN_JOB: "836"
-    PKG_FILE: "main/kde/plasma-setup/plasma-setup.pkg.lua"
-    PKG_VERSION: "6.8.4"
+    PLAN_JOB: "749"
+    PKG_FILE: "main/kde/akonadi-contacts/akonadi-contacts.pkg.lua"
+    PKG_VERSION: "26.12.0"
 
-build-linux-amd64-main-kde-powerdevil:
+build-linux-amd64-main-kde-krita-plugin-gmic:
   extends: .planned-build
   tags: [saas-linux-large-amd64]
   timeout: 90m
   needs:
-    - {job: build-linux-amd64-main-kde-plasma-workspace, artifacts: false}
+    - {job: build-linux-amd64-main-kde-krita, artifacts: false}
+    - {job: build-linux-amd64-main-gmic, artifacts: false}
   variables:
-    PLAN_JOB: "837"
-    PKG_FILE: "main/kde/powerdevil/powerdevil.pkg.lua"
-    PKG_VERSION: "6.8.4"
+    PLAN_JOB: "762"
+    PKG_FILE: "main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua"
+    PKG_VERSION: "3.7.4.1"
+
+build-linux-amd64-main-kde-digikam:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-kde-akonadi-contacts, artifacts: false}
+  variables:
+    PLAN_JOB: "779"
+    PKG_FILE: "main/kde/digikam/digikam.pkg.lua"
+    PKG_VERSION: "9.2.0"
+
+build-linux-amd64-main-kde-kleopatra:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-akonadi-mime, artifacts: false}
+  variables:
+    PLAN_JOB: "786"
+    PKG_FILE: "main/kde/kleopatra/kleopatra.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-kmail-account-wizard:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-akonadi, artifacts: false}
+  variables:
+    PLAN_JOB: "787"
+    PKG_FILE: "main/kde/kmail-account-wizard/kmail-account-wizard.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-pimcommon:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-akonadi-search, artifacts: false}
+    - {job: build-linux-amd64-main-kde-akonadi-contacts, artifacts: false}
+  variables:
+    PLAN_JOB: "793"
+    PKG_FILE: "main/kde/pimcommon/pimcommon.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-gnome-evolution-data-server:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 90m
+  needs: []
+  variables:
+    PLAN_JOB: "798"
+    PKG_FILE: "main/gnome/evolution-data-server/evolution-data-server.pkg.lua"
+    PKG_VERSION: "3.62.2"
+
+build-linux-amd64-main-gnome-grilo-plugins:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 90m
+  needs: []
+  variables:
+    PLAN_JOB: "799"
+    PKG_FILE: "main/gnome/grilo-plugins/grilo-plugins.pkg.lua"
+    PKG_VERSION: "0.3.18"
+
+build-linux-amd64-main-kde-kontact:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-pimcommon, artifacts: false}
+  variables:
+    PLAN_JOB: "802"
+    PKG_FILE: "main/kde/kontact/kontact.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-libksieve:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-pimcommon, artifacts: false}
+  variables:
+    PLAN_JOB: "803"
+    PKG_FILE: "main/kde/libksieve/libksieve.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-mailimporter:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-pimcommon, artifacts: false}
+  variables:
+    PLAN_JOB: "804"
+    PKG_FILE: "main/kde/mailimporter/mailimporter.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-messagelib:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-kde-pimcommon, artifacts: false}
+  variables:
+    PLAN_JOB: "805"
+    PKG_FILE: "main/kde/messagelib/messagelib.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-gnome-folks:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-gnome-evolution-data-server, artifacts: false}
+  variables:
+    PLAN_JOB: "814"
+    PKG_FILE: "main/gnome/folks/folks.pkg.lua"
+    PKG_VERSION: "0.15.12"
+
+build-linux-amd64-main-gnome-gnome-calendar:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-gnome-evolution-data-server, artifacts: false}
+  variables:
+    PLAN_JOB: "816"
+    PKG_FILE: "main/gnome/gnome-calendar/gnome-calendar.pkg.lua"
+    PKG_VERSION: "51.0"
+
+build-linux-amd64-main-gnome-gnome-console:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 90m
+  needs: []
+  variables:
+    PLAN_JOB: "817"
+    PKG_FILE: "main/gnome/gnome-console/gnome-console.pkg.lua"
+    PKG_VERSION: "51.0"
+
+build-linux-amd64-main-gnome-gnome-music:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-gnome-grilo-plugins, artifacts: false}
+  variables:
+    PLAN_JOB: "819"
+    PKG_FILE: "main/gnome/gnome-music/gnome-music.pkg.lua"
+    PKG_VERSION: "51.0"
+
+build-linux-amd64-main-gnome-gnome-shell:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-gnome-evolution-data-server, artifacts: false}
+  variables:
+    PLAN_JOB: "822"
+    PKG_FILE: "main/gnome/gnome-shell/gnome-shell.pkg.lua"
+    PKG_VERSION: "51.2"
+
+build-linux-amd64-main-kde-akonadi-calendar:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-messagelib, artifacts: false}
+  variables:
+    PLAN_JOB: "826"
+    PKG_FILE: "main/kde/akonadi-calendar/akonadi-calendar.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-akregator:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-messagelib, artifacts: false}
+  variables:
+    PLAN_JOB: "827"
+    PKG_FILE: "main/kde/akregator/akregator.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-grantlee-editor:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-messagelib, artifacts: false}
+  variables:
+    PLAN_JOB: "828"
+    PKG_FILE: "main/kde/grantlee-editor/grantlee-editor.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-mailcommon:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-mailimporter, artifacts: false}
+    - {job: build-linux-amd64-main-kde-messagelib, artifacts: false}
+  variables:
+    PLAN_JOB: "830"
+    PKG_FILE: "main/kde/mailcommon/mailcommon.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-pim-sieve-editor:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-libksieve, artifacts: false}
+  variables:
+    PLAN_JOB: "831"
+    PKG_FILE: "main/kde/pim-sieve-editor/pim-sieve-editor.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-gnome-gnome-contacts:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-gnome-folks, artifacts: false}
+  variables:
+    PLAN_JOB: "838"
+    PKG_FILE: "main/gnome/gnome-contacts/gnome-contacts.pkg.lua"
+    PKG_VERSION: "51.0"
+
+build-linux-amd64-main-gnome-gnome-initial-setup:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 90m
+  needs: []
+  variables:
+    PLAN_JOB: "839"
+    PKG_FILE: "main/gnome/gnome-initial-setup/gnome-initial-setup.pkg.lua"
+    PKG_VERSION: "51.1"
+
+build-linux-amd64-main-kde-akonadi-import-wizard:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-mailcommon, artifacts: false}
+  variables:
+    PLAN_JOB: "841"
+    PKG_FILE: "main/kde/akonadi-import-wizard/akonadi-import-wizard.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-calendarsupport:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-akonadi-calendar, artifacts: false}
+  variables:
+    PLAN_JOB: "842"
+    PKG_FILE: "main/kde/calendarsupport/calendarsupport.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-kaddressbook:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-pimcommon, artifacts: false}
+  variables:
+    PLAN_JOB: "843"
+    PKG_FILE: "main/kde/kaddressbook/kaddressbook.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-kdepim-runtime:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-kde-akonadi-calendar, artifacts: false}
+  variables:
+    PLAN_JOB: "844"
+    PKG_FILE: "main/kde/kdepim-runtime/kdepim-runtime.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-mbox-importer:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-mailcommon, artifacts: false}
+  variables:
+    PLAN_JOB: "845"
+    PKG_FILE: "main/kde/mbox-importer/mbox-importer.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-merkuro:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-akonadi-calendar, artifacts: false}
+    - {job: build-linux-amd64-main-kde-mailcommon, artifacts: false}
+  variables:
+    PLAN_JOB: "846"
+    PKG_FILE: "main/kde/merkuro/merkuro.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-pim-data-exporter:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-mailcommon, artifacts: false}
+  variables:
+    PLAN_JOB: "847"
+    PKG_FILE: "main/kde/pim-data-exporter/pim-data-exporter.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-eventviews:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-calendarsupport, artifacts: false}
+  variables:
+    PLAN_JOB: "849"
+    PKG_FILE: "main/kde/eventviews/eventviews.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-kmail:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-kde-libksieve, artifacts: false}
+    - {job: build-linux-amd64-main-kde-akonadi-import-wizard, artifacts: false}
+  variables:
+    PLAN_JOB: "850"
+    PKG_FILE: "main/kde/kmail/kmail.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-incidenceeditor:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-eventviews, artifacts: false}
+  variables:
+    PLAN_JOB: "851"
+    PKG_FILE: "main/kde/incidenceeditor/incidenceeditor.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-kdepim-addons:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-kde-libksieve, artifacts: false}
+    - {job: build-linux-amd64-main-kde-akonadi-import-wizard, artifacts: false}
+    - {job: build-linux-amd64-main-kde-kaddressbook, artifacts: false}
+    - {job: build-linux-amd64-main-kde-kdepim-runtime, artifacts: false}
+    - {job: build-linux-amd64-main-kde-incidenceeditor, artifacts: false}
+  variables:
+    PLAN_JOB: "852"
+    PKG_FILE: "main/kde/kdepim-addons/kdepim-addons.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-korganizer:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 90m
+  needs:
+    - {job: build-linux-amd64-main-kde-incidenceeditor, artifacts: false}
+  variables:
+    PLAN_JOB: "853"
+    PKG_FILE: "main/kde/korganizer/korganizer.pkg.lua"
+    PKG_VERSION: "26.12.0"
