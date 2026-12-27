@@ -47067,7 +47067,21 @@
         "main": []
       }
     },
+    "@main/kde/akonadi/calendar": {
+      "version": "26.12.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/akonadi/contacts": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/akonadi/import-wizard": {
       "version": "26.12.0-1",
       "subs": {
         "dev": [],
@@ -48690,6 +48704,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/plasma/browser-integration": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/plasma/disks": {
