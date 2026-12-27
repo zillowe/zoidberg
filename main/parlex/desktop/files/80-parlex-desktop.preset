@@ -1,4 +1,4 @@
-# The Parlex Linux desktops' service defaults (@main/parlex-desktop), as
+# The Parlex Linux desktops' service defaults (@main/parlex/desktop), as
 # Fedora sets them in its presets. The first matching line of all preset
 # files wins, so these come before systemd's 90-systemd.preset. They apply
 # when the package is first installed (its hook runs `systemctl preset` for
@@ -31,8 +31,15 @@ enable firewalld.service
 enable bluetooth.service
 # The print server, started when a client connects.
 enable cups.socket
-# Printers shared by other machines' CUPS, added as local queues.
-enable cups-browsed.service
+# Printers shared by other machines' old CUPS servers, added as local queues.
+# Off: it takes printers from anyone on the network (the way into CUPS of
+# 2024's CVE-2024-47176), and CUPS finds today's printers by itself (mDNS).
+disable cups-browsed.service
+
+# Warnings about failing drives (S.M.A.R.T.).
+enable smartd.service
+# Ends what uses up the memory before the desktop freezes.
+enable systemd-oomd.service
 
 # Weekly TRIM of the filesystems on SSDs.
 enable fstrim.timer

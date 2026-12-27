@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  The Parlex Linux desktops' default firewalld zone (@main/parlex-desktop).
+  The Parlex Linux desktops' default firewalld zone (@main/parlex/desktop).
   Unlike Fedora Workstation's, which leaves every port above 1024 open, only
   what a desktop offers other computers is let in, besides replies to
   outgoing connections. Anything else, such as hosting a game or sharing

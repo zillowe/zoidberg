@@ -9,7 +9,8 @@ local version = ZOI.VERSION or "2026.12"
 --   main:        the desktops' shared base: networking (NetworkManager with
 --                its VPN plug-ins, ModemManager), sound and video
 --                (PipeWire, GStreamer), printing and scanning, Bluetooth,
---                Flatpak and its portals, fonts, accessibility (Orca),
+--                Zoi's Software Center, Flatpak and its portals, fonts,
+--                accessibility (Orca),
 --                firmware updates (fwupd), power and hardware services,
 --                virtual machine guest agents, the Parlex boot splash
 --                (Plymouth) and GRUB theme, and the settings Fedora's
@@ -28,7 +29,8 @@ local version = ZOI.VERSION or "2026.12"
 --   gnome:       gnome-live and the applications Fedora Workstation
 --                installs (LibreOffice, ...): the installer's gnome profile
 -- The live sets leave out the large applications, which the installer
--- installs from the registry. The full sets add Fedora's standard tools.
+-- installs from the registry. The full sets add Fedora's standard tools
+-- and AppManager.
 --
 -- The settings, all in main:
 -- - A systemd preset file (presets decide which units `systemctl preset`
@@ -54,10 +56,10 @@ local version = ZOI.VERSION or "2026.12"
 --   puts them back.
 
 metadata({
-	name = "parlex-desktop",
-	repo = "main",
+	name = "desktop",
+	repo = "main/parlex",
 	version = version,
-	revision = "2",
+	revision = "3",
 	description = "Package sets for the Parlex Linux desktops (KDE Plasma and GNOME)",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	license = "Apache-2.0",
@@ -71,6 +73,7 @@ metadata({
 		website = "https://zillowe.qzz.io",
 		email = "contact@zillowe.qzz.io",
 	},
+	replaces = { "@main/parlex-desktop<=2026.12" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -166,9 +169,10 @@ local base = {
 	"zoi:@main/xorg/xwayland",
 	-- The boot: Plymouth's graphical splash with the Parlex theme (the
 	-- firmware's logo, a spinner and the Parlex wordmark; it becomes the
-	-- default theme), and the Parlex theme for GRUB's menu.
+	-- default theme), and the Parlex themes for Limine's and GRUB's menus.
 	"zoi:@main/plymouth",
 	"zoi:@main/parlex/plymouth-theme",
+	"zoi:@main/parlex/limine-theme",
 	"zoi:@main/parlex/grub-theme",
 	-- Bluetooth: the daemon, bluetoothctl, file transfer (OBEX) and
 	-- printing to Bluetooth printers.
@@ -199,6 +203,10 @@ local base = {
 	"zoi:@main/xdg-desktop-portal-gtk",
 	"zoi:@main/xdg-user-dirs",
 	"zoi:@main/xdg-utils",
+	-- Zoi's Software Center, set up for Parlex Linux: the registry's
+	-- packages, updates, undoing changes, and system.lua. (Discover and
+	-- GNOME Software stay for Flatpak.)
+	"zoi:@core/zoi:software-center",
 	-- Tray icons of GTK applications.
 	"zoi:@main/libayatana-appindicator",
 	-- Fonts, as Fedora's default fonts: Noto for most scripts, CJK and
@@ -250,7 +258,7 @@ local base = {
 
 -- plasma-live: KDE Plasma and the core applications.
 local plasma_live = {
-	"zoi:@main/parlex-desktop:main",
+	"zoi:@main/parlex/desktop:main",
 	-- The workspace, its compositor and the login manager (no X server),
 	-- with Plasma Setup for an installed system's first boot.
 	"zoi:@main/kde/plasma/desktop",
@@ -353,7 +361,7 @@ local plasma_live = {
 -- gnome-live: GNOME and the core applications (Fedora Workstation's
 -- gnome-desktop group).
 local gnome_live = {
-	"zoi:@main/parlex-desktop:main",
+	"zoi:@main/parlex/desktop:main",
 	-- The shell, its session and settings, the login manager and the
 	-- first-boot setup (GDM starts it on a system without users; it asks
 	-- the per-user questions at the first login).
@@ -450,7 +458,7 @@ local gnome_live = {
 
 -- What both full sets add: Fedora's standard tools, containers,
 -- LibreOffice's fonts, dictionaries and Java runtime (Base and its
--- wizards).
+-- wizards), and AppImages.
 local full = {
 	"zoi:@main/toolbox",
 	"zoi:@main/fonts/ttf-carlito",
@@ -500,13 +508,17 @@ local full = {
 	"zoi:@main/whois",
 	"zoi:@main/words",
 	"zoi:@main/zip",
+	-- AppImages: opening one offers to install it. FUSE 2 runs those made
+	-- with the older runtime, which can't use FUSE 3.
+	"zoi:@main/appmanager",
+	"zoi:@core/fuse2",
 }
 
 -- plasma: the rest of Fedora 45's KDE edition (its kde-desktop, kde-apps,
 -- kde-media and kde-pim groups, as its image installs them: without
 -- digiKam, K3b, Krusader and KTorrent).
 local plasma = {
-	"zoi:@main/parlex-desktop:plasma-live",
+	"zoi:@main/parlex/desktop:plasma-live",
 	"zoi:@main/libreoffice:kf6",
 	-- Online accounts (Google Drive in Dolphin).
 	"zoi:@main/kde/kaccounts-integration",
@@ -550,7 +562,7 @@ local plasma = {
 
 -- gnome: the rest of Fedora 45 Workstation.
 local gnome = {
-	"zoi:@main/parlex-desktop:gnome-live",
+	"zoi:@main/parlex/desktop:gnome-live",
 	"zoi:@main/libreoffice:gtk3",
 }
 
@@ -575,6 +587,15 @@ dependencies({
 -- The preset file also marks the settings as main's: the hooks only add
 -- the hosts entry while it is installed, and take it out once it is gone.
 local preset = "/usr/lib/systemd/system-preset/80-parlex-desktop.preset"
+
+-- Leaves a hook when this install replaces @main/parlex-desktop (the old
+-- name, removed only afterwards): that is an update for the user, whose own
+-- choice of services and firewall zone stays, as on any other update.
+local unless_moved = [=[
+for d in /var/lib/zoi/pkgs/store/*-parlex-desktop; do
+	[ ! -d "$d" ] || exit 0
+done
+]=]
 
 -- Adds mdns_minimal [NOTFOUND=return] before resolve (or else dns) on the
 -- hosts line, unless an mdns module is already there. (Level-1 long
@@ -650,12 +671,17 @@ if [ -e ]] .. preset .. [[ ] && command -v systemctl >/dev/null; then
 		systemd-resolved.service firewalld.service bluetooth.service \
 		cups.socket kmsconvt@.service getty@.service NetworkManager.service \
 		cups-browsed.service fstrim.timer fwupd-refresh.timer \
-		thermald.service || :
+		thermald.service smartd.service systemd-oomd.service || :
 fi
 ]]
 
 hooks({
-	post_install = { nsswitch_add, resolv_link, firewall_add, apply_preset },
+	post_install = {
+		unless_moved .. nsswitch_add,
+		unless_moved .. resolv_link,
+		unless_moved .. firewall_add,
+		unless_moved .. apply_preset,
+	},
 	post_remove = { nsswitch_remove, firewall_remove },
 })
 
@@ -696,6 +722,9 @@ function test(args)
 			grep -qx 'enable NetworkManager.service' "$p"
 			grep -qx 'enable fstrim.timer' "$p"
 			grep -qx 'enable thermald.service' "$p"
+			grep -qx 'enable smartd.service' "$p"
+			grep -qx 'enable systemd-oomd.service' "$p"
+			grep -qx 'disable cups-browsed.service' "$p"
 			grep -qx 'MulticastDNS=no' "$ROOT/usr/lib/systemd/resolved.conf.d/50-parlex-desktop.conf"
 			z="$ROOT/usr/lib/firewalld/zones/parlex-desktop.xml"
 			for s in dhcpv6-client kdeconnect mdns samba-client ssh; do
