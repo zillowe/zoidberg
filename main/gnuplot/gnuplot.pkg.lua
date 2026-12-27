@@ -158,6 +158,7 @@ function test()
 	-- and X11 helpers link their libraries.
 	sh.run([[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib" GNUPLOT_LIB="$ROOT/usr/share/gnuplot/${VER%.*}"
+		export GNUPLOT_LUA_DIR="$GNUPLOT_LIB/lua"
 		gp="$ROOT/usr/bin/gnuplot"
 		"$gp" --version | grep -q "gnuplot ${VER%.*}"
 		"$gp" -e 'set terminal dumb 40 12; plot sin(x)' | grep -q '\*'
