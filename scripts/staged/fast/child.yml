@@ -13,200 +13,32 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-extra-zfs:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "63"
-    PKG_FILE: "extra/zfs/zfs.pkg.lua"
-    PKG_VERSION: "2.4.5"
-
-build-linux-amd64-main-firejail:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "83"
-    PKG_FILE: "main/firejail/firejail.pkg.lua"
-    PKG_VERSION: "0.9.82.2"
-
-build-linux-amd64-main-python-dbus-signature-pyparsing:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "119"
-    PKG_FILE: "main/python/dbus-signature-pyparsing/dbus-signature-pyparsing.pkg.lua"
-    PKG_VERSION: "0.4.3"
-
-build-linux-amd64-main-python-wcwidth:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "125"
-    PKG_FILE: "main/python/wcwidth/wcwidth.pkg.lua"
-    PKG_VERSION: "0.9.6"
-
-build-linux-amd64-core-checkpolicy:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "136"
-    PKG_FILE: "core/checkpolicy/checkpolicy.pkg.lua"
-    PKG_VERSION: "3.12.1"
-
-build-linux-amd64-core-open-iscsi:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "143"
-    PKG_FILE: "core/open-iscsi/open-iscsi.pkg.lua"
-    PKG_VERSION: "2.1.13"
-
-build-linux-amd64-main-clamav:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "147"
-    PKG_FILE: "main/clamav/clamav.pkg.lua"
-    PKG_VERSION: "1.5.5"
-
-build-linux-amd64-main-parlex-hardening:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "169"
-    PKG_FILE: "main/parlex/hardening/hardening.pkg.lua"
-    PKG_VERSION: "2026.12"
-
-build-linux-amd64-main-python-into-dbus-python:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-python-dbus-signature-pyparsing, artifacts: false}
-  variables:
-    PLAN_JOB: "171"
-    PKG_FILE: "main/python/into-dbus-python/into-dbus-python.pkg.lua"
-    PKG_VERSION: "0.8.4"
-
-build-linux-amd64-main-python-justbytes:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "172"
-    PKG_FILE: "main/python/justbytes/justbytes.pkg.lua"
-    PKG_VERSION: "0.15.3"
-
-build-linux-amd64-core-python-setools:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-core-checkpolicy, artifacts: false}
-  variables:
-    PLAN_JOB: "195"
-    PKG_FILE: "core/python/setools/setools.pkg.lua"
-    PKG_VERSION: "4.7.1"
-
-build-linux-amd64-extra-stratisd:
+build-linux-amd64-main-kde-akonadi-contacts:
   extends: .planned-build
   tags: [saas-linux-large-amd64]
   timeout: 120m
   needs: []
   variables:
-    PLAN_JOB: "204"
-    PKG_FILE: "extra/stratisd/stratisd.pkg.lua"
-    PKG_VERSION: "3.9.5"
+    PLAN_JOB: "256"
+    PKG_FILE: "main/kde/akonadi/contacts/contacts.pkg.lua"
+    PKG_VERSION: "26.12.0"
 
-build-linux-amd64-main-adcli:
+build-linux-amd64-main-kde-plasma-systemmonitor:
   extends: .planned-build
-  tags: [saas-linux-small-amd64]
+  tags: [saas-linux-large-amd64]
   timeout: 120m
   needs: []
   variables:
-    PLAN_JOB: "205"
-    PKG_FILE: "main/adcli/adcli.pkg.lua"
-    PKG_VERSION: "0.9.3.1"
+    PLAN_JOB: "267"
+    PKG_FILE: "main/kde/plasma/systemmonitor/systemmonitor.pkg.lua"
+    PKG_VERSION: "6.8.4"
 
-build-linux-amd64-main-python-dbus-python-client-gen:
+build-linux-amd64-main-kde-plasma-vault:
   extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-python-into-dbus-python, artifacts: false}
-  variables:
-    PLAN_JOB: "224"
-    PKG_FILE: "main/python/dbus-python-client-gen/dbus-python-client-gen.pkg.lua"
-    PKG_VERSION: "0.8.5"
-
-build-linux-amd64-core-policycoreutils:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-core-python-setools, artifacts: false}
-  variables:
-    PLAN_JOB: "229"
-    PKG_FILE: "core/policycoreutils/policycoreutils.pkg.lua"
-    PKG_VERSION: "3.12.1"
-
-build-linux-amd64-extra-stratis-cli:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-python-wcwidth, artifacts: false}
-    - {job: build-linux-amd64-main-python-justbytes, artifacts: false}
-    - {job: build-linux-amd64-main-python-dbus-python-client-gen, artifacts: false}
-  variables:
-    PLAN_JOB: "231"
-    PKG_FILE: "extra/stratis-cli/stratis-cli.pkg.lua"
-    PKG_VERSION: "3.9.3"
-
-build-linux-amd64-main-sssd:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
+  tags: [saas-linux-large-amd64]
   timeout: 120m
   needs: []
   variables:
-    PLAN_JOB: "248"
-    PKG_FILE: "main/sssd/sssd.pkg.lua"
-    PKG_VERSION: "2.13.3"
-
-build-linux-amd64-core-selinux-policy:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-core-policycoreutils, artifacts: false}
-  variables:
-    PLAN_JOB: "250"
-    PKG_FILE: "core/selinux-policy/selinux-policy.pkg.lua"
-    PKG_VERSION: "45.34"
-
-build-linux-amd64-main-realmd:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "277"
-    PKG_FILE: "main/realmd/realmd.pkg.lua"
-    PKG_VERSION: "0.17.1"
+    PLAN_JOB: "330"
+    PKG_FILE: "main/kde/plasma/vault/vault.pkg.lua"
+    PKG_VERSION: "6.8.4"
