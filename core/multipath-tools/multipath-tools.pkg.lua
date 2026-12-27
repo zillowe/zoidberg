@@ -133,7 +133,11 @@ function test()
 	-- and a program built against the staged libmpathpersist.
 	sh.run(
 		[[
-		make -C "$SRC" $OPTS test || echo "multipath-tools: some unit tests failed (not fatal; Arch Linux does not run them)"
+		# The tests replace functions with the linker's --wrap, which
+		# link-time optimisation bypasses for functions in an object file of
+		# the same link: the real ones ran, and valid-test hung. The objects
+		# hold ordinary code too, so only the tests' link goes without it.
+		LDFLAGS="${LDFLAGS:-} -fno-lto" timeout 10m make -C "$SRC" $OPTS test || echo "multipath-tools: some unit tests failed (not fatal; Arch Linux does not run them)"
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		for b in kpartx mpathpersist multipath multipathd; do
 			test -x "$ROOT/usr/bin/$b"
