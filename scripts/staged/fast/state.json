@@ -1,25 +1,16 @@
 {
 "base": "67f508eedc75d25bd1746e31109e4a6235543c32",
 "build": [
-384,
-534,
-535,
-536,
-629,
-639,
-672,
-685,
-701,
-762,
-771,
-798,
-799,
-813,
-814,
-816,
-819,
-822,
-838
+496,
+788,
+812,
+829,
+832,
+833,
+834,
+835,
+836,
+837
 ],
 "fixes": [
 [
@@ -1239,6 +1230,10 @@
 "main/hplip/hplip.pkg.lua"
 ],
 [
+646,
+"main/kde/akonadi-mime/akonadi-mime.pkg.lua"
+],
+[
 654,
 "main/kde/kcmutils/kcmutils.pkg.lua"
 ],
@@ -1443,6 +1438,10 @@
 "main/kde/digikam/digikam.pkg.lua"
 ],
 [
+787,
+"main/kde/kmail-account-wizard/kmail-account-wizard.pkg.lua"
+],
+[
 789,
 "main/kde/kwin/kwin.pkg.lua"
 ],
@@ -1473,6 +1472,10 @@
 [
 806,
 "main/kde/plasma-integration/plasma-integration.pkg.lua"
+],
+[
+812,
+"main/kde/plasma-workspace/plasma-workspace.pkg.lua"
 ],
 [
 813,
@@ -1541,6 +1544,14 @@
 [
 85,
 "main/librsvg/librsvg.pkg.lua"
+],
+[
+850,
+"main/kde/kmail/kmail.pkg.lua"
+],
+[
+851,
+"main/kde/incidenceeditor/incidenceeditor.pkg.lua"
 ],
 [
 853,

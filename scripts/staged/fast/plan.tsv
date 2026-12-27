@@ -1159,6 +1159,7 @@ fix	636	main/flatpak/flatpak.pkg.lua
 fix	639	main/gimp/gimp.pkg.lua
 fix	644	main/gutenprint/gutenprint.pkg.lua
 fix	645	main/hplip/hplip.pkg.lua
+fix	646	main/kde/akonadi-mime/akonadi-mime.pkg.lua
 fix	654	main/kde/kcmutils/kcmutils.pkg.lua
 fix	66	main/jdk-openjdk/jdk-openjdk.pkg.lua
 fix	662	main/kde/khelpcenter/khelpcenter.pkg.lua
@@ -1210,6 +1211,7 @@ fix	774	main/gnome/gnome-online-accounts/gnome-online-accounts.pkg.lua
 fix	775	main/gnome/gnome-software/gnome-software.pkg.lua
 fix	777	main/gnome/sysprof/sysprof.pkg.lua
 fix	779	main/kde/digikam/digikam.pkg.lua
+fix	787	main/kde/kmail-account-wizard/kmail-account-wizard.pkg.lua
 fix	789	main/kde/kwin/kwin.pkg.lua
 fix	79	main/libmtp/libmtp.pkg.lua
 fix	798	main/gnome/evolution-data-server/evolution-data-server.pkg.lua
@@ -1218,6 +1220,7 @@ fix	8	core/dracut/dracut.pkg.lua
 fix	80	main/libmwaw/libmwaw.pkg.lua
 fix	801	main/gnome/mutter/mutter.pkg.lua
 fix	806	main/kde/plasma-integration/plasma-integration.pkg.lua
+fix	812	main/kde/plasma-workspace/plasma-workspace.pkg.lua
 fix	813	main/kde/xdg-desktop-portal-kde/xdg-desktop-portal-kde.pkg.lua
 fix	815	main/gnome/gdm/gdm.pkg.lua
 fix	816	main/gnome/gnome-calendar/patches/gnome-calendar-search-provider.patch
@@ -1235,6 +1238,8 @@ fix	840	main/gnome/papers/papers.pkg.lua
 fix	842	main/kde/calendarsupport/calendarsupport.pkg.lua
 fix	844	main/kde/kdepim-runtime/kdepim-runtime.pkg.lua
 fix	85	main/librsvg/librsvg.pkg.lua
+fix	850	main/kde/kmail/kmail.pkg.lua
+fix	851	main/kde/incidenceeditor/incidenceeditor.pkg.lua
 fix	853	main/kde/korganizer/korganizer.pkg.lua
 fix	87	main/libusbmuxd/libusbmuxd.pkg.lua
 fix	90	main/libwpd/libwpd.pkg.lua
