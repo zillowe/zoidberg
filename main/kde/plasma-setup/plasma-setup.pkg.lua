@@ -101,6 +101,8 @@ dependencies({
 					"zoi:@main/kde/ki18n:dev",
 					"zoi:@main/kde/libkscreen:dev",
 					"zoi:@main/kde/kpackage:dev",
+					-- CMake requires the QML module of its keyboard settings.
+					"zoi:@main/kde/plasma-desktop",
 					"zoi:@main/kde/plasma-workspace:dev",
 					"zoi:@main/kde/qt6-base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
