@@ -736,6 +736,9 @@ function build()
 			--with-ant-home=/usr/share/ant \
 			--disable-dependency-tracking
 
+		# The makefile refuses to build as root unless this says that it runs
+		# in a container, as it does here.
+		export container=zoi
 		touch src.downloaded
 		make build
 		rm -rf ../fakeinstall
