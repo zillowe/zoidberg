@@ -75,6 +75,9 @@ dependencies({
 			"zoi:@core/git",
 			"zoi:@core/python/pytest",
 			"zoi:@core/python/pytest-asyncio",
+			"zoi:@extra/patatt",
+			"zoi:@main/git/git-filter-repo",
+			"zoi:@main/python/pynacl",
 		},
 	},
 	runtime = {
