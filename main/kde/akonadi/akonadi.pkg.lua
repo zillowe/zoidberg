@@ -258,6 +258,12 @@ function test(args)
 			export XDG_DATA_DIRS="$ROOT/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 			# The Akonadi tests against a private MariaDB or PostgreSQL server
 			# are left out (those servers are not build dependencies).
+			echo "AKT control: without knut"
+			ONE='ctest --test-dir build -V --timeout 40 -R akonadi-sqlite-testenvironmenttest'
+			XDG_DATA_DIRS=/usr/local/share:/usr/share dbus-run-session -- sh -c "$ONE & sleep 20; for n in \$(dbus-send --session --print-reply --dest=org.freedesktop.DBus / org.freedesktop.DBus.ListNames | grep -o 'org.freedesktop.Akonadi.Control[^\"]*'); do echo NAME \$n; dbus-send --session --print-reply --dest=\$n /AgentManager org.freedesktop.Akonadi.AgentManager.agentTypes; done; wait" 2>&1 | tail -60 || true
+			echo "AKT with knut"
+			dbus-run-session -- sh -c "$ONE" 2>&1 | tail -80 || true
+			echo "AKT all"
 			dbus-run-session -- ctest --test-dir build --output-on-failure --timeout 120 -j1 -E 'mimetypechecker|AkonadiServer-dbinitializertest|akonadi-(mysql|pgsql)-'
 			# The staged files.
 			test -e "$ROOT/usr/lib/libKPim6AkonadiAgentBase.so.6.9"
