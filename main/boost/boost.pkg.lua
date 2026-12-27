@@ -29,6 +29,12 @@ metadata({
 	repo = "main",
 	version = version,
 	revision = "3",
+	-- Without LTO: with it the libraries no longer export the inline functions
+	-- and templates of their classes.
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "Free peer-reviewed portable C++ source libraries",
 	website = "https://www.boost.org/",
