@@ -40,8 +40,8 @@ local licenses = {
 -- are not built, as Arch Linux; the staged files are checked.
 
 metadata({
-	name = "plasma-bigscreen",
-	repo = "main/kde",
+	name = "bigscreen",
+	repo = "main/kde/plasma",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -65,6 +65,7 @@ metadata({
 		"plasma-bigscreen-webapp",
 		"plasma-bigscreen-inputhandler",
 	},
+	replaces = { "@main/kde/plasma-bigscreen<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

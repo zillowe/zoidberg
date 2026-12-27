@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- and the release is checked against its signature.
 local sha512 =
 	"47b8d7376db57d091c535679142493f994605afe774f9e6f3d57e4a5a17745576c77340e3f0eff76ff1f19afce572aa1d53566d7c2d377a489d1d94dcd9aaa08"
--- Plasma's release managers, the keys @main/kde/plasma-welcome uses (Arch
+-- Plasma's release managers, the keys @main/kde/plasma/welcome uses (Arch
 -- Linux's list for Plasma; the releases are signed by these).
 local signing_keys = {
 	"E0A3EB202F8E57528E13E72FD7574483BB57B18D", -- Jonathan Esk-Riddell
@@ -38,8 +38,8 @@ local licenses = {
 -- checks the staged files.
 
 metadata({
-	name = "plasma-setup",
-	repo = "main/kde",
+	name = "setup",
+	repo = "main/kde/plasma",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -56,6 +56,7 @@ metadata({
 		name = "The KDE Community",
 		website = "https://kde.org/",
 	},
+	replaces = { "@main/kde/plasma-setup<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

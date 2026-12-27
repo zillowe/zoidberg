@@ -32,8 +32,8 @@ local licenses = {
 -- so test() checks the staged files instead.
 
 metadata({
-	name = "plasma-welcome",
-	repo = "main/kde",
+	name = "welcome",
+	repo = "main/kde/plasma",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -51,6 +51,7 @@ metadata({
 		website = "https://kde.org/",
 	},
 	bins = { "plasma-welcome" },
+	replaces = { "@main/kde/plasma-welcome<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

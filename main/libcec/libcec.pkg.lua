@@ -16,7 +16,7 @@ local sha256 = "e4ac4d1dd3559cf83189d29ab40fc5537b5a2beceb82916ef173dac7e50dbfa0
 -- builds it: shared only, with udev adapter detection, XRandR EDID
 -- reading, the cec-client tools and the SWIG Python module (with
 -- pyCecClient). Its platform code is built in (libCEC 8 no longer uses
--- p8-platform). Plasma Bigscreen (@main/kde/plasma-bigscreen) takes remote
+-- p8-platform). Plasma Bigscreen (@main/kde/plasma/bigscreen) takes remote
 -- control input from TVs with it. Split as Alpine Linux:
 --   main:   libcec and the cec-client and cecc-client tools
 --   python: the cec Python module and pyCecClient (Arch Linux's python

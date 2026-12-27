@@ -1,5 +1,5 @@
 # Upstream releases (git tags, as v6.8.4; x.y.80 and later are betas).
-[kde-plasma-bigscreen]
+[plasma-bigscreen]
 source = "git"
 git = "https://invent.kde.org/plasma/plasma-bigscreen.git"
 include_regex = 'v\d+\.\d+\.\d+'
