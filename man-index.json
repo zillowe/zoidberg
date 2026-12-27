@@ -1035,6 +1035,15 @@
         ]
       }
     },
+    "@core/checkpolicy": {
+      "version": "3.12.1-1",
+      "subs": {
+        "": [
+          "checkmodule.8",
+          "checkpolicy.8"
+        ]
+      }
+    },
     "@core/cloc": {
       "version": "2.12-3",
       "subs": {
@@ -7465,7 +7474,7 @@
       }
     },
     "@core/less": {
-      "version": "710-3",
+      "version": "710-4",
       "subs": {
         "": [
           "less.1",
@@ -12648,7 +12657,7 @@
       }
     },
     "@core/man-db": {
-      "version": "2.13.3-2",
+      "version": "2.13.3-3",
       "subs": {
         "": [
           "accessdb.8",
@@ -17179,7 +17188,7 @@
       }
     },
     "@core/mpdecimal": {
-      "version": "4.0.1-1",
+      "version": "4.0.1-2",
       "subs": {
         "": [
           "libmpdec++.3",
@@ -41839,6 +41848,114 @@
         "": []
       }
     },
+    "@extra/zfs": {
+      "version": "2.4.5-1",
+      "subs": {
+        "": [
+          "dracut.zfs.7",
+          "fsck.zfs.8",
+          "mount.zfs.8",
+          "raidz_test.1",
+          "spl.4",
+          "test-runner.1",
+          "vdev_id.8",
+          "vdev_id.conf.5",
+          "vdevprops.7",
+          "zarcstat.1",
+          "zdb.8",
+          "zed.8",
+          "zfs-allow.8",
+          "zfs-bookmark.8",
+          "zfs-change-key.8",
+          "zfs-clone.8",
+          "zfs-create.8",
+          "zfs-destroy.8",
+          "zfs-diff.8",
+          "zfs-get.8",
+          "zfs-groupspace.8",
+          "zfs-hold.8",
+          "zfs-inherit.8",
+          "zfs-list.8",
+          "zfs-load-key.8",
+          "zfs-mount-generator.8",
+          "zfs-mount.8",
+          "zfs-program.8",
+          "zfs-project.8",
+          "zfs-projectspace.8",
+          "zfs-promote.8",
+          "zfs-receive.8",
+          "zfs-recv.8",
+          "zfs-redact.8",
+          "zfs-release.8",
+          "zfs-rename.8",
+          "zfs-rewrite.8",
+          "zfs-rollback.8",
+          "zfs-send.8",
+          "zfs-set.8",
+          "zfs-share.8",
+          "zfs-snapshot.8",
+          "zfs-unallow.8",
+          "zfs-unload-key.8",
+          "zfs-unmount.8",
+          "zfs-unzone.8",
+          "zfs-upgrade.8",
+          "zfs-userspace.8",
+          "zfs-wait.8",
+          "zfs-zone.8",
+          "zfs.4",
+          "zfs.8",
+          "zfs_ids_to_path.8",
+          "zfs_prepare_disk.8",
+          "zfsconcepts.7",
+          "zfsprops.7",
+          "zgenhostid.8",
+          "zhack.1",
+          "zinject.8",
+          "zpool-add.8",
+          "zpool-attach.8",
+          "zpool-checkpoint.8",
+          "zpool-clear.8",
+          "zpool-create.8",
+          "zpool-ddtprune.8",
+          "zpool-destroy.8",
+          "zpool-detach.8",
+          "zpool-events.8",
+          "zpool-export.8",
+          "zpool-features.7",
+          "zpool-get.8",
+          "zpool-history.8",
+          "zpool-import.8",
+          "zpool-initialize.8",
+          "zpool-iostat.8",
+          "zpool-labelclear.8",
+          "zpool-list.8",
+          "zpool-offline.8",
+          "zpool-online.8",
+          "zpool-prefetch.8",
+          "zpool-reguid.8",
+          "zpool-remove.8",
+          "zpool-reopen.8",
+          "zpool-replace.8",
+          "zpool-resilver.8",
+          "zpool-scrub.8",
+          "zpool-set.8",
+          "zpool-split.8",
+          "zpool-status.8",
+          "zpool-sync.8",
+          "zpool-trim.8",
+          "zpool-upgrade.8",
+          "zpool-wait.8",
+          "zpool.8",
+          "zpool_influxdb.8",
+          "zpoolconcepts.7",
+          "zpoolprops.7",
+          "zstream.8",
+          "zstreamdump.8",
+          "ztest.1",
+          "zvol_wait.1"
+        ]
+      }
+    },
     "@main/7zip": {
       "version": "26.06-3",
       "subs": {
@@ -43478,6 +43595,19 @@
       "version": "162.0.1-5",
       "subs": {
         "": []
+      }
+    },
+    "@main/firejail": {
+      "version": "0.9.82.2-1",
+      "subs": {
+        "": [
+          "firecfg.1",
+          "firejail-profile.5",
+          "firejail-users.5",
+          "firejail.1",
+          "firemon.1",
+          "jailcheck.1"
+        ]
       }
     },
     "@main/firewalld": {
@@ -46109,6 +46239,18 @@
         "": []
       }
     },
+    "@main/gstreamer/gst-plugin-dav1d": {
+      "version": "0.15.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gstreamer/gst-plugin-gtk4": {
+      "version": "0.15.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gstreamer/gst-plugins-bad": {
       "version": "1.28.10-6",
       "subs": {
@@ -46143,6 +46285,12 @@
     },
     "@main/gstreamer/gst-plugins-ugly": {
       "version": "1.28.10-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gstreamer/gst-python": {
+      "version": "1.28.10-1",
       "subs": {
         "": []
       }
@@ -48733,6 +48881,15 @@
       "version": "6.12.1-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/multimedia": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "ffmpeg": [],
+        "gstreamer": [],
         "main": []
       }
     },
@@ -52884,6 +53041,20 @@
         "": []
       }
     },
+    "@main/parlex/hardening": {
+      "version": "2026.12-1",
+      "subs": {
+        "audit": [],
+        "checkup": [],
+        "firewall": [],
+        "kernel": [],
+        "network": [],
+        "notify": [],
+        "outgoing": [],
+        "sandbox": [],
+        "usbguard": []
+      }
+    },
     "@main/parlex/limine-theme": {
       "version": "2026.12-1",
       "subs": {
@@ -54058,6 +54229,12 @@
         "main": []
       }
     },
+    "@main/python/dbus-signature-pyparsing": {
+      "version": "0.4.3-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/defusedxml": {
       "version": "0.7.1-1",
       "subs": {
@@ -54149,6 +54326,12 @@
       }
     },
     "@main/python/justbases": {
+      "version": "0.15.3-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/justbytes": {
       "version": "0.15.3-1",
       "subs": {
         "": []
@@ -54636,6 +54819,12 @@
         "": []
       }
     },
+    "@main/python/wcwidth": {
+      "version": "0.9.6-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/webencodings": {
       "version": "0.5.1-1",
       "subs": {
@@ -54732,6 +54921,15 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/realmd": {
+      "version": "0.17.1-1",
+      "subs": {
+        "": [
+          "realm.8",
+          "realmd.conf.5"
+        ]
       }
     },
     "@main/recastnavigation": {

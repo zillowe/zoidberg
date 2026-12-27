@@ -14102,7 +14102,7 @@
       "repo_type": "official",
       "version": "1.10.8",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "JSON library built on GLib",
       "scope": "system",
       "scopes": [
@@ -14795,7 +14795,7 @@
       "repo_type": "official",
       "version": "4.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "MP3 encoder (LAME Ain't an MP3 Encoder) and its library",
       "scope": "system",
       "scopes": [
@@ -15187,7 +15187,7 @@
       "repo_type": "official",
       "version": "710",
       "epoch": 0,
-      "revision": "3",
+      "revision": "4",
       "description": "A terminal based program for viewing text files",
       "scope": "system",
       "scopes": [
@@ -26371,7 +26371,7 @@
       "repo_type": "official",
       "version": "2.13.3",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "A utility for reading man pages",
       "scope": "system",
       "scopes": [
@@ -27234,7 +27234,7 @@
       "repo_type": "official",
       "version": "4.0.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Package for correctly-rounded arbitrary precision decimal floating point arithmetic",
       "scope": "system",
       "scopes": [
@@ -49186,7 +49186,7 @@
       "repo_type": "official",
       "version": "3.4.22",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Library for portable low-level access to video, audio, keyboard, mouse and gamepads (version 3)",
       "scope": "system",
       "scopes": [
@@ -49217,6 +49217,7 @@
               "zoi:@core/libusb",
               "zoi:@core/libxkbcommon",
               "zoi:@core/ninja",
+              "zoi:@core/patchelf",
               "zoi:@core/pkgconf",
               "zoi:@core/pulseaudio:dev",
               "zoi:@core/sndio:dev",
@@ -65540,7 +65541,7 @@
       "repo_type": "official",
       "version": "1.92.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Free peer-reviewed portable C++ source libraries",
       "scope": "system",
       "scopes": [
@@ -65566,6 +65567,7 @@
               "zoi:@core/openmpi",
               "zoi:@core/openmpi:dev",
               "zoi:@core/patch",
+              "zoi:@core/patchelf",
               "zoi:@core/python",
               "zoi:@core/xz",
               "zoi:@core/zlib",
@@ -85287,7 +85289,7 @@
       "repo_type": "official",
       "version": "2.41.5",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Library for collecting system monitoring data",
       "scope": "system",
       "scopes": [
@@ -131893,7 +131895,7 @@
       "repo_type": "official",
       "version": "0.3.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Common components for building D-Bus system services",
       "scope": "system",
       "scopes": [
@@ -143118,7 +143120,7 @@
       "repo_type": "official",
       "version": "0.14.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Parental control support for applications",
       "scope": "system",
       "scopes": [
@@ -151811,7 +151813,7 @@
       "repo_type": "official",
       "version": "3.1.12",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Music visualizer which uses 3D accelerated iterative image based rendering",
       "scope": "system",
       "scopes": [
