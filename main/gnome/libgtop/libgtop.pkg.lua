@@ -23,7 +23,7 @@ metadata({
 	name = "libgtop",
 	repo = "main/gnome",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Library for collecting system monitoring data",
 	website = "https://gitlab.gnome.org/GNOME/libgtop",
@@ -143,6 +143,9 @@ function package(args)
 
 	autotools.install(src)
 	files.remove({ "usr/lib/*.la" })
+	-- Upstream installs it setuid root for systems without /proc: on Linux
+	-- it needs no privileges (Fedora strips the bit too).
+	sh.run([[chmod 755 "$ROOT/usr/lib/libgtop_server2"]])
 	if sub == "main" then
 		files.remove(dev_files)
 		files.remove(docs_files)
