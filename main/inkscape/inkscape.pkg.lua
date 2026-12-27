@@ -298,7 +298,7 @@ EOF
 		head -c 5 zoi.pdf | grep -q '%PDF'
 		xvfb-run -a -s '-nolisten local' "$ink" --pdf-poppler --export-type=svg --export-filename=back.svg zoi.pdf
 		grep -q '<svg' back.svg
-		xvfb-run -a -s '-nolisten local' "$ink" --export-type=svg --export-extension=org.inkscape.output.scour \
+		xvfb-run -a -s '-nolisten local' "$ink" --export-type=svg --export-extension=org.inkscape.output.scour_inkscape \
 			--export-filename=opt.svg zoi.svg
 		grep -q '<rect' opt.svg
 		python3 -c 'import inkex; assert inkex.__version__'
