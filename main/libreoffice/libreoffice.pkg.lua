@@ -944,9 +944,12 @@ X
 		]])
 	elseif sub == "sdk" then
 		sh.run([[
-			# sdk/idl is a link to its absolute path, not there yet.
+			# LibreOffice 26.8 installs no .idl files any more, but its
+			# distro-install-sdk still links sdk/idl to their old place (the
+			# link dangles in Arch Linux's package too).
 			test -L "$ROOT/usr/lib/libreoffice/sdk/idl"
-			test -d "$ROOT/usr/share/idl/libreoffice"
+			test -x "$ROOT/usr/lib/libreoffice/sdk/bin/unoidl-write"
+			test -f "$ROOT/usr/include/libreoffice/sal/config.h"
 			test -f "$ROOT/usr/include/LibreOfficeKit/LibreOfficeKit.h"
 		]])
 	elseif plugin_files[sub] then
