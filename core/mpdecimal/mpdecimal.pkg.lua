@@ -9,6 +9,12 @@ metadata({
 	repo = "core",
 	version = version,
 	revision = "2",
+	-- Without LTO: with it libmpdec++ no longer exports the inline functions
+	-- of its classes (76 symbols it had before).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "Package for correctly-rounded arbitrary precision decimal floating point arithmetic",
 	website = "https://www.bytereef.org/mpdecimal/index.html",
