@@ -1,0 +1,4 @@
+538	main/kde/kcoreaddons	main/kde/kcoreaddons/kcoreaddons.pkg.lua	6.33.0	main.kde.kcoreaddons/6.33.0-3/kcoreaddons-6.33.0-3-linux-amd64.complete	
+543	main/kde/kwidgetsaddons	main/kde/kwidgetsaddons/kwidgetsaddons.pkg.lua	6.33.0	main.kde.kwidgetsaddons/6.33.0-3/kwidgetsaddons-6.33.0-3-linux-amd64.complete	
+553	main/kde/kjobwidgets	main/kde/kjobwidgets/kjobwidgets.pkg.lua	6.33.0	main.kde.kjobwidgets/6.33.0-3/kjobwidgets-6.33.0-3-linux-amd64.complete	main/kde/kcoreaddons main/kde/kwidgetsaddons
+593	main/kde/kxmlgui	main/kde/kxmlgui/kxmlgui.pkg.lua	6.33.0	main.kde.kxmlgui/6.33.0-3/kxmlgui-6.33.0-3-linux-amd64.complete	main/kde/kcoreaddons main/kde/kwidgetsaddons
