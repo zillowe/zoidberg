@@ -260,7 +260,7 @@ dependencies({
 	test = {
 		required = {
 			-- the Vorbis elements of upstream's RTP test
-			"zoi:@main/gst-plugins-base",
+			"zoi:@main/gstreamer/gst-plugins-base",
 			-- upstream's unit tests' display (Arch Linux's checkdepends)
 			"zoi:@main/xorg/xvfb",
 		},

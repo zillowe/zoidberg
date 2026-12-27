@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 local sha512 =
 	"2068396658d43f0b1a52f96d6ffc6836271cc39e0fad89ce21980445be04da2792e2191bfc49130b2c6f640c7592010594dce1d5928c9eaa7e3290cc3e4f81d8"
 
--- H.265 decoder, for @main/libheif and @main/gst-plugins-bad. The encoder
+-- H.265 decoder, for @main/libheif and @main/gstreamer/gst-plugins-bad. The encoder
 -- and its program enc265 (Arch Linux builds them from the git tag) are not
 -- built: upstream leaves them out of its release tarballs, and nothing uses
 -- them. dec265 has its SDL display (core/sdl2-compat, optional

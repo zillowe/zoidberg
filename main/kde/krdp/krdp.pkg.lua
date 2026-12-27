@@ -162,7 +162,7 @@ dependencies({
 				required = {
 					"zoi:@main/kde/krdp",
 					-- Its CMake package looks for it.
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},
