@@ -359,10 +359,14 @@ fix	146	extra/torbrowser-launcher/torbrowser-launcher.pkg.lua
 fix	171	main/python/into-dbus-python/into-dbus-python.pkg.lua
 fix	172	main/python/justbytes/justbytes.pkg.lua
 fix	183	core/glib2/glib2.pkg.lua
+fix	190	core/networkmanager/networkmanager.pkg.lua
+fix	190	core/networkmanager/patches/0002-tests-link-without-lto.patch
 fix	198	core/sudo/sudo.pkg.lua
 fix	20	core/linux/tools/tools.pkg.lua
 fix	200	core/tar/tar.pkg.lua
 fix	203	extra/b4/b4.pkg.lua
+fix	212	main/gnome/gnome-software/gnome-software.pkg.lua
+fix	212	main/gnome/gnome-software/patches/0001-gs-plugin-Clear-pending-signals-after-shutdown.patch
 fix	224	main/python/dbus-python-client-gen/dbus-python-client-gen.pkg.lua
 fix	23	core/multipath-tools/multipath-tools.pkg.lua
 fix	231	extra/stratis-cli/stratis-cli.pkg.lua
