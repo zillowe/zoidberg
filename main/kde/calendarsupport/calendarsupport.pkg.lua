@@ -100,6 +100,8 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
+					-- xmllint, for testextensivedisplaystring.
+					"zoi:@core/libxml2",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@main/kde/akonadi-calendar:dev",
