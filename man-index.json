@@ -6907,7 +6907,7 @@
       }
     },
     "@core/krb5": {
-      "version": "1.22.4-2",
+      "version": "1.22.4-3",
       "subs": {
         "": [
           ".k5identity.5",
@@ -44370,6 +44370,12 @@
         "main": []
       }
     },
+    "@main/gnome/decibels": {
+      "version": "49.6.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gnome/gcr": {
       "version": "3.41.2-1",
       "subs": {
@@ -44448,6 +44454,23 @@
         ]
       }
     },
+    "@main/gnome/gnome-calculator": {
+      "version": "51.1-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "gcalccmd.1",
+          "gnome-calculator.1"
+        ]
+      }
+    },
+    "@main/gnome/gnome-characters": {
+      "version": "51.0-2",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gnome/gnome-color-manager": {
       "version": "3.36.2-2",
       "subs": {
@@ -44491,11 +44514,28 @@
         ]
       }
     },
+    "@main/gnome/gnome-maps": {
+      "version": "51.3-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gnome/gnome-menus": {
       "version": "3.38.1-1",
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/gnome/gnome-online-accounts": {
+      "version": "3.58.1-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "libgoa": [],
+        "main": [
+          "goa-daemon.8"
+        ]
       }
     },
     "@main/gnome/gnome-remote-desktop": {
@@ -44555,6 +44595,12 @@
     },
     "@main/gnome/gnome-user-share": {
       "version": "48.3-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gnome/gnome-weather": {
+      "version": "50.0-1",
       "subs": {
         "": []
       }
@@ -45024,6 +45070,13 @@
         "": []
       }
     },
+    "@main/gnome/yelp": {
+      "version": "49.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/gnome/yelp-tools": {
       "version": "42.1-1",
       "subs": {
@@ -45041,6 +45094,14 @@
       "subs": {
         "": [
           "zenity.1"
+        ]
+      }
+    },
+    "@main/gnuplot": {
+      "version": "6.0.6-1",
+      "subs": {
+        "": [
+          "gnuplot.1"
         ]
       }
     },
@@ -45321,6 +45382,12 @@
         "": []
       }
     },
+    "@main/gst-plugin-msdk": {
+      "version": "1.28.10-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gst-plugin-qsv": {
       "version": "1.28.10-1",
       "subs": {
@@ -45361,6 +45428,12 @@
     },
     "@main/gst-plugins-ugly": {
       "version": "1.28.10-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gst-python": {
+      "version": "1.28.10-1",
       "subs": {
         "": []
       }
@@ -46122,6 +46195,12 @@
         "main": []
       }
     },
+    "@main/kde/breeze-gtk": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/breeze-icons": {
       "version": "6.33.0-1",
       "subs": {
@@ -46593,6 +46672,13 @@
         "main": []
       }
     },
+    "@main/kde/kidentitymanagement": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kidletime": {
       "version": "6.33.0-1",
       "subs": {
@@ -46797,6 +46883,13 @@
     },
     "@main/kde/kpeople": {
       "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kpimtextedit": {
+      "version": "26.12.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -47026,6 +47119,13 @@
         "main": []
       }
     },
+    "@main/kde/kwin": {
+      "version": "6.8.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kwindowsystem": {
       "version": "6.33.0-1",
       "subs": {
@@ -47073,7 +47173,21 @@
         "main": []
       }
     },
+    "@main/kde/libkcddb": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/libkdcraw": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/libkdegames": {
       "version": "26.12.0-1",
       "subs": {
         "dev": [],
@@ -47333,6 +47447,13 @@
     },
     "@main/kde/pulseaudio-qt": {
       "version": "1.9.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/purpose": {
+      "version": "6.33.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -47984,7 +48105,7 @@
       }
     },
     "@main/libappimage": {
-      "version": "1.0.4.5-1",
+      "version": "1.0.4.5-2",
       "subs": {
         "dev": [],
         "main": []
@@ -48484,6 +48605,17 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/libgphoto2": {
+      "version": "2.5.33-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "libgphoto2.3",
+          "libgphoto2_port.3"
+        ]
       }
     },
     "@main/libgsf": {
@@ -50202,6 +50334,21 @@
         ]
       }
     },
+    "@main/malcontent": {
+      "version": "0.14.0-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "libmalcontent": [],
+        "main": [
+          "malcontent-client.8",
+          "malcontent-timer-extension-agent.8",
+          "malcontent-timerd.8",
+          "malcontent-webd.8"
+        ],
+        "ui": []
+      }
+    },
     "@main/mariadb": {
       "version": "13.1.2-3",
       "subs": {
@@ -51075,6 +51222,13 @@
         "gnome": [
           "nm-settings-libreswan.5"
         ],
+        "main": []
+      }
+    },
+    "@main/networkmanager-openconnect": {
+      "version": "1.2.10-1",
+      "subs": {
+        "gnome": [],
         "main": []
       }
     },

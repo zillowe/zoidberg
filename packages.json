@@ -73087,7 +73087,7 @@
       "repo_type": "official",
       "version": "0.4.72",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Graph based image processing framework",
       "scope": "system",
       "scopes": [
@@ -73853,6 +73853,7 @@
               "zoi:@core/libtiff:dev",
               "zoi:@core/libunwind",
               "zoi:@core/libwebp:dev",
+              "zoi:@core/libxslt",
               "zoi:@core/meson",
               "zoi:@core/ninja",
               "zoi:@core/openjpeg2:dev",
@@ -77368,6 +77369,7 @@
           {
             "type": "source",
             "packages": [
+              "zoi:@core/ffmpeg",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/glib2",
@@ -78717,6 +78719,7 @@
               "zoi:@core/pkgconf",
               "zoi:@core/python",
               "zoi:@main/appstream",
+              "zoi:@main/cairo:dev",
               "zoi:@main/desktop-file-utils",
               "zoi:@main/glycin:dev",
               "zoi:@main/gnome/blueprint-compiler",
@@ -83706,6 +83709,7 @@
               "zoi:@main/gst-plugins-base:dev",
               "zoi:@main/gstreamer:dev",
               "zoi:@main/libportal:dev",
+              "zoi:@main/libportal:gtk4",
               "zoi:@main/pango:dev"
             ]
           }
@@ -87361,6 +87365,9 @@
           }
         ],
         "test": [
+          "zoi:@main/gst-plugins-bad",
+          "zoi:@main/gst-plugins-base",
+          "zoi:@main/gst-plugins-good",
           "zoi:@main/xorg/xvfb"
         ]
       },
@@ -94247,6 +94254,7 @@
               "zoi:@core/cmake",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
+              "zoi:@core/libxml2",
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
               "zoi:@main/kde/akonadi-calendar:dev",
@@ -123836,7 +123844,7 @@
       "repo_type": "official",
       "version": "1.0.4.5",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Reference implementation of the AppImage specification",
       "scope": "system",
       "scopes": [
@@ -153666,6 +153674,7 @@
               "zoi:@core/make",
               "zoi:@core/pkgconf",
               "zoi:@core/python",
+              "zoi:@core/xorg/libxcb:dev",
               "zoi:@main/kde/qt5-base:dev",
               "zoi:@main/kde/qt5-declarative:dev",
               "zoi:@main/kde/qt5-svg:dev",
