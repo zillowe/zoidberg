@@ -43003,6 +43003,38 @@
         "": []
       }
     },
+    "@main/firewalld": {
+      "version": "2.5.2-3",
+      "subs": {
+        "applet": [
+          "firewall-applet.1"
+        ],
+        "config": [
+          "firewall-config.1"
+        ],
+        "main": [
+          "firewall-cmd.1",
+          "firewall-offline-cmd.1",
+          "firewalld.1",
+          "firewalld.conf.5",
+          "firewalld.dbus.5",
+          "firewalld.direct.5",
+          "firewalld.helper.5",
+          "firewalld.icmptype.5",
+          "firewalld.ipset.5",
+          "firewalld.policies.5",
+          "firewalld.policy-set-gateway.5",
+          "firewalld.policy-sets.5",
+          "firewalld.policy.5",
+          "firewalld.richlanguage.5",
+          "firewalld.service.5",
+          "firewalld.zone.5",
+          "firewalld.zones.5"
+        ],
+        "python": [],
+        "test": []
+      }
+    },
     "@main/fish": {
       "version": "4.9.3-1",
       "subs": {
