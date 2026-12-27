@@ -258,9 +258,18 @@ function test(a)
 			site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 			export PYTHONPATH="$site"
 			python3 -c 'import seobject, sepolgen, sepolicy'
-			"$ROOT/usr/bin/semanage" --help | grep -q fcontext
-			printf 'type=AVC msg=audit(1.1:1): avc:  denied  { read } for  pid=1 comm="x" name="y" scontext=system_u:system_r:zoi_t:s0 tcontext=system_u:object_r:etc_t:s0 tclass=file permissive=0\n' |
-				"$ROOT/usr/bin/audit2allow" | grep -F 'allow zoi_t etc_t:file read;'
+			# Their first line has python3 -EsI, which ignores PYTHONPATH.
+			python3 "$ROOT/usr/bin/semanage" --help | grep fcontext
+			# audit2allow needs a policy, and a build root has none loaded.
+			w="$(mktemp -d)"
+			printf '%s\n' 'class file' 'sid kernel' 'class file { read }' \
+				'type etc_t;' 'type zoi_t;' 'role system_r;' 'role system_r types zoi_t;' \
+				'allow zoi_t zoi_t:file read;' 'user system_u roles system_r;' \
+				'sid kernel system_u:system_r:zoi_t' > "$w/policy.conf"
+			checkpolicy -o "$w/policy" "$w/policy.conf"
+			printf 'type=AVC msg=audit(1.1:1): avc:  denied  { read } for  pid=1 comm="x" name="y" scontext=system_u:system_r:zoi_t tcontext=system_u:object_r:etc_t tclass=file permissive=0\n' |
+				python3 "$ROOT/usr/bin/audit2allow" -p "$w/policy" | grep -F 'allow zoi_t etc_t:file read;'
+			rm -r "$w"
 		]],
 		restorecond = [[
 			test -x "$ROOT/usr/bin/restorecond"
