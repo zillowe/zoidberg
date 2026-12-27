@@ -629,6 +629,8 @@ function build()
 		flags="$(printf '%s' "$flags" | sed 's/-g /-g1 /; s/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2/')"
 		export ARCH_FLAGS="$flags" CFLAGS="$flags" CXXFLAGS="$flags"
 
+		# Zoi sets BUILD_TYPE; configure takes it for LibreOffice's own and stops.
+		unset BUILD_TYPE
 		./autogen.sh \
 			--with-extra-buildid="$VER-$REV" \
 			--with-vendor="Zillowe Foundation" \
