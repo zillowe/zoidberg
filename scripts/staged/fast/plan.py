@@ -469,6 +469,15 @@ def clean_or_exit():
         sys.exit("the work tree has changes: commit them first")
 
 
+def refuse_replacing(there, allowed):
+    """Stops when builds would upload over an archive that is published under
+    the same version and revision: the index and those who installed it know
+    that one by its hash."""
+    there = sorted(set(there) - set(allowed))
+    if there:
+        sys.exit(f"published already under this revision, raise it (or pass --replace): {', '.join(there)}")
+
+
 def build(args):
     clean_or_exit()
     head = git("rev-parse", "HEAD")
@@ -540,6 +549,7 @@ def build(args):
             say(f"  {ref}: {len(by)} job(s) install it, such as {sorted(by)[0]}")
         if not args.allow_unpublished:
             sys.exit("finish those first, or pass --allow-unpublished (Zoi then takes their last published build)")
+    refuse_replacing((j["ref"] for j in jobs if j["full"] in published.get(package_id(j["pkg"]), ())), args.replace)
     # What the trial built is the same on main as in its stage: not in jobs.
     todo = [j["n"] for j in jobs]
     choose_runners(jobs, needs, Durations(args.durations))
@@ -753,6 +763,11 @@ def repair(args):
         sys.exit("everything is published: the plan is done")
     if not todo:
         sys.exit("nothing to build now")
+    # A build of this plan that ran may have uploaded a part before it failed.
+    new = [n for n in todo if n not in state_of]
+    with concurrent.futures.ThreadPoolExecutor(12) as pool:
+        there = [jobs[n]["ref"] for n, found in zip(new, pool.map(lambda n: exactly_published(jobs[n]["pkg"]), new)) if found]
+    refuse_replacing(there, args.replace)
     choose_runners(jobs, needs, Durations(args.durations))
     message = (
         f"CI: Plan {len(todo)} repaired and blocked builds [planned-build] [rebuild] [abi-break]\n\n"
@@ -835,6 +850,7 @@ def main():
         c.set_defaults(run=run)
         c.add_argument("--cache", default=cache)
         c.add_argument("--durations", default=HERE / "durations.json")
+        c.add_argument("--replace", action="append", default=[], metavar="REPO/NAME", help="build this one although its version and revision are published")
         if name == "build":
             c.add_argument("--staged", required=True)
             c.add_argument("--skip", default="", help="numbers of staged commits to leave out")
