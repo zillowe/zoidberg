@@ -43494,7 +43494,7 @@
       }
     },
     "@main/gegl": {
-      "version": "0.4.72-1",
+      "version": "0.4.72-2",
       "subs": {
         "dev": [],
         "docs": [],
@@ -44408,6 +44408,17 @@
         "main": []
       }
     },
+    "@main/gnome/glade": {
+      "version": "3.40.0-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "glade-previewer.1",
+          "glade.1"
+        ]
+      }
+    },
     "@main/gnome/glibmm-2.4": {
       "version": "2.66.10-1",
       "subs": {
@@ -44467,6 +44478,12 @@
     },
     "@main/gnome/gnome-characters": {
       "version": "51.0-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gnome/gnome-clocks": {
+      "version": "51.0-1",
       "subs": {
         "": []
       }
@@ -44818,6 +44835,14 @@
         "main": []
       }
     },
+    "@main/gnome/libhandy": {
+      "version": "1.8.3-3",
+      "subs": {
+        "dev": [],
+        "glade": [],
+        "main": []
+      }
+    },
     "@main/gnome/libmanette": {
       "version": "0.2.13-1",
       "subs": {
@@ -44938,6 +44963,39 @@
         "": [
           "mm-common-get.1",
           "mm-common-prepare.1"
+        ]
+      }
+    },
+    "@main/gnome/msgraph": {
+      "version": "0.3.5-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
+    "@main/gnome/mutter": {
+      "version": "51.2-2",
+      "subs": {
+        "dev": [],
+        "devkit": [],
+        "docs": [],
+        "main": [
+          "gdctl.1",
+          "gnome-service-client.1",
+          "mutter.1"
+        ]
+      }
+    },
+    "@main/gnome/nautilus": {
+      "version": "51.2-2",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "libnautilus-extension": [],
+        "main": [
+          "nautilus-autorun-software.1",
+          "nautilus.1"
         ]
       }
     },
@@ -45367,6 +45425,15 @@
         "main": [],
         "sniffer": [
           "gssdp-device-sniffer.1"
+        ]
+      }
+    },
+    "@main/gst-editing-services": {
+      "version": "1.28.10-2",
+      "subs": {
+        "dev": [],
+        "main": [
+          "ges-launch-1.0.1"
         ]
       }
     },
@@ -46155,6 +46222,13 @@
         "main": []
       }
     },
+    "@main/kde/audiocd-kio": {
+      "version": "26.12.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/aurorae": {
       "version": "6.8.4-1",
       "subs": {
@@ -46330,6 +46404,12 @@
     },
     "@main/kde/kactivitymanagerd": {
       "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/kamera": {
+      "version": "26.12.0-1",
       "subs": {
         "": []
       }
@@ -46719,6 +46799,13 @@
         "": []
       }
     },
+    "@main/kde/kio-extras": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kio-fuse": {
       "version": "5.1.1-1",
       "subs": {
@@ -46787,6 +46874,12 @@
         "main": []
       }
     },
+    "@main/kde/kmahjongg": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/kmailtransport": {
       "version": "26.12.0-1",
       "subs": {
@@ -46812,6 +46905,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/kmines": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/kmouth": {
@@ -46850,6 +46949,12 @@
         "main": []
       }
     },
+    "@main/kde/konsole": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/kontactinterface": {
       "version": "26.12.0-1",
       "subs": {
@@ -46879,6 +46984,14 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/kpat": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": [
+          "kpat.6"
+        ]
       }
     },
     "@main/kde/kpeople": {
@@ -46930,6 +47043,13 @@
         "main": []
       }
     },
+    "@main/kde/kpublictransport": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kquickcharts": {
       "version": "6.33.0-1",
       "subs": {
@@ -46946,6 +47066,13 @@
     },
     "@main/kde/krdc": {
       "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/krdp": {
+      "version": "6.8.4-1",
       "subs": {
         "dev": [],
         "main": []
@@ -47037,6 +47164,13 @@
         "main": []
       }
     },
+    "@main/kde/ktexteditor": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/ktexttemplate": {
       "version": "6.33.0-1",
       "subs": {
@@ -47062,6 +47196,13 @@
       "version": "26.12.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/kde/kunifiedpush": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/kde/kunitconversion": {
@@ -47278,10 +47419,28 @@
         "main": []
       }
     },
+    "@main/kde/marble": {
+      "version": "26.12.0-1",
+      "subs": {
+        "behaim": [],
+        "common": [],
+        "dev": [],
+        "main": [],
+        "maps": [],
+        "qt": []
+      }
+    },
     "@main/kde/milou": {
       "version": "6.8.4-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/kde/mimetreeparser": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/kde/modemmanager-qt": {
@@ -47382,7 +47541,31 @@
         "": []
       }
     },
+    "@main/kde/plasma-keyboard": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/plasma-nano": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma-nm": {
+      "version": "6.8.4-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma-pa": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma-systemmonitor": {
       "version": "6.8.4-1",
       "subs": {
         "": []
@@ -47402,6 +47585,12 @@
     },
     "@main/kde/plasma-wayland-protocols": {
       "version": "1.23.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma-welcome": {
+      "version": "6.8.4-1",
       "subs": {
         "": []
       }
@@ -47436,6 +47625,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/print-manager": {
+      "version": "6.8.4-2",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/prison": {
@@ -47894,6 +48089,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/vicinae": {
+      "version": "0.31.2-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kissfft": {
@@ -53378,6 +53579,12 @@
     },
     "@main/python/pyqt-builder": {
       "version": "1.21.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/pyqt5": {
+      "version": "5.15.11-1",
       "subs": {
         "": []
       }
