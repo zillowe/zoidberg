@@ -15,11 +15,11 @@ local sha512 = "887eb44e45ecff556f14518870806bd352ff2657c5c3225e4ca8861aa5407b4e
 -- D-Bus service, which on ZoiOS is Zoi's daemon zoid (core/zoi): the
 -- PackageKit daemon, its backends and plugins are not shipped. The whole
 -- tree is built with the dummy backend and everything not part of the
--- library or the command-line clients is dropped; PackageKit's GStreamer,
+-- library or the command-line client is dropped; PackageKit's GStreamer,
 -- GTK and cron helpers are off.
 --   main:  the library and its typelib
 --   dev:   headers, .so link, pkg-config file, GIR and vapi
---   tools: the command-line clients: pkgcli, and the older pkcon and pkmon
+--   tools: the command-line client, pkgcli
 
 metadata({
 	name = "libpackagekit-glib",
@@ -45,7 +45,7 @@ metadata({
 	sub_bins = {
 		main = {},
 		dev = {},
-		tools = { "pkcon", "pkgcli", "pkmon" },
+		tools = { "pkgcli" },
 	},
 	sub_provides = {
 		main = { "libpackagekit-glib2.so" },
@@ -79,8 +79,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					-- The manual pages.
-					"zoi:@core/docbook-xml",
+					-- The manual page.
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
@@ -141,9 +140,7 @@ local dev_files = {
 	"usr/share/vala",
 }
 local tool_files = {
-	"usr/bin/pkcon",
 	"usr/bin/pkgcli",
-	"usr/bin/pkmon",
 	"usr/share/locale",
 	"usr/share/man/man1",
 }
@@ -162,7 +159,6 @@ function build()
 			"-Dgtk_module=false",
 			"-Dcron=false",
 			"-Dpython_backend=false",
-			"-Dlegacy_tools=true",
 			"-Dman_pages=true",
 			"-Dgtk_doc=false",
 		})
@@ -201,15 +197,11 @@ function test(args)
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion packagekit-glib2)" = "$VER"
 			ls "$ROOT"/usr/share/vala/vapi/packagekit-glib2.vapi >/dev/null
 		]],
-		-- Both clients print their version without the D-Bus service.
+		-- It prints its version without the D-Bus service.
 		tools = [[
 			export LD_LIBRARY_PATH="$PWD/build/lib"
-			"$ROOT/usr/bin/pkcon" --version | grep -qF "$VER"
 			"$ROOT/usr/bin/pkgcli" --version | grep -qF "$VER"
-			test -x "$ROOT/usr/bin/pkmon"
-			for page in pkcon pkgcli pkmon; do
-				ls "$ROOT/usr/share/man/man1/$page.1"* >/dev/null
-			done
+			ls "$ROOT"/usr/share/man/man1/pkgcli.1* >/dev/null
 			test ! -e "$ROOT/usr/lib/packagekitd"
 		]],
 	}
