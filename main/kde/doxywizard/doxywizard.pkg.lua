@@ -23,6 +23,12 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Qt-based GUI front end for Doxygen",
+	title = "Doxywizard",
+	long_description = "Sets up Doxygen, which makes documentation from the comments in source code, step by step or option by option, and runs it.",
+	screenshots = {
+		{ url = "https://raw.githubusercontent.com/doxygen/doxygen/Release_" .. (version:gsub("%.", "_")) .. "/doc/doxywizard_expert.png", caption = "Every option of Doxygen" },
+	},
+	categories = { "develop" },
 	website = "https://www.doxygen.nl/",
 	git = "https://github.com/doxygen/doxygen",
 	license = "GPL-2.0-or-later",

@@ -59,7 +59,7 @@ profiles:
     boot_menu: hidden
     bootloader: grub
     packages:
-      - "@main/parlex-desktop:plasma"
+      - "@main/parlex/desktop:plasma"
     # Shown by the graphical installer, when the live system has them.
     screenshots:
       - image: /usr/share/zoios-installer/screenshots/plasma-desktop.webp
@@ -96,7 +96,7 @@ profiles:
     boot_menu: hidden
     bootloader: grub
     packages:
-      - "@main/parlex-desktop:gnome"
+      - "@main/parlex/desktop:gnome"
     # Shown by the graphical installer, when the live system has them.
     screenshots:
       - image: /usr/share/zoios-installer/screenshots/gnome-activities.webp
@@ -182,27 +182,27 @@ features:
 
 # Firmware: everything, or what the machine's devices need.
 firmware:
-  all: ["@core/linux-firmware"]
+  all: ["@core/linux/firmware"]
   # PCI vendor IDs (from /sys/bus/pci/devices/*/vendor).
   pci_vendors:
-    "0x8086": ["@core/linux-firmware:intel"]
-    "0x1002": ["@core/linux-firmware:amdgpu", "@core/linux-firmware:radeon"]
-    "0x1022": ["@core/linux-firmware:amd"]
-    "0x10de": ["@core/linux-firmware:nvidia"]
-    "0x10ec": ["@core/linux-firmware:realtek"]
-    "0x168c": ["@core/linux-firmware:atheros"]
-    "0x17cb": ["@core/linux-firmware:qcom"]
-    "0x14e4": ["@core/linux-firmware:broadcom"]
-    "0x14c3": ["@core/linux-firmware:mediatek"]
-    "0x11ab": ["@core/linux-firmware:marvell"]
-    "0x1b4b": ["@core/linux-firmware:marvell"]
-    "0x15b3": ["@core/linux-firmware:mellanox"]
-    "0x1077": ["@core/linux-firmware:qlogic"]
-    "0x1013": ["@core/linux-firmware:cirrus"]
-    "0x104c": ["@core/linux-firmware:ti"]
+    "0x8086": ["@core/linux/firmware:intel"]
+    "0x1002": ["@core/linux/firmware:amdgpu", "@core/linux/firmware:radeon"]
+    "0x1022": ["@core/linux/firmware:amd"]
+    "0x10de": ["@core/linux/firmware:nvidia"]
+    "0x10ec": ["@core/linux/firmware:realtek"]
+    "0x168c": ["@core/linux/firmware:atheros"]
+    "0x17cb": ["@core/linux/firmware:qcom"]
+    "0x14e4": ["@core/linux/firmware:broadcom"]
+    "0x14c3": ["@core/linux/firmware:mediatek"]
+    "0x11ab": ["@core/linux/firmware:marvell"]
+    "0x1b4b": ["@core/linux/firmware:marvell"]
+    "0x15b3": ["@core/linux/firmware:mellanox"]
+    "0x1077": ["@core/linux/firmware:qlogic"]
+    "0x1013": ["@core/linux/firmware:cirrus"]
+    "0x104c": ["@core/linux/firmware:ti"]
   # CPU vendors (vendor_id in /proc/cpuinfo): microcode.
   cpu_vendors:
-    AuthenticAMD: ["@core/linux-firmware:amd_ucode"]
+    AuthenticAMD: ["@core/linux/firmware:amd_ucode"]
     GenuineIntel: ["@core/intel-ucode"]
 
 defaults:

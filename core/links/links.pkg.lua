@@ -21,6 +21,8 @@ metadata({
 	revision = "4",
 	debug = { sub_package = true },
 	description = "A text WWW browser, similar to Lynx",
+	long_description = "A small and fast web browser for the terminal, with menus, tables, frames and downloads. Its graphical variant also shows images and fonts.",
+	categories = { "internet" },
 	website = "https://links.twibright.com/",
 	license = "GPL-2.0-or-later",
 	maintainer = {

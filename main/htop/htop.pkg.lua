@@ -10,6 +10,11 @@ metadata({
 	revision = "2",
 	debug = { sub_package = true },
 	description = "Interactive process viewer",
+	long_description = "Shows the running processes and the use of the processor and memory. Processes can be searched, filtered, sorted, shown as a tree and stopped with the keyboard or mouse.",
+	screenshots = {
+		{ url = "https://raw.githubusercontent.com/htop-dev/htop/" .. version .. "/docs/images/screenshot.png", caption = "The list of processes" },
+	},
+	categories = { "system" },
 	website = "https://htop.dev/",
 	git = "https://github.com/htop-dev/htop",
 	license = "GPL-2.0-or-later",

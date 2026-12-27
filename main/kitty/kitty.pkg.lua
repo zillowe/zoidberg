@@ -37,6 +37,11 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Modern, hackable, featureful, OpenGL-based terminal emulator",
+	long_description = "A fast terminal that draws with the graphics card. It has tabs and tiled windows, shows images, supports ligatures and Unicode, and can be controlled from scripts, also over SSH.",
+	screenshots = {
+		{ url = "https://raw.githubusercontent.com/kovidgoyal/kitty/v" .. version .. "/docs/screenshots/screenshot.png", caption = "Several windows in one tab" },
+	},
+	categories = { "utilities", "develop" },
 	website = "https://sw.kovidgoyal.net/kitty/",
 	git = "https://github.com/kovidgoyal/kitty",
 	license = "GPL-3.0-only",

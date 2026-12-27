@@ -28,6 +28,11 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Configuration Tool for Fcitx5",
+	long_description = "Chooses the input methods and keyboard layouts of Fcitx 5, for typing Chinese, Japanese, Korean and other languages, and changes its keys and add-ons.",
+	screenshots = {
+		{ url = "https://fcitx-im.org/images/7/7d/Configtool_QWidgets_UI.png", caption = "Choosing input methods" },
+	},
+	categories = { "system", "utilities" },
 	website = "https://fcitx-im.org/",
 	git = "https://github.com/fcitx/fcitx5-configtool",
 	license = "GPL-2.0-or-later AND LGPL-2.1-or-later",

@@ -31,8 +31,8 @@ local sha256 = "2af06b09d5d573488f0eaa07d33ba4de074cd3ac9efbd26546f9c7c7039088e6
 local pack = "Oracle_VirtualBox_Extension_Pack-" .. version .. ".vbox-extpack"
 
 metadata({
-	name = "virtualbox-ext-oracle",
-	repo = "extra",
+	name = "ext-oracle",
+	repo = "extra/virtualbox",
 	version = version,
 	revision = "1",
 	-- Oracle's binaries, byte for byte: the manifest lists their digests.
@@ -52,6 +52,7 @@ metadata({
 		name = "Oracle",
 		website = "https://www.virtualbox.org/",
 	},
+	replaces = { "@extra/virtualbox-ext-oracle<=7.2.24" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
