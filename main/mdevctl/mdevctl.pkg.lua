@@ -127,7 +127,8 @@ function test()
 		[[
 		export CARGO_HOME="$PWD/cargo-home"
 		(cd "mdevctl-$VER" && cargo test --frozen --release)
-		"$ROOT/usr/bin/mdevctl" --version | grep -qF "$VER"
+		# It first checks that its directories exist: here, the staged ones.
+		MDEVCTL_ENV_ROOT="$ROOT" "$ROOT/usr/bin/mdevctl" --version | grep -qF "$VER"
 		test "$(readlink "$ROOT/usr/bin/lsmdev")" = mdevctl
 		grep -q '/usr/bin/mdevctl start-parent-mdevs' "$ROOT/usr/lib/udev/rules.d/60-mdevctl.rules"
 		test -s "$ROOT/usr/share/man/man8/mdevctl.8"
