@@ -390,6 +390,9 @@ local gnome_live = {
 	"zoi:@main/geoclue",
 	"zoi:@main/fonts/adwaita-fonts",
 	"zoi:@main/fonts/cantarell-fonts",
+	-- GTK's window frames for programs that draw none themselves (SDL, mpv):
+	-- Mutter draws none for them.
+	"zoi:@main/libdecor:gtk",
 	-- The VPN plug-ins' GNOME settings.
 	"zoi:@core/networkmanager/fortisslvpn:gnome",
 	"zoi:@core/networkmanager/l2tp:gnome",
