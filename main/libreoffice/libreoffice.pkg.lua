@@ -893,12 +893,16 @@ function test(args)
 			profile="-env:UserInstallation=file://$w/profile"
 			printf 'Hello from LibreOffice\n' > "$w/t.txt"
 			printf 'a,b\n1,2\n3,4\n' > "$w/t.csv"
+			cat > "$w/t.fodp" <<'X'
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" office:version="1.3" office:mimetype="application/vnd.oasis.opendocument.presentation"><office:body><office:presentation><draw:page draw:name="one"/></office:presentation></office:body></office:document>
+X
 			cd "$w"
 			"$lo/soffice" "$profile" --headless --convert-to odt t.txt
 			"$lo/soffice" "$profile" --headless --convert-to pdf t.odt
 			"$lo/soffice" "$profile" --headless --convert-to ods t.csv
 			"$lo/soffice" "$profile" --headless --convert-to xlsx t.ods
-			"$lo/soffice" "$profile" --headless --convert-to odp t.odt
+			"$lo/soffice" "$profile" --headless --convert-to odp t.fodp
 			test -s t.odt && test -s t.ods && test -s t.xlsx && test -s t.odp
 			head -c 5 t.pdf | grep -q '%PDF-'
 			unzip -p t.ods content.xml | grep -q '<table:table-cell'
