@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[virt-manager]
+source = "github"
+github = "virt-manager/virt-manager"
+use_max_tag = true
+prefix = "v"
