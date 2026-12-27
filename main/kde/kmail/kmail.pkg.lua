@@ -274,7 +274,7 @@ function test(args)
 			rm -rf "$HOME" "$XDG_RUNTIME_DIR" && mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
 			# The Akonadi tests against a private MariaDB or PostgreSQL server
 			# are left out (those servers are not build dependencies).
-			dbus-run-session -- ctest --test-dir build --output-on-failure -j"$(nproc)" -E 'akonadi-(sqlite-tagselectdialog|sqlite-kmcommands|sqlite-unifiedmailboxmanager|mysql-unifiedmailboxmanager|(mysql|sqlite)-kmcomposerwin|(mysql|sqlite)-kmcommands|(mysql|sqlite)-archivemailwidget)test|akonadi-(mysql|pgsql)-'
+			dbus-run-session -- ctest --test-dir build --output-on-failure --timeout 120 -j"$(nproc)" -E 'akonadi-(sqlite-tagselectdialog|sqlite-kmcommands|sqlite-unifiedmailboxmanager|mysql-unifiedmailboxmanager|(mysql|sqlite)-kmcomposerwin|(mysql|sqlite)-kmcommands|(mysql|sqlite)-archivemailwidget)test|akonadi-(mysql|pgsql)-'
 			# The staged files.
 			test -e "$ROOT/usr/lib/libkmailprivate.so.6"
 			test -e "$ROOT/usr/lib/libmailfilteragentprivate.so.6"

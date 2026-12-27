@@ -257,7 +257,7 @@ function test(args)
 			rm -rf "$HOME" && mkdir -p "$HOME"
 			# The Akonadi tests against a private MariaDB or PostgreSQL server
 			# are left out (those servers are not build dependencies).
-			dbus-run-session -- ctest --test-dir build --output-on-failure -j"$(nproc)" -E '(testresourcetask|akonadi-mysql-icalcategoriestotagsmigrationtest|akonadi-mysql-pop3test|akonadi-mysql-synctest|akonadi-sqlite-icalcategoriestotagsmigrationtest|akonadi-sqlite-pop3test|akonadi-sqlite-synctest|schedulertest|testaddcollectiontask|testadditemtask|testchangecollectiontask|testchangeitemtask|testexpungecollectiontask|testmoveitemstask|testretrievecollectionmetadatatask|testretrievecollectionstask|testretrieveitemstask|testretrieveitemtask|testsessionpool)|akonadi-(mysql|pgsql)-'
+			dbus-run-session -- ctest --test-dir build --output-on-failure --timeout 120 -j"$(nproc)" -E '(testresourcetask|akonadi-mysql-icalcategoriestotagsmigrationtest|akonadi-mysql-pop3test|akonadi-mysql-synctest|akonadi-sqlite-icalcategoriestotagsmigrationtest|akonadi-sqlite-pop3test|akonadi-sqlite-synctest|schedulertest|testaddcollectiontask|testadditemtask|testchangecollectiontask|testchangeitemtask|testexpungecollectiontask|testmoveitemstask|testretrievecollectionmetadatatask|testretrievecollectionstask|testretrieveitemstask|testretrieveitemtask|testsessionpool)|akonadi-(mysql|pgsql)-'
 			# The staged files.
 			test -e "$ROOT/usr/lib/libakonadi-filestore.so.6"
 			test -e "$ROOT/usr/lib/libakonadi-singlefileresource-widget.so.6"

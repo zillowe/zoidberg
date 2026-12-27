@@ -217,7 +217,7 @@ function test(args)
 			rm -rf "$HOME" "$XDG_RUNTIME_DIR" && mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
 			# The Akonadi tests against a private MariaDB or PostgreSQL server
 			# are left out (those servers are not build dependencies).
-			dbus-run-session -- ctest --test-dir build --output-on-failure -j"$(nproc)" -E 'reparentingmodel|akonadi-(mysql|sqlite)-koeventpopupmenutest|akonadi-(mysql|pgsql)-'
+			dbus-run-session -- ctest --test-dir build --output-on-failure --timeout 120 -j"$(nproc)" -E 'reparentingmodel|akonadi-(mysql|sqlite)-koeventpopupmenutest|akonadi-(mysql|pgsql)-'
 			# The staged files.
 			test -e "$ROOT/usr/lib/libkorganizer_core.so.6"
 			test -e "$ROOT/usr/lib/libkorganizer_interfaces.so.6"

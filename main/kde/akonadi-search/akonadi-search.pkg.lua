@@ -247,7 +247,7 @@ function test(args)
 			rm -rf "$HOME" && mkdir -p "$HOME"
 			# The Akonadi tests against a private MariaDB or PostgreSQL server
 			# are left out (those servers are not build dependencies).
-			dbus-run-session -- ctest --test-dir build --output-on-failure -j"$(nproc)" -E '(queryparser|searchplugin|akonadi-mysql-(scheduler|collectionindexingjob))test|akonadi-(mysql|pgsql)-'
+			dbus-run-session -- ctest --test-dir build --output-on-failure --timeout 120 -j"$(nproc)" -E '(queryparser|searchplugin|akonadi-mysql-(scheduler|collectionindexingjob))test|akonadi-(mysql|pgsql)-'
 			# The staged files.
 			test -e "$ROOT/usr/lib/libKPim6AkonadiSearchCore.so.6.9"
 			test -e "$ROOT/usr/lib/libKPim6AkonadiSearchDebug.so.6.9"
