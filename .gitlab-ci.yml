@@ -478,7 +478,7 @@ generate-child:
         '      # The post-quantum key (ML-DSA-87+Ed448, zillowe-main-pq) has its own passphrase.' \
         '      if [ -n "$ZOI_PQ_SIGNING_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$ZOI_PQ_SIGNING_KEY" | base32 -d > "$ZOI_KEY_DIR/key-pq.pgp"); fi' \
         '      # The key that signs kernel live patches, given to that one recipe below.' \
-        '      if [ -n "$LIVEPATCH_SIGNING_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$LIVEPATCH_SIGNING_KEY" | base32 -d > "$ZOI_KEY_DIR/livepatch.key"); fi' \
+        '      if [ -n "$LIVEPATCH_SIGNING_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$LIVEPATCH_SIGNING_KEY" | base32 -d 2>/dev/null > "$ZOI_KEY_DIR/livepatch.key") || rm -f "$ZOI_KEY_DIR/livepatch.key"; fi' \
         '      unset GPG_PRIVATE_KEY ZOI_PQ_SIGNING_KEY LIVEPATCH_SIGNING_KEY' \
         '      if [ -n "$ZOI_PQ_SIGNING_PASSWORD" ]; then export ZOI_PQ_SIGNING_PASSWORD=$(echo "$ZOI_PQ_SIGNING_PASSWORD" | base32 -d); fi' \
         '      if [ -n "$GPG_PASSWORD" ]; then export GPG_PASSWORD=$(echo "$GPG_PASSWORD" | base32 -d); fi' \
@@ -514,7 +514,7 @@ generate-child:
         '      CI_SCRIPTS=$(mktemp -d)' \
         '      # Kernels only take live patches signed with their built-in key under' \
         '      # Secure Boot: never publish unsigned ones.' \
-        '      SECRET_ARG=""; if [ "${PKG_FILE#./}" = core/linux/livepatch/livepatch.pkg.lua ]; then LIVEPATCH_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/livepatch.key"; if [ ! -s "$LIVEPATCH_KEY_FILE" ]; then echo "LIVEPATCH_SIGNING_KEY is not set"; exit 1; fi; SECRET_ARG="--secret livepatch.key=$LIVEPATCH_KEY_FILE"; fi' \
+        '      SECRET_ARG=""; if [ "${PKG_FILE#./}" = core/linux/livepatch/livepatch.pkg.lua ]; then LIVEPATCH_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/livepatch.key"; git show "$CI_COMMIT_SHA:scripts/livepatch-key.sh" > "$CI_SCRIPTS/livepatch-key.sh" || exit 1; sh "$CI_SCRIPTS/livepatch-key.sh" "$LIVEPATCH_KEY_FILE" core/linux/livepatch/files/livepatch.pem || exit $?; SECRET_ARG="--secret livepatch.key=$LIVEPATCH_KEY_FILE"; fi' \
         '      # Packages not rebuilt yet still ship libtool .la files naming ones their' \
         '      # dependencies no longer have, which stops libtool. Without any in the' \
         '      # sysroot it links the libraries themselves, as on Arch Linux.' \
