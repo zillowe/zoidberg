@@ -145,7 +145,12 @@ function build()
 			--qmake=/usr/bin/qmake6 \
 			--api-dir /usr/share/qt6/qsci/api/python \
 			--pep484-pyi
-		make -C build -j"$(nproc)"
+		# Its warnings are more than a CI log takes.
+		make -C build -j"$(nproc)" > make.log 2>&1 || {
+			grep -n -m 40 -A 6 ' error: \|^make.*\*\*\*\|Killed' make.log
+			tail -n 60 make.log
+			exit 1
+		}
 	]],
 		{ SRC = src }
 	)
