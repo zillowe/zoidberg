@@ -57343,7 +57343,7 @@
     "@core/zoi": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.40.0",
+      "version": "1.40.1",
       "epoch": 0,
       "revision": "1",
       "description": "Advanced Package Manager & Environment Orchestrator",
@@ -94602,9 +94602,11 @@
           {
             "type": "source",
             "packages": [
+              "zoi:@core/bison",
               "zoi:@core/cmake",
               "zoi:@core/expat",
               "zoi:@core/ffmpeg:dev",
+              "zoi:@core/flex",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/glib2:devel",
@@ -94870,6 +94872,7 @@
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/ninja",
+              "zoi:@core/patch",
               "zoi:@core/pkgconf",
               "zoi:@main/kde/baloo-widgets:dev",
               "zoi:@main/kde/baloo:dev",
@@ -113070,7 +113073,8 @@
               "zoi:@main/kde/qt6-tools:dev",
               "zoi:@main/kde/threadweaver:dev",
               "zoi:@main/libspectre:dev",
-              "zoi:@main/poppler:dev"
+              "zoi:@main/poppler:dev",
+              "zoi:@main/poppler:qt6"
             ]
           }
         ],
@@ -115572,6 +115576,7 @@
               "zoi:@main/kde/ki18n:dev",
               "zoi:@main/kde/libkscreen:dev",
               "zoi:@main/kde/kpackage:dev",
+              "zoi:@main/kde/plasma-desktop",
               "zoi:@main/kde/plasma-workspace:dev",
               "zoi:@main/kde/qt6-base:dev",
               "zoi:@main/kde/qt6-declarative:dev",
