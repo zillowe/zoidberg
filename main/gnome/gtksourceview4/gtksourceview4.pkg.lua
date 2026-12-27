@@ -185,7 +185,8 @@ function test(args)
 		-- Upstream's test suite (Arch Linux's check()); then the staged
 		-- library: languages are found and guessed from file names in the
 		-- staged language specs, a buffer gets the C language, and the
-		-- style schemes load.
+		-- style schemes load. The Python 2 language matches *.py too and
+		-- wins without a content type; *.pyi is Python 3's alone.
 		main = [[
 			dbus-run-session xvfb-run -a -s '-nolisten local' \
 				meson test -C build --print-errorlogs
@@ -202,7 +203,7 @@ int main(int argc, char **argv) {
 	gtk_source_language_manager_set_search_path(lm, (char **)lpath);
 	GtkSourceLanguage *c = gtk_source_language_manager_get_language(lm, "c");
 	if (c == NULL) return 1;
-	GtkSourceLanguage *py = gtk_source_language_manager_guess_language(lm, "zoi.py", NULL);
+	GtkSourceLanguage *py = gtk_source_language_manager_guess_language(lm, "zoi.pyi", NULL);
 	if (py == NULL || strcmp(gtk_source_language_get_id(py), "python3") != 0) return 2;
 	GtkSourceBuffer *b = gtk_source_buffer_new_with_language(c);
 	gtk_text_buffer_set_text(GTK_TEXT_BUFFER(b), "int main(void) { return 0; }", -1);
