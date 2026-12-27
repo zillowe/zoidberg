@@ -1,5 +1,5 @@
 # Upstream releases (git tags, as v6.8.4).
-[kde-plasma-desktop]
+[plasma-desktop]
 source = "git"
 git = "https://invent.kde.org/plasma/plasma-desktop.git"
 include_regex = 'v6\.\d+\.\d+'

@@ -32,8 +32,8 @@ local licenses = {
 -- Its tests are not built, as Arch Linux; the staged files are checked.
 
 metadata({
-	name = "plasma-vault",
-	repo = "main/kde",
+	name = "vault",
+	repo = "main/kde/plasma",
 	version = version,
 	revision = "2",
 	debug = { sub_package = true },
@@ -50,6 +50,7 @@ metadata({
 		name = "The KDE Community",
 		website = "https://kde.org/",
 	},
+	replaces = { "@main/kde/plasma-vault<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

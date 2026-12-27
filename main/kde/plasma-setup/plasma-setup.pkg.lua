@@ -33,7 +33,7 @@ local licenses = {
 -- installs a systemd unit (plasma-setup.service), a system user and
 -- tmpfiles entries, and polkit rules for its KAuth helper; the image
 -- decides whether to enable the unit for a first boot. The keyboard page
--- uses the keyboard settings module's QML from @main/kde/plasma-desktop.
+-- uses the keyboard settings module's QML from @main/kde/plasma/desktop.
 -- Upstream's tests are not built (Fedora builds without them); test()
 -- checks the staged files.
 
@@ -102,7 +102,7 @@ dependencies({
 					"zoi:@main/kde/libkscreen:dev",
 					"zoi:@main/kde/kpackage:dev",
 					-- CMake requires the QML module of its keyboard settings.
-					"zoi:@main/kde/plasma-desktop",
+					"zoi:@main/kde/plasma/desktop",
 					"zoi:@main/kde/plasma/workspace:dev",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
@@ -125,7 +125,7 @@ dependencies({
 			"zoi:@main/kde/kirigami",
 			"zoi:@main/kde/kpackage",
 			"zoi:@main/kde/libkscreen",
-			"zoi:@main/kde/plasma-desktop",
+			"zoi:@main/kde/plasma/desktop",
 			"zoi:@main/kde/plasma/workspace",
 			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/qt6/declarative",

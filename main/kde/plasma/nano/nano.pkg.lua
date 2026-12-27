@@ -25,12 +25,12 @@ local licenses = {
 -- Plasma Nano, a minimal Plasma shell package for embedded devices, as
 -- Arch Linux builds it: the org.kde.plasma.nano shell and its private QML
 -- plugin (the full-screen overlay and startup feedback). Plasma Bigscreen
--- (@main/kde/plasma-bigscreen) builds on it. It has no tests; the staged
+-- (@main/kde/plasma/bigscreen) builds on it. It has no tests; the staged
 -- files are checked.
 
 metadata({
-	name = "plasma-nano",
-	repo = "main/kde",
+	name = "nano",
+	repo = "main/kde/plasma",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -47,6 +47,7 @@ metadata({
 		name = "The KDE Community",
 		website = "https://kde.org/",
 	},
+	replaces = { "@main/kde/plasma-nano<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

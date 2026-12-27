@@ -46,8 +46,8 @@ local licenses = {
 -- so test() checks the staged files instead.
 
 metadata({
-	name = "plasma-login-manager",
-	repo = "main/kde",
+	name = "login-manager",
+	repo = "main/kde/plasma",
 	version = version,
 	revision = "2",
 	debug = { sub_package = true },
@@ -65,6 +65,7 @@ metadata({
 		website = "https://kde.org/",
 	},
 	bins = { "plasma-login-wallpaper", "plasmalogin", "startplasma-login-wayland" },
+	replaces = { "@main/kde/plasma-login-manager<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -162,6 +163,14 @@ dependencies({
 			"zoi:@main/kde/qt6/declarative",
 		},
 	},
+})
+
+-- A restart would end the sessions of everybody logged in.
+service({
+	units = {
+		systemd = { "plasmalogin.service" },
+	},
+	restart = false,
 })
 
 local src = "plasma-login-manager-" .. version

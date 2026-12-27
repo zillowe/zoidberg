@@ -34,8 +34,8 @@ local licenses = {
 -- tests are not built, as Arch Linux; the staged files are checked.
 
 metadata({
-	name = "plasma-pa",
-	repo = "main/kde",
+	name = "pa",
+	repo = "main/kde/plasma",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -52,6 +52,7 @@ metadata({
 		name = "The KDE Community",
 		website = "https://kde.org/",
 	},
+	replaces = { "@main/kde/plasma-pa<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

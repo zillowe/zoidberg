@@ -31,7 +31,7 @@ local licenses = {
 
 -- Plasma Bigscreen, the Plasma shell for TVs, as Arch Linux builds it: the
 -- Wayland session (plasma-bigscreen-wayland, on KWin), the shell and its
--- containments on Plasma Nano (@main/kde/plasma-nano), the settings
+-- containments on Plasma Nano (@main/kde/plasma/nano), the settings
 -- application and modules, the web app viewer (Qt WebEngine), the input
 -- handler for TV remotes over HDMI-CEC (@main/libcec) and game controllers
 -- (SDL3), with the uinput udev rule giving the seat's user access
@@ -168,9 +168,9 @@ dependencies({
 			"zoi:@main/kde/libplasma",
 			"zoi:@main/kde/milou",
 			"zoi:@main/kde/plasma/activities",
-			"zoi:@main/kde/plasma-nano",
-			"zoi:@main/kde/plasma-nm",
-			"zoi:@main/kde/plasma-pa",
+			"zoi:@main/kde/plasma/nano",
+			"zoi:@main/kde/plasma/nm",
+			"zoi:@main/kde/plasma/pa",
 			"zoi:@main/kde/plasma/workspace",
 			"zoi:@main/kde/plasma5support",
 			"zoi:@main/kde/powerdevil",

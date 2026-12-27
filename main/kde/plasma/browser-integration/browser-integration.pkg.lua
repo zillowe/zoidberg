@@ -31,8 +31,8 @@ local licenses = {
 -- the staged files are checked.
 
 metadata({
-	name = "plasma-browser-integration",
-	repo = "main/kde",
+	name = "browser-integration",
+	repo = "main/kde/plasma",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -50,6 +50,7 @@ metadata({
 		website = "https://kde.org/",
 	},
 	bins = { "plasma-browser-integration-host" },
+	replaces = { "@main/kde/plasma-browser-integration<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

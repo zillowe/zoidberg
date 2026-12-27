@@ -41,8 +41,8 @@ local licenses = {
 -- built, as Arch Linux; the staged files are checked.
 
 metadata({
-	name = "plasma-nm",
-	repo = "main/kde",
+	name = "nm",
+	repo = "main/kde/plasma",
 	version = version,
 	revision = "2",
 	debug = { sub_package = true },
@@ -59,6 +59,7 @@ metadata({
 		name = "The KDE Community",
 		website = "https://kde.org/",
 	},
+	replaces = { "@main/kde/plasma-nm<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

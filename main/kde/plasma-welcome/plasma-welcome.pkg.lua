@@ -140,7 +140,7 @@ dependencies({
 			"zoi:@main/kde/kuserfeedback",
 			"zoi:@main/kde/kwindowsystem",
 			"zoi:@main/kde/libplasma",
-			"zoi:@main/kde/plasma-nm",
+			"zoi:@main/kde/plasma/nm",
 			"zoi:@main/kde/plasma5support",
 			"zoi:@main/kde/qt6/5compat",
 			"zoi:@main/kde/qt6/base",

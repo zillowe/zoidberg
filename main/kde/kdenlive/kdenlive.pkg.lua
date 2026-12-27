@@ -205,7 +205,7 @@ dependencies({
 			"zoi:@main/dvgrab: DV capture from FireWire camcorders",
 			"zoi:@main/kde/kimageformats: dds, xcf, exr, psd and more image formats",
 			"zoi:@main/kde/qt6/imageformats: tiff, webp and more image formats",
-			"zoi:@main/kde/plasma-desktop: theme configuration",
+			"zoi:@main/kde/plasma/desktop: theme configuration",
 			"zoi:@main/vosk-api:python: speech to text (VOSK engine)",
 		},
 	},

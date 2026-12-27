@@ -46,8 +46,8 @@ local licenses = {
 -- so test() checks the staged files instead.
 
 metadata({
-	name = "plasma-desktop",
-	repo = "main/kde",
+	name = "desktop",
+	repo = "main/kde/plasma",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -73,6 +73,7 @@ metadata({
 		"tastenbrett",
 	},
 	provides = { "libkglobalaccelmodel.so" },
+	replaces = { "@main/kde/plasma-desktop<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -271,8 +272,8 @@ dependencies({
 			"zoi:@main/kde/kaccounts-integration: OpenDesktop integration plugin",
 			"zoi:@main/kde/kscreen: screen management",
 			"zoi:@main/kde/libaccounts-qt: OpenDesktop integration plugin",
-			"zoi:@main/kde/plasma-nm: network manager applet",
-			"zoi:@main/kde/plasma-pa: audio volume applet",
+			"zoi:@main/kde/plasma/nm: network manager applet",
+			"zoi:@main/kde/plasma/pa: audio volume applet",
 		},
 	},
 })
