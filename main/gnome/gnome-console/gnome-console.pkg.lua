@@ -134,8 +134,10 @@ end
 function test()
 	-- Upstream's tests, as Arch Linux's check(). Mutter and the tests read
 	-- the system's schemas, which an install hook compiles; hooks do not run
-	-- here.
+	-- here. Nor does the one that makes the locales: gtk_test_init() sets
+	-- en_US.UTF-8.
 	sh.run([[
+		localedef -i en_US -f UTF-8 en_US.UTF-8
 		glib-compile-schemas /usr/share/glib-2.0/schemas
 		export XDG_RUNTIME_DIR="$PWD/runtime-dir"
 		mkdir -p -m 700 "$XDG_RUNTIME_DIR"
