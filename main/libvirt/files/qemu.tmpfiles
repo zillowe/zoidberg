@@ -1,0 +1,15 @@
+# libvirt: QEMU's state, which its unprivileged user writes.
+d /var/lib/libvirt/qemu 0751 qemu qemu -
+d /var/lib/libvirt/qemu/checkpoint 0751 qemu qemu -
+d /var/lib/libvirt/qemu/dump 0751 qemu qemu -
+d /var/lib/libvirt/qemu/nvram 0751 qemu qemu -
+d /var/lib/libvirt/qemu/ram 0751 qemu qemu -
+d /var/lib/libvirt/qemu/save 0751 qemu qemu -
+d /var/lib/libvirt/qemu/snapshot 0751 qemu qemu -
+d /var/lib/libvirt/qemu/varstore 0751 qemu qemu -
+d /var/lib/libvirt/swtpm 0711 root root -
+d /var/cache/libvirt/qemu 0750 root root -
+d /var/log/libvirt/qemu 0700 root root -
+d /var/log/swtpm 0755 root root -
+d /var/log/swtpm/libvirt 0755 root root -
+d /var/log/swtpm/libvirt/qemu 0730 tss tss -
