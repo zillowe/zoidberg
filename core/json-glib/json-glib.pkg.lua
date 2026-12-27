@@ -19,7 +19,7 @@ metadata({
 	name = "json-glib",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "JSON library built on GLib",
 	website = "https://gnome.pages.gitlab.gnome.org/json-glib/",
@@ -150,7 +150,8 @@ function package(args)
 		files.keep({ "usr/share/doc" })
 	end
 
-	zlicense(src .. "/COPYING")
+	-- COPYING is a link to this file.
+	zlicense(src .. "/LICENSES/LGPL-2.1-or-later.txt")
 end
 
 function test(args)
