@@ -25,7 +25,7 @@ metadata({
 	name = "libpackagekit-glib",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "GLib library for accessing PackageKit",
 	website = "https://www.freedesktop.org/software/PackageKit/",
