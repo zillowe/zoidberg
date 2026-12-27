@@ -173,7 +173,7 @@ function test()
 	sh.run(
 		[[
 		test -x "$ROOT/usr/bin/elisa"
-		readelf -d "$ROOT/usr/bin/elisa" | grep -q 'libDragonMediaBackend'
+		readelf -d "$ROOT/usr/lib/elisa/libelisaLib.so.0" | grep -q 'libDragonMediaBackend'
 		test -f "$ROOT/usr/share/applications/org.kde.elisa.desktop"
 	]],
 		{ VER = version }

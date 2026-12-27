@@ -158,7 +158,7 @@ function test()
 	-- The staged files, and what the program and its parts link.
 	sh.run([[
 		test -x "$ROOT/usr/bin/kompare"
-		readelf -d "$ROOT/usr/bin/kompare" | grep -q 'libkompareinterface.so.6'
+		readelf -d "$ROOT/usr/bin/kompare" | grep -q 'libkomparedialogpages.so.6'
 		test -e "$ROOT/usr/lib/libkompareinterface.so.6"
 		test -e "$ROOT/usr/lib/libkomparedialogpages.so.6"
 		test -f "$ROOT/usr/lib/qt6/plugins/kf6/parts/komparepart.so"
