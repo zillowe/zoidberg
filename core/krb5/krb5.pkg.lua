@@ -18,6 +18,12 @@ metadata({
 	repo = "core",
 	version = version,
 	revision = "4",
+	-- No link-time optimisation: upstream's ASN.1 encoding test crashes
+	-- with it.
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "The Kerberos network authentication system",
 	website = "https://web.mit.edu/kerberos/",
