@@ -18334,7 +18334,7 @@
       }
     },
     "@core/networkmanager": {
-      "version": "1.58.1-5",
+      "version": "1.58.1-6",
       "subs": {
         "docs": [],
         "libs": [],
@@ -41496,7 +41496,7 @@
       }
     },
     "@core/zoi": {
-      "version": "1.40.0-1",
+      "version": "1.40.1-2",
       "subs": {
         "distro-check": [
           "distro-check.1"
@@ -41511,6 +41511,9 @@
           "zoi-lua.5",
           "zoi-rs.3",
           "zoi.1"
+        ],
+        "media-writer": [
+          "zoios-media-writer.1"
         ],
         "software-center": [
           "zoi-software-center.1"
@@ -42513,6 +42516,27 @@
         ]
       }
     },
+    "@main/coin-or/cbc": {
+      "version": "2.10.13-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/coin-or/cgl": {
+      "version": "0.60.10-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/coin-or/clp": {
+      "version": "1.17.11-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/coin-or/coinutils": {
       "version": "2.11.13-2",
       "subs": {
@@ -43451,7 +43475,7 @@
       }
     },
     "@main/firefox": {
-      "version": "162.0.1-4",
+      "version": "162.0.1-5",
       "subs": {
         "": []
       }
@@ -45166,7 +45190,7 @@
       }
     },
     "@main/gnome/gnome-software": {
-      "version": "51.1-1",
+      "version": "51.1-2",
       "subs": {
         "dev": [],
         "docs": [],
@@ -46085,6 +46109,17 @@
         "": []
       }
     },
+    "@main/gstreamer/gst-plugins-bad": {
+      "version": "1.28.10-6",
+      "subs": {
+        "dev": [],
+        "gtk": [],
+        "libs": [],
+        "main": [],
+        "onnx": [],
+        "opencv": []
+      }
+    },
     "@main/gstreamer/gst-plugins-base": {
       "version": "1.28.10-4",
       "subs": {
@@ -46095,6 +46130,15 @@
           "gst-play-1.0.1"
         ],
         "main": []
+      }
+    },
+    "@main/gstreamer/gst-plugins-good": {
+      "version": "1.28.10-3",
+      "subs": {
+        "gtk": [],
+        "main": [],
+        "qml6": [],
+        "qmlgl": []
       }
     },
     "@main/gstreamer/gst-plugins-ugly": {
@@ -46824,6 +46868,20 @@
         "main": []
       }
     },
+    "@main/kde/akonadi/mime": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/akonadi/search": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/akregator": {
       "version": "26.12.0-1",
       "subs": {
@@ -47535,10 +47593,35 @@
       }
     },
     "@main/kde/kio": {
-      "version": "6.33.0-1",
+      "version": "6.33.0-2",
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/kio/admin": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/kio/extras": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kio/fuse": {
+      "version": "5.1.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/kio/gdrive": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/kirigami": {
@@ -48389,6 +48472,44 @@
         "main": []
       }
     },
+    "@main/kde/plasma/activities": {
+      "version": "6.8.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/plasma/activities-stats": {
+      "version": "6.8.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/plasma/disks": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma/firewall": {
+      "version": "6.8.4-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma/integration": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma/thunderbolt": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/plasma/wayland-protocols": {
       "version": "1.23.0-1",
       "subs": {
@@ -48589,6 +48710,13 @@
         "main": []
       }
     },
+    "@main/kde/qt6/graphs": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt6/imageformats": {
       "version": "6.12.1-1",
       "subs": {
@@ -48601,6 +48729,13 @@
         "": []
       }
     },
+    "@main/kde/qt6/location": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt6/networkauth": {
       "version": "6.12.1-1",
       "subs": {
@@ -48609,6 +48744,13 @@
       }
     },
     "@main/kde/qt6/positioning": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/quick3d": {
       "version": "6.12.1-1",
       "subs": {
         "dev": [],
@@ -48655,6 +48797,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/qt6/translations": {
+      "version": "6.12.1-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/qt6/wayland": {
@@ -52720,6 +52868,16 @@
         "": []
       }
     },
+    "@main/parlex/desktop": {
+      "version": "2026.12-3",
+      "subs": {
+        "gnome": [],
+        "gnome-live": [],
+        "main": [],
+        "plasma": [],
+        "plasma-live": []
+      }
+    },
     "@main/parlex/grub-theme": {
       "version": "2026.12-1",
       "subs": {
@@ -55270,6 +55428,16 @@
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/spice/gtk": {
+      "version": "0.43-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "spice-client.1"
+        ]
       }
     },
     "@main/spice/protocol": {
