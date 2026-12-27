@@ -196,7 +196,8 @@ function test(args)
 		dev = [[
 			test -f "$ROOT/usr/include/KCddb6/kcddb/categories.h"
 			test -f "$ROOT/usr/lib/cmake/KCddb6/KCddb6Config.cmake"
-			grep -q "$VER" "$ROOT/usr/lib/cmake/KCddb6/KCddb6ConfigVersion.cmake"
+			# Upstream gives the library its own version: 5.1.0.
+			grep -q '5\.1\.0' "$ROOT/usr/lib/cmake/KCddb6/KCddb6ConfigVersion.cmake"
 			test -L "$ROOT/usr/lib/libKCddb6.so"
 		]],
 	}
