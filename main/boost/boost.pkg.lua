@@ -28,7 +28,7 @@ metadata({
 	name = "boost",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Free peer-reviewed portable C++ source libraries",
 	website = "https://www.boost.org/",
@@ -138,6 +138,7 @@ dependencies({
 					"zoi:@core/openmpi",
 					"zoi:@core/openmpi:dev",
 					"zoi:@core/patch",
+					"zoi:@core/patchelf",
 					"zoi:@core/python",
 					"zoi:@core/xz",
 					"zoi:@core/zlib",
@@ -250,6 +251,8 @@ function package(args)
 			touch "$site/__init__.py"
 			python3 -m compileall -q -o 0 -o 1 -o 2 -s "$ROOT" -p / "$site"
 			cp "$fake"/lib/boost-python*/mpi.so "$site/mpi.so"
+			# b2 leaves its build directories in the module's run path.
+			patchelf --remove-rpath "$site/mpi.so"
 		]])
 	elseif sub == "dev" then
 		sh.run(fake_env .. [[
@@ -283,6 +286,7 @@ function test(args)
 			readelf -d "$ROOT/usr/lib/libboost_locale.so.$VER" | grep -q 'libicuuc'
 			readelf -d "$ROOT/usr/lib/libboost_iostreams.so.$VER" | grep -q 'libzstd'
 			ls "$ROOT"/usr/lib/python3.*/site-packages/boost/mpi.so >/dev/null
+			if readelf -d "$ROOT"/usr/lib/python3.*/site-packages/boost/mpi.so "$ROOT"/usr/lib/*.so.* | grep -E 'R(UN)?PATH.*zoi-build'; then exit 1; fi
 			test ! -e "$ROOT/usr/lib/libboost_filesystem.so"
 			test ! -e "$ROOT/usr/include"
 		]],
