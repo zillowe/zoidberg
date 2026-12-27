@@ -26,6 +26,10 @@ metadata({
 	repo = "main/kde",
 	version = version,
 	revision = "3",
+	build_flags = { platforms = { linux = {
+		cflags = { append = "-flto=auto -ffat-lto-objects" },
+		ldflags = { append = "-flto=auto" },
+	} } },
 	debug = { sub_package = true },
 	description = "Widgets for tracking KJob instances",
 	website = "https://develop.kde.org/products/frameworks/",
@@ -173,10 +177,22 @@ function test(args)
 		main = [[
 			test -e "$ROOT/usr/lib/libKF6JobWidgets.so.6"
 			readelf -d "$ROOT/usr/lib/libKF6JobWidgets.so.6" | grep -q 'libQt6Core\.so\.6'
-			# The Python module.
+			grep -q -- '-flto=auto -ffat-lto-objects' build/build.ninja
+			# The Python module loads and works with
+			# the installed KCoreAddons module.
 			py="$(ls "$ROOT"/usr/lib/python3*/site-packages/KJobWidgets.*.so)"
 			readelf -d "$py" | grep -q 'libKF6JobWidgets\.so\.6'
 			readelf -d "$py" | grep -q 'libpyside6\.abi3\.so'
+			PYTHONPATH="${py%/*}" LD_LIBRARY_PATH="$ROOT/usr/lib" QT_QPA_PLATFORM=offscreen python -c '
+from PySide6.QtWidgets import QApplication
+from KCoreAddons import KJobUiDelegate
+from KJobWidgets import KDialogJobUiDelegate
+app = QApplication([])
+d = KDialogJobUiDelegate()
+assert isinstance(d, KJobUiDelegate)
+d.setAutoErrorHandlingEnabled(True)
+assert d.isAutoErrorHandlingEnabled()
+'
 			test ! -e "$ROOT/usr/include"
 		]],
 		dev = [[

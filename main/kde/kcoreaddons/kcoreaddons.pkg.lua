@@ -27,6 +27,10 @@ metadata({
 	repo = "main/kde",
 	version = version,
 	revision = "3",
+	build_flags = { platforms = { linux = {
+		cflags = { append = "-flto=auto -ffat-lto-objects" },
+		ldflags = { append = "-flto=auto" },
+	} } },
 	debug = { sub_package = true },
 	description = "Addons to QtCore",
 	website = "https://develop.kde.org/products/frameworks/",
@@ -189,10 +193,17 @@ function test(args)
 			test -e "$ROOT/usr/lib/libKF6CoreAddons.so.6"
 			readelf -d "$ROOT/usr/lib/libKF6CoreAddons.so.6" | grep -q 'libQt6Core\.so\.6'
 			test -f "$ROOT/usr/lib/qt6/qml/org/kde/coreaddons/qmldir"
-			# The Python module.
+			grep -q -- '-flto=auto -ffat-lto-objects' build/build.ninja
+			# The Python module loads and works.
 			py="$(ls "$ROOT"/usr/lib/python3*/site-packages/KCoreAddons.*.so)"
 			readelf -d "$py" | grep -q 'libKF6CoreAddons\.so\.6'
 			readelf -d "$py" | grep -q 'libpyside6\.abi3\.so'
+			PYTHONPATH="${py%/*}" LD_LIBRARY_PATH="$ROOT/usr/lib" QT_QPA_PLATFORM=offscreen python -c '
+from PySide6.QtCore import QLocale
+from KCoreAddons import KFormat
+size = KFormat(QLocale.c()).formatByteSize(1024.0)
+assert size == "1.0 KiB", size
+'
 			test ! -e "$ROOT/usr/include"
 		]],
 		dev = [[

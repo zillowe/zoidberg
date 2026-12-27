@@ -41,6 +41,10 @@ metadata({
 	repo = "main/kde",
 	version = version,
 	revision = "3",
+	build_flags = { platforms = { linux = {
+		cflags = { append = "-flto=auto -ffat-lto-objects" },
+		ldflags = { append = "-flto=auto" },
+	} } },
 	debug = { sub_package = true },
 	description = "User configurable main windows",
 	website = "https://develop.kde.org/products/frameworks/",
@@ -218,10 +222,20 @@ function test(args)
 			test -e "$ROOT/usr/lib/libKF6XmlGui.so.6"
 			readelf -d "$ROOT/usr/lib/libKF6XmlGui.so.6" | grep -q 'libKF6GlobalAccel'
 			test -f "$ROOT/usr/lib/qt6/plugins/designer/kxmlgui6widgets.so"
-			# The Python module.
+			grep -q -- '-flto=auto -ffat-lto-objects' build/build.ninja
+			# The Python module loads and works.
 			py="$(ls "$ROOT"/usr/lib/python3*/site-packages/KXmlGui.*.so)"
 			readelf -d "$py" | grep -q 'libKF6XmlGui\.so\.6'
 			readelf -d "$py" | grep -q 'libpyside6\.abi3\.so'
+			PYTHONPATH="${py%/*}" LD_LIBRARY_PATH="$ROOT/usr/lib" QT_QPA_PLATFORM=offscreen python -c '
+from PySide6.QtGui import QAction
+from PySide6.QtWidgets import QApplication
+from KXmlGui import KActionCollection
+app = QApplication([])
+actions = KActionCollection(app, "zoi")
+actions.addAction("quit", QAction("Quit", app))
+assert actions.count() == 1, actions.count()
+'
 			test ! -e "$ROOT/usr/lib/libKF6XmlGui.so"
 		]],
 		dev = [[
