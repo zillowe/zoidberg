@@ -115,6 +115,7 @@ dependencies({
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					-- The manual pages (rst2man).
 					"zoi:@core/python/docutils",
@@ -178,6 +179,17 @@ local mime_database = [[
 	test -s /usr/share/mime/mime.cache ||
 		PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
 ]]
+
+function prepare()
+	once.run("prepared", function()
+		-- Animated cursors (ANI) made the glycin loader warn about what
+		-- gdk-pixbuf's own ANI loader does, which fails upstream's tests.
+		sh.run(
+			[[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-glycin-Do-not-warn-about-a-changed-pixbuf.patch"]],
+			{ SRC = src }
+		)
+	end)
+end
 
 function build()
 	once.run("built", function()
