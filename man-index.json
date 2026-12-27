@@ -42957,6 +42957,12 @@
         "main": []
       }
     },
+    "@main/fcitx5-m17n": {
+      "version": "5.1.9-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/fcitx5-qt": {
       "version": "5.1.17-1",
       "subs": {
@@ -44995,6 +45001,17 @@
         "main": []
       }
     },
+    "@main/gnome/webkitgtk": {
+      "version": "2.54.5-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "gtk3": [],
+        "gtk3-dev": [],
+        "gtk3-docs": [],
+        "main": []
+      }
+    },
     "@main/gnome/xdg-desktop-portal-gnome": {
       "version": "51.0-1",
       "subs": {
@@ -45551,6 +45568,12 @@
         "": []
       }
     },
+    "@main/ibus-m17n": {
+      "version": "1.4.42-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/ibus-table": {
       "version": "1.19.1-1",
       "subs": {
@@ -45577,6 +45600,12 @@
         "wubi-haifeng": [],
         "wubi-jidian": [],
         "yong": []
+      }
+    },
+    "@main/ibus-typing-booster": {
+      "version": "2.31.6-1",
+      "subs": {
+        "": []
       }
     },
     "@main/iio-sensor-proxy": {
@@ -46053,6 +46082,12 @@
         "main": []
       }
     },
+    "@main/kde/aurorae": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/baloo": {
       "version": "6.33.0-1",
       "subs": {
@@ -46067,10 +46102,23 @@
         "main": []
       }
     },
+    "@main/kde/bluedevil": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/bluez-qt": {
       "version": "6.33.0-1",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/breeze": {
+      "version": "6.8.4-1",
+      "subs": {
+        "cursors": [],
         "main": []
       }
     },
@@ -46093,6 +46141,12 @@
         "": [
           "cmake-gui.1"
         ]
+      }
+    },
+    "@main/kde/colord-kde": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/cxx-rust-cssparser": {
@@ -46143,7 +46197,53 @@
         ]
       }
     },
+    "@main/kde/fcitx5-configtool": {
+      "version": "5.1.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/ffmpegthumbs": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/filelight": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/flatpak-kcm": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/frameworkintegration": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/grantleetheme": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kaccounts-integration": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/kaccounts-providers": {
       "version": "26.12.0-1",
       "subs": {
         "": []
@@ -46286,6 +46386,14 @@
         "main": []
       }
     },
+    "@main/kde/kde-cli-tools": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": [
+          "kdesu.1"
+        ]
+      }
+    },
     "@main/kde/kde-gtk-config": {
       "version": "6.8.4-1",
       "subs": {
@@ -46303,6 +46411,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/kdeconnect": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/kdecoration": {
@@ -46352,6 +46466,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/kdialog": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/kdiff3": {
@@ -46494,6 +46614,12 @@
         "main": []
       }
     },
+    "@main/kde/kinfocenter": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/kio": {
       "version": "6.33.0-1",
       "subs": {
@@ -46560,6 +46686,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/kjournald": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/kldap": {
@@ -46719,6 +46851,13 @@
         "main": []
       }
     },
+    "@main/kde/krdc": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/krfb": {
       "version": "26.12.0-1",
       "subs": {
@@ -46727,6 +46866,21 @@
     },
     "@main/kde/krunner": {
       "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/krusader": {
+      "version": "2.9.0-2",
+      "subs": {
+        "": [
+          "krusader.1"
+        ]
+      }
+    },
+    "@main/kde/kscreenlocker": {
+      "version": "6.8.4-2",
       "subs": {
         "dev": [],
         "main": []
@@ -46777,6 +46931,19 @@
         "main": []
       }
     },
+    "@main/kde/ksystemstats": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/ktextaddons": {
+      "version": "2.3.0-3",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/ktexttemplate": {
       "version": "6.33.0-1",
       "subs": {
@@ -46798,11 +46965,23 @@
         "main": []
       }
     },
+    "@main/kde/ktorrent": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/kunitconversion": {
       "version": "6.33.0-2",
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/kup": {
+      "version": "6.8.4-2",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/kuserfeedback": {
@@ -46823,6 +47002,12 @@
     },
     "@main/kde/kwallet-pam": {
       "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/kwalletmanager": {
+      "version": "26.12.0-1",
       "subs": {
         "": []
       }
@@ -46944,6 +47129,13 @@
         "main": []
       }
     },
+    "@main/kde/libksysguard": {
+      "version": "6.8.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/libktorrent": {
       "version": "26.12.0-1",
       "subs": {
@@ -46998,6 +47190,13 @@
         "": []
       }
     },
+    "@main/kde/oxygen": {
+      "version": "6.8.4-1",
+      "subs": {
+        "cursors": [],
+        "main": []
+      }
+    },
     "@main/kde/oxygen-icons": {
       "version": "6.33.0-1",
       "subs": {
@@ -47031,6 +47230,12 @@
         "main": []
       }
     },
+    "@main/kde/phonon-qt6-vlc": {
+      "version": "0.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/plasma-activities": {
       "version": "6.8.4-1",
       "subs": {
@@ -47045,6 +47250,18 @@
         "main": []
       }
     },
+    "@main/kde/plasma-disks": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma-firewall": {
+      "version": "6.8.4-2",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/plasma-integration": {
       "version": "6.8.4-1",
       "subs": {
@@ -47057,6 +47274,18 @@
         "": []
       }
     },
+    "@main/kde/plasma-thunderbolt": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma-vault": {
+      "version": "6.8.4-2",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/plasma-wayland-protocols": {
       "version": "1.23.0-1",
       "subs": {
@@ -47064,6 +47293,19 @@
       }
     },
     "@main/kde/plasma-workspace-wallpapers": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma5support": {
+      "version": "6.8.4-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/plymouth-kcm": {
       "version": "6.8.4-1",
       "subs": {
         "": []
@@ -47511,6 +47753,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/systemsettings": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/threadweaver": {
@@ -54558,6 +54806,99 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/vlc": {
+      "version": "3.0.24-2",
+      "subs": {
+        "cli": [
+          "vlc-wrapper.1",
+          "vlc.1"
+        ],
+        "dev": [],
+        "gui-ncurses": [],
+        "gui-qt": [],
+        "gui-skins2": [],
+        "libvlc": [],
+        "main": [],
+        "plugin-a52dec": [],
+        "plugin-aalib": [],
+        "plugin-alsa": [],
+        "plugin-aom": [],
+        "plugin-archive": [],
+        "plugin-aribb24": [],
+        "plugin-aribb25": [],
+        "plugin-ass": [],
+        "plugin-avahi": [],
+        "plugin-bluray": [],
+        "plugin-caca": [],
+        "plugin-cddb": [],
+        "plugin-chromecast": [],
+        "plugin-dav1d": [],
+        "plugin-dbus": [],
+        "plugin-dbus-screensaver": [],
+        "plugin-dca": [],
+        "plugin-dvb": [],
+        "plugin-dvd": [],
+        "plugin-faad2": [],
+        "plugin-ffmpeg": [],
+        "plugin-firewire": [],
+        "plugin-flac": [],
+        "plugin-fluidsynth": [],
+        "plugin-freetype": [],
+        "plugin-gme": [],
+        "plugin-gnutls": [],
+        "plugin-gstreamer": [],
+        "plugin-inflate": [],
+        "plugin-jack": [],
+        "plugin-journal": [],
+        "plugin-jpeg": [],
+        "plugin-kate": [],
+        "plugin-libsecret": [],
+        "plugin-lirc": [],
+        "plugin-live555": [],
+        "plugin-lua": [],
+        "plugin-mad": [],
+        "plugin-matroska": [],
+        "plugin-mdns": [],
+        "plugin-modplug": [],
+        "plugin-mpeg2": [],
+        "plugin-mpg123": [],
+        "plugin-mtp": [],
+        "plugin-musepack": [],
+        "plugin-nfs": [],
+        "plugin-notify": [],
+        "plugin-ogg": [],
+        "plugin-openapv": [],
+        "plugin-opus": [],
+        "plugin-png": [],
+        "plugin-pulse": [],
+        "plugin-qsv": [],
+        "plugin-samplerate": [],
+        "plugin-sdl": [],
+        "plugin-sftp": [],
+        "plugin-shout": [],
+        "plugin-smb": [],
+        "plugin-soxr": [],
+        "plugin-speex": [],
+        "plugin-srt": [],
+        "plugin-svg": [],
+        "plugin-tag": [],
+        "plugin-theora": [],
+        "plugin-twolame": [],
+        "plugin-udev": [],
+        "plugin-upnp": [],
+        "plugin-vorbis": [],
+        "plugin-vpx": [],
+        "plugin-x264": [],
+        "plugin-x265": [],
+        "plugin-xml": [],
+        "plugin-zvbi": [],
+        "plugins-all": [],
+        "plugins-base": [],
+        "plugins-extra": [],
+        "plugins-video-output": [],
+        "plugins-visualization": []
       }
     },
     "@main/voikko-fi": {
