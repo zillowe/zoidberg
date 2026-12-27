@@ -109,7 +109,7 @@ dependencies({
 					"zoi:@main/kde/kwindowsystem:dev",
 					"zoi:@main/kde/libplasma:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6/svg:dev",
 				},
 			},

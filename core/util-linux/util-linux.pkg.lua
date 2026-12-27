@@ -8,7 +8,7 @@ metadata({
 	name = "util-linux",
 	repo = "core",
 	version = version,
-	revision = "12",
+	revision = "13",
 	debug = { sub_package = true },
 	description = "Miscellaneous system utilities for Linux",
 	website = "https://github.com/util-linux/util-linux",
@@ -208,6 +208,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/libcap-ng",
 					"zoi:@core/libeconf",
+					"zoi:@core/libselinux",
 					"zoi:@core/libuser",
 					"zoi:@core/libutempter",
 					"zoi:@core/libxcrypt",
@@ -239,6 +240,7 @@ dependencies({
 					"zoi:@core/libcap-ng",
 					-- login, su, runuser, newgrp, ... (login.defs)
 					"zoi:@core/libeconf",
+					"zoi:@core/libselinux",
 					-- chfn, chsh
 					"zoi:@core/libuser",
 					-- script
@@ -256,6 +258,7 @@ dependencies({
 			libs = {
 				required = {
 					"zoi:@core/glibc",
+					"zoi:@core/libselinux",
 					"zoi:@core/sqlite",
 				},
 			},
@@ -266,6 +269,7 @@ dependencies({
 			python = {
 				required = {
 					"zoi:@core/glibc",
+					"zoi:@core/libselinux",
 					"zoi:@core/python",
 					"zoi:@core/util-linux:libs",
 				},
@@ -303,6 +307,7 @@ function build()
 				-Dncurses=disabled \
 				-Dncursesw=enabled \
 				-Deconf=enabled \
+				-Dselinux=enabled \
 				-Dcryptsetup=enabled \
 				-Dcryptsetup-dlopen=enabled \
 				-Dbuild-chfn-chsh=enabled \

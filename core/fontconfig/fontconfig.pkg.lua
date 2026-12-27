@@ -81,7 +81,7 @@ dependencies({
 				required = {
 					-- the manual pages and HTML documentation
 					"zoi:@core/docbook/sgml",
-					"zoi:@core/docbook-utils",
+					"zoi:@core/docbook/utils",
 					"zoi:@core/expat",
 					"zoi:@core/freetype2",
 					"zoi:@core/gcc",

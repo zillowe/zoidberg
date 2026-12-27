@@ -1,0 +1,129 @@
+Policies for the programs as their projects release them.
+
+Fedora patches OpenSSL, OpenSSH and BIND's unit; upstream's programs refuse
+what only those patches know, and then do not start at all:
+
+- OpenSSL has no rh-allow-sha1-signatures, and reports it as an error in
+  openssl.cnf. (SHA-1 signatures stay refused in TLS, by SignatureAlgorithms
+  and the security level.)
+- OpenSSH has no GSSAPI key exchange and no mlkem1024nistp384-sha384, and
+  its post-quantum signature is ssh-mldsa44-ed25519.
+- BIND's unit is named.service. sshd is restarted only if it accepts its
+  configuration, and libreswan not at all: it does not read the policy here,
+  and a restart ends its connections.
+
+--- a/python/policygenerators/bind.py
++++ b/python/policygenerators/bind.py
+@@ -13,7 +13,7 @@
+ class BindGenerator(ConfigGenerator):
+     CONFIG_NAME = 'bind'
+ 
+-    RELOAD_CMD = ('systemctl try-reload-or-restart bind.service 2>/dev/null '
++    RELOAD_CMD = ('systemctl try-reload-or-restart named.service 2>/dev/null '
+                   '|| :\n')
+ 
+     sign_not_map = {
+--- a/python/policygenerators/libreswan.py
++++ b/python/policygenerators/libreswan.py
+@@ -13,8 +13,6 @@
+ class LibreswanGenerator(ConfigGenerator):
+     CONFIG_NAME = 'libreswan'
+ 
+-    RELOAD_CMD = 'systemctl try-restart ipsec.service 2>/dev/null || :\n'
+-
+     group_map = {
+         'X448': '',
+         'X25519': 'dh31',
+--- a/python/policygenerators/openssh.py
++++ b/python/policygenerators/openssh.py
+@@ -77,9 +77,6 @@
+         ('KEM-ECDH', 'P256-MLKEM768', 'SHA2-256'): (
+             'mlkem768nistp256-sha256',
+         ),
+-        ('KEM-ECDH', 'P384-MLKEM1024', 'SHA2-384'): (
+-            'mlkem1024nistp384-sha384',
+-        ),
+     }
+ 
+     gx_map = {
+@@ -108,6 +105,7 @@
+         'ECDSA-SHA2-512': 'ecdsa-sha2-nistp521',
+         'EDDSA-ED25519': 'ssh-ed25519',
+         'EDDSA-ED25519-FIDO': 'sk-ssh-ed25519@openssh.com',
++        'MLDSA44-ED25519': 'ssh-mldsa44-ed25519',
+     }
+ 
+     sign_map_certs = {
+@@ -121,7 +119,7 @@
+         'ECDSA-SHA2-512': 'ecdsa-sha2-nistp521-cert-v01@openssh.com',
+         'EDDSA-ED25519': 'ssh-ed25519-cert-v01@openssh.com',
+         'EDDSA-ED25519-FIDO': 'sk-ssh-ed25519-cert-v01@openssh.com',
+-        'MLDSA44-ED25519': 'ssh-mldsa44-ed25519@openssh.com',
++        'MLDSA44-ED25519': 'ssh-mldsa44-ed25519-cert',
+     }
+ 
+     @classmethod
+@@ -181,11 +179,6 @@
+                     except KeyError:
+                         pass
+ 
+-        if gss_kxs:
+-            cfg += f'GSSAPIKexAlgorithms {",".join(gss_kxs)}\n'
+-        else:
+-            cfg += 'GSSAPIKeyExchange no\n'
+-
+         if kxs:
+             cfg += f'KexAlgorithms {",".join(kxs)}\n'
+ 
+@@ -271,7 +264,8 @@
+ 
+     # We need to restart here,
+     # since systemd needs to pick up new command line options
+-    RELOAD_CMD = 'systemctl try-restart sshd.service 2>/dev/null || :\n'
++    RELOAD_CMD = ('if sshd -t 2>/dev/null; then '
++                  'systemctl try-restart sshd.service 2>/dev/null; fi || :\n')
+ 
+     @classmethod
+     def generate_config(cls, unscoped_policy):
+--- a/python/policygenerators/openssl.py
++++ b/python/policygenerators/openssl.py
+@@ -8,14 +8,6 @@
+ 
+ from .configgenerator import ConfigGenerator
+ 
+-RH_SHA1_SECTION = '''
+-[openssl_init]
+-alg_section = evp_properties
+-
+-[evp_properties]
+-rh-allow-sha1-signatures = {}
+-'''
+-
+ FIPS_MODULE_CONFIG = '''
+ [fips_sect]
+ tls1-prf-ems-check = {}
+@@ -364,12 +356,6 @@
+         default_rsa_size = max(policy.integers['min_rsa_size'], 2048)
+         s += f'\n[req]\ndefault_bits = {default_rsa_size}\n'
+ 
+-        # In the future it'll be just
+-        # s += RH_SHA1_SECTION.format('yes' if 'SHA1' in p['hash'] else 'no')
+-        # but for now we slow down the roll-out and we have
+-        sha1_sig = not policy.integers['__openssl_block_sha1_signatures']
+-        s += RH_SHA1_SECTION.format('yes' if sha1_sig else 'no')
+-
+         return s
+ 
+     @classmethod
+Binary files cp/python/policygenerators/__pycache__/bind.cpython-315.pyc and cpa/python/policygenerators/__pycache__/bind.cpython-315.pyc differ
+Binary files cp/python/policygenerators/__pycache__/configgenerator.cpython-315.pyc and cpa/python/policygenerators/__pycache__/configgenerator.cpython-315.pyc differ
+Binary files cp/python/policygenerators/__pycache__/gnutls.cpython-315.pyc and cpa/python/policygenerators/__pycache__/gnutls.cpython-315.pyc differ
+Binary files cp/python/policygenerators/__pycache__/__init__.cpython-315.pyc and cpa/python/policygenerators/__pycache__/__init__.cpython-315.pyc differ
+Binary files cp/python/policygenerators/__pycache__/java.cpython-315.pyc and cpa/python/policygenerators/__pycache__/java.cpython-315.pyc differ
+Binary files cp/python/policygenerators/__pycache__/krb5.cpython-315.pyc and cpa/python/policygenerators/__pycache__/krb5.cpython-315.pyc differ
+Binary files cp/python/policygenerators/__pycache__/libreswan.cpython-315.pyc and cpa/python/policygenerators/__pycache__/libreswan.cpython-315.pyc differ
+Binary files cp/python/policygenerators/__pycache__/libssh.cpython-315.pyc and cpa/python/policygenerators/__pycache__/libssh.cpython-315.pyc differ
+Binary files cp/python/policygenerators/__pycache__/nss.cpython-315.pyc and cpa/python/policygenerators/__pycache__/nss.cpython-315.pyc differ
+Binary files cp/python/policygenerators/__pycache__/openssh.cpython-315.pyc and cpa/python/policygenerators/__pycache__/openssh.cpython-315.pyc differ
+Binary files cp/python/policygenerators/__pycache__/openssl.cpython-315.pyc and cpa/python/policygenerators/__pycache__/openssl.cpython-315.pyc differ
+Binary files cp/python/policygenerators/__pycache__/sequoia.cpython-315.pyc and cpa/python/policygenerators/__pycache__/sequoia.cpython-315.pyc differ

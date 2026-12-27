@@ -107,7 +107,7 @@ dependencies({
 					"zoi:@core/vulkan-headers",
 					"zoi:@core/zstd",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 				},
 			},
 		},
@@ -125,7 +125,7 @@ dependencies({
 					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
-					"zoi:@main/kde/qt6-declarative: for qdistancefieldgenerator, qdoc and lupdate on QML",
+					"zoi:@main/kde/qt6/declarative: for qdistancefieldgenerator, qdoc and lupdate on QML",
 				},
 			},
 			dev = {

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[appmanager]
+source = "github"
+github = "kem-a/AppManager"
+use_latest_release = true
+prefix = "v"

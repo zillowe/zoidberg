@@ -98,7 +98,7 @@ dependencies({
 					"zoi:@main/kde/ksvg:dev",
 					"zoi:@main/kde/libplasma:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -117,7 +117,7 @@ dependencies({
 			"zoi:@main/kde/ksvg",
 			"zoi:@main/kde/libplasma",
 			"zoi:@main/kde/qt6/base",
-			"zoi:@main/kde/qt6-declarative",
+			"zoi:@main/kde/qt6/declarative",
 		},
 	},
 })

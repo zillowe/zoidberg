@@ -1,5 +1,5 @@
 -- The LLVM release @core/llvm is built from (bump this recipe with
--- core/llvm, and @main/wasi-libc++abi with it).
+-- core/llvm, and @main/wasi/libc++abi with it).
 local version = ZOI.VERSION or "23.1.8"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
@@ -23,7 +23,7 @@ local signing_keys = {
 -- allows them), with Arch Linux's patches (patches/: LLVM issue 223223,
 -- chrono periods; issue 223128, WASI's locale rune table). Both apply to
 -- 23.1.8 (checked against the files they change). This recipe installs
--- libc++ (install-cxx); @main/wasi-libc++abi builds the same tree and
+-- libc++ (install-cxx); @main/wasi/libc++abi builds the same tree and
 -- installs libc++abi, as Arch Linux splits its wasi-libc++ package base.
 -- Firefox's RLBox sandbox compiles its C++ libraries against it.
 -- Differences from Arch Linux: no wasm32-wasip2 target (as
@@ -100,14 +100,14 @@ dependencies({
 	test = {
 		required = {
 			-- a C++ program links both
-			"zoi:@main/wasi-libc++abi",
+			"zoi:@main/wasi/libc++abi",
 		},
 	},
 	runtime = {
 		required = {
 			"zoi:@main/wasi/compiler-rt",
 			"zoi:@main/wasi/libc",
-			"zoi:@main/wasi-libc++abi",
+			"zoi:@main/wasi/libc++abi",
 		},
 	},
 })

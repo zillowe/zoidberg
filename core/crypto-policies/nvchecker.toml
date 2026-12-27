@@ -1,0 +1,4 @@
+# Follows Fedora's snapshot; its spec has the date and the commit.
+[crypto-policies]
+source = "manual"
+manual = "20260731"

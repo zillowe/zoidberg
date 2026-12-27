@@ -86,7 +86,7 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6/serialport:dev",
 				},
 			},
@@ -103,7 +103,7 @@ dependencies({
 				},
 				optional = {
 					"zoi:@main/geoclue: GeoClue 2 position plugin",
-					"zoi:@main/kde/qt6-declarative: QML bindings",
+					"zoi:@main/kde/qt6/declarative: QML bindings",
 					"zoi:@main/kde/qt6/serialport: NMEA plugin",
 				},
 			},

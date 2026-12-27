@@ -18,7 +18,7 @@ metadata({
 	name = "networkmanager",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "Network connection manager and user applications",
 	website = "https://networkmanager.dev/",
@@ -118,6 +118,7 @@ dependencies({
 					-- loaded at run time).
 					"zoi:@core/libnvme",
 					"zoi:@core/libpsl",
+					"zoi:@core/libselinux",
 					-- Team devices (libteamdctl).
 					"zoi:@core/libteam",
 					"zoi:@core/libxslt",
@@ -182,6 +183,7 @@ dependencies({
 					"zoi:@core/libbpf",
 					"zoi:@core/libndp",
 					"zoi:@core/libpsl",
+					"zoi:@core/libselinux",
 					-- libteamdctl, as Arch Linux.
 					"zoi:@core/libteam",
 					"zoi:@core/mobile-broadband-provider-info",
@@ -240,6 +242,14 @@ dependencies({
 			docs = {},
 		},
 	},
+})
+
+-- A restart can cut connections, also the one an update is run over.
+service({
+	units = {
+		systemd = { "NetworkManager.service" },
+	},
+	restart = false,
 })
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with
@@ -311,7 +321,7 @@ function build()
 				-D suspend_resume=systemd \
 				-D polkit=true \
 				-D polkit_noauth_group=wheel \
-				-D selinux=false \
+				-D selinux=true \
 				-D systemd_journal=true \
 				-D libaudit=yes \
 				-D kernel_firmware_dir=/usr/lib/firmware \
@@ -403,6 +413,19 @@ function package(args)
 				'ipv6.ip6-privacy=2' \
 				>usr/lib/NetworkManager/conf.d/20-parlex-privacy.conf
 			chmod 644 usr/lib/NetworkManager/conf.d/20-parlex-privacy.conf
+
+			# On a network without IPv4 (IPv6-mostly, many mobile ones),
+			# programs that only know IPv4 still work: NetworkManager
+			# translates (464XLAT) when the network offers it. As Fedora.
+			printf '%s\n' \
+				'# Parlex Linux: IPv4 over IPv6-only networks (CLAT).' \
+				'[connection-24-clat-auto]' \
+				'ipv4.clat=1' \
+				'' \
+				'[.config]' \
+				'enable=nm-version-min:1.57' \
+				>usr/lib/NetworkManager/conf.d/24-clat-auto.conf
+			chmod 644 usr/lib/NetworkManager/conf.d/24-clat-auto.conf
 
 			# Restore the empty directory, as Arch Linux.
 			install -d usr/lib/NetworkManager/dispatcher.d/no-wait.d

@@ -107,7 +107,7 @@ dependencies({
 					"zoi:@core/wayland-protocols",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -122,7 +122,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/wayland",
 					"zoi:@main/kde/qt6/base",
-					"zoi:@main/kde/qt6-declarative",
+					"zoi:@main/kde/qt6/declarative",
 				},
 			},
 			dev = {

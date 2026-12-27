@@ -88,7 +88,7 @@ dependencies({
 					-- for Qt's private/qtx11extras_p.h, which includes xcb.h
 					"zoi:@core/xorg/libxcb:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -104,14 +104,14 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/spdlog",
 					"zoi:@main/kde/qt6/base",
-					"zoi:@main/kde/qt6-declarative",
+					"zoi:@main/kde/qt6/declarative",
 				},
 			},
 			dev = {
 				required = {
 					"zoi:@main/kde/kddockwidgets",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 				},
 			},
 		},

@@ -113,7 +113,7 @@ dependencies({
 					"zoi:@main/kde/kwidgetsaddons:dev",
 					"zoi:@main/kde/kxmlgui:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -137,7 +137,7 @@ dependencies({
 					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
-					"zoi:@main/kde/qt6-declarative: QML bindings",
+					"zoi:@main/kde/qt6/declarative: QML bindings",
 				},
 			},
 			dev = {

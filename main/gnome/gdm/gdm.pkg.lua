@@ -22,8 +22,7 @@ local major = version:match("^(%d+)")
 -- (a flicker-free boot: GDM takes over from the splash screen), audit
 -- logging (libaudit), kernel keyring support (keyutils), the gdmflexiserver
 -- and gdm-config tools, libgdm with its introspection data, the polkit
--- rules and the translations; no SELinux (-Dselinux=disabled: ZoiOS uses
--- AppArmor). As Arch, smartcard login is off by default (a schema
+-- rules, the translations and SELinux (as Fedora). As Arch, smartcard login is off by default (a schema
 -- override) and the gdm group comes from usr/lib/sysusers.d (systemd's
 -- hooks). Upstream's tests (check) run in test().
 -- Split as Arch Linux's pkgbase (Arch's package names in brackets):
@@ -37,7 +36,7 @@ metadata({
 	name = "gdm",
 	repo = "main/gnome",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Display manager and login screen",
 	website = "https://gitlab.gnome.org/GNOME/gdm",
@@ -110,6 +109,7 @@ dependencies({
 					"zoi:@core/keyutils",
 					"zoi:@core/libcanberra",
 					"zoi:@core/libgudev",
+					"zoi:@core/libselinux",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pam",
@@ -142,6 +142,7 @@ dependencies({
 					"zoi:@core/keyutils",
 					"zoi:@core/libcanberra",
 					"zoi:@core/libgudev",
+					"zoi:@core/libselinux",
 					"zoi:@core/pam",
 					"zoi:@core/pambase",
 					"zoi:@core/polkit",
@@ -180,6 +181,14 @@ dependencies({
 	},
 })
 
+-- A restart would end the sessions of everybody logged in.
+service({
+	units = {
+		systemd = { "gdm.service" },
+	},
+	restart = false,
+})
+
 local src = "gdm-" .. version
 local libgdm_files = {
 	"usr/lib/libgdm.so.*",
@@ -202,7 +211,7 @@ function build()
 			"-Drun-dir=/run/gdm",
 			"-Dx11-support=false",
 			"-Dgdm-xsession=false",
-			"-Dselinux=disabled",
+			"-Dselinux=enabled",
 			"-Dlibaudit=enabled",
 			"-Dplymouth=enabled",
 		})

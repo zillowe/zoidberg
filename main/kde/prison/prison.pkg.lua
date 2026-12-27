@@ -92,7 +92,7 @@ dependencies({
 					"zoi:@core/qrencode",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-multimedia:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/libdmtx:dev",
@@ -115,7 +115,7 @@ dependencies({
 					"zoi:@main/zxing-cpp",
 				},
 				optional = {
-					"zoi:@main/kde/qt6-declarative: QML bindings",
+					"zoi:@main/kde/qt6/declarative: QML bindings",
 				},
 			},
 			dev = {

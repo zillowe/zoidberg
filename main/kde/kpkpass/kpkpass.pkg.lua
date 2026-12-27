@@ -101,7 +101,7 @@ dependencies({
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/karchive:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/shared-mime-info",
 				},
@@ -119,7 +119,7 @@ dependencies({
 					"zoi:@main/shared-mime-info",
 				},
 				optional = {
-					"zoi:@main/kde/qt6-declarative: QML bindings",
+					"zoi:@main/kde/qt6/declarative: QML bindings",
 				},
 			},
 			dev = {

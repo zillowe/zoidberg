@@ -116,7 +116,7 @@ dependencies({
 					"zoi:@main/kde/kitemmodels",
 					"zoi:@main/kde/networkmanager-qt:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-location:dev",
 					"zoi:@main/kde/qt6-positioning:dev",
 					"zoi:@main/protobuf",
@@ -136,7 +136,7 @@ dependencies({
 					"zoi:@main/kde/ki18n",
 					"zoi:@main/kde/networkmanager-qt",
 					"zoi:@main/kde/qt6/base",
-					"zoi:@main/kde/qt6-declarative",
+					"zoi:@main/kde/qt6/declarative",
 					"zoi:@main/kde/qt6-location",
 				},
 				optional = {
@@ -149,7 +149,7 @@ dependencies({
 				required = {
 					"zoi:@main/kde/kpublictransport",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 				},
 			},
 		},

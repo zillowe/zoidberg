@@ -156,7 +156,7 @@ dependencies({
 			"zoi:@core/git: the git blame and project plugins",
 			"zoi:@core/llvm:clang: C and C++ LSP support (clangd)",
 			"zoi:@main/kde/konsole: the terminal panel",
-			"zoi:@main/kde/qt6-declarative: the RBQL plugin and QML LSP support",
+			"zoi:@main/kde/qt6/declarative: the RBQL plugin and QML LSP support",
 			"zoi:@main/kde/qtkeychain-qt6: the SQL plugin",
 			"zoi:@main/rust/rust-analyzer: Rust LSP support",
 			-- Universal Ctags builds the index the CTags plugin reads.

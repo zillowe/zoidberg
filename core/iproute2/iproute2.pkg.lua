@@ -14,7 +14,7 @@ metadata({
 	name = "iproute2",
 	repo = "core",
 	version = version,
-	revision = "7",
+	revision = "8",
 	debug = { sub_package = true },
 	description = "IP Routing Utilities (ip, tc, ss, bridge, devlink)",
 	website = "https://wiki.linuxfoundation.org/networking/iproute2",
@@ -94,6 +94,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/bison",
+					"zoi:@core/libselinux",
 					"zoi:@core/patch",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
@@ -117,6 +118,7 @@ dependencies({
 			"zoi:@core/libbpf",
 			"zoi:@core/libcap",
 			"zoi:@core/libmnl",
+			"zoi:@core/libselinux",
 			"zoi:@core/libtirpc",
 		},
 	},

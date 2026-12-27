@@ -11,7 +11,7 @@ local sha512 =
 -- As Arch Linux builds it: no bundled session manager (WirePlumber is
 -- @main/wireplumber), the JACK library replacement with its headers, the
 -- system service, the manual pages and udev rules in /usr/lib/udev, without
--- the rlimits file, SELinux or snap support. Split as Arch Linux splits it
+-- the rlimits file or snap support, with SELinux as Fedora. Split as Arch Linux splits it
 -- (Arch's package names in brackets):
 --   main:            the daemon, pw-cli and the other tools, the
 --                    configuration and the user units [pipewire]
@@ -85,7 +85,7 @@ metadata({
 	name = "pipewire",
 	repo = "main",
 	version = version,
-	revision = "5",
+	revision = "6",
 	debug = { sub_package = true },
 	description = "Low-latency audio and video router and processor",
 	website = "https://pipewire.org/",
@@ -250,6 +250,7 @@ dependencies({
 					"zoi:@core/jack2:dev",
 					"zoi:@core/libcanberra",
 					"zoi:@core/libffado:dev",
+					"zoi:@core/libselinux",
 					"zoi:@core/libsndfile:dev",
 					"zoi:@core/libusb",
 					"zoi:@core/meson",
@@ -313,6 +314,7 @@ dependencies({
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/glib2",
 					"zoi:@core/glibc",
+					"zoi:@core/libselinux",
 					"zoi:@core/systemd:libs",
 				},
 			},
@@ -500,6 +502,19 @@ dependencies({
 	},
 })
 
+-- Services of the users (in main and pulse); those in system-services are
+-- for running it system-wide.
+service({
+	units = {
+		systemd = {
+			"pipewire.socket",
+			"pipewire.service",
+			"pipewire-pulse.socket",
+			"pipewire-pulse.service",
+		},
+	},
+})
+
 local src = "pipewire-" .. version
 local pw = "usr/lib/pipewire-0.3"
 local spa = "usr/lib/spa-0.2"
@@ -673,7 +688,7 @@ function build()
 			"-Dtest=disabled",
 			"-Dvolume=disabled",
 			"-Drlimits-install=false",
-			"-Dselinux=disabled",
+			"-Dselinux=enabled",
 			"-Dsession-managers=[]",
 			"-Dsnap=disabled",
 			"-Dsystemd-system-service=enabled",

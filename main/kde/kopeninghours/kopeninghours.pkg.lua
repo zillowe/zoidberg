@@ -111,7 +111,7 @@ dependencies({
 					"zoi:@main/kde/kholidays:dev",
 					"zoi:@main/kde/ki18n:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 				},
 			},
 		},
@@ -128,7 +128,7 @@ dependencies({
 					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
-					"zoi:@main/kde/qt6-declarative: QML bindings",
+					"zoi:@main/kde/qt6/declarative: QML bindings",
 					"zoi:@main/kde/kopeninghours:python: Python bindings",
 				},
 			},

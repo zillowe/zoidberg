@@ -102,7 +102,7 @@ dependencies({
 					"zoi:@main/kde/kmailtransport:dev",
 					"zoi:@main/kde/kmime:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -128,7 +128,7 @@ dependencies({
 			"zoi:@main/kde/kmailtransport",
 			"zoi:@main/kde/kmime",
 			"zoi:@main/kde/qt6/base",
-			"zoi:@main/kde/qt6-declarative",
+			"zoi:@main/kde/qt6/declarative",
 		},
 	},
 	test = {

@@ -86,7 +86,7 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6/shadertools:dev",
 				},
 			},
@@ -103,7 +103,7 @@ dependencies({
 					"zoi:@main/kde/qt6/shadertools",
 				},
 				optional = {
-					"zoi:@main/kde/qt6-declarative: for Qt5Compat.GraphicalEffects",
+					"zoi:@main/kde/qt6/declarative: for Qt5Compat.GraphicalEffects",
 				},
 			},
 			dev = {

@@ -126,7 +126,7 @@ dependencies({
 					"zoi:@main/kde/kpublictransport:dev",
 					"zoi:@main/kde/kservice:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/protobuf",
 					"zoi:@main/protobuf:dev",
 					"zoi:@main/recastnavigation:dev",
@@ -156,7 +156,7 @@ dependencies({
 				},
 				optional = {
 					"zoi:@main/kde/kcontacts: QML bindings",
-					"zoi:@main/kde/qt6-declarative: QML bindings",
+					"zoi:@main/kde/qt6/declarative: QML bindings",
 				},
 			},
 			dev = {

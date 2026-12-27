@@ -176,7 +176,7 @@ dependencies({
 					"zoi:@main/openh264:dev",
 					"zoi:@main/re2:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-positioning:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/kde/qt6-webchannel:dev",
@@ -231,7 +231,7 @@ dependencies({
 					"zoi:@main/openh264",
 					"zoi:@main/re2",
 					"zoi:@main/kde/qt6/base",
-					"zoi:@main/kde/qt6-declarative",
+					"zoi:@main/kde/qt6/declarative",
 					"zoi:@main/kde/qt6-positioning",
 					"zoi:@main/kde/qt6-webchannel",
 					-- Chromium needs a font (Arch Linux's ttf-font)
@@ -245,7 +245,7 @@ dependencies({
 				required = {
 					"zoi:@main/kde/qt6-webengine",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-positioning:dev",
 					"zoi:@main/kde/qt6-webchannel:dev",
 				},

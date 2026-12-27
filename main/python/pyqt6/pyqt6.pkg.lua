@@ -80,7 +80,7 @@ dependencies({
 					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/connectivity:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-multimedia:dev",
 					"zoi:@main/kde/qt6-positioning:dev",
 					"zoi:@main/kde/qt6-quick3d:dev",
@@ -114,7 +114,7 @@ dependencies({
 		optional = {
 			"zoi:@main/python/dbus-python: for the dbus-python main loop",
 			"zoi:@main/kde/qt6/connectivity: QtBluetooth and QtNfc",
-			"zoi:@main/kde/qt6-declarative: QtQml, QtQuick and the QML plugin",
+			"zoi:@main/kde/qt6/declarative: QtQml, QtQuick and the QML plugin",
 			"zoi:@main/kde/qt6-multimedia: QtMultimedia and QtSpatialAudio",
 			"zoi:@main/kde/qt6-positioning: QtPositioning",
 			"zoi:@main/kde/qt6-quick3d: QtQuick3D",

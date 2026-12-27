@@ -94,7 +94,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@core/speech-dispatcher",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-multimedia:dev",
 					"zoi:@main/flite:dev",
 				},
@@ -113,7 +113,7 @@ dependencies({
 				optional = {
 					"zoi:@core/speech-dispatcher: speech-dispatcher TTS engine",
 					"zoi:@main/kde/qt6-speech:flite: Flite TTS engine",
-					"zoi:@main/kde/qt6-declarative: QML bindings",
+					"zoi:@main/kde/qt6/declarative: QML bindings",
 				},
 			},
 			dev = {

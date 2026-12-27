@@ -12,13 +12,14 @@ local signing_key = "BE5FBC8C9C1C9F60A4F0AEAE7A4F3A09EBDEFF26"
 -- Linux backports (patches/0003, 0004): a peer's pidfds count against its
 -- file descriptor quota, and the broker raises its file limit to the hard
 -- limit so it can serve the configured quotas.
--- Beyond Arch (as Debian builds it): AppArmor mediation (libapparmor).
+-- Beyond Arch (as Debian builds it): AppArmor mediation (libapparmor), and
+-- SELinux as Fedora.
 
 metadata({
 	name = "dbus-broker",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "Linux D-Bus Message Broker (with the dbus.service units)",
 	website = "https://github.com/bus1/dbus-broker/wiki",
@@ -68,6 +69,7 @@ dependencies({
 					"zoi:@core/expat",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap-ng",
+					"zoi:@core/libselinux",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/patch",
@@ -89,6 +91,7 @@ dependencies({
 			"zoi:@core/gcc:libgcc",
 			"zoi:@core/glibc",
 			"zoi:@core/libcap-ng",
+			"zoi:@core/libselinux",
 			"zoi:@core/systemd:libs",
 		},
 	},
@@ -113,10 +116,11 @@ function prepare()
 end
 
 function build()
-	-- Arch Linux's options, plus AppArmor (SELinux, Rocky's, is left off).
+	-- Arch Linux's options, plus AppArmor and SELinux (Fedora).
 	meson.setup(src, "build", {
 		"-Dapparmor=true",
 		"-Daudit=true",
+		"-Dselinux=true",
 		"-Ddocs=true",
 		"-Dlinux-4-17=true",
 		"-Dsystem-console-users=gdm,sddm,lightdm,lxdm",

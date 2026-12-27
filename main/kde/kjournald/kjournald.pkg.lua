@@ -98,7 +98,7 @@ dependencies({
 					"zoi:@main/kde/kirigami:dev",
 					"zoi:@main/kde/qqc2-desktop-style:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -116,7 +116,7 @@ dependencies({
 			"zoi:@main/kde/kirigami-addons",
 			"zoi:@main/kde/qqc2-desktop-style",
 			"zoi:@main/kde/qt6/base",
-			"zoi:@main/kde/qt6-declarative",
+			"zoi:@main/kde/qt6/declarative",
 		},
 	},
 })

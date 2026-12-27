@@ -25,7 +25,7 @@ metadata({
 	name = "libuser",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Standardized interface for manipulating user and group accounts",
 	website = "https://codeberg.org/libuser/libuser",
@@ -108,6 +108,7 @@ dependencies({
 					-- gtkdocize, which autogen.sh runs (no API reference is
 					-- built).
 					"zoi:@core/gtk-doc",
+					"zoi:@core/libselinux",
 					"zoi:@core/libtool",
 					"zoi:@core/libxcrypt",
 					"zoi:@core/make",
@@ -126,6 +127,7 @@ dependencies({
 				required = {
 					"zoi:@core/glib2",
 					"zoi:@core/glibc",
+					"zoi:@core/libselinux",
 					"zoi:@core/libxcrypt",
 					"zoi:@core/pam",
 					"zoi:@core/popt",
@@ -175,7 +177,7 @@ function build()
 		"--disable-gtk-doc",
 		"--without-ldap",
 		"--without-sasl",
-		"--without-selinux",
+		"--with-selinux",
 		"--without-audit",
 		"--with-python",
 		"PYTHON=python3",

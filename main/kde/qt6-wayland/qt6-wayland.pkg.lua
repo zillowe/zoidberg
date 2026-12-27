@@ -96,7 +96,7 @@ dependencies({
 					-- for EGL/eglplatform.h
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6/svg:dev",
 					"zoi:@main/libglvnd",
 					"zoi:@main/mesa",
@@ -113,7 +113,7 @@ dependencies({
 					"zoi:@core/libxkbcommon",
 					"zoi:@core/wayland",
 					"zoi:@main/kde/qt6/base",
-					"zoi:@main/kde/qt6-declarative",
+					"zoi:@main/kde/qt6/declarative",
 					"zoi:@main/kde/qt6/svg",
 					"zoi:@main/libglvnd",
 				},
@@ -121,7 +121,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-wayland",
 				},
 			},

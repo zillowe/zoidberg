@@ -7,7 +7,7 @@ metadata({
 	name = "procps-ng",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Utilities for monitoring your system and its processes (ps, top, free, etc.)",
 	website = "https://gitlab.com/procps-ng/procps",
@@ -68,6 +68,7 @@ dependencies({
 					"zoi:@core/dejagnu",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
+					"zoi:@core/libselinux",
 					"zoi:@core/make",
 					"zoi:@core/ncurses",
 					"zoi:@core/pkgconf",
@@ -82,6 +83,7 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@core/glibc",
+			"zoi:@core/libselinux",
 			"zoi:@core/ncurses",
 			"zoi:@core/systemd:libs",
 		},
@@ -105,6 +107,7 @@ function build()
 			--sbindir=/usr/bin \
 			--enable-watch8bit \
 			--with-systemd \
+			--enable-libselinux \
 			--disable-modern-top \
 			--disable-kill
 

@@ -181,7 +181,7 @@ dependencies({
 					"zoi:@main/kde/syntax-highlighting",
 				},
 				optional = {
-					"zoi:@main/kde/qt6-declarative: QML bindings",
+					"zoi:@main/kde/qt6/declarative: QML bindings",
 				},
 			},
 			dev = {

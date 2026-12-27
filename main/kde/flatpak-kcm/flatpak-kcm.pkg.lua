@@ -96,7 +96,7 @@ dependencies({
 					"zoi:@main/kde/kitemmodels:dev",
 					"zoi:@main/kde/kservice:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6/svg:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
@@ -117,7 +117,7 @@ dependencies({
 			"zoi:@main/kde/kitemmodels",
 			"zoi:@main/kde/kservice",
 			"zoi:@main/kde/qt6/base",
-			"zoi:@main/kde/qt6-declarative",
+			"zoi:@main/kde/qt6/declarative",
 		},
 	},
 })

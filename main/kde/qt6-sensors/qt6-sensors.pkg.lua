@@ -86,7 +86,7 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 				},
 			},
 		},
@@ -100,7 +100,7 @@ dependencies({
 					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
-					"zoi:@main/kde/qt6-declarative: QML bindings",
+					"zoi:@main/kde/qt6/declarative: QML bindings",
 					"zoi:@main/iio-sensor-proxy: iio-sensor-proxy backend",
 				},
 			},

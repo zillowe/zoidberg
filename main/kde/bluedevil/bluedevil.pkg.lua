@@ -109,7 +109,7 @@ dependencies({
 					"zoi:@main/kde/kwindowsystem:dev",
 					"zoi:@main/kde/libplasma:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/shared-mime-info",
 				},
@@ -137,7 +137,7 @@ dependencies({
 			"zoi:@main/kde/kwindowsystem",
 			"zoi:@main/kde/libplasma",
 			"zoi:@main/kde/qt6/base",
-			"zoi:@main/kde/qt6-declarative",
+			"zoi:@main/kde/qt6/declarative",
 		},
 		optional = {
 			"zoi:@core/bluez: file transfer (obexd)",

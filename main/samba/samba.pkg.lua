@@ -68,7 +68,7 @@ metadata({
 	name = "samba",
 	repo = "main",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "SMB/CIFS file, print and login server and client for Unix",
 	website = "https://www.samba.org/",
@@ -282,6 +282,14 @@ dependencies({
 				},
 			},
 		},
+	},
+})
+
+-- The file server and its NetBIOS names. winbind.service and samba.service
+-- (a domain controller) are for domains.
+service({
+	units = {
+		systemd = { "smb.service", "nmb.service" },
 	},
 })
 

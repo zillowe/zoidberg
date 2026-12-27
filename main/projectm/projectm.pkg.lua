@@ -90,7 +90,7 @@ dependencies({
 					"zoi:@main/glew:dev",
 					"zoi:@main/glm",
 					"zoi:@main/kde/qt5/base:dev",
-					"zoi:@main/kde/qt5-tools",
+					"zoi:@main/kde/qt5/tools",
 					"zoi:@main/libglvnd",
 					"zoi:@main/mesa",
 				},

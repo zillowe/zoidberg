@@ -24,7 +24,7 @@ metadata({
 	name = "libreswan",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "IPsec implementation with IKEv1 and IKEv2 keying protocols",
 	website = "https://libreswan.org/",
@@ -111,6 +111,12 @@ dependencies({
 			"zoi:@core/networkmanager/libreswan: NetworkManager support",
 			"zoi:@core/networkmanager/l2tp: L2TP support for NetworkManager using libreswan for IPsec",
 		},
+	},
+})
+
+service({
+	units = {
+		systemd = { "ipsec.service" },
 	},
 })
 

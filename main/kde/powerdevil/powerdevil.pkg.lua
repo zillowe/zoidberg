@@ -126,7 +126,7 @@ dependencies({
 					"zoi:@main/kde/plasma-workspace:dev",
 					"zoi:@main/kde/qcoro:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-declarative:dev",
+					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/kde/solid:dev",
 				},
@@ -164,7 +164,7 @@ dependencies({
 			"zoi:@main/kde/plasma-workspace",
 			"zoi:@main/kde/qcoro",
 			"zoi:@main/kde/qt6/base",
-			"zoi:@main/kde/qt6-declarative",
+			"zoi:@main/kde/qt6/declarative",
 			"zoi:@main/kde/solid",
 			-- battery, AC and lid state, over D-Bus
 			"zoi:@main/upower",

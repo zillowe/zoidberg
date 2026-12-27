@@ -73,7 +73,7 @@ dependencies({
 					"zoi:@core/zlib",
 					-- qphotorec (moc, rcc, lrelease)
 					"zoi:@main/kde/qt5/base:dev",
-					"zoi:@main/kde/qt5-tools",
+					"zoi:@main/kde/qt5/tools",
 				},
 			},
 		},
