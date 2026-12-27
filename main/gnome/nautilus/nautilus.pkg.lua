@@ -131,6 +131,7 @@ dependencies({
 					"zoi:@main/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/libportal:dev",
+					"zoi:@main/libportal:gtk4",
 					"zoi:@main/pango:dev",
 				},
 			},
