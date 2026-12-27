@@ -1,3 +1,7 @@
+# Upstream releases (git tags): npm has only the web fonts.
 [zeno]
-source = "npm"
-npm = "@zillowe/zeno"
+source = "gitlab"
+gitlab = "zillowe/zillwen/zowdy/zeno"
+use_max_tag = true
+prefix = "v"
+include_regex = 'v\d+\.\d+\.\d+'
