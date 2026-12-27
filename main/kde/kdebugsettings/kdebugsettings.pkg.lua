@@ -135,6 +135,11 @@ dependencies({
 			"zoi:@main/kde/qt6-declarative",
 		},
 	},
+	test = {
+		required = {
+			"zoi:@core/dbus",
+		},
+	},
 })
 
 local src = "kdebugsettings-" .. version
@@ -162,11 +167,13 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
 		main = [[
-			# Upstream's tests, on Qt's offscreen platform, on Qt's offscreen
-			# platform with a private home and runtime directory.
-			export QT_QPA_PLATFORM=offscreen HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-run"
+			# Upstream's tests, on Qt's offscreen platform with a private home
+			# and runtime directory. One starts the program, which exits
+			# without a session bus.
+			export QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1
+			export HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-run"
 			rm -rf "$HOME" "$XDG_RUNTIME_DIR" && mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
-			ctest --test-dir build --output-on-failure -j"$(nproc)"
+			dbus-run-session -- ctest --test-dir build --output-on-failure -j"$(nproc)"
 			# The staged files.
 			test -e "$ROOT/usr/lib/libkdebugsettings.so.6"
 			test -e "$ROOT/usr/lib/libkdebugsettingscore.so.6"
