@@ -430,7 +430,9 @@ function test(args)
 			mkdir "$w/db" "$w/in"
 			echo 'a harmless file with the word zoi-needle in it' > "$w/in/bad"
 			echo 'another file' > "$w/in/good"
-			"$ROOT/usr/bin/sigtool" --sha256 "$w/in/bad" | sed 's/:[^:]*$/:Zoi.Test/' > "$w/db/zoi.hsb"
+			"$ROOT/usr/bin/sigtool" --cvdcertsdir="$ROOT/etc/clamav/certs" --sha256 "$w/in/bad" |
+				sed 's/:[^:]*$/:Zoi.Test/' > "$w/db/zoi.hsb"
+			grep -qE '^[0-9a-f]{64}:[0-9]+:Zoi\.Test$' "$w/db/zoi.hsb"
 			"$ROOT/usr/bin/clamscan" --cvdcertsdir="$ROOT/etc/clamav/certs" -d "$w/db" "$w/in/good"
 			rc=0
 			"$ROOT/usr/bin/clamscan" --cvdcertsdir="$ROOT/etc/clamav/certs" -d "$w/db" -r "$w/in" > "$w/out" || rc=$?
