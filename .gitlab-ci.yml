@@ -87,10 +87,20 @@ registry-audit:
 
 # Recipes that were moved, renamed or deleted without telling Zoi what replaces
 # them: installed copies would be stuck. Only a warning.
+#
+# Not on Parlex Linux, whose image has no Python: `zoi install @core/python`
+# fails while anything it updates is not published yet, as after a push that
+# changes those packages. A schedule has no earlier commit to compare with.
 moved-packages:
   stage: lint
-  image: $PARLEX_IMAGE
+  image: alpine:latest
   allow_failure: true
+  rules:
+    - *not_scheduled
+    - when: on_success
+  before_script:
+    - apk add --no-cache git python3
+    - git config --global --add safe.directory '*'
   script:
     - python3 -I scripts/check-moved.py "${CI_MERGE_REQUEST_DIFF_BASE_SHA:-$CI_COMMIT_BEFORE_SHA}"
 
