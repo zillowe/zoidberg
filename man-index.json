@@ -43018,6 +43018,68 @@
         "python": []
       }
     },
+    "@main/flatpak": {
+      "version": "1.18.6-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "flatpak-build-bundle.1",
+          "flatpak-build-commit-from.1",
+          "flatpak-build-export.1",
+          "flatpak-build-finish.1",
+          "flatpak-build-import-bundle.1",
+          "flatpak-build-init.1",
+          "flatpak-build-sign.1",
+          "flatpak-build-update-repo.1",
+          "flatpak-build.1",
+          "flatpak-config.1",
+          "flatpak-create-usb.1",
+          "flatpak-document-export.1",
+          "flatpak-document-info.1",
+          "flatpak-document-unexport.1",
+          "flatpak-documents.1",
+          "flatpak-enter.1",
+          "flatpak-flatpakref.5",
+          "flatpak-flatpakrepo.5",
+          "flatpak-history.1",
+          "flatpak-info.1",
+          "flatpak-install.1",
+          "flatpak-installation.5",
+          "flatpak-kill.1",
+          "flatpak-list.1",
+          "flatpak-make-current.1",
+          "flatpak-mask.1",
+          "flatpak-metadata.5",
+          "flatpak-override.1",
+          "flatpak-permission-remove.1",
+          "flatpak-permission-reset.1",
+          "flatpak-permission-set.1",
+          "flatpak-permission-show.1",
+          "flatpak-permissions.1",
+          "flatpak-pin.1",
+          "flatpak-preinstall.1",
+          "flatpak-ps.1",
+          "flatpak-remote-add.1",
+          "flatpak-remote-delete.1",
+          "flatpak-remote-info.1",
+          "flatpak-remote-ls.1",
+          "flatpak-remote-modify.1",
+          "flatpak-remote.5",
+          "flatpak-remotes.1",
+          "flatpak-repair.1",
+          "flatpak-repo.1",
+          "flatpak-run.1",
+          "flatpak-search.1",
+          "flatpak-spawn.1",
+          "flatpak-uninstall.1",
+          "flatpak-update.1",
+          "flatpak.1",
+          "flatpakref.5",
+          "flatpakrepo.5"
+        ]
+      }
+    },
     "@main/flite": {
       "version": "2.2-2",
       "subs": {
@@ -46048,6 +46110,12 @@
         ]
       }
     },
+    "@main/kde/dragon": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/dragon-media-backend": {
       "version": "0.90.0-1",
       "subs": {
@@ -46125,6 +46193,13 @@
       "version": "26.12.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/kde/kcmutils": {
+      "version": "6.33.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/kde/kcodecs": {
@@ -46371,6 +46446,12 @@
         "main": []
       }
     },
+    "@main/kde/khelpcenter": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/kholidays": {
       "version": "6.33.0-1",
       "subs": {
@@ -46513,6 +46594,14 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/kmouth": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": [
+          "kmouth.1"
+        ]
       }
     },
     "@main/kde/knewstuff": {
@@ -49848,6 +49937,13 @@
       "version": "1.8.20-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/m17n-lib": {
+      "version": "1.8.7-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/mailcap": {
