@@ -226,7 +226,11 @@ function test(args)
 			rm -rf "$HOME" "$XDG_RUNTIME_DIR" && mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
 			# The Akonadi tests against a private MariaDB or PostgreSQL server
 			# are left out (those servers are not build dependencies).
-			ctest --test-dir build --output-on-failure -j"$(nproc)" -E '(core-attachment|core-cryptohelper|core-mimetreeparser|core-gpgerror|core-partmodel|widgets-messageviewer|widgets-messageviewerdialog)test|akonadi-(mysql|pgsql)-'
+			ctest --test-dir build --output-on-failure -j"$(nproc)" -E '(core-attachment|core-attachmentmodel|core-cryptohelper|core-mimetreeparser|core-gpgerror|core-partmodel|widgets-messageviewer|widgets-messageviewerdialog)test|akonadi-(mysql|pgsql)-'
+			# The attachment model's tests but openTest, which opens a JPEG file
+			# with the desktop's program for it; Qt's offscreen platform has none.
+			build/bin/attachmentmodeltest openMailWithOneAttachementTest saveTest \
+				saveInvalidPathTest encapsultedMailAttachmentTest
 			# The staged files.
 			test -e "$ROOT/usr/lib/libKPim6MimeTreeParserCore.so.6.9"
 			test -e "$ROOT/usr/lib/libKPim6MimeTreeParserWidgets.so.6.9"
