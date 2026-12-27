@@ -59,7 +59,7 @@ metadata({
 	name = "desktop",
 	repo = "main/parlex",
 	version = version,
-	revision = "3",
+	revision = "4",
 	description = "Package sets for the Parlex Linux desktops (KDE Plasma and GNOME)",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	license = "Apache-2.0",
@@ -560,10 +560,12 @@ local plasma = {
 	"zoi:@main/kde/kpat",
 }
 
--- gnome: the rest of Fedora 45 Workstation.
+-- gnome: the rest of Fedora 45 Workstation, and GNOME Firmware (fwupd's
+-- graphical front end; Plasma has Discover for it).
 local gnome = {
 	"zoi:@main/parlex/desktop:gnome-live",
 	"zoi:@main/libreoffice:gtk3",
+	"zoi:@main/gnome/gnome-firmware",
 }
 
 dependencies({
