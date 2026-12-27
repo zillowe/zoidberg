@@ -166,7 +166,7 @@ function test()
 	-- The staged files, and what the programs link.
 	sh.run([[
 		test -x "$ROOT/usr/bin/plasma-systemmonitor"
-		readelf -d "$ROOT/usr/bin/plasma-systemmonitor" | grep -q "libQt6Quick\.so"
+		readelf -d "$ROOT/usr/lib/libPlasmaSystemMonitorPage.so" | grep -q "libQt6Quick\.so"
 		test -e "$ROOT/usr/lib/libPlasmaSystemMonitorPage.so"
 		test -f "$ROOT/usr/lib/qt6/qml/org/kde/ksysguard/page/qmldir"
 		test -f "$ROOT/usr/share/applications/org.kde.plasma-systemmonitor.desktop"

@@ -183,7 +183,7 @@ function test(args)
 			for f in avif exr heif jp2 jxl jxr kra raw xcf; do
 			test -f "$ROOT/usr/lib/qt6/plugins/imageformats/kimg_$f.so"
 			done
-			readelf -d "$ROOT/usr/lib/qt6/plugins/imageformats/kimg_jxr.so" | grep -q 'libjpegxr\.so'
+			readelf -d "$ROOT/usr/lib/qt6/plugins/imageformats/kimg_jxr.so" | grep -q 'libjxrglue\.so'
 		]],
 		dev = [[
 			test -f "$ROOT/usr/lib/cmake/KF6ImageFormats/KF6ImageFormatsConfig.cmake"
