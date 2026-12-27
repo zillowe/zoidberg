@@ -82,7 +82,7 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
-					"zoi:@main/gst-plugins-base:dev",
+					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 				},
 			},
@@ -97,7 +97,7 @@ dependencies({
 			"zoi:@core/libva",
 			-- libgstva-1.0 and libgstcodecparsers-1.0, of the same version.
 			"zoi:@main/gst-plugins-bad:libs",
-			"zoi:@main/gst-plugins-base:libs",
+			"zoi:@main/gstreamer/gst-plugins-base:libs",
 			"zoi:@main/gstreamer",
 		},
 		optional = {

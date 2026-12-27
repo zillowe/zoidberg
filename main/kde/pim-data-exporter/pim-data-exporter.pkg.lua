@@ -116,7 +116,7 @@ dependencies({
 					"zoi:@main/kde/kxmlgui:dev",
 					"zoi:@main/kde/mailcommon:dev",
 					"zoi:@main/kde/pimcommon:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -151,7 +151,7 @@ dependencies({
 			"zoi:@main/kde/kxmlgui",
 			"zoi:@main/kde/mailcommon",
 			"zoi:@main/kde/pimcommon",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 		},
 	},
 })

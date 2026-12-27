@@ -188,7 +188,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/libtool",
 					"zoi:@core/libxcrypt",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 					"zoi:@core/pam",
 					-- pod2man and the Perl bindings.

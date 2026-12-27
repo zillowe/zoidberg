@@ -86,7 +86,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/docbook-dsssl",
-					"zoi:@core/docbook-sgml31",
+					"zoi:@core/docbook/sgml31",
 					"zoi:@core/make",
 					"zoi:@core/openjade",
 					"zoi:@core/opensp",
@@ -103,7 +103,7 @@ dependencies({
 		required = {
 			"zoi:@core/bash",
 			"zoi:@core/docbook-dsssl",
-			"zoi:@core/docbook-sgml31",
+			"zoi:@core/docbook/sgml31",
 			"zoi:@core/openjade",
 			"zoi:@core/opensp",
 			"zoi:@core/sgml-common",
@@ -116,11 +116,11 @@ dependencies({
 	test = {
 		required = {
 			"zoi:@core/docbook-dsssl",
-			"zoi:@core/docbook-sgml31",
+			"zoi:@core/docbook/sgml31",
 			"zoi:@core/openjade",
 			"zoi:@core/opensp",
 			"zoi:@core/sgml-common",
-			"zoi:@core/docbook-sgml",
+			"zoi:@core/docbook/sgml",
 			"zoi:@core/lynx",
 			"zoi:@core/perl/sgmls",
 		},

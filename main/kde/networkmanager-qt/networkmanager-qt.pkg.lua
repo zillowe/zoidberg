@@ -91,7 +91,7 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
@@ -106,7 +106,7 @@ dependencies({
 					"zoi:@core/glibc",
 					-- the NetworkManager daemon, reached over D-Bus
 					"zoi:@core/networkmanager",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
 					"zoi:@main/kde/qt6-declarative: QML bindings",
@@ -115,7 +115,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/networkmanager-qt",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

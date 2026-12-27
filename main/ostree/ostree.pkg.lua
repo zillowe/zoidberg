@@ -92,7 +92,7 @@ dependencies({
 				required = {
 					"zoi:@core/curl",
 					-- The manual pages (xsltproc and the DocBook stylesheets).
-					"zoi:@core/docbook-xml",
+					"zoi:@core/docbook/xml",
 					"zoi:@core/docbook-xsl",
 					-- The dracut module directory.
 					"zoi:@core/dracut",

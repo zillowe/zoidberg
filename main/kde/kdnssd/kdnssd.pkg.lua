@@ -93,7 +93,7 @@ dependencies({
 					-- Avahi)
 					"zoi:@main/avahi:dev",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -105,7 +105,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
 					"zoi:@main/avahi: service discovery through avahi-daemon",
@@ -114,7 +114,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/kdnssd",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

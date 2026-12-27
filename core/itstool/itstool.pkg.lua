@@ -68,7 +68,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@core/docbook-xml",
+			"zoi:@core/docbook/xml",
 			"zoi:@core/libxml2:python",
 			"zoi:@core/python",
 		},

@@ -13,7 +13,7 @@ local sha512 =
 -- foomatic-printjob), with its Perl modules (Foomatic::*). HPLIP's
 -- hp-setup uses it to look up hpijs PPDs. Built as Arch Linux builds it
 -- (Perl modules in the vendor directory, programs in /usr/bin, CUPS as the
--- default spooler), with foomatic-rip from @main/cups-filters. Upstream
+-- default spooler), with foomatic-rip from @main/cups/filters. Upstream
 -- has no test suite: test() generates a PPD from the database.
 -- Differences from Arch Linux: none of Arch's dependencies on Perl's
 -- XML::LibXML, Clone and DBI, which the 4.0 code does not use (Fedora's
@@ -99,7 +99,7 @@ dependencies({
 			"zoi:@core/libxml2",
 			"zoi:@core/perl",
 			-- foomatic-rip
-			"zoi:@main/cups-filters",
+			"zoi:@main/cups/filters",
 		},
 		optional = {
 			"zoi:@main/foomatic-db:the printer, driver and option database to generate PPD files from",

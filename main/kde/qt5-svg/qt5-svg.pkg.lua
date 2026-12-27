@@ -8,7 +8,7 @@ local sha512 =
 	"2c599bdd0b82eeb969233bac7cb5d53896d3d873ee37b72fead0c3ef38feaef84c8e0a42425ce3ae185ca0f4d8f4590ec95829fc815bda65dd546d1697de8493"
 
 -- As Arch Linux builds it: QtSvg for Qt 5, with the SVG image format and
--- icon engine plugins. Split as @main/kde/qt5-base:
+-- icon engine plugins. Split as @main/kde/qt5/base:
 --   main: the libraries, plugins, QML modules and tools
 --   dev:  headers, .so links, CMake packages, pkg-config files and mkspecs
 
@@ -80,7 +80,7 @@ dependencies({
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
 					"zoi:@core/zlib",
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 				},
 			},
 		},
@@ -92,12 +92,12 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@core/zlib",
-					"zoi:@main/kde/qt5-base",
+					"zoi:@main/kde/qt5/base",
 				},
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 					"zoi:@main/kde/qt5-svg",
 				},
 			},

@@ -20,7 +20,7 @@ local sha512 =
 -- left out: Fedora's firebird package has them, nothing in the desktop
 -- needs a Firebird server. Built without LTO, as Arch Linux (Firebird
 -- crashes when built with it). Qt's Firebird/InterBase SQL drivers
--- (@main/kde/qt6-base:ibase, @main/kde/qt5-base:ibase) link it.
+-- (@main/kde/qt6/base:ibase, @main/kde/qt5/base:ibase) link it.
 --   main: libfbclient.so.2, libib_util.so and the message file
 --   dev:  the headers, the .so link and fb_config
 

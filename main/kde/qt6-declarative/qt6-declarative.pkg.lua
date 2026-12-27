@@ -119,7 +119,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
 					"zoi:@core/vulkan-headers",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-languageserver",
 					"zoi:@main/kde/qt6-shadertools:dev",
 					"zoi:@main/kde/qt6-svg:dev",
@@ -134,7 +134,7 @@ dependencies({
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
 					"zoi:@main/kde/qt6-svg: for QtQuickVectorImage and svgtoqml",
@@ -142,7 +142,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative",
 					"zoi:@main/kde/qt6-languageserver",
 				},

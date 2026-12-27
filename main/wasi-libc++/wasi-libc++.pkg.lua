@@ -91,7 +91,7 @@ dependencies({
 					"zoi:@core/python",
 					-- hardlink, for the duplicate headers
 					"zoi:@core/util-linux",
-					"zoi:@main/wasi-compiler-rt",
+					"zoi:@main/wasi/compiler-rt",
 					"zoi:@main/wasi-libc",
 				},
 			},
@@ -105,7 +105,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@main/wasi-compiler-rt",
+			"zoi:@main/wasi/compiler-rt",
 			"zoi:@main/wasi-libc",
 			"zoi:@main/wasi-libc++abi",
 		},

@@ -16,7 +16,12 @@ metadata({
 	name = "gnu-efi",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
+	-- No link-time optimisation, as Arch Linux (options=(!lto)).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	description = "Develop EFI applications using the GNU toolchain and the EFI development environment",
 	website = "https://github.com/ncroxon/gnu-efi",
 	git = "https://github.com/ncroxon/gnu-efi",

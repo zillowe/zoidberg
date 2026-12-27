@@ -98,7 +98,7 @@ dependencies({
 					"zoi:@main/kde/knotifications:dev",
 					"zoi:@main/kde/kwidgetsaddons:dev",
 					"zoi:@main/kde/kxmlgui:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -122,7 +122,7 @@ dependencies({
 			"zoi:@main/kde/knotifications",
 			"zoi:@main/kde/kwidgetsaddons",
 			"zoi:@main/kde/kxmlgui",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 		},
 	},
 })

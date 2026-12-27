@@ -7,7 +7,7 @@ metadata({
 	name = "nftables",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Netfilter tables userspace tools",
 	website = "https://www.netfilter.org/projects/nftables/",
@@ -82,6 +82,15 @@ dependencies({
 			"zoi:@core/readline",
 		},
 	},
+})
+
+-- A restart loads /etc/nftables.conf again, and rules added since would be
+-- lost.
+service({
+	units = {
+		systemd = { "nftables.service" },
+	},
+	restart = false,
 })
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with

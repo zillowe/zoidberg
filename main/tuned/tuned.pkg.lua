@@ -123,7 +123,7 @@ dependencies({
 					"zoi:@core/ethtool",
 					"zoi:@core/gawk",
 					"zoi:@core/hdparm",
-					"zoi:@core/linux-tools:perf",
+					"zoi:@core/linux/tools:perf",
 					"zoi:@core/polkit",
 					"zoi:@core/python",
 					"zoi:@core/python/configobj",

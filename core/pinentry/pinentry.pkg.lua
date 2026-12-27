@@ -116,7 +116,7 @@ dependencies({
 					-- the qt front-end
 					"zoi:@main/kde/kguiaddons:dev",
 					"zoi:@main/kde/kwindowsystem:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},
@@ -165,7 +165,7 @@ dependencies({
 					"zoi:@core/pinentry",
 					"zoi:@main/kde/kguiaddons",
 					"zoi:@main/kde/kwindowsystem",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 			},
 		},

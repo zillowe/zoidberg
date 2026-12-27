@@ -13,7 +13,7 @@ local sha512 =
 -- libcap-ng capability checks and systemd socket activation, without
 -- SELinux; plus Arch's iodined service, its /etc/conf.d/iodined settings
 -- (files/) and upstream's iodined.socket. Upstream's tests (check) run in
--- test(). NetworkManager's iodine plugin (@main/networkmanager-iodine)
+-- test(). NetworkManager's iodine plugin (@core/networkmanager/iodine)
 -- runs the client.
 
 metadata({

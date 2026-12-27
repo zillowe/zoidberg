@@ -97,7 +97,7 @@ dependencies({
 					"zoi:@core/systemd",
 					"zoi:@main/gdk-pixbuf2:dev",
 					"zoi:@main/geoclue:dev",
-					"zoi:@main/gst-plugins-base:dev",
+					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/pipewire:dev",
 					-- The test suite.
@@ -127,7 +127,7 @@ dependencies({
 			"zoi:@core/systemd:libs",
 			"zoi:@main/gdk-pixbuf2",
 			"zoi:@main/geoclue",
-			"zoi:@main/gst-plugins-base:libs",
+			"zoi:@main/gstreamer/gst-plugins-base:libs",
 			"zoi:@main/gstreamer",
 			"zoi:@main/pipewire",
 			"zoi:@main/pipewire:libs",

@@ -134,7 +134,7 @@ dependencies({
 					"zoi:@core/python/wheel",
 					"zoi:@main/python/numpy",
 					"zoi:@main/kde/qt6-3d:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-charts:dev",
 					"zoi:@main/kde/qt6-connectivity:dev",
 					"zoi:@main/kde/qt6-datavis3d:dev",
@@ -172,7 +172,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/python",
 					"zoi:@main/kde/pyside6:shiboken6",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-declarative",
 				},
 				optional = {
@@ -207,7 +207,7 @@ dependencies({
 					"zoi:@main/kde/pyside6",
 					"zoi:@main/kde/pyside6:generator",
 					"zoi:@main/kde/pyside6:shiboken6",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 			shiboken6 = {
@@ -230,7 +230,7 @@ dependencies({
 					"zoi:@core/llvm:clang-libs",
 					"zoi:@core/llvm:libs",
 					"zoi:@core/python",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 			},
 			tools = {

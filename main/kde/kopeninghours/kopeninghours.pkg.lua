@@ -110,7 +110,7 @@ dependencies({
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kholidays:dev",
 					"zoi:@main/kde/ki18n:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 				},
 			},
@@ -125,7 +125,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@main/kde/kholidays",
 					"zoi:@main/kde/ki18n",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
 					"zoi:@main/kde/qt6-declarative: QML bindings",
@@ -145,7 +145,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/kopeninghours",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

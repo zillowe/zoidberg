@@ -55,7 +55,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 					"zoi:@main/kde/qt5-tools:dev",
 				},
 			},

@@ -116,7 +116,7 @@ dependencies({
 		},
 		optional = {
 			"zoi:@core/libsecret: password management",
-			"zoi:@main/cups-pk-helper: PolicyKit helper to configure cups with fine-grained privileges",
+			"zoi:@main/cups/pk-helper: PolicyKit helper to configure cups with fine-grained privileges",
 			"zoi:@main/python/pysmbc: SMB printer browsing",
 		},
 	},

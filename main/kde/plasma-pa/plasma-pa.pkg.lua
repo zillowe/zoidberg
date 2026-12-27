@@ -107,7 +107,7 @@ dependencies({
 					"zoi:@main/kde/ksvg:dev",
 					"zoi:@main/kde/libplasma:dev",
 					"zoi:@main/kde/pulseaudio-qt:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
@@ -138,7 +138,7 @@ dependencies({
 			"zoi:@main/kde/libplasma",
 			"zoi:@main/kde/plasma-workspace",
 			"zoi:@main/kde/pulseaudio-qt",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/qt6-declarative",
 			-- the PulseAudio server it talks to
 			"zoi:@main/pipewire:pulse",

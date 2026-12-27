@@ -60,14 +60,14 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},
 	},
 	runtime = {
 		required = {
-			"zoi:@main/kde/qt6-base:dev",
+			"zoi:@main/kde/qt6/base:dev",
 		},
 	},
 })

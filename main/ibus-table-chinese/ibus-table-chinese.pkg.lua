@@ -9,7 +9,7 @@ local sh = REQUIRE("sh")
 local sha512 =
 	"b736a6b6462f7f2e12de60fb899ca15caa2ddd0fecac163a38c5fad4eda1a968dab75481d317e8f3cbcdddb1025fd2b7b616fa9f55c6274f0ece334f30d0f95d"
 
--- The Chinese input tables for IBus's table engine (@main/ibus-table),
+-- The Chinese input tables for IBus's table engine (@main/ibus/table),
 -- compiled with its ibus-table-createdb at build time, split per input
 -- method as Fedora splits them (Arch Linux ships them all in one
 -- package), each with its icons and AppStream file (installed as Fedora
@@ -68,7 +68,7 @@ local metainfo = {
 -- Every sub-package needs the engine and the base package.
 local table_runtime = {
 	required = {
-		"zoi:@main/ibus-table",
+		"zoi:@main/ibus/table",
 		"zoi:@main/ibus-table-chinese",
 	},
 }
@@ -172,8 +172,8 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/python",
 					"zoi:@core/sed",
-					"zoi:@main/ibus-table",
-					"zoi:@main/ibus-table:dev",
+					"zoi:@main/ibus/table",
+					"zoi:@main/ibus/table:dev",
 				},
 			},
 		},
@@ -182,7 +182,7 @@ dependencies({
 		sub_packages = {
 			main = {
 				required = {
-					"zoi:@main/ibus-table",
+					"zoi:@main/ibus/table",
 				},
 			},
 			array = table_runtime,

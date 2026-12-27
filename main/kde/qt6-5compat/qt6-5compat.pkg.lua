@@ -85,7 +85,7 @@ dependencies({
 					"zoi:@core/icu",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-shadertools:dev",
 				},
@@ -99,7 +99,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@core/icu",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-shadertools",
 				},
 				optional = {
@@ -109,7 +109,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/qt6-5compat",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

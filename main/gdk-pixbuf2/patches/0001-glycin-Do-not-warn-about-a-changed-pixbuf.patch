@@ -1,0 +1,22 @@
+glycin: Do not warn about a pixbuf changed in the prepare callback
+
+gdk-pixbuf does this itself: for each frame after the first, the ANI
+loader's area-prepared callback copies the previous frame into the new
+one (io-ani.c, prepared_callback). The glycin loader notices it and
+restores the frame's pixels, so the result is right, but it also warns.
+That fails the tests "animation" and "pixbuf-fail", where warnings are
+fatal, and every program that loads an animated cursor prints it.
+
+Not fixed upstream yet: https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/issues/303
+
+--- a/gdk-pixbuf/io-glycin-utils.c
++++ b/gdk-pixbuf/io-glycin-utils.c
+@@ -691,7 +691,7 @@
+             {
+               guchar *pixbuf_data;
+ 
+-              g_warning ("pixbuf was mutated in the prepare callback");
++              g_debug ("pixbuf was mutated in the prepare callback");
+ 
+               pixbuf_data = gdk_pixbuf_get_pixels (pixbuf);
+               memcpy (pixbuf_data, gly_data, len);

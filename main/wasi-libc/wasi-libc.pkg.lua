@@ -10,7 +10,7 @@ local sha512 =
 -- The C library for WebAssembly programs on WASI, in the sysroot
 -- /usr/share/wasi-sysroot, as Arch Linux's wasi-libc builds it (CMake, the
 -- options of wasi-sdk's wasi-sdk-sysroot.cmake, compiler-rt's builtins
--- from @main/wasi-compiler-rt, dlmalloc, libc.so where the target allows
+-- from @main/wasi/compiler-rt, dlmalloc, libc.so where the target allows
 -- it). Firefox's RLBox sandbox compiles third-party libraries against it.
 -- Differences from Arch Linux:
 --   * The wasi-sdk-34 release (Fedora's published hash) instead of
@@ -83,7 +83,7 @@ dependencies({
 					-- the linker of the wasm32-wasip2 target
 					"zoi:@main/rust/wasm-component-ld",
 					-- the builtins libc.so links
-					"zoi:@main/wasi-compiler-rt",
+					"zoi:@main/wasi/compiler-rt",
 				},
 			},
 		},

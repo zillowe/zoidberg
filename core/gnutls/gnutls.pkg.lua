@@ -13,12 +13,19 @@ local signing_key = "E987AB7F7E89667776D05B3BB0E9DD20B29F1432"
 -- Linux: libgnutls-dane and danetool (DANE/TLSA certificate checks through
 -- libunbound), as Rocky Linux's gnutls-dane. Rocky Linux
 -- ships 3.8.10; its CVE patches are the fixes of 3.8.12 and 3.8.13.
+--
+-- It follows the system-wide policy (core/crypto-policies), as Fedora's. Not
+-- with Fedora's --with-default-priority-string=@SYSTEM: that fails when there
+-- is no policy, while GnuTLS uses the policy by itself when there is one, and
+-- its own defaults (NORMAL) otherwise. /etc/gnutls/config is no longer
+-- shipped (it only said that KTLS is off, the default); one the user made
+-- replaces the policy (patches/own-config-first.patch).
 
 metadata({
 	name = "gnutls",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "A library which provides a secure layer over a reliable transport layer",
 	website = "https://www.gnutls.org/",
@@ -53,9 +60,6 @@ metadata({
 		libs = { "libgnutls-openssl.so.27", "libgnutls.so.30", "libgnutlsxx.so.30" },
 		hints = { dnf = "gnutls gnutls-c++", pacman = "gnutls" },
 	},
-	backup = {
-		"${usrroot}/etc/gnutls/config",
-	},
 	tags = { "c", "library", "tls", "crypto" },
 	sources = {
 		{
@@ -87,6 +91,7 @@ dependencies({
 					"zoi:@core/net-tools",
 					"zoi:@core/nettle",
 					"zoi:@core/p11-kit",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/tar",
 					"zoi:@core/tpm2-tss",
@@ -127,6 +132,10 @@ dependencies({
 
 local src = "gnutls-" .. version
 
+function prepare()
+	sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/own-config-first.patch"]], { SRC = src })
+end
+
 function build()
 	-- Arch Linux's options, plus libdane (beyond Arch, see above) with the
 	-- root trust anchor dnssec-anchors installs (as unbound uses it). TPM
@@ -145,6 +154,7 @@ function build()
 		"--with-unbound-root-key-file=/etc/trusted-key.key",
 		"--enable-openssl-compatibility",
 		"--with-default-trust-store-pkcs11=pkcs11:",
+		"--with-system-priority-file=/etc/crypto-policies/back-ends/gnutls.config",
 		"--enable-ktls",
 		"--with-leancrypto",
 	})
@@ -157,8 +167,6 @@ function package()
 	sh.run([[
 		rm -f "$ROOT/usr/share/info/dir"
 		find "$ROOT/usr/lib" -name '*.la' -delete
-		# KTLS is built in but disabled by default, as Arch Linux.
-		install -Dm644 "$PKGLUADIR/files/config" "$ROOT/etc/gnutls/config"
 	]])
 	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYING.LESSERv2")
@@ -174,6 +182,10 @@ function test()
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		ct="$ROOT/usr/bin/certtool"
 		"$ct" --version | grep -qF "$VER"
+		# The system-wide policy's path, and the defaults without one.
+		grep -qaF /etc/crypto-policies/back-ends/gnutls.config "$ROOT/usr/lib/libgnutls.so.30"
+		GNUTLS_SYSTEM_PRIORITY_FILE=/nonexistent "$ROOT/usr/bin/gnutls-cli" -l --priority NORMAL |
+			grep -q TLS_AES_256_GCM_SHA384
 		w="$(mktemp -d "$PWD/gnutls-test.XXXXXX")"
 		cd "$w"
 		printf 'cn = "zoi test"\nca\ncert_signing_key\nexpiration_days = 1\n' > tmpl

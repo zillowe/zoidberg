@@ -91,7 +91,7 @@ dependencies({
 					-- for Qt's private/qtx11extras_p.h, which includes xcb.h
 					"zoi:@core/xorg/libxcb:dev",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -103,13 +103,13 @@ dependencies({
 				required = {
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 			},
 			dev = {
 				required = {
 					"zoi:@main/kde/kdbusaddons",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

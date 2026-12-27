@@ -23,7 +23,7 @@ metadata({
 	name = "grub",
 	repo = "core",
 	version = version,
-	revision = "10",
+	revision = "11",
 	-- GRUB's modules and kernel images are loaded and relocated by GRUB
 	-- itself, which needs their symbols; only the host tools are stripped.
 	debug = {

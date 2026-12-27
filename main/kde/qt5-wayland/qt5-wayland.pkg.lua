@@ -9,7 +9,7 @@ local sha512 =
 
 -- As Arch Linux builds it: the Wayland platform plugin, QtWaylandClient and
 -- QtWaylandCompositor for Qt 5, so Qt 5 applications run natively in a
--- Wayland session. Split as @main/kde/qt5-base:
+-- Wayland session. Split as @main/kde/qt5/base:
 --   main: the libraries, plugins, QML modules and tools
 --   dev:  headers, .so links, CMake packages, pkg-config files and mkspecs
 
@@ -89,7 +89,7 @@ dependencies({
 					"zoi:@core/xorg/libxcomposite:dev",
 					-- Qt 5's mkspecs link everything that uses X11 with -lXext.
 					"zoi:@core/xorg/libxext:dev",
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 					"zoi:@main/kde/qt5-declarative:dev",
 					"zoi:@main/libglvnd",
 					"zoi:@main/mesa",
@@ -106,14 +106,14 @@ dependencies({
 					"zoi:@core/libxkbcommon",
 					"zoi:@core/wayland",
 					"zoi:@core/xorg/libxcomposite",
-					"zoi:@main/kde/qt5-base",
+					"zoi:@main/kde/qt5/base",
 					"zoi:@main/kde/qt5-declarative",
 					"zoi:@main/libglvnd",
 				},
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 					"zoi:@main/kde/qt5-declarative:dev",
 					"zoi:@main/kde/qt5-wayland",
 				},

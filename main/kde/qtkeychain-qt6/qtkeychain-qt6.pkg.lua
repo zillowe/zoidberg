@@ -77,7 +77,7 @@ dependencies({
 					"zoi:@core/libsecret",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -93,12 +93,12 @@ dependencies({
 					"zoi:@core/glibc",
 					-- loaded at run time for the Secret Service
 					"zoi:@core/libsecret",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qtkeychain-qt6",
 				},
 			},

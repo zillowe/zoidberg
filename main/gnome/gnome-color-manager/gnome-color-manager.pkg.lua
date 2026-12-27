@@ -70,7 +70,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/docbook-sgml",
+					"zoi:@core/docbook/sgml",
 					"zoi:@core/docbook-utils",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",

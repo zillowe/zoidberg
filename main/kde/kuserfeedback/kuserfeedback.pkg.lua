@@ -92,7 +92,7 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-charts:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-svg:dev",
@@ -107,7 +107,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
 					"zoi:@main/kde/qt6-declarative: QML bindings",
@@ -116,7 +116,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/kuserfeedback",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

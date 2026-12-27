@@ -175,7 +175,7 @@ dependencies({
 					"zoi:@core/zlib:minizip",
 					"zoi:@main/openh264:dev",
 					"zoi:@main/re2:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-positioning:dev",
 					"zoi:@main/kde/qt6-tools:dev",
@@ -230,7 +230,7 @@ dependencies({
 					"zoi:@main/mesa",
 					"zoi:@main/openh264",
 					"zoi:@main/re2",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-declarative",
 					"zoi:@main/kde/qt6-positioning",
 					"zoi:@main/kde/qt6-webchannel",
@@ -244,7 +244,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/qt6-webengine",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-positioning:dev",
 					"zoi:@main/kde/qt6-webchannel:dev",

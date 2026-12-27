@@ -1,0 +1,8 @@
+# Upstream releases of the 2.4 series (git tags); @core/linux's zfs
+# sub-package must follow, and Linux-Maximum in the release's META must not
+# be older than the kernel's series.
+[zfs]
+source = "git"
+git = "https://github.com/openzfs/zfs.git"
+include_regex = 'zfs-\d+\.\d+\.\d+'
+prefix = "zfs-"

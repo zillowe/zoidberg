@@ -8,7 +8,7 @@ local sha512 =
 	"29d0904c949b4970eae576d20f94b5c92f1fcb71056bb085b6ea8421c894aa265ae9a5cdbd6e21ac849f14385833ed2961a18dcc2c66ea6ed8a28feb51bd7375"
 
 -- As Arch Linux builds it: Qt Quick Controls 2 and Templates 2 for Qt 5.
--- Split as @main/kde/qt5-base:
+-- Split as @main/kde/qt5/base:
 --   main: the libraries, plugins, QML modules and tools
 --   dev:  headers, .so links, CMake packages, pkg-config files and mkspecs
 
@@ -80,7 +80,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 					"zoi:@main/kde/qt5-declarative:dev",
 				},
 			},
@@ -92,13 +92,13 @@ dependencies({
 				required = {
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@main/kde/qt5-base",
+					"zoi:@main/kde/qt5/base",
 					"zoi:@main/kde/qt5-declarative",
 				},
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 					"zoi:@main/kde/qt5-declarative:dev",
 					"zoi:@main/kde/qt5-quickcontrols2",
 				},

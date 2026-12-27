@@ -106,7 +106,7 @@ dependencies({
 					"zoi:@core/vulkan-headers",
 					"zoi:@core/vulkan-icd-loader",
 					"zoi:@main/assimp:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-shadertools:dev",
 				},
@@ -121,7 +121,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/assimp",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-declarative",
 					"zoi:@main/kde/qt6-shadertools",
 				},
@@ -129,7 +129,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/qt6-3d",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 				},
 			},

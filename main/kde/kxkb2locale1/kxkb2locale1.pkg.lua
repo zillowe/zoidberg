@@ -74,7 +74,7 @@ dependencies({
 					"zoi:@main/desktop-file-utils",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kconfig:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},
@@ -85,7 +85,7 @@ dependencies({
 			"zoi:@core/glibc",
 			"zoi:@core/systemd",
 			"zoi:@main/kde/kconfig",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 		},
 	},
 })

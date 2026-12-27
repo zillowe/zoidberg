@@ -19,6 +19,11 @@ workflow:
   auto_cancel:
     on_new_commit: none
 
+# Merge requests for updates ticked in the Packages Dashboard. Off unless the
+# variable UPDATES is set.
+include:
+  - local: scripts/updates/ci.yml
+
 .gpg_setup: &gpg_setup
   - |
     if [ -n "$GPG_PRIVATE_KEY" ]; then
@@ -80,6 +85,15 @@ registry-audit:
   script:
     - zoi reg check
 
+# Recipes that were moved, renamed or deleted without telling Zoi what replaces
+# them: installed copies would be stuck. Only a warning.
+moved-packages:
+  stage: lint
+  image: $PARLEX_IMAGE
+  allow_failure: true
+  script:
+    - python3 -I scripts/check-moved.py "${CI_MERGE_REQUEST_DIFF_BASE_SHA:-$CI_COMMIT_BEFORE_SHA}"
+
 metadata-generation:
   stage: metagen
   image: $PARLEX_IMAGE
@@ -88,6 +102,10 @@ metadata-generation:
     # An advisory gets its ID on main, so that two merge requests can't take
     # the same one.
     - if: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ /^advisory\//
+      when: never
+    # UPDATES needs the secrets to be Protected variables, which this then
+    # doesn't get here. main does it after the merge.
+    - if: $UPDATES && $CI_COMMIT_REF_PROTECTED != "true"
       when: never
     - if: "$CI_COMMIT_MESSAGE !~ /Security: Update metadata index/"
   before_script:
@@ -191,15 +209,18 @@ registry-index:
 #
 # What GNOME Software and KDE Discover show of this registry: AppStream
 # catalog data (names, summaries, icons, screenshots, categories) for every
-# application, font, codec and add-on its packages ship MetaInfo for.
+# application, font, codec and add-on its packages ship MetaInfo for, and
+# every application with a desktop entry. The log ends with the applications
+# that still lack something, such as a screenshot.
 # scripts/appstream-catalog.sh composes it with `appstreamcli
 # compose` (main/appstream's compose sub-package) from the unpacked
 # linux-amd64 archives, origin "zoidberg" (the registry's handle, which Zoi
 # requires), each component's <pkgname> being the package as zoid's
 # PackageKit backend names it: the package name, or name:sub when the files
-# are in a sub-package's archive. Only archives whose hash changed since the
-# last catalog are composed again (appstream/catalog.json records which
-# archive each package's components came from); the rest are reused.
+# are in a sub-package's archive. Only archives whose hash, or whose
+# recipe's description of them, changed since the last catalog are composed
+# again (appstream/catalog.json records what each package's components came
+# from); the rest are reused.
 #
 # The catalog (<origin>-<digest>.xml.gz) and its icons
 # (<origin>-icons-<digest>.tar.gz, <size>/<file>.png) are uploaded as
@@ -446,7 +467,9 @@ generate-child:
         '      if [ -n "$GPG_PRIVATE_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$GPG_PRIVATE_KEY" | base32 -d > "$ZOI_KEY_DIR/key.pgp"); fi' \
         '      # The post-quantum key (ML-DSA-87+Ed448, zillowe-main-pq) has its own passphrase.' \
         '      if [ -n "$ZOI_PQ_SIGNING_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$ZOI_PQ_SIGNING_KEY" | base32 -d > "$ZOI_KEY_DIR/key-pq.pgp"); fi' \
-        '      unset GPG_PRIVATE_KEY ZOI_PQ_SIGNING_KEY' \
+        '      # The key that signs kernel live patches, given to that one recipe below.' \
+        '      if [ -n "$LIVEPATCH_SIGNING_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$LIVEPATCH_SIGNING_KEY" | base32 -d > "$ZOI_KEY_DIR/livepatch.key"); fi' \
+        '      unset GPG_PRIVATE_KEY ZOI_PQ_SIGNING_KEY LIVEPATCH_SIGNING_KEY' \
         '      if [ -n "$ZOI_PQ_SIGNING_PASSWORD" ]; then export ZOI_PQ_SIGNING_PASSWORD=$(echo "$ZOI_PQ_SIGNING_PASSWORD" | base32 -d); fi' \
         '      if [ -n "$GPG_PASSWORD" ]; then export GPG_PASSWORD=$(echo "$GPG_PASSWORD" | base32 -d); fi' \
         "  script:" \
@@ -476,6 +499,9 @@ generate-child:
         '      # A --pure build sees only the recipe'"'"'s directory (Zoi up to 1.35.8), not the' \
         '      # registry root: REQUIRE then finds the shared modules next to the recipe.' \
         '      if grep -q "REQUIRE" "$PKG_FILE" && [ ! -e "$(dirname "$PKG_FILE")/lua-utils" ]; then cp -r lua-utils "$(dirname "$PKG_FILE")/lua-utils"; fi' \
+        '      # Kernels only take live patches signed with their built-in key under' \
+        '      # Secure Boot: never publish unsigned ones.' \
+        '      SECRET_ARG=""; if [ "${PKG_FILE#./}" = core/linux/livepatch/livepatch.pkg.lua ]; then LIVEPATCH_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/livepatch.key"; if [ ! -s "$LIVEPATCH_KEY_FILE" ]; then echo "LIVEPATCH_SIGNING_KEY is not set"; exit 1; fi; SECRET_ARG="--secret livepatch.key=$LIVEPATCH_KEY_FILE"; fi' \
         '      # Packages not rebuilt yet still ship libtool .la files naming ones their' \
         '      # dependencies no longer have, which stops libtool. Without any in the' \
         '      # sysroot it links the libraries themselves, as on Arch Linux.' \
@@ -485,13 +511,13 @@ generate-child:
         '        # passes: up to three more tries here, then GitLab retries the job' \
         '        # (exit code 75). A failed build (1) is not made again.' \
         '        for TRY in 1 2 3 4; do' \
-        '          if zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG 2>&1 | sed -u "/^  Included fetch: /d" | tee "$PLAN_DIR/build.log"; then break; fi' \
+        '          if zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG $SECRET_ARG 2>&1 | sed -u "/^  Included fetch: /d" | tee "$PLAN_DIR/build.log"; then break; fi' \
         '          sh "$PLAN_DIR/job.sh" network "$PLAN_DIR/build.log" || exit 1' \
         '          if [ "$TRY" = 4 ]; then echo "Still a download error."; exit 75; fi' \
         '          echo "That looks like a download error: trying again in $((TRY * 20)) s"; sleep "$((TRY * 20))"' \
         '        done' \
         '      else' \
-        '        zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG | sed "/^  Included fetch: /d"' \
+        '        zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG $SECRET_ARG | sed "/^  Included fetch: /d"' \
         '      fi' \
         '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json $OVERRIDE_ARG)' \
         '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \

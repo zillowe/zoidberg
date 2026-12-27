@@ -93,7 +93,7 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@core/speech-dispatcher",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-multimedia:dev",
 					"zoi:@main/flite:dev",
@@ -107,7 +107,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-multimedia",
 				},
 				optional = {
@@ -118,7 +118,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-multimedia:dev",
 					"zoi:@main/kde/qt6-speech",
 				},
@@ -129,7 +129,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/flite",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-multimedia",
 					"zoi:@main/kde/qt6-speech",
 				},

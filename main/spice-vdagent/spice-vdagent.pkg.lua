@@ -93,7 +93,7 @@ dependencies({
 					"zoi:@core/xorg/libxinerama:dev",
 					"zoi:@core/xorg/libxrandr:dev",
 					"zoi:@main/gnome/gtk3:dev",
-					"zoi:@main/spice-protocol",
+					"zoi:@main/spice/protocol",
 				},
 			},
 		},

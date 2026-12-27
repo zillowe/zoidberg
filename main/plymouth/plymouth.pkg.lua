@@ -27,7 +27,7 @@ local sha512 =
 -- - The Parlex logo (/usr/share/pixmaps/parlex-logo.png and the dark
 --   wordmark as the spinner's watermark, from @core/filesystem) in place
 --   of Arch Linux's. bgrt stays the built-in default, as in Arch Linux;
---   @main/parlex-plymouth-theme (on the desktops) makes its parlex theme
+--   @main/parlex/plymouth-theme (on the desktops) makes its parlex theme
 --   the default.
 -- - /etc/os-release as the release file (Zoidberg has no
 --   /etc/system-release).
@@ -104,7 +104,7 @@ dependencies({
 			source = {
 				required = {
 					-- The manual pages (xsltproc and the DocBook stylesheets).
-					"zoi:@core/docbook-xml",
+					"zoi:@core/docbook/xml",
 					"zoi:@core/docbook-xsl",
 					-- The Parlex logos.
 					"zoi:@core/filesystem",

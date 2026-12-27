@@ -89,7 +89,7 @@ dependencies({
 					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@main/coin-or-coinutils:dev",
-					"zoi:@main/coin-or-data-sample",
+					"zoi:@main/coin-or/data-sample",
 					"zoi:@main/coin-or-osi:dev",
 					"zoi:@main/suitesparse:dev",
 				},

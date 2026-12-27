@@ -105,7 +105,7 @@ dependencies({
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kconfig:dev",
 					"zoi:@main/kde/kcoreaddons:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
@@ -121,7 +121,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@main/kde/kconfig",
 					"zoi:@main/kde/kcoreaddons",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
 					"zoi:@main/kde/qt6-declarative: QML bindings",
@@ -130,7 +130,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/plasma-activities",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

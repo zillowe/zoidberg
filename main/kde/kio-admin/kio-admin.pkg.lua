@@ -90,7 +90,7 @@ dependencies({
 					"zoi:@main/kde/ki18n:dev",
 					"zoi:@main/kde/kio:dev",
 					"zoi:@main/kde/polkit-qt6:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -105,7 +105,7 @@ dependencies({
 			"zoi:@main/kde/ki18n",
 			"zoi:@main/kde/kio",
 			"zoi:@main/kde/polkit-qt6",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 		},
 	},
 })

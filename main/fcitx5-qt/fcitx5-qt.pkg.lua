@@ -15,7 +15,7 @@ local signing_keys = { "2CC8A0609AD2A479C65B6D5C8E8B898CBF2412F9" }
 -- platform input context plugins, the D-Bus and widgets add-on libraries,
 -- the configuration GUI wrappers, the quick phrase editor and the module
 -- probing tools, with X11 support and the Qt 6 Wayland workaround (Qt 6's
--- private Wayland client API, in @main/kde/qt6-base). Split (Arch Linux
+-- private Wayland client API, in @main/kde/qt6/base). Split (Arch Linux
 -- ships one fcitx5-qt package, needing only Qt 6):
 --   main: the Qt 6 parts
 --   qt5:  the Qt 5 parts, for Qt 5 applications (Qt 5 is optional in Arch
@@ -98,8 +98,8 @@ dependencies({
 					"zoi:@core/xorg/libxcb:dev",
 					"zoi:@main/fcitx5:dev",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/qt5-base:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},
@@ -116,7 +116,7 @@ dependencies({
 					"zoi:@core/xorg/libx11",
 					"zoi:@core/xorg/libxcb",
 					"zoi:@main/fcitx5",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 			},
 			qt5 = {
@@ -128,7 +128,7 @@ dependencies({
 					"zoi:@core/xorg/libx11",
 					"zoi:@core/xorg/libxcb",
 					"zoi:@main/fcitx5",
-					"zoi:@main/kde/qt5-base",
+					"zoi:@main/kde/qt5/base",
 				},
 			},
 			dev = {

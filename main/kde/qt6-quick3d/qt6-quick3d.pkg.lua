@@ -112,7 +112,7 @@ dependencies({
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@core/zlib",
 					"zoi:@main/assimp:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-quicktimeline:dev",
 					"zoi:@main/kde/qt6-shadertools:dev",
@@ -131,7 +131,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/zlib",
 					"zoi:@main/assimp",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-declarative",
 					"zoi:@main/kde/qt6-quicktimeline",
 					"zoi:@main/kde/qt6-shadertools",
@@ -141,7 +141,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-quick3d",
 					"zoi:@main/kde/qt6-shadertools:dev",

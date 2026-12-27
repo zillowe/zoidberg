@@ -67,7 +67,7 @@ dependencies({
 					"zoi:@core/bison",
 					-- the manual pages: docbook2man, the DocBook 4.5 DTD and
 					-- sgmlspl
-					"zoi:@core/docbook-sgml",
+					"zoi:@core/docbook/sgml",
 					"zoi:@core/docbook-utils",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",

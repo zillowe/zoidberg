@@ -114,7 +114,7 @@ dependencies({
 			"zoi:@main/gnome/gnome-online-accounts:libgoa",
 			"zoi:@main/gnome/gst-plugin-gtk4",
 			"zoi:@main/gnome/libgee",
-			"zoi:@main/gst-plugins-base",
+			"zoi:@main/gstreamer/gst-plugins-base",
 			"zoi:@main/gstreamer",
 			"zoi:@main/libportal",
 			"zoi:@main/libportal:gtk4",

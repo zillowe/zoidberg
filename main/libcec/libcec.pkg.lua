@@ -85,7 +85,7 @@ dependencies({
 				required = {
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",

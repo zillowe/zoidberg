@@ -126,7 +126,7 @@ dependencies({
 					-- qv4l2 and qvidcap
 					"zoi:@core/alsa/lib:dev",
 					"zoi:@main/kde/qt6-5compat:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/libglvnd",
 				},
 			},
@@ -168,7 +168,7 @@ dependencies({
 					"zoi:@core/hicolor-icon-theme",
 					"zoi:@core/v4l-utils",
 					"zoi:@main/kde/qt6-5compat",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/libglvnd",
 				},
 			},

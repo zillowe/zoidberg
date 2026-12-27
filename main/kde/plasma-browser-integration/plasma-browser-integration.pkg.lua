@@ -100,7 +100,7 @@ dependencies({
 					"zoi:@main/kde/plasma-activities:dev",
 					"zoi:@main/kde/plasma-workspace:dev",
 					"zoi:@main/kde/purpose:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -124,7 +124,7 @@ dependencies({
 			"zoi:@main/kde/plasma-activities",
 			"zoi:@main/kde/plasma-workspace",
 			"zoi:@main/kde/purpose",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 		},
 	},
 })

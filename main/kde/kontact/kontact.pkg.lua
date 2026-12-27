@@ -113,7 +113,7 @@ dependencies({
 					"zoi:@main/kde/kxmlgui:dev",
 					"zoi:@main/kde/libkdepim:dev",
 					"zoi:@main/kde/pimcommon:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/kde/qt6-webengine:dev",
 				},
@@ -144,7 +144,7 @@ dependencies({
 			"zoi:@main/kde/kxmlgui",
 			"zoi:@main/kde/libkdepim",
 			"zoi:@main/kde/pimcommon",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/qt6-webengine",
 		},
 		optional = {

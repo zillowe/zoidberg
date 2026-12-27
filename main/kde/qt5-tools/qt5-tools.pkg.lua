@@ -12,7 +12,7 @@ local sha512 =
 -- the QtHelp, QtDesigner and QtUiTools libraries, with -qt5 links and fat
 -- LTO static helper libraries. One difference: qdoc is not built. Qt
 -- 5.15's qdoc predates the Clang in @core/llvm (23), and nothing on the
--- desktop builds Qt 5 documentation. Split as @main/kde/qt5-base:
+-- desktop builds Qt 5 documentation. Split as @main/kde/qt5/base:
 --   main: the libraries, plugins, QML modules and tools
 --   dev:  headers, .so links, CMake packages, pkg-config files and mkspecs
 --         and the static helper libraries (QtUiTools)
@@ -126,7 +126,7 @@ dependencies({
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
 					"zoi:@core/vulkan-headers",
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 					"zoi:@main/kde/qt5-declarative:dev",
 				},
 			},
@@ -140,7 +140,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@core/hicolor-icon-theme",
-					"zoi:@main/kde/qt5-base",
+					"zoi:@main/kde/qt5/base",
 				},
 				optional = {
 					"zoi:@main/kde/qt5-declarative: for qdistancefieldgenerator",
@@ -148,7 +148,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 					"zoi:@main/kde/qt5-tools",
 				},
 			},

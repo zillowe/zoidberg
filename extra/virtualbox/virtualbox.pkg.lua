@@ -1,6 +1,6 @@
 -- Version: always the same as vbox_version in @core/linux, which builds the
 -- host kernel modules (linux:virtualbox-host) from this release's tarball:
--- update both together (and @extra/virtualbox-guest-utils, built from the
+-- update both together (and @extra/virtualbox/guest-utils, built from the
 -- same tarball).
 local version = ZOI.VERSION or "7.2.24"
 local sh = REQUIRE("sh")
@@ -23,7 +23,7 @@ local patches = {
 }
 
 -- A source build in the extra tier with prebuilt components (Zoidberg
--- guidelines, 3.4), as @extra/virtualbox-guest-utils:
+-- guidelines, 3.4), as @extra/virtualbox/guest-utils:
 -- - kBuild: VirtualBox builds only with kBuild (kmk and its kmk_* tools),
 --   and upstream runs the prebuilt kBuild it ships in the tarball
 --   (kBuild/bin/linux.<arch>/), as Arch Linux builds with it. kBuild has
@@ -67,13 +67,13 @@ local patches = {
 --            [virtualbox-ext-vnc]
 -- Arch Linux's virtualbox-host-dkms is @core/linux's virtualbox-host
 -- sub-package (the modules built and signed with the kernel); its
--- virtualbox-guest-utils is @extra/virtualbox-guest-utils.
+-- virtualbox-guest-utils is @extra/virtualbox/guest-utils.
 --
 -- Left out: the web service (vboxwebsrv, webtest, vboxweb.service) and
 -- the Java bindings, which need gSOAP and a JDK 8 (wsimport), neither
 -- packaged; the user manual (--disable-docs, as Arch Linux: DITA-OT and
 -- TeX Live); the Guest Additions (VBOX_WITHOUT_ADDITIONS, as Gentoo: they
--- are @extra/virtualbox-guest-utils). Oracle's non-free Extension Pack is
+-- are @extra/virtualbox/guest-utils). Oracle's non-free Extension Pack is
 -- @extra/virtualbox-ext-oracle (built locally).
 --
 -- The programs that open /dev/vboxdrv (VirtualBoxVM, VBoxHeadless,
@@ -253,7 +253,7 @@ dependencies({
 					"zoi:@core/xz",
 					"zoi:@core/zlib",
 					"zoi:@main/glu",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-scxml:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/libglvnd",
@@ -294,7 +294,7 @@ dependencies({
 					"zoi:@core/xorg/libxt",
 					"zoi:@core/xz",
 					"zoi:@core/zlib",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-scxml",
 					"zoi:@main/kde/qt6-tools",
 					"zoi:@main/libglvnd",

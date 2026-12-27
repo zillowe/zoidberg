@@ -76,7 +76,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/autoconf",
-					"zoi:@core/docbook-xml",
+					"zoi:@core/docbook/xml",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/libxml2",
 					"zoi:@core/libxslt",

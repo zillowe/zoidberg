@@ -525,7 +525,7 @@ dependencies({
 					"zoi:@core/liburing",
 					"zoi:@core/libusb",
 					"zoi:@core/libxkbcommon",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/lzo",
 					"zoi:@core/make",
 					"zoi:@core/meson",
@@ -574,7 +574,7 @@ dependencies({
 					"zoi:@core/lvm2:device-mapper",
 					-- SPICE, virglrenderer, USB redirection and smartcards
 					"zoi:@main/libcacard:dev",
-					"zoi:@main/spice-protocol",
+					"zoi:@main/spice/protocol",
 					"zoi:@main/spice:dev",
 					"zoi:@main/usbredir:dev",
 					"zoi:@main/virglrenderer:dev",

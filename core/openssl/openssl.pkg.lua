@@ -8,7 +8,7 @@ metadata({
 	name = "openssl",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "The Open Source toolkit for cryptography and Transport Layer Security (TLS/SSL)",
 	website = "https://www.openssl.org",
@@ -97,8 +97,9 @@ end
 
 function build()
 	-- As Arch Linux (brotli, zlib and zstd for certificate compression,
-	-- kernel TLS). Rocky Linux's patches (crypto-policies, FIPS mode) are
-	-- distribution integration and are not taken.
+	-- kernel TLS). Fedora's patches (FIPS mode, PROFILE=SYSTEM and turning
+	-- SHA-1 signatures off) are not taken: the system-wide policy is read
+	-- through openssl.cnf alone, see package().
 	cmd(
 		[[
 		cd "openssl-$VER"
@@ -123,6 +124,15 @@ function package()
 
 		make DESTDIR="$ROOT" MANDIR=/usr/share/man MANSUFFIX=ssl install_sw install_ssldirs install_man_docs
 		chmod 700 "$ROOT/etc/ssl/private"
+
+		# The system-wide policy (core/crypto-policies), as Fedora's
+		# openssl.cnf has it; openssl-3 reads the same file. As Fedora, a
+		# word OpenSSL does not know is skipped (config_diagnostics): with
+		# upstream's 1, one in a policy keeps every program from using TLS.
+		sed -i -e 's/^config_diagnostics = 1$/config_diagnostics = 0/' \
+			-e "/^providers = provider_sect$/r $PKGLUADIR/files/crypto-policy.cnf" \
+			"$ROOT/etc/ssl/openssl.cnf"
+		cp "$ROOT/etc/ssl/openssl.cnf" "$ROOT/etc/ssl/openssl.cnf.dist"
 	]],
 		opts
 	)
@@ -150,6 +160,21 @@ function test()
 		O="$ROOT/usr/bin/openssl"
 		"$O" version | grep -qF "OpenSSL $VER"
 		"$O" version -d | grep -qxF 'OPENSSLDIR: "/etc/ssl"'
+
+		# The staged openssl.cnf works without a system-wide policy, follows
+		# one, and lets a setting below it win. No error is hidden here.
+		c="$PWD/policy-test.cnf"
+		grep -qx 'config_diagnostics = 0' "$ROOT/etc/ssl/openssl.cnf"
+		ciphers() {
+			sed -e 's/^config_diagnostics = 0/config_diagnostics = 1/' \
+				-e "s|^.include = /etc/crypto-policies/.*|.include = $1|" \
+				-e "s/^# Settings of your own.*/$2/" "$ROOT/etc/ssl/openssl.cnf" > "$c"
+			OPENSSL_CONF="$c" "$O" ciphers -s -tls1_2
+		}
+		ciphers /nonexistent '' | grep -q ECDHE-RSA-CHACHA20-POLY1305
+		printf 'CipherString = AES128-SHA\n[req]\ndefault_bits = 2048\n' > "$c.policy"
+		test "$(ciphers "$c.policy" '')" = AES128-SHA
+		test "$(ciphers "$c.policy" 'CipherString = AES256-SHA')" = AES256-SHA
 		needed="$(readelf -d "$ROOT"/usr/lib/libcrypto.so.* | grep NEEDED)"
 		for lib in libbrotlienc libbrotlidec libz libzstd; do
 			printf '%s\n' "$needed" | grep -qF "[$lib.so"

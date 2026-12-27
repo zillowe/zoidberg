@@ -8,7 +8,7 @@ local sha512 =
 	"7e12f87da4a2c8333adc09f0069cfdbb6b81e778b0e261b13a8631a90bc21deb831fc4d74229e977afa864919ef6dbe98fc37ef29eeffee52cacef21af4216f7"
 
 -- As Arch Linux builds it: QtX11Extras for Qt 5 (QX11Info). Split as
--- @main/kde/qt5-base:
+-- @main/kde/qt5/base:
 --   main: the libraries, plugins, QML modules and tools
 --   dev:  headers, .so links, CMake packages, pkg-config files and mkspecs
 
@@ -81,7 +81,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@core/xorg/libxcb:dev",
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 				},
 			},
 		},
@@ -94,12 +94,12 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/xorg/libx11",
 					"zoi:@core/xorg/libxcb",
-					"zoi:@main/kde/qt5-base",
+					"zoi:@main/kde/qt5/base",
 				},
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 					"zoi:@main/kde/qt5-x11extras",
 				},
 			},

@@ -1,0 +1,6 @@
+# Upstream releases (GitHub).
+[dkms]
+source = "github"
+github = "dkms-project/dkms"
+use_latest_release = true
+prefix = "v"

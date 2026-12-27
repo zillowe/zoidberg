@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[cockpit]
+source = "github"
+github = "cockpit-project/cockpit"
+use_latest_release = true

@@ -72,7 +72,7 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/ninja",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

@@ -117,7 +117,7 @@ dependencies({
 					"zoi:@main/kde/libkleo:dev",
 					"zoi:@main/kde/mimetreeparser:dev",
 					"zoi:@main/kde/qgpgme:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -153,7 +153,7 @@ dependencies({
 			"zoi:@main/kde/libkleo",
 			"zoi:@main/kde/mimetreeparser",
 			"zoi:@main/kde/qgpgme",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 		},
 	},
 	test = {

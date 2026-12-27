@@ -78,7 +78,7 @@ dependencies({
 					"zoi:@core/python",
 					-- QX11Info includes xcb.h.
 					"zoi:@core/xorg/libxcb:dev",
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 					"zoi:@main/kde/qt5-declarative:dev",
 					"zoi:@main/kde/qt5-svg:dev",
 					"zoi:@main/kde/qt5-tools:dev",
@@ -97,7 +97,7 @@ dependencies({
 			"zoi:@core/gcc:libstdc++",
 			"zoi:@core/glibc",
 			"zoi:@core/python",
-			"zoi:@main/kde/qt5-base",
+			"zoi:@main/kde/qt5/base",
 			"zoi:@main/python/pyqt5-sip",
 		},
 		optional = {

@@ -190,7 +190,7 @@ dependencies({
 					"zoi:@main/bolt",
 					"zoi:@main/cairo",
 					"zoi:@main/colord:libs",
-					"zoi:@main/cups-pk-helper",
+					"zoi:@main/cups/pk-helper",
 					"zoi:@main/cups:libs",
 					"zoi:@main/dconf",
 					"zoi:@main/gdk-pixbuf2",

@@ -112,7 +112,7 @@ dependencies({
 					"zoi:@main/kde/kwidgetsaddons:dev",
 					"zoi:@main/kde/kwindowsystem:dev",
 					"zoi:@main/kde/kxmlgui:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/libzip:dev",
 				},
@@ -144,7 +144,7 @@ dependencies({
 			"zoi:@main/kde/kwidgetsaddons",
 			"zoi:@main/kde/kwindowsystem",
 			"zoi:@main/kde/kxmlgui",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 			"zoi:@main/libzip",
 		},
 		optional = {

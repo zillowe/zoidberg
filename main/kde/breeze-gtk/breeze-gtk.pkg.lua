@@ -80,7 +80,7 @@ dependencies({
 					"zoi:@core/python",
 					"zoi:@main/kde/breeze",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/python/pycairo",
 					"zoi:@main/sassc",
 				},

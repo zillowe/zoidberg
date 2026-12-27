@@ -29,7 +29,7 @@ local swig_sha512 =
 --   main: the library, the Vulkan layer, the commands, desktop file,
 --         MIME type and thumbnailer
 --   dev:  renderdoc_app.h (Qt's QGraphicsFrameCapture,
---         @main/kde/qt6-base, builds with it)
+--         @main/kde/qt6/base, builds with it)
 
 metadata({
 	name = "renderdoc",
@@ -119,7 +119,7 @@ dependencies({
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@core/xorg/libxcb:dev",
 					"zoi:@core/xorg/xcb-util-keysyms:dev",
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 					"zoi:@main/kde/qt5-svg:dev",
 					"zoi:@main/kde/qt5-x11extras:dev",
 					"zoi:@main/libglvnd",
@@ -141,7 +141,7 @@ dependencies({
 					"zoi:@core/xorg/libx11",
 					"zoi:@core/xorg/libxcb",
 					"zoi:@core/xorg/xcb-util-keysyms",
-					"zoi:@main/kde/qt5-base",
+					"zoi:@main/kde/qt5/base",
 					"zoi:@main/kde/qt5-svg",
 					"zoi:@main/kde/qt5-x11extras",
 					"zoi:@main/libglvnd",

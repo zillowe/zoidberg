@@ -33,7 +33,7 @@ local signing_keys = { "7082A0A50A2E92640F3880E0E4522DCC9B246FF7" }
 -- cups-browsed adds remote queues; ipp-usb serves IPP-over-USB printers.
 
 -- First build: while true, main goes without its runtime dependency on
--- @main/cups-filters (nothing changes in the build). cups-filters builds
+-- @main/cups/filters (nothing changes in the build). cups-filters builds
 -- against this package, and installing it for that build would need
 -- cups-filters first: the first build is published without the runtime
 -- dependency, the second pass restores it.
@@ -54,7 +54,7 @@ metadata({
 	name = "cups",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "OpenPrinting CUPS, the standards-based printing system",
 	website = "https://openprinting.github.io/cups/",
@@ -186,10 +186,10 @@ dependencies({
 					"zoi:@main/cups:libs",
 					"zoi:@main/libpaper",
 					-- see the first build at the top
-					full_build_only("zoi:@main/cups-filters"),
+					full_build_only("zoi:@main/cups/filters"),
 				},
 				optional = {
-					"zoi:@main/cups-browsed:to browse the network for remote queues and IPP printers",
+					"zoi:@main/cups/browsed:to browse the network for remote queues and IPP printers",
 					"zoi:@main/ipp-usb:for IPP-over-USB printers",
 					"zoi:@main/colord:for ICC colour profiles",
 					"zoi:@main/xdg-utils:for the desktop file",
@@ -214,6 +214,13 @@ dependencies({
 				},
 			},
 		},
+	},
+})
+
+-- All three: a socket or path left on would start cupsd again.
+service({
+	units = {
+		systemd = { "cups.socket", "cups.path", "cups.service" },
 	},
 })
 

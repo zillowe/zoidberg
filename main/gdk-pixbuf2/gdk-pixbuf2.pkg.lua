@@ -49,7 +49,7 @@ metadata({
 	name = "gdk-pixbuf2",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Image loading library",
 	website = "https://gitlab.gnome.org/GNOME/gdk-pixbuf",
@@ -115,6 +115,7 @@ dependencies({
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					-- The manual pages (rst2man).
 					"zoi:@core/python/docutils",
@@ -178,6 +179,24 @@ local mime_database = [[
 	test -s /usr/share/mime/mime.cache ||
 		PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
 ]]
+
+function prepare()
+	once.run("prepared", function()
+		-- 0001: animated cursors (ANI) made the glycin loader warn about
+		-- what gdk-pixbuf's own ANI loader does, which fails upstream's
+		-- tests. 0002 and 0003: upstream's fixes for CVE-2026-16768 (ICO)
+		-- and CVE-2026-81893 (JPEG), in loaders glycin replaces, so they
+		-- matter while first_build is true.
+		sh.run(
+			[[
+			for p in "$PKGLUADIR"/patches/*.patch; do
+				patch -d "$SRC" -Np1 -i "$p"
+			done
+		]],
+			{ SRC = src }
+		)
+	end)
+end
 
 function build()
 	once.run("built", function()

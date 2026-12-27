@@ -96,7 +96,7 @@ dependencies({
 					"zoi:@main/kde/kcoreaddons:dev",
 					"zoi:@main/kde/ki18n:dev",
 					"zoi:@main/kde/kirigami:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
@@ -113,7 +113,7 @@ dependencies({
 			"zoi:@main/kde/kcoreaddons",
 			"zoi:@main/kde/ki18n",
 			"zoi:@main/kde/kirigami",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/qt6-declarative",
 		},
 		optional = {

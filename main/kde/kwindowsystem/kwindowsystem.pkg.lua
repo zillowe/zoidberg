@@ -96,8 +96,8 @@ dependencies({
 					"zoi:@core/xorg/xcb-util-keysyms:dev",
 					"zoi:@core/xorg/xcb-util-wm:dev",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/plasma-wayland-protocols",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/plasma/wayland-protocols",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
@@ -115,7 +115,7 @@ dependencies({
 					"zoi:@core/xorg/libxcb",
 					"zoi:@core/xorg/libxfixes",
 					"zoi:@core/xorg/xcb-util-keysyms",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
 					"zoi:@main/kde/qt6-declarative: QML bindings",
@@ -124,7 +124,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/kwindowsystem",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					-- Its CMake package looks for it.
 					"zoi:@core/xorg/libx11:dev",
 				},

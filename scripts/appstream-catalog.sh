@@ -7,10 +7,12 @@
 #                                registry-index.sh updated index/)
 #
 # scripts/appstream-catalog.py composes the catalog with `appstreamcli
-# compose` from every published linux-amd64 archive shipping MetaInfo (the
-# index's file lists say which; desktop entries no MetaInfo describes are
-# left out, as AppStream recommends), reusing the previous
-# catalog's components for archives that did not change. Each component's
+# compose` from every published linux-amd64 archive shipping MetaInfo or
+# desktop entries (the index's file lists say which), completed with what the
+# recipes say (title, long_description, screenshots, categories...), reusing
+# the previous catalog's components for archives and recipes that did not
+# change. It ends with a list of the applications that lack an icon, a
+# summary, a description, a category or a screenshot. Each component's
 # <pkgname> is the package (name, or name:sub for a sub-package's archive)
 # as zoid names it.
 #

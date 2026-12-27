@@ -102,7 +102,7 @@ dependencies({
 					"zoi:@main/kde/kdbusaddons:dev",
 					"zoi:@main/kde/kdoctools:dev",
 					"zoi:@main/kde/kservice:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -120,7 +120,7 @@ dependencies({
 					"zoi:@main/kde/kcrash",
 					"zoi:@main/kde/kdbusaddons",
 					"zoi:@main/kde/kservice",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 			},
 			dev = {

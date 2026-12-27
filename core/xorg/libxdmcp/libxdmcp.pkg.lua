@@ -81,7 +81,7 @@ dependencies({
 					"zoi:@core/xorg/util-macros",
 					"zoi:@core/xorg/xorgproto",
 					-- the protocol specification
-					"zoi:@core/docbook-xml",
+					"zoi:@core/docbook/xml",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/libxslt",
 					"zoi:@core/lynx",

@@ -8,7 +8,7 @@ local sha512 =
 	"f12478fbf54f4e19020433788470b89cb0bd13cd358a1a32e6f67a81a2d8d55f29c0d74ab4a099de22d8557656674dd0556817b6aa5418c47008ee759459eb3b"
 
 -- As Arch Linux: libpfm4, which encodes hardware performance events for
--- perf (`perf stat -e` with libpfm4 event names, in @core/linux-tools).
+-- perf (`perf stat -e` with libpfm4 event names, in @core/linux/tools).
 -- Arch's C23 patch (const results of strpbrk) is applied. The Python
 -- bindings are not built (as Arch). Split as Fedora: main has the shared
 -- library, dev the headers, .so link and API manual pages; no static

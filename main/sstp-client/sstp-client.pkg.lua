@@ -13,7 +13,7 @@ local sha512 =
 -- over TLS), as Arch Linux builds it: OpenSSL and libevent, the pppd
 -- plugin in pppd's plugin directory for the installed ppp version, the
 -- libsstp_api library NetworkManager's SSTP plugin
--- (@main/networkmanager-sstp) builds on, and Arch's sample options and
+-- (@core/networkmanager/sstp) builds on, and Arch's sample options and
 -- ip-up.d profile (files/). The release tarball ships configure (Arch's
 -- git build runs autogen.sh). Upstream has no test suite.
 

@@ -1,0 +1,5 @@
+# libmilter comes with sendmail's releases.
+[libmilter]
+source = "regex"
+url = "https://ftp.sendmail.org/"
+regex = 'sendmail\.(8\.\d+\.\d+)\.tar\.gz'

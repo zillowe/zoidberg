@@ -91,7 +91,7 @@ dependencies({
 					"zoi:@core/libgudev",
 					"zoi:@core/libmbim",
 					"zoi:@core/libqrtr-glib",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",

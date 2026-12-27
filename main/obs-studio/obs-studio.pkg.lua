@@ -185,7 +185,7 @@ dependencies({
 					"zoi:@main/qrcodegen:dev",
 					"zoi:@main/rnnoise:dev",
 					"zoi:@main/vlc:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-svg:dev",
 					"zoi:@main/kde/qt6-wayland:dev",
 				},
@@ -234,7 +234,7 @@ dependencies({
 					"zoi:@main/pipewire",
 					"zoi:@main/qrcodegen",
 					"zoi:@main/rnnoise",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-svg",
 					-- the Qt platform plugin under Wayland (as Fedora)
 					"zoi:@main/kde/qt6-wayland",
@@ -257,7 +257,7 @@ dependencies({
 					"zoi:@core/xorg/libx11",
 					"zoi:@main/cef",
 					"zoi:@main/obs-studio",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 			},
 			dev = {

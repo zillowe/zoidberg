@@ -115,19 +115,19 @@ local base = {
 	"zoi:@core/mobile-broadband-provider-info",
 	"zoi:@core/usb_modeswitch",
 	"zoi:@core/dnsmasq",
-	"zoi:@main/networkmanager-fortisslvpn",
-	"zoi:@main/networkmanager-l2tp",
+	"zoi:@core/networkmanager/fortisslvpn",
+	"zoi:@core/networkmanager/l2tp",
 	-- strongSwan, not Libreswan: both install ipsec and /etc/ipsec.conf, so
 	-- they conflict. strongSwan's plugin is the usual IKEv2 client and gives
 	-- L2TP its IPsec. For Libreswan, uninstall strongswan and
 	-- networkmanager-strongswan, then install networkmanager-libreswan.
-	"zoi:@main/networkmanager-openconnect",
-	"zoi:@main/networkmanager-openvpn",
-	"zoi:@main/networkmanager-pptp",
-	"zoi:@main/networkmanager-ssh",
-	"zoi:@main/networkmanager-sstp",
-	"zoi:@main/networkmanager-strongswan",
-	"zoi:@main/networkmanager-vpnc",
+	"zoi:@core/networkmanager/openconnect",
+	"zoi:@core/networkmanager/openvpn",
+	"zoi:@core/networkmanager/pptp",
+	"zoi:@core/networkmanager/ssh",
+	"zoi:@core/networkmanager/sstp",
+	"zoi:@core/networkmanager/strongswan",
+	"zoi:@core/networkmanager/vpnc",
 	-- Sound: PipeWire for ALSA, PulseAudio and JACK clients, Bluetooth
 	-- audio, AirPlay and network sinks, with WirePlumber; realtime
 	-- scheduling, the ALSA tools, and the firmware and use-case files that
@@ -156,7 +156,7 @@ local base = {
 	"zoi:@main/intel-media-driver",
 	"zoi:@core/ffmpeg",
 	"zoi:@main/gstreamer",
-	"zoi:@main/gst-plugins-base",
+	"zoi:@main/gstreamer/gst-plugins-base",
 	"zoi:@main/gst-plugins-good",
 	"zoi:@main/gst-plugins-bad",
 	"zoi:@main/gst-plugins-ugly",
@@ -168,8 +168,8 @@ local base = {
 	-- firmware's logo, a spinner and the Parlex wordmark; it becomes the
 	-- default theme), and the Parlex theme for GRUB's menu.
 	"zoi:@main/plymouth",
-	"zoi:@main/parlex-plymouth-theme",
-	"zoi:@main/parlex-grub-theme",
+	"zoi:@main/parlex/plymouth-theme",
+	"zoi:@main/parlex/grub-theme",
 	-- Bluetooth: the daemon, bluetoothctl, file transfer (OBEX) and
 	-- printing to Bluetooth printers.
 	"zoi:@core/bluez",
@@ -181,9 +181,9 @@ local base = {
 	-- and text filters as Fedora's printing group; SANE with driverless
 	-- (eSCL, WSD) scanning.
 	"zoi:@main/cups",
-	"zoi:@main/cups-filters",
-	"zoi:@main/cups-browsed",
-	"zoi:@main/cups-pk-helper",
+	"zoi:@main/cups/filters",
+	"zoi:@main/cups/browsed",
+	"zoi:@main/cups/pk-helper",
 	"zoi:@main/ghostscript",
 	"zoi:@main/gutenprint",
 	"zoi:@main/hplip",
@@ -245,7 +245,7 @@ local base = {
 	"zoi:@main/spice-vdagent",
 	"zoi:@core/open-vm-tools",
 	"zoi:@core/open-vm-tools:desktop",
-	"zoi:@core/linux-tools:hyperv",
+	"zoi:@core/linux/tools:hyperv",
 }
 
 -- plasma-live: KDE Plasma and the core applications.
@@ -321,14 +321,14 @@ local plasma_live = {
 	-- Plasma's Wayland session integrates Fcitx 5).
 	"zoi:@main/fcitx5",
 	"zoi:@main/fcitx5-qt",
-	"zoi:@main/fcitx5-gtk:gtk3",
-	"zoi:@main/fcitx5-gtk:gtk4",
+	"zoi:@main/fcitx5/gtk:gtk3",
+	"zoi:@main/fcitx5/gtk:gtk4",
 	"zoi:@main/kde/fcitx5-configtool",
 	"zoi:@main/fcitx5-chinese-addons",
-	"zoi:@main/fcitx5-anthy",
-	"zoi:@main/fcitx5-hangul",
-	"zoi:@main/fcitx5-chewing",
-	"zoi:@main/fcitx5-m17n",
+	"zoi:@main/fcitx5/anthy",
+	"zoi:@main/fcitx5/hangul",
+	"zoi:@main/fcitx5/chewing",
+	"zoi:@main/fcitx5/m17n",
 	-- Sound and video for KDE applications (Phonon's VLC back end, as
 	-- Fedora).
 	"zoi:@main/kde/phonon-qt6-vlc",
@@ -383,15 +383,15 @@ local gnome_live = {
 	"zoi:@main/fonts/adwaita-fonts",
 	"zoi:@main/fonts/cantarell-fonts",
 	-- The VPN plug-ins' GNOME settings.
-	"zoi:@main/networkmanager-fortisslvpn:gnome",
-	"zoi:@main/networkmanager-l2tp:gnome",
-	"zoi:@main/networkmanager-openconnect:gnome",
-	"zoi:@main/networkmanager-openvpn:gnome",
-	"zoi:@main/networkmanager-pptp:gnome",
-	"zoi:@main/networkmanager-ssh:gnome",
-	"zoi:@main/networkmanager-sstp:gnome",
-	"zoi:@main/networkmanager-strongswan:gnome",
-	"zoi:@main/networkmanager-vpnc:gnome",
+	"zoi:@core/networkmanager/fortisslvpn:gnome",
+	"zoi:@core/networkmanager/l2tp:gnome",
+	"zoi:@core/networkmanager/openconnect:gnome",
+	"zoi:@core/networkmanager/openvpn:gnome",
+	"zoi:@core/networkmanager/pptp:gnome",
+	"zoi:@core/networkmanager/ssh:gnome",
+	"zoi:@core/networkmanager/sstp:gnome",
+	"zoi:@core/networkmanager/strongswan:gnome",
+	"zoi:@core/networkmanager/vpnc:gnome",
 	"zoi:@core/pinentry:gnome3",
 	-- Files: GVfs's back ends (phones, cameras, online accounts, Windows
 	-- shares and discovery), the file index and search, previews.
@@ -416,12 +416,12 @@ local gnome_live = {
 	"zoi:@main/ibus",
 	"zoi:@main/ibus:gtk3",
 	"zoi:@main/ibus:gtk4",
-	"zoi:@main/ibus-anthy",
-	"zoi:@main/ibus-chewing",
-	"zoi:@main/ibus-hangul",
-	"zoi:@main/ibus-libpinyin",
-	"zoi:@main/ibus-m17n",
-	"zoi:@main/ibus-typing-booster",
+	"zoi:@main/ibus/anthy",
+	"zoi:@main/ibus/chewing",
+	"zoi:@main/ibus/hangul",
+	"zoi:@main/ibus/libpinyin",
+	"zoi:@main/ibus/m17n",
+	"zoi:@main/ibus/typing-booster",
 	-- The core applications (GNOME Console as the terminal: Fedora's
 	-- Ptyxis is not packaged).
 	"zoi:@main/firefox",
@@ -561,7 +561,7 @@ dependencies({
 			main = {
 				required = base,
 				optional = {
-					"zoi:@extra/virtualbox-guest-utils:VirtualBox guest additions (shared folders, clipboard, display resizing)",
+					"zoi:@extra/virtualbox/guest-utils:VirtualBox guest additions (shared folders, clipboard, display resizing)",
 				},
 			},
 			["plasma-live"] = { required = plasma_live },

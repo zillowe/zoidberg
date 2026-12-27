@@ -73,7 +73,7 @@ dependencies({
 	},
 	test = {
 		required = {
-			"zoi:@core/docbook-sgml",
+			"zoi:@core/docbook/sgml",
 			"zoi:@core/openjade",
 			"zoi:@core/opensp",
 		},

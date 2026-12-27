@@ -69,7 +69,7 @@ dependencies({
 					"zoi:@core/libwebp:dev",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},
@@ -80,7 +80,7 @@ dependencies({
 			"zoi:@core/glibc",
 			"zoi:@core/libtiff",
 			"zoi:@core/libwebp",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 		},
 	},
 })

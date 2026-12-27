@@ -19,7 +19,7 @@ metadata({
 	name = "sndio",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Small audio and MIDI framework from OpenBSD",
 	website = "https://sndio.org/",
@@ -104,6 +104,12 @@ dependencies({
 				},
 			},
 		},
+	},
+})
+
+service({
+	units = {
+		systemd = { "sndiod.service" },
 	},
 })
 

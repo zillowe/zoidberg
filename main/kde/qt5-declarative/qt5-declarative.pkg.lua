@@ -9,7 +9,7 @@ local sha512 =
 
 -- As Arch Linux builds it: QtQml and QtQuick for Qt 5 with the QML tools
 -- (with -qt5 links) and fat LTO static helper libraries. Split as
--- @main/kde/qt5-base:
+-- @main/kde/qt5/base:
 --   main: the libraries, plugins, QML modules and tools
 --   dev:  headers, .so links, CMake packages, pkg-config files and mkspecs
 --         and the static helper libraries
@@ -119,7 +119,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
 					"zoi:@core/vulkan-headers",
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 				},
 			},
 		},
@@ -130,12 +130,12 @@ dependencies({
 				required = {
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@main/kde/qt5-base",
+					"zoi:@main/kde/qt5/base",
 				},
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt5-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
 					"zoi:@main/kde/qt5-declarative",
 				},
 			},

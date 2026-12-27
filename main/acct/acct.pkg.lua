@@ -23,7 +23,7 @@ metadata({
 	name = "acct",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Utilities for monitoring process activities",
 	website = "https://www.gnu.org/software/acct/",
@@ -86,6 +86,12 @@ dependencies({
 		optional = {
 			"zoi:@core/logrotate:for rotating /var/account/pacct",
 		},
+	},
+})
+
+service({
+	units = {
+		systemd = { "psacct.service" },
 	},
 })
 

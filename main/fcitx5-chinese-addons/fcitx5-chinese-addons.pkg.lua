@@ -22,7 +22,7 @@ local data_files = {
 -- Fcitx 5's Chinese addons, as Arch Linux builds them: the Pinyin and
 -- Shuangpin input methods and the table input methods (Wubi, Cangjie and
 -- the others of @main/libime), on libime, with Pinyin's Lua extension
--- (@main/fcitx5-lua), cloud Pinyin (curl), the Pinyin helper (stroke and
+-- (@main/fcitx5/lua), cloud Pinyin (curl), the Pinyin helper (stroke and
 -- Pinyin lookup), Chinese punctuation, full-width characters and
 -- Simplified/Traditional conversion (OpenCC, @main/opencc), the Qt 6
 -- Pinyin dictionary manager (with its built-in browser on Qt WebEngine,
@@ -110,10 +110,10 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@main/boost:dev",
 					"zoi:@main/fcitx5:dev",
-					"zoi:@main/fcitx5-lua:dev",
+					"zoi:@main/fcitx5/lua:dev",
 					"zoi:@main/fcitx5-qt:dev",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-webengine:dev",
 					"zoi:@main/libime:dev",
 					"zoi:@main/opencc:dev",
@@ -134,7 +134,7 @@ dependencies({
 					"zoi:@main/opencc",
 				},
 				optional = {
-					"zoi:@main/fcitx5-lua:Lua and imeapi support in Pinyin",
+					"zoi:@main/fcitx5/lua:Lua and imeapi support in Pinyin",
 				},
 			},
 			gui = {
@@ -145,7 +145,7 @@ dependencies({
 					"zoi:@main/fcitx5",
 					"zoi:@main/fcitx5-chinese-addons",
 					"zoi:@main/fcitx5-qt",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-webengine",
 					"zoi:@main/libime",
 				},

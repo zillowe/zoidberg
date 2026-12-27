@@ -1,0 +1,5 @@
+# Upstream releases (GitHub releases).
+[firejail]
+source = "github"
+github = "netblue30/firejail"
+use_latest_release = true

@@ -71,7 +71,7 @@ dependencies({
 				required = {
 					-- Arch packaging assumes the base-devel group
 					"zoi:@core/audit:dev",
-					"zoi:@core/docbook-xml",
+					"zoi:@core/docbook/xml",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/docbook5-xml",
 					"zoi:@core/flex",

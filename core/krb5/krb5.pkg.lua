@@ -17,7 +17,7 @@ metadata({
 	name = "krb5",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "The Kerberos network authentication system",
 	website = "https://web.mit.edu/kerberos/",
@@ -134,6 +134,14 @@ dependencies({
 	},
 })
 
+-- The KDC. The administration server (krb5-kadmind.service) runs on the
+-- primary KDC only, krb5-kpropd on replicas.
+service({
+	units = {
+		systemd = { "krb5-kdc.service" },
+	},
+})
+
 local src = "krb5-" .. version
 
 function prepare()
@@ -196,6 +204,13 @@ function package()
 
 		# Empty directories (Arch: !emptydirs)
 		find "$ROOT" -depth -type d -empty -delete
+
+		# As Fedora, drop-ins, for the system-wide policy among others: its
+		# link belongs to core/crypto-policies, since Kerberos fails on a
+		# link to nothing. At the end, as the first value of a setting
+		# counts: what is written above it wins.
+		printf '\nincludedir /etc/krb5.conf.d/\n' >> "$ROOT/etc/krb5.conf"
+		install -d "$ROOT/etc/krb5.conf.d"
 	]],
 		{ SRC = src }
 	)
@@ -221,6 +236,7 @@ function test()
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		B="$ROOT/usr/bin"
 		"$B/krb5-config" --version | grep -qF "$VER"
+		test -d "$ROOT/etc/krb5.conf.d"
 		# The KDC links @core/libverto, not the libverto.so.0 an older krb5
 		# in the build environment brings along, as 1.22.4-2 did: it did not
 		# start on a system without that one.
@@ -239,7 +255,10 @@ function test()
 	ZOI.TEST = {
 		kdc = 127.0.0.1:$port
 	}
+
+includedir $w/conf.d/
 EOF
+		mkdir "$w/conf.d"
 		cat > "$w/kdc.conf" <<EOF
 [kdcdefaults]
 	kdc_listen = 127.0.0.1:$port
@@ -263,10 +282,15 @@ EOF
 			if echo userpw | "$B/kinit" zoi@ZOI.TEST >/dev/null 2>&1; then ok=1; break; fi
 			sleep 0.5
 		done
+		# A policy as core/crypto-policies links it: the next ticket's
+		# session key follows it.
+		printf '[libdefaults]\npermitted_enctypes = aes128-cts-hmac-sha1-96\n' > "$w/conf.d/crypto-policies"
+		echo userpw | "$B/kinit" zoi@ZOI.TEST >/dev/null 2>&1 || ok=0
 		kill "$kdc" || true
 		wait "$kdc" 2>/dev/null || true
 		test "$ok" = 1
-		"$B/klist" | grep -q 'krbtgt/ZOI.TEST@ZOI.TEST'
+		"$B/klist" -e | grep -q 'krbtgt/ZOI.TEST@ZOI.TEST'
+		"$B/klist" -e | grep -q 'tkt): aes128-cts-hmac-sha1-96,'
 		rm -rf "$w"
 	]],
 		{ VER = version }

@@ -127,7 +127,7 @@ dependencies({
 				required = {
 					"zoi:@core/bison",
 					"zoi:@core/curl",
-					"zoi:@core/docbook-xml",
+					"zoi:@core/docbook/xml",
 					"zoi:@core/docbook-xsl",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",

@@ -95,8 +95,8 @@ dependencies({
 					"zoi:@core/xorg/libxext:dev",
 					"zoi:@core/xorg/libxss:dev",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/plasma-wayland-protocols",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/plasma/wayland-protocols",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -108,7 +108,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
 					"zoi:@core/wayland: the Wayland plugin",
@@ -121,7 +121,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/kidletime",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

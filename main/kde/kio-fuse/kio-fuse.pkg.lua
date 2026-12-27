@@ -81,7 +81,7 @@ dependencies({
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kcoreaddons:dev",
 					"zoi:@main/kde/kio:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -94,7 +94,7 @@ dependencies({
 			"zoi:@core/glibc",
 			"zoi:@main/kde/kcoreaddons",
 			"zoi:@main/kde/kio",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 		},
 	},
 })

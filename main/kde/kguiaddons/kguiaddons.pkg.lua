@@ -94,8 +94,8 @@ dependencies({
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@core/xorg/libxcb:dev",
 					"zoi:@main/kde/extra-cmake-modules",
-					"zoi:@main/kde/plasma-wayland-protocols",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/plasma/wayland-protocols",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
@@ -110,7 +110,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/wayland",
 					"zoi:@core/xorg/libx11",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 				},
 				optional = {
 					"zoi:@main/kde/qt6-declarative: QML bindings",
@@ -119,7 +119,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/kguiaddons",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

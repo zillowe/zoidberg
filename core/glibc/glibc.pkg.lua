@@ -135,7 +135,7 @@ dependencies({
 		required = {
 			"zoi:@core/filesystem",
 			"zoi:@core/iana-etc",
-			"zoi:@core/linux-api-headers",
+			"zoi:@core/linux/api-headers",
 		},
 		sub_packages = {
 			locales = {

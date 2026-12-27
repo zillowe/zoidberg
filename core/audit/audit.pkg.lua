@@ -147,7 +147,7 @@ dependencies({
 					"zoi:@core/libcap-ng",
 					"zoi:@core/liburing",
 					"zoi:@core/libtool",
-					"zoi:@core/linux-api-headers",
+					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 					"zoi:@core/openldap:libs",
 					"zoi:@core/openssl",

@@ -1,0 +1,6 @@
+# Upstream releases (git tags).
+[wcwidth]
+source = "git"
+git = "https://github.com/jquast/wcwidth.git"
+prefix = ""
+include_regex = '[\d.]+'

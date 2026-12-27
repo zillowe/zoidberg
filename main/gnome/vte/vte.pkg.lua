@@ -32,7 +32,12 @@ metadata({
 	name = "vte",
 	repo = "main/gnome",
 	version = version,
-	revision = "2",
+	revision = "3",
+	-- No link-time optimisation, as Arch Linux (options=(!lto)).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "Virtual terminal emulator widget for GTK",
 	website = "https://gitlab.gnome.org/GNOME/vte",

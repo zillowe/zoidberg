@@ -100,7 +100,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/karchive:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/shared-mime-info",
@@ -115,7 +115,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/kde/karchive",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/shared-mime-info",
 				},
 				optional = {
@@ -126,7 +126,7 @@ dependencies({
 				required = {
 					"zoi:@main/kde/karchive:dev",
 					"zoi:@main/kde/kpkpass",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
 		},

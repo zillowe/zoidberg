@@ -174,8 +174,8 @@ dependencies({
 					"zoi:@main/boost:dev",
 					"zoi:@main/gnome/gtk3:dev",
 					"zoi:@main/gpgmepp:dev",
-					"zoi:@main/kde/qt5-base:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt5/base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					-- CJK fonts for upstream's tests (Arch Linux's
 					-- checkdepends).
 					"zoi:@main/fonts/noto-fonts-cjk",
@@ -228,7 +228,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@core/lcms2",
-					"zoi:@main/kde/qt5-base",
+					"zoi:@main/kde/qt5/base",
 					"zoi:@main/poppler",
 				},
 			},
@@ -239,7 +239,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@core/lcms2",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/poppler",
 				},
 			},

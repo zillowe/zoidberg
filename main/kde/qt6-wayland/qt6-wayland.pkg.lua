@@ -12,7 +12,7 @@ local sha512 =
 -- As Arch Linux builds it: the Qt Wayland Compositor libraries and QML
 -- module, the compositor's buffer integrations and the client-side
 -- decoration plugin (the Wayland client and platform plugin are in
--- @main/kde/qt6-base since Qt 6.10). Split as Fedora splits it:
+-- @main/kde/qt6/base since Qt 6.10). Split as Fedora splits it:
 --   main: the libraries, plugins, QML modules and tools
 --   dev:  headers, .so links, CMake packages, pkg-config files, mkspecs,
 --         metatypes and module descriptions
@@ -95,7 +95,7 @@ dependencies({
 					"zoi:@core/wayland",
 					-- for EGL/eglplatform.h
 					"zoi:@core/xorg/libx11:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-svg:dev",
 					"zoi:@main/libglvnd",
@@ -112,7 +112,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/libxkbcommon",
 					"zoi:@core/wayland",
-					"zoi:@main/kde/qt6-base",
+					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-declarative",
 					"zoi:@main/kde/qt6-svg",
 					"zoi:@main/libglvnd",
@@ -120,7 +120,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-wayland",
 				},

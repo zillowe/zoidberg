@@ -306,6 +306,9 @@ function test(args)
 		-- libraries (the contacts library linking libphonenumber), source
 		-- registry and units.
 		main = [[
+			# An install hook makes the locales, which does not run here: the
+			# address book tests set en_US.UTF-8 and sort contacts by it.
+			localedef -i en_US -f UTF-8 en_US.UTF-8
 			(cd build && ctest --force-new-ctest-process --output-on-failure)
 			ls "$ROOT"/usr/lib/libedataserver-1.2.so.* >/dev/null
 			readelf -d "$(ls "$ROOT"/usr/lib/libebook-contacts-1.2.so.* | head -1)" | grep -q 'libphonenumber'

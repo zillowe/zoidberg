@@ -112,7 +112,7 @@ dependencies({
 					"zoi:@main/kde/kwindowsystem:dev",
 					"zoi:@main/kde/kxmlgui:dev",
 					"zoi:@main/kde/qt6-5compat:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/kde/solid:dev",
 				},
@@ -150,7 +150,7 @@ dependencies({
 			"zoi:@main/kde/kwindowsystem",
 			"zoi:@main/kde/kxmlgui",
 			"zoi:@main/kde/qt6-5compat",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/solid",
 		},
 		optional = {

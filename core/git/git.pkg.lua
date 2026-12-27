@@ -17,7 +17,7 @@ metadata({
 	name = "git",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "The fast distributed version control system",
 	website = "https://git-scm.com/",
@@ -110,6 +110,12 @@ dependencies({
 			"zoi:@core/openssh:for the ssh transport",
 			"zoi:@core/python:for git p4",
 		},
+	},
+})
+
+service({
+	units = {
+		systemd = { "git-daemon.socket" },
 	},
 })
 

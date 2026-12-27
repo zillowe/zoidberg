@@ -98,7 +98,7 @@ dependencies({
 					"zoi:@main/kde/libaccounts-qt:dev",
 					"zoi:@main/kde/libkgapi:dev",
 					"zoi:@main/kde/purpose:dev",
-					"zoi:@main/kde/qt6-base:dev",
+					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
@@ -120,7 +120,7 @@ dependencies({
 			"zoi:@main/kde/kwidgetsaddons",
 			"zoi:@main/kde/libaccounts-qt",
 			"zoi:@main/kde/libkgapi",
-			"zoi:@main/kde/qt6-base",
+			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/qt6-declarative",
 		},
 		optional = {

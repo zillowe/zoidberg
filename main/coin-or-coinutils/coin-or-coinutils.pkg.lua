@@ -13,7 +13,7 @@ local sha512 =
 -- and LP file readers, presolve), as Arch Linux builds it: the reference
 -- BLAS and LAPACK (@main/lapack), GLPK (@main/glpk) for the GMPL model
 -- reader, dependency linking, upstream's tests (make test, with
--- @main/coin-or-data-sample's models).
+-- @main/coin-or/data-sample's models).
 --
 -- main: libCoinUtils
 -- dev:  the headers, .so links and pkg-config files
@@ -86,7 +86,7 @@ dependencies({
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
 					"zoi:@core/zlib",
-					"zoi:@main/coin-or-data-sample",
+					"zoi:@main/coin-or/data-sample",
 					"zoi:@main/glpk:dev",
 					"zoi:@main/lapack",
 					"zoi:@main/lapack:blas",
