@@ -176,7 +176,7 @@ job	173	build-linux-amd64-main-spice-vdagent	main/spice/vdagent/vdagent.pkg.lua	
 job	174	build-linux-amd64-main-wasi-libc	main/wasi/libc/libc.pkg.lua	86b52aeef7ec2a62e351553f468ee78abf6202c0	010000111010100100000100000000000000110111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000	-	main.wasi.libc/34-2/libc-34-2-linux-amd64.complete
 job	175	build-linux-amd64-core-bubblewrap	core/bubblewrap/bubblewrap.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	0100101110101011000000000000000000001101110000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000011001111000000000000000000000000000000000	core/bubblewrap/bubblewrap.pkg.lua	core.bubblewrap/0.13.1-6/bubblewrap-0.13.1-6-linux-amd64.complete
 job	176	build-linux-amd64-core-coreutils	core/coreutils/coreutils.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	01000011101010110000000000000000000011011100000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000110001110000000000000000000000000000000000	core/coreutils/coreutils.pkg.lua	core.coreutils/9.12-10/coreutils-9.12-10-linux-amd64.complete
-job	177	build-linux-amd64-core-crypto-policies	core/crypto-policies/crypto-policies.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	010010111010100100000000000000000000110111000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000001100111000000000000000000000000000000000000	-	core.crypto-policies/20260731-1/crypto-policies-20260731-1-linux-amd64.complete
+job	177	build-linux-amd64-core-crypto-policies	core/crypto-policies/crypto-policies.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	010010111010100100000000000000000000110111000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000001100111000000000000000000000000000000000000	-	core.crypto-policies/20260731-2/crypto-policies-20260731-2-linux-amd64.complete
 job	178	build-linux-amd64-core-dbus-broker	core/dbus-broker/dbus-broker.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	0100001110101011000000000000000000001101110000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000011000111000000000000000000000000000000000000	core/dbus-broker/dbus-broker.pkg.lua	core.dbus-broker/37-4/dbus-broker-37-4-linux-amd64.complete
 job	179	build-linux-amd64-core-dbus	core/dbus/dbus.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	01001011101010110000000000000000000011011100000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000110011110000000000000000000000000000000000000	core/dbus/dbus.pkg.lua	core.dbus/1.16.6-5/dbus-1.16.6-5-linux-amd64.complete
 job	180	build-linux-amd64-core-docbook-utils	core/docbook/utils/utils.pkg.lua	7db5d5cf405d11c1b855927803d78b3a6be9fae0	011100111010100100000000000000000000110111000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000001101011000000000000000000000000000000000000000	-	core.docbook.utils/0.6.15-2/utils-0.6.15-2-linux-amd64.complete
@@ -361,9 +361,12 @@ fix	12	core/krb5/krb5.pkg.lua
 fix	121	main/python/gpg/gpg.pkg.lua
 fix	121	main/python/gpg/patches/0001-Drop-Python-2-compatibility.patch
 fix	125	main/python/wcwidth/wcwidth.pkg.lua
+fix	143	core/open-iscsi/open-iscsi.pkg.lua
 fix	146	extra/torbrowser-launcher/torbrowser-launcher.pkg.lua
+fix	147	main/clamav/clamav.pkg.lua
 fix	171	main/python/into-dbus-python/into-dbus-python.pkg.lua
 fix	172	main/python/justbytes/justbytes.pkg.lua
+fix	177	core/crypto-policies/crypto-policies.pkg.lua
 fix	183	core/glib2/glib2.pkg.lua
 fix	190	core/networkmanager/networkmanager.pkg.lua
 fix	190	core/networkmanager/patches/0002-tests-link-without-lto.patch
@@ -374,8 +377,11 @@ fix	203	extra/b4/b4.pkg.lua
 fix	212	main/gnome/gnome-software/gnome-software.pkg.lua
 fix	212	main/gnome/gnome-software/patches/0001-gs-plugin-Clear-pending-signals-after-shutdown.patch
 fix	224	main/python/dbus-python-client-gen/dbus-python-client-gen.pkg.lua
+fix	227	core/bind/bind.pkg.lua
 fix	23	core/multipath-tools/multipath-tools.pkg.lua
 fix	231	extra/stratis-cli/stratis-cli.pkg.lua
+fix	233	main/jdk-openjdk/jdk-openjdk.pkg.lua
+fix	248	main/sssd/sssd.pkg.lua
 fix	311	main/libreoffice/libreoffice.pkg.lua
 fix	321	main/kde/kdepim-runtime/kdepim-runtime.pkg.lua
 fix	40	core/openssl/openssl.pkg.lua

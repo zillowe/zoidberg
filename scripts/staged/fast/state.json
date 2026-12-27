@@ -1,7 +1,15 @@
 {
 "base": "4624f8dbfb03cfa22fd6daee567caa7047e7cc36",
 "build": [
-343
+248,
+312,
+319,
+321,
+324,
+325,
+328,
+336,
+339
 ],
 "fixes": [
 [
@@ -61,8 +69,16 @@
 "main/python/wcwidth/wcwidth.pkg.lua"
 ],
 [
+143,
+"core/open-iscsi/open-iscsi.pkg.lua"
+],
+[
 146,
 "extra/torbrowser-launcher/torbrowser-launcher.pkg.lua"
+],
+[
+147,
+"main/clamav/clamav.pkg.lua"
 ],
 [
 171,
@@ -71,6 +87,10 @@
 [
 172,
 "main/python/justbytes/justbytes.pkg.lua"
+],
+[
+177,
+"core/crypto-policies/crypto-policies.pkg.lua"
 ],
 [
 183,
@@ -113,12 +133,24 @@
 "main/python/dbus-python-client-gen/dbus-python-client-gen.pkg.lua"
 ],
 [
+227,
+"core/bind/bind.pkg.lua"
+],
+[
 23,
 "core/multipath-tools/multipath-tools.pkg.lua"
 ],
 [
 231,
 "extra/stratis-cli/stratis-cli.pkg.lua"
+],
+[
+233,
+"main/jdk-openjdk/jdk-openjdk.pkg.lua"
+],
+[
+248,
+"main/sssd/sssd.pkg.lua"
 ],
 [
 311,
@@ -2988,7 +3020,7 @@
 },
 {
 "commit": "7db5d5cf405d11c1b855927803d78b3a6be9fae0",
-"full": "20260731-1",
+"full": "20260731-2",
 "kind": "make",
 "measured": true,
 "minutes": 12.9,
@@ -11845,6 +11877,7 @@
 230,
 236,
 239,
+240,
 244,
 246,
 256,
@@ -12318,6 +12351,7 @@
 230,
 236,
 239,
+240,
 244,
 246,
 256,
@@ -12458,6 +12492,7 @@
 230,
 236,
 239,
+240,
 244,
 246,
 256,
@@ -12668,6 +12703,7 @@
 230,
 236,
 239,
+240,
 243,
 244,
 246,
@@ -12740,6 +12776,7 @@
 230,
 236,
 239,
+240,
 243,
 244,
 246,
@@ -12940,6 +12977,7 @@
 230,
 236,
 239,
+240,
 244,
 246,
 247,
@@ -13483,6 +13521,7 @@
 230,
 236,
 239,
+240,
 243,
 244,
 247,
@@ -13685,6 +13724,7 @@
 230,
 236,
 239,
+240,
 244,
 246,
 256,

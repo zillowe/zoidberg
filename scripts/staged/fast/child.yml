@@ -13,12 +13,96 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-parlex-apps:
+build-linux-amd64-main-sssd:
   extends: .planned-build
   tags: [saas-linux-small-amd64]
   timeout: 120m
   needs: []
   variables:
-    PLAN_JOB: "343"
-    PKG_FILE: "main/parlex/apps/apps.pkg.lua"
-    PKG_VERSION: "2026.12"
+    PLAN_JOB: "248"
+    PKG_FILE: "main/sssd/sssd.pkg.lua"
+    PKG_VERSION: "2.13.3"
+
+build-linux-amd64-main-kde-akonadi-calendar:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "312"
+    PKG_FILE: "main/kde/akonadi/calendar/calendar.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-akonadi-import-wizard:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "319"
+    PKG_FILE: "main/kde/akonadi/import-wizard/import-wizard.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-kdepim-runtime:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-kde-akonadi-calendar, artifacts: false}
+  variables:
+    PLAN_JOB: "321"
+    PKG_FILE: "main/kde/kdepim-runtime/kdepim-runtime.pkg.lua"
+    PKG_VERSION: "26.12.0"
+
+build-linux-amd64-main-kde-plasma-browser-integration:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "324"
+    PKG_FILE: "main/kde/plasma/browser-integration/browser-integration.pkg.lua"
+    PKG_VERSION: "6.8.4"
+
+build-linux-amd64-main-kde-plasma-desktop:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs: []
+  variables:
+    PLAN_JOB: "325"
+    PKG_FILE: "main/kde/plasma/desktop/desktop.pkg.lua"
+    PKG_VERSION: "6.8.4"
+
+build-linux-amd64-main-kde-plasma-nm:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "328"
+    PKG_FILE: "main/kde/plasma/nm/nm.pkg.lua"
+    PKG_VERSION: "6.8.4"
+
+build-linux-amd64-main-kde-plasma-setup:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs:
+    - {job: build-linux-amd64-main-kde-plasma-desktop, artifacts: false}
+  variables:
+    PLAN_JOB: "336"
+    PKG_FILE: "main/kde/plasma/setup/setup.pkg.lua"
+    PKG_VERSION: "6.8.4"
+
+build-linux-amd64-main-kde-kdepim-addons:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-kde-akonadi-import-wizard, artifacts: false}
+    - {job: build-linux-amd64-main-kde-kdepim-runtime, artifacts: false}
+  variables:
+    PLAN_JOB: "339"
+    PKG_FILE: "main/kde/kdepim-addons/kdepim-addons.pkg.lua"
+    PKG_VERSION: "26.12.0"
