@@ -144,6 +144,8 @@ local sub_bins = {
 		"lobase",
 		"localc",
 		"lodraw",
+		"loffice",
+		"lofromtemplate",
 		"loimpress",
 		"lomath",
 		"loweb",
@@ -763,6 +765,7 @@ end
 -- Copies the paths listed in the file $LIST (relative to the installation)
 -- from fakeinstall into $ROOT.
 local copy_list = [[
+	mkdir -p "$ROOT"
 	if [ -s "$LIST" ]; then
 		tar -C fakeinstall -cf - --no-recursion -T "$LIST" | tar -C "$ROOT" -xpf -
 	fi
@@ -800,7 +803,6 @@ local function make_lists()
 			done
 		}
 		paths "$fl/sdk_list.txt" "$fl/sdk_doc_list.txt" > lists.tmp/sdk
-		find fakeinstall/usr/include/LibreOfficeKit -type f 2>/dev/null | sed 's|^fakeinstall/||' >> lists.tmp/sdk || true
 		for spec in $LANGS; do
 			lang="${spec%%=*}"
 			sub="${spec#*=}"
@@ -890,12 +892,19 @@ function package(args)
 			ln -sf /usr/lib/libreoffice/program/liblibreofficekitgtk.so "$ROOT/usr/lib/liblibreofficekitgtk.so"
 		]])
 	elseif sub == "sdk" then
-		-- As Arch Linux: the examples are not executable.
-		sh.run([[
+		-- As Arch Linux: the examples are not executable, and the
+		-- LibreOfficeKit headers, which the install does not put there, are
+		-- also in /usr/include/LibreOfficeKit (FS#48066).
+		sh.run(
+			[[
 			if [ -d "$ROOT/usr/lib/libreoffice/sdk/examples" ]; then
 				find "$ROOT/usr/lib/libreoffice/sdk/examples" -type f -exec chmod -x {} +
 			fi
-		]])
+			install -d "$ROOT/usr/include/LibreOfficeKit"
+			install -m644 "$SRC"/include/LibreOfficeKit/* "$ROOT/usr/include/LibreOfficeKit/"
+		]],
+			{ SRC = src }
+		)
 	end
 
 	zlicense(src .. "/COPYING")
