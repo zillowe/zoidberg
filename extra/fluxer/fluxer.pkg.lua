@@ -326,6 +326,14 @@ function build()
 		prelude
 			.. [[
 		export NODE_ENV=production CARGO_NET_OFFLINE=true
+		# Zoi's build flags are for this machine: clang refuses them for
+		# wasm32, and RUSTFLAGS would hide the flags upstream sets for that
+		# target. Under the host target's names only the native modules get
+		# them.
+		host="$(rustc -vV | sed -n 's/^host: //p' | tr - _)"
+		export "CFLAGS_$host=${CFLAGS:-}" "CXXFLAGS_$host=${CXXFLAGS:-}"
+		export "CARGO_TARGET_$(echo "$host" | tr a-z A-Z)_RUSTFLAGS=${RUSTFLAGS:-}"
+		unset CFLAGS CXXFLAGS RUSTFLAGS
 		cd fluxer-src
 		pnpm install --offline --frozen-lockfile --filter 'fluxer_desktop...' --filter 'fluxer_app...'
 		pnpm --filter fluxer_desktop package:dir \
