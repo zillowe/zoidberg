@@ -10278,7 +10278,8 @@
           "zoi:@core/python/markupsafe",
           "zoi:@core/python/packaging",
           "zoi:@core/python/pygments",
-          "zoi:@core/python/typogrify"
+          "zoi:@core/python/typogrify",
+          "zoi:@main/graphviz"
         ]
       },
       "license": "Apache-2.0 OR GPL-3.0-or-later",
@@ -12346,7 +12347,8 @@
               "zoi:@main/glew:dev",
               "zoi:@main/glfw:dev",
               "zoi:@main/graphite",
-              "zoi:@main/libglvnd"
+              "zoi:@main/libglvnd",
+              "zoi:@main/chafa:dev"
             ]
           }
         ],
@@ -23966,12 +23968,14 @@
               "zoi:@core/wayland-protocols",
               "zoi:@core/xkeyboard-config",
               "zoi:@core/xorg/libxcb:dev",
-              "zoi:@core/xorg/xorgproto"
+              "zoi:@core/xorg/xorgproto",
+              "zoi:@main/graphviz"
             ]
           }
         ],
         "test": [
-          "zoi:@main/xorg/xkbcomp"
+          "zoi:@main/xorg/xkbcomp",
+          "zoi:@main/xorg/xvfb"
         ]
       },
       "license": "MIT",
@@ -40215,7 +40219,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/pytest"
+        ]
       },
       "license": "MIT",
       "website": "https://github.com/pytest-dev/iniconfig",
@@ -43400,7 +43406,12 @@
           "zoi:@core/python/pygments",
           "zoi:@core/python/requests",
           "zoi:@core/lsof",
-          "zoi:@main/python/argcomplete"
+          "zoi:@main/python/argcomplete",
+          "zoi:@core/python/hypothesis",
+          "zoi:@core/python/pytest-xdist",
+          "zoi:@core/python/twisted",
+          "zoi:@core/python/xmlschema",
+          "zoi:@main/python/numpy"
         ]
       },
       "license": "MIT",
@@ -46372,7 +46383,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/zope-testrunner"
+        ]
       },
       "license": "ZPL-2.1",
       "website": "https://zopeinterface.readthedocs.io/",
@@ -49273,7 +49286,8 @@
               "zoi:@main/ibus:dev",
               "zoi:@main/libdecor",
               "zoi:@main/libglvnd",
-              "zoi:@main/mesa"
+              "zoi:@main/mesa",
+              "zoi:@main/pipewire:dev"
             ]
           }
         ],
@@ -54255,7 +54269,8 @@
             "packages": [
               "zoi:@core/gcc",
               "zoi:@core/make",
-              "zoi:@core/perl"
+              "zoi:@core/perl",
+              "zoi:@core/openmpi:dev"
             ]
           }
         ],
@@ -55894,7 +55909,9 @@
         ],
         "test": [
           "zoi:@core/python/pytest",
-          "zoi:@core/python/pytest-xdist"
+          "zoi:@core/python/pytest-xdist",
+          "zoi:@core/libxkbcommon",
+          "zoi:@core/python/xkbcommon"
         ]
       },
       "license": "MIT",
@@ -65253,7 +65270,8 @@
               "zoi:@main/python/pygobject",
               "zoi:@main/xmltoman",
               "zoi:@core/doxygen",
-              "zoi:@main/graphviz"
+              "zoi:@main/graphviz",
+              "zoi:@main/gnome/gtk3:dev"
             ]
           }
         ],
@@ -77039,7 +77057,8 @@
               "zoi:@core/python",
               "zoi:@core/python/sphinx",
               "zoi:@core/python/sphinx-rtd-theme",
-              "zoi:@core/xz"
+              "zoi:@core/xz",
+              "zoi:@main/ghc"
             ]
           }
         ],
@@ -78592,7 +78611,8 @@
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
               "zoi:@core/python",
-              "zoi:@core/util-linux"
+              "zoi:@core/util-linux",
+              "zoi:@main/gnome/gtk4:update-icon-cache"
             ]
           }
         ],
@@ -78667,7 +78687,8 @@
             "packages": [
               "zoi:@core/meson",
               "zoi:@core/ninja",
-              "zoi:@core/pkgconf"
+              "zoi:@core/pkgconf",
+              "zoi:@main/gnome/gtk4:update-icon-cache"
             ]
           }
         ],
@@ -90182,7 +90203,8 @@
               "zoi:@core/gcc",
               "zoi:@core/ninja",
               "zoi:@core/patch",
-              "zoi:@core/python"
+              "zoi:@core/python",
+              "zoi:@main/graphviz"
             ]
           }
         ],
@@ -95580,7 +95602,8 @@
               "zoi:@main/cups:dev",
               "zoi:@main/graphviz",
               "zoi:@main/pandoc",
-              "zoi:@main/zip"
+              "zoi:@main/zip",
+              "zoi:@main/jdk-openjdk:jdk"
             ]
           }
         ],
@@ -99230,7 +99253,8 @@
               "zoi:@core/gcc",
               "zoi:@core/ninja",
               "zoi:@core/python",
-              "zoi:@core/python/sphinx"
+              "zoi:@core/python/sphinx",
+              "zoi:@main/kde/qt6/tools:dev"
             ]
           }
         ],
@@ -130752,7 +130776,8 @@
           }
         ],
         "test": [
-          "zoi:@main/mesa"
+          "zoi:@main/mesa",
+          "zoi:@main/xorg/xvfb"
         ]
       },
       "license": "MIT",
@@ -135555,7 +135580,8 @@
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
               "zoi:@core/xmlto",
-              "zoi:@main/gdk-pixbuf2:dev"
+              "zoi:@main/gdk-pixbuf2:dev",
+              "zoi:@main/gnome/gtk4:dev"
             ]
           }
         ],
@@ -140762,7 +140788,10 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/python/pytest",
+          "zoi:@main/python/pyvips"
+        ]
       },
       "license": "LGPL-2.1-or-later",
       "website": "https://www.libvips.org/",
@@ -157192,7 +157221,8 @@
         "test": [
           "zoi:@core/python/pytest",
           "zoi:@main/gdk-pixbuf2",
-          "zoi:@main/xorg/xvfb"
+          "zoi:@main/xorg/xvfb",
+          "zoi:@main/gnome/gtk4"
         ]
       },
       "license": "LGPL-2.1-or-later",
@@ -171156,7 +171186,8 @@
       "vuln": [],
       "dependencies": {
         "runtime": [
-          "zoi:@core/llvm:clang"
+          "zoi:@core/llvm:clang",
+          "zoi:@main/wasi/libc"
         ],
         "build": [
           {
