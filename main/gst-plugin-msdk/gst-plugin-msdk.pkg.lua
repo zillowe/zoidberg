@@ -121,7 +121,8 @@ local src = "gst-plugins-bad-" .. version
 local plugin = "usr/lib/gstreamer-1.0/libgstmsdk.so"
 
 function build()
-	-- Every automatic feature off and only msdk on, on oneVPL (it pulls in
+	-- Every automatic feature off and only msdk on, with kms, without which
+	-- meson.build forgets libdrm and leaves msdk out; on oneVPL (it pulls in
 	-- the VA library on Linux); the rest of the tree's libraries are built but not
 	-- shipped.
 	once.run("built", function()
@@ -137,6 +138,7 @@ function build()
 				-Db_pie=true \
 				-Dmsdk=enabled \
 				-Dmfx_api=oneVPL \
+				-Dkms=enabled \
 				-Ddoc=disabled \
 				-Dexamples=disabled \
 				-Dtests=disabled \
