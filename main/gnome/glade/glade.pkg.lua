@@ -202,6 +202,10 @@ function test(args)
 		-- Upstream's tests, as Arch Linux runs them; then the staged
 		-- programs, library and catalogs.
 		main = [[
+			# create-widgets makes GTK's file and colour choosers, which read
+			# their settings: an install hook compiles the schemas, and hooks
+			# do not run here.
+			glib-compile-schemas /usr/share/glib-2.0/schemas
 			dbus-run-session xvfb-run -a -s '-nolisten local' \
 				meson test -C build --print-errorlogs
 			test -x "$ROOT/usr/bin/glade"
