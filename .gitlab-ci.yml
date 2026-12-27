@@ -1,24 +1,9 @@
-# Never for main: a trial branch only. Lints published archives (no builds)
-# with a pinned Zoi release, since the CI image's Zoi 1.38 checks nothing in
-# `zoi package lint`. Publishes nothing, changes nothing.
-stages: [lint]
-
-variables:
-  GIT_DEPTH: "1"
-
-lint archives:
-  stage: lint
-  image: "registry.gitlab.com/zillowe/zillowex/parlex/linux/images:latest"
+# Never for main: a trial branch only. Compares lint's findings with readelf.
+compare:
+  image: archlinux:latest
   tags: [saas-linux-small-amd64]
-  parallel: 1
-  timeout: 55m
-  interruptible: true
+  timeout: 15m
+  variables: {GIT_DEPTH: "1"}
   script:
-    - unset CI_JOB_TOKEN CI_REGISTRY_PASSWORD CI_DEPENDENCY_PROXY_PASSWORD CI_DEPLOY_PASSWORD CI_REPOSITORY_URL
-    - bash .lint/sweep.sh
-  artifacts:
-    when: always
-    access: developer
-    expire_in: 1 week
-    paths:
-      - lint-*.jsonl
+    - pacman -Syu --noconfirm --needed python binutils zstd tar >/dev/null 2>&1
+    - python3 -I .lint/truth.py .lint/plan.tsv /tmp/truth
