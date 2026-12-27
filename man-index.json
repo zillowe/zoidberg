@@ -45130,6 +45130,12 @@
         ]
       }
     },
+    "@main/gnome/sushi": {
+      "version": "51.2-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/gnome/sysprof": {
       "version": "51.0-1",
       "subs": {
@@ -46665,6 +46671,12 @@
       }
     },
     "@main/kde/kde-inotify-survey": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/kdebugsettings": {
       "version": "26.12.0-1",
       "subs": {
         "": []
