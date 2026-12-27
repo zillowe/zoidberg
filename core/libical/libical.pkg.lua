@@ -17,13 +17,13 @@ local sha512 =
 -- with gi-docgen (Arch's libical-docs; it needs the GIR data, which is why
 -- introspection is on) and the C API's with Doxygen and Graphviz (not part
 -- of upstream's default build, so not in Arch Linux's). Not built: the Java
--- bindings (no JDK) and the Vala bindings.
+-- bindings (no JDK).
 
 metadata({
 	name = "libical",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Reference implementation of the iCalendar data type and serialization format",
 	website = "https://libical.github.io/libical/",
@@ -40,7 +40,8 @@ metadata({
 	},
 	-- main: libical, libicalss, libicalvcal, libicalvcard, their C++ bindings and
 	--       libical-glib with its typelib
-	-- dev: their headers, .so links, pkg-config and CMake files, GIR data
+	-- dev: their headers, .so links, pkg-config and CMake files, GIR data,
+	--      Vala bindings
 	-- docs: the HTML API references (libical-glib and the C API)
 	sub_packages = { "main", "dev", "docs" },
 	main_subs = { "main" },
@@ -108,6 +109,8 @@ dependencies({
 					"zoi:@core/perl",
 					"zoi:@core/pkgconf",
 					"zoi:@core/tzdata",
+					-- libical-glib's Vala bindings (vapigen).
+					"zoi:@core/vala",
 					"zoi:@main/graphviz",
 				},
 			},
@@ -141,8 +144,8 @@ local src = "libical-" .. version
 
 function build()
 	once.run("built", function()
-		-- Arch Linux's options, without the Java and Vala bindings (see
-		-- above); then the Doxygen reference (its own target).
+		-- Arch Linux's options, without the Java bindings (see above); then
+		-- the Doxygen reference (its own target).
 		cmake.configure(src, "build", {
 			"-DCMAKE_INSTALL_LIBEXECDIR=lib",
 			"-DLIBICAL_BUILD_TESTING=true",
@@ -151,7 +154,7 @@ function build()
 			"-DLIBICAL_GLIB_BUILD_DOCS=true",
 			"-DLIBICAL_JAVA_BINDINGS=false",
 			"-DLIBICAL_GOBJECT_INTROSPECTION=true",
-			"-DLIBICAL_GLIB_VAPI=false",
+			"-DLIBICAL_GLIB_VAPI=true",
 			"-DCMAKE_DISABLE_FIND_PACKAGE_BerkeleyDB=true",
 		})
 		cmake.build("build")
@@ -201,6 +204,7 @@ function test(args)
 		sh.run([[
 			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" libical libical-glib
 			ls "$ROOT"/usr/share/gir-1.0/ICalGLib-*.gir >/dev/null
+			test -s "$ROOT/usr/share/vala/vapi/libical-glib.vapi"
 			cat > libical-test.c <<'C'
 #include <string.h>
 #include <libical/ical.h>
