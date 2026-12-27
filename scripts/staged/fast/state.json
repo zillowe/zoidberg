@@ -1,8 +1,7 @@
 {
 "base": "4624f8dbfb03cfa22fd6daee567caa7047e7cc36",
 "build": [
-229,
-250
+19
 ],
 "fixes": [
 [
@@ -31,6 +30,10 @@
 ],
 [
 "*",
+"main/boost/boost.pkg.lua"
+],
+[
+"*",
 "main/cifs-utils/cifs-utils.pkg.lua"
 ],
 [
@@ -39,7 +42,31 @@
 ],
 [
 "*",
+"main/flatpak/flatpak.pkg.lua"
+],
+[
+"*",
+"main/fwupd/fwupd.pkg.lua"
+],
+[
+"*",
+"main/gnome/gnome-firmware/gnome-firmware.pkg.lua"
+],
+[
+"*",
+"main/gnome/gnome-firmware/nvchecker.toml"
+],
+[
+"*",
+"main/gnome/gnome-firmware/patches/0001-do-not-install-a-cancelled-release.patch"
+],
+[
+"*",
 "main/gnome/libgtop/libgtop.pkg.lua"
+],
+[
+"*",
+"main/ibus/ibus.pkg.lua"
 ],
 [
 "*",
@@ -48,6 +75,22 @@
 [
 "*",
 "main/malcontent/malcontent.pkg.lua"
+],
+[
+"*",
+"main/projectm/projectm.pkg.lua"
+],
+[
+"*",
+"main/tailscale/files/tailscaled.default"
+],
+[
+"*",
+"main/tailscale/nvchecker.toml"
+],
+[
+"*",
+"main/tailscale/tailscale.pkg.lua"
 ],
 [
 10,

@@ -13,23 +13,12 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-core-policycoreutils:
+build-linux-amd64-core-linux-livepatch:
   extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
+  tags: [saas-linux-xlarge-amd64]
+  timeout: 180m
   needs: []
   variables:
-    PLAN_JOB: "229"
-    PKG_FILE: "core/policycoreutils/policycoreutils.pkg.lua"
-    PKG_VERSION: "3.12.1"
-
-build-linux-amd64-core-selinux-policy:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-core-policycoreutils, artifacts: false}
-  variables:
-    PLAN_JOB: "250"
-    PKG_FILE: "core/selinux-policy/selinux-policy.pkg.lua"
-    PKG_VERSION: "45.34"
+    PLAN_JOB: "19"
+    PKG_FILE: "core/linux/livepatch/livepatch.pkg.lua"
+    PKG_VERSION: "2026.12.24"
