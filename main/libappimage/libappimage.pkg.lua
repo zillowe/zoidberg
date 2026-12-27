@@ -17,8 +17,9 @@ local sha256 = "2c4e18860a790c5959da6eb064cbd07f165fe6a9b15989491a3a3f176d06af31
 -- filesystem library, @main/xdg-utils-cxx), with icons rendered through
 -- cairo and librsvg. Arch Linux's two fixes are applied: upstream commit
 -- 1e0515b2 (a missing <cstdint> include, for GCC 13 and later) with sed,
--- and its CMake 4 patch, which only raises cmake_minimum_required, as
--- CMAKE_POLICY_VERSION_MINIMUM. It turns on @main/kde/kfilemetadata's
+-- and its CMake 4 patch, which only raises cmake_minimum_required, also
+-- with sed: the installed CMake package holds some of these files, so
+-- programs that use it need them too. It turns on @main/kde/kfilemetadata's
 -- AppImage extractor and @main/kde/kio-extras' AppImage thumbnailer.
 -- Upstream's tests need a bundled GoogleTest checkout that the release does
 -- not carry (Arch Linux builds without them), so test() checks the staged
@@ -31,7 +32,7 @@ metadata({
 	name = "libappimage",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Reference implementation of the AppImage specification",
 	website = "https://appimage.org/",
@@ -151,7 +152,10 @@ function prepare()
 		sh.run(
 			[[grep -q '<cstdint>' "$SRC/src/libappimage/utils/hashlib.h" ||
 				sed -i 's|^#include <istream>$|#include <cstdint>\n#include <istream>|' "$SRC/src/libappimage/utils/hashlib.h"
-			grep -q '<cstdint>' "$SRC/src/libappimage/utils/hashlib.h"]],
+			grep -q '<cstdint>' "$SRC/src/libappimage/utils/hashlib.h"
+			find "$SRC" \( -name CMakeLists.txt -o -name '*.cmake' \) -exec \
+				sed -i 's/^cmake_minimum_required(VERSION [23]\.[0-9.]*)/cmake_minimum_required(VERSION 3.20)/' {} +
+			grep -qx 'cmake_minimum_required(VERSION 3.20)' "$SRC/cmake/scripts.cmake"]],
 			{ SRC = src }
 		)
 	end)
@@ -170,8 +174,7 @@ function build()
 				-DUSE_SYSTEM_LIBARCHIVE=ON \
 				-DUSE_SYSTEM_BOOST=ON \
 				-DUSE_SYSTEM_XDGUTILS=ON \
-				-DBUILD_TESTING=OFF \
-				-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+				-DBUILD_TESTING=OFF
 		]],
 			{ SRC = src }
 		)
@@ -210,6 +213,7 @@ function test(args)
 			test -L "$ROOT/usr/lib/libappimage.so"
 			test -f "$ROOT/usr/lib/libappimage_shared.a"
 			test -f "$ROOT/usr/lib/cmake/libappimage/libappimageConfig.cmake"
+			grep -qx 'cmake_minimum_required(VERSION 3.20)' "$ROOT/usr/lib/cmake/libappimage/scripts.cmake"
 			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" libappimage
 		]],
 	}
