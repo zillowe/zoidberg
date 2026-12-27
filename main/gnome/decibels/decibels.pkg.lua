@@ -17,6 +17,7 @@ local series = version:match("^(%d+)")
 -- offline build cannot fetch.
 local patches = {
 	"0001-tsconfig-Build-with-TypeScript-7.patch",
+	"0002-Expect-errors-where-TypeScript-7-reports-them.patch",
 }
 
 -- Decibels, GNOME's audio player, as Arch Linux builds it: a GJS
