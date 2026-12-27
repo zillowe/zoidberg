@@ -59495,7 +59495,7 @@
       "repo_type": "official",
       "version": "1.40.1",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Advanced Package Manager & Environment Orchestrator",
       "scope": "system",
       "scopes": [
@@ -84136,7 +84136,7 @@
       "repo_type": "official",
       "version": "4.24.2",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "GObject-based multi-platform GUI toolkit",
       "scope": "system",
       "scopes": [
@@ -84208,7 +84208,8 @@
               "zoi:@main/libglvnd",
               "zoi:@main/pango:dev",
               "zoi:@main/python/pygobject",
-              "zoi:@main/sassc"
+              "zoi:@main/sassc",
+              "zoi:@main/gstreamer/gst-plugins-bad:dev"
             ]
           }
         ],
