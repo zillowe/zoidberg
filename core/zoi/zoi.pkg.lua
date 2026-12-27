@@ -442,16 +442,12 @@ function package(args)
 			data .. "org.zillowe.SoftwareCenter.svg",
 			"${usrroot}/usr/share/icons/hicolor/scalable/apps/org.zillowe.SoftwareCenter.svg"
 		)
-		-- Parlex Linux's name, logo and front page. An administrator's
-		-- /etc/zoi-software-center/config.yaml is used instead.
 		-- Its daily update notification. Not switched on (upstream's
 		-- timers.target.d drop-in is left out): Discover and GNOME Software
 		-- already tell about updates.
 		for _, unit in ipairs({ "zoi-software-center-notify.service", "zoi-software-center-notify.timer" }) do
 			zcp(data .. "systemd/" .. unit, "${usrroot}/usr/lib/systemd/user/" .. unit)
 		end
-		zcp("${pkgluadir}/files/config.yaml", "${usrroot}/usr/share/zoi-software-center/config.yaml")
-		zcp("${pkgluadir}/files/logo-light.svg", "${usrroot}/usr/share/zoi-software-center/logo-light.svg")
 		zcp(data .. "config.example.yaml", "${usrroot}/usr/share/doc/zoi-software-center/config.example.yaml")
 		zman(src .. "/dist/man/zoi-software-center.1")
 		zlicense(src .. "/LICENSE")
@@ -590,9 +586,6 @@ function test(args)
 			[[
 			grep -qx 'Exec=zoi-software-center %u' \
 				"$ROOT/usr/share/applications/org.zillowe.SoftwareCenter.desktop"
-			grep -qx 'distribution: Parlex Linux' \
-				"$ROOT/usr/share/zoi-software-center/config.yaml"
-			test -s "$ROOT/usr/share/zoi-software-center/logo-light.svg"
 		]],
 			{ check = true }
 		)

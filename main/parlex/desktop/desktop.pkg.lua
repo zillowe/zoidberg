@@ -59,7 +59,7 @@ metadata({
 	name = "desktop",
 	repo = "main/parlex",
 	version = version,
-	revision = "4",
+	revision = "5",
 	description = "Package sets for the Parlex Linux desktops (KDE Plasma and GNOME)",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	license = "Apache-2.0",
@@ -205,7 +205,8 @@ local base = {
 	"zoi:@main/xdg-utils",
 	-- Zoi's Software Center, set up for Parlex Linux: the registry's
 	-- packages, updates, undoing changes, and system.lua. (Discover and
-	-- GNOME Software stay for Flatpak.)
+	-- GNOME Software stay for Flatpak.) Its name here, its logo and its
+	-- front page are main's own files (files/software-center.yaml).
 	"zoi:@core/zoi:software-center",
 	-- Tray icons of GTK applications.
 	"zoi:@main/libayatana-appindicator",
@@ -708,6 +709,12 @@ function package(args)
 			"$ROOT/usr/lib/systemd/resolved.conf.d/50-parlex-desktop.conf"
 		install -Dm644 "$PKGLUADIR/files/parlex-desktop.xml" \
 			"$ROOT/usr/lib/firewalld/zones/parlex-desktop.xml"
+		# The Software Center's. An administrator's
+		# /etc/zoi-software-center/config.yaml is used instead.
+		install -Dm644 "$PKGLUADIR/files/software-center.yaml" \
+			"$ROOT/usr/share/zoi-software-center/config.yaml"
+		install -Dm644 "$PKGLUADIR/files/software-center-light.svg" \
+			"$ROOT/usr/share/zoi-software-center/logo-light.svg"
 	]],
 		{ check = true }
 	)
@@ -736,6 +743,9 @@ function test(args)
 				grep -q "<service name=\"$s\"/>" "$z"
 			done
 			! grep -q '<port ' "$z"
+			c="$ROOT/usr/share/zoi-software-center"
+			grep -qx 'distribution: Parlex Linux' "$c/config.yaml"
+			test -s "$ROOT$(sed -n 's/^logo_light: //p' "$c/config.yaml")"
 		]],
 			{ check = true }
 		)
