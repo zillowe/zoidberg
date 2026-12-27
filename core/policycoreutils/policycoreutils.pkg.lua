@@ -170,6 +170,15 @@ local args = { "PREFIX=/usr", "LIBDIR=/usr/lib", "SHLIBDIR=/usr/lib", "SBINDIR=/
 table.insert(args, "LIBSEPOLA=/usr/lib/libsepol.a")
 table.insert(args, "PYTHON=python3")
 local python_src = "selinux-python-" .. version
+-- Its Makefile asks pkg-config for systemd's unit directories, and systemd's
+-- .pc file is not in the build: the units landed in the root.
+local restorecond_args = {
+	"SYSTEMDSYSTEMUNITDIR=/usr/lib/systemd/system",
+	"SYSTEMDUSERUNITDIR=/usr/lib/systemd/user",
+}
+for _, arg in ipairs(args) do
+	table.insert(restorecond_args, arg)
+end
 -- What selinux-python's top Makefile builds, without sepolicy (pip).
 local python_args = { "SUBDIRS=audit2allow semanage sepolgen chcat po" }
 for _, arg in ipairs(args) do
@@ -224,10 +233,11 @@ function package(a)
 			{ SRC = python_src }
 		)
 	else
-		autotools.install("restorecond-" .. version, args)
+		autotools.install("restorecond-" .. version, restorecond_args)
 		sh.run([[
 			rm -r "$ROOT/etc/rc.d"
-			sed -i 's|/usr/sbin/|/usr/bin/|' "$ROOT"/usr/lib/systemd/{system,user}/*.service
+			sed -i 's|/usr/sbin/|/usr/bin/|' "$ROOT"/usr/lib/systemd/{system,user}/*.service \
+				"$ROOT"/usr/share/dbus-1/services/*.service "$ROOT"/etc/xdg/autostart/*.desktop
 		]])
 	end
 	zlicense("policycoreutils-" .. version .. "/LICENSE")
@@ -273,7 +283,13 @@ function test(a)
 		]],
 		restorecond = [[
 			test -x "$ROOT/usr/bin/restorecond"
-			! grep -r /usr/sbin "$ROOT/usr/lib/systemd"
+			grep -Fx 'ExecStart=/usr/bin/restorecond -F' "$ROOT/usr/lib/systemd/system/restorecond.service"
+			grep -Fx 'ExecStart=/usr/bin/restorecond -u' "$ROOT/usr/lib/systemd/user/restorecond_user.service"
+			grep -Fx 'Exec=/usr/bin/restorecond -u' "$ROOT/usr/share/dbus-1/services/org.selinux.Restorecond.service"
+			grep -Fx 'Exec=/usr/bin/restorecond -u' "$ROOT/etc/xdg/autostart/restorecond.desktop"
+			test -f "$ROOT/etc/selinux/restorecond.conf"
+			test -f "$ROOT/etc/selinux/restorecond_user.conf"
+			! grep -r /usr/sbin "$ROOT/usr/lib/systemd" "$ROOT/usr/share/dbus-1" "$ROOT/etc"
 		]],
 	}
 	sh.run(checks[sub], { VER = version })
