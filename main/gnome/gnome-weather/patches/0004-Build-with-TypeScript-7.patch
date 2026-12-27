@@ -1,0 +1,32 @@
+From: Zillowe Foundation <contact@zillowe.qzz.io>
+Subject: [PATCH] thermometer: Build with TypeScript 7
+
+TypeScript 7 reports the expected errors at the first argument of
+bind_property_full instead of at the call.
+---
+--- a/src/app/thermometer.ts
++++ b/src/app/thermometer.ts
+@@ -287,10 +287,11 @@
+             GObject.BindingFlags.DEFAULT
+         );
+ 
+-        // @ts-expect-error ts-for-gir does not `bind_property_full` correctly. In GJS it actually returns a
++        // ts-for-gir does not `bind_property_full` correctly. In GJS it actually returns a
+         // tuple of [boolean, value] where the boolean is whether the transformation succeeded, and the value
+         // is the transformed value.
+         this.bind_property_full(
++            // @ts-expect-error
+             'range',
+             this.lowLabel,
+             'label',
+@@ -301,8 +302,9 @@
+             null
+         );
+ 
+-        // @ts-expect-error Same as the above.
++        // Same as the above.
+         this.bind_property_full(
++            // @ts-expect-error
+             'range',
+             this.highLabel,
+             'label',
