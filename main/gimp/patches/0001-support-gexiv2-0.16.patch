@@ -1,7 +1,8 @@
 Support gexiv2 0.16 (pkg-config name gexiv2-0.16, the gexiv2_metadata_try_*
 functions renamed), which GIMP 3.2.8 does not build with.
 
-Upstream's commit 5cbed9bf000e2ac35ef5f69a6af3bba92af07636, unchanged, from
+Upstream's commit 5cbed9bf000e2ac35ef5f69a6af3bba92af07636, without its
+change to INSTALL.in, which the release tarball does not have, from
 https://gitlab.gnome.org/GNOME/gimp/-/merge_requests/3077, which is not
 merged yet (2026-12-27).
 
@@ -30,29 +31,6 @@ also changed parameters and return value.
  plug-ins/metadata/metadata-viewer.c | 12 ++--
  8 files changed, 154 insertions(+), 21 deletions(-)
 
-diff --git a/INSTALL.in b/INSTALL.in
-index 0c0b7e47be5..41d022c947a 100644
---- a/INSTALL.in
-+++ b/INSTALL.in
-@@ -101,8 +101,7 @@ help in that regard:
-   7. The file-compressor plug-in requires zlib, libbzip2, and liblzma to
-      be installed. All these libraries are required dependencies.
- 
--  8. For metadata access, GIMP requires GExiv2 @GEXIV2_REQUIRED_VERSION@ or newer, but
--     below @GEXIV2_MAX_VERSION@ (as the API changed).
-+  8. For metadata access, GIMP requires GExiv2 @GEXIV2_REQUIRED_VERSION@ or newer.
-      It is hosted at: https://gitlab.gnome.org/GNOME/gexiv2/
- 
-   9. libpng, libjpeg, libtiff, librsvg and lcms are hard dependencies
-@@ -262,7 +261,7 @@ help in that regard:
-      fribidi              @FRIBIDI_REQUIRED_VERSION@
-      GDK-PixBuf           @GDK_PIXBUF_REQUIRED_VERSION@
-      GEGL                 @GEGL_REQUIRED_VERSION@
--     gexiv2               @GEXIV2_REQUIRED_VERSION@ (< @GEXIV2_MAX_VERSION@)
-+     gexiv2               @GEXIV2_REQUIRED_VERSION@
-      GIO
-      GLib                 @GLIB_REQUIRED_VERSION@
-      glib-networking
 diff --git a/app/core/gimpimage-rotate.c b/app/core/gimpimage-rotate.c
 index 8ef2730fe7c..e608a7e8488 100644
 --- a/app/core/gimpimage-rotate.c
