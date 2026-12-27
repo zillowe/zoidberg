@@ -372,6 +372,8 @@ function test()
 		done
 		test ! -e "$lx/vicinae-inference"
 		needed="$(readelf -d "$lx/vicinae-server")"
+		printf "%s\n" "$needed" | grep NEEDED
+		exit 9
 		for l in libnumen libcmark-gfm libcmark-gfm-extensions libqalculate \
 			libLayerShellQtInterface libqt6keychain libKF6SyntaxHighlighting; do
 			printf '%s\n' "$needed" | grep -q "NEEDED.*\[$l\.so"

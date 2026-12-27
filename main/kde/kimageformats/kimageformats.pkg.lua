@@ -177,7 +177,11 @@ function test(args)
 			# Upstream's tests, offscreen, as Alpine Linux runs them.
 			export QT_QPA_PLATFORM=offscreen HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-run"
 			mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
-			ctest --test-dir build --output-on-failure -j"$(nproc)"
+			p=$(find build -name kimg_jxr.so | head -1); readelf -d "$p" | grep NEEDED
+			for l in /usr/lib/libjxrglue.so* /usr/lib/libjpegxr.so*; do ls -l "$l"; readelf -d "$l" | grep 'NEEDED\|SONAME' || true; done
+			ldd -r "$p" 2>&1 | grep -i 'not found\|undefined' || true
+			QT_FORCE_STDERR_LOGGING=1 QT_DEBUG_PLUGINS=1 ctest --test-dir build --output-on-failure -R read-jxr 2>&1 | grep -i -A3 jxr | head -60 || true
+			exit 9
 			# The staged files.
 			test -f "$ROOT/usr/lib/qt6/plugins/imageformats/kimg_ani.so"
 			for f in avif exr heif jp2 jxl jxr kra raw xcf; do
