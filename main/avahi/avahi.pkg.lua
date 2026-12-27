@@ -39,25 +39,6 @@ local sha512 =
 -- The daemon runs as the avahi user (usr/lib/sysusers.d/avahi.conf,
 -- created by systemd's hook).
 
--- First build: while true, the build goes without @main/gnome/gtk3 (no
--- libavahi-ui-gtk3, bssh, bvnc, bshell or avahi-discover-standalone,
--- --disable-gtk3: the gtk sub-package has only avahi-discover, its
--- desktop file and manual page and ServiceTypeDatabase.py). GTK 3 needs
--- this package through its print dialog (@main/cups), a cycle among
--- packages never published before.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "avahi",
 	repo = "main",
@@ -191,7 +172,7 @@ dependencies({
 					"zoi:@core/doxygen",
 					"zoi:@main/graphviz",
 					-- The GTK 3 user interfaces.
-					full_build_only("zoi:@main/gnome/gtk3:dev"),
+					"zoi:@main/gnome/gtk3:dev",
 				},
 			},
 		},
@@ -242,7 +223,7 @@ dependencies({
 					"zoi:@main/avahi:python",
 					"zoi:@main/python/dbus-python",
 					"zoi:@main/python/pygobject",
-					full_build_only("zoi:@main/gnome/gtk3"),
+					"zoi:@main/gnome/gtk3",
 				},
 			},
 			bookmarks = {
@@ -294,20 +275,18 @@ local gtk_files = {
 	"usr/lib/python*/site-packages/avahi/ServiceTypeDatabase.py",
 	"usr/share/applications",
 	"usr/share/man/man1/avahi-discover.1*",
-	-- Built with GTK 3 only (not on the first build).
-	full_build_only(
-		"usr/bin/avahi-discover-standalone",
-		"usr/bin/bshell",
-		"usr/bin/bssh",
-		"usr/bin/bvnc",
-		"usr/include/avahi-ui",
-		"usr/lib/libavahi-ui-gtk3.*",
-		"usr/lib/pkgconfig/avahi-ui-gtk3.pc",
-		"usr/share/avahi/interfaces",
-		"usr/share/man/man1/bshell.1*",
-		"usr/share/man/man1/bssh.1*",
-		"usr/share/man/man1/bvnc.1*"
-	),
+	-- Built with GTK 3.
+	"usr/bin/avahi-discover-standalone",
+	"usr/bin/bshell",
+	"usr/bin/bssh",
+	"usr/bin/bvnc",
+	"usr/include/avahi-ui",
+	"usr/lib/libavahi-ui-gtk3.*",
+	"usr/lib/pkgconfig/avahi-ui-gtk3.pc",
+	"usr/share/avahi/interfaces",
+	"usr/share/man/man1/bshell.1*",
+	"usr/share/man/man1/bssh.1*",
+	"usr/share/man/man1/bvnc.1*",
 }
 local bookmarks_files = {
 	"usr/bin/avahi-bookmarks",
@@ -345,7 +324,7 @@ function build()
 				--disable-qt4 \
 				--disable-qt5 \
 				--disable-gtk \
-				"$GTK3" \
+				--enable-gtk3 \
 				--enable-pygobject \
 				--enable-doxygen-doc \
 				--enable-doxygen-dot \
@@ -362,7 +341,6 @@ function build()
 		]],
 			{
 				SRC = src,
-				GTK3 = first_build and "--disable-gtk3" or "--enable-gtk3",
 			}
 		)
 		sh.run([[cd "$SRC" && sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool]], { SRC = src })
@@ -447,24 +425,17 @@ function test(args)
 			test ! -e "$site/avahi/ServiceTypeDatabase.py"
 		]],
 		-- The GTK programs need a display: they link the staged UI library
-		-- and GTK 3, and the Python ones parse. The first build has only
-		-- the Python ones.
+		-- and GTK 3, and the Python ones parse.
 		gtk = [[
-			if [ "$FIRST_BUILD" = 0 ]; then
-				readelf -d "$ROOT/usr/lib/libavahi-ui-gtk3.so.0" | grep -qF '[libgtk-3.so.0]'
-				readelf -d "$ROOT/usr/bin/bssh" | grep -qF '[libavahi-ui-gtk3.so.0]'
-				readelf -d "$ROOT/usr/bin/avahi-discover-standalone" | grep -qF '[libgtk-3.so.0]'
-				test "$(readlink "$ROOT/usr/bin/bvnc")" = bssh
-				test -f "$ROOT/usr/share/avahi/interfaces/avahi-discover.ui"
-			else
-				test ! -e "$ROOT/usr/bin/bssh"
-			fi
+			readelf -d "$ROOT/usr/lib/libavahi-ui-gtk3.so.0" | grep -qF '[libgtk-3.so.0]'
+			readelf -d "$ROOT/usr/bin/bssh" | grep -qF '[libavahi-ui-gtk3.so.0]'
+			readelf -d "$ROOT/usr/bin/avahi-discover-standalone" | grep -qF '[libgtk-3.so.0]'
+			test "$(readlink "$ROOT/usr/bin/bvnc")" = bssh
+			test -f "$ROOT/usr/share/avahi/interfaces/avahi-discover.ui"
 			python3 -c 'import ast, sys; all(ast.parse(open(f).read()) for f in sys.argv[1:])' \
 				"$ROOT/usr/bin/avahi-discover" "$ROOT"/usr/lib/python*/site-packages/avahi/ServiceTypeDatabase.py
-			if [ "$FIRST_BUILD" = 0 ]; then
-				test -f "$ROOT/usr/include/avahi-ui/avahi-ui.h"
-				test -f "$ROOT/usr/lib/pkgconfig/avahi-ui-gtk3.pc"
-			fi
+			test -f "$ROOT/usr/include/avahi-ui/avahi-ui.h"
+			test -f "$ROOT/usr/lib/pkgconfig/avahi-ui-gtk3.pc"
 		]],
 		-- The script parses, and the Twisted modules its built-in web
 		-- server uses import.
@@ -482,7 +453,6 @@ function test(args)
 	sh.run(checks[sub], {
 		SRC = src,
 		TAG = tag,
-		FIRST_BUILD = first_build and "1" or "0",
 	})
 	return true
 end

@@ -62,25 +62,6 @@ local sha512 =
 -- the vendor sockets.target.wants, as Arch Linux's install scripts do with
 -- systemctl --global enable.
 
--- First build: while true, the alsa, pulse, jack, v4l2 and gst-plugin
--- sub-packages go without their runtime dependency on @main/wireplumber
--- (nothing changes in the build: the session manager is not a build
--- input). WirePlumber builds against this package, so installing it
--- for its build would need WirePlumber first, a cycle among packages
--- never published before.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "pipewire",
 	repo = "main",
@@ -358,7 +339,7 @@ dependencies({
 				required = {
 					"zoi:@main/pipewire",
 					"zoi:@main/pipewire:audio",
-					full_build_only("zoi:@main/wireplumber"),
+					"zoi:@main/wireplumber",
 				},
 			},
 			pulse = {
@@ -373,7 +354,7 @@ dependencies({
 					"zoi:@main/pipewire",
 					"zoi:@main/pipewire:audio",
 					"zoi:@main/pipewire:libs",
-					full_build_only("zoi:@main/wireplumber"),
+					"zoi:@main/wireplumber",
 				},
 			},
 			jack = {
@@ -383,7 +364,7 @@ dependencies({
 					"zoi:@main/pipewire",
 					"zoi:@main/pipewire:audio",
 					"zoi:@main/pipewire:libs",
-					full_build_only("zoi:@main/wireplumber"),
+					"zoi:@main/wireplumber",
 				},
 			},
 			["jack-client"] = {
@@ -431,7 +412,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@main/pipewire",
 					"zoi:@main/pipewire:libs",
-					full_build_only("zoi:@main/wireplumber"),
+					"zoi:@main/wireplumber",
 				},
 			},
 			["x11-bell"] = {
@@ -475,7 +456,7 @@ dependencies({
 					"zoi:@main/pipewire",
 					"zoi:@main/pipewire:audio",
 					"zoi:@main/pipewire:libs",
-					full_build_only("zoi:@main/wireplumber"),
+					"zoi:@main/wireplumber",
 				},
 			},
 			libcamera = {

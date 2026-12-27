@@ -32,24 +32,6 @@ local signing_keys = { "7082A0A50A2E92640F3880E0E4522DCC9B246FF7" }
 -- cups-filters supplies the filters that turn documents into printer data;
 -- cups-browsed adds remote queues; ipp-usb serves IPP-over-USB printers.
 
--- First build: while true, main goes without its runtime dependency on
--- @main/cups/filters (nothing changes in the build). cups-filters builds
--- against this package, and installing it for that build would need
--- cups-filters first: the first build is published without the runtime
--- dependency, the second pass restores it.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "cups",
 	repo = "main",
@@ -185,8 +167,8 @@ dependencies({
 					"zoi:@main/avahi",
 					"zoi:@main/cups:libs",
 					"zoi:@main/libpaper",
-					-- see the first build at the top
-					full_build_only("zoi:@main/cups/filters"),
+					-- the filters that turn documents into printer data
+					"zoi:@main/cups/filters",
 				},
 				optional = {
 					"zoi:@main/cups/browsed:to browse the network for remote queues and IPP printers",

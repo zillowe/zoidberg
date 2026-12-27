@@ -33,21 +33,6 @@ local major = version:match("^(%d+)")
 -- package depends on wasi-libc at run time (as Arch Linux's), so
 -- installing it to build wasi-libc would need wasi-libc.
 
--- First build: while true, the package goes without its runtime
--- dependency on @main/wasi/libc (see the build cycle above; the build
--- itself does not use it). The dependencies only the full build has are
--- wrapped in full_build_only(...), last in their lists. Set false after
--- the first publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "compiler-rt",
 	repo = "main/wasi",
@@ -114,7 +99,7 @@ dependencies({
 		required = {
 			-- its resource directory, /usr/lib/clang/<major>
 			"zoi:@core/llvm:clang",
-			full_build_only("zoi:@main/wasi/libc"),
+			"zoi:@main/wasi/libc",
 		},
 	},
 })

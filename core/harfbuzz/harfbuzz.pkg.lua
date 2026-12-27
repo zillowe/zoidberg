@@ -36,23 +36,7 @@ local sha512 =
 --
 -- Build cycle (utils only): hb-view's chafa output links @main/chafa, chafa
 -- links @main/librsvg, and librsvg links @main/pango, which links this
--- package. The very first build must break it: build harfbuzz with
--- -Dchafa=disabled, then pango, librsvg and chafa, then this recipe as is.
-
--- First build: while true, the build goes without @main/chafa (hb-view
--- has no terminal output, -Dchafa=disabled; see the build cycle above).
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
+-- package: its published build stands in for this one.
 
 metadata({
 	name = "harfbuzz",
@@ -164,7 +148,7 @@ dependencies({
 					"zoi:@main/libglvnd",
 					-- hb-view's terminal output (see the build cycle at
 					-- the top)
-					full_build_only("zoi:@main/chafa:dev"),
+					"zoi:@main/chafa:dev",
 				},
 			},
 		},
@@ -213,7 +197,7 @@ dependencies({
 					"zoi:@main/glew",
 					"zoi:@main/glfw",
 					"zoi:@main/libglvnd",
-					full_build_only("zoi:@main/chafa"),
+					"zoi:@main/chafa",
 				},
 			},
 		},
@@ -248,7 +232,7 @@ function build()
 			"-Dzlib=enabled",
 			"-Dgraphite2=enabled",
 			"-Dcairo=enabled",
-			first_build and "-Dchafa=disabled" or "-Dchafa=enabled",
+			"-Dchafa=enabled",
 			"-Dgpu_demo=enabled",
 			"-Dintrospection=enabled",
 			"-Ddocs=enabled",
@@ -323,9 +307,7 @@ function test(args)
 			"$ROOT/usr/bin/hb-view" --output-format=png -o "$out" "$font" 'abc'
 			head -c 8 "$out" | od -An -c | grep -q 'P   N   G'
 			rm -f "$out"
-			if [ "$FIRST_BUILD" = 0 ]; then
-				readelf -d "$ROOT/usr/bin/hb-view" | grep -q 'NEEDED.*\[libchafa'
-			fi
+			readelf -d "$ROOT/usr/bin/hb-view" | grep -q 'NEEDED.*\[libchafa'
 			# The GPU demo needs a display; it links GLFW and GLEW.
 			readelf -d "$ROOT/usr/bin/hb-gpu" | grep -q 'NEEDED.*\[libglfw'
 			readelf -d "$ROOT/usr/bin/hb-gpu" | grep -q 'NEEDED.*\[libGLEW'
@@ -340,7 +322,6 @@ function test(args)
 		sh.run(checks[sub], {
 			SRC = src,
 			VER = version,
-			FIRST_BUILD = first_build and "1" or "0",
 		})
 	end
 	return true

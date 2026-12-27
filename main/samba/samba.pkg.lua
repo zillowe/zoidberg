@@ -39,24 +39,6 @@ local sha512 =
 -- libbsd (core/libbsd) is linked and smbclient depends on cifs-utils
 -- (@main/cifs-utils, mount.cifs), as Arch Linux.
 
--- First build: while true, smbclient goes without its runtime dependency
--- on @main/cifs-utils (nothing changes in the build). cifs-utils builds
--- against libwbclient, and installing it for that build would need
--- cifs-utils first: the first build is published without the runtime
--- dependency, the second pass restores it.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 -- Parse::Yapp, which samba's configure wants for its IDL compiler (not
 -- packaged); only used during the build. The hash matches Fedora's sources
 -- file (sha512).
@@ -257,8 +239,8 @@ dependencies({
 					"zoi:@main/talloc",
 					"zoi:@main/tdb",
 					"zoi:@main/tevent",
-					-- see the first build at the top
-					full_build_only("zoi:@main/cifs-utils"),
+					-- mount.cifs
+					"zoi:@main/cifs-utils",
 				},
 			},
 			libwbclient = {
