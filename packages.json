@@ -4261,7 +4261,7 @@
       "repo_type": "official",
       "version": "20260731",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "System-wide policy for the cryptography programs use",
       "scope": "system",
       "scopes": [
@@ -68531,7 +68531,7 @@
       "repo_type": "official",
       "version": "1.4.8",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "System daemon for managing color devices",
       "scope": "system",
       "scopes": [
@@ -68541,7 +68541,8 @@
         "main",
         "libs",
         "dev",
-        "docs"
+        "docs",
+        "sane"
       ],
       "main_sub_packages": [
         "main"
@@ -68576,7 +68577,8 @@
               "zoi:@core/systemd:libs",
               "zoi:@core/vala",
               "zoi:@main/libgusb:dev",
-              "zoi:@main/shared-mime-info"
+              "zoi:@main/shared-mime-info",
+              "zoi:@main/sane:dev"
             ]
           }
         ],
@@ -68601,7 +68603,8 @@
           "cd-create-profile",
           "cd-fix-profile",
           "cd-it8"
-        ]
+        ],
+        "sane": []
       },
       "platforms": [
         "linux-amd64"
@@ -75847,7 +75850,7 @@
       "repo_type": "official",
       "version": "2.1.10",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Daemon to allow session software to update device firmware",
       "scope": "system",
       "scopes": [
@@ -92904,7 +92907,7 @@
       "repo_type": "official",
       "version": "1.5.35",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Intelligent input bus for Linux/Unix",
       "scope": "system",
       "scopes": [
@@ -92956,7 +92959,10 @@
               "zoi:@main/python/pygobject",
               "zoi:@main/unicode-character-database",
               "zoi:@main/unicode-cldr:annotations",
-              "zoi:@main/unicode-emoji"
+              "zoi:@main/unicode-emoji",
+              "zoi:@main/gnome/gtk3:dev",
+              "zoi:@main/gnome/gtk4:dev",
+              "zoi:@main/libdbusmenu:dev"
             ]
           }
         ],
@@ -166590,6 +166596,70 @@
             "dnf": "taglib",
             "pacman": "taglib"
           }
+        }
+      }
+    },
+    "@main/tailscale": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.106.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Private WireGuard network between your computers",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/ca-certificates",
+          "zoi:@core/glibc",
+          "zoi:@core/systemd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/go"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://tailscale.com",
+      "git": "https://github.com/tailscale/tailscale",
+      "tags": [
+        "go",
+        "daemon",
+        "vpn",
+        "wireguard",
+        "networking"
+      ],
+      "bins": [
+        "tailscale",
+        "tailscaled"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Tailscale Inc and contributors",
+      "compat": {
+        "commands": [
+          "tailscale",
+          "tailscaled"
+        ],
+        "hints": {
+          "dnf": "tailscale",
+          "pacman": "tailscale"
         }
       }
     },

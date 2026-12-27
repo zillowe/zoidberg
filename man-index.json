@@ -43582,6 +43582,14 @@
         "": []
       }
     },
+    "@main/fcitx5/chinese-addons": {
+      "version": "5.1.16-1",
+      "subs": {
+        "dev": [],
+        "gui": [],
+        "main": []
+      }
+    },
     "@main/fcitx5/gtk": {
       "version": "5.1.8-1",
       "subs": {
@@ -48702,6 +48710,12 @@
         "": []
       }
     },
+    "@main/kde/plasma/login-manager": {
+      "version": "6.8.4-2",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/plasma/pa": {
       "version": "6.8.4-1",
       "subs": {
@@ -49080,6 +49094,13 @@
       }
     },
     "@main/kde/qt6/websockets": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/webview": {
       "version": "6.12.1-1",
       "subs": {
         "dev": [],
