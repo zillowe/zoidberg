@@ -135,11 +135,12 @@ local src = "pyqt6-" .. version
 
 function build()
 	-- Arch Linux's sip-build options (qmake6, C++17); make builds the
-	-- generated modules.
+	-- generated modules. GNU C++17, as Qt itself: strict C++17 has no 128-bit
+	-- integer, and QtBluetooth then calls a function Qt was built without.
 	sh.run(
 		[[
 		cd "$SRC"
-		CXXFLAGS="${CXXFLAGS:-} -std=c++17" sip-build \
+		CXXFLAGS="${CXXFLAGS:-} -std=gnu++17" sip-build \
 			--confirm-license \
 			--no-make \
 			--qmake=/usr/bin/qmake6 \
