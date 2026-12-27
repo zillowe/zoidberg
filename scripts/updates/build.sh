@@ -48,7 +48,8 @@ build() {
 	fi
 	mkdir -p "$dir"
 	if [ "$how" = pure ]; then
-		zoi package build "$recipe" --pure --test --yes -o "$dir"
+		# As in the build jobs: Zoi 1.40 stops at the marker it wrote itself.
+		zoi package build "$recipe" --pure --overwrite=/etc/os-release --test --yes -o "$dir"
 	else
 		zoi package build "$recipe" --method bwrap --install-deps --test --yes -o "$dir"
 	fi </dev/null | sed '/^  Included fetch: /d'
