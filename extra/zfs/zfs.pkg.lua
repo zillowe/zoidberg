@@ -199,8 +199,9 @@ function test()
 		[[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		"$ROOT/usr/bin/raidz_test"
-		# It fails after printing its own version: no module is loaded.
-		{ "$ROOT/usr/bin/zfs" version 2>/dev/null || :; } | grep -F "zfs-$VER"
+		# It fails after printing its own version, as no module is loaded
+		# (`zfs version` asks for the module first).
+		{ "$ROOT/usr/bin/zfs" --version 2>/dev/null || :; } | grep -F "zfs-$VER"
 
 		"$ROOT/usr/bin/zgenhostid" -o "$PWD/hostid.test" deadbeef
 		test "$(od -An -tx1 "$PWD/hostid.test" | tr -d ' ')" = efbeadde
