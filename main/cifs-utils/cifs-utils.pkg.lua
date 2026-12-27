@@ -135,7 +135,8 @@ function package()
 		[[
 		install -Dm644 "$SRC/contrib/request-key.d/cifs.idmap.conf" -t "$ROOT/etc/request-key.d"
 		install -Dm644 "$SRC/contrib/request-key.d/cifs.spnego.conf" -t "$ROOT/etc/request-key.d"
-		chmod +s "$ROOT/usr/bin/mount.cifs"
+		# Setuid root as Arch Linux, but not setgid too: it needs no group.
+		chmod u+s "$ROOT/usr/bin/mount.cifs"
 		install -d "$ROOT/etc/cifs-utils"
 		ln -s /usr/lib/cifs-utils/idmapwb.so "$ROOT/etc/cifs-utils/idmap-plugin"
 	]],
