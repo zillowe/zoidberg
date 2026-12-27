@@ -73727,7 +73727,7 @@
       "repo_type": "official",
       "version": "1.18.6",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Linux application sandboxing and distribution framework",
       "scope": "system",
       "scopes": [
@@ -73786,7 +73786,8 @@
               "zoi:@main/gdk-pixbuf2:dev",
               "zoi:@main/ostree:dev",
               "zoi:@main/python/pyparsing",
-              "zoi:@main/xdg-dbus-proxy"
+              "zoi:@main/xdg-dbus-proxy",
+              "zoi:@main/malcontent:dev"
             ]
           }
         ],
@@ -81467,6 +81468,89 @@
           "apt": "gnome-disk-utility",
           "dnf": "gnome-disk-utility",
           "pacman": "gnome-disk-utility"
+        }
+      }
+    },
+    "@main/gnome/gnome-firmware": {
+      "repo": "main/gnome",
+      "repo_type": "official",
+      "version": "49.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Install firmware on devices supported by fwupd",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glib2",
+          "zoi:@core/glibc",
+          "zoi:@core/hicolor-icon-theme",
+          "zoi:@core/systemd",
+          "zoi:@main/dconf",
+          "zoi:@main/fwupd",
+          "zoi:@main/gdk-pixbuf2",
+          "zoi:@main/gnome/gtk4",
+          "zoi:@main/gnome/libadwaita",
+          "zoi:@main/libxmlb"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/help2man",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@main/appstream",
+              "zoi:@main/desktop-file-utils",
+              "zoi:@main/fwupd:dev",
+              "zoi:@main/gdk-pixbuf2:dev",
+              "zoi:@main/gnome/gtk4:dev",
+              "zoi:@main/gnome/libadwaita:dev",
+              "zoi:@main/libxmlb:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://gitlab.gnome.org/World/gnome-firmware",
+      "git": "https://gitlab.gnome.org/World/gnome-firmware",
+      "tags": [
+        "c",
+        "gtk",
+        "firmware",
+        "fwupd",
+        "desktop",
+        "gnome"
+      ],
+      "bins": [
+        "gnome-firmware"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Richard Hughes and the GNOME Firmware contributors",
+      "compat": {
+        "hints": {
+          "apt": "gnome-firmware",
+          "dnf": "gnome-firmware",
+          "pacman": "gnome-firmware"
         }
       }
     },
@@ -129601,7 +129685,7 @@
       "repo_type": "official",
       "version": "0.2.5",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Client-side decorations library for Wayland clients",
       "scope": "system",
       "scopes": [
@@ -129629,7 +129713,8 @@
               "zoi:@core/wayland",
               "zoi:@core/wayland-protocols",
               "zoi:@main/cairo:dev",
-              "zoi:@main/pango:dev"
+              "zoi:@main/pango:dev",
+              "zoi:@main/gnome/gtk3:dev"
             ]
           }
         ],
@@ -149491,7 +149576,7 @@
       "repo_type": "official",
       "version": "2026.12",
       "epoch": 0,
-      "revision": "3",
+      "revision": "4",
       "description": "Package sets for the Parlex Linux desktops (KDE Plasma and GNOME)",
       "scope": "system",
       "scopes": [
