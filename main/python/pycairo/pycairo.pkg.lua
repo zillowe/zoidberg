@@ -98,7 +98,6 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/python",
 					"zoi:@main/cairo",
-					"zoi:@main/cairo:dev",
 				},
 			},
 			docs = {},
