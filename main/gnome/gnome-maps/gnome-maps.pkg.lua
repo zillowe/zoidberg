@@ -146,7 +146,8 @@ function test()
 	meson.test("build")
 	sh.run(
 		[[
-		test -e "$ROOT/usr/bin/gnome-maps"
+		# A link to its absolute path, not there yet.
+		test -L "$ROOT/usr/bin/gnome-maps"
 		ls "$ROOT"/usr/share/*/org.gnome.Maps >/dev/null
 		ls "$ROOT"/usr/share/*/org.gnome.Maps.*.gresource >/dev/null
 		test -f "$ROOT/usr/share/applications/org.gnome.Maps.desktop"
