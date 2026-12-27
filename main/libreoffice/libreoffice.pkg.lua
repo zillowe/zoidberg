@@ -346,6 +346,8 @@ dependencies({
 					"zoi:@main/boost:dev",
 					"zoi:@main/cairo:dev",
 					"zoi:@main/clucene:dev",
+					-- coinmp.pc links libCbcSolver and libCbc.
+					"zoi:@main/coin-or/cbc:dev",
 					-- configure asks for coinutils.pc next to coinmp.pc.
 					"zoi:@main/coin-or/coinutils:dev",
 					"zoi:@main/coin-or/mp:dev",
