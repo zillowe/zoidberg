@@ -107,7 +107,6 @@ metadata({
 		timeout = "6h",
 	},
 	types = { "source" },
-	quiet = { "build" },
 	zoios = true,
 	-- On other systems the host's own package stands in for this
 	-- one (scripts/gen-compat.py, from the published file lists).
@@ -493,7 +492,39 @@ function build()
 
 			python3 cef/tools/gclient_hook.py
 			sed -i '/__sanitizer_set_death_callback/d' v8/src/sandbox/testing.cc
-			ninja -C "$out" libcef chrome_sandbox
+
+			# Tens of thousands of lines, too many for CI's log: they go to
+			# a file. Every five minutes the log gets the last step ("[done/
+			# all seconds]"); after a failure the failed steps with their
+			# output, and the errors alone in case warnings fill that.
+			log="$PWD/ninja.log"
+			NINJA_STATUS='[%f/%t %es] ' ninja -C "$out" libcef chrome_sandbox \
+				> "$log" 2>&1 &
+			ninja_pid=$!
+			progress() {
+				tail -n 2000 "$log" | grep '^\[[0-9]' | tail -n 1 | cut -c1-200
+			}
+			seconds=0
+			while kill -0 "$ninja_pid" 2>/dev/null; do
+				sleep 5
+				seconds=$((seconds + 5))
+				[ $((seconds % 300)) -ne 0 ] || progress
+			done
+			failed=0
+			wait "$ninja_pid" || failed=$?
+			progress
+			if [ "$failed" -ne 0 ]; then
+				echo "ninja failed ($failed):"
+				if grep -q '^FAILED:' "$log"; then
+					sed -n '/^FAILED:/,$p' "$log" | cut -c1-2000 | head -n 400
+					echo "Errors:"
+					grep -E '(^|[ :])(fatal )?error(\[E[0-9]+\])?:' "$log" |
+						cut -c1-500 | head -n 60 || true
+				else
+					tail -n 100 "$log" | cut -c1-2000
+				fi
+				exit 1
+			fi
 
 			# CEF's minimal binary distribution (../distrib_minimal).
 			python3 cef/tools/make_distrib.py \
