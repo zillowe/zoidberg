@@ -29,6 +29,9 @@ local sha512 =
 --   modemmanager: the ModemManager plugin (Arch's fwupd-modemmanager)
 -- Differences from Arch Linux:
 -- - Host Security ID support only on x86 (Arch builds x86_64 only).
+-- - Under Secure Boot its EFI application is started directly, not through
+--   shim, which ZoiOS does not install: Zoi signs the application with the
+--   owner's key. fwupd refuses UEFI updates there otherwise.
 -- As Arch Linux: dbxtool is renamed fwupd-dbxtool (efivar's package has a
 -- dbxtool of its own), and the MSR module is not loaded at boot.
 
@@ -36,7 +39,7 @@ metadata({
 	name = "fwupd",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Daemon to allow session software to update device firmware",
 	website = "https://fwupd.org/",
@@ -263,6 +266,12 @@ function package(args)
 		mv "$ROOT/usr/share/man/man1/dbxtool.1" "$ROOT/usr/share/man/man1/fwupd-dbxtool.1"
 		# As Arch Linux: the msr module is not loaded at boot.
 		rm -f "$ROOT/usr/lib/modules-load.d/fwupd-msr.conf"
+		cat >>"$ROOT/etc/fwupd/fwupd.conf" <<-'EOF'
+
+		[uefi_capsule]
+		# Zoi signs fwupd's EFI application itself; there is no shim to start it.
+		DisableShimForSecureBoot=true
+		EOF
 	]])
 	if sub == "main" then
 		files.remove(dev_files)
@@ -297,6 +306,8 @@ function test(args)
 			test -f "$ROOT/usr/lib/sysusers.d/fwupd.conf"
 			test -f "$ROOT/usr/share/polkit-1/rules.d/fwupd-refresh.rules"
 			test -f "$ROOT/etc/fwupd/remotes.d/lvfs.conf"
+			sed -n '/^\[uefi_capsule\]$/,$p' "$ROOT/etc/fwupd/fwupd.conf" |
+				grep -qx 'DisableShimForSecureBoot=true'
 			test ! -e "$ROOT/usr/lib/fwupd-$VER/libfu_plugin_modem_manager.so"
 			test -s "$ROOT/usr/lib/girepository-1.0/Fwupd-2.0.typelib"
 			python3 -c 'import sys, zipfile; assert any(n.endswith(".bmp") for n in zipfile.ZipFile(sys.argv[1]).namelist())' \
