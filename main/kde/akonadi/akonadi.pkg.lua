@@ -253,9 +253,12 @@ function test(args)
 			export XDG_RUNTIME_DIR="$(mktemp -d /tmp/ak.XXXXXX)"
 			trap 'rm -rf "$XDG_RUNTIME_DIR"' EXIT
 			rm -rf "$HOME" && mkdir -p "$HOME"
+			# akonaditest starts a test only once Akonadi knows a resource, and
+			# waits forever without one: the only one here, knut, is staged.
+			export XDG_DATA_DIRS="$ROOT/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 			# The Akonadi tests against a private MariaDB or PostgreSQL server
 			# are left out (those servers are not build dependencies).
-			dbus-run-session -- ctest --test-dir build --output-on-failure -j1 -E 'mimetypechecker|AkonadiServer-dbinitializertest|akonadi-(mysql|pgsql)-'
+			dbus-run-session -- ctest --test-dir build --output-on-failure --timeout 120 -j1 -E 'mimetypechecker|AkonadiServer-dbinitializertest|akonadi-(mysql|pgsql)-'
 			# The staged files.
 			test -e "$ROOT/usr/lib/libKPim6AkonadiAgentBase.so.6.9"
 			test -e "$ROOT/usr/lib/libKPim6AkonadiAgentWidgetBase.so.6.9"
