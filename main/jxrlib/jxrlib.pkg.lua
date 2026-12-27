@@ -24,7 +24,7 @@ metadata({
 	name = "jxrlib",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Open source implementation of jpegxr",
 	website = "https://github.com/mircomir/jxrlib",
@@ -112,6 +112,14 @@ function build()
 			[[
 			cd "$SRC"
 			sed -e "s|^CC=cc|CC=cc $CFLAGS $LDFLAGS|" -i Makefile
+			# Upstream links libjxrglue.so without libjpegxr.so, whose functions
+			# it calls: a program linked with --as-needed that only calls the
+			# glue library then lacks them. -z defs proves nothing is missing.
+			sed -i -e '/^$(DIR_BUILD)\/libjxrglue\.so:/,/-shared/{
+				s|^\($(DIR_BUILD)/libjxrglue\.so:.*\)$|\1 \| $(DIR_BUILD)/libjpegxr.so|
+				s|-shared.*|-shared $(OBJ_GLUE) $(OBJ_TEST) -o $@ -Wl,-z,defs -L$(DIR_BUILD) -ljpegxr -lm|
+			}' Makefile
+			grep -q -- '-z,defs -L$(DIR_BUILD) -ljpegxr' Makefile
 			make -j"$(nproc)" SHARED=1 DIR_INSTALL=/usr
 		]],
 			{ SRC = src }
@@ -148,6 +156,7 @@ function test(args)
 		main = [[
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			readelf -d "$ROOT/usr/bin/JxrEncApp" | grep -q 'libjpegxr\.so'
+			readelf -d "$ROOT/usr/lib/libjxrglue.so" | grep -q 'libjpegxr\.so'
 			{ printf 'P6\n16 16\n255\n'; head -c 768 /dev/zero | tr '\0' '\200'; } > zoi.pnm
 			"$ROOT/usr/bin/JxrEncApp" -i zoi.pnm -o zoi.jxr -q 1.0
 			test -s zoi.jxr
