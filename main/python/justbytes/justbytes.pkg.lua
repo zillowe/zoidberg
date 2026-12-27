@@ -55,6 +55,12 @@ dependencies({
 			},
 		},
 	},
+	-- What the tests import.
+	test = {
+		required = {
+			"zoi:@main/python/justbases",
+		},
+	},
 	runtime = {
 		required = {
 			"zoi:@core/python",

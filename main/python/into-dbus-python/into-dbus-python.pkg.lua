@@ -55,6 +55,13 @@ dependencies({
 			},
 		},
 	},
+	-- What the tests import.
+	test = {
+		required = {
+			"zoi:@main/python/dbus-python",
+			"zoi:@main/python/dbus-signature-pyparsing",
+		},
+	},
 	runtime = {
 		required = {
 			"zoi:@core/python",

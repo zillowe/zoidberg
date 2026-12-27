@@ -59,6 +59,18 @@ dependencies({
 			},
 		},
 	},
+	-- What the tests import.
+	test = {
+		required = {
+			"zoi:@core/python/packaging",
+			"zoi:@core/python/psutil",
+			"zoi:@main/python/dbus-client-gen",
+			"zoi:@main/python/dbus-python",
+			"zoi:@main/python/dbus-python-client-gen",
+			"zoi:@main/python/justbytes",
+			"zoi:@main/python/wcwidth",
+		},
+	},
 	runtime = {
 		required = {
 			"zoi:@core/python",

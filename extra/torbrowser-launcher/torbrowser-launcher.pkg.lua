@@ -72,6 +72,11 @@ dependencies({
 		required = {
 			"zoi:@core/apparmor",
 			"zoi:@core/apparmor:profiles",
+			"zoi:@core/gnupg",
+			"zoi:@core/python/packaging",
+			"zoi:@core/python/requests",
+			"zoi:@main/kde/pyside6",
+			"zoi:@main/python/gpg",
 		},
 	},
 	runtime = {
