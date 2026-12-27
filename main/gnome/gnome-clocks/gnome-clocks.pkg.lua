@@ -78,6 +78,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"zoi:@core/ffmpeg",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
@@ -138,7 +139,18 @@ end
 
 function build()
 	once.run("built", function()
-		meson.setup(src, "build", {})
+		-- FFmpeg encodes the alarm sounds, as vorbis-tools is not packaged:
+		-- upstream calls oggenc IN --serial 0 -o OUT.
+		sh.run([[
+			cat > oggenc <<'EOF'
+#!/bin/sh
+exec ffmpeg -nostdin -v error -y -i "$1" -map 0:a -c:a libvorbis -q:a 3 \
+	-fflags +bitexact -flags +bitexact -serial_offset 0 -f ogg "$5"
+EOF
+			chmod 755 oggenc
+			printf "[binaries]\noggenc = '%s'\n" "$PWD/oggenc" > oggenc.ini
+		]])
+		meson.setup(src, "build", { "--native-file=oggenc.ini" })
 		meson.compile("build")
 	end)
 end
@@ -154,6 +166,9 @@ function test()
 	meson.test("build")
 	sh.run(
 		[[
+		sounds="$ROOT/usr/share/sounds/gnome/default/alarms"
+		test "$(ls "$sounds" | wc -l)" = "$(ls "$SRC"/data/sounds/alarms/*.flac | grep -vc beep-beep)"
+		test "$(ffprobe -v error -show_entries stream=codec_name -of csv=p=0 "$sounds/bird.oga")" = vorbis
 		bin="$ROOT/usr/bin/gnome-clocks"
 		test -x "$bin"
 		readelf -d "$bin" | grep -q 'libgweather-4'
@@ -162,7 +177,8 @@ function test()
 		test -f "$ROOT/usr/share/metainfo/org.gnome.clocks.metainfo.xml"
 		test -f "$ROOT/usr/share/gnome-shell/search-providers/org.gnome.clocks.search-provider.ini"
 		test -f "$ROOT/usr/share/help/C/gnome-clocks/index.page"
-	]]
+	]],
+		{ SRC = src }
 	)
 	return true
 end
