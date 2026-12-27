@@ -115,7 +115,8 @@ function build()
 			bash "$PKGLUADIR/files/mkgrubtheme.sh" parlex \
 				/usr/share/pixmaps/parlex-logo-text-dark.svg \
 				/usr/share/fonts/TTF/ZenoSansUI.ttf
-			cp /usr/share/licenses/zeno/LICENSE LICENSE.zeno
+			# licenses/zeno, or fonts-zeno when a Zoi since 1.40 built Zeno.
+			cp /usr/share/licenses/*zeno/LICENSE LICENSE.zeno
 		]])
 	end)
 end
