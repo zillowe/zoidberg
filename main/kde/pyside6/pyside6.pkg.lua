@@ -330,13 +330,14 @@ end
 function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
-		-- The staged bindings load in Python (with the staged shiboken6
-		-- module, which the dev sub-package's build tree also holds) and run
-		-- Qt code.
+		-- The staged bindings load in Python (with a shiboken6 package of
+		-- their own stage) and run Qt code.
 		main = [[
 			sp="$(python -c "import sysconfig; print(sysconfig.get_path('platlib'))")"
-			export PYTHONPATH="$ROOT$sp:$PWD/build/sources/shiboken6/shibokenmodule:$PWD/build/sources/pyside6"
-			export LD_LIBRARY_PATH="$ROOT/usr/lib:$PWD/build/sources/shiboken6/libshiboken"
+			# The shiboken6 package is only complete when installed.
+			stage="$PWD/shiboken6-test"
+			DESTDIR="$stage" cmake --install build/sources/shiboken6 > /dev/null
+			export PYTHONPATH="$ROOT$sp:$stage$sp" LD_LIBRARY_PATH="$ROOT/usr/lib:$stage/usr/lib"
 			export QT_QPA_PLATFORM=offscreen
 			test -e "$ROOT/usr/lib/libpyside6.abi3.so.${VER%.*}"
 			test -d "$ROOT$sp/PySide6.egg-info"
