@@ -32335,7 +32335,7 @@
       "repo_type": "official",
       "version": "2026.12",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "What the installers offer and install on Parlex Linux",
       "scope": "system",
       "scopes": [
@@ -32345,7 +32345,7 @@
       "main_sub_packages": [],
       "vuln": [],
       "dependencies": null,
-      "license": "Apache-2.0",
+      "license": "Apache-2.0 AND CC-BY-4.0 AND CC-BY-SA-4.0",
       "website": "https://zillowe.qzz.io/docs/parlex/linux",
       "tags": [
         "parlex",
@@ -37385,7 +37385,7 @@
       "repo_type": "official",
       "version": "0.3.1-rc8",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Library for accessing and manipulating ReiserFS partitions",
       "scope": "system",
       "scopes": [
@@ -59510,9 +59510,9 @@
     "@core/zoi": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.40.1",
+      "version": "1.41.0",
       "epoch": 0,
-      "revision": "3",
+      "revision": "1",
       "description": "Advanced Package Manager & Environment Orchestrator",
       "scope": "system",
       "scopes": [
@@ -68521,7 +68521,7 @@
       "repo_type": "official",
       "version": "1.8.4",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "C API library for the COIN-OR CLP, CBC and CGL solvers",
       "scope": "system",
       "scopes": [
@@ -149856,7 +149856,7 @@
       "repo_type": "official",
       "version": "2026.12",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "Package sets for the Parlex Linux desktops (KDE Plasma and GNOME)",
       "scope": "system",
       "scopes": [
