@@ -72,8 +72,9 @@ metadata({
 	tags = { "c", "library", "camera", "usb", "photo" },
 	sources = {
 		{
-			-- SourceForge often sends CI another file.
+			-- SourceForge often sends CI another file, also for the signature.
 			url = {
+				"https://github.com/gphoto/libgphoto2/releases/download/v" .. version .. "/libgphoto2-" .. version .. ".tar.bz2",
 				"https://downloads.sourceforge.net/gphoto/libgphoto2-" .. version .. ".tar.bz2",
 				"https://src.fedoraproject.org/repo/pkgs/rpms/libgphoto2/libgphoto2-" .. version .. ".tar.bz2/sha512/"
 					.. sha512
