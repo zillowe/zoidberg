@@ -55,6 +55,11 @@ dependencies({
 			},
 		},
 	},
+	test = {
+		required = {
+			"zoi:@main/python/pyparsing",
+		},
+	},
 	runtime = {
 		required = {
 			"zoi:@core/python",
