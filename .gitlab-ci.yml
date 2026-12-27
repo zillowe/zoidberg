@@ -1,0 +1,13 @@
+# A look at the tests of KDE releases (notes/fast/tests): builds and publishes nothing.
+stages: [build]
+variables: {GIT_DEPTH: '1'}
+look:
+  artifacts: {paths: [found.txt.xz], expire_in: 1 day}
+  stage: build
+  image: docker.io/library/archlinux:latest
+  tags: [saas-linux-small-amd64]
+  timeout: 40m
+  before_script: []
+  script:
+  - unset CI_JOB_TOKEN CI_REGISTRY_PASSWORD CI_DEPENDENCY_PROXY_PASSWORD CI_DEPLOY_PASSWORD CI_REPOSITORY_URL
+  - bash look.sh list
