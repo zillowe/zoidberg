@@ -145,10 +145,12 @@ function package()
 end
 
 function test()
-	-- Upstream's tests, which lock the database, then the staged programs.
+	-- Upstream's tests, then the staged programs. The tests lock the
+	-- database and use its directory, which iscsid and iscsiadm make when
+	-- they start; the library alone only makes directories in it.
 	sh.run(
 		[[
-		mkdir -p /run/lock
+		mkdir -p /run/lock /var/lib/iscsi
 		meson test -C build --print-errorlogs
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		"$ROOT/usr/bin/iscsiadm" --version | grep -F "$VER"
