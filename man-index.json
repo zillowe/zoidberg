@@ -6735,7 +6735,7 @@
       }
     },
     "@core/json-glib": {
-      "version": "1.10.8-2",
+      "version": "1.10.8-3",
       "subs": {
         "dev": [],
         "docs": [],
@@ -32055,6 +32055,17 @@
         "": []
       }
     },
+    "@core/python/setools": {
+      "version": "4.7.1-1",
+      "subs": {
+        "": [
+          "sechecker.1",
+          "sediff.1",
+          "seinfo.1",
+          "sesearch.1"
+        ]
+      }
+    },
     "@core/python/setuptools": {
       "version": "84.2.1-1",
       "subs": {
@@ -33208,7 +33219,7 @@
       }
     },
     "@core/sdl3": {
-      "version": "3.4.22-2",
+      "version": "3.4.22-3",
       "subs": {
         "dev": [],
         "main": []
@@ -45607,7 +45618,7 @@
       }
     },
     "@main/gnome/libgtop": {
-      "version": "2.41.5-1",
+      "version": "2.41.5-2",
       "subs": {
         "dev": [],
         "docs": [],
@@ -47027,6 +47038,13 @@
     },
     "@main/kde/akonadi": {
       "version": "26.12.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/akonadi/contacts": {
+      "version": "26.12.0-1",
       "subs": {
         "dev": [],
         "main": []
@@ -48674,8 +48692,20 @@
         "": []
       }
     },
+    "@main/kde/plasma/systemmonitor": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/plasma/thunderbolt": {
       "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma/vault": {
+      "version": "6.8.4-2",
       "subs": {
         "": []
       }
@@ -49875,7 +49905,7 @@
       }
     },
     "@main/libgsystemservice": {
-      "version": "0.3.0-1",
+      "version": "0.3.0-2",
       "subs": {
         "dev": [],
         "docs": [],
@@ -51597,7 +51627,7 @@
       }
     },
     "@main/malcontent": {
-      "version": "0.14.0-2",
+      "version": "0.14.0-3",
       "subs": {
         "dev": [],
         "docs": [],
@@ -54270,6 +54300,12 @@
       "subs": {
         "docs": [],
         "main": []
+      }
+    },
+    "@main/python/dbus-python-client-gen": {
+      "version": "0.8.5-1",
+      "subs": {
+        "": []
       }
     },
     "@main/python/dbus-signature-pyparsing": {
