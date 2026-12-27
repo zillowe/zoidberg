@@ -12215,6 +12215,12 @@
         "zfs": []
       }
     },
+    "@core/linux/livepatch": {
+      "version": "2026.12.24-1",
+      "subs": {
+        "": []
+      }
+    },
     "@core/linux/tools": {
       "version": "7.3.9-4",
       "subs": {

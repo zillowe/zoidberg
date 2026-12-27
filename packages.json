@@ -32326,6 +32326,38 @@
       "maintainer": "Zillowe Foundation",
       "author": "Zillowe Foundation"
     },
+    "@core/parlex/installer": {
+      "repo": "core/parlex",
+      "repo_type": "official",
+      "version": "2026.12",
+      "epoch": 0,
+      "revision": "1",
+      "description": "What the installers offer and install on Parlex Linux",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": null,
+      "license": "Apache-2.0",
+      "website": "https://zillowe.qzz.io/docs/parlex/linux",
+      "tags": [
+        "parlex",
+        "distribution",
+        "installer",
+        "configuration"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Zillowe Foundation"
+    },
     "@core/partclone": {
       "repo": "core",
       "repo_type": "official",
@@ -63514,6 +63546,7 @@
               "zoi:@core/make",
               "zoi:@core/openldap",
               "zoi:@core/pkgconf",
+              "zoi:@core/selinux-policy:devel",
               "zoi:@core/util-linux",
               "zoi:@core/xmlto",
               "zoi:@main/samba:smbclient"
@@ -75062,7 +75095,7 @@
     "@main/fonts/zeno": {
       "repo": "main/fonts",
       "repo_type": "official",
-      "version": "1.8.2",
+      "version": "1.11.0",
       "epoch": 0,
       "revision": "1",
       "description": "The typography system for the Zillowe Foundation",
