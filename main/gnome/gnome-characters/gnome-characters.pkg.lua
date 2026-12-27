@@ -136,7 +136,8 @@ function test()
 	]])
 	sh.run(
 		[[
-		test -e "$ROOT/usr/bin/gnome-characters"
+		# A link to its absolute path, not there yet.
+		test -L "$ROOT/usr/bin/gnome-characters"
 		test -f "$ROOT/usr/share/org.gnome.Characters/org.gnome.Characters"
 		lib=$(ls "$ROOT"/usr/lib/org.gnome.Characters/libgc.so* | head -1)
 		readelf -d "$lib" | grep -q 'libpangoft2'
