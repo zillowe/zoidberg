@@ -28,7 +28,7 @@ metadata({
 	name = "glib2",
 	repo = "core",
 	version = version,
-	revision = "7",
+	revision = "8",
 	debug = { sub_package = true },
 	description = "Low level core library",
 	website = "https://gitlab.gnome.org/GNOME/glib",
@@ -308,7 +308,8 @@ function package(args)
 	end
 	-- Every sub-package carries the license; the API reference also its own
 	-- (public domain), as Arch Linux's glib2-docs.
-	zlicense(src .. "/COPYING")
+	-- COPYING is a link to this file.
+	zlicense(src .. "/LICENSES/LGPL-2.1-or-later.txt")
 	if sub == "docs" then
 		zlicense(src .. "/docs/reference/COPYING", "COPYING.docs")
 	end
