@@ -177,7 +177,9 @@ function test(args)
 			# Upstream's tests, offscreen, as Alpine Linux runs them.
 			export QT_QPA_PLATFORM=offscreen HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-run"
 			mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
-			ctest --test-dir build --output-on-failure -j"$(nproc)"
+			# Without two that need libheif's uncompressed codec and JPEG 2000
+			# encoder, which it lacks (as Arch Linux's).
+			ctest --test-dir build --output-on-failure -j"$(nproc)" -E '^kimageformats-(read-heif|write-hej2)$'
 			# The staged files.
 			test -f "$ROOT/usr/lib/qt6/plugins/imageformats/kimg_ani.so"
 			for f in avif exr heif jp2 jxl jxr kra raw xcf; do
