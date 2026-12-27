@@ -309,7 +309,12 @@ function test(args)
 		-- Upstream's tests without the lint suite (as Arch Linux's
 		-- check()), then the staged files.
 		main = [[
-			meson test -C build --no-suite lint --print-errorlogs
+			# The tests compare systemd-analyze's emoji, off without a terminal,
+			# and gi-docgen looks for the first library's GIR in the system.
+			mkdir -p gir-data/gir-1.0
+			cp build/libmalcontent/Malcontent-0.gir gir-data/gir-1.0/
+			SYSTEMD_EMOJI=1 XDG_DATA_DIRS="$PWD/gir-data:/usr/local/share:/usr/share" \
+				meson test -C build --no-suite lint --print-errorlogs
 			test -x "$ROOT/usr/bin/malcontent-client"
 			for d in malcontent-timerd malcontent-webd malcontent-webd-update \
 				malcontent-timer-extension-agent; do
