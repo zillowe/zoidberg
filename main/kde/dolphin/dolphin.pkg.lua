@@ -113,6 +113,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/ninja",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@main/kde/baloo-widgets:dev",
 					"zoi:@main/kde/baloo:dev",
@@ -221,6 +222,19 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
+		-- Upstream commits 66e54421, 0f18e657 and 4cd9ae57: the columns test
+		-- counted on the width of a font, and the build has none.
+		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/test-any-font.patch"]], { SRC = src })
+		-- Builds run as root, who may write a read-only folder.
+		sh.run(
+			[[
+			t="$SRC/src/tests/movetonewfolderitemactiontest.cpp"
+			sed -i -e '1i #include <unistd.h>' \
+				-e '/^void MoveToNewFolderItemActionTest::notOfferedInAReadOnlyFolder()$/{n;s/^{$/{\n    if (::geteuid() == 0) QSKIP("root may write it");/}' "$t"
+			grep -q 'QSKIP("root may write it")' "$t"
+		]],
+			{ SRC = src }
+		)
 		cmake.configure(src, "build", {
 			-- As Arch Linux: helpers in /usr/lib, not /usr/libexec.
 			"-DCMAKE_INSTALL_LIBEXECDIR=lib",
