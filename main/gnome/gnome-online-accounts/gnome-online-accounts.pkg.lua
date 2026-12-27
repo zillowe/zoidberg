@@ -233,7 +233,7 @@ function test(args)
 			test -f "$ROOT/usr/lib/goa-1.0/include/goaconfig.h"
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion goa-1.0)" = "$VER"
 		]],
-		docs = [[ls "$ROOT"/usr/share/doc/*/index.html >/dev/null]],
+		docs = [[ls "$ROOT"/usr/share/doc/gnome-online-accounts/Goa-1.0/index.html >/dev/null]],
 	}
 	sh.run(checks[sub], { VER = version })
 	return true
