@@ -132,7 +132,8 @@ function test()
 		cd "$w"
 		printf '%s\n' '--- a/x' '+++ b/x' '@@ -1,9 +1,9 @@' ' one' '-two' '+TWO' > patch
 		"$b/recountdiff" patch | grep -qxF '@@ -1,2 +1,2 @@'
-		test "$("$b/lsdiff" patch)" = b/x
+		# Of two names equally short it prints the old one.
+		test "$("$b/lsdiff" patch)" = a/x
 		cd - >/dev/null
 		rm -rf "$w"
 	]],
