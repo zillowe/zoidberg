@@ -13,23 +13,12 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-kde-plasma-workspace:
+build-linux-amd64-main-parlex-apps:
   extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
   needs: []
   variables:
-    PLAN_JOB: "318"
-    PKG_FILE: "main/kde/plasma/workspace/workspace.pkg.lua"
-    PKG_VERSION: "6.8.4"
-
-build-linux-amd64-main-kde-plasma-login-manager:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-kde-plasma-workspace, artifacts: false}
-  variables:
-    PLAN_JOB: "326"
-    PKG_FILE: "main/kde/plasma/login-manager/login-manager.pkg.lua"
-    PKG_VERSION: "6.8.4"
+    PLAN_JOB: "343"
+    PKG_FILE: "main/parlex/apps/apps.pkg.lua"
+    PKG_VERSION: "2026.12"

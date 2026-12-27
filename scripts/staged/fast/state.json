@@ -1,13 +1,36 @@
 {
 "base": "4624f8dbfb03cfa22fd6daee567caa7047e7cc36",
 "build": [
-318,
-326
+343
 ],
 "fixes": [
 [
 "*",
+"core/json-glib/json-glib.pkg.lua"
+],
+[
+"*",
+"core/man-db/man-db.pkg.lua"
+],
+[
+"*",
+"core/sdl3/sdl3.pkg.lua"
+],
+[
+"*",
 "main/cifs-utils/cifs-utils.pkg.lua"
+],
+[
+"*",
+"main/gnome/libgtop/libgtop.pkg.lua"
+],
+[
+"*",
+"main/libgsystemservice/libgsystemservice.pkg.lua"
+],
+[
+"*",
+"main/malcontent/malcontent.pkg.lua"
 ],
 [
 10,
