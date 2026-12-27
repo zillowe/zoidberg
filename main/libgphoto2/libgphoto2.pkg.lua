@@ -165,10 +165,6 @@ function build()
 		autotools.configure(src, {
 			"--disable-static",
 			"--disable-docs",
-			"--with-libcurl",
-			"--with-libxml-2.0",
-			"--with-gdlib",
-			"--with-jpeg",
 		})
 		autotools.as_needed(src)
 		autotools.make(src)
@@ -217,6 +213,7 @@ function test(args)
 			test -e "$ROOT/usr/lib/libgphoto2_port.so.12"
 			ls "$ROOT"/usr/lib/libgphoto2/*/ptp2.so >/dev/null
 			ls "$ROOT"/usr/lib/libgphoto2_port/*/usb1.so >/dev/null
+			readelf -d "$ROOT"/usr/lib/libgphoto2/*/ax203.so | grep -q 'libgd\.so'
 			grep -q 'ID_GPHOTO2' "$ROOT/usr/lib/udev/hwdb.d/20-gphoto.hwdb"
 			grep -q 'ID_GPHOTO2' "$ROOT/usr/lib/udev/rules.d/40-gphoto.rules"
 		]],
