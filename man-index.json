@@ -4210,7 +4210,7 @@
       }
     },
     "@core/glib2": {
-      "version": "2.90.2-7",
+      "version": "2.90.2-8",
       "subs": {
         "devel": [
           "gdbus-codegen.1",
@@ -33246,7 +33246,7 @@
       }
     },
     "@core/shadow": {
-      "version": "4.20.5-2",
+      "version": "4.20.5-3",
       "subs": {
         "": [
           "chage.1",
@@ -48534,6 +48534,13 @@
         "main": []
       }
     },
+    "@main/kde/qt5/tools": {
+      "version": "5.15.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt5/wayland": {
       "version": "5.15.18-1",
       "subs": {
@@ -48543,6 +48550,13 @@
     },
     "@main/kde/qt5/x11extras": {
       "version": "5.15.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/5compat": {
+      "version": "6.12.1-1",
       "subs": {
         "dev": [],
         "main": []
@@ -48594,6 +48608,27 @@
         "main": []
       }
     },
+    "@main/kde/qt6/positioning": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/quicktimeline": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/sensors": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt6/serialport": {
       "version": "6.12.1-1",
       "subs": {
@@ -48609,6 +48644,34 @@
       }
     },
     "@main/kde/qt6/svg": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/tools": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/wayland": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/webchannel": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/websockets": {
       "version": "6.12.1-1",
       "subs": {
         "dev": [],
@@ -56098,6 +56161,12 @@
     },
     "@main/wasi/libc": {
       "version": "34-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/wasi/libc++": {
+      "version": "23.1.8-1",
       "subs": {
         "": []
       }
