@@ -373,10 +373,12 @@ function build()
 		cd "$SRC"
 		# As Arch Linux: HotSpot at -O3, -fcommon, no -fexceptions (it breaks
 		# ZGC's link), the flags passed through configure (it ignores the
-		# environment's).
-		cflags="$(printf '%s' "${CFLAGS:-}" | sed 's/-O2/-O3/; s/-fexceptions//') -fcommon"
-		cxxflags="$(printf '%s' "${CXXFLAGS:-}" | sed 's/-O2/-O3/; s/-fexceptions//') -fcommon"
-		ldflags="${LDFLAGS:-}"
+		# environment's). Without link-time optimization, as upstream builds
+		# by default: for libjvm.so it ran out of memory (128 GB).
+		no_lto='s/-flto[^ ]*//g; s/-ffat-lto-objects//g'
+		cflags="$(printf '%s' "${CFLAGS:-}" | sed "s/-O2/-O3/; s/-fexceptions//; $no_lto") -fcommon"
+		cxxflags="$(printf '%s' "${CXXFLAGS:-}" | sed "s/-O2/-O3/; s/-fexceptions//; $no_lto") -fcommon"
+		ldflags="$(printf '%s' "${LDFLAGS:-}" | sed "$no_lto")"
 		unset CFLAGS CXXFLAGS LDFLAGS MAKEFLAGS
 		bash configure \
 			--with-boot-jdk="$boot" \
@@ -560,9 +562,16 @@ public class Hello {
 }
 JAVA
 			"$PWD/$IMAGES/jdk/bin/javac" -d "$w" "$w/Hello.java"
-			# A copy whose configuration link leads to the staged /etc.
+			# A copy whose configuration link leads to a copy of the staged
+			# /etc, with the policy named where crypto-policies ships it: its
+			# hook makes the link in /etc, and a build environment may have
+			# skipped that (no shell yet).
+			policy=/etc/crypto-policies/back-ends/java.config
 			cp -a "$d" "$w/jvm"
-			ln -sfn "$ROOT/etc/java-$MAJOR-openjdk" "$w/jvm/conf"
+			cp -a "$ROOT/etc/java-$MAJOR-openjdk" "$w/conf"
+			ln -sfn "$w/conf" "$w/jvm/conf"
+			grep -qx "include $policy" "$w/conf/security/java.security"
+			sed -i "s|^include $policy$|include /usr/share/crypto-policies/DEFAULT/java.txt|" "$w/conf/security/java.security"
 			test "$("$w/jvm/bin/java" -Djava.awt.headless=true -cp "$w" Hello)" = "ok $MAJOR"
 			"$w/jvm/bin/keytool" -genkeypair -keystore "$w/ks.p12" -storepass changeit \
 				-alias t -dname CN=test -keyalg EC -validity 1 >/dev/null 2>&1
