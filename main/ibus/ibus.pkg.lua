@@ -43,7 +43,7 @@ local sha512 =
 -- The dependencies only the full build has are wrapped in
 -- full_build_only(...), last in their lists. Set false after the first
 -- publish (history rewrite second pass).
-local first_build = true
+local first_build = false
 
 -- Its arguments, or nothing while first_build is true.
 local function full_build_only(...)
@@ -57,7 +57,7 @@ metadata({
 	name = "ibus",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Intelligent input bus for Linux/Unix",
 	website = "https://github.com/ibus/ibus/wiki",
@@ -332,6 +332,9 @@ function test(args)
 			if [ "$FIRST_BUILD" = 0 ]; then
 				test -x "$ROOT/usr/lib/ibus/ibus-ui-gtk3"
 				test -s "$ROOT/usr/share/ibus/dicts/emoji-en.dict"
+				test -x "$ROOT/usr/lib/ibus/ibus-extension-gtk3"
+				test -x "$ROOT/usr/lib/ibus/ibus-x11"
+				readelf -d "$ROOT/usr/lib/ibus/ibus-ui-gtk3" | grep -F 'libdbusmenu-gtk3.so'
 			fi
 			test -x "$ROOT/usr/lib/ibus/ibus-wayland"
 			test -f "$ROOT/usr/share/glib-2.0/schemas/org.freedesktop.ibus.gschema.xml"
