@@ -92,6 +92,8 @@ dependencies({
 					"zoi:@core/python",
 					"zoi:@core/wayland",
 					"zoi:@core/wayland-protocols",
+					-- Qt's private print headers include cups/ppd.h.
+					"zoi:@main/cups:dev",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kcmutils:dev",
 					"zoi:@main/kde/kconfig:dev",
