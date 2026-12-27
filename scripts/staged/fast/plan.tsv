@@ -1173,6 +1173,7 @@ fix	683	main/toolbox/toolbox.pkg.lua
 fix	686	main/gnome/libadwaita/libadwaita.pkg.lua
 fix	687	main/kde/akonadi-search/akonadi-search.pkg.lua
 fix	693	main/kde/elisa/elisa.pkg.lua
+fix	701	main/kde/kdebugsettings/kdebugsettings.pkg.lua
 fix	705	main/kde/kolourpaint/kolourpaint.pkg.lua
 fix	709	main/kde/krdc/krdc.pkg.lua
 fix	71	main/libavif/libavif.pkg.lua
@@ -1202,6 +1203,7 @@ fix	77	main/libetonyek/libetonyek.pkg.lua
 fix	770	main/gnome/decibels/decibels.pkg.lua
 fix	770	main/gnome/decibels/patches/0001-tsconfig-Build-with-TypeScript-7.patch
 fix	770	main/gnome/decibels/patches/0002-Expect-errors-where-TypeScript-7-reports-them.patch
+fix	771	main/gnome/epiphany/epiphany.pkg.lua
 fix	772	main/gnome/gnome-calculator/gnome-calculator.pkg.lua
 fix	773	main/gnome/gnome-maps/gnome-maps.pkg.lua
 fix	774	main/gnome/gnome-online-accounts/gnome-online-accounts.pkg.lua
@@ -1216,6 +1218,7 @@ fix	8	core/dracut/dracut.pkg.lua
 fix	80	main/libmwaw/libmwaw.pkg.lua
 fix	801	main/gnome/mutter/mutter.pkg.lua
 fix	806	main/kde/plasma-integration/plasma-integration.pkg.lua
+fix	813	main/kde/xdg-desktop-portal-kde/xdg-desktop-portal-kde.pkg.lua
 fix	815	main/gnome/gdm/gdm.pkg.lua
 fix	816	main/gnome/gnome-calendar/patches/gnome-calendar-search-provider.patch
 fix	816	main/gnome/gnome-calendar/patches/gnome-calendar-timeline-search.patch
