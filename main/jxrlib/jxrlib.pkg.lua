@@ -155,7 +155,7 @@ function test(args)
 		-- A small image through the staged encoder and decoder.
 		main = [[
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
-			readelf -d "$ROOT/usr/bin/JxrEncApp" | grep -q 'libjpegxr\.so'
+			readelf -d "$ROOT/usr/bin/JxrEncApp" | grep -q 'libjxrglue\.so'
 			readelf -d "$ROOT/usr/lib/libjxrglue.so" | grep -q 'libjpegxr\.so'
 			{ printf 'P6\n16 16\n255\n'; head -c 768 /dev/zero | tr '\0' '\200'; } > zoi.pnm
 			"$ROOT/usr/bin/JxrEncApp" -i zoi.pnm -o zoi.jxr -q 1.0
