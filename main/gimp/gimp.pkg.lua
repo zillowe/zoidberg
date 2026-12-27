@@ -55,8 +55,8 @@ metadata({
 	sub_packages = { "main", "dev", "docs" },
 	main_subs = { "main" },
 	sub_bins = {
-		main = { "gimp", "gimp-3.2", "gimp-console", "gimp-console-3.2" },
-		dev = { "gimptool", "gimptool-3.0" },
+		main = { "gimp", "gimp-3", "gimp-3.2", "gimp-console", "gimp-console-3", "gimp-console-3.2" },
+		dev = { "gimptool", "gimptool-3", "gimptool-3.2" },
 		docs = {},
 	},
 	sub_provides = {
@@ -113,6 +113,7 @@ dependencies({
 					"zoi:@core/bzip2",
 					"zoi:@core/fontconfig",
 					"zoi:@core/freetype2",
+					"zoi:@core/fribidi:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/gi-docgen",
@@ -136,6 +137,7 @@ dependencies({
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/openjpeg2:dev",
+					"zoi:@core/patch",
 					"zoi:@core/perl",
 					"zoi:@core/pkgconf",
 					"zoi:@core/python",
@@ -186,6 +188,7 @@ dependencies({
 					"zoi:@core/bzip2",
 					"zoi:@core/fontconfig",
 					"zoi:@core/freetype2",
+					"zoi:@core/fribidi",
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libgomp",
 					"zoi:@core/gcc:libstdc++",
@@ -253,8 +256,11 @@ dependencies({
 					"zoi:@main/cairo:dev",
 					"zoi:@main/gdk-pixbuf2:dev",
 					"zoi:@main/gegl:dev",
+					-- gimp-3.0.pc requires it, and libgimp's headers include it.
+					"zoi:@main/gexiv2:dev",
 					"zoi:@main/gimp",
 					"zoi:@main/gnome/gtk3:dev",
+					"zoi:@main/pango:dev",
 				},
 			},
 			docs = {},
@@ -281,6 +287,17 @@ local doc_files = { "usr/share/doc" }
 
 function prepare()
 	once.run("prepared", function()
+		-- GIMP 3.2.8 looks only for gexiv2 0.14, @main/gexiv2 is 0.16 (Arch
+		-- Linux builds GIMP with its older libgexiv2). 0001: upstream's
+		-- merge request for it; 0002: the introspection data it leaves out.
+		sh.run(
+			[[
+			for p in "$PKGLUADIR"/patches/*.patch; do
+				patch -d "$SRC" -Np1 -i "$p"
+			done
+		]],
+			{ SRC = src }
+		)
 		-- As Arch Linux: the AppStream validation of the desktop metadata
 		-- (appstreamcli reaching the network) is cut.
 		sh.run([[sed -i '/appstreamcli.found/,$d' "$SRC/desktop/meson.build"]], { SRC = src })
@@ -359,7 +376,10 @@ PY
 			test -s "$ROOT/usr/share/gir-1.0/Gimp-3.0.gir"
 			ls "$ROOT"/usr/share/vala/vapi/gimp-3*.vapi >/dev/null
 		]],
-		docs = [[ls "$ROOT"/usr/share/doc/*/index.html >/dev/null]],
+		docs = [[
+			test -s "$ROOT/usr/share/doc/gimp-3.0/libgimp-3.0/index.html"
+			test -s "$ROOT/usr/share/doc/gimp-3.0/libgimpui-3.0/index.html"
+		]],
 	}
 	sh.run(checks[sub], { VER = version })
 	return true

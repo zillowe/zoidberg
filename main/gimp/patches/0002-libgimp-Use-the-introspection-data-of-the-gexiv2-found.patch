@@ -1,0 +1,32 @@
+libgimp: Use the introspection data of the gexiv2 that was found
+
+libgimp/meson.build names GExiv2-0.10.gir and gexiv2.vapi, which gexiv2
+0.16 calls GExiv2-0.16.gir and gexiv2-0.16.vapi, so g-ir-scanner and
+vapigen fail. Upstream's merge request 3077 (0001) does not change them.
+Reported as https://gitlab.gnome.org/GNOME/gimp/-/issues/15340, which is
+closed, but neither 3.2.8 nor master (2026-12-27) has a fix.
+
+--- a/libgimp/meson.build
++++ b/libgimp/meson.build
+@@ -394,12 +394,20 @@
+   glib_specific_gir = ''
+ endif
+ 
++if gexiv2.version().version_compare('>=0.16.0')
++  gexiv2_gir  = 'GExiv2-0.16'
++  gexiv2_vapi = 'gexiv2-0.16'
++else
++  gexiv2_gir  = 'GExiv2-0.10'
++  gexiv2_vapi = 'gexiv2'
++endif
++
+ libgimp_deps_table = [
+     { 'gir': 'Babl-0.1',          'vapi': 'babl-0.1',        },
+     { 'gir': 'cairo-1.0',         'vapi': 'cairo-1.0',       },
+     { 'gir': 'GdkPixbuf-2.0',     'vapi': 'gdk-pixbuf-2.0',  },
+     { 'gir': 'Gegl-0.4',          'vapi': 'gegl-0.4',        },
+-    { 'gir': 'GExiv2-0.10',       'vapi': 'gexiv2',          },
++    { 'gir': gexiv2_gir,          'vapi': gexiv2_vapi,       },
+     { 'gir': 'Gio-2.0',           'vapi': 'gio-2.0',         },
+     { 'gir': gio_specific_gir,    'vapi': gio_specific_vapi, },
+     { 'gir': 'GLib-2.0',          'vapi': 'glib-2.0',        },
