@@ -108,7 +108,7 @@ profiles:
   # chrony keeps the clock (with NTS), kmscon runs on the virtual consoles,
   # Avahi resolves .local names, and firewalld guards them with the
   # parlex-desktop zone (SSH, KDE Connect, .local names and the Samba
-  # client only). Discover and GNOME Software notify about updates. They
+  # client only). The Software Center tells about updates. They
   # boot with Limine, on UEFI and BIOS and with an encrypted disk, with the
   # Parlex theme. Minimal and server show the boot's text and use
   # systemd-boot on UEFI and, on BIOS, GRUB, or Limine when the disk is
@@ -195,9 +195,6 @@ profiles:
       # before the machine freezes.
       - smartd.service
       - systemd-oomd.service
-      # GNOME Software tells about updates but does not look for them while
-      # it may not download them by itself.
-      - zoi-update-notice.timer
 default_profile: minimal
 
 # Applications to add, each group a collection which can also be installed

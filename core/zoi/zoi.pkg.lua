@@ -443,8 +443,8 @@ function package(args)
 			"${usrroot}/usr/share/icons/hicolor/scalable/apps/org.zillowe.SoftwareCenter.svg"
 		)
 		-- Its daily update notification. Not switched on (upstream's
-		-- timers.target.d drop-in is left out): Discover and GNOME Software
-		-- already tell about updates.
+		-- timers.target.d drop-in is left out): @main/parlex/desktop does it
+		-- for the desktops.
 		for _, unit in ipairs({ "zoi-software-center-notify.service", "zoi-software-center-notify.timer" }) do
 			zcp(data .. "systemd/" .. unit, "${usrroot}/usr/lib/systemd/user/" .. unit)
 		end

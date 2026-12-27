@@ -102,8 +102,8 @@ function test()
 		end
 		-- It listens on the network.
 		assert(not has(p.services, "cups-browsed.service"), name .. " runs cups-browsed")
-		-- Discover looks for updates itself.
-		assert(has(p.services, "zoi-update-notice.timer") == (name ~= "plasma"), name .. ": update notice")
+		-- The desktops' Software Center tells of updates, but not beside this.
+		assert(has(p.services, "zoi-update-notice.timer") == not p.desktop, name .. ": update notice")
 		if p.desktop then
 			-- Its collection brings the firewall.
 			assert(has(p.packages, "@main/parlex/desktop:" .. name), name .. " lacks its desktop")

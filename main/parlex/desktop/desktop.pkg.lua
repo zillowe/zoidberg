@@ -32,7 +32,12 @@ local version = ZOI.VERSION or "2026.12"
 -- installs from the registry. The full sets add Fedora's standard tools
 -- and AppManager.
 --
--- The settings, all in main:
+-- The live sets also have what puts the Software Center into their desktop's
+-- favourites, where Plasma and GNOME have Discover and GNOME Software. Those
+-- two are packages of their own (@main/kde/discover and
+-- @main/gnome/gnome-software) that neither desktop installs.
+--
+-- The other settings, all in main:
 -- - A systemd preset file (presets decide which units `systemctl preset`
 --   enables, as Fedora's 90-default.preset does), applied to its units on
 --   first install. A system.lua (or the installer's profile) enables the
@@ -204,8 +209,9 @@ local base = {
 	"zoi:@main/xdg-user-dirs",
 	"zoi:@main/xdg-utils",
 	-- Zoi's Software Center, set up for Parlex Linux: the registry's
-	-- packages, updates, undoing changes, and system.lua. (Discover and
-	-- GNOME Software stay for Flatpak.) Its name here, its logo and its
+	-- packages, Flatpak's, updates and telling of them, undoing changes,
+	-- and system.lua. It opens appstream: links and Flatpak's .flatpakref
+	-- and .flatpakrepo files. Its name here, its logo and its
 	-- front page are main's own files (files/software-center.yaml).
 	"zoi:@core/zoi:software-center",
 	-- Tray icons of GTK applications.
@@ -319,8 +325,7 @@ local plasma_live = {
 	"zoi:@main/kde/kdegraphics-thumbnailers",
 	"zoi:@main/kde/kimageformats",
 	"zoi:@main/kde/qt6/imageformats",
-	-- Software: Discover with Flatpak, and Flatpak's settings module.
-	"zoi:@main/kde/discover",
+	-- Flatpak's settings module (permissions).
 	"zoi:@main/kde/flatpak-kcm",
 	-- Phone integration.
 	"zoi:@main/kde/kdeconnect",
@@ -419,8 +424,6 @@ local gnome_live = {
 	"zoi:@main/gnome/localsearch",
 	"zoi:@main/gnome/tinysparql",
 	"zoi:@main/gnome/sushi",
-	-- Software: GNOME Software with Flatpak.
-	"zoi:@main/gnome/gnome-software",
 	-- Input methods: IBus with its GTK modules and the engines Fedora's
 	-- workstation-product group installs: Japanese (Anthy), Chinese
 	-- (Pinyin, and Zhuyin with Chewing), Korean (Hangul), the m17n
@@ -565,7 +568,7 @@ local plasma = {
 }
 
 -- gnome: the rest of Fedora 45 Workstation, and GNOME Firmware (fwupd's
--- graphical front end; Plasma has Discover for it).
+-- graphical front end).
 local gnome = {
 	"zoi:@main/parlex/desktop:gnome-live",
 	"zoi:@main/libreoffice:gtk3",
@@ -697,6 +700,25 @@ end
 
 function package(args)
 	local sub = (args and args.sub) or "main"
+	if sub == "plasma-live" then
+		cmd(
+			[[
+			install -Dm644 "$PKGLUADIR/files/kicker-extra-favoritesrc" \
+				"$ROOT/etc/xdg/kicker-extra-favoritesrc"
+			install -Dm644 "$PKGLUADIR/files/parlex-software-center.js" \
+				"$ROOT/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/parlex-software-center.js"
+		]],
+			{ check = true }
+		)
+	elseif sub == "gnome-live" then
+		cmd(
+			[[
+			install -Dm644 "$PKGLUADIR/files/20-parlex-desktop.gschema.override" \
+				"$ROOT/usr/share/glib-2.0/schemas/20-parlex-desktop.gschema.override"
+		]],
+			{ check = true }
+		)
+	end
 	if sub ~= "main" then
 		-- The sets: their dependencies are the content.
 		return
@@ -715,6 +737,8 @@ function package(args)
 			"$ROOT/usr/share/zoi-software-center/config.yaml"
 		install -Dm644 "$PKGLUADIR/files/software-center-light.svg" \
 			"$ROOT/usr/share/zoi-software-center/logo-light.svg"
+		install -Dm644 "$PKGLUADIR/files/50-zoi-software-center.conf" \
+			"$ROOT/usr/lib/systemd/user/timers.target.d/50-zoi-software-center.conf"
 	]],
 		{ check = true }
 	)
@@ -722,6 +746,26 @@ end
 
 function test(args)
 	local sub = (args and args.sub) or "main"
+	-- The Software Center is what they have.
+	for _, set in ipairs({ base, plasma_live, gnome_live, full, plasma, gnome }) do
+		for _, dep in ipairs(set) do
+			assert(dep ~= "zoi:@main/kde/discover" and dep ~= "zoi:@main/gnome/gnome-software", dep)
+		end
+	end
+	if sub == "plasma-live" then
+		cmd(
+			[[
+			grep -qx 'Append=org.zillowe.SoftwareCenter.desktop' "$ROOT/etc/xdg/kicker-extra-favoritesrc"
+			test -s "$ROOT/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/parlex-software-center.js"
+		]],
+			{ check = true }
+		)
+	elseif sub == "gnome-live" then
+		cmd(
+			[[grep -q "'org.zillowe.SoftwareCenter.desktop'" "$ROOT/usr/share/glib-2.0/schemas/20-parlex-desktop.gschema.override"]],
+			{ check = true }
+		)
+	end
 	if sub == "main" then
 		cmd(
 			[[
@@ -746,6 +790,8 @@ function test(args)
 			c="$ROOT/usr/share/zoi-software-center"
 			grep -qx 'distribution: Parlex Linux' "$c/config.yaml"
 			test -s "$ROOT$(sed -n 's/^logo_light: //p' "$c/config.yaml")"
+			grep -qx 'Wants=zoi-software-center-notify.timer' \
+				"$ROOT/usr/lib/systemd/user/timers.target.d/50-zoi-software-center.conf"
 		]],
 			{ check = true }
 		)
