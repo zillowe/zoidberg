@@ -49,7 +49,7 @@ metadata({
 	name = "gdk-pixbuf2",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Image loading library",
 	website = "https://gitlab.gnome.org/GNOME/gdk-pixbuf",
