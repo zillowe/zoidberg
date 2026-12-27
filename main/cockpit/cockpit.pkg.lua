@@ -210,12 +210,13 @@ function build()
 			"--with-pamdir=/usr/lib/security",
 			"--with-systemdunitdir=/usr/lib/systemd/system",
 		})
-		-- make bundles the pages again when a source is newer than them.
+		-- make bundles the pages again when a source is newer than them. Only
+		-- the pages are touched: with other times on the sources, make would
+		-- run upstream's automake version again.
 		sh.run(
 			[[
 			cd "$SRC"
 			test -f dist/static/manifest.json
-			find pkg po package-lock.json -exec touch -d '2 days ago' {} +
 			find dist -exec touch {} +
 		]],
 			{ SRC = src }
