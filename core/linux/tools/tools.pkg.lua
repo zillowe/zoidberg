@@ -48,6 +48,12 @@ metadata({
 	repo = "core/linux",
 	version = version,
 	revision = "4",
+	-- No link-time optimisation, as Arch Linux (options=(!lto)): perf does
+	-- not link with it (undefined reference to __cxa_demangle).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "Tools from the Linux kernel sources: BPF, perf, CPU power, USB over IP and Hyper-V",
 	website = "https://kernel.org",
