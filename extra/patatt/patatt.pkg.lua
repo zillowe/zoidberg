@@ -70,6 +70,7 @@ dependencies({
 			"zoi:@core/gnupg",
 			"zoi:@core/openssh",
 			"zoi:@core/python/pytest",
+			"zoi:@main/python/pynacl",
 		},
 	},
 	runtime = {
