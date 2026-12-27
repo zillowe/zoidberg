@@ -23,6 +23,12 @@ metadata({
 	repo = "main",
 	version = version,
 	revision = "2",
+	-- Without LTO: with it the libraries no longer export the inline functions
+	-- and templates of their classes.
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "Music visualizer which uses 3D accelerated iterative image based rendering",
 	long_description = "Draws moving pictures that follow the music, and plays the presets of Milkdrop. Its PulseAudio program listens to whatever the computer plays.",
