@@ -373,9 +373,11 @@ function test()
 		test ! -e "$lx/vicinae-inference"
 		needed="$(readelf -d "$lx/vicinae-server")"
 		for l in libnumen libcmark-gfm libcmark-gfm-extensions libqalculate \
-			libLayerShellQtInterface libqt6keychain libKF6SyntaxHighlighting; do
+			libqt6keychain libKF6SyntaxHighlighting; do
 			printf '%s\n' "$needed" | grep -q "NEEDED.*\[$l\.so"
 		done
+		# layer-shell-qt is used through its QML module only.
+		test -f /usr/lib/qt6/qml/org/kde/layershell/qmldir
 		test -s build/extension-runtime.js
 		test -f "$ROOT/usr/share/vicinae/themes/ayu-dark.toml"
 		desktop-file-validate "$ROOT/usr/share/applications/vicinae.desktop"
