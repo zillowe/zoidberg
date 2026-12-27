@@ -46913,6 +46913,13 @@
         "main": []
       }
     },
+    "@main/kde/kimageformats": {
+      "version": "6.33.0-2",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kimap": {
       "version": "26.12.0-1",
       "subs": {
