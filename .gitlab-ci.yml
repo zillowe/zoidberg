@@ -1,6 +1,6 @@
 stages: [test]
 variables:
-  BUILD: "19331780471"
+  BUILD: "19332199826"
 standin:
   stage: test
   image: python:3.14
@@ -13,6 +13,21 @@ standin:
         WITH: ["new"]
   before_script: ["apt-get -q update >/dev/null; apt-get -q install -y zstd bubblewrap >/dev/null; pip -q install pyyaml"]
   script: ["bash ren/standin.sh \"$OLD\" \"$WITH\""]
+  artifacts: {when: always, paths: [out/], expire_in: 3 days}
+whole:
+  stage: test
+  image: python:3.14
+  timeout: 60m
+  parallel:
+    matrix:
+      - WITH: ["new", "1.38.0"]
+        HOW: ["root"]
+      - WITH: ["1.38.0"]
+        HOW: ["lost"]
+      - WITH: ["new"]
+        HOW: ["user"]
+  before_script: ["apt-get -q update >/dev/null; apt-get -q install -y zstd bubblewrap sudo >/dev/null; pip -q install pyyaml"]
+  script: ["bash ren/whole.sh \"$WITH\" \"$HOW\""]
   artifacts: {when: always, paths: [out/], expire_in: 3 days}
 parlex:
   stage: test

@@ -3,11 +3,12 @@
 /NAME/<repo>/<package>/<full version>/<file>.zpa[.hash]
 Its files are one named like the package, and those of the packages it
 replaces, so that two of them side by side are a file conflict."""
-import functools, hashlib, io, json, sys, tarfile
+import functools, hashlib, io, json, os, sys, tarfile
 from compression import zstd
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import tree
 
+WHOLES = json.load(open(os.environ["WHOLES"])) if os.environ.get("WHOLES") else {}
 TREES = dict(a.split("=", 1) for a in sys.argv[2:])
 
 
@@ -32,6 +33,9 @@ def archive(name, pkg, version, file):
         # A split package under a new name: its parts have what they had.
         named = {o for v in r["sub_replaces"].values() for o in v}
         names += [slot(o, sub) for o in r["replaces"] if o not in named and ":" not in o]
+    if name == "old" and pkg in WHOLES:
+        # In one piece it has the files of all its parts, and one of its own.
+        names += [slot(pkg, s) for s in WHOLES[pkg]] + [slot(pkg, "gone")]
     pool, files, data = {}, [], {}
     for n in dict.fromkeys(names):
         body = f"{n} of {pkg} {version} {sub}\n".encode()
