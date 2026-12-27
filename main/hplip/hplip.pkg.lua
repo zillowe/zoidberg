@@ -18,8 +18,9 @@ local sha512 =
 -- - HP's proprietary plug-in (hp-plugin downloads it at the user's request)
 --   is never shipped.
 -- - The tarball's prebuilt libImageProcessor blobs are deleted before the
---   build and not used (--disable-imageProcessor-build, as Arch Linux; on
---   arm64 Arch's patch removes the code that calls it).
+--   build and not used: --disable-imageProcessor-build leaves out the code
+--   that calls it, and a patch the -lImageProcessor that Makefile.am links
+--   all the same (Arch Linux applies it on arm64 only).
 -- The Qt 5 user interface is built as Arch Linux builds it (--enable-qt5,
 -- with @main/python/pyqt5). Differences from Arch Linux:
 -- - The GUI is a sub-package, as Fedora's hplip-gui, so hplip itself does
@@ -221,9 +222,7 @@ function prepare()
 			patch -Np1 -i "$p/0022-Add-include-cups-ppd.h-in-various-places-as-CUPS-2.2.patch"
 			patch -Np1 -i "$p/0023-Fix-handling-of-unicode-filenames-in-sixext.py.patch"
 			patch -Np1 -i "$p/0003-models.dat-Re-add-drivers-missing-from-3.19.1.patch"
-			if [ "$ARCH" != amd64 ]; then
-				patch -Np1 -i "$p/0001-Remove-ImageProcessor.patch"
-			fi
+			patch -Np1 -i "$p/0001-Remove-ImageProcessor.patch"
 			patch -Np1 -i "$p/0018-Allow-non-JPEG-scanning-on-the-HP-DeskJet-3520-All-i.patch"
 			patch -Np1 -i "$p/0024-fix-hp-scanui-desktop-file.patch"
 			patch -Np1 -i "$p/reproducible-gzip.patch"
@@ -233,7 +232,7 @@ function prepare()
 			patch -Np1 -i "$p/hplip-scan-exceed-buf.patch"
 			AUTOMAKE='automake --foreign' autoreconf --force --install
 		]],
-			{ SRC = src, ARCH = SYSTEM.ARCH }
+			{ SRC = src }
 		)
 	end)
 end
