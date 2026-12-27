@@ -19,7 +19,7 @@ metadata({
 	name = "libgsystemservice",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Common components for building D-Bus system services",
 	website = "https://gitlab.gnome.org/pwithnall/libgsystemservice",
@@ -142,7 +142,8 @@ function package(args)
 		files.keep(docs_files)
 	end
 
-	zlicense(src .. "/COPYING")
+	-- COPYING is a link to this file.
+	zlicense(src .. "/LICENSES/LGPL-2.1-or-later.txt")
 end
 
 function test(args)
