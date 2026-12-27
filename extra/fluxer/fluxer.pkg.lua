@@ -105,8 +105,8 @@ metadata({
 		-- The web app (rspack), its WebAssembly crates, fluxer-ci and 11
 		-- native modules in Rust.
 		tags = {
-			["linux-amd64"] = "saas-linux-2xlarge-amd64",
-			linux = "saas-linux-2xlarge-amd64",
+			["linux-amd64"] = "saas-linux-large-amd64",
+			linux = "saas-linux-large-amd64",
 		},
 		timeout = "5h",
 	},
