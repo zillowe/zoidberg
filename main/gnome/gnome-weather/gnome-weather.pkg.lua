@@ -18,6 +18,7 @@ local patches = {
 	"0002-Various-fixes-for-the-search-provider.patch",
 	"0003-Raise-existing-window-instead-of-opening-new-one-on-.patch",
 	"gnome-weather-fix-build.patch",
+	"0004-Build-with-TypeScript-7.patch",
 }
 
 -- GNOME Weather, as Arch Linux builds gnome-weather: a GJS application
