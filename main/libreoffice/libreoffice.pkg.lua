@@ -919,7 +919,9 @@ X
 		]])
 	elseif sub == "sdk" then
 		sh.run([[
-			test -d "$ROOT/usr/lib/libreoffice/sdk/idl"
+			# sdk/idl is a link to its absolute path, not there yet.
+			test -L "$ROOT/usr/lib/libreoffice/sdk/idl"
+			test -d "$ROOT/usr/share/idl/libreoffice"
 			test -f "$ROOT/usr/include/LibreOfficeKit/LibreOfficeKit.h"
 		]])
 	elseif plugin_files[sub] then
