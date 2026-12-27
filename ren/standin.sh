@@ -3,7 +3,7 @@
 set +e; set -o pipefail; . ren/lib.sh
 zoi_new; ZO=$ZN; [ "$2" = new ] || rel "$2"; $ZO --version
 tree old "$1" && tree new try/next-renames || exit 1
-serve; R=/w/r; mkdir -p $R; use $R old "$ZO"
+serve; R=/w/r; mkdir -p $R/etc; printf 'ID=parlex\nID_LIKE=zoios\nNAME=Parlex\n' > $R/etc/os-release; use $R old "$ZO"
 python3 ren/pick.py /w/old /w/new > "$OUT/pick" 2> "$OUT/pick.err"; cat "$OUT/pick.err"
 inst() { timeout 900 "$ZO" --root $R install --scope system --yes "$@" >> "$OUT/install.log" 2>&1; }
 some() { inst "$@" && return; [ $# = 1 ] && { echo "NOT INSTALLED $1: $(grep -aiE 'error|conflict|cannot' "$OUT/install.log" | tail -n 2 | cut -c1-300 | tr '\n' ' ')"; return; }; local h=$(($# / 2)); some "${@:1:h}"; some "${@:h+1}"; }

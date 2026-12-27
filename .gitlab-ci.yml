@@ -14,12 +14,3 @@ standin:
   before_script: ["apt-get -q update >/dev/null; apt-get -q install -y zstd >/dev/null; pip -q install pyyaml"]
   script: ["bash ren/standin.sh \"$OLD\" \"$WITH\""]
   artifacts: {when: always, paths: [out/], expire_in: 3 days}
-parlex:
-  stage: test
-  image: registry.gitlab.com/zillowe/zillowex/parlex/linux/images:latest
-  timeout: 60m
-  parallel:
-    matrix:
-      - START: ["new", "image", "1.40.0"]
-  script: ["bash ren/parlex.sh \"$START\""]
-  artifacts: {when: always, paths: [out/], expire_in: 3 days}
