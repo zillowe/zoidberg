@@ -17,11 +17,17 @@ P
 )
 date; python3 ren/state.py $R "$OUT/before.json"
 [ "$2" = new ] && cp -a $R /w/p
+# Those that conflict with others above have a root of their own.
+R1=$R; R=/w/q; mkdir -p $R/etc; cp $R1/etc/os-release $R/etc/; use $R old "$ZO"
+some @main/parlex-desktop:plasma @main/kde/plasma-pa @main/kde/plasma-bigscreen; some @main/networkmanager-strongswan @main/networkmanager-strongswan:gnome; some @main/parlex-desktop
+python3 ren/state.py $R "$OUT/q0.json"; use $R new "$ZN"
+"$ZN" --root $R update --all --yes > "$OUT/q.log" 2>&1; echo "second root rc=$?"; tail -n 6 "$OUT/q.log"
+python3 ren/state.py $R "$OUT/q1.json"; python3 ren/check.py /w/old /w/new "$OUT/q0.json" "$OUT/q1.json" | grep -v '^not installed'; R=$R1
 use $R new "$ZN"
 echo "== dry run"; "$ZN" --root $R update --all --dry-run > "$OUT/dry.log" 2>&1; echo "rc=$?"; grep -aE 'rror|roblem|cannot|same name' "$OUT/dry.log" | head -n 40; tail -n 15 "$OUT/dry.log"
 "$ZN" --root $R update --all --dry-run --plan-json > "$OUT/plan.json" 2> "$OUT/plan.err"
 echo "== update"; date; "$ZN" --root $R update --all --yes > "$OUT/update.log" 2>&1; echo "rc=$?"; date; grep -aE 'rror|arning|cannot|same name|held' "$OUT/update.log" | sort | uniq -c | sort -rn | head -n 60; tail -n 15 "$OUT/update.log"
-python3 ren/state.py $R "$OUT/after.json"; python3 ren/check.py /w/old /w/new "$OUT/before.json" "$OUT/after.json"
+python3 ren/state.py $R "$OUT/after.json"; python3 ren/check.py /w/old /w/new "$OUT/before.json" "$OUT/after.json"; echo "archives of one name refused: $(cat "$OUT"/*.log | grep -ac 'archives of the same name')"
 echo "== again"; "$ZN" --root $R update --all --yes 2>&1 | tail -n 15; "$ZN" --root $R autoremove --dry-run 2>&1 | tail -n 15; "$ZN" --root $R doctor 2>&1 | tail -n 40
 [ -d /w/p ] || exit 0
 echo; echo "== with pins"; R=/w/p

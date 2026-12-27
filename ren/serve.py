@@ -28,6 +28,10 @@ def archive(name, pkg, version, file):
         named = {o for v in r["sub_replaces"].values() for o in v}
         names += [slot(o, "") for o in r["replaces"] if o not in named and ":" not in o]
     names += [slot(o, "") for o in r["sub_replaces"].get(sub, ()) if ":" not in o]
+    if sub:
+        # A split package under a new name: its parts have what they had.
+        named = {o for v in r["sub_replaces"].values() for o in v}
+        names += [slot(o, sub) for o in r["replaces"] if o not in named and ":" not in o]
     pool, files, data = {}, [], {}
     for n in dict.fromkeys(names):
         body = f"{n} of {pkg} {version} {sub}\n".encode()
