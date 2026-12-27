@@ -163,10 +163,12 @@ end
 
 function test()
 	-- Upstream's tests, on Qt's offscreen platform with a private home
-	-- and runtime directory.
+	-- and runtime directory. The player's tests need a sound card: SDL's
+	-- dummy device stands in for it.
 	sh.run([[
 		rm -rf test-home && mkdir -p test-home/run && chmod 0700 test-home/run
 		HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-home/run" QT_QPA_PLATFORM=offscreen \
+			SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy \
 			dbus-run-session -- ctest --test-dir build --output-on-failure -E 'databaseInterfaceTest'
 	]])
 	-- The staged files, and what the programs link.
