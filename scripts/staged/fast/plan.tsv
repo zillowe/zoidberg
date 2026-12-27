@@ -378,6 +378,7 @@ fix	212	main/gnome/gnome-software/gnome-software.pkg.lua
 fix	212	main/gnome/gnome-software/patches/0001-gs-plugin-Clear-pending-signals-after-shutdown.patch
 fix	224	main/python/dbus-python-client-gen/dbus-python-client-gen.pkg.lua
 fix	227	core/bind/bind.pkg.lua
+fix	229	core/policycoreutils/policycoreutils.pkg.lua
 fix	23	core/multipath-tools/multipath-tools.pkg.lua
 fix	231	extra/stratis-cli/stratis-cli.pkg.lua
 fix	233	main/jdk-openjdk/jdk-openjdk.pkg.lua
