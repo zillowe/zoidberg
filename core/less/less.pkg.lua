@@ -10,7 +10,7 @@ metadata({
 	name = "less",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "A terminal based program for viewing text files",
 	website = "https://www.greenwoodsoftware.com/less/",
