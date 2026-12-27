@@ -153,6 +153,8 @@ dependencies({
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@core/xorg/libxau:dev",
 					"zoi:@core/xorg/libxcb:dev",
+					-- Only asked for by CMake; nothing links it.
+					"zoi:@core/xorg/libxcursor:dev",
 					"zoi:@core/xorg/libxft:dev",
 					"zoi:@core/xorg/libxtst:dev",
 					"zoi:@core/xorg/xcb-util-cursor:dev",
