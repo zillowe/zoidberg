@@ -11,7 +11,19 @@
 ],
 [
 "*",
+"core/lame/lame.pkg.lua"
+],
+[
+"*",
+"core/less/less.pkg.lua"
+],
+[
+"*",
 "core/man-db/man-db.pkg.lua"
+],
+[
+"*",
+"core/mpdecimal/mpdecimal.pkg.lua"
 ],
 [
 "*",
@@ -20,6 +32,10 @@
 [
 "*",
 "main/cifs-utils/cifs-utils.pkg.lua"
+],
+[
+"*",
+"main/colord/colord.pkg.lua"
 ],
 [
 "*",
@@ -150,12 +166,20 @@
 "main/sssd/sssd.pkg.lua"
 ],
 [
+250,
+"core/selinux-policy/selinux-policy.pkg.lua"
+],
+[
 311,
 "main/libreoffice/libreoffice.pkg.lua"
 ],
 [
 321,
 "main/kde/kdepim-runtime/kdepim-runtime.pkg.lua"
+],
+[
+341,
+"main/parlex/desktop/desktop.pkg.lua"
 ],
 [
 40,
@@ -5641,7 +5665,7 @@
 },
 {
 "commit": "a1a295ec597edcf494b6f5674f27f4e90d03d6b1",
-"full": "2026.12-3",
+"full": "2026.12-4",
 "kind": "make",
 "measured": false,
 "minutes": 13.9,
