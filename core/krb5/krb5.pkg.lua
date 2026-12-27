@@ -17,7 +17,7 @@ metadata({
 	name = "krb5",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "The Kerberos network authentication system",
 	website = "https://web.mit.edu/kerberos/",

@@ -10,7 +10,7 @@ metadata({
 	name = "mdadm",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A tool for managing/monitoring Linux md device arrays, also known as Software RAID",
 	website = "https://git.kernel.org/pub/scm/utils/mdadm",

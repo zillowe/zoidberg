@@ -25,7 +25,7 @@ metadata({
 	name = "net-snmp",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "SNMP v1, v2c and v3 agent, tools and libraries for IPv4 and IPv6",
 	website = "http://www.net-snmp.org/",

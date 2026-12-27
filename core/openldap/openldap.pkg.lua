@@ -16,7 +16,7 @@ metadata({
 	name = "openldap",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "Lightweight Directory Access Protocol (LDAP) client and server",
 	website = "https://www.openldap.org/",

@@ -77,7 +77,7 @@ metadata({
 	name = "webkitgtk",
 	repo = "main/gnome",
 	version = version,
-	revision = "1",
+	revision = "2",
 	-- No link-time optimisation: the link needs more memory than CI has.
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },

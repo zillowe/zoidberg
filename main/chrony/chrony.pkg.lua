@@ -26,7 +26,7 @@ metadata({
 	name = "chrony",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Lightweight NTP client and server",
 	website = "https://chrony-project.org",

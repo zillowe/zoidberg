@@ -28,7 +28,7 @@ metadata({
 	name = "kmscon",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "KMS/DRM based virtual console emulator",
 	website = "https://github.com/kmscon/kmscon",

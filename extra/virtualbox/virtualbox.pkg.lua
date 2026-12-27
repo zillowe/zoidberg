@@ -121,7 +121,7 @@ metadata({
 	name = "virtualbox",
 	repo = "extra",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Powerful x86 virtualization for enterprise as well as home use",
 	long_description = "Runs other operating systems in windows on this computer, with snapshots, shared folders, USB devices and virtual networks.",

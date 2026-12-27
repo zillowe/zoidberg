@@ -23,7 +23,7 @@ metadata({
 	name = "acct",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Utilities for monitoring process activities",
 	website = "https://www.gnu.org/software/acct/",

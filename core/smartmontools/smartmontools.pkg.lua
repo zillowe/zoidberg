@@ -6,7 +6,7 @@ metadata({
 	name = "smartmontools",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Control and monitor S.M.A.R.T. enabled ATA, SCSI and NVMe drives",
 	website = "https://www.smartmontools.org/",

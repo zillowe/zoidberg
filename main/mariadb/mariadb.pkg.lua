@@ -93,7 +93,7 @@ metadata({
 	name = "mariadb",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "Fast SQL database server, derived from MySQL",
 	website = "https://mariadb.org/",

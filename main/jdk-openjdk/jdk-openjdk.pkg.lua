@@ -128,7 +128,7 @@ metadata({
 	name = "jdk-openjdk",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	description = "OpenJDK Java " .. major .. " development kit and runtime",
 	website = "https://openjdk.org/",
 	git = "https://github.com/openjdk/jdk" .. major .. "u",

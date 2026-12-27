@@ -26,7 +26,7 @@ metadata({
 	name = "gcc",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "7",
 	-- No link-time optimisation, as Arch Linux (options=(!lto)).
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },

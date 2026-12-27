@@ -217,7 +217,7 @@ for _, e in ipairs(externals) do
 end
 
 -- Also the build ID (--with-extra-buildid), which Help > About shows.
-local revision = "2"
+local revision = "3"
 
 metadata({
 	name = "libreoffice",

@@ -23,7 +23,7 @@ metadata({
 	name = "intel-lpmd",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Intel Low Power Mode Daemon",
 	website = "https://github.com/intel/intel-lpmd",

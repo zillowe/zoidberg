@@ -42,7 +42,7 @@ metadata({
 	name = "valgrind",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	-- No link-time optimisation, as Arch Linux (options=(!lto)).
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },

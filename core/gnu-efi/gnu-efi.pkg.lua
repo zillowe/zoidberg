@@ -16,7 +16,7 @@ metadata({
 	name = "gnu-efi",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	-- No link-time optimisation, as Arch Linux (options=(!lto)).
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },

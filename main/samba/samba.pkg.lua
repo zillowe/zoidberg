@@ -68,7 +68,7 @@ metadata({
 	name = "samba",
 	repo = "main",
 	version = version,
-	revision = "4",
+	revision = "5",
 	debug = { sub_package = true },
 	description = "SMB/CIFS file, print and login server and client for Unix",
 	website = "https://www.samba.org/",

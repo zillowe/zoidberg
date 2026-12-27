@@ -25,7 +25,7 @@ metadata({
 	name = "sane",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Scanner Access Now Easy: scanner library and backends",
 	website = "http://www.sane-project.org/",

@@ -33,7 +33,7 @@ metadata({
 	name = "bluez",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Daemons, tools and library of the Linux Bluetooth protocol stack",
 	website = "https://www.bluez.org/",

@@ -30,7 +30,7 @@ metadata({
 	name = "apache",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "A high performance Unix-based HTTP server",
 	website = "https://httpd.apache.org/",

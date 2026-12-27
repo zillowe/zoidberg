@@ -61,7 +61,7 @@ metadata({
 	name = "zen-browser",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	-- No link-time optimisation: Firefox sets up its own LTO.
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },

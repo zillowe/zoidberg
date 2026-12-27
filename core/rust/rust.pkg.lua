@@ -34,7 +34,7 @@ metadata({
 	-- by default): installing an archive reads it from here.
 	version = version,
 	versions = { stable = stable_version, nightly = nightly_version },
-	revision = "3",
+	revision = "4",
 	-- No link-time optimisation, as Arch Linux (options=(!lto)).
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },

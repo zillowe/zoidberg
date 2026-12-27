@@ -37,7 +37,7 @@ metadata({
 	name = "audit",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "Userspace components of the Linux audit framework",
 	website = "https://people.redhat.com/sgrubb/audit/",
