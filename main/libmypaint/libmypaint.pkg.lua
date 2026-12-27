@@ -184,7 +184,8 @@ function test(args)
 			test -f "$ROOT/usr/lib/girepository-1.0/MyPaintGegl-1.6.typelib"
 		]],
 		-- A program built with the staged headers strokes a fixed tiled
-		-- surface with the default brush.
+		-- surface with the default brush. It links the build tree's
+		-- library: this stage has only the .so link.
 		dev = [[
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libmypaint)" = "$VER"
 			test -f "$ROOT/usr/include/libmypaint-gegl/mypaint-gegl-surface.h"
@@ -199,17 +200,17 @@ int main(void)
 	MyPaintFixedTiledSurface *s = mypaint_fixed_tiled_surface_new(64, 64);
 	MyPaintSurface *surface = (MyPaintSurface *)s;
 	mypaint_surface_begin_atomic(surface);
-	mypaint_brush_stroke_to(brush, surface, 10, 10, 1, 0, 0, 0.1, 1, 1, 0);
-	mypaint_brush_stroke_to(brush, surface, 50, 50, 1, 0, 0, 0.1, 1, 1, 0);
+	mypaint_brush_stroke_to(brush, surface, 10, 10, 1, 0, 0, 0.1);
+	mypaint_brush_stroke_to(brush, surface, 50, 50, 1, 0, 0, 0.1);
 	mypaint_surface_end_atomic(surface, NULL);
 	mypaint_brush_unref(brush);
 	mypaint_surface_unref(surface);
 	return 0;
 }
 C
-			gcc -I"$ROOT/usr/include/libmypaint" mypaint-test.c -o mypaint-test \
-				-L"$ROOT/usr/lib" -lmypaint
-			LD_LIBRARY_PATH="$ROOT/usr/lib" ./mypaint-test
+			gcc -I"$ROOT/usr/include" mypaint-test.c -o mypaint-test \
+				-L"$SRC/.libs" -lmypaint
+			LD_LIBRARY_PATH="$SRC/.libs" ./mypaint-test
 		]],
 	}
 	if checks[sub] then
