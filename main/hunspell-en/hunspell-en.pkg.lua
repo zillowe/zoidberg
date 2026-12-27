@@ -147,7 +147,7 @@ dependencies({
 			source = {
 				required = {
 					-- qwebengine_convert_dict, as Arch Linux's makedepends.
-					"zoi:@main/kde/qt6-webengine",
+					"zoi:@main/kde/qt6/webengine",
 				},
 			},
 		},

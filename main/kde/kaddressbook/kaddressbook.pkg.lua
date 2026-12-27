@@ -102,7 +102,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
-					"zoi:@main/kde/akonadi-contacts:dev",
+					"zoi:@main/kde/akonadi/contacts:dev",
 					"zoi:@main/kde/akonadi-search:dev",
 					"zoi:@main/kde/akonadi:dev",
 					"zoi:@main/kde/extra-cmake-modules",
@@ -141,7 +141,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/kde/akonadi",
-					"zoi:@main/kde/akonadi-contacts",
+					"zoi:@main/kde/akonadi/contacts",
 					"zoi:@main/kde/akonadi-search",
 					"zoi:@main/kde/grantleetheme",
 					"zoi:@main/kde/kcmutils",
@@ -169,7 +169,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/akonadi-contacts:dev",
+					"zoi:@main/kde/akonadi/contacts:dev",
 					"zoi:@main/kde/akonadi-search:dev",
 					"zoi:@main/kde/akonadi:dev",
 					"zoi:@main/kde/grantleetheme:dev",

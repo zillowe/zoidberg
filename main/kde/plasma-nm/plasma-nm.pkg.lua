@@ -124,7 +124,7 @@ dependencies({
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6/tools:dev",
-					"zoi:@main/kde/qt6-webengine:dev",
+					"zoi:@main/kde/qt6/webengine:dev",
 					"zoi:@main/kde/qtkeychain-qt6:dev",
 					"zoi:@main/kde/solid:dev",
 					"zoi:@main/openconnect:dev",
@@ -170,7 +170,7 @@ dependencies({
 			"zoi:@main/kde/solid",
 		},
 		optional = {
-			"zoi:@main/kde/qt6-webengine: the OpenConnect AnyConnect SAML login",
+			"zoi:@main/kde/qt6/webengine: the OpenConnect AnyConnect SAML login",
 			"zoi:@main/openconnect: the OpenConnect VPN plugins",
 			"zoi:@core/networkmanager/fortisslvpn: Fortinet SSL VPN connections",
 			"zoi:@core/networkmanager/iodine: iodine (IP over DNS) connections",

@@ -138,7 +138,7 @@ dependencies({
 			"zoi:@main/kde/ki18n",
 			"zoi:@main/kde/kiconthemes",
 			"zoi:@main/kde/kio",
-			"zoi:@main/kde/kio-fuse",
+			"zoi:@main/kde/kio/fuse",
 			"zoi:@main/kde/kirigami",
 			"zoi:@main/kde/kirigami-addons",
 			"zoi:@main/kde/kitemviews",

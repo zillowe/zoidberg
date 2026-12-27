@@ -102,7 +102,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
-					"zoi:@main/kde/akonadi-mime:dev",
+					"zoi:@main/kde/akonadi/mime:dev",
 					"zoi:@main/kde/akonadi:dev",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/karchive:dev",
@@ -125,7 +125,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/kde/akonadi",
-					"zoi:@main/kde/akonadi-mime",
+					"zoi:@main/kde/akonadi/mime",
 					"zoi:@main/kde/karchive",
 					"zoi:@main/kde/kconfig",
 					"zoi:@main/kde/kcoreaddons",
@@ -137,7 +137,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/akonadi-mime:dev",
+					"zoi:@main/kde/akonadi/mime:dev",
 					"zoi:@main/kde/akonadi:dev",
 					"zoi:@main/kde/karchive:dev",
 					"zoi:@main/kde/kconfig:dev",

@@ -1,0 +1,86 @@
+#!/bin/sh
+# Turns logins with SSSD's accounts on or off, for realmd:
+#
+#   parlex-logins enable|disable [ETC]
+#
+# enable adds SSSD to ETC/nsswitch.conf and ETC/pam.d/system-auth (ETC is
+# /etc by default), each PAM line under a "# realmd" comment; disable takes
+# them out. Both can run twice. A system-auth without the lines this looks for
+# is left alone, with an error, so a file of the administrator's own is never
+# half changed.
+set -eu
+
+etc=${2:-/etc}
+nss=$etc/nsswitch.conf
+pam=$etc/pam.d/system-auth
+
+# Replaces $1 with standard input in one step, keeping its mode and owner.
+replace() {
+	new=$(mktemp "$1.XXXXXX")
+	cat >"$new"
+	if [ ! -s "$new" ]; then
+		rm -f "$new"
+		echo "parlex-logins: refusing to empty $1" >&2
+		exit 1
+	fi
+	chmod --reference="$1" "$new"
+	chown --reference="$1" "$new"
+	mv "$new" "$1"
+}
+
+# system-auth without the lines this added.
+without() {
+	awk '/^# realmd$/ { skip = 1; next } skip { skip = 0; next } { print }' "$pam"
+}
+
+enable() {
+	# A local account skips SSSD in every stack, so it works as before, also
+	# while SSSD is down. A jump over the local modules lands on pam_permit,
+	# not at the end: the modules after system-auth (keyrings) still run.
+	text=$(without | awk '
+		function add(line) { print "# realmd"; print line; added++ }
+		$1 == "-auth" && /pam_systemd_home/ {
+			add("auth       [success=1 default=ignore]  pam_localuser.so")
+			add("auth       [success=3 default=ignore]  pam_sss.so           forward_pass")
+		}
+		$1 == "-password" && /pam_systemd_home/ {
+			add("password   [success=1 default=ignore]  pam_localuser.so")
+			add("password   [success=2 default=ignore]  pam_sss.so")
+		}
+		{ print }
+		$1 == "account" && /pam_unix/ {
+			add("account    [success=1 default=ignore]  pam_localuser.so")
+			add("account    [default=bad success=ok user_unknown=ignore]  pam_sss.so")
+		}
+		$1 == "session" && /pam_unix/ {
+			add("session    optional                    pam_mkhomedir.so     umask=0077")
+			add("session    optional                    pam_sss.so")
+		}
+		END { if (added != 8) exit 1 }
+	') || {
+		echo "parlex-logins: $pam is not Parlex Linux's own; add pam_sss to it by hand (pam_sss(8))" >&2
+		exit 1
+	}
+	printf '%s\n' "$text" | replace "$pam"
+
+	sed -E \
+		-e '/^(passwd|group|netgroup):/{/[[:space:]]sss([[:space:]]|$)/!{' \
+		-e 's/^(group:[[:space:]]+files)[[:space:]]+\[SUCCESS=merge\]/\1 [SUCCESS=merge] sss [SUCCESS=merge]/;t' \
+		-e 's/^([a-z]+:[[:space:]]+files)/\1 sss/' \
+		-e '}}' "$nss" | replace "$nss"
+}
+
+disable() {
+	without | replace "$pam"
+	sed -E \
+		-e '/^(passwd|group|netgroup):/s/[[:space:]]sss([[:space:]]+\[[^]]*\])?([[:space:]]|$)/\2/' \
+		"$nss" | replace "$nss"
+}
+
+case ${1:-} in
+enable | disable) "$1" ;;
+*)
+	echo "usage: parlex-logins enable|disable [ETC]" >&2
+	exit 2
+	;;
+esac

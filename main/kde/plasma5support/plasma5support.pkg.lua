@@ -120,7 +120,7 @@ dependencies({
 					"zoi:@main/kde/kunitconversion:dev",
 					"zoi:@main/kde/libksysguard:dev",
 					"zoi:@main/kde/networkmanager-qt:dev",
-					"zoi:@main/kde/plasma-activities:dev",
+					"zoi:@main/kde/plasma/activities:dev",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6/tools:dev",
@@ -155,7 +155,7 @@ dependencies({
 				optional = {
 					"zoi:@main/gpsd: GPS-based geolocation data engine",
 					"zoi:@main/kde/networkmanager-qt: IP-based geolocation data engine",
-					"zoi:@main/kde/plasma-activities: activities data engine",
+					"zoi:@main/kde/plasma/activities: activities data engine",
 				},
 			},
 			dev = {

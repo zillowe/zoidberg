@@ -203,7 +203,7 @@ local common_optional = {
 	"zoi:@main/geoclue: geolocation",
 	"zoi:@main/gstreamer/gst-libav: more media decoding (FFmpeg)",
 	"zoi:@main/gst-plugins-bad: media decoding, WebRTC",
-	"zoi:@main/gst-plugins-good: media decoding, WebRTC",
+	"zoi:@main/gstreamer/gst-plugins-good: media decoding, WebRTC",
 }
 
 --- The common runtime dependencies and `extra`.

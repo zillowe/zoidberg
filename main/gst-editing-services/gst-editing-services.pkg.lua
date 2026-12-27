@@ -138,7 +138,7 @@ dependencies({
 					"zoi:@main/python/pygobject",
 				},
 				optional = {
-					"zoi:@main/gst-plugins-good: the usual demuxers and encoders for real projects",
+					"zoi:@main/gstreamer/gst-plugins-good: the usual demuxers and encoders for real projects",
 				},
 			},
 			dev = {
@@ -155,7 +155,7 @@ dependencies({
 			-- upstream's unit tests' elements (such as fakevideosink)
 			"zoi:@main/gst-plugins-bad",
 			"zoi:@main/gstreamer/gst-plugins-base",
-			"zoi:@main/gst-plugins-good",
+			"zoi:@main/gstreamer/gst-plugins-good",
 			-- and display (Arch Linux's checkdepends)
 			"zoi:@main/xorg/xvfb",
 		},

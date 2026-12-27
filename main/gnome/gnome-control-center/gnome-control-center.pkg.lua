@@ -212,7 +212,7 @@ dependencies({
 					"zoi:@main/gnome/tecla",
 					"zoi:@main/graphene",
 					"zoi:@main/gsettings-desktop-schemas",
-					"zoi:@main/gst-plugins-good",
+					"zoi:@main/gstreamer/gst-plugins-good",
 					"zoi:@main/ibus:libibus",
 					"zoi:@main/libepoxy",
 					"zoi:@main/libsoup3",

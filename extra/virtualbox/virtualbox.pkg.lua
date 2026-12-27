@@ -74,7 +74,7 @@ local patches = {
 -- packaged; the user manual (--disable-docs, as Arch Linux: DITA-OT and
 -- TeX Live); the Guest Additions (VBOX_WITHOUT_ADDITIONS, as Gentoo: they
 -- are @extra/virtualbox/guest-utils). Oracle's non-free Extension Pack is
--- @extra/virtualbox-ext-oracle (built locally).
+-- @extra/virtualbox/ext-oracle (built locally).
 --
 -- The programs that open /dev/vboxdrv (VirtualBoxVM, VBoxHeadless,
 -- VBoxSDL, VBoxNetAdpCtl, VBoxNetDHCP, VBoxNetNAT, VBoxVolInfo) are
@@ -121,9 +121,14 @@ metadata({
 	name = "virtualbox",
 	repo = "extra",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Powerful x86 virtualization for enterprise as well as home use",
+	long_description = "Runs other operating systems in windows on this computer, with snapshots, shared folders, USB devices and virtual networks.",
+	screenshots = {
+		{ url = "https://www.virtualbox.org/raw-attachment/wiki/Screenshots/OpenSuse13.2_on_Windows_7.png", caption = "The manager and a running machine" },
+	},
+	categories = { "system" },
 	website = "https://www.virtualbox.org/",
 	git = "https://github.com/VirtualBox/virtualbox",
 	license = "GPL-3.0-only AND (GPL-3.0-only OR CDDL-1.0)",
@@ -315,7 +320,7 @@ dependencies({
 					"zoi:@core/dbus: host power and network notifications",
 					"zoi:@core/vde2: Virtual Distributed Ethernet networking",
 					"zoi:@main/kde/qt6/wayland: the GUI on Wayland without XWayland",
-					"zoi:@extra/virtualbox-ext-oracle: Oracle's non-free Extension Pack (USB 2.0/3.0, VRDP, disk encryption)",
+					"zoi:@extra/virtualbox/ext-oracle: Oracle's non-free Extension Pack (USB 2.0/3.0, VRDP, disk encryption)",
 					"zoi:@extra/virtualbox:ext-vnc: VNC server for VM displays",
 					"zoi:@extra/virtualbox:sdk: the SDK and Python bindings",
 				},

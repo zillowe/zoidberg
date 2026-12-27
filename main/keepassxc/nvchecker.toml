@@ -1,0 +1,5 @@
+# Upstream releases (GitHub).
+[keepassxc]
+source = "github"
+github = "keepassxreboot/keepassxc"
+use_latest_release = true

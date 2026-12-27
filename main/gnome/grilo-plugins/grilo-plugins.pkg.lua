@@ -117,7 +117,7 @@ dependencies({
 			-- The Chromaprint test needs its chromaprint element.
 			"zoi:@main/gst-plugins-bad",
 			"zoi:@main/gstreamer/gst-plugins-base",
-			"zoi:@main/gst-plugins-good",
+			"zoi:@main/gstreamer/gst-plugins-good",
 			"zoi:@main/python/pygobject",
 		},
 	},

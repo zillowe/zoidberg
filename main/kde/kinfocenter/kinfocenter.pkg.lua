@@ -162,7 +162,7 @@ dependencies({
 		},
 		optional = {
 			"zoi:@main/fwupd: firmware security module",
-			"zoi:@main/kde/plasma-disks: SMART devices health monitor",
+			"zoi:@main/kde/plasma/disks: SMART devices health monitor",
 		},
 	},
 })

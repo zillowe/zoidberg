@@ -168,7 +168,7 @@ dependencies({
 					"zoi:@main/gnome/gtk3",
 					"zoi:@main/gstreamer/gst-plugins-base",
 					"zoi:@main/gstreamer/gst-plugins-base:libs",
-					"zoi:@main/gst-plugins-good",
+					"zoi:@main/gstreamer/gst-plugins-good",
 					"zoi:@main/gstreamer",
 					"zoi:@main/libcacard",
 					"zoi:@main/libepoxy",

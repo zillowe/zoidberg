@@ -93,7 +93,7 @@ dependencies({
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6/tools:dev",
-					"zoi:@main/kde/qt6-webengine:dev",
+					"zoi:@main/kde/qt6/webengine:dev",
 				},
 			},
 		},
@@ -110,7 +110,7 @@ dependencies({
 			"zoi:@main/kde/kpackage",
 			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/qt6/declarative",
-			"zoi:@main/kde/qt6-webengine",
+			"zoi:@main/kde/qt6/webengine",
 		},
 	},
 })

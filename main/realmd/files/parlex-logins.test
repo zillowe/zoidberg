@@ -1,0 +1,62 @@
+#!/bin/sh
+# Checks parlex-logins ($1) on copies of the files Parlex Linux ships
+# (@core/filesystem's nsswitch.conf, @core/pambase's system-auth).
+set -eu
+tool=$1
+etc=$(mktemp -d)
+trap 'rm -rf "$etc"' EXIT
+mkdir "$etc/pam.d"
+
+cat >"$etc/nsswitch.conf" <<'EOF'
+passwd: files systemd
+group: files [SUCCESS=merge] systemd
+shadow: files systemd
+hosts: mymachines resolve [!UNAVAIL=return] files myhostname dns
+netgroup: files
+EOF
+cat >"$etc/pam.d/system-auth" <<'EOF'
+#%PAM-1.0
+
+auth       required                    pam_faillock.so      preauth
+-auth      [success=2 default=ignore]  pam_systemd_home.so
+auth       [success=1 default=bad]     pam_unix.so          try_first_pass nullok
+auth       [default=die]               pam_faillock.so      authfail
+auth       optional                    pam_permit.so
+-account   [success=1 default=ignore]  pam_systemd_home.so
+account    required                    pam_unix.so
+account    optional                    pam_permit.so
+-password  [success=1 default=ignore]  pam_systemd_home.so
+password   required                    pam_unix.so          try_first_pass nullok shadow
+password   optional                    pam_permit.so
+-session   optional                    pam_systemd_home.so
+session    required                    pam_unix.so
+session    optional                    pam_permit.so
+EOF
+cp -a "$etc" "$etc.before"
+trap 'rm -rf "$etc" "$etc.before"' EXIT
+
+"$tool" enable "$etc"
+grep -qx 'passwd: files sss systemd' "$etc/nsswitch.conf"
+grep -qx 'group: files \[SUCCESS=merge\] sss \[SUCCESS=merge\] systemd' "$etc/nsswitch.conf"
+grep -qx 'netgroup: files sss' "$etc/nsswitch.conf"
+grep -qx 'shadow: files systemd' "$etc/nsswitch.conf"
+test "$(grep -c 'pam_sss.so' "$etc/pam.d/system-auth")" = 4
+# The jump over the local modules lands on pam_permit.
+test "$(grep '^-*auth' "$etc/pam.d/system-auth" | sed -n '/pam_sss/,$p' | sed -n 5p | awk '{ print $3 }')" = pam_permit.so
+
+# Twice is the same as once.
+cp -a "$etc" "$etc.once"
+trap 'rm -rf "$etc" "$etc.before" "$etc.once"' EXIT
+"$tool" enable "$etc"
+diff -r "$etc.once" "$etc"
+
+"$tool" disable "$etc"
+diff -r "$etc.before" "$etc"
+
+# An unknown system-auth is refused and stays as it is.
+printf 'auth required pam_unix.so\n' >"$etc/pam.d/system-auth"
+cp -a "$etc/nsswitch.conf" "$etc.nss"
+trap 'rm -rf "$etc" "$etc.before" "$etc.once" "$etc.nss"' EXIT
+if "$tool" enable "$etc" 2>/dev/null; then exit 1; fi
+test "$(cat "$etc/pam.d/system-auth")" = 'auth required pam_unix.so'
+diff "$etc.nss" "$etc/nsswitch.conf"

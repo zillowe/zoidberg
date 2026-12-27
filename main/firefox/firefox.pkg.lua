@@ -59,7 +59,12 @@ metadata({
 	name = "firefox",
 	repo = "main",
 	version = version,
-	revision = "4",
+	revision = "5",
+	-- No link-time optimisation, as Arch Linux (options=(!lto)).
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "Fast, Private & Safe Web Browser",
 	website = "https://www.firefox.com/",

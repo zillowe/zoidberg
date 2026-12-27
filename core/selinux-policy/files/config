@@ -1,0 +1,11 @@
+# Whether SELinux is on, and which policy it uses; see selinux(8).
+# On Parlex Linux, security({ access_control = "selinux" }) in
+# /etc/zoi/system.lua turns it on, and starts the kernel with it.
+
+# enforcing:  what the policy does not allow is refused
+# permissive: it is only written to the log
+# disabled:   no policy is loaded
+SELINUX=enforcing
+
+# targeted: services are confined, users are not
+SELINUXTYPE=targeted

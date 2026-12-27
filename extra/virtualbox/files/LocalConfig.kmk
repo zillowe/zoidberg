@@ -1,6 +1,6 @@
 # kBuild settings for the VirtualBox host build, Arch Linux's LocalConfig.kmk
 # without its Java and gSOAP settings (neither is built here), and with the
-# Guest Additions left out (as Gentoo's): @extra/virtualbox-guest-utils
+# Guest Additions left out (as Gentoo's): @extra/virtualbox/guest-utils
 # builds them.
 
 # Do not build test cases.
@@ -12,7 +12,7 @@ VBOX_WITH_VALIDATIONKIT :=
 VBOX_USE_SYSTEM_XORG_HEADERS = 1
 VBOX_NO_LEGACY_XORG_X11 = 1
 
-# No Guest Additions (@extra/virtualbox-guest-utils).
+# No Guest Additions (@extra/virtualbox/guest-utils).
 VBOX_WITHOUT_ADDITIONS := 1
 
 # FHS paths, with the hardened (set-user-ID) programs and libraries in

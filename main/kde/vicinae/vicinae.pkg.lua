@@ -166,7 +166,7 @@ dependencies({
 					"zoi:@main/kde/qt6/svg:dev",
 					"zoi:@main/kde/qt6/tools:dev",
 					-- Qt's own catalogs, merged into Vicinae's translations
-					"zoi:@main/kde/qt6-translations",
+					"zoi:@main/kde/qt6/translations",
 					"zoi:@main/kde/qt6/wayland:dev",
 					"zoi:@main/kde/qtkeychain-qt6:dev",
 					"zoi:@main/kde/syntax-highlighting:dev",

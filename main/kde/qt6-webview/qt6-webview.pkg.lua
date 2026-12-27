@@ -87,7 +87,7 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
-					"zoi:@main/kde/qt6-webengine:dev",
+					"zoi:@main/kde/qt6/webengine:dev",
 				},
 			},
 		},
@@ -100,7 +100,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6/declarative",
-					"zoi:@main/kde/qt6-webengine",
+					"zoi:@main/kde/qt6/webengine",
 				},
 			},
 			dev = {

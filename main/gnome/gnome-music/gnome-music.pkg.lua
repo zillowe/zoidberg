@@ -124,7 +124,7 @@ dependencies({
 			"zoi:@main/gst-python",
 			"zoi:@main/gstreamer/gst-plugins-base",
 			"zoi:@main/gstreamer/gst-plugins-base:libs",
-			"zoi:@main/gst-plugins-good",
+			"zoi:@main/gstreamer/gst-plugins-good",
 			"zoi:@main/gstreamer",
 			"zoi:@main/libsoup3",
 			"zoi:@main/python/pycairo",

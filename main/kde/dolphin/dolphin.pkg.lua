@@ -197,7 +197,7 @@ dependencies({
 					"zoi:@main/kde/filelight: detailed disk usage statistics",
 					"zoi:@main/kde/kde-cli-tools: editing file type options",
 					"zoi:@main/kde/kdegraphics-thumbnailers: PDF and PostScript thumbnails",
-					"zoi:@main/kde/kio-admin: managing files as administrator",
+					"zoi:@main/kde/kio/admin: managing files as administrator",
 					"zoi:@main/kde/konsole: the terminal panel",
 					"zoi:@main/kde/purpose: the share context menu",
 				},

@@ -112,7 +112,7 @@ dependencies({
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
-					"zoi:@main/kde/qt6-quick3d:dev",
+					"zoi:@main/kde/qt6/quick3d:dev",
 					"zoi:@main/kde/qt6/shadertools:dev",
 					"zoi:@main/libglvnd",
 					"zoi:@main/pipewire:dev",
@@ -133,7 +133,7 @@ dependencies({
 				},
 				optional = {
 					"zoi:@main/kde/qt6/declarative: QML bindings",
-					"zoi:@main/kde/qt6-quick3d: for QtQuick3D.SpatialAudio",
+					"zoi:@main/kde/qt6/quick3d: for QtQuick3D.SpatialAudio",
 				},
 			},
 			dev = {
@@ -169,7 +169,7 @@ dependencies({
 					"zoi:@main/gst-plugins-bad:libs",
 					"zoi:@main/gstreamer/gst-plugins-base",
 					"zoi:@main/gstreamer/gst-plugins-base:libs",
-					"zoi:@main/gst-plugins-good",
+					"zoi:@main/gstreamer/gst-plugins-good",
 					"zoi:@main/gstreamer",
 					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-multimedia",

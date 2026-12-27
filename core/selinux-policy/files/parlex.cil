@@ -1,0 +1,7 @@
+; Private keys, such as Secure Boot's: for the administrator and Zoi, which
+; are not confined, and nobody else. Under /var/lib and /etc every service
+; that reads its own files there could read them.
+(type parlex_secret_t)
+(roletype object_r parlex_secret_t)
+(typeattributeset file_type (parlex_secret_t))
+(typeattributeset security_file_type (parlex_secret_t))

@@ -110,7 +110,7 @@ dependencies({
 			"zoi:@main/gst-plugins-bad:libs",
 			"zoi:@main/gstreamer/gst-plugins-base",
 			"zoi:@main/gstreamer/gst-plugins-base:libs",
-			"zoi:@main/gst-plugins-good",
+			"zoi:@main/gstreamer/gst-plugins-good",
 			"zoi:@main/gstreamer",
 		},
 		optional = {

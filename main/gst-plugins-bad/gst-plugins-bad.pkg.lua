@@ -34,7 +34,7 @@ local signing_keys = {
 --         [gst-plugins-bad-libs]
 --   main: the plugins [gst-plugins-bad]
 --   gtk:  the GTK 3 Wayland sink, libgstgtkwayland (in Arch Linux's
---         gst-plugin-gtk, with @main/gst-plugins-good:gtk's sink)
+--         gst-plugin-gtk, with @main/gstreamer/gst-plugins-good:gtk's sink)
 --   opencv: the OpenCV plugin (face detection, motion cells, background
 --         segmentation, ...) and libgstopencv with its headers
 --         [gst-plugin-opencv], on @main/opencv
@@ -213,7 +213,7 @@ dependencies({
 					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					-- opusenc, rtpbin, udpsink, splitmuxsink and nicesrc for the tests
 					"zoi:@main/gstreamer/gst-plugins-base",
-					"zoi:@main/gst-plugins-good",
+					"zoi:@main/gstreamer/gst-plugins-good",
 					"zoi:@main/libnice:gst-plugin",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/libdc1394:dev",
