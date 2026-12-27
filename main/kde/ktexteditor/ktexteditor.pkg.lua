@@ -199,6 +199,16 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
+		-- testAboutToSave opens and saves its own source, by __FILE__, which
+		-- the build's prefix map turns into a path that does not exist.
+		sh.run(
+			[[
+			cd "$SRC/autotests/src"
+			sed -i 's|QString::fromUtf8(__FILE__)|QStringLiteral(TEST_DATA_DIR "../src/katedocument_test.cpp")|' katedocument_test.cpp
+			grep -q 'TEST_DATA_DIR "../src/katedocument_test.cpp"' katedocument_test.cpp
+		]],
+			{ SRC = src }
+		)
 		cmake.configure(src, "build", {
 			-- As Arch Linux: helpers in /usr/lib/kf6, not /usr/libexec/kf6.
 			"-DCMAKE_INSTALL_LIBEXECDIR=lib",
