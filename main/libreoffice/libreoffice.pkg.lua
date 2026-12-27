@@ -106,7 +106,7 @@ local externals = {
 --   sdk:       the SDK (ODK) and LibreOfficeKit headers
 --              (Arch's libreoffice-fresh-sdk)
 --   gtk3:      the GTK 3 VCL plug-in and LibreOfficeKitGtk
---   gtk4:      the GTK 4 VCL plug-in
+--   gtk4:      the GTK 4 VCL plug-in and multimedia
 --   kf6:       the KDE Frameworks 6 and Qt 6 VCL plug-ins, the KDE
 --              configuration backend and Qt multimedia
 --   lang-<xx>: the translation (and help, where upstream has one) of a
@@ -587,6 +587,7 @@ local plugin_files = {
 	},
 	gtk4 = {
 		prog .. "/libvclplug_gtk4lo.so",
+		prog .. "/libavmediagtk.so",
 	},
 	kf6 = {
 		prog .. "/libvclplug_qt6lo.so",
