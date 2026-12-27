@@ -26,6 +26,12 @@ metadata({
 	repo = "core",
 	version = version,
 	revision = "4",
+	-- No link-time optimisation, as Fedora: GCC's analyzer, which the build
+	-- turns on, then runs at every link too, for minutes each.
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "A library which provides a secure layer over a reliable transport layer",
 	website = "https://www.gnutls.org/",
