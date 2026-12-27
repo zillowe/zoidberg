@@ -153,7 +153,25 @@ function package(args)
 	end
 end
 
-function test()
+function test(args)
+	local sub = (args and args.sub) or "main"
+
+	-- Runs once for each sub-package, whose $ROOT holds only its own files:
+	-- tar itself is not in that of the scripts.
+	if sub == "scripts" then
+		cmd(
+			[[
+			for s in bin/backup bin/restore lib/tar/backup.sh lib/tar/dump-remind; do
+				test -x "$ROOT/usr/$s"
+				bash -n "$ROOT/usr/$s"
+			done
+			test ! -e "$ROOT/usr/bin/tar"
+		]],
+			opts
+		)
+		return true
+	end
+
 	-- Upstream's test suite, as Arch Linux's check() runs it; then the
 	-- staged tar archives a tree (a symlink included), plain and through
 	-- gzip, lists it and restores it identically.
