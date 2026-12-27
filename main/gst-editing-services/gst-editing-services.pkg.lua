@@ -152,7 +152,11 @@ dependencies({
 	},
 	test = {
 		required = {
-			-- upstream's unit tests' display (Arch Linux's checkdepends)
+			-- upstream's unit tests' elements (such as fakevideosink)
+			"zoi:@main/gst-plugins-bad",
+			"zoi:@main/gst-plugins-base",
+			"zoi:@main/gst-plugins-good",
+			-- and display (Arch Linux's checkdepends)
 			"zoi:@main/xorg/xvfb",
 		},
 	},
