@@ -43,7 +43,7 @@ metadata({
 	name = "malcontent",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Parental control support for applications",
 	website = "https://gitlab.freedesktop.org/pwithnall/malcontent",
@@ -300,7 +300,9 @@ function package(args)
 		files.keep(docs_files)
 	end
 
-	zlicense(src .. "/COPYING")
+	-- COPYING is a link to the first.
+	zlicense(src .. "/LICENSES/LGPL-2.1-or-later.txt")
+	zlicense(src .. "/LICENSES/GPL-2.0-or-later.txt")
 end
 
 function test(args)
