@@ -422,18 +422,6 @@ function package(args)
 			data .. "org.zillowe.ZoiosInstaller.metainfo.xml",
 			"${usrroot}/usr/share/metainfo/org.zillowe.ZoiosInstaller.metainfo.xml"
 		)
-		-- The previews of the desktops, as @core/parlex/installer names them.
-		for _, name in ipairs({
-			"plasma-desktop.webp",
-			"plasma-launcher.webp",
-			"plasma-files.webp",
-			"gnome-activities.webp",
-			"gnome-calendar.webp",
-			"gnome-maps.webp",
-			"CREDITS.md",
-		}) do
-			zcp(data .. "screenshots/" .. name, "${usrroot}/usr/share/zoios-installer/screenshots/" .. name)
-		end
 		zman(src .. "/dist/man/zoios-installer-gui.8")
 		zlicense(src .. "/LICENSE")
 		return

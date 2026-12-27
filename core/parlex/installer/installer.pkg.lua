@@ -3,7 +3,8 @@ local version = ZOI.VERSION or "2026.12"
 -- What makes Zoi's installers (@core/zoi:installer and :installer-gui) the
 -- ones of Parlex Linux: files/distro.yaml, with the base packages, the
 -- profiles, the groups of applications, the privacy and security options, the
--- drivers and the default answers. The installers are the same for every ZoiOS
+-- drivers and the default answers, and files/screenshots, the pictures of the
+-- desktops it names (CREDITS.md there says whose). The installers are the same for every ZoiOS
 -- distribution and read it when they start, so a change to it needs neither a
 -- release nor a build of Zoi: raise the revision here.
 --
@@ -14,10 +15,11 @@ metadata({
 	name = "installer",
 	repo = "core/parlex",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "What the installers offer and install on Parlex Linux",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
-	license = "Apache-2.0",
+	-- The pictures: KDE's and GNOME's.
+	license = "Apache-2.0 AND CC-BY-4.0 AND CC-BY-SA-4.0",
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
@@ -31,7 +33,7 @@ metadata({
 	scope = "system",
 	scopes = { "system" },
 	-- No zoios = true: the installers also run on other distributions' live
-	-- systems, and this is only a file.
+	-- systems, and these are only files.
 	platforms = { "linux-amd64" },
 	types = { "source" },
 	tags = { "parlex", "distribution", "installer", "configuration" },
@@ -43,6 +45,7 @@ end
 
 function package()
 	zcp("${pkgluadir}/files/distro.yaml", "${usrroot}/usr/share/zoios-installer/distro.yaml")
+	zcp("${pkgluadir}/files/screenshots", "${usrroot}/usr/share/zoios-installer/screenshots")
 	zlicense("${pkgluadir}/files/LICENSE.Apache-2.0", "LICENSE")
 end
 
@@ -80,6 +83,7 @@ function test()
 		[[cmp "$PKGLUADIR/files/distro.yaml" "$ROOT/usr/share/zoios-installer/distro.yaml"]],
 		{ check = true }
 	)
+	cmd([[test -s "$ROOT/usr/share/zoios-installer/screenshots/CREDITS.md"]], { check = true })
 	local d = IMPORT("files/distro.yaml")
 	assert(d.id == "parlex" and d.name == "Parlex Linux", "it is not Parlex Linux")
 	assert(has(d.base_packages, "@core/parlex"), "@core/parlex is not installed")
@@ -108,7 +112,8 @@ function test()
 			assert(has(p.kernel_params, "quiet") and has(p.kernel_params, "splash"), name .. ": splash")
 			assert(#p.screenshots > 0, name .. " has no pictures")
 			for _, shot in ipairs(p.screenshots) do
-				assert(shot.image:sub(1, 1) == "/" and shot.caption ~= "", name .. ": a picture")
+				assert(shot.caption ~= "", name .. ": a picture without a caption")
+				cmd([[test -s "$ROOT$IMAGE"]], { check = true, env = { IMAGE = shot.image } })
 			end
 		else
 			assert(has(p.packages, "@main/firewalld"), name .. " lacks firewalld")
