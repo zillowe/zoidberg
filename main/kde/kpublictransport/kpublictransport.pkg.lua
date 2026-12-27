@@ -29,10 +29,11 @@ local licenses = {
 -- Access to public transport journey and departure data (HAFAS, EFA,
 -- Navitia, OpenTripPlanner, Motis and other backends), the onboard
 -- (train/bus Wi-Fi) status API and their QML modules, as Arch Linux builds
--- it: with protobuf (OSM PBF files) and NetworkManagerQt (onboard status
--- detection). The Transport API Repository coverage tools (Clipper) and the
--- OSM line metadata regeneration (OsmTools) are upstream's own maintenance
--- tools and stay off, as on Arch. Used by @main/kde/kosmindoormap.
+-- it: with NetworkManagerQt (onboard status detection), and protobuf only
+-- for building (upstream's OSM PBF reader, which nothing installed uses).
+-- The Transport API Repository coverage tools (Clipper) and the OSM line
+-- metadata regeneration (OsmTools) are upstream's own maintenance tools and
+-- stay off, as on Arch. Used by @main/kde/kosmindoormap.
 -- Upstream's tests run in test() (Arch Linux does not run them).
 --   main: the libraries, the QML modules and translations
 --   dev:  headers, .so links, Qt metatypes and the CMake package
@@ -132,13 +133,11 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@core/zlib",
-					"zoi:@main/abseil-cpp",
 					"zoi:@main/kde/ki18n",
 					"zoi:@main/kde/networkmanager-qt",
 					"zoi:@main/kde/qt6-base",
 					"zoi:@main/kde/qt6-declarative",
 					"zoi:@main/kde/qt6-location",
-					"zoi:@main/protobuf",
 				},
 				optional = {
 					"zoi:@main/kde/kirigami-addons: QML bindings",
@@ -199,10 +198,10 @@ function test(args)
 			export QT_QPA_PLATFORM=offscreen HOME="$PWD/test-home" XDG_RUNTIME_DIR="$PWD/test-run"
 			rm -rf "$HOME" "$XDG_RUNTIME_DIR" && mkdir -p "$HOME" && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
 			ctest --test-dir build --output-on-failure -j"$(nproc)"
-			# The staged files: protobuf and NetworkManagerQt are linked.
+			# The staged files: zlib and NetworkManagerQt are linked.
 			lib="$ROOT/usr/lib/libKPublicTransport.so.1"
 			test -e "$lib"
-			readelf -d "$lib" | grep -q 'libprotobuf'
+			readelf -d "$lib" | grep -q 'libz\.so\.1'
 			readelf -d "$ROOT/usr/lib/libKPublicTransportOnboard.so.1" | grep -q 'libKF6NetworkManagerQt\.so\.6'
 			test -f "$ROOT/usr/lib/qt6/qml/org/kde/kpublictransport/qmldir"
 			test -f "$ROOT/usr/lib/qt6/qml/org/kde/kpublictransport/ui/qmldir"
