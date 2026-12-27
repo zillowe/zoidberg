@@ -15,7 +15,9 @@ new() { "$ZN" --root $R "$@"; }; old() { "$ZO" --root $R "$@"; }
 if [ "$2" = user ]; then
   # In this system itself, as a user would.
   R=; cp --remove-destination /w/os-release /etc/os-release; useradd -m u; echo 'u ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/u
-  new() { sudo -u u -H "$ZN" "$@"; }; old() { sudo -u u -H "$ZO" "$@"; }
+  # Root's sudo would say that root is the one who asks.
+  as_u() { sudo -u u -H env -u SUDO_USER -u SUDO_UID -u SUDO_GID -u SUDO_COMMAND "$@"; }
+  new() { as_u "$ZN" "$@"; }; old() { as_u "$ZO" "$@"; }
   P="$P @core/linux-api-headers $(python3 ren/pick.py /w/old /w/new 2>/dev/null | awk '$1=="DEPENDENT"{print $2}' | head -n 4 | tr '\n' ' ')"
   usem() { local d; for d in /etc/zoi /root/.zoi/pkgs /root/.config/zoi /home/u/.zoi/pkgs /home/u/.config/zoi; do mkdir -p $d; printf 'default_registry:\n  handle: zoidberg\n  url: /w/%s\n' "$1" > $d/config.yaml; done; chown -R u /home/u; "$ZN" sync --force > "$OUT/sync-$1.log" 2>&1; echo "root sync $1: rc=$?"; new sync --force > "$OUT/usync-$1.log" 2>&1; echo "user sync $1: rc=$?"; tail -n 3 "$OUT/usync-$1.log"; }
   usem old
@@ -30,6 +32,7 @@ usem new
 if [ "$2" = lost ]; then
   echo "== update by $1"; old update --all --yes > "$OUT/lost.log" 2>&1; echo "rc=$?"; tail -n 6 "$OUT/lost.log"
   python3 ren/state.py "$R" "$OUT/lost.json"
+  cp "$R"/var/lib/zoi/*lock* "$OUT/" 2>/dev/null; ls -l "$R"/var/lib/zoi/pkgs/store/*-{apparmor,bind,gdb,qemu,ntfs-3g} > "$OUT/lost.store"
 fi
 echo "== update"; new update --all --yes > "$OUT/update.log" 2>&1; echo "rc=$?"; grep -aE 'rror|arning|cannot|in one piece|left of' "$OUT/update.log" | cut -c1-300 | sort | uniq -c | sort -rn | head -n 40; tail -n 12 "$OUT/update.log"
 python3 ren/state.py "$R" "$OUT/after.json"

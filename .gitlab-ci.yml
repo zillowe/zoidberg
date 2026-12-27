@@ -1,6 +1,6 @@
 stages: [test]
 variables:
-  BUILD: "19332199826"
+  BUILD: "19332367446"
 standin:
   stage: test
   image: python:3.14
