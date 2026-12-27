@@ -146,6 +146,8 @@ function package()
 		install -m644 "$PKGLUADIR/files/sudo.pam" "$ROOT/etc/pam.d/sudo"
 
 		rm -f "$ROOT/etc/sudoers.dist"
+		# sudo loads the plugins themselves.
+		rm -f "$ROOT"/usr/lib/sudo/*.la
 		rm -rf "$ROOT/run"
 	]],
 		opts
