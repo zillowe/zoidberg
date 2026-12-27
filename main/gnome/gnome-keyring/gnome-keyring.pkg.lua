@@ -75,7 +75,7 @@ dependencies({
 			source = {
 				required = {
 					-- The manual pages.
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",

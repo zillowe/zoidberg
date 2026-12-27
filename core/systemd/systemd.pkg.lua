@@ -171,7 +171,7 @@ dependencies({
 					"zoi:@core/llvm:clang",
 					"zoi:@core/cryptsetup:dev",
 					"zoi:@core/diffutils",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gnutls",
 					"zoi:@core/gperf",
 					"zoi:@core/intltool",

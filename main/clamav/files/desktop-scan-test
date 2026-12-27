@@ -1,0 +1,158 @@
+#!/usr/bin/python3 -I
+"""Tests desktop-scan with a real clamscan, for the recipe's test().
+
+desktop-scan-test SCRIPT CONFIG CLAMSCAN CERTS DIRECTORY
+"""
+
+import hashlib
+import json
+import os
+import sys
+import time
+
+script, defaults, clamscan, certs, work = sys.argv[1:]
+config = f"{work}/desktop-scan.conf"
+scanner = {"__name__": "desktop_scan"}
+with open(script, encoding="utf-8") as source:
+    exec(compile(source.read(), script, "exec"), scanner)
+
+home = f"{work}/home/zoi/"
+state = f"{work}/state/state.json"
+
+
+def write(path, content):
+    """Writes a file, with its directory."""
+    path = os.fsencode(path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as file:
+        file.write(content)
+
+
+def scan():
+    """Scans; returns the names of the files that were found."""
+    assert scanner["scan"](scanner["settings"]()) == 0
+    with open(state, encoding="ascii") as file:
+        return {path.removeprefix(home) for path in json.load(file)["found"]}
+
+
+def told():
+    """Logs in; returns the text of the notification, or None."""
+    shown = []
+
+    class Notifier:
+        """Stands in for the subprocess module."""
+
+        @staticmethod
+        def run(command, **_):
+            """Keeps what notify-send would show."""
+            shown.append(command[-1])
+
+    if os.path.exists(f"{work}/clamav-desktop-scan"):
+        os.unlink(f"{work}/clamav-desktop-scan")
+    real = scanner["subprocess"]
+    scanner["subprocess"] = Notifier
+    try:
+        assert scanner["notify"](scanner["settings"]()) == 0
+    finally:
+        scanner["subprocess"] = real
+    return shown[0] if shown else None
+
+
+def configure(old="", new=""):
+    """Writes the settings, with `new` instead of `old`."""
+    with open(defaults, encoding="utf-8") as file:
+        content = file.read()
+    assert old in content
+    write(config, content.replace(old, new, 1).encode())
+
+
+bad = b"harmless, but in the signatures of this test\n"
+digest = hashlib.sha256(bad).hexdigest()
+write(f"{work}/db/zoi.hsb", f"{digest}:{len(bad)}:Zoi.Test\n".encode())
+write(f"{work}/passwd", f"zoi:x:1000:1000::{home}:/bin/sh\n".encode())
+write(
+    f"{work}/clamscan",
+    f'#!/bin/sh\nexec "{clamscan}" --cvdcertsdir="{certs}" "$@"\n'.encode(),
+)
+os.chmod(f"{work}/clamscan", 0o755)
+os.mkdir(f"{work}/state")
+configure()
+scanner.update(
+    CONFIG=config,
+    DATABASE=f"{work}/db",
+    STATE=f"{work}/state",
+    HOMES=f"{work}/home",
+    PASSWD=f"{work}/passwd",
+    CLAMSCAN=f"{work}/clamscan",
+    signatures_date=time.time,
+    on_battery=lambda: False,
+    free_memory=lambda: 1 << 20,
+    mounts=lambda: {b"/": "ext4"},
+)
+# The report is read as this user, whoever runs the test.
+os.environ["XDG_RUNTIME_DIR"] = work
+save = scanner["save"]
+scanner["save"] = lambda name, content, user=None: save(
+    f"users/{os.getuid()}.json" if user else name, content
+)
+
+wanted = {"Downloads/bad", "odd\nname", "a: Fake FOUND"}
+for name in wanted:
+    write(home + name, bad)
+write(home + "good", b"nothing to see")
+for name in (
+    ".cache/bad",
+    "project/node_modules/bad",
+    "project/target/bad",
+    ".var/app/org.example/cache/bad",
+    "disk.QCOW2",
+):
+    write(home + name, bad)
+write(home + "project/target/CACHEDIR.TAG", b"")
+os.symlink("Downloads/bad", home + "link")
+found = scan()
+assert found == wanted, found
+
+# The next scan: a file that is new, one that is gone and one that is clean.
+write(home + "new", bad)
+os.unlink(home + "odd\nname")
+write(home + "Downloads/bad", b"clean now")
+found = scan()
+assert found == {"new", "a: Fake FOUND"}, found
+assert not os.path.exists(f"{work}/state/pending")
+
+# What the user of the session is told.
+title, text, urgency = scanner["message"](
+    {"found": {home + "new": "Zoi.Test"}, "old": False, "made": time.time()}
+)
+assert title == "Virus scan: Suspicious file" and "(Zoi.Test)" in text
+assert urgency == "critical"
+
+# A folder that is left out from now on: nothing is said about it at the next
+# login already, and the next scan forgets it.
+write(home + "work/notes/bad", bad)
+write(home + "work/disk.iso", bad)
+found = scan()
+assert found == {"new", "a: Fake FOUND", "work/notes/bad", "work/disk.iso"}, found
+assert "work/notes/bad" in told() and "work/disk.iso" in told()
+configure("exclude_names =\n", "exclude_names =\n\tnotes\n")
+assert "work/notes/bad" not in told() and "work/disk.iso" in told()
+found = scan()
+assert found == {"new", "a: Fake FOUND", "work/disk.iso"}, found
+# So for the other settings, and for what an interrupted scan left over.
+write(f"{work}/state/pending", os.fsencode(home + "work/disk.iso\n"))
+configure("exclude_types =\n", "exclude_types =\n\tiso\n")
+assert "work/disk.iso" not in told()
+found = scan()
+assert found == {"new", "a: Fake FOUND", "work/notes/bad"}, found
+configure("exclude_paths =\n", "exclude_paths =\n\twork\n")
+assert "work" not in told()
+configure("max_file_size = 100", "max_file_size = 0")
+assert told() is None
+
+# A signature that is ignored: the next scan forgets what it found.
+configure("exclude_paths =\n", "exclude_paths =\n\twork\n")
+assert scan() == {"new", "a: Fake FOUND"}
+write(f"{work}/db/local.ign2", b"Zoi.Test\n")
+assert scan() == set()
+assert told() is None

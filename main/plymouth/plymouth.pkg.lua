@@ -105,7 +105,7 @@ dependencies({
 				required = {
 					-- The manual pages (xsltproc and the DocBook stylesheets).
 					"zoi:@core/docbook/xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					-- The Parlex logos.
 					"zoi:@core/filesystem",
 					"zoi:@core/fontconfig",

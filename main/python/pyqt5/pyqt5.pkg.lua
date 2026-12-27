@@ -79,10 +79,10 @@ dependencies({
 					-- QX11Info includes xcb.h.
 					"zoi:@core/xorg/libxcb:dev",
 					"zoi:@main/kde/qt5/base:dev",
-					"zoi:@main/kde/qt5-declarative:dev",
-					"zoi:@main/kde/qt5-svg:dev",
+					"zoi:@main/kde/qt5/declarative:dev",
+					"zoi:@main/kde/qt5/svg:dev",
 					"zoi:@main/kde/qt5-tools:dev",
-					"zoi:@main/kde/qt5-x11extras:dev",
+					"zoi:@main/kde/qt5/x11extras:dev",
 					"zoi:@main/python/dbus-python",
 					"zoi:@main/python/pyqt-builder",
 					"zoi:@main/python/pyqt5-sip",
@@ -102,10 +102,10 @@ dependencies({
 		},
 		optional = {
 			"zoi:@main/python/dbus-python: for the dbus-python main loop",
-			"zoi:@main/kde/qt5-declarative: QtQml, QtQuick and the QML plugin",
-			"zoi:@main/kde/qt5-svg: QtSvg",
+			"zoi:@main/kde/qt5/declarative: QtQml, QtQuick and the QML plugin",
+			"zoi:@main/kde/qt5/svg: QtSvg",
 			"zoi:@main/kde/qt5-tools: QtHelp, QtDesigner and the Designer plugin",
-			"zoi:@main/kde/qt5-x11extras: QtX11Extras",
+			"zoi:@main/kde/qt5/x11extras: QtX11Extras",
 		},
 	},
 })

@@ -75,7 +75,7 @@ dependencies({
 				required = {
 					"zoi:@core/bison",
 					"zoi:@core/curl",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
 					"zoi:@core/libcap-ng",

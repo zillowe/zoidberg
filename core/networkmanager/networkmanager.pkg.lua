@@ -99,7 +99,7 @@ dependencies({
 					-- The manual pages and references (xsltproc with the
 					-- DocBook stylesheets, gtk-doc).
 					"zoi:@core/docbook/xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",

@@ -79,7 +79,7 @@ dependencies({
 				required = {
 					"zoi:@core/check",
 					"zoi:@core/dbus",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/fontconfig",
 					"zoi:@core/freetype2",
 					"zoi:@core/gcc",

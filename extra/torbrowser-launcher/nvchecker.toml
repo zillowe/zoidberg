@@ -1,0 +1,6 @@
+# Upstream releases (GitHub tags).
+[torbrowser-launcher]
+source = "github"
+github = "torproject/torbrowser-launcher"
+use_max_tag = true
+prefix = "v"

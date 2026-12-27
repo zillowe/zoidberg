@@ -68,7 +68,7 @@ dependencies({
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
 					"zoi:@core/ding-libs",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
 					"zoi:@core/krb5",

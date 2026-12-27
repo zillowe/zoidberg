@@ -93,7 +93,7 @@ dependencies({
 					"zoi:@core/curl",
 					-- The manual pages (xsltproc and the DocBook stylesheets).
 					"zoi:@core/docbook/xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					-- The dracut module directory.
 					"zoi:@core/dracut",
 					-- ext2fs/ext2_fs.h (file attribute flags).

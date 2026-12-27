@@ -128,7 +128,7 @@ dependencies({
 					"zoi:@main/kde/kwidgetsaddons:dev",
 					"zoi:@main/kde/kwindowsystem:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-svg:dev",
+					"zoi:@main/kde/qt6/svg:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -153,7 +153,7 @@ dependencies({
 			"zoi:@main/kde/kwidgetsaddons",
 			"zoi:@main/kde/kwindowsystem",
 			"zoi:@main/kde/qt6/base",
-			"zoi:@main/kde/qt6-svg",
+			"zoi:@main/kde/qt6/svg",
 		},
 		optional = {
 			"zoi:@main/kde/kinfocenter: for kinfo",

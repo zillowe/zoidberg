@@ -87,7 +87,7 @@ dependencies({
 					"zoi:@core/automake",
 					"zoi:@core/curl",
 					"zoi:@core/docbook/xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/libtool",
 					"zoi:@core/libxml2",

@@ -78,7 +78,7 @@ dependencies({
 					"zoi:@core/dbus",
 					-- The manual pages (xsltproc and the DocBook stylesheets).
 					"zoi:@core/docbook/xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/duktape",
 					"zoi:@core/expat",
 					"zoi:@core/gcc",

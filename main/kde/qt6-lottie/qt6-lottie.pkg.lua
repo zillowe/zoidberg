@@ -89,7 +89,7 @@ dependencies({
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-quicktimeline:dev",
-					"zoi:@main/kde/qt6-svg:dev",
+					"zoi:@main/kde/qt6/svg:dev",
 				},
 			},
 		},

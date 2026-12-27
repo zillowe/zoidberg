@@ -86,7 +86,7 @@ dependencies({
 					"zoi:@main/coin-or-cbc:dev",
 					"zoi:@main/coin-or-cgl:dev",
 					"zoi:@main/coin-or-clp:dev",
-					"zoi:@main/coin-or-coinutils:dev",
+					"zoi:@main/coin-or/coinutils:dev",
 					"zoi:@main/coin-or/data-sample",
 					"zoi:@main/coin-or-osi:dev",
 					-- clp.pc links CHOLMOD and AMD
@@ -105,7 +105,7 @@ dependencies({
 					"zoi:@main/coin-or-cbc",
 					"zoi:@main/coin-or-cgl",
 					"zoi:@main/coin-or-clp",
-					"zoi:@main/coin-or-coinutils",
+					"zoi:@main/coin-or/coinutils",
 					"zoi:@main/coin-or-osi",
 				},
 			},

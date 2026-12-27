@@ -157,7 +157,7 @@ dependencies({
 					"zoi:@main/rust/cbindgen",
 					-- the WASI sysroot of the RLBox sandbox
 					"zoi:@main/wasi/compiler-rt",
-					"zoi:@main/wasi-libc",
+					"zoi:@main/wasi/libc",
 					"zoi:@main/wasi-libc++",
 					"zoi:@main/wasi-libc++abi",
 					"zoi:@main/zip",

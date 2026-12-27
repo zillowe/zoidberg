@@ -116,9 +116,9 @@ dependencies({
 			"zoi:@main/gstreamer",
 		},
 		optional = {
-			"zoi:@main/gst-libav: extra media codecs",
+			"zoi:@main/gstreamer/gst-libav: extra media codecs",
 			"zoi:@main/gst-plugins-bad: extra media codecs",
-			"zoi:@main/gst-plugins-ugly: extra media codecs",
+			"zoi:@main/gstreamer/gst-plugins-ugly: extra media codecs",
 		},
 	},
 	-- What the package imports: Zoi installs the test group for test(), not

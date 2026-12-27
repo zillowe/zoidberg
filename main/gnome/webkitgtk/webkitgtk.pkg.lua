@@ -201,7 +201,7 @@ local common_runtime = {
 -- Arch Linux's optdepends of both.
 local common_optional = {
 	"zoi:@main/geoclue: geolocation",
-	"zoi:@main/gst-libav: more media decoding (FFmpeg)",
+	"zoi:@main/gstreamer/gst-libav: more media decoding (FFmpeg)",
 	"zoi:@main/gst-plugins-bad: media decoding, WebRTC",
 	"zoi:@main/gst-plugins-good: media decoding, WebRTC",
 }

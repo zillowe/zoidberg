@@ -143,7 +143,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/fontconfig",
 					"zoi:@core/fribidi:dev",
 					"zoi:@core/gcc",

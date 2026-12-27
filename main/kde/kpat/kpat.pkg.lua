@@ -100,7 +100,7 @@ dependencies({
 					"zoi:@main/kde/kxmlgui:dev",
 					"zoi:@main/kde/libkdegames:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-svg:dev",
+					"zoi:@main/kde/qt6/svg:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -126,7 +126,7 @@ dependencies({
 			"zoi:@main/kde/kxmlgui",
 			"zoi:@main/kde/libkdegames",
 			"zoi:@main/kde/qt6/base",
-			"zoi:@main/kde/qt6-svg",
+			"zoi:@main/kde/qt6/svg",
 		},
 	},
 })

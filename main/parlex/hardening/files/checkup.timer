@@ -1,0 +1,10 @@
+[Unit]
+Description=Look for mistakes that weaken the system every week
+
+[Timer]
+OnCalendar=weekly
+RandomizedDelaySec=1h
+Persistent=yes
+
+[Install]
+WantedBy=timers.target

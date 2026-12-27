@@ -106,7 +106,7 @@ dependencies({
 					"zoi:@main/kde/plasma-workspace:dev",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
-					"zoi:@main/kde/qt6-svg:dev",
+					"zoi:@main/kde/qt6/svg:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -129,7 +129,7 @@ dependencies({
 			"zoi:@main/kde/plasma-workspace",
 			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/qt6-declarative",
-			"zoi:@main/kde/qt6-svg",
+			"zoi:@main/kde/qt6/svg",
 		},
 	},
 })

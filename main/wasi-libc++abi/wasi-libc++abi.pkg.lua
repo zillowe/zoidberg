@@ -25,7 +25,7 @@ local signing_keys = {
 -- installs libc++abi (install-cxxabi). The build is small (static and
 -- shared WebAssembly libraries).
 -- Differences from Arch Linux: no wasm32-wasip2 target (as
--- @main/wasi-libc, which has none). The files are WebAssembly, not ELF:
+-- @main/wasi/libc, which has none). The files are WebAssembly, not ELF:
 -- nothing is stripped, and none of the host's compiler flags apply.
 
 local targets = { "wasm32-wasi", "wasm32-wasip1", "wasm32-wasip1-threads" }
@@ -90,7 +90,7 @@ dependencies({
 					-- hardlink, for the duplicate headers
 					"zoi:@core/util-linux",
 					"zoi:@main/wasi/compiler-rt",
-					"zoi:@main/wasi-libc",
+					"zoi:@main/wasi/libc",
 				},
 			},
 		},
@@ -98,7 +98,7 @@ dependencies({
 	runtime = {
 		required = {
 			"zoi:@main/wasi/compiler-rt",
-			"zoi:@main/wasi-libc",
+			"zoi:@main/wasi/libc",
 		},
 	},
 })

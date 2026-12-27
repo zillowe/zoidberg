@@ -86,7 +86,7 @@ dependencies({
 				required = {
 					"zoi:@core/cmake",
 					"zoi:@core/docbook/xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/libxml2",
@@ -109,7 +109,7 @@ dependencies({
 			main = {
 				required = {
 					"zoi:@core/docbook/xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@core/libxml2",

@@ -10,7 +10,7 @@ metadata({
 	name = "iptables",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "7",
 	debug = { sub_package = true },
 	description = "Linux kernel packet control tool (using nft interface) and the libxtables library",
 	website = "https://www.netfilter.org/projects/iptables/",
@@ -115,6 +115,15 @@ dependencies({
 			},
 		},
 	},
+})
+
+-- IPv4 and IPv6 together. A restart loads the saved rules again, and rules
+-- added since would be lost.
+service({
+	units = {
+		systemd = { "iptables.service", "ip6tables.service" },
+	},
+	restart = false,
 })
 
 -- Every shell step runs checked (`set -e`, a failure stops the build) with

@@ -1,0 +1,728 @@
+#!/usr/bin/python3 -I
+"""The daily virus scan of @main/clamav:desktop-scan.
+
+desktop-scan scan           looks through the users' files (as root's
+                            clamav-desktop-scan.service)
+desktop-scan update-wanted  succeeds if the signatures may be updated now
+desktop-scan notify         tells the user of this session what was found
+
+It only reports: no file is ever changed, moved or deleted. What was new or
+changed since the last scan is scanned each day, everything once a week. A
+scan that is interrupted (battery, shutdown) goes on where it stopped.
+Settings: /etc/clamav/desktop-scan.conf.
+"""
+
+import collections
+import configparser
+import datetime
+import fnmatch
+import hashlib
+import html
+import json
+import os
+import selectors
+import signal
+import stat
+import subprocess
+import sys
+import time
+
+CONFIG = "/etc/clamav/desktop-scan.conf"
+DATABASE = "/var/lib/clamav"
+STATE = "/var/lib/clamav-desktop-scan"
+HOMES = "/home"
+PASSWD = "/etc/passwd"
+CLAMSCAN = "/usr/bin/clamscan"
+
+DAY = 24 * 60 * 60
+# "Try again later": the service starts again in half an hour.
+LATER = 75
+# clamscan reads its list in lines of at most 1022 bytes.
+LONGEST = 1000
+# Names that cannot be in the list are arguments, up to this many bytes.
+ARGUMENTS = 100_000
+# File systems of other computers, and those that are not on a disk.
+NOT_LOCAL = {
+    "9p", "afs", "autofs", "ceph", "cifs", "davfs", "lustre", "ncpfs",
+    "nfs", "nfs4", "proc", "smb3", "smbfs", "sysfs", "virtiofs",
+}
+
+DEFAULTS = {
+    "scan": {
+        "folders": "",
+        "exclude_names": "",
+        "exclude_paths": "",
+        "exclude_types": "",
+        "max_file_size": "100",
+        "full_scan_days": "7",
+        "on_battery": "no",
+        "memory_needed": "1800",
+    },
+    "updates": {"on_metered": "no"},
+    "report": {"notify": "yes", "old_signatures_days": "7"},
+}
+
+
+def say(message, level=6):
+    """A line for the journal, with its priority."""
+    # Names of files can hold anything, also line breaks.
+    line = "".join(c if c.isprintable() else "?" for c in message)
+    print(f"<{level}>{line}" if "JOURNAL_STREAM" in os.environ else line, flush=True)
+
+
+def settings():
+    """The configuration, with the defaults for what it leaves out."""
+    config = configparser.ConfigParser(interpolation=None)
+    config.read_dict(DEFAULTS)
+    config.read(CONFIG, encoding="utf-8")
+    return config
+
+
+def names(config, option):
+    """A setting with several values, one per line, as bytes."""
+    lines = (line.strip() for line in config["scan"][option].splitlines())
+    return [os.fsencode(line) for line in lines if line]
+
+
+def on_battery():
+    """Whether the computer runs on its battery."""
+    try:
+        return subprocess.run(["systemd-ac-power"], check=False).returncode == 1
+    except OSError:
+        return False
+
+
+def free_memory():
+    """The memory programs can still get, in MB."""
+    with open("/proc/meminfo", encoding="ascii") as meminfo:
+        for line in meminfo:
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) // 1024
+    return 0
+
+
+def signatures_date():
+    """When the daily signatures were made; None without signatures."""
+    newest = None
+    for name in ("daily.cld", "daily.cvd"):
+        try:
+            with open(os.path.join(DATABASE, name), "rb") as database:
+                fields = database.read(512).decode("latin-1").split(":")
+            made = datetime.datetime.strptime(fields[1], "%d %b %Y %H-%M %z")
+        except (OSError, IndexError, ValueError):
+            continue
+        newest = max(newest or 0, made.timestamp())
+    return newest
+
+
+# Updating the signatures
+
+
+def network_manager(name):
+    """A property of NetworkManager, or None without it."""
+    path = "org.freedesktop.NetworkManager"
+    command = ["busctl", "--auto-start=no", "--json=short", "get-property"]
+    try:
+        reply = subprocess.run(
+            [*command, path, "/" + path.replace(".", "/"), path, name],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            check=True,
+            timeout=30,
+        )
+        return json.loads(reply.stdout)["data"]
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+        return None
+
+
+def update_wanted(config):
+    """0 when freshclam should run now, 1 when not."""
+    if on_battery() and not config["scan"].getboolean("on_battery"):
+        return 1
+    service = ["systemctl", "--quiet", "is-active", "clamav-freshclam.service"]
+    if subprocess.run(service, check=False).returncode == 0:
+        # It keeps them up to date already.
+        return 1
+    state = network_manager("State")
+    if state is not None and state < 70:
+        say("Not connected to the internet: the signatures stay as they are")
+        return 1
+    # 1: yes, 3: probably (a phone's hotspot).
+    if network_manager("Metered") in (1, 3):
+        if not config["updates"].getboolean("on_metered"):
+            say("The connection is metered: the signatures stay as they are")
+            return 1
+    return 0
+
+
+# Choosing the files
+
+
+def mounts():
+    """The type of the file system on each mount point."""
+    types = {}
+    with open("/proc/self/mountinfo", "rb") as mountinfo:
+        for line in mountinfo:
+            fields = line.split()
+            point = fields[4]
+            for code in (b"\\040", b"\\011", b"\\012", b"\\134"):
+                point = point.replace(code, bytes([int(code[1:], 8)]))
+            types[point] = fields[fields.index(b"-") + 1].decode()
+    return types
+
+
+def is_local(path, types):
+    """Whether `path` is on a disk of this computer."""
+    while path not in types and path != b"/":
+        path = os.path.dirname(path)
+    kind = types.get(path, "")
+    return kind not in NOT_LOCAL and not kind.startswith("fuse")
+
+
+def homes():
+    """The users' home directories: {path: user ID}."""
+    found = {}
+    try:
+        with open(PASSWD, "rb") as passwd:
+            for line in passwd:
+                fields = line.rstrip(b"\n").split(b":")
+                if len(fields) == 7 and fields[2].isdigit():
+                    user = int(fields[2])
+                    if 1000 <= user < 60000:
+                        found[os.path.realpath(fields[5])] = user
+    except OSError as error:
+        say(f"{PASSWD}: {error}", 4)
+    # Users of a directory server or systemd-homed are not in there.
+    try:
+        with os.scandir(os.fsencode(HOMES)) as entries:
+            for entry in entries:
+                owner = entry.stat(follow_symlinks=False).st_uid
+                if entry.is_dir(follow_symlinks=False) and 1000 <= owner != 65534:
+                    found.setdefault(entry.path, owner)
+    except OSError as error:
+        say(f"{HOMES}: {error}", 4)
+    return {
+        path: user
+        for path, user in found.items()
+        if path != b"/" and os.path.isdir(path)
+    }
+
+
+class Files:
+    """The files to scan: which ones the settings ask for."""
+
+    def __init__(self, config, users):
+        self.names = names(config, "exclude_names")
+        self.paths = names(config, "exclude_paths")
+        self.types = tuple(b"." + t.lower() for t in names(config, "exclude_types"))
+        self.largest = config["scan"].getint("max_file_size") * 1024 * 1024
+        self.tops = []
+        types = mounts()
+        for top in [*users, *map(os.path.realpath, names(config, "folders"))]:
+            if is_local(top, types):
+                self.tops.append(top)
+            else:
+                say(f"{os.fsdecode(top)} is not on a disk of this computer")
+        # The directories `enters` was asked about.
+        self.entered = {}
+
+    def excluded(self, path, top):
+        """Whether the directory `path` below `top` is left out."""
+        name = os.path.basename(path)
+        if any(fnmatch.fnmatchcase(name, pattern) for pattern in self.names):
+            return True
+        inside = os.path.relpath(path, top)
+        return any(
+            fnmatch.fnmatchcase(path if pattern[:1] == b"/" else inside, pattern)
+            for pattern in self.paths
+        )
+
+    def enters(self, directory, top):
+        """Whether `below` looks into `directory`, once it is there."""
+        key = (directory, top)
+        if key not in self.entered:
+            tag = os.path.join(directory, b"CACHEDIR.TAG")
+            self.entered[key] = not os.path.lexists(tag) and (
+                directory == top
+                or not os.path.islink(directory)
+                and not self.excluded(directory, top)
+            )
+        return self.entered[key]
+
+    def wanted(self, path):
+        """Whether `below` would still find the file `path`."""
+        try:
+            info = os.lstat(path)
+        except (FileNotFoundError, NotADirectoryError):
+            return False
+        except OSError:
+            # The user it is reported to may not look at it.
+            info = None
+        if path.lower().endswith(self.types):
+            return False
+        if info and not (
+            stat.S_ISREG(info.st_mode) and 0 < info.st_size <= self.largest
+        ):
+            return False
+        return any(self.reaches(path, top, info) for top in self.tops)
+
+    def reaches(self, path, top, info):
+        """Whether `below` gets from `top` to the file `path`."""
+        if not path.startswith(top.rstrip(b"/") + b"/"):
+            return False
+        try:
+            if info and info.st_dev != os.stat(top).st_dev:
+                return False
+        except OSError:
+            return False
+        directory = os.path.dirname(path)
+        while self.enters(directory, top):
+            if directory == top:
+                return True
+            directory = os.path.dirname(directory)
+        return False
+
+    def still_wanted(self, found):
+        """What was found, without what the settings now leave out."""
+        return {
+            path: name
+            for path, name in found.items()
+            if self.wanted(os.fsencode(path))
+        }
+
+    def below(self, top, since):
+        """The regular files below `top` that changed after `since`."""
+        try:
+            device = os.stat(top).st_dev
+        except OSError:
+            return
+        waiting = [top]
+        while waiting:
+            directory = waiting.pop()
+            try:
+                with os.scandir(directory) as entries:
+                    content = list(entries)
+            except OSError:
+                continue
+            # Caches and build directories (Cargo's, for one) say so.
+            if any(entry.name == b"CACHEDIR.TAG" for entry in content):
+                continue
+            for entry in content:
+                try:
+                    info = entry.stat(follow_symlinks=False)
+                except OSError:
+                    continue
+                # Other file systems, and btrfs' subvolumes and snapshots.
+                if info.st_dev != device:
+                    continue
+                if stat.S_ISDIR(info.st_mode):
+                    if not self.excluded(entry.path, top):
+                        waiting.append(entry.path)
+                elif (
+                    stat.S_ISREG(info.st_mode)
+                    and 0 < info.st_size <= self.largest
+                    # The time of the change: programs cannot set it.
+                    and info.st_ctime > since
+                    and not entry.name.lower().endswith(self.types)
+                ):
+                    yield entry.path
+
+
+# Scanning
+
+
+class Interrupted(Exception):
+    """The scan has to stop, and goes on later."""
+
+
+class Crashed(Exception):
+    """clamscan ended before it was through."""
+
+
+class Scan:
+    """One run of clamscan over lists of files."""
+
+    def __init__(self, config, suspicious):
+        size = config["scan"].getint("max_file_size")
+        self.battery = config["scan"].getboolean("on_battery")
+        self.command = [
+            CLAMSCAN,
+            "--stdout",
+            "--no-summary",
+            f"--database={DATABASE}",
+            "--tempdir=/tmp",
+            "--follow-dir-symlinks=0",
+            "--follow-file-symlinks=0",
+            f"--max-filesize={size}M",
+            f"--max-scansize={2 * size}M",
+            # Guesses from the links in e-mails: slow, and often wrong.
+            "--phishing-scan-urls=no",
+        ]
+        self.stopped = False
+        # What was found before, and may be clean now.
+        self.suspicious = suspicious
+        self.found = {}
+        self.clean = set()
+        self.count = 0
+        self.error = None
+
+    def stop(self, *_):
+        """systemd stops the service."""
+        self.stopped = True
+
+    def result(self, path, answer):
+        """What clamscan says about `path`."""
+        self.count += 1
+        if answer.endswith(b" FOUND"):
+            self.found[path] = answer[: -len(b" FOUND")].decode(errors="replace")
+            say(f"Found {self.found[path]} in {os.fsdecode(path)}", 4)
+        elif path in self.suspicious and answer in (b"OK", b"Empty file"):
+            self.clean.add(path)
+
+    def lines(self, arguments):
+        """clamscan's output, line by line."""
+        with subprocess.Popen(
+            [*self.command, *arguments],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        ) as clamscan, selectors.DefaultSelector() as selector:
+            selector.register(clamscan.stdout, selectors.EVENT_READ)
+            rest = b""
+            checked = time.monotonic()
+            try:
+                while True:
+                    ready = selector.select(timeout=5)
+                    if self.stopped:
+                        raise Interrupted("The scan was stopped")
+                    if time.monotonic() - checked > 60:
+                        checked = time.monotonic()
+                        if on_battery() and not self.battery:
+                            raise Interrupted("The computer runs on its battery now")
+                    if not ready:
+                        continue
+                    data = os.read(clamscan.stdout.fileno(), 65536)
+                    if not data:
+                        break
+                    *whole, rest = (rest + data).split(b"\n")
+                    for line in whole:
+                        if line.startswith((b"ERROR: ", b"LibClamAV Error: ")):
+                            self.error = os.fsdecode(line)
+                        yield line
+            except BaseException:
+                clamscan.kill()
+                raise
+        # 1: something was found, 2: some files could not be read.
+        if clamscan.returncode not in (0, 1, 2):
+            raise Crashed(f"clamscan ended with {clamscan.returncode}")
+
+    def listed(self, name):
+        """Scans the files in the list `name`, which keeps those left."""
+        for _ in range(10):
+            try:
+                self.once(name)
+                return
+            except Crashed as crash:
+                # The file it was at would end every scan from now on.
+                with open(name, "rb") as listing:
+                    path = listing.readline()
+                if not path:
+                    return
+                say(f"{crash}, left out: {os.fsdecode(path[:-1])}", 4)
+                keep_rest(name, len(path))
+        raise RuntimeError("clamscan ended too often")
+
+    def once(self, name):
+        """One run over the list `name`."""
+        done = 0
+        with open(name, "rb") as listing:
+            # clamscan goes through the list in order, but says nothing, or
+            # something else, about files that are gone.
+            window = collections.deque()
+            position = 0
+            try:
+                for line in self.lines([f"--file-list={name}"]):
+                    while len(window) < 1000 and (path := listing.readline()):
+                        position += len(path)
+                        window.append((path[:-1], position))
+                    for index, (path, end) in enumerate(window):
+                        if line.startswith(path + b": "):
+                            self.result(path, line[len(path) + 2 :])
+                            done = end
+                            for _ in range(index + 1):
+                                window.popleft()
+                            break
+            except BaseException:
+                keep_rest(name, done)
+                raise
+        if not done and self.error:
+            # The signatures did not load, say.
+            raise RuntimeError(self.error)
+
+    def named(self, paths):
+        """Scans files whose names cannot be in a list."""
+        output = b"\n".join(self.lines(["--", *paths]))
+        for path in paths:
+            _, found, answer = output.partition(path + b": ")
+            if found:
+                self.result(path, answer.split(b"\n", 1)[0])
+
+
+def keep_rest(name, start):
+    """Takes the first `start` bytes out of the file `name`."""
+    with open(name, "rb") as old, open(name + ".new", "wb") as new:
+        old.seek(start)
+        while block := old.read(1 << 20):
+            new.write(block)
+    os.replace(name + ".new", name)
+
+
+def load():
+    """What the last scan left."""
+    try:
+        with open(os.path.join(STATE, "state.json"), encoding="ascii") as file:
+            state = json.load(file)
+    except (OSError, ValueError):
+        state = {}
+    fresh = {"first": time.time(), "since": 0, "full": 0, "odd": [], "found": {}}
+    return {**fresh, **state}
+
+
+def save(name, content, user=None):
+    """Writes `content` for `user` alone (or nobody else than this one)."""
+    path = os.path.join(STATE, name)
+    with open(path + ".new", "w", encoding="ascii") as file:
+        json.dump(content, file)
+    if user is not None:
+        subprocess.run(["setfacl", "-m", f"u:{user}:r", path + ".new"], check=True)
+    os.replace(path + ".new", path)
+
+
+def make_list(config, state, files, pending):
+    """Lists what to scan in `pending`; returns the names it cannot hold."""
+    now = time.time()
+    days = config["scan"].getfloat("full_scan_days")
+    # A clock that was wrong must not leave files out.
+    if state["since"] > now or state["full"] > now:
+        state["since"] = state["full"] = 0
+    full = now - state["full"] >= days * DAY
+    since = 0 if full else state["since"]
+    special = []
+    room = ARGUMENTS
+    with open(pending + ".new", "wb") as listing:
+        left = set()
+        # A full scan has the files left over too.
+        if not full:
+            for path in [*state["found"], *state["odd"]]:
+                left.add(os.fsencode(path))
+            if os.path.exists(pending):
+                with open(pending, "rb") as old:
+                    left.update(line[:-1] for line in old)
+            left = {path for path in left if files.wanted(path)}
+
+        def candidates():
+            yield from left
+            for top in files.tops:
+                for path in files.below(top, since):
+                    if path not in left:
+                        yield path
+
+        for path in candidates():
+            if len(path) <= LONGEST and b"\n" not in path and b"\r" not in path:
+                listing.write(path + b"\n")
+            elif room >= len(path):
+                room -= len(path) + 9
+                special.append(path)
+            else:
+                say(f"Too many odd names, left out: {os.fsdecode(path)}", 4)
+    os.replace(pending + ".new", pending)
+    # A minute earlier: what changed while the list was made.
+    state["since"] = now - 60
+    if full:
+        state["full"] = now
+    state["odd"] = [os.fsdecode(path) for path in special]
+    save("state.json", state)
+    say("Scanning all files" if full else "Scanning new and changed files")
+    return special
+
+
+def owner(path, users):
+    """The user whose file `path` is."""
+    for home, user in users.items():
+        if path.startswith(home + b"/"):
+            return user
+    try:
+        return os.lstat(path).st_uid
+    except OSError:
+        return None
+
+
+def report(state, users, config):
+    """A report for each user, of their own files only."""
+    made = signatures_date()
+    limit = config["report"].getfloat("old_signatures_days") * DAY
+    old = time.time() - (made or state["first"]) > limit
+    if old:
+        say("The virus signatures are old, or missing", 4)
+    os.makedirs(os.path.join(STATE, "users"), mode=0o755, exist_ok=True)
+    os.chmod(os.path.join(STATE, "users"), 0o755)
+    for user in set(users.values()):
+        found = {
+            path: name
+            for path, name in state["found"].items()
+            if owner(os.fsencode(path), users) == user
+        }
+        content = {"time": time.time(), "found": found, "made": made, "old": old}
+        try:
+            save(f"users/{user}.json", content, user)
+        except (OSError, subprocess.SubprocessError) as error:
+            say(f"No report for the user {user}: {error}", 4)
+
+
+def scan(config):
+    """The daily scan."""
+    os.umask(0o077)
+    if on_battery() and not config["scan"].getboolean("on_battery"):
+        say("The computer runs on its battery: the scan waits")
+        return LATER
+    if free_memory() < config["scan"].getint("memory_needed"):
+        say("Too little free memory: the scan waits")
+        return LATER
+    state = load()
+    users = homes()
+    files = Files(config, users)
+    state["found"] = files.still_wanted(state["found"])
+    if signatures_date() is None:
+        say("There are no virus signatures yet: the scan waits", 4)
+        save("state.json", state)
+        report(state, users, config)
+        return LATER
+
+    started = time.monotonic()
+    pending = os.path.join(STATE, "pending")
+    work = Scan(config, {os.fsencode(path) for path in state["found"]})
+    signal.signal(signal.SIGTERM, work.stop)
+    special = make_list(config, state, files, pending)
+    result = 0
+    try:
+        if special:
+            work.named(special)
+            state["odd"] = []
+        if os.path.getsize(pending):
+            work.listed(pending)
+        os.unlink(pending)
+    except Interrupted as reason:
+        say(f"{reason}: the rest is scanned later")
+        result = 0 if work.stopped else LATER
+    except (Crashed, RuntimeError) as error:
+        say(f"The scan failed: {error}", 3)
+        result = 1
+
+    # Files that were found before stay, until they are gone or clean.
+    before = {
+        path: name
+        for path, name in state["found"].items()
+        if os.fsencode(path) not in work.clean and os.path.lexists(path)
+    }
+    now = {os.fsdecode(path): name for path, name in work.found.items()}
+    state["found"] = {**before, **now}
+    save("state.json", state)
+    report(state, users, config)
+    minutes = (time.monotonic() - started) / 60
+    say(
+        f"{work.count} files scanned in {minutes:.0f} minutes, "
+        f"{len(state['found'])} suspicious",
+        4 if state["found"] else 6,
+    )
+    return result
+
+
+# Telling the user
+
+
+def message(content):
+    """(title, text, urgency) for a report, or None."""
+    found = content["found"]
+    if found:
+        home = os.path.expanduser("~") + "/"
+        lines = [
+            f"{path.replace(home, '~/', 1) if path.startswith(home) else path} ({name})"
+            for path, name in list(found.items())[:5]
+        ]
+        if len(found) > 5:
+            lines.append(f"and {len(found) - 5} more")
+        lines.append(
+            "Nothing was deleted or moved. Do not open what you do not know, "
+            "and delete it yourself; it can also be a false alarm."
+        )
+        many = f"{len(found)} suspicious files" if len(found) > 1 else "Suspicious file"
+        return f"Virus scan: {many}", "\n".join(lines), "critical"
+    if content["old"]:
+        made = content["made"]
+        since = time.strftime("%x", time.localtime(made)) if made else None
+        text = f"The virus signatures are from {since}." if since else (
+            "The virus signatures were not downloaded yet."
+        )
+        text += " They are updated each day, but not over metered connections."
+        return "Virus scan: old signatures", text, "normal"
+    return None
+
+
+def notify(config):
+    """Shows the report of this session's user, once per login."""
+    if not config["report"].getboolean("notify"):
+        return 0
+    path = os.path.join(STATE, "users", f"{os.getuid()}.json")
+    try:
+        with open(path, encoding="ascii") as file:
+            content = json.load(file)
+    except (OSError, ValueError):
+        return 0
+    # The scan is not on any more.
+    if time.time() - content["time"] > 14 * DAY:
+        return 0
+    # The settings may have changed since the scan.
+    content["found"] = Files(config, homes()).still_wanted(content["found"])
+    shown = message(content)
+    if shown is None:
+        return 0
+    title, text, urgency = shown
+    text = "".join(c if c.isprintable() or c == "\n" else "?" for c in text)
+    news = repr((title, sorted(content["found"].items())))
+    digest = hashlib.sha256(news.encode()).hexdigest()
+    marker = os.path.join(os.environ["XDG_RUNTIME_DIR"], "clamav-desktop-scan")
+    try:
+        with open(marker, encoding="ascii") as file:
+            if file.read() == digest:
+                return 0
+    except OSError:
+        pass
+    subprocess.run(
+        [
+            "notify-send",
+            "--app-name=Virus scan",
+            "--icon=security-medium",
+            f"--urgency={urgency}",
+            "--",
+            title,
+            # Names of files, not markup.
+            html.escape(text),
+        ],
+        check=True,
+        timeout=60,
+    )
+    with open(marker, "w", encoding="ascii") as file:
+        file.write(digest)
+    return 0
+
+
+def main():
+    """Runs the command that is asked for."""
+    commands = {"scan": scan, "update-wanted": update_wanted, "notify": notify}
+    if len(sys.argv) != 2 or sys.argv[1] not in commands:
+        sys.exit(__doc__)
+    sys.exit(commands[sys.argv[1]](settings()))
+
+
+if __name__ == "__main__":
+    main()

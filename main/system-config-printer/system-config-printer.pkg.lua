@@ -76,7 +76,7 @@ dependencies({
 					"zoi:@core/autoconf",
 					"zoi:@core/autoconf-archive",
 					"zoi:@core/automake",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2:devel",

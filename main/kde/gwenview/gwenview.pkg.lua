@@ -120,7 +120,7 @@ dependencies({
 					"zoi:@main/kde/purpose:dev",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-multimedia:dev",
-					"zoi:@main/kde/qt6-svg:dev",
+					"zoi:@main/kde/qt6/svg:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 					"zoi:@main/kde/solid:dev",
 				},
@@ -166,12 +166,12 @@ dependencies({
 			"zoi:@main/kde/purpose",
 			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/qt6-multimedia",
-			"zoi:@main/kde/qt6-svg",
+			"zoi:@main/kde/qt6/svg",
 			"zoi:@main/kde/solid",
 		},
 		optional = {
 			"zoi:@main/kde/kimageformats: XCF, EXR, PSD and more image formats",
-			"zoi:@main/kde/qt6-imageformats: TIFF, WebP and more image formats",
+			"zoi:@main/kde/qt6/imageformats: TIFF, WebP and more image formats",
 		},
 	},
 })

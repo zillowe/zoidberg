@@ -87,7 +87,7 @@ dependencies({
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@main/kde/kcolorpicker:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-svg:dev",
+					"zoi:@main/kde/qt6/svg:dev",
 					"zoi:@main/kde/qt6-tools:dev",
 				},
 			},
@@ -103,7 +103,7 @@ dependencies({
 					"zoi:@core/xorg/libx11",
 					"zoi:@main/kde/kcolorpicker",
 					"zoi:@main/kde/qt6/base",
-					"zoi:@main/kde/qt6-svg",
+					"zoi:@main/kde/qt6/svg",
 				},
 			},
 			dev = {

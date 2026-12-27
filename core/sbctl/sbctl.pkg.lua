@@ -55,7 +55,7 @@ dependencies({
 					-- a2x, for the man pages (with docbook-xsl and xsltproc).
 					"zoi:@core/asciidoc",
 					"zoi:@core/curl",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/go",
 					"zoi:@core/libxslt",

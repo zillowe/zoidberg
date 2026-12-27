@@ -68,7 +68,7 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/python",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-svg:dev",
+					"zoi:@main/kde/qt6/svg:dev",
 				},
 			},
 		},
@@ -81,7 +81,7 @@ dependencies({
 			"zoi:@core/gcc:libstdc++",
 			"zoi:@core/glibc",
 			"zoi:@main/kde/qt6/base",
-			"zoi:@main/kde/qt6-svg",
+			"zoi:@main/kde/qt6/svg",
 		},
 	},
 })

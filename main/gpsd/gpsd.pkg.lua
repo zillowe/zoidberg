@@ -32,9 +32,11 @@ metadata({
 	name = "gpsd",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "GPS daemon and library to support USB/serial GPS devices",
+	long_description = "Reads GPS and other satellite navigation receivers and passes their position on to programs. xgps shows the position, speed and the satellites in view.",
+	categories = { "system" },
 	website = "https://gpsd.gitlab.io/gpsd/",
 	git = "https://gitlab.com/gpsd/gpsd",
 	license = "BSD-2-Clause",
@@ -150,6 +152,13 @@ dependencies({
 				},
 			},
 		},
+	},
+})
+
+-- The socket starts gpsd.service when a client connects.
+service({
+	units = {
+		systemd = { "gpsd.socket" },
 	},
 })
 

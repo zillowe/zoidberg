@@ -64,7 +64,7 @@ dependencies({
 				required = {
 					-- As Arch Linux: the Python bindings are generated from
 					-- doxygen's XML output; docbook-xsl makes the man pages.
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
 					"zoi:@core/icu",

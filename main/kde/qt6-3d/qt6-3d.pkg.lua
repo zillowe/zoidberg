@@ -108,7 +108,7 @@ dependencies({
 					"zoi:@main/assimp:dev",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
-					"zoi:@main/kde/qt6-shadertools:dev",
+					"zoi:@main/kde/qt6/shadertools:dev",
 				},
 			},
 		},
@@ -123,7 +123,7 @@ dependencies({
 					"zoi:@main/assimp",
 					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-declarative",
-					"zoi:@main/kde/qt6-shadertools",
+					"zoi:@main/kde/qt6/shadertools",
 				},
 			},
 			dev = {

@@ -1,0 +1,5 @@
+d /run/clamav 0755 clamav clamav -
+d /var/log/clamav 0750 clamav clamav -
+d /var/lib/clamav 0755 clamav clamav -
+# It can hold a proxy's password.
+z /etc/clamav/freshclam.conf 0640 root clamav -

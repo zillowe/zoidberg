@@ -88,7 +88,7 @@ dependencies({
 					"zoi:@core/make",
 					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
-					"zoi:@main/coin-or-coinutils:dev",
+					"zoi:@main/coin-or/coinutils:dev",
 					"zoi:@main/coin-or/data-sample",
 					"zoi:@main/coin-or-osi:dev",
 					"zoi:@main/suitesparse:dev",
@@ -103,7 +103,7 @@ dependencies({
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@main/coin-or-coinutils",
+					"zoi:@main/coin-or/coinutils",
 					"zoi:@main/coin-or-osi",
 					"zoi:@main/suitesparse",
 				},
@@ -111,7 +111,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/coin-or-clp",
-					"zoi:@main/coin-or-coinutils:dev",
+					"zoi:@main/coin-or/coinutils:dev",
 					"zoi:@main/coin-or-osi:dev",
 				},
 			},

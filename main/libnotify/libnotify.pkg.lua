@@ -101,7 +101,7 @@ dependencies({
 			source = {
 				required = {
 					-- The manual page and the specification.
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gi-docgen",
 					-- upstream's tests, which configure looks for (Arch

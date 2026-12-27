@@ -82,7 +82,7 @@ dependencies({
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
 					"zoi:@main/coin-or-clp:dev",
-					"zoi:@main/coin-or-coinutils:dev",
+					"zoi:@main/coin-or/coinutils:dev",
 					"zoi:@main/coin-or/data-sample",
 					"zoi:@main/coin-or-osi:dev",
 					-- clp.pc links CHOLMOD and AMD
@@ -99,7 +99,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/coin-or-clp",
-					"zoi:@main/coin-or-coinutils",
+					"zoi:@main/coin-or/coinutils",
 					"zoi:@main/coin-or-osi",
 				},
 			},

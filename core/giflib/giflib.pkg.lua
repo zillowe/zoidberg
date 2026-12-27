@@ -84,7 +84,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/docbook/xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/xmlto",

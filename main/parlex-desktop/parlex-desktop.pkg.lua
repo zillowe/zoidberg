@@ -159,8 +159,8 @@ local base = {
 	"zoi:@main/gstreamer/gst-plugins-base",
 	"zoi:@main/gst-plugins-good",
 	"zoi:@main/gst-plugins-bad",
-	"zoi:@main/gst-plugins-ugly",
-	"zoi:@main/gst-libav",
+	"zoi:@main/gstreamer/gst-plugins-ugly",
+	"zoi:@main/gstreamer/gst-libav",
 	"zoi:@main/gst-plugin-dav1d",
 	-- X11 programs, in an Xwayland server per session.
 	"zoi:@main/xorg/xwayland",
@@ -242,7 +242,7 @@ local base = {
 	-- Guest agents, as Fedora's guest-desktop-agents group: each starts
 	-- only in its own hypervisor (QEMU/KVM with SPICE, VMware, Hyper-V).
 	"zoi:@core/qemu-guest-agent",
-	"zoi:@main/spice-vdagent",
+	"zoi:@main/spice/vdagent",
 	"zoi:@core/open-vm-tools",
 	"zoi:@core/open-vm-tools:desktop",
 	"zoi:@core/linux/tools:hyperv",
@@ -255,7 +255,7 @@ local plasma_live = {
 	-- with Plasma Setup for an installed system's first boot.
 	"zoi:@main/kde/plasma-desktop",
 	"zoi:@main/kde/plasma-workspace",
-	"zoi:@main/kde/plasma-workspace-wallpapers",
+	"zoi:@main/kde/plasma/workspace-wallpapers",
 	"zoi:@main/kde/kwin",
 	"zoi:@main/kde/plasma-login-manager",
 	"zoi:@main/kde/plasma-setup",
@@ -309,7 +309,7 @@ local plasma_live = {
 	"zoi:@main/kde/ffmpegthumbs",
 	"zoi:@main/kde/kdegraphics-thumbnailers",
 	"zoi:@main/kde/kimageformats",
-	"zoi:@main/kde/qt6-imageformats",
+	"zoi:@main/kde/qt6/imageformats",
 	-- Software: Discover with Flatpak, and Flatpak's settings module.
 	"zoi:@main/kde/discover",
 	"zoi:@main/kde/flatpak-kcm",
@@ -320,7 +320,7 @@ local plasma_live = {
 	-- (Zhuyin) and the m17n scripts (Fedora's KDE edition uses IBus, but
 	-- Plasma's Wayland session integrates Fcitx 5).
 	"zoi:@main/fcitx5",
-	"zoi:@main/fcitx5-qt",
+	"zoi:@main/fcitx5/qt",
 	"zoi:@main/fcitx5/gtk:gtk3",
 	"zoi:@main/fcitx5/gtk:gtk4",
 	"zoi:@main/kde/fcitx5-configtool",

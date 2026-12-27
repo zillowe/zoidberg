@@ -95,7 +95,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/dbus",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
@@ -114,7 +114,7 @@ dependencies({
 					"zoi:@main/gnome/gtk3:dev",
 					"zoi:@main/graphicsmagick:dev",
 					"zoi:@main/kde/qt5/base:dev",
-					"zoi:@main/kde/qt5-x11extras:dev",
+					"zoi:@main/kde/qt5/x11extras:dev",
 					-- the test of the typelib
 					"zoi:@main/python/pygobject",
 				},
@@ -162,7 +162,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@core/xorg/libx11",
 					"zoi:@main/kde/qt5/base",
-					"zoi:@main/kde/qt5-x11extras",
+					"zoi:@main/kde/qt5/x11extras",
 					"zoi:@main/zbar",
 				},
 			},

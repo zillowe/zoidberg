@@ -1,0 +1,15 @@
+[Unit]
+Description=Set the performance state of an old NVIDIA card
+Documentation=file:///usr/share/doc/nouveau-dkms/README
+# Kernel command line: skips this for one boot, if the state freezes the card.
+ConditionKernelCommandLine=!nouveau_clocks=off
+ConditionPathExists=/etc/nouveau-clocks.conf
+After=display-manager.service sys-kernel-debug.mount
+
+[Service]
+Type=exec
+EnvironmentFile=/etc/nouveau-clocks.conf
+ExecStart=/usr/lib/nouveau-dkms/set-clocks
+
+[Install]
+WantedBy=graphical.target

@@ -133,7 +133,7 @@ dependencies({
 					"zoi:@main/gnome/gtk4:dev",
 					-- moc and the QtGui private headers.
 					"zoi:@main/kde/qt5/base:dev",
-					"zoi:@main/kde/qt5-x11extras:dev",
+					"zoi:@main/kde/qt5/x11extras:dev",
 					"zoi:@main/kde/qt6/base:dev",
 				},
 			},
@@ -180,7 +180,7 @@ dependencies({
 					"zoi:@core/glib2",
 					"zoi:@core/glibc",
 					"zoi:@main/kde/qt5/base",
-					"zoi:@main/kde/qt5-x11extras",
+					"zoi:@main/kde/qt5/x11extras",
 					"zoi:@main/libportal",
 				},
 			},

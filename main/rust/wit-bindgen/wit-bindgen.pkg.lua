@@ -8,7 +8,7 @@ local sha256 = "73019b25e1e503bc21f4f83e0a456b77e60530931f5db8f1337bb96e38f008a7
 
 -- The language binding generator for WebAssembly interface types (WIT):
 -- it writes C, C++, Rust, Go, C#, MoonBit, D and Markdown bindings for
--- WIT worlds. @main/wasi-libc's maintainers regenerate its wasip2
+-- WIT worlds. @main/wasi/libc's maintainers regenerate its wasip2
 -- bindings with it. Built as Arch Linux builds it: the locked
 -- dependencies and the default generators. Upstream's tests compile the
 -- generated code for WebAssembly targets with toolchains Zoidberg does not

@@ -1,0 +1,13 @@
+name: parlex-sandbox
+description: Making programs start in their sandbox...
+platforms: ["linux"]
+trigger:
+  dirs:
+    - "${usrroot}/usr/bin"
+  operation: ["install", "upgrade", "remove"]
+action:
+  when: PostTransaction
+  exec: |
+    if [ -x /usr/lib/parlex/sandbox-links ]; then
+      /usr/lib/parlex/sandbox-links
+    fi

@@ -1,0 +1,40 @@
+#!/usr/bin/nft -f
+# Only programs started for it reach other computers
+# (@main/parlex/hardening:outgoing): those of the allow-internet group, which
+# is the proxy that `proxify` sends a program through. A table of its own, so
+# it works next to firewalld or ufw. Your own exceptions go in
+# /etc/parlex/outgoing.d/*.nft, one rule a line, for example:
+#   tcp dport 22 accept
+
+table inet parlex_outgoing
+delete table inet parlex_outgoing
+table inet parlex_outgoing {
+	chain output {
+		type filter hook output priority filter + 10; policy drop;
+
+		oifname "lo" accept
+		ct state { established, related } accept
+
+		# Virtual machines and containers on this computer.
+		oifname "virbr*" accept
+		oifname "podman*" accept
+		oifname "docker*" accept
+
+		# What the network itself needs. IPv6 does not work without ICMP.
+		meta l4proto { icmp, ipv6-icmp, igmp } accept
+		udp sport 68 udp dport 67 accept comment "DHCP"
+		udp sport 546 udp dport 547 accept comment "DHCPv6"
+		meta l4proto { tcp, udp } th dport { 53, 853 } accept comment "DNS"
+		udp dport 123 accept comment "NTP"
+		tcp dport 4460 accept comment "keys for NTS, authenticated time"
+
+		meta skgid "allow-internet" accept
+
+		include "/etc/parlex/outgoing.d/*.nft"
+
+		limit rate 10/minute burst 20 packets log prefix "parlex-outgoing blocked: " flags skuid
+		# Refused, not dropped: programs fail at once.
+		meta l4proto tcp reject with tcp reset
+		reject with icmpx type admin-prohibited
+	}
+}

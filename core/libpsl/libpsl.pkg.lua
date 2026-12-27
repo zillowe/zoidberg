@@ -60,7 +60,7 @@ dependencies({
 			source = {
 				required = {
 					-- The manual page (xsltproc and the DocBook stylesheets).
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					-- The API reference.
 					"zoi:@core/gtk-doc",

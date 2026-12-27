@@ -90,7 +90,7 @@ dependencies({
 					-- Qt 5's mkspecs link everything that uses X11 with -lXext.
 					"zoi:@core/xorg/libxext:dev",
 					"zoi:@main/kde/qt5/base:dev",
-					"zoi:@main/kde/qt5-declarative:dev",
+					"zoi:@main/kde/qt5/declarative:dev",
 					"zoi:@main/libglvnd",
 					"zoi:@main/mesa",
 				},
@@ -107,14 +107,14 @@ dependencies({
 					"zoi:@core/wayland",
 					"zoi:@core/xorg/libxcomposite",
 					"zoi:@main/kde/qt5/base",
-					"zoi:@main/kde/qt5-declarative",
+					"zoi:@main/kde/qt5/declarative",
 					"zoi:@main/libglvnd",
 				},
 			},
 			dev = {
 				required = {
 					"zoi:@main/kde/qt5/base:dev",
-					"zoi:@main/kde/qt5-declarative:dev",
+					"zoi:@main/kde/qt5/declarative:dev",
 					"zoi:@main/kde/qt5-wayland",
 				},
 			},

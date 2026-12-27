@@ -70,7 +70,7 @@ dependencies({
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-declarative:dev",
 					"zoi:@main/kde/qt6-quick3d:dev",
-					"zoi:@main/kde/qt6-shadertools:dev",
+					"zoi:@main/kde/qt6/shadertools:dev",
 				},
 			},
 		},
@@ -82,7 +82,7 @@ dependencies({
 			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/qt6-declarative",
 			"zoi:@main/kde/qt6-quick3d",
-			"zoi:@main/kde/qt6-shadertools",
+			"zoi:@main/kde/qt6/shadertools",
 		},
 	},
 })

@@ -127,7 +127,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@core/vulkan-headers",
 					"zoi:@main/kde/qt5/base:dev",
-					"zoi:@main/kde/qt5-declarative:dev",
+					"zoi:@main/kde/qt5/declarative:dev",
 				},
 			},
 		},
@@ -143,7 +143,7 @@ dependencies({
 					"zoi:@main/kde/qt5/base",
 				},
 				optional = {
-					"zoi:@main/kde/qt5-declarative: for qdistancefieldgenerator",
+					"zoi:@main/kde/qt5/declarative: for qdistancefieldgenerator",
 				},
 			},
 			dev = {

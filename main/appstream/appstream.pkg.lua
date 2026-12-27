@@ -113,7 +113,7 @@ dependencies({
 					"zoi:@core/curl",
 					-- The manual pages (xsltproc and the DocBook stylesheets).
 					"zoi:@core/docbook/xml",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/fontconfig",
 					"zoi:@core/freetype2",
 					"zoi:@core/gcc",

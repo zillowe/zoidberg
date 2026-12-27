@@ -27,7 +27,7 @@ local data_files = {
 -- Simplified/Traditional conversion (OpenCC, @main/opencc), the Qt 6
 -- Pinyin dictionary manager (with its built-in browser on Qt WebEngine,
 -- for importing Sogou dictionaries) and custom phrase editor (on
--- @main/fcitx5-qt), and the scel2org5 tool. Upstream's tests run in
+-- @main/fcitx5/qt), and the scel2org5 tool. Upstream's tests run in
 -- test(), as Arch Linux's check() runs them.
 -- Split (Arch Linux ships one package):
 --   main: the addons, their data, icons and the tool
@@ -111,7 +111,7 @@ dependencies({
 					"zoi:@main/boost:dev",
 					"zoi:@main/fcitx5:dev",
 					"zoi:@main/fcitx5/lua:dev",
-					"zoi:@main/fcitx5-qt:dev",
+					"zoi:@main/fcitx5/qt:dev",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-webengine:dev",
@@ -144,7 +144,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@main/fcitx5",
 					"zoi:@main/fcitx5-chinese-addons",
-					"zoi:@main/fcitx5-qt",
+					"zoi:@main/fcitx5/qt",
 					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6-webengine",
 					"zoi:@main/libime",

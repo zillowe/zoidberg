@@ -100,7 +100,7 @@ dependencies({
 				required = {
 					"zoi:@core/autoconf",
 					"zoi:@core/automake",
-					"zoi:@core/docbook-xsl",
+					"zoi:@core/docbook/xsl",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
 					"zoi:@core/intltool",
