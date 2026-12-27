@@ -21,7 +21,7 @@ local licenses = {
 }
 
 -- KMouth, KDE's speech synthesizer front end for people who cannot speak (Qt
--- TextToSpeech, so speech-dispatcher or Flite through @main/kde/qt6-speech), as
+-- TextToSpeech, so speech-dispatcher or Flite through @main/kde/qt6/speech), as
 -- Arch Linux builds it. Upstream's tests are not built: Arch Linux builds
 -- without them; test() checks the staged files.
 
@@ -94,7 +94,7 @@ dependencies({
 					"zoi:@main/kde/kwidgetsaddons:dev",
 					"zoi:@main/kde/kxmlgui:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-speech:dev",
+					"zoi:@main/kde/qt6/speech:dev",
 					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
@@ -113,7 +113,7 @@ dependencies({
 			"zoi:@main/kde/kwidgetsaddons",
 			"zoi:@main/kde/kxmlgui",
 			"zoi:@main/kde/qt6/base",
-			"zoi:@main/kde/qt6-speech",
+			"zoi:@main/kde/qt6/speech",
 		},
 	},
 })

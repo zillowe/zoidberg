@@ -18,8 +18,8 @@ local sha512 =
 --   flite: the Flite engine (with its CMake package)
 
 metadata({
-	name = "qt6-speech",
-	repo = "main/kde",
+	name = "speech",
+	repo = "main/kde/qt6",
 	version = version,
 	revision = "2",
 	debug = { sub_package = true },
@@ -50,6 +50,7 @@ metadata({
 		dev = {},
 		flite = {},
 	},
+	replaces = { "@main/kde/qt6-speech<=6.12.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -112,7 +113,7 @@ dependencies({
 				},
 				optional = {
 					"zoi:@core/speech-dispatcher: speech-dispatcher TTS engine",
-					"zoi:@main/kde/qt6-speech:flite: Flite TTS engine",
+					"zoi:@main/kde/qt6/speech:flite: Flite TTS engine",
 					"zoi:@main/kde/qt6/declarative: QML bindings",
 				},
 			},
@@ -120,7 +121,7 @@ dependencies({
 				required = {
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/multimedia:dev",
-					"zoi:@main/kde/qt6-speech",
+					"zoi:@main/kde/qt6/speech",
 				},
 			},
 			flite = {
@@ -131,7 +132,7 @@ dependencies({
 					"zoi:@main/flite",
 					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6/multimedia",
-					"zoi:@main/kde/qt6-speech",
+					"zoi:@main/kde/qt6/speech",
 				},
 			},
 		},

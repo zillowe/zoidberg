@@ -217,15 +217,23 @@ for _, e in ipairs(externals) do
 end
 
 -- Also the build ID (--with-extra-buildid), which Help > About shows.
-local revision = "2"
+local revision = "3"
 
 metadata({
 	name = "libreoffice",
 	repo = "main",
 	version = version,
 	revision = revision,
+	-- No link-time optimisation: the link needs more memory than CI has.
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "LibreOffice office suite: word processor, spreadsheet, presentations, drawing, math and databases",
+	title = "LibreOffice",
+	long_description = "An office suite with a word processor (Writer), spreadsheets (Calc), presentations (Impress), drawings (Draw), databases (Base) and formulas (Math). It opens and saves Microsoft Office files.",
+	categories = { "office" },
 	website = "https://www.libreoffice.org/",
 	git = "https://git.libreoffice.org/core",
 	license = "MPL-2.0 AND LGPL-3.0-or-later",

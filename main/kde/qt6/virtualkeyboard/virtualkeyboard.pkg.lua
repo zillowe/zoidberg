@@ -17,8 +17,8 @@ local sha512 =
 --         metatypes and module descriptions
 
 metadata({
-	name = "qt6-virtualkeyboard",
-	repo = "main/kde",
+	name = "virtualkeyboard",
+	repo = "main/kde/qt6",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -50,6 +50,7 @@ metadata({
 		},
 		dev = {},
 	},
+	replaces = { "@main/kde/qt6-virtualkeyboard<=6.12.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -113,7 +114,7 @@ dependencies({
 				required = {
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
-					"zoi:@main/kde/qt6-virtualkeyboard",
+					"zoi:@main/kde/qt6/virtualkeyboard",
 				},
 			},
 		},

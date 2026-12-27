@@ -29,7 +29,7 @@ local signing_keys = {
 
 metadata({
 	name = "gst-editing-services",
-	repo = "main",
+	repo = "main/gstreamer",
 	version = version,
 	revision = "2",
 	debug = { sub_package = true },
@@ -56,6 +56,7 @@ metadata({
 		main = { "libges-1.0.so" },
 		dev = {},
 	},
+	replaces = { "@main/gst-editing-services<=1.28.10" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -143,7 +144,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/gst-editing-services",
+					"zoi:@main/gstreamer/gst-editing-services",
 					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 				},
