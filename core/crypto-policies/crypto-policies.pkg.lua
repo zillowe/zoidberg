@@ -24,10 +24,11 @@ local sha512 =
 --
 -- All but bind and jdk-openjdk use their own defaults when the files are
 -- not there, and do not depend on this package. Those two refuse to start
--- without the file, so they depend on crypto-policies:main, which depends
--- on nothing. Not wired: libreswan (its own configuration names what each
--- VPN needs), GnuPG (Fedora does not either), and Python's ssl, which has a
--- cipher list of its own but follows the rest of OpenSSL's policy.
+-- without the file, so they depend on crypto-policies:main, which needs
+-- only a shell and coreutils, for its hook. Not wired: libreswan (its own
+-- configuration names what each VPN needs), GnuPG (Fedora does not either),
+-- and Python's ssl, which has a cipher list of its own but follows the rest
+-- of OpenSSL's policy.
 --
 --   main:    the policies, ready-made for each program
 --   scripts: update-crypto-policies, which needs Python
@@ -51,7 +52,7 @@ metadata({
 	name = "crypto-policies",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "System-wide policy for the cryptography programs use",
 	website = "https://gitlab.com/redhat-crypto/fedora-crypto-policies",
 	git = "https://gitlab.com/redhat-crypto/fedora-crypto-policies",
@@ -131,7 +132,14 @@ dependencies({
 	},
 	runtime = {
 		sub_packages = {
-			main = {},
+			main = {
+				required = {
+					-- What the hook below runs: without them installed first,
+					-- it is skipped in a new root and no policy is linked.
+					"zoi:@core/bash",
+					"zoi:@core/coreutils",
+				},
+			},
 			scripts = {
 				required = {
 					"zoi:@core/bash",
