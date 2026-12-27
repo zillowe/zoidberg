@@ -128,6 +128,8 @@ dependencies({
 					"zoi:@main/gnome/gcr-4:dev",
 					"zoi:@main/gnome/gjs",
 					"zoi:@main/gnome/gjs:dev",
+					-- The gnome-extensions tool packs archives with it.
+					"zoi:@main/gnome/gnome-autoar:dev",
 					"zoi:@main/gnome/gnome-desktop:dev",
 					"zoi:@main/gnome/gtk4:dev",
 					"zoi:@main/gnome/mutter:dev",
