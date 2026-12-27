@@ -164,7 +164,7 @@ dependencies({
 					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/jdk-openjdk",
-					"zoi:@main/kde/qt6-5compat:dev",
+					"zoi:@main/kde/qt6/5compat:dev",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/lapack",
 					"zoi:@main/lapack:cblas",

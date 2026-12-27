@@ -107,7 +107,7 @@ dependencies({
 					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6/shadertools:dev",
 					"zoi:@main/kde/qt6/svg:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},

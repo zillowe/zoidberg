@@ -111,7 +111,7 @@ dependencies({
 					"zoi:@main/kde/kitemmodels:dev",
 					"zoi:@main/kde/kwindowsystem:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},

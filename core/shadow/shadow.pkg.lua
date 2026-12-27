@@ -8,7 +8,7 @@ metadata({
 	name = "shadow",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Password and account management tool suite with support for shadow files and PAM",
 	website = "https://github.com/shadow-maint/shadow",
@@ -88,6 +88,9 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/itstool",
 					"zoi:@core/libcap",
+					"zoi:@core/libselinux",
+					"zoi:@core/libsemanage",
+					"zoi:@core/libsemanage:dev",
 					"zoi:@core/libtool",
 					"zoi:@core/libxcrypt",
 					"zoi:@core/libxslt",
@@ -108,6 +111,8 @@ dependencies({
 			"zoi:@core/glibc",
 			-- setcap, for the install hooks below
 			"zoi:@core/libcap",
+			"zoi:@core/libselinux",
+			"zoi:@core/libsemanage",
 			"zoi:@core/libxcrypt",
 			"zoi:@core/pam",
 		},
@@ -178,7 +183,7 @@ function build()
 			--without-bcrypt \
 			--without-libbsd \
 			--without-nscd \
-			--without-selinux \
+			--with-selinux \
 			--without-su
 
 		sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool

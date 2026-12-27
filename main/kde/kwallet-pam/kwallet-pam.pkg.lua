@@ -86,7 +86,7 @@ dependencies({
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kwallet:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},

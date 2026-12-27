@@ -187,7 +187,7 @@ dependencies({
 					"zoi:@main/vlc:dev",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/svg:dev",
-					"zoi:@main/kde/qt6-wayland:dev",
+					"zoi:@main/kde/qt6/wayland:dev",
 				},
 			},
 		},
@@ -237,7 +237,7 @@ dependencies({
 					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6/svg",
 					-- the Qt platform plugin under Wayland (as Fedora)
-					"zoi:@main/kde/qt6-wayland",
+					"zoi:@main/kde/qt6/wayland",
 				},
 				optional = {
 					"zoi:@core/jack2: the JACK input client (or @main/pipewire:jack-client)",

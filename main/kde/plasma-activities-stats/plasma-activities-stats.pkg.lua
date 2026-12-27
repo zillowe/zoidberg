@@ -109,7 +109,7 @@ dependencies({
 					"zoi:@main/kde/kcoreaddons:dev",
 					"zoi:@main/kde/plasma-activities:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},

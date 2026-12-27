@@ -146,7 +146,7 @@ dependencies({
 					"zoi:@main/kde/qt6-multimedia:dev",
 					"zoi:@main/kde/qt6-speech:dev",
 					"zoi:@main/kde/qt6/svg:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/kde/threadweaver:dev",
 					"zoi:@main/libspectre:dev",
 					"zoi:@main/poppler:dev",

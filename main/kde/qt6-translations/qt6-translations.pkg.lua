@@ -9,7 +9,7 @@ local sha512 =
 	"e2e9761c02da67a722d577b947c1b5a09f923b4493e4c58d5a6a230ea0df39d556d3af3bcf84512a2b529ff4b7aaead181cadf98172296430647ccdd86a42c42"
 
 -- As Arch Linux builds it: the .qm translations of Qt's own strings,
--- compiled with lrelease (@main/kde/qt6-tools), in /usr/share/qt6/translations.
+-- compiled with lrelease (@main/kde/qt6/tools), in /usr/share/qt6/translations.
 
 metadata({
 	name = "qt6-translations",
@@ -59,7 +59,7 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},

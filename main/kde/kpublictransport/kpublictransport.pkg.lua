@@ -118,7 +118,7 @@ dependencies({
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-location:dev",
-					"zoi:@main/kde/qt6-positioning:dev",
+					"zoi:@main/kde/qt6/positioning:dev",
 					"zoi:@main/protobuf",
 					"zoi:@main/protobuf:dev",
 				},
@@ -142,7 +142,7 @@ dependencies({
 				optional = {
 					"zoi:@main/kde/kirigami-addons: QML bindings",
 					"zoi:@main/kde/kitemmodels: QML bindings",
-					"zoi:@main/kde/qt6-positioning: QML bindings",
+					"zoi:@main/kde/qt6/positioning: QML bindings",
 				},
 			},
 			dev = {

@@ -97,7 +97,7 @@ dependencies({
 					"zoi:@main/kde/mailcommon:dev",
 					"zoi:@main/kde/mailimporter:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},

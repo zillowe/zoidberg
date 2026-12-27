@@ -101,7 +101,7 @@ dependencies({
 					"zoi:@main/kde/kxmlgui:dev",
 					"zoi:@main/kde/polkit-qt6:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},

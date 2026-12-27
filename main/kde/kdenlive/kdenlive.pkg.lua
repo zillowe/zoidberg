@@ -151,7 +151,7 @@ dependencies({
 					"zoi:@main/kde/qt6-multimedia:dev",
 					"zoi:@main/kde/qt6/networkauth:dev",
 					"zoi:@main/kde/qt6/svg:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/kde/solid:dev",
 					"zoi:@main/mlt:dev",
 					"zoi:@main/opentimelineio:dev",

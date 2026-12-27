@@ -88,7 +88,7 @@ dependencies({
 					"zoi:@main/kde/kcolorpicker:dev",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/svg:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},

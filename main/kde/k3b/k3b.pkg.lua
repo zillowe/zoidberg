@@ -132,7 +132,7 @@ dependencies({
 					"zoi:@main/kde/kxmlgui:dev",
 					"zoi:@main/kde/libkcddb:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/kde/qt6-webengine:dev",
 					"zoi:@main/kde/solid:dev",
 					"zoi:@main/libmad:dev",

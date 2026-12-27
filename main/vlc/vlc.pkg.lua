@@ -462,7 +462,7 @@ dependencies({
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/svg:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/libcaca:dev",
 					"zoi:@main/libcddb:dev",
 					"zoi:@main/libdc1394:dev",

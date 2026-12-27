@@ -171,7 +171,7 @@ dependencies({
 					"zoi:@main/kde/qgpgme:dev",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/kde/qt6-webengine:dev",
 					"zoi:@main/kde/syntax-highlighting:dev",
 				},

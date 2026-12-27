@@ -95,7 +95,7 @@ dependencies({
 					"zoi:@main/kde/libkdcraw:dev",
 					"zoi:@main/kde/libkexiv2:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},

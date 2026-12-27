@@ -108,7 +108,7 @@ dependencies({
 					"zoi:@main/kde/libksieve:dev",
 					"zoi:@main/kde/pimcommon:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/kde/qtkeychain-qt6:dev",
 				},
 			},

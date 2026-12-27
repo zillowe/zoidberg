@@ -133,7 +133,7 @@ dependencies({
 					"zoi:@main/kde/qt6/connectivity:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-multimedia:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/kde/solid:dev",
 					"zoi:@main/libei",
 					"zoi:@main/libevdev",
@@ -184,7 +184,7 @@ dependencies({
 		},
 		optional = {
 			"zoi:@main/sshfs: the remote file system browser",
-			"zoi:@main/kde/qt6-tools: some run command plugin actions",
+			"zoi:@main/kde/qt6/tools: some run command plugin actions",
 		},
 	},
 })

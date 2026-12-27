@@ -128,7 +128,7 @@ metadata({
 	name = "jdk-openjdk",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	description = "OpenJDK Java " .. major .. " development kit and runtime",
 	website = "https://openjdk.org/",
 	git = "https://github.com/openjdk/jdk" .. major .. "u",
@@ -278,11 +278,18 @@ dependencies({
 			},
 		},
 	},
+	test = {
+		required = {
+			-- java.security includes it.
+			"zoi:@core/crypto-policies:main",
+		},
+	},
 	runtime = {
 		sub_packages = {
 			main = {
 				required = {
 					"zoi:@core/ca-certificates",
+					"zoi:@core/crypto-policies:main",
 					"zoi:@core/freetype2",
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
@@ -439,6 +446,15 @@ local stage_script = [[
 		# The configuration in /etc, linked back (as Arch).
 		cp -r "$j/conf" "$ROOT$ETC"
 		ln -s "$ETC" "$d/conf"
+		# As Fedora, the system-wide policy (core/crypto-policies). Java
+		# does not start when an included file is missing, hence the
+		# dependency on crypto-policies:main.
+		cat >> "$ROOT$ETC/security/java.security" <<'EOF'
+
+# The system-wide cryptographic policy, see update-crypto-policies(8). It
+# replaces the disabled algorithms set above; write your own below it.
+include /etc/crypto-policies/back-ends/java.config
+EOF
 		# The trust store from ca-certificates (as Arch).
 		rm -f "$d/lib/security/cacerts"
 		ln -s /etc/ssl/certs/java/cacerts "$d/lib/security/cacerts"
@@ -520,7 +536,9 @@ function test(args)
 	if sub == "main" then
 		-- The staged runtime: its version, a class compiled with the build's
 		-- javac run headless (HTTP client, regular expressions, a
-		-- SHA-256 digest), keytool, and the configuration link.
+		-- SHA-256 digest, the system-wide policy, which does not name
+		-- TLS_RSA_* as Java's own list does), keytool, and the
+		-- configuration link.
 		sh.run(
 			[[
 			d="$ROOT$JVM"
@@ -534,6 +552,8 @@ public class Hello {
         byte[] h = MessageDigest.getInstance("SHA-256").digest("abc".getBytes("UTF-8"));
         String s = HexFormat.of().formatHex(h);
         if (!s.startsWith("ba7816bf")) throw new AssertionError(s);
+        String off = java.security.Security.getProperty("jdk.tls.disabledAlgorithms");
+        if (!off.contains("TLSv1.1") || off.contains("TLS_RSA_")) throw new AssertionError(off);
         if (!"office-25".matches("[a-z]+-\\d+")) throw new AssertionError();
         System.out.println("ok " + Runtime.version().feature());
     }

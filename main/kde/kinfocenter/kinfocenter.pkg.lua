@@ -113,7 +113,7 @@ dependencies({
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6-graphs:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/kde/solid:dev",
 					"zoi:@main/kde/systemsettings",
 					"zoi:@main/libdisplay-info",

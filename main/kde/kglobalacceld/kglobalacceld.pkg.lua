@@ -108,7 +108,7 @@ dependencies({
 					"zoi:@main/kde/kjobwidgets:dev",
 					"zoi:@main/kde/kservice:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},

@@ -145,7 +145,7 @@ dependencies({
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6-multimedia:dev",
 					"zoi:@main/kde/qt6-speech:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/kde/qtkeychain-qt6:dev",
 					"zoi:@main/kde/sonnet:dev",
 					"zoi:@main/kde/syntax-highlighting:dev",

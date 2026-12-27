@@ -156,7 +156,7 @@ dependencies({
 					"zoi:@main/kde/qt6/declarative:dev",
 					-- qsb, which compiles the Qt 6 elements' shaders
 					"zoi:@main/kde/qt6/shadertools:dev",
-					"zoi:@main/kde/qt6-wayland:dev",
+					"zoi:@main/kde/qt6/wayland:dev",
 					"zoi:@main/taglib:dev",
 					"zoi:@main/wavpack:dev",
 				},
@@ -250,7 +250,7 @@ dependencies({
 					"zoi:@main/gstreamer",
 					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6/declarative",
-					"zoi:@main/kde/qt6-wayland",
+					"zoi:@main/kde/qt6/wayland",
 					"zoi:@main/libglvnd",
 				},
 			},

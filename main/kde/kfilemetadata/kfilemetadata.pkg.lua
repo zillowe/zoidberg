@@ -104,7 +104,7 @@ dependencies({
 					"zoi:@main/kde/kdegraphics-mobipocket:dev",
 					"zoi:@main/kde/ki18n:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/libappimage:dev",
 					"zoi:@main/poppler:dev",
 					"zoi:@main/poppler:qt6",

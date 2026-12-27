@@ -102,7 +102,7 @@ dependencies({
 					"zoi:@main/kde/libksysguard:dev",
 					"zoi:@main/kde/networkmanager-qt:dev",
 					"zoi:@main/kde/qt6/base:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/kde/solid:dev",
 				},
 			},

@@ -126,7 +126,7 @@ dependencies({
 					"zoi:@main/kde/qt6/declarative:dev",
 					"zoi:@main/kde/qt6/imageformats",
 					"zoi:@main/kde/qt6-multimedia:dev",
-					"zoi:@main/kde/qt6-tools:dev",
+					"zoi:@main/kde/qt6/tools:dev",
 					"zoi:@main/tesseract:dev",
 				},
 			},
