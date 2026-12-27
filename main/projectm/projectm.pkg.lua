@@ -22,7 +22,7 @@ metadata({
 	name = "projectm",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Music visualizer which uses 3D accelerated iterative image based rendering",
 	long_description = "Draws moving pictures that follow the music, and plays the presets of Milkdrop. Its PulseAudio program listens to whatever the computer plays.",
@@ -156,6 +156,12 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
+		-- The programs are linked with libtool's -static, which, with only
+		-- the shared library built, leaves the build directory in their run
+		-- path.
+		sh.run([[sed -i -E 's/^(projectM\w*_LDFLAGS = )-static/\1/' "$SRC"/src/projectM-{sdl,test,pulseaudio}/Makefile.in]], {
+			SRC = src,
+		})
 		autotools.configure(src, {
 			"--disable-static",
 			"--enable-gles",
@@ -221,6 +227,12 @@ function test(args)
 			pkg-config --exists --print-errors --with-path="$ROOT/usr/lib/pkgconfig" libprojectM
 		]],
 	}
-	sh.run(checks[sub], {})
+	sh.run(checks[sub] .. [[
+
+		for b in "$ROOT"/usr/bin/*; do
+			[ -e "$b" ] || continue
+			if readelf -d "$b" | grep -E 'R(UN)?PATH.*zoi-build'; then exit 1; fi
+		done
+	]], {})
 	return true
 end
