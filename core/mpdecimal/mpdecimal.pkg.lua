@@ -8,7 +8,7 @@ metadata({
 	name = "mpdecimal",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Package for correctly-rounded arbitrary precision decimal floating point arithmetic",
 	website = "https://www.bytereef.org/mpdecimal/index.html",
