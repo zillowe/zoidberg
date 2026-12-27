@@ -31,23 +31,6 @@ local sha512 =
 -- dev (headers, .so link, pkg-config file and GIR; Arch keeps them in
 -- flatpak) and docs [flatpak-docs].
 
--- First build: while true, the build goes without @main/malcontent (no
--- parental controls checks, -Dmalcontent=disabled): malcontent's user
--- interface (its application list) builds against this package, a cycle
--- among packages never published before.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = false
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "flatpak",
 	repo = "main",
@@ -149,7 +132,7 @@ dependencies({
 					-- variant-schema-compiler.
 					"zoi:@main/python/pyparsing",
 					"zoi:@main/xdg-dbus-proxy",
-					full_build_only("zoi:@main/malcontent:dev"),
+					"zoi:@main/malcontent:dev",
 				},
 			},
 		},
@@ -188,7 +171,7 @@ dependencies({
 					"zoi:@main/xdg-dbus-proxy",
 					"zoi:@main/xdg-desktop-portal",
 					"zoi:@main/xdg-utils",
-					full_build_only("zoi:@main/malcontent:libmalcontent"),
+					"zoi:@main/malcontent:libmalcontent",
 				},
 			},
 			dev = {
@@ -200,7 +183,7 @@ dependencies({
 					"zoi:@core/json-glib:dev",
 					"zoi:@core/xorg/libxau:dev",
 					"zoi:@main/dconf:dev",
-					full_build_only("zoi:@main/malcontent:dev"),
+					"zoi:@main/malcontent:dev",
 				},
 			},
 			docs = {},
@@ -230,7 +213,7 @@ function build()
 			"-Dsystem_bubblewrap=bwrap",
 			"-Dsystem_dbus_proxy=xdg-dbus-proxy",
 			"-Ddconf=enabled",
-			first_build and "-Dmalcontent=disabled" or "-Dmalcontent=enabled",
+			"-Dmalcontent=enabled",
 			"-Dsystemd=enabled",
 			"-Dsystem_helper=enabled",
 			"-Dwayland_security_context=enabled",

@@ -10,21 +10,6 @@ local sha256 =
 -- installed with installer, and upstream's tests (with pytest, which
 -- depends on this module: a test dependency only).
 
--- First build: while true, the build goes without pytest (it needs this
--- module, and neither was published before): test() skips upstream's
--- tests and only parses a file. The dependencies only the full build has
--- are wrapped in full_build_only(...), last in their lists. Set false
--- after the first publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "iniconfig",
 	repo = "core/python",
@@ -83,12 +68,11 @@ dependencies({
 			"zoi:@core/python",
 		},
 	},
-	-- (The whole group: an empty list would not be a list.)
-	test = full_build_only({
+	test = {
 		required = {
 			"zoi:@core/python/pytest",
 		},
-	}),
+	},
 })
 
 local src = "iniconfig-" .. version
@@ -108,23 +92,19 @@ c = iniconfig.IniConfig('x.ini', data='[zoi]\nname = parlex\n')
 assert c['zoi']['name'] == 'parlex']==]
 
 function test()
-	-- Upstream's tests against the staged package (not on the first build,
-	-- see first_build); then it parses a file.
+	-- Upstream's tests against the staged package; then it parses a file.
 	sh.run(
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		if [ "$FIRST_BUILD" = 0 ]; then
-			cd "$SRC"
-			PYTHONPATH="$site" python3 -m pytest -p no:cacheprovider testing
-			cd - >/dev/null
-		fi
+		cd "$SRC"
+		PYTHONPATH="$site" python3 -m pytest -p no:cacheprovider testing
+		cd - >/dev/null
 		PYTHONPATH="$site" python3 -c "$CHECK"
 	]=],
 		{
 			SRC = src,
 			VER = version,
 			CHECK = check,
-			FIRST_BUILD = first_build and "1" or "0",
 		}
 	)
 	return true

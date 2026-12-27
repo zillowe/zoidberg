@@ -26,22 +26,6 @@ local signing_keys = {
 --   main: share/ECM and the manual pages
 --   docs: the HTML reference and the Qt Help file
 
--- First build: while true, the build goes without @main/kde/qt6/tools
--- (Qt is built with this package's modules, a cycle among packages never
--- published before): the docs sub-package has no Qt Help file
--- (-DBUILD_QTHELP_DOCS=OFF). The dependencies only the full build has are
--- wrapped in full_build_only(...), last in their lists. Set false after
--- the first publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "extra-cmake-modules",
 	repo = "main/kde",
@@ -113,7 +97,7 @@ dependencies({
 					"zoi:@core/python",
 					"zoi:@core/python/sphinx",
 					-- qhelpgenerator, for the Qt Help file
-					full_build_only("zoi:@main/kde/qt6/tools:dev"),
+					"zoi:@main/kde/qt6/tools:dev",
 				},
 			},
 		},
@@ -138,7 +122,7 @@ function build()
 		cmake.configure(src, "build", {
 			"-DBUILD_HTML_DOCS=ON",
 			"-DBUILD_MAN_DOCS=ON",
-			first_build and "-DBUILD_QTHELP_DOCS=OFF" or "-DBUILD_QTHELP_DOCS=ON",
+			"-DBUILD_QTHELP_DOCS=ON",
 			"-DBUILD_TESTING=OFF",
 		})
 		cmake.build("build")
@@ -187,14 +171,11 @@ EOF
 		]],
 		docs = [[
 			test -s "$ROOT/usr/share/doc/ECM/html/index.html"
-			# No Qt Help file on the first build (no qhelpgenerator).
-			if [ "$FIRST_BUILD" = 0 ]; then
-				test -s "$ROOT/usr/share/doc/ECM/ExtraCMakeModules.qch"
-			fi
+			test -s "$ROOT/usr/share/doc/ECM/ExtraCMakeModules.qch"
 		]],
 	}
 	if checks[sub] then
-		sh.run(checks[sub], { VER = version, FIRST_BUILD = first_build and "1" or "0" })
+		sh.run(checks[sub], { VER = version })
 	end
 	return true
 end

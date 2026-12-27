@@ -38,23 +38,6 @@ local series = version:match("^(%d+%.%d+)")
 -- tests run in test() as Arch Linux's check() runs them: the C tests, then
 -- the Python test suite through pyvips against the built library.
 
--- First build: while true, test() goes without @main/python/pyvips (and
--- pytest): the Python test suite is skipped, the C tests and the staged
--- tools' checks still run. pyvips builds against this package, a cycle
--- among packages never published before.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "libvips",
 	repo = "main",
@@ -281,15 +264,13 @@ dependencies({
 		},
 	},
 	-- The Python test suite. pyvips itself depends on libvips: it is only
-	-- installed for test(), from the published package (none before the
-	-- first build, see the top). (The whole group: an empty list would
-	-- not be a list.)
-	test = full_build_only({
+	-- installed for test(), from the published package.
+	test = {
 		required = {
 			"zoi:@core/python/pytest",
 			"zoi:@main/python/pyvips",
 		},
-	}),
+	},
 })
 
 local src = "vips-" .. version
@@ -367,11 +348,8 @@ function test(args)
 		-- tools.
 		main = [[
 			meson test -C build --print-errorlogs
-			# The pyvips suite needs pyvips (not on the first build).
-			if [ "$FIRST_BUILD" = 0 ]; then
-				LD_LIBRARY_PATH="$PWD/build/libvips" python3 -m pytest -p no:cacheprovider \
-					-k "not test_text" -sv --log-cli-level=WARNING "$SRC/test/test-suite"
-			fi
+			LD_LIBRARY_PATH="$PWD/build/libvips" python3 -m pytest -p no:cacheprovider \
+				-k "not test_text" -sv --log-cli-level=WARNING "$SRC/test/test-suite"
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			"$ROOT/usr/bin/vips" --version | grep -F "$VER"
 			"$ROOT/usr/bin/vips" black vips-test.png 64 48
@@ -412,7 +390,6 @@ function test(args)
 		SRC = src,
 		VER = version,
 		MODULES = modules,
-		FIRST_BUILD = first_build and "1" or "0",
 	})
 	return true
 end

@@ -23,21 +23,6 @@ local signing_keys = {
 -- libfabric and rdma-core, on valgrind itself), and this package on Open
 -- MPI's mpicc.
 
--- First build: while true, the build goes without @core/openmpi: no MPI
--- wrapper library (--without-mpicc; see the build cycle above). The
--- dependencies only the full build has are wrapped in full_build_only(...),
--- last in their lists. Set false after the first publish (history rewrite
--- second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "valgrind",
 	repo = "core",
@@ -123,7 +108,7 @@ dependencies({
 					-- mpicc, for the MPI wrapper library (libmpiwrap). openmpi
 					-- build-depends on valgrind:dev in turn (see the build
 					-- cycle at the top).
-					full_build_only("zoi:@core/openmpi:dev"),
+					"zoi:@core/openmpi:dev",
 				},
 			},
 		},
@@ -159,7 +144,7 @@ function build()
 			"--libexecdir=/usr/lib",
 			"--enable-only64bit",
 			"--enable-lto=yes",
-			first_build and "--without-mpicc" or "--with-mpicc=mpicc",
+			"--with-mpicc=mpicc",
 		})
 		autotools.make(src)
 	end)
@@ -187,9 +172,7 @@ function test(args)
 			# A program runs under it without errors (as Arch Linux checks).
 			"$SRC/vg-in-place" --error-exitcode=1 /bin/true
 			VALGRIND_LIB="$ROOT/usr/lib/valgrind" "$ROOT/usr/bin/valgrind" --version | grep -F "$VER"
-			if [ "$FIRST_BUILD" = 0 ]; then
-				test -e "$ROOT/usr/lib/valgrind/libmpiwrap-amd64-linux.so"
-			fi
+			test -e "$ROOT/usr/lib/valgrind/libmpiwrap-amd64-linux.so"
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/valgrind/valgrind.h"
@@ -200,7 +183,6 @@ function test(args)
 		sh.run(checks[sub], {
 			SRC = src,
 			VER = version,
-			FIRST_BUILD = first_build and "1" or "0",
 		})
 	end
 	return true

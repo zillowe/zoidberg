@@ -31,28 +31,6 @@ local sha512 =
 -- tests need a running session and display; as in Arch Linux they are not
 -- run, and test() checks the staged programs and dictionaries.
 
--- First build: while true, the build goes without @main/gnome/gtk3,
--- @main/gnome/gtk4 and @main/libdbusmenu: no GTK 3 or GTK 4 input method
--- modules (--disable-gtk3 --disable-gtk4: the gtk3 and gtk4 sub-packages
--- ship only the licence), no GTK 3 panel, emoji picker or extension
--- (--disable-ui), no appindicator (--disable-appindicator) and no XIM
--- server ibus-x11 (--disable-xim: without GTK 3 it would need GTK 2).
--- ibus-daemon, the tools, ibus-setup, ibus-wayland, the engines and
--- dictionaries are built as always. GTK needs this package through its
--- dependencies, a cycle among packages never published before.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = false
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "ibus",
 	repo = "main",
@@ -158,11 +136,9 @@ dependencies({
 					"zoi:@main/unicode-emoji",
 					-- the input method modules, the panel, XIM and the
 					-- appindicator
-					full_build_only(
-						"zoi:@main/gnome/gtk3:dev",
-						"zoi:@main/gnome/gtk4:dev",
-						"zoi:@main/libdbusmenu:dev"
-					),
+					"zoi:@main/gnome/gtk3:dev",
+					"zoi:@main/gnome/gtk4:dev",
+					"zoi:@main/libdbusmenu:dev",
 				},
 			},
 		},
@@ -189,11 +165,9 @@ dependencies({
 					"zoi:@main/libnotify",
 					"zoi:@main/pango",
 					"zoi:@main/python/pygobject",
-					full_build_only(
-						"zoi:@main/gnome/gtk3",
-						"zoi:@main/libdbusmenu",
-						"zoi:@main/libdbusmenu:gtk3"
-					),
+					"zoi:@main/gnome/gtk3",
+					"zoi:@main/libdbusmenu",
+					"zoi:@main/libdbusmenu:gtk3",
 				},
 			},
 			libibus = {
@@ -216,7 +190,7 @@ dependencies({
 					"zoi:@core/glib2",
 					"zoi:@core/glibc",
 					"zoi:@main/ibus",
-					full_build_only("zoi:@main/gnome/gtk3"),
+					"zoi:@main/gnome/gtk3",
 				},
 			},
 			gtk4 = {
@@ -224,7 +198,7 @@ dependencies({
 					"zoi:@core/glib2",
 					"zoi:@core/glibc",
 					"zoi:@main/ibus",
-					full_build_only("zoi:@main/gnome/gtk4"),
+					"zoi:@main/gnome/gtk4",
 				},
 			},
 			docs = {},
@@ -268,23 +242,19 @@ function build()
 			"--enable-wayland",
 			"--enable-gtk-doc",
 			"--disable-gtk2",
-			first_build and "--disable-gtk3" or "--enable-gtk3",
-			first_build and "--disable-gtk4" or "--enable-gtk4",
-			first_build and "--disable-xim" or "--enable-xim",
-			first_build and "--disable-appindicator" or "--enable-appindicator",
+			"--enable-gtk3",
+			"--enable-gtk4",
+			"--enable-xim",
+			"--enable-appindicator",
 			"--disable-memconf",
-			first_build and "--disable-ui" or "--enable-ui",
-			-- Its dialog needs GTK 3.
-			first_build and "--disable-emoji-dict" or "--enable-emoji-dict",
+			"--enable-ui",
+			"--enable-emoji-dict",
 			"--enable-unicode-dict",
 			"--enable-introspection",
 			"--enable-vala",
 			"--disable-python2",
 			"--with-python=python3",
 			"--with-ucd-dir=/usr/share/unicode/",
-			-- The ibus tool and a test use libX11 without XIM too, but only
-			-- XIM's check for it sets X11_LIBS.
-			first_build and "LIBS=-lX11" or nil,
 		})
 		autotools.as_needed(src)
 		autotools.make(src)
@@ -296,24 +266,20 @@ function package(args)
 
 	autotools.install(src)
 	sh.run([[find "$ROOT/usr/lib" -name '*.la' -delete]])
-	-- The first build has no GTK modules: main has none to remove, and
-	-- gtk3 and gtk4 keep nothing but the licence.
 	if sub == "main" then
 		files.remove(lib_files)
 		files.remove(dev_files)
-		if not first_build then
-			files.remove(gtk3_files)
-			files.remove(gtk4_files)
-		end
+		files.remove(gtk3_files)
+		files.remove(gtk4_files)
 		files.remove(docs_files)
 	elseif sub == "libibus" then
 		files.keep(lib_files)
 	elseif sub == "dev" then
 		files.keep(dev_files)
 	elseif sub == "gtk3" then
-		files.keep(first_build and {} or gtk3_files)
+		files.keep(gtk3_files)
 	elseif sub == "gtk4" then
-		files.keep(first_build and {} or gtk4_files)
+		files.keep(gtk4_files)
 	elseif sub == "docs" then
 		files.keep(docs_files)
 	end
@@ -329,13 +295,11 @@ function test(args)
 			"$ROOT/usr/bin/ibus-daemon" --version | grep -F "$VER"
 			"$ROOT/usr/bin/ibus" version | grep -F "$VER"
 			test -s "$ROOT/usr/share/ibus/dicts/unicode-names.dict"
-			if [ "$FIRST_BUILD" = 0 ]; then
-				test -x "$ROOT/usr/lib/ibus/ibus-ui-gtk3"
-				test -s "$ROOT/usr/share/ibus/dicts/emoji-en.dict"
-				test -x "$ROOT/usr/lib/ibus/ibus-extension-gtk3"
-				test -x "$ROOT/usr/lib/ibus/ibus-x11"
-				readelf -d "$ROOT/usr/lib/ibus/ibus-ui-gtk3" | grep -F 'libdbusmenu-gtk3.so'
-			fi
+			test -x "$ROOT/usr/lib/ibus/ibus-ui-gtk3"
+			test -s "$ROOT/usr/share/ibus/dicts/emoji-en.dict"
+			test -x "$ROOT/usr/lib/ibus/ibus-extension-gtk3"
+			test -x "$ROOT/usr/lib/ibus/ibus-x11"
+			readelf -d "$ROOT/usr/lib/ibus/ibus-ui-gtk3" | grep -F 'libdbusmenu-gtk3.so'
 			test -x "$ROOT/usr/lib/ibus/ibus-wayland"
 			test -f "$ROOT/usr/share/glib-2.0/schemas/org.freedesktop.ibus.gschema.xml"
 		]],
@@ -349,23 +313,17 @@ function test(args)
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion ibus-1.0)" = "$VER"
 			test -s "$ROOT/usr/share/gir-1.0/IBus-1.0.gir"
 		]],
-		-- The first build has no GTK modules.
 		gtk3 = [[
-			if [ "$FIRST_BUILD" = 0 ]; then
-				readelf -d "$ROOT"/usr/lib/gtk-3.0/3.0.0/immodules/im-ibus.so | grep -q 'libibus-1.0'
-			fi
+			readelf -d "$ROOT"/usr/lib/gtk-3.0/3.0.0/immodules/im-ibus.so | grep -q 'libibus-1.0'
 		]],
 		gtk4 = [[
-			if [ "$FIRST_BUILD" = 0 ]; then
-				readelf -d "$ROOT"/usr/lib/gtk-4.0/4.0.0/immodules/libim-ibus.so | grep -q 'libibus-1.0'
-			fi
+			readelf -d "$ROOT"/usr/lib/gtk-4.0/4.0.0/immodules/libim-ibus.so | grep -q 'libibus-1.0'
 		]],
 		docs = [[test -s "$ROOT/usr/share/gtk-doc/html/ibus/index.html"]],
 	}
 	sh.run(checks[sub], {
 		SRC = src,
 		VER = version,
-		FIRST_BUILD = first_build and "1" or "0",
 	})
 	return true
 end

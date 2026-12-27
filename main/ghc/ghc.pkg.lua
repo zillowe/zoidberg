@@ -28,16 +28,9 @@ local sha256 = "22862dae9706c1383a4a91a5c1e2e2b00deadea61faaeb84cd199b43177ecc5b
 -- 9.12) to build, and Hadrian, its build system, is itself a Haskell
 -- program. As for @core/go and @main/jdk-openjdk, builds use the previous
 -- build of this package (signed by the registry) as the bootstrap
--- compiler. For the first build only, when no Zoidberg GHC is installed,
--- upstream's official binary distribution of the same release is the
--- bootstrap compiler: its archive is a source of this recipe, pinned by
--- the sha256 upstream publishes in SHA256SUMS (the same digests as GHCup's
--- metadata), installed into its own directory under the build tree and
--- only used to run the build; nothing from it is shipped (GHC builds
--- itself in stages: the bootstrap compiler builds stage 1, which builds
--- the stage 2 compiler and every library installed here). The first
--- build goes without the registry's GHC dependency, so that it can resolve
--- without it: see first_build below.
+-- compiler. It only runs the build: GHC builds itself in stages (the
+-- bootstrap compiler builds stage 1, which builds the stage 2 compiler and
+-- every library installed here), so nothing from it is shipped.
 --
 -- Hadrian is built with upstream's hadrian/bootstrap/bootstrap.py, which
 -- needs no cabal-install: it builds Hadrian's Hackage dependencies with
@@ -64,48 +57,6 @@ local sha256 = "22862dae9706c1383a4a91a5c1e2e2b00deadea61faaeb84cd199b43177ecc5b
 -- compiles and runs programs with the staged compiler instead. The LLVM
 -- backend (-fllvm) works when @core/llvm is installed (optional), as in
 -- Arch Linux.
-
--- First build: while true, the build goes without the registry's GHC (a
--- --pure build installs optional build dependencies too, so it is left
--- out, not optional) and build() uses upstream's binary distribution. The
--- dependencies only the full build has are wrapped in full_build_only(...),
--- last in their lists. Set false after the first publish (history rewrite
--- second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
--- The bootstrap compiler used when no Zoidberg GHC is installed (see
--- above): upstream's Debian 12 builds (glibc 2.36, libgmp.so.10,
--- libtinfo.so.6), the oldest that need nothing ZoiOS lacks.
-local bootstrap = {
-	version = "9.12.5",
-	-- Upstream's SHA256SUMS for 9.12.5.
-	sha256 = {
-		amd64 = "27c5c60230e7328a569d5af72692a2563fd9a7e5b9073cb1c0e4e4cc339140ac",
-		arm64 = "523430103b41ff55511e93bca61b1bb4089a3beb468731ef6ff1fd2574e1e0d9",
-	},
-}
--- GHC's names for the architectures.
-local ghc_arch = { amd64 = "x86_64", arm64 = "aarch64" }
-
-local function bootstrap_source(arch)
-	local file = "ghc-" .. bootstrap.version .. "-" .. ghc_arch[arch] .. "-deb12-linux.tar.xz"
-	return {
-		url = "https://downloads.haskell.org/ghc/" .. bootstrap.version .. "/" .. file,
-		name = file,
-		sha256 = bootstrap.sha256[arch],
-		-- Unpacked apart from the sources; used only by build().
-		extract = "bootstrap-ghc",
-		platforms = { "linux-" .. arch },
-	}
-end
 
 -- Hadrian's Hackage dependencies, from upstream's
 -- hadrian/bootstrap/plan-bootstrap-9_12_4.json (the plan for a 9.12
@@ -139,8 +90,6 @@ local sources = {
 		sha512 = sha512,
 		sha256 = sha256,
 	},
-	bootstrap_source("amd64"),
-	bootstrap_source("arm64"),
 }
 for _, d in ipairs(hadrian_deps) do
 	local id = d[1] .. "-" .. d[2]
@@ -256,9 +205,8 @@ dependencies({
 					"zoi:@core/python/sphinx-rtd-theme",
 					"zoi:@core/xz",
 					-- The bootstrap compiler: the previous build of this
-					-- package (see the bootstrap note above; the first build
-					-- uses upstream's binary distribution instead).
-					full_build_only("zoi:@main/ghc"),
+					-- package (see the bootstrap note above).
+					"zoi:@main/ghc",
 				},
 			},
 		},
@@ -315,19 +263,8 @@ function build()
 			[[
 			export LC_ALL=C.UTF-8
 			top="$PWD"
-			# The bootstrap compiler: this package's previous build when
-			# installed, else upstream's binary distribution from the sources
-			# (first build only), installed into the build tree.
-			if [ -x /usr/bin/ghc ] && /usr/bin/ghc --numeric-version >/dev/null 2>&1; then
-				boot=/usr/bin/ghc
-				echo "bootstrap GHC: Zoidberg's ghc ($(/usr/bin/ghc --numeric-version))"
-			else
-				bindist="$(ls -d "$top"/bootstrap-ghc/ghc-*-linux | head -n1)"
-				test -x "$bindist/configure"
-				(cd "$bindist" && ./configure --prefix="$top/bootstrap-ghc-root" && make install)
-				boot="$top/bootstrap-ghc-root/bin/ghc"
-				echo "bootstrap GHC: upstream's binary distribution, first build only ($boot)"
-			fi
+			# The bootstrap compiler: this package's previous build.
+			boot=/usr/bin/ghc
 			"$boot" --version
 
 			# Hadrian, with upstream's bootstrap script and plan: its sources

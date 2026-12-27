@@ -16,22 +16,6 @@ local sha256 = "c6bc8b4252724665297f7cad0c55897285c673f9b8e6db3522ace833593fe0b1
 -- reference, so Doxygen is run on its configuration here. @core/harfbuzz
 -- links it (-Dgraphite2=enabled), as in Arch Linux.
 
--- First build: while true, the build goes without @main/graphviz
--- (graphviz needs this package through harfbuzz and pango, a cycle among
--- packages never published before): the API reference has no graphs
--- (Doxygen's HAVE_DOT = NO). The dependencies only the full build has are
--- wrapped in full_build_only(...), last in their lists. Set false after
--- the first publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "graphite",
 	repo = "main",
@@ -102,7 +86,7 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/patch",
 					"zoi:@core/python",
-					full_build_only("zoi:@main/graphviz"),
+					"zoi:@main/graphviz",
 				},
 			},
 		},
@@ -157,13 +141,9 @@ function build()
 			{
 				cat ../../doc/public.cfg
 				echo 'GENERATE_LATEX = NO'
-				# No graphs without dot (the first build).
-				if [ "$FIRST_BUILD" = 1 ]; then
-					echo 'HAVE_DOT = NO'
-				fi
 			} | doxygen -
 		]],
-			{ SRC = src, FIRST_BUILD = first_build and "1" or "0" }
+			{ SRC = src }
 		)
 	end)
 end
@@ -197,13 +177,9 @@ function test(args)
 			test -s "$d/api/html/index.html"
 			test -s "$d/manual.html"
 			test -s "$d/GTF.html"
-			# Graphviz's include graphs (and their legend); none on the
-			# first build.
-			if [ "$FIRST_BUILD" = 0 ]; then
-				find "$d/api/html" -name '*__incl.*' -o -name 'graph_legend*' | grep -q .
-			fi
-		]],
-			{ FIRST_BUILD = first_build and "1" or "0" }
+			# Graphviz's include graphs (and their legend).
+			find "$d/api/html" -name '*__incl.*' -o -name 'graph_legend*' | grep -q .
+		]]
 		)
 		return true
 	end

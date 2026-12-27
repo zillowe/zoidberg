@@ -14,24 +14,6 @@ local sha256 =
 -- decorator. pytest-xdist itself depends on pytest: no build cycle, it is
 -- only installed for test(), from the published package.
 
--- First build: while true, the build goes without pytest-xdist,
--- Hypothesis, Twisted, xmlschema and NumPy, and test() skips upstream's
--- test suite (some of its modules import them): they are built and
--- tested with pytest, a cycle among packages never published before. The
--- staged pytest still runs a passing and a failing test. The dependencies
--- only the full build has are wrapped in full_build_only(...), last in
--- their lists. Set false after the first publish (history rewrite second
--- pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "pytest",
 	repo = "core/python",
@@ -109,13 +91,11 @@ dependencies({
 			"zoi:@core/python/requests",
 			"zoi:@core/lsof",
 			"zoi:@main/python/argcomplete",
-			full_build_only(
-				"zoi:@core/python/hypothesis",
-				"zoi:@core/python/pytest-xdist",
-				"zoi:@core/python/twisted",
-				"zoi:@core/python/xmlschema",
-				"zoi:@main/python/numpy"
-			),
+			"zoi:@core/python/hypothesis",
+			"zoi:@core/python/pytest-xdist",
+			"zoi:@core/python/twisted",
+			"zoi:@core/python/xmlschema",
+			"zoi:@main/python/numpy",
 		},
 	},
 })
@@ -133,16 +113,13 @@ end
 
 function test()
 	-- Upstream's test suite (as Arch Linux runs it), against the staged
-	-- package (not on the first build, see first_build); then the staged
-	-- pytest runs a passing and a failing test.
+	-- package; then the staged pytest runs a passing and a failing test.
 	sh.run(
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		if [ "$FIRST_BUILD" = 0 ]; then
-			cd "$SRC"
-			PYTHONPATH="$site" python3 -m pytest -p no:cacheprovider testing
-			cd - >/dev/null
-		fi
+		cd "$SRC"
+		PYTHONPATH="$site" python3 -m pytest -p no:cacheprovider testing
+		cd - >/dev/null
 		w="$(mktemp -d "$PWD/pytest-test.XXXXXX")"
 		printf 'def test_ok():\n    assert 1 + 1 == 2\n\ndef test_bad():\n    assert 1 + 1 == 3\n' > "$w/test_x.py"
 		PYTHONPATH="$site" "$ROOT/usr/bin/pytest" --version | grep -qF "$VER"
@@ -152,7 +129,7 @@ function test()
 		grep -q '1 failed, 1 passed' "$w/out"
 		rm -rf "$w"
 	]=],
-		{ SRC = src, VER = version, FIRST_BUILD = first_build and "1" or "0" }
+		{ SRC = src, VER = version }
 	)
 	return true
 end

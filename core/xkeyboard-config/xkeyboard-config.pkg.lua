@@ -16,22 +16,6 @@ local sha512 =
 -- the group-name check and the pytest suite (keymaps compiled with
 -- libxkbcommon's Python bindings, spread over CPUs with pytest-xdist).
 
--- First build: while true, the tests go without @core/libxkbcommon and
--- @core/python/xkbcommon (both depend on this package, a cycle among
--- packages never published before): only the group-name check runs, not
--- the pytest suite (meson test 'verify group names'). The dependencies only
--- the full build has are wrapped in full_build_only(...), last in their
--- lists. Set false after the first publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "xkeyboard-config",
 	repo = "core",
@@ -101,7 +85,8 @@ dependencies({
 		required = {
 			"zoi:@core/python/pytest",
 			"zoi:@core/python/pytest-xdist",
-			full_build_only("zoi:@core/libxkbcommon", "zoi:@core/python/xkbcommon"),
+			"zoi:@core/libxkbcommon",
+			"zoi:@core/python/xkbcommon",
 		},
 	},
 })
@@ -126,13 +111,7 @@ function test()
 		# pytest suite; it runs with the group-name check.
 		meson setup --reconfigure build "$SRC"
 		meson test -C build --list | grep -q pytest
-		if [ "$FIRST_BUILD" = 0 ]; then
-			meson test -C build --print-errorlogs
-		else
-			# The pytest suite compiles keymaps with libxkbcommon (not
-			# there on the first build).
-			meson test -C build --print-errorlogs 'verify group names'
-		fi
+		meson test -C build --print-errorlogs
 		d="$ROOT/usr/share/xkeyboard-config-2"
 		test -f "$d/rules/evdev"
 		test -f "$d/rules/evdev.xml"
@@ -143,7 +122,7 @@ function test()
 		ls "$ROOT"/usr/share/man/man7/xkeyboard-config.7* >/dev/null
 		test "$(pkg-config --with-path="$ROOT/usr/share/pkgconfig" --modversion xkeyboard-config)" = "$VER"
 	]],
-		{ SRC = src, VER = version, FIRST_BUILD = first_build and "1" or "0" }
+		{ SRC = src, VER = version }
 	)
 	return true
 end

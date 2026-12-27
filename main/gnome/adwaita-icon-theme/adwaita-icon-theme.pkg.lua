@@ -21,24 +21,6 @@ local major = version:match("^(%d+)")
 -- The icon cache is not part of the package: Zoi's update-icon-cache hook
 -- builds it on the installed system.
 
--- First build: while true, the build goes without
--- @main/gnome/gtk4:update-icon-cache (meson.build requires the tool only
--- for an install script skipped under DESTDIR, so a native file names
--- `false` for it; test() does not index the theme with it). GTK 4 needs
--- this theme, a cycle among packages never published before.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "adwaita-icon-theme",
 	repo = "main/gnome",
@@ -116,7 +98,7 @@ dependencies({
 					-- hardlink, for the cursors.
 					"zoi:@core/util-linux",
 					-- meson.build requires the icon cache tool.
-					full_build_only("zoi:@main/gnome/gtk4:update-icon-cache"),
+					"zoi:@main/gnome/gtk4:update-icon-cache",
 				},
 			},
 		},
@@ -140,15 +122,7 @@ local cursor_files = { "usr/share/icons/Adwaita/cursors" }
 
 function build()
 	once.run("built", function()
-		if first_build then
-			-- The icon cache tool meson.build requires; its install
-			-- script is skipped under DESTDIR, so it never runs.
-			sh.run([[
-				printf "[binaries]\ngtk4-update-icon-cache = '%s'\n" \
-					"$(command -v false)" > first-build.ini
-			]])
-		end
-		meson.setup(src, "build", first_build and { "--native-file=first-build.ini" } or nil)
+		meson.setup(src, "build")
 		meson.compile("build")
 	end)
 end
@@ -191,11 +165,9 @@ function test(args)
 			test -f "$t/symbolic/actions/edit-copy-symbolic.svg"
 			test -e "$t/scalable/status/folder-open.svg"
 			test ! -e "$t/cursors"
-			if [ "$FIRST_BUILD" = 0 ]; then
-				cp -r "$t" theme-copy
-				gtk-update-icon-cache -q -f -t theme-copy
-				test -s theme-copy/icon-theme.cache
-			fi
+			cp -r "$t" theme-copy
+			gtk-update-icon-cache -q -f -t theme-copy
+			test -s theme-copy/icon-theme.cache
 			pkg-config --with-path="$ROOT/usr/share/pkgconfig" --modversion adwaita-icon-theme | grep -qxF "$VER"
 		]],
 		-- The cursors and their X11 aliases.
@@ -208,7 +180,6 @@ function test(args)
 	}
 	sh.run(checks[sub], {
 		VER = version,
-		FIRST_BUILD = first_build and "1" or "0",
 	})
 	return true
 end

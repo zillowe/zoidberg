@@ -18,22 +18,6 @@ local series = version:match("^(%d+)")
 -- Arch also lists python-magic, which gi-docgen does not import; it is
 -- left out.
 
--- First build: while true, the tests go without @main/graphviz (graphviz
--- needs this package through the references above, a cycle among packages
--- never published before): the dot rendering tests are skipped. The
--- dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "gi-docgen",
 	repo = "core",
@@ -114,7 +98,7 @@ dependencies({
 			"zoi:@core/python/packaging",
 			"zoi:@core/python/pygments",
 			"zoi:@core/python/typogrify",
-			full_build_only("zoi:@main/graphviz"),
+			"zoi:@main/graphviz",
 		},
 	},
 })
@@ -153,29 +137,7 @@ function test()
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		cd "$SRC"
-		if [ "$FIRST_BUILD" = 0 ]; then
-			python3 -m unittest discover -v tests
-		else
-			# Without dot (the first build): all but the dot renderer's.
-			python3 - <<'PY'
-import sys
-import unittest
-
-
-def without_dot(suite):
-    kept = unittest.TestSuite()
-    for t in suite:
-        if isinstance(t, unittest.TestSuite):
-            kept.addTest(without_dot(t))
-        elif type(t).__name__ != "TestDotRenderer":
-            kept.addTest(t)
-    return kept
-
-
-tests = without_dot(unittest.defaultTestLoader.discover("tests"))
-sys.exit(not unittest.TextTestRunner(verbosity=2).run(tests).wasSuccessful())
-PY
-		fi
+		python3 -m unittest discover -v tests
 		cd - >/dev/null
 		w="$(mktemp -d "$PWD/gi-docgen-test.XXXXXX")"
 		cd "$w"
@@ -209,16 +171,14 @@ TOML
 		# (Typogrify keeps the last two words together.)
 		grep -qF 'Adds two&nbsp;numbers.' out/func.add.html
 		# The hierarchy graphs: dot renders gi-docgen's SVG.
-		if [ "$FIRST_BUILD" = 0 ]; then
-			PYTHONPATH="$site" python3 -c '
+		PYTHONPATH="$site" python3 -c '
 from gidocgen import utils
 assert "<svg" in utils.render_dot("graph { a -- b }", output_format="svg")
 '
-		fi
 		cd - >/dev/null
 		rm -rf "$w"
 	]=],
-		{ SRC = src, FIRST_BUILD = first_build and "1" or "0" }
+		{ SRC = src }
 	)
 	return true
 end

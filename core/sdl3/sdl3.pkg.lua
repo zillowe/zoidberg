@@ -36,23 +36,6 @@ local sha512 =
 -- core/sdl2-compat runs the SDL2 API on it, which core/ffmpeg's ffplay and
 -- sdl2 output device use.
 
--- First build: while true, the build goes without @main/pipewire (no
--- PipeWire audio driver, -DSDL_PIPEWIRE=OFF; PulseAudio still plays
--- through pipewire-pulse): @main/pipewire needs this package through
--- its dependencies, a cycle among packages never published before.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "sdl3",
 	repo = "core",
@@ -151,7 +134,7 @@ dependencies({
 					"zoi:@main/libdecor",
 					"zoi:@main/libglvnd",
 					"zoi:@main/mesa",
-					full_build_only("zoi:@main/pipewire:dev"),
+					"zoi:@main/pipewire:dev",
 				},
 			},
 		},
@@ -221,7 +204,7 @@ function build()
 			"-DSDL_X11=ON",
 			"-DSDL_KMSDRM=ON",
 			"-DSDL_VULKAN=ON",
-			first_build and "-DSDL_PIPEWIRE=OFF" or "-DSDL_PIPEWIRE=ON",
+			"-DSDL_PIPEWIRE=ON",
 			"-DSDL_PULSEAUDIO=ON",
 			"-DSDL_ALSA=ON",
 			"-DSDL_JACK=ON",
@@ -277,9 +260,7 @@ sdl.SDL_GetAudioDriver.restype = ctypes.c_char_p
 sdl.SDL_GetError.restype = ctypes.c_char_p
 video = {sdl.SDL_GetVideoDriver(i).decode() for i in range(sdl.SDL_GetNumVideoDrivers())}
 audio = {sdl.SDL_GetAudioDriver(i).decode() for i in range(sdl.SDL_GetNumAudioDrivers())}
-want_audio = {'pulseaudio', 'alsa', 'jack', 'sndio', 'dummy'}
-if sys.argv[3] == '0':
-    want_audio.add('pipewire')
+want_audio = {'pipewire', 'pulseaudio', 'alsa', 'jack', 'sndio', 'dummy'}
 missing = ({'wayland', 'x11', 'kmsdrm', 'offscreen', 'dummy'} - video) | \
     (want_audio - audio)
 assert not missing, (missing, video, audio)
@@ -298,7 +279,7 @@ function test(args)
 			lib="$(ls "$ROOT"/usr/lib/libSDL3.so.0.*)"
 			bad="$(readelf -d "$lib" | sed -n 's/.*NEEDED.*\[\(.*\)\]/\1/p' | grep -v -E '^(libc|libm|libpthread|libdl|ld-linux.*)\.so' || true)"
 			test -z "$bad" || { echo "linked, not loaded at run time: $bad" >&2; exit 1; }
-			SDL_VIDEO_DRIVER=dummy SDL_AUDIO_DRIVER=dummy python3 -c "$DRIVERS" "$lib" "$VER" "$FIRST_BUILD"
+			SDL_VIDEO_DRIVER=dummy SDL_AUDIO_DRIVER=dummy python3 -c "$DRIVERS" "$lib" "$VER"
 			test -x "$ROOT/usr/bin/testcontroller"
 			if readelf -d "$ROOT/usr/bin/testcontroller" | grep -E 'R(UN)?PATH'; then exit 1; fi
 			# The IBus and fcitx input method clients are built in.
@@ -320,7 +301,6 @@ function test(args)
 		sh.run(checks[sub], {
 			VER = version,
 			DRIVERS = drivers,
-			FIRST_BUILD = first_build and "1" or "0",
 		})
 	end
 	return true

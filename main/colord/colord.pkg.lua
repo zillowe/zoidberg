@@ -30,23 +30,6 @@ local signing_keys = { "163EB50119225DB3DF8F49EA17ACBA8DFA970E17" }
 -- are not made: they need ArgyllCMS's colprof, which Zoidberg does not
 -- have.
 
--- First build: while true, the build goes without @main/sane (no SANE
--- scanner support and no sane sub-package, -Dsane=false): @main/sane
--- needs this package through its dependencies, a cycle among packages
--- never published before.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = false
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "colord",
 	repo = "main",
@@ -67,20 +50,20 @@ metadata({
 		name = "Richard Hughes and the colord contributors",
 		website = "https://www.freedesktop.org/software/colord/",
 	},
-	sub_packages = { "main", "libs", "dev", "docs", full_build_only("sane") },
+	sub_packages = { "main", "libs", "dev", "docs", "sane" },
 	main_subs = { "main" },
 	sub_bins = {
 		main = { "colormgr", "cd-create-profile", "cd-fix-profile", "cd-it8" },
 		libs = {},
 		dev = {},
-		sane = full_build_only({}),
+		sane = {},
 		docs = {},
 	},
 	sub_provides = {
 		main = { "libcolorhug.so" },
 		libs = { "libcolord.so" },
 		dev = {},
-		sane = full_build_only({}),
+		sane = {},
 		docs = {},
 	},
 	scope = "system",
@@ -141,7 +124,7 @@ dependencies({
 					"zoi:@main/libgusb:dev",
 					-- upstream's tests look up content types
 					"zoi:@main/shared-mime-info",
-					full_build_only("zoi:@main/sane:dev"),
+					"zoi:@main/sane:dev",
 				},
 			},
 		},
@@ -165,11 +148,9 @@ dependencies({
 					"zoi:@main/libgusb",
 					"zoi:@main/shared-mime-info",
 				},
-				-- No sane sub-package on the first build. (The whole
-				-- group: an empty list would not be a list.)
-				optional = full_build_only({
+				optional = {
 					"zoi:@main/colord:sane:for scanner support",
-				}),
+				},
 			},
 			libs = {
 				required = {
@@ -190,7 +171,7 @@ dependencies({
 					"zoi:@main/libgusb:dev",
 				},
 			},
-			sane = full_build_only({
+			sane = {
 				required = {
 					"zoi:@core/dbus",
 					"zoi:@core/gcc:libgcc",
@@ -201,7 +182,7 @@ dependencies({
 					"zoi:@main/colord:libs",
 					"zoi:@main/sane",
 				},
-			}),
+			},
 			docs = {},
 		},
 	},
@@ -222,8 +203,7 @@ local split = {
 		"usr/share/gir-1.0",
 		"usr/share/vala",
 	},
-	-- (no sane sub-package on the first build)
-	sane = full_build_only({ "usr/lib/colord-sane", "usr/lib/colord-plugins/libcolord_sensor_sane.so" }),
+	sane = { "usr/lib/colord-sane", "usr/lib/colord-plugins/libcolord_sensor_sane.so" },
 	docs = { "usr/share/gtk-doc" },
 }
 
@@ -242,7 +222,7 @@ function build()
 			"-Ddaemon_user=colord",
 			"-Dlibcolordcompat=true",
 			"-Dprint_profiles=false",
-			first_build and "-Dsane=false" or "-Dsane=true",
+			"-Dsane=true",
 			"-Dvapi=true",
 			"-Dman=true",
 			"-Ddocs=true",

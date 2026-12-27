@@ -20,24 +20,6 @@ local series = version:match("^(%d+%.%d+)")
 -- Split into main (the library, typelib and notify-send), dev (headers,
 -- .so link, pkg-config file and GIR) and docs (Arch's libnotify-docs).
 
--- First build: while true, the build goes without @main/gnome/gtk4
--- (every upstream test program links it, so upstream's tests are not
--- built or run, -Dtests=false; test() still checks the staged library).
--- GTK 4 needs this package through its dependencies, a cycle among
--- packages never published before.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "libnotify",
 	repo = "main",
@@ -124,7 +106,7 @@ dependencies({
 					"zoi:@core/xmlto",
 					"zoi:@main/gdk-pixbuf2:dev",
 					-- upstream's test programs
-					full_build_only("zoi:@main/gnome/gtk4:dev"),
+					"zoi:@main/gnome/gtk4:dev",
 				},
 			},
 		},
@@ -162,7 +144,7 @@ local dev_files = {
 function build()
 	once.run("built", function()
 		meson.setup(src, "build", {
-			first_build and "-Dtests=false" or "-Dtests=true",
+			"-Dtests=true",
 			"-Dintrospection=enabled",
 			"-Dman=true",
 			"-Dgtk_doc=true",
@@ -194,12 +176,9 @@ function test(args)
 		-- Upstream's tests (Arch Linux's check(); meson wraps them in
 		-- xvfb-run, dbus-run-session and the mock daemon); then the staged
 		-- library initialises and builds a notification (no notification
-		-- server is needed for that), and notify-send starts. The first
-		-- build has no upstream tests (they need GTK 4).
+		-- server is needed for that), and notify-send starts.
 		main = [[
-			if [ "$FIRST_BUILD" = 0 ]; then
-				meson test -C build --print-errorlogs
-			fi
+			meson test -C build --print-errorlogs
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			test -e "$ROOT/usr/lib/libnotify.so.4"
 			test -s "$ROOT/usr/lib/girepository-1.0/Notify-0.7.typelib"
@@ -234,7 +213,6 @@ EOF
 		sh.run(checks[sub], {
 			SRC = src,
 			VER = version,
-			FIRST_BUILD = first_build and "1" or "0",
 		})
 	end
 	return true

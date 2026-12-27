@@ -12,22 +12,6 @@ local sha512 =
 -- Linux runs them (its zope.event and zope.testing check dependencies are
 -- not packaged; the tests that use them skip themselves).
 
--- First build: while true, the build goes without zope.testrunner (it
--- needs this package, and neither was published before): test() skips
--- upstream's unit tests and only loads the C optimizations and declares an
--- interface. The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "zope-interface",
 	repo = "core/python",
@@ -89,12 +73,11 @@ dependencies({
 			"zoi:@core/glibc",
 		},
 	},
-	-- (The whole group: an empty list would not be a list.)
-	test = full_build_only({
+	test = {
 		required = {
 			"zoi:@core/python/zope-testrunner",
 		},
-	}),
+	},
 })
 
 local src = "zope_interface-" .. version
@@ -123,15 +106,12 @@ function test()
 	-- staged package (the source tree lacks the compiled extension); then
 	-- the C optimizations load and an interface declaration works.
 	-- zope.testrunner itself depends on zope.interface: it is only
-	-- installed for test(), from the published package (not on the first
-	-- build, see first_build).
+	-- installed for test(), from the published package.
 	sh.run(
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		cd "$site"
-		if [ "$FIRST_BUILD" = 0 ]; then
-			PYTHONPATH="$site" python3 -m zope.testrunner -vc --test-path "$site" --package zope.interface
-		fi
+		PYTHONPATH="$site" python3 -m zope.testrunner -vc --test-path "$site" --package zope.interface
 		python3 -c "$CHECK"
 		find "$site" -name '__pycache__' -type d -prune -exec rm -rf {} +
 		cd - >/dev/null
@@ -140,7 +120,6 @@ function test()
 			SRC = src,
 			VER = version,
 			CHECK = check,
-			FIRST_BUILD = first_build and "1" or "0",
 		}
 	)
 	return true

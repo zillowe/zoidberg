@@ -16,22 +16,6 @@ local sha512 =
 -- Linux's check(); test() also checks the staged library without a
 -- display.
 
--- First build: while true, the tests go without @main/xorg/xvfb (the X
--- server needs this package through glamor, a cycle among packages never
--- published before): upstream's tests run without a display, and those
--- that need one skip themselves (exit 77). The dependencies only the full
--- build has are wrapped in full_build_only(...), last in their lists. Set
--- false after the first publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "libepoxy",
 	repo = "main",
@@ -118,7 +102,7 @@ dependencies({
 		required = {
 			-- upstream's tests' display and GL drivers (Arch Linux's checkdepends)
 			"zoi:@main/mesa",
-			full_build_only("zoi:@main/xorg/xvfb"),
+			"zoi:@main/xorg/xvfb",
 		},
 	},
 })
@@ -162,18 +146,10 @@ function test(args)
 		]])
 		return true
 	end
-	-- Upstream's tests, as Arch Linux's check() (no Xvfb on the first
-	-- build: the GLX and EGL ones skip without a display).
-	sh.run(
-		[[
-		if [ "$FIRST_BUILD" = 0 ]; then
-			xvfb-run -a -s '-nolisten local' meson test -C build --print-errorlogs
-		else
-			meson test -C build --print-errorlogs
-		fi
-	]],
-		{ FIRST_BUILD = first_build and "1" or "0" }
-	)
+	-- Upstream's tests, as Arch Linux's check().
+	sh.run([[
+		xvfb-run -a -s '-nolisten local' meson test -C build --print-errorlogs
+	]])
 	-- A program linked against the staged library asks EGL's client
 	-- extensions through epoxy (libglvnd answers them without a driver).
 	sh.run(

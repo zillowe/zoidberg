@@ -25,24 +25,6 @@ local series = version:match("^(%d+%.%d+)")
 --         theme (its intersphinx links to other projects need the network
 --         and are left out, with warnings) [python-gobject-docs]
 
--- First build: while true, the tests go without @main/gnome/gtk4
--- (upstream's conftest.py makes Gtk and Gdk unavailable when their
--- typelibs are missing, and the tests that need them are skipped). GTK 4
--- needs this package to build, a cycle among packages never published
--- before.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "pygobject",
 	repo = "main/python",
@@ -148,7 +130,7 @@ dependencies({
 			"zoi:@core/python/pytest",
 			"zoi:@main/gdk-pixbuf2",
 			"zoi:@main/xorg/xvfb",
-			full_build_only("zoi:@main/gnome/gtk4"),
+			"zoi:@main/gnome/gtk4",
 		},
 	},
 })
@@ -188,8 +170,7 @@ function test(args)
 		]])
 		return true
 	end
-	-- Upstream's tests, as Arch Linux's check() (on the first build
-	-- without GTK 4: its tests are skipped).
+	-- Upstream's tests, as Arch Linux's check().
 	sh.run([[
 		PYTEST_ADDOPTS="-v" PYGI_TEST_VERBOSE=1 xvfb-run -a -s '-nolisten local' \
 			meson test -C build --print-errorlogs

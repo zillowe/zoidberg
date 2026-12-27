@@ -16,23 +16,6 @@ local archive = "libdecor-" .. version .. ".tar.xz"
 -- GTK plugin is the gtk sub-package, so programs using libdecor (SDL,
 -- mpv, mesa-utils) do not pull in GTK.
 
--- First build: while true, the build goes without @main/gnome/gtk3 (no
--- GTK plugin, -Dgtk=disabled: the gtk sub-package ships only the licence;
--- the Cairo plugin is built as always). GTK 3 needs this package through
--- its dependencies, a cycle among packages never published before.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = false
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 local gtk_files = { "usr/lib/libdecor/plugins-1/libdecor-gtk.so" }
 
 metadata({
@@ -103,7 +86,7 @@ dependencies({
 					"zoi:@core/wayland-protocols",
 					"zoi:@main/cairo:dev",
 					"zoi:@main/pango:dev",
-					full_build_only("zoi:@main/gnome/gtk3:dev"),
+					"zoi:@main/gnome/gtk3:dev",
 				},
 			},
 		},
@@ -129,7 +112,7 @@ dependencies({
 					"zoi:@core/wayland",
 					"zoi:@main/cairo",
 					"zoi:@main/libdecor",
-					full_build_only("zoi:@main/gnome/gtk3"),
+					"zoi:@main/gnome/gtk3",
 				},
 			},
 		},
@@ -143,7 +126,7 @@ function build()
 		meson.setup(src, "build", {
 			"-Ddemo=false",
 			"-Ddbus=enabled",
-			first_build and "-Dgtk=disabled" or "-Dgtk=enabled",
+			"-Dgtk=enabled",
 		})
 		meson.compile("build")
 	end)
@@ -153,12 +136,10 @@ function package(args)
 	local sub = (args and args.sub) or "main"
 
 	meson.install("build")
-	-- The first build has no GTK plugin: main has nothing to remove, and
-	-- gtk keeps nothing but the licence.
 	if sub == "main" then
-		files.remove(first_build and {} or gtk_files)
+		files.remove(gtk_files)
 	elseif sub == "gtk" then
-		files.keep(first_build and {} or gtk_files)
+		files.keep(gtk_files)
 	end
 
 	zlicense(src .. "/LICENSE")
@@ -175,18 +156,13 @@ function test(args)
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion libdecor-0)" = "$VER"
 		]],
 		gtk = [[
-			if [ "$FIRST_BUILD" = 0 ]; then
-				nm -D --defined-only "$ROOT/usr/lib/libdecor/plugins-1/libdecor-gtk.so" | grep -q ' libdecor_plugin_description$'
-				readelf -d "$ROOT/usr/lib/libdecor/plugins-1/libdecor-gtk.so" | grep -q 'libgtk-3.so'
-			else
-				test ! -e "$ROOT/usr/lib/libdecor/plugins-1/libdecor-gtk.so"
-			fi
+			nm -D --defined-only "$ROOT/usr/lib/libdecor/plugins-1/libdecor-gtk.so" | grep -q ' libdecor_plugin_description$'
+			readelf -d "$ROOT/usr/lib/libdecor/plugins-1/libdecor-gtk.so" | grep -q 'libgtk-3.so'
 		]],
 	}
 	if checks[sub] then
 		sh.run(checks[sub], {
 			VER = version,
-			FIRST_BUILD = first_build and "1" or "0",
 		})
 	end
 	return true

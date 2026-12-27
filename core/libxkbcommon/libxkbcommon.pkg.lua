@@ -19,24 +19,6 @@ local sha512 =
 -- Upstream's tests run as Arch Linux's check(), the X11 ones on the Xvfb
 -- servers they start themselves (@main/xorg/xvfb, with xkbcomp).
 
--- First build: while true, the build goes without @main/graphviz and
--- @main/xorg/xvfb (both need this package, through GTK and Mesa and
--- through the X server, cycles among packages never published before): the
--- API documentation has no diagrams (HAVE_DOT = NO in the configured
--- Doxyfile) and the X11 tests are not run (meson test --no-suite x11).
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "libxkbcommon",
 	repo = "core",
@@ -112,7 +94,7 @@ dependencies({
 					"zoi:@core/xkeyboard-config",
 					"zoi:@core/xorg/libxcb:dev",
 					"zoi:@core/xorg/xorgproto",
-					full_build_only("zoi:@main/graphviz"),
+					"zoi:@main/graphviz",
 				},
 			},
 		},
@@ -143,7 +125,7 @@ dependencies({
 		required = {
 			-- the X11 tests' servers (Arch Linux's checkdepends)
 			"zoi:@main/xorg/xkbcomp",
-			full_build_only("zoi:@main/xorg/xvfb"),
+			"zoi:@main/xorg/xvfb",
 		},
 	},
 })
@@ -166,10 +148,6 @@ function build()
 			"-Denable-wayland=true",
 			"-Denable-bash-completion=true",
 		})
-		-- No diagrams without dot (the first build).
-		if first_build then
-			sh.run([[sed -i 's/^HAVE_DOT .*/HAVE_DOT = NO/' build/Doxyfile]])
-		end
 		meson.compile("build")
 	end)
 end
@@ -195,13 +173,8 @@ function test(args)
 	local checks = {
 		-- Upstream's tests (the X11 ones on Xvfb), then the staged xkbcli
 		-- compiles a US keymap from the installed xkeyboard-config.
-		-- (The first build has no Xvfb, so no X11 tests.)
 		main = [[
-			if [ "$FIRST_BUILD" = 0 ]; then
-				meson test -C build --print-errorlogs
-			else
-				meson test -C build --print-errorlogs --no-suite x11
-			fi
+			meson test -C build --print-errorlogs
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			"$ROOT/usr/lib/xkbcommon/xkbcli-compile-keymap" --layout us > keymap.txt
 			grep -q 'xkb_keymap' keymap.txt
@@ -216,15 +189,12 @@ function test(args)
 		]],
 		docs = [[
 			test -s "$ROOT/usr/share/doc/libxkbcommon/html/index.html"
-			# The diagrams Graphviz draws from doc/diagrams/*.dot (none on
-			# the first build).
-			if [ "$FIRST_BUILD" = 0 ]; then
-				find "$ROOT/usr/share/doc/libxkbcommon/html" -name '*.svg' -o -name '*.png' | grep -q .
-			fi
+			# The diagrams Graphviz draws from doc/diagrams/*.dot.
+			find "$ROOT/usr/share/doc/libxkbcommon/html" -name '*.svg' -o -name '*.png' | grep -q .
 		]],
 	}
 	if checks[sub] then
-		sh.run(checks[sub], { SRC = src, FIRST_BUILD = first_build and "1" or "0" })
+		sh.run(checks[sub], { SRC = src })
 	end
 	return true
 end

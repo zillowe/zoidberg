@@ -28,16 +28,9 @@ local tag = "jdk-" .. version .. "+" .. build_number
 -- Bootstrap: OpenJDK is written in Java and needs a boot JDK of the same
 -- or the previous feature release. As for @core/go, builds use the
 -- previous build of this package (its jdk sub-package, signed by the
--- registry) as the boot JDK. For the first build only, when no Zoidberg
--- JDK is installed, Eclipse Adoptium's Temurin JDK of the same version
--- (a build of these same OpenJDK sources) is the boot JDK: its archive is
--- a source of this recipe, pinned by the sha256 Adoptium publishes next
--- to it and checked against Adoptium's signature, unpacked to its own
--- directory and only used to run the build; nothing from it is shipped
--- (the JDK rebuilds itself: the build compiles its own javac and uses it
--- for the class libraries, so the boot JDK only runs the build tools).
--- The first build goes without the registry's JDK dependency, so that it
--- can resolve without it: see first_build below.
+-- registry) as the boot JDK. It only runs the build tools: the JDK
+-- rebuilds itself (the build compiles its own javac and uses it for the
+-- class libraries), so nothing from it is shipped.
 --
 -- Split as Arch Linux splits it, but layered (as Fedora's java-25-openjdk
 -- packages) so that the sub-packages install together instead of
@@ -61,68 +54,8 @@ local tag = "jdk-" .. version .. "+" .. build_number
 -- list libnet (the packet library), which the JDK does not link (its
 -- libnet.so is its own): not added.
 
--- First build: while true, the build goes without the registry's JDK (the
--- jdk sub-package; a --pure build installs optional build dependencies
--- too, so it is left out, not optional) and build() falls back to
--- Temurin. Once zoi:@main/jdk-openjdk:jdk is in the registry, this is set
--- to false: the registry's JDK becomes a required build dependency and
--- build() refuses to fall back to Temurin. (The Temurin sources below can
--- then be dropped too, once no other architecture still needs its own
--- first build.) The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = true
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
--- The registry's JDK, as a build dependency.
-local boot_jdk = "zoi:@main/jdk-openjdk:jdk"
-
--- The boot JDK used when no Zoidberg JDK is installed (see above).
-local bootstrap = {
-	version = "25.0.5.1",
-	build = "2",
-	-- Adoptium's .sha256.txt files for this release.
-	sha256 = {
-		amd64 = "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
-		arm64 = "c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984",
-	},
-}
--- Adoptium's names for the architectures.
-local adoptium_arch = { amd64 = "x64", arm64 = "aarch64" }
--- OpenJDK's names for them (its build directory and libraries).
+-- OpenJDK's names for the architectures (its build directory and libraries).
 local openjdk_arch = { amd64 = "x86_64", arm64 = "aarch64" }
-
--- The Adoptium GPG key (Temurin's signing key, temurin-dev@eclipse.org).
-local adoptium_key = "3B04D753C9050D9A5D343F39843C48A565F8F04B"
-
-local function bootstrap_source(arch)
-	local a = adoptium_arch[arch]
-	local file = "OpenJDK" .. major .. "U-jdk_" .. a .. "_linux_hotspot_" .. bootstrap.version .. "_" .. bootstrap.build .. ".tar.gz"
-	return {
-		url = "https://github.com/adoptium/temurin"
-			.. major
-			.. "-binaries/releases/download/jdk-"
-			.. bootstrap.version
-			.. "%2B"
-			.. bootstrap.build
-			.. "/"
-			.. file,
-		name = file,
-		sha256 = bootstrap.sha256[arch],
-		sig = ".sig",
-		keys = { adoptium_key },
-		-- Unpacked apart from the sources; used only by build().
-		extract = "bootstrap-jdk",
-		platforms = { "linux-" .. arch },
-	}
-end
 
 metadata({
 	name = "jdk-openjdk",
@@ -229,13 +162,9 @@ metadata({
 			name = "jdk" .. major .. "u-" .. tag:gsub("%+", "-") .. ".tar.gz",
 			sha256 = sha256,
 		},
-		bootstrap_source("amd64"),
-		bootstrap_source("arm64"),
 	},
 })
 
--- The build dependencies; the registry's JDK only when first_build is
--- false (see above).
 local build_required = {
 	"zoi:@core/alsa/lib:dev",
 	"zoi:@core/autoconf",
@@ -266,8 +195,8 @@ local build_required = {
 	-- The man pages.
 	"zoi:@main/pandoc",
 	"zoi:@main/zip",
-	-- The boot JDK (the first build uses Adoptium's Temurin instead).
-	full_build_only(boot_jdk),
+	-- The boot JDK.
+	"zoi:@main/jdk-openjdk:jdk",
 }
 
 dependencies({
@@ -353,21 +282,15 @@ local function images()
 end
 
 function build()
-	-- The boot JDK: this package's previous build when installed, else
-	-- the Temurin JDK unpacked from the sources (only while first_build).
+	-- The boot JDK: this package's previous build.
 	sh.run(
 		[[
-		if [ -x "$JVM/bin/javac" ]; then
-			boot="$JVM"
-			echo "boot JDK: Zoidberg's jdk-openjdk ($boot)"
-		elif [ "$FIRST_BUILD" = 1 ]; then
-			boot="$(ls -d "$PWD"/bootstrap-jdk/jdk-* | head -n1)"
-			test -x "$boot/bin/javac"
-			echo "boot JDK: Adoptium Temurin, first build only ($boot)"
-		else
-			echo "no boot JDK: $JVM/bin/javac is missing (zoi:@main/jdk-openjdk:jdk)" >&2
+		boot="$JVM"
+		if [ ! -x "$boot/bin/javac" ]; then
+			echo "no boot JDK: $boot/bin/javac is missing (zoi:@main/jdk-openjdk:jdk)" >&2
 			exit 1
 		fi
+		echo "boot JDK: Zoidberg's jdk-openjdk ($boot)"
 		"$boot/bin/java" -version
 
 		cd "$SRC"
@@ -410,7 +333,6 @@ function build()
 			VER = version,
 			BUILD = build_number,
 			ARCH = openjdk_arch[SYSTEM.ARCH],
-			FIRST_BUILD = first_build and "1" or "0",
 		}
 	)
 end
