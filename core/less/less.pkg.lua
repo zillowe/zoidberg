@@ -120,14 +120,15 @@ function test()
 	-- Upstream's lesstest needs a terminal (Arch runs no tests). With its
 	-- output not a terminal, the staged less copies its input like cat;
 	-- it was built with PCRE2; lessecho, less's own helper outside
-	-- /usr/bin, quotes file names.
+	-- /usr/bin, escapes the characters it is told to (-n) in file names,
+	-- which is how less calls it.
 	cmd(
 		[[
 		B="$ROOT/usr/bin"
 		"$B/less" --version | grep -q "^less $VER "
 		"$B/less" --version | grep -q 'PCRE2'
 		test "$(printf 'one\ntwo\n' | "$B/less")" = "$(printf 'one\ntwo')"
-		test "$("$ROOT/usr/lib/lessecho" 'a b')" = 'a\ b'
+		test "$("$ROOT/usr/lib/lessecho" '-e\' -n0x20 'a b')" = 'a\ b'
 	]],
 		opts
 	)
