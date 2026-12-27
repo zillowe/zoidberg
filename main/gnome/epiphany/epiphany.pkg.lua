@@ -153,6 +153,18 @@ local src = "epiphany-" .. version
 
 function build()
 	once.run("built", function()
+		-- Builds run as root, who may create the directories that this test
+		-- expects to be refused; its other cases still run.
+		sh.run(
+			[[
+			t="$SRC/tests/ephy-file-helpers-test.c"
+			sed -i -e 's/^#include <glib\.h>$/#include <unistd.h>\n&/' \
+				-e 's/^    test = dir_tests\[i\];$/&\n    if (geteuid () == 0 \&\& !test.can_create)\n      continue;/' "$t"
+			grep -q '^#include <unistd.h>$' "$t"
+			grep -q 'geteuid () == 0 && !test.can_create' "$t"
+		]],
+			{ SRC = src }
+		)
 		meson.setup(src, "build", {
 			"-Dunit_tests=enabled",
 			"-Dman-pages=enabled",
