@@ -229,7 +229,9 @@ function test(args)
 		dev = [[
 			test -f "$ROOT/usr/include/KDEGames6/kgameaudioscene.h"
 			test -f "$ROOT/usr/lib/cmake/KDEGames6/KDEGames6Config.cmake"
-			grep -q "$VER" "$ROOT/usr/lib/cmake/KDEGames6/KDEGames6ConfigVersion.cmake"
+			# The library's own version: 6.0. and 261200 for 26.12.0.
+			patch="$(printf '%s%s%02d' $(echo "$VER" | tr . ' '))"
+			grep -qF "\"6.0.$patch\"" "$ROOT/usr/lib/cmake/KDEGames6/KDEGames6ConfigVersion.cmake"
 			test -L "$ROOT/usr/lib/libKDEGames6.so"
 			test -L "$ROOT/usr/lib/libKDEGames6Private.so"
 		]],
