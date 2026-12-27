@@ -13,23 +13,24 @@ local sha512 = "887eb44e45ecff556f14518870806bd352ff2657c5c3225e4ca8861aa5407b4e
 -- introspection data and Vala API. GNOME Software's PackageKit plugin and
 -- other GLib programs use it to talk to the org.freedesktop.PackageKit
 -- D-Bus service, which on ZoiOS is Zoi's daemon zoid (core/zoi): the
--- PackageKit daemon, its backends, tools and plugins are not shipped. The
--- whole tree is built with the dummy backend and everything not part of
--- the library is dropped; PackageKit's GStreamer, GTK and cron helpers are
--- off.
---   main: the library and its typelib
---   dev:  headers, .so link, pkg-config file, GIR and vapi
+-- PackageKit daemon, its backends and plugins are not shipped. The whole
+-- tree is built with the dummy backend and everything not part of the
+-- library or the command-line clients is dropped; PackageKit's GStreamer,
+-- GTK and cron helpers are off.
+--   main:  the library and its typelib
+--   dev:   headers, .so link, pkg-config file, GIR and vapi
+--   tools: the command-line clients: pkgcli, and the older pkcon and pkmon
 
 metadata({
 	name = "libpackagekit-glib",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "GLib library for accessing PackageKit",
 	website = "https://www.freedesktop.org/software/PackageKit/",
 	git = "https://github.com/PackageKit/PackageKit",
-	license = "LGPL-2.1-or-later",
+	license = "GPL-2.0-or-later AND LGPL-2.1-or-later",
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
@@ -39,15 +40,17 @@ metadata({
 		name = "Richard Hughes, Matthias Klumpp and the PackageKit contributors",
 		website = "https://www.freedesktop.org/software/PackageKit/",
 	},
-	sub_packages = { "main", "dev" },
+	sub_packages = { "main", "dev", "tools" },
 	main_subs = { "main" },
 	sub_bins = {
 		main = {},
 		dev = {},
+		tools = { "pkcon", "pkgcli", "pkmon" },
 	},
 	sub_provides = {
 		main = { "libpackagekit-glib2.so" },
 		dev = {},
+		tools = {},
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -76,6 +79,9 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- The manual pages.
+					"zoi:@core/docbook-xml",
+					"zoi:@core/docbook-xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
@@ -83,6 +89,7 @@ dependencies({
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/jansson",
+					"zoi:@core/libxslt",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
@@ -109,6 +116,14 @@ dependencies({
 					"zoi:@main/libpackagekit-glib",
 				},
 			},
+			tools = {
+				required = {
+					"zoi:@core/glib2",
+					"zoi:@core/glibc",
+					"zoi:@core/jansson",
+					"zoi:@main/libpackagekit-glib",
+				},
+			},
 		},
 	},
 })
@@ -125,6 +140,13 @@ local dev_files = {
 	"usr/share/gir-1.0",
 	"usr/share/vala",
 }
+local tool_files = {
+	"usr/bin/pkcon",
+	"usr/bin/pkgcli",
+	"usr/bin/pkmon",
+	"usr/share/locale",
+	"usr/share/man/man1",
+}
 
 function build()
 	once.run("built", function()
@@ -140,7 +162,8 @@ function build()
 			"-Dgtk_module=false",
 			"-Dcron=false",
 			"-Dpython_backend=false",
-			"-Dman_pages=false",
+			"-Dlegacy_tools=true",
+			"-Dman_pages=true",
 			"-Dgtk_doc=false",
 		})
 		meson.compile("build")
@@ -153,6 +176,8 @@ function package(args)
 	meson.install("build")
 	if sub == "main" then
 		files.keep(lib_files)
+	elseif sub == "tools" then
+		files.keep(tool_files)
 	else
 		files.keep(dev_files)
 	end
@@ -175,6 +200,17 @@ function test(args)
 			test -f "$ROOT/usr/include/packagekit/packagekit-glib2/packagekit.h"
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion packagekit-glib2)" = "$VER"
 			ls "$ROOT"/usr/share/vala/vapi/packagekit-glib2.vapi >/dev/null
+		]],
+		-- Both clients print their version without the D-Bus service.
+		tools = [[
+			export LD_LIBRARY_PATH="$PWD/build/lib"
+			"$ROOT/usr/bin/pkcon" --version | grep -qF "$VER"
+			"$ROOT/usr/bin/pkgcli" --version | grep -qF "$VER"
+			test -x "$ROOT/usr/bin/pkmon"
+			for page in pkcon pkgcli pkmon; do
+				ls "$ROOT/usr/share/man/man1/$page.1"* >/dev/null
+			done
+			test ! -e "$ROOT/usr/lib/packagekitd"
 		]],
 	}
 	sh.run(checks[sub], { VER = version })
