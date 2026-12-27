@@ -272,7 +272,7 @@ dependencies({
 					"zoi:@main/xorg/xwayland",
 				},
 				optional = {
-					"zoi:@main/kde/plasma-keyboard: virtual keyboard",
+					"zoi:@main/kde/plasma/keyboard: virtual keyboard",
 				},
 			},
 			dev = {

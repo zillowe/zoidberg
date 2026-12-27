@@ -38,8 +38,8 @@ local licenses = {
 -- so test() checks the staged files instead.
 
 metadata({
-	name = "plasma-keyboard",
-	repo = "main/kde",
+	name = "keyboard",
+	repo = "main/kde/plasma",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -57,6 +57,7 @@ metadata({
 		website = "https://kde.org/",
 	},
 	bins = { "plasma-keyboard" },
+	replaces = { "@main/kde/plasma-keyboard<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

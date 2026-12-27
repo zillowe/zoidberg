@@ -102,7 +102,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
-					"zoi:@main/kde/akonadi-calendar:dev",
+					"zoi:@main/kde/akonadi/calendar:dev",
 					"zoi:@main/kde/akonadi/contacts:dev",
 					"zoi:@main/kde/akonadi/mime:dev",
 					"zoi:@main/kde/akonadi:dev",
@@ -143,7 +143,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/kde/akonadi",
-					"zoi:@main/kde/akonadi-calendar",
+					"zoi:@main/kde/akonadi/calendar",
 					"zoi:@main/kde/akonadi/contacts",
 					"zoi:@main/kde/akonadi/mime",
 					"zoi:@main/kde/calendarsupport",
@@ -173,7 +173,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/akonadi-calendar:dev",
+					"zoi:@main/kde/akonadi/calendar:dev",
 					"zoi:@main/kde/akonadi/contacts:dev",
 					"zoi:@main/kde/akonadi/mime:dev",
 					"zoi:@main/kde/akonadi:dev",

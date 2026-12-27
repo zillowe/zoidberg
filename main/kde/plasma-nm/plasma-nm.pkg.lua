@@ -161,7 +161,7 @@ dependencies({
 			"zoi:@main/kde/libplasma",
 			"zoi:@main/kde/modemmanager-qt",
 			"zoi:@main/kde/networkmanager-qt",
-			"zoi:@main/kde/plasma-workspace",
+			"zoi:@main/kde/plasma/workspace",
 			"zoi:@main/kde/prison",
 			"zoi:@main/kde/qcoro",
 			"zoi:@main/kde/qt6/base",

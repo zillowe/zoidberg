@@ -104,7 +104,7 @@ dependencies({
 					"zoi:@core/libxml2",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
-					"zoi:@main/kde/akonadi-calendar:dev",
+					"zoi:@main/kde/akonadi/calendar:dev",
 					"zoi:@main/kde/akonadi:dev",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/grantleetheme:dev",
@@ -136,7 +136,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/kde/akonadi",
-					"zoi:@main/kde/akonadi-calendar",
+					"zoi:@main/kde/akonadi/calendar",
 					"zoi:@main/kde/grantleetheme",
 					"zoi:@main/kde/kcalendarcore",
 					"zoi:@main/kde/kcodecs",
@@ -157,7 +157,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/akonadi-calendar:dev",
+					"zoi:@main/kde/akonadi/calendar:dev",
 					"zoi:@main/kde/akonadi:dev",
 					"zoi:@main/kde/calendarsupport",
 					"zoi:@main/kde/grantleetheme:dev",

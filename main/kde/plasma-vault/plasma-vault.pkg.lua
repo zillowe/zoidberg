@@ -126,7 +126,7 @@ dependencies({
 			"zoi:@main/kde/libplasma",
 			"zoi:@main/kde/networkmanager-qt",
 			"zoi:@main/kde/plasma/activities",
-			"zoi:@main/kde/plasma-workspace",
+			"zoi:@main/kde/plasma/workspace",
 			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/qt6/declarative",
 		},

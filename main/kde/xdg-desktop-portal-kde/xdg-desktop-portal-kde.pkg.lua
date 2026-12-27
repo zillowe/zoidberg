@@ -148,7 +148,7 @@ dependencies({
 			"zoi:@main/kde/kstatusnotifieritem",
 			"zoi:@main/kde/kwayland",
 			"zoi:@main/kde/kwindowsystem",
-			"zoi:@main/kde/plasma-workspace",
+			"zoi:@main/kde/plasma/workspace",
 			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/qt6/declarative",
 			"zoi:@main/pipewire:libs",

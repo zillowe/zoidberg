@@ -57,8 +57,8 @@ local licenses = {
 --   dev:  the headers, .so links and CMake packages
 
 metadata({
-	name = "plasma-workspace",
-	repo = "main/kde",
+	name = "workspace",
+	repo = "main/kde/plasma",
 	version = version,
 	revision = "2",
 	debug = { sub_package = true },
@@ -95,6 +95,7 @@ metadata({
 		},
 		dev = {},
 	},
+	replaces = { "@main/kde/plasma-workspace<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -368,7 +369,7 @@ dependencies({
 					"zoi:@main/kde/kservice:dev",
 					"zoi:@main/kde/kwindowsystem:dev",
 					"zoi:@main/kde/libplasma:dev",
-					"zoi:@main/kde/plasma-workspace",
+					"zoi:@main/kde/plasma/workspace",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
 				},

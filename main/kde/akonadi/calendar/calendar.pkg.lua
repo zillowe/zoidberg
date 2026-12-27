@@ -32,8 +32,8 @@ local licenses = {
 --         typesystem (for bindings that build on them)
 
 metadata({
-	name = "akonadi-calendar",
-	repo = "main/kde",
+	name = "calendar",
+	repo = "main/kde/akonadi",
 	version = version,
 	revision = "2",
 	debug = { sub_package = true },
@@ -63,6 +63,7 @@ metadata({
 		},
 		dev = {},
 	},
+	replaces = { "@main/kde/akonadi-calendar<=26.12.0" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -169,7 +170,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/gpgmepp:dev",
-					"zoi:@main/kde/akonadi-calendar",
+					"zoi:@main/kde/akonadi/calendar",
 					"zoi:@main/kde/akonadi/contacts:dev",
 					"zoi:@main/kde/akonadi/mime:dev",
 					"zoi:@main/kde/akonadi:dev",

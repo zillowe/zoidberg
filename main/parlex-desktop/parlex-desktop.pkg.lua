@@ -254,7 +254,7 @@ local plasma_live = {
 	-- The workspace, its compositor and the login manager (no X server),
 	-- with Plasma Setup for an installed system's first boot.
 	"zoi:@main/kde/plasma-desktop",
-	"zoi:@main/kde/plasma-workspace",
+	"zoi:@main/kde/plasma/workspace",
 	"zoi:@main/kde/plasma/workspace-wallpapers",
 	"zoi:@main/kde/kwin",
 	"zoi:@main/kde/plasma-login-manager",

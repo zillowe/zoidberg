@@ -136,7 +136,7 @@ dependencies({
 			"zoi:@main/kde/kstatusnotifieritem",
 			"zoi:@main/kde/ksvg",
 			"zoi:@main/kde/libplasma",
-			"zoi:@main/kde/plasma-workspace",
+			"zoi:@main/kde/plasma/workspace",
 			"zoi:@main/kde/pulseaudio-qt",
 			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/qt6/declarative",

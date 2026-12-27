@@ -110,7 +110,7 @@ dependencies({
 			"zoi:@main/kde/kwayland",
 			"zoi:@main/kde/kwindowsystem",
 			"zoi:@main/kde/libplasma",
-			"zoi:@main/kde/plasma-workspace",
+			"zoi:@main/kde/plasma/workspace",
 			"zoi:@main/kde/qt6/5compat",
 			"zoi:@main/kde/qt6/base",
 			"zoi:@main/kde/qt6/declarative",
