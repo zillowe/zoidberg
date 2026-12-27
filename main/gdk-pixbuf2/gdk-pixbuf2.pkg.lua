@@ -182,10 +182,17 @@ local mime_database = [[
 
 function prepare()
 	once.run("prepared", function()
-		-- Animated cursors (ANI) made the glycin loader warn about what
-		-- gdk-pixbuf's own ANI loader does, which fails upstream's tests.
+		-- 0001: animated cursors (ANI) made the glycin loader warn about
+		-- what gdk-pixbuf's own ANI loader does, which fails upstream's
+		-- tests. 0002 and 0003: upstream's fixes for CVE-2026-16768 (ICO)
+		-- and CVE-2026-81893 (JPEG), in loaders glycin replaces, so they
+		-- matter while first_build is true.
 		sh.run(
-			[[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-glycin-Do-not-warn-about-a-changed-pixbuf.patch"]],
+			[[
+			for p in "$PKGLUADIR"/patches/*.patch; do
+				patch -d "$SRC" -Np1 -i "$p"
+			done
+		]],
 			{ SRC = src }
 		)
 	end)
