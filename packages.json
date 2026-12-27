@@ -70204,7 +70204,7 @@
           }
         ],
         "test": [
-          "zoi:@main/python/nftables",
+          "zoi:@main/python/python-nftables",
           "zoi:@main/python/pygobject",
           "zoi:@main/python/dbus-python",
           "zoi:@main/python/pyqt6"
@@ -116103,6 +116103,7 @@
               "zoi:@core/xorg/libx11:dev",
               "zoi:@core/xorg/libxau:dev",
               "zoi:@core/xorg/libxcb:dev",
+              "zoi:@core/xorg/libxcursor:dev",
               "zoi:@core/xorg/libxft:dev",
               "zoi:@core/xorg/libxtst:dev",
               "zoi:@core/xorg/xcb-util-cursor:dev",
@@ -132485,7 +132486,7 @@
       "repo_type": "official",
       "version": "1.4.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "GLib library for accessing PackageKit",
       "scope": "system",
       "scopes": [
@@ -132493,7 +132494,8 @@
       ],
       "sub_packages": [
         "main",
-        "dev"
+        "dev",
+        "tools"
       ],
       "main_sub_packages": [
         "main"
@@ -132505,6 +132507,7 @@
           {
             "type": "source",
             "packages": [
+              "zoi:@core/docbook-xsl",
               "zoi:@core/gcc",
               "zoi:@core/gettext",
               "zoi:@core/glib2",
@@ -132512,6 +132515,7 @@
               "zoi:@core/gobject-introspection",
               "zoi:@core/gobject-introspection:libs",
               "zoi:@core/jansson",
+              "zoi:@core/libxslt",
               "zoi:@core/meson",
               "zoi:@core/ninja",
               "zoi:@core/pkgconf",
@@ -132525,7 +132529,7 @@
         ],
         "test": []
       },
-      "license": "LGPL-2.1-or-later",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
       "website": "https://www.freedesktop.org/software/PackageKit/",
       "git": "https://github.com/PackageKit/PackageKit",
       "tags": [
@@ -132537,7 +132541,10 @@
       ],
       "sub_bins": {
         "dev": [],
-        "main": []
+        "main": [],
+        "tools": [
+          "pkgcli"
+        ]
       },
       "platforms": [
         "linux-amd64"
@@ -151866,58 +151873,6 @@
         }
       }
     },
-    "@main/python/nftables": {
-      "repo": "main/python",
-      "repo_type": "official",
-      "version": "1.1.7",
-      "epoch": 0,
-      "revision": "3",
-      "description": "Python bindings for libnftables",
-      "scope": "system",
-      "scopes": [
-        "system"
-      ],
-      "sub_packages": [],
-      "main_sub_packages": [],
-      "vuln": [],
-      "dependencies": {
-        "runtime": [
-          "zoi:@core/nftables",
-          "zoi:@core/python",
-          "zoi:@core/python/jsonschema:to validate JSON commands"
-        ],
-        "build": [
-          {
-            "type": "source",
-            "packages": [
-              "zoi:@core/python",
-              "zoi:@core/python/build",
-              "zoi:@core/python/installer",
-              "zoi:@core/python/setuptools",
-              "zoi:@core/python/wheel"
-            ]
-          }
-        ],
-        "test": []
-      },
-      "license": "GPL-2.0-only",
-      "website": "https://www.netfilter.org/projects/nftables/",
-      "git": "https://git.netfilter.org/nftables",
-      "tags": [
-        "python",
-        "library",
-        "firewall",
-        "netfilter"
-      ],
-      "platforms": [
-        "linux-amd64"
-      ],
-      "types": [
-        "source"
-      ],
-      "maintainer": "Zillowe Foundation",
-      "author": "The Netfilter Core Team"
-    },
     "@main/python/nihtest": {
       "repo": "main/python",
       "repo_type": "official",
@@ -154316,6 +154271,58 @@
           "pacman": "python-gnupg"
         }
       }
+    },
+    "@main/python/python-nftables": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "1.1.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python bindings for libnftables",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/nftables",
+          "zoi:@core/python",
+          "zoi:@core/python/jsonschema:to validate JSON commands"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-only",
+      "website": "https://www.netfilter.org/projects/nftables/",
+      "git": "https://git.netfilter.org/nftables",
+      "tags": [
+        "python",
+        "library",
+        "firewall",
+        "netfilter"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Netfilter Core Team"
     },
     "@main/python/python-systemd": {
       "repo": "main/python",

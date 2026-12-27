@@ -8768,7 +8768,7 @@
       }
     },
     "@core/libical": {
-      "version": "4.0.8-2",
+      "version": "4.0.8-3",
       "subs": {
         "dev": [],
         "docs": [],
@@ -41116,6 +41116,12 @@
         ]
       }
     },
+    "@extra/fluxer": {
+      "version": "2026.1213.22759-2",
+      "subs": {
+        "": []
+      }
+    },
     "@extra/git-cliff": {
       "version": "2.14.2-2",
       "subs": {
@@ -44376,6 +44382,14 @@
         "": []
       }
     },
+    "@main/gnome/epiphany": {
+      "version": "51.3-2",
+      "subs": {
+        "": [
+          "epiphany.1"
+        ]
+      }
+    },
     "@main/gnome/gcr": {
       "version": "3.41.2-1",
       "subs": {
@@ -47081,6 +47095,12 @@
         "main": []
       }
     },
+    "@main/kde/kolourpaint": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/kompare": {
       "version": "26.12.0-1",
       "subs": {
@@ -47831,6 +47851,16 @@
         "main": []
       }
     },
+    "@main/kde/pyside6": {
+      "version": "6.12.1-2",
+      "subs": {
+        "dev": [],
+        "generator": [],
+        "main": [],
+        "shiboken6": [],
+        "tools": []
+      }
+    },
     "@main/kde/qca-qt6": {
       "version": "2.3.12-2",
       "subs": {
@@ -48290,6 +48320,12 @@
     },
     "@main/kde/vicinae": {
       "version": "0.31.2-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/xdg-desktop-portal-kde": {
+      "version": "6.8.4-1",
       "subs": {
         "": []
       }
@@ -53612,12 +53648,6 @@
         "": []
       }
     },
-    "@main/python/nftables": {
-      "version": "1.1.7-3",
-      "subs": {
-        "": []
-      }
-    },
     "@main/python/nihtest": {
       "version": "1.12.0-1",
       "subs": {
@@ -53788,6 +53818,12 @@
     },
     "@main/python/pyqt5-sip": {
       "version": "12.20.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/pyqt6": {
+      "version": "6.12.1-1",
       "subs": {
         "": []
       }
