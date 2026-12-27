@@ -1,5 +1,5 @@
 # Upstream releases (git tags).
-[kde-qt6-webview]
+[qt6-webview]
 source = "git"
 git = "https://code.qt.io/qt/qtwebview.git"
 prefix = "v"

@@ -120,7 +120,7 @@ dependencies({
 					"zoi:@main/kde/kwindowsystem:dev",
 					"zoi:@main/kde/libkscreen:dev",
 					"zoi:@main/kde/libplasma:dev",
-					"zoi:@main/kde/plasma-activities-stats:dev",
+					"zoi:@main/kde/plasma/activities-stats:dev",
 					"zoi:@main/kde/plasma/activities:dev",
 					"zoi:@main/kde/plasma/wayland-protocols",
 					"zoi:@main/kde/plasma-workspace:dev",

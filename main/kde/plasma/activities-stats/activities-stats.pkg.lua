@@ -37,8 +37,8 @@ local licenses = {
 --   dev:  the headers, .so link, CMake package and pkg-config file
 
 metadata({
-	name = "plasma-activities-stats",
-	repo = "main/kde",
+	name = "activities-stats",
+	repo = "main/kde/plasma",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -65,6 +65,7 @@ metadata({
 		main = { "libPlasmaActivitiesStats.so" },
 		dev = {},
 	},
+	replaces = { "@main/kde/plasma-activities-stats<=6.8.4" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -129,7 +130,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/plasma-activities-stats",
+					"zoi:@main/kde/plasma/activities-stats",
 					"zoi:@main/kde/plasma/activities:dev",
 					"zoi:@main/kde/qt6/base:dev",
 				},

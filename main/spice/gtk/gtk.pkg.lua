@@ -47,8 +47,8 @@ for _, p in ipairs(patches) do
 end
 
 metadata({
-	name = "spice-gtk",
-	repo = "main/gnome",
+	name = "gtk",
+	repo = "main/spice",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -77,6 +77,7 @@ metadata({
 		dev = {},
 		docs = {},
 	},
+	replaces = { "@main/gnome/spice-gtk<=0.43" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -183,7 +184,7 @@ dependencies({
 					"zoi:@core/json-glib:dev",
 					"zoi:@core/opus:dev",
 					"zoi:@main/gnome/gtk3:dev",
-					"zoi:@main/gnome/spice-gtk",
+					"zoi:@main/spice/gtk",
 					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/libcacard:dev",

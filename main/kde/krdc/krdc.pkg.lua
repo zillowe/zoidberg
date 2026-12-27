@@ -107,7 +107,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@core/wayland",
 					"zoi:@main/freerdp:dev",
-					"zoi:@main/gnome/spice-gtk:dev",
+					"zoi:@main/spice/gtk:dev",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/kbookmarks:dev",
 					"zoi:@main/kde/kcmutils:dev",
@@ -160,7 +160,7 @@ dependencies({
 				},
 				optional = {
 					"zoi:@main/freerdp: RDP support",
-					"zoi:@main/gnome/spice-gtk: SPICE support",
+					"zoi:@main/spice/gtk: SPICE support",
 					"zoi:@main/kde/keditbookmarks: to edit bookmarks",
 					"zoi:@main/kde/libkscreen: RDP support",
 					"zoi:@main/libvncserver: VNC support",

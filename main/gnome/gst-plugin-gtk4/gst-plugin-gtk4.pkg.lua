@@ -71,7 +71,7 @@ dependencies({
 					"zoi:@core/pkgconf",
 					"zoi:@core/rust",
 					"zoi:@main/gnome/gtk4:dev",
-					"zoi:@main/gst-plugins-bad:dev",
+					"zoi:@main/gstreamer/gst-plugins-bad:dev",
 					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 				},

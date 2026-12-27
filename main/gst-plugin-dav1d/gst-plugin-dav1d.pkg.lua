@@ -93,7 +93,7 @@ dependencies({
 			-- gst-launch-1.0 and gst-inspect-1.0
 			"zoi:@main/gstreamer",
 			-- the AV1 test stream (av1enc, av1parse)
-			"zoi:@main/gst-plugins-bad",
+			"zoi:@main/gstreamer/gst-plugins-bad",
 		},
 	},
 })

@@ -107,7 +107,7 @@ dependencies({
 			"zoi:@main/gnome/libadwaita",
 			"zoi:@main/gnome/gjs",
 			"zoi:@main/graphene",
-			"zoi:@main/gst-plugins-bad:libs",
+			"zoi:@main/gstreamer/gst-plugins-bad:libs",
 			"zoi:@main/gstreamer/gst-plugins-base",
 			"zoi:@main/gstreamer/gst-plugins-base:libs",
 			"zoi:@main/gstreamer/gst-plugins-good",
@@ -115,7 +115,7 @@ dependencies({
 		},
 		optional = {
 			"zoi:@main/gstreamer/gst-libav: extra media codecs",
-			"zoi:@main/gst-plugins-bad: extra media codecs",
+			"zoi:@main/gstreamer/gst-plugins-bad: extra media codecs",
 			"zoi:@main/gstreamer/gst-plugins-ugly: extra media codecs",
 		},
 	},

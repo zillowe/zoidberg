@@ -40,8 +40,8 @@ local licenses = {
 --   dev:  headers, .so links and the CMake package
 
 metadata({
-	name = "akonadi-search",
-	repo = "main/kde",
+	name = "search",
+	repo = "main/kde/akonadi",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -73,6 +73,7 @@ metadata({
 		},
 		dev = {},
 	},
+	replaces = { "@main/kde/akonadi-search<=26.12.0" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -162,7 +163,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/akonadi/mime:dev",
-					"zoi:@main/kde/akonadi-search",
+					"zoi:@main/kde/akonadi/search",
 					"zoi:@main/kde/akonadi:dev",
 					"zoi:@main/kde/kcalendarcore:dev",
 					"zoi:@main/kde/kcmutils:dev",

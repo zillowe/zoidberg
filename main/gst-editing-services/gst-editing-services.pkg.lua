@@ -115,7 +115,7 @@ dependencies({
 					-- The Python overrides.
 					"zoi:@core/python",
 					-- The tests ask its .pc file for the plugins' folder.
-					"zoi:@main/gst-plugins-bad:dev",
+					"zoi:@main/gstreamer/gst-plugins-bad:dev",
 					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 					"zoi:@main/python/pygobject",
@@ -153,7 +153,7 @@ dependencies({
 	test = {
 		required = {
 			-- upstream's unit tests' elements (such as fakevideosink)
-			"zoi:@main/gst-plugins-bad",
+			"zoi:@main/gstreamer/gst-plugins-bad",
 			"zoi:@main/gstreamer/gst-plugins-base",
 			"zoi:@main/gstreamer/gst-plugins-good",
 			-- and display (Arch Linux's checkdepends)

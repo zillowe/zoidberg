@@ -14,7 +14,7 @@ local signing_keys = { "2CC8A0609AD2A479C65B6D5C8E8B898CBF2412F9" }
 -- builds them: Array 30, Boshiamy, Cangjie 3 and 5, Quick, Scj6, Wubi
 -- 98, Zhengma and others, compiled with libime's table tool
 -- (@main/libime), with their input method entries, icons and
--- translations. The table engine is in @main/fcitx5-chinese-addons.
+-- translations. The table engine is in @main/fcitx5/chinese-addons.
 -- Data only; upstream has no tests, so test() checks the staged tables.
 
 metadata({
@@ -77,7 +77,7 @@ dependencies({
 	},
 	runtime = {
 		required = {
-			"zoi:@main/fcitx5-chinese-addons",
+			"zoi:@main/fcitx5/chinese-addons",
 		},
 	},
 })

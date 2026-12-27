@@ -36,8 +36,8 @@ local data_files = {
 -- main and gui install by default, as Arch Linux's single package does.
 
 metadata({
-	name = "fcitx5-chinese-addons",
-	repo = "main",
+	name = "chinese-addons",
+	repo = "main/fcitx5",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -66,6 +66,7 @@ metadata({
 		gui = {},
 		dev = {},
 	},
+	replaces = { "@main/fcitx5-chinese-addons<=5.1.16" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -143,7 +144,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@main/fcitx5",
-					"zoi:@main/fcitx5-chinese-addons",
+					"zoi:@main/fcitx5/chinese-addons",
 					"zoi:@main/fcitx5/qt",
 					"zoi:@main/kde/qt6/base",
 					"zoi:@main/kde/qt6/webengine",
@@ -153,7 +154,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/fcitx5:dev",
-					"zoi:@main/fcitx5-chinese-addons",
+					"zoi:@main/fcitx5/chinese-addons",
 				},
 			},
 		},

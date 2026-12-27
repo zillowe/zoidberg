@@ -113,7 +113,7 @@ dependencies({
 			"zoi:@core/gcc:libstdc++",
 			"zoi:@core/glib2",
 			"zoi:@core/glibc",
-			"zoi:@main/gst-plugins-bad",
+			"zoi:@main/gstreamer/gst-plugins-bad",
 			"zoi:@main/gstreamer/gst-plugins-base:libs",
 			"zoi:@main/gstreamer/gst-plugins-good",
 			"zoi:@main/gstreamer/gst-plugins-good:qml6",

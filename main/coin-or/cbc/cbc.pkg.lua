@@ -20,8 +20,8 @@ local sha512 =
 -- dev:  the headers, .so links and pkg-config files
 
 metadata({
-	name = "coin-or-cbc",
-	repo = "main",
+	name = "cbc",
+	repo = "main/coin-or",
 	version = version,
 	revision = "2",
 	debug = { sub_package = true },
@@ -48,6 +48,7 @@ metadata({
 		main = { "libCbc.so", "libCbcSolver.so", "libOsiCbc.so" },
 		dev = {},
 	},
+	replaces = { "@main/coin-or-cbc<=2.10.13" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -114,7 +115,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/coin-or-cbc",
+					"zoi:@main/coin-or/cbc",
 					"zoi:@main/coin-or/cgl:dev",
 					"zoi:@main/coin-or/clp:dev",
 					"zoi:@main/coin-or/osi:dev",

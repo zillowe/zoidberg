@@ -115,7 +115,7 @@ dependencies({
 			"zoi:@core/dbus",
 			"zoi:@main/gnome/localsearch",
 			-- The Chromaprint test needs its chromaprint element.
-			"zoi:@main/gst-plugins-bad",
+			"zoi:@main/gstreamer/gst-plugins-bad",
 			"zoi:@main/gstreamer/gst-plugins-base",
 			"zoi:@main/gstreamer/gst-plugins-good",
 			"zoi:@main/python/pygobject",
@@ -140,7 +140,7 @@ dependencies({
 			"zoi:@main/gnome/librest",
 			"zoi:@main/gnome/tinysparql",
 			"zoi:@main/gnome/totem-pl-parser",
-			"zoi:@main/gst-plugins-bad",
+			"zoi:@main/gstreamer/gst-plugins-bad",
 			"zoi:@main/gstreamer",
 			"zoi:@main/liboauth",
 			"zoi:@main/lua54",

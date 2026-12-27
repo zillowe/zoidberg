@@ -132,7 +132,7 @@ dependencies({
 		},
 		optional = {
 			"zoi:@main/gstreamer/gst-libav: extra media codecs",
-			"zoi:@main/gst-plugins-bad: extra media codecs",
+			"zoi:@main/gstreamer/gst-plugins-bad: extra media codecs",
 			"zoi:@main/gstreamer/gst-plugins-ugly: extra media codecs",
 		},
 	},

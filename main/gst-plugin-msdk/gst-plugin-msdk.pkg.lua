@@ -2,7 +2,7 @@ local version = ZOI.VERSION or "1.28.10"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- gst-plugins-bad's release tarball, as @main/gst-plugins-bad (keep the two
+-- gst-plugins-bad's release tarball, as @main/gstreamer/gst-plugins-bad (keep the two
 -- at the same version); the hash matches Gentoo's Manifest, and the release
 -- is also checked against its signature. Arch Linux builds the signed tag of
 -- the GStreamer monorepo instead.
@@ -19,7 +19,7 @@ local signing_keys = {
 -- subproject, on oneVPL (-Dmfx_api=oneVPL, with @core/libvpl's dispatcher)
 -- instead of the discontinued Media SDK. Only this plugin is built here,
 -- from gst-plugins-bad's tarball (every other feature off); it links
--- gst-plugins-bad's VA library from @main/gst-plugins-bad:libs, libgudev
+-- gst-plugins-bad's VA library from @main/gstreamer/gst-plugins-bad:libs, libgudev
 -- for device lookup and libdrm. libvpl loads the GPU runtime
 -- (@main/vpl-gpu-rt, for Tiger Lake and newer) at run time; without one
 -- the plugin registers no elements.
@@ -100,7 +100,7 @@ dependencies({
 			"zoi:@core/libva",
 			"zoi:@core/libvpl",
 			-- libgstva-1.0, of the same version.
-			"zoi:@main/gst-plugins-bad:libs",
+			"zoi:@main/gstreamer/gst-plugins-bad:libs",
 			"zoi:@main/gstreamer/gst-plugins-base:libs",
 			"zoi:@main/gstreamer",
 		},
@@ -111,7 +111,7 @@ dependencies({
 	test = {
 		required = {
 			-- gst-inspect-1.0 loads the staged plugin with them.
-			"zoi:@main/gst-plugins-bad:libs",
+			"zoi:@main/gstreamer/gst-plugins-bad:libs",
 			"zoi:@main/gstreamer",
 		},
 	},

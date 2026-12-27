@@ -60,7 +60,7 @@ local signing_keys = {
 
 metadata({
 	name = "gst-plugins-bad",
-	repo = "main",
+	repo = "main/gstreamer",
 	version = version,
 	revision = "6",
 	debug = { sub_package = true },
@@ -103,6 +103,7 @@ metadata({
 		opencv = { "libgstopencv-1.0.so" },
 		onnx = {},
 	},
+	replaces = { "@main/gst-plugins-bad<=1.28.10" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -307,7 +308,7 @@ dependencies({
 					"zoi:@main/chromaprint",
 					"zoi:@main/faad2",
 					"zoi:@main/fluidsynth",
-					"zoi:@main/gst-plugins-bad:libs",
+					"zoi:@main/gstreamer/gst-plugins-bad:libs",
 					"zoi:@main/gstreamer/gst-plugins-base:libs",
 					"zoi:@main/gstreamer",
 					"zoi:@main/libdc1394",
@@ -369,7 +370,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/gst-plugins-bad:libs",
+					"zoi:@main/gstreamer/gst-plugins-bad:libs",
 					"zoi:@main/gstreamer/gst-plugins-base:dev",
 					"zoi:@main/gstreamer:dev",
 				},
@@ -381,7 +382,7 @@ dependencies({
 					"zoi:@core/wayland",
 					"zoi:@main/cairo",
 					"zoi:@main/gnome/gtk3",
-					"zoi:@main/gst-plugins-bad:libs",
+					"zoi:@main/gstreamer/gst-plugins-bad:libs",
 					"zoi:@main/gstreamer/gst-plugins-base:libs",
 					"zoi:@main/gstreamer",
 				},
@@ -401,7 +402,7 @@ dependencies({
 				required = {
 					"zoi:@core/glib2",
 					"zoi:@core/glibc",
-					"zoi:@main/gst-plugins-bad:libs",
+					"zoi:@main/gstreamer/gst-plugins-bad:libs",
 					"zoi:@main/gstreamer/gst-plugins-base:libs",
 					"zoi:@main/gstreamer",
 					"zoi:@main/onnxruntime",

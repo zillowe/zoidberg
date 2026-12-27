@@ -103,7 +103,7 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@main/kde/akonadi/contacts:dev",
-					"zoi:@main/kde/akonadi-search:dev",
+					"zoi:@main/kde/akonadi/search:dev",
 					"zoi:@main/kde/akonadi:dev",
 					"zoi:@main/kde/extra-cmake-modules",
 					"zoi:@main/kde/grantleetheme:dev",
@@ -142,7 +142,7 @@ dependencies({
 					"zoi:@core/glibc",
 					"zoi:@main/kde/akonadi",
 					"zoi:@main/kde/akonadi/contacts",
-					"zoi:@main/kde/akonadi-search",
+					"zoi:@main/kde/akonadi/search",
 					"zoi:@main/kde/grantleetheme",
 					"zoi:@main/kde/kcmutils",
 					"zoi:@main/kde/kcolorscheme",
@@ -170,7 +170,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@main/kde/akonadi/contacts:dev",
-					"zoi:@main/kde/akonadi-search:dev",
+					"zoi:@main/kde/akonadi/search:dev",
 					"zoi:@main/kde/akonadi:dev",
 					"zoi:@main/kde/grantleetheme:dev",
 					"zoi:@main/kde/kaddressbook",

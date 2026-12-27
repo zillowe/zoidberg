@@ -17,8 +17,8 @@ local series = version:match("^(%d+%.%d+)")
 -- plugin and QML module are installed and the plugin's links resolve.
 
 metadata({
-	name = "qt6-webview",
-	repo = "main/kde",
+	name = "webview",
+	repo = "main/kde/qt6",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -49,6 +49,7 @@ metadata({
 		main = { "libQt6WebView.so", "libQt6WebViewQuick.so" },
 		dev = {},
 	},
+	replaces = { "@main/kde/qt6-webview<=6.12.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -105,7 +106,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@main/kde/qt6-webview",
+					"zoi:@main/kde/qt6/webview",
 					"zoi:@main/kde/qt6/base:dev",
 					"zoi:@main/kde/qt6/declarative:dev",
 				},

@@ -13,8 +13,8 @@ local sha256 =
 -- module. An application, so the package is not split.
 
 metadata({
-	name = "qt6-quickeffectmaker",
-	repo = "main/kde",
+	name = "quickeffectmaker",
+	repo = "main/kde/qt6",
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
@@ -32,6 +32,7 @@ metadata({
 		website = "https://www.qt.io",
 	},
 	bins = { "qqem6" },
+	replaces = { "@main/kde/qt6-quickeffectmaker<=6.12.1" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
