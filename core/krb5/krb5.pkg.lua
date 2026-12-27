@@ -150,6 +150,9 @@ function build()
 		cd "$SRC/src"
 		export CFLAGS="${CFLAGS:--O2 -pipe} -fPIC -fno-strict-aliasing -fstack-protector-all -std=gnu17"
 		export WARN_CFLAGS=""
+		# By its file name: the build environment also has an older krb5, whose
+		# own libverto.so.0 takes the place of libverto.so there.
+		export VERTO_LIBS=/usr/lib/libverto.so.1
 		./configure \
 			--prefix=/usr \
 			--sbindir=/usr/bin \
