@@ -184,6 +184,11 @@ function test()
 	-- staged plugins.
 	sh.run(
 		[[
+		# The tracker3 test runs LocalSearch, which reads its schemas and
+		# sorts files by MIME type; install hooks make both databases, and
+		# hooks do not run here.
+		glib-compile-schemas /usr/share/glib-2.0/schemas
+		PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
 		dbus-run-session -- meson test -C build --print-errorlogs
 		d="$ROOT/usr/lib/grilo-0.3"
 		for p in bookmarks chromaprint daap dleyna dpap filesystem flickr freebox gravatar localmetadata \
