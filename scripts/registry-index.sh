@@ -8,8 +8,10 @@
 #
 # The RECIPEs given (paths like core/acl/acl.pkg.lua: packages this pipeline
 # rebuilt) have their archives looked up again. Otherwise only recipes that
-# changed, and archives not published yet, are looked up (zoi keeps the
-# rest from the previous index), like man-index.sh. Lookups that failed are
+# changed, archives not published yet, and those of an older revision are
+# looked up (zoi keeps the rest from the previous index), like man-index.sh.
+# Until a new revision is published, Zoi finds the archive named after the
+# version alone and would keep it for good. Lookups that failed are
 # made again by registry-index-complete.sh, for at most
 # ZOI_INDEX_LOOKUP_SECONDS (480).
 #
@@ -51,6 +53,17 @@ args=""
 for p in $platforms; do args="$args --index $p"; done
 for r in "$@"; do
 	r=${r#./}
+	if [ -f "$r" ]; then args="$args --refresh $r"; fi
+done
+
+# Recipes whose index line names an archive of another version or revision.
+for r in $(for p in $platforms; do
+	[ -f "index/$p.jsonl" ] || continue
+	tail -n +2 "index/$p.jsonl" | jq -r --arg platform "$p" '
+		.package as $p | select($p.version != null)
+		| "\($p.name)-\(if ($p.epoch // 0) > 0 then "\($p.epoch)_" else "" end)\($p.version)-\(if ($p.revision // "") == "" then "1" else $p.revision end)-\($platform)." as $start
+		| select(any(.archives[]; . != null and (.name | startswith($start) | not))) | .path'
+done | sort -u); do
 	if [ -f "$r" ]; then args="$args --refresh $r"; fi
 done
 
