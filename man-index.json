@@ -41802,6 +41802,15 @@
         ]
       }
     },
+    "@extra/stratisd": {
+      "version": "3.9.5-1",
+      "subs": {
+        "": [
+          "stratis-dumpmetadata.8",
+          "stratisd.8"
+        ]
+      }
+    },
     "@extra/superfile": {
       "version": "1.6.1-3",
       "subs": {
@@ -42665,6 +42674,13 @@
       "version": "1.2.13-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/coin-or/mp": {
+      "version": "1.8.4-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/coin-or/osi": {
@@ -48652,6 +48668,12 @@
         "": []
       }
     },
+    "@main/kde/plasma/pa": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/plasma/thunderbolt": {
       "version": "6.8.4-1",
       "subs": {
@@ -48660,6 +48682,12 @@
     },
     "@main/kde/plasma/wayland-protocols": {
       "version": "1.23.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma/welcome": {
+      "version": "6.8.4-1",
       "subs": {
         "": []
       }
@@ -48942,6 +48970,14 @@
         "main": []
       }
     },
+    "@main/kde/qt6/speech": {
+      "version": "6.12.1-2",
+      "subs": {
+        "dev": [],
+        "flite": [],
+        "main": []
+      }
+    },
     "@main/kde/qt6/svg": {
       "version": "6.12.1-1",
       "subs": {
@@ -48960,6 +48996,13 @@
       "version": "6.12.1-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/kde/qt6/virtualkeyboard": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/kde/qt6/wayland": {
@@ -54309,6 +54352,12 @@
     },
     "@main/python/html5lib": {
       "version": "1.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/into-dbus-python": {
+      "version": "0.8.4-1",
       "subs": {
         "": []
       }
