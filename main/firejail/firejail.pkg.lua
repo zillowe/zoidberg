@@ -113,17 +113,22 @@ end
 function test()
 	-- Upstream's tests need a root terminal and a desktop. The staged
 	-- programs start, AppArmor is built in, and the profiles are there.
+	-- firejail runs only under its own name, and in the build's sandbox it
+	-- just starts the program it is given, even for --version: the version
+	-- and the AppArmor support are read from the binary.
 	sh.run(
 		[[
 		B="$ROOT/usr/bin"
 		"$B/firecfg" --version | grep -F "$VER"
 		"$B/jailcheck" --version | grep -F "$VER"
 		test "$(stat -c %a "$B/firejail")" = 4750
-		cp "$B/firejail" ./firejail-test
-		chmod 755 ./firejail-test
-		./firejail-test --version | grep -F "$VER"
-		./firejail-test --version | grep -qi 'apparmor support is enabled'
-		rm -f ./firejail-test
+		grep -qaF "$VER" "$B/firejail"
+		grep -qaF 'AppArmor support is enabled' "$B/firejail"
+		mkdir firejail-test
+		cp "$B/firejail" firejail-test/firejail
+		chmod 755 firejail-test/firejail
+		test "$(./firejail-test/firejail sh -c 'echo started')" = started
+		rm -r firejail-test
 		test -s "$ROOT/etc/firejail/firefox.profile"
 		test -s "$ROOT/etc/apparmor.d/firejail-default"
 		test -x "$ROOT/usr/lib/firejail/fseccomp"
