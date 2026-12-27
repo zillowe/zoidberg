@@ -44499,12 +44499,36 @@
         ]
       }
     },
+    "@main/gnome/gnome-connections": {
+      "version": "51.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gnome/gnome-control-center": {
+      "version": "51.2.1-2",
+      "subs": {
+        "keybindings": [],
+        "main": [
+          "gnome-control-center.1"
+        ]
+      }
+    },
     "@main/gnome/gnome-desktop": {
       "version": "51.0-2",
       "subs": {
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/gnome/gnome-disk-utility": {
+      "version": "46.1-1",
+      "subs": {
+        "": [
+          "gnome-disk-image-mounter.1",
+          "gnome-disks.1"
+        ]
       }
     },
     "@main/gnome/gnome-font-viewer": {
@@ -44584,6 +44608,16 @@
       "version": "51.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/gnome/gnome-software": {
+      "version": "51.1-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "gnome-software.1"
+        ]
       }
     },
     "@main/gnome/gnome-system-monitor": {
@@ -44745,6 +44779,26 @@
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/gnome/gvfs": {
+      "version": "1.62.0-1",
+      "subs": {
+        "afc": [],
+        "dnssd": [],
+        "goa": [],
+        "gphoto2": [],
+        "main": [
+          "gvfs.7",
+          "gvfsd-fuse.1",
+          "gvfsd-metadata.1",
+          "gvfsd.1"
+        ],
+        "mtp": [],
+        "nfs": [],
+        "onedrive": [],
+        "smb": [],
+        "wsdd": []
       }
     },
     "@main/gnome/gvim": {
@@ -45034,10 +45088,30 @@
         "main": []
       }
     },
+    "@main/gnome/papers": {
+      "version": "51.1-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": [
+          "papers-previewer.1",
+          "papers-thumbnailer.1",
+          "papers.1"
+        ]
+      }
+    },
     "@main/gnome/showtime": {
       "version": "50.1.1-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/gnome/simple-scan": {
+      "version": "50.0-1",
+      "subs": {
+        "": [
+          "simple-scan.1"
+        ]
       }
     },
     "@main/gnome/snapshot": {
@@ -46195,7 +46269,7 @@
       }
     },
     "@main/jxrlib": {
-      "version": "1.4.9-2",
+      "version": "1.4.9-3",
       "subs": {
         "dev": [],
         "main": []
@@ -46309,6 +46383,12 @@
         "main": []
       }
     },
+    "@main/kde/discover": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/doxywizard": {
       "version": "1.18.0-1",
       "subs": {
@@ -46332,6 +46412,12 @@
     },
     "@main/kde/drkonqi": {
       "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/elisa": {
+      "version": "26.12.0-1",
       "subs": {
         "": []
       }
@@ -46389,6 +46475,19 @@
         "main": []
       }
     },
+    "@main/kde/gwenview": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/k3b": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/kaccounts-integration": {
       "version": "26.12.0-1",
       "subs": {
@@ -46409,6 +46508,12 @@
       }
     },
     "@main/kde/kamera": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/kamoso": {
       "version": "26.12.0-1",
       "subs": {
         "": []
@@ -46613,6 +46718,15 @@
         "": []
       }
     },
+    "@main/kde/kdenlive": {
+      "version": "26.12.0-3",
+      "subs": {
+        "": [
+          "kdenlive.1",
+          "kdenlive_render.1"
+        ]
+      }
+    },
     "@main/kde/kdesu": {
       "version": "6.33.0-1",
       "subs": {
@@ -46812,6 +46926,12 @@
         "": []
       }
     },
+    "@main/kde/kio-gdrive": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/kirigami": {
       "version": "6.33.0-1",
       "subs": {
@@ -46949,6 +47069,12 @@
         "main": []
       }
     },
+    "@main/kde/kompare": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/konsole": {
       "version": "26.12.0-1",
       "subs": {
@@ -46968,6 +47094,13 @@
         "dev": [],
         "main": [],
         "python": []
+      }
+    },
+    "@main/kde/kosmindoormap": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/kde/kpackage": {
@@ -47097,6 +47230,13 @@
         "": [
           "krusader.1"
         ]
+      }
+    },
+    "@main/kde/ksanecore": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/kde/kscreenlocker": {
@@ -47377,6 +47517,13 @@
         "main": []
       }
     },
+    "@main/kde/libksane": {
+      "version": "26.12.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/libkscreen": {
       "version": "6.8.4-1",
       "subs": {
@@ -47448,6 +47595,14 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/neochat": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": [
+          "neochat.1"
+        ]
       }
     },
     "@main/kde/networkmanager-qt": {
@@ -47563,6 +47718,16 @@
       "version": "6.8.4-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/kde/plasma-sdk": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": [
+          "kqml.1",
+          "plasmaengineexplorer.1",
+          "plasmoidviewer.1"
+        ]
       }
     },
     "@main/kde/plasma-systemmonitor": {
@@ -47690,6 +47855,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/qrca": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/qt5-base": {
@@ -48043,6 +48214,12 @@
         "main": []
       }
     },
+    "@main/kde/skanpage": {
+      "version": "26.12.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/solid": {
       "version": "6.33.0-1",
       "subs": {
@@ -48055,6 +48232,14 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/spectacle": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": [
+          "spectacle.1"
+        ]
       }
     },
     "@main/kde/syndication": {
@@ -54226,6 +54411,123 @@
           "smbspool.8",
           "smbtar.1",
           "smbtree.1"
+        ]
+      }
+    },
+    "@main/sane": {
+      "version": "1.4.0-1",
+      "subs": {
+        "dev": [
+          "sane-config.1"
+        ],
+        "main": [
+          "gamma4scanimage.1",
+          "sane-abaton.5",
+          "sane-agfafocus.5",
+          "sane-apple.5",
+          "sane-artec.5",
+          "sane-artec_eplus48u.5",
+          "sane-as6e.5",
+          "sane-avision.5",
+          "sane-bh.5",
+          "sane-canon.5",
+          "sane-canon630u.5",
+          "sane-canon_dr.5",
+          "sane-canon_lide70.5",
+          "sane-canon_pp.5",
+          "sane-cardscan.5",
+          "sane-coolscan.5",
+          "sane-coolscan2.5",
+          "sane-coolscan3.5",
+          "sane-dc210.5",
+          "sane-dc240.5",
+          "sane-dc25.5",
+          "sane-dll.5",
+          "sane-dmc.5",
+          "sane-epjitsu.5",
+          "sane-epson.5",
+          "sane-epson2.5",
+          "sane-epsonds.5",
+          "sane-escl.5",
+          "sane-find-scanner.1",
+          "sane-fujitsu.5",
+          "sane-genesys.5",
+          "sane-gphoto2.5",
+          "sane-gt68xx.5",
+          "sane-hp.5",
+          "sane-hp3500.5",
+          "sane-hp3900.5",
+          "sane-hp4200.5",
+          "sane-hp5400.5",
+          "sane-hp5590.5",
+          "sane-hpljm1005.5",
+          "sane-hpsj5s.5",
+          "sane-hs2p.5",
+          "sane-ibm.5",
+          "sane-kodak.5",
+          "sane-kodakaio.5",
+          "sane-kvs1025.5",
+          "sane-kvs20xx.5",
+          "sane-kvs40xx.5",
+          "sane-leo.5",
+          "sane-lexmark.5",
+          "sane-lexmark_x2600.5",
+          "sane-ma1509.5",
+          "sane-magicolor.5",
+          "sane-matsushita.5",
+          "sane-microtek.5",
+          "sane-microtek2.5",
+          "sane-mustek.5",
+          "sane-mustek_pp.5",
+          "sane-mustek_usb.5",
+          "sane-mustek_usb2.5",
+          "sane-nec.5",
+          "sane-net.5",
+          "sane-niash.5",
+          "sane-p5.5",
+          "sane-pie.5",
+          "sane-pieusb.5",
+          "sane-pixma.5",
+          "sane-plustek.5",
+          "sane-plustek_pp.5",
+          "sane-qcam.5",
+          "sane-ricoh.5",
+          "sane-ricoh2.5",
+          "sane-rts8891.5",
+          "sane-s9036.5",
+          "sane-sceptre.5",
+          "sane-scsi.5",
+          "sane-sharp.5",
+          "sane-sm3600.5",
+          "sane-sm3840.5",
+          "sane-snapscan.5",
+          "sane-sp15c.5",
+          "sane-st400.5",
+          "sane-stv680.5",
+          "sane-tamarack.5",
+          "sane-teco1.5",
+          "sane-teco2.5",
+          "sane-teco3.5",
+          "sane-test.5",
+          "sane-u12.5",
+          "sane-umax.5",
+          "sane-umax1220u.5",
+          "sane-umax_pp.5",
+          "sane-usb.5",
+          "sane-v4l.5",
+          "sane-xerox_mfp.5",
+          "sane.7",
+          "saned.8",
+          "scanimage.1"
+        ]
+      }
+    },
+    "@main/sane-airscan": {
+      "version": "0.99.38-1",
+      "subs": {
+        "": [
+          "airscan-discover.1",
+          "sane-airscan.5"
         ]
       }
     },

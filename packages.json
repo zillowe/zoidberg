@@ -17636,7 +17636,7 @@
       "repo_type": "official",
       "version": "4.0.8",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Reference implementation of the iCalendar data type and serialization format",
       "scope": "system",
       "scopes": [
@@ -17671,6 +17671,7 @@
               "zoi:@core/perl",
               "zoi:@core/pkgconf",
               "zoi:@core/tzdata",
+              "zoi:@core/vala",
               "zoi:@main/graphviz"
             ]
           }
@@ -99121,7 +99122,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@core/dbus"
+        ]
       },
       "license": "BSD-3-Clause AND CC-BY-SA-4.0 AND CC0-1.0 AND GFDL-1.2-or-later AND LGPL-2.0-or-later AND MIT",
       "website": "https://apps.kde.org/kdebugsettings/",
@@ -122579,6 +122582,7 @@
               "zoi:@core/python",
               "zoi:@core/wayland",
               "zoi:@core/wayland-protocols",
+              "zoi:@main/cups:dev",
               "zoi:@main/kde/extra-cmake-modules",
               "zoi:@main/kde/kcmutils:dev",
               "zoi:@main/kde/kconfig:dev",
