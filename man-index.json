@@ -12519,7 +12519,7 @@
       }
     },
     "@core/lvm2": {
-      "version": "2.03.44-2",
+      "version": "2.03.44-3",
       "subs": {
         "device-mapper": [
           "blkdeactivate.8",
@@ -28670,7 +28670,7 @@
       }
     },
     "@core/pam": {
-      "version": "1.7.4-2",
+      "version": "1.7.4-3",
       "subs": {
         "": [
           "PAM.8",
@@ -28740,6 +28740,8 @@
           "pam_rhosts.8",
           "pam_rootok.8",
           "pam_securetty.8",
+          "pam_selinux.8",
+          "pam_sepermit.8",
           "pam_set_data.3",
           "pam_set_item.3",
           "pam_setcred.3",
@@ -28773,8 +28775,11 @@
           "pam_xauth.8",
           "pam_xauth_data.3",
           "pwhistory.conf.5",
+          "pwhistory_helper.8",
+          "sepermit.conf.5",
           "time.conf.5",
-          "unix_chkpwd.8"
+          "unix_chkpwd.8",
+          "unix_update.8"
         ]
       }
     },
@@ -36956,7 +36961,7 @@
       }
     },
     "@core/vim": {
-      "version": "9.2.1531-1",
+      "version": "9.2.1531-2",
       "subs": {
         "": [
           "rview.1",
@@ -42024,6 +42029,12 @@
         ]
       }
     },
+    "@main/appmanager": {
+      "version": "4.0.2-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/appmenu-gtk-module": {
       "version": "26.11.1-1",
       "subs": {
@@ -42513,6 +42524,13 @@
       "version": "1.2.13-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/coin-or/osi": {
+      "version": "0.108.12-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/colord": {
@@ -44897,7 +44915,7 @@
       }
     },
     "@main/gnome/gdm": {
-      "version": "51.2-1",
+      "version": "51.2-2",
       "subs": {
         "dev": [],
         "libgdm": [],
@@ -45059,7 +45077,7 @@
       }
     },
     "@main/gnome/gnome-keyring": {
-      "version": "51.1-1",
+      "version": "51.1-2",
       "subs": {
         "": [
           "gnome-keyring-3.1",
@@ -45587,7 +45605,7 @@
       }
     },
     "@main/gnome/nautilus": {
-      "version": "51.2-2",
+      "version": "51.2-3",
       "subs": {
         "dev": [],
         "docs": [],
@@ -48544,6 +48562,13 @@
       }
     },
     "@main/kde/qt6/connectivity": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/declarative": {
       "version": "6.12.1-1",
       "subs": {
         "dev": [],
@@ -52878,7 +52903,7 @@
       }
     },
     "@main/pipewire": {
-      "version": "1.6.12-5",
+      "version": "1.6.12-6",
       "subs": {
         "alsa": [],
         "alsa-card-profiles": [],
@@ -54722,7 +54747,7 @@
       }
     },
     "@main/samba": {
-      "version": "4.25.3-4",
+      "version": "4.25.3-5",
       "subs": {
         "ldb": [
           "ldb.3",
@@ -56073,6 +56098,12 @@
     },
     "@main/wasi/libc": {
       "version": "34-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/wasi/libc++abi": {
+      "version": "23.1.8-1",
       "subs": {
         "": []
       }
