@@ -122,14 +122,12 @@ end
 
 function test()
 	autotools.check(src)
-	sh.run(
-		[[
-		"$ROOT/usr/bin/adcli" --version | grep -qF "$VER"
+	-- adcli has no option that prints its version.
+	sh.run([[
+		"$ROOT/usr/bin/adcli" --help | grep -F testjoin
 		ls "$ROOT"/usr/share/man/man8/adcli.8* >/dev/null
 		readelf -d "$ROOT/usr/bin/adcli" | grep -F 'libselinux.so.1'
 		test -s "$ROOT/usr/share/selinux/packages/targeted/adcli.pp"
-	]],
-		{ VER = version }
-	)
+	]])
 	return true
 end
