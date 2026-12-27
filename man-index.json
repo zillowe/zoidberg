@@ -1252,6 +1252,17 @@
         ]
       }
     },
+    "@core/crypto-policies": {
+      "version": "20260731-1",
+      "subs": {
+        "main": [
+          "crypto-policies.7"
+        ],
+        "scripts": [
+          "update-crypto-policies.8"
+        ]
+      }
+    },
     "@core/cryptsetup": {
       "version": "2.8.9-3",
       "subs": {
@@ -1898,7 +1909,7 @@
       }
     },
     "@core/dbus": {
-      "version": "1.16.6-4",
+      "version": "1.16.6-5",
       "subs": {
         "main": [
           "dbus-cleanup-sockets.1",
@@ -2487,7 +2498,7 @@
       }
     },
     "@core/f2fs-tools": {
-      "version": "1.17.0-2",
+      "version": "1.17.0-3",
       "subs": {
         "": [
           "defrag.f2fs.8",
@@ -4199,7 +4210,7 @@
       }
     },
     "@core/glib2": {
-      "version": "2.90.2-6",
+      "version": "2.90.2-7",
       "subs": {
         "devel": [
           "gdbus-codegen.1",
@@ -10948,6 +10959,122 @@
         "python": []
       }
     },
+    "@core/libsemanage": {
+      "version": "3.12.1-1",
+      "subs": {
+        "dev": [
+          "semanage_bool.3",
+          "semanage_bool_count.3",
+          "semanage_bool_count_active.3",
+          "semanage_bool_count_local.3",
+          "semanage_bool_del_local.3",
+          "semanage_bool_exists.3",
+          "semanage_bool_exists_active.3",
+          "semanage_bool_exists_local.3",
+          "semanage_bool_iterate.3",
+          "semanage_bool_iterate_active.3",
+          "semanage_bool_iterate_local.3",
+          "semanage_bool_list.3",
+          "semanage_bool_list_active.3",
+          "semanage_bool_list_local.3",
+          "semanage_bool_modify_local.3",
+          "semanage_bool_query.3",
+          "semanage_bool_query_active.3",
+          "semanage_bool_query_local.3",
+          "semanage_bool_set_active.3",
+          "semanage_count.3",
+          "semanage_del.3",
+          "semanage_exists.3",
+          "semanage_fcontext.3",
+          "semanage_fcontext_count.3",
+          "semanage_fcontext_count_local.3",
+          "semanage_fcontext_del_local.3",
+          "semanage_fcontext_exists.3",
+          "semanage_fcontext_exists_local.3",
+          "semanage_fcontext_iterate.3",
+          "semanage_fcontext_iterate_local.3",
+          "semanage_fcontext_list.3",
+          "semanage_fcontext_list_local.3",
+          "semanage_fcontext_modify_local.3",
+          "semanage_fcontext_query.3",
+          "semanage_fcontext_query_local.3",
+          "semanage_iface.3",
+          "semanage_iface_count.3",
+          "semanage_iface_count_local.3",
+          "semanage_iface_del_local.3",
+          "semanage_iface_exists.3",
+          "semanage_iface_exists_local.3",
+          "semanage_iface_iterate.3",
+          "semanage_iface_iterate_local.3",
+          "semanage_iface_list.3",
+          "semanage_iface_list_local.3",
+          "semanage_iface_modify_local.3",
+          "semanage_iface_query.3",
+          "semanage_iface_query_local.3",
+          "semanage_iterate.3",
+          "semanage_list.3",
+          "semanage_modify.3",
+          "semanage_node.3",
+          "semanage_node_count.3",
+          "semanage_node_count_local.3",
+          "semanage_node_del_local.3",
+          "semanage_node_exists.3",
+          "semanage_node_exists_local.3",
+          "semanage_node_iterate.3",
+          "semanage_node_iterate_local.3",
+          "semanage_node_list.3",
+          "semanage_node_list_local.3",
+          "semanage_node_modify_local.3",
+          "semanage_node_query.3",
+          "semanage_node_query_local.3",
+          "semanage_port.3",
+          "semanage_port_count.3",
+          "semanage_port_count_local.3",
+          "semanage_port_del_local.3",
+          "semanage_port_exists.3",
+          "semanage_port_exists_local.3",
+          "semanage_port_iterate.3",
+          "semanage_port_iterate_local.3",
+          "semanage_port_list.3",
+          "semanage_port_list_local.3",
+          "semanage_port_modify_local.3",
+          "semanage_port_query.3",
+          "semanage_port_query_local.3",
+          "semanage_query.3",
+          "semanage_set_root.3",
+          "semanage_seuser.3",
+          "semanage_seuser_count.3",
+          "semanage_seuser_count_local.3",
+          "semanage_seuser_del_local.3",
+          "semanage_seuser_exists.3",
+          "semanage_seuser_exists_local.3",
+          "semanage_seuser_iterate.3",
+          "semanage_seuser_iterate_local.3",
+          "semanage_seuser_list.3",
+          "semanage_seuser_list_local.3",
+          "semanage_seuser_modify_local.3",
+          "semanage_seuser_query.3",
+          "semanage_seuser_query_local.3",
+          "semanage_user.3",
+          "semanage_user_count.3",
+          "semanage_user_count_local.3",
+          "semanage_user_del_local.3",
+          "semanage_user_exists.3",
+          "semanage_user_exists_local.3",
+          "semanage_user_iterate.3",
+          "semanage_user_iterate_local.3",
+          "semanage_user_list.3",
+          "semanage_user_list_local.3",
+          "semanage_user_modify_local.3",
+          "semanage_user_query.3",
+          "semanage_user_query_local.3"
+        ],
+        "main": [
+          "semanage.conf.5"
+        ],
+        "python": []
+      }
+    },
     "@core/libsepol": {
       "version": "3.12.1-1",
       "subs": {
@@ -11843,7 +11970,7 @@
       }
     },
     "@core/libuser": {
-      "version": "0.64-2",
+      "version": "0.64-3",
       "subs": {
         "main": [
           "lchage.1",
@@ -31145,7 +31272,7 @@
       }
     },
     "@core/procps-ng": {
-      "version": "4.0.8-1",
+      "version": "4.0.8-2",
       "subs": {
         "": [
           "free.1",
@@ -42002,7 +42129,7 @@
       }
     },
     "@main/at": {
-      "version": "3.2.5-1",
+      "version": "3.2.5-2",
       "subs": {
         "": [
           "at.1",
@@ -42553,7 +42680,7 @@
       }
     },
     "@main/cronie": {
-      "version": "1.7.2-1",
+      "version": "1.7.2-2",
       "subs": {
         "": [
           "anacron.8",
@@ -48389,6 +48516,13 @@
         "main": []
       }
     },
+    "@main/kde/qt5/wayland": {
+      "version": "5.15.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt5/x11extras": {
       "version": "5.15.18-1",
       "subs": {
@@ -48660,7 +48794,7 @@
       }
     },
     "@main/kmscon": {
-      "version": "10.1.3-1",
+      "version": "10.1.3-2",
       "subs": {
         "main": [
           "kmscon.1",
