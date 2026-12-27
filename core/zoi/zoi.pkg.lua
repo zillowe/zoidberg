@@ -42,7 +42,7 @@ metadata({
 	name = "zoi",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Advanced Package Manager & Environment Orchestrator",
 	website = "https://zillowe.qzz.io/zds/zoi",
@@ -174,6 +174,10 @@ dependencies({
 			installer = {
 				required = {
 					"zoi:@core/zoi:main",
+					-- What it installs: Parlex Linux
+					-- (/usr/share/zoios-installer/distro.yaml), for the
+					-- graphical installer too, which requires this one.
+					"zoi:@core/parlex/installer",
 					"zoi:@core/bubblewrap",
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/glibc",
@@ -399,9 +403,6 @@ function package(args)
 		for _, name in ipairs({ "parlex-installer", "zoiosinstall", "parlexinstall" }) do
 			zln("zoios-installer", "${usrroot}/usr/bin/" .. name)
 		end
-		-- Read by both installers instead of their built-in definition, which
-		-- names packages this registry does not have yet.
-		zcp("${pkgluadir}/files/distro.yaml", "${usrroot}/usr/share/zoios-installer/distro.yaml")
 		zman(src .. "/dist/man/zoios-installer.8")
 		zlicense(src .. "/LICENSE")
 		return
@@ -419,7 +420,7 @@ function package(args)
 			data .. "org.zillowe.ZoiosInstaller.metainfo.xml",
 			"${usrroot}/usr/share/metainfo/org.zillowe.ZoiosInstaller.metainfo.xml"
 		)
-		-- The previews of the desktops, as distros/parlex.yaml names them.
+		-- The previews of the desktops, as @core/parlex/installer names them.
 		for _, name in ipairs({
 			"plasma-desktop.webp",
 			"plasma-launcher.webp",
@@ -584,7 +585,6 @@ function test(args)
 	if args.sub == "installer" then
 		-- The symlinked names run it too.
 		cmd([["$ROOT/usr/bin/parlexinstall" --help >/dev/null]], { check = true })
-		cmd([[grep -qx 'id: parlex' "$ROOT/usr/share/zoios-installer/distro.yaml"]], { check = true })
 	elseif args.sub == "installer-gui" then
 		cmd(
 			[[
