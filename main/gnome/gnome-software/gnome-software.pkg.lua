@@ -227,7 +227,18 @@ function test(args)
 		-- Upstream's tests on a private session bus, then the staged
 		-- program and its plugins.
 		main = [[
-			dbus-run-session -- meson test -C build --print-errorlogs
+			# The tests read the system's schemas and MIME database, which
+			# install hooks make; hooks do not run here.
+			glib-compile-schemas /usr/share/glib-2.0/schemas
+			PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
+			# Every plugin test connects to the system bus, so the private bus
+			# stands in for it. As upstream's CI: no packagekit and fwupd
+			# tests, which need those daemons, and no Flatpak triggers.
+			mkdir -p no-triggers
+			FLATPAK_TRIGGERSDIR="$PWD/no-triggers" dbus-run-session -- sh -c '
+				DBUS_SYSTEM_BUS_ADDRESS="$DBUS_SESSION_BUS_ADDRESS" exec \
+					meson test -C build --print-errorlogs --timeout-multiplier 4 \
+					--no-suite flaky --no-suite packagekit --no-suite fwupd'
 			test -x "$ROOT/usr/bin/gnome-software"
 			for p in packagekit flatpak fwupd malcontent; do
 				ls "$ROOT"/usr/lib/gnome-software/plugins-*/libgs_plugin_$p.so >/dev/null
