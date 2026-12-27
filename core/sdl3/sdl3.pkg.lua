@@ -57,7 +57,7 @@ metadata({
 	name = "sdl3",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Library for portable low-level access to video, audio, keyboard, mouse and gamepads (version 3)",
 	website = "https://www.libsdl.org/",
@@ -127,6 +127,7 @@ dependencies({
 					"zoi:@core/libusb",
 					"zoi:@core/libxkbcommon",
 					"zoi:@core/ninja",
+					"zoi:@core/patchelf",
 					"zoi:@core/pkgconf",
 					"zoi:@core/pulseaudio:dev",
 					"zoi:@core/sndio:dev",
@@ -244,6 +245,9 @@ function package(args)
 	sh.run(
 		[[
 		install -D -m755 "$BUILD/test/testcontroller" "$ROOT/usr/bin/testcontroller"
+		# CMake does not install it, so it still has the build directory in
+		# its run path.
+		patchelf --remove-rpath "$ROOT/usr/bin/testcontroller"
 		rm -rf "$ROOT/usr/share/licenses"
 	]],
 		{ BUILD = build_dir }
@@ -296,6 +300,7 @@ function test(args)
 			test -z "$bad" || { echo "linked, not loaded at run time: $bad" >&2; exit 1; }
 			SDL_VIDEO_DRIVER=dummy SDL_AUDIO_DRIVER=dummy python3 -c "$DRIVERS" "$lib" "$VER" "$FIRST_BUILD"
 			test -x "$ROOT/usr/bin/testcontroller"
+			if readelf -d "$ROOT/usr/bin/testcontroller" | grep -E 'R(UN)?PATH'; then exit 1; fi
 			# The IBus and fcitx input method clients are built in.
 			grep -aqF 'org.freedesktop.IBus.InputContext' "$lib"
 			grep -aqF 'org.freedesktop.portal.Fcitx' "$lib"
