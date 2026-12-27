@@ -111,7 +111,19 @@ function build()
 			shared enable-ktls enable-brotli enable-zlib enable-zstd \
 			enable-ec_nistp_64_gcc_128 linux-x86_64
 
-		make -j"$(nproc)"
+		# What is installed is built with link-time optimisation, the test
+		# and fuzz programs without it, as Fedora does: many of them link
+		# the static libcrypto, which was optimised again for each one and
+		# took longer than the job may run. The second make must not touch
+		# what the first one built.
+		make -j"$(nproc)" build_inst_sw
+		installed="$(find . -name '*.so*' -type f) libcrypto.a libssl.a apps/openssl"
+		sha256sum $installed > ../installed.sha256
+		make -j"$(nproc)" build_programs \
+			CFLAGS="$CFLAGS -fno-lto" \
+			CXXFLAGS="$CXXFLAGS -fno-lto" \
+			LDFLAGS="$LDFLAGS -fno-lto"
+		sha256sum --quiet -c ../installed.sha256
 	]],
 		opts
 	)
