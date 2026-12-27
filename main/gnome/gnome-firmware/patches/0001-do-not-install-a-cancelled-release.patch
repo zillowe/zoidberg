@@ -1,0 +1,29 @@
+From 586d0a22254d57c152119c91bb731db47d4170e8 Mon Sep 17 00:00:00 2001
+From: Richard Hughes <richard@hughsie.com>
+Date: Tue, 8 Dec 2026 11:43:49 +0000
+Subject: [PATCH] Do not install a cancelled release when the next dialog is
+ accepted
+
+Cancelling the confirmation cleared the dialog queue but left dialog_func
+set, so accepting any later dialog would start the install.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/gfu-main.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/gfu-main.c b/src/gfu-main.c
+index e36be7f..12d5671 100644
+--- a/src/gfu-main.c
++++ b/src/gfu-main.c
+@@ -2430,6 +2430,7 @@ gfu_main_release_install_response_cb(GtkDialog *dialog, const gchar *response, G
+ 	self->dialog_current = NULL;
+ 
+ 	if (g_strcmp0(response, "close") == 0) {
++		self->dialog_func = NULL;
+ 		g_ptr_array_set_size(self->dialogs, 0);
+ 		return;
+ 	}
+-- 
+GitLab
+
