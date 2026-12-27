@@ -39,24 +39,6 @@ local series = version:match("^(%d+%.%d+)")
 --                      gtk-update-icon-cache for GTK 3 and the icon themes
 --                      (Arch's gtk-update-icon-cache)
 
--- First build: while true, the build goes without @main/gstreamer/gst-plugins-bad
--- (no GStreamer media backend, -Dmedia-gstreamer=disabled) and the
--- package does not pull in @main/xdg-desktop-portal-gtk; both need this
--- package through @main/gnome/gtk3 (whose icon caches come from
--- gtk4:update-icon-cache), a cycle among packages never published before.
--- The dependencies only the full build has are wrapped in
--- full_build_only(...), last in their lists. Set false after the first
--- publish (history rewrite second pass).
-local first_build = false
-
--- Its arguments, or nothing while first_build is true.
-local function full_build_only(...)
-	if first_build then
-		return
-	end
-	return ...
-end
-
 metadata({
 	name = "gtk4",
 	repo = "main/gnome",
@@ -197,7 +179,7 @@ dependencies({
 					-- The theme's stylesheets.
 					"zoi:@main/sassc",
 					-- the GStreamer media backend (gstreamer-player)
-					full_build_only("zoi:@main/gstreamer/gst-plugins-bad:dev"),
+					"zoi:@main/gstreamer/gst-plugins-bad:dev",
 				},
 			},
 		},
@@ -252,10 +234,8 @@ dependencies({
 					-- The GStreamer media backend; and, as Arch Linux, the
 					-- file chooser and other portals for GTK applications
 					-- outside GNOME.
-					full_build_only(
-						"zoi:@main/gstreamer/gst-plugins-bad:libs",
-						"zoi:@main/xdg-desktop-portal-gtk"
-					),
+					"zoi:@main/gstreamer/gst-plugins-bad:libs",
+					"zoi:@main/xdg-desktop-portal-gtk",
 				},
 			},
 			dev = {
@@ -363,7 +343,7 @@ function build()
 				-Dbroadway-backend=true \
 				-Dcloudproviders=enabled \
 				-Dcolord=enabled \
-				-Dmedia-gstreamer="$MEDIA_GSTREAMER" \
+				-Dmedia-gstreamer=enabled \
 				-Ddocumentation=true \
 				-Dman-pages=true \
 				-Dsysprof=enabled \
@@ -372,10 +352,7 @@ function build()
 				-Daccesskit=disabled \
 				-Dbuild-testsuite=true \
 				-Dbuild-tests=false
-		]], {
-			SRC = src,
-			MEDIA_GSTREAMER = first_build and "disabled" or "enabled",
-		})
+		]], { SRC = src })
 		meson.compile("build")
 	end)
 end
@@ -474,9 +451,7 @@ function test(args)
 			test -e "$ROOT/usr/lib/libgtk-4.so.1"
 			test -s "$ROOT/usr/lib/girepository-1.0/Gtk-4.0.typelib"
 			# The media and print backends are part of the library now.
-			if [ "$FIRST_BUILD" = 0 ]; then
-				readelf -d "$ROOT/usr/lib/libgtk-4.so.1" | grep -q 'libgstplay'
-			fi
+			readelf -d "$ROOT/usr/lib/libgtk-4.so.1" | grep -q 'libgstplay'
 			for l in libtinysparql-3.0 libcloudproviders libvulkan libcolord libcups; do
 				readelf -d "$ROOT/usr/lib/libgtk-4.so.1" | grep -q "$l"
 			done
@@ -544,7 +519,6 @@ EOF
 	sh.run(checks[sub], {
 		SRC = src,
 		VER = version,
-		FIRST_BUILD = first_build and "1" or "0",
 	})
 	return true
 end
