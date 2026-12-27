@@ -195,6 +195,15 @@ local dev_files = {
 
 function build()
 	once.run("built", function()
+		-- One test opens a JPEG file with the desktop's viewer.
+		sh.run(
+			[[
+			t="$SRC/autotests/core/attachmentmodeltest.cpp"
+			sed -i -e '/void openTest()/,/#endif/{/^#ifdef Q_OS_WIN$/d;/^#endif$/d;s/Test requires.*docker\./needs a JPEG viewer/}' "$t"
+			grep -A2 'void openTest()' "$t" | grep -q 'QSKIP("needs a JPEG viewer")'
+		]],
+			{ SRC = src }
+		)
 		cmake.configure(src, "build", { "-DBUILD_TESTING=ON" })
 		cmake.build("build")
 	end)
