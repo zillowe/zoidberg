@@ -441,7 +441,10 @@ function test(args)
 		)
 		-- named reports its version and GSS-API support, and the shipped
 		-- configuration and zones load: named serves them on a loopback
-		-- port (unprivileged, as this user) and the built dig asks it.
+		-- port (unprivileged, as this user) and the built dig asks it. The
+		-- policy is read where crypto-policies ships it: its hook makes the
+		-- link in /etc, and a build environment may have skipped that (no
+		-- shell yet).
 		sh.run(
 			libpath
 				.. [[
@@ -452,7 +455,10 @@ function test(args)
 
 			w="$(mktemp -d "$PWD/named-test.XXXXXX")"
 			cp "$ROOT"/var/named/*.zone "$w/"
+			policy=/etc/crypto-policies/back-ends/bind.config
+			grep -qF "include \"$policy\";" "$ROOT/etc/named.conf"
 			sed -e "s|\"/var/named\"|\"$w\"|" \
+				-e "s|\"$policy\"|\"/usr/share/crypto-policies/DEFAULT/bind.txt\"|" \
 				-e "s|\"/run/named/named.pid\"|\"$w/named.pid\"|" \
 				-e "s|^options {|options {\n    session-keyfile \"$w/session.key\";\n    listen-on { 127.0.0.1; };\n    listen-on-v6 { none; };|" \
 				"$ROOT/etc/named.conf" > "$w/named.conf"
