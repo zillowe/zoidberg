@@ -313,9 +313,22 @@ function build()
 		RUSTC_BOOTSTRAP=1 __CARGO_DEFAULT_LIB_METADATA=zoi RUSTFLAGS=-Zforce-unstable-if-unmarked \
 			cargo build --locked --offline --profile dist --features backtrace \
 			--target wasm32-unknown-unknown --target-dir "$w/wasm-std" \
-			--manifest-path "$rust_src/sysroot/Cargo.toml"
-		cp "$w"/wasm-std/wasm32-unknown-unknown/dist/deps/*.rlib \
-			"$ZOI_WASM_SYSROOT/lib/rustlib/wasm32-unknown-unknown/lib/"
+			--manifest-path "$rust_src/sysroot/Cargo.toml" \
+			--message-format=json-render-diagnostics > wasm-std.json
+		# Where cargo keeps the libraries is its own business (1.100 moved
+		# them); its messages name every file.
+		node -e '
+			const fs = require("node:fs"), path = require("node:path");
+			for (const line of fs.readFileSync("wasm-std.json", "utf8").split("\n")) {
+				if (!line.startsWith("{")) continue;
+				for (const f of JSON.parse(line).filenames ?? [])
+					if (f.endsWith(".rlib") && f.includes("/wasm32-unknown-unknown/"))
+						fs.copyFileSync(f, path.join(process.argv[1], path.basename(f)));
+			}
+		' "$ZOI_WASM_SYSROOT/lib/rustlib/wasm32-unknown-unknown/lib"
+		for crate in core alloc std panic_abort compiler_builtins; do
+			ls "$ZOI_WASM_SYSROOT/lib/rustlib/wasm32-unknown-unknown/lib/lib$crate"-*.rlib
+		done
 	]],
 		env
 	)
