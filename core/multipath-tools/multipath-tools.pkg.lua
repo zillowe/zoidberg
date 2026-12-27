@@ -15,8 +15,8 @@ local sha512 =
 -- Built as Arch Linux builds it (configuration in /etc/multipath.conf,
 -- state in /etc/multipath, libraries in /usr/lib, no fortify override).
 -- Upstream's unit tests (cmocka) run in test(); Arch Linux does not run
--- them, and the ones that look at real block devices can fail in a build
--- sandbox, so they are reported, not fatal.
+-- them. Those that use the machine's devices, kernel or clock are reported,
+-- not fatal.
 
 metadata({
 	name = "multipath-tools",
@@ -129,7 +129,7 @@ function package()
 end
 
 function test()
-	-- Upstream's unit tests (reported, see above); then the staged tools
+	-- Upstream's unit tests; then the staged tools
 	-- and a program built against the staged libmpathpersist.
 	sh.run(
 		[[
@@ -137,7 +137,17 @@ function test()
 		# link-time optimisation bypasses for functions in an object file of
 		# the same link: the real ones ran, and valid-test hung. The objects
 		# hold ordinary code too, so only the tests' link goes without it.
-		LDFLAGS="${LDFLAGS:-} -fno-lto" timeout 10m make -C "$SRC" $OPTS test || echo "multipath-tools: some unit tests failed (not fatal; Arch Linux does not run them)"
+		export LDFLAGS="${LDFLAGS:-} -fno-lto"
+		timeout 10m make -C "$SRC" $OPTS test-progs
+		for t in uevent parser util hwtable blacklist unaligned vpd pgpolicy alias directio valid \
+			mpathvalid strbuf sysfs features cli mapinfo shared_ptr; do
+			timeout 2m make -C "$SRC/tests" $OPTS "$t.out"
+		done
+		# These use the machine: block devices in /sys, /dev/mapper/control,
+		# memfd_create and the clock.
+		for t in devt dmevents gpt runner-test; do
+			timeout 3m make -C "$SRC/tests" $OPTS "$t.out" || echo "multipath-tools: $t failed (not fatal)"
+		done
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		for b in kpartx mpathpersist multipath multipathd; do
 			test -x "$ROOT/usr/bin/$b"
