@@ -24,7 +24,7 @@ local sha512 =
 --   applet: firewall-applet, the Qt tray applet on PyQt6, with its
 --           autostart entry (Arch's firewall-applet)
 -- firewalld runs on the nftables backend through the nftables Python module
--- (@main/python/nftables); PyGObject runs its GLib main loop.
+-- (@main/python/python-nftables); PyGObject runs its GLib main loop.
 
 metadata({
 	name = "firewalld",
@@ -137,7 +137,7 @@ dependencies({
 					"zoi:@core/nftables",
 					"zoi:@core/python",
 					"zoi:@main/python/dbus-python",
-					"zoi:@main/python/nftables",
+					"zoi:@main/python/python-nftables",
 					"zoi:@main/python/pygobject",
 				},
 			},
@@ -172,7 +172,7 @@ dependencies({
 	-- The applet's Qt and D-Bus main loop imports, for its check.
 	test = {
 		required = {
-			"zoi:@main/python/nftables",
+			"zoi:@main/python/python-nftables",
 			"zoi:@main/python/pygobject",
 			"zoi:@main/python/dbus-python",
 			"zoi:@main/python/pyqt6",

@@ -13,12 +13,16 @@ local signing_keys = { "8C5F7146A1757A65E2422A94D70D1A666ACF2B21" }
 -- nftables backend uses. Arch Linux builds it as a wheel from py/ within
 -- its nftables package; @core/nftables skips it (core needs no Python
 -- runtime), so it is built here on its own from the same release.
+--
+-- Not named nftables: Zoi before 1.40 takes two packages of one name and
+-- version for one, whatever their repositories, and this one needs the other
+-- ("Cycle detected in dependency graph").
 
 metadata({
-	name = "nftables",
+	name = "python-nftables",
 	repo = "main/python",
 	version = version,
-	revision = "3",
+	revision = "1",
 	description = "Python bindings for libnftables",
 	website = "https://www.netfilter.org/projects/nftables/",
 	git = "https://git.netfilter.org/nftables",
@@ -35,6 +39,7 @@ metadata({
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
+	replaces = { "@main/python/nftables<=1.1.7" },
 	types = { "source" },
 	zoios = true,
 	tags = { "python", "library", "firewall", "netfilter" },

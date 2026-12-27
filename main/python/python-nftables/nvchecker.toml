@@ -1,5 +1,5 @@
 # Upstream releases (netfilter.org; follows @core/nftables).
-[python-nftables]
+[python-python-nftables]
 source = "regex"
 url = "https://www.netfilter.org/projects/nftables/files/"
 regex = 'nftables-([\d.]+)\.tar\.xz'
