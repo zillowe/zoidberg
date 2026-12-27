@@ -189,7 +189,10 @@ function test(args)
 			test -x "$bin"
 			readelf -d "$bin" | grep -q 'libgtksourceview-5'
 			readelf -d "$bin" | grep -q 'libmpfr'
-			test "$(echo '2^10+sqrt(16)' | LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/gcalccmd" | tr -d '> ')" = "1028"
+			mkdir -p schemas
+			glib-compile-schemas --targetdir=schemas "$ROOT/usr/share/glib-2.0/schemas"
+			test "$(echo '2^10+sqrt(16)' | GSETTINGS_SCHEMA_DIR="$PWD/schemas" GSETTINGS_BACKEND=memory \
+				LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/gcalccmd" | tr -d '> ')" = "1028"
 			test -x "$ROOT/usr/lib/gnome-calculator-search-provider"
 			test -f "$ROOT/usr/share/gnome-shell/search-providers/org.gnome.Calculator-search-provider.ini"
 			ls "$ROOT"/usr/lib/libgcalc-2.so.* "$ROOT"/usr/lib/libgci-1.so.* >/dev/null
