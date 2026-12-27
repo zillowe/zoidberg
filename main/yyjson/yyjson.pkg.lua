@@ -11,7 +11,7 @@ local sha512 =
 
 -- yyjson, a fast JSON library in ANSI C, as Arch Linux builds it: the
 -- shared library with upstream's tests, and the README and API documents
--- (Markdown) under /usr/share/doc/yyjson. extra/fastfetch links it.
+-- (Markdown) under /usr/share/doc/yyjson. main/fastfetch links it.
 --   main: libyyjson.so.*, the documentation
 --   dev:  the header, libyyjson.so, the CMake and pkg-config files
 

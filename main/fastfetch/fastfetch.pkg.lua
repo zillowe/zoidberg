@@ -6,9 +6,9 @@ local sha512 = "155cd0a3ceddb76ef2036640314e2b57c5184bc9379afbbc5764d5d041983c65
 
 metadata({
 	name = "fastfetch",
-	repo = "extra",
+	repo = "main",
 	version = version,
-	revision = "6",
+	revision = "7",
 	debug = { sub_package = true },
 	description = "A feature-rich and performance oriented neofetch like system information tool",
 	website = "https://github.com/fastfetch-cli/fastfetch",
@@ -24,6 +24,7 @@ metadata({
 		website = "https://github.com/fastfetch-cli/fastfetch",
 	},
 	bins = { "fastfetch" },
+	replaces = { "@extra/fastfetch<=2.72.0" },
 	scope = "system",
 	-- Portable: it needs only glibc and loads everything else with dlopen()
 	-- where the host has it. In user or project scope it goes into the

@@ -8,9 +8,9 @@ local sha512 = "fa290de9c9e5270eea7752418caaf6d8ac9b9291e71ea043637f78493d91bf1d
 
 metadata({
 	name = "libburn",
-	repo = "extra",
+	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Library for reading, mastering and writing optical discs",
 	website = "https://dev.lovelyhq.com/libburnia/libburn",
@@ -27,6 +27,7 @@ metadata({
 	},
 	bins = { "cdrskin" },
 	provides = { "libburn.so" },
+	replaces = { "@extra/libburn<=1.5.8" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

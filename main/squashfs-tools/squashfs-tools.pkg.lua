@@ -6,9 +6,9 @@ local sha512 = "d24f1c8611dc7dcb17b81f3a34ee8c0d3484141c70ebe7c77c91c966e76cddc6
 
 metadata({
 	name = "squashfs-tools",
-	repo = "extra",
+	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Tools for squashfs, a highly compressed read-only filesystem for Linux",
 	website = "https://github.com/plougher/squashfs-tools",
@@ -24,6 +24,7 @@ metadata({
 		website = "https://github.com/plougher/squashfs-tools",
 	},
 	bins = { "mksquashfs", "sqfscat", "sqfstar", "unsquashfs" },
+	replaces = { "@extra/squashfs-tools<=4.7.5" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

@@ -6,9 +6,9 @@ local sha512 =
 
 metadata({
 	name = "git-cliff",
-	repo = "extra",
+	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	description = "A highly customizable changelog generator",
 	git = "https://github.com/orhun/git-cliff",
 	website = "https://git-cliff.org",
@@ -23,6 +23,7 @@ metadata({
 		website = "https://orhun.dev",
 	},
 	bins = { "git-cliff" },
+	replaces = { "@extra/git-cliff<=2.14.2" },
 	types = { "source" },
 	platforms = { "linux-amd64" },
 	tags = { "rust", "git", "cli", "changelog" },

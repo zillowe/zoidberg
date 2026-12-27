@@ -25,10 +25,10 @@ local licenses = {
 -- K3b, KDE's CD, DVD and Blu-ray burning program, as Arch Linux builds it
 -- (FFmpeg, FLAC, LAME, libmad, Musepack, libsndfile, Ogg Vorbis and TagLib
 -- plugins; video DVD ripping through libdvdread). It drives external programs:
--- cdrskin (@extra/libburn, which main may only depend on optionally), cdrecord
--- (@core/cdrtools), cdrdao, growisofs (dvd+rw-tools), vcdimager and cdparanoia,
--- optional as in Arch Linux. Upstream's tests are not built: Arch Linux builds
--- without them; test() checks the staged files.
+-- cdrskin (@main/libburn), cdrecord (@core/cdrtools), cdrdao, growisofs
+-- (dvd+rw-tools), vcdimager and cdparanoia, optional as in Arch Linux.
+-- Upstream's tests are not built: Arch Linux builds without them; test()
+-- checks the staged files.
 --   main: the libraries, programs, plugins and data
 --   dev:  headers, .so links and the CMake package
 
@@ -184,10 +184,10 @@ dependencies({
 				},
 				optional = {
 					"zoi:@core/cdrtools: burning with cdrecord",
-					"zoi:@extra/libburn: burning with cdrskin",
 					"zoi:@main/cdparanoia: CD ripping",
 					"zoi:@main/cdrdao: disk-at-once (DAO) mode",
 					"zoi:@main/dvd+rw-tools: DVD and Blu-ray burning (growisofs)",
+					"zoi:@main/libburn: burning with cdrskin",
 					"zoi:@main/vcdimager: Video CD burning",
 				},
 			},

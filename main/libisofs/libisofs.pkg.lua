@@ -13,9 +13,9 @@ local sha512 = "0b582bc6e6bfe181be5ccbff8c54ec231a2e6ef5fdc654383b55717fa9a19fe7
 
 metadata({
 	name = "libisofs",
-	repo = "extra",
+	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Library to pack up hard disk files and directories into a ISO 9660 disk image",
 	website = "https://dev.lovelyhq.com/libburnia/libisofs",
@@ -31,6 +31,7 @@ metadata({
 		website = "https://dev.lovelyhq.com/libburnia",
 	},
 	provides = { "libisofs.so" },
+	replaces = { "@extra/libisofs<=1.5.8.2" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
