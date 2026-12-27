@@ -1,0 +1,18 @@
+Parlex Linux: the daemon's 30 test programs are linked without link-time
+optimisation. Each links the whole daemon's code, and optimising that again
+takes one to several minutes per program on CI. NetworkManager itself and
+everything else that is installed is linked as before. The static libraries
+have ordinary code beside the LTO data (-ffat-lto-objects).
+
+diff --git a/src/core/meson.build b/src/core/meson.build
+index 8ff3d9f..6a52fdc 100644
+--- a/src/core/meson.build
++++ b/src/core/meson.build
+@@ -211,6 +211,7 @@ if enable_tests
+ 
+   libNetworkManagerTest_dep = declare_dependency(
+     dependencies: core_default_dep,
++    link_args: '-fno-lto',
+     link_with: [
+       libNetworkManagerTest,
+       libnm_core_aux_intern,

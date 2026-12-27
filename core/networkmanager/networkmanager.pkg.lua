@@ -285,6 +285,9 @@ function prepare()
 			# Upstream's fix for the unit tests with GLib >= 2.89.3, as Arch
 			# Linux.
 			patch -Np1 -i "$PKGLUADIR/patches/0001-libnm-glib-aux-rename-_s1-variable-to-avoid-shadowing.patch"
+			# The daemon's test programs are linked without LTO (minutes for
+			# each otherwise); what is installed keeps it.
+			patch -Np1 -i "$PKGLUADIR/patches/0002-tests-link-without-lto.patch"
 		]],
 			{ SRC = src }
 		)
@@ -300,7 +303,7 @@ function build()
 	-- - bluez5_dun=true: Bluetooth DUN (dial-up through a phone) is built,
 	--   beyond Arch Linux, which leaves it at its default (off);
 	-- - nm_cloud_setup=false: Arch's separate nm-cloud-setup is not built.
-	-- Arch's b_lto is not set (no optimisation is added here). The CLAT's
+	-- Arch's b_lto is not set: LTO comes from the registry's flags. The CLAT's
 	-- BPF programs are compiled with clang, as Arch does. The firmware
 	-- directory is the usrmerged one.
 	once.run("built", function()
