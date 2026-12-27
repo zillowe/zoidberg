@@ -503,6 +503,8 @@ generate-child:
         '      # --pure: the build, prepare() included, sees only @core/base:dev' \
         '      # and its declared zoi: dependencies, in a sysroot. --keep-zsa' \
         '      # keeps the source bundle it made, for publishing.' \
+        '      # Zoi 1.40 marks the sysroot as ZoiOS with an /etc/os-release of its own,' \
+        '      # which it then does not let @core/filesystem replace.' \
         '      # A recipe with release channels (a versions table) gets one job per' \
         '      # channel, which builds that channel'"'"'s version.' \
         '      OVERRIDE_ARG=""; if [ -n "${PKG_VERSION_OVERRIDE:-}" ]; then OVERRIDE_ARG="--version-override $PKG_VERSION_OVERRIDE"; fi' \
@@ -524,13 +526,13 @@ generate-child:
         '        # passes: up to three more tries here, then GitLab retries the job' \
         '        # (exit code 75). A failed build (1) is not made again.' \
         '        for TRY in 1 2 3 4; do' \
-        '          if zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG $SECRET_ARG 2>&1 | sed -u "/^  Included fetch: /d" | tee "$PLAN_DIR/build.log"; then break; fi' \
+        '          if zoi package build "$PKG_FILE" --pure --overwrite=/etc/os-release --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG $SECRET_ARG 2>&1 | sed -u "/^  Included fetch: /d" | tee "$PLAN_DIR/build.log"; then break; fi' \
         '          sh "$PLAN_DIR/job.sh" network "$PLAN_DIR/build.log" || exit 1' \
         '          if [ "$TRY" = 4 ]; then echo "Still a download error."; exit 75; fi' \
         '          echo "That looks like a download error: trying again in $((TRY * 20)) s"; sleep "$((TRY * 20))"' \
         '        done' \
         '      else' \
-        '        zoi package build "$PKG_FILE" --pure --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG $SECRET_ARG | sed "/^  Included fetch: /d"' \
+        '        zoi package build "$PKG_FILE" --pure --overwrite=/etc/os-release --test --keep-zsa --platform "$ZOI_BUILD_PLATFORM" -o built_packages $SIGN_ARG $OVERRIDE_ARG $SECRET_ARG | sed "/^  Included fetch: /d"' \
         '      fi' \
         '      PKG_JSON=$(zoi package inspect "$PKG_FILE" --json $OVERRIDE_ARG)' \
         '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
