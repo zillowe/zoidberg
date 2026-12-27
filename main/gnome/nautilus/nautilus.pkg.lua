@@ -246,6 +246,11 @@ function test(args)
 		-- Upstream's tests in a headless Weston (Arch Linux's check()),
 		-- then the staged files.
 		main = [[
+			# Install hooks compile the schemas and make the MIME database;
+			# they do not run here. The tests read GNOME's settings and
+			# compare the types of the archives they write.
+			glib-compile-schemas /usr/share/glib-2.0/schemas
+			PKGSYSTEM_ENABLE_FSYNC=0 update-mime-database /usr/share/mime
 			(
 				export XDG_RUNTIME_DIR="$PWD/runtime-dir"
 				mkdir -p -m 700 "$XDG_RUNTIME_DIR"
