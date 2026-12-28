@@ -1,0 +1,6 @@
+# Upstream releases of the 0.14 series (git tags).
+[gexiv2-0.14]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/gexiv2.git"
+prefix = "gexiv2-"
+include_regex = 'gexiv2-0\.14\.\d+'
