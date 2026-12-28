@@ -320,8 +320,10 @@ function test(args)
 		cli = [[
 			cmake --build build --target test-programs -j"$(nproc)"
 			run="$PWD/build/run"
-			user="unshare --map-user=1000 --map-group=1000"
+			# nobody: test_unit_wsutil looks its own user up.
+			user="unshare --map-user=65534 --map-group=65534"
 			skip="not sdjournal"
+			getent passwd 65534 || skip="$skip and not test_unit_wsutil"
 			if ! $user true; then
 				echo "No user namespaces: the tests that root cannot pass do not run." >&2
 				user=
