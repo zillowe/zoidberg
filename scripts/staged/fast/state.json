@@ -1,67 +1,92 @@
 {
-"base": "889b78120e765ea5e5dc08a4cbda9a52a69014fe",
+"base": "bd271bb35970a5389eb32740b55fd163e116d4ee",
 "build": [
 0,
 1,
-2
+2,
+3
 ],
 "fixes": [],
 "jobs": [
 {
-"commit": "e3d956d7a4ed006154fcee63c5c9fbcd87a6f1fe",
-"full": "0.15.2-1",
-"kind": "make",
+"commit": "3854d089fcb517bffdba258db38fb66bbb5a9373",
+"full": "0.14.7-1",
+"kind": "meson",
 "measured": false,
-"minutes": 5.9,
+"minutes": 5.5,
 "n": 0,
-"name": "build-linux-amd64-extra-b4",
-"recipe": "extra/b4/b4.pkg.lua",
-"ref": "extra/b4",
+"name": "build-linux-amd64-main-gexiv2-0.14",
+"recipe": "main/gexiv2-0.14/gexiv2-0.14.pkg.lua",
+"ref": "main/gexiv2-0.14",
 "size": "small",
 "stage": 1,
 "timeout": 120,
-"version": "0.15.2",
-"was": "extra/b4/b4.pkg.lua"
+"version": "0.14.7",
+"was": "main/gexiv2-0.14/gexiv2-0.14.pkg.lua"
 },
 {
-"commit": "e3d956d7a4ed006154fcee63c5c9fbcd87a6f1fe",
-"full": "7.2.24-2",
-"kind": "qt",
+"commit": "23e7327e006670600d117952718633a3cb105bcd",
+"full": "3.2.8-1",
+"kind": "meson",
 "measured": false,
-"minutes": 45.9,
+"minutes": 25.9,
 "n": 1,
-"name": "build-linux-amd64-extra-virtualbox",
-"recipe": "extra/virtualbox/virtualbox.pkg.lua",
-"ref": "extra/virtualbox",
+"name": "build-linux-amd64-main-gimp",
+"recipe": "main/gimp/gimp.pkg.lua",
+"ref": "main/gimp",
 "size": "2xlarge",
-"stage": 1,
+"stage": 2,
 "timeout": 180,
-"version": "7.2.24",
-"was": "extra/virtualbox/virtualbox.pkg.lua"
+"version": "3.2.8",
+"was": "main/gimp/gimp.pkg.lua"
 },
 {
-"commit": "e3d956d7a4ed006154fcee63c5c9fbcd87a6f1fe",
-"full": "2.8.0-1",
+"commit": "aa5cb55a38cd7ddd4319efcb74cef8634e48cc42",
+"full": "4.1.1-1",
 "kind": "qt",
 "measured": false,
-"minutes": 7.4,
+"minutes": 25.9,
 "n": 2,
-"name": "build-linux-amd64-main-keepassxc",
-"recipe": "main/keepassxc/keepassxc.pkg.lua",
-"ref": "main/keepassxc",
+"name": "build-linux-amd64-main-gmic",
+"recipe": "main/gmic/gmic.pkg.lua",
+"ref": "main/gmic",
+"size": "2xlarge",
+"stage": 3,
+"timeout": 180,
+"version": "4.1.1",
+"was": "main/gmic/gmic.pkg.lua"
+},
+{
+"commit": "3c7b59190f7a3b2c7d2712e049c564485cbea860",
+"full": "3.7.4.1-1",
+"kind": "kde",
+"measured": false,
+"minutes": 6.65,
+"n": 3,
+"name": "build-linux-amd64-main-kde-krita-plugin-gmic",
+"recipe": "main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua",
+"ref": "main/kde/krita-plugin-gmic",
 "size": "large",
-"stage": 1,
+"stage": 4,
 "timeout": 120,
-"version": "2.8.0",
-"was": "main/keepassxc/keepassxc.pkg.lua"
+"version": "3.7.4.1",
+"was": "main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua"
 }
 ],
 "needs": [
 [],
-[],
-[]
+[
+0
+],
+[
+0,
+1
+],
+[
+2
+]
 ],
 "skipped": [],
-"staged": "889b78120e765ea5e5dc08a4cbda9a52a69014fe",
+"staged": "bd271bb35970a5389eb32740b55fd163e116d4ee",
 "trial": false
 }
