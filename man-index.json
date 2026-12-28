@@ -42442,7 +42442,7 @@
       }
     },
     "@main/appstream": {
-      "version": "1.2.3-1",
+      "version": "1.2.3-2",
       "subs": {
         "compose": [
           "appstreamcli-compose.1"

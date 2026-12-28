@@ -24348,6 +24348,12 @@
       "license": "GPL-2.0-or-later",
       "website": "https://links.twibright.com/",
       "long_description": "A small and fast web browser for the terminal, with menus, tables, frames and downloads. Its graphical variant also shows images and fonts.",
+      "screenshots": [
+        {
+          "url": "https://links.twibright.com/shots/shot4.png",
+          "caption": "A web page in graphics mode"
+        }
+      ],
       "categories": [
         "internet"
       ],
@@ -51901,6 +51907,12 @@
       "website": "https://www.cgsecurity.org/wiki/TestDisk",
       "git": "https://github.com/cgsecurity/testdisk",
       "long_description": "TestDisk brings back lost partitions and makes disks start again. PhotoRec recovers deleted pictures, documents and other files; QPhotoRec does so in a window.",
+      "screenshots": [
+        {
+          "url": "https://www.cgsecurity.org/mw/images/QPhotoRec_Screenshot.png",
+          "caption": "QPhotoRec: choosing the disk to recover files from"
+        }
+      ],
       "categories": [
         "system",
         "utilities"
@@ -60622,6 +60634,12 @@
       "website": "https://fluxer.app",
       "git": "https://github.com/fluxerapp/fluxer",
       "long_description": "Messages, voice and video calls for friends, groups and communities. Fluxer is free and open source.",
+      "screenshots": [
+        {
+          "url": "https://fluxer.com/static/img/screenshots-hero-1536w.241625e55fe54228.webp",
+          "caption": "A community on a computer and on a phone"
+        }
+      ],
       "categories": [
         "internet"
       ],
@@ -79978,6 +79996,12 @@
       "website": "https://gmic.eu/",
       "git": "https://github.com/GreycLab/gmic",
       "long_description": "Hundreds of filters and effects for pictures, on the command line (gmic), in a window of their own (G'MIC-Qt) and as a plug-in for GIMP.",
+      "screenshots": [
+        {
+          "url": "https://gmic.eu/img/ui_gmicqt.jpg",
+          "caption": "A filter and its preview"
+        }
+      ],
       "categories": [
         "create"
       ],
@@ -86381,6 +86405,12 @@
       "website": "https://www.vim.org",
       "title": "GVim",
       "long_description": "Vim in a window of its own, with menus, a toolbar and the mouse.",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/zdohnal/vim/3721a039c891f7985d2502b8d91ed9d12e83af5e/gvim16_9.png",
+          "caption": "The main window"
+        }
+      ],
       "categories": [
         "develop",
         "utilities"
@@ -86622,6 +86652,12 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://gnome.pages.gitlab.gnome.org/libadwaita/",
       "git": "https://gitlab.gnome.org/GNOME/libadwaita",
+      "screenshots": [
+        {
+          "url": "https://gitlab.gnome.org/GNOME/libadwaita/-/raw/1.10.0/demo/data/screenshots/screenshot.png",
+          "caption": "Adwaita Demo"
+        }
+      ],
       "tags": [
         "c",
         "library",
@@ -109749,6 +109785,12 @@
       "license": "CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later",
       "website": "https://kde.org/plasma-desktop/",
       "git": "https://invent.kde.org/plasma/kmenuedit",
+      "screenshots": [
+        {
+          "url": "https://kde.org/announcements/plasma/6/6.3.0/Menu_edit.png",
+          "caption": "Changing an entry of the menu"
+        }
+      ],
       "tags": [
         "kde",
         "plasma",
@@ -127648,6 +127690,16 @@
       "license": "BSD-2-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.1-or-later AND LicenseRef-KDE-Accepted-GPL",
       "website": "https://kde.org/plasma-desktop/",
       "git": "https://invent.kde.org/plasma/systemsettings",
+      "screenshots": [
+        {
+          "url": "https://kde.org/content/plasma-desktop/systemsettings.png",
+          "caption": "Quick Settings"
+        },
+        {
+          "url": "https://kde.org/announcements/plasma/6/6.5.0/system_settings_app_permissions.png",
+          "caption": "What applications may do"
+        }
+      ],
       "tags": [
         "kde",
         "plasma",
@@ -139400,7 +139452,7 @@
     "@main/libraqm": {
       "repo": "main",
       "repo_type": "official",
-      "version": "0.10.2",
+      "version": "0.10.5",
       "epoch": 0,
       "revision": "1",
       "description": "Library that encapsulates the logic for complex text layout",
@@ -156212,6 +156264,12 @@
       "website": "https://protonvpn.com/",
       "git": "https://github.com/ProtonVPN/proton-vpn-gtk-app",
       "long_description": "Connects to Proton VPN's servers, so that sites see one of their addresses instead of this computer's. A Proton account is needed; there is a free plan.",
+      "screenshots": [
+        {
+          "url": "https://res.cloudinary.com/dbulfrlrz/images/v1776676476/wp-vpn/proton-vpn-linux-gui/proton-vpn-linux-gui.png",
+          "caption": "Connected, with the list of countries"
+        }
+      ],
       "categories": [
         "internet"
       ],
@@ -169099,6 +169157,116 @@
         }
       }
     },
+    "@main/snap": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.78",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Service and tools for snaps, applications from the Snap Store",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/apparmor",
+          "zoi:@core/apparmor:libs",
+          "zoi:@core/apparmor:profiles",
+          "zoi:@core/bash",
+          "zoi:@core/ca-certificates",
+          "zoi:@core/coreutils",
+          "zoi:@core/findutils",
+          "zoi:@core/gawk",
+          "zoi:@core/glibc",
+          "zoi:@core/kmod",
+          "zoi:@core/libcap",
+          "zoi:@core/libseccomp",
+          "zoi:@core/libselinux",
+          "zoi:@core/openssh",
+          "zoi:@core/policycoreutils",
+          "zoi:@core/polkit",
+          "zoi:@core/shadow",
+          "zoi:@core/systemd",
+          "zoi:@core/systemd:libs",
+          "zoi:@core/tar",
+          "zoi:@core/util-linux",
+          "zoi:@extra/squashfs-tools",
+          "zoi:@main/desktop-file-utils",
+          "zoi:@main/xdg-utils",
+          "zoi:@core/gnupg: signing your own snaps (snap sign)",
+          "zoi:@main/xdg-desktop-portal: file choosers and links in snaps"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/apparmor:dev",
+              "zoi:@core/autoconf",
+              "zoi:@core/autoconf-archive",
+              "zoi:@core/automake",
+              "zoi:@core/gcc",
+              "zoi:@core/go",
+              "zoi:@core/libcap",
+              "zoi:@core/libseccomp",
+              "zoi:@core/libselinux",
+              "zoi:@core/m4",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python/docutils",
+              "zoi:@core/selinux-policy:devel",
+              "zoi:@core/systemd",
+              "zoi:@core/xfsprogs"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/apparmor",
+          "zoi:@core/apparmor:profiles",
+          "zoi:@core/binutils",
+          "zoi:@core/file",
+          "zoi:@core/policycoreutils",
+          "zoi:@core/selinux-policy",
+          "zoi:@core/systemd"
+        ]
+      },
+      "license": "GPL-3.0-only",
+      "website": "https://snapcraft.io",
+      "git": "https://github.com/canonical/snapd",
+      "tags": [
+        "go",
+        "c",
+        "sandbox",
+        "container",
+        "desktop",
+        "package-manager",
+        "snap"
+      ],
+      "bins": [
+        "snap",
+        "snapctl"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Canonical and the snapd contributors",
+      "compat": {
+        "commands": [
+          "snap"
+        ],
+        "hints": {
+          "apt": "snapd",
+          "dnf": "snapd"
+        }
+      }
+    },
     "@main/snowball": {
       "repo": "main",
       "repo_type": "official",
@@ -170814,6 +170982,12 @@
       "website": "https://github.com/cernekee/stoken",
       "git": "https://github.com/cernekee/stoken",
       "long_description": "Makes the codes of RSA SecurID 128-bit tokens on this computer, instead of a hardware token, on the command line or in a window.",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/cernekee/stoken/v0.93/misc/screenshot-0.png",
+          "caption": "The current code and the next one"
+        }
+      ],
       "categories": [
         "system",
         "utilities"
