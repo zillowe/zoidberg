@@ -1,13 +1,6 @@
-base	6175eb804201bcccd417b6831b4645880d45df95
-job	0	build-linux-amd64-extra-kotlin	extra/kotlin/kotlin.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	-	extra/kotlin/kotlin.pkg.lua	extra.kotlin/2.5.0-1/kotlin-2.5.0-1-linux-amd64.complete
-job	1	build-linux-amd64-extra-vscodium	extra/vscodium/vscodium.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	0	extra/vscodium/vscodium.pkg.lua	extra.vscodium/1.143.17232-1/vscodium-1.143.17232-1-linux-amd64.complete
-job	2	build-linux-amd64-main-bootvine	main/bootvine/bootvine.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	00	main/bootvine/bootvine.pkg.lua	main.bootvine/0.5.0-1/bootvine-0.5.0-1-linux-amd64.complete
-job	3	build-linux-amd64-main-kache	main/kache/kache.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	000	main/kache/kache.pkg.lua	main.kache/2.6.1-1/kache-2.6.1-1-linux-amd64.complete
-job	4	build-linux-amd64-main-kde-krita-plugin-gmic	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	0000	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	main.kde.krita-plugin-gmic/3.7.4.1-1/krita-plugin-gmic-3.7.4.1-1-linux-amd64.complete
-job	5	build-linux-amd64-main-libresprite	main/libresprite/libresprite.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	00000	main/libresprite/libresprite.pkg.lua	main.libresprite/1.3-1/libresprite-1.3-1-linux-amd64.complete
-job	6	build-linux-amd64-main-prek	main/prek/prek.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	000000	main/prek/prek.pkg.lua	main.prek/0.6.2-1/prek-0.6.2-1-linux-amd64.complete
-job	7	build-linux-amd64-main-python-jq	main/python/jq/jq.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	0000000	main/python/jq/jq.pkg.lua	main.python.jq/1.13.0-1/jq-1.13.0-1-linux-amd64.complete
-job	8	build-linux-amd64-main-python-pycurl	main/python/pycurl/pycurl.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	00000000	main/python/pycurl/pycurl.pkg.lua	main.python.pycurl/7.49.1-1/pycurl-7.49.1-1-linux-amd64.complete
-job	9	build-linux-amd64-main-tidy	main/tidy/tidy.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	000000000	main/tidy/tidy.pkg.lua	main.tidy/5.8.0-1/tidy-5.8.0-1-linux-amd64.complete
-job	10	build-linux-amd64-main-nvchecker	main/nvchecker/nvchecker.pkg.lua	faa8d260cb38d182065f8f2a3f44b6dfb8443a4d	0000000010	main/nvchecker/nvchecker.pkg.lua	main.nvchecker/2.22-1/nvchecker-2.22-1-linux-amd64.complete
-job	11	build-linux-amd64-main-php	main/php/php.pkg.lua	faa8d260cb38d182065f8f2a3f44b6dfb8443a4d	00000000010	main/php/php.pkg.lua	main.php/8.6.1-1/php-8.6.1-1-linux-amd64.complete
+base	ccea66c8969af79d36f3c035eef6f62a5a3feb6f
+job	0	build-linux-amd64-extra-vscodium	extra/vscodium/vscodium.pkg.lua	77c7f9191a3336a746d9d601134a6908edd903af	-	extra/vscodium/vscodium.pkg.lua	extra.vscodium/1.143.17232-1/vscodium-1.143.17232-1-linux-amd64.complete
+job	1	build-linux-amd64-main-forgejo	main/forgejo/forgejo.pkg.lua	77c7f9191a3336a746d9d601134a6908edd903af	0	main/forgejo/forgejo.pkg.lua	main.forgejo/17.0.5-1/forgejo-17.0.5-1-linux-amd64.complete
+job	2	build-linux-amd64-main-kde-krita-plugin-gmic	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	77c7f9191a3336a746d9d601134a6908edd903af	00	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	main.kde.krita-plugin-gmic/3.7.4.1-1/krita-plugin-gmic-3.7.4.1-1-linux-amd64.complete
+job	3	build-linux-amd64-main-libresprite	main/libresprite/libresprite.pkg.lua	77c7f9191a3336a746d9d601134a6908edd903af	000	main/libresprite/libresprite.pkg.lua	main.libresprite/1.3-1/libresprite-1.3-1-linux-amd64.complete
+job	4	build-linux-amd64-main-php	main/php/php.pkg.lua	77c7f9191a3336a746d9d601134a6908edd903af	0000	main/php/php.pkg.lua	main.php/8.6.1-1/php-8.6.1-1-linux-amd64.complete
