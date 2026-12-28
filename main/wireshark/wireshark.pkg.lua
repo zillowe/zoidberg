@@ -338,7 +338,8 @@ function test(args)
 			)
 			test "$(stat -c %a "$ROOT/usr/bin/dumpcap")" = 750
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
-			"$ROOT/usr/bin/tshark" --version | grep -q 'with Lua'
+			# Without Lua, the list of features has the name but no version.
+			"$ROOT/usr/bin/tshark" --version | grep 'Lua [0-9]'
 			"$ROOT/usr/bin/randpkt" -c 5 -t dns "$PWD/zoi.pcapng"
 			test "$("$ROOT/usr/bin/tshark" -r "$PWD/zoi.pcapng" | wc -l)" = 5
 		]],
