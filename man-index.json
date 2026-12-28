@@ -44255,6 +44255,14 @@
         "": []
       }
     },
+    "@main/fastfetch": {
+      "version": "2.72.0-7",
+      "subs": {
+        "": [
+          "fastfetch.1"
+        ]
+      }
+    },
     "@main/fcitx5": {
       "version": "5.1.25-1",
       "subs": {
@@ -51253,6 +51261,18 @@
         "python": []
       }
     },
+    "@main/libisoburn": {
+      "version": "1.5.8.2-3",
+      "subs": {
+        "": [
+          "xorrecord.1",
+          "xorriso-dd-target.1",
+          "xorriso-tcltk.1",
+          "xorriso.1",
+          "xorrisofs.1"
+        ]
+      }
+    },
     "@main/libisofs": {
       "version": "1.5.8.2-2",
       "subs": {
@@ -57499,6 +57519,17 @@
           "sq-verify.1",
           "sq-version.1",
           "sq.1"
+        ]
+      }
+    },
+    "@main/squashfs-tools": {
+      "version": "4.7.5-3",
+      "subs": {
+        "": [
+          "mksquashfs.1",
+          "sqfscat.1",
+          "sqfstar.1",
+          "unsquashfs.1"
         ]
       }
     },
