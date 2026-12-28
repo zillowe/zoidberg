@@ -1,31 +1,69 @@
 {
-"base": "bbf48ca2af74c530720421d30d050dbc44614b0e",
+"base": "eeede402a6f3b76bc983c0a4f536565c35e5d706",
 "build": [
-0
+0,
+1,
+2
 ],
 "fixes": [],
 "jobs": [
 {
-"commit": "dd82bf7d43229716124c663808c33bb6ca7022da",
-"full": "1.2.3-2",
-"kind": "qt",
-"measured": false,
-"minutes": 7.4,
+"commit": "7b797f3bd976b084236eb812622243bdba8fc961",
+"full": "0.10.5-1",
+"kind": "meson",
+"measured": true,
+"minutes": 5.7,
 "n": 0,
-"name": "build-linux-amd64-main-appstream",
-"recipe": "main/appstream/appstream.pkg.lua",
-"ref": "main/appstream",
-"size": "large",
+"name": "build-linux-amd64-main-libraqm",
+"recipe": "main/libraqm/libraqm.pkg.lua",
+"ref": "main/libraqm",
+"size": "small",
 "stage": 1,
 "timeout": 120,
-"version": "1.2.3",
-"was": "main/appstream/appstream.pkg.lua"
+"version": "0.10.5",
+"was": "main/libraqm/libraqm.pkg.lua"
+},
+{
+"commit": "7b797f3bd976b084236eb812622243bdba8fc961",
+"full": "2.78-1",
+"kind": "other",
+"measured": false,
+"minutes": 25.9,
+"n": 1,
+"name": "build-linux-amd64-main-snap",
+"recipe": "main/snap/snap.pkg.lua",
+"ref": "main/snap",
+"size": "2xlarge",
+"stage": 1,
+"timeout": 180,
+"version": "2.78",
+"was": "main/snap/snap.pkg.lua"
+},
+{
+"commit": "31b19608b99e2442f85bbd21008d3c692cc09131",
+"full": "3.11.2-1",
+"kind": "script",
+"measured": false,
+"minutes": 25.9,
+"n": 2,
+"name": "build-linux-amd64-main-python-matplotlib",
+"recipe": "main/python/matplotlib/matplotlib.pkg.lua",
+"ref": "main/python/matplotlib",
+"size": "large",
+"stage": 2,
+"timeout": 180,
+"version": "3.11.2",
+"was": "main/python/matplotlib/matplotlib.pkg.lua"
 }
 ],
 "needs": [
-[]
+[],
+[],
+[
+0
+]
 ],
 "skipped": [],
-"staged": "bbf48ca2af74c530720421d30d050dbc44614b0e",
+"staged": "eeede402a6f3b76bc983c0a4f536565c35e5d706",
 "trial": false
 }

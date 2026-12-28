@@ -13,12 +13,33 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-appstream:
+build-linux-amd64-main-libraqm:
   extends: .planned-build
-  tags: [saas-linux-large-amd64]
+  tags: [saas-linux-small-amd64]
   timeout: 120m
   needs: []
   variables:
     PLAN_JOB: "0"
-    PKG_FILE: "main/appstream/appstream.pkg.lua"
-    PKG_VERSION: "1.2.3"
+    PKG_FILE: "main/libraqm/libraqm.pkg.lua"
+    PKG_VERSION: "0.10.5"
+
+build-linux-amd64-main-snap:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs: []
+  variables:
+    PLAN_JOB: "1"
+    PKG_FILE: "main/snap/snap.pkg.lua"
+    PKG_VERSION: "2.78"
+
+build-linux-amd64-main-python-matplotlib:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-libraqm, artifacts: false}
+  variables:
+    PLAN_JOB: "2"
+    PKG_FILE: "main/python/matplotlib/matplotlib.pkg.lua"
+    PKG_VERSION: "3.11.2"

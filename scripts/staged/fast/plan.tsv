@@ -1,2 +1,4 @@
-base	bbf48ca2af74c530720421d30d050dbc44614b0e
-job	0	build-linux-amd64-main-appstream	main/appstream/appstream.pkg.lua	dd82bf7d43229716124c663808c33bb6ca7022da	-	main/appstream/appstream.pkg.lua	main.appstream/1.2.3-2/appstream-1.2.3-2-linux-amd64.complete
+base	eeede402a6f3b76bc983c0a4f536565c35e5d706
+job	0	build-linux-amd64-main-libraqm	main/libraqm/libraqm.pkg.lua	7b797f3bd976b084236eb812622243bdba8fc961	-	main/libraqm/libraqm.pkg.lua	main.libraqm/0.10.5-1/libraqm-0.10.5-1-linux-amd64.complete
+job	1	build-linux-amd64-main-snap	main/snap/snap.pkg.lua	7b797f3bd976b084236eb812622243bdba8fc961	0	main/snap/snap.pkg.lua	main.snap/2.78-1/snap-2.78-1-linux-amd64.complete
+job	2	build-linux-amd64-main-python-matplotlib	main/python/matplotlib/matplotlib.pkg.lua	31b19608b99e2442f85bbd21008d3c692cc09131	10	main/python/matplotlib/matplotlib.pkg.lua	main.python.matplotlib/3.11.2-1/matplotlib-3.11.2-1-linux-amd64.complete
