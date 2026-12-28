@@ -33381,6 +33381,17 @@
         "": []
       }
     },
+    "@core/secilc": {
+      "version": "3.12.1-1",
+      "subs": {
+        "": [
+          "secil2conf.8",
+          "secil2tree.8",
+          "secilc.8",
+          "secilcheck.8"
+        ]
+      }
+    },
     "@core/sed": {
       "version": "4.10-7",
       "subs": {
