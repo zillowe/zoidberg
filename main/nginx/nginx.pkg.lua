@@ -286,10 +286,10 @@ function test(args)
 	local sub = (args and args.sub) or "main"
 	local module = modules[sub]
 	if module then
-		-- nginx loads the staged module.
+		-- nginx loads the staged module. Its own user does not exist here.
 		sh.run([[
 			d="$(mktemp -d "$PWD/nginx-test.XXXXXX")"
-			printf 'load_module "%s";\npid %s;\nevents {}\n' "$ROOT/$MODULE" "$d/pid" > "$d/nginx.conf"
+			printf 'load_module "%s";\nuser %s %s;\npid %s;\nevents {}\n' "$ROOT/$MODULE" "$(id -un)" "$(id -gn)" "$d/pid" > "$d/nginx.conf"
 			"$SRC/objs/nginx" -t -p "$d" -c "$d/nginx.conf"
 			grep -qF "/$MODULE" "$ROOT"/etc/nginx/modules.d/*.conf
 		]], { SRC = src, MODULE = module_dir .. module.file })
