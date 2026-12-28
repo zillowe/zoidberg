@@ -44774,6 +44774,13 @@
         "main": []
       }
     },
+    "@main/gexiv2-0.14": {
+      "version": "0.14.7-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/ggml": {
       "version": "1.2.0-1",
       "subs": {
