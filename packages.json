@@ -28941,7 +28941,7 @@
       "repo_type": "official",
       "version": "1.12.5",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "NetworkManager VPN plugin for OpenVPN",
       "scope": "system",
       "scopes": [
@@ -29300,7 +29300,7 @@
       "repo_type": "official",
       "version": "1.6.6",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "NetworkManager VPN plugin for strongSwan",
       "scope": "system",
       "scopes": [
@@ -37710,6 +37710,7 @@
           "zoi:@core/xz",
           "zoi:@core/zlib",
           "zoi:@core/zstd",
+          "zoi:@core/tcl: tkinter and IDLE, with Tk",
           "zoi:@core/tk: tkinter and IDLE"
         ],
         "build": [
@@ -93508,7 +93509,7 @@
       "repo_type": "official",
       "version": "1.16.6",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Intelligent Pinyin engine based on libpinyin for IBus",
       "scope": "system",
       "scopes": [
