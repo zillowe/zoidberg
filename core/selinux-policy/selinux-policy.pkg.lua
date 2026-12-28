@@ -23,7 +23,7 @@ metadata({
 	name = "selinux-policy",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	description = "SELinux policy (targeted)",
 	website = "https://github.com/fedora-selinux/selinux-policy",
 	git = "https://github.com/fedora-selinux/selinux-policy",
@@ -248,8 +248,9 @@ function test(args)
 	end
 	sh.run([[
 		contexts="$ROOT/etc/selinux/targeted/contexts/files/file_contexts"
+		# -t takes the mode of a kind of file, as a number: here a file's.
 		label() {
-			selabel_lookup -b file -f "$contexts" -k "$1" -t file | grep -qF ":$2:s0" || {
+			selabel_lookup -b file -f "$contexts" -k "$1" -t "${3:-32768}" | grep -qF ":$2:s0" || {
 				echo "$1 is not $2" >&2
 				exit 1
 			}
@@ -266,6 +267,10 @@ function test(args)
 		label /usr/lib/bluetooth/bluetoothd bluetooth_exec_t
 		label /usr/lib/nm-dispatcher NetworkManager_dispatcher_exec_t
 		label /usr/bin/podman container_runtime_exec_t
+		# The installer's swap file, and its directory on btrfs.
+		label /swapfile swapfile_t
+		label /swap/swapfile swapfile_t
+		label /swap swapfile_t 16384
 
 		policy="$(ls "$ROOT"/etc/selinux/targeted/policy/policy.*)"
 		checkpolicy -b -M -o /dev/null "$policy"
@@ -282,6 +287,13 @@ function test(args)
 			done
 			for perm in create write add_name; do
 				sesearch -A -s "$domain" -t syslogd_var_run_t -c dir -p "$perm" "$policy" | grep -F "$perm"
+			done
+		done
+		# logind finds the swap file, to say whether the computer can hibernate.
+		for domain in systemd_logind_t systemd_sleep_t; do
+			sesearch -A -s "$domain" -t swapfile_t -c dir -p search "$policy" | grep -F search
+			for perm in open read getattr ioctl; do
+				sesearch -A -s "$domain" -t swapfile_t -c file -p "$perm" "$policy" | grep -F "$perm"
 			done
 		done
 		semodule -p "$ROOT" -s targeted -l | grep -qx container

@@ -50,6 +50,15 @@
 /var/lib/zoi/pkgs/store/[^/]+/[^/]+/(bin|sbin|libexec)(/.*)?	system_u:object_r:bin_t:s0
 /var/lib/zoi/pkgs/store/[^/]+/[^/]+/lib(32|64)?(/.*)?	system_u:object_r:lib_t:s0
 
+# The installer's swap file: /swapfile, or on btrfs /swap/swapfile in a
+# subvolume of its own. logind and systemd-sleep look at it to say whether
+# the computer can hibernate, and may search a directory and read a file of
+# this type (upstream's fstools_read_swap_files). Without these, /swap would
+# be default_t, whose files they may not read.
+/swap	-d	system_u:object_r:swapfile_t:s0
+/swap/swapfile	--	system_u:object_r:swapfile_t:s0
+/swapfile	--	system_u:object_r:swapfile_t:s0
+
 # Private keys that no service needs (files/parlex.cil has the type).
 /etc/zoi/secure-boot(/.*)?	system_u:object_r:parlex_secret_t:s0
 /var/lib/sbctl/keys(/.*)?	system_u:object_r:parlex_secret_t:s0
