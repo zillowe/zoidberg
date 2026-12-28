@@ -29,7 +29,7 @@ metadata({
 	name = "openvpn",
 	repo = "core/networkmanager",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "NetworkManager VPN plugin for OpenVPN",
 	website = "https://networkmanager.dev/docs/vpn/",

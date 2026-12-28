@@ -31,7 +31,7 @@ metadata({
 	name = "strongswan",
 	repo = "core/networkmanager",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "NetworkManager VPN plugin for strongSwan",
 	website = "https://docs.strongswan.org/docs/latest/features/networkManager.html",

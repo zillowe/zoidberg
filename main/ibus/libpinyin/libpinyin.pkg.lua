@@ -25,7 +25,7 @@ metadata({
 	name = "libpinyin",
 	repo = "main/ibus",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Intelligent Pinyin engine based on libpinyin for IBus",
 	website = "https://github.com/libpinyin/ibus-libpinyin",
