@@ -42376,6 +42376,13 @@
         ]
       }
     },
+    "@main/alembic": {
+      "version": "1.8.13-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/ant": {
       "version": "1.10.18-1",
       "subs": {
@@ -43732,6 +43739,13 @@
         "main": []
       }
     },
+    "@main/draco": {
+      "version": "1.5.9-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/dragonbox": {
       "version": "1.1.3-1",
       "subs": {
@@ -43828,6 +43842,163 @@
       "version": "0.21.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/embree": {
+      "version": "4.5.0-1",
+      "subs": {
+        "dev": [
+          "RTCBufferType.3embree4",
+          "RTCCurveFlags.3embree4",
+          "RTCFeatureFlags.3embree4",
+          "RTCFormat.3embree4",
+          "RTCHit.3embree4",
+          "RTCHitN.3embree4",
+          "RTCQuaternionDecomposition.3embree4",
+          "RTCRay.3embree4",
+          "RTCRayHit.3embree4",
+          "RTCRayHitN.3embree4",
+          "RTCRayN.3embree4",
+          "RTC_GEOMETRY_TYPE_CURVE.3embree4",
+          "RTC_GEOMETRY_TYPE_GRID.3embree4",
+          "RTC_GEOMETRY_TYPE_INSTANCE.3embree4",
+          "RTC_GEOMETRY_TYPE_INSTANCE_ARRAY.3embree4",
+          "RTC_GEOMETRY_TYPE_POINT.3embree4",
+          "RTC_GEOMETRY_TYPE_QUAD.3embree4",
+          "RTC_GEOMETRY_TYPE_SUBDIVISION.3embree4",
+          "RTC_GEOMETRY_TYPE_TRIANGLE.3embree4",
+          "RTC_GEOMETRY_TYPE_USER.3embree4",
+          "rtcAttachGeometry.3embree4",
+          "rtcAttachGeometryByID.3embree4",
+          "rtcBuildBVH.3embree4",
+          "rtcCollide.3embree4",
+          "rtcCommitBuffer.3embree4",
+          "rtcCommitBufferWithQueue.3embree4",
+          "rtcCommitGeometry.3embree4",
+          "rtcCommitScene.3embree4",
+          "rtcCommitSceneWithQueue.3embree4",
+          "rtcDetachGeometry.3embree4",
+          "rtcDisableGeometry.3embree4",
+          "rtcEnableGeometry.3embree4",
+          "rtcFilterIntersection.3embree4",
+          "rtcFilterOcclusion.3embree4",
+          "rtcForwardIntersect1.3embree4",
+          "rtcForwardIntersect4.3embree4",
+          "rtcForwardOccluded1.3embree4",
+          "rtcForwardOccluded4.3embree4",
+          "rtcGetBufferData.3embree4",
+          "rtcGetBufferDataDevice.3embree4",
+          "rtcGetDeviceError.3embree4",
+          "rtcGetDeviceLastErrorMessage.3embree4",
+          "rtcGetDeviceProperty.3embree4",
+          "rtcGetErrorString.3embree4",
+          "rtcGetGeometry.3embree4",
+          "rtcGetGeometryBufferData.3embree4",
+          "rtcGetGeometryBufferDataDevice.3embree4",
+          "rtcGetGeometryFace.3embree4",
+          "rtcGetGeometryFirstHalfEdge.3embree4",
+          "rtcGetGeometryNextHalfEdge.3embree4",
+          "rtcGetGeometryOppositeHalfEdge.3embree4",
+          "rtcGetGeometryPreviousHalfEdge.3embree4",
+          "rtcGetGeometryThreadSafe.3embree4",
+          "rtcGetGeometryTransform.3embree4",
+          "rtcGetGeometryTransformEx.3embree4",
+          "rtcGetGeometryTransformFromScene.3embree4",
+          "rtcGetGeometryTransformFromTraversable.3embree4",
+          "rtcGetGeometryUserData.3embree4",
+          "rtcGetGeometryUserDataFromScene.3embree4",
+          "rtcGetGeometryUserDataFromTraversable.3embree4",
+          "rtcGetSYCLDeviceFunctionPointer.3embree4",
+          "rtcGetSceneBounds.3embree4",
+          "rtcGetSceneDevice.3embree4",
+          "rtcGetSceneFlags.3embree4",
+          "rtcGetSceneLinearBounds.3embree4",
+          "rtcGetSceneTraversable.3embree4",
+          "rtcInitIntersectArguments.3embree4",
+          "rtcInitOccludedArguments.3embree4",
+          "rtcInitPointQueryContext.3embree4",
+          "rtcInitQuaternionDecomposition.3embree4",
+          "rtcInitRayQueryContext.3embree4",
+          "rtcInterpolate.3embree4",
+          "rtcInterpolateN.3embree4",
+          "rtcIntersect1.3embree4",
+          "rtcIntersect4.3embree4",
+          "rtcInvokeIntersectFilterFromGeometry.3embree4",
+          "rtcInvokeOccludedFilterFromGeometry.3embree4",
+          "rtcIsSYCLDeviceSupported.3embree4",
+          "rtcJoinCommitScene.3embree4",
+          "rtcNewBVH.3embree4",
+          "rtcNewBuffer.3embree4",
+          "rtcNewBufferHostDevice.3embree4",
+          "rtcNewDevice.3embree4",
+          "rtcNewGeometry.3embree4",
+          "rtcNewSYCLDevice.3embree4",
+          "rtcNewScene.3embree4",
+          "rtcNewSharedBuffer.3embree4",
+          "rtcNewSharedBufferHostDevice.3embree4",
+          "rtcOccluded1.3embree4",
+          "rtcOccluded4.3embree4",
+          "rtcPointQuery.3embree4",
+          "rtcPointQuery4.3embree4",
+          "rtcReleaseBVH.3embree4",
+          "rtcReleaseBuffer.3embree4",
+          "rtcReleaseDevice.3embree4",
+          "rtcReleaseGeometry.3embree4",
+          "rtcReleaseScene.3embree4",
+          "rtcRetainBVH.3embree4",
+          "rtcRetainBuffer.3embree4",
+          "rtcRetainDevice.3embree4",
+          "rtcRetainGeometry.3embree4",
+          "rtcRetainScene.3embree4",
+          "rtcSYCLDeviceSelector.3embree4",
+          "rtcSetDeviceErrorFunction.3embree4",
+          "rtcSetDeviceMemoryMonitorFunction.3embree4",
+          "rtcSetDeviceSYCLDevice.3embree4",
+          "rtcSetGeometryBoundsFunction.3embree4",
+          "rtcSetGeometryBuffer.3embree4",
+          "rtcSetGeometryBuildQuality.3embree4",
+          "rtcSetGeometryDisplacementFunction.3embree4",
+          "rtcSetGeometryEnableFilterFunctionFromArguments.3embree4",
+          "rtcSetGeometryInstancedScene.3embree4",
+          "rtcSetGeometryInstancedScenes.3embree4",
+          "rtcSetGeometryIntersectFilterFunction.3embree4",
+          "rtcSetGeometryIntersectFunction.3embree4",
+          "rtcSetGeometryMask.3embree4",
+          "rtcSetGeometryMaxRadiusScale.3embree4",
+          "rtcSetGeometryOccludedFilterFunction.3embree4",
+          "rtcSetGeometryOccludedFunction.3embree4",
+          "rtcSetGeometryPointQueryFunction.3embree4",
+          "rtcSetGeometrySubdivisionMode.3embree4",
+          "rtcSetGeometryTessellationRate.3embree4",
+          "rtcSetGeometryTimeRange.3embree4",
+          "rtcSetGeometryTimeStepCount.3embree4",
+          "rtcSetGeometryTopologyCount.3embree4",
+          "rtcSetGeometryTransform.3embree4",
+          "rtcSetGeometryTransformQuaternion.3embree4",
+          "rtcSetGeometryUserData.3embree4",
+          "rtcSetGeometryUserPrimitiveCount.3embree4",
+          "rtcSetGeometryVertexAttributeCount.3embree4",
+          "rtcSetGeometryVertexAttributeTopology.3embree4",
+          "rtcSetNewGeometryBuffer.3embree4",
+          "rtcSetNewGeometryBufferHostDevice.3embree4",
+          "rtcSetSceneBuildQuality.3embree4",
+          "rtcSetSceneFlags.3embree4",
+          "rtcSetSceneProgressMonitorFunction.3embree4",
+          "rtcSetSharedGeometryBuffer.3embree4",
+          "rtcSetSharedGeometryBufferHostDevice.3embree4",
+          "rtcTraversableForwardIntersect1.3embree4",
+          "rtcTraversableForwardIntersect4.3embree4",
+          "rtcTraversableForwardOccluded1.3embree4",
+          "rtcTraversableForwardOccluded4.3embree4",
+          "rtcTraversableIntersect1.3embree4",
+          "rtcTraversableIntersect4.3embree4",
+          "rtcTraversableOccluded1.3embree4",
+          "rtcTraversableOccluded4.3embree4",
+          "rtcTraversablePointQuery.3embree4",
+          "rtcTraversablePointQuery4.3embree4",
+          "rtcUpdateGeometryBuffer.3embree4"
+        ],
+        "main": []
       }
     },
     "@main/encfs": {
@@ -45598,6 +45769,13 @@
         "main": []
       }
     },
+    "@main/glog": {
+      "version": "0.7.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/glpk": {
       "version": "5.0-1",
       "subs": {
@@ -47059,6 +47237,13 @@
           "escputil.1"
         ],
         "ppds": []
+      }
+    },
+    "@main/hdf5": {
+      "version": "2.3.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/hfsplus-tools": {
@@ -52850,6 +53035,13 @@
         "ui": []
       }
     },
+    "@main/manifold": {
+      "version": "3.5.5-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/mariadb": {
       "version": "13.1.2-4",
       "subs": {
@@ -53081,6 +53273,13 @@
         "pam": []
       }
     },
+    "@main/materialx": {
+      "version": "1.39.6-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/matio": {
       "version": "1.5.30-1",
       "subs": {
@@ -53159,6 +53358,13 @@
         ]
       }
     },
+    "@main/med": {
+      "version": "5.0.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/media-player-info": {
       "version": "26-1",
       "subs": {
@@ -53211,6 +53417,15 @@
         "": [
           "minisign.1"
         ]
+      }
+    },
+    "@main/miniupnpc": {
+      "version": "2.3.5-1",
+      "subs": {
+        "dev": [
+          "miniupnpc.3"
+        ],
+        "main": []
       }
     },
     "@main/miniz": {
@@ -53939,6 +54154,13 @@
         "main": []
       }
     },
+    "@main/opencascade": {
+      "version": "7.9.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/opencc": {
       "version": "1.4.2-1",
       "subs": {
@@ -54075,6 +54297,20 @@
         "main": []
       }
     },
+    "@main/openimagedenoise": {
+      "version": "2.5.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/openimageio": {
+      "version": "3.2.3.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/openjph": {
       "version": "0.32.0-1",
       "subs": {
@@ -54089,6 +54325,13 @@
           "cvc-create.1",
           "cvc-print.1"
         ]
+      }
+    },
+    "@main/openpgl": {
+      "version": "0.7.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/openpgm": {
@@ -54166,6 +54409,13 @@
         "dev": [],
         "main": [],
         "python": []
+      }
+    },
+    "@main/openvdb": {
+      "version": "13.1.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/openvpn": {
@@ -55541,6 +55791,12 @@
         "": []
       }
     },
+    "@main/python/contourpy": {
+      "version": "1.4.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/cppy": {
       "version": "1.3.1-1",
       "subs": {
@@ -55650,6 +55906,14 @@
         "": []
       }
     },
+    "@main/python/fonttools": {
+      "version": "4.69.1-1",
+      "subs": {
+        "": [
+          "ttx.1"
+        ]
+      }
+    },
     "@main/python/frozenlist": {
       "version": "1.8.0-1",
       "subs": {
@@ -55730,6 +55994,12 @@
     },
     "@main/python/keyring": {
       "version": "25.7.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/kiwisolver": {
+      "version": "1.5.1-1",
       "subs": {
         "": []
       }
@@ -58032,6 +58302,13 @@
         "script": []
       }
     },
+    "@main/vtk": {
+      "version": "9.7.3-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/vulkan-tools": {
       "version": "1.4.360-1",
       "subs": {
@@ -58356,6 +58633,13 @@
     },
     "@main/xdg-utils-cxx": {
       "version": "1.0.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/xerces-c": {
+      "version": "3.3.0-1",
       "subs": {
         "dev": [],
         "main": []
