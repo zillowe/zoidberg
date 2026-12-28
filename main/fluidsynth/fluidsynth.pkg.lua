@@ -127,7 +127,6 @@ dependencies({
 					"zoi:@core/gcc:libgomp",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@core/jack2",
 					"zoi:@core/libsndfile",
 					"zoi:@core/pulseaudio:libs",
 					"zoi:@core/readline",

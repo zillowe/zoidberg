@@ -25,8 +25,8 @@ local sha512 =
 --   alsa:            routes ALSA's default device to PipeWire
 --                    [pipewire-alsa]
 --   pulse:           pipewire-pulse, the PulseAudio server replacement
---                    [pipewire-pulse]; conflicts with @core/pulseaudio's
---                    daemon (its libpulse client library still serves)
+--                    [pipewire-pulse]. @core/pulseaudio, built without its
+--                    daemon, still serves with libpulse and pactl
 --   jack:            libjack, libjackserver and libjacknet replacements and
 --                    pw-jack [pipewire-jack]. A choice: it conflicts with
 --                    @core/jack2 (both ship libjack.so.0), so a system
@@ -161,10 +161,9 @@ metadata({
 		onnx = {},
 		docs = {},
 	},
-	-- As Arch Linux: PipeWire's JACK and PulseAudio servers replace JACK2
-	-- and PulseAudio's daemon; jack-client needs JACK2's libjack.
+	-- As Arch Linux: PipeWire's JACK replaces JACK2; jack-client needs
+	-- JACK2's libjack.
 	sub_conflicts = {
-		pulse = { "pulseaudio:main" },
 		jack = { "jack2", "pipewire:jack-client" },
 		["jack-client"] = { "pipewire:jack" },
 	},

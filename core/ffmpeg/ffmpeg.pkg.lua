@@ -315,7 +315,6 @@ dependencies({
 					"zoi:@core/gsm",
 					"zoi:@core/harfbuzz",
 					"zoi:@core/ilbc",
-					"zoi:@core/jack2",
 					"zoi:@core/lame:libs",
 					"zoi:@core/lcms2",
 					"zoi:@core/libaribcaption",

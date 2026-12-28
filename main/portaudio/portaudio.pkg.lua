@@ -94,7 +94,6 @@ dependencies({
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@core/jack2",
 				},
 			},
 			dev = {

@@ -179,7 +179,6 @@ dependencies({
 					"zoi:@core/curl",
 					"zoi:@core/ffmpeg:libs",
 					"zoi:@core/glibc",
-					"zoi:@core/jack2",
 					"zoi:@core/lcms2",
 					"zoi:@core/libarchive",
 					"zoi:@core/libass",
