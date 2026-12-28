@@ -25,7 +25,7 @@ metadata({
 	name = "policycoreutils",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Programs to manage SELinux on a system",
 	website = "https://github.com/SELinuxProject/selinux/wiki",
@@ -213,6 +213,9 @@ function package(a)
 				"$ROOT/usr/lib/systemd/system-generators/selinux-autorelabel-generator"
 			install -Dm644 -t "$ROOT/usr/lib/systemd/system" \
 				"$PKGLUADIR/files/selinux-autorelabel.service" "$PKGLUADIR/files/selinux-autorelabel.target"
+			# Not /.snapshots: Zoi labels its records of the snapshots there with
+			# setfiles, and leaves out what this lists. Each snapshot is a
+			# filesystem of its own, which setfiles does not enter.
 			install -Dm644 "$PKGLUADIR/files/fixfiles_exclude_dirs" "$ROOT/etc/selinux/fixfiles_exclude_dirs"
 		]])
 	elseif sub == "python" then
@@ -263,6 +266,8 @@ function test(a)
 			bash -n "$ROOT/usr/libexec/selinux/selinux-autorelabel"
 			bash -n "$ROOT/usr/lib/systemd/system-generators/selinux-autorelabel-generator"
 			test ! -e "$ROOT/usr/bin/newrole"
+			# Zoi could not label its records of the snapshots with it.
+			if grep -x '/\.snapshots/*' "$ROOT/etc/selinux/fixfiles_exclude_dirs"; then exit 1; fi
 		]],
 		python = [[
 			site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
