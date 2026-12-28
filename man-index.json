@@ -57744,6 +57744,14 @@
         ]
       }
     },
+    "@main/xsel": {
+      "version": "1.2.1-1",
+      "subs": {
+        "": [
+          "xsel.1x"
+        ]
+      }
+    },
     "@main/xsimd": {
       "version": "14.3.0-1",
       "subs": {

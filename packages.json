@@ -75903,7 +75903,7 @@
               "zoi:@core/git",
               "zoi:@core/go",
               "zoi:@core/make",
-              "zoi:@core/nodejs",
+              "zoi:@core/nodejs:npm",
               "zoi:@core/pam",
               "zoi:@core/pkgconf",
               "zoi:@core/sqlite"
@@ -173959,6 +173959,7 @@
               "zoi:@core/python",
               "zoi:@core/python/pytest",
               "zoi:@core/python/pytest-xdist",
+              "zoi:@core/util-linux",
               "zoi:@core/snappy:dev",
               "zoi:@core/speexdsp:dev",
               "zoi:@core/systemd",
@@ -176439,7 +176440,7 @@
               "zoi:@core/gcc",
               "zoi:@core/make",
               "zoi:@core/pkgconf",
-              "zoi:@core/xorg/libx11"
+              "zoi:@core/xorg/libx11:dev"
             ]
           }
         ],
