@@ -13,64 +13,12 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-fastfetch:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "0"
-    PKG_FILE: "main/fastfetch/fastfetch.pkg.lua"
-    PKG_VERSION: "2.72.0"
-
 build-linux-amd64-main-git-cliff:
   extends: .planned-build
   tags: [saas-linux-large-amd64]
   timeout: 120m
   needs: []
   variables:
-    PLAN_JOB: "1"
+    PLAN_JOB: "0"
     PKG_FILE: "main/git-cliff/git-cliff.pkg.lua"
     PKG_VERSION: "2.14.2"
-
-build-linux-amd64-main-libburn:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "2"
-    PKG_FILE: "main/libburn/libburn.pkg.lua"
-    PKG_VERSION: "1.5.8"
-
-build-linux-amd64-main-libisofs:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "3"
-    PKG_FILE: "main/libisofs/libisofs.pkg.lua"
-    PKG_VERSION: "1.5.8.2"
-
-build-linux-amd64-main-squashfs-tools:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "4"
-    PKG_FILE: "main/squashfs-tools/squashfs-tools.pkg.lua"
-    PKG_VERSION: "4.7.5"
-
-build-linux-amd64-main-libisoburn:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-libburn, artifacts: false}
-    - {job: build-linux-amd64-main-libisofs, artifacts: false}
-  variables:
-    PLAN_JOB: "5"
-    PKG_FILE: "main/libisoburn/libisoburn.pkg.lua"
-    PKG_VERSION: "1.5.8.2"

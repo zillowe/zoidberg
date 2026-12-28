@@ -1,7 +1,2 @@
-base	e99ba3caa654c2da07087728b4649a239ecb900e
-job	0	build-linux-amd64-main-fastfetch	main/fastfetch/fastfetch.pkg.lua	d2f9855637b71dc2ec41428347a0e9d3ecbfb1c3	-	main/fastfetch/fastfetch.pkg.lua	main.fastfetch/2.72.0-7/fastfetch-2.72.0-7-linux-amd64.complete
-job	1	build-linux-amd64-main-git-cliff	main/git-cliff/git-cliff.pkg.lua	d2f9855637b71dc2ec41428347a0e9d3ecbfb1c3	0	main/git-cliff/git-cliff.pkg.lua	main.git-cliff/2.14.2-3/git-cliff-2.14.2-3-linux-amd64.complete
-job	2	build-linux-amd64-main-libburn	main/libburn/libburn.pkg.lua	d2f9855637b71dc2ec41428347a0e9d3ecbfb1c3	00	main/libburn/libburn.pkg.lua	main.libburn/1.5.8-3/libburn-1.5.8-3-linux-amd64.complete
-job	3	build-linux-amd64-main-libisofs	main/libisofs/libisofs.pkg.lua	d2f9855637b71dc2ec41428347a0e9d3ecbfb1c3	000	main/libisofs/libisofs.pkg.lua	main.libisofs/1.5.8.2-2/libisofs-1.5.8.2-2-linux-amd64.complete
-job	4	build-linux-amd64-main-squashfs-tools	main/squashfs-tools/squashfs-tools.pkg.lua	d2f9855637b71dc2ec41428347a0e9d3ecbfb1c3	0000	main/squashfs-tools/squashfs-tools.pkg.lua	main.squashfs-tools/4.7.5-3/squashfs-tools-4.7.5-3-linux-amd64.complete
-job	5	build-linux-amd64-main-libisoburn	main/libisoburn/libisoburn.pkg.lua	2b4c907b84ebf59cec632226ec3df11589632a07	00110	main/libisoburn/libisoburn.pkg.lua	main.libisoburn/1.5.8.2-3/libisoburn-1.5.8.2-3-linux-amd64.complete
+base	56c2852dc163dafa72d9bc88eb73d8653202b19b
+job	0	build-linux-amd64-main-git-cliff	main/git-cliff/git-cliff.pkg.lua	f004de12e0ee2582d07d4df43846965b34bdeb63	-	main/git-cliff/git-cliff.pkg.lua	main.git-cliff/2.14.2-3/git-cliff-2.14.2-3-linux-amd64.complete

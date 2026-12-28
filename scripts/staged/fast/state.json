@@ -1,38 +1,17 @@
 {
-"base": "e99ba3caa654c2da07087728b4649a239ecb900e",
+"base": "56c2852dc163dafa72d9bc88eb73d8653202b19b",
 "build": [
-0,
-1,
-2,
-3,
-4,
-5
+0
 ],
 "fixes": [],
 "jobs": [
 {
-"commit": "d2f9855637b71dc2ec41428347a0e9d3ecbfb1c3",
-"full": "2.72.0-7",
-"kind": "cmake",
-"measured": false,
-"minutes": 7.9,
-"n": 0,
-"name": "build-linux-amd64-main-fastfetch",
-"recipe": "main/fastfetch/fastfetch.pkg.lua",
-"ref": "main/fastfetch",
-"size": "small",
-"stage": 1,
-"timeout": 120,
-"version": "2.72.0",
-"was": "main/fastfetch/fastfetch.pkg.lua"
-},
-{
-"commit": "d2f9855637b71dc2ec41428347a0e9d3ecbfb1c3",
+"commit": "f004de12e0ee2582d07d4df43846965b34bdeb63",
 "full": "2.14.2-3",
 "kind": "rust",
 "measured": false,
 "minutes": 6.65,
-"n": 1,
+"n": 0,
 "name": "build-linux-amd64-main-git-cliff",
 "recipe": "main/git-cliff/git-cliff.pkg.lua",
 "ref": "main/git-cliff",
@@ -41,84 +20,12 @@
 "timeout": 120,
 "version": "2.14.2",
 "was": "main/git-cliff/git-cliff.pkg.lua"
-},
-{
-"commit": "d2f9855637b71dc2ec41428347a0e9d3ecbfb1c3",
-"full": "1.5.8-3",
-"kind": "make",
-"measured": false,
-"minutes": 5.15,
-"n": 2,
-"name": "build-linux-amd64-main-libburn",
-"recipe": "main/libburn/libburn.pkg.lua",
-"ref": "main/libburn",
-"size": "large",
-"stage": 1,
-"timeout": 120,
-"version": "1.5.8",
-"was": "main/libburn/libburn.pkg.lua"
-},
-{
-"commit": "d2f9855637b71dc2ec41428347a0e9d3ecbfb1c3",
-"full": "1.5.8.2-2",
-"kind": "make",
-"measured": false,
-"minutes": 5.15,
-"n": 3,
-"name": "build-linux-amd64-main-libisofs",
-"recipe": "main/libisofs/libisofs.pkg.lua",
-"ref": "main/libisofs",
-"size": "large",
-"stage": 1,
-"timeout": 120,
-"version": "1.5.8.2",
-"was": "main/libisofs/libisofs.pkg.lua"
-},
-{
-"commit": "d2f9855637b71dc2ec41428347a0e9d3ecbfb1c3",
-"full": "4.7.5-3",
-"kind": "make",
-"measured": false,
-"minutes": 5.9,
-"n": 4,
-"name": "build-linux-amd64-main-squashfs-tools",
-"recipe": "main/squashfs-tools/squashfs-tools.pkg.lua",
-"ref": "main/squashfs-tools",
-"size": "small",
-"stage": 1,
-"timeout": 120,
-"version": "4.7.5",
-"was": "main/squashfs-tools/squashfs-tools.pkg.lua"
-},
-{
-"commit": "2b4c907b84ebf59cec632226ec3df11589632a07",
-"full": "1.5.8.2-3",
-"kind": "make",
-"measured": false,
-"minutes": 5.15,
-"n": 5,
-"name": "build-linux-amd64-main-libisoburn",
-"recipe": "main/libisoburn/libisoburn.pkg.lua",
-"ref": "main/libisoburn",
-"size": "large",
-"stage": 2,
-"timeout": 120,
-"version": "1.5.8.2",
-"was": "main/libisoburn/libisoburn.pkg.lua"
 }
 ],
 "needs": [
-[],
-[],
-[],
-[],
-[],
-[
-2,
-3
-]
+[]
 ],
 "skipped": [],
-"staged": "e99ba3caa654c2da07087728b4649a239ecb900e",
+"staged": "56c2852dc163dafa72d9bc88eb73d8653202b19b",
 "trial": false
 }
