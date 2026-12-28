@@ -63896,6 +63896,89 @@
         }
       }
     },
+    "@main/alembic": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.8.13",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Computer graphics interchange framework",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/tar",
+              "zoi:@core/zlib",
+              "zoi:@main/hdf5:dev",
+              "zoi:@main/imath:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause AND BSL-1.0",
+      "website": "http://www.alembic.io/",
+      "git": "https://github.com/alembic/alembic",
+      "tags": [
+        "c++",
+        "library",
+        "cli",
+        "graphics"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "abcconvert",
+          "abcdiff",
+          "abcecho",
+          "abcechobounds",
+          "abcls",
+          "abcstitcher",
+          "abctree"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Sony Pictures Imageworks and Industrial Light & Magic",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libAlembic.so.1.8"
+          ],
+          "commands": [
+            "abcls"
+          ],
+          "hints": {
+            "apt": "libalembic1.8",
+            "dnf": "alembic-libs",
+            "pacman": "alembic"
+          }
+        }
+      }
+    },
     "@main/ant": {
       "repo": "main",
       "repo_type": "official",
@@ -65800,6 +65883,81 @@
         }
       }
     },
+    "@main/blosc": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.21.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Blocking, shuffling and lossless compression library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/lz4",
+              "zoi:@core/ninja",
+              "zoi:@core/snappy:dev",
+              "zoi:@core/tar",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/pkgconf",
+          "zoi:@core/python"
+        ]
+      },
+      "license": "BSD-3-Clause AND MIT",
+      "website": "https://www.blosc.org/",
+      "git": "https://github.com/Blosc/c-blosc",
+      "tags": [
+        "c",
+        "library",
+        "compression"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Blosc Development Team",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libblosc.so.1"
+          ],
+          "hints": {
+            "apt": "libblosc1",
+            "dnf": "blosc",
+            "pacman": "blosc"
+          }
+        }
+      }
+    },
     "@main/bolt": {
       "repo": "main",
       "repo_type": "official",
@@ -67394,6 +67552,81 @@
           "hints": {
             "dnf": "cef",
             "pacman": "cef"
+          }
+        }
+      }
+    },
+    "@main/ceres-solver": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.2.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Solver for large non-linear optimization problems",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gcc:gcc-fortran",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/tar",
+              "zoi:@main/eigen",
+              "zoi:@main/gflags:dev",
+              "zoi:@main/glog:dev",
+              "zoi:@main/lapack",
+              "zoi:@main/lapack:blas",
+              "zoi:@main/suitesparse:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "http://ceres-solver.org/",
+      "git": "https://github.com/ceres-solver/ceres-solver",
+      "tags": [
+        "c++",
+        "library",
+        "math"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Google and the Ceres Solver authors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libceres.so.4"
+          ],
+          "hints": {
+            "apt": "libceres4t64",
+            "dnf": "ceres-solver",
+            "pacman": "ceres-solver"
           }
         }
       }
@@ -71740,6 +71973,83 @@
         }
       }
     },
+    "@main/draco": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.5.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Compression of 3D geometric meshes and point clouds",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/python",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0",
+      "website": "https://google.github.io/draco/",
+      "git": "https://github.com/google/draco",
+      "tags": [
+        "c++",
+        "library",
+        "cli",
+        "graphics",
+        "compression"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "draco_decoder",
+          "draco_encoder"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Google and the Draco authors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libdraco.so.11"
+          ],
+          "commands": [
+            "draco_encoder"
+          ],
+          "hints": {
+            "apt": "draco",
+            "dnf": "draco",
+            "pacman": "draco"
+          }
+        }
+      }
+    },
     "@main/dragonbox": {
       "repo": "main",
       "repo_type": "official",
@@ -72633,6 +72943,76 @@
           "apt": "elvish",
           "dnf": "elvish",
           "pacman": "elvish"
+        }
+      }
+    },
+    "@main/embree": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "4.5.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "High-performance ray tracing kernels",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/ninja",
+              "zoi:@main/onetbb:dev"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python"
+        ]
+      },
+      "license": "Apache-2.0",
+      "website": "https://www.embree.org/",
+      "git": "https://github.com/RenderKit/embree",
+      "tags": [
+        "c++",
+        "library",
+        "graphics",
+        "ray-tracing"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Intel Corporation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libembree4.so.4"
+          ],
+          "hints": {
+            "apt": "libembree4-4",
+            "dnf": "embree",
+            "pacman": "embree"
+          }
         }
       }
     },
@@ -77867,6 +78247,75 @@
         }
       }
     },
+    "@main/gflags": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.3.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Command line flags processing for C++",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://gflags.github.io/gflags/",
+      "git": "https://github.com/gflags/gflags",
+      "tags": [
+        "c++",
+        "library"
+      ],
+      "sub_bins": {
+        "dev": [
+          "gflags_completions.sh"
+        ],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The gflags authors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libgflags.so.2.3"
+          ],
+          "hints": {
+            "apt": "libgflags2.2",
+            "dnf": "gflags",
+            "pacman": "gflags"
+          }
+        }
+      }
+    },
     "@main/ggml": {
       "repo": "main",
       "repo_type": "official",
@@ -79165,6 +79614,77 @@
             "apt": "libglm-dev",
             "dnf": "glm-devel",
             "pacman": "glm"
+          }
+        }
+      }
+    },
+    "@main/glog": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.7.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "C++ implementation of the Google logging module",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/tar",
+              "zoi:@main/gflags:dev"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/pkgconf"
+        ]
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://google.github.io/glog/",
+      "git": "https://github.com/google/glog",
+      "tags": [
+        "c++",
+        "library",
+        "logging"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Google and the glog authors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libglog.so.2"
+          ],
+          "hints": {
+            "apt": "libglog2",
+            "dnf": "glog",
+            "pacman": "google-glog"
           }
         }
       }
@@ -93285,6 +93805,93 @@
         }
       }
     },
+    "@main/hdf5": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.3.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library and tools for the HDF5 scientific data format",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/tar",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/pkgconf"
+        ]
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://www.hdfgroup.org/solutions/hdf5/",
+      "git": "https://github.com/HDFGroup/hdf5",
+      "tags": [
+        "c",
+        "c++",
+        "library",
+        "cli",
+        "science"
+      ],
+      "sub_bins": {
+        "dev": [
+          "h5cc",
+          "h5c++"
+        ],
+        "main": [
+          "h5copy",
+          "h5diff",
+          "h5dump",
+          "h5import",
+          "h5ls",
+          "h5repack",
+          "h5stat"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The HDF Group",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libhdf5.so.320"
+          ],
+          "commands": [
+            "h5dump"
+          ],
+          "hints": {
+            "apt": "hdf5-tools",
+            "dnf": "hdf5",
+            "pacman": "hdf5"
+          }
+        }
+      }
+    },
     "@main/hfsplus-tools": {
       "repo": "main",
       "repo_type": "official",
@@ -96397,6 +97004,83 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The Debian iso-codes team"
+    },
+    "@main/ispc": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.32.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Compiler for SIMD programming on the CPU",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/llvm:clang-libs",
+          "zoi:@core/llvm:libs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bison",
+              "zoi:@core/cmake",
+              "zoi:@core/flex",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/llvm",
+              "zoi:@core/llvm:clang",
+              "zoi:@core/m4",
+              "zoi:@core/ninja",
+              "zoi:@core/patch",
+              "zoi:@core/python",
+              "zoi:@core/tar",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd",
+              "zoi:@main/onetbb:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://ispc.github.io/",
+      "git": "https://github.com/ispc/ispc",
+      "tags": [
+        "c++",
+        "compiler",
+        "cli",
+        "development"
+      ],
+      "bins": [
+        "ispc"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Intel Corporation",
+      "compat": {
+        "commands": [
+          "ispc"
+        ],
+        "hints": {
+          "apt": "ispc",
+          "dnf": "ispc",
+          "pacman": "ispc"
+        }
+      }
     },
     "@main/jasper": {
       "repo": "main",
@@ -133748,6 +134432,78 @@
         }
       }
     },
+    "@main/libharu": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.4.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library for generating PDF files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/libpng",
+              "zoi:@core/ninja",
+              "zoi:@core/tar",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python"
+        ]
+      },
+      "license": "Zlib",
+      "website": "https://github.com/libharu/libharu",
+      "git": "https://github.com/libharu/libharu",
+      "tags": [
+        "c",
+        "library",
+        "pdf"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Takeshi Kanno, Antony Dovgal and the libHaru contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libhpdf.so.2.4"
+          ],
+          "hints": {
+            "apt": "libhpdf-2.3.0",
+            "dnf": "libharu",
+            "pacman": "libharu"
+          }
+        }
+      }
+    },
     "@main/libheif": {
       "repo": "main",
       "repo_type": "official",
@@ -141244,6 +142000,77 @@
         }
       }
     },
+    "@main/libspnav": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Client library for 3D input devices (space navigators)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/make",
+              "zoi:@core/tar",
+              "zoi:@core/xorg/libx11:dev"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/pkgconf",
+          "zoi:@core/python"
+        ]
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://spacenav.sourceforge.net/",
+      "git": "https://github.com/FreeSpacenav/libspnav",
+      "tags": [
+        "c",
+        "library",
+        "input"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "John Tsiombikas",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libspnav.so.0"
+          ],
+          "hints": {
+            "apt": "libspnav0",
+            "dnf": "libspnav",
+            "pacman": "libspnav"
+          }
+        }
+      }
+    },
     "@main/libsrtp": {
       "repo": "main",
       "repo_type": "official",
@@ -145154,6 +145981,77 @@
         }
       }
     },
+    "@main/manifold": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.5.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Geometry library for topological robustness",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/tar",
+              "zoi:@main/onetbb:dev"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/pkgconf"
+        ]
+      },
+      "license": "Apache-2.0",
+      "website": "https://github.com/elalish/manifold",
+      "git": "https://github.com/elalish/manifold",
+      "tags": [
+        "c++",
+        "library",
+        "geometry"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Manifold authors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libmanifold.so.3"
+          ],
+          "hints": {
+            "apt": "libmanifold3",
+            "dnf": "manifold",
+            "pacman": "manifold"
+          }
+        }
+      }
+    },
     "@main/mariadb": {
       "repo": "main",
       "repo_type": "official",
@@ -145379,6 +146277,78 @@
           ],
           "hints": {
             "pacman": "mariadb-mytop"
+          }
+        }
+      }
+    },
+    "@main/materialx": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.39.6",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Open standard for materials in computer graphics",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/patch",
+              "zoi:@core/tar",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxt:dev",
+              "zoi:@main/libglvnd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0",
+      "website": "https://materialx.org/",
+      "git": "https://github.com/AcademySoftwareFoundation/MaterialX",
+      "tags": [
+        "c++",
+        "library",
+        "graphics"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The MaterialX project",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libMaterialXCore.so.1"
+          ],
+          "hints": {
+            "apt": "libmaterialx1",
+            "dnf": "materialx",
+            "pacman": "materialx"
           }
         }
       }
@@ -145786,6 +146756,82 @@
           "apt": "mdevctl",
           "dnf": "mdevctl",
           "pacman": "mdevctl"
+        }
+      }
+    },
+    "@main/med": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "5.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library for reading and writing MED mesh files",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/patch",
+              "zoi:@core/sed",
+              "zoi:@core/tar",
+              "zoi:@main/hdf5:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-3.0-or-later AND GPL-3.0-or-later",
+      "website": "https://www.salome-platform.org/",
+      "git": "https://github.com/chennes/med",
+      "tags": [
+        "c",
+        "library",
+        "science",
+        "engineering"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "mdump",
+          "medconforme",
+          "medimport"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "EDF R&D",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libmedC.so.11"
+          ],
+          "hints": {
+            "apt": "libmedc11t64",
+            "dnf": "med",
+            "pacman": "med"
+          }
         }
       }
     },
@@ -146312,6 +147358,84 @@
           "apt": "minisign",
           "dnf": "minisign",
           "pacman": "minisign"
+        }
+      }
+    },
+    "@main/miniupnpc": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.3.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "UPnP IGD client library and tools, for opening ports on routers",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/make",
+              "zoi:@core/sed"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/pkgconf"
+        ]
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://miniupnp.tuxfamily.org/",
+      "git": "https://github.com/miniupnp/miniupnp",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "network",
+        "upnp"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "upnpc",
+          "upnp-listdevices",
+          "external-ip"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Thomas Bernard",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libminiupnpc.so.21"
+          ],
+          "commands": [
+            "upnpc"
+          ],
+          "hints": {
+            "apt": "miniupnpc",
+            "dnf": "miniupnpc",
+            "pacman": "miniupnpc"
+          }
         }
       }
     },
@@ -149068,6 +150192,83 @@
         }
       }
     },
+    "@main/opencascade": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "7.9.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "3D CAD modelling kernel and data exchange libraries",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/fontconfig",
+              "zoi:@core/freetype2",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/sed",
+              "zoi:@core/tar",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@main/libglvnd"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python"
+        ]
+      },
+      "license": "LGPL-2.1-only WITH OCCT-exception-1.0",
+      "website": "https://dev.opencascade.org/",
+      "git": "https://github.com/Open-Cascade-SAS/OCCT",
+      "tags": [
+        "c++",
+        "library",
+        "cad",
+        "graphics"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "OPEN CASCADE SAS",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libTKernel.so.7.9"
+          ],
+          "hints": {
+            "apt": "libocct-foundation-7.9",
+            "dnf": "opencascade",
+            "pacman": "opencascade"
+          }
+        }
+      }
+    },
     "@main/opencc": {
       "repo": "main",
       "repo_type": "official",
@@ -149884,6 +151085,183 @@
         }
       }
     },
+    "@main/openimagedenoise": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.5.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Denoising library for ray tracing",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/python",
+              "zoi:@core/tar",
+              "zoi:@main/ispc",
+              "zoi:@main/onetbb:dev"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python"
+        ]
+      },
+      "license": "Apache-2.0",
+      "website": "https://www.openimagedenoise.org/",
+      "git": "https://github.com/RenderKit/oidn",
+      "tags": [
+        "c++",
+        "library",
+        "graphics",
+        "ray-tracing"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Intel Corporation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libOpenImageDenoise.so.2"
+          ],
+          "hints": {
+            "apt": "libopenimagedenoise2",
+            "dnf": "oidn-libs",
+            "pacman": "openimagedenoise"
+          }
+        }
+      }
+    },
+    "@main/openimageio": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.2.3.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library and tools for reading and writing images",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bzip2",
+              "zoi:@core/cmake",
+              "zoi:@core/fmt",
+              "zoi:@core/freetype2",
+              "zoi:@core/gcc",
+              "zoi:@core/giflib:dev",
+              "zoi:@core/gzip",
+              "zoi:@core/libjpeg-turbo",
+              "zoi:@core/libjxl:dev",
+              "zoi:@core/libpng",
+              "zoi:@core/libtiff:dev",
+              "zoi:@core/libwebp:dev",
+              "zoi:@core/ninja",
+              "zoi:@core/openjpeg2:dev",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/tar",
+              "zoi:@core/zlib",
+              "zoi:@main/imath:dev",
+              "zoi:@main/libheif:dev",
+              "zoi:@main/libraw:dev",
+              "zoi:@main/opencolorio:dev",
+              "zoi:@main/openexr:dev",
+              "zoi:@main/openjph:dev",
+              "zoi:@main/pugixml:dev",
+              "zoi:@main/robin-map"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/pkgconf"
+        ]
+      },
+      "license": "Apache-2.0 AND BSD-3-Clause AND MIT",
+      "website": "https://openimageio.org/",
+      "git": "https://github.com/AcademySoftwareFoundation/OpenImageIO",
+      "tags": [
+        "c++",
+        "library",
+        "cli",
+        "graphics",
+        "image"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "iconvert",
+          "idiff",
+          "igrep",
+          "iinfo",
+          "maketx",
+          "oiiotool"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The OpenImageIO project",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libOpenImageIO.so.3.2"
+          ],
+          "commands": [
+            "oiiotool"
+          ],
+          "hints": {
+            "apt": "openimageio-tools",
+            "dnf": "OpenImageIO-utils",
+            "pacman": "openimageio"
+          }
+        }
+      }
+    },
     "@main/openjph": {
       "repo": "main",
       "repo_type": "official",
@@ -150028,6 +151406,76 @@
           "apt": "libeac3",
           "dnf": "openpace",
           "pacman": "openpace"
+        }
+      }
+    },
+    "@main/openpgl": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.7.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Path guiding library for renderers",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/tar",
+              "zoi:@main/onetbb:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0",
+      "website": "https://www.openpgl.org/",
+      "git": "https://github.com/OpenPathGuidingLibrary/openpgl",
+      "tags": [
+        "c++",
+        "library",
+        "graphics",
+        "ray-tracing"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Intel Corporation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libopenpgl.so.0"
+          ],
+          "hints": {
+            "apt": "libopenpgl0",
+            "dnf": "openpgl",
+            "pacman": "openpgl"
+          }
         }
       }
     },
@@ -150255,6 +151703,97 @@
         }
       }
     },
+    "@main/openshadinglanguage": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.16.2.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Language and library for programmable shading",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bison",
+              "zoi:@core/cmake",
+              "zoi:@core/flex",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/llvm",
+              "zoi:@core/llvm:clang",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/tar",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd",
+              "zoi:@main/imath:dev",
+              "zoi:@main/openimageio",
+              "zoi:@main/openimageio:dev",
+              "zoi:@main/pugixml:dev",
+              "zoi:@main/robin-map"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/pkgconf"
+        ]
+      },
+      "license": "BSD-3-Clause AND Apache-2.0",
+      "website": "https://github.com/AcademySoftwareFoundation/OpenShadingLanguage",
+      "git": "https://github.com/AcademySoftwareFoundation/OpenShadingLanguage",
+      "tags": [
+        "c++",
+        "library",
+        "cli",
+        "compiler",
+        "graphics"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "oslc",
+          "oslinfo"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Open Shading Language project",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "liboslexec.so.1.16"
+          ],
+          "commands": [
+            "oslc"
+          ],
+          "hints": {
+            "apt": "osl-tools",
+            "dnf": "openshadinglanguage",
+            "pacman": "openshadinglanguage"
+          }
+        }
+      }
+    },
     "@main/openslide": {
       "repo": "main",
       "repo_type": "official",
@@ -150339,6 +151878,76 @@
             "apt": "libopenslide1",
             "dnf": "openslide",
             "pacman": "openslide"
+          }
+        }
+      }
+    },
+    "@main/opensubdiv": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.8.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Subdivision surface evaluation on the CPU and GPU",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/tar",
+              "zoi:@main/libglvnd",
+              "zoi:@main/onetbb:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LicenseRef-TOST-1.0",
+      "website": "https://graphics.pixar.com/opensubdiv/",
+      "git": "https://github.com/PixarAnimationStudios/OpenSubdiv",
+      "tags": [
+        "c++",
+        "library",
+        "graphics"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Pixar",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libosdCPU.so.3.8.0"
+          ],
+          "hints": {
+            "apt": "libosdcpu3.6.0",
+            "dnf": "opensubdiv",
+            "pacman": "opensubdiv"
           }
         }
       }
@@ -150432,6 +152041,84 @@
           ],
           "hints": {
             "pacman": "opentimelineio"
+          }
+        }
+      }
+    },
+    "@main/openvdb": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "13.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Sparse volumetric data structure and tools",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/tar",
+              "zoi:@core/zlib",
+              "zoi:@main/blosc:dev",
+              "zoi:@main/imath:dev",
+              "zoi:@main/onetbb:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0",
+      "website": "https://www.openvdb.org/",
+      "git": "https://github.com/AcademySoftwareFoundation/openvdb",
+      "tags": [
+        "c++",
+        "library",
+        "cli",
+        "graphics"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "vdb_print"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The OpenVDB project",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libopenvdb.so.13.1"
+          ],
+          "commands": [
+            "vdb_print"
+          ],
+          "hints": {
+            "apt": "libopenvdb12.0t64",
+            "dnf": "openvdb-libs",
+            "pacman": "openvdb"
           }
         }
       }
@@ -155547,6 +157234,134 @@
         }
       }
     },
+    "@main/python/contourpy": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "1.4.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Contours of 2D quadrilateral grids",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/python",
+          "zoi:@main/python/numpy"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/meson-python",
+              "zoi:@core/tar",
+              "zoi:@main/python/pybind11"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@main/python/numpy"
+        ]
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://contourpy.readthedocs.io/",
+      "git": "https://github.com/contourpy/contourpy",
+      "tags": [
+        "python",
+        "c++",
+        "library"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Ian Thomas and the contourpy contributors",
+      "compat": {
+        "hints": {
+          "apt": "python3-contourpy",
+          "dnf": "python3-contourpy",
+          "pacman": "python-contourpy"
+        }
+      }
+    },
+    "@main/python/cppy": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "1.3.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "C++ headers for C extension development",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/setuptools"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/setuptools-scm",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/nucleic/cppy",
+      "git": "https://github.com/nucleic/cppy",
+      "tags": [
+        "python",
+        "c++",
+        "library",
+        "header-only"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Nucleic Development Team",
+      "compat": {
+        "hints": {
+          "apt": "python3-cppy",
+          "dnf": "python3-cppy",
+          "pacman": "python-cppy"
+        }
+      }
+    },
     "@main/python/cssselect": {
       "repo": "main/python",
       "repo_type": "official",
@@ -155603,6 +157418,65 @@
           "apt": "python3-cssselect",
           "dnf": "python3-cssselect",
           "pacman": "python-cssselect"
+        }
+      }
+    },
+    "@main/python/cycler": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "0.12.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Composable style cycles",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://matplotlib.org/cycler/",
+      "git": "https://github.com/matplotlib/cycler",
+      "tags": [
+        "python",
+        "library"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Matplotlib development team",
+      "compat": {
+        "hints": {
+          "apt": "python3-cycler",
+          "dnf": "python3-cycler",
+          "pacman": "python-cycler"
         }
       }
     },
@@ -156491,6 +158365,74 @@
           "apt": "python3-filelock",
           "dnf": "python3-filelock",
           "pacman": "python-filelock"
+        }
+      }
+    },
+    "@main/python/fonttools": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "4.69.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library and tools to manipulate fonts",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/cython",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://fonttools.readthedocs.io/",
+      "git": "https://github.com/fonttools/fonttools",
+      "tags": [
+        "python",
+        "library",
+        "cli",
+        "fonts"
+      ],
+      "bins": [
+        "fonttools",
+        "pyftmerge",
+        "pyftsubset",
+        "ttx"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Just van Rossum, Behdad Esfahbod and the fontTools authors",
+      "compat": {
+        "hints": {
+          "apt": "python3-fonttools",
+          "dnf": "fonttools",
+          "pacman": "python-fonttools"
         }
       }
     },
@@ -157389,6 +159331,70 @@
         }
       }
     },
+    "@main/python/kiwisolver": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "1.5.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Fast implementation of the Cassowary constraint solver",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/setuptools-scm",
+              "zoi:@core/python/wheel",
+              "zoi:@core/tar",
+              "zoi:@main/python/cppy"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause",
+      "website": "https://github.com/nucleic/kiwi",
+      "git": "https://github.com/nucleic/kiwi",
+      "tags": [
+        "python",
+        "c++",
+        "library"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Nucleic Development Team",
+      "compat": {
+        "hints": {
+          "apt": "python3-kiwisolver",
+          "dnf": "python3-kiwisolver",
+          "pacman": "python-kiwisolver"
+        }
+      }
+    },
     "@main/python/libevdev": {
       "repo": "main/python",
       "repo_type": "official",
@@ -157546,6 +159552,103 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Shaun McCance"
+    },
+    "@main/python/matplotlib": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "3.11.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Plotting library for Python",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/freetype2",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/python",
+          "zoi:@core/python/packaging",
+          "zoi:@main/libraqm",
+          "zoi:@main/python/contourpy",
+          "zoi:@main/python/cycler",
+          "zoi:@main/python/fonttools",
+          "zoi:@main/python/kiwisolver",
+          "zoi:@main/python/numpy",
+          "zoi:@main/python/pillow",
+          "zoi:@main/python/pyparsing",
+          "zoi:@main/python/python-dateutil",
+          "zoi:@main/qhull",
+          "zoi:@core/tk: the Tk windows",
+          "zoi:@main/kde/pyside6: the Qt windows"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/freetype2",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/meson-python",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/setuptools-scm",
+              "zoi:@core/sed",
+              "zoi:@core/tar",
+              "zoi:@main/libraqm:dev",
+              "zoi:@main/python/numpy",
+              "zoi:@main/python/pybind11",
+              "zoi:@main/qhull:dev"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/packaging",
+          "zoi:@main/python/contourpy",
+          "zoi:@main/python/cycler",
+          "zoi:@main/python/fonttools",
+          "zoi:@main/python/kiwisolver",
+          "zoi:@main/python/numpy",
+          "zoi:@main/python/pillow",
+          "zoi:@main/python/pyparsing",
+          "zoi:@main/python/python-dateutil"
+        ]
+      },
+      "license": "PSF-2.0 AND BSD-3-Clause AND MIT AND OFL-1.1 AND Bitstream-Vera",
+      "website": "https://matplotlib.org/",
+      "git": "https://github.com/matplotlib/matplotlib",
+      "tags": [
+        "python",
+        "c++",
+        "library",
+        "plotting",
+        "science"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "John D. Hunter and the Matplotlib development team",
+      "compat": {
+        "hints": {
+          "apt": "python3-matplotlib",
+          "dnf": "python3-matplotlib",
+          "pacman": "python-matplotlib"
+        }
+      }
     },
     "@main/python/ml-dtypes": {
       "repo": "main/python",
@@ -162732,6 +164835,87 @@
           "apt": "python3-zstandard",
           "dnf": "python3-zstandard",
           "pacman": "python-zstandard"
+        }
+      }
+    },
+    "@main/qhull": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "8.0.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Convex hulls, Delaunay triangulations and Voronoi diagrams",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/pkgconf"
+        ]
+      },
+      "license": "Qhull",
+      "website": "http://www.qhull.org/",
+      "git": "https://github.com/qhull/qhull",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "geometry"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "qconvex",
+          "qdelaunay",
+          "qhalf",
+          "qhull",
+          "qvoronoi",
+          "rbox"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "C. Bradford Barber and The Geometry Center",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libqhull_r.so.8.0"
+          ],
+          "commands": [
+            "qhull"
+          ],
+          "hints": {
+            "apt": "qhull-bin",
+            "dnf": "qhull",
+            "pacman": "qhull"
+          }
         }
       }
     },
@@ -172154,6 +174338,108 @@
         }
       }
     },
+    "@main/usd": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "26.08",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Universal Scene Description, for exchanging 3D scenes",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/ninja",
+              "zoi:@core/patch",
+              "zoi:@core/python",
+              "zoi:@core/python/jinja2",
+              "zoi:@core/tar",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxt:dev",
+              "zoi:@main/imath:dev",
+              "zoi:@main/libglvnd",
+              "zoi:@main/materialx",
+              "zoi:@main/materialx:dev",
+              "zoi:@main/onetbb:dev",
+              "zoi:@main/opencolorio:dev",
+              "zoi:@main/openimageio",
+              "zoi:@main/openimageio:dev",
+              "zoi:@main/opensubdiv:dev",
+              "zoi:@main/openvdb:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LicenseRef-TOST-1.0",
+      "website": "https://openusd.org/",
+      "git": "https://github.com/PixarAnimationStudios/OpenUSD",
+      "tags": [
+        "c++",
+        "python",
+        "library",
+        "cli",
+        "graphics",
+        "3d"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "sdfdump",
+          "sdffilter",
+          "usdcat",
+          "usddiff",
+          "usddumpcrate",
+          "usdedit",
+          "usdgenschemafromsdr",
+          "usdresolve",
+          "usdstitch",
+          "usdstitchclips",
+          "usdtree",
+          "usdupdatecrate"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Pixar",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libusd_ms.so"
+          ],
+          "commands": [
+            "usdcat"
+          ],
+          "hints": {
+            "apt": "usd-tools",
+            "dnf": "usd",
+            "pacman": "usd"
+          }
+        }
+      }
+    },
     "@main/usrsctp": {
       "repo": "main",
       "repo_type": "official",
@@ -173624,6 +175910,101 @@
             "apt": "vpnc-scripts",
             "dnf": "vpnc-script",
             "pacman": "vpnc"
+          }
+        }
+      }
+    },
+    "@main/vtk": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "9.7.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Toolkit for 3D graphics, image processing and visualization",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/expat",
+              "zoi:@core/freetype2",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/jsoncpp",
+              "zoi:@core/libjpeg-turbo",
+              "zoi:@core/libogg:dev",
+              "zoi:@core/libpng",
+              "zoi:@core/libtheora:dev",
+              "zoi:@core/libtiff:dev",
+              "zoi:@core/libxml2",
+              "zoi:@core/lz4",
+              "zoi:@core/ninja",
+              "zoi:@core/nlohmann-json",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/sed",
+              "zoi:@core/sqlite",
+              "zoi:@core/tar",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxcursor:dev",
+              "zoi:@core/xz",
+              "zoi:@core/zlib",
+              "zoi:@main/eigen",
+              "zoi:@main/hdf5:dev",
+              "zoi:@main/libglvnd",
+              "zoi:@main/libharu:dev",
+              "zoi:@main/pugixml:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause AND Apache-2.0 AND BSL-1.0 AND MIT AND MPL-2.0 AND Zlib",
+      "website": "https://vtk.org/",
+      "git": "https://gitlab.kitware.com/vtk/vtk",
+      "tags": [
+        "c++",
+        "python",
+        "library",
+        "graphics",
+        "visualization",
+        "science"
+      ],
+      "sub_bins": {
+        "dev": [
+          "vtkpython",
+          "vtkWrapPython"
+        ],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Kitware, Inc.",
+      "sub_compat": {
+        "main": {
+          "hints": {
+            "apt": "libvtk9.5",
+            "dnf": "vtk",
+            "pacman": "vtk"
           }
         }
       }
@@ -175905,6 +178286,78 @@
           "hints": {
             "apt": "libxdg-utils-cxx1",
             "pacman": "xdg-utils-cxx"
+          }
+        }
+      }
+    },
+    "@main/xerces-c": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.3.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Validating XML parser library for C++",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/icu",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/tar",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/pkgconf"
+        ]
+      },
+      "license": "Apache-2.0",
+      "website": "https://xerces.apache.org/xerces-c/",
+      "git": "https://github.com/apache/xerces-c",
+      "tags": [
+        "c++",
+        "library",
+        "xml"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Apache Software Foundation",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libxerces-c-3.3.so"
+          ],
+          "hints": {
+            "apt": "libxerces-c3.3",
+            "dnf": "xerces-c",
+            "pacman": "xerces-c"
           }
         }
       }

@@ -42618,6 +42618,13 @@
         ]
       }
     },
+    "@main/blosc": {
+      "version": "1.21.7-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/bolt": {
       "version": "0.9.11-1",
       "subs": {
@@ -44504,6 +44511,12 @@
         ]
       }
     },
+    "@main/forgejo": {
+      "version": "17.0.5-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/fprintd": {
       "version": "1.94.5-1",
       "subs": {
@@ -44795,6 +44808,13 @@
     },
     "@main/gexiv2-0.14": {
       "version": "0.14.7-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/gflags": {
+      "version": "2.3.1-1",
       "subs": {
         "dev": [],
         "main": []
@@ -47373,6 +47393,12 @@
     },
     "@main/iso-codes": {
       "version": "4.20.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/ispc": {
+      "version": "1.32.0-1",
       "subs": {
         "": []
       }
@@ -50853,6 +50879,13 @@
         "main": []
       }
     },
+    "@main/libharu": {
+      "version": "2.4.6-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/libheif": {
       "version": "1.23.7-2",
       "subs": {
@@ -52146,6 +52179,13 @@
         "main": [
           "libspiro.3"
         ]
+      }
+    },
+    "@main/libspnav": {
+      "version": "1.2-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/libsrtp": {
@@ -54113,6 +54153,13 @@
         ]
       }
     },
+    "@main/opensubdiv": {
+      "version": "3.8.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/opentimelineio": {
       "version": "0.18.1-2",
       "subs": {
@@ -55490,6 +55537,12 @@
     },
     "@main/python/chardet": {
       "version": "7.7.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/cppy": {
+      "version": "1.3.1-1",
       "subs": {
         "": []
       }
