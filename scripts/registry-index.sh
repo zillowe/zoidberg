@@ -67,6 +67,20 @@ done | sort -u); do
 	if [ -f "$r" ]; then args="$args --refresh $r"; fi
 done
 
+# Recipes that say how software centers show them, but whose index line has
+# nothing of it: a Zoi that did not know these fields yet made it, and a line
+# is kept as long as its recipe does not change.
+for r in $(for p in $platforms; do
+	[ -f "index/$p.jsonl" ] || continue
+	for field in title long_description icon screenshots categories; do
+		tail -n +2 "index/$p.jsonl" |
+			jq -r --arg field "$field" 'select((.package[$field] // []) | length == 0) | .path' |
+			xargs -r grep -lsE "^	$field = [\"{[]" || true
+	done
+done | sort -u); do
+	args="$args --refresh $r"
+done
+
 # shellcheck disable=SC2086 # word splitting of the arguments is wanted
 zoi reg gen-meta $args \
 	--filelists-url "$public/zoi-index/{digest}/{file}" \
