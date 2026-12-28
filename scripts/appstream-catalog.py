@@ -74,7 +74,7 @@ FORMAT = 1
 
 # Increased when the rules below change what an archive's components are, so
 # that every archive is composed again.
-RULES = 1
+RULES = 2
 
 # What marks an archive as one to compose, as installed
 # (${usrroot}/usr/share/...): AppStream MetaInfo, or a desktop entry (not
@@ -813,6 +813,18 @@ def fetch_archive(args, repo, name, info, path):
         raise ValueError(f"{info['name']} does not match its published hash")
 
 
+def worker_failed(out):
+    """Whether compose says that its worker for pictures failed: in the HTML
+    report, as the YAML one begins with every tag there is."""
+    hints = os.path.join(out, "hints")
+    for name in os.listdir(hints) if os.path.isdir(hints) else []:
+        if name.endswith(".html"):
+            with open(os.path.join(hints, name), encoding="utf-8", errors="replace") as f:
+                if "media-worker-error" in f.read():
+                    return True
+    return False
+
+
 def compose_unit(cand, args, work, themes):
     """Downloads, unpacks and composes one archive. Returns (components,
     {size: {file: bytes}}) with <pkgname> set."""
@@ -840,6 +852,8 @@ def compose_unit(cand, args, work, themes):
                 "appstreamcli",
                 "compose",
                 "--no-net",
+                # Its default, JPEG XL, is not read by every software center.
+                "--image-format=png",
                 f"--origin={args.origin}",
                 "--prefix=/usr",
                 f"--data-dir={out}/xml",
@@ -858,6 +872,9 @@ def compose_unit(cand, args, work, themes):
             tail = "\n".join(result.stdout.strip().splitlines()[-15:])
             log(f"  {cand['pkgname']}: compose found nothing:\n{tail}")
             return [], {}
+        # Without its worker for pictures compose leaves out what has an icon.
+        if worker_failed(out):
+            raise ValueError("compose's media worker failed")
         with gzip.open(catalog, "rb") as f:
             data = f.read()
         components = []

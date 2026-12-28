@@ -53,6 +53,15 @@ if ! appstreamcli compose --help >/dev/null 2>&1; then
 	echo "AppStream catalog: appstreamcli compose is unavailable, skipping"
 	exit 0
 fi
+# Its worker for pictures needs libvips with JPEG XL. It starts only with that,
+# and then says that it is of no use by itself.
+worker_starts() { /usr/lib/ascompose/asc-mediaworker 2>&1 | grep -qF 'not useful on its own'; }
+worker_starts || zoi install @main/libvips:jxl --scope system --yes || true
+if ! worker_starts; then
+	echo "AppStream catalog: compose's media worker does not start, skipping"
+	/usr/lib/ascompose/asc-mediaworker || true
+	exit 0
+fi
 command -v python3 >/dev/null 2>&1 ||
 	zoi install @core/python --scope system --yes >/dev/null 2>&1 || true
 command -v zstd >/dev/null 2>&1 ||
