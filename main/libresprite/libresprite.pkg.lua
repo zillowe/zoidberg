@@ -75,6 +75,8 @@ dependencies({
 					"zoi:@core/libarchive",
 					"zoi:@core/libjpeg-turbo",
 					"zoi:@core/libpng",
+					-- pkg-config finds SDL2_image only with it
+					"zoi:@core/libtiff:dev",
 					"zoi:@core/libwebp:dev",
 					"zoi:@core/ninja",
 					"zoi:@core/pixman:dev",
