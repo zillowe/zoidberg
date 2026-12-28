@@ -253,7 +253,8 @@ function test(args)
 			d="$ROOT/usr/bin/dockerd"
 			"$d" --version | grep -qF "Docker version $VER"
 			echo '{"log-driver": "journald", "live-restore": true}' > daemon-test.json
-			"$d" --validate --config-file="$PWD/daemon-test.json" 2>&1 | grep -q 'configuration OK'
+			# It looks for docker-proxy, which is only staged.
+			PATH="$ROOT/usr/bin:$PATH" "$d" --validate --config-file="$PWD/daemon-test.json" 2>&1 | tee /dev/stderr | grep 'configuration OK'
 			go version -m "$d" | grep -q 'tags=.*seccomp.*journald'
 			test -x "$ROOT/usr/bin/docker-proxy"
 			grep -qx 'SocketGroup=docker' "$ROOT/usr/lib/systemd/system/docker.socket"
