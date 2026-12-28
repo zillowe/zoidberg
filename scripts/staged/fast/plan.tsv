@@ -1,5 +1,4 @@
-base	bd271bb35970a5389eb32740b55fd163e116d4ee
-job	0	build-linux-amd64-main-gexiv2-0.14	main/gexiv2-0.14/gexiv2-0.14.pkg.lua	3854d089fcb517bffdba258db38fb66bbb5a9373	-	main/gexiv2-0.14/gexiv2-0.14.pkg.lua	main.gexiv2-0.14/0.14.7-1/gexiv2-0.14-0.14.7-1-linux-amd64.complete
-job	1	build-linux-amd64-main-gimp	main/gimp/gimp.pkg.lua	23e7327e006670600d117952718633a3cb105bcd	1	main/gimp/gimp.pkg.lua	main.gimp/3.2.8-1/gimp-3.2.8-1-linux-amd64.complete
-job	2	build-linux-amd64-main-gmic	main/gmic/gmic.pkg.lua	aa5cb55a38cd7ddd4319efcb74cef8634e48cc42	11	main/gmic/gmic.pkg.lua	main.gmic/4.1.1-1/gmic-4.1.1-1-linux-amd64.complete
-job	3	build-linux-amd64-main-kde-krita-plugin-gmic	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	3c7b59190f7a3b2c7d2712e049c564485cbea860	111	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	main.kde.krita-plugin-gmic/3.7.4.1-1/krita-plugin-gmic-3.7.4.1-1-linux-amd64.complete
+base	b5cec6b2f96807ee685d1d428362bd9bc86dc324
+job	0	build-linux-amd64-main-gimp	main/gimp/gimp.pkg.lua	ba1df5793167065e8cf6f367dda7fc96b402bc9b	-	main/gimp/gimp.pkg.lua	main.gimp/3.2.8-1/gimp-3.2.8-1-linux-amd64.complete
+job	1	build-linux-amd64-main-gmic	main/gmic/gmic.pkg.lua	df0472c10cea175279671f7f09dd1cd19734ee37	1	main/gmic/gmic.pkg.lua	main.gmic/4.1.1-1/gmic-4.1.1-1-linux-amd64.complete
+job	2	build-linux-amd64-main-kde-krita-plugin-gmic	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	9efff8f5fc0ac993f58f79d99aaccb7cb09dbb6d	11	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	main.kde.krita-plugin-gmic/3.7.4.1-1/krita-plugin-gmic-3.7.4.1-1-linux-amd64.complete
