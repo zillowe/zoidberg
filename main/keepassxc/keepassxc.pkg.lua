@@ -139,15 +139,21 @@ end
 
 function test()
 	-- Upstream's tests, the GUI's too, one at a time as Arch Linux runs
-	-- them (they share the clipboard and the D-Bus names). The clipboard
-	-- test skips itself without xclip, which is not packaged.
+	-- them (they share the clipboard and the D-Bus names). Two of testcli's
+	-- fail here: testClip needs xclip, which is not packaged, and
+	-- testInvalidDbFiles a file its user cannot read, which root always can.
 	sh.run(
 		[[
 		w="$(mktemp -d "$PWD/kpxc-test.XXXXXX")"
 		mkdir -m 700 "$w/run"
 		export HOME="$w" XDG_RUNTIME_DIR="$w/run"
 		unset WAYLAND_DISPLAY
-		dbus-run-session -- xvfb-run -a ctest --test-dir build --output-on-failure -j1
+		dbus-run-session -- xvfb-run -a ctest --test-dir build --output-on-failure -j1 -E '^testcli$'
+		( cd build/tests; dbus-run-session -- xvfb-run -a sh -euc '
+			some="$(./testcli -functions | sed -n "s/()\$//p" | grep -vxE "testClip|testInvalidDbFiles")"
+			test "$(echo "$some" | wc -l)" -ge 20
+			./testcli $some
+		' )
 		cli="$ROOT/usr/bin/keepassxc-cli"
 		test "$("$cli" --version)" = "$VER"
 		# A database made, written and read with the staged program.
