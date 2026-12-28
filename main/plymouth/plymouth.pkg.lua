@@ -29,6 +29,10 @@ local sha512 =
 --   of Arch Linux's. bgrt stays the built-in default, as in Arch Linux;
 --   @main/parlex/plymouth-theme (on the desktops) makes its parlex theme
 --   the default.
+-- - Its units only start with `splash` (or Fedora's `rhgb`) on the kernel
+--   command line. Upstream starts it at every boot, and draws the boot's
+--   messages itself without them: whoever chose the boot's text gets the
+--   console's, also for the disk's password.
 -- - /etc/os-release as the release file (Zoidberg has no
 --   /etc/system-release).
 -- Split: main, dev (headers, .so links and pkg-config files) and x11 (the
@@ -39,7 +43,7 @@ metadata({
 	name = "plymouth",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Graphical boot splash screen",
 	website = "https://www.freedesktop.org/wiki/Software/Plymouth/",
@@ -235,6 +239,12 @@ function package(args)
 	sh.run([[
 		rm -rf "$ROOT/run"
 		install -Dm644 parlex-logo-text-dark.png "$ROOT/usr/share/plymouth/themes/spinner/watermark.png"
+		# Each is there once: one of the two is enough.
+		for unit in start poweroff reboot halt kexec; do
+			f="$ROOT/usr/lib/systemd/system/plymouth-$unit.service"
+			grep -qx 'ConditionKernelCommandLine=!plymouth.enable=0' "$f"
+			sed -i '/^ConditionKernelCommandLine=!plymouth.enable=0$/a ConditionKernelCommandLine=|splash\nConditionKernelCommandLine=|rhgb' "$f"
+		done
 	]])
 	if sub == "main" then
 		files.remove(x11_files)
@@ -262,7 +272,6 @@ function test(args)
 			grep -q 'dracut' "$ROOT/usr/lib/plymouth/plymouth-update-initrd"
 			grep -q 'Adwaita Sans' "$ROOT/usr/share/plymouth/themes/spinner/spinner.plymouth"
 			test -s "$ROOT/usr/share/plymouth/themes/spinner/watermark.png"
-			test -f "$ROOT/usr/lib/systemd/system/plymouth-start.service"
 			# What choosing a theme runs, with the tools named above.
 			d="$(mktemp -d)"
 			export PLYMOUTH_CONFDIR="$d" PLYMOUTH_DATADIR="$ROOT/usr/share" PLYMOUTH_POLICYDIR="$ROOT/usr/share/plymouth" \
@@ -270,6 +279,9 @@ function test(args)
 			"$ROOT/usr/bin/plymouth-set-default-theme" spinner
 			grep -x 'Theme=spinner' "$d/plymouthd.conf"
 			rm -r "$d"
+			for unit in start poweroff reboot halt kexec; do
+				test "$(grep -cEx 'ConditionKernelCommandLine=[|](splash|rhgb)' "$ROOT/usr/lib/systemd/system/plymouth-$unit.service")" = 2
+			done
 			ls "$ROOT"/usr/share/man/man8/plymouthd.8* >/dev/null
 		]],
 		dev = [[
