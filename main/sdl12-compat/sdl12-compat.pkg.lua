@@ -44,7 +44,8 @@ metadata({
 	},
 	sub_provides = {
 		main = { "libSDL-1.2.so" },
-		dev = {},
+		-- A link to sdl12_compat.pc, which Zoi records since 1.42.0.
+		dev = { "pkgconfig:sdl = " .. version },
 	},
 	scope = "system",
 	scopes = { "system" },

@@ -126,6 +126,8 @@ dependencies({
 		},
 		-- As Arch Linux: _tkinter is built, Tk is optional.
 		optional = {
+			-- _tkinter links both.
+			"zoi:@core/tcl: tkinter and IDLE, with Tk",
 			"zoi:@core/tk: tkinter and IDLE",
 		},
 	},

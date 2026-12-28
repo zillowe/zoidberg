@@ -32,7 +32,8 @@ metadata({
 		website = "https://artifex.com/",
 	},
 	bins = { "mujs" },
-	provides = { "libmujs.so" },
+	-- It has no soname, so what links with it (mpv) loads it by its path.
+	provides = { "libmujs.so", "so:/usr/lib/libmujs.so" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

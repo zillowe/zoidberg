@@ -32,6 +32,9 @@ metadata({
 		website = "https://www.perl.org",
 	},
 	bins = { "perl" },
+	-- In core_perl/CORE. Not as so:libperl.so: @core/postgresql, which has
+	-- Perl as an optional dependency, would then require it.
+	provides = { "libperl.so" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

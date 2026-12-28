@@ -57,7 +57,8 @@ metadata({
 		python = { "vosk-transcriber" },
 	},
 	sub_provides = {
-		main = { "libvosk.so" },
+		-- It has no soname, so Zoi before 1.42.0 does not record it.
+		main = { "libvosk.so", "so:libvosk.so" },
 		python = {},
 	},
 	scope = "system",

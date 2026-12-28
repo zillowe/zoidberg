@@ -159,7 +159,25 @@ local sub_bins = {
 	kf6 = {},
 }
 local sub_provides = {
-	main = { "libreoffice-fresh", "libreoffice-en-US" },
+	main = {
+		"libreoffice-fresh",
+		"libreoffice-en-US",
+		-- Libraries of /usr/lib/libreoffice/program the other sub-packages
+		-- load. They have no soname, so Zoi does not record them.
+		"so:libbasegfxlo.so",
+		"so:libcomphelper.so",
+		"so:libi18nlangtag.so",
+		"so:libi18nutil.so",
+		"so:libjvmaccesslo.so",
+		"so:libsotlo.so",
+		"so:libsvllo.so",
+		"so:libtllo.so",
+		"so:libucbhelper.so",
+		"so:libunoidllo.so",
+		"so:libutllo.so",
+		"so:libvcllo.so",
+		"so:libxmlreaderlo.so",
+	},
 	sdk = { "libreoffice-sdk", "libreoffice-fresh-sdk" },
 	gtk3 = {},
 	gtk4 = {},

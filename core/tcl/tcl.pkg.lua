@@ -26,6 +26,11 @@ metadata({
 		website = "https://www.tcl-lang.org/",
 	},
 	bins = { "tclsh" },
+	provides = { "libtcl" .. branch .. ".so" },
+	-- Zoi records it since 1.42.0 (it has no soname), which would make Tcl a
+	-- dependency of @core/python (tkinter) and @core/postgresql (PL/Tcl).
+	-- What needs Tcl declares it.
+	provides_exclude = { "libtcl*.so" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

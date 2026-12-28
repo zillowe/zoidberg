@@ -29,7 +29,8 @@ metadata({
 		website = "https://luajit.org/",
 	},
 	bins = { "luajit" },
-	provides = { "libluajit-5.1.so" },
+	-- so: this build recorded nothing (the next one will).
+	provides = { "libluajit-5.1.so", "so:libluajit-5.1.so.2" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

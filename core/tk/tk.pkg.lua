@@ -37,6 +37,10 @@ metadata({
 		website = "https://www.tcl-lang.org/",
 	},
 	bins = { "wish" },
+	provides = { "libtcl9tk" .. branch .. ".so" },
+	-- Zoi records it since 1.42.0 (it has no soname), which would make Tk a
+	-- dependency of @core/python, where it is optional.
+	provides_exclude = { "libtcl*tk*.so" },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },

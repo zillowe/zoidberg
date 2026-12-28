@@ -33,7 +33,8 @@ metadata({
 		website = "http://www.libpng.org/pub/png/libpng.html",
 	},
 	bins = { "libpng-config", "libpng16-config", "png-fix-itxt", "png2pnm", "pngfix", "pnm2png" },
-	provides = { "libpng16.so" },
+	-- libpng.pc is a link to libpng16.pc, which Zoi records since 1.42.0.
+	provides = { "libpng16.so", "pkgconfig:libpng = " .. version },
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
