@@ -77563,6 +77563,84 @@
         }
       }
     },
+    "@main/gexiv2-0.14": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.14.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "GObject-based wrapper around the Exiv2 library; Version 0.14 for GIMP",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/glib2",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/gobject-introspection",
+              "zoi:@core/gobject-introspection:libs",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/vala",
+              "zoi:@main/exiv2:dev"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@main/gexiv2",
+          "zoi:@main/gexiv2:dev"
+        ]
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://gitlab.gnome.org/GNOME/gexiv2",
+      "git": "https://gitlab.gnome.org/GNOME/gexiv2",
+      "tags": [
+        "c++",
+        "library",
+        "image",
+        "metadata",
+        "glib",
+        "gnome"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Jens Georg and the gexiv2 contributors",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libgexiv2.so.2"
+          ],
+          "hints": {
+            "pacman": "libgexiv2"
+          }
+        }
+      }
+    },
     "@main/ggml": {
       "repo": "main",
       "repo_type": "official",
@@ -77945,7 +78023,8 @@
               "zoi:@main/cfitsio:dev",
               "zoi:@main/gdk-pixbuf2:dev",
               "zoi:@main/gegl:dev",
-              "zoi:@main/gexiv2:dev",
+              "zoi:@main/gexiv2",
+              "zoi:@main/gexiv2-0.14:dev",
               "zoi:@main/ghostscript:dev",
               "zoi:@main/gnome/gjs",
               "zoi:@main/gnome/gtk3:dev",
