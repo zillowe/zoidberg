@@ -365,7 +365,10 @@ PY
 			test -s "$ROOT/usr/share/gir-1.0/Gimp-3.0.gir"
 			ls "$ROOT"/usr/share/vala/vapi/gimp-3*.vapi >/dev/null
 		]],
-		docs = [[ls "$ROOT"/usr/share/doc/*/index.html >/dev/null]],
+		docs = [[
+			test -s "$ROOT/usr/share/doc/gimp-3.0/libgimp-3.0/index.html"
+			test -s "$ROOT/usr/share/doc/gimp-3.0/libgimpui-3.0/index.html"
+		]],
 	}
 	sh.run(checks[sub], { VER = version })
 	return true
