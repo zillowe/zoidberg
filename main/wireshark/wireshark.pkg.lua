@@ -139,6 +139,8 @@ dependencies({
 					-- upstream's tests
 					"zoi:@core/python/pytest",
 					"zoi:@core/python/pytest-xdist",
+					-- unshare, for the tests of the cli sub-package.
+					"zoi:@core/util-linux",
 					"zoi:@core/snappy:dev",
 					"zoi:@core/speexdsp:dev",
 					"zoi:@core/systemd",
@@ -311,15 +313,26 @@ function test(args)
 		]],
 		-- Upstream's tests, without those that capture (no network
 		-- interface to use) or need a display or the journal; then the
-		-- staged tshark reads a capture made by the staged randpkt.
+		-- staged tshark reads a capture made by the staged randpkt. Started
+		-- by root, as builds are, Wireshark runs no Lua scripts and ignores
+		-- the tests' directories: they run as another user where the kernel
+		-- lets one be made, and without those that need that elsewhere.
 		cli = [[
 			cmake --build build --target test-programs -j"$(nproc)"
 			run="$PWD/build/run"
+			user="unshare --map-user=1000 --map-group=1000"
+			skip="not sdjournal"
+			if ! $user true; then
+				echo "No user namespaces: the tests that root cannot pass do not run." >&2
+				user=
+				skip="$skip and not wslua and not ProfileInherit and not NameResolutionInherit"
+				skip="$skip and not DissectProtobuf and not DumpGlossaries and not TsharkExtcap"
+			fi
 			(
 				cd "$SRC"
-				python3 -m pytest --program-path "$run" --disable-capture --disable-gui \
+				$user python3 -m pytest --program-path "$run" --disable-capture --disable-gui \
 					--skip-missing-programs=stratoshark,strato,falcodump,sshdig \
-					-k "not sdjournal"
+					-k "$skip"
 			)
 			test "$(stat -c %a "$ROOT/usr/bin/dumpcap")" = 750
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
