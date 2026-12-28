@@ -8,17 +8,22 @@ install-into-empty-root:
   script:
     - |
       mkdir -p /tmp/first/etc log; printf 'ID=zoios\nNAME=ZoiOS\n' >/tmp/first/etc/os-release
-      zoi --root /tmp/first sync --full-history 2>&1 | tail -2
       if [ -n "$AT" ]; then
-        git config --global --add safe.directory '*'; g=/tmp/first/var/lib/zoi/pkgs/db/zoidberg
-        git -C $g reset -q --hard "$AT"; git -C $g log -1 --format='registry %h %s'
+        # The registry as it was then: a copy whose main is that commit.
+        u=https://gitlab.com/zillowe/zillwen/zusty/zoidberg.git
+        git clone -q --bare $u /tmp/z.git; git -C /tmp/z.git update-ref refs/heads/main "$AT"
+        git config --global --add safe.directory '*'
+        git config --global url.file:///tmp/z.git.insteadOf $u
+        git config --global --add url.file:///tmp/z.git.insteadOf ${u%.git}
       fi
+      zoi --root /tmp/first sync --full-history 2>&1 | tail -2
+      git -C /tmp/first/var/lib/zoi/pkgs/db/zoidberg log -1 --format='registry %h %s'
       bad=0
       for t in $TARGETS; do
         n=${t##*/}; r=/tmp/root-$n; cp -a /tmp/first $r; echo "######## $t"
         rc=0; zoi --root $r --overwrite '*os-release' -y install -v --scope system "$t" >log/$n 2>&1 </dev/null || rc=$?
         tr '\r' '\n' <log/$n | sed 's/\x1b\[[0-9;]*[mK]//g' | grep -nE 'running .*hook|command not found|does not exist|^Error|failed|Rollback Complete' | cut -c1-240 | tail -60 || true
-        echo "list: $(tr '\r' '\n' <log/$n | grep -aoE '(@core/|zoi:)(sed|grep|coreutils|base)[:@][^ ]*' | sort -u | tr '\n' ' ')"; [ $n != plymouth-theme ] || tr '\r' '\n' <log/$n | sed 's/\x1b\[[0-9;]*[mK]//g' | head -40 | cut -c1-5000
+        echo "list: $(tr '\r' '\n' <log/$n | grep -aoE '(@core/|zoi:)(sed|grep|coreutils|base)[:@][^ ]*' | sort -u | tr '\n' ' ')"; [ $n != plymouth-theme ] || tr '\r' '\n' <log/$n | sed 's/\x1b\[[0-9;]*[mK]//g' | grep -A1 -E '^:: Dependencies' | cut -c1-5000
         echo "rc=$rc"; [ $rc = 0 ] || bad=1
         for p in sed grep coreutils; do echo "$p installed: $(ls -d $r/var/lib/zoi/pkgs/store/*-$p 2>/dev/null | wc -l) $(ls $r/usr/bin/$p 2>/dev/null)"; done
         grep -H '^Theme' $r/etc/plymouth/plymouthd.conf || true
