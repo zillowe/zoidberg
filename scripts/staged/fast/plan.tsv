@@ -1,2 +1,2 @@
-base	d659dd6c47a6b2930d950180ca34d4e3e8ae2707
-job	0	build-linux-amd64-main-appstream	main/appstream/appstream.pkg.lua	6b698a490b7303f1d3cb2ad4f74fe28932733630	-	main/appstream/appstream.pkg.lua	main.appstream/1.2.3-2/appstream-1.2.3-2-linux-amd64.complete
+base	bbf48ca2af74c530720421d30d050dbc44614b0e
+job	0	build-linux-amd64-main-appstream	main/appstream/appstream.pkg.lua	dd82bf7d43229716124c663808c33bb6ca7022da	-	main/appstream/appstream.pkg.lua	main.appstream/1.2.3-2/appstream-1.2.3-2-linux-amd64.complete

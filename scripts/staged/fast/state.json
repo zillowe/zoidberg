@@ -1,12 +1,12 @@
 {
-"base": "d659dd6c47a6b2930d950180ca34d4e3e8ae2707",
+"base": "bbf48ca2af74c530720421d30d050dbc44614b0e",
 "build": [
 0
 ],
 "fixes": [],
 "jobs": [
 {
-"commit": "6b698a490b7303f1d3cb2ad4f74fe28932733630",
+"commit": "dd82bf7d43229716124c663808c33bb6ca7022da",
 "full": "1.2.3-2",
 "kind": "qt",
 "measured": false,
@@ -26,6 +26,6 @@
 []
 ],
 "skipped": [],
-"staged": "d659dd6c47a6b2930d950180ca34d4e3e8ae2707",
+"staged": "bbf48ca2af74c530720421d30d050dbc44614b0e",
 "trial": false
 }
