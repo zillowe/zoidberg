@@ -19,7 +19,8 @@ way. What compose alone would leave out:
   Center does the same), and its `categories` are used when the application
   names none.
 - Applications whose desktop entry is hidden (NoDisplay) are helpers of
-  others, and are left out.
+  others, and are left out; so are those that ask for it
+  (X-AppStream-Ignore).
 
 At the end it names the applications that still lack something.
 
@@ -74,7 +75,7 @@ FORMAT = 1
 
 # Increased when the rules below change what an archive's components are, so
 # that every archive is composed again.
-RULES = 2
+RULES = 3
 
 # What marks an archive as one to compose, as installed
 # (${usrroot}/usr/share/...): AppStream MetaInfo, or a desktop entry (not
@@ -95,6 +96,7 @@ HELPERS = (
     "bssh.desktop",  # Avahi's lists of SSH and VNC servers
     "bvnc.desktop",
     "cups.desktop",  # opens the printing server's web page
+    "fcitx5-configtool.desktop",  # starts the one of the desktop's package
     "geoclue-where-am-i.desktop",
     "jconsole-java*-openjdk.desktop",
     "jshell-java*-openjdk.desktop",
@@ -102,7 +104,14 @@ HELPERS = (
     "org.gnome.Mutter.Mdk.desktop",
     "org.gnome.RestDemo.desktop",
     "org.gnome.Vte.App.Gtk*.desktop",
+    "org.gtk.Demo4.desktop",
+    "org.gtk.PrintEditor4.desktop",
+    "org.gtk.WidgetFactory4.desktop",
+    "org.gtk.gtk4.NodeEditor.desktop",
+    "org.kde.plasma.bigscreen.uvcviewer.desktop",
     "org.kde.plasma.emojier.desktop",  # part of Plasma, which is not one
+    "org.zillowe.ZoiosInstaller.desktop",  # for the installation media
+    "plasma-bigscreen-swap-session.desktop",  # starts another session
     "stoken-gui-small.desktop",
     "vkcube.desktop",
     "vkcubepp.desktop",
@@ -110,15 +119,66 @@ HELPERS = (
 )
 
 # The applications of archives with several desktop entries, no MetaInfo and
-# none named like the package.
+# none named like the package. These are shown even when menus hide them.
 APPLICATIONS = {
-    "fcitx5-configtool": ["org.fcitx.fcitx5-config-qt.desktop"],
+    "fcitx5-configtool:main": ["org.fcitx.fcitx5-config-qt.desktop"],
     "grantlee-editor": [
         "org.kde.headerthemeeditor.desktop",
         "org.kde.contactthemeeditor.desktop",
         "org.kde.contactprintthemeeditor.desktop",
     ],
     "v4l-utils:qt": ["qv4l2.desktop", "qvidcap.desktop"],
+}
+
+# Screenshots of applications the recipe's own `screenshots` do not reach, as
+# they are for one application: {<pkgname>: {component id: [(url, caption)]}}.
+SCREENSHOTS = {
+    "cockpit:main": {
+        "org.cockpit_project.cockpit": [
+            (
+                "https://raw.githubusercontent.com/cockpit-project/cockpit/375/doc/overview-light.png",
+                "The state of the server",
+            ),
+            (
+                "https://raw.githubusercontent.com/cockpit-project/cockpit/375/doc/networking-light.png",
+                "Network interfaces and the firewall",
+            ),
+        ],
+    },
+    "marble:qt": {
+        "org.kde.marble-qt.desktop": [
+            (
+                "https://marble.kde.org/img/gallery/marble-windows-osm-routing.png",
+                "A route on OpenStreetMap",
+            ),
+            (
+                "https://marble.kde.org/img/gallery/marble-desktop-atlas-osx.png",
+                "The atlas and its legend",
+            ),
+        ],
+    },
+    "network-manager-applet:connection-editor": {
+        "nm-connection-editor.desktop": [
+            (
+                "https://gitlab.gnome.org/GNOME/network-manager-applet/-/raw/1.36.0/nm-connection-editor.png",
+                "The addresses of a connection",
+            ),
+        ],
+    },
+    "tools:main": {
+        "io.qt.Linguist": [
+            (
+                "https://raw.githubusercontent.com/qt/qttools/v6.12.1/src/linguist/linguist/doc/images/linguist-linguist_2.webp",
+                "Translating the texts of an application",
+            ),
+        ],
+        "io.qt.qdbusviewer": [
+            (
+                "https://raw.githubusercontent.com/flathub/io.qt.qdbusviewer/2c88e30cc63b59349c4700fc2de606f1b8402131/Screenshots/MainWindow.png",
+                "The services on the session bus",
+            ),
+        ],
+    },
 }
 
 # Packages with the icon themes that applications take icons from, as
@@ -318,6 +378,15 @@ def wanted_share_path(dest):
     return rel
 
 
+def link_target(rel, target):
+    """The path in the tree a symbolic link at rel points to."""
+    if target.startswith("${usrroot}/"):
+        target = target[len("${usrroot}") :]
+    if target.startswith("/"):
+        return os.path.normpath(target.lstrip("/"))
+    return os.path.normpath(os.path.join(os.path.dirname(rel), target))
+
+
 def untar(zpa, dest, members):
     """Extracts members (tar arguments) of archive zpa (a zstd tarball) into
     dest. Member names may or may not start with ./, hence --no-anchored."""
@@ -342,7 +411,7 @@ def unpack(zpa, tree, only_extras=False):
         untar(zpa, work, ["manifest.json"])
         with open(os.path.join(work, "manifest.json"), encoding="utf-8") as f:
             manifest = json.load(f)
-        files, links = [], []
+        files, links, others = [], [], {}
         for mapping in (manifest.get("mappings") or {}).values():
             scopes = mapping.get("scopes") or {}
             scope = scopes.get("system") or next(iter(scopes.values()), {})
@@ -350,34 +419,49 @@ def unpack(zpa, tree, only_extras=False):
                 rel = wanted_share_path(f.get("dest", ""))
                 if rel and (not only_extras or rel.split("/")[2] in EXTRA_DIRS):
                     files.append((rel, f["hash"]))
+                elif not rel:
+                    others[f.get("dest", "").removeprefix("${usrroot}/")] = f["hash"]
             for l in scope.get("symlinks") or []:
                 rel = wanted_share_path(l.get("link", ""))
                 if rel and (not only_extras or rel.split("/")[2] in EXTRA_DIRS):
                     links.append((rel, l.get("target", "")))
         if not files and not links:
             return
-        members = sorted({f"pool/{h}" for _, h in files})
-        with open(os.path.join(work, "members"), "w", encoding="utf-8") as f:
-            f.write("\n".join(members) + "\n")
-        if members:
+
+        def copy(files):
+            """Copies (path in the tree, hash) of the archive's files."""
+            if not files:
+                return
+            with open(os.path.join(work, "members"), "w", encoding="utf-8") as f:
+                f.write("\n".join(sorted({f"pool/{h}" for _, h in files})) + "\n")
             untar(zpa, work, ["-T", os.path.join(work, "members")])
-        for rel, h in files:
-            dest = os.path.join(tree, rel)
-            os.makedirs(os.path.dirname(dest), exist_ok=True)
-            src = os.path.join(work, "pool", h)
-            if os.path.isfile(src) and not os.path.lexists(dest):
-                shutil.copyfile(src, dest)
+            for rel, h in files:
+                dest = os.path.join(tree, rel)
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                src = os.path.join(work, "pool", h)
+                if os.path.isfile(src) and not os.path.lexists(dest):
+                    shutil.copyfile(src, dest)
+
+        # Links to files outside of what is unpacked (LibreOffice's desktop
+        # entries) become those files.
+        outside = {rel: others.get(link_target(rel, target)) for rel, target in links}
+        copy(files + [(rel, h) for rel, h in outside.items() if h])
+        # An icon a desktop entry names by its path can be anywhere.
+        named = {keys.get("Icon", "").lstrip("/") for keys in read_entries(tree).values()}
+        copy(
+            [
+                (f"usr/share/pixmaps/{os.path.basename(path)}", others[path])
+                for path in sorted(named & others.keys())
+            ]
+        )
         for rel, target in links:
             dest = os.path.join(tree, rel)
             os.makedirs(os.path.dirname(dest), exist_ok=True)
-            if target.startswith("${usrroot}/"):
-                target = "/" + target[len("${usrroot}/") :]
-            if target.startswith("/"):
-                # Absolute targets point into the installed system: keep
-                # them inside the tree.
-                target = os.path.relpath(
-                    os.path.join(tree, target.lstrip("/")), os.path.dirname(dest)
-                )
+            # Absolute targets point into the installed system: keep them
+            # inside the tree.
+            target = os.path.relpath(
+                os.path.join(tree, link_target(rel, target)), os.path.dirname(dest)
+            )
             if not os.path.lexists(dest):
                 os.symlink(target, dest)
     finally:
@@ -389,7 +473,12 @@ def unit_state(cand, themes):
     digest of these rules, which icon themes there are and what the recipe
     says."""
     package = cand["package"]
-    said = [RULES, sorted(themes.sources), cand["presented"]] + [
+    said = [
+        RULES,
+        sorted(themes.sources),
+        cand["presented"],
+        SCREENSHOTS.get(cand["pkgname"]),
+    ] + [
         package.get(field)
         for field in (
             "description",
@@ -431,6 +520,7 @@ def is_shown(name, keys):
         and keys.get("Type", "Application") == "Application"
         and keys.get("NoDisplay", "").lower() != "true"
         and keys.get("Hidden", "").lower() != "true"
+        and keys.get("X-AppStream-Ignore", "").lower() != "true"
     )
 
 
@@ -473,7 +563,7 @@ def applications(entries, cand):
     """The desktop entries that are the applications of an archive without
     MetaInfo for any, and those it cannot choose from."""
     shown = {n: k for n, k in entries.items() if is_shown(n, k)}
-    chosen = [n for n in APPLICATIONS.get(cand["pkgname"], []) if n in shown]
+    chosen = [n for n in APPLICATIONS.get(cand["pkgname"], []) if n in entries]
     if chosen or len(shown) < 2:
         return chosen or list(shown), []
     like = [n for n, k in shown.items() if named_like(n, k, cand)]
@@ -713,8 +803,44 @@ def provide_icon(tree, icon, cand, themes):
         f.write(data)
 
 
-def prepare(tree, cand, themes):
-    """Completes a unit's tree for compose. Returns its desktop entries."""
+def tidy(tree):
+    """Corrects what compose does not accept: a launchable named twice (the
+    second one is missing then), icons named by their path."""
+    for directory in ("metainfo", "appdata"):
+        base = os.path.join(tree, "usr/share", directory)
+        for name in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+            path = os.path.join(base, name)
+            try:
+                root = ET.parse(path).getroot()
+            except (ET.ParseError, OSError):
+                continue
+            seen, twice = set(), []
+            for node in root.findall("launchable"):
+                key = (node.get("type"), (node.text or "").strip())
+                if key in seen:
+                    twice.append(node)
+                seen.add(key)
+            for node in twice:
+                root.remove(node)
+            if twice:
+                ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+    for name, keys in read_entries(tree).items():
+        icon = keys.get("Icon", "")
+        if not icon.startswith("/"):
+            continue
+        path = os.path.join(tree, "usr/share/applications", name)
+        with open(path, encoding="utf-8", errors="replace") as f:
+            text = f.read()
+        stem = re.sub(r"\.(png|svg|xpm)$", "", os.path.basename(icon))
+        text = re.sub(r"(?m)^Icon\s*=\s*" + re.escape(icon) + r"\s*$", f"Icon={stem}", text)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+
+
+def prepare(tree, cand, themes, own):
+    """Completes a unit's tree for compose. Returns its desktop entries; `own`
+    names those that are not a sibling's."""
+    tidy(tree)
     entries = read_entries(tree)
     known = [c for c in read_metainfo(tree) if c.get("type") in APP_TYPES]
     icons = set()
@@ -724,7 +850,7 @@ def prepare(tree, cand, themes):
         icons |= {entries[n].get("Icon", "") for n in launch if n in entries}
         icons |= {(n.text or "").strip() for n in cpt.findall("icon") if n.get("type") == "stock"}
     if not known:
-        chosen, unclear = applications(entries, cand)
+        chosen, unclear = applications({n: k for n, k in entries.items() if n in own}, cand)
         if unclear:
             log(f"Warning: {cand['pkgname']}: which of {', '.join(unclear)} is its application? See APPLICATIONS.")
         for name in chosen:
@@ -745,9 +871,11 @@ def launchables(cpt):
     return [(n.text or "").strip() for n in cpt.findall("launchable") if n.get("type") == "desktop-id"]
 
 
-def is_helper(cpt, entries):
+def is_helper(cpt, entries, cand):
     """Whether every desktop entry of a component is one menus do not show."""
     names = [n for n in launchables(cpt) if n in entries]
+    if set(names) & set(APPLICATIONS.get(cand["pkgname"], [])):
+        return False
     return (
         cpt.get("type") in APP_TYPES
         and bool(names)
@@ -755,10 +883,26 @@ def is_helper(cpt, entries):
     )
 
 
+def set_screenshots(cpt, shots):
+    """Replaces a component's screenshots by (url, caption) ones."""
+    for old in cpt.findall("screenshots"):
+        cpt.remove(old)
+    node = ET.SubElement(cpt, "screenshots")
+    for i, (url, caption) in enumerate(shots):
+        one = ET.SubElement(node, "screenshot", {"type": "default"} if i == 0 else {})
+        if caption:
+            add_text(one, "caption", caption)
+        add_text(one, "image", url, type="source")
+
+
 def present(components, cand):
     """Adds the recipe's screenshots and categories to the application the
-    recipe is about."""
+    recipe is about, and SCREENSHOTS to the others."""
     apps = [c for c in components if c.get("type") in APP_TYPES]
+    for cpt in apps:
+        shots = SCREENSHOTS.get(cand["pkgname"], {}).get(cpt.findtext("id"))
+        if shots:
+            set_screenshots(cpt, shots)
     like = [
         c
         for c in apps
@@ -768,16 +912,13 @@ def present(components, cand):
     if not cand["presented"] or not (like or len(apps) == 1):
         return
     cpt = (like or apps)[0]
-    shots = [s for s in package.get("screenshots") or [] if s.get("url", "").startswith("https://")]
+    shots = [
+        (s["url"], s.get("caption"))
+        for s in package.get("screenshots") or []
+        if s.get("url", "").startswith("https://")
+    ]
     if shots:
-        for old in cpt.findall("screenshots"):
-            cpt.remove(old)
-        node = ET.SubElement(cpt, "screenshots")
-        for i, shot in enumerate(shots):
-            one = ET.SubElement(node, "screenshot", {"type": "default"} if i == 0 else {})
-            if shot.get("caption"):
-                add_text(one, "caption", shot["caption"])
-            add_text(one, "image", shot["url"], type="source")
+        set_screenshots(cpt, shots)
     mapped = [CATEGORIES[c] for c in package.get("categories") or [] if c in CATEGORIES]
     if mapped and cpt.find("categories/category") is None:
         for old in cpt.findall("categories"):
@@ -840,7 +981,9 @@ def compose_unit(cand, args, work, themes):
             fetch_archive(args, cand["repo"], cand["name"], info, zpa)
             unpack(zpa, tree, only_extras=i > 0)
             os.remove(zpa)
-        entries = prepare(tree, cand, themes)
+            if i == 0:
+                own = set(read_entries(tree))
+        entries = prepare(tree, cand, themes, own)
         if not read_metainfo(tree):
             return [], {}
         out = os.path.join(work, "out", unit)
@@ -879,14 +1022,20 @@ def compose_unit(cand, args, work, themes):
             data = f.read()
         components = []
         for cpt in ET.fromstring(data).findall("component") if data else []:
-            if is_helper(cpt, entries):
+            if is_helper(cpt, entries, cand):
                 log(f"  {cand['pkgname']}: {cpt.findtext('id')} is hidden from menus, leaving it out")
                 continue
             for old in cpt.findall("pkgname"):
                 cpt.remove(old)
             ET.SubElement(cpt, "pkgname").text = cand["pkgname"]
             components.append(cpt)
-        shown = [n for n, keys in entries.items() if is_shown(n, keys)]
+        # What compose found wrong with those it left out, per component.
+        plain = re.sub(r"\x1b\[[0-9;]*m", "", result.stdout)
+        for cid, tags in re.findall(r"(?m)^(\S+)\n((?:  E: .*\n?)+)", plain):
+            if not any(c.findtext("id") == cid for c in components):
+                tags = ", ".join(re.findall(r"E: (\S+)", tags))
+                log(f"  {cand['pkgname']}: compose left out {cid}: {tags}")
+        shown = [n for n, keys in entries.items() if n in own and is_shown(n, keys)]
         if shown and not any(c.get("type") in APP_TYPES for c in components):
             icons = ", ".join(sorted({entries[n].get("Icon", "none") for n in shown}))
             log(f"Warning: {cand['pkgname']}: no application for {', '.join(shown)} (icon: {icons})")

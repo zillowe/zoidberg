@@ -111,6 +111,7 @@ The Software Center, Discover and GNOME Software show an application from the Me
 
 - An application with a desktop entry but no MetaInfo needs none of its own: `scripts/appstream-catalog.py` makes it from the entry and the recipe.
 - Take screenshots from upstream's own site or repository, at a tag or commit when possible, and look at them first. Without a good one, set none.
+- `screenshots` are for one application: the one named like the package, or its only one. Those of a package's other applications go in `SCREENSHOTS` in the script.
 - A desktop entry that is not an application (a helper or demo) goes into `HELPERS` in that script; what to show of a package with several goes into `APPLICATIONS`.
 
 The CI job `appstream-catalog` ends with a list of the applications that still lack something.
