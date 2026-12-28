@@ -62,6 +62,13 @@ dependencies({
 			},
 		},
 	},
+	-- What the test imports: Zoi installs the test group for test(), not the
+	-- runtime one.
+	test = {
+		required = {
+			"zoi:@main/python/numpy",
+		},
+	},
 	runtime = {
 		required = {
 			"zoi:@core/gcc:libgcc",

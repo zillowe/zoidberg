@@ -77,6 +77,21 @@ dependencies({
 			},
 		},
 	},
+	-- What the test imports: Zoi installs the test group for test(), not the
+	-- runtime one.
+	test = {
+		required = {
+			"zoi:@core/python/packaging",
+			"zoi:@main/python/contourpy",
+			"zoi:@main/python/cycler",
+			"zoi:@main/python/fonttools",
+			"zoi:@main/python/kiwisolver",
+			"zoi:@main/python/numpy",
+			"zoi:@main/python/pillow",
+			"zoi:@main/python/pyparsing",
+			"zoi:@main/python/python-dateutil",
+		},
+	},
 	runtime = {
 		required = {
 			"zoi:@core/freetype2",
