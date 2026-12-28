@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "1.41.0"
-local sha512 = "434e8d0e286302825aaa0f5d74c428adfb762a2ce494f3a5184ad4e65680f2c64a3cc317f3652f7f9ecb6c29ebe121f68999ddbacc0e347cdd6716d57271d1fd"
+local version = ZOI.VERSION or "1.42.0"
+local sha512 = "ee3ab349d49246c0e93078de41e68aae9c5fe5d993ee612c2a0635f0c7076425d84a0d6fad4d10e799d748541897b38a9d7d017c74a50781ed1737d4c1acdc74"
 -- The signed list of every release file's SHA-512: SHA512SUMS (signed
 -- SHA512SUMS.asc and SHA512SUMS.sig.pq) since 1.35.7, checksums.txt before.
 local function sums_file(v)
@@ -20,7 +20,7 @@ local sums = sums_file(version)
 -- Its hash: it lists every asset's SHA-512 (the tarball's above among them)
 -- and is the file releases sign (since 1.35.2; before, each asset had its
 -- own signature).
-local sums_sha512 = "425ba8a0d3acdca2275b384806e89bc5b1e66a553e13079850f2e1384a730b6d47313ebd018d103012d65be83172f9124060e6c733c38bc4502175bfae8a38ce"
+local sums_sha512 = "5801c40d6e29cd7f3e679ceddbcfb22f739a1c21936d7e86e42f6b5a9ec9783bd2c9b5e7a369170fa5444bf2120219c82249075d854fed99cd584b04e6766cd4"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
 -- https://zillowe.pages.dev/keys/zillowe-main.asc.
@@ -42,7 +42,7 @@ metadata({
 	name = "zoi",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Advanced Package Manager & Environment Orchestrator",
 	website = "https://zillowe.qzz.io/zds/zoi",
@@ -97,6 +97,15 @@ metadata({
 		},
 	},
 	platforms = { "linux-amd64" },
+	-- Only software-center's helper for Flatpak links these. It is a program
+	-- of its own so that the rest works without them, and Flatpak is optional.
+	requires_exclude = {
+		"libflatpak.so.*",
+		"libgio-2.0.so.*",
+		"libglib-2.0.so.*",
+		"libgobject-2.0.so.*",
+		"libostree-1.so.*",
+	},
 	ci = {
 		-- A release Rust build, GPUI included.
 		tags = {
@@ -141,6 +150,9 @@ dependencies({
 					"zoi:@core/xorg/libxcb:dev",
 					"zoi:@core/fontconfig",
 					"zoi:@core/freetype2",
+					-- The Software Center's helper for Flatpak links its
+					-- library (flatpak.pc, since 1.42.0).
+					"zoi:@main/flatpak:dev",
 				},
 			},
 		},
@@ -337,13 +349,6 @@ function prepare()
 	]],
 		{ check = true, env = { VER = version, SUMS = sums } }
 	)
-	-- An installation with btrfs subvolumes, ZFS datasets or a separate /home
-	-- left the files there without a label for SELinux. Zoi's commit 4b409718e,
-	-- after 1.41.0: drop it with the next version.
-	cmd(
-		[[patch -d "zoi-$VER" -Np1 -i "$PKGLUADIR/patches/0001-label-mounts-below-the-root-for-selinux.patch"]],
-		{ check = true, env = { VER = version } }
-	)
 end
 
 function build()
@@ -437,6 +442,12 @@ function package(args)
 	if args.sub == "software-center" then
 		local data = src .. "/crates/software-center/data/"
 		zcp(src .. "/target/release/zoi-software-center", "${usrroot}/usr/bin/zoi-software-center")
+		-- Only the Software Center starts it, as the user, from where `just`
+		-- had it built for (never PATH).
+		zcp(
+			src .. "/target/release/zoi-software-center-flatpak",
+			"${usrroot}/usr/libexec/zoi-software-center-flatpak"
+		)
 		zcp(
 			data .. "org.zillowe.SoftwareCenter.desktop",
 			"${usrroot}/usr/share/applications/org.zillowe.SoftwareCenter.desktop"
@@ -593,6 +604,15 @@ function test(args)
 			[[
 			grep -qx 'Exec=zoi-software-center %u' \
 				"$ROOT/usr/share/applications/org.zillowe.SoftwareCenter.desktop"
+			# Its helper for Flatpak starts and greets, and is not setuid.
+			helper="$ROOT/usr/libexec/zoi-software-center-flatpak"
+			test -x "$helper"
+			test ! -u "$helper"
+			greeting="$("$helper" </dev/null 2>/dev/null || true)"
+			case "$greeting" in
+			'{"hello":'*) ;;
+			*) echo "the helper for Flatpak does not greet: $greeting" >&2; exit 1 ;;
+			esac
 		]],
 			{ check = true }
 		)
