@@ -38,7 +38,7 @@ metadata({
 			["linux-amd64"] = "saas-linux-2xlarge-amd64",
 			linux = "saas-linux-2xlarge-amd64",
 		},
-		timeout = "5h",
+		timeout = "3h",
 	},
 	description = "3D creation suite: modelling, animation, rendering and video editing",
 	website = "https://www.blender.org/",

@@ -1,8 +1,9 @@
 local version = ZOI.VERSION or "26.3"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
--- The release's source tarball, with the submodules; the hash is the one
--- GitHub publishes for the file. Upstream does not sign it.
+-- The release's source tarball, with the submodules (upstream's
+-- build_release.yml adds them; unlike GitHub's archive of the tag); the hash
+-- is the one GitHub publishes for the file. Upstream does not sign it.
 local sha256 = "8d5dea4fac5c63f26b36516dc2fc202201ec97e162465d302c84543e93f80698"
 
 -- FreeCAD, the parametric 3D CAD program, as Arch Linux builds it: under
@@ -27,7 +28,7 @@ metadata({
 			["linux-amd64"] = "saas-linux-2xlarge-amd64",
 			linux = "saas-linux-2xlarge-amd64",
 		},
-		timeout = "5h",
+		timeout = "3h",
 	},
 	description = "Parametric 3D CAD modeller",
 	website = "https://www.freecad.org/",

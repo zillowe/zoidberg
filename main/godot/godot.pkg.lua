@@ -39,7 +39,7 @@ metadata({
 			["linux-amd64"] = "saas-linux-2xlarge-amd64",
 			linux = "saas-linux-2xlarge-amd64",
 		},
-		timeout = "5h",
+		timeout = "3h",
 	},
 	description = "Cross-platform 2D and 3D game engine",
 	website = "https://godotengine.org/",
