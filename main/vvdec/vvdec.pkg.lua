@@ -104,7 +104,8 @@ function test()
 		"-DVVDEC_TOPLEVEL_OUTPUT_DIRS=OFF",
 	})
 	cmake.build("build-static")
-	cmake.test("build-static")
+	-- The tests with videos are listed as MISSING, and fail, without them.
+	cmake.test("build-static", { "-R", "^vvdec_unit_test$" })
 	sh.run([[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"
 		"$ROOT/usr/bin/vvdecapp" --version 2>&1 | grep -qF "$VER"
