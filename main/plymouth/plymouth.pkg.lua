@@ -39,7 +39,7 @@ metadata({
 	name = "plymouth",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Graphical boot splash screen",
 	website = "https://www.freedesktop.org/wiki/Software/Plymouth/",
@@ -140,14 +140,20 @@ dependencies({
 			main = {
 				required = {
 					"zoi:@core/bash",
+					-- With grep and sed: plymouth-set-default-theme, which
+					-- @main/parlex/plymouth-theme runs right after this is
+					-- installed. It fails without them.
+					"zoi:@core/coreutils",
 					"zoi:@core/filesystem",
 					"zoi:@core/fontconfig",
 					"zoi:@core/freetype2",
 					"zoi:@core/glib2",
 					"zoi:@core/glibc",
+					"zoi:@core/grep",
 					"zoi:@core/libdrm",
 					"zoi:@core/libpng",
 					"zoi:@core/libxkbcommon",
+					"zoi:@core/sed",
 					"zoi:@core/systemd:libs",
 					"zoi:@core/xkeyboard-config",
 					"zoi:@main/cairo",
@@ -257,6 +263,13 @@ function test(args)
 			grep -q 'Adwaita Sans' "$ROOT/usr/share/plymouth/themes/spinner/spinner.plymouth"
 			test -s "$ROOT/usr/share/plymouth/themes/spinner/watermark.png"
 			test -f "$ROOT/usr/lib/systemd/system/plymouth-start.service"
+			# What choosing a theme runs, with the tools named above.
+			d="$(mktemp -d)"
+			export PLYMOUTH_CONFDIR="$d" PLYMOUTH_DATADIR="$ROOT/usr/share" PLYMOUTH_POLICYDIR="$ROOT/usr/share/plymouth" \
+				PLYMOUTH_PLUGIN_PATH="$ROOT/usr/lib/plymouth/"
+			"$ROOT/usr/bin/plymouth-set-default-theme" spinner
+			grep -x 'Theme=spinner' "$d/plymouthd.conf"
+			rm -r "$d"
 			ls "$ROOT"/usr/share/man/man8/plymouthd.8* >/dev/null
 		]],
 		dev = [[
