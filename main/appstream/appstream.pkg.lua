@@ -317,7 +317,7 @@ EOF
 			test -x "$ROOT/usr/lib/ascompose/asc-mediaworker"
 			readelf -d "$ROOT/usr/lib/ascompose/asc-mediaworker" | grep -q 'libvips'
 			# It starts (libvips has what it wants) and misses only its parent.
-			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/lib/ascompose/asc-mediaworker" > worker.txt 2>&1 || true
+			LD_LIBRARY_PATH="$ROOT/usr/lib:$PWD/build/src" "$ROOT/usr/lib/ascompose/asc-mediaworker" > worker.txt 2>&1 || true
 			cat worker.txt
 			grep -F 'not useful on its own' worker.txt
 			readelf -d "$ROOT/usr/lib/libappstream-compose.so.1" | grep -q 'libblake3'
