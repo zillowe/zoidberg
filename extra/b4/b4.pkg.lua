@@ -6,6 +6,9 @@ local sh = REQUIRE("sh")
 local sha512 =
 	"082897ac89ebc17970ec8552d1461259a85c7d5a7d48b3ce636b3e5d971f98318bd8907b7af2a91b2dba1b1f8a2aa538f6e127ab4d1a6195faa89af0fa472b93"
 -- Konstantin Ryabitsev, whom Arch Linux lists too.
+-- The key file joins two states of it in kernel.org's pgpkeys repository: its
+-- owner made its own signatures anew on 2026-04-30 (no SHA-1), and with only
+-- those the key is not valid for what was signed before.
 local signing_key = "DE0E66E32F1FDD0902666B96E63EDCA9329DD07E"
 
 -- b4, which fetches, checks, applies and sends patch series through public-inbox
