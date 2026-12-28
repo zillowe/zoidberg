@@ -17,7 +17,8 @@ install-into-empty-root:
       for t in $TARGETS; do
         n=${t##*/}; r=/tmp/root-$n; cp -a /tmp/first $r; echo "######## $t"
         rc=0; zoi --root $r --overwrite '*os-release' -y install -v --scope system "$t" >log/$n 2>&1 </dev/null || rc=$?
-        tr '\r' '\n' <log/$n | sed 's/\x1b\[[0-9;]*[mK]//g' | grep -nE 'running .*hook|command not found|does not exist|^Error|failed|Rollback Complete' | cut -c1-240 | tail -60
+        tr '\r' '\n' <log/$n | sed 's/\x1b\[[0-9;]*[mK]//g' | grep -nE 'running .*hook|command not found|does not exist|^Error|failed|Rollback Complete' | cut -c1-240 | tail -60 || true
+        echo "list: $(tr '\r' '\n' <log/$n | grep -aoE '(@core/|zoi:)(sed|grep|coreutils|base)[:@][^ ]*' | sort -u | tr '\n' ' ')"; [ $n != plymouth-theme ] || tr '\r' '\n' <log/$n | sed 's/\x1b\[[0-9;]*[mK]//g' | head -40 | cut -c1-5000
         echo "rc=$rc"; [ $rc = 0 ] || bad=1
         for p in sed grep coreutils; do echo "$p installed: $(ls -d $r/var/lib/zoi/pkgs/store/*-$p 2>/dev/null | wc -l) $(ls $r/usr/bin/$p 2>/dev/null)"; done
         grep -H '^Theme' $r/etc/plymouth/plymouthd.conf || true
