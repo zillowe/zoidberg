@@ -36762,7 +36762,7 @@
       "repo_type": "official",
       "version": "3.12.1",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Programs to manage SELinux on a system",
       "scope": "system",
       "scopes": [
