@@ -12,8 +12,8 @@ local version = ZOI.VERSION or "2026.12"
 --                Zoi's Software Center, Flatpak and its portals, fonts,
 --                accessibility (Orca),
 --                firmware updates (fwupd), power and hardware services,
---                virtual machine guest agents, the Parlex boot splash
---                (Plymouth) and GRUB theme, and the settings Fedora's
+--                virtual machine guest agents, the Parlex boot menu
+--                themes, and the settings Fedora's
 --                desktops have: chrony (with NTS) instead of
 --                systemd-timesyncd, cronie, kmscon on the virtual consoles,
 --                Avahi with nss-mdns resolving .local names,
@@ -64,7 +64,7 @@ metadata({
 	name = "desktop",
 	repo = "main/parlex",
 	version = version,
-	revision = "6",
+	revision = "7",
 	description = "Package sets for the Parlex Linux desktops (KDE Plasma and GNOME)",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	license = "Apache-2.0",
@@ -172,11 +172,12 @@ local base = {
 	"zoi:@main/gstreamer/gst-plugin-dav1d",
 	-- X11 programs, in an Xwayland server per session.
 	"zoi:@main/xorg/xwayland",
-	-- The boot: Plymouth's graphical splash with the Parlex theme (the
-	-- firmware's logo, a spinner and the Parlex wordmark; it becomes the
-	-- default theme), and the Parlex themes for Limine's and GRUB's menus.
-	"zoi:@main/plymouth",
-	"zoi:@main/parlex/plymouth-theme",
+	-- The boot: the Parlex themes for Limine's and GRUB's menus. The splash,
+	-- Plymouth with the Parlex theme, is a choice in the installer (its boot
+	-- screen), which names the packages itself. Where Plymouth is installed,
+	-- the theme is needed, and with it Plymouth: a system from when the
+	-- desktops required both keeps them, also with zoi autoremove.
+	"(zoi:@main/parlex/plymouth-theme if zoi:@main/plymouth)",
 	"zoi:@main/parlex/limine-theme",
 	"zoi:@main/parlex/grub-theme",
 	-- Bluetooth: the daemon, bluetoothctl, file transfer (OBEX) and
@@ -294,7 +295,8 @@ local plasma_live = {
 	"zoi:@main/kde/plasma/welcome",
 	"zoi:@main/kde/plasma/firewall",
 	"zoi:@main/kde/print-manager",
-	"zoi:@main/kde/plymouth-kcm",
+	-- Choosing the splash, where there is one.
+	"(zoi:@main/kde/plymouth-kcm if zoi:@main/plymouth)",
 	"zoi:@main/kde/xdg-desktop-portal-kde",
 	"zoi:@main/kde/polkit-kde-agent",
 	"zoi:@main/kde/kwallet-pam",
