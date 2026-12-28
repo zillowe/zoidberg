@@ -180,13 +180,14 @@ function test()
 		p="$ROOT/usr/bin/forgejo"
 		"$p" --version | grep -qF "$VER"
 		"$p" --version | grep -q 'libsqlite3.*pam'
-		"$p" embedded list 'public/assets/js/index.js' | grep -q 'index.js'
 		d="$(mktemp -d "$PWD/forgejo-test.XXXXXX")"
 		export HOME="$d" FORGEJO_WORK_DIR="$d"
 		sed -e "s|^RUN_USER.*|RUN_USER = $(id -un)\nI_AM_BEING_UNSAFE_RUNNING_AS_ROOT = true|" \
 			-e "s|/var/lib/forgejo|$d|" \
 			-e 's|^\[database\]|[security]\nINSTALL_LOCK = true\n\n&|' \
 			"$ROOT/etc/forgejo/app.ini" > "$d/app.ini"
+		# As root it stops without this app.ini.
+		"$p" --config "$d/app.ini" embedded list 'public/assets/js/index.js' | grep -q 'index.js'
 		"$p" --config "$d/app.ini" migrate
 		"$p" --config "$d/app.ini" admin user create --username zoi --password 'Zoi-test-1' --email zoi@example.org
 		"$p" --config "$d/app.ini" admin user list | grep -q 'zoi@example.org'
