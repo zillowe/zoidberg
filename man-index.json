@@ -2634,7 +2634,7 @@
       }
     },
     "@core/filesystem": {
-      "version": "2026.11-10",
+      "version": "2026.11-11",
       "subs": {
         "": []
       }
@@ -44831,6 +44831,28 @@
         ]
       }
     },
+    "@main/gimp": {
+      "version": "3.2.8-1",
+      "subs": {
+        "dev": [
+          "gimptool-3.1",
+          "gimptool-3.2.1",
+          "gimptool.1"
+        ],
+        "docs": [],
+        "main": [
+          "gimp-3.1",
+          "gimp-3.2.1",
+          "gimp-console-3.1",
+          "gimp-console-3.2.1",
+          "gimp-console.1",
+          "gimp.1",
+          "gimprc-3.2.5",
+          "gimprc-3.5",
+          "gimprc.5"
+        ]
+      }
+    },
     "@main/git-lfs": {
       "version": "3.8.1-2",
       "subs": {
@@ -45558,6 +45580,17 @@
         "docs": [],
         "gtk4": [],
         "main": []
+      }
+    },
+    "@main/gmic": {
+      "version": "4.1.1-1",
+      "subs": {
+        "dev": [],
+        "gimp": [],
+        "main": [
+          "gmic.1"
+        ],
+        "qt": []
       }
     },
     "@main/gnome/adwaita-icon-theme": {
