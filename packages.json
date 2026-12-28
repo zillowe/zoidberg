@@ -157453,9 +157453,7 @@
             ]
           }
         ],
-        "test": [
-          "zoi:@core/python/pytest"
-        ]
+        "test": []
       },
       "license": "BSD-3-Clause",
       "website": "https://matplotlib.org/cycler/",
@@ -174373,6 +174371,7 @@
               "zoi:@core/tar",
               "zoi:@core/xorg/libx11:dev",
               "zoi:@core/xorg/libxt:dev",
+              "zoi:@main/boost:dev",
               "zoi:@main/imath:dev",
               "zoi:@main/libglvnd",
               "zoi:@main/materialx",

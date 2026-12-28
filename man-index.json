@@ -54873,6 +54873,41 @@
         ]
       }
     },
+    "@main/php": {
+      "version": "8.6.1-1",
+      "subs": {
+        "apache": [],
+        "cgi": [
+          "php-cgi.1"
+        ],
+        "dblib": [],
+        "dev": [
+          "php-config.1",
+          "phpize.1"
+        ],
+        "embed": [],
+        "enchant": [],
+        "fpm": [
+          "php-fpm.8"
+        ],
+        "gd": [],
+        "main": [
+          "phar.1",
+          "phar.phar.1",
+          "php.1"
+        ],
+        "odbc": [],
+        "pgsql": [],
+        "phpdbg": [
+          "phpdbg.1"
+        ],
+        "snmp": [],
+        "sodium": [],
+        "sqlite": [],
+        "tidy": [],
+        "xsl": []
+      }
+    },
     "@main/pinfo": {
       "version": "0.6.13-1",
       "subs": {
@@ -56520,6 +56555,16 @@
       "version": "0.26.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/qhull": {
+      "version": "8.0.2-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "qhull.1",
+          "rbox.1"
+        ]
       }
     },
     "@main/qoi": {
