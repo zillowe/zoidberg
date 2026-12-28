@@ -663,6 +663,7 @@ function test(args)
 		apache = [[
 			cat > php-httpd.conf <<EOF
 ServerName localhost
+ErrorLog $PWD/php-httpd.log
 LoadModule mpm_prefork_module /usr/lib/httpd/modules/mod_mpm_prefork.so
 LoadModule unixd_module /usr/lib/httpd/modules/mod_unixd.so
 LoadModule dir_module /usr/lib/httpd/modules/mod_dir.so
