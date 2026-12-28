@@ -13,16 +13,6 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-docker:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "6"
-    PKG_FILE: "main/docker/docker.pkg.lua"
-    PKG_VERSION: "29.10.2"
-
 build-linux-amd64-main-wireshark:
   extends: .planned-build
   tags: [saas-linux-2xlarge-amd64]
@@ -32,64 +22,3 @@ build-linux-amd64-main-wireshark:
     PLAN_JOB: "9"
     PKG_FILE: "main/wireshark/wireshark.pkg.lua"
     PKG_VERSION: "5.0.1"
-
-build-linux-amd64-main-nginx:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "11"
-    PKG_FILE: "main/nginx/nginx.pkg.lua"
-    PKG_VERSION: "1.30.9"
-
-build-linux-amd64-main-forgejo:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "13"
-    PKG_FILE: "main/forgejo/forgejo.pkg.lua"
-    PKG_VERSION: "17.0.5"
-
-build-linux-amd64-main-crowdsec:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "14"
-    PKG_FILE: "main/crowdsec/crowdsec.pkg.lua"
-    PKG_VERSION: "1.8.3"
-
-build-linux-amd64-main-xsel:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "24"
-    PKG_FILE: "main/xsel/xsel.pkg.lua"
-    PKG_VERSION: "1.2.1"
-
-build-linux-amd64-main-vvdec:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "25"
-    PKG_FILE: "main/vvdec/vvdec.pkg.lua"
-    PKG_VERSION: "3.3.0"
-
-build-linux-amd64-main-vvenc:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-vvdec, artifacts: false}
-  variables:
-    PLAN_JOB: "26"
-    PKG_FILE: "main/vvenc/vvenc.pkg.lua"
-    PKG_VERSION: "1.14.0"

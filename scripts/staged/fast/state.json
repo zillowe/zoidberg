@@ -1,14 +1,7 @@
 {
 "base": "beb010b15741adda5e4d2061d178e4f616309254",
 "build": [
-6,
-9,
-11,
-13,
-14,
-24,
-25,
-26
+9
 ],
 "fixes": [
 [
@@ -30,6 +23,18 @@
 [
 "*",
 "core/zoi/zoi.pkg.lua"
+],
+[
+"*",
+"extra/zfs/patches/0001-dracut-install-hostid-without-hostonly.patch"
+],
+[
+"*",
+"extra/zfs/zfs.pkg.lua"
+],
+[
+"*",
+"main/plymouth/plymouth.pkg.lua"
 ],
 [
 11,

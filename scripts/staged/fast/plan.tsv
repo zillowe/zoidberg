@@ -31,6 +31,9 @@ fix	*	core/selinux-policy/patches/0002-allow-systemd-bless-boot-to-rename-boot_t
 fix	*	core/selinux-policy/selinux-policy.pkg.lua
 fix	*	core/zoi/patches/0001-label-mounts-below-the-root-for-selinux.patch
 fix	*	core/zoi/zoi.pkg.lua
+fix	*	extra/zfs/patches/0001-dracut-install-hostid-without-hostonly.patch
+fix	*	extra/zfs/zfs.pkg.lua
+fix	*	main/plymouth/plymouth.pkg.lua
 fix	11	main/nginx/nginx.pkg.lua
 fix	13	main/forgejo/forgejo.pkg.lua
 fix	14	main/crowdsec/crowdsec.pkg.lua
