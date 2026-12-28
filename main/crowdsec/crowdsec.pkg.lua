@@ -227,8 +227,9 @@ function test()
 		"$b/crowdsec" -c "$d/etc/config.yaml" -no-cs > "$d/log" 2>&1 &
 		pid=$!
 		ok=
+		# (lapi status needs the hub's list.)
 		for i in $(seq 30); do
-			if $c lapi status > /dev/null 2>&1; then ok=1; break; fi
+			if $c decisions list > /dev/null 2>&1; then ok=1; break; fi
 			sleep 1
 		done
 		if [ "$ok" = 1 ]; then
