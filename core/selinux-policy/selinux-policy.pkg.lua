@@ -23,7 +23,7 @@ metadata({
 	name = "selinux-policy",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "SELinux policy (targeted)",
 	website = "https://github.com/fedora-selinux/selinux-policy",
 	git = "https://github.com/fedora-selinux/selinux-policy",
@@ -87,6 +87,7 @@ dependencies({
 	test = {
 		required = {
 			"zoi:@core/libselinux",
+			"zoi:@core/python/setools",
 		},
 	},
 	runtime = {
@@ -152,7 +153,20 @@ local env = {
 
 function prepare()
 	once.run("prepared", function()
-		sh.run([[cp "$CONTAINER"/container.te "$CONTAINER"/container.if "$CONTAINER"/container.fc "$SRC/policy/modules/contrib/"]], env)
+		-- With systemd-boot, systemd-bless-boot marks a good boot by renaming
+		-- its entry on the EFI system partition, which this version forbids.
+		-- Both from Fedora's selinux-policy, after 45.34 (commits
+		-- 20218f34d3b7 and 53050a06b326): drop them with a version that has
+		-- them.
+		sh.run(
+			[[
+			cp "$CONTAINER"/container.te "$CONTAINER"/container.if "$CONTAINER"/container.fc "$SRC/policy/modules/contrib/"
+			cd "$SRC"
+			patch -Np1 -i "$PKGLUADIR/patches/0001-confine-systemd-bless-boot.patch"
+			patch -Np1 -i "$PKGLUADIR/patches/0002-allow-systemd-bless-boot-to-rename-boot_t-files.patch"
+		]],
+			env
+		)
 	end)
 end
 
@@ -245,6 +259,7 @@ function test(args)
 		label /usr/sbin/sshd sshd_exec_t
 		label /usr/lib/libc.so.6 lib_t
 		label /usr/lib/systemd/systemd init_exec_t
+		label /usr/lib/systemd/systemd-bless-boot systemd_bless_boot_exec_t
 		# Where Parlex Linux has them.
 		label /usr/lib/ssh/sshd-session sshd_session_exec_t
 		label /usr/lib/polkit-1/polkitd policykit_exec_t
@@ -252,7 +267,14 @@ function test(args)
 		label /usr/lib/nm-dispatcher NetworkManager_dispatcher_exec_t
 		label /usr/bin/podman container_runtime_exec_t
 
-		checkpolicy -b -M -o /dev/null "$(ls "$ROOT"/etc/selinux/targeted/policy/policy.*)"
+		policy="$(ls "$ROOT"/etc/selinux/targeted/policy/policy.*)"
+		checkpolicy -b -M -o /dev/null "$policy"
+		# systemd-bless-boot gets its domain, and may rename boot entries.
+		sesearch -T -s init_t -t systemd_bless_boot_exec_t -c process "$policy" | grep -F systemd_bless_boot_t
+		for type in dosfs_t boot_t; do
+			sesearch -A -s systemd_bless_boot_t -t "$type" -c file -p rename "$policy" | grep -F rename
+			sesearch -A -s systemd_bless_boot_t -t "$type" -c dir -p remove_name "$policy" | grep -F remove_name
+		done
 		semodule -p "$ROOT" -s targeted -l | grep -qx container
 		semodule -p "$ROOT" -s targeted -l | grep -qx parlex
 		grep -q '^__default__:unconfined_u' "$ROOT/etc/selinux/targeted/seusers"

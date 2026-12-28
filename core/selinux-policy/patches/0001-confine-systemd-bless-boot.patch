@@ -1,0 +1,149 @@
+From 20218f34d3b745a65abf954e0127e0ce7ffdd554 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Zbigniew=20J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>
+Date: Mon, 14 Dec 2026 19:26:23 +0100
+Subject: [PATCH] Confine systemd-bless-boot in systemd_bless_boot_t
+
+systemd-bless-boot.service marks the current boot loader entry as good by
+renaming it on the ESP or XBOOTLDR partition to drop the boot counter. It
+ran in init_t, which is not allowed to do that:
+
+  avc:  denied  { rename } for  pid=690 comm="systemd-bless-b"
+  name="4e9145ad382541dda30bfb785e9701e8-7.4.0-0.rc7.53.fc46.x86_64+1-2.conf"
+  dev="vda2" ino=7 scontext=system_u:system_r:init_t:s0
+  tcontext=system_u:object_r:dosfs_t:s0 tclass=file permissive=1
+
+Instead of allowing init_t to rename files on vfat, add a dedicated domain
+for /usr/lib/systemd/systemd-bless-boot. The domain can:
+- rename files on dosfs_t, using the new fs_rename_dos_files() interface,
+- search /boot and autofs mount points and getattr the filesystems,
+- read efivarfs, sysfs and the udev database,
+- read fixed disk devices, to verify the partition,
+- query the status of the service manager,
+- log to the journal.
+
+The last two were found in testing with the domain in enforcing mode:
+
+  avc:  denied  { status } for auid=n/a uid=0 gid=0
+  function="vl_method_describe_manager"
+  scontext=system_u:system_r:systemd_bless_boot_t:s0
+  tcontext=system_u:system_r:init_t:s0 tclass=system permissive=0
+
+  avc:  denied  { getattr } for  pid=679 comm="systemd-bless-b"
+  path="/dev/vda2" dev="devtmpfs" ino=133
+  scontext=system_u:system_r:systemd_bless_boot_t:s0
+  tcontext=system_u:object_r:fixed_disk_device_t:s0 tclass=blk_file
+  permissive=0
+
+  avc:  denied  { read } for  pid=679 comm="systemd-bless-b"
+  name="vda2" dev="devtmpfs" ino=133
+  scontext=system_u:system_r:systemd_bless_boot_t:s0
+  tcontext=system_u:object_r:fixed_disk_device_t:s0 tclass=blk_file
+  permissive=0
+
+Boot loader entries on a /boot partition labeled boot_t are not covered,
+which means that this will only work for entries located on a VFAT
+partition. But sd-boot effectively only works with VFAT [1], so that
+should be fine. If we need to cover files labelled as boot_t in the
+future, it should be easy to extend the new domain.
+
+This patch is a prerequisite for [2].
+
+[1] https://uapi-group.org/specifications/specs/boot_loader_specification/#the-partitions
+[2] https://src.fedoraproject.org/rpms/systemd/pull-request/269
+---
+ policy/modules/kernel/filesystem.if | 18 ++++++++++++++++
+ policy/modules/system/systemd.fc    |  1 +
+ policy/modules/system/systemd.te    | 32 +++++++++++++++++++++++++++++
+ 3 files changed, 51 insertions(+)
+
+diff --git a/policy/modules/kernel/filesystem.if b/policy/modules/kernel/filesystem.if
+index 751e3379eb..750137112a 100644
+--- a/policy/modules/kernel/filesystem.if
++++ b/policy/modules/kernel/filesystem.if
+@@ -2526,6 +2526,24 @@ interface(`fs_manage_dos_files',`
+ 	manage_files_pattern($1, dosfs_t, dosfs_t)
+ ')
+ 
++########################################
++## <summary>
++##	Rename files on a DOS filesystem.
++## </summary>
++## <param name="domain">
++##	<summary>
++##	Domain allowed access.
++##	</summary>
++## </param>
++#
++interface(`fs_rename_dos_files',`
++	gen_require(`
++		type dosfs_t;
++	')
++
++	rename_files_pattern($1, dosfs_t, dosfs_t)
++')
++
+ ########################################
+ ## <summary>
+ ##	Read eventpollfs files.
+diff --git a/policy/modules/system/systemd.fc b/policy/modules/system/systemd.fc
+index 66c8c51aa6..8c4c5c3a06 100644
+--- a/policy/modules/system/systemd.fc
++++ b/policy/modules/system/systemd.fc
+@@ -62,6 +62,7 @@ HOME_DIR/\.config/systemd/user(/.*)?		gen_context(system_u:object_r:systemd_unit
+ /usr/lib/systemd/systemd-nsresourced		--	gen_context(system_u:object_r:systemd_nsresourced_exec_t,s0)
+ /usr/lib/systemd/systemd-nsresourcework		--	gen_context(system_u:object_r:systemd_nsresourced_exec_t,s0)
+ /usr/lib/systemd/systemd-oomd		--	gen_context(system_u:object_r:systemd_oomd_exec_t,s0)
++/usr/lib/systemd/systemd-bless-boot		--	gen_context(system_u:object_r:systemd_bless_boot_exec_t,s0)
+ /usr/lib/systemd/systemd-pcrextend		--	gen_context(system_u:object_r:systemd_pcrextend_exec_t,s0)
+ /usr/lib/systemd/systemd-pcrlock		--	gen_context(system_u:object_r:systemd_pcrlock_exec_t,s0)
+ /usr/lib/systemd/systemd-pstore		--	gen_context(system_u:object_r:systemd_pstore_exec_t,s0)
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index de82eeeb8b..6b26bcc631 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -342,6 +342,8 @@ files_pid_file(systemd_oomd_var_run_t)
+ systemd_domain_template(systemd_pcrextend)
+ systemd_domain_template(systemd_pcrlock)
+ 
++systemd_domain_template(systemd_bless_boot)
++
+ # /run/varlink{,/registry}
+ type systemd_varlink_t;
+ files_pid_file(systemd_varlink_t)
+@@ -2209,6 +2211,36 @@ optional_policy(`
+ 
+ permissive systemd_pcrlock_t;
+ 
++########################################
++#
++# systemd_bless_boot local policy
++#
++
++kernel_dgram_send(systemd_bless_boot_t)
++
++dev_read_sysfs(systemd_bless_boot_t)
++
++files_search_boot(systemd_bless_boot_t)
++
++# Boot loader entries on the ESP/XBOOTLDR are renamed to drop the boot counter
++fs_getattr_dos_fs(systemd_bless_boot_t)
++fs_getattr_xattr_fs(systemd_bless_boot_t)
++fs_read_efivarfs_files(systemd_bless_boot_t)
++fs_rename_dos_files(systemd_bless_boot_t)
++fs_search_auto_mountpoints(systemd_bless_boot_t)
++
++# Queries the manager state over varlink (io.systemd.Manager.Describe)
++init_status(systemd_bless_boot_t)
++
++# The partition backing the ESP/XBOOTLDR is probed to verify it
++storage_raw_read_fixed_disk(systemd_bless_boot_t)
++
++udev_read_db(systemd_bless_boot_t)
++
++optional_policy(`
++	logging_send_syslog_msg(systemd_bless_boot_t)
++')
++
+ #######################################
+ #
+ # systemd_user_runtimedir local policy

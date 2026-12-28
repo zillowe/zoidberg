@@ -1,0 +1,68 @@
+From 53050a06b32684cd6fdaf88658e52b6e4780ad16 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Zbigniew=20J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>
+Date: Thu, 17 Dec 2026 12:21:43 +0100
+Subject: [PATCH] Allow systemd-bless-boot to rename boot_t files
+
+This extend the parent commit to cover the case where the XBOOTLDR is
+not VFAT. BLS requires that, but we have lots of systems out there
+where this is not true, so we should support that case too.
+
+Boot loader entries are labeled dosfs_t when the ESP or XBOOTLDR
+partition is formatted with vfat, but boot_t when /boot is on a
+filesystem which supports extended attributes, for example ext4,
+xfs, or btrfs.
+
+Add the files_rename_boot_files() interface and use it for
+systemd_bless_boot_t, so that the entry can be marked as good in the
+second case too. The new interface subsumes files_search_boot().
+---
+ policy/modules/kernel/files.if   | 18 ++++++++++++++++++
+ policy/modules/system/systemd.te |  5 +++--
+ 2 files changed, 21 insertions(+), 2 deletions(-)
+
+diff --git a/policy/modules/kernel/files.if b/policy/modules/kernel/files.if
+index 454644b4bc..36c84735e3 100644
+--- a/policy/modules/kernel/files.if
++++ b/policy/modules/kernel/files.if
+@@ -3546,6 +3546,24 @@ interface(`files_manage_boot_files',`
+ 	manage_files_pattern($1, boot_t, boot_t)
+ ')
+ 
++########################################
++## <summary>
++##	Rename files in the /boot directory.
++## </summary>
++## <param name="domain">
++##	<summary>
++##	Domain allowed access.
++##	</summary>
++## </param>
++#
++interface(`files_rename_boot_files',`
++	gen_require(`
++		type boot_t;
++	')
++
++	rename_files_pattern($1, boot_t, boot_t)
++')
++
+ ########################################
+ ## <summary>
+ ##	Dontaudit Create, read, write, and delete files
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index 6b26bcc631..0290bac7f1 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -2220,9 +2220,10 @@ kernel_dgram_send(systemd_bless_boot_t)
+ 
+ dev_read_sysfs(systemd_bless_boot_t)
+ 
+-files_search_boot(systemd_bless_boot_t)
++# Boot loader entries on the ESP/XBOOTLDR are renamed to drop the boot counter.
++# The partition is labeled boot_t if the filesystem supports xattrs, dosfs_t otherwise.
++files_rename_boot_files(systemd_bless_boot_t)
+ 
+-# Boot loader entries on the ESP/XBOOTLDR are renamed to drop the boot counter
+ fs_getattr_dos_fs(systemd_bless_boot_t)
+ fs_getattr_xattr_fs(systemd_bless_boot_t)
+ fs_read_efivarfs_files(systemd_bless_boot_t)
