@@ -58,11 +58,6 @@ dependencies({
 			},
 		},
 	},
-	test = {
-		required = {
-			"zoi:@core/python/pytest",
-		},
-	},
 	runtime = {
 		required = {
 			"zoi:@core/python",
@@ -83,14 +78,17 @@ function package()
 end
 
 function test()
-	-- Upstream's tests (as Arch Linux's check()).
+	-- The sdist has no tests: two cycles added and multiplied.
 	sh.run(
 		[[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
-		cd "$SRC"
-		PYTHONPATH="$site" python3 -m pytest -q -p no:cacheprovider
-	]],
-		{ SRC = src }
+		PYTHONPATH="$site" python3 -c '
+from cycler import cycler
+color, width = cycler(color="rgb"), cycler(lw=[1, 2, 3])
+assert list(color + width)[2] == {"color": "b", "lw": 3}
+assert len(color * width) == 9
+'
+	]]
 	)
 	return true
 end

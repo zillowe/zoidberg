@@ -63,7 +63,9 @@ metadata({
 	tags = { "c++", "library", "math" },
 	sources = {
 		{
-			url = "https://ceres-solver.org/ceres-solver-" .. version .. ".tar.gz",
+			-- Fedora's copy: upstream's site answers with its front page.
+			url = "https://src.fedoraproject.org/repo/pkgs/rpms/ceres-solver/ceres-solver-"
+				.. version .. ".tar.gz/sha512/" .. sha512 .. "/ceres-solver-" .. version .. ".tar.gz",
 			sha512 = sha512,
 		},
 	},

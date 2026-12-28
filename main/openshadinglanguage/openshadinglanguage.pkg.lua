@@ -186,10 +186,11 @@ function test(args)
 			readelf -d "$ROOT/usr/lib/liboslexec.so.1.16" | grep -q 'SONAME.*liboslexec\.so\.1\.16'
 			test ! -e "$ROOT/usr/include"
 		]],
+		-- pkg-config's version leaves out the last of the four numbers.
 		dev = [[
 			test -f "$ROOT/usr/include/OSL/oslexec.h"
 			test -f "$ROOT/usr/lib/cmake/OSL/OSLConfig.cmake"
-			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion oslexec)" = "$VER"
+			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion oslexec)" = "${VER%.*}"
 		]],
 	}
 	sh.run(checks[sub], { VER = version })

@@ -143,7 +143,8 @@ function test(args)
 		-- The staged programs: the hull of a cube has 8 corners.
 		main = [[
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
-			"$ROOT/usr/bin/rbox" c | "$ROOT/usr/bin/qconvex" s | grep -q 'Number of vertices: 8'
+			"$ROOT/usr/bin/rbox" c | "$ROOT/usr/bin/qconvex" s > hull.txt 2>&1
+			grep -q 'Number of vertices: 8' hull.txt
 			readelf -d "$ROOT/usr/lib/libqhull_r.so.8.0" | grep -q 'SONAME.*libqhull_r\.so\.8\.0'
 			test ! -e "$ROOT/usr/include"
 		]],
