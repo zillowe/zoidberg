@@ -5,6 +5,8 @@ local sh = REQUIRE("sh")
 -- hash matches Alpine Linux's APKBUILD. Upstream does not sign it.
 local sha512 =
 	"942fca43b31a100c121d388d35d8607f2df42dae26ce79e3bed431d34a4abc80f1af51e6aeaf0f6d0fb7cadf97aed8987751fec1d8b61a1560e8bb4997b56520"
+-- The digest GitHub publishes for the file.
+local sha256 = "21e149950cc15a551be303440d7721fc180561ffb0918e8aee95ee370b9bf47b"
 
 -- LibreSprite, the fork of the last free version of Aseprite, built as Arch
 -- Linux, Fedora and Alpine Linux build it: with SDL 2 (sdl2-compat), WebP
@@ -53,6 +55,7 @@ metadata({
 				.. "/SOURCE.CODE.%2B.submodules.tar.gz",
 			name = "libresprite-" .. version .. ".tar.gz",
 			sha512 = sha512,
+			sha256 = sha256,
 			-- The tarball has no top-level directory.
 			extract = "libresprite-src",
 		},

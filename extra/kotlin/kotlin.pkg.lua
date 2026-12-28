@@ -7,11 +7,11 @@ local sh = REQUIRE("sh")
 -- Move it to a source build once Zoidberg has Gradle and a Kotlin to start
 -- from.
 --
--- The hash is Gentoo's Manifest; the sha256 upstream publishes beside the
--- zip is eed3e0c994d7588d27f74e80c5623a97118006d78ed2c5bb756af97903815a27.
--- Upstream does not sign it.
+-- The sha512 is Gentoo's Manifest; upstream publishes the sha256 beside the
+-- zip. Upstream does not sign it.
 local sha512 =
 	"eb77aec98030de8b549dd1f92adc1e5610e3e0fbfdfcf29edba2e9ca438d7eb14e2dee4eb11b282ecced2d19e9895e2f889a24a97260b66118bf8b40e57cee56"
+local sha256 = "eed3e0c994d7588d27f74e80c5623a97118006d78ed2c5bb756af97903815a27"
 
 -- The Kotlin compiler for the JVM, JavaScript and WebAssembly, with its
 -- standard library, scripting support and compiler plug-ins, unpacked as
@@ -60,6 +60,7 @@ metadata({
 				.. version
 				.. ".zip",
 			sha512 = sha512,
+			sha256 = sha256,
 			-- Unpacked by prepare() with unzip, which keeps the files' modes.
 			extract = false,
 		},
