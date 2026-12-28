@@ -13,12 +13,473 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-wireshark:
+build-linux-amd64-extra-patatt:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "61"
+    PKG_FILE: "extra/patatt/patatt.pkg.lua"
+    PKG_VERSION: "0.8.0"
+
+build-linux-amd64-main-cockpit:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "69"
+    PKG_FILE: "main/cockpit/cockpit.pkg.lua"
+    PKG_VERSION: "375"
+
+build-linux-amd64-main-gimp:
   extends: .planned-build
   tags: [saas-linux-2xlarge-amd64]
   timeout: 180m
   needs: []
   variables:
-    PLAN_JOB: "9"
-    PKG_FILE: "main/wireshark/wireshark.pkg.lua"
-    PKG_VERSION: "5.0.1"
+    PLAN_JOB: "85"
+    PKG_FILE: "main/gimp/gimp.pkg.lua"
+    PKG_VERSION: "3.2.8"
+
+build-linux-amd64-main-mdevctl:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "110"
+    PKG_FILE: "main/mdevctl/mdevctl.pkg.lua"
+    PKG_VERSION: "1.4.0"
+
+build-linux-amd64-main-python-gpg:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "121"
+    PKG_FILE: "main/python/gpg/gpg.pkg.lua"
+    PKG_VERSION: "2.0.0"
+
+build-linux-amd64-core-docbook-dsssl:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "137"
+    PKG_FILE: "core/docbook/dsssl/dsssl.pkg.lua"
+    PKG_VERSION: "1.79"
+
+build-linux-amd64-extra-dkms-nouveau:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "145"
+    PKG_FILE: "extra/dkms/nouveau/nouveau.pkg.lua"
+    PKG_VERSION: "3.1.1"
+
+build-linux-amd64-extra-torbrowser-launcher:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs:
+    - {job: build-linux-amd64-main-python-gpg, artifacts: false}
+  variables:
+    PLAN_JOB: "146"
+    PKG_FILE: "extra/torbrowser-launcher/torbrowser-launcher.pkg.lua"
+    PKG_VERSION: "0.3.9"
+
+build-linux-amd64-main-ibus-table-chinese:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "157"
+    PKG_FILE: "main/ibus/table-chinese/table-chinese.pkg.lua"
+    PKG_VERSION: "1.8.15"
+
+build-linux-amd64-main-kde-qt5-svg:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "160"
+    PKG_FILE: "main/kde/qt5/svg/svg.pkg.lua"
+    PKG_VERSION: "5.15.18"
+
+build-linux-amd64-main-python-dkimpy:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "170"
+    PKG_FILE: "main/python/dkimpy/dkimpy.pkg.lua"
+    PKG_VERSION: "1.1.8"
+
+build-linux-amd64-core-docbook-utils:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs:
+    - {job: build-linux-amd64-core-docbook-dsssl, artifacts: false}
+  variables:
+    PLAN_JOB: "180"
+    PKG_FILE: "core/docbook/utils/utils.pkg.lua"
+    PKG_VERSION: "0.6.15"
+
+build-linux-amd64-core-secilc:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "196"
+    PKG_FILE: "core/secilc/secilc.pkg.lua"
+    PKG_VERSION: "3.12.1"
+
+build-linux-amd64-extra-b4:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs:
+    - {job: build-linux-amd64-extra-patatt, artifacts: false}
+    - {job: build-linux-amd64-main-python-dkimpy, artifacts: false}
+  variables:
+    PLAN_JOB: "203"
+    PKG_FILE: "extra/b4/b4.pkg.lua"
+    PKG_VERSION: "0.15.2"
+
+build-linux-amd64-main-gnome-network-manager-applet:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "214"
+    PKG_FILE: "main/gnome/network-manager-applet/network-manager-applet.pkg.lua"
+    PKG_VERSION: "1.36.0"
+
+build-linux-amd64-main-iodine:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "215"
+    PKG_FILE: "main/iodine/iodine.pkg.lua"
+    PKG_VERSION: "0.9.1"
+
+build-linux-amd64-main-kde-qt5-quickcontrols2:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "216"
+    PKG_FILE: "main/kde/qt5/quickcontrols2/quickcontrols2.pkg.lua"
+    PKG_VERSION: "5.15.18"
+
+build-linux-amd64-main-kde-qt6-serialbus:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "220"
+    PKG_FILE: "main/kde/qt6/serialbus/serialbus.pkg.lua"
+    PKG_VERSION: "6.12.1"
+
+build-linux-amd64-main-libreswan:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "222"
+    PKG_FILE: "main/libreswan/libreswan.pkg.lua"
+    PKG_VERSION: "5.4.2"
+
+build-linux-amd64-main-kde-qt5-translations:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "234"
+    PKG_FILE: "main/kde/qt5/translations/translations.pkg.lua"
+    PKG_VERSION: "5.15.18"
+
+build-linux-amd64-main-kde-qt6-3d:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "235"
+    PKG_FILE: "main/kde/qt6/3d/3d.pkg.lua"
+    PKG_VERSION: "6.12.1"
+
+build-linux-amd64-main-kde-qt6-charts:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "237"
+    PKG_FILE: "main/kde/qt6/charts/charts.pkg.lua"
+    PKG_VERSION: "6.12.1"
+
+build-linux-amd64-main-kde-qt6-datavis3d:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "238"
+    PKG_FILE: "main/kde/qt6/datavis3d/datavis3d.pkg.lua"
+    PKG_VERSION: "6.12.1"
+
+build-linux-amd64-main-kde-qt6-remoteobjects:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "241"
+    PKG_FILE: "main/kde/qt6/remoteobjects/remoteobjects.pkg.lua"
+    PKG_VERSION: "6.12.1"
+
+build-linux-amd64-main-kde-qt6-scxml:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "242"
+    PKG_FILE: "main/kde/qt6/scxml/scxml.pkg.lua"
+    PKG_VERSION: "6.12.1"
+
+build-linux-amd64-extra-virtualbox:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-kde-qt6-scxml, artifacts: false}
+  variables:
+    PLAN_JOB: "251"
+    PKG_FILE: "extra/virtualbox/virtualbox.pkg.lua"
+    PKG_VERSION: "7.2.24"
+
+build-linux-amd64-main-gmic:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-gimp, artifacts: false}
+  variables:
+    PLAN_JOB: "254"
+    PKG_FILE: "main/gmic/gmic.pkg.lua"
+    PKG_VERSION: "4.1.1"
+
+build-linux-amd64-main-kde-plasma-sdk:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "266"
+    PKG_FILE: "main/kde/plasma/sdk/sdk.pkg.lua"
+    PKG_VERSION: "6.8.4"
+
+build-linux-amd64-main-kde-qt6-httpserver:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "269"
+    PKG_FILE: "main/kde/qt6/httpserver/httpserver.pkg.lua"
+    PKG_VERSION: "6.12.1"
+
+build-linux-amd64-main-kde-qt6-lottie:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "271"
+    PKG_FILE: "main/kde/qt6/lottie/lottie.pkg.lua"
+    PKG_VERSION: "6.12.1"
+
+build-linux-amd64-main-keepassxc:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "275"
+    PKG_FILE: "main/keepassxc/keepassxc.pkg.lua"
+    PKG_VERSION: "2.8.0"
+
+build-linux-amd64-main-zen-browser:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs: []
+  variables:
+    PLAN_JOB: "278"
+    PKG_FILE: "main/zen-browser/zen-browser.pkg.lua"
+    PKG_VERSION: "1.27b"
+
+build-linux-amd64-main-kde-krita-plugin-gmic:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs:
+    - {job: build-linux-amd64-main-gmic, artifacts: false}
+  variables:
+    PLAN_JOB: "284"
+    PKG_FILE: "main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua"
+    PKG_VERSION: "3.7.4.1"
+
+build-linux-amd64-main-kde-qt6-quickeffectmaker:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "287"
+    PKG_FILE: "main/kde/qt6/quickeffectmaker/quickeffectmaker.pkg.lua"
+    PKG_VERSION: "6.12.1"
+
+build-linux-amd64-main-fcitx5-table-extra:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "291"
+    PKG_FILE: "main/fcitx5/table-extra/table-extra.pkg.lua"
+    PKG_VERSION: "5.1.13"
+
+build-linux-amd64-main-fcitx5-table-other:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "292"
+    PKG_FILE: "main/fcitx5/table-other/table-other.pkg.lua"
+    PKG_VERSION: "5.1.8"
+
+build-linux-amd64-main-gstreamer-gst-plugin-msdk:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "296"
+    PKG_FILE: "main/gstreamer/gst-plugin-msdk/gst-plugin-msdk.pkg.lua"
+    PKG_VERSION: "1.28.10"
+
+build-linux-amd64-main-gstreamer-gst-plugin-qsv:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "297"
+    PKG_FILE: "main/gstreamer/gst-plugin-qsv/gst-plugin-qsv.pkg.lua"
+    PKG_VERSION: "1.28.10"
+
+build-linux-amd64-main-gstreamer-gst-editing-services:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "303"
+    PKG_FILE: "main/gstreamer/gst-editing-services/gst-editing-services.pkg.lua"
+    PKG_VERSION: "1.28.10"
+
+build-linux-amd64-main-kde-plasma-keyboard:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "317"
+    PKG_FILE: "main/kde/plasma/keyboard/keyboard.pkg.lua"
+    PKG_VERSION: "6.8.4"
+
+build-linux-amd64-main-kde-plasma-nano:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "327"
+    PKG_FILE: "main/kde/plasma/nano/nano.pkg.lua"
+    PKG_VERSION: "6.8.4"
+
+build-linux-amd64-main-kde-plasma-bigscreen:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "335"
+    PKG_FILE: "main/kde/plasma/bigscreen/bigscreen.pkg.lua"
+    PKG_VERSION: "6.8.4"
+
+build-linux-amd64-main-libvirt:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "342"
+    PKG_FILE: "main/libvirt/libvirt.pkg.lua"
+    PKG_VERSION: "12.10.0"
+
+build-linux-amd64-main-libvirt-glib:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs:
+    - {job: build-linux-amd64-main-libvirt, artifacts: false}
+  variables:
+    PLAN_JOB: "344"
+    PKG_FILE: "main/libvirt/glib/glib.pkg.lua"
+    PKG_VERSION: "5.0.0"
+
+build-linux-amd64-main-python-python-libvirt:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs:
+    - {job: build-linux-amd64-main-libvirt, artifacts: false}
+  variables:
+    PLAN_JOB: "345"
+    PKG_FILE: "main/python/python-libvirt/python-libvirt.pkg.lua"
+    PKG_VERSION: "12.10.0"
+
+build-linux-amd64-main-virt-manager:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs:
+    - {job: build-linux-amd64-main-libvirt-glib, artifacts: false}
+    - {job: build-linux-amd64-main-python-python-libvirt, artifacts: false}
+  variables:
+    PLAN_JOB: "346"
+    PKG_FILE: "main/virt-manager/virt-manager.pkg.lua"
+    PKG_VERSION: "5.1.0"
