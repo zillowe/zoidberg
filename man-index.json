@@ -42100,6 +42100,12 @@
         "": []
       }
     },
+    "@extra/vscodium": {
+      "version": "1.143.17232-1",
+      "subs": {
+        "": []
+      }
+    },
     "@extra/yt-dlp-ejs": {
       "version": "0.9.0-1",
       "subs": {
@@ -48851,6 +48857,12 @@
         "": []
       }
     },
+    "@main/kde/krita-plugin-gmic": {
+      "version": "3.7.4.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/krunner": {
       "version": "6.33.0-1",
       "subs": {
@@ -51973,6 +51985,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/libresprite": {
+      "version": "1.3-1",
+      "subs": {
+        "": []
       }
     },
     "@main/libreswan": {
