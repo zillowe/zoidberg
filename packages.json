@@ -152658,7 +152658,7 @@
       "repo_type": "official",
       "version": "26.134.222",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Graphical boot splash screen",
       "scope": "system",
       "scopes": [
