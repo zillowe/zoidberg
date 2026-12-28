@@ -124,14 +124,14 @@ function test()
 			cargo test --frozen -- --skip "repo::test"
 		)
 		C="$BIN/git-cliff"
-		"$C" --version | grep -qF "$VER"
+		"$C" --version | grep -F "$VER"
 		w="$(mktemp -d "$PWD/cliff-test.XXXXXX")"
 		export GIT_AUTHOR_NAME=Zoi GIT_AUTHOR_EMAIL=zoi@test.invalid
 		export GIT_COMMITTER_NAME=Zoi GIT_COMMITTER_EMAIL=zoi@test.invalid
 		git -C "$w" init -q
 		git -C "$w" commit -q --allow-empty -m 'feat: add the zoidberg command'
 		git -C "$w" tag v0.1.0
-		(cd "$w" && "$C" --tag v0.1.0) | grep -q 'add the zoidberg command'
+		(cd "$w" && "$C" --tag v0.1.0) | grep -q 'Add the zoidberg command'
 		rm -rf "$w"
 	]],
 		{ check = true, env = { BIN = LOCATION.PKGSTORE .. "/bin", VER = version, LIBGIT2_NO_VENDOR = "1" } }
