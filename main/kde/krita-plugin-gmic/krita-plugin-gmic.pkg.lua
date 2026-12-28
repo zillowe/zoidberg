@@ -107,7 +107,18 @@ local src = "gmic-v" .. version
 
 function prepare()
 	-- As Arch Linux: the bundled G'MIC goes, so the system's is used.
-	sh.run([[rm -r "$SRC/src"]], { SRC = src })
+	-- The translations, which CMake would leave out silently: it looks for
+	-- lrelease on PATH only.
+	sh.run(
+		[[
+		rm -r "$SRC/src"
+		export PATH="/usr/lib/qt6/bin:$PATH"
+		make -C "$SRC/gmic-qt/translations"
+		make -C "$SRC/gmic-qt/translations/filters"
+		test -s "$SRC/gmic-qt/translations/filters/it.qm"
+	]],
+		{ SRC = src }
+	)
 end
 
 function build()
