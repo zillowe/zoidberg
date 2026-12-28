@@ -41847,6 +41847,12 @@
         "": []
       }
     },
+    "@extra/kotlin": {
+      "version": "2.5.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@extra/languagetool": {
       "version": "6.3-1",
       "subs": {
@@ -42619,6 +42625,13 @@
       "version": "1.92.0-3",
       "subs": {
         "dev": [],
+        "main": []
+      }
+    },
+    "@main/bootvine": {
+      "version": "0.5.0-1",
+      "subs": {
+        "boot-screen": [],
         "main": []
       }
     },
@@ -47701,6 +47714,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kache": {
+      "version": "2.6.1-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/accounts-qml-module": {
@@ -53662,6 +53681,14 @@
         ]
       }
     },
+    "@main/nvchecker": {
+      "version": "2.22-1",
+      "subs": {
+        "": [
+          "nvchecker.1"
+        ]
+      }
+    },
     "@main/nvidia-settings": {
       "version": "620.85.02-1",
       "subs": {
@@ -55308,6 +55335,12 @@
         "main": []
       }
     },
+    "@main/prek": {
+      "version": "0.6.2-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/projectm": {
       "version": "3.1.12-2",
       "subs": {
@@ -55600,6 +55633,12 @@
         "": []
       }
     },
+    "@main/python/jq": {
+      "version": "1.13.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/justbases": {
       "version": "0.15.3-1",
       "subs": {
@@ -55788,6 +55827,12 @@
     },
     "@main/python/pycups": {
       "version": "2.0.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/pycurl": {
+      "version": "7.49.1-1",
       "subs": {
         "": []
       }
