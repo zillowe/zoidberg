@@ -33390,7 +33390,7 @@
       }
     },
     "@core/selinux-policy": {
-      "version": "45.34-1",
+      "version": "45.34-2",
       "subs": {
         "devel": [],
         "main": []
@@ -41663,7 +41663,7 @@
       }
     },
     "@core/zoi": {
-      "version": "1.41.0-1",
+      "version": "1.41.0-2",
       "subs": {
         "distro-check": [
           "distro-check.1"
@@ -56749,6 +56749,18 @@
           "toolbox-run.1",
           "toolbox.1",
           "toolbox.conf.5"
+        ]
+      }
+    },
+    "@main/tor": {
+      "version": "0.4.9.18-1",
+      "subs": {
+        "": [
+          "tor-gencert.1",
+          "tor-print-ed-signing-cert.1",
+          "tor-resolve.1",
+          "tor.1",
+          "torify.1"
         ]
       }
     },
