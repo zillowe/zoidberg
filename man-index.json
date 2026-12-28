@@ -42854,6 +42854,13 @@
         ]
       }
     },
+    "@main/ceres-solver": {
+      "version": "2.2.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/cfitsio": {
       "version": "4.7.0-1",
       "subs": {
@@ -54383,6 +54390,13 @@
         ]
       }
     },
+    "@main/openshadinglanguage": {
+      "version": "1.16.2.0-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/openslide": {
       "version": "4.0.1-1",
       "subs": {
@@ -55840,6 +55854,12 @@
     },
     "@main/python/cssselect": {
       "version": "1.6.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/cycler": {
+      "version": "0.12.1-1",
       "subs": {
         "": []
       }
@@ -58131,6 +58151,13 @@
         "main": [
           "usbredirect.1"
         ]
+      }
+    },
+    "@main/usd": {
+      "version": "26.08-1",
+      "subs": {
+        "dev": [],
+        "main": []
       }
     },
     "@main/usrsctp": {

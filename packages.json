@@ -64454,7 +64454,7 @@
       "repo_type": "official",
       "version": "1.2.3",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Provides a standard for creating app stores across distributions",
       "scope": "system",
       "scopes": [
@@ -64513,7 +64513,9 @@
             ]
           }
         ],
-        "test": []
+        "test": [
+          "zoi:@main/libvips:jxl"
+        ]
       },
       "license": "LGPL-2.1-or-later",
       "website": "https://www.freedesktop.org/wiki/Distributions/AppStream/",
