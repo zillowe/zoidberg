@@ -1,14 +1,20 @@
 # Installs TARGET into an empty root with what is published: do its hooks work?
-variables: {GIT_STRATEGY: none, TARGET: "@main/parlex/plymouth-theme"}
+# AT: a commit of the registry, instead of the newest.
+variables: {GIT_STRATEGY: none, TARGET: "@main/parlex/plymouth-theme", AT: ""}
 install-into-empty-root:
   image: registry.gitlab.com/zillowe/zillowex/parlex/linux/images@sha256:9f9fb590c17f4541333a637e639d1d65213de3dd5999abe8e1a80b3d7bc28c81
   tags: [saas-linux-small-amd64]
   timeout: 30m
   script:
-    - zoi --version; zoi sync 2>&1 | tail -3
     - |
+      mkdir -p /tmp/root/etc; printf 'ID=zoios\nNAME=ZoiOS\n' >/tmp/root/etc/os-release
+      zoi --root /tmp/root sync --full-history 2>&1 | tail -3
+      if [ -n "$AT" ]; then
+        g=$(find /tmp/root /var/lib/zoi /root -type d -name .git -path '*zoidberg*' 2>/dev/null | head -1); echo "registry $g"
+        git config --global --add safe.directory '*'; git -C "${g%/.git}" reset -q --hard "$AT" && git -C "${g%/.git}" log -1 --format='%h %s'
+      fi
       rc=0; zoi --root /tmp/root --overwrite '*os-release' -y install -v --scope system "$TARGET" >/tmp/log 2>&1 </dev/null || rc=$?
-      tr '\r' '\n' </tmp/log | grep -nE 'hook|command not found|does not exist|rror|Rollback|Installing pooled package: (sed|grep|coreutils|plymouth|plymouth-theme|desktop) ' | cut -c1-300 | tail -150
-      echo "rc=$rc"; tail -5 /tmp/log; cat /tmp/root/etc/plymouth/plymouthd.conf /tmp/root/etc/resolv.conf /tmp/root/etc/nsswitch.conf 2>/dev/null || true
-      ls -l /tmp/root/etc/resolv.conf || true; grep -n DefaultZone /tmp/root/etc/firewalld/firewalld.conf || true
+      tr '\r' '\n' </tmp/log | grep -nE 'hook|command not found|does not exist|rror|Rollback|Installing pooled package: (sed|grep|coreutils|plymouth|plymouth-theme|desktop|nfs-utils) ' | cut -c1-300 | tail -150
+      echo "rc=$rc"; tail -5 /tmp/log; cat /tmp/root/etc/plymouth/plymouthd.conf || true
+      grep -n '^hosts' /tmp/root/etc/nsswitch.conf || true; ls -l /tmp/root/etc/resolv.conf || true; grep -n DefaultZone /tmp/root/etc/firewalld/firewalld.conf || true
       exit $rc
