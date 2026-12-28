@@ -7,6 +7,8 @@ local sh = REQUIRE("sh")
 -- Upstream signs it with Sigstore only.
 local sha512 =
 	"799e963971eee024310526b044426c529f981b6b2a3b45e11781f05a3aa39b8de8cef8d6f63141be303e3f2de840bfd2f13b63edfe221d3d4d8f36faace1230a"
+-- The digest GitHub publishes for the file.
+local sha256 = "cc2df074d7f85fc7268a361aed68b277222e2d2b5fd67636c047e2d7b97b2ca8"
 
 -- MaterialX, materials that renderers and 3D programs share, with Fedora's
 -- patches for the usual directories. Without the viewer and the graph
@@ -71,6 +73,7 @@ metadata({
 				.. version
 				.. ".tar.gz",
 			sha512 = sha512,
+			sha256 = sha256,
 		},
 	},
 })

@@ -8,6 +8,8 @@ local sh = REQUIRE("sh")
 -- nothing.
 local sha512 =
 	"fee6ff6d8b0b496965ef805e9aa009a087122e26151ef34e0147d7c60fbb8edffb2492d7d0a02ad66e2dec6fd5bbd788598f453936f155e66a4016d7ed858ee3"
+-- The digest GitHub publishes for the file.
+local sha256 = "e71fd043a70f1cc80e301d1b90df6c1f536098c4dd94baa612742f6db3369c36"
 
 -- Intel Open Image Denoise, which removes the noise of path tracing, as
 -- Arch Linux builds it, but for the CPU only: the CUDA and HIP devices need
@@ -68,6 +70,7 @@ metadata({
 		{
 			url = "https://github.com/RenderKit/oidn/releases/download/v" .. version .. "/oidn-" .. version .. ".src.tar.gz",
 			sha512 = sha512,
+			sha256 = sha256,
 		},
 	},
 })
