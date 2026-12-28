@@ -1,0 +1,56 @@
+Subject: [PATCH] feat: never hold up a boot, and stay away when asked to
+
+The display manager waits for bootvine.service to have started, which takes
+three calls of the program: give them 10 seconds instead of 90. The same for
+stopping, and for the shutdown.
+
+bootvine.enable=0 on the kernel command line turns it off for a boot, from the
+boot menu, as plymouth.enable=0 does. With console= the system talks on a
+serial port or another terminal: silencing systemd's status there would leave
+nothing to read.
+---
+ .../system-files/systemd/bootvine-shutdown.service            | 4 ++++
+ bootvine-systemd/system-files/systemd/bootvine.service        | 4 ++++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/bootvine-systemd/system-files/systemd/bootvine-shutdown.service b/bootvine-systemd/system-files/systemd/bootvine-shutdown.service
+index 303c18d..940ac02 100644
+--- a/bootvine-systemd/system-files/systemd/bootvine-shutdown.service
++++ b/bootvine-systemd/system-files/systemd/bootvine-shutdown.service
+@@ -1,10 +1,14 @@
+ [Unit]
+ Description=Live dependency tree of shutdown jobs
+ DefaultDependencies=no
++ConditionKernelCommandLine=!bootvine.enable=0
++ConditionKernelCommandLine=!console
+ After=bootvine.service
+ 
+ [Service]
+ Type=simple
++TimeoutStartSec=5
++TimeoutStopSec=5
+ ExecStartPre=/usr/bin/bootvine take-shutdown-console
+ ExecStart=/usr/bin/bootvine --shutdown
+ ExecStopPost=/usr/bin/bootvine restore-console-state
+diff --git a/bootvine-systemd/system-files/systemd/bootvine.service b/bootvine-systemd/system-files/systemd/bootvine.service
+index fbb4df9..b289ea9 100644
+--- a/bootvine-systemd/system-files/systemd/bootvine.service
++++ b/bootvine-systemd/system-files/systemd/bootvine.service
+@@ -1,6 +1,8 @@
+ [Unit]
+ Description=Live dependency tree of boot jobs
+ DefaultDependencies=no
++ConditionKernelCommandLine=!bootvine.enable=0
++ConditionKernelCommandLine=!console
+ IgnoreOnIsolate=yes
+ After=dracut-cmdline-ask.service breakpoint-pre-udev.service breakpoint-pre-basic.service
+ After=breakpoint-pre-mount.service breakpoint-pre-switch-root.service
+@@ -10,6 +12,8 @@ Conflicts=shutdown.target emergency.service rescue.service dracut-emergency.serv
+ 
+ [Service]
+ Type=simple
++TimeoutStartSec=10
++TimeoutStopSec=5
+ ExecCondition=/usr/bin/bootvine boot-in-progress
+ ExecStartPre=/usr/bin/bootvine save-console-state
+ ExecStart=@/usr/bin/bootvine @bootvine
