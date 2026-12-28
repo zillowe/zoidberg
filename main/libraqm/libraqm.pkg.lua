@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "0.10.2"
+local version = ZOI.VERSION or "0.10.5"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball; the hash matches Alpine Linux's APKBUILD
--- (sha512). Upstream publishes no signature. Arch Linux builds 0.11.0 from
--- git, with no published tarball hash.
+-- Upstream's release tarball, which has no signature. No distribution
+-- publishes a hash of this version: this one is of the download.
 local sha512 =
-	"5dfec231f3a0f9f64d4ff0e3f233d9348c954f77cdf5f0db445c80b5dc26d330d6ebd206432a8fe4d256da7a43a0c1f33e13851dc6d5ec8353687876146eae99"
+	"01e0b2b6f44cc92d7d4bb28281c6da1e55e9615652236ca8ab1e7870415002351ac0a6abf6e229519e196c4c099191ed8f338ab75ef0a86fe715a8bb5b1b2bd0"
 
 -- Complex text layout (bidirectional text with FriBidi, shaping with
 -- HarfBuzz, FreeType fonts), as Arch Linux builds it with the API reference
