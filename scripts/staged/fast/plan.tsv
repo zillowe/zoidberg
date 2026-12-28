@@ -1,6 +1,2 @@
-base	ccea66c8969af79d36f3c035eef6f62a5a3feb6f
-job	0	build-linux-amd64-extra-vscodium	extra/vscodium/vscodium.pkg.lua	77c7f9191a3336a746d9d601134a6908edd903af	-	extra/vscodium/vscodium.pkg.lua	extra.vscodium/1.143.17232-1/vscodium-1.143.17232-1-linux-amd64.complete
-job	1	build-linux-amd64-main-forgejo	main/forgejo/forgejo.pkg.lua	77c7f9191a3336a746d9d601134a6908edd903af	0	main/forgejo/forgejo.pkg.lua	main.forgejo/17.0.5-1/forgejo-17.0.5-1-linux-amd64.complete
-job	2	build-linux-amd64-main-kde-krita-plugin-gmic	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	77c7f9191a3336a746d9d601134a6908edd903af	00	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	main.kde.krita-plugin-gmic/3.7.4.1-1/krita-plugin-gmic-3.7.4.1-1-linux-amd64.complete
-job	3	build-linux-amd64-main-libresprite	main/libresprite/libresprite.pkg.lua	77c7f9191a3336a746d9d601134a6908edd903af	000	main/libresprite/libresprite.pkg.lua	main.libresprite/1.3-1/libresprite-1.3-1-linux-amd64.complete
-job	4	build-linux-amd64-main-php	main/php/php.pkg.lua	77c7f9191a3336a746d9d601134a6908edd903af	0000	main/php/php.pkg.lua	main.php/8.6.1-1/php-8.6.1-1-linux-amd64.complete
+base	bf487c8ddba4cd27a4e3c4ff21825282d6854554
+job	0	build-linux-amd64-core-selinux-policy	core/selinux-policy/selinux-policy.pkg.lua	bad3c7d33fffb146452fc14bf865532ddb37c4e4	-	core/selinux-policy/selinux-policy.pkg.lua	core.selinux-policy/45.34-3/selinux-policy-45.34-3-linux-amd64.complete

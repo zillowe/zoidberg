@@ -13,52 +13,12 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-extra-vscodium:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "0"
-    PKG_FILE: "extra/vscodium/vscodium.pkg.lua"
-    PKG_VERSION: "1.143.17232"
-
-build-linux-amd64-main-forgejo:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "1"
-    PKG_FILE: "main/forgejo/forgejo.pkg.lua"
-    PKG_VERSION: "17.0.5"
-
-build-linux-amd64-main-kde-krita-plugin-gmic:
+build-linux-amd64-core-selinux-policy:
   extends: .planned-build
   tags: [saas-linux-large-amd64]
   timeout: 120m
   needs: []
   variables:
-    PLAN_JOB: "2"
-    PKG_FILE: "main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua"
-    PKG_VERSION: "3.7.4.1"
-
-build-linux-amd64-main-libresprite:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "3"
-    PKG_FILE: "main/libresprite/libresprite.pkg.lua"
-    PKG_VERSION: "1.3"
-
-build-linux-amd64-main-php:
-  extends: .planned-build
-  tags: [saas-linux-xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "4"
-    PKG_FILE: "main/php/php.pkg.lua"
-    PKG_VERSION: "8.6.1"
+    PLAN_JOB: "0"
+    PKG_FILE: "core/selinux-policy/selinux-policy.pkg.lua"
+    PKG_VERSION: "45.34"
