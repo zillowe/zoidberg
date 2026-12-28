@@ -60,7 +60,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
-					"zoi:@core/xorg/libx11",
+					"zoi:@core/xorg/libx11:dev",
 				},
 			},
 		},
