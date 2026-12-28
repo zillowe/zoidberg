@@ -43,7 +43,7 @@ metadata({
 	main_subs = { "main" },
 	sub_bins = {
 		main = { "h5copy", "h5diff", "h5dump", "h5import", "h5ls", "h5repack", "h5stat" },
-		dev = { "h5cc", "h5c++", "h5hlcc", "h5hlc++" },
+		dev = { "h5cc", "h5c++" },
 	},
 	sub_provides = {
 		main = { "libhdf5.so", "libhdf5_hl.so" },
@@ -174,7 +174,8 @@ function test(args)
 		dev = [[
 			test -f "$ROOT/usr/include/hdf5.h"
 			test -f "$ROOT/usr/include/H5Cpp.h"
-			test -x "$ROOT/usr/bin/h5hlcc"
+			test -x "$ROOT/usr/bin/h5cc"
+			test -x "$ROOT/usr/bin/h5c++"
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion hdf5)" = "$VER"
 		]],
 	}
