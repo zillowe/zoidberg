@@ -3,10 +3,11 @@ local version = ZOI.VERSION or "2026.12"
 -- What makes Zoi's installers (@core/zoi:installer and :installer-gui) the
 -- ones of Parlex Linux: files/distro.yaml, with the base packages, the
 -- profiles, the groups of applications, the privacy and security options, the
--- drivers and the default answers, and files/screenshots, the pictures of the
--- desktops it names (CREDITS.md there says whose). The installers are the same for every ZoiOS
--- distribution and read it when they start, so a change to it needs neither a
--- release nor a build of Zoi: raise the revision here.
+-- boot screens, the drivers and the default answers, and files/screenshots,
+-- the pictures of the desktops it names (CREDITS.md there says whose). The
+-- installers are the same for every ZoiOS distribution and read it when they
+-- start, so a change to it needs neither a release nor a build of Zoi: raise
+-- the revision here.
 --
 -- Not a sub-package of @core/parlex, the package set every installation has:
 -- each change would be an update of all of them.
@@ -15,7 +16,7 @@ metadata({
 	name = "installer",
 	repo = "core/parlex",
 	version = version,
-	revision = "2",
+	revision = "3",
 	description = "What the installers offer and install on Parlex Linux",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	-- The pictures: KDE's and GNOME's.
@@ -109,7 +110,7 @@ function test()
 			assert(has(p.packages, "@main/parlex/desktop:" .. name), name .. " lacks its desktop")
 			assert(p.network == "networkmanager", name .. ": network")
 			assert(p.bootloader == "limine" and p.boot_menu == "hidden", name .. ": boot menu")
-			assert(has(p.kernel_params, "quiet") and has(p.kernel_params, "splash"), name .. ": splash")
+			assert(p.boot_screen == "plymouth" and not p.kernel_params, name .. ": boot screen")
 			assert(#p.screenshots > 0, name .. " has no pictures")
 			for _, shot in ipairs(p.screenshots) do
 				assert(shot.caption ~= "", name .. ": a picture without a caption")
@@ -118,6 +119,7 @@ function test()
 		else
 			assert(has(p.packages, "@main/firewalld"), name .. " lacks firewalld")
 			assert(not (p.network or p.bootloader or p.boot_menu or p.kernel_params), name .. " is no desktop")
+			assert(p.boot_screen == "none", name .. ": boot screen")
 		end
 	end
 	assert(profiles.plasma.desktop == "KDE" and profiles.gnome.desktop == "GNOME", "the desktops")
@@ -141,6 +143,14 @@ function test()
 				assert(profiles[name], choice.name .. " is for a profile that does not exist: " .. name)
 			end
 		end
+	end
+
+	assert(names(d.boot_screens) == "plymouth bootvine none", "boot screens: " .. names(d.boot_screens))
+	for _, screen in ipairs(d.boot_screens) do
+		-- Only Plymouth's units need `splash`, and start with it.
+		assert(has(screen.kernel_params, "splash") == (screen.name == "plymouth"), screen.name .. ": splash")
+		assert((screen.name == "none") == not (screen.packages or screen.kernel_params), screen.name .. ": what it adds")
+		assert(screen.description ~= "", screen.name .. " says nothing")
 	end
 
 	-- SELinux confines programs, unless AppArmor is chosen.
