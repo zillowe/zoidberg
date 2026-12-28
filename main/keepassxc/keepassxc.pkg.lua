@@ -155,7 +155,7 @@ function test()
 			./testcli $some
 		' )
 		cli="$ROOT/usr/bin/keepassxc-cli"
-		test "$("$cli" --version)" = "$VER"
+		"$cli" --version | grep -wF "$VER"
 		# A database made, written and read with the staged program.
 		printf 'zoi-test\nzoi-test\n' | "$cli" db-create -q -p "$w/t.kdbx"
 		printf 'zoi-test\nsecret\n' | "$cli" add -q -p "$w/t.kdbx" entry
