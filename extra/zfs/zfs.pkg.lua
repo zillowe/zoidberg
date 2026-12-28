@@ -31,7 +31,7 @@ metadata({
 	name = "zfs",
 	repo = "extra",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "OpenZFS file system and volume manager: programs and libraries",
 	website = "https://openzfs.org/",
@@ -131,6 +131,16 @@ dependencies({
 
 local src = "zfs-" .. version
 
+function prepare()
+	-- A generic initramfs (dracut --no-hostonly, as the installer makes it)
+	-- had no /etc/hostid: the system could not import the pool it was
+	-- installed on. Ours; upstream does not have it yet.
+	sh.run(
+		[[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-dracut-install-hostid-without-hostonly.patch"]],
+		{ SRC = src }
+	)
+end
+
 function build()
 	once.run("built", function()
 		-- Without vectorized loops, as the AUR's: the RAID-Z code brings
@@ -215,6 +225,23 @@ function test()
 		test -f "$ROOT/usr/lib/systemd/system/zfs-import-scan.service"
 		test -f "$ROOT/usr/lib/udev/rules.d/90-zfs.rules"
 		test -x "$ROOT/usr/lib/dracut/modules.d/90zfs/module-setup.sh"
+		# Its install(), with dracut's functions replaced: a generic initramfs
+		# gets the host ID, not only one for this host (-H).
+		d="$(mktemp -d)"
+		mkdir "$d/etc"
+		: > "$d/etc/hostid"
+		(
+			for f in inst_rules inst_multiple inst_libdir_file inst_hook inst_script; do
+				eval "$f() { :; }"
+			done
+			inst_simple() { echo "$*" >> "$d/installed"; }
+			dracut_module_included() { return 1; }
+			hostonly= systemdutildir= moddir=/none dracutsysrootdir="$d" initdir="$d/initramfs"
+			. "$ROOT/usr/lib/dracut/modules.d/90zfs/module-setup.sh"
+			install
+		)
+		grep -x /etc/hostid "$d/installed"
+		rm -r "$d"
 		test -d "$ROOT/usr/share/zfs/compatibility.d"
 		test -e "$ROOT/usr/share/bash-completion/completions/zpool"
 		test ! -e "$ROOT/etc/init.d"

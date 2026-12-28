@@ -1,0 +1,15 @@
+--- a/contrib/dracut/90zfs/module-setup.sh.in	2026-12-28 06:21:32.516182928 +0300
++++ b/contrib/dracut/90zfs/module-setup.sh.in	2026-12-28 06:21:32.540230419 +0300
+@@ -68,7 +68,11 @@
+ 		"@sysconfdir@/zfs/vdev_id.conf"
+ 
+ 	# Synchronize initramfs and system hostid
+-	if ! inst_simple -H @sysconfdir@/hostid; then
++	# Not with -H: without hostonly dracut would leave the file out, and the
++	# pool of a system that never exported it could not be imported.
++	if [[ -e "${dracutsysrootdir-}@sysconfdir@/hostid" ]]; then
++		inst_simple @sysconfdir@/hostid
++	elif [[ "${hostonly}" ]]; then
+ 		if HOSTID="$(hostid 2>/dev/null)" && [[ "${HOSTID}" != "00000000" ]]; then
+ 			zgenhostid -o "${initdir}@sysconfdir@/hostid" "${HOSTID}"
+ 			mark_hostonly @sysconfdir@/hostid
