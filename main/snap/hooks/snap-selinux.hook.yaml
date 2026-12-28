@@ -1,0 +1,15 @@
+name: snap-selinux
+description: Adding snapd's rules to the SELinux policy...
+platforms: ["linux"]
+trigger:
+  dirs:
+    - "${usrroot}/etc/selinux/targeted/contexts/files"
+  operation: ["install"]
+action:
+  when: PostTransaction
+  exec: |
+    # For a policy that is installed after snap (a change from AppArmor to
+    # SELinux). An update of the policy keeps the module by itself.
+    if [ -x /usr/lib/snapd/zoi-snap-mgmt ]; then
+      /usr/lib/snapd/zoi-snap-mgmt selinux
+    fi

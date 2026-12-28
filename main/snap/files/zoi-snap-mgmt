@@ -1,0 +1,211 @@
+#!/bin/bash
+# What Zoi's package of snapd does on installation and removal; the hooks of
+# snap.pkg.lua call it. Upstream's snap-mgmt --purge, which other
+# distributions run on removal, deletes every snap with all its data; this
+# only takes the snaps out of the running system and keeps them.
+#
+#   setup    after an installation or upgrade: what cannot be in the archive
+#   selinux  loads snapd's SELinux module, when there is a policy
+#   suspend  before the removal: stops and unmounts all snaps, and puts what
+#            snapd wrote for them in /etc into /var/lib/snapd/zoi-saved
+#   resume   after an installation: the reverse
+#
+# SNAP_MGMT_ROOT is another root directory, for the package's test.
+set -eu
+shopt -s nullglob
+
+root="${SNAP_MGMT_ROOT:-}"
+saved="$root/var/lib/snapd/zoi-saved"
+module=/usr/share/selinux/packages/targeted/snappy.pp
+labelled=(/usr/bin/snap /usr/bin/snapctl /usr/lib/snapd /etc/default/snapd
+	/var/lib/snapd /var/cache/snapd /var/snap /tmp/snap-private-tmp)
+
+warn() {
+	echo "zoi-snap-mgmt: $*" >&2
+}
+
+booted() {
+	[ -d "$root/run/systemd/system" ]
+}
+
+# The files snapd writes outside of its own directories, relative to the
+# root, one per line. Snap names have no special characters, and in the names
+# of mount units systemd writes them as \x2d.
+generated() {
+	(
+		cd "$root/"
+		for f in \
+			etc/systemd/system/snap.*.{service,socket,timer,slice} \
+			etc/systemd/system/snap.*.d \
+			etc/systemd/system/var-lib-snapd-snap-*.mount \
+			etc/systemd/system/*.wants/snap.* \
+			etc/systemd/system/*.wants/var-lib-snapd-snap-*.mount \
+			etc/systemd/user/snap.* \
+			etc/systemd/user/*.wants/snap.* \
+			etc/udev/rules.d/70-snap.*.rules \
+			etc/dbus-1/system.d/snap.*.conf \
+			etc/ld.so.conf.d/snap.system.conf \
+			etc/modules-load.d/snap.*.conf \
+			etc/modprobe.d/snap.*.conf \
+			etc/polkit-1/rules.d/*snap.*.rules \
+			usr/share/polkit-1/actions/snap.*.policy; do
+			[ ! -e "$f" ] && [ ! -L "$f" ] || printf '%s\n' "$f"
+		done
+	)
+}
+
+reload() {
+	booted || return 0
+	systemctl daemon-reload || warn "systemd was not reloaded"
+	udevadm control --reload || warn "udev was not reloaded"
+}
+
+# The mounts below $1, the last one first.
+mounts_below() {
+	awk -v dir="$root$1/" 'index($5, dir) == 1 { print $5 }' \
+		"${SNAP_MGMT_MOUNTINFO:-/proc/self/mountinfo}" | tac
+}
+
+suspend() {
+	local files=() services=() mounts=() f m
+	mapfile -t files < <(generated)
+	for f in "${files[@]}"; do
+		case "$f" in
+		etc/systemd/system/*/* | *.d) ;;
+		etc/systemd/system/*.mount) mounts+=("${f##*/}") ;;
+		etc/systemd/system/*) services+=("${f##*/}") ;;
+		esac
+	done
+	if booted; then
+		systemctl stop snapd.socket snapd.service snapd.seeded.service ||
+			warn "snapd is still running"
+		# The services first: they run from the mounts.
+		if [ "${#services[@]}" -gt 0 ]; then
+			systemctl stop -- "${services[@]}" || warn "services of snaps are still running"
+		fi
+		if [ "${#mounts[@]}" -gt 0 ]; then
+			systemctl stop -- "${mounts[@]}" || true
+		fi
+		# The snaps' mount namespaces, kept in /run/snapd/ns, and whatever
+		# is still mounted. An application that is open keeps its files
+		# until it is closed.
+		while IFS= read -r m; do
+			umount -l -- "$m" || warn "$m is still mounted"
+		done < <(
+			mounts_below /run/snapd/ns
+			mounts_below /var/lib/snapd/snap
+		)
+		rm -f "$root"/run/snapd/ns/*.{mnt,fstab,user-fstab,info}
+		if awk -v dir="$root/run/snapd/ns" '$5 == dir { found = 1 } END { exit !found }' \
+			"${SNAP_MGMT_MOUNTINFO:-/proc/self/mountinfo}"; then
+			umount -l -- "$root/run/snapd/ns" || warn "/run/snapd/ns is still mounted"
+		fi
+	fi
+	for f in "${files[@]}"; do
+		mkdir -p "$saved/${f%/*}"
+		rm -rf -- "${saved:?}/$f"
+		mv -- "$root/$f" "$saved/$f"
+	done
+	for f in "$root"/etc/systemd/{system,user}/*.wants; do
+		rmdir --ignore-fail-on-non-empty -- "$f"
+	done
+	reload
+	unload_selinux
+}
+
+resume() {
+	local files=() mounts=() wanted=() f
+	[ -d "$saved" ] || return 0
+	mapfile -t files < <(cd "$saved" && find . ! -type d -printf '%P\n')
+	for f in "${files[@]}"; do
+		mkdir -p "$root/${f%/*}"
+		# What is there by now is newer.
+		if [ -e "$root/$f" ] || [ -L "$root/$f" ]; then
+			continue
+		fi
+		mv -- "$saved/$f" "$root/$f"
+		case "$f" in
+		etc/systemd/system/*.wants/*.mount) mounts+=("${f##*/}") ;;
+		etc/systemd/system/*.wants/*) wanted+=("${f##*/}") ;;
+		esac
+	done
+	rm -rf -- "${saved:?}"
+	if selinux_on; then
+		restorecon -RF /etc/systemd /etc/udev/rules.d /etc/dbus-1 || true
+	fi
+	reload
+	booted || return 0
+	if [ "${#mounts[@]}" -gt 0 ]; then
+		systemctl start -- "${mounts[@]}" || warn "not every snap could be mounted"
+	fi
+	if [ "${#wanted[@]}" -gt 0 ]; then
+		systemctl start --no-block -- "${wanted[@]}" || warn "not every service of a snap was started"
+	fi
+}
+
+selinux_on() {
+	[ -z "$root" ] && [ -x /usr/bin/selinuxenabled ] && selinuxenabled
+}
+
+# Whether there is a policy to load the module into; it need not be in use.
+has_policy() {
+	[ -z "$root" ] && [ -x /usr/bin/semodule ] &&
+		[ -f /etc/selinux/targeted/contexts/files/file_contexts ]
+}
+
+relabel() {
+	local paths=() p
+	for p in "${labelled[@]}" /usr/lib/systemd/system/snapd.* /root/snap /home/*/snap; do
+		[ ! -e "$p" ] || paths+=("$p")
+	done
+	# -x: not into the mounted snaps, which are read-only.
+	[ "${#paths[@]}" -eq 0 ] || restorecon -RFx -- "${paths[@]}" ||
+		warn "not every file has its SELinux label"
+}
+
+# Loads the module as Fedora does: priority 200, below what an administrator
+# loads (400) and above the distribution's policy (100). It then belongs to
+# the local modules, which an update of the policy keeps.
+load_selinux() {
+	has_policy || return 0
+	semodule -n -s targeted -X 200 -i "$module"
+	selinux_on || return 0
+	load_policy
+	relabel
+}
+
+unload_selinux() {
+	has_policy || return 0
+	semodule -s targeted -lfull | grep -Eq '^200 +snappy ' || return 0
+	semodule -n -s targeted -X 200 -r snappy ||
+		{ warn "snapd's SELinux module is still loaded"; return 0; }
+	selinux_on || return 0
+	load_policy || true
+	# The data that stays must not have labels the policy no longer knows.
+	relabel
+}
+
+setup() {
+	# snap-confine wants 0111, a mode an archive's builder could not read.
+	chmod 0111 "$root/var/lib/snapd/void"
+	# Made at boot (tmpfiles.d/snapd.conf), but snaps shall run before the
+	# next one. snap-confine refuses any other owner or mode.
+	if [ -L "$root/tmp/snap-private-tmp" ] || [ ! -d "$root/tmp/snap-private-tmp" ]; then
+		rm -f -- "$root/tmp/snap-private-tmp"
+		mkdir -m 0700 "$root/tmp/snap-private-tmp"
+	elif [ "$(stat -c '%u:%a' "$root/tmp/snap-private-tmp")" != "$(id -u):700" ]; then
+		warn "/tmp/snap-private-tmp is not root's: snaps start after a restart"
+	fi
+	load_selinux
+}
+
+case "${1:-}" in
+setup) setup ;;
+selinux) load_selinux ;;
+suspend) suspend ;;
+resume) resume ;;
+*)
+	echo "usage: ${0##*/} setup|selinux|suspend|resume" >&2
+	exit 2
+	;;
+esac
