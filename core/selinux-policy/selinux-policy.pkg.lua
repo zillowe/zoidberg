@@ -23,7 +23,7 @@ metadata({
 	name = "selinux-policy",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	description = "SELinux policy (targeted)",
 	website = "https://github.com/fedora-selinux/selinux-policy",
 	git = "https://github.com/fedora-selinux/selinux-policy",
@@ -274,6 +274,15 @@ function test(args)
 		for type in dosfs_t boot_t; do
 			sesearch -A -s systemd_bless_boot_t -t "$type" -c file -p rename "$policy" | grep -F rename
 			sesearch -A -s systemd_bless_boot_t -t "$type" -c dir -p remove_name "$policy" | grep -F remove_name
+		done
+		# Both write systemd's log of its TPM measurements (files/parlex.cil).
+		for domain in init_t systemd_pcrextend_t; do
+			for perm in create write setattr lock; do
+				sesearch -A -s "$domain" -t syslogd_var_run_t -c file -p "$perm" "$policy" | grep -F "$perm"
+			done
+			for perm in create write add_name; do
+				sesearch -A -s "$domain" -t syslogd_var_run_t -c dir -p "$perm" "$policy" | grep -F "$perm"
+			done
 		done
 		semodule -p "$ROOT" -s targeted -l | grep -qx container
 		semodule -p "$ROOT" -s targeted -l | grep -qx parlex

@@ -5,3 +5,12 @@
 (roletype object_r parlex_secret_t)
 (typeattributeset file_type (parlex_secret_t))
 (typeattributeset security_file_type (parlex_secret_t))
+
+; systemd's log of what it measured into the TPM, /run/log/systemd/tpm2-measure.log.
+; systemd-tpm2-setup (init_t) and systemd-pcrextend both add to it, and the
+; first of them creates it. Fedora's policy labels it as the journal's and lets
+; neither do so (45.35 still does not).
+(allow init_t syslogd_var_run_t (dir (create write add_name search getattr)))
+(allow init_t syslogd_var_run_t (file (create open getattr setattr lock write append)))
+(allow systemd_pcrextend_t syslogd_var_run_t (dir (create write add_name search getattr)))
+(allow systemd_pcrextend_t syslogd_var_run_t (file (create open getattr setattr lock write append)))
