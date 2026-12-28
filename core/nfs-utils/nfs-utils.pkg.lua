@@ -18,7 +18,7 @@ metadata({
 	name = "nfs-utils",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Support programs for Network File Systems",
 	website = "https://linux-nfs.org/",
@@ -149,6 +149,8 @@ dependencies({
 			main = {
 				required = {
 					"zoi:@core/bash",
+					-- chown, for the hook.
+					"zoi:@core/coreutils",
 					"zoi:@core/lvm2:device-mapper",
 					"zoi:@core/e2fsprogs",
 					"zoi:@core/gcc:libgcc",
