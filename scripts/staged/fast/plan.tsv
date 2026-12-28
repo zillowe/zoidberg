@@ -26,3 +26,15 @@ job	23	build-linux-amd64-main-wget2	main/wget2/wget2.pkg.lua	923ec07c33ec849e4a6
 job	24	build-linux-amd64-main-xsel	main/xsel/xsel.pkg.lua	7a8738d17b540ba32161e91fa44fe2f25aff25b7	000000000000000000000000	-	main.xsel/1.2.1-1/xsel-1.2.1-1-linux-amd64.complete
 job	25	build-linux-amd64-main-vvdec	main/vvdec/vvdec.pkg.lua	aa436ec1a127907cf25996ff631dbced188919f7	0000000000000000000000000	-	main.vvdec/3.3.0-1/vvdec-3.3.0-1-linux-amd64.complete
 job	26	build-linux-amd64-main-vvenc	main/vvenc/vvenc.pkg.lua	fe250afa4933c68bf721ca90570e118419f7c80d	00000000000000000000000001	-	main.vvenc/1.14.0-1/vvenc-1.14.0-1-linux-amd64.complete
+fix	*	core/selinux-policy/patches/0001-confine-systemd-bless-boot.patch
+fix	*	core/selinux-policy/patches/0002-allow-systemd-bless-boot-to-rename-boot_t-files.patch
+fix	*	core/selinux-policy/selinux-policy.pkg.lua
+fix	*	core/zoi/patches/0001-label-mounts-below-the-root-for-selinux.patch
+fix	*	core/zoi/zoi.pkg.lua
+fix	11	main/nginx/nginx.pkg.lua
+fix	13	main/forgejo/forgejo.pkg.lua
+fix	14	main/crowdsec/crowdsec.pkg.lua
+fix	24	main/xsel/xsel.pkg.lua
+fix	25	main/vvdec/vvdec.pkg.lua
+fix	6	main/docker/docker.pkg.lua
+fix	9	main/wireshark/wireshark.pkg.lua

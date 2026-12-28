@@ -13,67 +13,6 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-pam-u2f:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "0"
-    PKG_FILE: "main/pam-u2f/pam-u2f.pkg.lua"
-    PKG_VERSION: "1.4.0"
-
-build-linux-amd64-main-tini:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "1"
-    PKG_FILE: "main/tini/tini.pkg.lua"
-    PKG_VERSION: "0.19.0"
-
-build-linux-amd64-main-libpathrs:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "2"
-    PKG_FILE: "main/libpathrs/libpathrs.pkg.lua"
-    PKG_VERSION: "0.2.7"
-
-build-linux-amd64-main-runc:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-libpathrs, artifacts: false}
-  variables:
-    PLAN_JOB: "3"
-    PKG_FILE: "main/runc/runc.pkg.lua"
-    PKG_VERSION: "1.6.1"
-
-build-linux-amd64-main-containerd:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "4"
-    PKG_FILE: "main/containerd/containerd.pkg.lua"
-    PKG_VERSION: "2.4.4"
-
-build-linux-amd64-main-docker-buildx:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "5"
-    PKG_FILE: "main/docker-buildx/docker-buildx.pkg.lua"
-    PKG_VERSION: "0.39.1"
-
 build-linux-amd64-main-docker:
   extends: .planned-build
   tags: [saas-linux-2xlarge-amd64]
@@ -84,46 +23,15 @@ build-linux-amd64-main-docker:
     PKG_FILE: "main/docker/docker.pkg.lua"
     PKG_VERSION: "29.10.2"
 
-build-linux-amd64-main-docker-compose:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "7"
-    PKG_FILE: "main/docker-compose/docker-compose.pkg.lua"
-    PKG_VERSION: "5.8.1"
-
-build-linux-amd64-main-bcg729:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "8"
-    PKG_FILE: "main/bcg729/bcg729.pkg.lua"
-    PKG_VERSION: "1.1.2"
-
 build-linux-amd64-main-wireshark:
   extends: .planned-build
   tags: [saas-linux-2xlarge-amd64]
   timeout: 180m
-  needs:
-    - {job: build-linux-amd64-main-bcg729, artifacts: false}
+  needs: []
   variables:
     PLAN_JOB: "9"
     PKG_FILE: "main/wireshark/wireshark.pkg.lua"
     PKG_VERSION: "5.0.1"
-
-build-linux-amd64-main-tor:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "10"
-    PKG_FILE: "main/tor/tor.pkg.lua"
-    PKG_VERSION: "0.4.9.18"
 
 build-linux-amd64-main-nginx:
   extends: .planned-build
@@ -134,16 +42,6 @@ build-linux-amd64-main-nginx:
     PLAN_JOB: "11"
     PKG_FILE: "main/nginx/nginx.pkg.lua"
     PKG_VERSION: "1.30.9"
-
-build-linux-amd64-main-caddy:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "12"
-    PKG_FILE: "main/caddy/caddy.pkg.lua"
-    PKG_VERSION: "2.11.9"
 
 build-linux-amd64-main-forgejo:
   extends: .planned-build
@@ -164,100 +62,6 @@ build-linux-amd64-main-crowdsec:
     PLAN_JOB: "14"
     PKG_FILE: "main/crowdsec/crowdsec.pkg.lua"
     PKG_VERSION: "1.8.3"
-
-build-linux-amd64-main-crowdsec-firewall-bouncer:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "15"
-    PKG_FILE: "main/crowdsec-firewall-bouncer/crowdsec-firewall-bouncer.pkg.lua"
-    PKG_VERSION: "0.0.38"
-
-build-linux-amd64-main-lynis:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "16"
-    PKG_FILE: "main/lynis/lynis.pkg.lua"
-    PKG_VERSION: "3.1.7"
-
-build-linux-amd64-main-libestr:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "17"
-    PKG_FILE: "main/libestr/libestr.pkg.lua"
-    PKG_VERSION: "0.1.11"
-
-build-linux-amd64-main-libfastjson:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "18"
-    PKG_FILE: "main/libfastjson/libfastjson.pkg.lua"
-    PKG_VERSION: "1.2609.0"
-
-build-linux-amd64-main-liblognorm:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-libestr, artifacts: false}
-    - {job: build-linux-amd64-main-libfastjson, artifacts: false}
-  variables:
-    PLAN_JOB: "19"
-    PKG_FILE: "main/liblognorm/liblognorm.pkg.lua"
-    PKG_VERSION: "2.1.1"
-
-build-linux-amd64-main-librelp:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "20"
-    PKG_FILE: "main/librelp/librelp.pkg.lua"
-    PKG_VERSION: "2.0.1"
-
-build-linux-amd64-main-rsyslog:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-liblognorm, artifacts: false}
-    - {job: build-linux-amd64-main-librelp, artifacts: false}
-  variables:
-    PLAN_JOB: "21"
-    PKG_FILE: "main/rsyslog/rsyslog.pkg.lua"
-    PKG_VERSION: "8.2612.1"
-
-build-linux-amd64-main-hfsplus-tools:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "22"
-    PKG_FILE: "main/hfsplus-tools/hfsplus-tools.pkg.lua"
-    PKG_VERSION: "540.1.linux3"
-
-build-linux-amd64-main-wget2:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "23"
-    PKG_FILE: "main/wget2/wget2.pkg.lua"
-    PKG_VERSION: "2.3.0"
 
 build-linux-amd64-main-xsel:
   extends: .planned-build
