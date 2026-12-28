@@ -227,6 +227,8 @@ dependencies({
 	test = {
 		required = {
 			"zoi:@core/procps-ng",
+			-- The MIBs: without them every start with the snmp module warns
+			"zoi:@main/net-snmp",
 		},
 	},
 	runtime = {
@@ -371,6 +373,8 @@ dependencies({
 			snmp = {
 				required = {
 					"zoi:@core/glibc",
+					-- The MIBs, which the module reads when PHP starts
+					"zoi:@main/net-snmp",
 					"zoi:@main/net-snmp:libs",
 					"zoi:@main/php",
 				},
@@ -633,7 +637,7 @@ function test(args)
 			(
 				export REPORT_EXIT_STATUS=1 NO_INTERACTION=1
 				export SKIP_ONLINE_TESTS=1 SKIP_SLOW_TESTS=1 SKIP_IO_CAPTURE_TESTS=1 SKIP_PERF_SENSITIVE=1
-				export TEST_PHP_ARGS="-q -j$(nproc)"
+				export TEST_PHP_ARGS="-q --no-progress -g FAIL,BORK,LEAK -j$(nproc)"
 				make -C build test TESTS="tests Zend"
 			)
 			php="$ROOT/usr/bin/php"
