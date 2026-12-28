@@ -61,7 +61,14 @@ metadata({
 	tags = { "c", "library", "cli", "network", "upnp" },
 	sources = {
 		{
-			url = "https://miniupnp.tuxfamily.org/files/miniupnpc-" .. version .. ".tar.gz",
+			url = {
+				"https://miniupnp.tuxfamily.org/files/miniupnpc-" .. version .. ".tar.gz",
+				"https://github.com/miniupnp/miniupnp/releases/download/miniupnpc_"
+					.. version:gsub("%.", "_")
+					.. "/miniupnpc-"
+					.. version
+					.. ".tar.gz",
+			},
 			sha512 = sha512,
 			sig = ".sig",
 			keys = signing_keys,
