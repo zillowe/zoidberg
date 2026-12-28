@@ -2041,6 +2041,14 @@
         "": []
       }
     },
+    "@core/docbook/dsssl": {
+      "version": "1.79-1",
+      "subs": {
+        "": [
+          "collateindex.pl.1"
+        ]
+      }
+    },
     "@core/docbook/sgml": {
       "version": "4.5-1",
       "subs": {
@@ -41954,6 +41962,14 @@
         ]
       }
     },
+    "@extra/patatt": {
+      "version": "0.8.0-1",
+      "subs": {
+        "": [
+          "patatt.5"
+        ]
+      }
+    },
     "@extra/pipewire-aac": {
       "version": "1.6.12-1",
       "subs": {
@@ -44081,6 +44097,18 @@
         "dev": [],
         "main": [],
         "qt5": []
+      }
+    },
+    "@main/fcitx5/table-extra": {
+      "version": "5.1.13-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/fcitx5/table-other": {
+      "version": "5.1.8-1",
+      "subs": {
+        "": []
       }
     },
     "@main/fd": {
@@ -47028,6 +47056,25 @@
         ]
       }
     },
+    "@main/ibus/table-chinese": {
+      "version": "1.8.15-1",
+      "subs": {
+        "array": [],
+        "cangjie": [],
+        "cantonese": [],
+        "cantonyale": [],
+        "easy": [],
+        "erbi": [],
+        "main": [],
+        "quick": [],
+        "scj": [],
+        "stroke5": [],
+        "wu": [],
+        "wubi-haifeng": [],
+        "wubi-jidian": [],
+        "yong": []
+      }
+    },
     "@main/ibus/typing-booster": {
       "version": "2.31.6-1",
       "subs": {
@@ -47145,7 +47192,7 @@
       }
     },
     "@main/iodine": {
-      "version": "0.9.1-1",
+      "version": "0.9.1-2",
       "subs": {
         "": [
           "iodine.8",
@@ -49229,6 +49276,12 @@
         "": []
       }
     },
+    "@main/kde/plasma/nano": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/plasma/nm": {
       "version": "6.8.4-2",
       "subs": {
@@ -49239,6 +49292,16 @@
       "version": "6.8.4-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/kde/plasma/sdk": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": [
+          "kqml.1",
+          "plasmaengineexplorer.1",
+          "plasmoidviewer.1"
+        ]
       }
     },
     "@main/kde/plasma/setup": {
@@ -49423,11 +49486,24 @@
         "main": []
       }
     },
+    "@main/kde/qt5/svg": {
+      "version": "5.15.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt5/tools": {
       "version": "5.15.18-1",
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/qt5/translations": {
+      "version": "5.15.18-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/qt5/wayland": {
@@ -49485,6 +49561,13 @@
         "main": []
       }
     },
+    "@main/kde/qt6/httpserver": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt6/imageformats": {
       "version": "6.12.1-1",
       "subs": {
@@ -49532,6 +49615,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/kde/qt6/quickeffectmaker": {
+      "version": "6.12.1-1",
+      "subs": {
+        "": []
       }
     },
     "@main/kde/qt6/quicktimeline": {
@@ -52699,6 +52788,15 @@
         "": []
       }
     },
+    "@main/mdevctl": {
+      "version": "1.4.0-1",
+      "subs": {
+        "": [
+          "lsmdev.8",
+          "mdevctl.8"
+        ]
+      }
+    },
     "@main/media-player-info": {
       "version": "26-1",
       "subs": {
@@ -55119,6 +55217,18 @@
       "version": "1.9.0-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/python/dkimpy": {
+      "version": "1.1.8-1",
+      "subs": {
+        "": [
+          "arcsign.1",
+          "arcverify.1",
+          "dkimsign.1",
+          "dkimverify.1",
+          "dknewkey.1"
+        ]
       }
     },
     "@main/python/dnspython": {
