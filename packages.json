@@ -49576,7 +49576,7 @@
       "repo_type": "official",
       "version": "45.34",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "SELinux policy (targeted)",
       "scope": "system",
       "scopes": [
@@ -49606,7 +49606,8 @@
           }
         ],
         "test": [
-          "zoi:@core/libselinux"
+          "zoi:@core/libselinux",
+          "zoi:@core/python/setools"
         ]
       },
       "license": "GPL-2.0-or-later",
@@ -59513,7 +59514,7 @@
       "repo_type": "official",
       "version": "1.41.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Advanced Package Manager & Environment Orchestrator",
       "scope": "system",
       "scopes": [

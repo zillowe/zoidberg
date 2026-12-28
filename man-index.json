@@ -50599,6 +50599,12 @@
         "main": []
       }
     },
+    "@main/liblognorm": {
+      "version": "2.1.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/liblqr": {
       "version": "0.4.3-1",
       "subs": {
@@ -55693,6 +55699,23 @@
         ]
       }
     },
+    "@main/rsyslog": {
+      "version": "8.2612.1-1",
+      "subs": {
+        "gnutls": [],
+        "gssapi": [],
+        "http": [],
+        "main": [
+          "rsyslog.conf.5",
+          "rsyslogd.8"
+        ],
+        "mysql": [],
+        "normalize": [],
+        "pgsql": [],
+        "relp": [],
+        "snmp": []
+      }
+    },
     "@main/rtaudio": {
       "version": "6.0.1-1",
       "subs": {
@@ -55732,6 +55755,30 @@
       "subs": {
         "": [
           "run-parts.8"
+        ]
+      }
+    },
+    "@main/runc": {
+      "version": "1.6.1-1",
+      "subs": {
+        "": [
+          "runc-checkpoint.8",
+          "runc-create.8",
+          "runc-delete.8",
+          "runc-events.8",
+          "runc-exec.8",
+          "runc-kill.8",
+          "runc-list.8",
+          "runc-pause.8",
+          "runc-ps.8",
+          "runc-restore.8",
+          "runc-resume.8",
+          "runc-run.8",
+          "runc-spec.8",
+          "runc-start.8",
+          "runc-state.8",
+          "runc-update.8",
+          "runc.8"
         ]
       }
     },
@@ -57281,6 +57328,38 @@
           "weston-rdp.7",
           "weston.1",
           "weston.ini.5"
+        ]
+      }
+    },
+    "@main/wget2": {
+      "version": "2.3.0-1",
+      "subs": {
+        "": [
+          "libwget-base64.3",
+          "libwget-bitmap.3",
+          "libwget-console.3",
+          "libwget-dns-caching.3",
+          "libwget-dns.3",
+          "libwget-error.3",
+          "libwget-hash.3",
+          "libwget-hashmap.3",
+          "libwget-io.3",
+          "libwget-ip.3",
+          "libwget-list.3",
+          "libwget-mem.3",
+          "libwget-net.3",
+          "libwget-parse_atom.3",
+          "libwget-parse_sitemap.3",
+          "libwget-printf.3",
+          "libwget-random.3",
+          "libwget-robots.3",
+          "libwget-stringmap.3",
+          "libwget-thread.3",
+          "libwget-utils.3",
+          "libwget-vector.3",
+          "libwget-xalloc.3",
+          "libwget-xml.3",
+          "wget2.1"
         ]
       }
     },
