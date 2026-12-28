@@ -30,7 +30,7 @@ metadata({
 			["linux-amd64"] = "saas-linux-2xlarge-amd64",
 			linux = "saas-linux-2xlarge-amd64",
 		},
-		timeout = "4h",
+		timeout = "3h",
 	},
 	description = "Universal Scene Description, for exchanging 3D scenes",
 	website = "https://openusd.org/",
