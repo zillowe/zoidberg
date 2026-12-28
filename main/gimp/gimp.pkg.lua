@@ -155,7 +155,10 @@ dependencies({
 					"zoi:@main/cfitsio:dev",
 					"zoi:@main/gdk-pixbuf2:dev",
 					"zoi:@main/gegl:dev",
-					"zoi:@main/gexiv2:dev",
+					-- meson.build refuses 0.15 and later; the Python
+					-- overrides are in the current one.
+					"zoi:@main/gexiv2",
+					"zoi:@main/gexiv2-0.14:dev",
 					"zoi:@main/ghostscript:dev",
 					"zoi:@main/gnome/gjs",
 					"zoi:@main/gnome/gtk3:dev",
@@ -220,7 +223,9 @@ dependencies({
 					"zoi:@main/cairo",
 					"zoi:@main/gdk-pixbuf2",
 					"zoi:@main/gegl",
+					-- For its Python overrides.
 					"zoi:@main/gexiv2",
+					"zoi:@main/gexiv2-0.14",
 					"zoi:@main/gnome/gtk3",
 					"zoi:@main/iso-codes",
 					"zoi:@main/libheif",
@@ -253,6 +258,7 @@ dependencies({
 					"zoi:@main/cairo:dev",
 					"zoi:@main/gdk-pixbuf2:dev",
 					"zoi:@main/gegl:dev",
+					"zoi:@main/gexiv2-0.14:dev",
 					"zoi:@main/gimp",
 					"zoi:@main/gnome/gtk3:dev",
 				},
