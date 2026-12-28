@@ -1,71 +1,49 @@
 {
-"base": "b5cec6b2f96807ee685d1d428362bd9bc86dc324",
+"base": "232af418eb2a793ed59c4976f1a44d80882ea61b",
 "build": [
 0,
-1,
-2
+1
 ],
 "fixes": [],
 "jobs": [
 {
-"commit": "ba1df5793167065e8cf6f367dda7fc96b402bc9b",
-"full": "3.2.8-1",
-"kind": "meson",
-"measured": false,
-"minutes": 25.9,
+"commit": "d891f7dee6415b1035c37eb86309f51a64035a99",
+"full": "1.42.0-1",
+"kind": "rust",
+"measured": true,
+"minutes": 13.9,
 "n": 0,
-"name": "build-linux-amd64-main-gimp",
-"recipe": "main/gimp/gimp.pkg.lua",
-"ref": "main/gimp",
-"size": "2xlarge",
-"stage": 1,
-"timeout": 180,
-"version": "3.2.8",
-"was": "main/gimp/gimp.pkg.lua"
-},
-{
-"commit": "df0472c10cea175279671f7f09dd1cd19734ee37",
-"full": "4.1.1-1",
-"kind": "qt",
-"measured": false,
-"minutes": 25.9,
-"n": 1,
-"name": "build-linux-amd64-main-gmic",
-"recipe": "main/gmic/gmic.pkg.lua",
-"ref": "main/gmic",
-"size": "2xlarge",
-"stage": 2,
-"timeout": 180,
-"version": "4.1.1",
-"was": "main/gmic/gmic.pkg.lua"
-},
-{
-"commit": "9efff8f5fc0ac993f58f79d99aaccb7cb09dbb6d",
-"full": "3.7.4.1-1",
-"kind": "kde",
-"measured": false,
-"minutes": 6.65,
-"n": 2,
-"name": "build-linux-amd64-main-kde-krita-plugin-gmic",
-"recipe": "main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua",
-"ref": "main/kde/krita-plugin-gmic",
+"name": "build-linux-amd64-core-zoi",
+"recipe": "core/zoi/zoi.pkg.lua",
+"ref": "core/zoi",
 "size": "large",
-"stage": 3,
+"stage": 1,
 "timeout": 120,
-"version": "3.7.4.1",
-"was": "main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua"
+"version": "1.42.0",
+"was": "core/zoi/zoi.pkg.lua"
+},
+{
+"commit": "2c0027a1f93f6135434bb6f2ccac99b5329ee7ba",
+"full": "2026.11-11",
+"kind": "make",
+"measured": true,
+"minutes": 2.25,
+"n": 1,
+"name": "build-linux-amd64-core-filesystem",
+"recipe": "core/filesystem/filesystem.pkg.lua",
+"ref": "core/filesystem",
+"size": "small",
+"stage": 2,
+"timeout": 120,
+"version": "2026.11",
+"was": "core/filesystem/filesystem.pkg.lua"
 }
 ],
 "needs": [
 [],
-[
-0
-],
-[
-1
-]
+[]
 ],
 "skipped": [],
-"staged": "b5cec6b2f96807ee685d1d428362bd9bc86dc324",
+"staged": "2c0027a1f93f6135434bb6f2ccac99b5329ee7ba",
 "trial": false
 }

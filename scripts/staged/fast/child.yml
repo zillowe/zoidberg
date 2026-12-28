@@ -13,34 +13,22 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-gimp:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "0"
-    PKG_FILE: "main/gimp/gimp.pkg.lua"
-    PKG_VERSION: "3.2.8"
-
-build-linux-amd64-main-gmic:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs:
-    - {job: build-linux-amd64-main-gimp, artifacts: false}
-  variables:
-    PLAN_JOB: "1"
-    PKG_FILE: "main/gmic/gmic.pkg.lua"
-    PKG_VERSION: "4.1.1"
-
-build-linux-amd64-main-kde-krita-plugin-gmic:
+build-linux-amd64-core-zoi:
   extends: .planned-build
   tags: [saas-linux-large-amd64]
   timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-gmic, artifacts: false}
+  needs: []
   variables:
-    PLAN_JOB: "2"
-    PKG_FILE: "main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua"
-    PKG_VERSION: "3.7.4.1"
+    PLAN_JOB: "0"
+    PKG_FILE: "core/zoi/zoi.pkg.lua"
+    PKG_VERSION: "1.42.0"
+
+build-linux-amd64-core-filesystem:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "1"
+    PKG_FILE: "core/filesystem/filesystem.pkg.lua"
+    PKG_VERSION: "2026.11"
