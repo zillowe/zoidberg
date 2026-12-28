@@ -1,2 +1,3 @@
-base	bf487c8ddba4cd27a4e3c4ff21825282d6854554
-job	0	build-linux-amd64-core-selinux-policy	core/selinux-policy/selinux-policy.pkg.lua	bad3c7d33fffb146452fc14bf865532ddb37c4e4	-	core/selinux-policy/selinux-policy.pkg.lua	core.selinux-policy/45.34-3/selinux-policy-45.34-3-linux-amd64.complete
+base	05c2436e1c24a071e8f73288313a28552352795f
+job	0	build-linux-amd64-main-forgejo	main/forgejo/forgejo.pkg.lua	bda1dcf0ff0cf1ebedbd1e9bcc220767fe39d0cb	-	main/forgejo/forgejo.pkg.lua	main.forgejo/17.0.5-1/forgejo-17.0.5-1-linux-amd64.complete
+job	1	build-linux-amd64-main-php	main/php/php.pkg.lua	bda1dcf0ff0cf1ebedbd1e9bcc220767fe39d0cb	0	main/php/php.pkg.lua	main.php/8.6.1-1/php-8.6.1-1-linux-amd64.complete

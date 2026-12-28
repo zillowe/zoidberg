@@ -1,31 +1,49 @@
 {
-"base": "bf487c8ddba4cd27a4e3c4ff21825282d6854554",
+"base": "05c2436e1c24a071e8f73288313a28552352795f",
 "build": [
-0
+0,
+1
 ],
 "fixes": [],
 "jobs": [
 {
-"commit": "bad3c7d33fffb146452fc14bf865532ddb37c4e4",
-"full": "45.34-3",
+"commit": "bda1dcf0ff0cf1ebedbd1e9bcc220767fe39d0cb",
+"full": "17.0.5-1",
+"kind": "other",
+"measured": false,
+"minutes": 25.9,
+"n": 0,
+"name": "build-linux-amd64-main-forgejo",
+"recipe": "main/forgejo/forgejo.pkg.lua",
+"ref": "main/forgejo",
+"size": "2xlarge",
+"stage": 1,
+"timeout": 180,
+"version": "17.0.5",
+"was": "main/forgejo/forgejo.pkg.lua"
+},
+{
+"commit": "bda1dcf0ff0cf1ebedbd1e9bcc220767fe39d0cb",
+"full": "8.6.1-1",
 "kind": "make",
 "measured": false,
-"minutes": 5.15,
-"n": 0,
-"name": "build-linux-amd64-core-selinux-policy",
-"recipe": "core/selinux-policy/selinux-policy.pkg.lua",
-"ref": "core/selinux-policy",
-"size": "large",
+"minutes": 25.9,
+"n": 1,
+"name": "build-linux-amd64-main-php",
+"recipe": "main/php/php.pkg.lua",
+"ref": "main/php",
+"size": "xlarge",
 "stage": 1,
-"timeout": 120,
-"version": "45.34",
-"was": "core/selinux-policy/selinux-policy.pkg.lua"
+"timeout": 180,
+"version": "8.6.1",
+"was": "main/php/php.pkg.lua"
 }
 ],
 "needs": [
+[],
 []
 ],
 "skipped": [],
-"staged": "bf487c8ddba4cd27a4e3c4ff21825282d6854554",
+"staged": "05c2436e1c24a071e8f73288313a28552352795f",
 "trial": false
 }

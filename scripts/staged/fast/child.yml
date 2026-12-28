@@ -13,12 +13,22 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-core-selinux-policy:
+build-linux-amd64-main-forgejo:
   extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 120m
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
   needs: []
   variables:
     PLAN_JOB: "0"
-    PKG_FILE: "core/selinux-policy/selinux-policy.pkg.lua"
-    PKG_VERSION: "45.34"
+    PKG_FILE: "main/forgejo/forgejo.pkg.lua"
+    PKG_VERSION: "17.0.5"
+
+build-linux-amd64-main-php:
+  extends: .planned-build
+  tags: [saas-linux-xlarge-amd64]
+  timeout: 180m
+  needs: []
+  variables:
+    PLAN_JOB: "1"
+    PKG_FILE: "main/php/php.pkg.lua"
+    PKG_VERSION: "8.6.1"
