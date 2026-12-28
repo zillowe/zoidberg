@@ -113,6 +113,9 @@ end
 function build()
 	once.run("built", function()
 		cmake.configure(src .. "/gmic-qt", "build", {
+			-- Its CMakeLists.txt refuses the build type None; Release is
+			-- what it takes when none is given, as on Arch Linux.
+			"-DCMAKE_BUILD_TYPE=Release",
 			"-DENABLE_SYSTEM_GMIC=ON",
 			"-DBUILD_WITH_QT6=ON",
 			"-DGMIC_QT_HOST=krita-plugin",
