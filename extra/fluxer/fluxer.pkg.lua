@@ -84,6 +84,9 @@ metadata({
 	debug = { strip = false },
 	description = "Free and open source instant messaging and VoIP app for friends, groups and communities",
 	long_description = "Messages, voice and video calls for friends, groups and communities. Fluxer is free and open source.",
+	screenshots = {
+		{ url = "https://fluxer.com/static/img/screenshots-hero-1536w.241625e55fe54228.webp", caption = "A community on a computer and on a phone" },
+	},
 	categories = { "internet" },
 	website = "https://fluxer.app",
 	git = "https://github.com/fluxerapp/fluxer",

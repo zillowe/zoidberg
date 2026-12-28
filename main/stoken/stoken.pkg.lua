@@ -28,6 +28,9 @@ metadata({
 	debug = { sub_package = true },
 	description = "RSA SecurID-compatible software token for Linux/UNIX systems",
 	long_description = "Makes the codes of RSA SecurID 128-bit tokens on this computer, instead of a hardware token, on the command line or in a window.",
+	screenshots = {
+		{ url = "https://raw.githubusercontent.com/cernekee/stoken/v0.93/misc/screenshot-0.png", caption = "The current code and the next one" },
+	},
 	categories = { "system", "utilities" },
 	website = "https://github.com/cernekee/stoken",
 	git = "https://github.com/cernekee/stoken",

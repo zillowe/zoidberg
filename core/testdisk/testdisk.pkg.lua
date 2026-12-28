@@ -13,6 +13,9 @@ metadata({
 	debug = { sub_package = true },
 	description = "Checks and undeletes partitions, plus PhotoRec, a signature based file recovery tool",
 	long_description = "TestDisk brings back lost partitions and makes disks start again. PhotoRec recovers deleted pictures, documents and other files; QPhotoRec does so in a window.",
+	screenshots = {
+		{ url = "https://www.cgsecurity.org/mw/images/QPhotoRec_Screenshot.png", caption = "QPhotoRec: choosing the disk to recover files from" },
+	},
 	categories = { "system", "utilities" },
 	website = "https://www.cgsecurity.org/wiki/TestDisk",
 	git = "https://github.com/cgsecurity/testdisk",

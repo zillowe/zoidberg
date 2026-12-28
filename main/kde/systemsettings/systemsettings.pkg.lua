@@ -39,6 +39,10 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "KDE system manager for hardware, software, and workspaces",
+	screenshots = {
+		{ url = "https://kde.org/content/plasma-desktop/systemsettings.png", caption = "Quick Settings" },
+		{ url = "https://kde.org/announcements/plasma/6/6.5.0/system_settings_app_permissions.png", caption = "What applications may do" },
+	},
 	website = "https://kde.org/plasma-desktop/",
 	git = "https://invent.kde.org/plasma/systemsettings",
 	license = "BSD-2-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.1-or-later AND LicenseRef-KDE-Accepted-GPL",

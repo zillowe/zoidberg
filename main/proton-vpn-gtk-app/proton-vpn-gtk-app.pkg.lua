@@ -36,6 +36,9 @@ metadata({
 	revision = "1",
 	description = "Proton VPN GTK app (anonymous crash reports are off by default)",
 	long_description = "Connects to Proton VPN's servers, so that sites see one of their addresses instead of this computer's. A Proton account is needed; there is a free plan.",
+	screenshots = {
+		{ url = "https://res.cloudinary.com/dbulfrlrz/images/v1776676476/wp-vpn/proton-vpn-linux-gui/proton-vpn-linux-gui.png", caption = "Connected, with the list of countries" },
+	},
 	categories = { "internet" },
 	website = "https://protonvpn.com/",
 	git = "https://github.com/ProtonVPN/proton-vpn-gtk-app",

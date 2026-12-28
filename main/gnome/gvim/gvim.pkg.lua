@@ -26,6 +26,9 @@ metadata({
 	description = "Vi Improved, a highly configurable, improved version of the vi text editor (with advanced features, such as a GUI)",
 	title = "GVim",
 	long_description = "Vim in a window of its own, with menus, a toolbar and the mouse.",
+	screenshots = {
+		{ url = "https://raw.githubusercontent.com/zdohnal/vim/3721a039c891f7985d2502b8d91ed9d12e83af5e/gvim16_9.png", caption = "The main window" },
+	},
 	categories = { "develop", "utilities" },
 	website = "https://www.vim.org",
 	license = "Vim",

@@ -29,6 +29,9 @@ metadata({
 	revision = "2",
 	debug = { sub_package = true },
 	description = "Building blocks for modern adaptive GNOME applications",
+	screenshots = {
+		{ url = "https://gitlab.gnome.org/GNOME/libadwaita/-/raw/1.10.0/demo/data/screenshots/screenshot.png", caption = "Adwaita Demo" },
+	},
 	website = "https://gnome.pages.gitlab.gnome.org/libadwaita/",
 	git = "https://gitlab.gnome.org/GNOME/libadwaita",
 	license = "LGPL-2.1-or-later",

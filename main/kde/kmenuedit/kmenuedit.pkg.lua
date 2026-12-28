@@ -33,6 +33,9 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "KDE menu editor",
+	screenshots = {
+		{ url = "https://kde.org/announcements/plasma/6/6.3.0/Menu_edit.png", caption = "Changing an entry of the menu" },
+	},
 	website = "https://kde.org/plasma-desktop/",
 	git = "https://invent.kde.org/plasma/kmenuedit",
 	license = "CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later",
