@@ -82,7 +82,7 @@ dependencies({
 					"zoi:@core/git",
 					"zoi:@core/go",
 					"zoi:@core/make",
-					"zoi:@core/nodejs",
+					"zoi:@core/nodejs:npm",
 					"zoi:@core/pam",
 					"zoi:@core/pkgconf",
 					"zoi:@core/sqlite",
