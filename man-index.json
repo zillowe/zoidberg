@@ -33439,7 +33439,7 @@
       }
     },
     "@core/selinux-policy": {
-      "version": "45.34-2",
+      "version": "45.34-3",
       "subs": {
         "devel": [],
         "main": []
