@@ -42052,6 +42052,12 @@
         "": []
       }
     },
+    "@extra/torbrowser-launcher": {
+      "version": "0.3.9-1",
+      "subs": {
+        "": []
+      }
+    },
     "@extra/unace": {
       "version": "2.5-1",
       "subs": {
@@ -52161,6 +52167,87 @@
         "poppler": []
       }
     },
+    "@main/libvirt": {
+      "version": "12.10.0-1",
+      "subs": {
+        "client": [
+          "virkeycode-atset1.7",
+          "virkeycode-atset2.7",
+          "virkeycode-atset3.7",
+          "virkeycode-linux.7",
+          "virkeycode-osx.7",
+          "virkeycode-qnum.7",
+          "virkeycode-usb.7",
+          "virkeycode-win32.7",
+          "virkeycode-xtkbd.7",
+          "virkeyname-linux.7",
+          "virkeyname-osx.7",
+          "virkeyname-win32.7",
+          "virsh.1",
+          "virt-pki-query-dn.1",
+          "virt-pki-validate.1",
+          "virt-xml-validate.1"
+        ],
+        "client-qemu": [
+          "virt-qemu-qmp-proxy.1",
+          "virt-qemu-sev-validate.1"
+        ],
+        "common": [
+          "libvirt-guests.8",
+          "virt-admin.1",
+          "virt-host-validate.1",
+          "virt-ssh-helper.8"
+        ],
+        "config-network": [],
+        "config-nwfilter": [],
+        "dev": [],
+        "docs": [],
+        "driver-interface": [
+          "virtinterfaced.8"
+        ],
+        "driver-network": [
+          "virtnetworkd.8"
+        ],
+        "driver-nodedev": [
+          "virtnodedevd.8"
+        ],
+        "driver-nwfilter": [
+          "virtnwfilterd.8"
+        ],
+        "driver-qemu": [
+          "virt-qemu-run.1",
+          "virtqemud.8"
+        ],
+        "driver-secret": [
+          "virtsecretd.8"
+        ],
+        "driver-storage": [
+          "virtstoraged.8"
+        ],
+        "libs": [],
+        "lock": [
+          "virtlockd.8"
+        ],
+        "log": [
+          "virtlogd.8"
+        ],
+        "main": [],
+        "nss": [],
+        "proxy": [
+          "virtproxyd.8"
+        ],
+        "ssh-proxy": [],
+        "storage-iscsi-direct": []
+      }
+    },
+    "@main/libvirt/glib": {
+      "version": "5.0.0-1",
+      "subs": {
+        "dev": [],
+        "docs": [],
+        "main": []
+      }
+    },
     "@main/libvisio": {
       "version": "0.1.12-1",
       "subs": {
@@ -55769,6 +55856,12 @@
         "": []
       }
     },
+    "@main/python/python-libvirt": {
+      "version": "12.10.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/python-nftables": {
       "version": "1.1.7-1",
       "subs": {
@@ -57599,6 +57692,19 @@
         "main": []
       }
     },
+    "@main/virt-manager": {
+      "version": "5.1.0-1",
+      "subs": {
+        "install": [
+          "virt-clone.1",
+          "virt-install.1",
+          "virt-xml.1"
+        ],
+        "main": [
+          "virt-manager.1"
+        ]
+      }
+    },
     "@main/virtiofsd": {
       "version": "1.15.0-1",
       "subs": {
@@ -58333,7 +58439,7 @@
       }
     },
     "@main/zen-browser": {
-      "version": "1.27b-1",
+      "version": "1.27b-2",
       "subs": {
         "": []
       }
