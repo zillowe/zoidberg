@@ -150,7 +150,8 @@ function package()
 import json, sys
 with open(sys.argv[1]) as f:
     product = json.load(f)
-del product["updateUrl"]
+# Zoi updates it. (Some of the releases have no such address already.)
+product.pop("updateUrl", None)
 with open(sys.argv[1], "w") as f:
     json.dump(product, f, indent="\t", ensure_ascii=False)
 PY
