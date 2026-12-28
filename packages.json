@@ -60907,6 +60907,75 @@
         }
       }
     },
+    "@extra/kotlin": {
+      "repo": "extra",
+      "repo_type": "official",
+      "version": "2.5.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Statically typed programming language for the JVM, JavaScript and WebAssembly",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/coreutils",
+          "zoi:@main/jdk-openjdk",
+          "zoi:@core/nodejs: running programs compiled to JavaScript or WebAssembly",
+          "zoi:@main/jdk-openjdk:jdk: annotation processing with kapt"
+        ],
+        "build": [
+          {
+            "type": "pre-compiled",
+            "packages": [
+              "zoi:@core/coreutils",
+              "zoi:@core/unzip",
+              "zoi:@main/jdk-openjdk"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0",
+      "website": "https://kotlinlang.org/",
+      "git": "https://github.com/JetBrains/kotlin",
+      "tags": [
+        "kotlin",
+        "java",
+        "compiler",
+        "language"
+      ],
+      "bins": [
+        "kapt",
+        "kotlin",
+        "kotlinc",
+        "kotlinc-js",
+        "kotlinc-jvm",
+        "kotlinc-wasm",
+        "kotlinr"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "pre-compiled"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "JetBrains and the Kotlin contributors",
+      "compat": {
+        "commands": [
+          "kotlinc"
+        ],
+        "hints": {
+          "pacman": "kotlin"
+        }
+      }
+    },
     "@extra/languagetool": {
       "repo": "extra",
       "repo_type": "official",
@@ -62817,6 +62886,102 @@
           "pacman": "virtualbox-guest-utils"
         }
       }
+    },
+    "@extra/vscodium": {
+      "repo": "extra",
+      "repo_type": "official",
+      "version": "1.143.17232",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Code editor: VS Code without Microsoft's branding, telemetry and licensing",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/alsa/lib",
+          "zoi:@core/bash",
+          "zoi:@core/dbus",
+          "zoi:@core/expat",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glib2",
+          "zoi:@core/glibc",
+          "zoi:@core/grep",
+          "zoi:@core/hicolor-icon-theme",
+          "zoi:@core/krb5",
+          "zoi:@core/libdrm",
+          "zoi:@core/libxkbcommon",
+          "zoi:@core/nspr",
+          "zoi:@core/nss",
+          "zoi:@core/systemd:libs",
+          "zoi:@core/xorg/libx11",
+          "zoi:@core/xorg/libxcb",
+          "zoi:@core/xorg/libxcomposite",
+          "zoi:@core/xorg/libxdamage",
+          "zoi:@core/xorg/libxext",
+          "zoi:@core/xorg/libxfixes",
+          "zoi:@core/xorg/libxkbfile",
+          "zoi:@core/xorg/libxrandr",
+          "zoi:@main/at-spi2-core",
+          "zoi:@main/cairo",
+          "zoi:@main/cups:libs",
+          "zoi:@main/gnome/gtk3",
+          "zoi:@main/mesa",
+          "zoi:@main/pango",
+          "zoi:@main/xdg-utils",
+          "zoi:@core/git: version control",
+          "zoi:@core/libsecret: keep secrets in the Secret Service (GNOME Keyring, KeePassXC)",
+          "zoi:@main/kde/kwallet: keep secrets in KWallet on Plasma",
+          "zoi:@main/libnotify: notifications"
+        ],
+        "build": [
+          {
+            "type": "pre-compiled",
+            "packages": [
+              "zoi:@core/coreutils",
+              "zoi:@core/python"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://vscodium.com/",
+      "git": "https://github.com/VSCodium/vscodium",
+      "title": "VSCodium",
+      "long_description": "Edits, searches, runs and debugs code in almost any language, with Git built in. VSCodium is VS Code built from its source, without Microsoft's telemetry; its extensions come from Open VSX.",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/VSCodium/vscodium.github.io/bddcfae719ea5a3edcba6d9225f3b42cee76f6a4/img/vscodium.png",
+          "caption": "Editing a C file"
+        }
+      ],
+      "categories": [
+        "develop"
+      ],
+      "tags": [
+        "editor",
+        "ide",
+        "development",
+        "electron",
+        "gui"
+      ],
+      "bins": [
+        "codium"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "pre-compiled"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The VSCodium contributors"
     },
     "@extra/yt-dlp-ejs": {
       "repo": "extra",
@@ -65792,6 +65957,66 @@
           }
         }
       }
+    },
+    "@main/bootvine": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.5.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Live tree of the systemd jobs on the boot console",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "boot-screen"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/patch",
+              "zoi:@core/rust"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/systemd"
+        ]
+      },
+      "license": "GPL-3.0-or-later",
+      "website": "https://codeberg.org/wvhulle/bootvine",
+      "git": "https://codeberg.org/wvhulle/bootvine",
+      "tags": [
+        "rust",
+        "boot",
+        "console",
+        "systemd",
+        "tui"
+      ],
+      "sub_bins": {
+        "boot-screen": [],
+        "main": [
+          "bootvine"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Willem Vanhulle"
     },
     "@main/botan": {
       "repo": "main",
@@ -96807,6 +97032,77 @@
             "pacman": "jxrlib"
           }
         }
+      }
+    },
+    "@main/kache": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.6.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Compiler cache for Rust, C, C++ and CUDA that shares outputs between worktrees",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/sqlite",
+          "zoi:@core/zstd",
+          "zoi:@core/gcc: caching C and C++ compilations",
+          "zoi:@core/rust: caching Rust compilations"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rust",
+              "zoi:@core/sqlite",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python"
+        ]
+      },
+      "license": "Apache-2.0",
+      "website": "https://kunobi.ninja/docs/kache",
+      "git": "https://github.com/kunobi-ninja/kache",
+      "tags": [
+        "rust",
+        "cpp",
+        "cli",
+        "compiler",
+        "cache",
+        "development"
+      ],
+      "bins": [
+        "kache",
+        "kache-cl",
+        "kache-clang-cl",
+        "kache-engine"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Kunobi and the kache contributors",
+      "compat": {
+        "commands": [
+          "kache"
+        ]
       }
     },
     "@main/kde/accounts-qml-module": {
@@ -139988,6 +140284,107 @@
         }
       }
     },
+    "@main/libresprite": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Animated sprite editor and pixel art tool",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/coreutils",
+          "zoi:@core/curl",
+          "zoi:@core/freetype2",
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/giflib",
+          "zoi:@core/glibc",
+          "zoi:@core/hicolor-icon-theme",
+          "zoi:@core/libarchive",
+          "zoi:@core/libjpeg-turbo",
+          "zoi:@core/libpng",
+          "zoi:@core/libwebp",
+          "zoi:@core/pixman",
+          "zoi:@core/sdl2-compat",
+          "zoi:@core/sdl2_image",
+          "zoi:@core/xorg/libx11",
+          "zoi:@core/xorg/libxi",
+          "zoi:@core/zlib",
+          "zoi:@main/tinyxml2"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/curl",
+              "zoi:@core/freetype2",
+              "zoi:@core/gcc",
+              "zoi:@core/giflib:dev",
+              "zoi:@core/libarchive",
+              "zoi:@core/libjpeg-turbo",
+              "zoi:@core/libpng",
+              "zoi:@core/libwebp:dev",
+              "zoi:@core/ninja",
+              "zoi:@core/pixman:dev",
+              "zoi:@core/pkgconf",
+              "zoi:@core/sdl2-compat:dev",
+              "zoi:@core/sdl2_image:dev",
+              "zoi:@core/xorg/libx11:dev",
+              "zoi:@core/xorg/libxcursor:dev",
+              "zoi:@core/xorg/libxext:dev",
+              "zoi:@core/xorg/libxi:dev",
+              "zoi:@core/zlib",
+              "zoi:@main/tinyxml2:dev"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python"
+        ]
+      },
+      "license": "GPL-2.0-only AND MIT AND BSD-3-Clause AND Unlicense AND OFL-1.1",
+      "website": "https://libresprite.github.io/",
+      "git": "https://github.com/LibreSprite/LibreSprite",
+      "tags": [
+        "cpp",
+        "gui",
+        "graphics",
+        "pixel-art",
+        "animation",
+        "games"
+      ],
+      "bins": [
+        "libresprite",
+        "libresprite-thumbnailer"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "David Capello and the LibreSprite contributors",
+      "compat": {
+        "commands": [
+          "libresprite"
+        ],
+        "hints": {
+          "dnf": "libresprite",
+          "pacman": "libresprite"
+        }
+      }
+    },
     "@main/libreswan": {
       "repo": "main",
       "repo_type": "official",
@@ -147823,6 +148220,93 @@
         }
       }
     },
+    "@main/nvchecker": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.22",
+      "epoch": 0,
+      "revision": "1",
+      "description": "New version checker for software releases",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python",
+          "zoi:@core/python/platformdirs",
+          "zoi:@main/python/pycurl",
+          "zoi:@main/python/structlog",
+          "zoi:@main/python/tornado",
+          "zoi:@core/git: the git source",
+          "zoi:@core/python/lxml: the htmlparser and rpmrepo sources",
+          "zoi:@core/python/packaging: the pypi source",
+          "zoi:@main/libnotify: desktop notifications (nvchecker-notify)",
+          "zoi:@main/python/aiohttp: another HTTP client",
+          "zoi:@main/python/jq: the jq source",
+          "zoi:@main/python/pygobject: desktop notifications (nvchecker-notify)"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/make",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/docutils",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/platformdirs",
+              "zoi:@core/python/pygments",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@main/python/pycurl",
+              "zoi:@main/python/structlog",
+              "zoi:@main/python/tornado"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/packaging",
+          "zoi:@core/python/pytest",
+          "zoi:@core/python/pytest-asyncio"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://nvchecker.readthedocs.io/",
+      "git": "https://github.com/lilydjwg/nvchecker",
+      "tags": [
+        "python",
+        "cli",
+        "packaging",
+        "development"
+      ],
+      "bins": [
+        "nvchecker",
+        "nvchecker-notify",
+        "nvcmp",
+        "nvtake"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "lilydjwg and the nvchecker contributors",
+      "compat": {
+        "commands": [
+          "nvchecker"
+        ],
+        "hints": {
+          "apt": "nvchecker",
+          "pacman": "nvchecker"
+        }
+      }
+    },
     "@main/nvidia-settings": {
       "repo": "main",
       "repo_type": "official",
@@ -152128,6 +152612,161 @@
         }
       }
     },
+    "@main/php": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "8.6.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "General-purpose scripting language that is especially suited to web development",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev",
+        "cgi",
+        "apache",
+        "fpm",
+        "embed",
+        "phpdbg",
+        "dblib",
+        "enchant",
+        "gd",
+        "odbc",
+        "pgsql",
+        "snmp",
+        "sodium",
+        "sqlite",
+        "tidy",
+        "xsl"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/acl:dev",
+              "zoi:@core/autoconf",
+              "zoi:@core/bzip2",
+              "zoi:@core/curl",
+              "zoi:@core/cyrus-sasl",
+              "zoi:@core/gcc",
+              "zoi:@core/gd",
+              "zoi:@core/gdbm",
+              "zoi:@core/gmp",
+              "zoi:@core/icu",
+              "zoi:@core/libffi",
+              "zoi:@core/libsodium",
+              "zoi:@core/libxml2",
+              "zoi:@core/libxslt",
+              "zoi:@core/m4",
+              "zoi:@core/make",
+              "zoi:@core/oniguruma",
+              "zoi:@core/openldap",
+              "zoi:@core/openssl",
+              "zoi:@core/pcre2",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/postgresql",
+              "zoi:@core/readline",
+              "zoi:@core/sed",
+              "zoi:@core/sqlite",
+              "zoi:@core/systemd",
+              "zoi:@core/unixodbc",
+              "zoi:@core/zlib",
+              "zoi:@main/apache:dev",
+              "zoi:@main/argon2:dev",
+              "zoi:@main/enchant:dev",
+              "zoi:@main/freetds:dev",
+              "zoi:@main/libzip:dev",
+              "zoi:@main/net-snmp:dev",
+              "zoi:@main/tidy:dev"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/procps-ng"
+        ]
+      },
+      "license": "BSD-3-Clause AND BSD-2-Clause AND MIT AND Apache-1.0 AND Apache-2.0 AND NCSA AND BSL-1.0 AND PostgreSQL AND LGPL-2.1-only AND OLDAP-2.8 AND LGPL-2.1-or-later",
+      "website": "https://www.php.net/",
+      "git": "https://github.com/php/php-src",
+      "tags": [
+        "c",
+        "php",
+        "interpreter",
+        "language",
+        "web"
+      ],
+      "sub_bins": {
+        "apache": [],
+        "cgi": [
+          "php-cgi"
+        ],
+        "dblib": [],
+        "dev": [
+          "php-config",
+          "phpize"
+        ],
+        "embed": [],
+        "enchant": [],
+        "fpm": [
+          "php-fpm"
+        ],
+        "gd": [],
+        "main": [
+          "php",
+          "phar"
+        ],
+        "odbc": [],
+        "pgsql": [],
+        "phpdbg": [
+          "phpdbg"
+        ],
+        "snmp": [],
+        "sodium": [],
+        "sqlite": [],
+        "tidy": [],
+        "xsl": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The PHP Group",
+      "sub_compat": {
+        "fpm": {
+          "commands": [
+            "php-fpm"
+          ],
+          "hints": {
+            "apt": "php-fpm",
+            "dnf": "php-fpm",
+            "pacman": "php-fpm"
+          }
+        },
+        "main": {
+          "commands": [
+            "php"
+          ],
+          "hints": {
+            "apt": "php-cli",
+            "dnf": "php-cli",
+            "pacman": "php"
+          }
+        }
+      }
+    },
     "@main/pinfo": {
       "repo": "main",
       "repo_type": "official",
@@ -153481,6 +154120,74 @@
             "dnf": "pps-tools",
             "pacman": "pps-tools"
           }
+        }
+      }
+    },
+    "@main/prek": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.6.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Fast Git hook manager written in Rust, compatible with pre-commit",
+      "scope": "system",
+      "scopes": [
+        "system",
+        "user",
+        "project"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/git",
+          "zoi:@core/glibc",
+          "zoi:@main/uv: installing Python hooks (without it, prek downloads its own copy)"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/rust"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/git"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://prek.j178.dev/",
+      "git": "https://github.com/j178/prek",
+      "tags": [
+        "rust",
+        "cli",
+        "git",
+        "hooks",
+        "development"
+      ],
+      "bins": [
+        "prek"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "j178 and the prek contributors",
+      "compat": {
+        "commands": [
+          "prek"
+        ],
+        "hints": {
+          "pacman": "prek"
         }
       }
     },
@@ -156369,6 +157076,71 @@
         }
       }
     },
+    "@main/python/jq": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "1.13.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python bindings for the jq JSON processor",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/oniguruma",
+          "zoi:@core/python",
+          "zoi:@main/jq"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/oniguruma",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/cython",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel",
+              "zoi:@main/jq"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python/pytest"
+        ]
+      },
+      "license": "BSD-2-Clause",
+      "website": "https://github.com/mwilliamson/jq.py",
+      "git": "https://github.com/mwilliamson/jq.py",
+      "tags": [
+        "python",
+        "library",
+        "json"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Michael Williamson",
+      "compat": {
+        "hints": {
+          "apt": "python3-jq",
+          "dnf": "python3-jq",
+          "pacman": "python-jq"
+        }
+      }
+    },
     "@main/python/justbases": {
       "repo": "main/python",
       "repo_type": "official",
@@ -158286,6 +159058,69 @@
           "apt": "python3-cups",
           "dnf": "python3-cups",
           "pacman": "python-pycups"
+        }
+      }
+    },
+    "@main/python/pycurl": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "7.49.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Python interface to libcurl",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/curl",
+          "zoi:@core/glibc",
+          "zoi:@core/openssl",
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/openssl",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-only OR MIT",
+      "website": "https://pycurl.github.io/",
+      "git": "https://github.com/pycurl/pycurl",
+      "tags": [
+        "python",
+        "library",
+        "http",
+        "curl"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Kjetil Jacobsen, Markus F.X.J. Oberhumer and Oleg Pudeyev",
+      "compat": {
+        "hints": {
+          "apt": "python3-pycurl",
+          "dnf": "python3-pycurl",
+          "pacman": "python-pycurl"
         }
       }
     },
@@ -168991,6 +169826,82 @@
           "apt": "thermald",
           "dnf": "thermald",
           "pacman": "thermald"
+        }
+      }
+    },
+    "@main/tidy": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "5.8.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Checks, corrects and pretty-prints HTML and XML",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/libxslt",
+              "zoi:@core/ninja"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/pkgconf"
+        ]
+      },
+      "license": "HTMLTIDY",
+      "website": "https://www.html-tidy.org/",
+      "git": "https://github.com/htacg/tidy-html5",
+      "tags": [
+        "c",
+        "cli",
+        "library",
+        "html",
+        "xml"
+      ],
+      "sub_bins": {
+        "dev": [],
+        "main": [
+          "tidy"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The HTML Tidy Advocacy Community Group",
+      "sub_compat": {
+        "main": {
+          "libs": [
+            "libtidy.so.58"
+          ],
+          "commands": [
+            "tidy"
+          ],
+          "hints": {
+            "apt": "tidy",
+            "dnf": "tidy",
+            "pacman": "tidy"
+          }
         }
       }
     },

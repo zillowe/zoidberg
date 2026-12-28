@@ -41712,7 +41712,7 @@
       }
     },
     "@core/zoi": {
-      "version": "1.41.0-2",
+      "version": "1.42.0-1",
       "subs": {
         "distro-check": [
           "distro-check.1"
@@ -57324,6 +57324,15 @@
         "": [
           "thermal-conf.xml.5",
           "thermald.8"
+        ]
+      }
+    },
+    "@main/tidy": {
+      "version": "5.8.0-1",
+      "subs": {
+        "dev": [],
+        "main": [
+          "tidy.1"
         ]
       }
     },
