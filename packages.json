@@ -65499,6 +65499,66 @@
       "maintainer": "Zillowe Foundation",
       "author": "David Peter and the bat contributors"
     },
+    "@main/bcg729": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.1.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Encoder and decoder of the ITU G.729 Annex A/B speech codec",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/ninja"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/gcc"
+        ]
+      },
+      "license": "GPL-3.0-or-later",
+      "website": "https://linphone.org/",
+      "git": "https://github.com/BelledonneCommunications/bcg729",
+      "tags": [
+        "c",
+        "library",
+        "audio",
+        "codec"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Belledonne Communications SARL",
+      "compat": {
+        "libs": [
+          "libbcg729.so.0"
+        ],
+        "hints": {
+          "apt": "libbcg729-0",
+          "dnf": "bcg729",
+          "pacman": "bcg729"
+        }
+      }
+    },
     "@main/black-hole-solver": {
       "repo": "main",
       "repo_type": "official",
@@ -66142,6 +66202,74 @@
           "apt": "cabal-install",
           "dnf": "cabal-install",
           "pacman": "cabal-install"
+        }
+      }
+    },
+    "@main/caddy": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.11.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Web server with automatic HTTPS",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/ca-certificates",
+          "zoi:@core/coreutils",
+          "zoi:@core/glibc",
+          "zoi:@main/mailcap"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/ca-certificates",
+              "zoi:@core/gcc",
+              "zoi:@core/go",
+              "zoi:@core/patch"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/curl"
+        ]
+      },
+      "license": "Apache-2.0",
+      "website": "https://caddyserver.com/",
+      "git": "https://github.com/caddyserver/caddy",
+      "tags": [
+        "go",
+        "http",
+        "server",
+        "daemon",
+        "proxy"
+      ],
+      "bins": [
+        "caddy"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Matthew Holt and the Caddy authors",
+      "compat": {
+        "commands": [
+          "caddy"
+        ],
+        "hints": {
+          "apt": "caddy",
+          "dnf": "caddy",
+          "pacman": "caddy"
         }
       }
     },
@@ -68980,6 +69108,79 @@
         }
       }
     },
+    "@main/containerd": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.4.4",
+      "epoch": 0,
+      "revision": "1",
+      "description": "An open and reliable container runtime",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/kmod",
+          "zoi:@main/runc",
+          "zoi:@core/btrfs-progs: the btrfs snapshotter",
+          "zoi:@main/criu: container checkpoint and restore"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash",
+              "zoi:@core/btrfs-progs",
+              "zoi:@core/gcc",
+              "zoi:@core/go",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@main/go-md2man"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND MPL-2.0",
+      "website": "https://containerd.io/",
+      "git": "https://github.com/containerd/containerd",
+      "tags": [
+        "go",
+        "containers",
+        "daemon",
+        "oci"
+      ],
+      "bins": [
+        "containerd",
+        "containerd-shim-runc-v2",
+        "containerd-stress",
+        "ctr"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The containerd authors",
+      "compat": {
+        "commands": [
+          "containerd",
+          "ctr"
+        ],
+        "hints": {
+          "apt": "containerd",
+          "dnf": "containerd",
+          "pacman": "containerd"
+        }
+      }
+    },
     "@main/containers-common": {
       "repo": "main",
       "repo_type": "official",
@@ -69466,6 +69667,148 @@
           "apt": "cron",
           "dnf": "cronie",
           "pacman": "cronie"
+        }
+      }
+    },
+    "@main/crowdsec": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.8.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Finds attacks in logs and shares who attacks",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/ca-certificates",
+          "zoi:@core/coreutils",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/sqlite",
+          "zoi:@core/systemd",
+          "zoi:@main/re2",
+          "zoi:@main/crowdsec-firewall-bouncer: blocks banned addresses in the firewall"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash",
+              "zoi:@core/ca-certificates",
+              "zoi:@core/gcc",
+              "zoi:@core/go",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/sqlite",
+              "zoi:@main/re2:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MPL-2.0",
+      "website": "https://www.crowdsec.net/",
+      "git": "https://github.com/crowdsecurity/crowdsec",
+      "tags": [
+        "go",
+        "security",
+        "daemon",
+        "networking",
+        "firewall"
+      ],
+      "bins": [
+        "crowdsec",
+        "cscli"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "CrowdSec",
+      "compat": {
+        "commands": [
+          "crowdsec",
+          "cscli"
+        ],
+        "hints": {
+          "apt": "crowdsec",
+          "dnf": "crowdsec"
+        }
+      }
+    },
+    "@main/crowdsec-firewall-bouncer": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.0.38",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Blocks the addresses CrowdSec has banned, with nftables",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/ca-certificates",
+          "zoi:@core/coreutils",
+          "zoi:@core/glibc",
+          "zoi:@core/grep",
+          "zoi:@core/nftables: looking at the blocked addresses",
+          "zoi:@main/crowdsec: finding attackers on this system"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/ca-certificates",
+              "zoi:@core/gcc",
+              "zoi:@core/go"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause",
+      "website": "https://docs.crowdsec.net/u/bouncers/firewall",
+      "git": "https://github.com/crowdsecurity/cs-firewall-bouncer",
+      "tags": [
+        "go",
+        "security",
+        "daemon",
+        "networking",
+        "firewall"
+      ],
+      "bins": [
+        "crowdsec-firewall-bouncer"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "CrowdSec",
+      "compat": {
+        "commands": [
+          "crowdsec-firewall-bouncer"
+        ],
+        "hints": {
+          "apt": "crowdsec-firewall-bouncer"
         }
       }
     },
@@ -70771,6 +71114,214 @@
           "apt": "libdlpack-dev",
           "dnf": "dlpack-devel",
           "pacman": "dlpack"
+        }
+      }
+    },
+    "@main/docker": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "29.10.2",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Pack, ship and run any application as a lightweight container",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "cli"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash",
+              "zoi:@core/btrfs-progs",
+              "zoi:@core/gcc",
+              "zoi:@core/go",
+              "zoi:@core/libseccomp",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/systemd",
+              "zoi:@main/go-md2man"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND MPL-2.0 AND (Apache-2.0 OR GPL-2.0-or-later)",
+      "website": "https://www.docker.com/",
+      "git": "https://github.com/moby/moby",
+      "tags": [
+        "go",
+        "containers",
+        "daemon",
+        "cli"
+      ],
+      "sub_bins": {
+        "cli": [
+          "docker"
+        ],
+        "main": [
+          "dockerd",
+          "docker-init",
+          "docker-proxy"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Docker, Inc. and the Moby contributors",
+      "sub_compat": {
+        "cli": {
+          "commands": [
+            "docker"
+          ],
+          "hints": {
+            "apt": "docker-cli",
+            "dnf": "docker-cli",
+            "pacman": "docker"
+          }
+        },
+        "main": {
+          "commands": [
+            "dockerd"
+          ],
+          "hints": {
+            "apt": "docker.io",
+            "dnf": "moby-engine",
+            "pacman": "docker"
+          }
+        }
+      }
+    },
+    "@main/docker-buildx": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.39.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Docker CLI plugin for building images with BuildKit",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/git: building from Git repositories",
+          "zoi:@main/docker:cli: the docker command this extends"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/go"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND MIT-0 AND MPL-2.0 AND Unicode-DFS-2016",
+      "website": "https://docs.docker.com/build/",
+      "git": "https://github.com/docker/buildx",
+      "tags": [
+        "go",
+        "containers",
+        "cli"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Docker, Inc. and the buildx contributors",
+      "compat": {
+        "hints": {
+          "apt": "docker-buildx",
+          "dnf": "docker-buildx",
+          "pacman": "docker-buildx"
+        }
+      }
+    },
+    "@main/docker-compose": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "5.8.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Define and run multi-container applications with Docker",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@main/docker:cli: docker compose",
+          "zoi:@main/docker-buildx: building images",
+          "zoi:@main/podman: podman compose"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/ca-certificates",
+              "zoi:@core/gcc",
+              "zoi:@core/go",
+              "zoi:@core/patch"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND MIT AND MPL-2.0",
+      "website": "https://docs.docker.com/compose/",
+      "git": "https://github.com/docker/compose",
+      "tags": [
+        "go",
+        "containers",
+        "cli"
+      ],
+      "bins": [
+        "docker-compose"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Docker, Inc. and the Compose contributors",
+      "compat": {
+        "commands": [
+          "docker-compose"
+        ],
+        "hints": {
+          "apt": "docker-compose",
+          "dnf": "docker-compose",
+          "pacman": "docker-compose"
         }
       }
     },
@@ -75310,6 +75861,84 @@
           "apt": "foomatic-db-engine",
           "dnf": "foomatic",
           "pacman": "foomatic-db-engine"
+        }
+      }
+    },
+    "@main/forgejo": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "17.0.5",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Self-hosted lightweight software forge",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/ca-certificates",
+          "zoi:@core/git",
+          "zoi:@core/glibc",
+          "zoi:@core/pam",
+          "zoi:@core/sqlite",
+          "zoi:@core/gnupg: signing merges",
+          "zoi:@core/openssh: Git over SSH",
+          "zoi:@main/git-lfs: large files",
+          "zoi:@main/mariadb: MariaDB as the database",
+          "zoi:@core/postgresql: PostgreSQL as the database"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash",
+              "zoi:@core/ca-certificates",
+              "zoi:@core/gcc",
+              "zoi:@core/git",
+              "zoi:@core/go",
+              "zoi:@core/make",
+              "zoi:@core/nodejs",
+              "zoi:@core/pam",
+              "zoi:@core/pkgconf",
+              "zoi:@core/sqlite"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-or-later AND MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MPL-2.0",
+      "website": "https://forgejo.org/",
+      "git": "https://codeberg.org/forgejo/forgejo",
+      "tags": [
+        "go",
+        "git",
+        "server",
+        "daemon",
+        "web"
+      ],
+      "bins": [
+        "forgejo"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Forgejo contributors",
+      "compat": {
+        "commands": [
+          "forgejo"
+        ],
+        "hints": {
+          "dnf": "forgejo",
+          "pacman": "forgejo"
         }
       }
     },
@@ -92347,6 +92976,71 @@
             "dnf": "gutenprint-cups",
             "pacman": "gutenprint"
           }
+        }
+      }
+    },
+    "@main/hfsplus-tools": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "540.1.linux3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Tools to create and check Apple HFS+ file systems",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/openssl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/linux/api-headers",
+              "zoi:@core/make",
+              "zoi:@core/openssl",
+              "zoi:@core/patch"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "APSL-2.0",
+      "website": "https://src.fedoraproject.org/rpms/hfsplus-tools",
+      "tags": [
+        "c",
+        "filesystem",
+        "macos",
+        "cli"
+      ],
+      "bins": [
+        "fsck.hfs",
+        "fsck.hfsplus",
+        "mkfs.hfsplus"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Apple Inc.",
+      "compat": {
+        "commands": [
+          "fsck.hfsplus",
+          "mkfs.hfsplus"
+        ],
+        "hints": {
+          "apt": "hfsprogs",
+          "dnf": "hfsplus-tools"
         }
       }
     },
@@ -130893,6 +131587,65 @@
         }
       }
     },
+    "@main/libestr": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.1.11",
+      "epoch": 0,
+      "revision": "1",
+      "description": "String handling library used by rsyslog",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/gcc",
+              "zoi:@core/libtool",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later",
+      "website": "https://libestr.adiscon.com/",
+      "git": "https://github.com/rsyslog/libestr",
+      "tags": [
+        "c",
+        "library",
+        "logging"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Rainer Gerhards, Adiscon GmbH",
+      "compat": {
+        "libs": [
+          "libestr.so.0"
+        ],
+        "hints": {
+          "apt": "libestr0",
+          "dnf": "libestr"
+        }
+      }
+    },
     "@main/libetebase": {
       "repo": "main",
       "repo_type": "official",
@@ -131388,6 +132141,63 @@
             "dnf": "libfakekey",
             "pacman": "libfakekey"
           }
+        }
+      }
+    },
+    "@main/libfastjson": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.2609.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Fast JSON library used by rsyslog",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/rsyslog/libfastjson",
+      "git": "https://github.com/rsyslog/libfastjson",
+      "tags": [
+        "c",
+        "library",
+        "json",
+        "logging"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Rainer Gerhards and the json-c authors",
+      "compat": {
+        "libs": [
+          "libfastjson.so.4"
+        ],
+        "hints": {
+          "apt": "libfastjson4",
+          "dnf": "libfastjson"
         }
       }
     },
@@ -133898,6 +134708,71 @@
             "dnf": "libldac",
             "pacman": "libldac"
           }
+        }
+      }
+    },
+    "@main/liblognorm": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.1.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Library that turns log lines into fields",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/pcre2",
+          "zoi:@main/libestr",
+          "zoi:@main/libfastjson"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pcre2",
+              "zoi:@core/pkgconf",
+              "zoi:@main/libestr",
+              "zoi:@main/libfastjson"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.1-or-later AND Apache-2.0",
+      "website": "https://www.liblognorm.com/",
+      "git": "https://github.com/rsyslog/liblognorm",
+      "tags": [
+        "c",
+        "library",
+        "logging"
+      ],
+      "bins": [
+        "lognormalizer"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Rainer Gerhards, Adiscon GmbH",
+      "compat": {
+        "libs": [
+          "liblognorm.so.5"
+        ],
+        "hints": {
+          "apt": "liblognorm5",
+          "dnf": "liblognorm"
         }
       }
     },
@@ -136577,6 +137452,66 @@
         }
       }
     },
+    "@main/libpathrs": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.2.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Safe path resolution library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/rust"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/make",
+          "zoi:@core/pkgconf"
+        ]
+      },
+      "license": "MPL-2.0 OR LGPL-3.0-or-later",
+      "website": "https://github.com/cyphar/libpathrs",
+      "git": "https://github.com/cyphar/libpathrs",
+      "tags": [
+        "rust",
+        "library",
+        "security",
+        "containers"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Aleksa Sarai and SUSE LLC",
+      "compat": {
+        "libs": [
+          "libpathrs.so.0"
+        ],
+        "hints": {
+          "dnf": "libpathrs",
+          "pacman": "libpathrs"
+        }
+      }
+    },
     "@main/libphonenumber": {
       "repo": "main",
       "repo_type": "official",
@@ -137495,6 +138430,69 @@
             "dnf": "LibRaw-samples",
             "pacman": "libraw"
           }
+        }
+      }
+    },
+    "@main/librelp": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.0.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Reliable Event Logging Protocol library",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/gnutls",
+          "zoi:@core/openssl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/gnutls",
+              "zoi:@core/make",
+              "zoi:@core/openssl",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python"
+        ]
+      },
+      "license": "Apache-2.0",
+      "website": "https://www.rsyslog.com/librelp/",
+      "git": "https://github.com/rsyslog/librelp",
+      "tags": [
+        "c",
+        "library",
+        "logging",
+        "networking"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Rainer Gerhards, Adiscon GmbH",
+      "compat": {
+        "libs": [
+          "librelp.so.0"
+        ],
+        "hints": {
+          "apt": "librelp0",
+          "dnf": "librelp"
         }
       }
     },
@@ -143211,6 +144209,75 @@
         }
       }
     },
+    "@main/lynis": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.1.7",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Security auditing tool for Unix systems",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/coreutils",
+          "zoi:@core/findutils",
+          "zoi:@core/gawk",
+          "zoi:@core/grep",
+          "zoi:@core/procps-ng",
+          "zoi:@core/sed",
+          "zoi:@core/bind: tests of name servers",
+          "zoi:@core/iproute2: tests of the network",
+          "zoi:@core/nftables: tests of the firewall"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash",
+              "zoi:@core/patch"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-only",
+      "website": "https://cisofy.com/lynis/",
+      "git": "https://github.com/CISOfy/lynis",
+      "tags": [
+        "shell",
+        "security",
+        "audit",
+        "cli"
+      ],
+      "bins": [
+        "lynis"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Michael Boelen, CISOfy",
+      "compat": {
+        "commands": [
+          "lynis"
+        ],
+        "hints": {
+          "apt": "lynis",
+          "dnf": "lynis",
+          "pacman": "lynis"
+        }
+      }
+    },
     "@main/lzop": {
       "repo": "main",
       "repo_type": "official",
@@ -146393,6 +147460,91 @@
         }
       }
     },
+    "@main/nginx": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.30.9",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Lightweight HTTP server and reverse proxy",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "stream",
+        "mail",
+        "image-filter",
+        "xslt"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/gd",
+              "zoi:@core/libxcrypt",
+              "zoi:@core/libxml2",
+              "zoi:@core/libxslt",
+              "zoi:@core/make",
+              "zoi:@core/openssl",
+              "zoi:@core/pcre2",
+              "zoi:@core/pkgconf",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/curl"
+        ]
+      },
+      "license": "BSD-2-Clause",
+      "website": "https://nginx.org/",
+      "git": "https://github.com/nginx/nginx",
+      "tags": [
+        "c",
+        "http",
+        "server",
+        "daemon",
+        "proxy"
+      ],
+      "sub_bins": {
+        "image-filter": [],
+        "mail": [],
+        "main": [
+          "nginx"
+        ],
+        "stream": [],
+        "xslt": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Igor Sysoev, Nginx, Inc. and the nginx contributors",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "nginx"
+          ],
+          "hints": {
+            "apt": "nginx",
+            "dnf": "nginx",
+            "pacman": "nginx"
+          }
+        }
+      }
+    },
     "@main/nss-mdns": {
       "repo": "main",
       "repo_type": "official",
@@ -149420,6 +150572,77 @@
         "hints": {
           "apt": "pacrunner",
           "pacman": "pacrunner"
+        }
+      }
+    },
+    "@main/pam-u2f": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.4.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "PAM module for authentication with U2F and FIDO2 security keys",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libfido2",
+          "zoi:@core/openssl",
+          "zoi:@core/pam"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/asciidoc",
+              "zoi:@core/cmake",
+              "zoi:@core/docbook/xml",
+              "zoi:@core/gcc",
+              "zoi:@core/libfido2",
+              "zoi:@core/ninja",
+              "zoi:@core/openssl",
+              "zoi:@core/pam",
+              "zoi:@core/pkgconf"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-2-Clause",
+      "website": "https://developers.yubico.com/pam-u2f/",
+      "git": "https://github.com/Yubico/pam-u2f",
+      "tags": [
+        "c",
+        "pam",
+        "fido2",
+        "security",
+        "authentication"
+      ],
+      "bins": [
+        "pamu2fcfg"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Yubico AB",
+      "compat": {
+        "commands": [
+          "pamu2fcfg"
+        ],
+        "hints": {
+          "apt": "libpam-u2f",
+          "dnf": "pam-u2f",
+          "pacman": "pam-u2f"
         }
       }
     },
@@ -161878,6 +163101,108 @@
         }
       }
     },
+    "@main/rsyslog": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "8.2612.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "System log daemon with filters, databases and forwarding",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "gnutls",
+        "gssapi",
+        "http",
+        "mysql",
+        "normalize",
+        "pgsql",
+        "relp",
+        "snmp"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/gnutls",
+              "zoi:@core/krb5",
+              "zoi:@core/libcap-ng",
+              "zoi:@core/libyaml",
+              "zoi:@core/linux/api-headers",
+              "zoi:@core/make",
+              "zoi:@core/mariadb-connector-c",
+              "zoi:@core/openssl",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/postgresql:libs",
+              "zoi:@core/systemd",
+              "zoi:@core/util-linux:libs",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd",
+              "zoi:@main/libestr",
+              "zoi:@main/libfastjson",
+              "zoi:@main/liblognorm",
+              "zoi:@main/librelp",
+              "zoi:@main/net-snmp:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0 AND BSD-3-Clause AND GPL-3.0-or-later AND LGPL-3.0-or-later",
+      "website": "https://www.rsyslog.com/",
+      "git": "https://github.com/rsyslog/rsyslog",
+      "tags": [
+        "c",
+        "daemon",
+        "logging",
+        "networking"
+      ],
+      "sub_bins": {
+        "gnutls": [],
+        "gssapi": [],
+        "http": [],
+        "main": [
+          "rscryutil",
+          "rsyslogd"
+        ],
+        "mysql": [],
+        "normalize": [],
+        "pgsql": [],
+        "relp": [],
+        "snmp": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Rainer Gerhards, Adiscon GmbH",
+      "sub_compat": {
+        "main": {
+          "commands": [
+            "rsyslogd"
+          ],
+          "hints": {
+            "apt": "rsyslog",
+            "dnf": "rsyslog"
+          }
+        }
+      }
+    },
     "@main/rtaudio": {
       "repo": "main",
       "repo_type": "official",
@@ -162245,6 +163570,75 @@
         "hints": {
           "apt": "debianutils",
           "pacman": "run-parts"
+        }
+      }
+    },
+    "@main/runc": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.6.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "CLI tool for running containers according to the OCI specification",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/libseccomp",
+          "zoi:@main/libpathrs",
+          "zoi:@main/criu: container checkpoint and restore"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bash",
+              "zoi:@core/gcc",
+              "zoi:@core/go",
+              "zoi:@core/libseccomp",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@main/go-md2man",
+              "zoi:@main/libpathrs"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND MIT AND MPL-2.0",
+      "website": "https://github.com/opencontainers/runc",
+      "git": "https://github.com/opencontainers/runc",
+      "tags": [
+        "go",
+        "containers",
+        "oci",
+        "runtime"
+      ],
+      "bins": [
+        "runc"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Open Containers Initiative",
+      "compat": {
+        "commands": [
+          "runc"
+        ],
+        "hints": {
+          "apt": "runc",
+          "dnf": "runc",
+          "pacman": "runc"
         }
       }
     },
@@ -167670,6 +169064,66 @@
         }
       }
     },
+    "@main/tini": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.19.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Tiny but valid init for containers",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/ninja"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/krallin/tini",
+      "git": "https://github.com/krallin/tini",
+      "tags": [
+        "c",
+        "containers",
+        "init"
+      ],
+      "bins": [
+        "tini",
+        "tini-static"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Thomas Orozco",
+      "compat": {
+        "commands": [
+          "tini"
+        ],
+        "hints": {
+          "apt": "tini",
+          "dnf": "tini tini-static"
+        }
+      }
+    },
     "@main/tinyxml2": {
       "repo": "main",
       "repo_type": "official",
@@ -167871,6 +169325,91 @@
           "apt": "podman-toolbox",
           "dnf": "toolbox",
           "pacman": "toolbox"
+        }
+      }
+    },
+    "@main/tor": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.4.9.18",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Anonymizing overlay network",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc",
+          "zoi:@core/libcap",
+          "zoi:@core/libevent",
+          "zoi:@core/libseccomp",
+          "zoi:@core/openssl",
+          "zoi:@core/systemd:libs",
+          "zoi:@core/xz",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/libcap",
+              "zoi:@core/libevent",
+              "zoi:@core/libseccomp",
+              "zoi:@core/make",
+              "zoi:@core/openssl",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/systemd",
+              "zoi:@core/xz",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause AND LGPL-3.0-only AND MIT",
+      "website": "https://www.torproject.org/",
+      "git": "https://gitlab.torproject.org/tpo/core/tor",
+      "tags": [
+        "c",
+        "networking",
+        "privacy",
+        "daemon",
+        "proxy"
+      ],
+      "bins": [
+        "tor",
+        "tor-gencert",
+        "tor-print-ed-signing-cert",
+        "tor-resolve",
+        "torify"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The Tor Project, Inc.",
+      "compat": {
+        "commands": [
+          "tor"
+        ],
+        "hints": {
+          "apt": "tor",
+          "dnf": "tor",
+          "pacman": "tor"
         }
       }
     },
@@ -171171,6 +172710,115 @@
         }
       }
     },
+    "@main/vvdec": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "3.3.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Decoder for H.266 (VVC) video",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/ninja"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "BSD-3-Clause-Clear AND MIT",
+      "website": "https://github.com/fraunhoferhhi/vvdec",
+      "git": "https://github.com/fraunhoferhhi/vvdec",
+      "tags": [
+        "c++",
+        "video",
+        "codec",
+        "library",
+        "cli"
+      ],
+      "bins": [
+        "vvdecapp"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Fraunhofer HHI and the VVdeC authors"
+    },
+    "@main/vvenc": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.14.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Encoder for H.266 (VVC) video",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/ninja",
+              "zoi:@core/nlohmann-json"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@main/vvdec"
+        ]
+      },
+      "license": "BSD-3-Clause-Clear AND MIT",
+      "website": "https://github.com/fraunhoferhhi/vvenc",
+      "git": "https://github.com/fraunhoferhhi/vvenc",
+      "tags": [
+        "c++",
+        "video",
+        "codec",
+        "library",
+        "cli"
+      ],
+      "bins": [
+        "vvencapp"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Fraunhofer HHI and the VVenC authors"
+    },
     "@main/wasi/compiler-rt": {
       "repo": "main/wasi",
       "repo_type": "official",
@@ -171835,6 +173483,94 @@
         }
       }
     },
+    "@main/wget2": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.3.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Fast file and website downloader, successor of wget",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/brotli",
+          "zoi:@core/bzip2",
+          "zoi:@core/ca-certificates",
+          "zoi:@core/glibc",
+          "zoi:@core/gnutls",
+          "zoi:@core/gpgme",
+          "zoi:@core/libidn2",
+          "zoi:@core/libnghttp2",
+          "zoi:@core/libpsl",
+          "zoi:@core/pcre2",
+          "zoi:@core/xz",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/brotli",
+              "zoi:@core/bzip2",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/gnutls",
+              "zoi:@core/gpgme",
+              "zoi:@core/libidn2",
+              "zoi:@core/libnghttp2",
+              "zoi:@core/libpsl",
+              "zoi:@core/make",
+              "zoi:@core/patch",
+              "zoi:@core/pcre2",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xz",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/python"
+        ]
+      },
+      "license": "GPL-3.0-or-later AND LGPL-3.0-or-later AND GFDL-1.3-or-later",
+      "website": "https://gitlab.com/gnuwget/wget2",
+      "git": "https://gitlab.com/gnuwget/wget2",
+      "tags": [
+        "c",
+        "download",
+        "http",
+        "cli",
+        "networking"
+      ],
+      "bins": [
+        "wget2"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Tim Ruehsen and the GNU Wget2 contributors",
+      "compat": {
+        "commands": [
+          "wget2"
+        ],
+        "hints": {
+          "apt": "wget2",
+          "dnf": "wget2"
+        }
+      }
+    },
     "@main/whisper-cpp": {
       "repo": "main",
       "repo_type": "official",
@@ -172161,6 +173897,145 @@
             "apt": "wireplumber",
             "dnf": "wireplumber",
             "pacman": "wireplumber"
+          }
+        }
+      }
+    },
+    "@main/wireshark": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "5.0.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Network traffic and protocol analyzer",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "cli",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/asciidoctor",
+              "zoi:@core/brotli:dev",
+              "zoi:@core/c-ares",
+              "zoi:@core/cmake",
+              "zoi:@core/flex",
+              "zoi:@core/gcc",
+              "zoi:@core/glib2:devel",
+              "zoi:@core/gnutls",
+              "zoi:@core/ilbc:dev",
+              "zoi:@core/krb5",
+              "zoi:@core/libcap",
+              "zoi:@core/libgcrypt",
+              "zoi:@core/libmaxminddb",
+              "zoi:@core/libnghttp2",
+              "zoi:@core/libnghttp3",
+              "zoi:@core/libnl",
+              "zoi:@core/libpcap",
+              "zoi:@core/libssh",
+              "zoi:@core/libxml2",
+              "zoi:@core/libxslt",
+              "zoi:@core/lz4",
+              "zoi:@core/ninja",
+              "zoi:@core/opencore-amr:dev",
+              "zoi:@core/opus:dev",
+              "zoi:@core/patch",
+              "zoi:@core/pcre2",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/python/pytest",
+              "zoi:@core/python/pytest-xdist",
+              "zoi:@core/snappy:dev",
+              "zoi:@core/speexdsp:dev",
+              "zoi:@core/systemd",
+              "zoi:@core/xxhash",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd",
+              "zoi:@main/bcg729",
+              "zoi:@main/kde/qt6/base:dev",
+              "zoi:@main/kde/qt6/multimedia:dev",
+              "zoi:@main/kde/qt6/svg:dev",
+              "zoi:@main/kde/qt6/tools:dev",
+              "zoi:@main/lua54",
+              "zoi:@main/minizip-ng:dev",
+              "zoi:@main/sbc:dev",
+              "zoi:@main/spandsp:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://www.wireshark.org/",
+      "git": "https://gitlab.com/wireshark/wireshark",
+      "tags": [
+        "c",
+        "networking",
+        "security",
+        "gui",
+        "cli",
+        "qt"
+      ],
+      "sub_bins": {
+        "cli": [
+          "capinfos",
+          "captype",
+          "dumpcap",
+          "editcap",
+          "mergecap",
+          "randpkt",
+          "rawshark",
+          "reordercap",
+          "sharkd",
+          "text2pcap",
+          "tshark"
+        ],
+        "dev": [],
+        "main": [
+          "wireshark"
+        ]
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Gerald Combs and the Wireshark contributors",
+      "sub_compat": {
+        "cli": {
+          "commands": [
+            "tshark",
+            "dumpcap"
+          ],
+          "hints": {
+            "apt": "tshark",
+            "dnf": "wireshark-cli",
+            "pacman": "wireshark-cli"
+          }
+        },
+        "main": {
+          "commands": [
+            "wireshark"
+          ],
+          "hints": {
+            "apt": "wireshark",
+            "dnf": "wireshark",
+            "pacman": "wireshark-qt"
           }
         }
       }
@@ -174532,6 +176407,71 @@
         "hints": {
           "dnf": "xorg-x11-server-Xwayland",
           "pacman": "xorg-xwayland"
+        }
+      }
+    },
+    "@main/xsel": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.2.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Reads and sets the X selection and clipboard",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/xorg/libx11"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/autoconf",
+              "zoi:@core/automake",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/pkgconf",
+              "zoi:@core/xorg/libx11"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "HPND-sell-variant",
+      "website": "https://vergenet.net/~conrad/software/xsel/",
+      "git": "https://github.com/kfish/xsel",
+      "tags": [
+        "c",
+        "x11",
+        "clipboard",
+        "cli"
+      ],
+      "bins": [
+        "xsel"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Conrad Parker",
+      "compat": {
+        "commands": [
+          "xsel"
+        ],
+        "hints": {
+          "apt": "xsel",
+          "dnf": "xsel",
+          "pacman": "xsel"
         }
       }
     },

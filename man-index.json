@@ -18413,7 +18413,7 @@
       }
     },
     "@core/networkmanager/openvpn": {
-      "version": "1.12.5-1",
+      "version": "1.12.5-2",
       "subs": {
         "gnome": [],
         "main": []
@@ -18441,7 +18441,7 @@
       }
     },
     "@core/networkmanager/strongswan": {
-      "version": "1.6.6-1",
+      "version": "1.6.6-2",
       "subs": {
         "gnome": [],
         "main": []
@@ -42514,6 +42514,12 @@
         ]
       }
     },
+    "@main/bcg729": {
+      "version": "1.1.2-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/black-hole-solver": {
       "version": "1.14.0-1",
       "subs": {
@@ -42622,6 +42628,37 @@
       "subs": {
         "": [
           "cabal.1"
+        ]
+      }
+    },
+    "@main/caddy": {
+      "version": "2.11.9-1",
+      "subs": {
+        "": [
+          "caddy-adapt.8",
+          "caddy-build-info.8",
+          "caddy-completion.8",
+          "caddy-environ.8",
+          "caddy-file-server-export-template.8",
+          "caddy-file-server.8",
+          "caddy-fmt.8",
+          "caddy-hash-password.8",
+          "caddy-list-modules.8",
+          "caddy-manpage.8",
+          "caddy-reload.8",
+          "caddy-respond.8",
+          "caddy-reverse-proxy.8",
+          "caddy-run.8",
+          "caddy-start.8",
+          "caddy-stop.8",
+          "caddy-storage-export.8",
+          "caddy-storage-import.8",
+          "caddy-storage.8",
+          "caddy-trust.8",
+          "caddy-untrust.8",
+          "caddy-validate.8",
+          "caddy-version.8",
+          "caddy.8"
         ]
       }
     },
@@ -42929,6 +42966,17 @@
         ]
       }
     },
+    "@main/containerd": {
+      "version": "2.4.4-1",
+      "subs": {
+        "": [
+          "containerd-config.8",
+          "containerd-config.toml.5",
+          "containerd.8",
+          "ctr.8"
+        ]
+      }
+    },
     "@main/containers-common": {
       "version": "0.70.0-1",
       "subs": {
@@ -43068,6 +43116,12 @@
           "crontab.1",
           "crontab.5"
         ]
+      }
+    },
+    "@main/crowdsec-firewall-bouncer": {
+      "version": "0.0.38-1",
+      "subs": {
+        "": []
       }
     },
     "@main/crun": {
@@ -43322,6 +43376,18 @@
     },
     "@main/dlpack": {
       "version": "1.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/docker-buildx": {
+      "version": "0.39.1-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/docker-compose": {
+      "version": "5.8.1-1",
       "subs": {
         "": []
       }
@@ -46593,6 +46659,15 @@
         "ppds": []
       }
     },
+    "@main/hfsplus-tools": {
+      "version": "540.1.linux3-1",
+      "subs": {
+        "": [
+          "fsck.hfsplus.8",
+          "mkfs.hfsplus.8"
+        ]
+      }
+    },
     "@main/hidapi": {
       "version": "0.15.0-1",
       "subs": {
@@ -46725,7 +46800,7 @@
       }
     },
     "@main/ibus/libpinyin": {
-      "version": "1.16.6-1",
+      "version": "1.16.6-2",
       "subs": {
         "": []
       }
@@ -50043,6 +50118,12 @@
         "main": []
       }
     },
+    "@main/libestr": {
+      "version": "0.1.11-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/libetebase": {
       "version": "0.5.8-1",
       "subs": {
@@ -50096,6 +50177,12 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/libfastjson": {
+      "version": "1.2609.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/libfbclient": {
@@ -50901,6 +50988,12 @@
         ]
       }
     },
+    "@main/libpathrs": {
+      "version": "0.2.7-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/libphonenumber": {
       "version": "9.0.45-2",
       "subs": {
@@ -51197,6 +51290,12 @@
         "dev": [],
         "main": [],
         "tools": []
+      }
+    },
+    "@main/librelp": {
+      "version": "2.0.1-1",
+      "subs": {
+        "": []
       }
     },
     "@main/libreoffice": {
@@ -52032,6 +52131,14 @@
         "docs": [],
         "example-plugins": [],
         "main": []
+      }
+    },
+    "@main/lynis": {
+      "version": "3.1.7-1",
+      "subs": {
+        "": [
+          "lynis.8"
+        ]
       }
     },
     "@main/lzop": {
@@ -53485,6 +53592,15 @@
       "version": "0.19-1",
       "subs": {
         "": []
+      }
+    },
+    "@main/pam-u2f": {
+      "version": "1.4.0-1",
+      "subs": {
+        "": [
+          "pam_u2f.8",
+          "pamu2fcfg.1"
+        ]
       }
     },
     "@main/pandoc": {
@@ -56549,6 +56665,12 @@
         "": [
           "timg.1"
         ]
+      }
+    },
+    "@main/tini": {
+      "version": "0.19.0-1",
+      "subs": {
+        "": []
       }
     },
     "@main/tinyxml2": {
