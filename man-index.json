@@ -31016,7 +31016,7 @@
       }
     },
     "@core/policycoreutils": {
-      "version": "3.12.1-1",
+      "version": "3.12.1-2",
       "subs": {
         "main": [
           "fixfiles.8",
