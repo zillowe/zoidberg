@@ -91,6 +91,8 @@ dependencies({
 					"zoi:@core/tar",
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@core/xorg/libxt:dev",
+					-- Asked for with OpenVDB support, used by nothing.
+					"zoi:@main/boost:dev",
 					"zoi:@main/imath:dev",
 					"zoi:@main/libglvnd",
 					"zoi:@main/materialx",
