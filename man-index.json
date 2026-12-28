@@ -2061,6 +2061,36 @@
         "": []
       }
     },
+    "@core/docbook/utils": {
+      "version": "0.6.15-2",
+      "subs": {
+        "": [
+          "backend-spec.7",
+          "db2dvi.1",
+          "db2html.1",
+          "db2man.1",
+          "db2pdf.1",
+          "db2ps.1",
+          "db2rtf.1",
+          "db2tex.1",
+          "db2texi.1",
+          "db2txt.1",
+          "docbook2dvi.1",
+          "docbook2html.1",
+          "docbook2man-spec.pl.1",
+          "docbook2man.1",
+          "docbook2pdf.1",
+          "docbook2ps.1",
+          "docbook2rtf.1",
+          "docbook2tex.1",
+          "docbook2texi-spec.pl.1",
+          "docbook2texi.1",
+          "frontend-spec.7",
+          "jw.1",
+          "sgmldiff.1"
+        ]
+      }
+    },
     "@core/docbook/xml": {
       "version": "4.5-1",
       "subs": {
@@ -41754,6 +41784,12 @@
         "": []
       }
     },
+    "@extra/dkms/nouveau": {
+      "version": "3.1.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@extra/dotnet": {
       "version": "10.0.16-1",
       "subs": {
@@ -42905,6 +42941,22 @@
         "main": [
           "cmark-gfm.1"
         ]
+      }
+    },
+    "@main/cockpit": {
+      "version": "375-1",
+      "subs": {
+        "main": [
+          "cockpit-bridge.1",
+          "cockpit-desktop.1",
+          "cockpit-tls.8",
+          "cockpit-ws.8",
+          "cockpit.1",
+          "cockpit.conf.5",
+          "pam_ssh_add.8"
+        ],
+        "packagekit": [],
+        "storaged": []
       }
     },
     "@main/coin-or/cbc": {
@@ -46315,7 +46367,7 @@
       }
     },
     "@main/gnome/network-manager-applet": {
-      "version": "1.36.0-2",
+      "version": "1.36.0-3",
       "subs": {
         "connection-editor": [
           "nm-connection-editor.1"
@@ -46777,6 +46829,15 @@
         "": []
       }
     },
+    "@main/gstreamer/gst-editing-services": {
+      "version": "1.28.10-2",
+      "subs": {
+        "dev": [],
+        "main": [
+          "ges-launch-1.0.1"
+        ]
+      }
+    },
     "@main/gstreamer/gst-libav": {
       "version": "1.28.10-2",
       "subs": {
@@ -46791,6 +46852,18 @@
     },
     "@main/gstreamer/gst-plugin-gtk4": {
       "version": "0.15.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gstreamer/gst-plugin-msdk": {
+      "version": "1.28.10-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/gstreamer/gst-plugin-qsv": {
+      "version": "1.28.10-1",
       "subs": {
         "": []
       }
@@ -49240,6 +49313,12 @@
         "main": []
       }
     },
+    "@main/kde/plasma/bigscreen": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/kde/plasma/browser-integration": {
       "version": "6.8.4-1",
       "subs": {
@@ -49265,6 +49344,12 @@
       }
     },
     "@main/kde/plasma/integration": {
+      "version": "6.8.4-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/kde/plasma/keyboard": {
       "version": "6.8.4-1",
       "subs": {
         "": []
@@ -49486,6 +49571,13 @@
         "main": []
       }
     },
+    "@main/kde/qt5/quickcontrols2": {
+      "version": "5.15.18-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt5/svg": {
       "version": "5.15.18-1",
       "subs": {
@@ -49520,6 +49612,13 @@
         "main": []
       }
     },
+    "@main/kde/qt6/3d": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt6/5compat": {
       "version": "6.12.1-1",
       "subs": {
@@ -49540,7 +49639,21 @@
         "xcb-private-headers": []
       }
     },
+    "@main/kde/qt6/charts": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt6/connectivity": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/datavis3d": {
       "version": "6.12.1-1",
       "subs": {
         "dev": [],
@@ -49581,6 +49694,13 @@
       }
     },
     "@main/kde/qt6/location": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/lottie": {
       "version": "6.12.1-1",
       "subs": {
         "dev": [],
@@ -49630,7 +49750,28 @@
         "main": []
       }
     },
+    "@main/kde/qt6/remoteobjects": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/scxml": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
     "@main/kde/qt6/sensors": {
+      "version": "6.12.1-1",
+      "subs": {
+        "dev": [],
+        "main": []
+      }
+    },
+    "@main/kde/qt6/serialbus": {
       "version": "6.12.1-1",
       "subs": {
         "dev": [],
@@ -51753,7 +51894,7 @@
       }
     },
     "@main/libreswan": {
-      "version": "5.4.2-1",
+      "version": "5.4.2-2",
       "subs": {
         "": [
           "ipsec-_plutorun.8",
@@ -55275,6 +55416,12 @@
     },
     "@main/python/fuse-python": {
       "version": "1.0.9-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/python/gpg": {
+      "version": "2.0.0-1",
       "subs": {
         "": []
       }
