@@ -1,14 +1,4 @@
-base	1535c7faa01406026015a232ca3297b46f15436e
-job	0	build-linux-amd64-core-docbook-utils	core/docbook/utils/utils.pkg.lua	71326d3cdfacbb9ffddbfa12f163738d2ca8e83c	-	core/docbook/utils/utils.pkg.lua	core.docbook.utils/0.6.15-2/utils-0.6.15-2-linux-amd64.complete
-job	1	build-linux-amd64-extra-b4	extra/b4/b4.pkg.lua	71326d3cdfacbb9ffddbfa12f163738d2ca8e83c	0	extra/b4/b4.pkg.lua	extra.b4/0.15.2-1/b4-0.15.2-1-linux-amd64.complete
-job	2	build-linux-amd64-extra-torbrowser-launcher	extra/torbrowser-launcher/torbrowser-launcher.pkg.lua	71326d3cdfacbb9ffddbfa12f163738d2ca8e83c	00	extra/torbrowser-launcher/torbrowser-launcher.pkg.lua	extra.torbrowser-launcher/0.3.9-1/torbrowser-launcher-0.3.9-1-linux-amd64.complete
-job	3	build-linux-amd64-extra-virtualbox	extra/virtualbox/virtualbox.pkg.lua	71326d3cdfacbb9ffddbfa12f163738d2ca8e83c	000	extra/virtualbox/virtualbox.pkg.lua	extra.virtualbox/7.2.24-2/virtualbox-7.2.24-2-linux-amd64.complete
-job	4	build-linux-amd64-main-gimp	main/gimp/gimp.pkg.lua	71326d3cdfacbb9ffddbfa12f163738d2ca8e83c	0000	main/gimp/gimp.pkg.lua	main.gimp/3.2.8-1/gimp-3.2.8-1-linux-amd64.complete
-job	5	build-linux-amd64-main-keepassxc	main/keepassxc/keepassxc.pkg.lua	71326d3cdfacbb9ffddbfa12f163738d2ca8e83c	00000	main/keepassxc/keepassxc.pkg.lua	main.keepassxc/2.8.0-1/keepassxc-2.8.0-1-linux-amd64.complete
-job	6	build-linux-amd64-main-libvirt	main/libvirt/libvirt.pkg.lua	71326d3cdfacbb9ffddbfa12f163738d2ca8e83c	000000	main/libvirt/libvirt.pkg.lua	main.libvirt/12.10.0-1/libvirt-12.10.0-1-linux-amd64.complete
-job	7	build-linux-amd64-main-zen-browser	main/zen-browser/zen-browser.pkg.lua	71326d3cdfacbb9ffddbfa12f163738d2ca8e83c	0000000	main/zen-browser/zen-browser.pkg.lua	main.zen-browser/1.27b-2/zen-browser-1.27b-2-linux-amd64.complete
-job	8	build-linux-amd64-main-gmic	main/gmic/gmic.pkg.lua	f3d0c552693de6b87221c6433abccdd8a4088bf1	00001000	main/gmic/gmic.pkg.lua	main.gmic/4.1.1-1/gmic-4.1.1-1-linux-amd64.complete
-job	9	build-linux-amd64-main-libvirt-glib	main/libvirt/glib/glib.pkg.lua	f3d0c552693de6b87221c6433abccdd8a4088bf1	000000100	main/libvirt/glib/glib.pkg.lua	main.libvirt.glib/5.0.0-1/glib-5.0.0-1-linux-amd64.complete
-job	10	build-linux-amd64-main-python-python-libvirt	main/python/python-libvirt/python-libvirt.pkg.lua	f3d0c552693de6b87221c6433abccdd8a4088bf1	0000001000	main/python/python-libvirt/python-libvirt.pkg.lua	main.python.python-libvirt/12.10.0-1/python-libvirt-12.10.0-1-linux-amd64.complete
-job	11	build-linux-amd64-main-kde-krita-plugin-gmic	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	475e37f8708384d755f900744419aea061b87d08	00001000100	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	main.kde.krita-plugin-gmic/3.7.4.1-1/krita-plugin-gmic-3.7.4.1-1-linux-amd64.complete
-job	12	build-linux-amd64-main-virt-manager	main/virt-manager/virt-manager.pkg.lua	475e37f8708384d755f900744419aea061b87d08	000000100110	main/virt-manager/virt-manager.pkg.lua	main.virt-manager/5.1.0-1/virt-manager-5.1.0-1-linux-amd64.complete
+base	889b78120e765ea5e5dc08a4cbda9a52a69014fe
+job	0	build-linux-amd64-extra-b4	extra/b4/b4.pkg.lua	e3d956d7a4ed006154fcee63c5c9fbcd87a6f1fe	-	extra/b4/b4.pkg.lua	extra.b4/0.15.2-1/b4-0.15.2-1-linux-amd64.complete
+job	1	build-linux-amd64-extra-virtualbox	extra/virtualbox/virtualbox.pkg.lua	e3d956d7a4ed006154fcee63c5c9fbcd87a6f1fe	0	extra/virtualbox/virtualbox.pkg.lua	extra.virtualbox/7.2.24-2/virtualbox-7.2.24-2-linux-amd64.complete
+job	2	build-linux-amd64-main-keepassxc	main/keepassxc/keepassxc.pkg.lua	e3d956d7a4ed006154fcee63c5c9fbcd87a6f1fe	00	main/keepassxc/keepassxc.pkg.lua	main.keepassxc/2.8.0-1/keepassxc-2.8.0-1-linux-amd64.complete

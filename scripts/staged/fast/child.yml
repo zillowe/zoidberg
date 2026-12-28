@@ -13,35 +13,15 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-core-docbook-utils:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "0"
-    PKG_FILE: "core/docbook/utils/utils.pkg.lua"
-    PKG_VERSION: "0.6.15"
-
 build-linux-amd64-extra-b4:
   extends: .planned-build
   tags: [saas-linux-small-amd64]
   timeout: 120m
   needs: []
   variables:
-    PLAN_JOB: "1"
+    PLAN_JOB: "0"
     PKG_FILE: "extra/b4/b4.pkg.lua"
     PKG_VERSION: "0.15.2"
-
-build-linux-amd64-extra-torbrowser-launcher:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "2"
-    PKG_FILE: "extra/torbrowser-launcher/torbrowser-launcher.pkg.lua"
-    PKG_VERSION: "0.3.9"
 
 build-linux-amd64-extra-virtualbox:
   extends: .planned-build
@@ -49,19 +29,9 @@ build-linux-amd64-extra-virtualbox:
   timeout: 180m
   needs: []
   variables:
-    PLAN_JOB: "3"
+    PLAN_JOB: "1"
     PKG_FILE: "extra/virtualbox/virtualbox.pkg.lua"
     PKG_VERSION: "7.2.24"
-
-build-linux-amd64-main-gimp:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "4"
-    PKG_FILE: "main/gimp/gimp.pkg.lua"
-    PKG_VERSION: "3.2.8"
 
 build-linux-amd64-main-keepassxc:
   extends: .planned-build
@@ -69,82 +39,6 @@ build-linux-amd64-main-keepassxc:
   timeout: 120m
   needs: []
   variables:
-    PLAN_JOB: "5"
+    PLAN_JOB: "2"
     PKG_FILE: "main/keepassxc/keepassxc.pkg.lua"
     PKG_VERSION: "2.8.0"
-
-build-linux-amd64-main-libvirt:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs: []
-  variables:
-    PLAN_JOB: "6"
-    PKG_FILE: "main/libvirt/libvirt.pkg.lua"
-    PKG_VERSION: "12.10.0"
-
-build-linux-amd64-main-zen-browser:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs: []
-  variables:
-    PLAN_JOB: "7"
-    PKG_FILE: "main/zen-browser/zen-browser.pkg.lua"
-    PKG_VERSION: "1.27b"
-
-build-linux-amd64-main-gmic:
-  extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs:
-    - {job: build-linux-amd64-main-gimp, artifacts: false}
-  variables:
-    PLAN_JOB: "8"
-    PKG_FILE: "main/gmic/gmic.pkg.lua"
-    PKG_VERSION: "4.1.1"
-
-build-linux-amd64-main-libvirt-glib:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-libvirt, artifacts: false}
-  variables:
-    PLAN_JOB: "9"
-    PKG_FILE: "main/libvirt/glib/glib.pkg.lua"
-    PKG_VERSION: "5.0.0"
-
-build-linux-amd64-main-python-python-libvirt:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-libvirt, artifacts: false}
-  variables:
-    PLAN_JOB: "10"
-    PKG_FILE: "main/python/python-libvirt/python-libvirt.pkg.lua"
-    PKG_VERSION: "12.10.0"
-
-build-linux-amd64-main-kde-krita-plugin-gmic:
-  extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-gmic, artifacts: false}
-  variables:
-    PLAN_JOB: "11"
-    PKG_FILE: "main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua"
-    PKG_VERSION: "3.7.4.1"
-
-build-linux-amd64-main-virt-manager:
-  extends: .planned-build
-  tags: [saas-linux-small-amd64]
-  timeout: 120m
-  needs:
-    - {job: build-linux-amd64-main-libvirt-glib, artifacts: false}
-    - {job: build-linux-amd64-main-python-python-libvirt, artifacts: false}
-  variables:
-    PLAN_JOB: "12"
-    PKG_FILE: "main/virt-manager/virt-manager.pkg.lua"
-    PKG_VERSION: "5.1.0"
