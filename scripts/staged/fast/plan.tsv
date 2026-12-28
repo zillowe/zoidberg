@@ -1,3 +1,13 @@
-base	232af418eb2a793ed59c4976f1a44d80882ea61b
-job	0	build-linux-amd64-core-zoi	core/zoi/zoi.pkg.lua	d891f7dee6415b1035c37eb86309f51a64035a99	-	core/zoi/zoi.pkg.lua	core.zoi/1.42.0-1/zoi-1.42.0-1-linux-amd64.complete
-job	1	build-linux-amd64-core-filesystem	core/filesystem/filesystem.pkg.lua	2c0027a1f93f6135434bb6f2ccac99b5329ee7ba	0	core/filesystem/filesystem.pkg.lua	core.filesystem/2026.11-11/filesystem-2026.11-11-linux-amd64.complete
+base	6175eb804201bcccd417b6831b4645880d45df95
+job	0	build-linux-amd64-extra-kotlin	extra/kotlin/kotlin.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	-	extra/kotlin/kotlin.pkg.lua	extra.kotlin/2.5.0-1/kotlin-2.5.0-1-linux-amd64.complete
+job	1	build-linux-amd64-extra-vscodium	extra/vscodium/vscodium.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	0	extra/vscodium/vscodium.pkg.lua	extra.vscodium/1.143.17232-1/vscodium-1.143.17232-1-linux-amd64.complete
+job	2	build-linux-amd64-main-bootvine	main/bootvine/bootvine.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	00	main/bootvine/bootvine.pkg.lua	main.bootvine/0.5.0-1/bootvine-0.5.0-1-linux-amd64.complete
+job	3	build-linux-amd64-main-kache	main/kache/kache.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	000	main/kache/kache.pkg.lua	main.kache/2.6.1-1/kache-2.6.1-1-linux-amd64.complete
+job	4	build-linux-amd64-main-kde-krita-plugin-gmic	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	0000	main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua	main.kde.krita-plugin-gmic/3.7.4.1-1/krita-plugin-gmic-3.7.4.1-1-linux-amd64.complete
+job	5	build-linux-amd64-main-libresprite	main/libresprite/libresprite.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	00000	main/libresprite/libresprite.pkg.lua	main.libresprite/1.3-1/libresprite-1.3-1-linux-amd64.complete
+job	6	build-linux-amd64-main-prek	main/prek/prek.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	000000	main/prek/prek.pkg.lua	main.prek/0.6.2-1/prek-0.6.2-1-linux-amd64.complete
+job	7	build-linux-amd64-main-python-jq	main/python/jq/jq.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	0000000	main/python/jq/jq.pkg.lua	main.python.jq/1.13.0-1/jq-1.13.0-1-linux-amd64.complete
+job	8	build-linux-amd64-main-python-pycurl	main/python/pycurl/pycurl.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	00000000	main/python/pycurl/pycurl.pkg.lua	main.python.pycurl/7.49.1-1/pycurl-7.49.1-1-linux-amd64.complete
+job	9	build-linux-amd64-main-tidy	main/tidy/tidy.pkg.lua	4b13a40d48b3e593ac7790beabbd5fbab318de1d	000000000	main/tidy/tidy.pkg.lua	main.tidy/5.8.0-1/tidy-5.8.0-1-linux-amd64.complete
+job	10	build-linux-amd64-main-nvchecker	main/nvchecker/nvchecker.pkg.lua	faa8d260cb38d182065f8f2a3f44b6dfb8443a4d	0000000010	main/nvchecker/nvchecker.pkg.lua	main.nvchecker/2.22-1/nvchecker-2.22-1-linux-amd64.complete
+job	11	build-linux-amd64-main-php	main/php/php.pkg.lua	faa8d260cb38d182065f8f2a3f44b6dfb8443a4d	00000000010	main/php/php.pkg.lua	main.php/8.6.1-1/php-8.6.1-1-linux-amd64.complete

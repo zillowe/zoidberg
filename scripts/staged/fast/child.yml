@@ -13,22 +13,124 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-core-zoi:
+build-linux-amd64-extra-kotlin:
   extends: .planned-build
-  tags: [saas-linux-large-amd64]
+  tags: [saas-linux-small-amd64]
   timeout: 120m
   needs: []
   variables:
     PLAN_JOB: "0"
-    PKG_FILE: "core/zoi/zoi.pkg.lua"
-    PKG_VERSION: "1.42.0"
+    PKG_FILE: "extra/kotlin/kotlin.pkg.lua"
+    PKG_VERSION: "2.5.0"
 
-build-linux-amd64-core-filesystem:
+build-linux-amd64-extra-vscodium:
   extends: .planned-build
   tags: [saas-linux-small-amd64]
   timeout: 120m
   needs: []
   variables:
     PLAN_JOB: "1"
-    PKG_FILE: "core/filesystem/filesystem.pkg.lua"
-    PKG_VERSION: "2026.11"
+    PKG_FILE: "extra/vscodium/vscodium.pkg.lua"
+    PKG_VERSION: "1.143.17232"
+
+build-linux-amd64-main-bootvine:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "2"
+    PKG_FILE: "main/bootvine/bootvine.pkg.lua"
+    PKG_VERSION: "0.5.0"
+
+build-linux-amd64-main-kache:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 180m
+  needs: []
+  variables:
+    PLAN_JOB: "3"
+    PKG_FILE: "main/kache/kache.pkg.lua"
+    PKG_VERSION: "2.6.1"
+
+build-linux-amd64-main-kde-krita-plugin-gmic:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "4"
+    PKG_FILE: "main/kde/krita-plugin-gmic/krita-plugin-gmic.pkg.lua"
+    PKG_VERSION: "3.7.4.1"
+
+build-linux-amd64-main-libresprite:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "5"
+    PKG_FILE: "main/libresprite/libresprite.pkg.lua"
+    PKG_VERSION: "1.3"
+
+build-linux-amd64-main-prek:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 180m
+  needs: []
+  variables:
+    PLAN_JOB: "6"
+    PKG_FILE: "main/prek/prek.pkg.lua"
+    PKG_VERSION: "0.6.2"
+
+build-linux-amd64-main-python-jq:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "7"
+    PKG_FILE: "main/python/jq/jq.pkg.lua"
+    PKG_VERSION: "1.13.0"
+
+build-linux-amd64-main-python-pycurl:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "8"
+    PKG_FILE: "main/python/pycurl/pycurl.pkg.lua"
+    PKG_VERSION: "7.49.1"
+
+build-linux-amd64-main-tidy:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "9"
+    PKG_FILE: "main/tidy/tidy.pkg.lua"
+    PKG_VERSION: "5.8.0"
+
+build-linux-amd64-main-nvchecker:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs:
+    - {job: build-linux-amd64-main-python-pycurl, artifacts: false}
+  variables:
+    PLAN_JOB: "10"
+    PKG_FILE: "main/nvchecker/nvchecker.pkg.lua"
+    PKG_VERSION: "2.22"
+
+build-linux-amd64-main-php:
+  extends: .planned-build
+  tags: [saas-linux-xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-tidy, artifacts: false}
+  variables:
+    PLAN_JOB: "11"
+    PKG_FILE: "main/php/php.pkg.lua"
+    PKG_VERSION: "8.6.1"
