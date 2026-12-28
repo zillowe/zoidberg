@@ -42,7 +42,7 @@ metadata({
 	name = "zoi",
 	repo = "core",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Advanced Package Manager & Environment Orchestrator",
 	website = "https://zillowe.qzz.io/zds/zoi",
@@ -336,6 +336,13 @@ function prepare()
 		rm "zoi-$VER.tar.gz"
 	]],
 		{ check = true, env = { VER = version, SUMS = sums } }
+	)
+	-- An installation with btrfs subvolumes, ZFS datasets or a separate /home
+	-- left the files there without a label for SELinux. Zoi's commit 4b409718e,
+	-- after 1.41.0: drop it with the next version.
+	cmd(
+		[[patch -d "zoi-$VER" -Np1 -i "$PKGLUADIR/patches/0001-label-mounts-below-the-root-for-selinux.patch"]],
+		{ check = true, env = { VER = version } }
 	)
 end
 
