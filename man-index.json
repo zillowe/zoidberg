@@ -41815,22 +41815,8 @@
         "": []
       }
     },
-    "@extra/fastfetch": {
-      "version": "2.72.0-6",
-      "subs": {
-        "": [
-          "fastfetch.1"
-        ]
-      }
-    },
     "@extra/fluxer": {
       "version": "2026.1213.22759-2",
-      "subs": {
-        "": []
-      }
-    },
-    "@extra/git-cliff": {
-      "version": "2.14.2-2",
       "subs": {
         "": []
       }
@@ -41859,37 +41845,11 @@
         "": []
       }
     },
-    "@extra/libburn": {
-      "version": "1.5.8-2",
-      "subs": {
-        "": [
-          "cdrskin.1"
-        ]
-      }
-    },
     "@extra/libfdk-aac": {
       "version": "3.0.0-1",
       "subs": {
         "dev": [],
         "main": []
-      }
-    },
-    "@extra/libisoburn": {
-      "version": "1.5.8.2-2",
-      "subs": {
-        "": [
-          "xorrecord.1",
-          "xorriso-dd-target.1",
-          "xorriso-tcltk.1",
-          "xorriso.1",
-          "xorrisofs.1"
-        ]
-      }
-    },
-    "@extra/libisofs": {
-      "version": "1.5.8.2-1",
-      "subs": {
-        "": []
       }
     },
     "@extra/mbrola-voices": {
@@ -42024,17 +41984,6 @@
       "version": "1.6.12-1",
       "subs": {
         "": []
-      }
-    },
-    "@extra/squashfs-tools": {
-      "version": "4.7.5-2",
-      "subs": {
-        "": [
-          "mksquashfs.1",
-          "sqfscat.1",
-          "sqfstar.1",
-          "unsquashfs.1"
-        ]
       }
     },
     "@extra/stratis-cli": {
@@ -50576,6 +50525,14 @@
         "swap": []
       }
     },
+    "@main/libburn": {
+      "version": "1.5.8-3",
+      "subs": {
+        "": [
+          "cdrskin.1"
+        ]
+      }
+    },
     "@main/libbytesize": {
       "version": "2.12-1",
       "subs": {
@@ -51294,6 +51251,12 @@
         "docs": [],
         "main": [],
         "python": []
+      }
+    },
+    "@main/libisofs": {
+      "version": "1.5.8.2-2",
+      "subs": {
+        "": []
       }
     },
     "@main/libixion": {
@@ -52040,7 +52003,7 @@
       }
     },
     "@main/libraqm": {
-      "version": "0.10.2-1",
+      "version": "0.10.5-1",
       "subs": {
         "dev": [],
         "docs": [],
@@ -56077,6 +56040,12 @@
         "": []
       }
     },
+    "@main/python/matplotlib": {
+      "version": "3.11.2-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/ml-dtypes": {
       "version": "0.7.0-1",
       "subs": {
@@ -57323,6 +57292,17 @@
           "skopeo-standalone-verify.1",
           "skopeo-sync.1",
           "skopeo.1"
+        ]
+      }
+    },
+    "@main/snap": {
+      "version": "2.78-1",
+      "subs": {
+        "": [
+          "snap-confine.8",
+          "snap-discard-ns.8",
+          "snap.8",
+          "snapd-env-generator.8"
         ]
       }
     },

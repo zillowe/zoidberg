@@ -60460,90 +60460,6 @@
       "maintainer": "Zillowe Foundation",
       "author": "The Equicord contributors"
     },
-    "@extra/fastfetch": {
-      "repo": "extra",
-      "repo_type": "official",
-      "version": "2.72.0",
-      "epoch": 0,
-      "revision": "6",
-      "description": "A feature-rich and performance oriented neofetch like system information tool",
-      "scope": "system",
-      "scopes": [
-        "system",
-        "user",
-        "project"
-      ],
-      "sub_packages": [],
-      "main_sub_packages": [],
-      "vuln": [],
-      "dependencies": {
-        "runtime": [
-          "zoi:@core/glibc",
-          "zoi:@main/yyjson",
-          "zoi:@main/chafa: Image output as ascii art",
-          "zoi:@main/imagemagick: Image output using sixel or kitty graphics protocol",
-          "zoi:@core/dbus: Bluetooth, Player & Media detection",
-          "zoi:@core/elfutils:libelf: st term font detection and fast path of systemd version detection",
-          "zoi:@core/glib2: Output for values that are only stored in GSettings",
-          "zoi:@core/hwdata: GPU names (pci.ids)",
-          "zoi:@core/libdrm: Displays detection",
-          "zoi:@core/lua: Lua scripting in format section of JSON config",
-          "zoi:@core/sqlite: SQLite integration and Soar package count",
-          "zoi:@core/wayland: Wayland display and compositor detection",
-          "zoi:@core/xorg/libxcb: X11 display detection (xcb-randr)",
-          "zoi:@core/xorg/libxrandr: Multi monitor support",
-          "zoi:@core/zlib: Faster image output when using kitty graphics protocol",
-          "zoi:@core/parlex:fastfetch: Parlex's logo and default configuration"
-        ],
-        "build": [
-          {
-            "type": "source",
-            "packages": [
-              "zoi:@core/cmake",
-              "zoi:@core/gcc",
-              "zoi:@core/ninja",
-              "zoi:@core/patch",
-              "zoi:@core/pkgconf",
-              "zoi:@core/python",
-              "zoi:@core/dbus",
-              "zoi:@core/glib2",
-              "zoi:@core/elfutils:libelf",
-              "zoi:@core/libdrm",
-              "zoi:@core/lua",
-              "zoi:@core/sqlite",
-              "zoi:@core/wayland",
-              "zoi:@core/xorg/libxcb:dev",
-              "zoi:@core/xorg/libxrandr:dev",
-              "zoi:@core/zlib",
-              "zoi:@main/chafa:dev",
-              "zoi:@main/imagemagick:dev",
-              "zoi:@main/yyjson:dev"
-            ]
-          }
-        ],
-        "test": []
-      },
-      "license": "MIT",
-      "website": "https://github.com/fastfetch-cli/fastfetch",
-      "git": "https://github.com/fastfetch-cli/fastfetch",
-      "tags": [
-        "c",
-        "cli",
-        "system-info",
-        "fetch"
-      ],
-      "bins": [
-        "fastfetch"
-      ],
-      "platforms": [
-        "linux-amd64"
-      ],
-      "types": [
-        "source"
-      ],
-      "maintainer": "Zillowe Foundation",
-      "author": "fastfetch contributors"
-    },
     "@extra/fluxer": {
       "repo": "extra",
       "repo_type": "official",
@@ -60660,59 +60576,6 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Fluxer Platform AB"
-    },
-    "@extra/git-cliff": {
-      "repo": "extra",
-      "repo_type": "official",
-      "version": "2.14.2",
-      "epoch": 0,
-      "revision": "2",
-      "description": "A highly customizable changelog generator",
-      "scope": "user",
-      "sub_packages": [],
-      "main_sub_packages": [],
-      "vuln": [],
-      "dependencies": {
-        "runtime": [
-          "zoi:@core/gcc:libgcc",
-          "zoi:@core/glibc",
-          "zoi:@core/libgit2",
-          "zoi:@core/zlib"
-        ],
-        "build": [
-          {
-            "type": "source",
-            "packages": [
-              "zoi:@core/rust",
-              "zoi:@core/pkgconf",
-              "zoi:@core/libgit2",
-              "zoi:@core/zlib",
-              "zoi:@core/git"
-            ]
-          }
-        ],
-        "test": []
-      },
-      "license": "MIT OR Apache-2.0",
-      "website": "https://git-cliff.org",
-      "git": "https://github.com/orhun/git-cliff",
-      "tags": [
-        "rust",
-        "git",
-        "cli",
-        "changelog"
-      ],
-      "bins": [
-        "git-cliff"
-      ],
-      "platforms": [
-        "linux-amd64"
-      ],
-      "types": [
-        "source"
-      ],
-      "maintainer": "Zillowe Foundation",
-      "author": "Orhun Parmaksız"
     },
     "@extra/helium-browser": {
       "repo": "extra",
@@ -61058,64 +60921,6 @@
         }
       }
     },
-    "@extra/libburn": {
-      "repo": "extra",
-      "repo_type": "official",
-      "version": "1.5.8",
-      "epoch": 0,
-      "revision": "2",
-      "description": "Library for reading, mastering and writing optical discs",
-      "scope": "system",
-      "scopes": [
-        "system"
-      ],
-      "sub_packages": [],
-      "main_sub_packages": [],
-      "vuln": [],
-      "dependencies": {
-        "runtime": [
-          "zoi:@core/glibc"
-        ],
-        "build": [
-          {
-            "type": "source",
-            "packages": [
-              "zoi:@core/gcc",
-              "zoi:@core/make"
-            ]
-          }
-        ],
-        "test": []
-      },
-      "license": "GPL-2.0-or-later",
-      "website": "https://dev.lovelyhq.com/libburnia/libburn",
-      "git": "https://dev.lovelyhq.com/libburnia/libburn",
-      "tags": [
-        "c",
-        "library",
-        "optical-disc"
-      ],
-      "bins": [
-        "cdrskin"
-      ],
-      "platforms": [
-        "linux-amd64"
-      ],
-      "types": [
-        "source"
-      ],
-      "maintainer": "Zillowe Foundation",
-      "author": "The libburnia project",
-      "compat": {
-        "libs": [
-          "libburn.so.4"
-        ],
-        "hints": {
-          "dnf": "libburn",
-          "pacman": "libburn"
-        }
-      }
-    },
     "@extra/libfdk-aac": {
       "repo": "extra",
       "repo_type": "official",
@@ -61177,139 +60982,6 @@
             "dnf": "fdk-aac",
             "pacman": "libfdk-aac"
           }
-        }
-      }
-    },
-    "@extra/libisoburn": {
-      "repo": "extra",
-      "repo_type": "official",
-      "version": "1.5.8.2",
-      "epoch": 0,
-      "revision": "2",
-      "description": "Frontend for libraries libburn & libisofs",
-      "scope": "system",
-      "scopes": [
-        "system"
-      ],
-      "sub_packages": [],
-      "main_sub_packages": [],
-      "vuln": [],
-      "dependencies": {
-        "runtime": [
-          "zoi:@core/bash",
-          "zoi:@core/glibc",
-          "zoi:@core/readline",
-          "zoi:@extra/libburn",
-          "zoi:@extra/libisofs",
-          "zoi:@core/sudo: for use with xorriso-dd-target",
-          "zoi:@core/tk: for xorriso-tcltk"
-        ],
-        "build": [
-          {
-            "type": "source",
-            "packages": [
-              "zoi:@core/gcc",
-              "zoi:@extra/libburn",
-              "zoi:@extra/libisofs",
-              "zoi:@core/make",
-              "zoi:@core/readline"
-            ]
-          }
-        ],
-        "test": []
-      },
-      "license": "GPL-2.0-or-later",
-      "website": "https://dev.lovelyhq.com/libburnia/libisoburn",
-      "git": "https://dev.lovelyhq.com/libburnia/libisoburn",
-      "tags": [
-        "c",
-        "library",
-        "cli",
-        "optical-disc",
-        "iso"
-      ],
-      "bins": [
-        "osirrox",
-        "xorrecord",
-        "xorriso",
-        "xorriso-dd-target",
-        "xorriso-tcltk",
-        "xorrisofs"
-      ],
-      "platforms": [
-        "linux-amd64"
-      ],
-      "types": [
-        "source"
-      ],
-      "maintainer": "Zillowe Foundation",
-      "author": "The libburnia project",
-      "compat": {
-        "libs": [
-          "libisoburn.so.1"
-        ],
-        "hints": {
-          "dnf": "libisoburn",
-          "pacman": "libisoburn"
-        }
-      }
-    },
-    "@extra/libisofs": {
-      "repo": "extra",
-      "repo_type": "official",
-      "version": "1.5.8.2",
-      "epoch": 0,
-      "revision": "1",
-      "description": "Library to pack up hard disk files and directories into a ISO 9660 disk image",
-      "scope": "system",
-      "scopes": [
-        "system"
-      ],
-      "sub_packages": [],
-      "main_sub_packages": [],
-      "vuln": [],
-      "dependencies": {
-        "runtime": [
-          "zoi:@core/acl:libs",
-          "zoi:@core/glibc",
-          "zoi:@core/zlib"
-        ],
-        "build": [
-          {
-            "type": "source",
-            "packages": [
-              "zoi:@core/acl:dev",
-              "zoi:@core/gcc",
-              "zoi:@core/make",
-              "zoi:@core/zlib"
-            ]
-          }
-        ],
-        "test": []
-      },
-      "license": "GPL-2.0-or-later",
-      "website": "https://dev.lovelyhq.com/libburnia/libisofs",
-      "git": "https://dev.lovelyhq.com/libburnia/libisofs",
-      "tags": [
-        "c",
-        "library",
-        "iso"
-      ],
-      "platforms": [
-        "linux-amd64"
-      ],
-      "types": [
-        "source"
-      ],
-      "maintainer": "Zillowe Foundation",
-      "author": "The libburnia project",
-      "compat": {
-        "libs": [
-          "libisofs.so.6"
-        ],
-        "hints": {
-          "dnf": "libisofs",
-          "pacman": "libisofs"
         }
       }
     },
@@ -61980,80 +61652,6 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Wim Taymans and the PipeWire contributors"
-    },
-    "@extra/squashfs-tools": {
-      "repo": "extra",
-      "repo_type": "official",
-      "version": "4.7.5",
-      "epoch": 0,
-      "revision": "2",
-      "description": "Tools for squashfs, a highly compressed read-only filesystem for Linux",
-      "scope": "system",
-      "scopes": [
-        "system"
-      ],
-      "sub_packages": [],
-      "main_sub_packages": [],
-      "vuln": [],
-      "dependencies": {
-        "runtime": [
-          "zoi:@core/gcc:libgcc",
-          "zoi:@core/glibc",
-          "zoi:@core/lz4",
-          "zoi:@core/lzo",
-          "zoi:@core/xz",
-          "zoi:@core/zlib",
-          "zoi:@core/zstd"
-        ],
-        "build": [
-          {
-            "type": "source",
-            "packages": [
-              "zoi:@core/gcc",
-              "zoi:@core/help2man",
-              "zoi:@core/lz4",
-              "zoi:@core/lzo",
-              "zoi:@core/make",
-              "zoi:@core/xz",
-              "zoi:@core/zlib",
-              "zoi:@core/zstd"
-            ]
-          }
-        ],
-        "test": []
-      },
-      "license": "GPL-2.0-or-later",
-      "website": "https://github.com/plougher/squashfs-tools",
-      "git": "https://github.com/plougher/squashfs-tools",
-      "tags": [
-        "c",
-        "cli",
-        "filesystem",
-        "squashfs"
-      ],
-      "bins": [
-        "mksquashfs",
-        "sqfscat",
-        "sqfstar",
-        "unsquashfs"
-      ],
-      "platforms": [
-        "linux-amd64"
-      ],
-      "types": [
-        "source"
-      ],
-      "maintainer": "Zillowe Foundation",
-      "author": "Phillip Lougher",
-      "compat": {
-        "commands": [
-          "sqfscat"
-        ],
-        "hints": {
-          "dnf": "squashfs-tools",
-          "pacman": "squashfs-tools"
-        }
-      }
     },
     "@extra/stratis-cli": {
       "repo": "extra",
@@ -64321,7 +63919,6 @@
           "zoi:@core/libsecret",
           "zoi:@core/procps-ng",
           "zoi:@core/wayland",
-          "zoi:@extra/squashfs-tools",
           "zoi:@main/dconf",
           "zoi:@main/desktop-file-utils",
           "zoi:@main/dwarfs",
@@ -64332,6 +63929,7 @@
           "zoi:@main/gnome/libgee",
           "zoi:@main/libsoup3",
           "zoi:@main/shared-mime-info",
+          "zoi:@main/squashfs-tools",
           "zoi:@main/squashfuse",
           "zoi:@main/xdg-dbus-proxy",
           "zoi:@main/zsync-rs",
@@ -73680,6 +73278,90 @@
         }
       }
     },
+    "@main/fastfetch": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.72.0",
+      "epoch": 0,
+      "revision": "7",
+      "description": "A feature-rich and performance oriented neofetch like system information tool",
+      "scope": "system",
+      "scopes": [
+        "system",
+        "user",
+        "project"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@main/yyjson",
+          "zoi:@main/chafa: Image output as ascii art",
+          "zoi:@main/imagemagick: Image output using sixel or kitty graphics protocol",
+          "zoi:@core/dbus: Bluetooth, Player & Media detection",
+          "zoi:@core/elfutils:libelf: st term font detection and fast path of systemd version detection",
+          "zoi:@core/glib2: Output for values that are only stored in GSettings",
+          "zoi:@core/hwdata: GPU names (pci.ids)",
+          "zoi:@core/libdrm: Displays detection",
+          "zoi:@core/lua: Lua scripting in format section of JSON config",
+          "zoi:@core/sqlite: SQLite integration and Soar package count",
+          "zoi:@core/wayland: Wayland display and compositor detection",
+          "zoi:@core/xorg/libxcb: X11 display detection (xcb-randr)",
+          "zoi:@core/xorg/libxrandr: Multi monitor support",
+          "zoi:@core/zlib: Faster image output when using kitty graphics protocol",
+          "zoi:@core/parlex:fastfetch: Parlex's logo and default configuration"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/cmake",
+              "zoi:@core/gcc",
+              "zoi:@core/ninja",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/dbus",
+              "zoi:@core/glib2",
+              "zoi:@core/elfutils:libelf",
+              "zoi:@core/libdrm",
+              "zoi:@core/lua",
+              "zoi:@core/sqlite",
+              "zoi:@core/wayland",
+              "zoi:@core/xorg/libxcb:dev",
+              "zoi:@core/xorg/libxrandr:dev",
+              "zoi:@core/zlib",
+              "zoi:@main/chafa:dev",
+              "zoi:@main/imagemagick:dev",
+              "zoi:@main/yyjson:dev"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://github.com/fastfetch-cli/fastfetch",
+      "git": "https://github.com/fastfetch-cli/fastfetch",
+      "tags": [
+        "c",
+        "cli",
+        "system-info",
+        "fetch"
+      ],
+      "bins": [
+        "fastfetch"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "fastfetch contributors"
+    },
     "@main/fcitx5": {
       "repo": "main",
       "repo_type": "official",
@@ -78786,6 +78468,59 @@
           }
         }
       }
+    },
+    "@main/git-cliff": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "2.14.2",
+      "epoch": 0,
+      "revision": "3",
+      "description": "A highly customizable changelog generator",
+      "scope": "user",
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/libgit2",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/rust",
+              "zoi:@core/pkgconf",
+              "zoi:@core/libgit2",
+              "zoi:@core/zlib",
+              "zoi:@core/git"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT OR Apache-2.0",
+      "website": "https://git-cliff.org",
+      "git": "https://github.com/orhun/git-cliff",
+      "tags": [
+        "rust",
+        "git",
+        "cli",
+        "changelog"
+      ],
+      "bins": [
+        "git-cliff"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Orhun Parmaksız"
     },
     "@main/git-lfs": {
       "repo": "main",
@@ -130173,6 +129908,64 @@
         }
       }
     },
+    "@main/libburn": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.5.8",
+      "epoch": 0,
+      "revision": "3",
+      "description": "Library for reading, mastering and writing optical discs",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://dev.lovelyhq.com/libburnia/libburn",
+      "git": "https://dev.lovelyhq.com/libburnia/libburn",
+      "tags": [
+        "c",
+        "library",
+        "optical-disc"
+      ],
+      "bins": [
+        "cdrskin"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The libburnia project",
+      "compat": {
+        "libs": [
+          "libburn.so.4"
+        ],
+        "hints": {
+          "dnf": "libburn",
+          "pacman": "libburn"
+        }
+      }
+    },
     "@main/libbytesize": {
       "repo": "main",
       "repo_type": "official",
@@ -135361,6 +135154,139 @@
             "dnf": "libiptcdata",
             "pacman": "libiptcdata"
           }
+        }
+      }
+    },
+    "@main/libisoburn": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.5.8.2",
+      "epoch": 0,
+      "revision": "3",
+      "description": "Frontend for libraries libburn & libisofs",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/glibc",
+          "zoi:@core/readline",
+          "zoi:@main/libburn",
+          "zoi:@main/libisofs",
+          "zoi:@core/sudo: for use with xorriso-dd-target",
+          "zoi:@core/tk: for xorriso-tcltk"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/readline",
+              "zoi:@main/libburn",
+              "zoi:@main/libisofs"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://dev.lovelyhq.com/libburnia/libisoburn",
+      "git": "https://dev.lovelyhq.com/libburnia/libisoburn",
+      "tags": [
+        "c",
+        "library",
+        "cli",
+        "optical-disc",
+        "iso"
+      ],
+      "bins": [
+        "osirrox",
+        "xorrecord",
+        "xorriso",
+        "xorriso-dd-target",
+        "xorriso-tcltk",
+        "xorrisofs"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The libburnia project",
+      "compat": {
+        "libs": [
+          "libisoburn.so.1"
+        ],
+        "hints": {
+          "dnf": "libisoburn",
+          "pacman": "libisoburn"
+        }
+      }
+    },
+    "@main/libisofs": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.5.8.2",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Library to pack up hard disk files and directories into a ISO 9660 disk image",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/acl:libs",
+          "zoi:@core/glibc",
+          "zoi:@core/zlib"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/acl:dev",
+              "zoi:@core/gcc",
+              "zoi:@core/make",
+              "zoi:@core/zlib"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://dev.lovelyhq.com/libburnia/libisofs",
+      "git": "https://dev.lovelyhq.com/libburnia/libisofs",
+      "tags": [
+        "c",
+        "library",
+        "iso"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The libburnia project",
+      "compat": {
+        "libs": [
+          "libisofs.so.6"
+        ],
+        "hints": {
+          "dnf": "libisofs",
+          "pacman": "libisofs"
         }
       }
     },
@@ -170241,6 +170167,80 @@
         }
       }
     },
+    "@main/squashfs-tools": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "4.7.5",
+      "epoch": 0,
+      "revision": "3",
+      "description": "Tools for squashfs, a highly compressed read-only filesystem for Linux",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/lz4",
+          "zoi:@core/lzo",
+          "zoi:@core/xz",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/help2man",
+              "zoi:@core/lz4",
+              "zoi:@core/lzo",
+              "zoi:@core/make",
+              "zoi:@core/xz",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://github.com/plougher/squashfs-tools",
+      "git": "https://github.com/plougher/squashfs-tools",
+      "tags": [
+        "c",
+        "cli",
+        "filesystem",
+        "squashfs"
+      ],
+      "bins": [
+        "mksquashfs",
+        "sqfscat",
+        "sqfstar",
+        "unsquashfs"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Phillip Lougher",
+      "compat": {
+        "commands": [
+          "sqfscat"
+        ],
+        "hints": {
+          "dnf": "squashfs-tools",
+          "pacman": "squashfs-tools"
+        }
+      }
+    },
     "@main/squashfuse": {
       "repo": "main",
       "repo_type": "official",
@@ -181567,7 +181567,7 @@
           "zoi:@core/gzip: for mkparlex wsl",
           "zoi:@core/mtools: for mkparlex vm",
           "zoi:@core/dosfstools: for mkparlex vm",
-          "zoi:@extra/libisoburn: xorriso, for mkparlex remaster",
+          "zoi:@main/libisoburn: xorriso, for mkparlex remaster",
           "zoi:@core/dnsmasq: for mkparlex serve",
           "zoi:@core/darkhttpd: for mkparlex serve",
           "zoi:@core/ipxe: for mkparlex serve",
