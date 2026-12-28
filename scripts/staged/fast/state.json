@@ -1,31 +1,124 @@
 {
-"base": "33271a2eb5e7979d2d4996aaac91723512f39d5f",
+"base": "d53d343ffa894f5c830b6b1f36f0fd9069b93735",
 "build": [
-0
+0,
+1,
+2,
+3,
+4,
+5
 ],
 "fixes": [],
 "jobs": [
 {
-"commit": "d71f93cc69f51222b408bf6f94365e1612fd0103",
-"full": "8.6.1-1",
-"kind": "make",
+"commit": "e07066b98fbb57eb8547b77fa2d9d6693f53eb7a",
+"full": "2.2.0-1",
+"kind": "cmake",
 "measured": false,
 "minutes": 25.9,
 "n": 0,
-"name": "build-linux-amd64-main-php",
-"recipe": "main/php/php.pkg.lua",
-"ref": "main/php",
+"name": "build-linux-amd64-main-ceres-solver",
+"recipe": "main/ceres-solver/ceres-solver.pkg.lua",
+"ref": "main/ceres-solver",
+"size": "large",
+"stage": 1,
+"timeout": 180,
+"version": "2.2.0",
+"was": "main/ceres-solver/ceres-solver.pkg.lua"
+},
+{
+"commit": "e07066b98fbb57eb8547b77fa2d9d6693f53eb7a",
+"full": "1.16.2.0-1",
+"kind": "cmake",
+"measured": false,
+"minutes": 25.9,
+"n": 1,
+"name": "build-linux-amd64-main-openshadinglanguage",
+"recipe": "main/openshadinglanguage/openshadinglanguage.pkg.lua",
+"ref": "main/openshadinglanguage",
 "size": "xlarge",
 "stage": 1,
 "timeout": 180,
-"version": "8.6.1",
-"was": "main/php/php.pkg.lua"
+"version": "1.16.2.0",
+"was": "main/openshadinglanguage/openshadinglanguage.pkg.lua"
+},
+{
+"commit": "e07066b98fbb57eb8547b77fa2d9d6693f53eb7a",
+"full": "0.12.1-1",
+"kind": "script",
+"measured": false,
+"minutes": 4.6000000000000005,
+"n": 2,
+"name": "build-linux-amd64-main-python-cycler",
+"recipe": "main/python/cycler/cycler.pkg.lua",
+"ref": "main/python/cycler",
+"size": "small",
+"stage": 1,
+"timeout": 120,
+"version": "0.12.1",
+"was": "main/python/cycler/cycler.pkg.lua"
+},
+{
+"commit": "e07066b98fbb57eb8547b77fa2d9d6693f53eb7a",
+"full": "8.0.2-1",
+"kind": "cmake",
+"measured": false,
+"minutes": 5.65,
+"n": 3,
+"name": "build-linux-amd64-main-qhull",
+"recipe": "main/qhull/qhull.pkg.lua",
+"ref": "main/qhull",
+"size": "large",
+"stage": 1,
+"timeout": 120,
+"version": "8.0.2",
+"was": "main/qhull/qhull.pkg.lua"
+},
+{
+"commit": "e07066b98fbb57eb8547b77fa2d9d6693f53eb7a",
+"full": "26.08-1",
+"kind": "cmake",
+"measured": false,
+"minutes": 25.9,
+"n": 4,
+"name": "build-linux-amd64-main-usd",
+"recipe": "main/usd/usd.pkg.lua",
+"ref": "main/usd",
+"size": "2xlarge",
+"stage": 1,
+"timeout": 180,
+"version": "26.08",
+"was": "main/usd/usd.pkg.lua"
+},
+{
+"commit": "c9a72f7940f47ed1874e8d1171093f8fdd75060d",
+"full": "3.11.2-1",
+"kind": "script",
+"measured": false,
+"minutes": 25.9,
+"n": 5,
+"name": "build-linux-amd64-main-python-matplotlib",
+"recipe": "main/python/matplotlib/matplotlib.pkg.lua",
+"ref": "main/python/matplotlib",
+"size": "large",
+"stage": 2,
+"timeout": 180,
+"version": "3.11.2",
+"was": "main/python/matplotlib/matplotlib.pkg.lua"
 }
 ],
 "needs": [
-[]
+[],
+[],
+[],
+[],
+[],
+[
+2,
+3
+]
 ],
 "skipped": [],
-"staged": "33271a2eb5e7979d2d4996aaac91723512f39d5f",
+"staged": "d53d343ffa894f5c830b6b1f36f0fd9069b93735",
 "trial": false
 }

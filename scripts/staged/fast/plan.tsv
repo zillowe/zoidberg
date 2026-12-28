@@ -1,2 +1,7 @@
-base	33271a2eb5e7979d2d4996aaac91723512f39d5f
-job	0	build-linux-amd64-main-php	main/php/php.pkg.lua	d71f93cc69f51222b408bf6f94365e1612fd0103	-	main/php/php.pkg.lua	main.php/8.6.1-1/php-8.6.1-1-linux-amd64.complete
+base	d53d343ffa894f5c830b6b1f36f0fd9069b93735
+job	0	build-linux-amd64-main-ceres-solver	main/ceres-solver/ceres-solver.pkg.lua	e07066b98fbb57eb8547b77fa2d9d6693f53eb7a	-	main/ceres-solver/ceres-solver.pkg.lua	main.ceres-solver/2.2.0-1/ceres-solver-2.2.0-1-linux-amd64.complete
+job	1	build-linux-amd64-main-openshadinglanguage	main/openshadinglanguage/openshadinglanguage.pkg.lua	e07066b98fbb57eb8547b77fa2d9d6693f53eb7a	0	main/openshadinglanguage/openshadinglanguage.pkg.lua	main.openshadinglanguage/1.16.2.0-1/openshadinglanguage-1.16.2.0-1-linux-amd64.complete
+job	2	build-linux-amd64-main-python-cycler	main/python/cycler/cycler.pkg.lua	e07066b98fbb57eb8547b77fa2d9d6693f53eb7a	00	main/python/cycler/cycler.pkg.lua	main.python.cycler/0.12.1-1/cycler-0.12.1-1-linux-amd64.complete
+job	3	build-linux-amd64-main-qhull	main/qhull/qhull.pkg.lua	e07066b98fbb57eb8547b77fa2d9d6693f53eb7a	000	main/qhull/qhull.pkg.lua	main.qhull/8.0.2-1/qhull-8.0.2-1-linux-amd64.complete
+job	4	build-linux-amd64-main-usd	main/usd/usd.pkg.lua	e07066b98fbb57eb8547b77fa2d9d6693f53eb7a	0000	main/usd/usd.pkg.lua	main.usd/26.08-1/usd-26.08-1-linux-amd64.complete
+job	5	build-linux-amd64-main-python-matplotlib	main/python/matplotlib/matplotlib.pkg.lua	c9a72f7940f47ed1874e8d1171093f8fdd75060d	00110	main/python/matplotlib/matplotlib.pkg.lua	main.python.matplotlib/3.11.2-1/matplotlib-3.11.2-1-linux-amd64.complete
