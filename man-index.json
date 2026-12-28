@@ -18463,7 +18463,7 @@
       }
     },
     "@core/nfs-utils": {
-      "version": "3.2.1-2",
+      "version": "3.2.1-3",
       "subs": {
         "main": [
           "exportd.8",
@@ -54336,7 +54336,7 @@
       }
     },
     "@main/plymouth": {
-      "version": "26.134.222-1",
+      "version": "26.134.222-2",
       "subs": {
         "dev": [],
         "main": [
@@ -57484,6 +57484,12 @@
     },
     "@main/vvdec": {
       "version": "3.3.0-1",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/vvenc": {
+      "version": "1.14.0-1",
       "subs": {
         "": []
       }
