@@ -49582,7 +49582,7 @@
       "repo_type": "official",
       "version": "45.34",
       "epoch": 0,
-      "revision": "4",
+      "revision": "5",
       "description": "SELinux policy (targeted)",
       "scope": "system",
       "scopes": [

@@ -9373,7 +9373,7 @@
   {
     "name": "selinux-policy",
     "version": "45.34",
-    "full_version": "45.34-4",
+    "full_version": "45.34-5",
     "path": "core/selinux-policy",
     "summary": "SELinux policy (targeted)",
     "website": "https://github.com/fedora-selinux/selinux-policy",
