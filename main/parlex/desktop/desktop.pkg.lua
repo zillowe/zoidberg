@@ -64,7 +64,7 @@ metadata({
 	name = "desktop",
 	repo = "main/parlex",
 	version = version,
-	revision = "5",
+	revision = "6",
 	description = "Package sets for the Parlex Linux desktops (KDE Plasma and GNOME)",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	license = "Apache-2.0",
@@ -735,6 +735,9 @@ function package(args)
 		# /etc/zoi-software-center/config.yaml is used instead.
 		install -Dm644 "$PKGLUADIR/files/software-center.yaml" \
 			"$ROOT/usr/share/zoi-software-center/config.yaml"
+		# What opens package files, where other programs can too.
+		install -Dm644 "$PKGLUADIR/files/mimeapps.list" \
+			"$ROOT/usr/share/applications/mimeapps.list"
 		install -Dm644 "$PKGLUADIR/files/software-center-light.svg" \
 			"$ROOT/usr/share/zoi-software-center/logo-light.svg"
 		install -Dm644 "$PKGLUADIR/files/50-zoi-software-center.conf" \
@@ -789,6 +792,8 @@ function test(args)
 			! grep -q '<port ' "$z"
 			c="$ROOT/usr/share/zoi-software-center"
 			grep -qx 'distribution: Parlex Linux' "$c/config.yaml"
+			grep -qx 'application/x-zpa=org.zillowe.SoftwareCenter.desktop' \
+				"$ROOT/usr/share/applications/mimeapps.list"
 			test -s "$ROOT$(sed -n 's/^logo_light: //p' "$c/config.yaml")"
 			grep -qx 'Wants=zoi-software-center-notify.timer' \
 				"$ROOT/usr/lib/systemd/user/timers.target.d/50-zoi-software-center.conf"
