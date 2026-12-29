@@ -1,0 +1,3 @@
+[rust-cargo-about]
+source = "cratesio"
+cratesio = "cargo-about"
