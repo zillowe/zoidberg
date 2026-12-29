@@ -36,7 +36,7 @@ metadata({
 	name = "gdm",
 	repo = "main/gnome",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Display manager and login screen",
 	website = "https://gitlab.gnome.org/GNOME/gdm",
@@ -89,6 +89,7 @@ metadata({
 			},
 			sha512 = sha512,
 		},
+		{ path = "patches/0001-manager-quit-plymouth-with-transition.patch" },
 	},
 })
 
@@ -113,6 +114,7 @@ dependencies({
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pam",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/polkit",
 					"zoi:@core/systemd",
@@ -201,6 +203,16 @@ local dev_files = {
 	"usr/lib/pkgconfig",
 	"usr/share/gir-1.0",
 }
+
+-- Upstream's merge request 439: when GNOME Shell needs more than 10 s to start
+-- after an automatic login, GDM's timer quit Plymouth in a way that switched
+-- to tty1, and a login screen covered the session. Drop it with a release
+-- that has it.
+function prepare()
+	once.run("prepared", function()
+		sh.run([[patch -d "$SRC" -Np1 -i ../0001-manager-quit-plymouth-with-transition.patch]], { SRC = src })
+	end)
+end
 
 function build()
 	once.run("built", function()
