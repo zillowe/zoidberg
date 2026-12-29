@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Apps, and an arrow onto one of them. -->
+  <rect x="32" y="32" width="448" height="448" rx="104" fill="#5553f2"/>
+  <rect x="116" y="116" width="130" height="130" rx="38" fill="#fff"/>
+  <rect x="266" y="116" width="130" height="130" rx="38" fill="#c9c8ff"/>
+  <rect x="116" y="266" width="130" height="130" rx="38" fill="#c9c8ff"/>
+  <rect x="266" y="266" width="130" height="130" rx="38" fill="#fff"/>
+  <path d="M331 298v66m-27-27 27 27 27-27" fill="none" stroke="#5553f2" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

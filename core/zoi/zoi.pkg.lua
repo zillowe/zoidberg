@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "1.43.0"
-local sha512 = "88df44f2d0d4f5932a435109bd2ee8efbe26304d142c97f87740eeadf36bc5143de5ba12864d3d3eeb2e8742b9a90c6b94c57719cac02a379a07221bc3d74964"
+local version = ZOI.VERSION or "1.44.0"
+local sha512 = "ef3d227fb24a7395301d600f433ec459c90997d9976f00ff243d7d035752b27e21ef7a089da4a754f756ffe3d2d7b224436113137c48a233bfc2736dc518678c"
 -- The signed list of every release file's SHA-512: SHA512SUMS (signed
 -- SHA512SUMS.asc and SHA512SUMS.sig.pq) since 1.35.7, checksums.txt before.
 local function sums_file(v)
@@ -20,7 +20,7 @@ local sums = sums_file(version)
 -- Its hash: it lists every asset's SHA-512 (the tarball's above among them)
 -- and is the file releases sign (since 1.35.2; before, each asset had its
 -- own signature).
-local sums_sha512 = "a5c38a4bd83d592ec16bb6f1120ad229840a6b324fd1b9445aa506c0b4b06ee50a9b411c220c00642422f9afdcb964108e29df590805719e1c9b06d0f2ee2c9f"
+local sums_sha512 = "657ba47c3503a3362d0d5802b667d2c90a3e3fa2a128a4601513ea2f5e2844a6a8481dd7c911bc472eee4a444d525960d903a5b906c9e9036706b8e8a0738dfa"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
 -- https://zillowe.pages.dev/keys/zillowe-main.asc.
@@ -368,9 +368,9 @@ function build()
 		# change what the command line programs are linked with.
 		./configure --prefix=/usr --with-bin=zoios-installer-gui,zoi-software-center,zoios-media-writer
 		just build
-		# The installer's desktop entry, named after the distribution and
-		# with its logo (@core/filesystem's parlex-logo.svg).
-		sed -e 's/@DISTRO_NAME@/Parlex Linux/' -e 's/@ICON@/parlex-logo/' \
+		# The installer's desktop entry, named after the distribution, with
+		# the installer's own icon.
+		sed -e 's/@DISTRO_NAME@/Parlex Linux/' -e 's/@ICON@/org.zillowe.ZoiosInstaller/' \
 			crates/installer-gui/data/org.zillowe.ZoiosInstaller.desktop.in \
 			>org.zillowe.ZoiosInstaller.desktop
 	]],
@@ -444,6 +444,12 @@ function package(args)
 			data .. "org.zillowe.ZoiosInstaller.metainfo.xml",
 			"${usrroot}/usr/share/metainfo/org.zillowe.ZoiosInstaller.metainfo.xml"
 		)
+		-- Newer than the release's (this one and the Software Center's): the
+		-- next release has them in its data directories.
+		zcp(
+			"${pkgluadir}/files/icons/org.zillowe.ZoiosInstaller.svg",
+			"${usrroot}/usr/share/icons/hicolor/scalable/apps/org.zillowe.ZoiosInstaller.svg"
+		)
 		zman(src .. "/dist/man/zoios-installer-gui.8")
 		zlicense(src .. "/LICENSE")
 		return
@@ -467,7 +473,7 @@ function package(args)
 			"${usrroot}/usr/share/metainfo/org.zillowe.SoftwareCenter.metainfo.xml"
 		)
 		zcp(
-			data .. "org.zillowe.SoftwareCenter.svg",
+			"${pkgluadir}/files/icons/org.zillowe.SoftwareCenter.svg",
 			"${usrroot}/usr/share/icons/hicolor/scalable/apps/org.zillowe.SoftwareCenter.svg"
 		)
 		-- The type of .zpa files, which it opens (since 1.43.0);
@@ -613,6 +619,8 @@ function test(args)
 			test -x "$ROOT/usr/bin/zoios-installer-gui-launch"
 			d="$ROOT/usr/share/applications/org.zillowe.ZoiosInstaller.desktop"
 			grep -qx 'Name=Install Parlex Linux' "$d"
+			grep -qx 'Icon=org.zillowe.ZoiosInstaller' "$d"
+			test -s "$ROOT/usr/share/icons/hicolor/scalable/apps/org.zillowe.ZoiosInstaller.svg"
 			! grep -q '@' "$d"
 		]],
 			{ check = true }
