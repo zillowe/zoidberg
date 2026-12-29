@@ -560,7 +560,9 @@ generate-child:
         '            DELTA_SIGN_ARG=""; [ -n "$SIGN_KEY" ] && DELTA_SIGN_ARG="--sign $SIGN_KEY"' \
         '            zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Delta generation failed for $NEW_ZPA_NAME, continuing without .zdelta"' \
         '            # Zoi does not use a delta that saves less than a fifth of the archive.' \
-        '            if [ -f "$DELTA_OUT" ] && [ $(($(wc -c < "$DELTA_OUT") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA_OUT") saves less than 20 %, not publishing it"; rm -f "$DELTA_OUT" "$DELTA_OUT".*; fi' \
+        '            # Zoi 1.44 also writes it as a smaller .zbundle, for Zoi 1.44 and later; each' \
+        '            # is published on its own.' \
+        '            for DELTA in "$DELTA_OUT" "${DELTA_OUT%.zdelta}.zbundle"; do if [ -f "$DELTA" ] && [ $(($(wc -c < "$DELTA") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA") saves less than 20 %, not publishing it"; rm -f "$DELTA" "$DELTA".*; fi; done' \
         '            # Which build it is made from, for the index (Zoi 1.44 writes it itself).' \
         '            if [ -f "$DELTA_OUT.size" ] && ! grep -q "^from:" "$DELTA_OUT.size"; then echo "from: $PREV_VERSION" >> "$DELTA_OUT.size"; fi' \
         '            # Libraries the previous build had that this one drops, or that lost' \
@@ -815,7 +817,9 @@ generate-child:
             '            DELTA_SIGN_ARG=""; [ -n "$SIGN_KEY" ] && DELTA_SIGN_ARG="--sign $SIGN_KEY"' \
             '            zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Delta generation failed for $NEW_ZPA_NAME, continuing without .zdelta"' \
             '            # Zoi does not use a delta that saves less than a fifth of the archive.' \
-            '            if [ -f "$DELTA_OUT" ] && [ $(($(wc -c < "$DELTA_OUT") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA_OUT") saves less than 20 %, not publishing it"; rm -f "$DELTA_OUT" "$DELTA_OUT".*; fi' \
+            '            # Zoi 1.44 also writes it as a smaller .zbundle, for Zoi 1.44 and later; each' \
+            '            # is published on its own.' \
+            '            for DELTA in "$DELTA_OUT" "${DELTA_OUT%.zdelta}.zbundle"; do if [ -f "$DELTA" ] && [ $(($(wc -c < "$DELTA") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA") saves less than 20 %, not publishing it"; rm -f "$DELTA" "$DELTA".*; fi; done' \
             '            # Which build it is made from, for the index (Zoi 1.44 writes it itself).' \
             '            if [ -f "$DELTA_OUT.size" ] && ! grep -q "^from:" "$DELTA_OUT.size"; then echo "from: $PREV_VERSION" >> "$DELTA_OUT.size"; fi' \
             '          else echo "No previous archive for $PREV_ZPA_NAME, skipping delta"; fi' \
@@ -958,7 +962,7 @@ generate-child:
             '            zoi package delta $OldZpaTmp $NewZpa.FullName -o $DeltaOut @SignArg' \
             '            if ($LASTEXITCODE -ne 0) { Write-Host "Delta generation failed for $NewZpaName, continuing without .zdelta" }' \
             '            # As in the Linux job.' \
-            '            if ((Test-Path $DeltaOut) -and ((Get-Item $DeltaOut).Length * 5 -gt $NewZpa.Length * 4)) { Write-Host "$BaseStem.zdelta saves less than 20 %, not publishing it"; Remove-Item -Force $DeltaOut, "$DeltaOut.*" }' \
+            '            foreach ($Delta in @($DeltaOut, "built_packages/$BaseStem.zbundle")) { if ((Test-Path $Delta) -and ((Get-Item $Delta).Length * 5 -gt $NewZpa.Length * 4)) { Write-Host "$(Split-Path $Delta -Leaf) saves less than 20 %, not publishing it"; Remove-Item -Force $Delta, "$Delta.*" } }' \
             '            if ((Test-Path "$DeltaOut.size") -and -not (Select-String -Quiet -Pattern "^from:" "$DeltaOut.size")) { Add-Content -Path "$DeltaOut.size" -Value "from: $PrevVersion" }' \
             '          } else { Write-Host "No previous archive for $PrevZpaName, skipping delta" }' \
             '          Remove-Item -Force $OldZpaTmp -ErrorAction SilentlyContinue' \
