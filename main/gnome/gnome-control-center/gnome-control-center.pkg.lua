@@ -40,6 +40,15 @@ metadata({
 	revision = "2",
 	debug = { sub_package = true },
 	description = "GNOME's main interface to configure various aspects of the desktop",
+	long_description = [[
+Settings is where GNOME is set up.
+
+- Wi-Fi, networks and Bluetooth
+- Displays, sound and power
+- Mouse, touchpad, keyboard and printers
+- Appearance, notifications and search
+- Users, online accounts, privacy and accessibility
+]],
 	website = "https://apps.gnome.org/Settings/",
 	git = "https://gitlab.gnome.org/GNOME/gnome-control-center",
 	license = "GPL-2.0-or-later",

@@ -49,8 +49,10 @@ RenderDoc is a debugger for developers of graphics software. It captures single 
 In this package, programs have to use X11 or Xwayland to be captured; Wayland windows are not supported.
 ]],
 	screenshots = {
-		{ url = "https://renderdoc.org/fp/screen1.jpg", caption = "A captured frame" },
-		{ url = "https://renderdoc.org/fp/screen2.png" },
+		{ url = "https://renderdoc.org/fp/screen1.jpg", caption = "The textures of a captured frame" },
+		{ url = "https://renderdoc.org/fp/screen2.png", caption = "The history of a pixel, and debugging a shader" },
+		{ url = "https://renderdoc.org/fp/screen3.png", caption = "The mesh viewer" },
+		{ url = "https://renderdoc.org/fp/screen4.png", caption = "The state of the graphics pipeline" },
 	},
 	categories = { "develop" },
 	website = "https://renderdoc.org/",

@@ -23,6 +23,9 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Guided tour and greeter for GNOME",
+	long_description = [[
+Tour introduces GNOME to those who use it for the first time. A few pages with pictures show how to open the overview, start and arrange applications, and move between workspaces.
+]],
 	website = "https://gitlab.gnome.org/GNOME/gnome-tour",
 	git = "https://gitlab.gnome.org/GNOME/gnome-tour",
 	license = "GPL-3.0-or-later",

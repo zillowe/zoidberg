@@ -34,6 +34,13 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Mail sieve editor",
+	long_description = [[
+SieveEditor changes the filters that sort mail on the server, before any mail program fetches it. The mail server has to support Sieve and its ManageSieve protocol.
+
+- Lists the scripts on one or more servers, and chooses the active one
+- Edits scripts as text, or puts them together from conditions and actions
+- Checks scripts for mistakes
+]],
 	website = "https://kontact.kde.org",
 	git = "https://invent.kde.org/pim/pim-sieve-editor",
 	license = "BSD-3-Clause AND CC0-1.0 AND GPL-2.0-or-later AND LGPL-2.0-or-later AND MIT",

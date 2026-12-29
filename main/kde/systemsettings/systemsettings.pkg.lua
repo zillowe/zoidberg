@@ -39,6 +39,17 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "KDE system manager for hardware, software, and workspaces",
+	long_description = [[
+System Settings is where KDE Plasma is set up.
+
+- Colors, themes, fonts and wallpapers
+- Displays, sound, power and printers
+- Mouse, touchpad, keyboard and shortcuts
+- Networks and Bluetooth
+- Users, privacy and default applications
+
+A search finds a setting by its name, and changed settings can be highlighted.
+]],
 	screenshots = {
 		{ url = "https://kde.org/content/plasma-desktop/systemsettings.png", caption = "Quick Settings" },
 		{ url = "https://kde.org/announcements/plasma/6/6.5.0/system_settings_app_permissions.png", caption = "What applications may do" },

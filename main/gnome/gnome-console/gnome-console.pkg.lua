@@ -22,6 +22,14 @@ metadata({
 	revision = "2",
 	debug = { sub_package = true },
 	description = "A simple user-friendly terminal emulator for the GNOME desktop",
+	long_description = [[
+Console is GNOME's simple terminal, for running commands now and then.
+
+- Has tabs, and an overview of them
+- Searches the output
+- Marks windows with a color when a command runs as root or on another computer over SSH
+- Tells when a command in the background has finished
+]],
 	website = "https://apps.gnome.org/Console/",
 	git = "https://gitlab.gnome.org/GNOME/console",
 	license = "GPL-3.0-or-later",

@@ -33,6 +33,16 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Kernel based performance profiler",
+	long_description = [[
+Sysprof shows developers where programs spend their time. It records the whole system or one program, without changes to them.
+
+- Shows which functions took the most time, and what called them
+- Draws flame graphs
+- Records the use of the processor, memory and more over time
+- Saves recordings to look at them later
+
+`sysprof-cli` records on the command line.
+]],
 	website = "https://apps.gnome.org/Sysprof/",
 	git = "https://gitlab.gnome.org/GNOME/sysprof",
 	license = "GPL-3.0-or-later",

@@ -17,6 +17,10 @@ metadata({
 	version = version,
 	revision = "1",
 	description = "Downloads, verifies, installs and starts Tor Browser",
+	-- The address in its MetaInfo, on Tor's GitLab, refuses most programs.
+	screenshots = {
+		{ url = "https://raw.githubusercontent.com/torproject/torbrowser-launcher/49876d899ab7d01224eea3355546778665e37342/screenshot.png", caption = "The settings" },
+	},
 	website = "https://gitlab.torproject.org/tpo/applications/torbrowser-launcher/",
 	git = "https://github.com/torproject/torbrowser-launcher",
 	license = "MIT",

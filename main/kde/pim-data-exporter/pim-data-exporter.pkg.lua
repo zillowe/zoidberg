@@ -35,6 +35,11 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Import and export KDE PIM settings",
+	long_description = [[
+PIM Data Exporter saves the data of KDE's mail, calendar and contact programs in one file, and brings it back on this or another computer.
+
+It covers messages, contacts, calendars, filters and the settings of the programs, and lets each part be chosen.
+]],
 	website = "https://apps.kde.org/pimdataexporter/",
 	git = "https://invent.kde.org/pim/pim-data-exporter",
 	license = "BSD-3-Clause AND CC0-1.0 AND GFDL-1.2-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND MIT",
