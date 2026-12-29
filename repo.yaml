@@ -65,6 +65,3 @@ repos:
   - name: zillowe
     type: official
     active: false
-  - name: parlex
-    type: official
-    active: false
