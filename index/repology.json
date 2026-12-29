@@ -15181,7 +15181,7 @@
   {
     "name": "gdm",
     "version": "51.2",
-    "full_version": "51.2-2",
+    "full_version": "51.2-3",
     "path": "main/gnome/gdm",
     "summary": "Display manager and login screen",
     "website": "https://gitlab.gnome.org/GNOME/gdm",

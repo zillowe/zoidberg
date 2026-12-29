@@ -28942,7 +28942,7 @@
       }
     },
     "@core/parlex/installer": {
-      "version": "2026.12-2",
+      "version": "2026.12-3",
       "subs": {
         "": []
       }
@@ -54618,7 +54618,7 @@
       }
     },
     "@main/parlex/desktop": {
-      "version": "2026.12-5",
+      "version": "2026.12-7",
       "subs": {
         "gnome": [],
         "gnome-live": [],
@@ -55112,7 +55112,7 @@
       }
     },
     "@main/plymouth": {
-      "version": "26.134.222-2",
+      "version": "26.134.222-3",
       "subs": {
         "dev": [],
         "main": [
