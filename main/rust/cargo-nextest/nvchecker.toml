@@ -1,0 +1,3 @@
+[rust-cargo-nextest]
+source = "cratesio"
+cratesio = "cargo-nextest"
