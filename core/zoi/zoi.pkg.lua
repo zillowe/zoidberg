@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "1.42.0"
-local sha512 = "ee3ab349d49246c0e93078de41e68aae9c5fe5d993ee612c2a0635f0c7076425d84a0d6fad4d10e799d748541897b38a9d7d017c74a50781ed1737d4c1acdc74"
+local version = ZOI.VERSION or "1.43.0"
+local sha512 = "88df44f2d0d4f5932a435109bd2ee8efbe26304d142c97f87740eeadf36bc5143de5ba12864d3d3eeb2e8742b9a90c6b94c57719cac02a379a07221bc3d74964"
 -- The signed list of every release file's SHA-512: SHA512SUMS (signed
 -- SHA512SUMS.asc and SHA512SUMS.sig.pq) since 1.35.7, checksums.txt before.
 local function sums_file(v)
@@ -20,7 +20,7 @@ local sums = sums_file(version)
 -- Its hash: it lists every asset's SHA-512 (the tarball's above among them)
 -- and is the file releases sign (since 1.35.2; before, each asset had its
 -- own signature).
-local sums_sha512 = "5801c40d6e29cd7f3e679ceddbcfb22f739a1c21936d7e86e42f6b5a9ec9783bd2c9b5e7a369170fa5444bf2120219c82249075d854fed99cd584b04e6766cd4"
+local sums_sha512 = "a5c38a4bd83d592ec16bb6f1120ad229840a6b324fd1b9445aa506c0b4b06ee50a9b411c220c00642422f9afdcb964108e29df590805719e1c9b06d0f2ee2c9f"
 local release = "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-" .. version .. "/downloads"
 -- Zillowe release signing key, as published at
 -- https://zillowe.pages.dev/keys/zillowe-main.asc.
@@ -460,6 +460,14 @@ function package(args)
 			data .. "org.zillowe.SoftwareCenter.svg",
 			"${usrroot}/usr/share/icons/hicolor/scalable/apps/org.zillowe.SoftwareCenter.svg"
 		)
+		-- The type of .zpa files, which it opens (since 1.43.0);
+		-- shared-mime-info's hook updates the database.
+		if UTILS.FS.exists(data .. "org.zillowe.SoftwareCenter.mime.xml") then
+			zcp(
+				data .. "org.zillowe.SoftwareCenter.mime.xml",
+				"${usrroot}/usr/share/mime/packages/org.zillowe.SoftwareCenter.xml"
+			)
+		end
 		-- Its daily update notification. Not switched on (upstream's
 		-- timers.target.d drop-in is left out): @main/parlex/desktop does it
 		-- for the desktops.
