@@ -213,7 +213,9 @@ jq -cn --slurpfile todo "$work/todo" --rawfile status "$work/status" \
 		| .[$t.path][$t.key] =
 			if $t.have == null and $status["\($t.n).0.hash"] == "404" and $status["\($t.n).1.hash"] == "404" then {set: null}
 			elif $new != null and $new.hash and $new.size and ($files != null or ($with_lists | not)) and ($new.deps or $deps == "404") then
-				{set: ($new | with_entries(select(.value != null)) ),
+				# The deltas that lead to it (Zoi 1.44) are not asked for here.
+				{set: (($new | with_entries(select(.value != null)))
+						+ (if $t.have.deltas and $t.have.hash == $new.hash then {deltas: $t.have.deltas} else {} end)),
 					no_deps: ($new.deps == null and $before[$new.hash[:16]] == 1),
 					full: $t.full,
 					files: (if $files == null then null else $files | lines | map(gsub("^\\s+|\\s+$"; "") | select(. != "")) end)}

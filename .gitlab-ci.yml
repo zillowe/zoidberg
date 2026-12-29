@@ -559,6 +559,10 @@ generate-child:
         '          if curl --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o "$OLD_ZPA_TMP" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PREV_VERSION}/${PREV_ZPA_NAME}"; then' \
         '            DELTA_SIGN_ARG=""; [ -n "$SIGN_KEY" ] && DELTA_SIGN_ARG="--sign $SIGN_KEY"' \
         '            zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Delta generation failed for $NEW_ZPA_NAME, continuing without .zdelta"' \
+        '            # Zoi does not use a delta that saves less than a fifth of the archive.' \
+        '            if [ -f "$DELTA_OUT" ] && [ $(($(wc -c < "$DELTA_OUT") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA_OUT") saves less than 20 %, not publishing it"; rm -f "$DELTA_OUT" "$DELTA_OUT".*; fi' \
+        '            # Which build it is made from, for the index (Zoi 1.44 writes it itself).' \
+        '            if [ -f "$DELTA_OUT.size" ] && ! grep -q "^from:" "$DELTA_OUT.size"; then echo "from: $PREV_VERSION" >> "$DELTA_OUT.size"; fi' \
         '            # Libraries the previous build had that this one drops, or that lost' \
         '            # symbol versions: programs built against them stop starting (gpg' \
         '            # after libassuan 3.0.2). Needs a Zoi with `package abi-diff`.' \
@@ -810,6 +814,10 @@ generate-child:
             '          if curl --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o "$OLD_ZPA_TMP" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PREV_VERSION}/${PREV_ZPA_NAME}"; then' \
             '            DELTA_SIGN_ARG=""; [ -n "$SIGN_KEY" ] && DELTA_SIGN_ARG="--sign $SIGN_KEY"' \
             '            zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Delta generation failed for $NEW_ZPA_NAME, continuing without .zdelta"' \
+            '            # Zoi does not use a delta that saves less than a fifth of the archive.' \
+            '            if [ -f "$DELTA_OUT" ] && [ $(($(wc -c < "$DELTA_OUT") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA_OUT") saves less than 20 %, not publishing it"; rm -f "$DELTA_OUT" "$DELTA_OUT".*; fi' \
+            '            # Which build it is made from, for the index (Zoi 1.44 writes it itself).' \
+            '            if [ -f "$DELTA_OUT.size" ] && ! grep -q "^from:" "$DELTA_OUT.size"; then echo "from: $PREV_VERSION" >> "$DELTA_OUT.size"; fi' \
             '          else echo "No previous archive for $PREV_ZPA_NAME, skipping delta"; fi' \
             '          rm -f "$OLD_ZPA_TMP"' \
             '        done' \
@@ -949,6 +957,9 @@ generate-child:
             '          if ($LASTEXITCODE -eq 0) {' \
             '            zoi package delta $OldZpaTmp $NewZpa.FullName -o $DeltaOut @SignArg' \
             '            if ($LASTEXITCODE -ne 0) { Write-Host "Delta generation failed for $NewZpaName, continuing without .zdelta" }' \
+            '            # As in the Linux job.' \
+            '            if ((Test-Path $DeltaOut) -and ((Get-Item $DeltaOut).Length * 5 -gt $NewZpa.Length * 4)) { Write-Host "$BaseStem.zdelta saves less than 20 %, not publishing it"; Remove-Item -Force $DeltaOut, "$DeltaOut.*" }' \
+            '            if ((Test-Path "$DeltaOut.size") -and -not (Select-String -Quiet -Pattern "^from:" "$DeltaOut.size")) { Add-Content -Path "$DeltaOut.size" -Value "from: $PrevVersion" }' \
             '          } else { Write-Host "No previous archive for $PrevZpaName, skipping delta" }' \
             '          Remove-Item -Force $OldZpaTmp -ErrorAction SilentlyContinue' \
             '        }' \
