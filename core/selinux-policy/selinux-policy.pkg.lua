@@ -23,7 +23,7 @@ metadata({
 	name = "selinux-policy",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "5",
 	description = "SELinux policy (targeted)",
 	website = "https://github.com/fedora-selinux/selinux-policy",
 	git = "https://github.com/fedora-selinux/selinux-policy",
@@ -267,6 +267,11 @@ function test(args)
 		label /usr/lib/bluetooth/bluetoothd bluetooth_exec_t
 		label /usr/lib/nm-dispatcher NetworkManager_dispatcher_exec_t
 		label /usr/bin/podman container_runtime_exec_t
+		# Programs, which have no dot in their names, but not libraries.
+		label /usr/lib/gdm-wayland-session bin_t
+		label /usr/lib/gdm-runtime-config xdm_exec_t
+		label /usr/lib/virtiofsd bin_t
+		label /usr/lib/os-release lib_t
 		# The installer's swap file, and its directory on btrfs.
 		label /swapfile swapfile_t
 		label /swap/swapfile swapfile_t
@@ -289,6 +294,8 @@ function test(args)
 				sesearch -A -s "$domain" -t syslogd_var_run_t -c dir -p "$perm" "$policy" | grep -F "$perm"
 			done
 		done
+		# Services with NoNewPrivileges=yes get their domains too.
+		sesearch -A -s init_t -t avahi_t -c process2 -p nnp_transition "$policy" | grep -F nnp_transition
 		# logind finds the swap file, to say whether the computer can hibernate.
 		for domain in systemd_logind_t systemd_sleep_t; do
 			sesearch -A -s "$domain" -t swapfile_t -c dir -p search "$policy" | grep -F search

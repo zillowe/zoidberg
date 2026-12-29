@@ -14,3 +14,8 @@
 (allow init_t syslogd_var_run_t (file (create open getattr setattr lock write append)))
 (allow systemd_pcrextend_t syslogd_var_run_t (dir (create write add_name search getattr)))
 (allow systemd_pcrextend_t syslogd_var_run_t (file (create open getattr setattr lock write append)))
+
+; Services with NoNewPrivileges=yes in their unit still get their own domain,
+; as Avahi's has it on Parlex: without this they stay in init_t, and Avahi
+; could not even write its PID file. It only takes privileges away from them.
+(allow init_t daemon (process2 (nnp_transition nosuid_transition)))

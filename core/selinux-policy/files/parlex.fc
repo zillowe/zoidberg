@@ -32,13 +32,8 @@
 /usr/lib/qemu/qemu-bridge-helper	--	system_u:object_r:virt_bridgehelper_exec_t:s0
 /usr/lib/qemu/vhost-user-gpu	--	system_u:object_r:bin_t:s0
 
-# Shared folders (@main/virtiofsd).
-/usr/lib/virtiofsd	--	system_u:object_r:bin_t:s0
-
 # libvirt's helpers. (virtqemud and the other daemons are in /usr/bin.)
 /usr/lib/libvirt-guests\.sh	--	system_u:object_r:bin_t:s0
-/usr/lib/libvirt-ssh-proxy	--	system_u:object_r:bin_t:s0
-/usr/lib/libvirt_(iohelper|leaseshelper|parthelper)	--	system_u:object_r:bin_t:s0
 
 # Zoi, as DNF and PackageKit. What it installs into its store runs from
 # there as from /usr: a service could not start a program labelled as data.
@@ -70,12 +65,15 @@
 /\.snapshots/[0-9]+/snapshot(/.*)?	<<none>>
 
 # Programs that others start. (Fedora labels all of /usr/libexec bin_t.)
+# /usr/lib itself has only programs and libraries, and libraries have a dot
+# in their names. With the label of a library, a program cannot start a
+# user's session: GDM could not run gdm-wayland-session.
+/usr/lib/[^/.]+	--	system_u:object_r:bin_t:s0
+/usr/lib/os-release	--	system_u:object_r:lib_t:s0
 /usr/lib/[^/]+-(agent|daemon|helper|service|server|worker)	--	system_u:object_r:bin_t:s0
 /usr/lib/7zip/7z[ar]?	--	system_u:object_r:bin_t:s0
 /usr/lib/cloud-init(/.*)?	system_u:object_r:bin_t:s0
 /usr/lib/e2fsprogs(/.*)?	system_u:object_r:bin_t:s0
-/usr/lib/gio-launch-desktop	--	system_u:object_r:bin_t:s0
-/usr/lib/gvfsd?[^/.]*	--	system_u:object_r:bin_t:s0
 /usr/lib/git-core(/.*)?	system_u:object_r:bin_t:s0
 /usr/lib/kf6/[^/]+	--	system_u:object_r:bin_t:s0
 /usr/lib/man-db/(globbing|manconv|zsoelim)	--	system_u:object_r:bin_t:s0
