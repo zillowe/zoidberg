@@ -1,0 +1,70 @@
+Keep no package database and install nothing
+
+rpm is packaged as a tool for making and reading .rpm files, on systems with
+another package manager. It is built without a database backend (only
+"dummy" is left), and with this patch
+
+  - it does not create /var/lib/rpm, which it otherwise does for any query
+    and by which other programs recognise an RPM-based system;
+  - it refuses to install, upgrade or erase packages, which with --nodeps
+    would write over the system's files without any record. `rpm -i` of a
+    source package still unpacks it into ~/rpmbuild;
+  - keys for checking signatures are files in the user's own
+    ~/.local/share/rpm/pubkeys instead of entries of the database.
+
+Zoidberg's own; not for upstream.
+
+--- a/lib/rpmdb.cc
++++ b/lib/rpmdb.cc
+@@ -435,9 +435,8 @@
+     if (db == NULL)
+ 	return 1;
+ 
+-    /* Try to ensure db home exists, error out if we can't even create */
+-    rc = rpmioMkpath(rpmdbHome(db), 0755, getuid(), getgid());
+-    if (rc == 0) {
++    /* There is only the dummy backend, which keeps nothing: no directory */
++    {
+ 	/* Open just bare minimum when rebuilding a potentially damaged db */
+ 	int justPkgs = (db->db_flags & RPMDB_FLAG_REBUILD) &&
+ 		       ((db->db_mode & O_ACCMODE) == O_RDONLY);
+--- a/lib/transaction.cc
++++ b/lib/transaction.cc
+@@ -1804,6 +1804,13 @@
+ 	goto exit;
+     }
+ 
++    /* Built without a package database (see the message) */
++    if (!(rpmtsFlags(ts) & RPMTRANS_FLAG_TEST)) {
++	rpmlog(RPMLOG_ERR, _("this rpm only makes and reads packages: it has "
++			     "no package database and installs nothing\n"));
++	goto exit;
++    }
++
+     /* If we are in test mode, then there's no need for locks. */
+     if (!(rpmtsFlags(ts) & RPMTRANS_FLAG_TEST)) {
+ 	if (!(txn = rpmtxnBegin(ts, RPMTXN_WRITE))) {
+--- a/macros.in
++++ b/macros.in
+@@ -119,15 +119,17 @@
+ %_buildshell		/bin/sh
+ 
+ #	The location of the rpm database file(s).
+-%_dbpath		%{_var}/lib/rpm
++#	(No database is kept there, only the keys imported with
++#	"rpmkeys --import": each user's own.)
++%_dbpath		%{getenv:HOME}/.local/share/rpm
+ 
+ #	The location of the rpm database file(s) after "rpm --rebuilddb".
+ %_dbpath_rebuild	%{_dbpath}
+ 
+ # 	Keyring type to use
+-# 	rpmdb		gpg-pubkey "packages" in rpmdb (default)
+-# 	fs		gpg-pubkey files at %_keyringpath
+-%_keyring		rpmdb
++# 	rpmdb		gpg-pubkey "packages" in rpmdb
++# 	fs		gpg-pubkey files at %_keyringpath (default here)
++%_keyring		fs
+ 
+ %_keyringpath		%{_dbpath}/pubkeys/
+ 

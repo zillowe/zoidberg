@@ -1,0 +1,8 @@
+# Releases are tagged rpm-<version>-release.
+[rpm]
+source = "github"
+github = "rpm-software-management/rpm"
+use_max_tag = true
+include_regex = "rpm-[0-9.]+-release"
+from_pattern = "rpm-([0-9.]+)-release"
+to_pattern = "\\1"
