@@ -13,7 +13,7 @@ variables:
   # Linux jobs run on Parlex Linux, built from this registry's own packages,
   # with the Zoi it ships. A tested image, named by tag and digest so that it
   # never changes by itself; the tag is for people, the digest decides.
-  PARLEX_IMAGE: "registry.gitlab.com/zillowe/zillowex/parlex/linux/images/ci:zoi-1.40.1-2026.12.27@sha256:27a3657b70b9eed340894b123a1352616ebd855f770de40915a9dd173e38640a"
+  PARLEX_IMAGE: "registry.gitlab.com/zillowe/zillowex/parlex/linux/images/ci:zoi-1.44.0-2026.12.31@sha256:ba6b27f2623407e8962c99d6525f7fdbf17ec5bc3f0d3652115c571c0bd9d7e7"
 
 # A push never cancels the pipeline of an earlier one: its builds publish.
 workflow:
