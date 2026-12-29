@@ -265,6 +265,14 @@ LibreOffice is an office suite. One package has all of its programs:
 
 It saves in the OpenDocument format, opens and saves the files of Microsoft Office, such as DOCX, XLSX and PPTX, and exports documents as PDF.
 ]],
+	screenshots = {
+		{ url = "https://hub.libreoffice.org/screenshots/writer-01.png", caption = "Writer, for texts" },
+		{ url = "https://hub.libreoffice.org/screenshots/calc-01.png", caption = "Calc, for spreadsheets" },
+		{ url = "https://hub.libreoffice.org/screenshots/impress-01.png", caption = "Impress, for presentations" },
+		{ url = "https://hub.libreoffice.org/screenshots/draw-01.png", caption = "Draw, for drawings and diagrams" },
+		{ url = "https://hub.libreoffice.org/screenshots/base-01.png", caption = "Base, for databases" },
+		{ url = "https://hub.libreoffice.org/screenshots/math-01.png", caption = "Math, for formulas" },
+	},
 	categories = { "office" },
 	website = "https://www.libreoffice.org/",
 	git = "https://git.libreoffice.org/core",

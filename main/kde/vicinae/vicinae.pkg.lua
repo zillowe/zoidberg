@@ -95,6 +95,7 @@ Vicinae is a launcher that is used with the keyboard.
 Extensions add more. They come from Vicinae's store or from that of Raycast, a launcher for macOS, many of whose extensions work here too.
 ]],
 	screenshots = {
+		{ url = "https://raw.githubusercontent.com/vicinaehq/vicinae/v" .. version .. "/extra/screenshot.png", caption = "Favorites and suggestions" },
 		{ url = "https://raw.githubusercontent.com/vicinaehq/vicinae/v" .. version .. "/.github/assets/clipboard-history-gruvbox.png", caption = "The history of the clipboard" },
 		{ url = "https://raw.githubusercontent.com/vicinaehq/vicinae/v" .. version .. "/.github/assets/theme-view.png", caption = "Choosing a theme" },
 	},

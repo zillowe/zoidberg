@@ -23,6 +23,7 @@ btop++ shows in the terminal what the processor, memory, disks, network and proc
 ]],
 	screenshots = {
 		{ url = "https://raw.githubusercontent.com/aristocratos/btop/v" .. version .. "/Img/normal.png", caption = "Processor, memory, disks, network and processes" },
+		{ url = "https://raw.githubusercontent.com/aristocratos/btop/v" .. version .. "/Img/options-menu.png", caption = "The menu with the options" },
 	},
 	categories = { "system" },
 	website = "https://github.com/aristocratos/btop",
