@@ -18,6 +18,8 @@ way. What compose alone would leave out:
 - The recipe's `screenshots` replace the application's own (Zoi's Software
   Center does the same), and its `categories` are used when the application
   names none.
+- The ID that upstream or Flathub uses for an application (IDS) is its ID, or
+  one it goes by, so that software centers know both for the same.
 - Applications whose desktop entry is hidden (NoDisplay) are helpers of
   others, and are left out; so are those that ask for it
   (X-AppStream-Ignore).
@@ -119,7 +121,8 @@ HELPERS = (
 )
 
 # The applications of archives with several desktop entries, no MetaInfo and
-# none named like the package. These are shown even when menus hide them.
+# none named like the package, and those that MetaInfo in the archive leaves
+# out. These are shown even when menus hide them.
 APPLICATIONS = {
     "fcitx5-configtool:main": ["org.fcitx.fcitx5-config-qt.desktop"],
     "grantlee-editor": [
@@ -127,7 +130,110 @@ APPLICATIONS = {
         "org.kde.contactthemeeditor.desktop",
         "org.kde.contactprintthemeeditor.desktop",
     ],
+    "libreoffice:main": [
+        "libreoffice-startcenter.desktop",  # stands for all of LibreOffice
+        "libreoffice-math.desktop",
+    ],
+    "mbox-importer": ["org.kde.mboximporter.desktop"],
+    "mupdf:gl": ["mupdf-gl.desktop"],
+    "mupdf:viewer": ["mupdf.desktop"],
     "v4l-utils:qt": ["qv4l2.desktop", "qvidcap.desktop"],
+}
+
+# The IDs that applications have upstream or on Flathub, where the archive's
+# are others: {<pkgname>: {desktop entry or component ID: ID}}. MetaInfo made
+# here gets it as its ID, and the archive's own MetaInfo as one more that the
+# application goes by (<provides><id>). Zoi's Software Center shows a package
+# and a Flatpak with the same ID as one, so only add what is the same program;
+# capitals and a ".desktop" at the end make no difference.
+IDS = {
+    "fluxer": {"app.fluxer.FluxerDesktop.desktop": "app.fluxer.Fluxer"},
+    "gvim": {"gvim.desktop": "org.vim.Vim"},
+    "libreoffice:main": {
+        "libreoffice-startcenter.desktop": "org.libreoffice.LibreOffice",
+    },
+    "opentabletdriver": {
+        "opentabletdriver.desktop": "net.opentabletdriver.OpenTabletDriver",
+    },
+    "proton-vpn-gtk-app": {"proton.vpn.app.gtk.desktop": "com.protonvpn.www"},
+    "vscodium": {"codium.desktop": "com.vscodium.codium"},
+}
+
+# Descriptions, as Markdown, of applications the recipe's `long_description`
+# does not reach, as that is about the package: {<pkgname>: {component ID:
+# text}}.
+DESCRIPTIONS = {
+    "grantlee-editor": {
+        "org.kde.contactprintthemeeditor.desktop": (
+            "Changes how KAddressBook prints contacts. A theme is written in HTML, with placeholders for the name, addresses and other details of a contact.\n\n"
+            "The editor shows a preview with an example contact, and can install the theme or pack it to share it."
+        ),
+        "org.kde.contactthemeeditor.desktop": (
+            "Changes how KAddressBook shows contacts and groups. A theme is written in HTML, with placeholders for the name, addresses and other details of a contact.\n\n"
+            "The editor shows a preview with an example contact, and can install the theme or pack it to share it."
+        ),
+        "org.kde.headerthemeeditor.desktop": (
+            "Changes how KMail shows the header of messages: the subject, sender, recipients and date. A theme is written in HTML, with placeholders for these.\n\n"
+            "The editor shows a preview with an example message, and can install the theme or pack it to share it."
+        ),
+    },
+    "kosmindoormap:main": {
+        "org.kde.kosmindoormap.desktop": (
+            "Shows the map of the inside of large buildings, such as railway stations and airports, one floor at a time, with data of OpenStreetMap.\n\n"
+            "It demonstrates the library KOSMIndoorMap, which other KDE applications show such maps with."
+        ),
+    },
+    "libreoffice:main": {
+        "libreoffice-math.desktop": (
+            "Math writes formulas, for documents of the other LibreOffice programs or on their own.\n\n"
+            "- Formulas are put together from a list of elements or typed as text\n"
+            "- The formula is shown while it is written\n"
+            "- Formulas can be read from and saved as MathML"
+        ),
+    },
+    "marble:maps": {
+        "org.kde.marble.maps.desktop": (
+            "Shows a map of the world with data of OpenStreetMap.\n\n"
+            "- Searches for places and addresses\n"
+            "- Finds routes by car, by bicycle and on foot\n"
+            "- Shows the way step by step while travelling, on a device that knows its position"
+        ),
+    },
+    "marble:qt": {
+        "org.kde.marble-qt.desktop": (
+            "Marble is a globe and an atlas. It shows the Earth, the Moon and other planets, as a globe or as a flat map.\n\n"
+            "- Has different maps, among them satellite pictures and OpenStreetMap\n"
+            "- Searches for places, measures distances and finds routes\n"
+            "- Shows day and night, clouds and other layers\n\n"
+            "This variant uses only Qt, without the libraries of KDE."
+        ),
+    },
+    "mupdf:gl": {
+        "mupdf-gl.desktop": (
+            "MuPDF opens PDF, XPS and EPUB files and comics quickly, in a window that shows nothing but the page. It is used with the keyboard and the mouse.\n\n"
+            "- Searches, follows links and shows the table of contents\n"
+            "- Adds notes to PDF files and fills in forms\n"
+            "- Draws with OpenGL"
+        ),
+    },
+    "mupdf:viewer": {
+        "mupdf.desktop": (
+            "MuPDF opens PDF, XPS and EPUB files and comics quickly, in a window that shows nothing but the page. It is used with the keyboard and the mouse.\n\n"
+            "This is the simpler of its two viewers. The other one, MuPDF with OpenGL, also shows the table of contents and adds notes to PDF files."
+        ),
+    },
+    "v4l-utils:qt": {
+        "qv4l2.desktop": (
+            "Shows and changes the settings of webcams, TV cards and other video devices, and shows their picture.\n\n"
+            "- Lists every control that the driver of the device has\n"
+            "- Chooses the input, format, size and frame rate\n"
+            "- Shows the picture and can save it to a file"
+        ),
+        "qvidcap.desktop": (
+            "Shows the picture of a webcam or another video device, in a window with as little as possible around it.\n\n"
+            "It can also show a file with raw video, and test patterns, for those who work on drivers."
+        ),
+    },
 }
 
 # Screenshots of applications the recipe's own `screenshots` do not reach, as
@@ -143,6 +249,12 @@ SCREENSHOTS = {
                 "https://raw.githubusercontent.com/cockpit-project/cockpit/375/doc/networking-light.png",
                 "Network interfaces and the firewall",
             ),
+        ],
+    },
+    "libreoffice:main": {
+        "libreoffice-math.desktop": [
+            ("https://hub.libreoffice.org/screenshots/math-01.png", "Writing a formula"),
+            ("https://hub.libreoffice.org/screenshots/math-02.png", "The elements of formulas"),
         ],
     },
     "marble:qt": {
@@ -478,7 +590,14 @@ def unit_state(cand, themes):
         sorted(themes.sources),
         cand["presented"],
         SCREENSHOTS.get(cand["pkgname"]),
-    ] + [
+    ]
+    # Only where there are any, so that the others are not composed again.
+    said += [
+        table[cand["pkgname"]]
+        for table in (APPLICATIONS, IDS, DESCRIPTIONS)
+        if cand["pkgname"] in table
+    ]
+    said += [
         package.get(field)
         for field in (
             "description",
@@ -600,21 +719,24 @@ def add_description(parent, markdown):
 
 def write_metainfo(tree, name, keys, cand, alone):
     """Writes MetaInfo for an application with only a desktop entry. The
-    recipe describes it when it is `alone` in what the recipe is about."""
+    recipe describes it when it is `alone` in what the recipe is about, or
+    has the title of it."""
     package = cand["package"]
+    alone = alone or keys.get("Name") == package.get("title")
     said = package if alone and cand["presented"] else {}
     terminal = keys.get("Terminal", "").lower() == "true"
     root = ET.Element(
         "component", {"type": "console-application" if terminal else "desktop-application"}
     )
-    add_text(root, "id", name)
+    known_id = IDS.get(cand["pkgname"], {}).get(name)
+    add_text(root, "id", known_id or name)
     add_text(root, "metadata_license", "CC0-1.0")
     if package.get("license"):
         add_text(root, "project_license", package["license"])
     title = said.get("title") or keys.get("Name") or cand["name"]
     add_text(root, "name", title)
     summary = keys.get("Comment") or keys.get("GenericName") or ""
-    if not summary or summary.lower() == title.lower():
+    if not summary or summary.lower() == title.lower() or len(summary) > 100:
         summary = package.get("description") or title
     summary = summary.strip().rstrip(".")
     add_text(root, "summary", summary[:1].upper() + summary[1:])
@@ -628,6 +750,8 @@ def write_metainfo(tree, name, keys, cand, alone):
     if (package.get("website") or "").startswith("http"):
         add_text(root, "url", package["website"], type="homepage")
     add_text(root, "launchable", name, type="desktop-id")
+    if known_id:
+        add_text(ET.SubElement(root, "provides"), "id", name)
     if terminal:
         # compose reads these from the desktop entry of graphical ones only.
         if keys.get("Icon"):
@@ -639,7 +763,10 @@ def write_metainfo(tree, name, keys, cand, alone):
                 add_text(categories, "category", category)
         program = os.path.basename((keys.get("Exec") or "").split(" ")[0].strip('"'))
         if program:
-            add_text(ET.SubElement(root, "provides"), "binary", program)
+            provides = root.find("provides")
+            if provides is None:
+                provides = ET.SubElement(root, "provides")
+            add_text(provides, "binary", program)
     base = os.path.join(tree, "usr/share/metainfo")
     os.makedirs(base, exist_ok=True)
     ET.ElementTree(root).write(
@@ -849,7 +976,13 @@ def prepare(tree, cand, themes, own):
         launch.append((cpt.findtext("id") or "").strip().removesuffix(".desktop") + ".desktop")
         icons |= {entries[n].get("Icon", "") for n in launch if n in entries}
         icons |= {(n.text or "").strip() for n in cpt.findall("icon") if n.get("type") == "stock"}
-    if not known:
+    named = {n for cpt in known for n in launchables(cpt)}
+    if known:
+        for name in APPLICATIONS.get(cand["pkgname"], []):
+            if name in entries and name in own and name not in named:
+                write_metainfo(tree, name, entries[name], cand, False)
+                icons.add(entries[name].get("Icon", ""))
+    else:
         chosen, unclear = applications({n: k for n, k in entries.items() if n in own}, cand)
         if unclear:
             log(f"Warning: {cand['pkgname']}: which of {', '.join(unclear)} is its application? See APPLICATIONS.")
@@ -895,11 +1028,28 @@ def set_screenshots(cpt, shots):
         add_text(one, "image", url, type="source")
 
 
+def add_id(cpt, other):
+    """Adds an ID that a component goes by besides its own."""
+    provides = cpt.find("provides")
+    if provides is None:
+        provides = ET.SubElement(cpt, "provides")
+    if other not in [cpt.findtext("id"), *(n.text for n in provides.findall("id"))]:
+        add_text(provides, "id", other)
+
+
 def present(components, cand):
     """Adds the recipe's screenshots and categories to the application the
-    recipe is about, and SCREENSHOTS to the others."""
+    recipe is about, and IDS, DESCRIPTIONS and SCREENSHOTS to the others."""
     apps = [c for c in components if c.get("type") in APP_TYPES]
     for cpt in apps:
+        other = IDS.get(cand["pkgname"], {}).get(cpt.findtext("id"))
+        if other:
+            add_id(cpt, other)
+        text = DESCRIPTIONS.get(cand["pkgname"], {}).get(cpt.findtext("id"))
+        if text:
+            for old in cpt.findall("description"):
+                cpt.remove(old)
+            add_description(cpt, text)
         shots = SCREENSHOTS.get(cand["pkgname"], {}).get(cpt.findtext("id"))
         if shots:
             set_screenshots(cpt, shots)
@@ -1039,6 +1189,12 @@ def compose_unit(cand, args, work, themes):
         if shown and not any(c.get("type") in APP_TYPES for c in components):
             icons = ", ".join(sorted({entries[n].get("Icon", "none") for n in shown}))
             log(f"Warning: {cand['pkgname']}: no application for {', '.join(shown)} (icon: {icons})")
+        else:
+            # Those nobody finds, though menus show them.
+            named = {n for c in components for n in [*launchables(c), c.findtext("id")]}
+            left = [n for n in shown if n not in named and n.removesuffix(".desktop") not in named]
+            if left:
+                log(f"  {cand['pkgname']}: in menus, but not in the catalog: {', '.join(left)}")
         present(components, cand)
         return components, collect_icons(components, os.path.join(out, "icons"))
     finally:
