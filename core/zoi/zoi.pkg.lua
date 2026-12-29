@@ -404,6 +404,16 @@ function package(args)
 				"${usrroot}/usr/lib/systemd/system/system-update.target.wants/zoi-offline-update.service"
 			)
 		end
+		-- Tell that the system runs from a snapshot (since 1.44). The first
+		-- also shows Zoi that a snapshot can start below a throw-away layer.
+		for dir, target in pairs({ system = "multi-user.target", user = "graphical-session.target" }) do
+			local notice = src .. "/crates/daemon/" .. (dir == "user" and "user/" or "") .. "zoi-snapshot-notice.service"
+			if UTILS.FS.exists(notice) then
+				local units = "${usrroot}/usr/lib/systemd/" .. dir .. "/"
+				zcp(notice, units .. "zoi-snapshot-notice.service")
+				zln("../zoi-snapshot-notice.service", units .. target .. ".wants/zoi-snapshot-notice.service")
+			end
+		end
 		-- Restarts a running zoid after an update so the new daemon is loaded
 		zcp("${pkgluadir}/hooks/zoid-restart.hook.yaml", "${pkgstore}/hooks/zoid-restart.hook.yaml")
 		zman(src .. "/dist/man/zoid.8")
