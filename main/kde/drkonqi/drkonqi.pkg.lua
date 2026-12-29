@@ -44,7 +44,11 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "The KDE crash handler",
-	long_description = "Offers to report a KDE application that crashed, and lists past crashes with their details.",
+	long_description = [[
+DrKonqi appears when a KDE application crashes. It shows what is known about the crash and can report it to the developers.
+
+Crashed Processes Viewer, which comes with it, lists the crashes that systemd recorded on this computer, with their details.
+]],
 	categories = { "system", "develop" },
 	website = "https://kde.org/plasma-desktop/",
 	git = "https://invent.kde.org/plasma/drkonqi",

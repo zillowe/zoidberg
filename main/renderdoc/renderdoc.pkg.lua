@@ -38,7 +38,16 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "OpenGL and Vulkan graphics debugger",
-	long_description = "Captures single frames of applications that use Vulkan, OpenGL or OpenGL ES, to look at every draw call, texture, buffer and shader of them.",
+	long_description = [[
+RenderDoc is a debugger for developers of graphics software. It captures single frames of a program that uses Vulkan, OpenGL or OpenGL ES.
+
+- Goes through every draw call of the frame
+- Shows textures, buffers and meshes
+- Shows the state of the graphics pipeline
+- Shows shaders, and lets them be edited and tried
+
+In this package, programs have to use X11 or Xwayland to be captured; Wayland windows are not supported.
+]],
 	screenshots = {
 		{ url = "https://renderdoc.org/fp/screen1.jpg", caption = "A captured frame" },
 		{ url = "https://renderdoc.org/fp/screen2.png" },

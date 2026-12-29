@@ -37,7 +37,17 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Modern, hackable, featureful, OpenGL-based terminal emulator",
-	long_description = "A fast terminal that draws with the graphics card. It has tabs and tiled windows, shows images, supports ligatures and Unicode, and can be controlled from scripts, also over SSH.",
+	long_description = [[
+kitty is a terminal that draws with the graphics card.
+
+- Has tabs, and arranges several windows next to each other in different layouts
+- Shows pictures in the terminal
+- Supports ligatures, emoji and Unicode
+- Can be controlled from scripts, also over SSH
+- Comes with small programs, called kittens, for example to show pictures and to compare files
+
+Its settings are in a text file, `kitty.conf`.
+]],
 	screenshots = {
 		{ url = "https://raw.githubusercontent.com/kovidgoyal/kitty/v" .. version .. "/docs/screenshots/screenshot.png", caption = "Several windows in one tab" },
 	},

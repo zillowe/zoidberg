@@ -28,7 +28,15 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Configuration Tool for Fcitx5",
-	long_description = "Chooses the input methods and keyboard layouts of Fcitx 5, for typing Chinese, Japanese, Korean and other languages, and changes its keys and add-ons.",
+	long_description = [[
+This program sets up Fcitx 5, which types languages that need more than a keyboard layout, such as Chinese, Japanese and Korean.
+
+- Chooses the input methods and keyboard layouts, and their order
+- Changes the keys that switch between them
+- Sets up add-ons, for example how the list of suggestions looks
+
+The input methods themselves are packages of their own.
+]],
 	screenshots = {
 		{ url = "https://fcitx-im.org/images/7/7d/Configtool_QWidgets_UI.png", caption = "Choosing input methods" },
 	},

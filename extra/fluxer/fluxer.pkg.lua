@@ -83,7 +83,15 @@ metadata({
 	-- Electron's binaries stay as upstream ships them.
 	debug = { strip = false },
 	description = "Free and open source instant messaging and VoIP app for friends, groups and communities",
-	long_description = "Messages, voice and video calls for friends, groups and communities. Fluxer is free and open source.",
+	long_description = [[
+Fluxer is a free and open source application for text, voice and video chat, for friends, groups and communities.
+
+- Messages with formatting, pictures and other files
+- Voice and video calls, and sharing the screen
+- Communities with their own channels
+- Direct messages and group chats
+- Custom emoji and reactions
+]],
 	screenshots = {
 		{ url = "https://fluxer.com/static/img/screenshots-hero-1536w.241625e55fe54228.webp", caption = "A community on a computer and on a phone" },
 	},

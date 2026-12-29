@@ -24,7 +24,15 @@ metadata({
 	debug = { sub_package = true },
 	description = "Qt-based GUI front end for Doxygen",
 	title = "Doxywizard",
-	long_description = "Sets up Doxygen, which makes documentation from the comments in source code, step by step or option by option, and runs it.",
+	long_description = [[
+Doxywizard is the graphical interface of Doxygen, which makes documentation from the comments in source code.
+
+- Asks for the most important settings step by step
+- Shows every option with an explanation in the expert view
+- Runs Doxygen and shows its messages
+
+It saves the settings in a Doxyfile, which `doxygen` reads on the command line.
+]],
 	screenshots = {
 		{ url = "https://raw.githubusercontent.com/doxygen/doxygen/Release_" .. (version:gsub("%.", "_")) .. "/doc/doxywizard_expert.png", caption = "Every option of Doxygen" },
 	},

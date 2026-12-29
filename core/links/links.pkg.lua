@@ -21,7 +21,14 @@ metadata({
 	revision = "4",
 	debug = { sub_package = true },
 	description = "A text WWW browser, similar to Lynx",
-	long_description = "A small and fast web browser for the terminal, with menus, tables, frames and downloads. Its graphical variant also shows images and fonts.",
+	title = "Links",
+	long_description = [[
+Links is a small web browser for the terminal, with menus, tables, frames and downloads in the background.
+
+Its graphical variant, `xlinks`, opens a window and also shows images and fonts.
+
+Links does not run JavaScript, so websites that need it do not work.
+]],
 	screenshots = {
 		{ url = "https://links.twibright.com/shots/shot4.png", caption = "A web page in graphics mode" },
 	},

@@ -30,7 +30,16 @@ metadata({
 	debug = { strip = false },
 	description = "Code editor: VS Code without Microsoft's branding, telemetry and licensing",
 	title = "VSCodium",
-	long_description = "Edits, searches, runs and debugs code in almost any language, with Git built in. VSCodium is VS Code built from its source, without Microsoft's telemetry; its extensions come from Open VSX.",
+	long_description = [[
+VSCodium is an editor for source code. It is built from the source of Microsoft's Visual Studio Code, without Microsoft's branding, telemetry and license.
+
+- Completes, searches and changes code in many languages, more of them through extensions
+- Runs and debugs programs
+- Works with Git repositories
+- Has a terminal built in
+
+Extensions come from the Open VSX registry. Some of Microsoft's own extensions are licensed for Visual Studio Code only.
+]],
 	screenshots = {
 		{ url = "https://raw.githubusercontent.com/VSCodium/vscodium.github.io/bddcfae719ea5a3edcba6d9225f3b42cee76f6a4/img/vscodium.png", caption = "Editing a C file" },
 	},

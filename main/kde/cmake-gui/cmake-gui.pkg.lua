@@ -26,7 +26,15 @@ metadata({
 	debug = { sub_package = true },
 	description = "Qt-based user interface for CMake",
 	title = "CMake",
-	long_description = "Chooses the source and build folders of a project, shows its CMake options to change them, and generates the build files.",
+	long_description = [[
+This is the graphical interface of CMake, which prepares software for building from its source code.
+
+- Chooses the folders of the source code and of the build
+- Lists the options of the project, to search and change them
+- Generates the files that Ninja, Make and other tools build from
+
+`cmake` does the same on the command line.
+]],
 	screenshots = {
 		{ url = "https://gitlab.kitware.com/cmake/cmake/-/raw/v" .. version .. "/Help/guide/user-interaction/GUI-Source-Binary.png", caption = "Choosing the source and build folders" },
 		{ url = "https://gitlab.kitware.com/cmake/cmake/-/raw/v" .. version .. "/Help/guide/user-interaction/GUI-Configure-Dialog.png", caption = "Choosing the generator" },

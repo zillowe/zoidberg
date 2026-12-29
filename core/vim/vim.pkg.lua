@@ -15,7 +15,17 @@ metadata({
 	debug = { sub_package = true },
 	description = "Vi Improved, a highly configurable, improved version of the vi text editor",
 	title = "Vim",
-	long_description = "An editor for every kind of text, driven by the keyboard. It highlights and completes code, undoes without limit, splits windows, and is extended with scripts and plugins.",
+	long_description = [[
+Vim is a text editor for the terminal, made for editing with the keyboard. It is an improved version of vi, the editor of Unix systems.
+
+- Has modes: keys write text in one and are commands in another
+- Highlights the syntax of hundreds of languages
+- Undoes and repeats changes without limit
+- Splits the screen into windows and tabs, and compares files
+- Is extended with scripts and plugins
+
+`vimtutor` teaches the basics in about half an hour.
+]],
 	categories = { "develop", "utilities" },
 	website = "https://www.vim.org",
 	license = "Vim",

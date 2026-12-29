@@ -31,7 +31,15 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "GREYC's Magic for Image Computing: image processing framework",
-	long_description = "Hundreds of filters and effects for pictures, on the command line (gmic), in a window of their own (G'MIC-Qt) and as a plug-in for GIMP.",
+	long_description = [[
+G'MIC processes images. G'MIC-Qt is its graphical interface.
+
+- Hundreds of filters and effects, in groups and with a search
+- A preview that follows the settings of a filter
+- Favorites, which keep a filter with its settings
+
+G'MIC-Qt opens pictures in a window of its own, and is also there as a plug-in for GIMP. `gmic` applies the filters on the command line.
+]],
 	screenshots = {
 		{ url = "https://gmic.eu/img/ui_gmicqt.jpg", caption = "A filter and its preview" },
 	},

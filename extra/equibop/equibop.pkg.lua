@@ -66,7 +66,13 @@ metadata({
 	-- !strip).
 	debug = { strip = false },
 	description = "Custom Discord desktop client with Equicord built in",
-	long_description = "A Discord application of its own, with the Equicord add-ons built in and screen sharing with sound on Linux.",
+	long_description = [[
+Equibop is a desktop application for Discord with Equicord, a collection of plugins and themes for Discord, built in.
+
+On Linux it can share the screen together with its sound.
+
+It is made by the Equicord project, not by Discord.
+]],
 	categories = { "internet" },
 	website = "https://equicord.org",
 	git = "https://github.com/Equicord/Equibop",

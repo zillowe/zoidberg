@@ -33,7 +33,14 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Lightweight PDF, XPS and E-book viewer and toolkit",
-	long_description = "Opens PDF, XPS, EPUB and other e-books quickly, in a window with no more than the page. Its tools convert, repair and inspect such files.",
+	title = "MuPDF",
+	long_description = [[
+MuPDF opens PDF, XPS and EPUB files and comics quickly, in a window that shows nothing but the page. It is used with the keyboard and the mouse.
+
+- Searches, follows links and shows the table of contents
+- Has two viewers: `mupdf-gl`, which can also add notes to a PDF, and the simpler `mupdf`
+- Converts, repairs and inspects such files with `mutool`
+]],
 	categories = { "office" },
 	website = "https://mupdf.com/",
 	git = "https://github.com/ArtifexSoftware/mupdf",

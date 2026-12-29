@@ -253,7 +253,18 @@ metadata({
 	debug = { sub_package = true },
 	description = "LibreOffice office suite: word processor, spreadsheet, presentations, drawing, math and databases",
 	title = "LibreOffice",
-	long_description = "An office suite with a word processor (Writer), spreadsheets (Calc), presentations (Impress), drawings (Draw), databases (Base) and formulas (Math). It opens and saves Microsoft Office files.",
+	long_description = [[
+LibreOffice is an office suite. One package has all of its programs:
+
+- **Writer** for letters, reports and other texts
+- **Calc** for spreadsheets
+- **Impress** for presentations
+- **Draw** for drawings and diagrams
+- **Base** for databases
+- **Math** for formulas
+
+It saves in the OpenDocument format, opens and saves the files of Microsoft Office, such as DOCX, XLSX and PPTX, and exports documents as PDF.
+]],
 	categories = { "office" },
 	website = "https://www.libreoffice.org/",
 	git = "https://git.libreoffice.org/core",

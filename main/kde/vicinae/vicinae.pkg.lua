@@ -82,7 +82,18 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Focused, native and extensible launcher for your desktop",
-	long_description = "Opens applications, finds files, calculates, switches windows, and keeps a history of the clipboard and a list of emoji, all from the keyboard. Extensions, including many of Raycast's, add more.",
+	title = "Vicinae",
+	long_description = [[
+Vicinae is a launcher that is used with the keyboard.
+
+- Opens applications and finds files
+- Switches between windows
+- Keeps a history of the clipboard
+- Calculates, and finds emoji
+- Expands snippets, which are short words that stand for longer texts
+
+Extensions add more. They come from Vicinae's store or from that of Raycast, a launcher for macOS, many of whose extensions work here too.
+]],
 	screenshots = {
 		{ url = "https://raw.githubusercontent.com/vicinaehq/vicinae/v" .. version .. "/.github/assets/clipboard-history-gruvbox.png", caption = "The history of the clipboard" },
 		{ url = "https://raw.githubusercontent.com/vicinaehq/vicinae/v" .. version .. "/.github/assets/theme-view.png", caption = "Choosing a theme" },

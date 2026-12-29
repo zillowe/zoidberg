@@ -30,7 +30,16 @@ metadata({
 	revision = "1",
 	debug = { sub_package = true },
 	description = "Tool for configuring the NVIDIA graphics driver",
-	long_description = "Shows and changes the settings of NVIDIA graphics cards that use NVIDIA's own driver: displays, colors, performance, temperature and fans.",
+	long_description = [[
+This program shows and changes the settings of NVIDIA graphics cards.
+
+- Displays, their resolution and arrangement
+- Colors and image quality
+- Clock speeds, temperature and fans
+- The use of the card and its memory
+
+It only works with NVIDIA's own driver. Many of the settings need an X server and are not there with Wayland.
+]],
 	categories = { "system" },
 	website = "https://github.com/NVIDIA/nvidia-settings",
 	git = "https://github.com/NVIDIA/nvidia-settings",

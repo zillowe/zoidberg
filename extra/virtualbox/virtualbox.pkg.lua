@@ -130,7 +130,16 @@ metadata({
 	},
 	debug = { sub_package = true },
 	description = "Powerful x86 virtualization for enterprise as well as home use",
-	long_description = "Runs other operating systems in windows on this computer, with snapshots, shared folders, USB devices and virtual networks.",
+	long_description = [[
+VirtualBox runs other operating systems in virtual machines, each in a window on this computer.
+
+- Snapshots keep the state of a machine, to go back to it later
+- Virtual networks connect machines with each other and with the outside
+- USB devices of this computer can be used in a machine
+- Machines can be exported, and imported on another computer
+
+Shared folders and a screen that fits the window need the Guest Additions installed in the machine.
+]],
 	screenshots = {
 		{ url = "https://www.virtualbox.org/raw-attachment/wiki/Screenshots/OpenSuse13.2_on_Windows_7.png", caption = "The manager and a running machine" },
 	},

@@ -46,7 +46,11 @@ metadata({
 	revision = "5",
 	debug = { sub_package = true },
 	description = "Service discovery for Linux using mDNS/DNS-SD (compatible with Bonjour)",
-	long_description = "Finds the printers, shared folders and other services on the local network, and announces those of this computer. The graphical browser lists all that were found.",
+	long_description = [[
+Avahi finds the printers, shared folders and other services that announce themselves on the local network, and announces those of this computer. It speaks mDNS and DNS-SD, as Apple's Bonjour does.
+
+The graphical browser lists all services that were found, with the computer, address and port of each.
+]],
 	categories = { "system", "internet" },
 	website = "https://avahi.org/",
 	git = "https://github.com/avahi/avahi",

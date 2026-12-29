@@ -25,7 +25,16 @@ metadata({
 	debug = { sub_package = true },
 	description = "Vi Improved, a highly configurable, improved version of the vi text editor (with advanced features, such as a GUI)",
 	title = "GVim",
-	long_description = "Vim in a window of its own, with menus, a toolbar and the mouse.",
+	long_description = [[
+GVim is the text editor Vim in a window of its own, with menus, a toolbar and the mouse. It edits as Vim does, with modes, commands and key combinations.
+
+- Highlights the syntax of hundreds of languages
+- Undoes and repeats changes without limit
+- Splits the window, has tabs and compares files
+- Is extended with scripts and plugins
+
+This package also has `vim` for the terminal, and takes the place of the package vim.
+]],
 	screenshots = {
 		{ url = "https://raw.githubusercontent.com/zdohnal/vim/3721a039c891f7985d2502b8d91ed9d12e83af5e/gvim16_9.png", caption = "The main window" },
 	},

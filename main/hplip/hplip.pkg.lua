@@ -39,6 +39,18 @@ metadata({
 	revision = "4",
 	debug = { sub_package = true },
 	description = "Drivers for HP DeskJet, OfficeJet, Photosmart, Business Inkjet and some LaserJet",
+	long_description = [[
+HPLIP runs many printers and multifunction devices of HP, and their scanners.
+
+HP Device Manager shows these devices and what they are doing:
+
+- Ink and toner levels, where the printer reports them
+- Cleaning and aligning the print heads
+- Settings of the printer and its jobs
+- Setting up a new device
+
+Some models need a plug-in from HP that is not free software. It is not in this package; `hp-plugin` downloads it when asked to.
+]],
 	website = "https://developers.hp.com/hp-linux-imaging-and-printing",
 	git = "https://sourceforge.net/projects/hplip/",
 	license = "GPL-2.0-or-later AND MIT AND BSD-3-Clause-HP AND IJG AND GPL-2.0-only AND LGPL-2.1-or-later AND BSD-2-Clause",

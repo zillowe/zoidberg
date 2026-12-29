@@ -35,7 +35,17 @@ metadata({
 	version = version,
 	revision = "1",
 	description = "Proton VPN GTK app (anonymous crash reports are off by default)",
-	long_description = "Connects to Proton VPN's servers, so that sites see one of their addresses instead of this computer's. A Proton account is needed; there is a free plan.",
+	title = "Proton VPN",
+	long_description = [[
+Proton VPN sends the connections of this computer through one of Proton's servers, encrypted. Websites see the address of the server, and the local network does not see which sites are visited.
+
+- Connects to a chosen country, or to the fastest server
+- Uses WireGuard or OpenVPN
+- Can block connections outside of the VPN (kill switch)
+- Blocks ads, trackers and malware with NetShield, in the paid plans
+
+A Proton account is needed. There is a free plan with fewer countries. In this package, anonymous crash reports are off until they are switched on.
+]],
 	screenshots = {
 		{ url = "https://res.cloudinary.com/dbulfrlrz/images/v1776676476/wp-vpn/proton-vpn-linux-gui/proton-vpn-linux-gui.png", caption = "Connected, with the list of countries" },
 	},

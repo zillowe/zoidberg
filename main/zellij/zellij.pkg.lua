@@ -12,7 +12,15 @@ metadata({
 	debug = { sub_package = true },
 	description = "A terminal multiplexer",
 	title = "Zellij",
-	long_description = "Splits a terminal into panes and tabs, keeps sessions running when the terminal is closed, and shows the keys that can be used at the bottom of the screen. Layouts and plugins adapt it to the work at hand.",
+	long_description = [[
+Zellij splits a terminal into panes and tabs, and keeps what runs in them when the terminal is closed.
+
+- Shows the keys that can be used at the bottom of the screen
+- Has panes next to each other, stacked or floating
+- Lets sessions be left and joined again, also by several people at once
+- Opens a set of panes from a layout, which is a text file
+- Is extended with plugins, which are WebAssembly programs
+]],
 	screenshots = {
 		{ url = "https://zellij.dev/img/panes-tabs.png", caption = "Panes and tabs" },
 	},

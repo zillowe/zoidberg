@@ -120,7 +120,16 @@ metadata({
 	-- (DebugType=embedded, as upstream builds).
 	debug = { strip = false },
 	description = "Open source, cross-platform, user-mode tablet driver",
-	long_description = "A driver for drawing tablets of many makers. It sets the area of the tablet and screen, what the pen and its buttons do, and filters that smooth or speed up the pen.",
+	long_description = [[
+OpenTabletDriver is a driver for drawing tablets of many makers. It runs as a normal program instead of in the kernel.
+
+- Sets which area of the tablet reaches which area of the screen
+- Gives the buttons of the pen and the tablet something to do
+- Smooths or changes the movement of the pen with filters
+- Takes more filters and output modes as plugins
+
+The driver runs in the background, and this program changes its settings.
+]],
 	screenshots = {
 		{ url = "https://raw.githubusercontent.com/OpenTabletDriver/OpenTabletDriver.Web/808fbb261b340cc60ef0935551b7a089738bedd4/OpenTabletDriver.Web/wwwroot/images/opentabletdriver-gui-gnome40.png", caption = "The area of the tablet and the screen" },
 	},

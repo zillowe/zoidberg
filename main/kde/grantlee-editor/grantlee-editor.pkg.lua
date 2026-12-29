@@ -36,7 +36,15 @@ metadata({
 	debug = { sub_package = true },
 	description = "Editor for Grantlee themes",
 	title = "KDE PIM Theme Editors",
-	long_description = "Changes how KMail shows the header of messages, and how KAddressBook shows and prints contacts, with a preview.",
+	long_description = [[
+Three editors for themes of KDE's mail and contact programs:
+
+- **KMail Header Theme Editor** changes how KMail shows the header of messages
+- **Contact Theme Editor** changes how KAddressBook shows contacts
+- **Contact Print Theme Editor** changes how KAddressBook prints them
+
+Themes are written in HTML with placeholders, and each editor has a preview.
+]],
 	categories = { "office", "develop" },
 	website = "https://kontact.kde.org/",
 	git = "https://invent.kde.org/pim/grantlee-editor",

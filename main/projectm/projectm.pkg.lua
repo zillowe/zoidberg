@@ -31,7 +31,12 @@ metadata({
 	},
 	debug = { sub_package = true },
 	description = "Music visualizer which uses 3D accelerated iterative image based rendering",
-	long_description = "Draws moving pictures that follow the music, and plays the presets of Milkdrop. Its PulseAudio program listens to whatever the computer plays.",
+	title = "projectM",
+	long_description = [[
+projectM draws moving pictures that follow the music. It plays the presets of MilkDrop, the visualization of the music player Winamp, and comes with a collection of them.
+
+Its PulseAudio program follows whatever the computer plays.
+]],
 	screenshots = {
 		{ url = "https://raw.githubusercontent.com/projectM-visualizer/projectm/v" .. version .. "/src/projectM-MusicPlugin/projectM%20screenshots/Screen%20Shot%202014-07-18%20at%202.16.09%20PM.png", caption = "One of the presets" },
 		{ url = "https://raw.githubusercontent.com/projectM-visualizer/projectm/v" .. version .. "/src/projectM-MusicPlugin/projectM%20screenshots/Screen%20Shot%202014-07-18%20at%202.15.51%20PM.png" },

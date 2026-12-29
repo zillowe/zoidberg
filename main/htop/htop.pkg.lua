@@ -10,7 +10,15 @@ metadata({
 	revision = "2",
 	debug = { sub_package = true },
 	description = "Interactive process viewer",
-	long_description = "Shows the running processes and the use of the processor and memory. Processes can be searched, filtered, sorted, shown as a tree and stopped with the keyboard or mouse.",
+	title = "htop",
+	long_description = [[
+htop shows the running processes in the terminal, with meters for the processor, memory and load. The list scrolls, so all processes and their whole command lines can be seen.
+
+- Searches, filters and sorts processes, and shows them as a tree
+- Ends processes or changes their priority, without typing their number
+- Is used with the keyboard or the mouse
+- Lets the meters and columns be chosen in its setup screen
+]],
 	screenshots = {
 		{ url = "https://raw.githubusercontent.com/htop-dev/htop/" .. version .. "/docs/images/screenshot.png", caption = "The list of processes" },
 	},
