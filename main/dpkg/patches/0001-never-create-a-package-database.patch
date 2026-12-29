@@ -1,0 +1,36 @@
+Never create a package database
+
+dpkg creates /var/lib/dpkg when an operation needs it, so `dpkg -i` as root
+would install a package over the files of the system's package manager. Here
+dpkg is only a tool for making and reading .deb files: without an existing
+database directory it refuses. (With --root or --admindir and an empty
+directory made first, it works as upstream's.)
+
+Zoidberg's own; not for upstream.
+
+--- a/lib/dpkg/dbmodify.c
++++ b/lib/dpkg/dbmodify.c
+@@ -339,17 +339,12 @@
+ 	case msdbrw_writeifposs:
+ 		db_can_access = access(dpkg_db_get_dir(), W_OK) == 0;
+ 		if (!db_can_access && errno == ENOENT) {
+-			if (dir_make_path(dpkg_db_get_dir(), 0755) == 0)
+-				db_can_access = true;
+-			else if (readwritereq >= msdbrw_write)
+-				ohshite(_("cannot create the dpkg database directory %s"),
+-				        dpkg_db_get_dir());
+-			else if (errno == EROFS)
+-				/* If we cannot create the directory on
+-				 * read-only modes on read-only filesystems,
+-				 * make it look like an access error to be
+-				 * skipped. */
+-				errno = EACCES;
++			if (readwritereq >= msdbrw_write)
++				ohshit(_("there is no dpkg database in %s: "
++				         "this system's packages are not managed by dpkg"),
++				       dpkg_db_get_dir());
++			/* Reading an absent database finds nothing. */
++			errno = EACCES;
+ 		}
+ 
+ 		if (!db_can_access) {

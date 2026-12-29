@@ -1,0 +1,4 @@
+[dpkg]
+source = "debianpkg"
+debianpkg = "dpkg"
+suite = "sid"
