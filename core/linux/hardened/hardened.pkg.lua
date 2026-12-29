@@ -3,9 +3,9 @@
 -- recipe follows core/linux's; keep the two alike.
 -- Versioning: <upstream>.hardened<H>.parlex.<N>. H is linux-hardened's
 -- release and N the Parlex patchset's (its patch's EXTRAVERSION,
--- -hardened<H>-parlex.<N>, so `uname -r` is 7.3.10-hardened1-parlex.3).
+-- -hardened<H>-parlex.<N>, so `uname -r` is 7.3.10-hardened1-parlex.4).
 -- `revision` goes up with every change to this recipe or the patchset.
-local version = ZOI.VERSION or "7.3.10.hardened1.parlex.3"
+local version = ZOI.VERSION or "7.3.10.hardened1.parlex.4"
 local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.10"
 local base_ver = string.match(upstream_ver, "^(%d+%.%d+)") or "7.3"
 local once = REQUIRE("once")
@@ -35,16 +35,16 @@ local hardened_url = "https://github.com/anthraxx/linux-hardened/releases/downlo
 -- EXTRAVERSION), downloaded from the release of the Parlex kernel repository
 -- (https://gitlab.com/zillowe/zillowex/parlex/linux/kernel) and checked
 -- against this hash, from the same release as @core/linux's patch
--- (v7.3.10-parlex.3). It is that patchset over linux-hardened's patch
--- (patches/hardened/series there): Arch's eDP fix, the two 32-bit UEFI fixes,
+-- (v7.3.10-parlex.4). It is that patchset over linux-hardened's patch
+-- (patches/hardened/series there): Arch's eDP fix, the three 32-bit UEFI fixes,
 -- Fedora's two for Secure Boot and Parlex's panic screen; linux-hardened has
 -- the unprivileged_userns_clone sysctl itself. The kernel's configuration
 -- comes from the same release.
-local parlex_tag = "v" .. upstream_ver .. "-" .. (string.match(version, "parlex%.%d+") or "parlex.3")
+local parlex_tag = "v" .. upstream_ver .. "-" .. (string.match(version, "parlex%.%d+") or "parlex.4")
 local parlex_patch_sha512 =
-	"053928f7cf1fd7eb223316b07c2dbfbbc1d92e95a7a5a68884eb4cbc2704a4e63fe50fde4e005fbeb25ef2832889610e7e7ca423412bf63ea81903bbe37c4be6"
+	"041a7cf1327758b3375d86a28a9f75ef50007c1c89273caef546dc3595ffd03956e6f404dcf7a1ab3d88f43dd6689fd6578f27342cc3c58d8656460daa65f32b"
 local parlex_config_sha512 =
-	"9b936ff84bb9d91a18155ddce76a4516ba1baa7680e4191b123ec97a46fb6dfc72c48721f1b7a5ad6a88785f3877772ac3d8bb580be4b99502b3d84c549bd7c1"
+	"7d50450d278df8d975ef6503aa8192fd1b357fb2f15f919c1253ca29ed6f3bcfa967bf40339f78684235f07776a025af4874650052e93b5399483302d0b54fc5"
 local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/" .. parlex_tag
 -- NVIDIA's open GPU kernel modules (open-gpu-kernel-modules, MIT and GPL),
 -- built in this recipe against this kernel as the nvidia-open sub-package,
@@ -690,6 +690,8 @@ local expected_config = {
 	"CONFIG_RUST=y",
 	"CONFIG_DRM_PANIC_SCREEN_QR_CODE=y",
 	"CONFIG_DRM_PANIC_BACKGROUND_COLOR=0x000000",
+	-- After a panic the computer restarts by itself, a minute later.
+	"CONFIG_PANIC_TIMEOUT=60",
 	-- simpledrm in place of efifb and vesafb.
 	"CONFIG_SYSFB_SIMPLEFB=y",
 	"CONFIG_DRM_SIMPLEDRM=y",

@@ -1,8 +1,8 @@
 -- Versioning: <upstream>.parlex.<N>. N counts Parlex patchset releases for
 -- one upstream kernel (the patch's EXTRAVERSION, -parlex.<N>, so `uname -r`
--- is 7.3.10-parlex.3) and starts again at 1 for a new upstream version.
+-- is 7.3.10-parlex.4) and starts again at 1 for a new upstream version.
 -- `revision` goes up with every change to this recipe or the patchset.
-local version = ZOI.VERSION or "7.3.10.parlex.3"
+local version = ZOI.VERSION or "7.3.10.parlex.4"
 local upstream_ver = string.match(version, "^(%d+%.%d+%.%d+)") or "7.3.10"
 local base_ver = string.match(upstream_ver, "^(%d+%.%d+)") or "7.3"
 local once = REQUIRE("once")
@@ -21,16 +21,16 @@ local signing_key = "647F28654894E3BD457199BE38DBBDC86092693E"
 -- EXTRAVERSION), downloaded from the release of the Parlex kernel repository
 -- (https://gitlab.com/zillowe/zillowex/parlex/linux/kernel) and checked
 -- against this hash. The release tag is the version with a "-" before
--- "parlex": 7.3.10.parlex.3 -> v7.3.10-parlex.3. The patch is the kernel
--- project's eight patches: Arch's v7.3.10-arch1 patch in full, as three, with
--- Parlex's EXTRAVERSION, two 32-bit UEFI fixes, two of Fedora's for Secure
+-- "parlex": 7.3.10.parlex.4 -> v7.3.10-parlex.4. The patch is the kernel
+-- project's nine patches: Arch's v7.3.10-arch1 patch in full, as three, with
+-- Parlex's EXTRAVERSION, three 32-bit UEFI fixes, two of Fedora's for Secure
 -- Boot, and Parlex's panic screen. The kernel's configuration comes from the
 -- same release.
 local parlex_tag = "v" .. string.gsub(version, "%.parlex%.", "-parlex.")
 local parlex_patch_sha512 =
-	"7fab8d3487f53fdb860acd9b4eb092aac25b027dc3002a6ec589f47d4e9f1e4452f86988df06e4060854f9326f2a3f8169cfbb4972f1c52c65a52d883c0174d3"
+	"a13b29cf7b75b8193e760b7cbef7c6f2e8a906581fa00065d883538c09f34535a7ec129016a1b65994b99e870a571dc5942fe97394fe9a7213795ab962d6e61f"
 local parlex_config_sha512 =
-	"58f3a5952be56ccf4daac1b75a20dc15a818c8ff5d2bb5bae1ac708fef6254952fc001e7fa8445f9b92b446b7df35e12e208dc4341696fa2263585c8c78d9d9c"
+	"e54b72b057e36456d899af0e7379236ef6ac733f6c48d4624a732f9397d1e790a73f9ce49d80a5f2905080c39fc74680dc3185a6ae4688e781b6f324bd753668"
 local parlex_release = "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/" .. parlex_tag
 -- NVIDIA's open GPU kernel modules (open-gpu-kernel-modules, MIT and GPL),
 -- built in this recipe against this kernel as the nvidia-open sub-package,
@@ -667,6 +667,8 @@ local expected_config = {
 	-- The panic screen (the patchset's).
 	"CONFIG_DRM_PANIC_SCREEN_QR_CODE=y",
 	"CONFIG_DRM_PANIC_BACKGROUND_COLOR=0x000000",
+	-- After a panic the computer restarts by itself, a minute later.
+	"CONFIG_PANIC_TIMEOUT=60",
 	'CONFIG_DEFAULT_HOSTNAME="parlex"',
 	-- simpledrm in place of efifb and vesafb.
 	"CONFIG_SYSFB_SIMPLEFB=y",
