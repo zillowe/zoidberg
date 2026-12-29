@@ -45027,6 +45027,14 @@
         ]
       }
     },
+    "@main/git-cliff": {
+      "version": "2.14.2-3",
+      "subs": {
+        "": [
+          "git-cliff.1"
+        ]
+      }
+    },
     "@main/git-lfs": {
       "version": "3.8.1-2",
       "subs": {
