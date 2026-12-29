@@ -1,0 +1,6 @@
+# mingw-w64's releases. GCC and binutils follow core's.
+[mingw-w64]
+source = "git"
+git = "https://git.code.sf.net/p/mingw-w64/mingw-w64"
+prefix = "v"
+include_regex = 'v\d+\.\d+\.\d+'
