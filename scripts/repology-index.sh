@@ -6,8 +6,8 @@
 # Usage: repology-index.sh   (in the registry's root, after index/ was updated;
 #                             called by registry-index.sh)
 #
-# It is made from index/linux-amd64.jsonl: a JSON array with one package per
-# line, sorted by path. Each has
+# It is made from index/linux-amd64.jsonl: a JSON array of packages,
+# sorted by path. Each has
 #   name          its name, unique in this file, close to what others call it
 #   version       upstream's version, without our own suffix (.parlex.3)
 #   full_version  the version Zoi installs: [epoch_]version-revision
@@ -35,7 +35,7 @@ fi
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
 
-if ! tail -n +2 "$index" | jq -rn '
+if ! tail -n +2 "$index" | jq -n '
 	# Directory: what goes before the names of the packages in it.
 	{
 		"akonadi": "akonadi", "alsa": "alsa", "coin-or": "coin-or",
@@ -85,7 +85,7 @@ if ! tail -n +2 "$index" | jq -rn '
 	| (group_by(.name) | map(select(length > 1) | map(.path) | join(", "))) as $same
 	| if length == 0 then error("no packages")
 	  elif ($same | length) > 0 then error("same name: " + ($same | join("; ")))
-	  else sort_by(.path) | "[\n" + (map(tojson) | join(",\n")) + "\n]" end
+	  else sort_by(.path) end
 ' > "$tmp"; then
 	echo "Repology: failed; keeping the previous $out"
 	exit 1

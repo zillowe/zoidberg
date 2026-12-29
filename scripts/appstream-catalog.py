@@ -1254,7 +1254,7 @@ def main():
         pointer[key] = {"url": url, "sha512": full, "size": len(data)}
     pointer["units"] = dict(sorted(units.items()))
     with open(os.path.join(args.out, "catalog.json"), "w", encoding="utf-8") as f:
-        json.dump(pointer, f, indent=1, sort_keys=False)
+        json.dump(pointer, f, indent=2, sort_keys=False)
         f.write("\n")
     apps = [c for c in unique if c.get("type") in APP_TYPES]
     incomplete = [(c, lacking(c)) for c in apps if lacking(c)]
