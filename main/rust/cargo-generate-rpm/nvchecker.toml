@@ -1,0 +1,3 @@
+[rust-cargo-generate-rpm]
+source = "cratesio"
+cratesio = "cargo-generate-rpm"
