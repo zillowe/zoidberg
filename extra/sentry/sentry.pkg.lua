@@ -18,8 +18,13 @@ local sh = REQUIRE("sh")
 -- commit 9047c72a), and equals npm's `integrity`. Its one optional npm
 -- dependency, SQLite as WebAssembly, is for Node.js without node:sqlite.
 --
--- The program reports its usage and errors to Sentry, as upstream's
--- builds; SENTRY_CLI_NO_TELEMETRY=1 or DO_NOT_TRACK=1 turns that off.
+-- Upstream's builds report their usage and errors to Sentry unless told not
+-- to. Here the launcher (files/sentry.sh) turns that off, and the check for
+-- new versions. SENTRY_CLI_NO_TELEMETRY=0 turns the reports on; the saved
+-- setting (`sentry cli defaults telemetry on`) does not, as the variable
+-- comes before it. In 4.9.0's source one function decides for usage, traces
+-- and error reports (computeTelemetryEffective); the version check has only
+-- its own variable.
 local sha512 =
 	"b890eb074e746d18e9302f6b7452ffcee1353a0f05dfd3648ba12adeac5bfb9c08700ebe13a8f3428e63365e3001ad687bc9a063e78b59919c1e70fc51c693d5"
 
@@ -28,7 +33,7 @@ metadata({
 	repo = "extra",
 	version = version,
 	revision = "1",
-	description = "Command-line interface for Sentry",
+	description = "Command-line interface for Sentry (telemetry is off by default; SENTRY_CLI_NO_TELEMETRY=0 turns it on)",
 	website = "https://docs.sentry.io/cli/",
 	git = "https://github.com/getsentry/toolkit",
 	license = "FSL-1.1-ALv2",
@@ -138,6 +143,21 @@ function test()
 		fi
 		cat "$HOME/log"
 		grep -q '^exec /usr/bin/node /usr/lib/sentry/dist/bin.cjs' "$ROOT/usr/bin/sentry"
+
+		# The launcher turns telemetry off, unless the user turned it on.
+		sed 's|^exec .*|echo "$SENTRY_CLI_NO_TELEMETRY $SENTRY_CLI_NO_UPDATE_CHECK"|' \
+			"$ROOT/usr/bin/sentry" > "$HOME/launcher"
+		test "$(env -u SENTRY_CLI_NO_TELEMETRY sh "$HOME/launcher")" = "1 1"
+		test "$(SENTRY_CLI_NO_TELEMETRY= sh "$HOME/launcher")" = "1 1"
+		test "$(SENTRY_CLI_NO_TELEMETRY=0 sh "$HOME/launcher")" = "0 1"
+		# And the program still goes by that variable: feedback is refused.
+		if env -u DO_NOT_TRACK node "$ROOT/usr/lib/sentry/dist/bin.cjs" cli feedback test > "$HOME/log" 2>&1; then
+			echo "telemetry is not off" >&2
+			exit 1
+		fi
+		grep -q 'telemetry is disabled' "$HOME/log"
+		grep -rqF SENTRY_CLI_NO_UPDATE_CHECK "$ROOT/usr/lib/sentry/dist"
+
 		grep -q 'complete -F' "$ROOT/usr/share/bash-completion/completions/sentry"
 		grep -q '#compdef sentry' "$ROOT/usr/share/zsh/site-functions/_sentry"
 		grep -q 'complete .*sentry' "$ROOT/usr/share/fish/vendor_completions.d/sentry.fish"
