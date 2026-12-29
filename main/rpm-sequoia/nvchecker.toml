@@ -1,0 +1,3 @@
+[rpm-sequoia]
+source = "cratesio"
+cratesio = "rpm-sequoia"
