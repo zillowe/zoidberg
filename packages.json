@@ -32341,7 +32341,7 @@
       "repo_type": "official",
       "version": "2026.12",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "What the installers offer and install on Parlex Linux",
       "scope": "system",
       "scopes": [
@@ -153313,7 +153313,7 @@
       "repo_type": "official",
       "version": "2026.12",
       "epoch": 0,
-      "revision": "6",
+      "revision": "7",
       "description": "Package sets for the Parlex Linux desktops (KDE Plasma and GNOME)",
       "scope": "system",
       "scopes": [
@@ -155053,7 +155053,7 @@
       "repo_type": "official",
       "version": "26.134.222",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Graphical boot splash screen",
       "scope": "system",
       "scopes": [

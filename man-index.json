@@ -12201,7 +12201,7 @@
       }
     },
     "@core/linux": {
-      "version": "7.3.10.parlex.3-1",
+      "version": "7.3.10.parlex.4-1",
       "subs": {
         "docs": [],
         "headers": [],
@@ -12244,7 +12244,7 @@
       }
     },
     "@core/linux/hardened": {
-      "version": "7.3.10.hardened1.parlex.3-1",
+      "version": "7.3.10.hardened1.parlex.4-1",
       "subs": {
         "headers": [],
         "main": [],
@@ -41712,7 +41712,7 @@
       }
     },
     "@core/zoi": {
-      "version": "1.42.0-1",
+      "version": "1.43.0-1",
       "subs": {
         "distro-check": [
           "distro-check.1"

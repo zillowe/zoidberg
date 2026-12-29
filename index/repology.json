@@ -5655,7 +5655,7 @@
   {
     "name": "parlex-installer",
     "version": "2026.12",
-    "full_version": "2026.12-2",
+    "full_version": "2026.12-3",
     "path": "core/parlex/installer",
     "summary": "What the installers offer and install on Parlex Linux",
     "website": "https://zillowe.qzz.io/docs/parlex/linux",
@@ -26620,7 +26620,7 @@
   {
     "name": "plymouth",
     "version": "26.134.222",
-    "full_version": "26.134.222-2",
+    "full_version": "26.134.222-3",
     "path": "main/plymouth",
     "summary": "Graphical boot splash screen",
     "website": "https://www.freedesktop.org/wiki/Software/Plymouth/",
