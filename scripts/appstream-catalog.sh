@@ -1,5 +1,5 @@
 #!/bin/sh
-# Updates appstream/catalog.json: the registry's AppStream catalog, which
+# Updates index/appstream/catalog.json: the registry's AppStream catalog, which
 # GNOME Software and KDE Discover show its applications (fonts, codecs,
 # add-ons...) from, installing them through PackageKit (zoid).
 #
@@ -17,14 +17,14 @@
 # as zoid names it.
 #
 # The catalog and its icons stay out of the Git tree: they are uploaded as
-# generic package zoi-appstream/<digest>/<file>, and appstream/catalog.json
+# generic package zoi-appstream/<digest>/<file>, and index/appstream/catalog.json
 # names them with their SHA-512 and size. It is in the tree, so the
 # registry's signature (signed commits, the .zrepo snapshot) covers it, and
 # `zoi sync` checks the files against it before installing them under
 # /var/lib/swcatalog. Old uploads are pruned.
 #
 # Needs CI_JOB_TOKEN to upload; without it nothing changes. On any failure
-# appstream/ is left as it was.
+# index/appstream/ is left as it was.
 set -eu
 
 origin=${ZOI_APPSTREAM_ORIGIN:-zoidberg}
@@ -109,13 +109,13 @@ for f in "$out"/*.xml.gz "$out"/*.tar.gz; do
 	fi
 done
 
-mkdir -p appstream
-cp "$out/catalog.json" appstream/catalog.json
+mkdir -p index/appstream
+cp "$out/catalog.json" index/appstream/catalog.json
 
 # Old uploads: keep the newest $keep versions (a client that synced an
 # older pointer fetches its files within a sync interval), never the ones
 # the pointer names now.
-named=$(jq -r '.catalog.url, (.icons.url // empty)' appstream/catalog.json |
+named=$(jq -r '.catalog.url, (.icons.url // empty)' index/appstream/catalog.json |
 	sed 's|.*/zoi-appstream/\([^/]*\)/.*|\1|')
 versions=$(curl -sf --header "JOB-TOKEN: $CI_JOB_TOKEN" \
 	"$api?package_name=zoi-appstream&package_type=generic&per_page=100&sort=desc&order_by=created_at" || echo "[]")
@@ -127,5 +127,5 @@ echo "$versions" | jq -r '.[] | "\(.id) \(.version)"' | tail -n +$((keep + 1)) |
 			"$api/$id" >/dev/null || true
 	done
 
-echo "AppStream catalog: $(jq '.components' appstream/catalog.json) component(s)"
+echo "AppStream catalog: $(jq '.components' index/appstream/catalog.json) component(s)"
 exit 0

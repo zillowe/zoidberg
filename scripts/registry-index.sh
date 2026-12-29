@@ -19,6 +19,9 @@
 # are uploaded as generic package zoi-index/<digest>/<platform>-<digest>.files.json.zst,
 # and the index names them with their SHA-512. Old ones are pruned.
 #
+# index/repology.json, made from it for repology.org, is updated as well
+# (repology-index.sh). index/appstream/ is made by appstream-catalog.sh.
+#
 # Needs CI_JOB_TOKEN to upload; without it (or with a Zoi without
 # `gen-meta --index`) nothing changes. On any failure index/ is put back as
 # it was, so it never names file lists that were not uploaded.
@@ -94,6 +97,8 @@ for p in $platforms; do
 	sh "$(dirname "$0")/registry-index-complete.sh" "$p" "$out" "$backup/index" ||
 		restore "completing $p failed"
 done
+
+sh "$(dirname "$0")/repology-index.sh" || true
 
 # Upload the file lists the index now names (unchanged ones are already
 # there: same content, same name).

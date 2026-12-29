@@ -31,11 +31,11 @@ Usage (in the registry's root, run with python3 -I):
 
 Reads index/<platform>.jsonl (archives, their hashes) and the file lists it
 names (which archives ship such files), and the previous
-appstream/catalog.json. Writes to DIR:
+index/appstream/catalog.json. Writes to DIR:
 
   <origin>-<digest>.xml.gz        the catalog (AppStream catalog XML)
   <origin>-icons-<digest>.tar.gz  its cached icons, <size>/<file>.png
-  catalog.json                    the pointer, for appstream/catalog.json
+  catalog.json                    the pointer, for index/appstream/catalog.json
 
 <digest> is the first 16 hex digits of the file's SHA-512; the files are
 uploaded at --url-template, which the pointer names with their SHA-512 and
@@ -1158,7 +1158,7 @@ def main():
     ap.add_argument("--url-template", required=True)
     ap.add_argument("--platform", default="linux-amd64")
     ap.add_argument("--public", default="https://gitlab.com/api/v4/projects/71125308/packages/generic")
-    ap.add_argument("--previous", default="appstream/catalog.json")
+    ap.add_argument("--previous", default="index/appstream/catalog.json")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--refresh-all", action="store_true", help="compose every archive again")
     args = ap.parse_args()

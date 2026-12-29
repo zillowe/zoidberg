@@ -230,13 +230,13 @@ registry-index:
 # PackageKit backend names it: the package name, or name:sub when the files
 # are in a sub-package's archive. Only archives whose hash, or whose
 # recipe's description of them, changed since the last catalog are composed
-# again (appstream/catalog.json records what each package's components came
+# again (index/appstream/catalog.json records what each package's components came
 # from); the rest are reused.
 #
 # The catalog (<origin>-<digest>.xml.gz) and its icons
 # (<origin>-icons-<digest>.tar.gz, <size>/<file>.png) are uploaded as
-# generic package zoi-appstream/<digest>/; appstream/catalog.json, committed
-# here like index/, names them with their SHA-512 and size, so the registry's
+# generic package zoi-appstream/<digest>/; index/appstream/catalog.json, committed
+# here like the index, names them with their SHA-512 and size, so the registry's
 # signature covers them. `zoi sync` (run as root, or by zoid) installs them
 # as /var/lib/swcatalog/xml/zoi-zoidberg.xml.gz and
 # /var/lib/swcatalog/icons/zoidberg/ and refreshes AppStream's cache. See
@@ -281,16 +281,16 @@ appstream-catalog:
       # The index registry-index just pushed.
       git fetch origin "refs/heads/$CI_DEFAULT_BRANCH"
       git checkout -f -B "$CI_DEFAULT_BRANCH" "origin/$CI_DEFAULT_BRANCH"
-      if [ "${REFRESH_APPSTREAM:-}" = "1" ]; then rm -f appstream/catalog.json; fi
+      if [ "${REFRESH_APPSTREAM:-}" = "1" ]; then rm -f index/appstream/catalog.json; fi
       sh scripts/appstream-catalog.sh
-      if [ ! -f appstream/catalog.json ]; then echo "No AppStream catalog to publish."; exit 0; fi
+      if [ ! -f index/appstream/catalog.json ]; then echo "No AppStream catalog to publish."; exit 0; fi
       # Composed once; a rejected push only commits it again on the new head.
-      POINTER=$(mktemp); cp appstream/catalog.json "$POINTER"
+      POINTER=$(mktemp); cp index/appstream/catalog.json "$POINTER"
       for ATTEMPT in 1 2 3; do
         git fetch origin "refs/heads/$CI_DEFAULT_BRANCH"
         git checkout -f -B "$CI_DEFAULT_BRANCH" "origin/$CI_DEFAULT_BRANCH"
-        mkdir -p appstream; cp "$POINTER" appstream/catalog.json
-        git add appstream
+        mkdir -p index/appstream; cp "$POINTER" index/appstream/catalog.json
+        git add index/appstream
         if git diff --cached --quiet; then echo "AppStream catalog unchanged."; exit 0; fi
         git commit -S -m "Security: Update metadata index [skip ci]"
         if git push origin "HEAD:$CI_DEFAULT_BRANCH"; then exit 0; fi
