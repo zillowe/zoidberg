@@ -98,6 +98,21 @@ for p in $platforms; do
 		restore "completing $p failed"
 done
 
+# Zoi before 1.43.0 writes the names in some fields (sub_bins, sub_provides...)
+# in another order each time. In the order of the alphabet, only the lines of
+# packages that changed differ from the previous index.
+for p in $platforms; do
+	[ -f "index/$p.jsonl" ] || continue
+	{
+		head -n 1 "index/$p.jsonl"
+		tail -n +2 "index/$p.jsonl" | jq -cS .
+	} >"$out/sorted"
+	if [ "$(wc -l <"$out/sorted")" -eq "$(wc -l <"index/$p.jsonl")" ]; then
+		cat "$out/sorted" >"index/$p.jsonl"
+	fi
+	rm -f "$out/sorted"
+done
+
 sh "$(dirname "$0")/repology-index.sh" || true
 
 # Upload the file lists the index now names (unchanged ones are already
