@@ -172,27 +172,6 @@ class OlderBuilds(unittest.TestCase):
         self.push("1.20-1")
         self.assertEqual(self.listed, {})
 
-    def test_deltas_are_chained(self):
-        self.push("1.18-1")
-        # Made before the pipeline said what from.
-        self.web[self.url("1.19-1", ".zdelta.size")] = b"20\n"
-        self.push("1.19-1")
-        self.web[self.url("1.20-1", ".zdelta.size")] = b"10\nfrom: 1.19-1\n"
-        self.broken.add(self.url("1.20-1", ".zdelta.size"))
-        self.assertNotIn("deltas", self.push("1.20-1")["archives"][""])
-        # Asked again the next time.
-        self.broken.clear()
-        entry = self.index("1.20-1", True, Path(PATH).read_text())
-        self.assertEqual(
-            entry["archives"][""]["deltas"],
-            [
-                {"from": "1.19-1", "to": "1.20-1", "size": 10},
-                {"from": "1.18-1", "to": "1.19-1", "size": 20},
-            ],
-        )
-        self.push("1.21-1")
-        self.assertEqual(self.listed["1.20-1"]["archives"][""]["deltas"][0]["size"], 10)
-
     def test_versions_sort_as_in_zoi(self):
         ordered = ["1.0~rc1-1", "1.0-1", "1.0-2", "1.0.a-1", "1.0.1-1", "1.10-1"]
         ordered += ["20260512_3.1-1", "1_0.9-1"]

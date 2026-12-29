@@ -23,8 +23,8 @@
 # (<platform>-<digest>.versions.json.zst), which `zoi install name@version`
 # and `zoi downgrade` of Zoi 1.44 read. A Zoi before that cannot write it:
 # older-builds.py does instead, with the last published build of packages
-# whose newest is still being built, and which deltas there are. It needs the
-# whole Git history. If it fails, the index is published without those.
+# whose newest is still being built. It needs the whole Git history. If it
+# fails, the index is published without those.
 #
 # index/repology.json, made from it for repology.org, is updated as well
 # (repology-index.sh). index/appstream/ is made by appstream-catalog.sh.

@@ -547,24 +547,21 @@ generate-child:
         '      # upload under whichever name this build has.' \
         '      PKG_FULL_VERSION=$(echo "$PKG_JSON" | jq -r --arg v "$PKG_VERSION" "(if (.epoch // 0) > 0 then \"\\(.epoch)_\" else \"\" end) + \$v + \"-\" + (if (.revision // \"\") == \"\" then \"1\" else .revision end)")' \
         '      if ls built_packages/"${PKG_NAME}-${PKG_FULL_VERSION}"[-.]* >/dev/null 2>&1; then PKG_VERSION="$PKG_FULL_VERSION"; fi' \
-        '      echo "Generating .zdelta for $PKG_FILE ($ZOI_BUILD_PLATFORM)..."' \
+        '      echo "Making the delta for $PKG_FILE ($ZOI_BUILD_PLATFORM)..."' \
         '      VERSIONS_JSON_TMP=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
         '      PREV_VERSION=$(echo "$VERSIONS_JSON_TMP" | jq -r --arg V "$PKG_VERSION" --arg cur "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and .version != \$V and ((.version | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")) == (\$cur | sub(\"-[0-9]+$\"; \"\") | gsub(\"[0-9]\"; \"\")))) | .version" | head -n 1)' \
         '      if [ -n "$PREV_VERSION" ]; then' \
         '        find built_packages -name "${PKG_NAME}-${PKG_VERSION}-${ZOI_BUILD_PLATFORM}*.zpa" | while read -r NEW_ZPA; do' \
         '          NEW_ZPA_NAME=$(basename "$NEW_ZPA")' \
         '          PREV_ZPA_NAME=$(echo "$NEW_ZPA_NAME" | sed "s/${PKG_NAME}-${PKG_VERSION}-/${PKG_NAME}-${PREV_VERSION}-/")' \
-        '          DELTA_OUT="built_packages/${NEW_ZPA_NAME%.zpa}.zdelta"' \
+        '          DELTA_OUT="built_packages/${NEW_ZPA_NAME%.zpa}.zbundle"' \
         '          OLD_ZPA_TMP=$(mktemp --suffix=.zpa 2>/dev/null || mktemp /tmp/old-XXXXXX.zpa)' \
         '          if curl --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o "$OLD_ZPA_TMP" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PREV_VERSION}/${PREV_ZPA_NAME}"; then' \
         '            DELTA_SIGN_ARG=""; [ -n "$SIGN_KEY" ] && DELTA_SIGN_ARG="--sign $SIGN_KEY"' \
-        '            zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Delta generation failed for $NEW_ZPA_NAME, continuing without .zdelta"' \
+        '            # Zoi before 1.44 writes a format that is not used any more.' \
+        '            if zoi package delta --help 2>&1 | grep zbundle >/dev/null; then zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Making the delta for $NEW_ZPA_NAME failed, continuing without"; fi' \
         '            # Zoi does not use a delta that saves less than a fifth of the archive.' \
-        '            # Zoi 1.44 also writes it as a smaller .zbundle, for Zoi 1.44 and later; each' \
-        '            # is published on its own.' \
-        '            for DELTA in "$DELTA_OUT" "${DELTA_OUT%.zdelta}.zbundle"; do if [ -f "$DELTA" ] && [ $(($(wc -c < "$DELTA") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA") saves less than 20 %, not publishing it"; rm -f "$DELTA" "$DELTA".*; fi; done' \
-        '            # Which build it is made from, for the index (Zoi 1.44 writes it, when the old archive says it).' \
-        '            for SIZE in "$DELTA_OUT.size" "${DELTA_OUT%.zdelta}.zbundle.size"; do if [ -f "$SIZE" ] && ! grep -q "^from:" "$SIZE"; then echo "from: $PREV_VERSION" >> "$SIZE"; fi; done' \
+        '            if [ -f "$DELTA_OUT" ] && [ $(($(wc -c < "$DELTA_OUT") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA_OUT") saves less than 20 %, not publishing it"; rm -f "$DELTA_OUT" "$DELTA_OUT".*; fi' \
         '            # Libraries the previous build had that this one drops, or that lost' \
         '            # symbol versions: programs built against them stop starting (gpg' \
         '            # after libassuan 3.0.2). Needs a Zoi with `package abi-diff`.' \
@@ -804,24 +801,21 @@ generate-child:
             '      # upload under whichever name this build has.' \
             '      PKG_FULL_VERSION=$(echo "$PKG_JSON" | jq -r "(if (.epoch // 0) > 0 then \"\\(.epoch)_\" else \"\" end) + .version + \"-\" + (if (.revision // \"\") == \"\" then \"1\" else .revision end)")' \
             '      if ls built_packages/"${PKG_NAME}-${PKG_FULL_VERSION}"[-.]* >/dev/null 2>&1; then PKG_VERSION="$PKG_FULL_VERSION"; fi' \
-            '      echo "Generating .zdelta for $PKG_FILE ($ZOI_BUILD_PLATFORM)..."' \
+            '      echo "Making the delta for $PKG_FILE ($ZOI_BUILD_PLATFORM)..."' \
             '      VERSIONS_JSON_TMP=$(curl --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=${PKG_ID_UPLOAD}&package_type=generic&per_page=100&sort=desc&order_by=created_at")' \
             '      PREV_VERSION=$(echo "$VERSIONS_JSON_TMP" | jq -r --arg V "$PKG_VERSION" ".[] | select(.name == \"${PKG_ID_UPLOAD}\" and .version != \"latest\" and .version != \$V) | .version" | head -n 1)' \
             '      if [ -n "$PREV_VERSION" ]; then' \
             '        find built_packages -name "${PKG_NAME}-${PKG_VERSION}-${ZOI_BUILD_PLATFORM}*.zpa" | while read -r NEW_ZPA; do' \
             '          NEW_ZPA_NAME=$(basename "$NEW_ZPA")' \
             '          PREV_ZPA_NAME=$(echo "$NEW_ZPA_NAME" | sed "s/${PKG_NAME}-${PKG_VERSION}-/${PKG_NAME}-${PREV_VERSION}-/")' \
-            '          DELTA_OUT="built_packages/${NEW_ZPA_NAME%.zpa}.zdelta"' \
+            '          DELTA_OUT="built_packages/${NEW_ZPA_NAME%.zpa}.zbundle"' \
             '          OLD_ZPA_TMP=$(mktemp /tmp/old-XXXXXX.zpa)' \
             '          if curl --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o "$OLD_ZPA_TMP" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PREV_VERSION}/${PREV_ZPA_NAME}"; then' \
             '            DELTA_SIGN_ARG=""; [ -n "$SIGN_KEY" ] && DELTA_SIGN_ARG="--sign $SIGN_KEY"' \
-            '            zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Delta generation failed for $NEW_ZPA_NAME, continuing without .zdelta"' \
+            '            # Zoi before 1.44 writes a format that is not used any more.' \
+            '            if zoi package delta --help 2>&1 | grep zbundle >/dev/null; then zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Making the delta for $NEW_ZPA_NAME failed, continuing without"; fi' \
             '            # Zoi does not use a delta that saves less than a fifth of the archive.' \
-            '            # Zoi 1.44 also writes it as a smaller .zbundle, for Zoi 1.44 and later; each' \
-            '            # is published on its own.' \
-            '            for DELTA in "$DELTA_OUT" "${DELTA_OUT%.zdelta}.zbundle"; do if [ -f "$DELTA" ] && [ $(($(wc -c < "$DELTA") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA") saves less than 20 %, not publishing it"; rm -f "$DELTA" "$DELTA".*; fi; done' \
-            '            # Which build it is made from, for the index (Zoi 1.44 writes it, when the old archive says it).' \
-            '            for SIZE in "$DELTA_OUT.size" "${DELTA_OUT%.zdelta}.zbundle.size"; do if [ -f "$SIZE" ] && ! grep -q "^from:" "$SIZE"; then echo "from: $PREV_VERSION" >> "$SIZE"; fi; done' \
+            '            if [ -f "$DELTA_OUT" ] && [ $(($(wc -c < "$DELTA_OUT") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA_OUT") saves less than 20 %, not publishing it"; rm -f "$DELTA_OUT" "$DELTA_OUT".*; fi' \
             '          else echo "No previous archive for $PREV_ZPA_NAME, skipping delta"; fi' \
             '          rm -f "$OLD_ZPA_TMP"' \
             '        done' \
@@ -945,7 +939,7 @@ generate-child:
             '      # upload under whichever name this build has.' \
             '      $PkgFullVersion = $(if ($PkgJson.epoch -gt 0) { "$($PkgJson.epoch)_" } else { "" }) + $PkgJson.version + "-" + $(if ($PkgJson.revision) { $PkgJson.revision } else { "1" })' \
             '      if (Get-ChildItem -Path built_packages -Filter "$($PkgName)-$($PkgFullVersion)*" -ErrorAction SilentlyContinue) { $env:PKG_VERSION = $PkgFullVersion }' \
-            '      Write-Host "Generating .zdelta for $env:PKG_FILE ($env:ZOI_BUILD_PLATFORM)..."' \
+            '      Write-Host "Making the delta for $env:PKG_FILE ($env:ZOI_BUILD_PLATFORM)..."' \
             '      $VersionsJsonRaw = curl.exe --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages?package_name=$PkgIdUpload&package_type=generic&per_page=100&sort=desc&order_by=created_at"' \
             '      $PrevVersion = @($VersionsJsonRaw | ConvertFrom-Json | Where-Object { $_.name -eq $PkgIdUpload -and $_.version -ne "latest" -and $_.version -ne $env:PKG_VERSION } | Select-Object -ExpandProperty version -Unique) | Select-Object -First 1' \
             '      if ($PrevVersion) {' \
@@ -954,16 +948,17 @@ generate-child:
             '          $NewZpaName = $NewZpa.Name' \
             '          $PrevZpaName = $NewZpaName.Replace("$($PkgName)-$($env:PKG_VERSION)-", "$($PkgName)-$($PrevVersion)-")' \
             '          $BaseStem = $NewZpa.BaseName' \
-            '          $DeltaOut = "built_packages/$BaseStem.zdelta"' \
+            '          $DeltaOut = "built_packages/$BaseStem.zbundle"' \
             '          $OldZpaTmp = [System.IO.Path]::GetTempFileName() + ".zpa"' \
             '          $OldUrl = "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$PkgIdUpload/$PrevVersion/$PrevZpaName"' \
             '          curl.exe --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o $OldZpaTmp $OldUrl' \
             '          if ($LASTEXITCODE -eq 0) {' \
-            '            zoi package delta $OldZpaTmp $NewZpa.FullName -o $DeltaOut @SignArg' \
-            '            if ($LASTEXITCODE -ne 0) { Write-Host "Delta generation failed for $NewZpaName, continuing without .zdelta" }' \
+            '            if (zoi package delta --help 2>&1 | Select-String -Quiet zbundle) {' \
+            '              zoi package delta $OldZpaTmp $NewZpa.FullName -o $DeltaOut @SignArg' \
+            '              if ($LASTEXITCODE -ne 0) { Write-Host "Making the delta for $NewZpaName failed, continuing without" }' \
+            '            }' \
             '            # As in the Linux job.' \
-            '            foreach ($Delta in @($DeltaOut, "built_packages/$BaseStem.zbundle")) { if ((Test-Path $Delta) -and ((Get-Item $Delta).Length * 5 -gt $NewZpa.Length * 4)) { Write-Host "$(Split-Path $Delta -Leaf) saves less than 20 %, not publishing it"; Remove-Item -Force $Delta, "$Delta.*" } }' \
-            '            foreach ($Size in @("$DeltaOut.size", "built_packages/$BaseStem.zbundle.size")) { if ((Test-Path $Size) -and -not (Select-String -Quiet -Pattern "^from:" $Size)) { Add-Content -Path $Size -Value "from: $PrevVersion" } }' \
+            '            if ((Test-Path $DeltaOut) -and ((Get-Item $DeltaOut).Length * 5 -gt $NewZpa.Length * 4)) { Write-Host "$(Split-Path $DeltaOut -Leaf) saves less than 20 %, not publishing it"; Remove-Item -Force $DeltaOut, "$DeltaOut.*" }' \
             '          } else { Write-Host "No previous archive for $PrevZpaName, skipping delta" }' \
             '          Remove-Item -Force $OldZpaTmp -ErrorAction SilentlyContinue' \
             '        }' \

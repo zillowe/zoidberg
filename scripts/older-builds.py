@@ -11,19 +11,17 @@ Writes, for each platform:
   (`versions`);
 - `previous` in the index line of a package whose newest build is not
   (completely) published: its last published build, which Zoi installs
-  meanwhile;
-- `deltas` in the archives: the deltas that lead to each, so that Zoi can
-  apply several in a row.
+  meanwhile.
 
 `zoi registry generate-metadata` of Zoi 1.44 does all of this itself
 (--versions-url, --versions-out); registry-index.sh then does not call this
-script, and it can go. The format is in docs/specs.mdx of Zoi ("Published
-index"); older versions of Zoi ignore all of it.
+script, and it can go. That Zoi also lists the deltas between the builds,
+which are made from then on. The format is in docs/specs.mdx of Zoi
+("Published index"); older versions of Zoi ignore all of it.
 
 The builds come from the list before, or without one from the Git history of
 the index, and the recipes from the Git history: this needs a full clone. A
-request that fails changes nothing: a build stays listed, and a delta is
-looked up again in the next run. Only the builds of
+request that fails changes nothing: a build stays listed. Only the builds of
 packages that GitLab still lists are kept. A recipe that reads files next to it
 is left out, as Zoi has only the recipe itself of an older build.
 
@@ -50,10 +48,6 @@ PUBLIC = os.environ.get(
     "https://gitlab.com/api/v4/projects/71125308/packages/generic",
 )
 TOKEN = os.environ.get("CI_JOB_TOKEN", "")
-# How long to ask about deltas, for each platform.
-SECONDS = float(os.environ.get("ZOI_OLDER_SECONDS", 300))
-# The longest chain of deltas listed: Zoi's default max_delta_steps.
-MAX_DELTAS = 3
 LEVEL = 19
 
 
@@ -107,13 +101,6 @@ def order(full):
         ] + [(1,)]
 
     return int(epoch or 0), parts(version), parts(revision)
-
-
-def shape(full):
-    """The channel of a version, as in the pipeline's pruning: the version
-    without its epoch, revision and digits."""
-    version = re.sub(r"^\d{1,3}_", "", full)
-    return re.sub(r"\d", "", re.sub(r"-\d+$", "", version))
 
 
 def package_id(package):
@@ -282,80 +269,6 @@ def listed_versions():
     return found or None
 
 
-def delta_size(url, deadline):
-    """(size, from) of the delta whose .size is at `url`, None when there is
-    none. Raises OSError when that is not known."""
-    if time.time() > deadline:
-        raise OSError("out of time")
-    content = get(url, tries=2)
-    if content is None:
-        return None
-    size = made_from = None
-    for line in content.decode("utf-8", "replace").splitlines():
-        line = line.strip()
-        if line.startswith("from:"):
-            made_from = line[5:].strip() or None
-        elif size is None and line.removeprefix("down:").strip().isdigit():
-            size = int(line.removeprefix("down:").strip())
-    return None if size is None else (size, made_from)
-
-
-def set_deltas(package, platform, builds, deadline):
-    """Fills in `deltas` of the archives of `builds`, the newest build first,
-    where it is not known yet."""
-    for at in reversed(range(len(builds))):
-        build, earlier = builds[at], builds[at + 1 :]
-        for key, info in build["archives"].items():
-            # Without a build before it there is nothing to go on from: Zoi
-            # looks for the delta itself.
-            if "deltas" in info or not any(key in b["archives"] for b in earlier):
-                continue
-            name = "{}-{}-{}{}.zdelta.size".format(
-                package["name"], build["version"], platform,
-                "." + key if key else "",
-            )  # fmt: skip
-            url = "/".join(
-                [PUBLIC]
-                + [
-                    urllib.parse.quote(part, safe="")
-                    for part in (package_id(package), build["version"], name)
-                ]
-            )
-            try:
-                delta = delta_size(url, deadline)
-            except OSError:
-                continue
-            if delta is None:
-                info["deltas"] = []
-                continue
-            size, made_from = delta
-            if made_from is None:
-                # The pipeline makes it from the build before it of the same
-                # channel.
-                made_from = next(
-                    (
-                        b["version"]
-                        for b in earlier
-                        if key in b["archives"]
-                        and shape(b["version"]) == shape(build["version"])
-                    ),
-                    None,
-                )
-            if made_from is None:
-                info["deltas"] = []
-                continue
-            chain = [
-                {"from": made_from, "to": build["version"], "size": size}
-            ]
-            before = [b for b in earlier if key in b["archives"]]
-            if made_from in [b["version"] for b in before[:-1]]:
-                base = next(b for b in before if b["version"] == made_from)
-                if "deltas" not in base["archives"][key]:
-                    continue
-                chain += base["archives"][key]["deltas"]
-            info["deltas"] = chain[:MAX_DELTAS]
-
-
 # ── The index ──
 
 
@@ -435,19 +348,6 @@ def update(platform, out_dir, previous_dir, there):
                 kept.values(), key=lambda b: order(b["version"]), reverse=True
             )
 
-    # What is known about the deltas of the archives, by their hash: the Zoi
-    # that made the index does not carry it over.
-    deltas = {}
-    for entry in before.values():
-        for info in published(entry.get("archives") or {}).values():
-            if "deltas" in info and "hash" in info:
-                deltas[info["name"], info["hash"]] = info["deltas"]
-    for entry in entries:
-        for info in published(entry.get("archives") or {}).values():
-            chain = deltas.get((info["name"], info.get("hash")))
-            if chain is not None:
-                info["deltas"] = chain
-
     wanted = {}
     for path, builds in older.items():
         for build in builds:
@@ -456,7 +356,6 @@ def update(platform, out_dir, previous_dir, there):
     texts = recipes(wanted)
     left_out = 0
     packages = []
-    work = []
     for entry in entries:
         entry.pop("previous", None)
         package = entry["package"]
@@ -473,11 +372,6 @@ def update(platform, out_dir, previous_dir, there):
                     "archives": build["archives"],
                 }
             )
-        newest = {
-            "version": full_version(package),
-            "archives": published(entry.get("archives") or {}),
-        }
-        work.append((package, platform, [newest, *builds]))
         if builds:
             packages.append(
                 {
@@ -487,11 +381,6 @@ def update(platform, out_dir, previous_dir, there):
                     "builds": builds,
                 }
             )
-
-    deadline = time.time() + SECONDS
-    with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        for _ in pool.map(lambda item: set_deltas(*item, deadline), work):
-            pass
 
     waiting = 0
     listed = {p["path"]: p["builds"] for p in packages}
