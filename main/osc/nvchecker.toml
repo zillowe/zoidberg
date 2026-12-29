@@ -1,0 +1,4 @@
+[osc]
+source = "github"
+github = "openSUSE/osc"
+use_max_tag = true
