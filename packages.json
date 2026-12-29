@@ -24402,7 +24402,7 @@
     "@core/linux": {
       "repo": "core",
       "repo_type": "official",
-      "version": "7.3.10.parlex.3",
+      "version": "7.3.10.parlex.4",
       "epoch": 0,
       "revision": "1",
       "description": "The Linux kernel and modules (Parlex Linux)",
@@ -24594,7 +24594,7 @@
     "@core/linux/hardened": {
       "repo": "core/linux",
       "repo_type": "official",
-      "version": "7.3.10.hardened1.parlex.3",
+      "version": "7.3.10.hardened1.parlex.4",
       "epoch": 0,
       "revision": "1",
       "description": "The security-hardened Linux kernel and modules (Parlex Linux)",
@@ -59524,7 +59524,7 @@
     "@core/zoi": {
       "repo": "core",
       "repo_type": "official",
-      "version": "1.42.0",
+      "version": "1.43.0",
       "epoch": 0,
       "revision": "1",
       "description": "Advanced Package Manager & Environment Orchestrator",
@@ -153313,7 +153313,7 @@
       "repo_type": "official",
       "version": "2026.12",
       "epoch": 0,
-      "revision": "5",
+      "revision": "6",
       "description": "Package sets for the Parlex Linux desktops (KDE Plasma and GNOME)",
       "scope": "system",
       "scopes": [

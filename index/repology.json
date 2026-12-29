@@ -4294,7 +4294,7 @@
   {
     "name": "linux",
     "version": "7.3.10",
-    "full_version": "7.3.10.parlex.3-1",
+    "full_version": "7.3.10.parlex.4-1",
     "path": "core/linux",
     "summary": "The Linux kernel and modules (Parlex Linux)",
     "website": "https://kernel.org",
@@ -4303,8 +4303,8 @@
     "sources": [
       "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz",
       "https://cdn.kernel.org/pub/linux/kernel/v7.x/patch-7.3.10.xz",
-      "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/v7.3.10-parlex.3/linux-v7.3.10-parlex.3.patch",
-      "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/v7.3.10-parlex.3/linux-v7.3.10-parlex.3.amd64.config",
+      "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/v7.3.10-parlex.4/linux-v7.3.10-parlex.4.patch",
+      "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/v7.3.10-parlex.4/linux-v7.3.10-parlex.4.amd64.config",
       "https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/NVIDIA-kernel-module-source-620.85.02.tar.xz",
       "https://download.virtualbox.org/virtualbox/7.2.24/VirtualBox-7.2.24.tar.bz2",
       "https://github.com/openzfs/zfs/releases/download/zfs-2.4.5/zfs-2.4.5.tar.gz"
@@ -4339,7 +4339,7 @@
   {
     "name": "linux-hardened",
     "version": "7.3.10",
-    "full_version": "7.3.10.hardened1.parlex.3-1",
+    "full_version": "7.3.10.hardened1.parlex.4-1",
     "path": "core/linux/hardened",
     "summary": "The security-hardened Linux kernel and modules (Parlex Linux)",
     "website": "https://github.com/anthraxx/linux-hardened",
@@ -4349,8 +4349,8 @@
       "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz",
       "https://cdn.kernel.org/pub/linux/kernel/v7.x/patch-7.3.10.xz",
       "https://github.com/anthraxx/linux-hardened/releases/download/v7.3.10-hardened1/linux-hardened-v7.3.10-hardened1.patch",
-      "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/v7.3.10-parlex.3/linux-hardened-v7.3.10-parlex.3.patch",
-      "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/v7.3.10-parlex.3/linux-hardened-v7.3.10-parlex.3.amd64.config",
+      "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/v7.3.10-parlex.4/linux-hardened-v7.3.10-parlex.4.patch",
+      "https://gitlab.com/api/v4/projects/84792945/packages/generic/kernel-patches/v7.3.10-parlex.4/linux-hardened-v7.3.10-parlex.4.amd64.config",
       "https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/NVIDIA-kernel-module-source-620.85.02.tar.xz",
       "https://download.virtualbox.org/virtualbox/7.2.24/VirtualBox-7.2.24.tar.bz2",
       "https://github.com/openzfs/zfs/releases/download/zfs-2.4.5/zfs-2.4.5.tar.gz"
@@ -11139,16 +11139,16 @@
   },
   {
     "name": "zoi",
-    "version": "1.42.0",
-    "full_version": "1.42.0-1",
+    "version": "1.43.0",
+    "full_version": "1.43.0-1",
     "path": "core/zoi",
     "summary": "Advanced Package Manager & Environment Orchestrator",
     "website": "https://zillowe.qzz.io/zds/zoi",
     "license": "Apache-2.0",
     "maintainer": "contact@zillowe.qzz.io",
     "sources": [
-      "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-1.42.0/downloads/zoi-1.42.0.tar.gz",
-      "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-1.42.0/downloads/SHA512SUMS"
+      "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-1.43.0/downloads/zoi-1.43.0.tar.gz",
+      "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-1.43.0/downloads/SHA512SUMS"
     ]
   },
   {
