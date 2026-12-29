@@ -1,0 +1,3 @@
+[rust-cargo-deb]
+source = "cratesio"
+cratesio = "cargo-deb"
