@@ -563,8 +563,8 @@ generate-child:
         '            # Zoi 1.44 also writes it as a smaller .zbundle, for Zoi 1.44 and later; each' \
         '            # is published on its own.' \
         '            for DELTA in "$DELTA_OUT" "${DELTA_OUT%.zdelta}.zbundle"; do if [ -f "$DELTA" ] && [ $(($(wc -c < "$DELTA") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA") saves less than 20 %, not publishing it"; rm -f "$DELTA" "$DELTA".*; fi; done' \
-        '            # Which build it is made from, for the index (Zoi 1.44 writes it itself).' \
-        '            if [ -f "$DELTA_OUT.size" ] && ! grep -q "^from:" "$DELTA_OUT.size"; then echo "from: $PREV_VERSION" >> "$DELTA_OUT.size"; fi' \
+        '            # Which build it is made from, for the index (Zoi 1.44 writes it, when the old archive says it).' \
+        '            for SIZE in "$DELTA_OUT.size" "${DELTA_OUT%.zdelta}.zbundle.size"; do if [ -f "$SIZE" ] && ! grep -q "^from:" "$SIZE"; then echo "from: $PREV_VERSION" >> "$SIZE"; fi; done' \
         '            # Libraries the previous build had that this one drops, or that lost' \
         '            # symbol versions: programs built against them stop starting (gpg' \
         '            # after libassuan 3.0.2). Needs a Zoi with `package abi-diff`.' \
@@ -820,8 +820,8 @@ generate-child:
             '            # Zoi 1.44 also writes it as a smaller .zbundle, for Zoi 1.44 and later; each' \
             '            # is published on its own.' \
             '            for DELTA in "$DELTA_OUT" "${DELTA_OUT%.zdelta}.zbundle"; do if [ -f "$DELTA" ] && [ $(($(wc -c < "$DELTA") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA") saves less than 20 %, not publishing it"; rm -f "$DELTA" "$DELTA".*; fi; done' \
-            '            # Which build it is made from, for the index (Zoi 1.44 writes it itself).' \
-            '            if [ -f "$DELTA_OUT.size" ] && ! grep -q "^from:" "$DELTA_OUT.size"; then echo "from: $PREV_VERSION" >> "$DELTA_OUT.size"; fi' \
+            '            # Which build it is made from, for the index (Zoi 1.44 writes it, when the old archive says it).' \
+            '            for SIZE in "$DELTA_OUT.size" "${DELTA_OUT%.zdelta}.zbundle.size"; do if [ -f "$SIZE" ] && ! grep -q "^from:" "$SIZE"; then echo "from: $PREV_VERSION" >> "$SIZE"; fi; done' \
             '          else echo "No previous archive for $PREV_ZPA_NAME, skipping delta"; fi' \
             '          rm -f "$OLD_ZPA_TMP"' \
             '        done' \
@@ -963,7 +963,7 @@ generate-child:
             '            if ($LASTEXITCODE -ne 0) { Write-Host "Delta generation failed for $NewZpaName, continuing without .zdelta" }' \
             '            # As in the Linux job.' \
             '            foreach ($Delta in @($DeltaOut, "built_packages/$BaseStem.zbundle")) { if ((Test-Path $Delta) -and ((Get-Item $Delta).Length * 5 -gt $NewZpa.Length * 4)) { Write-Host "$(Split-Path $Delta -Leaf) saves less than 20 %, not publishing it"; Remove-Item -Force $Delta, "$Delta.*" } }' \
-            '            if ((Test-Path "$DeltaOut.size") -and -not (Select-String -Quiet -Pattern "^from:" "$DeltaOut.size")) { Add-Content -Path "$DeltaOut.size" -Value "from: $PrevVersion" }' \
+            '            foreach ($Size in @("$DeltaOut.size", "built_packages/$BaseStem.zbundle.size")) { if ((Test-Path $Size) -and -not (Select-String -Quiet -Pattern "^from:" $Size)) { Add-Content -Path $Size -Value "from: $PrevVersion" } }' \
             '          } else { Write-Host "No previous archive for $PrevZpaName, skipping delta" }' \
             '          Remove-Item -Force $OldZpaTmp -ErrorAction SilentlyContinue' \
             '        }' \
