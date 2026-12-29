@@ -1,0 +1,8 @@
+# makepkg is released with pacman; upstream's tags.
+[makepkg]
+source = "gitlab"
+host = "gitlab.archlinux.org"
+gitlab = "pacman/pacman"
+use_max_tag = true
+prefix = "v"
+include_regex = 'v\d+\.\d+\.\d+'

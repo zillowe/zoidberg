@@ -1,0 +1,21 @@
+Write .BUILDINFO without pacman
+
+makepkg asks pacman for the installed packages and records them in
+.BUILDINFO. Without pacman it ran an empty command name, which printed
+"command not found" into every build; the list stays empty either way.
+Everything else that needs pacman already says so (use --nodeps).
+
+Zoidberg's own; not for upstream.
+
+--- a/scripts/makepkg.sh.in
++++ b/scripts/makepkg.sh.in
+@@ -664,6 +664,9 @@
+ 	write_kv_pair "buildenv" "${BUILDENV[@]}"
+ 	write_kv_pair "options" "${OPTIONS[@]}"
+ 
++	# without pacman there is no list of installed packages to record
++	[[ -n $PACMAN_PATH ]] || return 0
++
+ 	local pkginfos_parsed=($(LC_ALL=C run_pacman -Qi | awk -F': ' '\
+ 		/^Name .*/ {printf "%s", $2} \
+ 		/^Version .*/ {printf "-%s", $2} \
