@@ -61653,6 +61653,62 @@
       "maintainer": "Zillowe Foundation",
       "author": "Wim Taymans and the PipeWire contributors"
     },
+    "@extra/sentry": {
+      "repo": "extra",
+      "repo_type": "official",
+      "version": "4.9.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Command-line interface for Sentry (telemetry is off by default; SENTRY_CLI_NO_TELEMETRY=0 turns it on)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/nodejs",
+          "zoi:@core/git: finds the commits of a release",
+          "zoi:@main/xdg-utils: opens the browser to log in and to show issues"
+        ],
+        "build": [
+          {
+            "type": "pre-compiled",
+            "packages": [
+              "zoi:@core/gzip",
+              "zoi:@core/nodejs",
+              "zoi:@core/tar"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/nodejs"
+        ]
+      },
+      "license": "FSL-1.1-ALv2",
+      "website": "https://docs.sentry.io/cli/",
+      "git": "https://github.com/getsentry/toolkit",
+      "tags": [
+        "sentry",
+        "cli",
+        "javascript",
+        "monitoring",
+        "errors"
+      ],
+      "bins": [
+        "sentry"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "pre-compiled"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Functional Software, Inc. (Sentry)"
+    },
     "@extra/stratis-cli": {
       "repo": "extra",
       "repo_type": "official",
@@ -71588,6 +71644,121 @@
             "dnf": "double-conversion",
             "pacman": "double-conversion"
           }
+        }
+      }
+    },
+    "@main/dpkg": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.23.12",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Tools that make and inspect Debian packages (.deb), not for installing them",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/binutils",
+          "zoi:@core/bzip2",
+          "zoi:@core/glibc",
+          "zoi:@core/gzip",
+          "zoi:@core/libmd",
+          "zoi:@core/patch",
+          "zoi:@core/perl",
+          "zoi:@core/tar",
+          "zoi:@core/xz",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd",
+          "zoi:@core/fakeroot: builds packages whose files belong to root",
+          "zoi:@core/gcc: tells dpkg-architecture the system type to build for",
+          "zoi:@core/gnupg: signs and verifies source packages",
+          "zoi:@core/make: runs debian/rules",
+          "zoi:@core/perl/locale-gettext: translated messages of the Perl programs"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bzip2",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/libmd",
+              "zoi:@core/make",
+              "zoi:@core/patch",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/po4a",
+              "zoi:@core/tar",
+              "zoi:@core/xz",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/binutils",
+          "zoi:@core/gzip",
+          "zoi:@core/patch",
+          "zoi:@core/perl"
+        ]
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://wiki.debian.org/Teams/Dpkg",
+      "git": "https://git.dpkg.org/git/dpkg/dpkg.git",
+      "tags": [
+        "debian",
+        "deb",
+        "packaging",
+        "cli",
+        "perl"
+      ],
+      "bins": [
+        "dpkg",
+        "dpkg-architecture",
+        "dpkg-buildapi",
+        "dpkg-buildflags",
+        "dpkg-buildpackage",
+        "dpkg-buildtree",
+        "dpkg-checkbuilddeps",
+        "dpkg-deb",
+        "dpkg-distaddfile",
+        "dpkg-genbuildinfo",
+        "dpkg-genchanges",
+        "dpkg-gencontrol",
+        "dpkg-gensymbols",
+        "dpkg-mergechangelogs",
+        "dpkg-name",
+        "dpkg-parsechangelog",
+        "dpkg-query",
+        "dpkg-scanpackages",
+        "dpkg-scansources",
+        "dpkg-shlibdeps",
+        "dpkg-source",
+        "dpkg-split",
+        "dpkg-vendor"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The dpkg developers",
+      "compat": {
+        "commands": [
+          "dpkg-deb",
+          "dpkg-shlibdeps"
+        ],
+        "hints": {
+          "apt": "dpkg-dev",
+          "dnf": "dpkg dpkg-dev",
+          "pacman": "dpkg"
         }
       }
     },
@@ -145833,6 +146004,112 @@
         }
       }
     },
+    "@main/makepkg": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "7.1.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Arch Linux's tool for building packages from a PKGBUILD, without pacman",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/bash",
+          "zoi:@core/binutils",
+          "zoi:@core/bzip2",
+          "zoi:@core/coreutils",
+          "zoi:@core/curl",
+          "zoi:@core/debugedit",
+          "zoi:@core/fakeroot",
+          "zoi:@core/file",
+          "zoi:@core/findutils",
+          "zoi:@core/gawk",
+          "zoi:@core/gettext",
+          "zoi:@core/grep",
+          "zoi:@core/gzip",
+          "zoi:@core/libarchive",
+          "zoi:@core/sed",
+          "zoi:@core/xz",
+          "zoi:@core/zstd",
+          "zoi:@core/gcc: builds C and C++ sources",
+          "zoi:@core/git: fetches git sources",
+          "zoi:@core/gnupg: verifies signed sources and signs packages",
+          "zoi:@core/lz4: packages compressed with lz4",
+          "zoi:@core/lzip: packages compressed with lzip",
+          "zoi:@core/make: builds most sources",
+          "zoi:@core/rsync: fetches rsync:// sources"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/asciidoc",
+              "zoi:@core/bash",
+              "zoi:@core/docbook/xml",
+              "zoi:@core/docbook/xsl",
+              "zoi:@core/file",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/libarchive",
+              "zoi:@core/libxslt",
+              "zoi:@core/meson",
+              "zoi:@core/ninja",
+              "zoi:@core/openssl",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/binutils",
+          "zoi:@core/curl",
+          "zoi:@core/debugedit",
+          "zoi:@core/fakeroot",
+          "zoi:@core/gawk",
+          "zoi:@core/gzip",
+          "zoi:@core/util-linux",
+          "zoi:@core/zstd"
+        ]
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://pacman.archlinux.page/",
+      "git": "https://gitlab.archlinux.org/pacman/pacman",
+      "tags": [
+        "arch-linux",
+        "aur",
+        "packaging",
+        "cli",
+        "bash"
+      ],
+      "bins": [
+        "makepkg"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Pacman Development Team",
+      "compat": {
+        "commands": [
+          "makepkg"
+        ],
+        "hints": {
+          "apt": "makepkg",
+          "dnf": "pacman",
+          "pacman": "pacman"
+        }
+      }
+    },
     "@main/malcontent": {
       "repo": "main",
       "repo_type": "official",
@@ -147205,6 +147482,131 @@
           "apt": "libmsgsl-dev",
           "dnf": "guidelines-support-library-devel",
           "pacman": "microsoft-gsl"
+        }
+      }
+    },
+    "@main/mingw-w64": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "14.0.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "GCC toolchain that builds 64-bit Windows programs (x86_64-w64-mingw32)",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/gcc:libstdc++",
+          "zoi:@core/glibc",
+          "zoi:@core/gmp",
+          "zoi:@core/libisl",
+          "zoi:@core/libmpc",
+          "zoi:@core/mpfr",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/binutils",
+              "zoi:@core/bison",
+              "zoi:@core/diffutils",
+              "zoi:@core/flex",
+              "zoi:@core/gawk",
+              "zoi:@core/gcc",
+              "zoi:@core/gmp",
+              "zoi:@core/libisl",
+              "zoi:@core/libmpc",
+              "zoi:@core/make",
+              "zoi:@core/mpfr",
+              "zoi:@core/perl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/python",
+              "zoi:@core/sed",
+              "zoi:@core/texinfo",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/gmp",
+          "zoi:@core/libisl",
+          "zoi:@core/libmpc",
+          "zoi:@core/llvm:clang",
+          "zoi:@core/mpfr",
+          "zoi:@core/zlib",
+          "zoi:@core/zstd"
+        ]
+      },
+      "license": "ZPL-2.1 AND MIT AND BSD-3-Clause AND LGPL-2.1-or-later AND GPL-3.0-or-later WITH GCC-exception-3.1 AND GPL-3.0-or-later AND LGPL-3.0-or-later",
+      "website": "https://www.mingw-w64.org/",
+      "git": "https://git.code.sf.net/p/mingw-w64/mingw-w64",
+      "tags": [
+        "windows",
+        "compiler",
+        "cross-compiler",
+        "gcc",
+        "toolchain"
+      ],
+      "bins": [
+        "x86_64-w64-mingw32-addr2line",
+        "x86_64-w64-mingw32-ar",
+        "x86_64-w64-mingw32-as",
+        "x86_64-w64-mingw32-c++",
+        "x86_64-w64-mingw32-c++filt",
+        "x86_64-w64-mingw32-cc",
+        "x86_64-w64-mingw32-cpp",
+        "x86_64-w64-mingw32-dlltool",
+        "x86_64-w64-mingw32-dllwrap",
+        "x86_64-w64-mingw32-elfedit",
+        "x86_64-w64-mingw32-g++",
+        "x86_64-w64-mingw32-gcc",
+        "x86_64-w64-mingw32-gcc-ar",
+        "x86_64-w64-mingw32-gcc-nm",
+        "x86_64-w64-mingw32-gcc-ranlib",
+        "x86_64-w64-mingw32-gcov",
+        "x86_64-w64-mingw32-gcov-dump",
+        "x86_64-w64-mingw32-gcov-tool",
+        "x86_64-w64-mingw32-gprof",
+        "x86_64-w64-mingw32-ld",
+        "x86_64-w64-mingw32-ld.bfd",
+        "x86_64-w64-mingw32-lto-dump",
+        "x86_64-w64-mingw32-nm",
+        "x86_64-w64-mingw32-objcopy",
+        "x86_64-w64-mingw32-objdump",
+        "x86_64-w64-mingw32-ranlib",
+        "x86_64-w64-mingw32-readelf",
+        "x86_64-w64-mingw32-size",
+        "x86_64-w64-mingw32-strings",
+        "x86_64-w64-mingw32-strip",
+        "x86_64-w64-mingw32-windmc",
+        "x86_64-w64-mingw32-windres"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The mingw-w64 project and the Free Software Foundation",
+      "compat": {
+        "commands": [
+          "x86_64-w64-mingw32-gcc",
+          "x86_64-w64-mingw32-g++"
+        ],
+        "hints": {
+          "apt": "g++-mingw-w64-x86-64-posix",
+          "dnf": "mingw64-gcc-c++ mingw64-winpthreads-static",
+          "pacman": "mingw-w64-gcc"
         }
       }
     },
@@ -163092,6 +163494,55 @@
         }
       }
     },
+    "@main/python/ruamel.yaml": {
+      "repo": "main/python",
+      "repo_type": "official",
+      "version": "0.19.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "YAML 1.2 parser and emitter that keeps comments, flow style and key order",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/python"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/wheel"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT",
+      "website": "https://yaml.dev/doc/ruamel.yaml",
+      "git": "https://sourceforge.net/p/ruamel-yaml/code/",
+      "tags": [
+        "python",
+        "library",
+        "yaml"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Anthon van der Neut"
+    },
     "@main/python/schema": {
       "repo": "main/python",
       "repo_type": "official",
@@ -166195,6 +166646,69 @@
         }
       }
     },
+    "@main/rpm-sequoia": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.10.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "OpenPGP library for RPM, using Sequoia",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/openssl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/binutils",
+              "zoi:@core/curl",
+              "zoi:@core/gcc",
+              "zoi:@core/openssl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rust"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "LGPL-2.0-or-later",
+      "website": "https://sequoia-pgp.org/",
+      "git": "https://github.com/rpm-software-management/rpm-sequoia",
+      "tags": [
+        "rust",
+        "library",
+        "openpgp",
+        "rpm"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Neal H. Walfield and the Sequoia PGP developers",
+      "compat": {
+        "libs": [
+          "librpm_sequoia.so.1"
+        ],
+        "hints": {
+          "apt": "librpm-sequoia-1",
+          "dnf": "rpm-sequoia",
+          "pacman": "rpm-sequoia"
+        }
+      }
+    },
     "@main/rsyslog": {
       "repo": "main",
       "repo_type": "official",
@@ -166736,6 +167250,63 @@
         }
       }
     },
+    "@main/rust/cargo-about": {
+      "repo": "main/rust",
+      "repo_type": "official",
+      "version": "0.9.3",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Cargo plugin that lists the licenses of a crate and its dependencies",
+      "scope": "system",
+      "scopes": [
+        "system",
+        "user",
+        "project"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/rust",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rust",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "MIT OR Apache-2.0",
+      "website": "https://embarkstudios.github.io/cargo-about/",
+      "git": "https://github.com/EmbarkStudios/cargo-about",
+      "tags": [
+        "rust",
+        "cargo",
+        "cli",
+        "license"
+      ],
+      "bins": [
+        "cargo-about"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Embark Studios and the cargo-about contributors"
+    },
     "@main/rust/cargo-audit": {
       "repo": "main/rust",
       "repo_type": "official",
@@ -166789,6 +167360,69 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "The RustSec Project and the cargo-audit contributors"
+    },
+    "@main/rust/cargo-deb": {
+      "repo": "main/rust",
+      "repo_type": "official",
+      "version": "3.8.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Cargo plugin that makes Debian packages (.deb) from Rust projects",
+      "scope": "system",
+      "scopes": [
+        "system",
+        "user",
+        "project"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/rust",
+          "zoi:@core/xz",
+          "zoi:@main/dpkg: finds the packages a program's libraries are in ($auto)"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rust",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/binutils",
+          "zoi:@core/tar",
+          "zoi:@core/xz"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://github.com/kornelski/cargo-deb",
+      "git": "https://github.com/kornelski/cargo-deb",
+      "tags": [
+        "rust",
+        "cargo",
+        "cli",
+        "debian",
+        "packaging"
+      ],
+      "bins": [
+        "cargo-deb"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Kornel Lesiński and the cargo-deb contributors"
     },
     "@main/rust/cargo-deny": {
       "repo": "main/rust",
@@ -166959,6 +167593,63 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Benjamin Bouvier and the cargo-machete contributors"
+    },
+    "@main/rust/cargo-nextest": {
+      "repo": "main/rust",
+      "repo_type": "official",
+      "version": "0.9.154",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Test runner for Rust that runs each test in a process of its own",
+      "scope": "system",
+      "scopes": [
+        "system",
+        "user",
+        "project"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/rust",
+          "zoi:@core/zstd"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rust",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "Apache-2.0 OR MIT",
+      "website": "https://nexte.st/",
+      "git": "https://github.com/nextest-rs/nextest",
+      "tags": [
+        "rust",
+        "cargo",
+        "cli",
+        "testing"
+      ],
+      "bins": [
+        "cargo-nextest"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The nextest contributors"
     },
     "@main/rust/cbindgen": {
       "repo": "main/rust",
@@ -168824,6 +169515,75 @@
           "apt": "shared-mime-info",
           "dnf": "shared-mime-info",
           "pacman": "shared-mime-info"
+        }
+      }
+    },
+    "@main/shellcheck": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "0.12.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Static analysis tool that finds mistakes in shell scripts",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/gmp",
+          "zoi:@core/libffi",
+          "zoi:@core/numactl"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/python",
+              "zoi:@core/tar",
+              "zoi:@main/cabal-install",
+              "zoi:@main/ghc",
+              "zoi:@main/pandoc"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "GPL-3.0-or-later AND BSD-3-Clause AND BSD-2-Clause AND MIT AND ISC",
+      "website": "https://www.shellcheck.net/",
+      "git": "https://github.com/koalaman/shellcheck",
+      "tags": [
+        "shell",
+        "bash",
+        "linter",
+        "haskell",
+        "cli"
+      ],
+      "bins": [
+        "shellcheck"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Vidar Holen and the ShellCheck contributors",
+      "compat": {
+        "commands": [
+          "shellcheck"
+        ],
+        "hints": {
+          "apt": "shellcheck",
+          "dnf": "ShellCheck",
+          "pacman": "shellcheck"
         }
       }
     },
