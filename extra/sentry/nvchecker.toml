@@ -1,0 +1,7 @@
+# The CLI's releases among those of the repository's other packages.
+[sentry]
+source = "github"
+github = "getsentry/toolkit"
+use_max_tag = true
+prefix = "cli@"
+include_regex = 'cli@\d+\.\d+\.\d+'
