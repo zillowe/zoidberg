@@ -59,6 +59,8 @@ dependencies({
 					"zoi:@core/binutils",
 					"zoi:@core/curl",
 					"zoi:@core/gcc",
+					-- openssl-sys reads the headers of OpenSSL 4 with libclang.
+					"zoi:@core/llvm:clang",
 					"zoi:@core/openssl",
 					"zoi:@core/pkgconf",
 					"zoi:@core/rust",
