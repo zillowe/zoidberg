@@ -144669,7 +144669,7 @@
       "repo_type": "official",
       "version": "0.28.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "C library for hosting LV2 audio plugins",
       "scope": "system",
       "scopes": [
@@ -166673,6 +166673,7 @@
               "zoi:@core/binutils",
               "zoi:@core/curl",
               "zoi:@core/gcc",
+              "zoi:@core/llvm:clang",
               "zoi:@core/openssl",
               "zoi:@core/pkgconf",
               "zoi:@core/rust"

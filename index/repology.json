@@ -24622,7 +24622,7 @@
   {
     "name": "lilv",
     "version": "0.28.0",
-    "full_version": "0.28.0-2",
+    "full_version": "0.28.0-3",
     "path": "main/lilv",
     "summary": "C library for hosting LV2 audio plugins",
     "website": "https://drobilla.net/software/lilv.html",

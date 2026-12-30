@@ -41986,6 +41986,12 @@
         "": []
       }
     },
+    "@extra/sentry": {
+      "version": "4.9.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@extra/stratis-cli": {
       "version": "3.9.3-1",
       "subs": {
@@ -43693,6 +43699,159 @@
       "subs": {
         "dev": [],
         "main": []
+      }
+    },
+    "@main/dpkg": {
+      "version": "1.23.12-1",
+      "subs": {
+        "": [
+          "Dpkg.3perl",
+          "Dpkg::Arch.3perl",
+          "Dpkg::Archive::Ar.3perl",
+          "Dpkg::BuildAPI.3perl",
+          "Dpkg::BuildDriver.3perl",
+          "Dpkg::BuildDriver::DebianRules.3perl",
+          "Dpkg::BuildEnv.3perl",
+          "Dpkg::BuildFlags.3perl",
+          "Dpkg::BuildInfo.3perl",
+          "Dpkg::BuildOptions.3perl",
+          "Dpkg::BuildProfiles.3perl",
+          "Dpkg::BuildTree.3perl",
+          "Dpkg::BuildTypes.3perl",
+          "Dpkg::Changelog.3perl",
+          "Dpkg::Changelog::Debian.3perl",
+          "Dpkg::Changelog::Entry.3perl",
+          "Dpkg::Changelog::Entry::Debian.3perl",
+          "Dpkg::Changelog::Parse.3perl",
+          "Dpkg::Checksums.3perl",
+          "Dpkg::Color.3perl",
+          "Dpkg::Compression.3perl",
+          "Dpkg::Compression::FileHandle.3perl",
+          "Dpkg::Compression::Process.3perl",
+          "Dpkg::Conf.3perl",
+          "Dpkg::Control.3perl",
+          "Dpkg::Control::Changelog.3perl",
+          "Dpkg::Control::Fields.3perl",
+          "Dpkg::Control::FieldsCore.3perl",
+          "Dpkg::Control::Hash.3perl",
+          "Dpkg::Control::HashCore.3perl",
+          "Dpkg::Control::HashCore::Tie.3perl",
+          "Dpkg::Control::Info.3perl",
+          "Dpkg::Control::Tests.3perl",
+          "Dpkg::Control::Tests::Entry.3perl",
+          "Dpkg::Control::Types.3perl",
+          "Dpkg::Deps.3perl",
+          "Dpkg::Deps::AND.3perl",
+          "Dpkg::Deps::KnownFacts.3perl",
+          "Dpkg::Deps::Multiple.3perl",
+          "Dpkg::Deps::OR.3perl",
+          "Dpkg::Deps::Simple.3perl",
+          "Dpkg::Deps::Union.3perl",
+          "Dpkg::Dist::Files.3perl",
+          "Dpkg::Email::Address.3perl",
+          "Dpkg::Email::AddressList.3perl",
+          "Dpkg::ErrorHandling.3perl",
+          "Dpkg::Exit.3perl",
+          "Dpkg::File.3perl",
+          "Dpkg::Getopt.3perl",
+          "Dpkg::Gettext.3perl",
+          "Dpkg::IPC.3perl",
+          "Dpkg::Index.3perl",
+          "Dpkg::Interface::Storable.3perl",
+          "Dpkg::Lock.3perl",
+          "Dpkg::OpenPGP.3perl",
+          "Dpkg::OpenPGP::Backend.3perl",
+          "Dpkg::OpenPGP::Backend::GnuPG.3perl",
+          "Dpkg::OpenPGP::Backend::SOP.3perl",
+          "Dpkg::OpenPGP::Backend::Sequoia.3perl",
+          "Dpkg::OpenPGP::ErrorCodes.3perl",
+          "Dpkg::OpenPGP::KeyHandle.3perl",
+          "Dpkg::Package.3perl",
+          "Dpkg::Path.3perl",
+          "Dpkg::Shlibs.3perl",
+          "Dpkg::Shlibs::Cppfilt.3perl",
+          "Dpkg::Shlibs::Objdump.3perl",
+          "Dpkg::Shlibs::Objdump::Object.3perl",
+          "Dpkg::Shlibs::Symbol.3perl",
+          "Dpkg::Shlibs::SymbolFile.3perl",
+          "Dpkg::Source::Archive.3perl",
+          "Dpkg::Source::BinaryFiles.3perl",
+          "Dpkg::Source::Format.3perl",
+          "Dpkg::Source::Functions.3perl",
+          "Dpkg::Source::Package.3perl",
+          "Dpkg::Source::Package::V1.3perl",
+          "Dpkg::Source::Package::V2.3perl",
+          "Dpkg::Source::Package::V3::Bzr.3perl",
+          "Dpkg::Source::Package::V3::Custom.3perl",
+          "Dpkg::Source::Package::V3::Git.3perl",
+          "Dpkg::Source::Package::V3::Native.3perl",
+          "Dpkg::Source::Package::V3::Quilt.3perl",
+          "Dpkg::Source::Patch.3perl",
+          "Dpkg::Source::Quilt.3perl",
+          "Dpkg::Substvars.3perl",
+          "Dpkg::SysInfo.3perl",
+          "Dpkg::Vendor.3perl",
+          "Dpkg::Vendor::Debian.3perl",
+          "Dpkg::Vendor::Default.3perl",
+          "Dpkg::Vendor::Devuan.3perl",
+          "Dpkg::Vendor::PureOS.3perl",
+          "Dpkg::Vendor::Ubuntu.3perl",
+          "Dpkg::Version.3perl",
+          "deb-buildinfo.5",
+          "deb-changelog.5",
+          "deb-changes.5",
+          "deb-conffiles.5",
+          "deb-control.5",
+          "deb-email.7",
+          "deb-extra-override.5",
+          "deb-md5sums.5",
+          "deb-old.5",
+          "deb-origin.5",
+          "deb-override.5",
+          "deb-postinst.5",
+          "deb-postrm.5",
+          "deb-preinst.5",
+          "deb-prerm.5",
+          "deb-shlibs.5",
+          "deb-split.5",
+          "deb-src-control.5",
+          "deb-src-files.5",
+          "deb-src-rules.5",
+          "deb-src-symbols.5",
+          "deb-substvars.5",
+          "deb-symbols.5",
+          "deb-triggers.5",
+          "deb-version.7",
+          "deb.5",
+          "deb822.5",
+          "dpkg-architecture.1",
+          "dpkg-build-api.7",
+          "dpkg-buildapi.1",
+          "dpkg-buildflags.1",
+          "dpkg-buildpackage.1",
+          "dpkg-buildtree.1",
+          "dpkg-checkbuilddeps.1",
+          "dpkg-deb.1",
+          "dpkg-distaddfile.1",
+          "dpkg-genbuildinfo.1",
+          "dpkg-genchanges.1",
+          "dpkg-gencontrol.1",
+          "dpkg-gensymbols.1",
+          "dpkg-mergechangelogs.1",
+          "dpkg-name.1",
+          "dpkg-parsechangelog.1",
+          "dpkg-query.1",
+          "dpkg-scanpackages.1",
+          "dpkg-scansources.1",
+          "dpkg-shlibdeps.1",
+          "dpkg-source.1",
+          "dpkg-split.1",
+          "dpkg-vendor.1",
+          "dpkg.1",
+          "dpkg.cfg.5",
+          "dsc.5",
+          "libdpkg.7"
+        ]
       }
     },
     "@main/draco": {
@@ -53398,6 +53557,38 @@
         "": []
       }
     },
+    "@main/mingw-w64": {
+      "version": "14.0.0-1",
+      "subs": {
+        "": [
+          "x86_64-w64-mingw32-addr2line.1",
+          "x86_64-w64-mingw32-ar.1",
+          "x86_64-w64-mingw32-as.1",
+          "x86_64-w64-mingw32-c++filt.1",
+          "x86_64-w64-mingw32-cpp.1",
+          "x86_64-w64-mingw32-dlltool.1",
+          "x86_64-w64-mingw32-elfedit.1",
+          "x86_64-w64-mingw32-g++.1",
+          "x86_64-w64-mingw32-gcc.1",
+          "x86_64-w64-mingw32-gcov-dump.1",
+          "x86_64-w64-mingw32-gcov-tool.1",
+          "x86_64-w64-mingw32-gcov.1",
+          "x86_64-w64-mingw32-gprof.1",
+          "x86_64-w64-mingw32-ld.1",
+          "x86_64-w64-mingw32-lto-dump.1",
+          "x86_64-w64-mingw32-nm.1",
+          "x86_64-w64-mingw32-objcopy.1",
+          "x86_64-w64-mingw32-objdump.1",
+          "x86_64-w64-mingw32-ranlib.1",
+          "x86_64-w64-mingw32-readelf.1",
+          "x86_64-w64-mingw32-size.1",
+          "x86_64-w64-mingw32-strings.1",
+          "x86_64-w64-mingw32-strip.1",
+          "x86_64-w64-mingw32-windmc.1",
+          "x86_64-w64-mingw32-windres.1"
+        ]
+      }
+    },
     "@main/minicom": {
       "version": "2.11.1-1",
       "subs": {
@@ -56406,6 +56597,12 @@
         "": []
       }
     },
+    "@main/python/ruamel.yaml": {
+      "version": "0.19.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/schema": {
       "version": "0.7.8-1",
       "subs": {
@@ -56863,6 +57060,12 @@
         "": []
       }
     },
+    "@main/rust/cargo-deb": {
+      "version": "3.8.0-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/rust/cargo-deny": {
       "version": "0.22.3-2",
       "subs": {
@@ -56877,6 +57080,12 @@
     },
     "@main/rust/cargo-machete": {
       "version": "0.10.1-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/rust/cargo-nextest": {
+      "version": "0.9.154-1",
       "subs": {
         "": []
       }
@@ -57277,6 +57486,14 @@
       "subs": {
         "": [
           "update-mime-database.1"
+        ]
+      }
+    },
+    "@main/shellcheck": {
+      "version": "0.12.0-1",
+      "subs": {
+        "": [
+          "shellcheck.1"
         ]
       }
     },
