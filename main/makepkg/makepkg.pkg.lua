@@ -241,7 +241,7 @@ EOF
 				as="setpriv --reuid=65534 --regid=65534 --clear-groups"
 			fi
 		fi
-		(cd "$w" && $as bash run)
+		(cd "$w" && export ROOT && $as bash run)
 
 		cat "$w/SRCINFO"
 		grep -q '^pkgbase = zoi-test$' "$w/SRCINFO"
