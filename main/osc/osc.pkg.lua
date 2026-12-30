@@ -18,7 +18,7 @@ metadata({
 	name = "osc",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Command-line client for the Open Build Service",
 	website = "https://openbuildservice.org/",
 	git = "https://github.com/openSUSE/osc",
@@ -178,6 +178,11 @@ function test()
 		export PYTHONPATH="$site" HOME="$w/home" LC_ALL=C.UTF-8
 		mkdir -p "$HOME"
 		cp -r "$SRC/tests" "$w/tests"
+		# The examples of the documentation are tested too.
+		mkdir "$w/doc"
+		cp -r "$SRC/doc/plugins" "$w/doc/"
+		# It needs diffstat, which the registry does not have.
+		sed -i 's/def testPrdiffDiffstat/def skipPrdiffDiffstat/' "$w/tests/test_prdiff.py"
 		(cd "$w" && python3 -m unittest discover -s tests -t .)
 
 		head -n 1 "$ROOT/usr/bin/git-obs" | grep -q '^#!'
