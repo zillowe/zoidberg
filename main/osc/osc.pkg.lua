@@ -18,7 +18,7 @@ metadata({
 	name = "osc",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	description = "Command-line client for the Open Build Service",
 	website = "https://openbuildservice.org/",
 	git = "https://github.com/openSUSE/osc",
@@ -92,6 +92,7 @@ dependencies({
 			"zoi:@core/git: git-obs, and projects kept in git",
 			"zoi:@core/less: shows long output",
 			"zoi:@core/openssh: logs in with an SSH key, as build.opensuse.org wants",
+			"zoi:@main/diffstat: osc prdiff's --diffstat",
 			"zoi:@main/python/argcomplete: completes git-obs's options in the shell",
 			"zoi:@main/python/distro: picks the repository of the running system",
 			"zoi:@main/python/keyring: keeps the password in the desktop's keyring",
@@ -106,6 +107,7 @@ dependencies({
 			"zoi:@core/openssh",
 			"zoi:@core/python/cryptography",
 			"zoi:@core/python/urllib3",
+			"zoi:@main/diffstat",
 			"zoi:@main/python/ruamel.yaml",
 			"zoi:@main/rpm:main",
 			"zoi:@main/rpm:python",
@@ -181,13 +183,18 @@ function test()
 		# The examples of the documentation are tested too.
 		mkdir "$w/doc"
 		cp -r "$SRC/doc/plugins" "$w/doc/"
-		# It needs diffstat, which the registry does not have.
-		sed -i 's/def testPrdiffDiffstat/def skipPrdiffDiffstat/' "$w/tests/test_prdiff.py"
 		(cd "$w" && python3 -m unittest discover -s tests -t .)
 
 		head -n 1 "$ROOT/usr/bin/git-obs" | grep -q '^#!'
-		python3 "$ROOT/usr/bin/osc" --version | grep -qF "$VER"
-		python3 "$ROOT/usr/bin/git-obs" --help | grep -q 'git-obs'
+		# Without an account it asks for one, even for its version.
+		mkdir -p "$HOME/.config/osc"
+		printf '[general]\napiurl = https://localhost\n\n[https://localhost]\nuser = test\npass = test\n' \
+			> "$HOME/.config/osc/oscrc"
+		chmod 600 "$HOME/.config/osc/oscrc"
+		python3 "$ROOT/usr/bin/osc" version < /dev/null | tee "$w/version"
+		grep -qF "$VER" "$w/version"
+		python3 "$ROOT/usr/bin/git-obs" --help > "$w/help"
+		grep -q 'git-obs' "$w/help"
 		for page in man1/osc.1 man1/git-obs.1 man1/git-obs-quickstart.1 man5/oscrc.5; do
 			test -s "$ROOT/usr/share/man/$page"
 		done
