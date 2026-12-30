@@ -7,4 +7,10 @@ trigger:
   operation: ["install", "upgrade", "remove"]
 action:
   when: PostTransaction
-  exec: "/usr/bin/mandb --quiet"
+  # The index is only for apropos and whatis, and takes many seconds: on a
+  # running system it is made in the background, with the lowest priority.
+  exec: |
+    if [ -d /run/systemd/system ] && systemctl start --no-block man-db.service; then
+      exit 0
+    fi
+    exec /usr/bin/mandb --quiet

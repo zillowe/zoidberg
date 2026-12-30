@@ -7,7 +7,7 @@ metadata({
 	name = "man-db",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "A utility for reading man pages",
 	website = "https://man-db.gitlab.io/man-db/",
@@ -110,6 +110,10 @@ function package()
 		make DESTDIR="$ROOT" install
 		# Part of groff
 		rm -f "$ROOT/usr/bin/zsoelim" "$ROOT/usr/share/man/man1/zsoelim.1"
+		# Once a day, for what the hook's run came too early for.
+		test -f "$ROOT/usr/lib/systemd/system/man-db.timer"
+		mkdir -p "$ROOT/usr/lib/systemd/system/timers.target.wants"
+		ln -s ../man-db.timer "$ROOT/usr/lib/systemd/system/timers.target.wants/man-db.timer"
 	]],
 		opts
 	)
