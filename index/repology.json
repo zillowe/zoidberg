@@ -13359,6 +13359,19 @@
     ]
   },
   {
+    "name": "diffstat",
+    "version": "1.69",
+    "full_version": "1.69-1",
+    "path": "main/diffstat",
+    "summary": "Shows how many lines a patch changes in each file",
+    "website": "https://invisible-island.net/diffstat/",
+    "license": "X11",
+    "maintainer": "contact@zillowe.qzz.io",
+    "sources": [
+      "https://invisible-island.net/archives/diffstat/diffstat-1.69.tgz"
+    ]
+  },
+  {
     "name": "directx-headers",
     "version": "1.620.2",
     "full_version": "1.620.2-1",
