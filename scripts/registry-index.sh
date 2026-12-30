@@ -2,7 +2,7 @@
 # Updates index/<platform>.jsonl: every package evaluated for the platform,
 # with its archives' hash and sizes, so `zoi sync` needs neither to
 # evaluate recipes nor to fetch each archive's .hash/.size/.files/.deps (four
-# requests per archive). Older Zoi ignores it; packages.json is unchanged.
+# requests per archive). packages.json is unchanged.
 #
 # Usage: registry-index.sh [RECIPE...]   (in the registry's root)
 #
@@ -21,8 +21,8 @@
 #
 # So is the list of the builds besides the newest that are still published
 # (<platform>-<digest>.versions.json.zst), which `zoi install name@version`
-# and `zoi downgrade` of Zoi 1.44 read. A Zoi before that cannot write it:
-# older-builds.py does instead, with the last published build of packages
+# and `zoi downgrade` read. With a Zoi whose `gen-meta` has no --versions-url,
+# older-builds.py writes it, with the last published build of packages
 # whose newest is still being built. It needs the whole Git history. If it
 # fails, the index is published without those.
 #
@@ -91,7 +91,7 @@ done | sort -u); do
 	args="$args --refresh $r"
 done
 
-# Since Zoi 1.44 it also lists the older builds.
+# It also lists the older builds, where it has the option.
 versions_args=""
 if zoi reg gen-meta --help 2>/dev/null | grep -q -- '--versions-url'; then
 	versions_args="--versions-url $public/zoi-index/{digest}/{file} --versions-out $out"
@@ -119,9 +119,9 @@ if [ -z "$versions_args" ]; then
 		echo "older-builds.py failed, publishing the index without older builds"
 fi
 
-# Zoi before 1.43.0 writes the names in some fields (sub_bins, sub_provides...)
-# in another order each time. In the order of the alphabet, only the lines of
-# packages that changed differ from the previous index.
+# The names in some fields (sub_bins, sub_provides...) can be in another order
+# each time. In the order of the alphabet, only the lines of packages that
+# changed differ from the previous index.
 for p in $platforms; do
 	[ -f "index/$p.jsonl" ] || continue
 	{

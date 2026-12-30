@@ -2,8 +2,8 @@
 # Checks the archives a build made (`zoi package lint`), before anything is
 # published. Every finding is printed. These stop the build:
 # - a finding of a check in $blocking below;
-# - an archive lint did not check. Zoi 1.38 and 1.39 stopped before the first
-#   one, and nobody noticed as long as that was only printed: this needs 1.40.
+# - an archive lint did not check, as nobody would notice if that were only
+#   printed.
 #
 # A recipe can waive a check where the finding is meant to be, with the reason
 # in a comment: lint_ignore = { "elf-execstack" }.

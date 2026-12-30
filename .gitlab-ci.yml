@@ -473,7 +473,7 @@ generate-child:
         '      # as it was before the push, re-indexed offline from that tree.' \
         '      if [ -n "${ZOI_DEPS_AT:-}" ] && [ -n "${ZOI_DEPS_REVERT:-}" ]; then R=/var/lib/zoi/pkgs/db/zoidberg; for F in $ZOI_DEPS_REVERT; do if git -C "$R" cat-file -e "$ZOI_DEPS_AT:$F" 2>/dev/null; then git -C "$R" checkout -q "$ZOI_DEPS_AT" -- "$F" || exit 1; else rm -f "$R/$F"; fi; done; rm -f "$R.db"; zoi --offline sync || exit 1; echo "Not published yet, so resolved as before this push ($ZOI_DEPS_AT): $ZOI_DEPS_REVERT"; fi' \
         '      if [ -n "$GPG_PRIVATE_KEY" ]; then mkdir -p .gnupg; export GNUPGHOME="$(pwd)/.gnupg"; chmod 700 .gnupg; echo "allow-loopback-pinentry" > .gnupg/gpg-agent.conf; echo "pinentry-mode loopback" > .gnupg/gpg.conf; echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --pinentry-mode loopback --import; gpgconf --kill gpg-agent; GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep "^sec" | cut -d: -f5 | head -n 1); echo "$GPG_KEY_ID" > gpg_key_id.txt; fi' \
-        '      # Zoi 1.30+ signs by itself from a key file instead of through gpg; the' \
+        '      # Zoi signs by itself from a key file instead of through gpg; the' \
         '      # file stays outside the checkout, where build sandboxes cannot see it.' \
         '      if [ -n "$GPG_PRIVATE_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$GPG_PRIVATE_KEY" | base32 -d > "$ZOI_KEY_DIR/key.pgp"); fi' \
         '      # The post-quantum key (ML-DSA-87+Ed448, zillowe-main-pq) has its own passphrase.' \
@@ -489,11 +489,11 @@ generate-child:
         '      if [ -n "${PLAN_JOB:-}" ] && sh "$PLAN_DIR/job.sh" published; then echo "$PKG_FILE is published already: nothing to build"; exit 0; fi' \
         '      mkdir -p built_packages' \
         '      GPG_KEY_ID=$(cat gpg_key_id.txt 2>/dev/null || echo "")' \
-        '      # A Zoi with `zoi pgp generate` takes key files for --sign; an older one a gpg key ID.' \
+        '      # A Zoi with `zoi pgp generate` takes key files for --sign, else a gpg key ID.' \
         '      ZOI_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/key.pgp"' \
         '      ZOI_PQ_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/key-pq.pgp"' \
         '      SIGN_KEY=""; if zoi pgp generate --help >/dev/null 2>&1 && [ -s "$ZOI_KEY_FILE" ]; then SIGN_KEY="$ZOI_KEY_FILE"; elif [ -n "$GPG_KEY_ID" ]; then SIGN_KEY="$GPG_KEY_ID"; fi' \
-        '      # Both signatures in one: older Zoi verifies the classical one, newer the post-quantum one.' \
+        '      # Both signatures in one, the classical and the post-quantum one: Zoi accepts either.' \
         '      if [ "$SIGN_KEY" = "$ZOI_KEY_FILE" ] && [ -s "$ZOI_PQ_KEY_FILE" ]; then SIGN_KEY="$ZOI_KEY_FILE,$ZOI_PQ_KEY_FILE#ZOI_PQ_SIGNING_PASSWORD"; fi' \
         '      SIGN_ARG=""; [ -n "$SIGN_KEY" ] && SIGN_ARG="--sign $SIGN_KEY"' \
         '      echo "Building $PKG_FILE for $ZOI_BUILD_PLATFORM..."' \
@@ -504,12 +504,12 @@ generate-child:
         '      # --pure: the build, prepare() included, sees only @core/base:dev' \
         '      # and its declared zoi: dependencies, in a sysroot. --keep-zsa' \
         '      # keeps the source bundle it made, for publishing.' \
-        '      # Zoi 1.40 marks the sysroot as ZoiOS with an /etc/os-release of its own,' \
-        '      # which it then does not let @core/filesystem replace.' \
+        '      # Zoi marks the sysroot as ZoiOS with an /etc/os-release of its own,' \
+        '      # which @core/filesystem has to be allowed to replace.' \
         '      # A recipe with release channels (a versions table) gets one job per' \
         '      # channel, which builds that channel'"'"'s version.' \
         '      OVERRIDE_ARG=""; if [ -n "${PKG_VERSION_OVERRIDE:-}" ]; then OVERRIDE_ARG="--version-override $PKG_VERSION_OVERRIDE"; fi' \
-        '      # A --pure build sees only the recipe'"'"'s directory (Zoi up to 1.35.8), not the' \
+        '      # A --pure build sees only the recipe'"'"'s directory, not the' \
         '      # registry root: REQUIRE then finds the shared modules next to the recipe.' \
         '      if grep -q "REQUIRE" "$PKG_FILE" && [ ! -e "$(dirname "$PKG_FILE")/lua-utils" ]; then cp -r lua-utils "$(dirname "$PKG_FILE")/lua-utils"; fi' \
         '      # The scripts used below, as this pipeline has them: a planned build' \
@@ -543,7 +543,7 @@ generate-child:
         '      # GitLab does not retry). The recipe'"'"'s lint_ignore waives checks.' \
         '      LINT_ZPAS=$(find built_packages -name "${PKG_NAME}-*.zpa" ! -name "*.debug.zpa"); if [ -n "$LINT_ZPAS" ]; then git show "$CI_COMMIT_SHA:scripts/lint-archives.sh" > "$CI_SCRIPTS/lint-archives.sh" || exit 1; sh "$CI_SCRIPTS/lint-archives.sh" "$PKG_FILE" $LINT_ZPAS || exit $?; fi' \
         '      if [ -z "$PKG_REPO" ] || [ "$PKG_REPO" = "null" ]; then PKG_ID_UPLOAD="$PKG_NAME"; else PKG_ID_UPLOAD="$(echo "$PKG_REPO" | tr "/" ".").$PKG_NAME"; fi' \
-        '      # A newer Zoi names archives after the full version, [epoch_]version-revision;' \
+        '      # Zoi names archives after the full version, [epoch_]version-revision;' \
         '      # upload under whichever name this build has.' \
         '      PKG_FULL_VERSION=$(echo "$PKG_JSON" | jq -r --arg v "$PKG_VERSION" "(if (.epoch // 0) > 0 then \"\\(.epoch)_\" else \"\" end) + \$v + \"-\" + (if (.revision // \"\") == \"\" then \"1\" else .revision end)")' \
         '      if ls built_packages/"${PKG_NAME}-${PKG_FULL_VERSION}"[-.]* >/dev/null 2>&1; then PKG_VERSION="$PKG_FULL_VERSION"; fi' \
@@ -558,7 +558,7 @@ generate-child:
         '          OLD_ZPA_TMP=$(mktemp --suffix=.zpa 2>/dev/null || mktemp /tmp/old-XXXXXX.zpa)' \
         '          if curl --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o "$OLD_ZPA_TMP" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PREV_VERSION}/${PREV_ZPA_NAME}"; then' \
         '            DELTA_SIGN_ARG=""; [ -n "$SIGN_KEY" ] && DELTA_SIGN_ARG="--sign $SIGN_KEY"' \
-        '            # Zoi before 1.44 writes a format that is not used any more.' \
+        '            # Only a Zoi that writes a .zbundle: no other format is used.' \
         '            if zoi package delta --help 2>&1 | grep zbundle >/dev/null; then zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Making the delta for $NEW_ZPA_NAME failed, continuing without"; fi' \
         '            # Zoi does not use a delta that saves less than a fifth of the archive.' \
         '            if [ -f "$DELTA_OUT" ] && [ $(($(wc -c < "$DELTA_OUT") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA_OUT") saves less than 20 %, not publishing it"; rm -f "$DELTA_OUT" "$DELTA_OUT".*; fi' \
@@ -766,7 +766,7 @@ generate-child:
             '      export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"' \
             "      zoi sync" \
             '      if [ -n "$GPG_PRIVATE_KEY" ]; then mkdir -p .gnupg; export GNUPGHOME="$(pwd)/.gnupg"; chmod 700 .gnupg; echo "allow-loopback-pinentry" > .gnupg/gpg-agent.conf; echo "pinentry-mode loopback" > .gnupg/gpg.conf; echo "$GPG_PRIVATE_KEY" | base32 -d | gpg --batch --pinentry-mode loopback --import; gpgconf --kill gpg-agent; GPG_KEY_ID=$(gpg --list-secret-keys --with-colons | grep "^sec" | cut -d: -f5 | head -n 1); echo "$GPG_KEY_ID" > gpg_key_id.txt; fi' \
-            '      # Zoi 1.30+ signs by itself from a key file instead of through gpg; the' \
+            '      # Zoi signs by itself from a key file instead of through gpg; the' \
             '      # file stays outside the checkout, where build sandboxes cannot see it.' \
             '      if [ -n "$GPG_PRIVATE_KEY" ]; then ZOI_KEY_DIR="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID"; mkdir -p "$ZOI_KEY_DIR"; chmod 700 "$ZOI_KEY_DIR"; (umask 077; echo "$GPG_PRIVATE_KEY" | base32 -d > "$ZOI_KEY_DIR/key.pgp"); fi' \
             '      # The post-quantum key (ML-DSA-87+Ed448, zillowe-main-pq) has its own passphrase.' \
@@ -778,11 +778,11 @@ generate-child:
             "    - |" \
             '      mkdir -p built_packages' \
             '      GPG_KEY_ID=$(cat gpg_key_id.txt 2>/dev/null || echo "")' \
-            '      # A Zoi with `zoi pgp generate` takes key files for --sign; an older one a gpg key ID.' \
+            '      # A Zoi with `zoi pgp generate` takes key files for --sign, else a gpg key ID.' \
             '      ZOI_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/key.pgp"' \
             '      ZOI_PQ_KEY_FILE="${TMPDIR:-/tmp}/zoi-signing-$CI_JOB_ID/key-pq.pgp"' \
             '      SIGN_KEY=""; if zoi pgp generate --help >/dev/null 2>&1 && [ -s "$ZOI_KEY_FILE" ]; then SIGN_KEY="$ZOI_KEY_FILE"; elif [ -n "$GPG_KEY_ID" ]; then SIGN_KEY="$GPG_KEY_ID"; fi' \
-            '      # Both signatures in one: older Zoi verifies the classical one, newer the post-quantum one.' \
+            '      # Both signatures in one, the classical and the post-quantum one: Zoi accepts either.' \
             '      if [ "$SIGN_KEY" = "$ZOI_KEY_FILE" ] && [ -s "$ZOI_PQ_KEY_FILE" ]; then SIGN_KEY="$ZOI_KEY_FILE,$ZOI_PQ_KEY_FILE#ZOI_PQ_SIGNING_PASSWORD"; fi' \
             '      SIGN_ARG=""; [ -n "$SIGN_KEY" ] && SIGN_ARG="--sign $SIGN_KEY"' \
             '      echo "Building $PKG_FILE for $ZOI_BUILD_PLATFORM..."' \
@@ -797,7 +797,7 @@ generate-child:
             '      PKG_NAME=$(echo "$PKG_JSON" | jq -r ".name")' \
             '      PKG_REPO=$(echo "$PKG_JSON" | jq -r ".repo")' \
             '      if [ -z "$PKG_REPO" ] || [ "$PKG_REPO" = "null" ]; then PKG_ID_UPLOAD="$PKG_NAME"; else PKG_ID_UPLOAD="$(echo "$PKG_REPO" | tr "/" ".").$PKG_NAME"; fi' \
-            '      # A newer Zoi names archives after the full version, [epoch_]version-revision;' \
+            '      # Zoi names archives after the full version, [epoch_]version-revision;' \
             '      # upload under whichever name this build has.' \
             '      PKG_FULL_VERSION=$(echo "$PKG_JSON" | jq -r "(if (.epoch // 0) > 0 then \"\\(.epoch)_\" else \"\" end) + .version + \"-\" + (if (.revision // \"\") == \"\" then \"1\" else .revision end)")' \
             '      if ls built_packages/"${PKG_NAME}-${PKG_FULL_VERSION}"[-.]* >/dev/null 2>&1; then PKG_VERSION="$PKG_FULL_VERSION"; fi' \
@@ -812,7 +812,7 @@ generate-child:
             '          OLD_ZPA_TMP=$(mktemp /tmp/old-XXXXXX.zpa)' \
             '          if curl --fail --silent --header "JOB-TOKEN: ${CI_JOB_TOKEN}" -o "$OLD_ZPA_TMP" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PKG_ID_UPLOAD}/${PREV_VERSION}/${PREV_ZPA_NAME}"; then' \
             '            DELTA_SIGN_ARG=""; [ -n "$SIGN_KEY" ] && DELTA_SIGN_ARG="--sign $SIGN_KEY"' \
-            '            # Zoi before 1.44 writes a format that is not used any more.' \
+            '            # Only a Zoi that writes a .zbundle: no other format is used.' \
             '            if zoi package delta --help 2>&1 | grep zbundle >/dev/null; then zoi package delta "$OLD_ZPA_TMP" "$NEW_ZPA" -o "$DELTA_OUT" $DELTA_SIGN_ARG || echo "Making the delta for $NEW_ZPA_NAME failed, continuing without"; fi' \
             '            # Zoi does not use a delta that saves less than a fifth of the archive.' \
             '            if [ -f "$DELTA_OUT" ] && [ $(($(wc -c < "$DELTA_OUT") * 5)) -gt $(($(wc -c < "$NEW_ZPA") * 4)) ]; then echo "$(basename "$DELTA_OUT") saves less than 20 %, not publishing it"; rm -f "$DELTA_OUT" "$DELTA_OUT".*; fi' \
@@ -899,7 +899,7 @@ generate-child:
             '        $GPG_KEY_ID = (gpg --list-secret-keys --with-colons | Select-String "^sec" | ForEach-Object { $_.ToString().Split(":")[4] } | Select-Object -First 1)' \
             '        $GPG_KEY_ID | Out-File -FilePath gpg_key_id.txt -NoNewline' \
             '      }' \
-            '      # Zoi 1.30+ signs by itself from a key file instead of through gpg; the file' \
+            '      # Zoi signs by itself from a key file instead of through gpg; the file' \
             '      # stays outside the checkout. bash writes it, since it decodes base32 and' \
             '      # PowerShell would mangle the binary key.' \
             '      if ($env:GPG_PRIVATE_KEY) {' \
@@ -935,7 +935,7 @@ generate-child:
             '      $PkgName = $PkgJson.name' \
             '      $PkgRepo = $PkgJson.repo' \
             '      $PkgIdUpload = if ($PkgRepo -eq $null -or $PkgRepo -eq "null" -or $PkgRepo -eq "") { $PkgName } else { $PkgRepo.Replace("/", ".") + "." + $PkgName }' \
-            '      # A newer Zoi names archives after the full version, [epoch_]version-revision;' \
+            '      # Zoi names archives after the full version, [epoch_]version-revision;' \
             '      # upload under whichever name this build has.' \
             '      $PkgFullVersion = $(if ($PkgJson.epoch -gt 0) { "$($PkgJson.epoch)_" } else { "" }) + $PkgJson.version + "-" + $(if ($PkgJson.revision) { $PkgJson.revision } else { "1" })' \
             '      if (Get-ChildItem -Path built_packages -Filter "$($PkgName)-$($PkgFullVersion)*" -ErrorAction SilentlyContinue) { $env:PKG_VERSION = $PkgFullVersion }' \
@@ -1025,7 +1025,7 @@ generate-child:
           '      # A package this pipeline rebuilds is not published yet, so installing' \
           '      # @core/base:dev would fail on it; the next pipeline fills the cache.' \
           '      # Exit 3 (not success), so GitLab keeps the previous cache.' \
-          '      # Zoi 1.31+ refuses to plan a recipe whose build is not uploaded yet:' \
+          '      # Zoi refuses to plan a recipe whose build is not uploaded yet:' \
           '      # this pipeline is rebuilding it, so skip like below. Other failures' \
           '      # show why.' \
           '      if ! zoi --root "$ROOT" install @core/base:dev --scope system --yes --dry-run --plan-json > plan.out 2> plan.err; then cat plan.err; if grep -q "Not published yet" plan.err; then echo "Skipping: a package @core/base:dev installs is still being built; keeping the previous cache."; exit 3; fi; echo "Planning @core/base:dev failed"; exit 1; fi' \
@@ -1077,8 +1077,8 @@ advisories:
     - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   before_script:
     - zoi --version
-    # --keep-siblings: Zoi before 1.40.0 fails to update installed
-    # sub-packages to the build of the ones Python needs.
+    # --keep-siblings: leave installed sub-packages at their build, also
+    # when Python needs others of the same package.
     - command -v python3 >/dev/null || { zoi sync && zoi install @core/python --scope system --yes --keep-siblings; }
   script:
     - |

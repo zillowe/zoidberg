@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adds what Zoi 1.44 and later read about older builds to the index.
+"""Adds what Zoi reads about older builds to the index.
 
 Usage: older-builds.py OUT_DIR PREVIOUS_INDEX_DIR PLATFORM...
 (in the registry's root; called by registry-index.sh, after the index was made)
@@ -13,11 +13,10 @@ Writes, for each platform:
   (completely) published: its last published build, which Zoi installs
   meanwhile.
 
-`zoi registry generate-metadata` of Zoi 1.44 does all of this itself
-(--versions-url, --versions-out); registry-index.sh then does not call this
-script, and it can go. That Zoi also lists the deltas between the builds,
-which are made from then on. The format is in docs/specs.mdx of Zoi
-("Published index"); older versions of Zoi ignore all of it.
+Where `zoi registry generate-metadata` has the options --versions-url and
+--versions-out, it does all of this itself, and also lists the deltas between
+the builds; registry-index.sh then does not call this script. The format is in
+docs/specs.mdx of Zoi ("Published index").
 
 The builds come from the list before, or without one from the Git history of
 the index, and the recipes from the Git history: this needs a full clone. A

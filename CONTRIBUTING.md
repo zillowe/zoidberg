@@ -51,6 +51,7 @@ Key requirements:
 - `metadata{...}` with the package name, repo tier, version, description, maintainer, and license.
 - Lifecycle functions (`prepare`, `build`, `package`, `verify`) to fetch, compile, stage, and verify.
 - Dependencies declared via `dependencies{...}` where applicable.
+- Comments that describe how things work now, with the current Zoi. Do not mention versions of Zoi ("since Zoi X.Y", "Zoi before X.Y ..."): that is in its release notes. The same goes for scripts and documentation.
 
 Learn more in the [Creating Packages](https://zillowe.qzz.io/docs/zds/zoi/creating-packages) guide.
 

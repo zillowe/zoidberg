@@ -2,8 +2,8 @@
 # Completes the index/<platform>.jsonl that `zoi reg gen-meta --index` just
 # made. Zoi asks for each archive's .hash, .size, .files and .deps once. When
 # all of those requests fail it leaves the archive out, and every user's
-# `zoi sync` asks again; when only some fail (Zoi before 1.40.0) it writes the
-# archive without that field and never asks again.
+# `zoi sync` asks again; when only some fail, the archive can be there
+# without that field, which is then never asked for again.
 #
 # Usage: registry-index-complete.sh PLATFORM LISTS_DIR [PREVIOUS_INDEX_DIR]
 # (in the registry's root; called by registry-index.sh). LISTS_DIR has the file
@@ -213,7 +213,7 @@ jq -cn --slurpfile todo "$work/todo" --rawfile status "$work/status" \
 		| .[$t.path][$t.key] =
 			if $t.have == null and $status["\($t.n).0.hash"] == "404" and $status["\($t.n).1.hash"] == "404" then {set: null}
 			elif $new != null and $new.hash and $new.size and ($files != null or ($with_lists | not)) and ($new.deps or $deps == "404") then
-				# The deltas that lead to it (Zoi 1.44) are not asked for here.
+				# The deltas that lead to it are not asked for here.
 				{set: (($new | with_entries(select(.value != null)))
 						+ (if $t.have.deltas and $t.have.hash == $new.hash then {deltas: $t.have.deltas} else {} end)),
 					no_deps: ($new.deps == null and $before[$new.hash[:16]] == 1),

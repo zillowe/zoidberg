@@ -1,6 +1,6 @@
 # lua-utils
 
-Shared Lua modules for Zoidberg's recipes: build steps and helper functions that many recipes would otherwise repeat. A recipe loads one with `REQUIRE` (Zoi 1.35.7+):
+Shared Lua modules for Zoidberg's recipes: build steps and helper functions that many recipes would otherwise repeat. A recipe loads one with `REQUIRE`:
 
 ```lua
 local autotools = REQUIRE("autotools") -- lua-utils/autotools.lua
