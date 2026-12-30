@@ -25962,7 +25962,7 @@
   {
     "name": "osc",
     "version": "1.28.0",
-    "full_version": "1.28.0-1",
+    "full_version": "1.28.0-2",
     "path": "main/osc",
     "summary": "Command-line client for the Open Build Service",
     "website": "https://openbuildservice.org/",

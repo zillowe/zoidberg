@@ -152953,7 +152953,7 @@
       "repo_type": "official",
       "version": "1.28.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Command-line client for the Open Build Service",
       "scope": "system",
       "scopes": [
