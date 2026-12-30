@@ -26,7 +26,7 @@ metadata({
 	name = "lilv",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "C library for hosting LV2 audio plugins",
 	website = "https://drobilla.net/software/lilv.html",
@@ -216,7 +216,8 @@ function package(args)
 	end
 
 	zlicense(src .. "/LICENSES/0BSD.txt")
-	zlicense(src .. "/LICENSES/ISC.txt")
+	-- The ISC license: LICENSES/ISC.txt is a link to it.
+	zlicense(src .. "/COPYING")
 end
 
 function test(args)
