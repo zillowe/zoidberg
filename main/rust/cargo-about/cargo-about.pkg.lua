@@ -102,7 +102,8 @@ function build()
 		[[
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "cargo-about-$VER"
-		cargo build --release --locked --offline
+		# Without the feature, Cargo leaves the program out and says nothing.
+		cargo build --release --locked --offline --features cli
 	]],
 		opts
 	)
