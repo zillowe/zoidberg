@@ -1,6 +1,9 @@
-Write .BUILDINFO without pacman
+Work without pacman
 
-makepkg asks pacman for the installed packages and records them in
+makepkg looks for pacman when it starts. bash 5.3 runs the ERR trap when
+there is none, and makepkg stopped with "An unknown error has occurred".
+
+It also asks pacman for the installed packages and records them in
 .BUILDINFO. Without pacman it ran an empty command name, which printed
 "command not found" into every build; the list stays empty either way.
 Everything else that needs pacman already says so (use --nodeps).
@@ -19,3 +22,12 @@ Zoidberg's own; not for upstream.
  	local pkginfos_parsed=($(LC_ALL=C run_pacman -Qi | awk -F': ' '\
  		/^Name .*/ {printf "%s", $2} \
  		/^Version .*/ {printf "-%s", $2} \
+@@ -1186,7 +1189,7 @@
+ # set pacman command if not already defined
+ PACMAN=${PACMAN:-pacman}
+ # save full path to command as PATH may change when sourcing /etc/profile
+-PACMAN_PATH=$(type -P $PACMAN)
++PACMAN_PATH=$(type -P $PACMAN || true)
+ 
+ # check if messages are to be printed using color
+ if [[ -t 2 && $USE_COLOR != "n" ]] && check_buildenv "color" "y"; then

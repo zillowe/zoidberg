@@ -22,7 +22,7 @@ metadata({
 	name = "makepkg",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Arch Linux's tool for building packages from a PKGBUILD, without pacman",
 	website = "https://pacman.archlinux.page/",
 	git = "https://gitlab.archlinux.org/pacman/pacman",
