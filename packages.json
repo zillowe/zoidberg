@@ -146009,7 +146009,7 @@
       "repo_type": "official",
       "version": "7.1.0",
       "epoch": 0,
-      "revision": "1",
+      "revision": "2",
       "description": "Arch Linux's tool for building packages from a PKGBUILD, without pacman",
       "scope": "system",
       "scopes": [
@@ -166646,6 +166646,132 @@
         }
       }
     },
+    "@main/rpm": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "6.1.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Tools that make and inspect RPM packages (.rpm), not for installing them",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [
+        "main",
+        "python",
+        "dev"
+      ],
+      "main_sub_packages": [
+        "main"
+      ],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/acl:dev",
+              "zoi:@core/bzip2",
+              "zoi:@core/cmake",
+              "zoi:@core/debugedit",
+              "zoi:@core/elfutils:libelf",
+              "zoi:@core/file",
+              "zoi:@core/gawk",
+              "zoi:@core/gcc",
+              "zoi:@core/gettext",
+              "zoi:@core/libarchive",
+              "zoi:@core/libcap",
+              "zoi:@core/lua",
+              "zoi:@core/ninja",
+              "zoi:@core/patch",
+              "zoi:@core/pkgconf",
+              "zoi:@core/popt",
+              "zoi:@core/python",
+              "zoi:@core/readline",
+              "zoi:@core/scdoc",
+              "zoi:@core/xz",
+              "zoi:@core/zlib",
+              "zoi:@core/zstd",
+              "zoi:@main/rpm-sequoia"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/binutils",
+          "zoi:@core/cpio",
+          "zoi:@core/gnupg"
+        ]
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://rpm.org/",
+      "git": "https://github.com/rpm-software-management/rpm",
+      "tags": [
+        "rpm",
+        "packaging",
+        "cli",
+        "library"
+      ],
+      "bins": [
+        "gendiff",
+        "rpm",
+        "rpm-setup-autosign",
+        "rpm2archive",
+        "rpm2cpio",
+        "rpmbuild",
+        "rpmkeys",
+        "rpmlua",
+        "rpmquery",
+        "rpmsign",
+        "rpmsort",
+        "rpmspec",
+        "rpmuncompress",
+        "rpmverify"
+      ],
+      "sub_bins": {
+        "dev": [
+          "rpmgraph"
+        ],
+        "python": []
+      },
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The RPM developers",
+      "sub_compat": {
+        "dev": {
+          "libs": [
+            "librpm.so.10"
+          ],
+          "files": [
+            "/usr/include/rpm/rpmlib.h"
+          ],
+          "hints": {
+            "apt": "librpm-dev",
+            "dnf": "rpm-devel",
+            "pacman": "rpm-tools",
+            "zypper": "rpm-devel"
+          }
+        },
+        "main": {
+          "commands": [
+            "rpm",
+            "rpmbuild"
+          ],
+          "hints": {
+            "apt": "rpm",
+            "dnf": "rpm-build",
+            "pacman": "rpm-tools",
+            "zypper": "rpm-build"
+          }
+        }
+      }
+    },
     "@main/rpm-sequoia": {
       "repo": "main",
       "repo_type": "official",
@@ -167541,6 +167667,69 @@
       ],
       "maintainer": "Zillowe Foundation",
       "author": "Pascal Hertleif and the cargo-edit contributors"
+    },
+    "@main/rust/cargo-generate-rpm": {
+      "repo": "main/rust",
+      "repo_type": "official",
+      "version": "0.21.1",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Cargo plugin that makes RPM packages (.rpm) from Rust projects",
+      "scope": "system",
+      "scopes": [
+        "system",
+        "user",
+        "project"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/gcc:libgcc",
+          "zoi:@core/glibc",
+          "zoi:@core/rust",
+          "zoi:@core/xz",
+          "zoi:@core/zstd",
+          "zoi:@main/rpm: finds dependencies with RPM's own find-requires"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/curl",
+              "zoi:@core/pkgconf",
+              "zoi:@core/rust",
+              "zoi:@core/xz",
+              "zoi:@core/zstd"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/libarchive"
+        ]
+      },
+      "license": "MIT",
+      "website": "https://github.com/cat-in-136/cargo-generate-rpm",
+      "git": "https://github.com/cat-in-136/cargo-generate-rpm",
+      "tags": [
+        "rust",
+        "cargo",
+        "cli",
+        "rpm",
+        "packaging"
+      ],
+      "bins": [
+        "cargo-generate-rpm"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "cat_in_136 and the cargo-generate-rpm contributors"
     },
     "@main/rust/cargo-machete": {
       "repo": "main/rust",

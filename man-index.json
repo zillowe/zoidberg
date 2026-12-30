@@ -52980,7 +52980,7 @@
       }
     },
     "@main/lilv": {
-      "version": "0.28.0-2",
+      "version": "0.28.0-3",
       "subs": {
         "dev": [],
         "docs": [],
@@ -56971,6 +56971,12 @@
         ]
       }
     },
+    "@main/rpm-sequoia": {
+      "version": "1.10.3-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/rsyslog": {
       "version": "8.2612.1-1",
       "subs": {
@@ -57052,6 +57058,12 @@
           "runc-update.8",
           "runc.8"
         ]
+      }
+    },
+    "@main/rust/cargo-about": {
+      "version": "0.9.3-1",
+      "subs": {
+        "": []
       }
     },
     "@main/rust/cargo-audit": {

@@ -24856,7 +24856,7 @@
   {
     "name": "makepkg",
     "version": "7.1.0",
-    "full_version": "7.1.0-1",
+    "full_version": "7.1.0-2",
     "path": "main/makepkg",
     "summary": "Arch Linux's tool for building packages from a PKGBUILD, without pacman",
     "website": "https://pacman.archlinux.page/",
@@ -28887,6 +28887,19 @@
     ]
   },
   {
+    "name": "rpm",
+    "version": "6.1.1",
+    "full_version": "6.1.1-1",
+    "path": "main/rpm",
+    "summary": "Tools that make and inspect RPM packages (.rpm), not for installing them",
+    "website": "https://rpm.org/",
+    "license": "GPL-2.0-or-later",
+    "maintainer": "contact@zillowe.qzz.io",
+    "sources": [
+      "https://github.com/rpm-software-management/rpm/releases/download/rpm-6.1.1-release/rpm-6.1.1.tar.bz2"
+    ]
+  },
+  {
     "name": "rpm-sequoia",
     "version": "1.10.3",
     "full_version": "1.10.3-1",
@@ -29053,6 +29066,19 @@
     "maintainer": "contact@zillowe.qzz.io",
     "sources": [
       "https://static.crates.io/crates/cargo-edit/cargo-edit-0.13.14.crate"
+    ]
+  },
+  {
+    "name": "cargo-generate-rpm",
+    "version": "0.21.1",
+    "full_version": "0.21.1-1",
+    "path": "main/rust/cargo-generate-rpm",
+    "summary": "Cargo plugin that makes RPM packages (.rpm) from Rust projects",
+    "website": "https://github.com/cat-in-136/cargo-generate-rpm",
+    "license": "MIT",
+    "maintainer": "contact@zillowe.qzz.io",
+    "sources": [
+      "https://static.crates.io/crates/cargo-generate-rpm/cargo-generate-rpm-0.21.1.crate"
     ]
   },
   {
