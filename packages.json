@@ -24347,7 +24347,8 @@
       },
       "license": "GPL-2.0-or-later",
       "website": "https://links.twibright.com/",
-      "long_description": "A small and fast web browser for the terminal, with menus, tables, frames and downloads. Its graphical variant also shows images and fonts.",
+      "title": "Links",
+      "long_description": "Links is a small web browser for the terminal, with menus, tables, frames and downloads in the background.\n\nIts graphical variant, `xlinks`, opens a window and also shows images and fonts.\n\nLinks does not run JavaScript, so websites that need it do not work.\n",
       "screenshots": [
         {
           "url": "https://links.twibright.com/shots/shot4.png",
@@ -54666,7 +54667,7 @@
       "license": "Vim",
       "website": "https://www.vim.org",
       "title": "Vim",
-      "long_description": "An editor for every kind of text, driven by the keyboard. It highlights and completes code, undoes without limit, splits windows, and is extended with scripts and plugins.",
+      "long_description": "Vim is a text editor for the terminal, made for editing with the keyboard. It is an improved version of vi, the editor of Unix systems.\n\n- Has modes: keys write text in one and are commands in another\n- Highlights the syntax of hundreds of languages\n- Undoes and repeats changes without limit\n- Splits the screen into windows and tabs, and compares files\n- Is extended with scripts and plugins\n\n`vimtutor` teaches the basics in about half an hour.\n",
       "categories": [
         "develop",
         "utilities"
@@ -60438,7 +60439,7 @@
       "license": "GPL-3.0-or-later AND MIT",
       "website": "https://equicord.org",
       "git": "https://github.com/Equicord/Equibop",
-      "long_description": "A Discord application of its own, with the Equicord add-ons built in and screen sharing with sound on Linux.",
+      "long_description": "Equibop is a desktop application for Discord with Equicord, a collection of plugins and themes for Discord, built in.\n\nOn Linux it can share the screen together with its sound.\n\nIt is made by the Equicord project, not by Discord.\n",
       "categories": [
         "internet"
       ],
@@ -60549,7 +60550,7 @@
       "license": "AGPL-3.0-or-later AND MIT",
       "website": "https://fluxer.app",
       "git": "https://github.com/fluxerapp/fluxer",
-      "long_description": "Messages, voice and video calls for friends, groups and communities. Fluxer is free and open source.",
+      "long_description": "Fluxer is a free and open source application for text, voice and video chat, for friends, groups and communities.\n\n- Messages with formatting, pictures and other files\n- Voice and video calls, and sharing the screen\n- Communities with their own channels\n- Direct messages and group chats\n- Custom emoji and reactions\n",
       "screenshots": [
         {
           "url": "https://fluxer.com/static/img/screenshots-hero-1536w.241625e55fe54228.webp",
@@ -61478,7 +61479,7 @@
       "license": "LGPL-3.0-or-later",
       "website": "https://opentabletdriver.net",
       "git": "https://github.com/OpenTabletDriver/OpenTabletDriver",
-      "long_description": "A driver for drawing tablets of many makers. It sets the area of the tablet and screen, what the pen and its buttons do, and filters that smooth or speed up the pen.",
+      "long_description": "OpenTabletDriver is a driver for drawing tablets of many makers. It runs as a normal program instead of in the kernel.\n\n- Sets which area of the tablet reaches which area of the screen\n- Gives the buttons of the pen and the tablet something to do\n- Smooths or changes the movement of the pen with filters\n- Takes more filters and output modes as plugins\n\nThe driver runs in the background, and this program changes its settings.\n",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/OpenTabletDriver/OpenTabletDriver.Web/808fbb261b340cc60ef0935551b7a089738bedd4/OpenTabletDriver.Web/wwwroot/images/opentabletdriver-gui-gnome40.png",
@@ -62100,6 +62101,12 @@
       "license": "MIT",
       "website": "https://gitlab.torproject.org/tpo/applications/torbrowser-launcher/",
       "git": "https://github.com/torproject/torbrowser-launcher",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/torproject/torbrowser-launcher/49876d899ab7d01224eea3355546778665e37342/screenshot.png",
+          "caption": "The settings"
+        }
+      ],
       "tags": [
         "python",
         "qt",
@@ -62348,7 +62355,7 @@
       "license": "GPL-3.0-only AND (GPL-3.0-only OR CDDL-1.0)",
       "website": "https://www.virtualbox.org/",
       "git": "https://github.com/VirtualBox/virtualbox",
-      "long_description": "Runs other operating systems in windows on this computer, with snapshots, shared folders, USB devices and virtual networks.",
+      "long_description": "VirtualBox runs other operating systems in virtual machines, each in a window on this computer.\n\n- Snapshots keep the state of a machine, to go back to it later\n- Virtual networks connect machines with each other and with the outside\n- USB devices of this computer can be used in a machine\n- Machines can be exported, and imported on another computer\n\nShared folders and a screen that fits the window need the Guest Additions installed in the machine.\n",
       "screenshots": [
         {
           "url": "https://www.virtualbox.org/raw-attachment/wiki/Screenshots/OpenSuse13.2_on_Windows_7.png",
@@ -62626,7 +62633,7 @@
       "website": "https://vscodium.com/",
       "git": "https://github.com/VSCodium/vscodium",
       "title": "VSCodium",
-      "long_description": "Edits, searches, runs and debugs code in almost any language, with Git built in. VSCodium is VS Code built from its source, without Microsoft's telemetry; its extensions come from Open VSX.",
+      "long_description": "VSCodium is an editor for source code. It is built from the source of Microsoft's Visual Studio Code, without Microsoft's branding, telemetry and license.\n\n- Completes, searches and changes code in many languages, more of them through extensions\n- Runs and debugs programs\n- Works with Git repositories\n- Has a terminal built in\n\nExtensions come from the Open VSX registry. Some of Microsoft's own extensions are licensed for Visual Studio Code only.\n",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/VSCodium/vscodium.github.io/bddcfae719ea5a3edcba6d9225f3b42cee76f6a4/img/vscodium.png",
@@ -65207,7 +65214,7 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://avahi.org/",
       "git": "https://github.com/avahi/avahi",
-      "long_description": "Finds the printers, shared folders and other services on the local network, and announces those of this computer. The graphical browser lists all that were found.",
+      "long_description": "Avahi finds the printers, shared folders and other services that announce themselves on the local network, and announces those of this computer. It speaks mDNS and DNS-SD, as Apple's Bonjour does.\n\nThe graphical browser lists all services that were found, with the computer, address and port of each.\n",
       "categories": [
         "system",
         "internet"
@@ -66088,11 +66095,15 @@
       "website": "https://github.com/aristocratos/btop",
       "git": "https://github.com/aristocratos/btop",
       "title": "btop++",
-      "long_description": "Shows the use of the processor, memory, disks, network and processes, with graphs and mouse support. Processes can be filtered, sorted, shown as a tree and sent signals.",
+      "long_description": "btop++ shows in the terminal what the processor, memory, disks, network and processes of the computer are doing, with graphs.\n\n- Filters and sorts processes, and shows them as a tree\n- Shows the details of one process\n- Sends signals to processes, for example to end them\n- Is used with the keyboard or the mouse\n- Has a menu for its options, and themes\n",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/aristocratos/btop/v1.4.8/Img/normal.png",
           "caption": "Processor, memory, disks, network and processes"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/aristocratos/btop/v1.4.8/Img/options-menu.png",
+          "caption": "The menu with the options"
         }
       ],
       "categories": [
@@ -67032,7 +67043,7 @@
       "license": "GPL-2.0-or-later",
       "website": "https://cdrdao.sourceforge.net/",
       "git": "https://github.com/cdrdao/cdrdao",
-      "long_description": "cdrdao records audio and data CDs in one go (disc-at-once), with exact control over gaps, CD-Text and track marks. Gnome CD Master, its graphical program, shows the audio of a disc to cut, arrange and record.",
+      "long_description": "cdrdao records audio and data CDs in one go (disc-at-once), with exact control over gaps, CD-Text and track marks. Gnome CD Master is its graphical program.\n\n- Shows the audio of a disc as a waveform, to cut and arrange it\n- Sets track marks and CD-Text\n- Copies and records discs\n\nOn the command line, `cdrdao` records from a text file that describes the disc.\n",
       "screenshots": [
         {
           "url": "https://a.fsdn.com/con/app/proj/cdrdao/screenshots/27496.jpg/max/max/1",
@@ -79901,7 +79912,7 @@
       "license": "CECILL-C",
       "website": "https://gmic.eu/",
       "git": "https://github.com/GreycLab/gmic",
-      "long_description": "Hundreds of filters and effects for pictures, on the command line (gmic), in a window of their own (G'MIC-Qt) and as a plug-in for GIMP.",
+      "long_description": "G'MIC processes images. G'MIC-Qt is its graphical interface.\n\n- Hundreds of filters and effects, in groups and with a search\n- A preview that follows the settings of a filter\n- Favorites, which keep a filter with its settings\n\nG'MIC-Qt opens pictures in a window of its own, and is also there as a plug-in for GIMP. `gmic` applies the filters on the command line.\n",
       "screenshots": [
         {
           "url": "https://gmic.eu/img/ui_gmicqt.jpg",
@@ -82557,6 +82568,7 @@
       "license": "GPL-3.0-or-later",
       "website": "https://apps.gnome.org/Console/",
       "git": "https://gitlab.gnome.org/GNOME/console",
+      "long_description": "Console is GNOME's simple terminal, for running commands now and then.\n\n- Has tabs, and an overview of them\n- Searches the output\n- Marks windows with a color when a command runs as root or on another computer over SSH\n- Tells when a command in the background has finished\n",
       "tags": [
         "c",
         "gtk",
@@ -82777,6 +82789,7 @@
       "license": "GPL-2.0-or-later",
       "website": "https://apps.gnome.org/Settings/",
       "git": "https://gitlab.gnome.org/GNOME/gnome-control-center",
+      "long_description": "Settings is where GNOME is set up.\n\n- Wi-Fi, networks and Bluetooth\n- Displays, sound and power\n- Mouse, touchpad, keyboard and printers\n- Appearance, notifications and search\n- Users, online accounts, privacy and accessibility\n",
       "tags": [
         "c",
         "gnome",
@@ -84635,6 +84648,7 @@
       "license": "GPL-3.0-or-later",
       "website": "https://gitlab.gnome.org/GNOME/gnome-tour",
       "git": "https://gitlab.gnome.org/GNOME/gnome-tour",
+      "long_description": "Tour introduces GNOME to those who use it for the first time. A few pages with pictures show how to open the overview, start and arrange applications, and move between workspaces.\n",
       "tags": [
         "rust",
         "gnome",
@@ -86311,7 +86325,7 @@
       "license": "Vim",
       "website": "https://www.vim.org",
       "title": "GVim",
-      "long_description": "Vim in a window of its own, with menus, a toolbar and the mouse.",
+      "long_description": "GVim is the text editor Vim in a window of its own, with menus, a toolbar and the mouse. It edits as Vim does, with modes, commands and key combinations.\n\n- Highlights the syntax of hundreds of languages\n- Undoes and repeats changes without limit\n- Splits the window, has tabs and compares files\n- Is extended with scripts and plugins\n\nThis package also has `vim` for the terminal, and takes the place of the package vim.\n",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/zdohnal/vim/3721a039c891f7985d2502b8d91ed9d12e83af5e/gvim16_9.png",
@@ -89586,6 +89600,7 @@
       "license": "GPL-3.0-or-later",
       "website": "https://apps.gnome.org/Sysprof/",
       "git": "https://gitlab.gnome.org/GNOME/sysprof",
+      "long_description": "Sysprof shows developers where programs spend their time. It records the whole system or one program, without changes to them.\n\n- Shows which functions took the most time, and what called them\n- Draws flame graphs\n- Records the use of the processor, memory and more over time\n- Saves recordings to look at them later\n\n`sysprof-cli` records on the command line.\n",
       "tags": [
         "c",
         "gtk",
@@ -94095,6 +94110,7 @@
       "license": "GPL-2.0-or-later AND MIT AND BSD-3-Clause-HP AND IJG AND GPL-2.0-only AND LGPL-2.1-or-later AND BSD-2-Clause",
       "website": "https://developers.hp.com/hp-linux-imaging-and-printing",
       "git": "https://sourceforge.net/projects/hplip/",
+      "long_description": "HPLIP runs many printers and multifunction devices of HP, and their scanners.\n\nHP Device Manager shows these devices and what they are doing:\n\n- Ink and toner levels, where the printer reports them\n- Cleaning and aligning the print heads\n- Settings of the printer and its jobs\n- Setting up a new device\n\nSome models need a plug-in from HP that is not free software. It is not in this package; `hp-plugin` downloads it when asked to.\n",
       "tags": [
         "c++",
         "python",
@@ -94277,7 +94293,8 @@
       "license": "GPL-2.0-or-later",
       "website": "https://htop.dev/",
       "git": "https://github.com/htop-dev/htop",
-      "long_description": "Shows the running processes and the use of the processor and memory. Processes can be searched, filtered, sorted, shown as a tree and stopped with the keyboard or mouse.",
+      "title": "htop",
+      "long_description": "htop shows the running processes in the terminal, with meters for the processor, memory and load. The list scrolls, so all processes and their whole command lines can be seen.\n\n- Searches, filters and sorts processes, and shows them as a tree\n- Ends processes or changes their priority, without typing their number\n- Is used with the keyboard or the mouse\n- Lets the meters and columns be chosen in its setup screen\n",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/htop-dev/htop/3.5.3/docs/images/screenshot.png",
@@ -98158,7 +98175,7 @@
       "license": "BSD-3-Clause AND CC0-1.0 AND GFDL-1.2-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND MIT",
       "website": "https://kontact.kde.org",
       "git": "https://invent.kde.org/pim/akonadi-import-wizard",
-      "long_description": "Brings mail, filters, settings and address books from Thunderbird, Evolution and other mail programs to KMail.",
+      "long_description": "This wizard brings the data of other mail programs, such as Thunderbird and Evolution, to KMail.\n\n- Finds the mail programs that were used on this computer\n- Imports messages, filters, settings and address books, as far as the other program has them\n- Lets each part be chosen\n",
       "screenshots": [
         {
           "url": "https://invent.kde.org/pim/akonadi-import-wizard/-/raw/v26.12.0/doc/import-selection.png",
@@ -99669,7 +99686,7 @@
       "website": "https://cmake.org/",
       "git": "https://gitlab.kitware.com/cmake/cmake",
       "title": "CMake",
-      "long_description": "Chooses the source and build folders of a project, shows its CMake options to change them, and generates the build files.",
+      "long_description": "This is the graphical interface of CMake, which prepares software for building from its source code.\n\n- Chooses the folders of the source code and of the build\n- Lists the options of the project, to search and change them\n- Generates the files that Ninja, Make and other tools build from\n\n`cmake` does the same on the command line.\n",
       "screenshots": [
         {
           "url": "https://gitlab.kitware.com/cmake/cmake/-/raw/v4.5.1/Help/guide/user-interaction/GUI-Source-Binary.png",
@@ -100393,7 +100410,7 @@
       "website": "https://www.doxygen.nl/",
       "git": "https://github.com/doxygen/doxygen",
       "title": "Doxywizard",
-      "long_description": "Sets up Doxygen, which makes documentation from the comments in source code, step by step or option by option, and runs it.",
+      "long_description": "Doxywizard is the graphical interface of Doxygen, which makes documentation from the comments in source code.\n\n- Asks for the most important settings step by step\n- Shows every option with an explanation in the expert view\n- Runs Doxygen and shows its messages\n\nIt saves the settings in a Doxyfile, which `doxygen` reads on the command line.\n",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/doxygen/doxygen/Release_1_18_0/doc/doxywizard_expert.png",
@@ -100701,7 +100718,7 @@
       "license": "BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.1-only AND LGPL-3.0-only AND LGPL-3.0-or-later AND LicenseRef-KDE-Accepted-GPL AND LicenseRef-KDE-Accepted-LGPL",
       "website": "https://kde.org/plasma-desktop/",
       "git": "https://invent.kde.org/plasma/drkonqi",
-      "long_description": "Offers to report a KDE application that crashed, and lists past crashes with their details.",
+      "long_description": "DrKonqi appears when a KDE application crashes. It shows what is known about the crash and can report it to the developers.\n\nCrashed Processes Viewer, which comes with it, lists the crashes that systemd recorded on this computer, with their details.\n",
       "categories": [
         "system",
         "develop"
@@ -101058,7 +101075,7 @@
       "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
       "website": "https://fcitx-im.org/",
       "git": "https://github.com/fcitx/fcitx5-configtool",
-      "long_description": "Chooses the input methods and keyboard layouts of Fcitx 5, for typing Chinese, Japanese, Korean and other languages, and changes its keys and add-ons.",
+      "long_description": "This program sets up Fcitx 5, which types languages that need more than a keyboard layout, such as Chinese, Japanese and Korean.\n\n- Chooses the input methods and keyboard layouts, and their order\n- Changes the keys that switch between them\n- Sets up add-ons, for example how the list of suggestions looks\n\nThe input methods themselves are packages of their own.\n",
       "screenshots": [
         {
           "url": "https://fcitx-im.org/images/7/7d/Configtool_QWidgets_UI.png",
@@ -101519,7 +101536,7 @@
       "website": "https://kontact.kde.org/",
       "git": "https://invent.kde.org/pim/grantlee-editor",
       "title": "KDE PIM Theme Editors",
-      "long_description": "Changes how KMail shows the header of messages, and how KAddressBook shows and prints contacts, with a preview.",
+      "long_description": "Three editors for themes of KDE's mail and contact programs:\n\n- **KMail Header Theme Editor** changes how KMail shows the header of messages\n- **Contact Theme Editor** changes how KAddressBook shows contacts\n- **Contact Print Theme Editor** changes how KAddressBook prints them\n\nThemes are written in HTML with placeholders, and each editor has a preview.\n",
       "categories": [
         "office",
         "develop"
@@ -117538,7 +117555,7 @@
       "license": "BSD-3-Clause AND CC0-1.0 AND GPL-2.0-or-later AND MIT",
       "website": "https://kontact.kde.org",
       "git": "https://invent.kde.org/pim/mbox-importer",
-      "long_description": "Copies the messages of mbox files, which many mail programs can export, to a folder of KMail.",
+      "long_description": "MBox Importer copies the messages of mbox files to a folder of KMail. Many mail programs can export their messages to such files.\n",
       "categories": [
         "office",
         "internet"
@@ -119102,6 +119119,7 @@
       "license": "BSD-3-Clause AND CC0-1.0 AND GFDL-1.2-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND MIT",
       "website": "https://apps.kde.org/pimdataexporter/",
       "git": "https://invent.kde.org/pim/pim-data-exporter",
+      "long_description": "PIM Data Exporter saves the data of KDE's mail, calendar and contact programs in one file, and brings it back on this or another computer.\n\nIt covers messages, contacts, calendars, filters and the settings of the programs, and lets each part be chosen.\n",
       "tags": [
         "kde",
         "qt6",
@@ -119208,6 +119226,7 @@
       "license": "BSD-3-Clause AND CC0-1.0 AND GPL-2.0-or-later AND LGPL-2.0-or-later AND MIT",
       "website": "https://kontact.kde.org",
       "git": "https://invent.kde.org/pim/pim-sieve-editor",
+      "long_description": "SieveEditor changes the filters that sort mail on the server, before any mail program fetches it. The mail server has to support Sieve and its ManageSieve protocol.\n\n- Lists the scripts on one or more servers, and chooses the active one\n- Edits scripts as text, or puts them together from conditions and actions\n- Checks scripts for mistakes\n",
       "tags": [
         "kde",
         "qt6",
@@ -127597,6 +127616,7 @@
       "license": "BSD-2-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.1-or-later AND LicenseRef-KDE-Accepted-GPL",
       "website": "https://kde.org/plasma-desktop/",
       "git": "https://invent.kde.org/plasma/systemsettings",
+      "long_description": "System Settings is where KDE Plasma is set up.\n\n- Colors, themes, fonts and wallpapers\n- Displays, sound, power and printers\n- Mouse, touchpad, keyboard and shortcuts\n- Networks and Bluetooth\n- Users, privacy and default applications\n\nA search finds a setting by its name, and changed settings can be highlighted.\n",
       "screenshots": [
         {
           "url": "https://kde.org/content/plasma-desktop/systemsettings.png",
@@ -127877,8 +127897,13 @@
       "license": "GPL-3.0-only AND ISC AND LGPL-2.1-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT AND Unlicense AND OFL-1.1",
       "website": "https://docs.vicinae.com",
       "git": "https://github.com/vicinaehq/vicinae",
-      "long_description": "Opens applications, finds files, calculates, switches windows, and keeps a history of the clipboard and a list of emoji, all from the keyboard. Extensions, including many of Raycast's, add more.",
+      "title": "Vicinae",
+      "long_description": "Vicinae is a launcher that is used with the keyboard.\n\n- Opens applications and finds files\n- Switches between windows\n- Keeps a history of the clipboard\n- Calculates, and finds emoji\n- Expands snippets, which are short words that stand for longer texts\n\nExtensions add more. They come from Vicinae's store or from that of Raycast, a launcher for macOS, many of whose extensions work here too.\n",
       "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/vicinaehq/vicinae/v0.31.2/extra/screenshot.png",
+          "caption": "Favorites and suggestions"
+        },
         {
           "url": "https://raw.githubusercontent.com/vicinaehq/vicinae/v0.31.2/.github/assets/clipboard-history-gruvbox.png",
           "caption": "The history of the clipboard"
@@ -128272,7 +128297,7 @@
       "license": "GPL-3.0-only",
       "website": "https://sw.kovidgoyal.net/kitty/",
       "git": "https://github.com/kovidgoyal/kitty",
-      "long_description": "A fast terminal that draws with the graphics card. It has tabs and tiled windows, shows images, supports ligatures and Unicode, and can be controlled from scripts, also over SSH.",
+      "long_description": "kitty is a terminal that draws with the graphics card.\n\n- Has tabs, and arranges several windows next to each other in different layouts\n- Shows pictures in the terminal\n- Supports ligatures, emoji and Unicode\n- Can be controlled from scripts, also over SSH\n- Comes with small programs, called kittens, for example to show pictures and to compare files\n\nIts settings are in a text file, `kitty.conf`.\n",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/kovidgoyal/kitty/v0.51.1/docs/screenshots/screenshot.png",
@@ -140072,7 +140097,33 @@
       "website": "https://www.libreoffice.org/",
       "git": "https://git.libreoffice.org/core",
       "title": "LibreOffice",
-      "long_description": "An office suite with a word processor (Writer), spreadsheets (Calc), presentations (Impress), drawings (Draw), databases (Base) and formulas (Math). It opens and saves Microsoft Office files.",
+      "long_description": "LibreOffice is an office suite. One package has all of its programs:\n\n- **Writer** for letters, reports and other texts\n- **Calc** for spreadsheets\n- **Impress** for presentations\n- **Draw** for drawings and diagrams\n- **Base** for databases\n- **Math** for formulas\n\nIt saves in the OpenDocument format, opens and saves the files of Microsoft Office, such as DOCX, XLSX and PPTX, and exports documents as PDF.\n",
+      "screenshots": [
+        {
+          "url": "https://hub.libreoffice.org/screenshots/writer-01.png",
+          "caption": "Writer, for texts"
+        },
+        {
+          "url": "https://hub.libreoffice.org/screenshots/calc-01.png",
+          "caption": "Calc, for spreadsheets"
+        },
+        {
+          "url": "https://hub.libreoffice.org/screenshots/impress-01.png",
+          "caption": "Impress, for presentations"
+        },
+        {
+          "url": "https://hub.libreoffice.org/screenshots/draw-01.png",
+          "caption": "Draw, for drawings and diagrams"
+        },
+        {
+          "url": "https://hub.libreoffice.org/screenshots/base-01.png",
+          "caption": "Base, for databases"
+        },
+        {
+          "url": "https://hub.libreoffice.org/screenshots/math-01.png",
+          "caption": "Math, for formulas"
+        }
+      ],
       "categories": [
         "office"
       ],
@@ -148826,7 +148877,8 @@
       "license": "AGPL-3.0-or-later",
       "website": "https://mupdf.com/",
       "git": "https://github.com/ArtifexSoftware/mupdf",
-      "long_description": "Opens PDF, XPS, EPUB and other e-books quickly, in a window with no more than the page. Its tools convert, repair and inspect such files.",
+      "title": "MuPDF",
+      "long_description": "MuPDF opens PDF, XPS and EPUB files and comics quickly, in a window that shows nothing but the page. It is used with the keyboard and the mouse.\n\n- Searches, follows links and shows the table of contents\n- Has two viewers: `mupdf-gl`, which can also add notes to a PDF, and the simpler `mupdf`\n- Converts, repairs and inspects such files with `mutool`\n",
       "categories": [
         "office"
       ],
@@ -149861,7 +149913,7 @@
       "license": "GPL-2.0-only AND MIT",
       "website": "https://github.com/NVIDIA/nvidia-settings",
       "git": "https://github.com/NVIDIA/nvidia-settings",
-      "long_description": "Shows and changes the settings of NVIDIA graphics cards that use NVIDIA's own driver: displays, colors, performance, temperature and fans.",
+      "long_description": "This program shows and changes the settings of NVIDIA graphics cards.\n\n- Displays, their resolution and arrangement\n- Colors and image quality\n- Clock speeds, temperature and fans\n- The use of the card and its memory\n\nIt only works with NVIDIA's own driver. Many of the settings need an X server and are not there with Wayland.\n",
       "categories": [
         "system"
       ],
@@ -152893,6 +152945,103 @@
             "dnf": "orc",
             "pacman": "orc"
           }
+        }
+      }
+    },
+    "@main/osc": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.28.0",
+      "epoch": 0,
+      "revision": "1",
+      "description": "Command-line client for the Open Build Service",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/cpio",
+          "zoi:@core/diffutils",
+          "zoi:@core/python",
+          "zoi:@core/python/cryptography",
+          "zoi:@core/python/urllib3",
+          "zoi:@main/python/ruamel.yaml",
+          "zoi:@main/rpm:main",
+          "zoi:@main/rpm:python",
+          "zoi:@core/git: git-obs, and projects kept in git",
+          "zoi:@core/less: shows long output",
+          "zoi:@core/openssh: logs in with an SSH key, as build.opensuse.org wants",
+          "zoi:@main/python/argcomplete: completes git-obs's options in the shell",
+          "zoi:@main/python/distro: picks the repository of the running system",
+          "zoi:@main/python/keyring: keeps the password in the desktop's keyring"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/make",
+              "zoi:@core/python",
+              "zoi:@core/python/build",
+              "zoi:@core/python/cryptography",
+              "zoi:@core/python/installer",
+              "zoi:@core/python/setuptools",
+              "zoi:@core/python/sphinx",
+              "zoi:@core/python/sphinx-rtd-theme",
+              "zoi:@core/python/urllib3",
+              "zoi:@core/python/wheel",
+              "zoi:@main/python/argparse-manpage",
+              "zoi:@main/python/ruamel.yaml",
+              "zoi:@main/rpm:python"
+            ]
+          }
+        ],
+        "test": [
+          "zoi:@core/cpio",
+          "zoi:@core/diffutils",
+          "zoi:@core/git",
+          "zoi:@core/openssh",
+          "zoi:@core/python/cryptography",
+          "zoi:@core/python/urllib3",
+          "zoi:@main/python/ruamel.yaml",
+          "zoi:@main/rpm:main",
+          "zoi:@main/rpm:python"
+        ]
+      },
+      "license": "GPL-2.0-or-later",
+      "website": "https://openbuildservice.org/",
+      "git": "https://github.com/openSUSE/osc",
+      "tags": [
+        "python",
+        "cli",
+        "opensuse",
+        "obs",
+        "packaging"
+      ],
+      "bins": [
+        "git-obs",
+        "git-osc-precommit-hook",
+        "osc"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "The osc contributors",
+      "compat": {
+        "commands": [
+          "osc"
+        ],
+        "hints": {
+          "apt": "osc",
+          "dnf": "osc",
+          "zypper": "osc"
         }
       }
     },
@@ -156316,7 +156465,8 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://github.com/projectM-visualizer/projectm",
       "git": "https://github.com/projectM-visualizer/projectm",
-      "long_description": "Draws moving pictures that follow the music, and plays the presets of Milkdrop. Its PulseAudio program listens to whatever the computer plays.",
+      "title": "projectM",
+      "long_description": "projectM draws moving pictures that follow the music. It plays the presets of MilkDrop, the visualization of the music player Winamp, and comes with a collection of them.\n\nIts PulseAudio program follows whatever the computer plays.\n",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/projectM-visualizer/projectm/v3.1.12/src/projectM-MusicPlugin/projectM%20screenshots/Screen%20Shot%202014-07-18%20at%202.16.09%20PM.png",
@@ -156592,7 +156742,8 @@
       "license": "GPL-3.0-or-later",
       "website": "https://protonvpn.com/",
       "git": "https://github.com/ProtonVPN/proton-vpn-gtk-app",
-      "long_description": "Connects to Proton VPN's servers, so that sites see one of their addresses instead of this computer's. A Proton account is needed; there is a free plan.",
+      "title": "Proton VPN",
+      "long_description": "Proton VPN sends the connections of this computer through one of Proton's servers, encrypted. Websites see the address of the server, and the local network does not see which sites are visited.\n\n- Connects to a chosen country, or to the fastest server\n- Uses WireGuard or OpenVPN\n- Can block connections outside of the VPN (kill switch)\n- Blocks ads, trackers and malware with NetShield, in the paid plans\n\nA Proton account is needed. There is a free plan with fewer countries. In this package, anonymous crash reports are off until they are switched on.\n",
       "screenshots": [
         {
           "url": "https://res.cloudinary.com/dbulfrlrz/images/v1776676476/wp-vpn/proton-vpn-linux-gui/proton-vpn-linux-gui.png",
@@ -166206,14 +166357,23 @@
       "license": "MIT",
       "website": "https://renderdoc.org/",
       "git": "https://github.com/baldurk/renderdoc",
-      "long_description": "Captures single frames of applications that use Vulkan, OpenGL or OpenGL ES, to look at every draw call, texture, buffer and shader of them.",
+      "long_description": "RenderDoc is a debugger for developers of graphics software. It captures single frames of a program that uses Vulkan, OpenGL or OpenGL ES.\n\n- Goes through every draw call of the frame\n- Shows textures, buffers and meshes\n- Shows the state of the graphics pipeline\n- Shows shaders, and lets them be edited and tried\n\nIn this package, programs have to use X11 or Xwayland to be captured; Wayland windows are not supported.\n",
       "screenshots": [
         {
           "url": "https://renderdoc.org/fp/screen1.jpg",
-          "caption": "A captured frame"
+          "caption": "The textures of a captured frame"
         },
         {
-          "url": "https://renderdoc.org/fp/screen2.png"
+          "url": "https://renderdoc.org/fp/screen2.png",
+          "caption": "The history of a pixel, and debugging a shader"
+        },
+        {
+          "url": "https://renderdoc.org/fp/screen3.png",
+          "caption": "The mesh viewer"
+        },
+        {
+          "url": "https://renderdoc.org/fp/screen4.png",
+          "caption": "The state of the graphics pipeline"
         }
       ],
       "categories": [
@@ -171932,7 +172092,7 @@
       "license": "LGPL-2.1-or-later",
       "website": "https://github.com/cernekee/stoken",
       "git": "https://github.com/cernekee/stoken",
-      "long_description": "Makes the codes of RSA SecurID 128-bit tokens on this computer, instead of a hardware token, on the command line or in a window.",
+      "long_description": "stoken makes the codes of RSA SecurID on this computer, instead of a hardware token.\n\n- Imports tokens from files and links of RSA's own programs\n- Shows the current code and how long it is valid\n- Can protect the token with a password\n\nIt works with 128-bit (AES) tokens. `stoken` prints the codes on the command line.\n",
       "screenshots": [
         {
           "url": "https://raw.githubusercontent.com/cernekee/stoken/v0.93/misc/screenshot-0.png",
@@ -174101,7 +174261,8 @@
       "license": "GPL-2.0-or-later",
       "website": "https://tuned-project.org/",
       "git": "https://github.com/redhat-performance/tuned",
-      "long_description": "Adapts the settings of the system to what it is used for, with ready-made profiles for power saving, throughput, low latency and more. The graphical program chooses and edits the profiles.",
+      "title": "TuneD",
+      "long_description": "TuneD adapts the settings of the system to what it is used for, with profiles.\n\n- Ready-made profiles, for example for saving power, throughput and low latency\n- Can recommend a profile for the computer\n- Profiles of one's own, based on others\n\nThe graphical program shows, chooses and edits the profiles. `tuned-adm` chooses them on the command line.\n",
       "categories": [
         "system"
       ],
@@ -181531,7 +181692,7 @@
       "website": "https://zellij.dev",
       "git": "https://github.com/zellij-org/zellij",
       "title": "Zellij",
-      "long_description": "Splits a terminal into panes and tabs, keeps sessions running when the terminal is closed, and shows the keys that can be used at the bottom of the screen. Layouts and plugins adapt it to the work at hand.",
+      "long_description": "Zellij splits a terminal into panes and tabs, and keeps what runs in them when the terminal is closed.\n\n- Shows the keys that can be used at the bottom of the screen\n- Has panes next to each other, stacked or floating\n- Lets sessions be left and joined again, also by several people at once\n- Opens a set of panes from a layout, which is a text file\n- Is extended with plugins, which are WebAssembly programs\n",
       "screenshots": [
         {
           "url": "https://zellij.dev/img/panes-tabs.png",

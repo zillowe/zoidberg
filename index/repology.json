@@ -25960,6 +25960,19 @@
     ]
   },
   {
+    "name": "osc",
+    "version": "1.28.0",
+    "full_version": "1.28.0-1",
+    "path": "main/osc",
+    "summary": "Command-line client for the Open Build Service",
+    "website": "https://openbuildservice.org/",
+    "license": "GPL-2.0-or-later",
+    "maintainer": "contact@zillowe.qzz.io",
+    "sources": [
+      "https://github.com/openSUSE/osc/archive/refs/tags/1.28.0.tar.gz"
+    ]
+  },
+  {
     "name": "osinfo-db",
     "version": "20260812",
     "full_version": "20260812-1",

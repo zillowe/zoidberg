@@ -53177,6 +53177,17 @@
         ]
       }
     },
+    "@main/makepkg": {
+      "version": "7.1.0-2",
+      "subs": {
+        "": [
+          "BUILDINFO.5",
+          "PKGBUILD.5",
+          "makepkg.8",
+          "makepkg.conf.5"
+        ]
+      }
+    },
     "@main/malcontent": {
       "version": "0.14.0-3",
       "subs": {
@@ -56971,6 +56982,46 @@
         ]
       }
     },
+    "@main/rpm": {
+      "version": "6.1.1-1",
+      "subs": {
+        "dev": [
+          "rpmgraph.1"
+        ],
+        "main": [
+          "elfdeps.1",
+          "gendiff.1",
+          "rpm-common.8",
+          "rpm-config.5",
+          "rpm-dependency-generators.7",
+          "rpm-design.7",
+          "rpm-lua.7",
+          "rpm-macrofile.5",
+          "rpm-macros.7",
+          "rpm-manifest.5",
+          "rpm-payloadflags.7",
+          "rpm-queryformat.7",
+          "rpm-rpmrc.5",
+          "rpm-scriptlets.7",
+          "rpm-setup-autosign.1",
+          "rpm-sysusers.7",
+          "rpm-version.7",
+          "rpm.8",
+          "rpm2archive.1",
+          "rpm2cpio.1",
+          "rpmbuild-config.5",
+          "rpmbuild.1",
+          "rpmdeps.1",
+          "rpmkeys.8",
+          "rpmlua.1",
+          "rpmsign.1",
+          "rpmsort.1",
+          "rpmspec.1",
+          "rpmuncompress.1"
+        ],
+        "python": []
+      }
+    },
     "@main/rpm-sequoia": {
       "version": "1.10.3-1",
       "subs": {
@@ -57086,6 +57137,12 @@
     },
     "@main/rust/cargo-edit": {
       "version": "0.13.14-2",
+      "subs": {
+        "": []
+      }
+    },
+    "@main/rust/cargo-generate-rpm": {
+      "version": "0.21.1-1",
       "subs": {
         "": []
       }
