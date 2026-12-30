@@ -43373,6 +43373,14 @@
         "main": []
       }
     },
+    "@main/diffstat": {
+      "version": "1.69-2",
+      "subs": {
+        "": [
+          "diffstat.1"
+        ]
+      }
+    },
     "@main/directx-headers": {
       "version": "1.620.2-1",
       "subs": {

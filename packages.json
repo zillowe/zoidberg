@@ -153019,7 +153019,7 @@
       "repo_type": "official",
       "version": "1.28.0",
       "epoch": 0,
-      "revision": "2",
+      "revision": "3",
       "description": "Command-line client for the Open Build Service",
       "scope": "system",
       "scopes": [
@@ -153041,6 +153041,7 @@
           "zoi:@core/git: git-obs, and projects kept in git",
           "zoi:@core/less: shows long output",
           "zoi:@core/openssh: logs in with an SSH key, as build.opensuse.org wants",
+          "zoi:@main/diffstat: osc prdiff's --diffstat",
           "zoi:@main/python/argcomplete: completes git-obs's options in the shell",
           "zoi:@main/python/distro: picks the repository of the running system",
           "zoi:@main/python/keyring: keeps the password in the desktop's keyring"
@@ -153072,6 +153073,7 @@
           "zoi:@core/openssh",
           "zoi:@core/python/cryptography",
           "zoi:@core/python/urllib3",
+          "zoi:@main/diffstat",
           "zoi:@main/python/ruamel.yaml",
           "zoi:@main/rpm:main",
           "zoi:@main/rpm:python"
