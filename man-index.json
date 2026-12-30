@@ -12701,7 +12701,7 @@
       }
     },
     "@core/man-db": {
-      "version": "2.13.3-3",
+      "version": "2.13.3-4",
       "subs": {
         "": [
           "accessdb.8",
@@ -54676,6 +54676,18 @@
         "dev": [],
         "docs": [],
         "main": []
+      }
+    },
+    "@main/osc": {
+      "version": "1.28.0-3",
+      "subs": {
+        "": [
+          "git-obs-metadata.1",
+          "git-obs-quickstart.1",
+          "git-obs.1",
+          "osc.1",
+          "oscrc.5"
+        ]
       }
     },
     "@main/osinfo-db": {

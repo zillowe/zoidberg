@@ -4656,7 +4656,7 @@
   {
     "name": "man-db",
     "version": "2.13.3",
-    "full_version": "2.13.3-3",
+    "full_version": "2.13.3-4",
     "path": "core/man-db",
     "summary": "A utility for reading man pages",
     "website": "https://man-db.gitlab.io/man-db/",

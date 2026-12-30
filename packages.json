@@ -26386,7 +26386,7 @@
       "repo_type": "official",
       "version": "2.13.3",
       "epoch": 0,
-      "revision": "3",
+      "revision": "4",
       "description": "A utility for reading man pages",
       "scope": "system",
       "scopes": [
