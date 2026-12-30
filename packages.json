@@ -70860,6 +70860,72 @@
         }
       }
     },
+    "@main/diffstat": {
+      "repo": "main",
+      "repo_type": "official",
+      "version": "1.69",
+      "epoch": 0,
+      "revision": "2",
+      "description": "Shows how many lines a patch changes in each file",
+      "scope": "system",
+      "scopes": [
+        "system"
+      ],
+      "sub_packages": [],
+      "main_sub_packages": [],
+      "vuln": [],
+      "dependencies": {
+        "runtime": [
+          "zoi:@core/glibc",
+          "zoi:@core/bzip2: reads .bz2 patches",
+          "zoi:@core/gzip: reads .gz patches",
+          "zoi:@core/xz: reads .xz patches"
+        ],
+        "build": [
+          {
+            "type": "source",
+            "packages": [
+              "zoi:@core/bzip2",
+              "zoi:@core/gcc",
+              "zoi:@core/gzip",
+              "zoi:@core/make",
+              "zoi:@core/xz"
+            ]
+          }
+        ],
+        "test": []
+      },
+      "license": "X11",
+      "website": "https://invisible-island.net/diffstat/",
+      "git": "https://github.com/ThomasDickey/diffstat-snapshots",
+      "tags": [
+        "c",
+        "cli",
+        "diff",
+        "patch"
+      ],
+      "bins": [
+        "diffstat"
+      ],
+      "platforms": [
+        "linux-amd64"
+      ],
+      "types": [
+        "source"
+      ],
+      "maintainer": "Zillowe Foundation",
+      "author": "Thomas E. Dickey",
+      "compat": {
+        "commands": [
+          "diffstat"
+        ],
+        "hints": {
+          "apt": "diffstat",
+          "dnf": "diffstat",
+          "pacman": "diffstat"
+        }
+      }
+    },
     "@main/directx-headers": {
       "repo": "main",
       "repo_type": "official",

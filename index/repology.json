@@ -13361,7 +13361,7 @@
   {
     "name": "diffstat",
     "version": "1.69",
-    "full_version": "1.69-1",
+    "full_version": "1.69-2",
     "path": "main/diffstat",
     "summary": "Shows how many lines a patch changes in each file",
     "website": "https://invisible-island.net/diffstat/",
