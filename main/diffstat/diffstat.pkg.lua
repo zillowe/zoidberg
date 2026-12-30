@@ -11,7 +11,7 @@ metadata({
 	name = "diffstat",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "Shows how many lines a patch changes in each file",
 	website = "https://invisible-island.net/diffstat/",
