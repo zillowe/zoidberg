@@ -4,7 +4,7 @@ metadata({
 	name = "parlex",
 	repo = "core",
 	version = version,
-	revision = "12",
+	revision = "13",
 	description = "Package set for a bootable Parlex Linux installation",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	license = "Apache-2.0",
@@ -29,6 +29,8 @@ metadata({
 	-- stays as upstream ships it (fastfetch lists this as optional).
 	sub_packages = { "main", "fastfetch" },
 	main_subs = { "main" },
+	-- Nothing works without it, so Zoi asks for --remove-protected.
+	sub_protected = { main = true },
 	sub_backup = {
 		fastfetch = { "${usrroot}/etc/xdg/fastfetch/config.jsonc" },
 	},

@@ -4,7 +4,7 @@ metadata({
 	name = "base",
 	repo = "core",
 	version = version,
-	revision = "10",
+	revision = "11",
 	description = "Minimal userland for Parlex Linux and isolated (--pure) build roots",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	license = "Apache-2.0",
@@ -26,6 +26,8 @@ metadata({
 	zoios = true,
 	sub_packages = { "main", "dev", "docs" },
 	main_subs = { "main" },
+	-- Nothing works without it, so Zoi asks for --remove-protected.
+	sub_protected = { main = true },
 	tags = { "meta", "parlex" },
 })
 
