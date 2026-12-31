@@ -1,5 +1,2 @@
-base	da32be4ac58e956e531f95c03da53a5272117320
-job	0	build-linux-amd64-main-freecad	main/freecad/freecad.pkg.lua	caf4a887b9dbe091026ef9ec7da7e25fc797ae75	-	main/freecad/freecad.pkg.lua	main.freecad/26.3-1/freecad-26.3-1-linux-amd64.complete
-job	1	build-linux-amd64-main-godot	main/godot/godot.pkg.lua	caf4a887b9dbe091026ef9ec7da7e25fc797ae75	0	main/godot/godot.pkg.lua	main.godot/4.8-1/godot-4.8-1-linux-amd64.complete
-job	2	build-linux-amd64-main-python-cattrs	main/python/cattrs/cattrs.pkg.lua	caf4a887b9dbe091026ef9ec7da7e25fc797ae75	00	main/python/cattrs/cattrs.pkg.lua	main.python.cattrs/26.2.1-1/cattrs-26.2.1-1-linux-amd64.complete
-job	3	build-linux-amd64-main-blender	main/blender/blender.pkg.lua	014f253124d4e25f47bdaae2b7fe542f315fad79	001	main/blender/blender.pkg.lua	main.blender/5.3.1-1/blender-5.3.1-1-linux-amd64.complete
+base	ee736411396ccddde90fd5dd8842586cb1e15be8
+job	0	build-linux-amd64-main-godot	main/godot/godot.pkg.lua	968b7c0d9b8f08d3779a6a99d87ce48b99bc7fa1	-	main/godot/godot.pkg.lua	main.godot/4.8-1/godot-4.8-1-linux-amd64.complete
