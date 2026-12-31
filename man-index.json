@@ -47020,6 +47020,15 @@
         ]
       }
     },
+    "@main/godot": {
+      "version": "4.8-1",
+      "subs": {
+        "main": [
+          "godot.6"
+        ],
+        "runner": []
+      }
+    },
     "@main/golangci-lint": {
       "version": "2.16.0-1",
       "subs": {
