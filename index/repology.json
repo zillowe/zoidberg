@@ -11139,16 +11139,16 @@
   },
   {
     "name": "zoi",
-    "version": "1.43.0",
-    "full_version": "1.43.0-1",
+    "version": "1.44.0",
+    "full_version": "1.44.0-1",
     "path": "core/zoi",
     "summary": "Advanced Package Manager & Environment Orchestrator",
     "website": "https://zillowe.qzz.io/zds/zoi",
     "license": "Apache-2.0",
     "maintainer": "contact@zillowe.qzz.io",
     "sources": [
-      "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-1.43.0/downloads/zoi-1.43.0.tar.gz",
-      "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-1.43.0/downloads/SHA512SUMS"
+      "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-1.44.0/downloads/zoi-1.44.0.tar.gz",
+      "https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-1.44.0/downloads/SHA512SUMS"
     ]
   },
   {
