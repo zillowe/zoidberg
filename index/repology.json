@@ -12384,6 +12384,19 @@
     ]
   },
   {
+    "name": "blender",
+    "version": "5.3.1",
+    "full_version": "5.3.1-1",
+    "path": "main/blender",
+    "summary": "3D creation suite: modelling, animation, rendering and video editing",
+    "website": "https://www.blender.org/",
+    "license": "GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.1-or-later AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT AND MPL-2.0 AND Zlib",
+    "maintainer": "contact@zillowe.qzz.io",
+    "sources": [
+      "https://download.blender.org/source/blender-5.3.1.tar.xz"
+    ]
+  },
+  {
     "name": "blosc",
     "version": "1.21.7",
     "full_version": "1.21.7-1",
@@ -14428,6 +14441,19 @@
     "maintainer": "contact@zillowe.qzz.io",
     "sources": [
       "https://gitlab.freedesktop.org/libfprint/fprintd/-/archive/v1.94.5/fprintd-v1.94.5.tar.gz"
+    ]
+  },
+  {
+    "name": "freecad",
+    "version": "26.3",
+    "full_version": "26.3-1",
+    "path": "main/freecad",
+    "summary": "Parametric 3D CAD modeller",
+    "website": "https://www.freecad.org/",
+    "license": "LGPL-2.1-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT",
+    "maintainer": "contact@zillowe.qzz.io",
+    "sources": [
+      "https://github.com/FreeCAD/FreeCAD/releases/download/26.3/freecad_source_26.3.tar.gz"
     ]
   },
   {
@@ -16619,6 +16645,19 @@
     "maintainer": "contact@zillowe.qzz.io",
     "sources": [
       "https://github.com/rfjakob/gocryptfs/releases/download/v2.7.0/gocryptfs_v2.7.0_src-deps.tar.gz"
+    ]
+  },
+  {
+    "name": "godot",
+    "version": "4.8",
+    "full_version": "4.8-1",
+    "path": "main/godot",
+    "summary": "Cross-platform 2D and 3D game engine",
+    "website": "https://godotengine.org/",
+    "license": "MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND CC0-1.0 AND CC-BY-4.0 AND MPL-2.0 AND OFL-1.1 AND Unlicense AND Zlib",
+    "maintainer": "contact@zillowe.qzz.io",
+    "sources": [
+      "https://github.com/godotengine/godot/releases/download/4.8-stable/godot-4.8-stable.tar.xz"
     ]
   },
   {
@@ -27074,6 +27113,19 @@
     "maintainer": "contact@zillowe.qzz.io",
     "sources": [
       "https://files.pythonhosted.org/packages/source/c/cachecontrol/cachecontrol-0.15.0.tar.gz"
+    ]
+  },
+  {
+    "name": "python-cattrs",
+    "version": "26.2.1",
+    "full_version": "26.2.1-1",
+    "path": "main/python/cattrs",
+    "summary": "Composable complex class support for attrs",
+    "website": "https://catt.rs/",
+    "license": "MIT",
+    "maintainer": "contact@zillowe.qzz.io",
+    "sources": [
+      "https://files.pythonhosted.org/packages/source/c/cattrs/cattrs-26.2.1.tar.gz"
     ]
   },
   {

@@ -56047,6 +56047,12 @@
         "": []
       }
     },
+    "@main/python/cattrs": {
+      "version": "26.2.1-1",
+      "subs": {
+        "": []
+      }
+    },
     "@main/python/chardet": {
       "version": "7.7.0-1",
       "subs": {
