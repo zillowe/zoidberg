@@ -4257,9 +4257,9 @@
       }
     },
     "@core/glib2": {
-      "version": "2.90.2-8",
+      "version": "2.90.2-9",
       "subs": {
-        "devel": [
+        "dev": [
           "gdbus-codegen.1",
           "glib-genmarshal.1",
           "glib-mkenums.1",
@@ -5577,7 +5577,7 @@
       }
     },
     "@core/go": {
-      "version": "1.27.5-2",
+      "version": "1.27.5-3",
       "subs": {
         "": []
       }
@@ -37206,7 +37206,7 @@
       }
     },
     "@core/vim": {
-      "version": "9.2.1531-2",
+      "version": "9.2.1531-4",
       "subs": {
         "": [
           "rview.1",
