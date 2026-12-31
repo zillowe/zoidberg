@@ -255,6 +255,9 @@ function prepare()
 				libtheora libvorbis libwebp linuxbsd_headers mbedtls miniupnpc pcre2 recastnavigation sdl zlib zstd; do
 				rm -rf "thirdparty/$l"
 			done
+			# This file names Godot's own copy even with builtin_pcre2=no.
+			sed -i 's|<thirdparty/pcre2/src/pcre2.h>|<pcre2.h>|' core/string/regex.cpp
+			if grep -rq 'thirdparty/pcre2/' core modules --include='*.cpp' --include='*.h'; then exit 1; fi
 		]], { SRC = src })
 	end)
 end
