@@ -42580,6 +42580,14 @@
         ]
       }
     },
+    "@main/blender": {
+      "version": "5.3.1-1",
+      "subs": {
+        "": [
+          "blender.1"
+        ]
+      }
+    },
     "@main/blosc": {
       "version": "1.21.7-1",
       "subs": {
@@ -44826,6 +44834,12 @@
           "fprintd.1",
           "pam_fprintd.8"
         ]
+      }
+    },
+    "@main/freecad": {
+      "version": "26.3-1",
+      "subs": {
+        "": []
       }
     },
     "@main/freecell-solver": {
