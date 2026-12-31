@@ -3,16 +3,16 @@
   "origin": "zoidberg",
   "platform": "linux-amd64",
   "generator": "appstreamcli 1.2.3",
-  "components": 239,
+  "components": 241,
   "catalog": {
-    "url": "https://gitlab.com/api/v4/projects/71125308/packages/generic/zoi-appstream/90fa7db3180425c6/zoidberg-90fa7db3180425c6.xml.gz",
-    "sha512": "90fa7db3180425c6c51cf9cfb3db5c94f8f507feab3c4ed649f8bcaf8489ffca932a4f07f4a83aad247f45e88478305196cd8c2855c68b585d4440900d2835c8",
-    "size": 1919738
+    "url": "https://gitlab.com/api/v4/projects/71125308/packages/generic/zoi-appstream/3c644e73487d38eb/zoidberg-3c644e73487d38eb.xml.gz",
+    "sha512": "3c644e73487d38ebc7ede37c4b0dda93cc338af5ef6531b9b35b8471d7d5cd4376eec4249a2a11c59f828ddc498d8a1b870ce13f0a9189fde5c41d3e9ff4a9b9",
+    "size": 1923204
   },
   "icons": {
-    "url": "https://gitlab.com/api/v4/projects/71125308/packages/generic/zoi-appstream/9ce9d64232e7991b/zoidberg-icons-9ce9d64232e7991b.tar.gz",
-    "sha512": "9ce9d64232e7991bc8fd3dfd4bcacbb165b2fcaecd47940b59f053236a1a7cf59d5129b383b776dd13e04d8a49928d9a474209aa09a0296ded3b87ebdc9c3647",
-    "size": 5023746
+    "url": "https://gitlab.com/api/v4/projects/71125308/packages/generic/zoi-appstream/d16cd4b1cda9cba7/zoidberg-icons-d16cd4b1cda9cba7.tar.gz",
+    "sha512": "d16cd4b1cda9cba7bd78cfe1faf20553e63856c3a20e6b223ad79fd4af869407f2ebdaba1f8e86c9280d717f7f6d364ed7ad972a3619731864390027bed7cd6c",
+    "size": 5048579
   },
   "units": {
     "core/ethtool": "5b5476447bdedf8fdd56f4838e212ddfc6a3bd67bb110208d775776b40e40eca58820307264cf5cc80f42c14b0f14c11c5c5badd47eda1da24f1526299941d27+5305a83c98a37b75",
@@ -48,6 +48,7 @@
     "main/appmanager": "55c0bfefd2d87483ada00e6c1ab194a811f95750bf3950a2c6b131224b46bb52d9e6c84a9cab62a39d6af0c61deebe68e142cceeef0ddc60c6b88e55d1b4f83b+3e322738e434a093",
     "main/appstream:main": "9239309c68da71c76b196dd3077ca711cc9e17c7b1bc97af5a82e88cb44b11adf27b68dcaee482cdf2ac710279fbcbbf9ffd3abaf8824cf7eb8fd9f0059b5266+c433e2c42de8ffa7",
     "main/avahi:gtk": "6ab059cd2e8d45f60b26916449a5255a37f136e2e02238883fef4a89aee14fb6563dfd3d2c1e78d24193d4e522781fff648e5af8906bebec7d0e97ba01a95b64+335a38cde732c848",
+    "main/blender": "d250054c5cd01ff61339dcf65a51c25b1e816934db83eb88cdb6e7e78933e448d1b862455509e4c4d30134de9b0a77a9c36f31a80a5cbfb86529d7e8ea3ed9cf+6ed5acb4f23fd1a2",
     "main/btop": "136060c26292ff721cef91a6805340e63cc02bd784847edb0d223a10fbfca388d3024b88f764dac9477e63d10556a0a6a930b68b3b424ac3a1ea3ad19d13aad5+5927f2d69c9fd8a1",
     "main/cdrdao:gcdmaster": "91df7689f2f2048cac80b136f2ee924ee2dc67a90cd0674a6060e0e21c1c8b3ca9911b25b18849ecc896b4e1d4f91d355936f8201fced79100b3e9417162af0a+f521b7bd79adcf1a",
     "main/cockpit:main": "26b8f6df0b733fc5d859d423a2a8b1ef7a0ff4c4f160fb3225dc7839d642f73b7de96c0acfebf50de4175f22b689011cba6a037193310afaadf2b0c47117dd9e+baa7db55d727b7ea",
@@ -70,6 +71,7 @@
     "main/firewalld:config": "eb0d66cd09cb099b4714233620e23fdfde9fc109d7194e39520ca8769b5ad621265d1675cee4a54a7ab079fbd6eac884ec0f3657c3df18ad13f6c800a7bbb688+c8c802f968a4ea3e",
     "main/fonts/cantarell-fonts": "548b583b271c93e31f7e536539049504555aab9e8ca39f90cbdc3a67c8420ff2b9b9b0ec50ea1681bcac51463d0b7efbdbe30213fe019391698b05013813b586+7bfb9fcf091fbf36",
     "main/fonts/gsfonts": "12616f1e7d08fd3fa4ad361add81cbf4add3b6709d084cc28574f29d8268391fadf294cf8754c9016e55106d4ecf3c75174fe4977177b7490235ad1fde79958c+9758597bae45bd1c",
+    "main/freecad": "1e992b680df31e572b74c73671d895dfe03836f7c318c4a271300467cc00315ed05df3e60b15b88da49d24fcffc050e9b219f1bee59fc7c10c4ad2dd7bd9a656+3a776162b3e75d9d",
     "main/fwupd:main": "c374bda748e45a57bf34a138e64575a37454d7c73f86c45750c146a26a20f6f00ad338eedd480cfa3654f8d550c9cad280a189f61ae884d66c038251c893b831+8e41c22a168ad64c",
     "main/gamemode:main": "07de8da13e5eb2f2545e194db23bbdd1bb32c77218719ea8acbe7d1643236202b95b1e77c036ad3f51390173953c7082d95412dc55747e4ee84d95f961b36dd5+45ce7fd87f5e890e",
     "main/geoclue:main": "5646748e31e4aa1ce408337f1fb4a9b57042db166c92b374f8a7d1da1323546440b986c7f603cacc4acfbac9d1646e92a57442af27c1795a5fe16ac5aaed444f+f7f03764f75f9827",
