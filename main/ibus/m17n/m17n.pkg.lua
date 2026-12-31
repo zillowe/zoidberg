@@ -66,7 +66,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
 					"zoi:@main/gnome/gtk4:dev",

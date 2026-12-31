@@ -107,7 +107,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/gi-docgen",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/json-glib:dev",
@@ -160,7 +160,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/gnome/gnome-online-accounts",
 					"zoi:@main/gnome/gnome-online-accounts:libgoa",
 				},

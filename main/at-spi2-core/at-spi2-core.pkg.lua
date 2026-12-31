@@ -88,7 +88,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/gi-docgen",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/libxml2",
@@ -124,7 +124,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					-- atspi-2.pc requires their pkg-config files
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@core/xorg/libxi:dev",

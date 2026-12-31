@@ -74,7 +74,7 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gettext",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",

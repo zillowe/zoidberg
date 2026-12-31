@@ -84,7 +84,7 @@ dependencies({
 				required = {
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@core/pulseaudio:dev",

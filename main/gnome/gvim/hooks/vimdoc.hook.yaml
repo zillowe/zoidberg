@@ -8,6 +8,8 @@ trigger:
 action:
   when: PostTransaction
   exec: |
-    if [ -x /usr/bin/vim ] && [ -d /usr/share/vim/vimfiles/doc ]; then
+    # Without a help file there are no tags to make, which is an error.
+    if [ -x /usr/bin/vim ] &&
+      ls /usr/share/vim/vimfiles/doc/*.txt >/dev/null 2>&1; then
       /usr/bin/vim -es --cmd ":helptags /usr/share/vim/vimfiles/doc" --cmd ":q"
     fi

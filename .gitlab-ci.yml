@@ -105,6 +105,20 @@ moved-packages:
   script:
     - python3 -I scripts/check-moved.py "${CI_MERGE_REQUEST_DIFF_BASE_SHA:-$CI_COMMIT_BEFORE_SHA}"
 
+# Sub-packages with another name than the standard one (CONTRIBUTING.md), and
+# dependencies on sub-packages that do not exist.
+sub-package-names:
+  stage: lint
+  image: alpine:latest
+  rules:
+    - *not_scheduled
+    - when: on_success
+  before_script:
+    - apk add --no-cache git python3
+    - git config --global --add safe.directory '*'
+  script:
+    - python3 -I scripts/check-names.py
+
 metadata-generation:
   stage: metagen
   image: $PARLEX_IMAGE

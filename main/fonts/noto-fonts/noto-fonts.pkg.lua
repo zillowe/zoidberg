@@ -82,7 +82,7 @@ dependencies({
 			main = {
 				optional = {
 					"zoi:@main/fonts/noto-fonts-cjk:CJK characters",
-					"zoi:@main/fonts/noto-fonts-emoji:emoji",
+					"zoi:@main/fonts/noto-fonts-emoji: emoji",
 					"zoi:@main/fonts/noto-fonts:extra:condensed, semi-bold and extra-light variants",
 				},
 			},

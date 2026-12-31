@@ -110,7 +110,7 @@ dependencies({
 					-- The manual pages (rst2man).
 					"zoi:@core/python/docutils",
 					-- The policy module is built with its Makefile.
-					"zoi:@core/selinux-policy:devel",
+					"zoi:@core/selinux-policy:dev",
 					"zoi:@core/systemd",
 					-- xfs/xqm.h
 					"zoi:@core/xfsprogs",

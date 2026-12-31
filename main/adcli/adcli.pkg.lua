@@ -78,7 +78,7 @@ dependencies({
 					"zoi:@core/openldap",
 					"zoi:@core/pkgconf",
 					-- The policy module is built with its Makefile.
-					"zoi:@core/selinux-policy:devel",
+					"zoi:@core/selinux-policy:dev",
 					"zoi:@core/util-linux",
 					"zoi:@core/xmlto",
 					"zoi:@main/samba:smbclient",

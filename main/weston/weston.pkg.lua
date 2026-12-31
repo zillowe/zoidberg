@@ -81,7 +81,7 @@ dependencies({
 					"zoi:@core/fontconfig",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/glslang",
 					"zoi:@core/lcms2:dev",
 					"zoi:@core/libdrm",

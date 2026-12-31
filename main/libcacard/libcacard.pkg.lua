@@ -77,7 +77,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
 					"zoi:@core/nspr",
@@ -107,7 +107,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/nss",
 					"zoi:@main/libcacard",
 				},

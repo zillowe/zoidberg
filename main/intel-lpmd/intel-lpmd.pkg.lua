@@ -72,7 +72,7 @@ dependencies({
 					"zoi:@core/automake",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gtk-doc",
 					"zoi:@core/libnl",
 					"zoi:@core/libtool",

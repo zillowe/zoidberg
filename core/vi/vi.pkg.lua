@@ -14,7 +14,7 @@ metadata({
 	version = version,
 	-- As in Arch Linux, whose earlier vi releases had larger version numbers.
 	epoch = 1,
-	revision = "2",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "The original ex/vi text editor",
 	website = "https://ex-vi.sourceforge.net/",
@@ -28,7 +28,14 @@ metadata({
 		name = "Gunnar Ritter",
 		website = "https://ex-vi.sourceforge.net/",
 	},
-	bins = { "vi", "ex", "view", "edit", "vedit" },
+	bins = { "ex-vi", "edit", "vedit" },
+	-- vi, ex and view can be Vim's too (@core/vim), vi also Neovim's; these
+	-- are the default. The program does what the name it is run by says.
+	alternatives = {
+		{ name = "vi", path = "${usrroot}/usr/bin/ex-vi", link = "${usrroot}/usr/bin/vi", priority = 100 },
+		{ name = "ex", path = "${usrroot}/usr/bin/ex-vi", link = "${usrroot}/usr/bin/ex", priority = 100 },
+		{ name = "view", path = "${usrroot}/usr/bin/ex-vi", link = "${usrroot}/usr/bin/view", priority = 100 },
+	},
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -121,6 +128,12 @@ function package()
 		cd "ex-$VER"
 		make ]] .. make_vars .. [[ INSTALL=/usr/bin/install STRIP= \
 			DESTDIR="$ROOT" install
+		# vi, ex and view are alternatives (see metadata()), so the program
+		# has a name of its own.
+		mv "$ROOT/usr/bin/ex" "$ROOT/usr/bin/ex-vi"
+		rm "$ROOT/usr/bin/vi" "$ROOT/usr/bin/view"
+		ln -sf ex-vi "$ROOT/usr/bin/edit"
+		ln -sf ex-vi "$ROOT/usr/bin/vedit"
 	]],
 		opts
 	)
@@ -131,13 +144,22 @@ function package()
 end
 
 function test()
-	-- Edits a file in ex mode, as POSIX scripts drive it.
+	-- Edits a file in ex mode, as POSIX scripts drive it, through a link
+	-- named ex as the alternatives make it.
 	cmd(
 		[[
+		for command in vi ex view; do
+			if [ -e "$ROOT/usr/bin/$command" ] || [ -L "$ROOT/usr/bin/$command" ]; then
+				echo "/usr/bin/$command must be left to the alternatives" >&2
+				exit 1
+			fi
+		done
+		w="$(mktemp -d "$PWD/ex-test.XXXXXX")"
+		ln -s "$ROOT/usr/bin/ex-vi" "$w/ex"
 		printf 'one\n' > ex-test.txt
-		printf 'a\ntwo\n.\nwq\n' | "$ROOT/usr/bin/ex" -s ex-test.txt
+		printf 'a\ntwo\n.\nwq\n' | "$w/ex" -s ex-test.txt
 		test "$(cat ex-test.txt)" = "$(printf 'one\ntwo')"
-		rm ex-test.txt
+		rm -r ex-test.txt "$w"
 	]],
 		opts
 	)

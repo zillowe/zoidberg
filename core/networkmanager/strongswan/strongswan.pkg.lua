@@ -89,7 +89,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/intltool",
 					"zoi:@core/libsecret",
 					"zoi:@core/make",

@@ -88,7 +88,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/gi-docgen",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/libgcrypt",
@@ -126,7 +126,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/p11-kit",
 					"zoi:@main/gnome/gcr",
 					"zoi:@main/gnome/gtk3:dev",

@@ -93,7 +93,7 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/mobile-broadband-provider-info",
 					"zoi:@core/networkmanager:libs",
 					"zoi:@core/ninja",

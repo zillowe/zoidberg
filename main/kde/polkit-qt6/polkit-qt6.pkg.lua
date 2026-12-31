@@ -82,7 +82,7 @@ dependencies({
 				required = {
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@core/polkit",
@@ -105,7 +105,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/kde/polkit-qt6",
 					"zoi:@main/kde/qt6/base:dev",
 				},

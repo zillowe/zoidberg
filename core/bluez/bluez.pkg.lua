@@ -138,7 +138,7 @@ dependencies({
 					"zoi:@core/ell",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/json-c",
 					"zoi:@core/libical:dev",
 					"zoi:@core/make",

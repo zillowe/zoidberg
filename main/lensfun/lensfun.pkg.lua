@@ -78,7 +78,7 @@ dependencies({
 				required = {
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libpng",
 					"zoi:@core/ninja",
 					"zoi:@core/patch",
@@ -106,7 +106,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/lensfun",
 				},
 			},

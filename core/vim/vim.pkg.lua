@@ -11,7 +11,7 @@ metadata({
 	name = "vim",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "Vi Improved, a highly configurable, improved version of the vi text editor",
 	title = "Vim",
@@ -38,8 +38,14 @@ Vim is a text editor for the terminal, made for editing with the keyboard. It is
 		name = "Bram Moolenaar and the Vim contributors",
 		website = "https://www.vim.org",
 	},
-	-- ex and view are left to vi, as in Arch Linux.
 	bins = { "vim", "vimdiff", "vimtutor", "rvim", "rview", "xxd" },
+	-- The default stays the original (@core/vi, priority 100), if installed.
+	-- Vim does what the name it is run by says.
+	alternatives = {
+		{ name = "vi", path = "${usrroot}/usr/bin/vim", link = "${usrroot}/usr/bin/vi", priority = 50 },
+		{ name = "ex", path = "${usrroot}/usr/bin/vim", link = "${usrroot}/usr/bin/ex", priority = 50 },
+		{ name = "view", path = "${usrroot}/usr/bin/vim", link = "${usrroot}/usr/bin/view", priority = 50 },
+	},
 	provides = { "xxd" },
 	scope = "system",
 	scopes = { "system" },
@@ -169,7 +175,7 @@ function package()
 		cd "vim-$VER"
 		make -j1 VIMRCLOC=/etc DESTDIR="$ROOT" install
 
-		# ex and view come from vi, as in Arch Linux; evim needs a GUI.
+		# ex and view are alternatives (see metadata()); evim needs a GUI.
 		rm "$ROOT"/usr/bin/ex "$ROOT"/usr/bin/view
 		find "$ROOT/usr/share/man" -type d -name man1 | while read -r mandir; do
 			rm -f "$mandir/ex.1" "$mandir/view.1" "$mandir/evim.1"
@@ -209,6 +215,9 @@ function test()
 		unset TEST_SKIP_PAT
 		V="$ROOT/usr/bin/vim"
 		"$V" --version | head -n 1 | grep -q 'VIM - Vi IMproved'
+		for command in vi ex view; do
+			test ! -e "$ROOT/usr/bin/$command"
+		done
 		printf 'zoi one\nzoi two\n' > vim-test.txt
 		"$V" -Nes -u NONE -i NONE -c '%s/zoi/berg/g' -c 'wq' vim-test.txt
 		test "$(cat vim-test.txt)" = "$(printf 'berg one\nberg two')"

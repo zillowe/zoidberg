@@ -17,7 +17,7 @@ local sha512 =
 -- flags in place of the makefile's (which hard-code -march=native). Split
 -- as Arch Linux splits it (its package names in brackets):
 --   main: the unrar program [unrar]
---   lib:  libunrar.so, the library programs such as rar2fs load (upstream
+--   libs: libunrar.so, the library programs such as rar2fs load (upstream
 --         gives it no soname) [libunrar]
 --   dev:  dll.hpp, its header, in /usr/include/unrar [libunrar]
 
@@ -25,7 +25,7 @@ metadata({
 	name = "unrar",
 	repo = "extra",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	description = "The RAR uncompression program and library",
 	website = "https://www.rarlab.com/rar_add.htm",
@@ -39,16 +39,20 @@ metadata({
 		name = "Alexander Roshal (RARLAB)",
 		website = "https://www.rarlab.com/",
 	},
-	sub_packages = { "main", "lib", "dev" },
+	sub_packages = { "main", "libs", "dev" },
+	-- libs was called lib before.
+	sub_replaces = {
+		libs = { "@extra/unrar:lib" },
+	},
 	main_subs = { "main" },
 	sub_bins = {
 		main = { "unrar" },
-		lib = {},
+		libs = {},
 		dev = {},
 	},
 	sub_provides = {
 		main = {},
-		lib = { "libunrar.so" },
+		libs = { "libunrar.so" },
 		dev = {},
 	},
 	scope = "system",
@@ -92,7 +96,7 @@ dependencies({
 					"zoi:@core/glibc",
 				},
 			},
-			lib = {
+			libs = {
 				required = {
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
@@ -101,7 +105,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@extra/unrar:lib",
+					"zoi:@extra/unrar:libs",
 				},
 			},
 		},
@@ -135,7 +139,7 @@ function package(args)
 	if sub == "main" then
 		sh.run([[install -Dm755 unrar/unrar -t "$ROOT/usr/bin"]])
 		zlicense("unrar/license.txt")
-	elseif sub == "lib" then
+	elseif sub == "libs" then
 		sh.run([[install -Dm755 libunrar/libunrar.so -t "$ROOT/usr/lib"]])
 		zlicense("libunrar/license.txt")
 	else
@@ -158,7 +162,7 @@ function test(args)
 			! "$ROOT/usr/bin/unrar" t not.rar
 			rm not.rar
 		]],
-		lib = [[
+		libs = [[
 			nm -D --defined-only "$ROOT/usr/lib/libunrar.so" | grep -q ' RAROpenArchiveEx$'
 			nm -D --defined-only "$ROOT/usr/lib/libunrar.so" | grep -q ' RARProcessFile$'
 		]],

@@ -226,7 +226,7 @@ dependencies({
 					"zoi:@core/fftw:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/jack2:dev",
 					"zoi:@core/libcanberra",
 					"zoi:@core/libffado:dev",

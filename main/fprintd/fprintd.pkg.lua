@@ -70,7 +70,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gtk-doc",
 					-- The manual pages (xsltproc and the DocBook stylesheets).
 					"zoi:@core/docbook/xsl",

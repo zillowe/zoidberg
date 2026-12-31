@@ -86,7 +86,7 @@ dependencies({
 					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libxslt",
 					"zoi:@core/make",
 					"zoi:@core/openssl",

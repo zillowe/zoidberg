@@ -40,7 +40,7 @@ ALIAS = {
     "libelf": "elfutils:libelf",
     "libldap": "openldap:libs",
     "libsasl": "cyrus-sasl:libs",
-    "glib2-devel": "glib2:devel",
+    "glib2-devel": "glib2:dev",
     "libutf8proc": "utf8proc",
 }
 # Ruby's default and bundled gems and tools, which Arch Linux packages

@@ -84,7 +84,7 @@ dependencies({
 					"zoi:@core/gawk",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gmp",
 					-- certtool, which configure looks for (swtpm_localca
 					-- runs it)

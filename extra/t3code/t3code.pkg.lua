@@ -197,7 +197,7 @@ local build_tools = {
 	"zoi:@core/coreutils",
 	"zoi:@core/findutils",
 	"zoi:@core/gcc",
-	"zoi:@core/glib2:devel",
+	"zoi:@core/glib2:dev",
 	"zoi:@core/make",
 	"zoi:@core/nodejs",
 	"zoi:@core/patch",

@@ -101,7 +101,7 @@ dependencies({
 					"zoi:@core/fuse3",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/gpgme",
@@ -164,7 +164,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/ostree",
 					-- Its .pc files require these.
 					"zoi:@main/avahi:dev",

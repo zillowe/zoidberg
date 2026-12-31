@@ -85,7 +85,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/libsysprof-capture",
@@ -124,7 +124,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/gnome/evolution-data-server:dev",
 					"zoi:@main/gnome/folks",
 					"zoi:@main/gnome/libgee:dev",

@@ -103,7 +103,7 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libgcrypt",
 					"zoi:@core/libsecret",
 					"zoi:@core/ninja",

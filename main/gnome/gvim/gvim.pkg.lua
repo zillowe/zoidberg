@@ -21,7 +21,7 @@ metadata({
 	name = "gvim",
 	repo = "main/gnome",
 	version = version,
-	revision = "1",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Vi Improved, a highly configurable, improved version of the vi text editor (with advanced features, such as a GUI)",
 	title = "GVim",
@@ -50,7 +50,6 @@ This package also has `vim` for the terminal, and takes the place of the package
 		name = "Bram Moolenaar and the Vim contributors",
 		website = "https://www.vim.org",
 	},
-	-- ex and view are left to vi, as in Arch Linux.
 	bins = {
 		"vim",
 		"vimdiff",
@@ -66,6 +65,12 @@ This package also has `vim` for the terminal, and takes the place of the package
 		"rgview",
 		"evim",
 		"eview",
+	},
+	-- As @core/vim: the original (@core/vi) stays the default, if installed.
+	alternatives = {
+		{ name = "vi", path = "${usrroot}/usr/bin/vim", link = "${usrroot}/usr/bin/vi", priority = 50 },
+		{ name = "ex", path = "${usrroot}/usr/bin/vim", link = "${usrroot}/usr/bin/ex", priority = 50 },
+		{ name = "view", path = "${usrroot}/usr/bin/vim", link = "${usrroot}/usr/bin/view", priority = 50 },
 	},
 	-- As Arch Linux: it stands in for vim, and the two do not coexist
 	-- (matched by package name).
@@ -215,7 +220,7 @@ function package()
 		cd "vim-$VER"
 		make -j1 VIMRCLOC=/etc DESTDIR="$ROOT" install
 
-		# ex and view come from vi, as in Arch Linux.
+		# ex and view are alternatives (see metadata()).
 		rm "$ROOT"/usr/bin/ex "$ROOT"/usr/bin/view
 		find "$ROOT/usr/share/man" -type d -name man1 | while read -r mandir; do
 			rm -f "$mandir/ex.1" "$mandir/view.1"
@@ -244,6 +249,9 @@ function test()
 		[[
 		V="$ROOT/usr/bin/vim"
 		"$V" --version | head -n 1 | grep -q 'VIM - Vi IMproved'
+		for command in vi ex view; do
+			test ! -e "$ROOT/usr/bin/$command"
+		done
 		"$V" --version | grep -q 'GTK3 GUI'
 		"$V" --version | grep -q '+clipboard'
 		readelf -d "$V" | grep -q 'libgtk-3'

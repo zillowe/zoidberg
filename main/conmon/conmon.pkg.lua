@@ -58,7 +58,7 @@ dependencies({
 				required = {
 					"zoi:@core/bash",
 					"zoi:@core/gcc",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libseccomp",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",

@@ -95,7 +95,7 @@ dependencies({
 					"zoi:@core/dbus",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libselinux",
 					"zoi:@core/libsemanage:dev",
 					"zoi:@core/libsepol",

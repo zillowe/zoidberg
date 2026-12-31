@@ -55,6 +55,26 @@ Key requirements:
 
 Learn more in the [Creating Packages](https://zillowe.qzz.io/docs/zds/zoi/creating-packages) guide.
 
+#### Names of Sub-Packages
+
+What the same kind of files are called is the same in every package:
+
+| Name     | What belongs in it                                                                                                                               |
+| :------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `main`   | What someone who installs the package wants: the program, or the library if the package is one. `main_subs` lists what else comes with it.       |
+| `libs`   | The shared libraries on their own, where other packages need them without the programs in `main`.                                                |
+| `dev`    | What is only needed to build against the package: headers, `.so` links, `.pc` and CMake files, static libraries, and the tools that builds call. |
+| `docs`   | Documentation beyond the manual pages: guides, API references, larger examples.                                                                  |
+| `tools`  | Programs that come with a library or a larger program and are not needed to use it.                                                              |
+| `utils`  | The same, where upstream or other distributions call them utils. A new package without such a name uses `tools`.                                 |
+| `python` | The Python module. The same goes for other languages: `perl`, `ruby`, `lua`.                                                                     |
+| `gtk3`   | What needs one toolkit or desktop, by its name: `gtk4`, `qt`, `gnome`.                                                                           |
+| `common` | Files that several of the other sub-packages need.                                                                                               |
+
+- `devel`, `doc` and `lib` are not used: they are `dev`, `docs` and `libs`. `python3 -I scripts/check-names.py` refuses them, and dependencies on a sub-package that does not exist. CI runs it.
+- Anything else is named after what it is, in lower case and without the name of the package: the program or library it holds (`gcc:libgcc`), the plugin (`gst-plugins-good:gtk`) or the part of a larger project (`llvm:clang`). If one of those is split again, the name above comes last: `gtk3-dev`, `clang-libs`.
+- A sub-package keeps its name. If it has to change, see [Moving or Renaming a Package](#7-moving-or-renaming-a-package).
+
 ### 3. Auto-Updates with `nvchecker.toml` (Recommended)
 
 To enable automatic version checks, place an `nvchecker.toml` file next to your `.pkg.lua`. This lets `nvchecker` detect new upstream releases and report them.
@@ -119,6 +139,7 @@ The CI job `appstream-catalog` ends with a list of the applications that still l
 
 A package that moves to another repository, is renamed or is merged into another one needs an entry for its old ID in the new recipe, up to the last version published under it: `replaces = { "@core/old-name<=1.2.3" }`, or `sub_replaces` if it becomes a sub-package. Without it, installed copies stay on their last build. A package without a successor goes into `obsolete.yaml`.
 
+- A sub-package that gets another name within its package needs `sub_replaces` too, with the old ID of the package itself and no version, as that name is not used again: `sub_replaces = { dev = { "@core/glib2:devel" } }`. The recipes that depend on it are changed in the same push. They need no new revision: their dependencies come from the registry, not from the archive.
 - `python3 -I scripts/check-moved.py` names what is missing, compared with `origin/main`. CI runs it too, as a warning.
 - For Zoi a move is a first install of the new package, followed by the removal of the old one: `post_install` runs again, and then the old recipe's `pre_remove` and `post_remove`. Make sure the new hooks keep what the user has chosen, and that the old ones don't undo what the new ones did (see `core/docbook/xml` and `main/parlex/desktop`).
 

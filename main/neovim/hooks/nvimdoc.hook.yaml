@@ -10,7 +10,8 @@ action:
   exec: |
     if [ -x /usr/bin/nvim ]; then
       for f in /usr/share/nvim/site/pack/dist/start/*/doc/; do
-        [ -d "$f" ] || continue
+        # Without a help file there are no tags to make, which is an error.
+        ls "$f"*.txt >/dev/null 2>&1 || continue
         /usr/bin/nvim -es "+helptags $f" +q
       done
     fi

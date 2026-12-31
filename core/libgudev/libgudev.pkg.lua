@@ -74,7 +74,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					-- Some tests need a UTF-8 locale.
 					"zoi:@core/glibc:locales",
 					-- The GIR and typelib data.

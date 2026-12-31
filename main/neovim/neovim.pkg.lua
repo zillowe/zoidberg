@@ -8,7 +8,7 @@ metadata({
 	name = "neovim",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "3",
 	debug = { sub_package = true },
 	description = "Fork of Vim aiming to improve user experience, plugins, and GUIs",
 	website = "https://neovim.io",
@@ -24,6 +24,10 @@ metadata({
 		website = "https://neovim.io",
 	},
 	bins = { "nvim" },
+	-- Only vi: run as ex or view, Neovim does not behave as those.
+	alternatives = {
+		{ name = "vi", path = "${usrroot}/usr/bin/nvim", link = "${usrroot}/usr/bin/vi", priority = 30 },
+	},
 	provides = { "nvim", "vim-plugin-runtime" },
 	scope = "system",
 	-- Portable: LPeg and the parsers Neovim needs are built in (as upstream's

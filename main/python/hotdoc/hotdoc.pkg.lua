@@ -81,7 +81,7 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/json-glib:dev",
 					"zoi:@core/libxml2",
 					"zoi:@core/meson",

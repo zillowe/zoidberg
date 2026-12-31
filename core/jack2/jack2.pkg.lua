@@ -21,7 +21,7 @@ metadata({
 	name = "jack2",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	debug = { sub_package = true },
 	description = "JACK low-latency audio server and client libraries",
 	website = "https://jackaudio.org/",
@@ -40,20 +40,24 @@ metadata({
 	-- main: jackd, libjack, libjackserver, libjacknet and the drivers
 	-- dbus: jackdbus, jack_control and the D-Bus service
 	-- dev: the headers, .so links and pkg-config file
-	-- doc: the API documentation
-	sub_packages = { "main", "dbus", "dev", "doc" },
+	-- docs: the API documentation
+	sub_packages = { "main", "dbus", "dev", "docs" },
+	-- docs was called doc before.
+	sub_replaces = {
+		docs = { "@core/jack2:doc" },
+	},
 	main_subs = { "main" },
 	sub_bins = {
 		main = { "jackd" },
 		dbus = { "jack_control", "jackdbus" },
 		dev = {},
-		doc = {},
+		docs = {},
 	},
 	sub_provides = {
 		main = { "libjack.so", "libjacknet.so", "libjackserver.so" },
 		dbus = {},
 		dev = {},
-		doc = {},
+		docs = {},
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -141,7 +145,7 @@ dependencies({
 					"zoi:@core/jack2",
 				},
 			},
-			doc = {},
+			docs = {},
 		},
 	},
 })
@@ -190,7 +194,7 @@ function package(args)
 		files.keep({ "usr/bin/jackdbus", "usr/bin/jack_control", "usr/share/dbus-1" })
 	elseif sub == "dev" then
 		files.keep({ "usr/include", "usr/lib/libjack*.so", "usr/lib/pkgconfig" })
-	elseif sub == "doc" then
+	elseif sub == "docs" then
 		files.keep({ "usr/share/doc/jack2" })
 	elseif sub == "main" then
 		files.remove({ "usr/bin/jackdbus", "usr/bin/jack_control", "usr/share/dbus-1", "usr/include", "usr/lib/libjack*.so", "usr/lib/pkgconfig", "usr/share/doc/jack2" })

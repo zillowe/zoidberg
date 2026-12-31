@@ -89,7 +89,7 @@ dependencies({
 					"zoi:@core/audit:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libcap-ng",
 					"zoi:@core/libseccomp",
 					"zoi:@core/libsodium",

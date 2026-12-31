@@ -76,7 +76,7 @@ dependencies({
 					"zoi:@core/bzip2",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					-- The GIR and typelib data.
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",

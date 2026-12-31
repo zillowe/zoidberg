@@ -81,7 +81,7 @@ dependencies({
 					"zoi:@core/dbus",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libdrm",
 					"zoi:@core/libpciaccess:dev",
 					"zoi:@core/libtool",

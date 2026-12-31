@@ -89,7 +89,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/gi-docgen",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gmp",
 					"zoi:@core/gnutls",
 					"zoi:@core/gobject-introspection",

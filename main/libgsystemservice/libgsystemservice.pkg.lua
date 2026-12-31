@@ -79,7 +79,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gtk-doc",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
@@ -103,7 +103,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/polkit",
 					"zoi:@core/systemd",
 					"zoi:@main/libgsystemservice",

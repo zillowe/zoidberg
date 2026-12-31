@@ -113,7 +113,7 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gnutls",
 					"zoi:@core/ilbc:dev",
 					"zoi:@core/krb5",
@@ -216,7 +216,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/wireshark:cli",
 				},
 			},

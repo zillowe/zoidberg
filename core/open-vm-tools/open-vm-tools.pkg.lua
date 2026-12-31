@@ -108,7 +108,7 @@ dependencies({
 					"zoi:@core/fuse3",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gzip",
 					"zoi:@core/libdnet",
 					"zoi:@core/libdrm",

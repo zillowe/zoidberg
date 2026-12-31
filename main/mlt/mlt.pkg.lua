@@ -112,7 +112,7 @@ dependencies({
 					"zoi:@core/fontconfig",
 					"zoi:@core/frei0r-plugins:dev",
 					"zoi:@core/gcc",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/jack2:dev",
 					"zoi:@core/ladspa:dev",
 					"zoi:@core/libplacebo:dev",

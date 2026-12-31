@@ -96,7 +96,7 @@ dependencies({
 					"zoi:@main/python/python-dbusmock",
 					"zoi:@main/xorg/xvfb",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/libxslt",
@@ -123,7 +123,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/gdk-pixbuf2:dev",
 					"zoi:@main/libnotify",
 				},

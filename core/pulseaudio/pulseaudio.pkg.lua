@@ -117,7 +117,7 @@ dependencies({
 					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libcap",
 					"zoi:@core/libsndfile:dev",
 					"zoi:@core/meson",

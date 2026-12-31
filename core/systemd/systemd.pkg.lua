@@ -18,7 +18,7 @@ metadata({
 	name = "systemd",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "7",
 	debug = { sub_package = true },
 	description = "System and service manager for Linux",
 	website = "https://systemd.io",
@@ -174,6 +174,8 @@ dependencies({
 					"zoi:@core/diffutils",
 					"zoi:@core/docbook/xsl",
 					"zoi:@core/gnutls",
+					-- meson builds its C code with it
+					"zoi:@core/gcc",
 					"zoi:@core/gperf",
 					"zoi:@core/intltool",
 					"zoi:@core/iptables",

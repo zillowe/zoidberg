@@ -44,7 +44,7 @@ local tag = "jdk-" .. version .. "+" .. build_number
 --   jdk:   the development kit (Arch's jdk25-openjdk): javac, jshell,
 --          jlink and the other tools, the jmods, headers, demos, icons,
 --          and /usr/lib/jvm/default
---   doc:   the API documentation (Arch's openjdk25-doc)
+--   docs:  the API documentation (Arch's openjdk25-doc)
 --   src:   the class library sources, lib/src.zip (Arch's openjdk25-src)
 --
 -- The man pages are generated from upstream's Markdown with @main/pandoc,
@@ -61,7 +61,7 @@ metadata({
 	name = "jdk-openjdk",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "4",
 	description = "OpenJDK Java " .. major .. " development kit and runtime",
 	website = "https://openjdk.org/",
 	git = "https://github.com/openjdk/jdk" .. major .. "u",
@@ -75,7 +75,11 @@ metadata({
 		name = "The OpenJDK Community",
 		website = "https://openjdk.org/",
 	},
-	sub_packages = { "main", "jre", "jdk", "doc", "src" },
+	sub_packages = { "main", "jre", "jdk", "docs", "src" },
+	-- docs was called doc before.
+	sub_replaces = {
+		docs = { "@main/jdk-openjdk:doc" },
+	},
 	main_subs = { "main" },
 	sub_bins = {
 		main = { "java", "jfr", "jwebserver", "keytool", "rmiregistry" },
@@ -106,14 +110,14 @@ metadata({
 			"jstatd",
 			"serialver",
 		},
-		doc = {},
+		docs = {},
 		src = {},
 	},
 	sub_provides = {
 		main = { "java-runtime-headless", "java-runtime-headless-openjdk", "jre" .. major .. "-openjdk-headless" },
 		jre = { "java-runtime", "java-runtime-openjdk", "jre" .. major .. "-openjdk" },
 		jdk = { "java-environment", "java-environment-openjdk", "jdk" .. major .. "-openjdk" },
-		doc = { "openjdk" .. major .. "-doc" },
+		docs = { "openjdk" .. major .. "-doc" },
 		src = { "openjdk" .. major .. "-src" },
 	},
 	sub_backup = {
@@ -254,7 +258,7 @@ dependencies({
 					"zoi:@main/jdk-openjdk:jre",
 				},
 			},
-			doc = {},
+			docs = {},
 			src = {
 				required = {
 					"zoi:@main/jdk-openjdk:jdk",
@@ -417,7 +421,7 @@ EOF
 				"$ROOT/usr/share/applications/$f-java$MAJOR-openjdk.desktop"
 		done
 		;;
-	doc)
+	docs)
 		install -d "$ROOT/usr/share/doc"
 		cp -r "$img/docs" "$ROOT/usr/share/doc/java$MAJOR-openjdk"
 		;;
@@ -535,7 +539,7 @@ JAVA
 		]],
 			env
 		)
-	elseif sub == "doc" then
+	elseif sub == "docs" then
 		sh.run([[test -f "$ROOT/usr/share/doc/java$MAJOR-openjdk/api/index.html"]], env)
 	elseif sub == "src" then
 		sh.run([[unzip -l "$ROOT$JVM/lib/src.zip" | grep -q 'java.base/java/lang/Object.java']], env)

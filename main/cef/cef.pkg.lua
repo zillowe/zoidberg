@@ -171,7 +171,7 @@ dependencies({
 					"zoi:@core/flac:dev",
 					"zoi:@core/fontconfig",
 					"zoi:@core/freetype2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/harfbuzz",
 					"zoi:@core/libdrm",
 					"zoi:@core/libva",

@@ -10,7 +10,7 @@ local sha512 =
 -- directory, without its vendored files), split as Rocky Linux splits
 -- rubygem-asciidoctor:
 --   main: asciidoctor, the gem and the man page
---   doc:  the gem's ri documentation and the READMEs (Rocky's
+--   docs: the gem's ri documentation and the READMEs (Rocky's
 --         rubygem-asciidoctor-doc)
 -- Upstream's tests run as Arch Linux runs them (rake test, with its check
 -- dependencies: CodeRay, Concurrent Ruby, Erubi, Haml, Nokogiri, Rouge,
@@ -23,7 +23,7 @@ metadata({
 	name = "asciidoctor",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	description = "An implementation of AsciiDoc in Ruby",
 	website = "https://asciidoctor.org",
 	git = "https://github.com/asciidoctor/asciidoctor",
@@ -37,11 +37,15 @@ metadata({
 		name = "The Asciidoctor Project",
 		website = "https://asciidoctor.org",
 	},
-	sub_packages = { "main", "doc" },
+	sub_packages = { "main", "docs" },
+	-- docs was called doc before.
+	sub_replaces = {
+		docs = { "@core/asciidoctor:doc" },
+	},
 	main_subs = { "main" },
 	sub_bins = {
 		main = { "asciidoctor" },
-		doc = {},
+		docs = {},
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -83,7 +87,7 @@ dependencies({
 					"zoi:@core/ruby",
 				},
 			},
-			doc = {},
+			docs = {},
 		},
 	},
 	test = {
@@ -146,9 +150,9 @@ function package(args)
 		install -Dm644 "$ROOT$gemdir/gems/asciidoctor-$VER/man/asciidoctor.1" \
 			"$ROOT/usr/share/man/man1/asciidoctor.1"
 		install -Dm644 -t "$ROOT/usr/share/doc/asciidoctor" ./*.adoc
-		# The documentation is doc's; the rest is main's.
+		# The documentation is docs'; the rest is main's.
 		docs="usr/share/doc/asciidoctor ${gemdir#/}/doc"
-		if [ "$SUB" = doc ]; then
+		if [ "$SUB" = docs ]; then
 			keep="$(mktemp -d)"
 			for d in $docs; do
 				mkdir -p "$keep/$(dirname "$d")"
@@ -171,7 +175,7 @@ end
 
 function test(args)
 	local sub = (args and args.sub) or "main"
-	if sub == "doc" then
+	if sub == "docs" then
 		sh.run([[find "$ROOT" -path '*/ri/*' -name '*.ri' | grep -q .]])
 		return true
 	end

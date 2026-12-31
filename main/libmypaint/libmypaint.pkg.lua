@@ -87,7 +87,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/intltool",
 					"zoi:@core/json-c",
@@ -121,7 +121,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/json-c",
 					"zoi:@main/libmypaint",
 				},

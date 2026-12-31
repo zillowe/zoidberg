@@ -99,7 +99,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/itstool",
 					"zoi:@core/json-glib:dev",
 					"zoi:@core/libunwind",
@@ -145,7 +145,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/json-glib:dev",
 					"zoi:@core/libsysprof-capture",
 					"zoi:@main/gnome/libdex:dev",

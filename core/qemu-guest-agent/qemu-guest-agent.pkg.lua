@@ -61,7 +61,7 @@ dependencies({
 					"zoi:@core/bash",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/linux/api-headers",
 					"zoi:@core/make",
 					"zoi:@core/meson",

@@ -69,7 +69,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/json-glib:dev",
 					"zoi:@core/libarchive",
 					"zoi:@core/libxml2",

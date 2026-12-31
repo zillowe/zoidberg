@@ -96,7 +96,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
 					"zoi:@core/vala",
@@ -121,7 +121,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/enchant",
 				},
 			},

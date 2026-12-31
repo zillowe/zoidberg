@@ -128,7 +128,7 @@ dependencies({
 					"zoi:@core/freetype2",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/jack2:dev",
 					"zoi:@core/libdrm",
 					"zoi:@core/libxkbcommon",

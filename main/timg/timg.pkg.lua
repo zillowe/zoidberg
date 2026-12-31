@@ -72,7 +72,7 @@ dependencies({
 					"zoi:@core/ffmpeg",
 					"zoi:@core/ffmpeg:dev",
 					"zoi:@core/gcc",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libdeflate",
 					"zoi:@core/libjpeg-turbo",
 					"zoi:@core/ninja",

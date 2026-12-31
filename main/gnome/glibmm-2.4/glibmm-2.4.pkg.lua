@@ -89,7 +89,7 @@ dependencies({
 					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libxslt",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
@@ -117,7 +117,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					-- gmmproc runs m4 and perl
 					"zoi:@core/m4",
 					"zoi:@core/perl",

@@ -93,7 +93,7 @@ dependencies({
 					"zoi:@core/freetype2",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gtk-doc",
 					"zoi:@core/libjpeg-turbo",
 					"zoi:@core/libjxl:dev",
@@ -127,7 +127,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/chafa",
 				},
 			},

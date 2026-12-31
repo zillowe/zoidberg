@@ -82,7 +82,7 @@ dependencies({
 					-- The API reference.
 					"zoi:@core/gi-docgen",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					-- The GIR and typelib data (with libmbim's and
 					-- libqrtr-glib's GIRs).
 					"zoi:@core/gobject-introspection",

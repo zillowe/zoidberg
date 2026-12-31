@@ -78,7 +78,7 @@ dependencies({
 					"zoi:@core/dbus",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					-- the integration tests' port checks (ss) and TPM
 					-- simulator, which configure looks for with
 					-- --enable-integration

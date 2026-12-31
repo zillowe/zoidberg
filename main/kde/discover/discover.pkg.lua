@@ -90,7 +90,7 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 					"zoi:@main/appstream:dev",

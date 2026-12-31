@@ -11,7 +11,7 @@ local sha512 =
 -- hash matches Alpine Linux's APKBUILD (sha512).
 
 -- As Arch Linux's glib2 pkgbase: `main` is the library and its runtime
--- tools (Arch's glib2), `devel` the code generators and build tools
+-- tools (Arch's glib2), `dev` the code generators and build tools
 -- (Arch's glib2-devel) and `docs` the API reference built with gi-docgen
 -- (Arch's glib2-docs), built from the same source.
 --
@@ -28,7 +28,7 @@ metadata({
 	name = "glib2",
 	repo = "core",
 	version = version,
-	revision = "8",
+	revision = "9",
 	debug = { sub_package = true },
 	description = "Low level core library",
 	website = "https://gitlab.gnome.org/GNOME/glib",
@@ -59,7 +59,7 @@ metadata({
 	},
 	-- Binaries of sub-packages other than the ones above.
 	sub_bins = {
-		devel = {
+		dev = {
 			"gdbus-codegen",
 			"glib-genmarshal",
 			"glib-mkenums",
@@ -78,7 +78,7 @@ metadata({
 		"libgthread-2.0.so",
 	},
 	sub_provides = {
-		devel = {},
+		dev = {},
 		docs = {},
 	},
 	scope = "system",
@@ -100,12 +100,16 @@ metadata({
 			},
 			hints = { dnf = "glib2", pacman = "glib2" },
 		},
-		devel = {
+		dev = {
 			commands = { "gtester" },
 			hints = { dnf = "glib2-devel" },
 		},
 	},
-	sub_packages = { "main", "devel", "docs" },
+	sub_packages = { "main", "dev", "docs" },
+	-- dev was called devel before.
+	sub_replaces = {
+		dev = { "@core/glib2:devel" },
+	},
 	main_subs = { "main" },
 	tags = { "c", "library", "glib" },
 	sources = {
@@ -176,12 +180,12 @@ dependencies({
 				},
 				-- As Arch Linux (runtime only: neither is needed to build).
 				optional = {
-					"zoi:@core/glib2:devel: development tools",
+					"zoi:@core/glib2:dev: development tools",
 					"zoi:@main/dconf: GSettings storage backend",
 					"zoi:@main/gnome/gvfs: most gio functionality",
 				},
 			},
-			devel = {
+			dev = {
 				required = {
 					"zoi:@core/elfutils:libelf",
 					"zoi:@core/glib2:main",
@@ -198,7 +202,7 @@ dependencies({
 local src = "glib-" .. version
 
 -- The files Arch Linux moves from glib2 to glib2-devel.
-local devel_files = {
+local dev_files = {
 	"usr/bin/gdbus-codegen",
 	"usr/bin/glib-genmarshal",
 	"usr/bin/glib-mkenums",
@@ -279,15 +283,15 @@ function package(args)
 	meson.install("build")
 	if sub == "docs" then
 		files.keep({ "usr/share/doc" })
-	elseif sub == "devel" then
-		files.keep(devel_files)
+	elseif sub == "dev" then
+		files.keep(dev_files)
 		-- Byte-compiled codegen modules, as Arch Linux ships them.
 		sh.run([[
 			python -m compileall -d /usr/share/glib-2.0/codegen "$ROOT/usr/share/glib-2.0/codegen"
 			python -O -m compileall -d /usr/share/glib-2.0/codegen "$ROOT/usr/share/glib-2.0/codegen"
 		]])
 	else
-		files.remove(devel_files)
+		files.remove(dev_files)
 		sh.run([[
 			rm -rf "$ROOT/usr/share/doc"
 			# Directory for GIO modules of other packages, kept when empty.
@@ -326,12 +330,12 @@ function test(args)
 		]])
 		return true
 	end
-	if sub == "devel" then
+	if sub == "dev" then
 		-- gdbus-codegen generates C bindings from a D-Bus interface, and
 		-- glib-mkenums runs.
 		sh.run([[
 			export PATH="$ROOT/usr/bin:$PATH"
-			w="$(mktemp -d "$PWD/glib2-devel-test.XXXXXX")"
+			w="$(mktemp -d "$PWD/glib2-dev-test.XXXXXX")"
 			cd "$w"
 			cat > i.xml <<'XML'
 <node>

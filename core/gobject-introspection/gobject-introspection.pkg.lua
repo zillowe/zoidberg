@@ -131,7 +131,7 @@ dependencies({
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					-- The API reference of libgirepository (gtk_doc).
 					"zoi:@core/gtk-doc",
 					"zoi:@core/libffi",
@@ -156,7 +156,7 @@ dependencies({
 			main = {
 				required = {
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/glibc",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/gobject-introspection:runtime",

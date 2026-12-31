@@ -110,7 +110,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/gi-docgen",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/meson",
@@ -150,7 +150,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/gdk-pixbuf2",
 					-- gdk-pixbuf-2.0.pc requires those of its loaders.
 					table.unpack(first_build and {

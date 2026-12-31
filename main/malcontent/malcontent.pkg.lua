@@ -131,7 +131,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/gi-docgen",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					-- The user help (Mallard pages translated with itstool).
@@ -214,7 +214,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/accountsservice:dev",
 					"zoi:@main/malcontent:libmalcontent",
 					"zoi:@main/malcontent:ui",

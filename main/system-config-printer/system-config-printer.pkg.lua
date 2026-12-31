@@ -79,7 +79,7 @@ dependencies({
 					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libsecret",
 					"zoi:@core/libusb",
 					"zoi:@core/make",

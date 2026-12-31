@@ -15,7 +15,7 @@ local container = "2.251.0"
 -- (files/parlex-contexts.py and files/parlex.fc).
 --   main:  the policy, its modules (which semodule and semanage add local
 --          changes to) and /etc/selinux/config
---   devel: the interfaces and Makefile to build modules with
+--   dev: the interfaces and Makefile to build modules with
 -- SELinux is only on when the kernel starts with it, which is up to Zoi
 -- (security() in system.lua).
 
@@ -23,7 +23,7 @@ metadata({
 	name = "selinux-policy",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	description = "SELinux policy (targeted)",
 	website = "https://github.com/fedora-selinux/selinux-policy",
 	git = "https://github.com/fedora-selinux/selinux-policy",
@@ -37,7 +37,11 @@ metadata({
 		name = "The Fedora SELinux team and the reference policy's authors",
 		website = "https://github.com/fedora-selinux/selinux-policy",
 	},
-	sub_packages = { "main", "devel" },
+	sub_packages = { "main", "dev" },
+	-- dev was called devel before.
+	sub_replaces = {
+		dev = { "@core/selinux-policy:devel" },
+	},
 	main_subs = { "main" },
 	sub_backup = {
 		main = {
@@ -47,7 +51,7 @@ metadata({
 			"${usrroot}/etc/selinux/targeted/contexts/files/file_contexts.local",
 			"${usrroot}/etc/selinux/targeted/contexts/files/file_contexts.subs",
 		},
-		devel = {},
+		dev = {},
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -97,7 +101,7 @@ dependencies({
 					"zoi:@core/policycoreutils",
 				},
 			},
-			devel = {
+			dev = {
 				required = {
 					"zoi:@core/checkpolicy",
 					"zoi:@core/m4",
@@ -111,8 +115,13 @@ dependencies({
 	},
 })
 
--- Keeps the old labels' list, to find the files whose label changes.
-local save_contexts = [=[
+-- Keeps the old labels' list, to find the files whose label changes, and the
+-- number of changes to the policy: a build that had it as its own file takes it
+-- along when it is replaced.
+local save_state = [=[
+if [ -f /var/lib/selinux/targeted/active/commit_num ]; then
+	cp -p /var/lib/selinux/targeted/active/commit_num /run/selinux-policy-commit_num
+fi
 if [ -x /usr/bin/selinuxenabled ] && selinuxenabled; then
 	contexts=/etc/selinux/targeted/contexts/files/file_contexts
 	[ ! -f "$contexts" ] || cp "$contexts" /run/selinux-policy-contexts
@@ -120,8 +129,15 @@ fi
 ]=]
 
 -- Puts local modules and settings (semodule, semanage) into the new policy,
--- loads it, and labels the files that get another label with it.
+-- loads it, and labels the files that get another label with it. This also
+-- makes the files in /var/lib/selinux/targeted/active that package() leaves out.
 local update_policy = [=[
+if [ -f /run/selinux-policy-commit_num ]; then
+	if [ -d /var/lib/selinux/targeted/active ] && [ ! -e /var/lib/selinux/targeted/active/commit_num ]; then
+		cp -p /run/selinux-policy-commit_num /var/lib/selinux/targeted/active/commit_num
+	fi
+	rm -f /run/selinux-policy-commit_num
+fi
 if [ -x /usr/bin/semodule ] && [ -f /etc/selinux/targeted/contexts/files/file_contexts ]; then
 	semodule --refresh -n -s targeted
 	if selinuxenabled; then
@@ -135,14 +151,14 @@ rm -f /run/selinux-policy-contexts
 ]=]
 
 hooks({
-	pre_upgrade = { save_contexts },
+	pre_upgrade = { save_state },
 	post_install = { update_policy },
 	post_upgrade = { update_policy },
 })
 
 local src = "selinux-policy-" .. commit
 local container_src = "container-selinux-" .. container
-local devel_files = { "usr/share/selinux/devel" }
+local dev_files = { "usr/share/selinux/devel" }
 -- Fedora's settings (its spec file), for the targeted policy.
 local env = {
 	SRC = src,
@@ -204,8 +220,8 @@ function package(args)
 	]],
 		env
 	)
-	if sub == "devel" then
-		files.keep(devel_files)
+	if sub == "dev" then
+		files.keep(dev_files)
 	else
 		sh.run(
 			[[
@@ -229,7 +245,21 @@ function package(args)
 			# What only the build needs: the modules are in /var/lib/selinux.
 			rm -r "$ROOT/usr/share/selinux"
 			rm -rf "$ROOT/var/lib/selinux/targeted/previous" "$ROOT/var/lib/selinux/final"
-			rm -f "$ROOT"/var/lib/selinux/targeted/active/*.linked
+			# What semodule, semanage and setsebool -P write anew from the modules
+			# and the local changes: here only the modules are the package's. The
+			# hook makes these files right after the install; without the .linked
+			# ones libsemanage always builds the policy again, and it counts the
+			# changes from 0 without commit_num. The copies in /etc/selinux stay in
+			# the package, as a computer has to start with them at any moment.
+			cd "$ROOT/var/lib/selinux/targeted/active"
+			rm -f ./*.linked commit_num file_contexts file_contexts.homedirs homedir_template \
+				modules_checksum policy.kern seusers users_extra
+			# Nothing new that changes on its own.
+			left="$(find . -mindepth 1 -maxdepth 1 ! -name modules)"
+			[ -z "$left" ] || {
+				echo "not known whether semodule changes these: $left" >&2
+				exit 1
+			}
 		]],
 			env
 		)
@@ -239,7 +269,7 @@ end
 
 function test(args)
 	local sub = (args and args.sub) or "main"
-	if sub == "devel" then
+	if sub == "dev" then
 		sh.run([[
 			test -s "$ROOT/usr/share/selinux/devel/include/services/ssh.if"
 			test -s "$ROOT/usr/share/selinux/devel/Makefile"
@@ -303,6 +333,8 @@ function test(args)
 				sesearch -A -s "$domain" -t swapfile_t -c file -p "$perm" "$policy" | grep -F "$perm"
 			done
 		done
+		# The hook makes the rest of it.
+		test "$(ls "$ROOT/var/lib/selinux/targeted/active")" = modules
 		semodule -p "$ROOT" -s targeted -l | grep -qx container
 		semodule -p "$ROOT" -s targeted -l | grep -qx parlex
 		grep -q '^__default__:unconfined_u' "$ROOT/etc/selinux/targeted/seusers"

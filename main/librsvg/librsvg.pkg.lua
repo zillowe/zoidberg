@@ -92,7 +92,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/gi-docgen",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/harfbuzz",
@@ -136,7 +136,7 @@ dependencies({
 					-- librsvg-2.0.pc requires dav1d.pc and Pango's: without
 					-- them pkg-config gives no compiler flags.
 					"zoi:@core/dav1d:dev",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/cairo:dev",
 					"zoi:@main/gdk-pixbuf2:dev",
 					"zoi:@main/librsvg",

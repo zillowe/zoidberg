@@ -100,7 +100,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gtk-doc",
 					"zoi:@core/itstool",
@@ -172,7 +172,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/appstream:dev",
 					"zoi:@main/gnome/gnome-software",
 					"zoi:@main/gnome/gtk4:dev",

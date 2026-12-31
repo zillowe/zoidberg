@@ -85,7 +85,7 @@ dependencies({
 					-- The API reference.
 					"zoi:@core/gi-docgen",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					-- The GIR and typelib data.
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
@@ -108,7 +108,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/json-glib",
 				},
 			},

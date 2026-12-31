@@ -82,7 +82,7 @@ dependencies({
 					"zoi:@core/automake",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/jansson",
 					"zoi:@core/libdrm",
 					"zoi:@core/libtool",
@@ -118,7 +118,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/ddcutil",
 				},
 			},

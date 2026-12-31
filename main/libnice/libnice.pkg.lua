@@ -87,7 +87,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gnutls",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
@@ -126,7 +126,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/gupnp-igd:dev",
 					"zoi:@main/libnice",
 				},

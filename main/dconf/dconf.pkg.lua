@@ -89,7 +89,7 @@ dependencies({
 					"zoi:@core/docbook/xsl",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gtk-doc",
 					"zoi:@core/libxslt",
 					"zoi:@core/meson",
@@ -114,7 +114,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/dconf",
 				},
 			},

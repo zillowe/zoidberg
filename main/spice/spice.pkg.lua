@@ -90,7 +90,7 @@ dependencies({
 				required = {
 					"zoi:@core/cyrus-sasl:libs",
 					"zoi:@core/gcc",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libjpeg-turbo",
 					"zoi:@core/lz4",
 					"zoi:@core/meson",
@@ -135,7 +135,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/opus:dev",
 					"zoi:@core/pixman:dev",
 					"zoi:@main/libcacard:dev",

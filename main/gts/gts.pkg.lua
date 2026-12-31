@@ -91,7 +91,7 @@ dependencies({
 					"zoi:@core/automake",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
 					-- happrox
@@ -112,7 +112,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/gts",
 				},
 			},

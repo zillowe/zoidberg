@@ -26,13 +26,13 @@ local signing_keys = {
 -- skipped by Ant's own build (it builds what it finds the libraries for).
 --
 -- main: Ant
--- doc:  the manual (Arch's ant-doc)
+-- docs: the manual (Arch's ant-doc)
 
 metadata({
 	name = "ant",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	description = "Java based build tool",
 	website = "https://ant.apache.org/",
 	git = "https://github.com/apache/ant",
@@ -46,15 +46,19 @@ metadata({
 		name = "The Apache Software Foundation",
 		website = "https://ant.apache.org/",
 	},
-	sub_packages = { "main", "doc" },
+	sub_packages = { "main", "docs" },
+	-- docs was called doc before.
+	sub_replaces = {
+		docs = { "@main/ant:doc" },
+	},
 	main_subs = { "main" },
 	sub_bins = {
 		main = { "ant" },
-		doc = {},
+		docs = {},
 	},
 	sub_provides = {
 		main = { "apache-ant" },
-		doc = { "apache-ant-doc" },
+		docs = { "apache-ant-doc" },
 	},
 	sub_backup = {
 		main = { "etc/ant.conf" },
@@ -109,7 +113,7 @@ dependencies({
 					"zoi:@main/jdk-openjdk:jdk",
 				},
 			},
-			doc = {},
+			docs = {},
 		},
 	},
 })

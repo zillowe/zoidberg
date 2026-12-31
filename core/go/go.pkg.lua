@@ -28,7 +28,7 @@ metadata({
 	name = "go",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "3",
 	description = "Core compiler tools for the Go programming language",
 	website = "https://go.dev/",
 	git = "https://go.googlesource.com/go",
@@ -42,7 +42,12 @@ metadata({
 		name = "The Go Authors",
 		website = "https://go.dev/",
 	},
-	bins = { "go", "gofmt" },
+	-- GCC's Go front end has the two commands too (@core/gcc:gcc-go); these
+	-- are the default.
+	alternatives = {
+		{ name = "go", path = "${usrroot}/usr/lib/go/bin/go", link = "${usrroot}/usr/bin/go", priority = 100 },
+		{ name = "gofmt", path = "${usrroot}/usr/lib/go/bin/gofmt", link = "${usrroot}/usr/bin/gofmt", priority = 100 },
+	},
 	scope = "system",
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
@@ -74,8 +79,6 @@ metadata({
 		commands = { "go" },
 		hints = { dnf = "gcc-go", pacman = "go" },
 	},
-	-- As Arch Linux: GCC's Go front end also installs go and gofmt.
-	conflicts = { "gcc:gcc-go" },
 	tags = { "go", "compiler", "toolchain" },
 	sources = {
 		{
@@ -122,12 +125,10 @@ function package()
 	sh.run([[
 		cd go
 		goarch="$(./bin/go env GOARCH)"
-		install -d "$ROOT/usr/bin" "$ROOT/usr/lib/go" "$ROOT/usr/share/doc/go" \
+		install -d "$ROOT/usr/lib/go" "$ROOT/usr/share/doc/go" \
 			"$ROOT/usr/lib/go/pkg/linux_${goarch}_dynlink" "$ROOT/usr/lib/go/pkg/linux_${goarch}_race"
 		cp -a bin pkg src lib misc api test "$ROOT/usr/lib/go"
 		cp -r doc/* "$ROOT/usr/share/doc/go"
-		ln -sf /usr/lib/go/bin/go "$ROOT/usr/bin/go"
-		ln -sf /usr/lib/go/bin/gofmt "$ROOT/usr/bin/gofmt"
 		ln -sf /usr/share/doc/go "$ROOT/usr/lib/go/doc"
 		install -Dm644 VERSION "$ROOT/usr/lib/go/VERSION"
 		rm -rf "$ROOT/usr/lib/go/pkg/bootstrap" "$ROOT/usr/lib/go/pkg/obj/go-build"
@@ -165,6 +166,9 @@ function test()
 		[[
 		export GOTOOLCHAIN=local GOPROXY=off GOFLAGS=-mod=mod
 		go="$ROOT/usr/lib/go/bin/go"
+		# go and gofmt are alternatives, links that Zoi makes.
+		test ! -e "$ROOT/usr/bin/go"
+		test ! -e "$ROOT/usr/bin/gofmt"
 		# The version carries the experiments it was built with
 		# (go1.27.5-X:nodwarf5).
 		"$go" version | grep -qE "go$VER(-X:[^ ]+)? linux/amd64"

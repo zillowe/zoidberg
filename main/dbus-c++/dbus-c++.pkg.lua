@@ -87,7 +87,7 @@ dependencies({
 					"zoi:@core/expat",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libtool",
 					"zoi:@core/make",
 					"zoi:@core/patch",

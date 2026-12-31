@@ -104,7 +104,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/glib2",
 					-- glib-mkenums and gdbus-codegen.
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					-- libnm's GIR and typelib data.
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",

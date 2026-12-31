@@ -7,6 +7,8 @@ trigger:
   operation: ["install", "upgrade"]
 action:
   when: PostTransaction
+  # The net.* settings belong to the network a program sees.
+  network: true
   exec: |
     if [ -x /usr/lib/systemd/systemd-hook ]; then
       /usr/lib/systemd/systemd-hook sysctl

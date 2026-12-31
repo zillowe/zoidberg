@@ -86,7 +86,7 @@ dependencies({
 					"zoi:@core/gettext",
 					"zoi:@core/gi-docgen",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/json-glib:dev",
@@ -121,7 +121,7 @@ dependencies({
 			dev = {
 				required = {
 					-- its .pc file requires theirs
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/json-glib:dev",
 					"zoi:@core/libxml2",
 					"zoi:@main/geocode-glib:dev",

@@ -237,7 +237,7 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/gi-docgen",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gobject-introspection:libs",
 					"zoi:@core/gperf",
@@ -306,7 +306,7 @@ dependencies({
 			main = runtime_with({ "zoi:@main/gnome/gtk4" }),
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/gnome/gtk4:dev",
 					"zoi:@main/gnome/webkitgtk",
 					"zoi:@main/libsoup3:dev",
@@ -316,7 +316,7 @@ dependencies({
 			gtk3 = runtime_with({ "zoi:@main/gnome/gtk3" }),
 			["gtk3-dev"] = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/gnome/gtk3:dev",
 					"zoi:@main/gnome/webkitgtk:gtk3",
 					"zoi:@main/libsoup3:dev",

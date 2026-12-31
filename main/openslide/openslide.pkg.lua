@@ -82,7 +82,7 @@ dependencies({
 				required = {
 					"zoi:@core/doxygen",
 					"zoi:@core/gcc",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libjpeg-turbo",
 					"zoi:@core/libpng",
 					"zoi:@core/libtiff:dev",

@@ -12,7 +12,7 @@ local sha512 =
 -- made with asciidoc's own a2x), split as Rocky Linux splits asciidoc:
 --   main: asciidoc and a2x, their Python package and filters, and the man
 --         pages
---   doc:  the user guide, FAQ, cheat sheet and examples (Rocky's
+--   docs: the user guide, FAQ, cheat sheet and examples (Rocky's
 --         asciidoc-doc)
 -- The filters' tools are optional: graphviz (main/graphviz, an optional
 -- dependency and, as Arch Linux, a test one) and GNU Source-highlight
@@ -24,7 +24,7 @@ metadata({
 	name = "asciidoc",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "6",
 	description = "Text document format for short documents, articles, books and UNIX man pages",
 	website = "https://asciidoc.org/",
 	git = "https://github.com/asciidoc-py/asciidoc-py",
@@ -38,11 +38,15 @@ metadata({
 		name = "The asciidoc-py authors",
 		website = "https://github.com/asciidoc-py/asciidoc-py",
 	},
-	sub_packages = { "main", "doc" },
+	sub_packages = { "main", "docs" },
+	-- docs was called doc before.
+	sub_replaces = {
+		docs = { "@core/asciidoc:doc" },
+	},
 	main_subs = { "main" },
 	sub_bins = {
 		main = { "a2x", "asciidoc" },
-		doc = {},
+		docs = {},
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -103,7 +107,7 @@ dependencies({
 					"zoi:@main/graphviz:the graphviz filter",
 				},
 			},
-			doc = {},
+			docs = {},
 		},
 	},
 	test = {
@@ -158,7 +162,7 @@ function package(args)
 	]],
 		{ SRC = src }
 	)
-	if sub == "doc" then
+	if sub == "docs" then
 		files.keep({ "usr/share/doc/asciidoc" })
 	else
 		files.remove({ "usr/share/doc/asciidoc" })
@@ -169,7 +173,7 @@ end
 
 function test(args)
 	local sub = (args and args.sub) or "main"
-	if sub == "doc" then
+	if sub == "docs" then
 		sh.run([[test -n "$(ls -A "$ROOT/usr/share/doc/asciidoc")"]])
 		return true
 	end

@@ -85,7 +85,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					-- g-ir-compiler, for the typelib
 					"zoi:@core/gobject-introspection",
 					"zoi:@core/gtk-doc",
@@ -117,7 +117,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/umockdev",
 				},
 			},

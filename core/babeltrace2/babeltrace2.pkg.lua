@@ -96,7 +96,7 @@ dependencies({
 					"zoi:@core/elfutils:libelf",
 					"zoi:@core/flex",
 					"zoi:@core/gcc",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/make",
 					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
@@ -130,7 +130,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@core/babeltrace2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 				},
 			},
 			python = {

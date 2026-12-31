@@ -80,7 +80,7 @@ dependencies({
 					"zoi:@core/freetype2",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					-- The API reference.
 					"zoi:@core/gtk-doc",
 					"zoi:@core/libpng",
@@ -122,7 +122,7 @@ dependencies({
 				required = {
 					"zoi:@core/fontconfig",
 					"zoi:@core/freetype2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libpng",
 					"zoi:@core/pixman:dev",
 					"zoi:@core/xorg/libx11:dev",

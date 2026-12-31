@@ -82,7 +82,7 @@ dependencies({
 					"zoi:@core/dbus",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/gtk-doc",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
@@ -102,7 +102,7 @@ dependencies({
 			},
 			dev = {
 				required = {
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@main/libglib-testing",
 				},
 			},

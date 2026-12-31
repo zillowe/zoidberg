@@ -74,7 +74,7 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/gd",
-					"zoi:@core/glib2:devel",
+					"zoi:@core/glib2:dev",
 					"zoi:@core/libwebp:dev",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
