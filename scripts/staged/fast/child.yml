@@ -13,12 +13,43 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-git-cliff:
+build-linux-amd64-main-freecad:
   extends: .planned-build
-  tags: [saas-linux-large-amd64]
-  timeout: 120m
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
   needs: []
   variables:
     PLAN_JOB: "0"
-    PKG_FILE: "main/git-cliff/git-cliff.pkg.lua"
-    PKG_VERSION: "2.14.2"
+    PKG_FILE: "main/freecad/freecad.pkg.lua"
+    PKG_VERSION: "26.3"
+
+build-linux-amd64-main-godot:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs: []
+  variables:
+    PLAN_JOB: "1"
+    PKG_FILE: "main/godot/godot.pkg.lua"
+    PKG_VERSION: "4.8"
+
+build-linux-amd64-main-python-cattrs:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "2"
+    PKG_FILE: "main/python/cattrs/cattrs.pkg.lua"
+    PKG_VERSION: "26.2.1"
+
+build-linux-amd64-main-blender:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-python-cattrs, artifacts: false}
+  variables:
+    PLAN_JOB: "3"
+    PKG_FILE: "main/blender/blender.pkg.lua"
+    PKG_VERSION: "5.3.1"

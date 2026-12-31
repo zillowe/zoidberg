@@ -1,31 +1,87 @@
 {
-"base": "56c2852dc163dafa72d9bc88eb73d8653202b19b",
+"base": "da32be4ac58e956e531f95c03da53a5272117320",
 "build": [
-0
+0,
+1,
+2,
+3
 ],
 "fixes": [],
 "jobs": [
 {
-"commit": "f004de12e0ee2582d07d4df43846965b34bdeb63",
-"full": "2.14.2-3",
-"kind": "rust",
+"commit": "caf4a887b9dbe091026ef9ec7da7e25fc797ae75",
+"full": "26.3-1",
+"kind": "qt",
 "measured": false,
-"minutes": 6.65,
+"minutes": 25.9,
 "n": 0,
-"name": "build-linux-amd64-main-git-cliff",
-"recipe": "main/git-cliff/git-cliff.pkg.lua",
-"ref": "main/git-cliff",
-"size": "large",
+"name": "build-linux-amd64-main-freecad",
+"recipe": "main/freecad/freecad.pkg.lua",
+"ref": "main/freecad",
+"size": "2xlarge",
+"stage": 1,
+"timeout": 180,
+"version": "26.3",
+"was": "main/freecad/freecad.pkg.lua"
+},
+{
+"commit": "caf4a887b9dbe091026ef9ec7da7e25fc797ae75",
+"full": "4.8-1",
+"kind": "make",
+"measured": false,
+"minutes": 25.9,
+"n": 1,
+"name": "build-linux-amd64-main-godot",
+"recipe": "main/godot/godot.pkg.lua",
+"ref": "main/godot",
+"size": "2xlarge",
+"stage": 1,
+"timeout": 180,
+"version": "4.8",
+"was": "main/godot/godot.pkg.lua"
+},
+{
+"commit": "caf4a887b9dbe091026ef9ec7da7e25fc797ae75",
+"full": "26.2.1-1",
+"kind": "script",
+"measured": false,
+"minutes": 4.6000000000000005,
+"n": 2,
+"name": "build-linux-amd64-main-python-cattrs",
+"recipe": "main/python/cattrs/cattrs.pkg.lua",
+"ref": "main/python/cattrs",
+"size": "small",
 "stage": 1,
 "timeout": 120,
-"version": "2.14.2",
-"was": "main/git-cliff/git-cliff.pkg.lua"
+"version": "26.2.1",
+"was": "main/python/cattrs/cattrs.pkg.lua"
+},
+{
+"commit": "014f253124d4e25f47bdaae2b7fe542f315fad79",
+"full": "5.3.1-1",
+"kind": "cmake",
+"measured": false,
+"minutes": 25.9,
+"n": 3,
+"name": "build-linux-amd64-main-blender",
+"recipe": "main/blender/blender.pkg.lua",
+"ref": "main/blender",
+"size": "2xlarge",
+"stage": 2,
+"timeout": 180,
+"version": "5.3.1",
+"was": "main/blender/blender.pkg.lua"
 }
 ],
 "needs": [
-[]
+[],
+[],
+[],
+[
+2
+]
 ],
 "skipped": [],
-"staged": "56c2852dc163dafa72d9bc88eb73d8653202b19b",
+"staged": "da32be4ac58e956e531f95c03da53a5272117320",
 "trial": false
 }
