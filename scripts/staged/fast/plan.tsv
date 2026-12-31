@@ -1,3 +1,3 @@
-base	f5415fa6b14a5260618988968ded0844abae57b2
-job	0	build-linux-amd64-main-cef	main/cef/cef.pkg.lua	ac5a46478c697235a0938cf01d7e1acb027082e2	-	main/cef/cef.pkg.lua	main.cef/151.3.24-2/cef-151.3.24-2-linux-amd64.complete
-job	1	build-linux-amd64-main-obs-studio	main/obs-studio/obs-studio.pkg.lua	1ffa05152b66acefb9eb930e8c7595c853f496a8	1	main/obs-studio/obs-studio.pkg.lua	main.obs-studio/33.0.3-1/obs-studio-33.0.3-1-linux-amd64.complete
+base	46909447d71a4cdc869f565d7a512527a7034df2
+job	0	build-linux-amd64-core-base	core/base/base.pkg.lua	2ef729629c7e3bc7c4c58c1020c405d919a988a7	-	core/base/base.pkg.lua	core.base/2026.11-11/base-2026.11-11-linux-amd64.complete
+job	1	build-linux-amd64-core-parlex	core/parlex/parlex.pkg.lua	2ef729629c7e3bc7c4c58c1020c405d919a988a7	0	core/parlex/parlex.pkg.lua	core.parlex/2026.11-13/parlex-2026.11-13-linux-amd64.complete

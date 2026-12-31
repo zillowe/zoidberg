@@ -1,5 +1,5 @@
 {
-"base": "f5415fa6b14a5260618988968ded0844abae57b2",
+"base": "46909447d71a4cdc869f565d7a512527a7034df2",
 "build": [
 0,
 1
@@ -7,45 +7,43 @@
 "fixes": [],
 "jobs": [
 {
-"commit": "ac5a46478c697235a0938cf01d7e1acb027082e2",
-"full": "151.3.24-2",
-"kind": "rust",
-"measured": false,
-"minutes": 150.9,
+"commit": "2ef729629c7e3bc7c4c58c1020c405d919a988a7",
+"full": "2026.11-11",
+"kind": "make",
+"measured": true,
+"minutes": 3.15,
 "n": 0,
-"name": "build-linux-amd64-main-cef",
-"recipe": "main/cef/cef.pkg.lua",
-"ref": "main/cef",
-"size": "2xlarge",
+"name": "build-linux-amd64-core-base",
+"recipe": "core/base/base.pkg.lua",
+"ref": "core/base",
+"size": "small",
 "stage": 1,
-"timeout": 180,
-"version": "151.3.24",
-"was": "main/cef/cef.pkg.lua"
+"timeout": 120,
+"version": "2026.11",
+"was": "core/base/base.pkg.lua"
 },
 {
-"commit": "1ffa05152b66acefb9eb930e8c7595c853f496a8",
-"full": "33.0.3-1",
-"kind": "kde",
-"measured": false,
-"minutes": 25.9,
+"commit": "2ef729629c7e3bc7c4c58c1020c405d919a988a7",
+"full": "2026.11-13",
+"kind": "make",
+"measured": true,
+"minutes": 2.9999999999999996,
 "n": 1,
-"name": "build-linux-amd64-main-obs-studio",
-"recipe": "main/obs-studio/obs-studio.pkg.lua",
-"ref": "main/obs-studio",
-"size": "2xlarge",
-"stage": 2,
-"timeout": 180,
-"version": "33.0.3",
-"was": "main/obs-studio/obs-studio.pkg.lua"
+"name": "build-linux-amd64-core-parlex",
+"recipe": "core/parlex/parlex.pkg.lua",
+"ref": "core/parlex",
+"size": "small",
+"stage": 1,
+"timeout": 120,
+"version": "2026.11",
+"was": "core/parlex/parlex.pkg.lua"
 }
 ],
 "needs": [
 [],
-[
-0
-]
+[]
 ],
 "skipped": [],
-"staged": "f5415fa6b14a5260618988968ded0844abae57b2",
+"staged": "d237d6b2de936301b31b851edebfad43a5da878c",
 "trial": false
 }

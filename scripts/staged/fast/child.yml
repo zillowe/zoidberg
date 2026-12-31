@@ -13,23 +13,22 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-cef:
+build-linux-amd64-core-base:
   extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
   needs: []
   variables:
     PLAN_JOB: "0"
-    PKG_FILE: "main/cef/cef.pkg.lua"
-    PKG_VERSION: "151.3.24"
+    PKG_FILE: "core/base/base.pkg.lua"
+    PKG_VERSION: "2026.11"
 
-build-linux-amd64-main-obs-studio:
+build-linux-amd64-core-parlex:
   extends: .planned-build
-  tags: [saas-linux-2xlarge-amd64]
-  timeout: 180m
-  needs:
-    - {job: build-linux-amd64-main-cef, artifacts: false}
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
   variables:
     PLAN_JOB: "1"
-    PKG_FILE: "main/obs-studio/obs-studio.pkg.lua"
-    PKG_VERSION: "33.0.3"
+    PKG_FILE: "core/parlex/parlex.pkg.lua"
+    PKG_VERSION: "2026.11"
