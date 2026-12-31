@@ -1,3 +1,15 @@
-base	46909447d71a4cdc869f565d7a512527a7034df2
-job	0	build-linux-amd64-core-base	core/base/base.pkg.lua	2ef729629c7e3bc7c4c58c1020c405d919a988a7	-	core/base/base.pkg.lua	core.base/2026.11-11/base-2026.11-11-linux-amd64.complete
-job	1	build-linux-amd64-core-parlex	core/parlex/parlex.pkg.lua	2ef729629c7e3bc7c4c58c1020c405d919a988a7	0	core/parlex/parlex.pkg.lua	core.parlex/2026.11-13/parlex-2026.11-13-linux-amd64.complete
+base	a3bb3d9d52abe85b0bbc8fa3ec88775ae73339b1
+job	0	build-linux-amd64-core-asciidoc	core/asciidoc/asciidoc.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	-	core/asciidoc/asciidoc.pkg.lua	core.asciidoc/10.2.1-6/asciidoc-10.2.1-6-linux-amd64.complete
+job	1	build-linux-amd64-core-asciidoctor	core/asciidoctor/asciidoctor.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	0	core/asciidoctor/asciidoctor.pkg.lua	core.asciidoctor/2.0.26-4/asciidoctor-2.0.26-4-linux-amd64.complete
+job	2	build-linux-amd64-core-glib2	core/glib2/glib2.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	00	core/glib2/glib2.pkg.lua	core.glib2/2.90.2-9/glib2-2.90.2-9-linux-amd64.complete
+job	3	build-linux-amd64-core-go	core/go/go.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	000	core/go/go.pkg.lua	core.go/1.27.5-3/go-1.27.5-3-linux-amd64.complete
+job	4	build-linux-amd64-core-jack2	core/jack2/jack2.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	0000	core/jack2/jack2.pkg.lua	core.jack2/1.9.22-4/jack2-1.9.22-4-linux-amd64.complete
+job	5	build-linux-amd64-core-selinux-policy	core/selinux-policy/selinux-policy.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	00000	core/selinux-policy/selinux-policy.pkg.lua	core.selinux-policy/45.34-6/selinux-policy-45.34-6-linux-amd64.complete
+job	6	build-linux-amd64-core-systemd	core/systemd/systemd.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	000000	core/systemd/systemd.pkg.lua	core.systemd/262.2-7/systemd-262.2-7-linux-amd64.complete
+job	7	build-linux-amd64-core-vi	core/vi/vi.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	0000000	core/vi/vi.pkg.lua	core.vi/1_070224-3/vi-1_070224-3-linux-amd64.complete
+job	8	build-linux-amd64-core-vim	core/vim/vim.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	00000000	core/vim/vim.pkg.lua	core.vim/9.2.1531-4/vim-9.2.1531-4-linux-amd64.complete
+job	9	build-linux-amd64-extra-unrar	extra/unrar/unrar.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	000000000	extra/unrar/unrar.pkg.lua	extra.unrar/7.3.3-2/unrar-7.3.3-2-linux-amd64.complete
+job	10	build-linux-amd64-main-ant	main/ant/ant.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	0000000000	main/ant/ant.pkg.lua	main.ant/1.10.18-2/ant-1.10.18-2-linux-amd64.complete
+job	11	build-linux-amd64-main-gnome-gvim	main/gnome/gvim/gvim.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	00000000000	main/gnome/gvim/gvim.pkg.lua	main.gnome.gvim/9.2.1531-3/gvim-9.2.1531-3-linux-amd64.complete
+job	12	build-linux-amd64-main-jdk-openjdk	main/jdk-openjdk/jdk-openjdk.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	000000000000	main/jdk-openjdk/jdk-openjdk.pkg.lua	main.jdk-openjdk/25.0.5.1-4/jdk-openjdk-25.0.5.1-4-linux-amd64.complete
+job	13	build-linux-amd64-main-neovim	main/neovim/neovim.pkg.lua	8fe6cfa0df7e9ab720b1f1153b352e2baf82b173	0000000000000	main/neovim/neovim.pkg.lua	main.neovim/0.13.0-3/neovim-0.13.0-3-linux-amd64.complete

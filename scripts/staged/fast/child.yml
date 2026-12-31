@@ -13,22 +13,142 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-core-base:
+build-linux-amd64-core-asciidoc:
   extends: .planned-build
   tags: [saas-linux-small-amd64]
   timeout: 120m
   needs: []
   variables:
     PLAN_JOB: "0"
-    PKG_FILE: "core/base/base.pkg.lua"
-    PKG_VERSION: "2026.11"
+    PKG_FILE: "core/asciidoc/asciidoc.pkg.lua"
+    PKG_VERSION: "10.2.1"
 
-build-linux-amd64-core-parlex:
+build-linux-amd64-core-asciidoctor:
   extends: .planned-build
   tags: [saas-linux-small-amd64]
   timeout: 120m
   needs: []
   variables:
     PLAN_JOB: "1"
-    PKG_FILE: "core/parlex/parlex.pkg.lua"
-    PKG_VERSION: "2026.11"
+    PKG_FILE: "core/asciidoctor/asciidoctor.pkg.lua"
+    PKG_VERSION: "2.0.26"
+
+build-linux-amd64-core-glib2:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "2"
+    PKG_FILE: "core/glib2/glib2.pkg.lua"
+    PKG_VERSION: "2.90.2"
+
+build-linux-amd64-core-go:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "3"
+    PKG_FILE: "core/go/go.pkg.lua"
+    PKG_VERSION: "1.27.5"
+
+build-linux-amd64-core-jack2:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "4"
+    PKG_FILE: "core/jack2/jack2.pkg.lua"
+    PKG_VERSION: "1.9.22"
+
+build-linux-amd64-core-selinux-policy:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "5"
+    PKG_FILE: "core/selinux-policy/selinux-policy.pkg.lua"
+    PKG_VERSION: "45.34"
+
+build-linux-amd64-core-systemd:
+  extends: .planned-build
+  tags: [saas-linux-large-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "6"
+    PKG_FILE: "core/systemd/systemd.pkg.lua"
+    PKG_VERSION: "262.2"
+
+build-linux-amd64-core-vi:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "7"
+    PKG_FILE: "core/vi/vi.pkg.lua"
+    PKG_VERSION: "070224"
+
+build-linux-amd64-core-vim:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "8"
+    PKG_FILE: "core/vim/vim.pkg.lua"
+    PKG_VERSION: "9.2.1531"
+
+build-linux-amd64-extra-unrar:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "9"
+    PKG_FILE: "extra/unrar/unrar.pkg.lua"
+    PKG_VERSION: "7.3.3"
+
+build-linux-amd64-main-ant:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "10"
+    PKG_FILE: "main/ant/ant.pkg.lua"
+    PKG_VERSION: "1.10.18"
+
+build-linux-amd64-main-gnome-gvim:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "11"
+    PKG_FILE: "main/gnome/gvim/gvim.pkg.lua"
+    PKG_VERSION: "9.2.1531"
+
+build-linux-amd64-main-jdk-openjdk:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs: []
+  variables:
+    PLAN_JOB: "12"
+    PKG_FILE: "main/jdk-openjdk/jdk-openjdk.pkg.lua"
+    PKG_VERSION: "25.0.5.1"
+
+build-linux-amd64-main-neovim:
+  extends: .planned-build
+  tags: [saas-linux-small-amd64]
+  timeout: 120m
+  needs: []
+  variables:
+    PLAN_JOB: "13"
+    PKG_FILE: "main/neovim/neovim.pkg.lua"
+    PKG_VERSION: "0.13.0"
