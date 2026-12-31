@@ -3,16 +3,16 @@
   "origin": "zoidberg",
   "platform": "linux-amd64",
   "generator": "appstreamcli 1.2.3",
-  "components": 241,
+  "components": 242,
   "catalog": {
-    "url": "https://gitlab.com/api/v4/projects/71125308/packages/generic/zoi-appstream/3c644e73487d38eb/zoidberg-3c644e73487d38eb.xml.gz",
-    "sha512": "3c644e73487d38ebc7ede37c4b0dda93cc338af5ef6531b9b35b8471d7d5cd4376eec4249a2a11c59f828ddc498d8a1b870ce13f0a9189fde5c41d3e9ff4a9b9",
-    "size": 1923204
+    "url": "https://gitlab.com/api/v4/projects/71125308/packages/generic/zoi-appstream/d7d4f9de446145e7/zoidberg-d7d4f9de446145e7.xml.gz",
+    "sha512": "d7d4f9de446145e77e653694c7cae081b5b71272da74ba0e394932d19bdf4119463c0e1e1b6d6453aa187d9a73b6a0a919313e49bec9b542af0e529192ae6aac",
+    "size": 1923785
   },
   "icons": {
-    "url": "https://gitlab.com/api/v4/projects/71125308/packages/generic/zoi-appstream/d16cd4b1cda9cba7/zoidberg-icons-d16cd4b1cda9cba7.tar.gz",
-    "sha512": "d16cd4b1cda9cba7bd78cfe1faf20553e63856c3a20e6b223ad79fd4af869407f2ebdaba1f8e86c9280d717f7f6d364ed7ad972a3619731864390027bed7cd6c",
-    "size": 5048579
+    "url": "https://gitlab.com/api/v4/projects/71125308/packages/generic/zoi-appstream/a6d885ad75c1f37e/zoidberg-icons-a6d885ad75c1f37e.tar.gz",
+    "sha512": "a6d885ad75c1f37e43234ff94ed85d19a2568ff15f57210f02dc53d068a4af8fd86e782645c3d896fb2d9964ce6b9e2cc5e02c23e9076e2994d08a60e5afc7b8",
+    "size": 5072180
   },
   "units": {
     "core/ethtool": "5b5476447bdedf8fdd56f4838e212ddfc6a3bd67bb110208d775776b40e40eca58820307264cf5cc80f42c14b0f14c11c5c5badd47eda1da24f1526299941d27+5305a83c98a37b75",
@@ -132,6 +132,7 @@
     "main/gnome/xdg-user-dirs-gtk": "6654e01853b553b81bb24b32a04dd4e7697ee50be4cd7198c36e248cb03c723e51a139c4a3d5d685a1b1738038b43d7104158c141ea950bc6beda4637bd37fc7+79da7386148c3875",
     "main/gnome/yelp:main": "606aa1b565acd3bcca9a31e4e6df6351862c0812f129e4f1dc52b9bdb51af38f48576a66ec14b70dcac87cf177dfa5995b559b50e5d2a8b9e16e25346a0477a3+6f824c9fef5a7c9f",
     "main/gnome/zenity": "018549e85e49d10d4463e6fd7227fc05f2612a1819e4801777646c90bc66a3004b5f9be597fa2c9c8849178f1d1deb2ea5e58e1e44e0aafa450f4e741415f89c+26a8bb409ba1d332",
+    "main/godot:main": "e7e4e39f5ff4a5ad6814310a4f6cadee42478adc240c69c3781b09cb9bfcbcb6e1209e69cdd618ad51be2fba2f23936bd921a73de48b1329ae9145bbd37f8630+7a4b2bd73bb686db",
     "main/hplip:gui": "52704808a3791745c7301015ab02abeef5ccdf1b44e1aae9f9ac38e4e8d847b657573a8ceb9c8cd75f193e4a15c888fdf1acc0f45476d3a64350bc466ca1acdf+77f2d68e95e7a106",
     "main/htop": "95a9e3985496b3e9bcdd4bf6fd4681658158bfafd50def1c01d5a9a782f74ce85714f8348ace7747b7288ffd69ef6b340ae8f30e7053adf5efda5ef4857b9a6b+c803d80c817640cd",
     "main/ibus/anthy:main": "252baf5abc68df908fab5de59d297eceeb8b77a55e1917c25d464b1da6f3376a159468ac430e1c6759364239d077468b06429fd4a2bb2450d000ad3f2c7d6e00+b2e8b0e5c064a717",
