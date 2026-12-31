@@ -1,31 +1,51 @@
 {
-"base": "ee736411396ccddde90fd5dd8842586cb1e15be8",
+"base": "f5415fa6b14a5260618988968ded0844abae57b2",
 "build": [
-0
+0,
+1
 ],
 "fixes": [],
 "jobs": [
 {
-"commit": "968b7c0d9b8f08d3779a6a99d87ce48b99bc7fa1",
-"full": "4.8-1",
-"kind": "make",
+"commit": "ac5a46478c697235a0938cf01d7e1acb027082e2",
+"full": "151.3.24-2",
+"kind": "rust",
 "measured": false,
-"minutes": 25.9,
+"minutes": 150.9,
 "n": 0,
-"name": "build-linux-amd64-main-godot",
-"recipe": "main/godot/godot.pkg.lua",
-"ref": "main/godot",
+"name": "build-linux-amd64-main-cef",
+"recipe": "main/cef/cef.pkg.lua",
+"ref": "main/cef",
 "size": "2xlarge",
 "stage": 1,
 "timeout": 180,
-"version": "4.8",
-"was": "main/godot/godot.pkg.lua"
+"version": "151.3.24",
+"was": "main/cef/cef.pkg.lua"
+},
+{
+"commit": "1ffa05152b66acefb9eb930e8c7595c853f496a8",
+"full": "33.0.3-1",
+"kind": "kde",
+"measured": false,
+"minutes": 25.9,
+"n": 1,
+"name": "build-linux-amd64-main-obs-studio",
+"recipe": "main/obs-studio/obs-studio.pkg.lua",
+"ref": "main/obs-studio",
+"size": "2xlarge",
+"stage": 2,
+"timeout": 180,
+"version": "33.0.3",
+"was": "main/obs-studio/obs-studio.pkg.lua"
 }
 ],
 "needs": [
-[]
+[],
+[
+0
+]
 ],
 "skipped": [],
-"staged": "ee736411396ccddde90fd5dd8842586cb1e15be8",
+"staged": "f5415fa6b14a5260618988968ded0844abae57b2",
 "trial": false
 }

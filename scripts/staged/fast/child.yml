@@ -13,12 +13,23 @@
     ZOI_BUILD_PLATFORM: linux-amd64
     PKG_VERSION_OVERRIDE: ""
 
-build-linux-amd64-main-godot:
+build-linux-amd64-main-cef:
   extends: .planned-build
   tags: [saas-linux-2xlarge-amd64]
   timeout: 180m
   needs: []
   variables:
     PLAN_JOB: "0"
-    PKG_FILE: "main/godot/godot.pkg.lua"
-    PKG_VERSION: "4.8"
+    PKG_FILE: "main/cef/cef.pkg.lua"
+    PKG_VERSION: "151.3.24"
+
+build-linux-amd64-main-obs-studio:
+  extends: .planned-build
+  tags: [saas-linux-2xlarge-amd64]
+  timeout: 180m
+  needs:
+    - {job: build-linux-amd64-main-cef, artifacts: false}
+  variables:
+    PLAN_JOB: "1"
+    PKG_FILE: "main/obs-studio/obs-studio.pkg.lua"
+    PKG_VERSION: "33.0.3"
