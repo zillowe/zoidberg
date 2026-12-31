@@ -505,7 +505,7 @@
       }
     },
     "@core/base": {
-      "version": "2026.11-10",
+      "version": "2026.11-11",
       "subs": {
         "dev": [],
         "docs": [],
@@ -28935,7 +28935,7 @@
       }
     },
     "@core/parlex": {
-      "version": "2026.11-12",
+      "version": "2026.11-13",
       "subs": {
         "fastfetch": [],
         "main": []
@@ -41712,7 +41712,7 @@
       }
     },
     "@core/zoi": {
-      "version": "1.43.0-1",
+      "version": "1.44.0-1",
       "subs": {
         "distro-check": [
           "distro-check.1"

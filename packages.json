@@ -1813,7 +1813,7 @@
       "repo_type": "official",
       "version": "2026.11",
       "epoch": 0,
-      "revision": "10",
+      "revision": "11",
       "description": "Minimal userland for Parlex Linux and isolated (--pure) build roots",
       "scope": "system",
       "scopes": [
@@ -1846,7 +1846,10 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Zillowe Foundation"
+      "author": "Zillowe Foundation",
+      "sub_protected": {
+        "main": true
+      }
     },
     "@core/bash": {
       "repo": "core",
@@ -32302,7 +32305,7 @@
       "repo_type": "official",
       "version": "2026.11",
       "epoch": 0,
-      "revision": "12",
+      "revision": "13",
       "description": "Package set for a bootable Parlex Linux installation",
       "scope": "system",
       "scopes": [
@@ -32335,7 +32338,10 @@
         "source"
       ],
       "maintainer": "Zillowe Foundation",
-      "author": "Zillowe Foundation"
+      "author": "Zillowe Foundation",
+      "sub_protected": {
+        "main": true
+      }
     },
     "@core/parlex/installer": {
       "repo": "core/parlex",
