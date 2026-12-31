@@ -171,7 +171,7 @@
   {
     "name": "asciidoc",
     "version": "10.2.1",
-    "full_version": "10.2.1-5",
+    "full_version": "10.2.1-6",
     "path": "core/asciidoc",
     "summary": "Text document format for short documents, articles, books and UNIX man pages",
     "website": "https://asciidoc.org/",
@@ -184,7 +184,7 @@
   {
     "name": "asciidoctor",
     "version": "2.0.26",
-    "full_version": "2.0.26-3",
+    "full_version": "2.0.26-4",
     "path": "core/asciidoctor",
     "summary": "An implementation of AsciiDoc in Ruby",
     "website": "https://asciidoctor.org",
@@ -1757,7 +1757,7 @@
   {
     "name": "glib2",
     "version": "2.90.2",
-    "full_version": "2.90.2-8",
+    "full_version": "2.90.2-9",
     "path": "core/glib2",
     "summary": "Low level core library",
     "website": "https://gitlab.gnome.org/GNOME/glib",
@@ -1861,7 +1861,7 @@
   {
     "name": "go",
     "version": "1.27.5",
-    "full_version": "1.27.5-2",
+    "full_version": "1.27.5-3",
     "path": "core/go",
     "summary": "Core compiler tools for the Go programming language",
     "website": "https://go.dev/",
@@ -2319,7 +2319,7 @@
   {
     "name": "jack2",
     "version": "1.9.22",
-    "full_version": "1.9.22-3",
+    "full_version": "1.9.22-4",
     "path": "core/jack2",
     "summary": "JACK low-latency audio server and client libraries",
     "website": "https://jackaudio.org/",
@@ -9373,7 +9373,7 @@
   {
     "name": "selinux-policy",
     "version": "45.34",
-    "full_version": "45.34-5",
+    "full_version": "45.34-6",
     "path": "core/selinux-policy",
     "summary": "SELinux policy (targeted)",
     "website": "https://github.com/fedora-selinux/selinux-policy",
@@ -9685,7 +9685,7 @@
   {
     "name": "systemd",
     "version": "262.2",
-    "full_version": "262.2-6",
+    "full_version": "262.2-7",
     "path": "core/systemd",
     "summary": "System and service manager for Linux",
     "website": "https://systemd.io",
@@ -10193,7 +10193,7 @@
   {
     "name": "vi",
     "version": "070224",
-    "full_version": "1_070224-2",
+    "full_version": "1_070224-3",
     "path": "core/vi",
     "summary": "The original ex/vi text editor",
     "website": "https://ex-vi.sourceforge.net/",
@@ -10219,7 +10219,7 @@
   {
     "name": "vim",
     "version": "9.2.1531",
-    "full_version": "9.2.1531-2",
+    "full_version": "9.2.1531-4",
     "path": "core/vim",
     "summary": "Vi Improved, a highly configurable, improved version of the vi text editor",
     "website": "https://www.vim.org",
@@ -11826,7 +11826,7 @@
   {
     "name": "unrar",
     "version": "7.3.3",
-    "full_version": "7.3.3-1",
+    "full_version": "7.3.3-2",
     "path": "extra/unrar",
     "summary": "The RAR uncompression program and library",
     "website": "https://www.rarlab.com/rar_add.htm",
@@ -12074,7 +12074,7 @@
   {
     "name": "ant",
     "version": "1.10.18",
-    "full_version": "1.10.18-1",
+    "full_version": "1.10.18-2",
     "path": "main/ant",
     "summary": "Java based build tool",
     "website": "https://ant.apache.org/",
@@ -15948,7 +15948,7 @@
   {
     "name": "gvim",
     "version": "9.2.1531",
-    "full_version": "9.2.1531-1",
+    "full_version": "9.2.1531-3",
     "path": "main/gnome/gvim",
     "summary": "Vi Improved, a highly configurable, improved version of the vi text editor (with advanced features, such as a GUI)",
     "website": "https://www.vim.org",
@@ -17605,7 +17605,7 @@
   {
     "name": "jdk-openjdk",
     "version": "25.0.5.1",
-    "full_version": "25.0.5.1-3",
+    "full_version": "25.0.5.1-4",
     "path": "main/jdk-openjdk",
     "summary": "OpenJDK Java 25 development kit and runtime",
     "website": "https://openjdk.org/",
@@ -25437,7 +25437,7 @@
   {
     "name": "neovim",
     "version": "0.13.0",
-    "full_version": "0.13.0-1",
+    "full_version": "0.13.0-3",
     "path": "main/neovim",
     "summary": "Fork of Vim aiming to improve user experience, plugins, and GUIs",
     "website": "https://neovim.io",

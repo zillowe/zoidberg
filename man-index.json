@@ -241,9 +241,9 @@
       }
     },
     "@core/asciidoc": {
-      "version": "10.2.1-5",
+      "version": "10.2.1-6",
       "subs": {
-        "doc": [],
+        "docs": [],
         "main": [
           "a2x.1",
           "asciidoc.1",
@@ -252,9 +252,9 @@
       }
     },
     "@core/asciidoctor": {
-      "version": "2.0.26-3",
+      "version": "2.0.26-4",
       "subs": {
-        "doc": [],
+        "docs": [],
         "main": [
           "asciidoctor.1"
         ]
@@ -6717,11 +6717,11 @@
       }
     },
     "@core/jack2": {
-      "version": "1.9.22-3",
+      "version": "1.9.22-4",
       "subs": {
         "dbus": [],
         "dev": [],
-        "doc": [],
+        "docs": [],
         "main": [
           "jackd.1"
         ]
@@ -33439,9 +33439,9 @@
       }
     },
     "@core/selinux-policy": {
-      "version": "45.34-5",
+      "version": "45.34-6",
       "subs": {
-        "devel": [],
+        "dev": [],
         "main": []
       }
     },
@@ -33733,7 +33733,7 @@
       }
     },
     "@core/systemd": {
-      "version": "262.2-6",
+      "version": "262.2-7",
       "subs": {
         "libs": [
           "SD_ALERT.3",
@@ -34752,6 +34752,8 @@
           "systemd-boot-clear-sysfail.service.8",
           "systemd-boot-random-seed.service.8",
           "systemd-boot.7",
+          "systemd-bsod.8",
+          "systemd-bsod.service.8",
           "systemd-cat.1",
           "systemd-cgls.1",
           "systemd-cgtop.1",
@@ -34854,6 +34856,7 @@
           "systemd-machined.service.8",
           "systemd-makefs.8",
           "systemd-makefs@.service.8",
+          "systemd-measure.1",
           "systemd-mkswap@.service.8",
           "systemd-modules-load.8",
           "systemd-modules-load.service.8",
@@ -34878,6 +34881,27 @@
           "systemd-oomd.8",
           "systemd-oomd.service.8",
           "systemd-path.1",
+          "systemd-pcrextend.8",
+          "systemd-pcrfs-root.service.8",
+          "systemd-pcrfs@.service.8",
+          "systemd-pcrlock-file-system.service.8",
+          "systemd-pcrlock-firmware-code.service.8",
+          "systemd-pcrlock-firmware-config.service.8",
+          "systemd-pcrlock-machine-id.service.8",
+          "systemd-pcrlock-make-policy.service.8",
+          "systemd-pcrlock-secureboot-authority.service.8",
+          "systemd-pcrlock-secureboot-policy.service.8",
+          "systemd-pcrlock.8",
+          "systemd-pcrlogin@.service.8",
+          "systemd-pcrmachine.service.8",
+          "systemd-pcrnvdone.service.8",
+          "systemd-pcrosseparator.service.8",
+          "systemd-pcrphase-factory-reset.service.8",
+          "systemd-pcrphase-initrd.service.8",
+          "systemd-pcrphase-storage-target-mode.service.8",
+          "systemd-pcrphase-sysinit.service.8",
+          "systemd-pcrphase.service.8",
+          "systemd-pcrproduct.service.8",
           "systemd-portabled.8",
           "systemd-portabled.service.8",
           "systemd-poweroff.service.8",
@@ -34900,6 +34924,9 @@
           "systemd-report-sign-plain.8",
           "systemd-report-sign-plain.socket.8",
           "systemd-report-sign-plain@.service.8",
+          "systemd-report-sign-tpm2.8",
+          "systemd-report-sign-tpm2.socket.8",
+          "systemd-report-sign-tpm2@.service.8",
           "systemd-report-sign-tsm.8",
           "systemd-report-sign-tsm.socket.8",
           "systemd-report-sign-tsm@.service.8",
@@ -34972,6 +34999,8 @@
           "systemd-tpm2-setup-early.service.8",
           "systemd-tpm2-setup.8",
           "systemd-tpm2-setup.service.8",
+          "systemd-tpm2-swtpm.8",
+          "systemd-tpm2-swtpm.service.8",
           "systemd-tty-ask-password-agent.1",
           "systemd-udev-settle.service.8",
           "systemd-udevd-kernel.socket.8",
@@ -37158,7 +37187,7 @@
       }
     },
     "@core/vi": {
-      "version": "1_070224-2",
+      "version": "1_070224-3",
       "subs": {
         "": [
           "edit.1",
@@ -42034,10 +42063,10 @@
       }
     },
     "@extra/unrar": {
-      "version": "7.3.3-1",
+      "version": "7.3.3-2",
       "subs": {
         "dev": [],
-        "lib": [],
+        "libs": [],
         "main": []
       }
     },
@@ -42339,9 +42368,9 @@
       }
     },
     "@main/ant": {
-      "version": "1.10.18-1",
+      "version": "1.10.18-2",
       "subs": {
-        "doc": [],
+        "docs": [],
         "main": []
       }
     },
@@ -46539,7 +46568,7 @@
       }
     },
     "@main/gnome/gvim": {
-      "version": "9.2.1531-1",
+      "version": "9.2.1531-3",
       "subs": {
         "": [
           "eview.1",
@@ -47773,9 +47802,9 @@
       }
     },
     "@main/jdk-openjdk": {
-      "version": "25.0.5.1-3",
+      "version": "25.0.5.1-4",
       "subs": {
-        "doc": [],
+        "docs": [],
         "jdk": [
           "jar-openjdk25.1",
           "jarsigner-openjdk25.1",
@@ -53983,7 +54012,7 @@
       }
     },
     "@main/neovim": {
-      "version": "0.13.0-1",
+      "version": "0.13.0-3",
       "subs": {
         "": [
           "nvim.1"
