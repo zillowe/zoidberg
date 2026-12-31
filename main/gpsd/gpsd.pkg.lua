@@ -252,6 +252,7 @@ function test(args)
 			sp="$(python -c "import sysconfig; print(sysconfig.get_path('platlib'))")"
 			PYTHONPATH="$ROOT$sp" python -c 'import gps; print(gps.__version__)' | grep -F "$VER"
 			test -f "$ROOT/usr/lib/systemd/system/gpsd.socket"
+			grep -qE "^ExecStart=/usr/s?bin/gpsd" "$ROOT/usr/lib/systemd/system/gpsd.service"
 			test -f "$ROOT/usr/lib/udev/rules.d/25-gpsd-usb.rules"
 			test -f "$ROOT/etc/default/gpsd"
 			ls "$ROOT"/usr/share/man/man8/gpsd.8* >/dev/null
