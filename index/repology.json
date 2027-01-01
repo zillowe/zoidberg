@@ -9685,7 +9685,7 @@
   {
     "name": "systemd",
     "version": "262.2",
-    "full_version": "262.2-7",
+    "full_version": "262.2-8",
     "path": "core/systemd",
     "summary": "System and service manager for Linux",
     "website": "https://systemd.io",
