@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "9.3"
-local sha512 = "b4a03717da6a3b9762eba83c6357a8d37adbc5ade14bd0241cb3157718f0d15f8743ad0d8f57041ddc3d6a8b21a1dff7457c64f5a7f77582c01533057e14d20b"
+local version = ZOI.VERSION or "9.4"
+local sha512 = "c237a76f6c905a6798cecbae226ec6afb926f68a50955674fa87f42e085a29dcf0e7450d50be71c568cd5d0f5d3c620d43ac7e718e937522e9de7a6edb500522"
 -- Release signing key (Benno Schulenberg), as listed by Arch Linux.
 local signing_key = "168E6F4297BFD7A79AFD4496514BBE2EB8E1961F"
 -- Releases live under a directory named after the major version (v9).
@@ -9,7 +9,7 @@ metadata({
 	name = "nano",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Pico editor clone with enhancements",
 	website = "https://www.nano-editor.org",

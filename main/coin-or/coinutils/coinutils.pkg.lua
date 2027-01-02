@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "2.11.13"
+local version = ZOI.VERSION or "2.11.14"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- (sha512). Arch Linux builds the same tag from git; upstream publishes
 -- no signature.
 local sha512 =
-	"4f31a22bb70c51d2a607dd685b9e804a5718d1ab67993dff86da25f4f6fe2e4173810522252703a439a0e1e7828b8ad42c5ca5ef97030d1760453f8f3155b7f5"
+	"f90a672d94ed07aaa2ed9f7d2dfa1c05885f99eaed75da2722e3bebb16223c0c221e7b5c1d95a3dc3e79e57a04217040d62f86270c3bff5093c4d15adee049d6"
 
 -- The utilities every COIN-OR solver builds on (sparse matrices, MPS
 -- and LP file readers, presolve), as Arch Linux builds it: the reference
@@ -22,7 +22,7 @@ metadata({
 	name = "coinutils",
 	repo = "main/coin-or",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "COIN-OR collection of utility classes (sparse matrices, MPS/LP readers)",
 	website = "https://github.com/coin-or/CoinUtils",

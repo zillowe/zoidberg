@@ -2,6 +2,10 @@
 
 account    include    system-login
 
+# systemd runs this stack only to set the credentials (pam_setcred), which
+# pam_rootok always does; it signs in nobody but root.
+auth       required   pam_rootok.so
+
 -session   required   pam_selinux.so       close
 -session   required   pam_selinux.so       nottys open
 session    required   pam_loginuid.so

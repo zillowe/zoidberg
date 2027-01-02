@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "4.20.5"
-local sha512 = "306b4c8265aac48f7168c75fd8087159b7fd012621c8bc149c6bf11f66ad2da875ec06c8edd4bdd28e127ad8398773117737b1afe53f00b7c36a8dff0c2ed2d7"
+local version = ZOI.VERSION or "4.21.1"
+local sha512 = "7185c6e9a2c3b047b0d213522a42e0cb74c14821b36940e730083844b1261280fbade3aad5df7dbf1b612cf326974a3d768dee2a947cc394a97d5a594d387ad5"
 -- Release signing key (Alejandro Colomar; signed by subkey
 -- 4BB26DF6EF466E6956003022EB89995CC290C2A9), matches Arch's validpgpkeys.
 local signing_key = "A9348594CE31283A826FBDD8D57633D441E25BB5"
@@ -8,7 +8,7 @@ metadata({
 	name = "shadow",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Password and account management tool suite with support for shadow files and PAM",
 	website = "https://github.com/shadow-maint/shadow",
@@ -53,7 +53,7 @@ metadata({
 	-- On other systems the host's own package stands in for this
 	-- one (scripts/gen-compat.py, from the published file lists).
 	compat = {
-		libs = { "libsubid.so.6" },
+		libs = { "libsubid.so.7" },
 		hints = { dnf = "shadow-utils-subid", pacman = "shadow" },
 	},
 	backup = {
@@ -243,7 +243,7 @@ function test()
 		test -x "$ROOT/usr/bin/newuidmap"
 		test -x "$ROOT/usr/bin/newgidmap"
 		test -f "$ROOT/usr/include/shadow/subid.h"
-		test -e "$ROOT/usr/lib/libsubid.so.6"
+		test -e "$ROOT/usr/lib/libsubid.so.7"
 		for t in chfn chsh login newgrp nologin; do
 			test ! -e "$ROOT/usr/bin/$t"
 		done

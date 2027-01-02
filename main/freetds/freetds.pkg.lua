@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.6.5"
+local version = ZOI.VERSION or "1.6.7"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- Upstream's release tarball; the hash is Arch Linux's PKGBUILD's
 -- (SHA256: no SHA512 is published for this release). Upstream signs
 -- nothing (it publishes MD5 sums only).
-local sha256 = "503b357ccc3fd7ed1531c0b658f92d248e54906098eeab6f3f231adab1c232d5"
+local sha256 = "10a76d073545dba7d9e665d3f78080ae43e317d6034a1717549c9bf10a623e42"
 
 -- As Arch Linux builds it: the TDS protocol libraries (db-lib with
 -- Microsoft's db-lib API, ct-lib), the ODBC driver (for unixODBC), the
