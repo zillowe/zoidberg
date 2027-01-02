@@ -1,12 +1,12 @@
-local version = ZOI.VERSION or "1.5.0"
+local version = ZOI.VERSION or "1.6.1"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the v1.5.0 tag, as Arch Linux builds it; the hash
+-- GitHub's archive of the release tag, as Arch Linux builds it; the hash
 -- matches Arch Linux's PKGBUILD (sha512). Upstream does not sign it.
 local sha512 =
-	"d3072f590212d40010fa7946e000ac9fe927c9058fcda518c14275c7a217207db644d44a124398873d3875bb5f1f8e52dbeccfbc4b4c003e8e35fd83486fc343"
+	"8d5b1996bcd454ee4bb71da432eb6fdabe4c63e4542e6852cef25dca4d692865cfa1186e79ec9d13b87b4d910a6332fa8639df10b5f8eda1b5394f53e427f645"
 
 -- Cap'n Proto, the serialization and RPC system (sequoia-sq's key store
 -- talks to its server over it; its build compiles the schemas with capnp),
@@ -95,7 +95,6 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
 					"zoi:@core/openssl",
-					"zoi:@core/patch",
 					"zoi:@core/zlib",
 				},
 			},
@@ -122,14 +121,6 @@ dependencies({
 })
 
 local src = "capnproto-" .. version
-
-function prepare()
-	once.run("prepared", function()
-		-- Upstream's new test certificates: OpenSSL 4.1 no longer takes the
-		-- host name from the subject.
-		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-tls-test-subjectAltName.patch"]], { SRC = src })
-	end)
-end
 
 function build()
 	once.run("built", function()

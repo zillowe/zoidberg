@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "0.2.130"
+local version = ZOI.VERSION or "0.2.132"
 -- Upstream publishes no signature (Arch Linux builds GitHub's archive of
 -- the tag with a Cargo.lock it keeps beside its PKGBUILD). The source is
 -- the crates.io crate of the command line tool (wasm-bindgen-cli, with its
 -- Cargo.lock and license files); the hash is crates.io's own published
 -- checksum (sha256, the "cksum" of the crates.io index).
-local sha256 = "c37f6904387d19a319525c74af274c73912f3871c35555aa49f3ea64ebb2fc7a"
+local sha256 = "75da47e7b32e4886c53c0eb1e468e7d7b268590e0d96c8a9c3a714e0618156c9"
 
 -- The command line half of wasm-bindgen: it reads a WebAssembly module
 -- that Rust's #[wasm_bindgen] attributes produced and writes the

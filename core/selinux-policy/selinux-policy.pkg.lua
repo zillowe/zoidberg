@@ -23,7 +23,7 @@ metadata({
 	name = "selinux-policy",
 	repo = "core",
 	version = version,
-	revision = "7",
+	revision = "8",
 	description = "SELinux policy (targeted)",
 	website = "https://github.com/fedora-selinux/selinux-policy",
 	git = "https://github.com/fedora-selinux/selinux-policy",
@@ -174,12 +174,18 @@ function prepare()
 		-- Both from Fedora's selinux-policy, after 45.34 (commits
 		-- 20218f34d3b7 and 53050a06b326): drop them with a version that has
 		-- them.
+		-- systemd-networkd and networkctl are one program, /usr/bin/networkctl,
+		-- and the service starts it through a link, so it is that file whose
+		-- label puts networkd into its domain. Fedora's pull request
+		-- https://github.com/fedora-selinux/selinux-policy/pull/3608: drop it
+		-- with a version that has it.
 		sh.run(
 			[[
 			cp "$CONTAINER"/container.te "$CONTAINER"/container.if "$CONTAINER"/container.fc "$SRC/policy/modules/contrib/"
 			cd "$SRC"
 			patch -Np1 -i "$PKGLUADIR/patches/0001-confine-systemd-bless-boot.patch"
 			patch -Np1 -i "$PKGLUADIR/patches/0002-allow-systemd-bless-boot-to-rename-boot_t-files.patch"
+			patch -Np1 -i "$PKGLUADIR/patches/0003-label-networkctl-as-systemd-networkd.patch"
 		]],
 			env
 		)
@@ -291,6 +297,8 @@ function test(args)
 		label /usr/lib/libc.so.6 lib_t
 		label /usr/lib/systemd/systemd init_exec_t
 		label /usr/lib/systemd/systemd-bless-boot systemd_bless_boot_exec_t
+		# systemd-networkd is a link to it.
+		label /usr/bin/networkctl systemd_networkd_exec_t
 		# Where Parlex Linux has them.
 		label /usr/lib/ssh/sshd-session sshd_session_exec_t
 		label /usr/lib/polkit-1/polkitd policykit_exec_t

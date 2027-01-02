@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "4.0.0"
+local version = ZOI.VERSION or "4.0.2"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 local sha256 =
-	"5c7790b5e86f4cc3d128558cdf061576758b3c1478bbef597f3742a334026400"
+	"28b6621a5a800254044088fdfd6ab80daddf5c6b90103064b9b04a21ec08d67f"
 -- PyPI sdists are not PGP-signed. The sha256 is the one PyPI publishes for
 -- the sdist. (Arch Linux builds the git tag.)
 

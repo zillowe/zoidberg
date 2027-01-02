@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "0.8.2"
+local version = ZOI.VERSION or "0.8.4"
 local meson = REQUIRE("meson")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the v0.8.2 tag; the hash matches Arch Linux's
 -- PKGBUILD and Alpine Linux's APKBUILD (sha512). Upstream does not sign it.
 local sha512 =
-	"4e42d7140c0afae507773527c6c0c07e6f0cdad59a1d42ebcf4bd223fc9f71e91a2e3db7746aca3c0c5ad2a13333c2322ce1e384c7d699ddfe33bed6f107aec5"
+	"8e2021cc33058e086523799230d0cd6d51d48d08c89c972d51d8726cda0d916c8dca2581ca6e8a9219925197c797b55a3419099f06368816178848604fb030ae"
 
 -- SIMDe, portable implementations of SIMD intrinsics (SSE, AVX, NEON, ...)
 -- in headers (kitty builds its SIMD code on them, so it also builds on
