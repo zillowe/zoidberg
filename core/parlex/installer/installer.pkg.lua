@@ -4,7 +4,7 @@ local version = ZOI.VERSION or "2026.12"
 -- ones of Parlex Linux: files/distro.yaml, with the base packages, the
 -- profiles, the groups of applications, the privacy and security options, the
 -- boot screens, the drivers and the default answers, and files/screenshots,
--- the pictures of the desktops it names (CREDITS.md there says whose). The
+-- the pictures of the profiles it names (CREDITS.md there says whose). The
 -- installers are the same for every ZoiOS distribution and read it when they
 -- start, so a change to it needs neither a release nor a build of Zoi: raise
 -- the revision here.
@@ -16,11 +16,11 @@ metadata({
 	name = "installer",
 	repo = "core/parlex",
 	version = version,
-	revision = "3",
+	revision = "4",
 	description = "What the installers offer and install on Parlex Linux",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
-	-- The pictures: KDE's and GNOME's.
-	license = "Apache-2.0 AND CC-BY-4.0 AND CC-BY-SA-4.0",
+	-- CC-BY-SA-4.0: the pictures.
+	license = "Apache-2.0 AND CC-BY-SA-4.0",
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
@@ -105,17 +105,17 @@ function test()
 		assert(not has(p.services, "cups-browsed.service"), name .. " runs cups-browsed")
 		-- The desktops' Software Center tells of updates, but not beside this.
 		assert(has(p.services, "zoi-update-notice.timer") == not p.desktop, name .. ": update notice")
+		assert(#p.screenshots > 0, name .. " has no pictures")
+		for _, shot in ipairs(p.screenshots) do
+			assert(shot.caption ~= "", name .. ": a picture without a caption")
+			cmd([[test -s "$ROOT$IMAGE"]], { check = true, env = { IMAGE = shot.image } })
+		end
 		if p.desktop then
 			-- Its collection brings the firewall.
 			assert(has(p.packages, "@main/parlex/desktop:" .. name), name .. " lacks its desktop")
 			assert(p.network == "networkmanager", name .. ": network")
 			assert(p.bootloader == "limine" and p.boot_menu == "hidden", name .. ": boot menu")
 			assert(p.boot_screen == "plymouth" and not p.kernel_params, name .. ": boot screen")
-			assert(#p.screenshots > 0, name .. " has no pictures")
-			for _, shot in ipairs(p.screenshots) do
-				assert(shot.caption ~= "", name .. ": a picture without a caption")
-				cmd([[test -s "$ROOT$IMAGE"]], { check = true, env = { IMAGE = shot.image } })
-			end
 		else
 			assert(has(p.packages, "@main/firewalld"), name .. " lacks firewalld")
 			assert(not (p.network or p.bootloader or p.boot_menu or p.kernel_params), name .. " is no desktop")

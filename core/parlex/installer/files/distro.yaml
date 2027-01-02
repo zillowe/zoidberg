@@ -41,6 +41,10 @@ profiles:
     title: Minimal
     description: The base system only
     boot_screen: none
+    # Shown by the graphical installer, when the live system has them.
+    screenshots:
+      - image: /usr/share/zoios-installer/screenshots/minimal.webp
+        caption: The console after logging in
     packages:
       - "@main/firewalld"
       - "@main/chrony"
@@ -58,6 +62,9 @@ profiles:
     title: Server
     description: OpenSSH server running at boot, and console tools
     boot_screen: none
+    screenshots:
+      - image: /usr/share/zoios-installer/screenshots/server.webp
+        caption: htop, which shows what is running
     packages:
       # As minimal.
       - "@main/firewalld"
@@ -120,14 +127,13 @@ profiles:
     bootloader: limine
     packages:
       - "@main/parlex/desktop:plasma"
-    # Shown by the graphical installer, when the live system has them.
     screenshots:
       - image: /usr/share/zoios-installer/screenshots/plasma-desktop.webp
         caption: The Plasma desktop
       - image: /usr/share/zoios-installer/screenshots/plasma-launcher.webp
         caption: The application launcher
-      - image: /usr/share/zoios-installer/screenshots/plasma-files.webp
-        caption: Dolphin, the file manager
+      - image: /usr/share/zoios-installer/screenshots/plasma-settings.webp
+        caption: System Settings
     services:
       - plasmalogin.service
       # Plasma Setup on the first boot: language, keyboard and time zone
@@ -162,14 +168,13 @@ profiles:
     bootloader: limine
     packages:
       - "@main/parlex/desktop:gnome"
-    # Shown by the graphical installer, when the live system has them.
     screenshots:
-      - image: /usr/share/zoios-installer/screenshots/gnome-activities.webp
+      - image: /usr/share/zoios-installer/screenshots/gnome-desktop.webp
+        caption: The GNOME desktop
+      - image: /usr/share/zoios-installer/screenshots/gnome-overview.webp
         caption: The Activities overview
-      - image: /usr/share/zoios-installer/screenshots/gnome-calendar.webp
-        caption: Calendar
-      - image: /usr/share/zoios-installer/screenshots/gnome-maps.webp
-        caption: Maps
+      - image: /usr/share/zoios-installer/screenshots/gnome-settings.webp
+        caption: Settings
     services:
       # GDM runs GNOME's first-boot setup itself on a system without users.
       - gdm.service
