@@ -1,13 +1,11 @@
-local version = ZOI.VERSION or "3.2.8"
+local version = ZOI.VERSION or "3.2.9"
 local cmake = REQUIRE("cmake")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the release tag; the hash matches Alpine Linux's
--- APKBUILD (sha512). Arch Linux builds the signed git commit of 3.2.9, for
--- which no tarball hash is published; 3.2.8 is the newest release with a
--- published hash.
+-- GitHub's archive of the release tag, pinned by hash (Arch Linux builds
+-- the signed git commit).
 local sha512 =
-	"aecf9396edbdd65549603484d1841cd676b197d164ee2979ee5acaf657da4fa9ebc1a59fc8550cfa440ce27794cdc59cdf86a6521e4bda084c0600cb2c92f5cf"
+	"ed794f1a3493a6efad4a7f382bbb96621cb7575a27fc81a0b7c7ed2ca95c1fd9d61547268ae47d24aaaedc21c136e164bdb8a4c77e0cf18264160cbf9e071214"
 
 -- The Parsing Expression Grammar Template Library, version 3 (a C++17
 -- header-only parser library), as Arch Linux's pegtl3: the headers and the

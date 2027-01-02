@@ -1,12 +1,11 @@
-local version = ZOI.VERSION or "1.620.2"
+local version = ZOI.VERSION or "1.621.0"
 local meson = REQUIRE("meson")
 local sh = REQUIRE("sh")
--- GitHub's archive of the v1.620.2 tag, pinned by hash; it matches Gentoo's
--- Manifest (SHA512). Upstream publishes no signature. Arch Linux builds a
--- newer tag (1.721.2) from git, for which no tarball hash is published;
--- Mesa 26.3 needs 1.619.1 or later (Gentoo's dependency).
+-- GitHub's archive of the release tag, pinned by hash; it matches Gentoo's
+-- Manifest (sha512). Upstream publishes no signature. Arch Linux packages a
+-- preview (1.721.2); this is the stable series. Mesa 26.3 needs 1.619.1 or later (Gentoo's dependency).
 local sha512 =
-	"4ed51ee0efe65f9e27eb4ef22af934163d6fcb6d674dc56dcddc6e7b941acf1d3292332034f379179fe80e59cde94b9fceea36533d268e7df49d3656971254ef"
+	"62c5727b0826cd391d186a8c5febf10349d380f280d2634a334a140515c7ae927402dcb215be0479b83959afb2e80cffeaff502e3abaf17ff5509ce3ccd26075"
 
 -- As Arch Linux: the Direct3D 12 headers and the DirectX-Guids and
 -- d3dx12-format-properties static libraries, for @main/mesa's d3d12

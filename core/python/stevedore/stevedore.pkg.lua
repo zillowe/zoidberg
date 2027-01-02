@@ -1,10 +1,9 @@
-local version = ZOI.VERSION or "5.7.0"
+local version = ZOI.VERSION or "5.10.0"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 local sha512 =
-	"1abb448332e1a790acacc5e71fff2fcc1203ec52504ce03d103980f134b73cca41de1675873741bab6725bd8510867dff15b473dce3966bb9f3504780235dc40"
--- PyPI sdists are not PGP-signed. The hash matches Alpine Linux's APKBUILD
--- (sha512); Arch Linux is at a newer release, built from git.
+	"02f7e64098ab9d0635e1caab27b432dd769b0546a9f81be137ef35a63e8edf4a75d0afa45cdedcd460d439cdfb1efe45c90b482dac8d6bc68ab1775df33b9751"
+-- PyPI sdists are not PGP-signed. The hash matches Fedora's (sha512).
 
 -- As Arch Linux's python-stevedore (plugin loading; dogpile.cache uses it):
 -- a wheel built with setuptools and pbr (told the version, as the sdist has
