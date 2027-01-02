@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "2.62"
-local sha512 = "edb1f42a082243022cc71e36ece057bff3c8f4e2622038c54a52111260d0f3a9a5c8d89f75c8e77febd36a992aae3510dff153e0ee0bbb01036802c4119d2738"
+local version = ZOI.VERSION or "2.63"
+local sha512 = "bb5fd03a4eb15a3953a0e1c75ffb89d6a45171b7e18b806a906b257658b28ab657dc640c371d0b157038a63ff893bdaa79220e72499ad3a8263580e4e38368da"
 -- Upstream publishes no signature; this is GitHub's archive of the v<version>
 -- tag (no "r" suffix since 2.60), as Gentoo builds it. The hash matches
 -- Gentoo's Manifest.

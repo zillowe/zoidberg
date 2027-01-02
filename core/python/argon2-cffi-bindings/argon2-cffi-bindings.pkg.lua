@@ -1,17 +1,16 @@
-local version = ZOI.VERSION or "25.1.0"
+local version = ZOI.VERSION or "26.2.0"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 local sha512 =
-	"71d3b10c07061e18178c27bf6df783891d5012bac375020a830fca95daecc645d1f2b9f2ae0c1a7270e54723ea17d4ec47ea635518250076f6762334cf73e92a"
--- GitHub's archive of the 25.1.0 tag; the hash matches Alpine Linux's
--- APKBUILD (sha512). Upstream signs nothing. (Arch Linux is at 26.1.0,
--- published with a BLAKE2 sum only.)
+	"dc1dbf173d96be20dc87c3c05df6f8cb81cd94bd7c82d01cf73eb686f7ca8f64457ffe2a5f2b33703fada4018e1fbe7e7ac054ad583f93b683bb67ca6510b69c"
+-- GitHub's archive of the release's tag, pinned by hash. Upstream signs
+-- nothing.
 
 -- As Arch Linux's python-argon2-cffi-bindings: a CFFI extension built
 -- against the system's libargon2 (ARGON2_CFFI_USE_SYSTEM, as Arch and
--- Alpine Linux build it; the archive has no bundled copy) with setuptools
--- (setuptools-scm told the version) and installed with installer, and
--- upstream's tests.
+-- Alpine Linux build it; the archive has no bundled copy) with
+-- scikit-build-core (setuptools-scm told the version) and installed with
+-- installer, and upstream's tests.
 
 metadata({
 	name = "argon2-cffi-bindings",
@@ -57,18 +56,18 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"zoi:@core/cmake",
 					"zoi:@core/gcc",
 					"zoi:@core/gzip",
+					"zoi:@core/ninja",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
-					"zoi:@core/python/cffi",
 					"zoi:@core/python/installer",
-					"zoi:@core/python/setuptools",
 					"zoi:@core/python/setuptools-scm",
-					"zoi:@core/python/wheel",
 					"zoi:@core/tar",
 					"zoi:@main/argon2",
 					"zoi:@main/argon2:dev",
+					"zoi:@main/python/scikit-build-core",
 				},
 			},
 		},

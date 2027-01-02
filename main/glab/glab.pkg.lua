@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "1.140.0"
-local sha512 = "fb7000c4f5f5d9480cd05974c3aba641f9d0e4d63cdf65d27afc4c2c011bd05ded852ca6e30315b2cd0f2caf2a3a57e24de2ecbf64de0f0c54c812656f656d22"
+local version = ZOI.VERSION or "1.141.0"
+local sha512 = "2c00adda009038b58b09b81faa890f66d6fb6d58224a72fc50398838c0cb57fd6f39bf749e0ad49c35b3787a0dd69bbcd34282b03ae360ec7d83be539bff9a71"
 -- Upstream publishes no signature or source tarball. This is GitLab's
--- archive of the v1.140.0 tag, pinned by hash; its sha256 matches Arch
+-- archive of the release tag, pinned by hash; its sha256 matches Arch
 -- Linux's.
 
 metadata({

@@ -1,21 +1,18 @@
-local version = ZOI.VERSION or "1.92.0"
+local version = ZOI.VERSION or "1.93.0"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Boost's release tarball (boost_1_92_0.tar.bz2); the hash matches Gentoo's
--- Manifest (SHA512; Arch Linux pins the same file by sha256). Boost signs
--- nothing.
+-- Boost's release tarball (.tar.bz2); the hash matches Alpine Linux's
+-- APKBUILD and Gentoo's Manifest (sha512). Boost signs nothing.
 local sha512 =
-	"408d1d96996e576d74dabfa43b01c94d46c1eff7452015c4c4eb75e89b70502bb29fea0c08b54a64dd24cc14ffe50cf30f423279524f4a820e864f5da9a8331c"
+	"e0afeb3cd303506a10e9e30702e6cec5c21a819f209ff378983b868a890ece4e83ec6b0002e95203d0c1a3574df7f9b2acae86d7d84d0e0b9bbc1fd6ab6285c8"
 local tarname = "boost_" .. version:gsub("%.", "_")
 
 -- Boost as Arch Linux builds it: b2 (bootstrapped first, and installed as
 -- b2 and bjam), every compiled library shared and static, release variant
 -- with debug symbols, C++23, ICU for Boost.Locale and Boost.Regex,
 -- bzip2/zlib/xz/zstd for Boost.Iostreams, Boost.Python for the system
--- Python, and Boost.MPI with its Python module through Open MPI, with
--- Arch Linux's patch for Boost.MPI's Python bindings under GCC 16
--- (patches/, upstream boostorg/mpi#179, checked against Arch Linux's
--- sha256), and Boost.Python's NumPy extension (@main/python/numpy, which b2
+-- Python, and Boost.MPI with its Python module through Open MPI, and
+-- Boost.Python's NumPy extension (@main/python/numpy, which b2
 -- builds when it finds NumPy). Boost runs no test suite in Arch
 -- Linux's build (b2's tests take hours); test() checks the staged files
 -- and compiles a program against the staged headers.
@@ -28,7 +25,7 @@ metadata({
 	name = "boost",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "1",
 	-- Without LTO: with it the libraries no longer export the inline functions
 	-- and templates of their classes.
 	build_flags = {
@@ -143,7 +140,6 @@ dependencies({
 					"zoi:@core/icu",
 					"zoi:@core/openmpi",
 					"zoi:@core/openmpi:dev",
-					"zoi:@core/patch",
 					"zoi:@core/patchelf",
 					"zoi:@core/python",
 					"zoi:@core/xz",
@@ -192,14 +188,6 @@ local fake_env = [[
 fake="$PWD/fakeinstall"
 pyver="$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
 ]]
-
-function prepare()
-	once.run("prepared", function()
-		sh.run([[patch -Np1 -d "$SRC/libs/mpi" -i "$PKGLUADIR/patches/boost_1_92_0_python_mpi_gcc_16.patch"]], {
-			SRC = tarname,
-		})
-	end)
-end
 
 function build()
 	once.run("built", function()

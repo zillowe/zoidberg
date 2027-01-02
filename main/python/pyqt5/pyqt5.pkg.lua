@@ -1,10 +1,9 @@
-local version = ZOI.VERSION or "5.15.11"
+local version = ZOI.VERSION or "5.15.13"
 local sh = REQUIRE("sh")
--- The PyPI source distribution; the hash matches Alpine Linux's APKBUILD
--- (sha512) and Arch Linux's PKGBUILD (sha256). Upstream does not sign
--- releases.
+-- The PyPI source distribution; the file matches the sha256 PyPI
+-- publishes. Upstream does not sign releases.
 local sha512 =
-	"e52ca215f65dbb035deff042112e26be38b77405a45caebdae3e626ffe6487c88c97c54bfa33cc83d96537daa82b67b7a1c621696538e154e5996714fc063a92"
+	"240701334b3affc2415798d3ab748936ab81e95a1525183e5ab724238912fef714bef1779aa052a7ea5456291669c3946605a370feed4f61b0506880d614673d"
 
 -- PyQt5, the Python bindings for Qt 5 (hplip's GUI), as Arch Linux builds
 -- its python-pyqt5 (sip-build with PyQt-builder, the PEP 484 stubs, the
@@ -60,7 +59,7 @@ metadata({
 	tags = { "python", "qt", "qt5", "bindings", "gui" },
 	sources = {
 		{
-			url = "https://files.pythonhosted.org/packages/source/P/PyQt5/PyQt5-" .. version .. ".tar.gz",
+			url = "https://files.pythonhosted.org/packages/source/p/pyqt5/pyqt5-" .. version .. ".tar.gz",
 			sha512 = sha512,
 		},
 	},
@@ -110,7 +109,7 @@ dependencies({
 	},
 })
 
-local src = "PyQt5-" .. version
+local src = "pyqt5-" .. version
 
 function build()
 	-- Arch Linux's sip-build options; make builds the generated modules.
