@@ -1,14 +1,13 @@
-local version = ZOI.VERSION or "4.0.8"
+local version = ZOI.VERSION or "4.0.9"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball (a GitHub release asset); the hash matches
--- Gentoo's Manifest (sha512). Arch Linux builds the 4.0.9 git tag, for which
--- no distribution publishes a tarball hash yet. Upstream publishes no
+-- Gentoo's Manifest and Fedora's sources file (sha512). Upstream publishes no
 -- signature.
 local sha512 =
-	"ae28ffb118b08aea0f732ecdcc0d3dd8ba1a7391214ba56163d2495ed49ce0890d3238639e25cf0fb563af496402f4322c1126be0587e5030c834b36f2285565"
+	"0687241524693455e8e3bc98ca382b2149c484723c17236e649d5671169ba58379ee9f03995877265c010fafa3e038a83694ef6d48c9dc458f4aa78956df29d5"
 
 -- The iCalendar (RFC 5545) library, as Arch Linux builds it (with ICU, the
 -- C++ bindings and libical-glib, the system's time zone data, no Berkeley
@@ -23,7 +22,7 @@ metadata({
 	name = "libical",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Reference implementation of the iCalendar data type and serialization format",
 	website = "https://libical.github.io/libical/",

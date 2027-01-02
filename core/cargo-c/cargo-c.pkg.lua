@@ -1,12 +1,12 @@
-local version = ZOI.VERSION or "0.10.28"
+local version = ZOI.VERSION or "0.10.29"
 -- Upstream publishes no signature. The source is GitHub's archive of the
 -- tag and the Cargo.lock attached to the release (the archive has none), as
--- Arch Linux and Alpine Linux use them; the hashes match Alpine Linux's
--- APKBUILD (sha512).
+-- Arch Linux and Alpine Linux use them; they are the files Arch Linux pins
+-- (by sha256).
 local sha512 =
-	"aa584e1cae3bf375747c594574b9504e863499fa04a510658b15aa8340308a6cc7d430796f940fa2dd784ad1d485f8313e689cd26593fe332febbeae38c60119"
+	"9146fb58e245436c558bc52b07612fdcc7b0cad9e1727f9e31103cf53c8b732505249a9998a3e3ec903bab4a5acdcc55ccd699be4d336fd4c2262a24304276dd"
 local lock_sha512 =
-	"7a9155ea936edff2f6b1d88910704ac476413d04baf220dc8e5f864d3eb2ddc34e7564f21919c61f8b7c4d574792e55bf8ed94effea38da45cc70421765b6d46"
+	"b6dc1b94a49b34c0e66f7f52214bc2227b682a3cdc1ccc93b338b3e0070a55ef5315b941e3b89bd710e8b876ffdeb5dd7a8706548715a8db10a91a6d5732889d"
 
 -- As Arch Linux builds it: cargo's own crates linked against the system's
 -- libcurl, libgit2, libssh2, OpenSSL and SQLite (pkg-config, not the

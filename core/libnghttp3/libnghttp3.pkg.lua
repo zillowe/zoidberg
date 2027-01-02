@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "1.19.0"
+local version = ZOI.VERSION or "1.20.0"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
 local sha512 =
-	"fc8a65ccc2119a020bc76f356fe0f7adb553ead0c4d28b7c6de008045b025e5a1c57ac6f3acb095ce42e15a9283c6e943cb9a6415c9d9433971528b592eea4f7"
+	"5c3855b99f64c5372933257578622152e4cd1a1bc9d0c13e9a9928b76c08adfb2083684343c46ee73295a562d37632b9bc7fa342886d2eeb6a91bcdb01c50387"
 -- Upstream signs releases (subkey 516B622918D15C478AB1EA3A5339A2BE82E07DEC of
 -- key F4F3B91474D1EB29889BD0EF7E8403D5D673C366, Tatsuhiro Tsujikawa, Arch's
 -- validpgpkeys), but the subkey is only bound with a SHA-1 signature, which
@@ -17,7 +17,7 @@ metadata({
 	name = "libnghttp3",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "HTTP/3 library written in C",
 	website = "https://github.com/ngtcp2/nghttp3",

@@ -1,11 +1,9 @@
-local version = ZOI.VERSION or "9.0.5"
+local version = ZOI.VERSION or "9.1.0"
 local sh = REQUIRE("sh")
--- Matches Fedora's sources file (SHA512). Tk does not sign releases. Tk 9.1.0
--- is out (as @core/tcl 9.1.0), but no distribution publishes a SHA-256 or
--- stronger hash of its tarball yet (SourceForge lists only MD5 and SHA-1),
--- so this is the latest 9.0 release, which builds and runs on Tcl 9.1.
+-- Tk does not sign releases. sha512 computed from the downloaded file; its
+-- sha1 matches the one SourceForge publishes for it (d0dc684091133b4d6d87f5bc3e51e24db2c5d49b).
 local sha512 =
-	"dcc759fbf7c96047ad4189392286e2366eda9f0d6ef3439c8a9760e1416aa6a875f56ca697b0cc399870b0114701bd9fe3f7287d3b16c9633075689f88a0496f"
+	"8a0e833b738f418ef380391c89724388a6b0dbbe164ba9e6af0f3a60499d351b7e26dcd9dd0f193884d0da97938de36f0e7d60ef62b06ef5bcd12ea5b3f8cda1"
 local branch = string.match(version, "^(%d+%.%d+)")
 
 -- As Arch Linux builds it (threads, 64-bit, Xft fonts and the screen saver
@@ -14,7 +12,10 @@ local branch = string.match(version, "^(%d+%.%d+)")
 -- locations), plus --disable-zipfs as @core/tcl: Tk 9 otherwise appends its
 -- script library to the shared library as a zip, which stripping drops.
 -- Without zipfs the library is installed as files in /usr/lib/tk<branch>,
--- so zip is not needed either. Upstream's tests need an X server and are not
+-- so zip is not needed either. Right-to-left text (HarfBuzz, and the bundled
+-- SheenBidi) and alpha blending through XRender are on, as upstream's
+-- defaults. Screen reader support is off: it needs ATK and at-spi2-core,
+-- which configure only looks for, so they are not build dependencies. Upstream's tests need an X server and are not
 -- run (Arch Linux runs none either).
 
 metadata({
@@ -26,7 +27,8 @@ metadata({
 	description = "A windowing toolkit for use with Tcl",
 	website = "https://www.tcl-lang.org/",
 	git = "https://github.com/tcltk/tk",
-	license = "TCL",
+	-- SheenBidi, in the library, is Apache-2.0.
+	license = "TCL AND Apache-2.0",
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
@@ -72,6 +74,7 @@ dependencies({
 					"zoi:@core/fontconfig",
 					"zoi:@core/freetype2",
 					"zoi:@core/gcc",
+					"zoi:@core/harfbuzz",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
 					"zoi:@core/sed",
@@ -79,6 +82,7 @@ dependencies({
 					"zoi:@core/xorg/libx11:dev",
 					"zoi:@core/xorg/libxext:dev",
 					"zoi:@core/xorg/libxft:dev",
+					"zoi:@core/xorg/libxrender:dev",
 					"zoi:@core/xorg/libxss:dev",
 					"zoi:@core/xorg/xorgproto",
 				},
@@ -89,10 +93,12 @@ dependencies({
 		required = {
 			"zoi:@core/fontconfig",
 			"zoi:@core/glibc",
+			"zoi:@core/harfbuzz",
 			"zoi:@core/tcl",
 			"zoi:@core/xorg/libx11",
 			"zoi:@core/xorg/libxext",
 			"zoi:@core/xorg/libxft",
+			"zoi:@core/xorg/libxrender",
 			"zoi:@core/xorg/libxss",
 		},
 	},
@@ -113,6 +119,9 @@ function build()
 			--disable-rpath \
 			--enable-64bit \
 			--enable-xft \
+			--enable-bidi \
+			--enable-xrender \
+			--disable-libcups \
 			--enable-xss \
 			--disable-zipfs
 		make
@@ -139,6 +148,7 @@ function package()
 		env
 	)
 	zlicense(src .. "/license.terms")
+	zlicense(src .. "/unix/bidi/LICENSE_SHEENBIDI")
 	zdoc(src .. "/README.md")
 end
 
@@ -151,6 +161,10 @@ function test()
 		test -f "$ROOT/usr/lib/tk$BRANCH/tk.tcl"
 		test -L "$ROOT/usr/lib/libtk.so"
 		! grep -q "$PWD" "$ROOT/usr/lib/tkConfig.sh"
+		needed="$(readelf -d "$ROOT"/usr/lib/libtcl*tk"$BRANCH".so)"
+		for lib in libXft libXrender libXss libharfbuzz; do
+			echo "$needed" | grep -qF "$lib.so" || { echo "not linked to $lib" >&2; exit 1; }
+		done
 		unset DISPLAY WAYLAND_DISPLAY
 		out="$(printf 'puts [catch {package require tk} e]\nputs $e\n' |
 			LD_LIBRARY_PATH="$ROOT/usr/lib" TCLLIBPATH="$ROOT/usr/lib" tclsh)"
