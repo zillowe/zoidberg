@@ -1,17 +1,15 @@
-local version = ZOI.VERSION or "4.13.0"
+local version = ZOI.VERSION or "4.14.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's tag archives of OpenCV and its contrib modules; the hashes match
--- Alpine Linux's APKBUILD (sha512). Upstream does not sign releases. Arch
--- Linux builds OpenCV 5.1 from git tags, for which no tarball hash is
--- published; 4.13 is the release a hash is published for (and the series
--- digiKam 9 is written against).
+-- GitHub's tag archives of OpenCV and its contrib modules, pinned by hash.
+-- Upstream does not sign releases. Arch Linux builds OpenCV 5 from git
+-- tags; 4.x is the series digiKam 9 is written against.
 local sha512 =
-	"ad677353cc1a4e51f2b9790724890eb65ec7633e0a658d63862767365b83d46e85791d691733e88c0f53d2b7294029c1b1ad8e5509c27d2edba8af7d63ade21e"
+	"4f1e606cd24f74b49227a32bd1558882d3b01dbbadca8b49a0e07dd9fc6291b4c584d7f2c3951409758c3128dc53d38d84c4c7642c7a6f6a054a5eb9d5c6f91e"
 local contrib_sha512 =
-	"e8e8588f885ade13db715f79b483b112c8c25b005f07e202ed93d65d5b6abb90fa379808fd9a4c67bec176f1dfdfefefc4a770d5c55441e128f0f7c8ed813297"
+	"7fa7ecaacc2ef4e8634f0e4558dae94fed862cdf7c6a3ab1724598a9b9a33a39d73f587b0bcd377201c0f96ebaf6708c884dc33afbcaa2cd95d376b9d62eaead"
 
 -- OpenCV, the computer vision library, with the contrib modules, as Arch
 -- Linux configures it: OpenCL, OpenGL, oneTBB, Vulkan, the Qt 6 HighGUI,
@@ -21,8 +19,8 @@ local contrib_sha512 =
 -- recognition and its image quality sorting use it.
 -- Left out, with the reason:
 --   CUDA and cuDNN: not free software (Arch Linux's opencv-cuda).
---   The HDF5 and VTK (viz) modules, and sfm (Ceres, glog, gflags): those
---     libraries are not packaged.
+--   The HDF5 and VTK (viz) modules, and sfm (Ceres, glog, gflags): no
+--     package here uses them.
 --   Intel IPP (ippicv) and the G-API module's ADE, the xfeatures2d and
 --     wechat_qrcode modules, and KleidiCV on arm64: their CMake downloads
 --     prebuilt libraries, sources or model files at configure time,
@@ -98,7 +96,7 @@ metadata({
 	-- one (scripts/gen-compat.py, from the published file lists).
 	sub_compat = {
 		main = {
-			libs = { "libopencv_core.so.413" },
+			libs = { "libopencv_core.so.414" },
 			hints = { dnf = "opencv", pacman = "opencv", apt = "libopencv-core413" },
 		},
 		python = {

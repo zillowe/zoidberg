@@ -1,18 +1,11 @@
-local version = ZOI.VERSION or "5.15.18"
+local version = ZOI.VERSION or "5.15.19"
 local once = REQUIRE("once")
 local files = REQUIRE("files")
 local sh = REQUIRE("sh")
--- Qt's last open-source 5.15 release tarball; the hash matches Fedora's
--- sources file (SHA512). Qt does not sign its tarballs.
+-- Qt's last open-source 5.15 release tarball, pinned by hash. Qt does not
+-- sign its tarballs.
 local sha512 =
-	"d39c831e6f3ddcd6a50f103ff60a0700b451f137782249508b7447a80066e3e9259c9b5038e6077ccf8df06b6afefec232c3c4dd331d85765089c92571708206"
--- KDE's Qt 5 patch collection (the kde/5.15 branch since v5.15.18-lts-lgpl)
--- as one patch, from Fedora's lookaside cache; the hash is Fedora's sources
--- file's. Arch Linux builds the same branch from a git commit instead,
--- which has no published tarball hash.
-local rollup = "kde-5.15-rollup-20251104.patch.gz"
-local rollup_sha512 =
-	"f45350403574b41002452a0597dd2f463a900f95d50192e71676a1fe145ed791af42e7f356502fe82011902731a6bb80c5386f836dd2a12d2e59e1cf7482468f"
+	"ced1141f5c8f7de26ba009f1cfd31259f2b320782497fac677ef3f5357b1e9df6b65045aa0c0c4d3c1c1de9d9a00bc286eceb4f9b097d2a62f0ceab39c6134b0"
 
 -- Qt 5 for the applications that still need it, as Arch Linux builds
 -- qt5-base: Arch's layout (headers in /usr/include/qt, mkspecs and plugins
@@ -22,9 +15,10 @@ local rollup_sha512 =
 -- the GTK 3 platform theme and the MariaDB, PostgreSQL, ODBC, TDS
 -- (FreeTDS, for Sybase and MS SQL Server) and SQLite SQL drivers, with LTO
 -- (and fat static helper libraries). The patches: KDE's patch collection
--- and Fedora's GCC 11 and qtsan header fixes (the tarball plus these is
--- what Fedora builds), and Arch Linux's qmake ones (qmake uses the build
--- flags of the environment, does not strip, and links with LTO).
+-- (the branch Arch Linux builds), Fedora's GCC 11 and CVE-2026-19248
+-- (deeply nested XML in Qt XML's DOM classes) fixes, and Arch Linux's
+-- qmake ones (qmake uses the build flags of the environment, does not
+-- strip, and links with LTO).
 --
 -- Differences: Qt 5.15 does not build against OpenSSL 4 without Arch
 -- Linux's and Fedora's porting patches (written for their own trees), so
@@ -48,7 +42,7 @@ metadata({
 	name = "base",
 	repo = "main/kde/qt5",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A cross-platform application and UI framework (Qt 5)",
 	website = "https://www.qt.io",
@@ -157,16 +151,6 @@ metadata({
 				.. version
 				.. ".tar.xz",
 			sha512 = sha512,
-		},
-		{
-			url = "https://src.fedoraproject.org/repo/pkgs/rpms/qt5-qtbase/"
-				.. rollup
-				.. "/sha512/"
-				.. rollup_sha512
-				.. "/"
-				.. rollup,
-			sha512 = rollup_sha512,
-			extract = false,
 		},
 	},
 })
@@ -395,12 +379,17 @@ function prepare()
 			cd "$SRC"
 			p="$PKGLUADIR/patches"
 			patch -Np1 -i "$p/0001-qt5-qtbase-gcc11.patch"
-			zcat "../$ROLLUP" | patch -Np1
-			patch -Np1 -i "$p/0002-fix-missing-qtsan-include.patch"
+			patch -Np1 -i "$p/0002-kde-patch-collection.patch"
+			# The header that collection adds, for the forwarding headers of the
+			# release tarball and for the list of headers to install.
+			echo '#include "../../src/corelib/thread/qtsan_impl.h"' > include/QtCore/qtsan_impl.h
+			sed -i 's#thread/qwaitcondition\.h #&thread/qtsan_impl.h #' include/QtCore/headers.pri
+			test "$(grep -c 'thread/qtsan_impl\.h' include/QtCore/headers.pri)" = 2
 			patch -Np1 -i "$p/0003-qmake-system-cflags.patch"
 			patch -Np1 -i "$p/0004-qmake-nostrip-ltcg.patch"
+			patch -Np1 -i "$p/0005-qdom-CVE-2026-19248.patch"
 		]],
-			{ SRC = src, ROLLUP = rollup }
+			{ SRC = src }
 		)
 	end)
 end

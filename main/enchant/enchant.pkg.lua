@@ -1,13 +1,13 @@
-local version = ZOI.VERSION or "2.8.22"
+local version = ZOI.VERSION or "2.8.23"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball (GitHub release asset); the hash matches
--- Fedora's sources file (sha512). Upstream signs nothing (Arch Linux
+-- Fedora's sources file and Gentoo's Manifest (sha512). Upstream signs nothing (Arch Linux
 -- builds the git tag).
 local sha512 =
-	"b9c4920b47ff68f19e04395e5088bb96bc0e3f7c8a5149c30456c59ce85888fd66f2c34bab063d150ac26c2b8f0c3b70354bfc5f4fe231f1eb04c77d5eea20ea"
+	"ddfc320c7140731eaf7cf1b0a89cc160fc874a83c8a094c0001b2087eb389aa6182a751c31dca723f354a4da489380f24737c5eb4cf29ca72801177a2c0e8f0e"
 
 -- Enchant, the spell checking wrapper (fcitx5's word prediction,
 -- @main/fcitx5, and GTK applications' spell checking), as Arch Linux
@@ -31,7 +31,7 @@ metadata({
 	name = "enchant",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A wrapper library for generic spell checking",
 	website = "https://rrthomas.github.io/enchant/",

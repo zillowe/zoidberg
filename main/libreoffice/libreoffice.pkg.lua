@@ -1,24 +1,23 @@
--- The release (26.8.3) and LibreOffice's four-part version of its tarballs
--- (26.8.3.1).
-local version = ZOI.VERSION or "26.8.3"
+-- The release, and LibreOffice's four-part version of its tarballs.
+local version = ZOI.VERSION or "26.8.4"
 local full_version = version .. ".1"
 local sh = REQUIRE("sh")
 
--- The source, help and translations tarballs match Arch Linux's
--- libreoffice-fresh sha256sums; each is also checked against The
--- Document Foundation's signature (the LibreOffice Build Team's key,
--- Arch's validpgpkey).
+-- The source, help and translations tarballs; the hashes match the .sha256
+-- files The Document Foundation publishes, and each is also checked against
+-- its signature (the LibreOffice Build Team's key, Arch Linux's
+-- validpgpkey).
 local tarball_sha256 = {
-	["libreoffice"] = "83006a81376988d04a73eaa4dcf44f6f12774a81fd763726406a831905a9de28",
-	["libreoffice-help"] = "efb82de9a87daa6bfdc4b3a9bb1c255476f21c6fe5cb8fb7bd6217e6082c72b8",
-	["libreoffice-translations"] = "22c191a11907d1c449f27aa2ca976e02abdd98eaf59f823ecf8b35609bf838f0",
+	["libreoffice"] = "3414c0f38fe853f91bf69a4cbf6266bf3f70af7067b6de2ab4eebb0f2f723cac",
+	["libreoffice-help"] = "4c0d2a9c0b50e82dc0bb5ae3ba719d614df5048417fb20f561d193365ff05964",
+	["libreoffice-translations"] = "8cecfc5476ef87f26becec853ee6825715b56daf7f85d5743c922e11a53acbc6",
 }
 local signing_key = "C2839ECAD9408FBE9531C3E9F434A1EFAFEEAEA3"
 
 -- The third-party sources LibreOffice builds itself (its "externals"),
--- the tarballs and digests its download.lst names for 26.8.3.1 (and Arch
--- Linux's sha256sums): every one is source code that the build compiles,
--- except OpenSymbol, LibreOffice's own symbol font (data).
+-- the tarballs and digests its download.lst names (and Arch Linux's
+-- sha256sums): every one is source code that the build compiles, except
+-- OpenSymbol, LibreOffice's own symbol font (data).
 local externals = {
 	-- MathML to LaTeX XSLT (Math's LaTeX export).
 	{ "a7983f859eafb2677d7ff386a023bc40-xsltml_2.1.2.zip", "75823776fb51a9c526af904f1503a7afaaab900fba83eda64f8a41073724c870" },
@@ -237,7 +236,7 @@ for _, e in ipairs(externals) do
 end
 
 -- Also the build ID (--with-extra-buildid), which Help > About shows.
-local revision = "3"
+local revision = "1"
 
 metadata({
 	name = "libreoffice",
