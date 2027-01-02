@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "3.3.6"
+local version = ZOI.VERSION or "3.3.9"
 local sh = REQUIRE("sh")
 -- Upstream publishes no source tarball or signature. This is GitHub's
--- archive of the v3.3.6 tag; its sha256 is the one the AUR's equibop
--- (the source build) lists. Nobody publishes a sha512.
-local sha256 = "97dd06c88b7821645ffeab79d464d7fe3b6941f407de91dcfafa3b9a0198fc29"
+-- archive of the release's tag, pinned by the hash of our own download;
+-- the commit in the tar's header is the tag's.
+local sha256 = "e118d1d78d093597e102598e2bc617a3ab590709b9885b56ffcbd77ba313b7ca"
 -- The AppStream metadata upstream attaches to the release (the tag has
--- none); its sha512 was taken from the release asset, which upstream's
--- maintainer replaced on 2026-12-19 (GitHub's sha256: f4afea47...).
-local metainfo_sha512 = "4d5171483de2c19d7be5464e17266d75290077e7ffe0515fe61f5a29c1f06d6eedc7c0ec6021e51cd1e4d89d658e655595ee9e605b67fe41d6ac0c17b8e76af0"
+-- none), pinned by hash.
+local metainfo_sha512 = "aae60aad0dfef6cbec02eb493c313c1d4ea77d511e4a4bd88f8b6e28e9f3c821c2660e5fd9ac4bce63999740c466f18054c48e829403fa3741911d81bc7c2763"
 
 -- A source build in the extra tier with prebuilt components (Zoidberg
 -- guidelines, 3.4), as the AUR's equibop builds it: Equibop's TypeScript
@@ -16,7 +15,7 @@ local metainfo_sha512 = "4d5171483de2c19d7be5464e17266d75290077e7ffe0515fe61f5a2
 -- hash by `bun install --frozen-lockfile`). It stays in extra because
 -- Electron is upstream's binary: Zoidberg does not build Chromium.
 --
--- Electron is the release the lockfile pins (electron@45.6.1), pinned by
+-- Electron is the release the lockfile pins (electron@45.8.2), pinned by
 -- the sha256 Electron's SHASUMS256.txt lists for that release, and given
 -- to electron-builder as electronDist, so nothing downloads it. Its Node
 -- headers (pinned by the SHASUMS256.txt of Electron's headers server)
@@ -27,7 +26,8 @@ local metainfo_sha512 = "4d5171483de2c19d7be5464e17266d75290077e7ffe0515fe61f5a2
 --   copies in the tag are deleted) and uiohook-napi 1.5.5 (global
 --   keybinds, from the C sources in its npm package).
 -- * Prebuilt, from the npm packages the lockfile pins:
---   - @vencord/venmic 7.2.5 (screen share audio through PipeWire): its
+--   - @equicord/equimic 7.2.6 (the venmic module: screen share audio
+--     through PipeWire): its
 --     CMake build fetches its C++ dependencies with CPM at build time;
 --   - @vencord/game-detection 0.1.0-alpha.1 (Rust, rich presence game
 --     detection): the npm package carries no source;
@@ -36,12 +36,12 @@ local metainfo_sha512 = "4d5171483de2c19d7be5464e17266d75290077e7ffe0515fe61f5a2
 -- * Used only while building, not shipped: esbuild's binary, the
 --   oxlint/oxfmt binaries the lockfile installs, Bun (@extra/bun) and
 --   electron-builder's app-builder-bin.
-local electron_version = "45.6.1"
+local electron_version = "45.8.2"
 local electron_sha256 = {
-	x64 = "c0970f342bf3d1483195437015f1bb0d319478f6c3d210d538ed21e4222f6a3c",
-	arm64 = "1943c907c218ad10579a0cab7b2a0e19c4ad3c3c0206f571de58b1cdba536213",
+	x64 = "fac4e412c83c71d4fe78c098aba46486db84e76e7511bce28dfe914ee2c737a3",
+	arm64 = "95495383472fad0dd0ad369db46ec53b59ec74b47ce44efc3f67011b8b31eecc",
 }
-local headers_sha256 = "d8770b151d5c252ba2808c19cca3caefc38e862df02bfba6b0b187e932127989"
+local headers_sha256 = "c2f923ef8ed68cf6345506b54d85018267ab9510976f4f98e73a21b8acb3e393"
 -- electron-builder's (and Node's) architecture names.
 local earch = ({ amd64 = "x64", arm64 = "arm64" })[SYSTEM.ARCH] or "x64"
 local other_arch = earch == "x64" and "arm64" or "x64"
@@ -61,7 +61,7 @@ metadata({
 	name = "equibop",
 	repo = "extra",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- Electron's binaries stay as upstream ships them (the AUR's equibop:
 	-- !strip).
 	debug = { strip = false },

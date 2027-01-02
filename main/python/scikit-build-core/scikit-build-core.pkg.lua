@@ -1,11 +1,10 @@
-local version = ZOI.VERSION or "1.2.0"
+local version = ZOI.VERSION or "1.2.1"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- PyPI sdists are not PGP-signed. The hash is the sha256 PyPI publishes for
--- the sdist (its JSON API); Arch Linux (1.1.1, b2sum only) and Alpine Linux
--- (1.0.3) are behind. The sdist carries the version file hatch-vcs would
+-- the sdist (its JSON API). The sdist carries the version file hatch-vcs would
 -- read from git.
-local sha256 = "03ee1bc2e82c238fa175a805444f9d1587e0e36fd55243b14486c970d8601826"
+local sha256 = "551b512ec95dcaf83d9b7cbdbf75f3c48a32f957a0c276a278acbe026c1639d3"
 
 -- As Arch Linux's python-scikit-build-core: a wheel built with hatchling
 -- and hatch-vcs, installed with installer; CMake and Ninja at run time.
@@ -98,6 +97,17 @@ dependencies({
 local src = "scikit_build_core-" .. version
 
 function build()
+	-- Zoi takes the template directories named ${module} for a placeholder of
+	-- its own and does not install the package. Python's string.Template,
+	-- which fills them in, reads $module the same.
+	sh.run(
+		[[
+		find "$SRC/src/scikit_build_core/resources/templates" -depth -type d -name '${module}' \
+			-execdir mv -T '{}' '$module' ';'
+		test -d "$SRC"/src/scikit_build_core/resources/templates/common/src/'$module'
+	]],
+		{ SRC = src }
+	)
 	python.build(src)
 end
 
@@ -107,13 +117,17 @@ function package()
 end
 
 function test()
-	-- A C extension built into a wheel by the staged backend (CMake and
-	-- Ninja), then imported.
+	-- A new project from the templates, and a C extension built into a wheel
+	-- by the staged backend (CMake and Ninja), then imported.
 	sh.run(
 		[=[
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 		PYTHONPATH="$site" python3 -c "import scikit_build_core; assert scikit_build_core.__version__ == '$VER'"
+		test -z "$(find "$ROOT" -name '*${*')"
 		t="$(mktemp -d)"
+		PYTHONPATH="$site" python3 -m scikit_build_core init "$t/new" --backend c --name my-pkg
+		test -s "$t/new/src/my_pkg/_core.c"
+		test -s "$t/new/src/my_pkg/__init__.py"
 		cat > "$t/pyproject.toml" <<'EOF'
 [build-system]
 requires = ["scikit-build-core"]
