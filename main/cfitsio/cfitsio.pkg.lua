@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "4.7.0"
+local version = ZOI.VERSION or "4.8.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- published hash of the tarball (Arch Linux builds the 4.8.0 git tag).
 -- Upstream signs nothing.
 local sha512 =
-	"cc6ac5218fbe5c71ba6ae3fec7dd239af47aff4301611980db7c926cefa64a3d8bce2422162ef49d3fcaf25e94c5a695b3bf2a8aa2cf70001842649150756bea"
+	"66ab3db3fc72b44d306e8a67918aa656b8c882864d05412829853c9b075cede0a16122684bb428dc15767dfb929d156daaf1f3f2d1ca5ecd587dc25ed88a24ff"
 
 -- CFITSIO, NASA's library for the FITS astronomical data format, as Arch
 -- Linux builds it: thread-safe (pthreads), remote files through curl, the

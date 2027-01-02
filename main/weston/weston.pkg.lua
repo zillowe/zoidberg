@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "16.0.0"
+local version = ZOI.VERSION or "16.0.2"
 local meson = REQUIRE("meson")
 local sh = REQUIRE("sh")
 -- The release tarball; the hash matches Alpine Linux's APKBUILD (sha512;
 -- Arch Linux is still on 15.0.1). The release is also checked against its
 -- signature, made with a key Arch Linux lists.
 local sha512 =
-	"23b7a1138833f8aacc57758231d14c2f1bc9ec20ad2fef125ffffb8d63853968e8a8ed2d8bbf6ad1600d7f40358a705ca24838a683e01b1c84279cf8ae1cfe48"
+	"a82bc452e9eb5d690846668bf5d19b794b6a1e52d9c5cc89b5b7796ec53cdc5b11b88b1b5ed1fc4d38de5ee0884198d0e9e741b4101cedbd83304bf08f4b240e"
 -- Marius Vlad, who signed 16.0.0 (listed by Arch Linux; key from
 -- keys.openpgp.org).
 local signing_key = "7032877A3EB1EAE3E4DC9DFBF63412E60947D6EF"

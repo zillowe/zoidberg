@@ -1,13 +1,13 @@
-local version = ZOI.VERSION or "2.38"
-local sha512 = "b7eddf2fbefa4817e2b33be29b91529e2191cee413f0649a65afac10cd5d1cbdc9e04095c95eb9906903feb8d2185ec09a36155a41731f9b6c1cf37e9f8a729a"
--- CPAN releases are not signed. The hash matches Arch Linux's sha512sums
--- for the same CPAN tarball.
+local version = ZOI.VERSION or "2.40"
+local sha512 = "ca047e5fa5416a029b5fbdf466f9a70178f017db3862b4e1ecde4081403e592060e532004da420f8b5d9e9305222fa55a5b3a35789ec77ba49d021ec2302d170"
+-- CPAN releases are not signed. The hash matches Alpine Linux's
+-- APKBUILD and Fedora's sources file (sha512).
 
 metadata({
 	name = "timedate",
 	repo = "core/perl",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- Moved from @core/perl-timedate.
 	replaces = { "@core/perl-timedate<=2.35" },
 	description = "Date formating subroutines",

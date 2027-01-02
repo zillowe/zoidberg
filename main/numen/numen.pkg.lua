@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "0.9.0"
+local version = ZOI.VERSION or "0.10.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -9,7 +9,7 @@ local sh = REQUIRE("sh")
 -- this sha512 from a one-off download on 2026-12-19, as Zoidberg's
 -- guidelines (5.3) require when no trusted source publishes any hash.
 local sha512 =
-	"dab6c85195c6b8ac051422a5fa61fd11af20c7f5d9127a6783d61674649a7fa513e666897701f524398701892af6eaa8d1022af8eaf43521ca03ef1b7b8aa291"
+	"d5ec9e704d35c7faf794e601aed7a2a276f2cce5d6ca4f864e15091ecd0da2d613f2f9e7a12c15a836d1b4180b0a8d1a3c726c2365f99268ad8e66ff8d737a11"
 
 -- numen, Vicinae's calculator backend: a dependency-free C++23 library
 -- for expressions with units, currencies, dates and time zones (time zones

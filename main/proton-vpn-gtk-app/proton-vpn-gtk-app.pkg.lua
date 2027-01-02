@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "4.15.3"
+local version = ZOI.VERSION or "4.22.0"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the release tag, as Debian took it (its orig
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- separate proton-vpn-daemon), but only with a hash of its git checkout,
 -- so this is the latest release with a published archive hash; Debian
 -- ships it with the same libraries packaged here.
-local sha256 = "75b944d7248574eb89096659a1aa058c64688352e5c5e1525e9f0ab3f1b597b9"
+local sha256 = "4c6dac41b588b7fdac43178c30b087e573beac2e9e3dd063de53e774c004d78c"
 
 -- The Proton VPN app (GTK), as Arch Linux's proton-vpn-gtk-app: a Python
 -- wheel with the desktop entry and icons Arch installs. It is a GTK 4

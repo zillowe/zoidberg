@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "0.25.0"
+local version = ZOI.VERSION or "0.26.0"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- PyPI sdists are not PGP-signed. The hash is the sha256 PyPI publishes for
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- a b2sum of the checkout. The sdist has every tracked file (package.json
 -- and package-lock.json included) but not the compiled assets, which are
 -- built here.
-local sha256 = "d007ed48d20bc6a55440a294e3528f019ec33d8a0b129445d8a6ee41b696c706"
+local sha256 = "365ac410e3912cede82bc858d81ba08f569b1933ae8335cda27f558cf49c0f6e"
 
 -- As Arch Linux's python-pydata-sphinx-theme: the Bootstrap-based Sphinx
 -- theme of the PyData projects (PyGObject's documentation), a wheel built

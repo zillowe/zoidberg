@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "7.1.2.38"
+local version = ZOI.VERSION or "7.1.2.39"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- Arch Linux lists) is not checked: the key is not on the public
 -- keyservers, so it cannot be pinned here.
 local sha512 =
-	"65a191f1556e15f33f85b16f3a0ec890922bbb7db8ddd32ab91711df4fac7a8926d4d40ac35e799214f2a78ff7b083d990e940723559779d9df10bdcd94e32bb"
+	"f0a2f1336888f7487beec2db7070aefa8338afce176e2133017cd5cb156cdc3e750db71a1d4ea361604dc4d21f14813c2d8643ec8d2e10039fd2b5f09ffdb27f"
 -- ImageMagick writes 7.1.2-38; Zoi's version is 7.1.2.38, as Arch Linux's.
 local upstream_version = version:gsub("^(%d+%.%d+%.%d+)%.(%d+)$", "%1-%2")
 local series = version:match("^(%d+%.%d+%.%d+)")
@@ -32,7 +32,7 @@ metadata({
 	name = "imagemagick",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Image viewing, conversion and manipulation programs and libraries",
 	website = "https://imagemagick.org/",

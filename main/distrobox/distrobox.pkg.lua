@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "1.8.2.6"
+local version = ZOI.VERSION or "2.0.1"
 -- Upstream publishes no tarball or signature. This is GitHub's archive of the
 -- 1.8.2.6 tag, pinned by hash; it matches Fedora's sources, Alpine Linux's
 -- APKBUILD and Gentoo's Manifest (sha512).
 local sha512 =
-	"231a98fb38e1e39b10747acc11ccf25c0631b72735aab802a2e4769902fba04629b0e74b9a044a909b481f30a026fb4278f0d398d343fc972303a4987ccfb757"
+	"8a4bb19a82dbcfccb37f565d6087e4fc8c06ae1d214b6dc2924a9c02de252c12ec55bc29833c8bfe612b103e291e06b7c94f125e41935081012c4074771cf306"
 
 -- Distrobox, containers of any Linux distribution integrated with the host
 -- (home, Wayland, audio, devices, exported applications), as Arch Linux

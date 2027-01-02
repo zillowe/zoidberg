@@ -1,12 +1,12 @@
-local version = ZOI.VERSION or "2.0.1"
+local version = ZOI.VERSION or "2.0.2"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball, unsigned; the sha256 is the one published with
 -- the release, the sha512 was made from a file that matches it. Older ones
 -- have known security problems (CVE-2026-151663, CVE-2026-146709).
 local sha512 =
-	"5e84bda6d813a0fc66049a2105d718d036184bd3b1ffe2d41104817aa91e11f0f01dfbaa01a48d405a26b6b20bb4a81d4ad163eb2eab6005d275694ef7313dd9"
-local sha256 = "57d93ce2d7e15915f1791baabb882d5ecd93b7530a9a70d0942b672786d37f85"
+	"4eb78b1387b03275eb402873b58b75a374ea297496ca9c4f69782973cf841974d6ed27f7591dd25b70862f7a126b922a04a1a8cc7f1022abc4c59d9d83ed5438"
+local sha256 = "9fd469a4cc97aee5ceb1664fdbae6bd83a68bbee607ddbde7217385a03b6a822"
 
 -- RELP, a protocol that hands over log messages without losing any, for
 -- rsyslog's imrelp and omrelp modules. TLS with OpenSSL and GnuTLS, as

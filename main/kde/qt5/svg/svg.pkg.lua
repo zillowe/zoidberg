@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "5.15.18"
+local version = ZOI.VERSION or "5.15.19"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Qt's last open-source 5.15 release tarball; the hash matches Fedora's
 -- sources file (SHA512). Qt does not sign its tarballs.
 local sha512 =
-	"2c599bdd0b82eeb969233bac7cb5d53896d3d873ee37b72fead0c3ef38feaef84c8e0a42425ce3ae185ca0f4d8f4590ec95829fc815bda65dd546d1697de8493"
+	"e2f948d52f1285f6869fd65878387d1f34359c2f6591adca3b4049e53bc09a8d9c527d500ed74b39f8459fd79c72eed98988b17537fb89c9f7b04d25895301cc"
 
 -- As Arch Linux builds it: QtSvg for Qt 5, with the SVG image format and
 -- icon engine plugins. Split as @main/kde/qt5/base:

@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "26.06"
-local sha512 = "fba4d4b8630d2501fd53a1709231623a1a5d365128eb084ca8ab9aa9f9e04dccf8d97bc47ef50e63a7cf1281e677c43c47c2ee70a706dc67d3def9cfb1761bea"
+local version = ZOI.VERSION or "26.07"
+local sha512 = "ef69910dafab9a8bb06f4ef6e24a3d3b113a5f245ea43af03e98eaa11d7dc2056ed259fcac92a41f35fae5ae7b1eea8d95b734f6ba2f3618d7c03f1196f51c93"
 -- Upstream publishes no signatures. The release source is pinned by hash,
 -- which matches Arch Linux's PKGBUILD (sha512 and b2). Its tarball is named
 -- after the version without the dot (7z2606-src.tar.xz) and has no
@@ -10,7 +10,7 @@ metadata({
 	name = "7zip",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "File archiver for extremely high compression",
 	website = "https://www.7-zip.org",
