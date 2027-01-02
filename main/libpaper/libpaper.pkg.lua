@@ -1,20 +1,17 @@
-local version = ZOI.VERSION or "2.2.8"
+local version = ZOI.VERSION or "2.3.1"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball; the hash matches Alpine Linux's APKBUILD
--- (sha512). Upstream publishes no signature.
+-- Upstream's release tarball, pinned by hash. Upstream publishes no
+-- signature.
 local sha512 =
-	"f216c35624cc4d0a5f947880943028f03d3ecfe445b71630ab680ef4c63ee1ad8e6a8852ab469d9e416f5283db2468eb1f52ed82ae47600949d0312ce9250afd"
+	"7bbb73b6ef2949b2b2588cc343716ba0c7141822ac1f85829169a8fa29c7562f7b44b42e68a7a74e74e2ec7331a677d49f5b0eff7d5bc563bb1d83f043c8efd2"
 
--- Paper size handling, as Arch Linux builds it: libpaper with paper and
--- paperconf, plus localepaper (files/, Arch Linux's copy with the same
--- sha256, as Debian builds it: the current locale's paper size, which
--- libpaper runs when no paper size is configured), the system-wide
--- /etc/papersize Arch Linux adds (read by office programs) and the
--- /etc/libpaper.d directory other packages put hooks in. Upstream's tests
--- run in test().
+-- Paper size handling, as Arch Linux builds it: libpaper with paper, plus
+-- localepaper (files/, Arch Linux's copy with the same sha256, as Debian
+-- builds it: the current locale's paper size) and the /etc/libpaper.d
+-- directory other packages put hooks in. Upstream's tests run in test().
 -- Split into main (the library, the programs and the configuration) and
 -- dev (header and .so link).
 
@@ -40,15 +37,12 @@ metadata({
 	sub_packages = { "main", "dev" },
 	main_subs = { "main" },
 	sub_bins = {
-		main = { "paper", "paperconf" },
+		main = { "paper" },
 		dev = {},
 	},
 	sub_provides = {
 		main = { "libpaper.so" },
 		dev = {},
-	},
-	sub_backup = {
-		main = { "${usrroot}/etc/papersize" },
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -137,8 +131,6 @@ function package(args)
 		[[
 		install -Dm755 "$SRC/src/localepaper" "$ROOT/usr/lib/localepaper"
 		install -dm755 "$ROOT/etc/libpaper.d"
-		echo '# Simply write the paper name. See man 1 paper and "paper --no-size --all" for possible values' \
-			> "$ROOT/etc/papersize"
 	]],
 		{ SRC = src }
 	)
@@ -167,9 +159,7 @@ function test(args)
 			export XDG_CONFIG_HOME="$ROOT/etc"
 			PAPERSIZE=a4 "$ROOT/usr/bin/paper" | grep -q '^A4'
 			"$ROOT/usr/bin/paper" --unit=mm letter | grep -q '215.9x279.4 mm'
-			PAPERSIZE=letter "$ROOT/usr/bin/paperconf" | grep -qi 'letter'
 			test -x "$ROOT/usr/lib/localepaper"
-			test -f "$ROOT/etc/papersize"
 			test -d "$ROOT/etc/libpaper.d"
 		]],
 		dev = [[

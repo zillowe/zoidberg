@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "1.71.0"
+local version = ZOI.VERSION or "1.72.0"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
 local sha512 =
-	"3e8702d86ce7fd85e578bf04fcf1283a090d369e9d6530144212726c07c70a5efc53afde16bac877ffc7e8ea7eabc65868e9156e67ce7c424ab5849f4f79cac0"
+	"ee7207443596afd8069f9f5f2ed90e5fa593c1399a00cf009da52bdcd00ad9b4f094a5ecf08c92e60681eedce4c39e08590e985866d5921b0d80eed6c1389ec6"
 -- Upstream signs releases (key F4F3B91474D1EB29889BD0EF7E8403D5D673C366, Tatsuhiro Tsujikawa),
 -- but the key is only bound with SHA-1 self-signatures, which Zoi's
 -- verifier rejects. The signature was checked with gpg when this hash was
@@ -15,7 +15,7 @@ metadata({
 	name = "libnghttp2",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Framing layer of the HTTP/2 protocol, implemented as a C library",
 	website = "https://nghttp2.org",

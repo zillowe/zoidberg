@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "2026.12.06"
+local version = ZOI.VERSION or "2026.12.30"
 local sh = REQUIRE("sh")
-local ports_xml = "service-names-port-numbers-2026.12.01.xml"
+local ports_xml = "service-names-port-numbers-2026.12.29.xml"
 local protocols_xml = "protocol-numbers-2026.10.13.xml"
 local ports_sha512 =
-	"c90e4343a1daa1e2a7d8e19c91839d6033e378052f22b1468ba5a4a4466ec3aebe202f1fd12209b7f61167d6326ea016ce3af31f30d18df562dab15afb5c90df"
+	"19f19c221d53c6be9ebdd56e9ae827aa01503de09d2fed01c25658ad1efc5028f04fb6b6c3097cff021f6cf4af1cb761d933cfb4c93cf703f8e63cc6d593b789"
 local protocols_sha512 =
 	"e8fcdbe8eda9ea338d5ca558f97d6b739e18b9e47e38805126adbbfab7609e02bc5f5371f3888fbd425a3d189cc34f139be80ab85934ed6d70c10a98a8fbde3e"
 
@@ -11,7 +11,7 @@ metadata({
 	name = "iana-etc",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "/etc/protocols and /etc/services provided by IANA",
 	website = "https://www.iana.org/protocols",
 	git = "https://gitlab.com/zillowe/zillowex/parlex/linux/iana-etc.git",

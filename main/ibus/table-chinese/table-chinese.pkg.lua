@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.8.15"
+local version = ZOI.VERSION or "1.8.17"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- Fedora's sources file (sha512; the file Fedora keeps has the release
 -- asset's size). Upstream signs nothing (Arch Linux builds the git tag).
 local sha512 =
-	"b736a6b6462f7f2e12de60fb899ca15caa2ddd0fecac163a38c5fad4eda1a968dab75481d317e8f3cbcdddb1025fd2b7b616fa9f55c6274f0ece334f30d0f95d"
+	"2ba0aebd77b08907cb5d38c038f6a858f604470d47d255211f33238ac5f9a438b5cb36807160110b6da82e37fe093176b4dc71ecaad9da4931e1371edcfd4ee1"
 
 -- The Chinese input tables for IBus's table engine (@main/ibus/table),
 -- compiled with its ibus-table-createdb at build time, split per input
