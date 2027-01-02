@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "1.29.3"
-local sha512 = "e7c31c3f4a63af556ff5b738d4f2c4cb0e3d1560544cb703ad8cc01c63409ee4406137b273142a065bbf6e8c9dc079c6aa445adce1e95bc0090dce8a9f2fb137"
+local version = ZOI.VERSION or "1.29.4"
+local sha512 = "811b30ce852624a02373101c5bc20f2b08ec4386dd256749bb6335b9026ed7110ce00dcb0b8ccdca3cce68b15022498cbe504791a3d50a431e87a0786d39e28e"
 -- Upstream publishes no source tarball or signature. This is GitHub's
--- archive of the 1.29.3 tag, pinned by hash; it matches Arch Linux's
+-- archive of the release tag, pinned by hash; it matches Arch Linux's
 -- sha512sums.
 
 -- As Arch Linux's rustup: built without self-update (Zoi updates it), and
@@ -12,7 +12,7 @@ metadata({
 	name = "rustup",
 	repo = "main/rust",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "The Rust toolchain installer",
 	website = "https://rust-lang.github.io/rustup/",

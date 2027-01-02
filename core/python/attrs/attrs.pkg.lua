@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "26.1.0"
+local version = ZOI.VERSION or "26.2.0"
 local once = REQUIRE("once")
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
 local sha512 =
-	"f9ae9f3a3d313c5f111870d14308fdbb3e2d75a077e76a3b8304d6b9688902c256d7d5b097eaa41e674c29db08c5034e635ee564252096c62f64b6b817f145ae"
+	"45a865aeac09ef8436fea76ab73f903d5a8fca9ff48621159fa1167d564e2eae22a93ddc4aff921ce9e34aeac2a14a01ec191fb92eaf6ff8b444a862f6c61036"
 
 -- As Arch Linux's python-attrs and Rocky Linux's python3-attrs: a
 -- wheel built from the sdist and installed with installer.
@@ -16,7 +16,7 @@ metadata({
 	name = "attrs",
 	repo = "core/python",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "Classes without boilerplate",
 	website = "https://www.attrs.org/",
 	git = "https://github.com/python-attrs/attrs",

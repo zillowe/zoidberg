@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.4.5"
+local version = ZOI.VERSION or "1.5.0"
 -- Repackaged upstream binary (Zoidberg guidelines, 3.4): building Bun needs
 -- a working Bun to start from, plus a pinned fork of WebKit, LLVM, Rust and
 -- Ruby (Arch Linux bootstraps its build from this same release zip). Move it
@@ -9,18 +9,18 @@ local version = ZOI.VERSION or "1.4.5"
 -- <robobun@oven.sh> (signed in .github/workflows/release.yml). Bun does not
 -- publish the key itself; it was taken from keys.openpgp.org, which lists
 -- the robobun@oven.sh identity only once that address has confirmed it.
-local sha512 = "b235cdf43041774eba6df37420b0de87ff6346feda821a9fd695987881bfa479f0198b1ace17f68dbd849bb0bc193e4398211c5f3c0e9475b358397bc29b6659"
+local sha512 = "5e52d86896db2eb066e4f638fe5c2be7b74a717e2bedc774bb0910312ae233355909ae28a3cd3a00f37821c590624d725bf961a9d848f31c87a495bc2ad40fc7"
 local signing_key = "F3DCC08A8572C0749B3E18888EAB4D40A7B22B59"
 -- The shell completions from the release's tag, which the zip does not
 -- include.
 local completions = {
-	["bun.bash"] = "79cb243973b3cabcb8cec96c90830046c4f99f1dce80e160ac5cf2974e32c6ed64a6ff3c8070ef74a4f657c9a623da6f8bb6da77e775b30ee98bcf4a42013cef",
-	["bun.zsh"] = "27efbc14d12584ffd60b1c458334f91a9fa54bbc8be861931e7f7527f0df43b4a8204455cb55b1cdfe371ed0e24f0e6221bfe77e5e4c78b1f4446aa800b34142",
-	["bun.fish"] = "a8c3bf4415530e7197c40a950b052ebff793629a0765ff1572b9040a9b90795d7e9c062ce685f9af3080642092e9cd35914d78f98f24e680487888ca4e9beaf7",
+	["bun.bash"] = "cdeefd558edcf89b4f38603430091f8bb7a36e4f02a8c2b530790c4d2c79ad030bc7b74058a9cd39217d4bb7f98d35e911bf876eec42a77643000d566007d1d3",
+	["bun.zsh"] = "139e5c1b43fab5a2faf4e5e5afdcae9432590b3a44be944b146cfa4c6b375a2b3babe2aafe9f0f7d1ddd05aeb7f3ef998de4ce2d2941897bf379e32d8720497e",
+	["bun.fish"] = "785bba086e90074998b175ad66aa5ff141771db074cfc0db37ce347d19ea4375f20939af5a0abbc66611aa6d77bd578aaa78cb2af3656ef484b75e323722da0d",
 }
 -- The release's clear-signed SHASUMS256.txt.asc. Zoi checks only detached
 -- signatures, so prepare() checks this one.
-local sums_sha512 = "ce440e37f532677a29019b0a0014232b8aef4003b3c26a27552e836bbc2ce82b6f8519108785435166470263e0f8ac69a7827e337f9587c98a1f28b7cbd0ba7e"
+local sums_sha512 = "50f063782f5dc8d18b8c9fe2b9e5b2ab82a73062743a313699123dc1847a1dacf3c556cc8e84b6913d1a54c18e32701c2279cdbef901f4e3ecd5f8c987e7c693"
 
 local release = "https://github.com/oven-sh/bun/releases/download/bun-v" .. version
 local sources = {
@@ -44,7 +44,7 @@ metadata({
 	name = "bun",
 	repo = "extra",
 	version = version,
-	revision = "3",
+	revision = "1",
 	-- Upstream's binary, byte for byte.
 	debug = { strip = false },
 	description = "Incredibly fast JavaScript runtime, bundler, test runner, and package manager - all in one",

@@ -1,17 +1,16 @@
-local version = ZOI.VERSION or "2.2"
+local version = ZOI.VERSION or "2.2.2"
 local cmake = REQUIRE("cmake")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the v2.2 tag; the hash matches Fedora's sources file
--- (sha512). Upstream signs nothing.
+-- GitHub's archive of the release tag, pinned by hash. Upstream signs
+-- nothing.
 local sha512 =
-	"04bf8a11334eb796df60aa648c2fc42e3d25178ece8d93e6e5b3ec6849fafde8a8aac119590fc4b0df04d8d4b54be9ecb1394866b4336d7d8ff6bfffa37b9d69"
+	"ef864096ac8f6fd9d36bb86d8df7c3e4a5432a95d066cb097c0e5f4d7eaf64bc828c790a4e3e9a3c66cbe80cfabebcb69cef61c618770733ee0bdb00b37f8c0d"
 
 -- libipt, Intel's Processor Trace decoder library: GDB (@core/gdb) uses
 -- it for `record btrace pt`, instruction and function-call history from
 -- the CPU's own trace. Built as Fedora builds it (Arch Linux does not
--- package it), with Fedora's patch (patches/) for CMake 4 and upstream's
--- unit tests (ptunit) and manual pages (MAN, rendered with @main/pandoc),
+-- package it), with upstream's unit tests (ptunit) and manual pages (MAN, rendered with @main/pandoc),
 -- but without DEVBUILD's -Werror (new GCC warnings would break the build
 -- for nothing). The decoder is portable C: it decodes traces recorded on
 -- Intel CPUs on any machine.
@@ -20,7 +19,7 @@ metadata({
 	name = "libipt",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Intel Processor Trace decoder library",
 	website = "https://github.com/intel/libipt",
@@ -65,7 +64,6 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
-					"zoi:@core/patch",
 					"zoi:@core/tar",
 					-- The manual pages (MAN), as Fedora.
 					"zoi:@main/pandoc",
@@ -81,12 +79,6 @@ dependencies({
 })
 
 local src = "libipt-" .. version
-
-function prepare()
-	once.run("prepared", function()
-		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/libipt-cmake40-compat.patch"]], { SRC = src })
-	end)
-end
 
 function build()
 	once.run("built", function()
@@ -137,7 +129,8 @@ EOF
 		gcc -I"$ROOT/usr/include" ipt-test.c -o ipt-test -L"$ROOT/usr/lib" -lipt
 		test "$(LD_LIBRARY_PATH="$ROOT/usr/lib" ./ipt-test)" = "$VER"
 	]],
-		{ VER = version }
+		-- The library reports its major and minor version.
+		{ VER = version:match("^%d+%.%d+") }
 	)
 	return true
 end
