@@ -1,15 +1,13 @@
-local version = ZOI.VERSION or "14.9.0.1"
+local version = ZOI.VERSION or "14.9.0.2"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Codeberg's archive of commit 85cc370, the sox_ng-14.9.0.1 tag; the hash
--- matches Fedora's sources file (sha512; Arch Linux builds 14.8.0.1 from
--- git, whose checksum is not a tarball's). Upstream signs nothing. A new
--- version needs its tag's commit here too.
-local commit = "85cc370cd163c475171e6bb926777f1f83e2dcf5"
+-- Codeberg's archive of the release tag's commit; the hash
+-- matches Fedora's sources file (sha512). Upstream signs nothing. A new version needs its tag's commit here too.
+local commit = "28f583492f80d307150102fb0b8e6b2db20fdd46"
 local sha512 =
-	"376b09bb3d3a47c2b07f2519ce0eb857ec31c84799a640712e36b54adeb8ec453e9687e350e9929a7f5f95fffd8b4f3392c833b213c54aa7f950a1de3b413132"
+	"fd12b89dd9b5064cc5dd88096ea70538153272bca39e3acac88f4f6f285fb3051400f95a8a0883e8036e1243f9e3d3265f428e3379ddf0dfa1e632b3e54993db"
 
 -- SoX, the Swiss Army knife of sound processing, from SoX_ng (the
 -- maintained fork that Arch Linux and Fedora ship as sox), configured as

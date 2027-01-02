@@ -1,14 +1,13 @@
-local version = ZOI.VERSION or "2.0.2.3"
+local version = ZOI.VERSION or "2.0.2.6"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball, which carries the AOSP libldac sources (a git
--- submodule); the hash matches Alpine Linux's sha512sums. Arch Linux builds
--- the 2.0.2.6 git tag with the submodule, for which no tarball hash is
--- published. Upstream publishes no signature.
+-- submodule); the hash matches Fedora's sources file (sha512). Upstream
+-- publishes no signature.
 local sha512 =
-	"0e42723a1e7d748b28b13d73823fd5378a64100d5e27ae90cf3214494f3e199c526e219efd1329b2ec2b3195e1a6b3c98c8210ab7e4e6b98077199ef0f64c02e"
+	"e34273eb69197ebedc3a8ce67031f134ad569d484f90c684b3bdc1a661e9d5464f242b31e6e5a42f7ce833028cbd90d8ebd0c036002c4fb5ace47d0cb78b182c"
 
 -- As Arch Linux builds it (hardware floating point), split as Alpine Linux:
 -- main has the encoder and adaptive bit rate libraries, dev the headers, .so

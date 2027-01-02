@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "7.0"
+local version = ZOI.VERSION or "8.0.1"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- The hash matches Arch Linux's PKGBUILD (sha256) for GitHub's archive of
--- the tag. Upstream publishes no signature.
-local sha256 = "e4cb1a0d9aebb129c9856ec75e3d98e675997e385cce4e0106ef8f68e09afaa3"
+-- GitHub's archive of the tag, pinned by hash. Upstream publishes no
+-- signature.
+local sha256 = "96e9074daf1f45ae9ddf461b5a9801991a6fe8b2025ea786486e0e023c34a2c5"
 local tag = "libunibreak_" .. version:gsub("%.", "_")
 
 -- As Arch Linux builds it (bootstrapped autotools, shared only), with
@@ -31,7 +31,7 @@ metadata({
 		name = "Wu Yongwei and the libunibreak contributors",
 		website = "https://github.com/adah1972/libunibreak",
 	},
-	-- main: libunibreak.so.7
+	-- main: libunibreak.so.8
 	-- dev: the headers, libunibreak.so and the pkg-config file
 	sub_packages = { "main", "dev" },
 	main_subs = { "main" },
@@ -52,7 +52,7 @@ metadata({
 	-- one (scripts/gen-compat.py, from the published file lists).
 	sub_compat = {
 		main = {
-			libs = { "libunibreak.so.7" },
+			libs = { "libunibreak.so.8" },
 			hints = { dnf = "libunibreak", pacman = "libunibreak" },
 		},
 	},
@@ -129,7 +129,7 @@ function test(args)
 	local checks = {
 		main = [[
 			make -C "$SRC" check
-			test -e "$ROOT/usr/lib/libunibreak.so.7"
+			test -e "$ROOT/usr/lib/libunibreak.so.8"
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/linebreak.h"

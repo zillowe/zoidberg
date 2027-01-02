@@ -1,12 +1,12 @@
-local version = ZOI.VERSION or "9.4.0"
+local version = ZOI.VERSION or "9.7.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the tag; the hash matches Alpine Linux's APKBUILD
--- (sha512; Arch Linux builds the git tag). Upstream signs nothing.
+-- GitHub's archive of the tag, pinned by hash (Arch Linux builds the git
+-- tag). Upstream signs nothing.
 local sha512 =
-	"5e86ee1664ec9d6116ced0d896d0f9a7579e7ddafd98db11ace23d98f3d761b116203f512df160e6b0a7696d015a4a92e04183f01d4bb55915c2c217685db254"
+	"36058097fb6912e08111339d2b0f36d8519989de073f9ef56e31b692e360b333b9d3ae9997bcd42da5e8dbf45ee7e94246ae05c3d0658eb2c175d9998665a17a"
 
 -- simdutf, SIMD Unicode transcoding (UTF-8, UTF-16, UTF-32, Latin-1) and
 -- Base64, as Arch Linux builds it: the shared library as C++20, with

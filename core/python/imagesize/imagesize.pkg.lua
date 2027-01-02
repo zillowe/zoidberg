@@ -1,8 +1,9 @@
-local version = ZOI.VERSION or "2.0.1"
+local version = ZOI.VERSION or "2.0.3"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
-local sha512 = "7a518e6c7b0b36169cc62b5467283ccd02d68537e6572fe6dd37a9ab3f368834dec58f6a25e94ed60fdb6549b26fa454e49ad34738fce2c7d201ae5b4f3e2b63"
--- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest.
+local sha512 = "8c9038b20607d79b83d0e4f2af9737ffe1f987a8a3c3ffa690ea542a803559c81ed839548dd80d4d99d645b32d4e31d6cf43e01b731e3971e1ac19c85312c0b4"
+-- PyPI sdists are not PGP-signed. The file matches the sha256 PyPI
+-- publishes.
 
 metadata({
 	name = "imagesize",

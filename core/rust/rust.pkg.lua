@@ -2,14 +2,14 @@
 -- nightly (nightly-YYYY-MM-DD) is checked against the .sha256 file upstream
 -- publishes next to its source tarball (guidelines, 5.3), as a new nightly
 -- appears every day.
-local stable_version = "1.100.1"
+local stable_version = "1.101.0"
 local nightly_version = "nightly-2026-12-06"
 local once = REQUIRE("once")
 local version = ZOI.VERSION or stable_version
 local nightly_date = version:match("^nightly%-(%d%d%d%d%-%d%d%-%d%d)$")
 local src_dir = nightly_date and "rustc-nightly-src" or ("rustc-" .. version .. "-src")
--- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
-local sha512 = "5d9655dca74f5aac56221bfaf3510b23568b734b7e619114af2adaaeecec904066aa9bb11a1ccbd292cdb736a1c50e6c70761373b47e35311a25196341c86183"
+-- The hash matches Alpine Linux's APKBUILD (sha512).
+local sha512 = "fc1674a7ed65d4603224fda6975d9c39721dc073dfb395a0da896db86e3d18b48360ee0c82d688e98f4e71fb08136e82a8a58c2d340b3324a83144919458abd4"
 -- The LLVM sources Rust builds its profiler runtime from, as Arch Linux
 -- does: exactly the release @core/llvm is built from (same hash as there),
 -- so the runtime matches the system's LLVM tools.
@@ -34,7 +34,7 @@ metadata({
 	-- by default): installing an archive reads it from here.
 	version = version,
 	versions = { stable = stable_version, nightly = nightly_version },
-	revision = "3",
+	revision = "1",
 	description = "Systems programming language focused on safety, speed and concurrency",
 	website = "https://www.rust-lang.org/",
 	git = "https://github.com/rust-lang/rust",
@@ -100,7 +100,6 @@ dependencies({
 					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/libffi",
-					"zoi:@core/libgit2",
 					"zoi:@core/libssh2",
 					"zoi:@core/llvm:lld",
 					"zoi:@core/llvm",
@@ -125,7 +124,6 @@ dependencies({
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
-					"zoi:@core/libgit2",
 					"zoi:@core/libssh2",
 					"zoi:@core/llvm",
 					"zoi:@core/llvm:compiler-rt",
@@ -238,7 +236,6 @@ function build()
 		cmd(
 			[[
 			cd "$SRC"
-			export LIBGIT2_NO_VENDOR=1
 			export LIBSSH2_SYS_USE_PKG_CONFIG=1
 			export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 			export RUST_BACKTRACE=1
@@ -348,7 +345,7 @@ function test(args)
 		[[
 		(
 			cd "$SRC"
-			export LIBGIT2_NO_VENDOR=1 LIBSSH2_SYS_USE_PKG_CONFIG=1 LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+			export LIBSSH2_SYS_USE_PKG_CONFIG=1 LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 			unset CFLAGS CXXFLAGS LDFLAGS
 			python ./x.py test --stage 2 library/alloc --no-doc -j "$(nproc)"
 		)

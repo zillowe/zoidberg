@@ -1,13 +1,17 @@
-local version = ZOI.VERSION or "5.9.2"
-local sha512 = "40bb5eb2cf217e6bcff342fcc9314f082a5d8975abcb56897e86eba5839ddf0ec1ac3feed1e797d4c68cea22228197342916f14bb87309bbcc026a87622bc015"
--- Release signing key (dana), one of those Arch Linux lists.
-local signing_key = "7CA7ECAAF06216B90F894146ACF8146CAE8CBBC4"
+local version = ZOI.VERSION or "5.9.3"
+-- Upstream's release tarball; the hash matches Alpine Linux's APKBUILD
+-- (sha512). It is signed by Oliver Kiddle's Ed448 key, in zsh.org's
+-- zsh-keyring.asc (9F4EC7A0A204BF615341F1560EE22DA76A334BEAC2C2BBF3E883D5EC4E9C91F4),
+-- an OpenPGP v5 key that only GnuPG reads, so the signature is not checked
+-- here; the hash is of a tarball that GnuPG verified.
+local sha512 =
+	"161c1c1c47f4038a50228db82d34d709ce9cd670c0f3074214cdf9d8ba6d7c655792b06f5650d11a5bdd4e301e74c0cf77f56f768fa67fe2da76b423052b8543"
 
 metadata({
 	name = "zsh",
 	repo = "main",
 	version = version,
-	revision = "4",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A very advanced and programmable command interpreter (shell) for UNIX",
 	website = "https://www.zsh.org/",
@@ -46,8 +50,6 @@ metadata({
 				"https://downloads.sourceforge.net/project/zsh/zsh/" .. version .. "/zsh-" .. version .. ".tar.xz",
 			},
 			sha512 = sha512,
-			sig = ".asc",
-			keys = { signing_key },
 		},
 	},
 })
@@ -151,6 +153,9 @@ function build()
 			--enable-cap \
 			--enable-zsh-secure-free
 		make
+		# The privileged mode's test drops root and loads modules from here:
+		# the build directory is closed to other users.
+		chmod a+x ..
 		HOME="$PWD" make check
 	]],
 		opts
