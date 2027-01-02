@@ -1,19 +1,17 @@
-local version = ZOI.VERSION or "2023.2.0"
+local version = ZOI.VERSION or "2023.3.0"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the tag; the hash is the sha512 in Arch Linux's
--- PKGBUILD (and Alpine Linux's). Upstream signs nothing.
+-- PKGBUILD. Upstream signs nothing.
 local sha512 =
-	"4a960b9a8011e30887c71ce6bc7be429d57bc0de22435b5d6c3247e6b3d783c0a053adc6fa189a41076c6e913733bab417456a21d98633cc2f33283e1be58c87"
+	"c0a1bad3c2926890127775c7437fe78de90beab2456325a5717aca10765a38eb8044e0a1e140a8789968cc812303dfdc6c4441f6e13e821e26a5600237471ec5"
 
 -- oneTBB (oneAPI Threading Building Blocks), as Arch Linux builds it:
 -- libtbb, the scalable allocator (tbbmalloc and its malloc proxy), the
 -- hwloc-based tbbbind, and the Python module (TBB4PY, SWIG, with its irml
--- library), non-strict (no -Werror), with Arch's two patches (a C test's
--- linkage and upstream's Python test fix; patches/, matching its
--- sha512sums) and upstream's tests, without test_partitioner (Arch skips
--- it: it hangs on build servers). @main/libblake3 parallelises hashing
+-- library), non-strict (no -Werror), with upstream's tests, without
+-- test_partitioner (Arch skips it: it hangs on build servers). @main/libblake3 parallelises hashing
 -- with it.
 --   main:   libtbb.so.12, libtbbmalloc(_proxy).so.2, libtbbbind_2_5.so.3
 --   dev:    the headers, the .so links, the CMake and pkg-config files
@@ -86,7 +84,6 @@ dependencies({
 					"zoi:@core/gcc",
 					"zoi:@core/hwloc:dev",
 					"zoi:@core/make",
-					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					-- the Python module
 					"zoi:@core/python",
@@ -139,19 +136,6 @@ local dev_files = {
 	"usr/lib/pkgconfig",
 }
 local python_files = { "usr/lib/python3*", "usr/lib/libirml.so.*" }
-
-function prepare()
-	-- Arch Linux's prepare().
-	once.run("prepared", function()
-		sh.run(
-			[[
-			patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/010-onetbb-fix-linkage-of-test-malloc-pure-c.patch"
-			patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/020-onetbb-fix-python-test.patch"
-		]],
-			{ SRC = src }
-		)
-	end)
-end
 
 function build()
 	once.run("built", function()

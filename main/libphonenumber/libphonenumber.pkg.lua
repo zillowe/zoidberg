@@ -1,13 +1,11 @@
-local version = ZOI.VERSION or "9.0.45"
+local version = ZOI.VERSION or "9.0.46"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the v9.0.45 tag; the hash matches Alpine Linux's
--- APKBUILD (sha512). Upstream does not sign it. (Arch Linux builds the
--- v9.0.46 tag from git; no distribution publishes a hash for that archive
--- yet.)
+-- GitHub's archive of the release tag; the hash matches Alpine Linux's
+-- APKBUILD (sha512). Upstream does not sign it.
 local sha512 =
-	"dde9511ac9b689655c5c3ec313e9f095ec7005e6d3a0d6ac4fdb4abf3054b83bed42487afd77420fd54174e70ff568855149e02813a194eefd872cd06f3b2b04"
+	"375fb605f7d76b0e798aa28951ebe1d85033c5abf286be20d800849a14e977e42bbe266d4546a63a643f4cd3bbfcf1e29173ad62165522ffcff88c696d20a544"
 
 -- Google's phone number parsing, formatting and validation library (C++),
 -- for evolution-data-server's contact matching and KDE's address books,
@@ -30,7 +28,7 @@ metadata({
 	name = "libphonenumber",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Google's library for parsing, formatting and validating international phone numbers",
 	website = "https://github.com/google/libphonenumber",
