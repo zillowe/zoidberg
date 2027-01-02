@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "9.0.1"
+local version = ZOI.VERSION or "9.0.2"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the tag; the hash matches Fedora's sources file
 -- (SHA512; Arch Linux builds the git tag). Upstream signs nothing.
 local sha512 =
-	"f13b2669fc3a5f73bb38a6948cbed6d89dc27dee151ed99f9bd3eb85a09c073e5fa21018a9f72f8235872343e66b0d9a5497d4e2517af7fda8b3f38a58e4f924"
+	"7874506c118a24a95c8fb5bf4efa07e68662993eb04a2c169546af211f6b4b2c79bded77aa602627e85b58a894c4b0c3c8e20fe5d83300ee26ae17b4127c034c"
 
 -- fast_float, header-only exact from_chars() for float and double, as Arch
 -- Linux's fast_float installs it: the headers and the CMake package

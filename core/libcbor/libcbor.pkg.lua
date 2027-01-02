@@ -1,19 +1,18 @@
-local version = ZOI.VERSION or "0.15.1"
+local version = ZOI.VERSION or "0.15.2"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
 -- Upstream publishes no release tarball of its own, so this is GitHub's
--- archive of the v0.15.1 tag (as Arch Linux and Alpine Linux use for their
--- versions). No distribution had a hash for 0.15.1 yet: it was computed
--- from a download when this recipe was written.
+-- archive of the release tag (as Arch Linux and Alpine Linux use), pinned by
+-- hash.
 local sha512 =
-	"64a16aa06dec73ee259316bea5a130357a26dc9a23f251af75bd3107fd585bcc742e1bf7af62e2d59f66a38fbfbc751d0f63bbba4a57395769a653595e1ce8bf"
+	"b937418b53af4961e634ce8a53a1baeb18fdf943678602a12819011ee1f9230b8b86512fef42c455ad6bca41578c975219f0d754f03df036bfe2495e77fc7138"
 
--- As Arch Linux builds it (0.14.0 there), with its unit tests (CMocka).
+-- As Arch Linux builds it, with its unit tests (CMocka).
 metadata({
 	name = "libcbor",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "C library for parsing and generating CBOR, the general-purpose schema-less binary data format",
 	website = "https://github.com/PJK/libcbor",

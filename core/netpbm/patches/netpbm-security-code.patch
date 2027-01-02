@@ -189,10 +189,10 @@ diff --git a/converter/other/xwdtopnm.c b/converter/other/xwdtopnm.c
 index 45d66b4..c914481 100644
 --- a/converter/other/xwdtopnm.c
 +++ b/converter/other/xwdtopnm.c
-@@ -209,6 +209,10 @@ processX10Header(X10WDFileHeader *  const h10P,
-         *colorsP = pnm_allocrow(2);
-         PNM_ASSIGN1((*colorsP)[0], 0);
-         PNM_ASSIGN1((*colorsP)[1], *maxvalP);
+@@ -214,6 +214,10 @@ processX10Header(X10WDFileHeader *  const h10P,
+         colors = pnm_allocrow(2);
+         PNM_ASSIGN1(colors[0], 0);
+         PNM_ASSIGN1(colors[1], maxval);
 +        overflow_add(h10P->pixmap_width, 15);
 +        if(h10P->pixmap_width < 0)
 +            pm_error("assert: negative width");
@@ -598,8 +598,9 @@ index 7b694fb..62ce77e 100644
                          } else {
                              REALLOCARRAY(image, uintProduct(rowsX, planes));
                              REALLOCARRAY(imlen, uintProduct(rowsX, planes));
-@@ -212,8 +214,10 @@ main(argc, argv)
-                      col += 2)
+@@ -272,10 +274,12 @@ main(argc, argv)
+                                  "plane %u ends in the middle of the run "
+                                  "descriptor at index %u", row, plane, col);
                      for (cmd = image[plane + row * planes][col],
                               val = image[plane + row * planes][col+1];
 -                         cmd >= 0 && i < newcols; cmd--, i++)
@@ -607,6 +608,7 @@ index 7b694fb..62ce77e 100644
                          buf[i] = val;
 +                        overflow_add(i, 1);
 +                    }
+                 }
                  cols = MAX(cols, i);
                  free(image[plane + row * planes]);
                  /*
@@ -825,18 +827,6 @@ index 6ba4cb4..fc6a498 100644
      pixels = ppm_allocarray(pixcols = ixdots + 1, pixrows = iydots + 1);
      PPM_ASSIGN(rgbcolor, 0, 0, 0);
      ppmd_filledrectangle(pixels, pixcols, pixrows, pixmaxval, 0, 0,
-diff --git a/converter/ppm/ximtoppm.c b/converter/ppm/ximtoppm.c
-index ce5e639..a39b689 100644
---- a/converter/ppm/ximtoppm.c
-+++ b/converter/ppm/ximtoppm.c
-@@ -160,6 +163,7 @@ ReadXimHeader(FILE *     const in_fp,
-     if (header->nchannels == 3 && header->bits_channel == 8)
-         header->ncolors = 0;
-     else if (header->nchannels == 1 && header->bits_channel == 8) {
-+        overflow2(header->ncolors, sizeof(Color));
-         header->colors = (Color *)calloc((unsigned int)header->ncolors,
-                 sizeof(Color));
-         if (header->colors == NULL) {
 diff --git a/editor/pamcut.c b/editor/pamcut.c
 index 7c41af3..72df687 100644
 --- a/editor/pamcut.c
@@ -1196,18 +1186,6 @@ index b165175..e09ed94 100644
  
      ++length;                               /*Cater for the null. */
  
-diff --git a/urt/rle_getrow.c b/urt/rle_getrow.c
-index bd7d1c8..bd05698 100644
---- a/urt/rle_getrow.c
-+++ b/urt/rle_getrow.c
-@@ -168,6 +168,7 @@ rle_get_setup(rle_hdr * const the_hdr) {
-         char * cp;
- 
-         VAXSHORT(comlen, infile); /* get comment length */
-+        overflow_add(comlen, 1);
-         evenlen = (comlen + 1) & ~1;    /* make it even */
-         if (evenlen) {
-             MALLOCARRAY(comment_buf, evenlen);
 diff --git a/urt/rle_hdr.c b/urt/rle_hdr.c
 index 1611324..7c9c010 100644
 --- a/urt/rle_hdr.c

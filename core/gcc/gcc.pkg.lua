@@ -26,7 +26,7 @@ metadata({
 	name = "gcc",
 	repo = "core",
 	version = version,
-	revision = "7",
+	revision = "8",
 	-- No link-time optimisation, as Arch Linux (options=(!lto)).
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
@@ -46,10 +46,8 @@ metadata({
 		website = "https://www.fsf.org",
 	},
 	bins = {
-		"c++",
 		"c89",
 		"c99",
-		"cc",
 		"g++",
 		"gcc",
 		"gcc-ar",
@@ -59,8 +57,17 @@ metadata({
 		"gcov-dump",
 		"gcov-tool",
 	},
+	-- cc and c++ can be Clang's too (@core/llvm); GCC is the default. Of go
+	-- and gofmt, in gcc-go, Go's own (@core/go, priority 100) are.
+	alternatives = {
+		{ name = "cc", path = "${usrroot}/usr/bin/gcc", link = "${usrroot}/usr/bin/cc", priority = 100 },
+		{ name = "c++", path = "${usrroot}/usr/bin/g++", link = "${usrroot}/usr/bin/c++", priority = 100 },
+		{ name = "go", path = "${usrroot}/usr/bin/go-gcc", link = "${usrroot}/usr/bin/go", priority = 50 },
+		{ name = "gofmt", path = "${usrroot}/usr/bin/gofmt-gcc", link = "${usrroot}/usr/bin/gofmt", priority = 50 },
+	},
 	-- Binaries of sub-packages other than the ones above.
 	sub_bins = {
+		dev = {},
 		["gcc-libs"] = {},
 		libgcc = {},
 		["libstdc++"] = {},
@@ -77,8 +84,8 @@ metadata({
 		libgfortran = {},
 		["gcc-go"] = {
 			"gccgo",
-			"go",
-			"gofmt",
+			"go-gcc",
+			"gofmt-gcc",
 			"x86_64-pc-linux-gnu-gccgo",
 		},
 		libgo = {},
@@ -115,6 +122,11 @@ metadata({
 		main = {
 			commands = { "gcc" },
 			hints = { dnf = "gcc", pacman = "gcc" },
+		},
+		-- Elsewhere these files come with the C++ compiler.
+		dev = {
+			commands = { "g++" },
+			hints = { dnf = "gcc-c++", apt = "g++", pacman = "gcc", zypper = "gcc-c++" },
 		},
 		libgcc = {
 			libs = { "libgcc_s.so.1" },
@@ -205,8 +217,13 @@ metadata({
 		},
 	},
 	zsa = false,
+	-- dev has what every compiler links and compiles C and C++ with: the start
+	-- files (crtbegin.o), libgcc, and libstdc++'s headers and static
+	-- libraries. Clang (@core/llvm:clang) needs it, but not GCC's own programs
+	-- and headers, which stay in main.
 	sub_packages = {
 		"main",
+		"dev",
 		"gcc-libs",
 		"libgcc",
 		"libstdc++",
@@ -281,6 +298,7 @@ dependencies({
 		sub_packages = {
 			main = {
 				required = {
+					"zoi:@core/gcc:dev",
 					"zoi:@core/binutils",
 					"zoi:@core/gmp",
 					"zoi:@core/libisl",
@@ -297,6 +315,19 @@ dependencies({
 					"zoi:@core/gcc:libtsan",
 					"zoi:@core/gcc:liblsan",
 					"zoi:@core/gcc:libhwasan",
+				},
+			},
+			dev = {
+				required = {
+					-- with the C library's headers and start files, and
+					-- through it the kernel's headers
+					"zoi:@core/glibc",
+					"zoi:@core/gcc:libgcc",
+					"zoi:@core/gcc:libstdc++",
+					"zoi:@core/gcc:libatomic",
+				},
+				optional = {
+					"zoi:@core/gdb: pretty printers for libstdc++",
 				},
 			},
 			libgcc = {
@@ -645,6 +676,28 @@ function build()
 				fi
 			)
 
+			# go and gofmt are alternatives (see metadata()), so GCC's have
+			# names of their own, and so do their manual pages.
+			for name in go gofmt; do
+				mv "$SPLIT_DIR/gcc-go/usr/bin/$name" "$SPLIT_DIR/gcc-go/usr/bin/$name-gcc"
+				mv "$SPLIT_DIR/gcc-go/usr/share/man/man1/$name.1" \
+					"$SPLIT_DIR/gcc-go/usr/share/man/man1/$name-gcc.1"
+			done
+
+			# What other compilers need too. Clang finds a GCC installation by
+			# its crtbegin.o, and libstdc++'s headers relative to that.
+			(
+				cd "$SPLIT_ROOT"
+				_pick dev $_libdir/crt*.o $_libdir/libgcc.a $_libdir/libgcc_eh.a
+				_pick dev $_libdir/libgcc_s.so $_libdir/libgcc_s_asneeded.so
+				_pick dev $_libdir/libatomic.a $_libdir/libatomic_asneeded.a $_libdir/libatomic_asneeded.so
+				_pick dev $_libdir/libstdc++* $_libdir/libsupc++.a
+				_pick dev usr/include/c++
+				_pick dev usr/lib/libstdc++*.la usr/lib/libsupc++.la usr/lib/libatomic.la
+				# The libstdc++ gdb pretty printers.
+				_pick dev usr/share/gcc-$_major
+			)
+
 			# Sub-package specifics, as Arch Linux.
 			ln -sf gfortran "$SPLIT_DIR/gcc-fortran/usr/bin/f95"
 			mv "$SPLIT_DIR/gcc-fortran/usr/lib/libgfortran.spec" "$SPLIT_DIR/gcc-fortran/$_libdir/"
@@ -654,22 +707,24 @@ function build()
 			mkdir -p "$SPLIT_DIR/main"
 			cp -a "$SPLIT_ROOT"/. "$SPLIT_DIR/main/"
 			M="$SPLIT_DIR/main"
-			mkdir -p "$M/usr/share/gdb/auto-load/usr/lib" "$M/usr/lib/bfd-plugins"
-			mv "$SPLIT_DIR"/libstdc++/usr/lib/libstdc++.so.*-gdb.py "$M/usr/share/gdb/auto-load/usr/lib/"
+			mkdir -p "$SPLIT_DIR/dev/usr/share/gdb/auto-load/usr/lib" "$M/usr/lib/bfd-plugins"
+			mv "$SPLIT_DIR"/libstdc++/usr/lib/libstdc++.so.*-gdb.py \
+				"$SPLIT_DIR/dev/usr/share/gdb/auto-load/usr/lib/"
 			ln -sf "/$_libdir/liblto_plugin.so" "$M/usr/lib/bfd-plugins/liblto_plugin.so"
-			# Many packages expect cc; cc-rs expects the <arch>-linux-gnu-*
-			# names.
-			ln -sf gcc "$M/usr/bin/cc"
-			for binary in c++ g++ gcc gcc-ar gcc-nm gcc-ranlib; do
+			# cc and c++ are alternatives (see metadata()), so no files here.
+			rm -f "$M/usr/bin/cc" "$M/usr/bin/c++"
+			# cc-rs expects the <arch>-linux-gnu-* names.
+			for binary in g++ gcc gcc-ar gcc-nm gcc-ranlib; do
 				ln -sf "/usr/bin/$binary" "$M/usr/bin/$CARCH-linux-gnu-$binary"
 			done
+			ln -sf /usr/bin/g++ "$M/usr/bin/$CARCH-linux-gnu-c++"
 			# POSIX c89 and c99 launchers (files/, Arch Linux's).
 			install -Dm755 "$PKGLUADIR/files/c89" "$M/usr/bin/c89"
 			install -Dm755 "$PKGLUADIR/files/c99" "$M/usr/bin/c99"
 			make -C "gcc-build/$CHOST/libstdc++-v3/doc" DESTDIR="$M" doc-install-man
 			# The libstdc++ gdb pretty printers, byte-compiled.
-			python3 -m compileall "$M/usr/share/gcc-$_major/"
-			python3 -O -m compileall "$M/usr/share/gcc-$_major/"
+			python3 -m compileall "$SPLIT_DIR/dev/usr/share/gcc-$_major/"
+			python3 -O -m compileall "$SPLIT_DIR/dev/usr/share/gcc-$_major/"
 		]],
 			{ SRC = src, VER = version }
 		)
@@ -706,8 +761,59 @@ function test(args)
 		if sub ~= "gcc-libs" then
 			sh.run([[test -n "$(find "$ROOT" -type f -o -type l | head -1)"]])
 		end
+		if sub == "dev" then
+			-- What a compiler other than GCC needs, and none of GCC's own
+			-- programs. (@core/llvm:clang's test links with these.)
+			sh.run(
+				[[
+				lib="$ROOT/usr/lib/gcc/x86_64-pc-linux-gnu/${VER%%.*}"
+				inc="$ROOT/usr/include/c++/${VER%%.*}"
+				for f in "$lib/crtbegin.o" "$lib/crtbeginS.o" "$lib/crtbeginT.o" "$lib/crtend.o" \
+					"$lib/crtendS.o" "$lib/libgcc.a" "$lib/libgcc_eh.a" "$lib/libgcc_s.so" \
+					"$lib/libstdc++.a" "$lib/libsupc++.a" "$lib/libatomic.a" \
+					"$lib/libstdc++.modules.json" "$inc/vector" \
+					"$inc/x86_64-pc-linux-gnu/bits/c++config.h"; do
+					test -f "$f"
+				done
+				test -L "$lib/libstdc++.so"
+				test ! -e "$ROOT/usr/bin"
+				test ! -e "$lib/include"
+				found="$(find "$ROOT/usr/lib" \( -name 'cc1*' -o -name collect2 -o -name 'lto*' \))"
+				if [ -n "$found" ]; then
+					echo "belongs to gcc:main: $found" >&2
+					exit 1
+				fi
+			]],
+				{ VER = version }
+			)
+		end
+		if sub == "gcc-go" then
+			sh.run([[
+				test -x "$ROOT/usr/bin/go-gcc"
+				test -x "$ROOT/usr/bin/gofmt-gcc"
+				test ! -e "$ROOT/usr/bin/go"
+				test ! -e "$ROOT/usr/bin/gofmt"
+				test -f "$ROOT/usr/share/man/man1/go-gcc.1"
+				test ! -e "$ROOT/usr/share/man/man1/go.1"
+			]])
+		end
 		return true
 	end
+
+	-- The commands that are alternatives are links to these programs.
+	sh.run([[
+		test -x "$ROOT/usr/bin/gcc"
+		test -x "$ROOT/usr/bin/g++"
+		# These are in dev.
+		test ! -e "$ROOT/usr/include/c++"
+		test -z "$(find "$ROOT/usr/lib/gcc" -name 'crt*.o' -o -name libgcc.a)"
+		for command in cc c++; do
+			if [ -e "$ROOT/usr/bin/$command" ] || [ -L "$ROOT/usr/bin/$command" ]; then
+				echo "/usr/bin/$command must be left to the alternatives" >&2
+				exit 1
+			fi
+		done
+	]])
 
 	-- Upstream's test suites, a representative part of them: the full
 	-- `make check` of every language takes far longer than a CI job may
