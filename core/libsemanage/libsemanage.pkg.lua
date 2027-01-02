@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "3.12.1"
+local version = ZOI.VERSION or "3.12.2"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -53,7 +53,7 @@ metadata({
 	sources = {
 		{
 			url = base .. "libsemanage-" .. version .. ".tar.gz",
-			sha512 = "c6fe6c5f7a66e8682f1e20ddefa7d399f95a3b5f5b745849b942baf3e5fc998fc0a7ed54dfeae233181526ceb682886f089c55f47101229cc5cf6e738c078b06",
+			sha512 = "bdb52c12296d042b6b27ff270c9ed2c015f5ef42b3fcb60d72dc22cae714925942af2ffc961c4a489f962a9d8b6fb3bf929dac9e31ab0394a30b69c198642170",
 			sig = ".asc",
 			keys = { signing_key },
 		},

@@ -1,31 +1,26 @@
-local version = ZOI.VERSION or "1.7.2"
+local version = ZOI.VERSION or "1.8.0"
 local autotools = REQUIRE("autotools")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball (GitHub release asset); the hash matches
 -- Fedora's sources file, Alpine Linux's APKBUILD and Gentoo's Manifest
--- (sha512). Upstream signs nothing. Arch Linux builds the 1.8.0 git tag,
--- for which no tarball hash is published yet; 1.7.2 carries Fedora's
--- backports of the upstream fixes since (patches/).
+-- (sha512). Upstream signs nothing. Arch Linux builds the git tag.
 local sha512 =
-	"5b55c677a5b812dbfa70f6ee25e41907e99cc63a4883974c6bb8115ad65155d66665704808c338d2f7be6b0a57028c319f2d1115c69bb5f3efdda1efafd144de"
+	"abd9907a756c2dfbbb497cb003b5b570a3b135ea967ca6e1402f37d443e7169b08f478fbcb0b2d8bbc327866c50398f9bc1abf4632f7c3ad2cec06ebd9740a0a"
 
 -- Cronie, the cron daemon (crond, crontab) with anacron, as Arch Linux
 -- builds it: PAM, inotify reloading of crontabs, anacron run hourly from
 -- /etc/cron.d/0hourly, Arch's empty /etc/crontab, /etc/cron.deny and
 -- /etc/default/anacron (files/), the cron.{d,hourly,daily,weekly,monthly}
 -- directories run with run-parts (@main/run-parts), the systemd unit
--- (cronie.service) and a setuid crontab. Fedora's patches (patches/) are
--- upstream's pull requests since 1.7.2: no leaked descriptors in crontab,
--- prototypes GCC 15 needs, range parsing, crontab's backup, and
--- XDG_SESSION_CLASS passed to PAM. Parlex does not need cron (systemd
+-- (cronie.service) and a setuid crontab. Parlex does not need cron (systemd
 -- timers run its own jobs); this is for users' crontabs.
 
 metadata({
 	name = "cronie",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Daemon that runs specified programs at scheduled times and related tools",
 	website = "https://github.com/cronie-crond/cronie",
@@ -85,7 +80,6 @@ dependencies({
 					"zoi:@core/libselinux",
 					"zoi:@core/make",
 					"zoi:@core/pam",
-					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/tar",
 				},
@@ -106,22 +100,6 @@ dependencies({
 })
 
 local src = "cronie-" .. version
-
-function prepare()
-	once.run("prepared", function()
-		sh.run(
-			[[
-			for p in 0001-do-no-leak-file-descriptors \
-				make_error_func_prototype_complete fix_range_parsing \
-				move_parsing_code crontab-fix-backup-failure \
-				forward-XDG_SESSION_CLASS-to-PAM-for-session-classification; do
-				patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/$p.patch"
-			done
-		]],
-			{ SRC = src }
-		)
-	end)
-end
 
 function build()
 	autotools.configure(src, {
