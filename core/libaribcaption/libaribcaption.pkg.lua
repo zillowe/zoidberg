@@ -1,12 +1,12 @@
-local version = ZOI.VERSION or "1.1.1"
+local version = ZOI.VERSION or "1.1.2"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the v1.1.1 tag; the hash matches Fedora's sources
--- file (sha512). Upstream signs nothing.
+-- GitHub's archive of the release tag, pinned by hash. Upstream signs
+-- nothing.
 local sha512 =
-	"3f3c802ae68734126d9b4a0525b3353af4c1a3807cd21bfa04b89f2092fe565cb2413bcdd0b762313d40b7e0ab75c7e8066bf4a1879c16637f35ee164f6ef6a4"
+	"78937780b3295ec1179dfb6d0859add2c6c6338093a8f7322e786b56a0bf9618e1ea8b8b2d8aa5a4cee4c30721528765535fbe26d2ddf05514c4e4fe39452dd5"
 
 -- A decoder and renderer of ARIB STD-B24 broadcast captions (Japanese,
 -- Brazilian and Philippine digital TV), as Fedora builds it (Arch Linux

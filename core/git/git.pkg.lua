@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "2.56.1"
+local version = ZOI.VERSION or "2.98.0"
 local sh = REQUIRE("sh")
 local sha512 =
-	"61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c"
+	"72ef1e5ce2ddc2f71258bf5b9c43f745c0cfea7f732acd3294e9eea01b5c6a720b4c0ab78901c4f7bffb070d7c27276c5cab62d9cb44d9cad53616c06048c005"
 -- Upstream signs releases (key 96E07AF25771955980DAD10020D04E5A713660A7, Junio C Hamano),
 -- but the key is only bound with SHA-1 self-signatures, which Zoi's
 -- verifier rejects. The hash was taken from Gentoo's Manifest for the same
@@ -17,7 +17,7 @@ metadata({
 	name = "git",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "The fast distributed version control system",
 	website = "https://git-scm.com/",
@@ -136,7 +136,6 @@ _make() {
 		MAN_BOLD_LITERAL=1 \
 		NO_PERL_CPAN_FALLBACKS=1 \
 		USE_LIBPCRE2=1 \
-		WITH_RUST=1 \
 		"$@"
 }
 cd "$SRC"

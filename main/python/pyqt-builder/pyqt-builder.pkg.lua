@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "1.21.0"
+local version = ZOI.VERSION or "1.22.0"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
--- The PyPI source distribution; the hash matches Alpine Linux's APKBUILD
--- (sha512). Arch Linux builds the same release from the git tag. Upstream
+-- The PyPI source distribution; the file matches the sha256 PyPI
+-- publishes. Arch Linux builds the same release from the git tag. Upstream
 -- does not sign releases.
 local sha512 =
-	"0e81e3e5fee69c4eb35ca7b7cac28a7e470f3b7c7b86627d7fd95da5bf28ad16c7e97b49c7b23bff9c7389d31cff32518c5660964e10d5f28f859fd50ed138f8"
+	"28002f4e7ca238954f4de7f0a74fab526073f65838c5363c1a4f6168e404d21885eec602eb3f8d3e5a269aa5b0a2ce06c4720929382fa3dfa33d196eef51ffbe"
 
 -- PyQt-builder, the PEP 517 build system (pyqtbuild, a SIP project
 -- factory) of PyQt and of bindings to Qt libraries, built as Arch Linux's

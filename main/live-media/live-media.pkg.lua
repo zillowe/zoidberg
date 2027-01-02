@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "2026.12.08"
+local version = ZOI.VERSION or "2027.01.01"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- The release tarball (download.live555.com, which keeps only the latest
--- release, so Fedora's lookaside cache is the second URL); the hash
--- matches Fedora's sources file (sha512, live555). Upstream signs
--- nothing. (Arch Linux is at 2026.10.24.)
+-- The release tarball, pinned by hash. download.live555.com keeps only the
+-- latest release; Fedora's lookaside cache, the second URL, has those
+-- Fedora packages (live555). Upstream signs nothing.
 local sha512 =
-	"8b3cc1899737651a8539cd372c6c8d00b7e00689c045b526d5c83bdeda41526dbe7ffa1c809a72f54bd40eca8765a2ab8a87fa56c74d834f0017305d0fd7ebdd"
+	"36b0320c2a006c4ef35e2119ee29e6d679d9ccd3f5bd1db24091f1d1119c5a51912984483c50ad33620037e36caf534fa21a029fb150537062d6763198128d2f"
 local tarball = "live." .. version .. ".tar.gz"
 
 -- LIVE555 Streaming Media, the RTSP/RTP/RTCP/SIP libraries, as Arch Linux's
@@ -145,7 +144,6 @@ function package(args)
 		files.keep(dev_files)
 	end
 
-	zlicense(src .. "/COPYING")
 	zlicense(src .. "/COPYING.LESSER")
 end
 

@@ -1,6 +1,6 @@
-local version = ZOI.VERSION or "7.5.2"
+local version = ZOI.VERSION or "7.6.0"
 local sh = REQUIRE("sh")
-local sha256 = "fcef494c3c5f173f5b38338b1ade7e65b1de37194919b901f047cac76f370d42"
+local sha256 = "9fbba5e684f684dfc80fa4f109d65436e52e1d97bf6de18cad7c2967d1304ce9"
 -- Gems on RubyGems.org are not signed. The sha256 is the one RubyGems.org
 -- publishes for the gem.
 

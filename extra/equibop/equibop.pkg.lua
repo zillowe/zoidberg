@@ -1,13 +1,13 @@
-local version = ZOI.VERSION or "3.3.6"
+local version = ZOI.VERSION or "3.3.9"
 local sh = REQUIRE("sh")
 -- Upstream publishes no source tarball or signature. This is GitHub's
 -- archive of the v3.3.6 tag; its sha256 is the one the AUR's equibop
 -- (the source build) lists. Nobody publishes a sha512.
-local sha256 = "97dd06c88b7821645ffeab79d464d7fe3b6941f407de91dcfafa3b9a0198fc29"
+local sha256 = "e118d1d78d093597e102598e2bc617a3ab590709b9885b56ffcbd77ba313b7ca"
 -- The AppStream metadata upstream attaches to the release (the tag has
 -- none); its sha512 was taken from the release asset, which upstream's
 -- maintainer replaced on 2026-12-19 (GitHub's sha256: f4afea47...).
-local metainfo_sha512 = "4d5171483de2c19d7be5464e17266d75290077e7ffe0515fe61f5a29c1f06d6eedc7c0ec6021e51cd1e4d89d658e655595ee9e605b67fe41d6ac0c17b8e76af0"
+local metainfo_sha512 = "aae60aad0dfef6cbec02eb493c313c1d4ea77d511e4a4bd88f8b6e28e9f3c821c2660e5fd9ac4bce63999740c466f18054c48e829403fa3741911d81bc7c2763"
 
 -- A source build in the extra tier with prebuilt components (Zoidberg
 -- guidelines, 3.4), as the AUR's equibop builds it: Equibop's TypeScript
@@ -61,7 +61,7 @@ metadata({
 	name = "equibop",
 	repo = "extra",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- Electron's binaries stay as upstream ships them (the AUR's equibop:
 	-- !strip).
 	debug = { strip = false },

@@ -1,26 +1,21 @@
-local version = ZOI.VERSION or "3.4.19"
+local version = ZOI.VERSION or "3.5.5"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream publishes no signed release tarball; these are GitHub's archives
--- of the v3.4.19 tag and of the openexr-images commit upstream's tests read,
--- pinned by hash. Both hashes match Alpine Linux's APKBUILD (sha512). Arch
--- Linux builds 3.5 from git (no tarball hash published), which also needs
--- OpenJPH; the 3.4 series does not.
+-- of the release tag and of the openexr-images commit upstream's tests read,
+-- pinned by hash. Arch Linux builds the git tag.
 local sha512 =
-	"4ae607e61b00a24d21387e91b9d437c4540f0a69292b7fad417f4977c8876f9e0ce96f1212ee09b2c1bf9dd0bba7c980edd147f44e3cc2fccf788cf40fa2fb68"
+	"df3f2bae270fbedc4fd1d09d06f24129c063d1d67362a64abd8dec8f78ee443fd06316c9c383a2114a312d427a6d9d3e54e05aae9582c6413dffb23d72f4d4ea"
 local images_commit = "e38ffb0790f62f05a6f083a6fa4cac150b3b7452"
 local images_sha512 =
 	"b038344145470acc8656bf528fad975877948483848cf5f6d3f1ba55da1c98710343fff0240e14fdd55ec8c4c32f27a31c4dea87526569e26cdbef86fc87da43"
 
 -- As Arch Linux builds it (shared libraries on libdeflate and Imath, the
 -- exr* tools and the Python bindings, built with pybind11), with the
--- system OpenJPH (@main/openjph, for the HTJ2K compression, as Arch
--- Linux's 3.5) instead of the copy upstream bundles in external/openjph.
--- patches/ has the upstream fix for CVE-2026-88384 that Alpine Linux applies
--- to 3.4.19 (the same sha512 as in its APKBUILD), and a fix for writing
--- from Python with pybind11 3.1. In main: @core/libjxl
+-- system OpenJPH (@main/openjph, for the HTJ2K and LJ2K compression) and
+-- zstd instead of the copies upstream bundles in external/. In main: @core/libjxl
 -- is built without OpenEXR (Arch Linux's libjxl links it; if core/libjxl
 -- turns it on, imath and openexr have to move to core).
 -- Split as Fedora splits it: main (the libraries), dev (headers, .so links,
@@ -31,7 +26,7 @@ metadata({
 	name = "openexr",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "High dynamic-range image file format library",
 	website = "https://www.openexr.com/",
@@ -68,11 +63,11 @@ metadata({
 	},
 	sub_provides = {
 		main = {
-			"libIex-3_4.so",
-			"libIlmThread-3_4.so",
-			"libOpenEXR-3_4.so",
-			"libOpenEXRCore-3_4.so",
-			"libOpenEXRUtil-3_4.so",
+			"libIex-3_5.so",
+			"libIlmThread-3_5.so",
+			"libOpenEXR-3_5.so",
+			"libOpenEXRCore-3_5.so",
+			"libOpenEXRUtil-3_5.so",
 		},
 		dev = {},
 		tools = {},
@@ -87,7 +82,7 @@ metadata({
 	-- one (scripts/gen-compat.py, from the published file lists).
 	sub_compat = {
 		main = {
-			libs = { "libOpenEXR-3_4.so.33", "libOpenEXRCore-3_4.so.33" },
+			libs = { "libOpenEXR-3_5.so.34", "libOpenEXRCore-3_5.so.34" },
 			hints = { dnf = "openexr-libs", pacman = "openexr" },
 		},
 		tools = {
@@ -122,11 +117,11 @@ dependencies({
 					"zoi:@core/libdeflate",
 					"zoi:@main/openjph:dev",
 					"zoi:@core/ninja",
-					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					-- the Python bindings
 					"zoi:@core/python",
 					"zoi:@main/python/pybind11",
+					"zoi:@core/zstd",
 				},
 			},
 		},
@@ -141,6 +136,7 @@ dependencies({
 					"zoi:@main/imath",
 					"zoi:@core/libdeflate",
 					"zoi:@main/openjph",
+					"zoi:@core/zstd",
 				},
 			},
 			dev = {
@@ -149,6 +145,7 @@ dependencies({
 					"zoi:@core/libdeflate",
 					"zoi:@main/openexr",
 					"zoi:@main/openjph:dev",
+					"zoi:@core/zstd",
 				},
 			},
 			tools = {
@@ -187,32 +184,18 @@ local images = "openexr-images-" .. images_commit
 local dev_files = {
 	"usr/include",
 	"usr/lib/libIex.so",
-	"usr/lib/libIex-3_4.so",
+	"usr/lib/libIex-3_5.so",
 	"usr/lib/libIlmThread.so",
-	"usr/lib/libIlmThread-3_4.so",
+	"usr/lib/libIlmThread-3_5.so",
 	"usr/lib/libOpenEXR.so",
-	"usr/lib/libOpenEXR-3_4.so",
+	"usr/lib/libOpenEXR-3_5.so",
 	"usr/lib/libOpenEXRCore.so",
-	"usr/lib/libOpenEXRCore-3_4.so",
+	"usr/lib/libOpenEXRCore-3_5.so",
 	"usr/lib/libOpenEXRUtil.so",
-	"usr/lib/libOpenEXRUtil-3_4.so",
+	"usr/lib/libOpenEXRUtil-3_5.so",
 	"usr/lib/pkgconfig",
 	"usr/lib/cmake",
 }
-
-function prepare()
-	once.run("prepared", function()
-		sh.run(
-			[[
-			cd "$SRC"
-			for p in "$PKGLUADIR"/patches/*.patch; do
-				patch -Np1 -i "$p"
-			done
-		]],
-			{ SRC = src }
-		)
-	end)
-end
 
 function build()
 	once.run("built", function()
@@ -233,6 +216,7 @@ function build()
 			"-DOPENEXR_FORCE_INTERNAL_DEFLATE=OFF",
 			-- the system OpenJPH (found through its CMake package)
 			"-DOPENEXR_FORCE_INTERNAL_OPENJPH=OFF",
+			"-DOPENEXR_FORCE_INTERNAL_ZSTD=OFF",
 			"-DOPENEXR_INSTALL_DOCS=OFF",
 		})
 		cmake.build("build")
@@ -273,10 +257,11 @@ function test(args)
 		-- bindings' tests), then the staged libraries.
 		main = [[
 			ctest --test-dir build --output-on-failure -j"$(nproc)"
-			test -e "$ROOT/usr/lib/libOpenEXR-3_4.so.33"
-			test -e "$ROOT/usr/lib/libOpenEXRCore-3_4.so.33"
-			readelf -d "$ROOT/usr/lib/libOpenEXRCore-3_4.so.33" | grep -q 'libdeflate'
-			readelf -d "$ROOT/usr/lib/libOpenEXRCore-3_4.so.33" | grep -q 'NEEDED.*\[libopenjph\.so'
+			test -e "$ROOT/usr/lib/libOpenEXR-3_5.so.34"
+			test -e "$ROOT/usr/lib/libOpenEXRCore-3_5.so.34"
+			readelf -d "$ROOT/usr/lib/libOpenEXRCore-3_5.so.34" | grep -q 'libdeflate'
+			readelf -d "$ROOT/usr/lib/libOpenEXRCore-3_5.so.34" | grep -q 'NEEDED.*\[libopenjph\.so'
+			readelf -d "$ROOT/usr/lib/libOpenEXRCore-3_5.so.34" | grep -q 'NEEDED.*\[libzstd\.so'
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/OpenEXR/ImfRgbaFile.h"
@@ -286,13 +271,13 @@ function test(args)
 		-- exrinfo reads one of the sample images with the just-built
 		-- libraries.
 		tools = [[
-			export LD_LIBRARY_PATH="$(find "$PWD/build" -name 'lib*.so.33' -printf '%h\n' | sort -u | paste -sd:)"
+			export LD_LIBRARY_PATH="$(find "$PWD/build" -name 'lib*.so.34' -printf '%h\n' | sort -u | paste -sd:)"
 			"$ROOT/usr/bin/exrinfo" "$IMAGES/ScanLines/Desk.exr" | grep -qi 'dataWindow'
 			"$ROOT/usr/bin/exrheader" "$IMAGES/ScanLines/Desk.exr" | grep -q 'compression'
 		]],
 		-- The staged module reads a sample image's header.
 		python = [[
-			export LD_LIBRARY_PATH="$(find "$PWD/build" -name 'lib*.so.33' -printf '%h\n' | sort -u | paste -sd:)"
+			export LD_LIBRARY_PATH="$(find "$PWD/build" -name 'lib*.so.34' -printf '%h\n' | sort -u | paste -sd:)"
 			site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
 			PYTHONPATH="$site" python3 -c "import OpenEXR, sys; f = OpenEXR.File(sys.argv[1]); assert 'dataWindow' in f.header()" \
 				"$IMAGES/ScanLines/Desk.exr"

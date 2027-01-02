@@ -1,15 +1,13 @@
-local version = ZOI.VERSION or "0.7.2"
+local version = ZOI.VERSION or "0.7.3"
 local sh = REQUIRE("sh")
 local sha512 =
-	"cdab37f86191c009b8264f065c3ca8ca051d8c1366191dca4c142d4146a0f7b7614cb17e53b6a8ca6fde0462bc113d4a1a751673b755eea0b3ed6e90da507f5a"
+	"38a9aa40a79c48b89b7ac264489f32d7f80ea2816868c90aca09bbe349ed4582ee797b02921caf4026c678e1165aa0273554168bc65a8a311cae366cedea3d62"
 -- mokutil publishes no signed release tarball (Arch Linux builds the git
--- tag), so this is GitHub's archive of the tag. The hash matches Gentoo's
--- Manifest (sys-boot/mokutil).
+-- tag), so this is GitHub's archive of the tag. Hashed from a
+-- download.
 
--- As Arch Linux builds it, with the same two patches: upstream's removal of
--- the unused int_to_b64() (patches/0001, commit ea98ef56, which Arch
--- cherry-picks; GCC 15 rejects its table) and Fedora's OpenSSL 4 fix
--- (patches/0002, the file Arch downloads, checked against Arch's b2sum).
+-- As Arch Linux builds it, with Fedora's OpenSSL 4 fix (patches/0002, the
+-- file Arch downloads, checked against Arch's b2sum).
 -- OpenSSL 4.1's deprecations stay warnings (--disable-strict), as in Arch.
 -- Upstream has no test suite, and mokutil needs EFI variables (and shim)
 -- to do anything.
@@ -91,7 +89,6 @@ function prepare()
 	sh.run(
 		[[
 		cd "$SRC"
-		patch -Np1 -i "$PKGLUADIR/patches/0001-remove-unused-int_to_b64.patch"
 		patch -Np1 -i "$PKGLUADIR/patches/0002-fix-openssl-4.0-compatibility.patch"
 		autoreconf -f -i
 	]],

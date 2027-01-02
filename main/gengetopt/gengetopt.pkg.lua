@@ -1,15 +1,17 @@
-local version = ZOI.VERSION or "2.23"
+local version = ZOI.VERSION or "2.23.1"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
--- GNU's release tarball; the hash matches Fedora's sources file and
--- Gentoo's Manifest (SHA512). Arch Linux builds 2.23.1 from the signed git
--- tag with a newer gnulib; no tarball of 2.23.1 is published.
+-- GNU's release tarball, checked against its signature (Arch Linux lists the
+-- same key for the git tag).
 local sha512 =
-	"3749191d35acbeff6680f2a4d0516706a0491053f632aaa44ead7c3a42e56f9870bd7c4a85a1886f2052e17d86a2853e2f65d445e0c9920e41f1dc354f003712"
+	"dfd38c46d95403936a1c18d8558fcb7d53c69d4319dd9793d23014b33e43b062e7e3e1d7da9d85056857e9d8293c687862c0738851da7cf1d521f6071f92d67c"
+local signing_keys = {
+	"92C05C30F5E5A772B04D459150248D1A100E6AE6", -- Tomas Volf
+}
 
 -- GNU gengetopt, which writes command-line option parsers for C programs,
 -- as Arch Linux builds it (one make job: the build is not parallel-safe),
--- from the 2.23 release tarball. main/roc-toolkit generates its tools'
+-- from the release tarball. main/roc-toolkit generates its tools'
 -- option parsing with it.
 
 metadata({
@@ -48,6 +50,8 @@ metadata({
 		{
 			url = "https://ftp.gnu.org/gnu/gengetopt/gengetopt-" .. version .. ".tar.xz",
 			sha512 = sha512,
+			sig = ".sig",
+			keys = signing_keys,
 		},
 	},
 })
