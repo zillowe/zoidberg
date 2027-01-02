@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "0.15.0"
+local version = ZOI.VERSION or "0.16.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the release tag, as Arch Linux downloads it; the hash
--- is the one Arch Linux's PKGBUILD lists (sha512). Upstream does not sign
--- it.
+-- GitHub's archive of the release tag, the hash matches Fedora's sources file
+-- and Gentoo's Manifest (sha512). Upstream does not sign it.
 local sha512 =
-	"a4ddd13a80a84956872fa52aa861b40e4959f301d8d91afe0feaf9dbd87394561e1fdd20cbf8cf47200845f80a8db8a934bc2e3025fe6f16435e37c17621e7b6"
+	"071d00eab861a18a05664e5a2e81beb332df06fb40feeba72b64e3f70c1e0772e2556f8ae5677e2340a5417fc6109ef450bcb67e74f5529d3984d4a7c10b433e"
 
 -- Access to USB and Bluetooth HID devices (game controllers for libmanette
 -- and so WebKitGTK's Gamepad API, SDL, security keys), built as Arch Linux's

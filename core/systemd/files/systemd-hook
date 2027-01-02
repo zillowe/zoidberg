@@ -78,6 +78,14 @@ enqueue-marked)
   ;;
 
 # For use by other packages
+mark-needs-restart)
+  systemd_live
+  for service in "$@"; do
+    /usr/bin/systemctl set-property "$service" Markers=needs-restart
+  done
+  ;;
+
+# For use by other packages
 reload)
   systemd_live
   /usr/bin/systemctl try-reload-or-restart "$@"

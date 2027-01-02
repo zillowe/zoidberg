@@ -1,11 +1,12 @@
-local version = ZOI.VERSION or "26.11.1"
+local version = ZOI.VERSION or "26.12.1"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- GitLab's archive of the vala-panel-appmenu release tag (the module is a
--- subproject of it); the hash matches Void Linux's template (SHA256).
--- Arch Linux builds the same tag from git. Upstream signs nothing.
-local sha256 = "cc38ee83f26ba934208007dfd9722132c7f26db4155dea26d3718cfbb344c8f5"
+-- subproject of it); hashed from a download: no distribution publishes
+-- a hash of it. Arch Linux builds the same tag from git. Upstream signs
+-- nothing.
+local sha256 = "6b8ce5c5e1d0669290b6dae69ba66d44ef9c2aa0cec3f7088de56591c6a8d824"
 
 -- The GTK module that exports GTK 3 applications' menus over D-Bus
 -- (com.canonical.dbusmenu), so Plasma's global menu (@main/kde/plasma-
