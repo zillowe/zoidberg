@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.13.2"
+local version = ZOI.VERSION or "1.13.3"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- as upstream publishes no tarball of its own. Arch Linux has 1.13.3, from
 -- git; no hash of a 1.13.3 tarball is published yet.
 local sha512 =
-	"261af9e02ad533bb6560e2711171812c7d92094db8b54eaa19b477ab68270e6d62b315e18d42527ca9c944e87f36f063d003d74aeb4829b21ecb96ab1b0c1ce7"
+	"e7b17bf1ad7d1ad89df8dc29266c880ea4ae2aa129210c841a137827134547e2cea7034435bfcd8334f102c8042293928a191e91944e0327665b8388bc9556bd"
 
 -- As Arch Linux builds it, split as Arch Linux splits it:
 --   main: libxkbcommon, libxkbregistry, xkbcli and its tools (with the
@@ -23,7 +23,7 @@ metadata({
 	name = "libxkbcommon",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Keyboard handling library using XKB data",
 	website = "https://xkbcommon.org/",

@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.17.11"
+local version = ZOI.VERSION or "1.17.12"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- (sha512). Arch Linux builds the same tag from git; upstream publishes
 -- no signature.
 local sha512 =
-	"212b5a928db66130d7c844c01e40bbecc4f9267944137ec9cfd3efb089f2c91c2113a0a593d4cf66ab3957df8c4cf6a701e10b33a637a7568deaef2253a746d9"
+	"39c8804cbd88c4a137409cbd83f775a0a9d326f987ec98760aa98572e737cd46743c974103217b7941c2d57afb10d823ae1ebd864e7eb01df77bf3edd1e6803b"
 
 -- The COIN-OR simplex and interior point LP solver, with the clp
 -- command, as Arch Linux builds it (libtool linking --as-needed,
@@ -24,7 +24,7 @@ metadata({
 	name = "clp",
 	repo = "main/coin-or",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "COIN-OR linear programming solver",
 	website = "https://github.com/coin-or/Clp",

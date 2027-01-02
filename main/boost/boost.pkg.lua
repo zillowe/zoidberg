@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "1.92.0"
+local version = ZOI.VERSION or "1.93.0"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Boost's release tarball (boost_1_92_0.tar.bz2); the hash matches Gentoo's
 -- Manifest (SHA512; Arch Linux pins the same file by sha256). Boost signs
 -- nothing.
 local sha512 =
-	"408d1d96996e576d74dabfa43b01c94d46c1eff7452015c4c4eb75e89b70502bb29fea0c08b54a64dd24cc14ffe50cf30f423279524f4a820e864f5da9a8331c"
+	"e0afeb3cd303506a10e9e30702e6cec5c21a819f209ff378983b868a890ece4e83ec6b0002e95203d0c1a3574df7f9b2acae86d7d84d0e0b9bbc1fd6ab6285c8"
 local tarname = "boost_" .. version:gsub("%.", "_")
 
 -- Boost as Arch Linux builds it: b2 (bootstrapped first, and installed as
@@ -28,7 +28,7 @@ metadata({
 	name = "boost",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "1",
 	-- Without LTO: with it the libraries no longer export the inline functions
 	-- and templates of their classes.
 	build_flags = {

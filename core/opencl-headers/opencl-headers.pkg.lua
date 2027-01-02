@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "2026.05.29"
+local version = ZOI.VERSION or "2026.12.21"
 local sh = REQUIRE("sh")
 -- The hash matches Gentoo's Manifest (SHA512; Arch Linux's sha256 pins the
 -- same file) for GitHub's archive of the tag. Upstream publishes no
 -- signature.
 local sha512 =
-	"65908880c36e75fe7d11cf326f4a6e67d2b36b06a405eb331b66d02a8ea43c9eee8b82be955cfb2c4538332b6ca1586af76dfcd44ec92aed5cf9131142aead34"
+	"e5897fa145cf4ec3af3c60f64059f743141fae525fb4341ca0829a7741bc0a41ccb5ae54ad7937704bbef786aea5dbab8885e72ff86f36946ce36d64ca78495f"
 
 -- The Khronos OpenCL C headers, as Arch Linux installs them (CMake: the
 -- headers, CMake package and pkg-config file). core/ocl-icd and

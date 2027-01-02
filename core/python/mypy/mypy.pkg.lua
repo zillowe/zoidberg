@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "2.4.0"
+local version = ZOI.VERSION or "2.5.0"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 local sha512 =
-	"0ec5723da2461d263640317ae1dd924f68c3431d92e3837f2e8d8c453404c6bbd61e50e94245feeea84deb149dc673a57111ad3bbaa7f33d8c81e3235042e249"
+	"2e25cb6fecb0f66bfa11d76816e4f0f47772875e1f4cf2c34d890b421bffe0fde379b6a1a475fd7eb161008a14a9b3784f6811b461b3b1ad6a379b40730c7aa4"
 -- GitHub's archive of the v2.4.0 tag (Arch Linux builds the same archive);
 -- the hash matches Alpine Linux's APKBUILD (sha512). Upstream signs
 -- nothing.

@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "3.9.1"
+local version = ZOI.VERSION or "3.10.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- matches). Arch Linux builds the signed git tag; the archive carries no
 -- signature.
 local sha512 =
-	"4974dac82e7408524e3bc31b4741b3aacef3a1be6c246f21d2a5cdf6caebd377bc8df6d79d4ef2a282de93df01250cf9795c1a79fc0fe6deb66755f6096c6399"
+	"5952f9d8156056e57f238c56e8e5f2ccd727cb3daf5695528e79330976fb0afbfccf9d9b179c72cf622a2affc22d664fb0d135707e829a72ff9f85a50de184bd"
 
 -- As Arch Linux (CMake, the plugins in /usr/lib/frei0r-1), with upstream's
 -- contract tests: the Cairo plugins (cairoimagegrid, cairogradient, mirr0r,
@@ -25,7 +25,7 @@ metadata({
 	name = "frei0r-plugins",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Collection of video effect plugins",
 	website = "https://frei0r.dyne.org/",

@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "2026.22.1"
+local version = ZOI.VERSION or "2026.24.2"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Slang's release tags need git submodules (cmark-gfm, Lua, unordered_dense,
@@ -9,7 +9,7 @@ local sh = REQUIRE("sh")
 -- Gentoo's distfiles), pinned by the sha512 in Gentoo's Manifest. Upstream
 -- signs neither.
 local sha512 =
-	"8c9bc6624412bf168486381f416e2d8437b8f766fa82194d22817f7218f6ef6110d63fb07bfe6c5ab91f26b9f9ffa9f66d7f53f3f8c6dc24f0a033251891628e"
+	"0756103e1805e4d84e529efba6247d9338326fe1520b387cff2f3cb993b443ddb846957a9eb09dae6b30534fd8667e98ff9afa97ddf4fe273c7a3f4c31b4bd68"
 
 -- Slang, the shading language and its compiler slangc (kitty compiles its
 -- shaders with it at build time, and its custom shaders at run time),

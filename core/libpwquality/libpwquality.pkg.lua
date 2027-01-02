@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "1.4.5"
+local version = ZOI.VERSION or "1.5.0"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball (Arch Linux builds the git tag). Upstream signs
 -- nothing; the hash matches Alpine Linux's APKBUILD.
 local sha512 =
-	"91a6febbf40047e553b6051df727857df7932c816638f15118a46b8286527a80446ca4f6a050d2b1f4e33335bf4b75290751ce358fa477cb9d06fe89a450d647"
+	"4e2a1171fa8ad0c0bd9234a7ff5e8417e6d16c78e665c8f255fe916876522aab00f0f22d6b1a6d3ba32724202c81af0918c3e2fbbfabbadecc2d9e6aeccb9f1e"
 
 -- Built as Arch Linux builds it (the library, pwmake and pwscore, the
 -- pam_pwquality module and the Python bindings), with two differences:

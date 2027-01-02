@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "26.09.0"
+local version = ZOI.VERSION or "26.12.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- key Arch Linux lists. Arch Linux builds 26.12.0 from git, with no
 -- published tarball hash; 26.09.0 is the latest release with one.
 local sha512 =
-	"c5207d7b97cfe72153b94a7b3a2634a188fcef1fc4a192a0b15b798d2c385e3dae27e10c5da36f226740baa9cf334062beb05c7d2c18de26f4d1f8a1e989e642"
+	"853393fe23daec3edeae582e519dae998d6d2be43fbe2dc4d62546e0839069a3241cc3fda77e19557ee441b572ac6fdf78df919d74fddb5318477995590cab23"
 -- Albert Astals Cid (listed by Arch Linux).
 local signing_keys = {
 	"CA262C6C83DE4D2FB28A332A3A6A4DB839EAA6D7",
@@ -42,7 +42,7 @@ metadata({
 	name = "poppler",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "PDF rendering library based on xpdf 3.0",
 	website = "https://poppler.freedesktop.org/",

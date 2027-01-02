@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "3.3.3"
+local version = ZOI.VERSION or "3.3.4"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- The PyPI source distribution; the hash matches Alpine Linux's APKBUILD
 -- (sha512). Upstream does not sign releases. Arch Linux builds the git
 -- tag of 3.3.4, for which no source distribution hash is published.
 local sha512 =
-	"1c47c6a0ff3713431e606972c28964adab2439b7df687399c32f702713f77740d83730c729ef596d035a0a1582b88a3ff2fbd7cfeb48527861f5cf37b4acef69"
+	"7cd6bf99126ea492cd79213a1b2bb75d1893578c00873b46abf8be307c5edfea81cb159aa191d3ca8aa4eda70200d7324ae597717833c61963cf08c70780e25d"
 
 -- The pyparsing module (Flatpak's build runs variant-schema-compiler with
 -- it), built as Arch Linux's python-pyparsing, with its optional
@@ -17,7 +17,7 @@ metadata({
 	name = "pyparsing",
 	repo = "main/python",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "General parsing module for Python",
 	website = "https://github.com/pyparsing/pyparsing",
 	git = "https://github.com/pyparsing/pyparsing",

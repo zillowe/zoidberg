@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.6.0"
+local version = ZOI.VERSION or "1.7.0"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- GitHub's archive of the vid.obe.1.6.0 tag; the hash matches Fedora's
 -- sources file (sha512). Upstream signs nothing.
 local sha512 =
-	"0e4744291e79a80a98fd882bbde07f3fb216725a5f725f729819eba60dee04d38c9c8cf119d1b0c2fb248b0fd8f852b45acae415e8cf8731aaf24197894e5760"
+	"da40611c60045fa6073d7844e2fbd65338703b3811da0c2ae9c1830302da69524b98e838abb8a82068aba502754ac7657f7b813441054a2b7ad8ce007e0d0bed"
 
 -- Kernel Labs' VANC library: parsing and generating the vertical ancillary
 -- data of SDI video (EIA-708 captions, SCTE-104 ad markers, AFD, SMPTE

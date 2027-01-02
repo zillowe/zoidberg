@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "2.90.2"
+local version = ZOI.VERSION or "2.90.3"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 local sha512 =
-	"a696dff41555d67fba4dd9f9105253886394852b2f4f654e016da87d3c0986592c6994dee3ba6c788c73769814dc5a22fec507145d54612298215144f3397dbf"
+	"8914f78f21b9e3b2114713de60d5d13bc5fbe04b99b4c19a46bf0d9bf76757da42f4cb453a4a252b0e4eb86bb0f2646b9a32a8ef57466a13610df67abe33b5c5"
 -- GNOME publishes unsigned release tarballs (Arch Linux builds the signed
 -- git tag instead, which needs a checkout). The tarball, which bundles the
 -- gvdb subproject Arch Linux fetches as a submodule, is pinned by hash; the
@@ -28,7 +28,7 @@ metadata({
 	name = "glib2",
 	repo = "core",
 	version = version,
-	revision = "9",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Low level core library",
 	website = "https://gitlab.gnome.org/GNOME/glib",

@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "2.19.1"
+local version = ZOI.VERSION or "2.20"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- tarball, which is not signed. Arch Linux has 2.20 from git, with no
 -- published tarball hash.
 local sha512 =
-	"0c476a0c2ed7a4eabd149767c6e6fb372090dfd582b93ae738c9bd3dda94a2fc1c0b7da4b400422a3bc3650c9b98c9956ba9181b29f9b7c57f08763e20b7c8ac"
+	"693ddcdc8096a74c5d531e792269003271106de001ab7c7ee91b8c60daa1828ddb94ef2c6b062a82f3d64e486d1ef9a0f64a7b0034fc9aacf640a47b7490ecab"
 
 -- As Arch Linux builds it (autotools, JPEG and TIFF support for the
 -- utilities), with upstream's tests; split as Alpine Linux splits it so the

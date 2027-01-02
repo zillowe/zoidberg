@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "3.4.8"
+local version = ZOI.VERSION or "3.4.10"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- Lantinga's DSA-1024 key (1528635D8053A57F77D1E08630A59377A7763BE6),
 -- which Zoi rejects.
 local sha512 =
-	"45f04c178a39ca05e033303cc650a6cbdab2ae41c68eb9d28f2f113f12bcb75c8001a1f45a17c4f1a8f5d46511a4f0dab7437dd07be8b5658e3992ddcbeb720f"
+	"950abd2f62f7b0c01d6e282422552d073ada7a02c235401849a39404a1e5550e91b7031b13bb609ceeb5ca12ae99a487807cd842a723810c59c842a3121ed73e"
 
 -- Image loading for SDL 3, as Arch Linux builds it: SDL3_image with every
 -- format upstream supports, AVIF (libavif), JPEG XL (libjxl, -DSDLIMAGE_JXL=

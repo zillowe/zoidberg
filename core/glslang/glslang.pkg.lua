@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.4.341.0"
+local version = ZOI.VERSION or "1.4.370.0"
 local cmake = REQUIRE("cmake")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- matches Alpine Linux's APKBUILD (sha512). Upstream publishes no tarball
 -- or signature (Arch Linux builds the git tag).
 local sha512 =
-	"f243830836f0ba6f13d6e2ccb48cee3c41f8478e0315b190f3a8e607d3723e7e687102126131a7ecc6eed5899b9de1b69c76f6f795f0f13703931e5041c47906"
+	"265885e2928def59e13736301ad39d92362adb79839a2b841251f70fa92439e87d9082ed1d1917d6e8535d3d6908aead81ccec02f122d9aa9ed2521e7109cc98"
 
 -- As Arch Linux: built twice, as static and as shared libraries (both are
 -- installed, Arch's staticlibs option), against @core/spirv-tools

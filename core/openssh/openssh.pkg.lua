@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "10.6p2"
-local sha512 = "70696ed12bd1be04f67440415528f1ced1ef68c8ee7836e587395618d0992f3fd20c9498c44d46ad9f5806b9a73ce256fd6a2807f9c5c02e6496cf06816c749e"
+local version = ZOI.VERSION or "10.7p2"
+local sha512 = "3eed63031736c1dd9d6569d2fabf1731239bce469d533eb5c8e0836a0e07242afb3cae52b4975762ce7a7321163a10d2be1b9de75d3beef6e84b811e83ff5b47"
 -- Release signing key (Damien Miller), matches Arch's validpgpkeys.
 local signing_key = "7168B983815A5EEF59A4ADFD2A3F414E736060BA"
 
@@ -7,7 +7,7 @@ metadata({
 	name = "openssh",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "SSH protocol implementation for remote login, command execution and file transfer",
 	website = "https://www.openssh.com/portable.html",

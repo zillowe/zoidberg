@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "0.053"
-local sha512 = "93707530cfb010d27bc21177cebabb17e820158ef813853d8c664570de9b40c54bb86d9b03db0964245530e72661b3c527159d7c6f836c6468c4bde24f6f6719"
+local version = ZOI.VERSION or "0.054"
+local sha512 = "8c2c12001b4c9a2be2dc7c95532c267805dc3ae3c6ebd7a12e745f6ad7416e2797d7659a9439941723538d9c585a1d00a0ea4fd05e164d05dcb83a882d92d022"
 -- CPAN releases are not signed. The hash was checked against the sha256
 -- CPAN publishes for the release.
 
@@ -7,7 +7,7 @@ metadata({
 	name = "module-build-tiny",
 	repo = "core/perl",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "A tiny replacement for Module::Build",
 	website = "https://metacpan.org/dist/Module-Build-Tiny",
 	license = "Artistic-1.0-Perl OR GPL-1.0-or-later",

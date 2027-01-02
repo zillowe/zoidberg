@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "0.5.1"
+local version = ZOI.VERSION or "0.5.2"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- archive: compared with that one (whose hash Fedora's sources file has),
 -- only the version numbers (0.5.0 before) and README.md's change log differ.
 local sha512 =
-	"fc828b26856d8b68152a48d622f38b891515503efcea0c2925a6090782b2e83db4bf5a8c3822c3c145a53d6aa85ca66ce87781a2dc4989a1de6c094385795f1a"
+	"b21c32d4784020de674cbc78c71e29edea9384a79cae34fda20e7a3bdf36b0643f036ae5f6f4b7cdbdde5ac9baa944defca5232ce238fcac75bd5ea77ae5a551"
 
 -- As Arch Linux builds it: libWildMidi (with SoundFont 2 and Yamaha SMAF
 -- support) and the wildmidi player with ALSA and OSS output, and the

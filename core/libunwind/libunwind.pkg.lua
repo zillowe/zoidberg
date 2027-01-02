@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "1.8.3"
+local version = ZOI.VERSION or "1.10.0"
 local autotools = REQUIRE("autotools")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 local sha512 =
-	"732c9b74635cf4e65bc90fd5b9a4b90fe5968c7fcce6cc704295038f0d41b848f78a59d725e813072e78df72ff8fc77001096abdfb9ef1c73e3bd82433987679"
+	"bcf79e2029ce6704da97ddd3720b35775c2913d500b84e41ba63446930b19a8f9dd63e04e2d9a2e6dc4bf86fd5f09f2fb338525351ad91ab52ce53658a252afb"
 -- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
 
 -- Upstream signs releases (Stephen M. Webb, a libunwind maintainer, key
@@ -18,7 +18,7 @@ metadata({
 	name = "libunwind",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Portable and efficient C programming interface (API) to determine the call-chain of a program",
 	website = "https://www.nongnu.org/libunwind/",

@@ -1,6 +1,6 @@
-local version = ZOI.VERSION or "3.5.2"
+local version = ZOI.VERSION or "3.5.3"
 -- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
-local sha512 = "751bf76d759d101d2b3a8f800d7512df1973753e0438885e75d4bdbda842e9f2cf265616aaebd48a1a6740903444b29338e54c66c793c3f2c080eb08802f8c14"
+local sha512 = "6a9aca1df3d2f140b3a7645a83ff11d9e5054016aa0c23824fa5e17f592a99c62c5de95857c945064d4671976c02f6934b7bd136c7eec6fc8ed99a8edbe25178"
 -- Release signing key (Zen Dodd), an rsync maintainer; listed as a valid
 -- key by Arch Linux. The release is signed with one of its subkeys.
 local signing_key = "C0E1054505704F757D925AB26A64E8AA2EFBCF5D"
@@ -9,7 +9,7 @@ metadata({
 	name = "rsync",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A fast and versatile file copying tool for remote and local files",
 	website = "https://rsync.samba.org/",

@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "1.22.4"
+local version = ZOI.VERSION or "1.22.5"
 local sh = REQUIRE("sh")
 local sha512 =
-	"969021454c4bf0c0498dfe39741df95162df00245bffb60e48686f3ff49df63456639071b61e87fa8880aff706d63f21826cd71e51070b885152e985afce00e5"
+	"dd49c36e06e1df8cfc1ddc81f37c46488c26370cffc8e0468d40736da8a87bc464449826233d53acd8f5c7c7d72d2541235f2d888f17a7dbd92ac362397c7691"
 -- Upstream signs releases (key C4493CB739F4A89F9852CBC20CBA08575F8372DF,
 -- Greg Hudson, listed in Arch's validpgpkeys; it is the issuer of the
 -- 1.22.4 .asc), but the key is only bound with SHA-1 self-signatures, which
@@ -17,7 +17,7 @@ metadata({
 	name = "krb5",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "1",
 	-- No link-time optimisation: upstream's ASN.1 encoding test crashes
 	-- with it.
 	build_flags = {

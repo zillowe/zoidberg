@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "4.5.1"
+local version = ZOI.VERSION or "4.5.2"
 local sh = REQUIRE("sh")
 -- Upstream signs a SHA-256 list of the release files rather than each file;
 -- the recipe checks that signature, the tarball against the list, and both
 -- pinned hashes.
-local sha512 = "f1c1eeece7cad3ac92632460528a0d2fb53e3a4cc2c06dfabe9e237c5e337db637463a3418567f4b0a31278f7a65c3a5f0904e2e181a2b3477205444f59e6ee0"
+local sha512 = "8305c9aab06bf00316b94562b623a99dbd81180d001d471a9643c028600e1886128294a6a48f407b87b491a2ff04dfe4338dd3d040d816e5ee8921731947b078"
 -- The signed SHA-256 list of this release.
-local sums_sha512 = "40794f910ded0a5e615ca61e42e052a13036b8751e91da2922b78f4f9bd48370848aaeb74b13c8239acb2003fd06ef352a5765941465a9ea0e0cd9cfecfa407c"
+local sums_sha512 = "e2f45974b96ff98180e6bc65509055024f91c7f709660d13ae2c93240c3ee1a8230b7a5efa1cf850480138141b376d57763dfb4458a0e5e6a99582836c90c4af"
 -- Release signing key (Brad King), CMake's release manager; listed as a
 -- valid key by Arch Linux.
 local signing_key = "CBA23971357C2E6590D9EFD3EC8FEF3A7BFB4EDA"
@@ -21,7 +21,7 @@ metadata({
 	name = "cmake",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A cross-platform open-source make system",
 	website = "https://cmake.org/",

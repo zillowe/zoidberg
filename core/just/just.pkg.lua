@@ -1,14 +1,14 @@
-local version = ZOI.VERSION or "1.59.0"
+local version = ZOI.VERSION or "1.60.0"
 -- The crate from crates.io (Arch Linux builds GitHub's archive of the
 -- tag). The hash matches Gentoo's Manifest, and its sha256 the crates.io
 -- index.
-local sha512 = "2994888fd21f12f90cebb0a97be873cc9cb200ff1ce619997dbf711c04ebe930d18e1ba88a4c559943ce38013dbb579a6b5e295d244a6d0b975daf6b4787c6be"
+local sha512 = "be0e0a8cdf19a9a7ff9e784505f1334c525ed92b104700e08a430f38b8045c4ed18dec7e338195e1eb2c063a3af26497b51238d345e83d292cb179071836c779"
 
 metadata({
 	name = "just",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A handy way to save and run project-specific commands",
 	website = "https://just.systems",

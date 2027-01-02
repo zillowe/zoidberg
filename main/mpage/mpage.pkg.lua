@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "2.5.7"
+local version = ZOI.VERSION or "2.5.8"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball; the hash matches Fedora's sources file
 -- (sha512). Upstream signs nothing.
 local sha512 =
-	"e456e5daae7f6f395b34e5833baaeff74f5e00a0e61b780fcd600cdbe6455a9be8e0c9811ba21db167bea135de8e268fe4ede553e0a19630d5b854ec5620726b"
+	"f35b941276f728317b3f5af40d4b33e1798a86036fbc45f859468f3ea2ebc524db465b280bbe33e4efa1f38ff6911bbe729f7ff27b96825ae7b4a96932a41303"
 
 -- mpage prints several pages of text or PostScript on one sheet (2, 4 or
 -- 8 up), as Fedora builds it (Arch Linux does not package it): Fedora's

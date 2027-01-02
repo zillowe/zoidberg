@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "9.0.5"
+local version = ZOI.VERSION or "9.1.0"
 local sh = REQUIRE("sh")
 -- Matches Fedora's sources file (SHA512). Tk does not sign releases. Tk 9.1.0
 -- is out (as @core/tcl 9.1.0), but no distribution publishes a SHA-256 or
 -- stronger hash of its tarball yet (SourceForge lists only MD5 and SHA-1),
 -- so this is the latest 9.0 release, which builds and runs on Tcl 9.1.
 local sha512 =
-	"dcc759fbf7c96047ad4189392286e2366eda9f0d6ef3439c8a9760e1416aa6a875f56ca697b0cc399870b0114701bd9fe3f7287d3b16c9633075689f88a0496f"
+	"8a0e833b738f418ef380391c89724388a6b0dbbe164ba9e6af0f3a60499d351b7e26dcd9dd0f193884d0da97938de36f0e7d60ef62b06ef5bcd12ea5b3f8cda1"
 local branch = string.match(version, "^(%d+%.%d+)")
 
 -- As Arch Linux builds it (threads, 64-bit, Xft fonts and the screen saver

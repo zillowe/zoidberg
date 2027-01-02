@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "2.15"
+local version = ZOI.VERSION or "2.16"
 local sh = REQUIRE("sh")
 local sha512 =
-	"8f2de8b294b14ef2802fe1806ae62a0a4e1f8a52c423e1069a97600a742492eecb1078c435624b9a094a07ae5f706a68e333714c00c904f3d93ca8acf40f81ae"
+	"39f68722772f7c9c83567af43c5f76ad995aa3b39790e9e029c61a02430a73dfcccdebfd20cf35cf7148f465ac1a9306a99565ebcfc9fb40b86058f69bc5d454"
 -- Upstream publishes no release tarball; this is GitHub's archive of the
 -- liburing-2.15 tag, pinned by hash (it matches Gentoo's Manifest). Arch
 -- Linux builds the PGP-signed git tag instead (Jens Axboe,
@@ -17,7 +17,7 @@ metadata({
 	name = "liburing",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Linux-native io_uring I/O access library",
 	website = "https://github.com/axboe/liburing",

@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "1.9.2"
+local version = ZOI.VERSION or "1.9.3"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
 local sha512 =
-	"ecc9211d590993033bcefa92be0e7f85081de89b23b032f70cee0ba92439580c7a1df0d79af1de08e7fdad6e38965b15f210159e304d31f3c8b46efbbab75dfb"
+	"3bd4c294ce83864da2006ff862eda382167e450d17fb0f7c5e61c1bdd907e403c222bc1907aa236dc68f2c6ec849b089d290b01717f4f88052f9d490cbaa272c"
 -- Release signing key (Werner Koch, dist signing 2020), matches Arch Linux's
 -- validpgpkeys. Releases are signed by both Werner Koch and Niibe Yutaka;
 -- one valid signature from this key is required.
@@ -14,7 +14,7 @@ metadata({
 	name = "libksba",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Library for working with X.509 certificates, CMS data and related objects",
 	website = "https://www.gnupg.org/related_software/libksba/",

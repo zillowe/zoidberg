@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "4.9.8"
+local version = ZOI.VERSION or "4.9.9"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- own), as Arch Linux and Alpine Linux build it; the hash matches both
 -- (sha512).
 local sha512 =
-	"f722c89cefa08be34884bce0339f1016c3ee5d7ae49e1a14a3510441bd8515e02b3d906d6c0703a8103bd619a75132d025153c1a6ecb88cc1591ba51e334a1aa"
+	"bd81ff8f4f382b92381f940d15f5fd81a300110f4a3e76ba8af30beaeb03ff7933308b2392794218d641065f05ca5012d2084db7192b57a3ed1d5de8c56fbedc"
 
 -- The user-mode TCP/IP stack behind QEMU's user networking (-nic user) and
 -- slirp4netns, as Arch Linux builds it, split into main and dev.

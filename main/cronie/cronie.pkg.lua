@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.7.2"
+local version = ZOI.VERSION or "1.8.0"
 local autotools = REQUIRE("autotools")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- for which no tarball hash is published yet; 1.7.2 carries Fedora's
 -- backports of the upstream fixes since (patches/).
 local sha512 =
-	"5b55c677a5b812dbfa70f6ee25e41907e99cc63a4883974c6bb8115ad65155d66665704808c338d2f7be6b0a57028c319f2d1115c69bb5f3efdda1efafd144de"
+	"abd9907a756c2dfbbb497cb003b5b570a3b135ea967ca6e1402f37d443e7169b08f478fbcb0b2d8bbc327866c50398f9bc1abf4632f7c3ad2cec06ebd9740a0a"
 
 -- Cronie, the cron daemon (crond, crontab) with anacron, as Arch Linux
 -- builds it: PAM, inotify reloading of crontabs, anacron run hourly from
@@ -25,7 +25,7 @@ metadata({
 	name = "cronie",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Daemon that runs specified programs at scheduled times and related tools",
 	website = "https://github.com/cronie-crond/cronie",
