@@ -64,7 +64,7 @@ metadata({
 	name = "desktop",
 	repo = "main/parlex",
 	version = version,
-	revision = "7",
+	revision = "8",
 	description = "Package sets for the Parlex Linux desktops (KDE Plasma and GNOME)",
 	website = "https://zillowe.qzz.io/docs/parlex/linux",
 	license = "Apache-2.0",
@@ -334,7 +334,7 @@ local plasma_live = {
 	-- Input methods: Fcitx 5 with its Qt and GTK modules, its settings
 	-- module, and engines for Chinese, Japanese, Korean, Chinese
 	-- (Zhuyin) and the m17n scripts (Fedora's KDE edition uses IBus, but
-	-- Plasma's Wayland session integrates Fcitx 5).
+	-- Plasma's Wayland session integrates Fcitx 5: files/kwinrc).
 	"zoi:@main/fcitx5",
 	"zoi:@main/fcitx5/qt",
 	"zoi:@main/fcitx5/gtk:gtk3",
@@ -707,6 +707,7 @@ function package(args)
 			[[
 			install -Dm644 "$PKGLUADIR/files/kicker-extra-favoritesrc" \
 				"$ROOT/etc/xdg/kicker-extra-favoritesrc"
+			install -Dm644 "$PKGLUADIR/files/kwinrc" "$ROOT/etc/xdg/kwinrc"
 			install -Dm644 "$PKGLUADIR/files/parlex-software-center.js" \
 				"$ROOT/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/parlex-software-center.js"
 		]],
@@ -761,6 +762,7 @@ function test(args)
 		cmd(
 			[[
 			grep -qx 'Append=org.zillowe.SoftwareCenter.desktop' "$ROOT/etc/xdg/kicker-extra-favoritesrc"
+			grep -qx 'InputMethod=/usr/share/applications/fcitx5-wayland-launcher.desktop' "$ROOT/etc/xdg/kwinrc"
 			test -s "$ROOT/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/parlex-software-center.js"
 		]],
 			{ check = true }

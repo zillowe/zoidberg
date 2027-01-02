@@ -1,0 +1,6 @@
+# KWin starts Fcitx 5 as its input method, which the Wayland session needs to
+# type Chinese, Japanese or Korean in every program. Started by itself, Fcitx
+# asks for this at every login. System Settings, Virtual Keyboard, changes it
+# for a user.
+[Wayland]
+InputMethod=/usr/share/applications/fcitx5-wayland-launcher.desktop
