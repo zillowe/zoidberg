@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.1.1"
+local version = ZOI.VERSION or "1.3.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- APKBUILD (sha512), which builds it on ggml 1.2.0 (@main/ggml). Arch Linux
 -- builds the same tag from git. Upstream signs nothing.
 local sha512 =
-	"8baf194b077be0606f45fd1cda1c7ced49c74d37a937f6a408987ae0720702840ea25ca25cbeb6ed1ad58425309c6c217b682754ce9346c63a8698debaa86e2c"
+	"a1996da21d5a5e8a70401834b5bef2a41cf8cfdef84c52a9e73cf4cf47e9b04d23392bedf7374fa7e780cbc12ffbeb5f597acc94b0d3b07442daa4de2972b6a3"
 
 -- llama.cpp, LLM inference in C/C++, as Arch Linux's llama-cpp builds it:
 -- on the system's ggml (@main/ggml, whose CPU, BLAS and Vulkan backends it
@@ -28,7 +28,7 @@ metadata({
 	name = "llama-cpp",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "LLM inference in C/C++",
 	website = "https://github.com/ggml-org/llama.cpp",

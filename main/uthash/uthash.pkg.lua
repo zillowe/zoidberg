@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "2.3.0"
+local version = ZOI.VERSION or "2.4.0"
 local sh = REQUIRE("sh")
 -- GitHub's archive of the release tag; matches Alpine Linux's sha512sums.
 -- Upstream publishes no signature.
 local sha512 =
-	"3b01f1074790fb242900411cb16eb82c1a9afcf58e3196a0f4611d9d7ef94690ad38c0a500e7783d3efa20328aa8d6ab14f246be63b3b3d385502ba2b6b2a294"
+	"57785095720b25a2146e80de7295f7828755030b0c8f4610607717235b79c5dc427a173b183186bf1226bfaf4ab9ceb9d05f48df3745119fb0c1731c45c595b7"
 
 -- As Arch Linux: the headers (uthash.h, utlist.h, utarray.h, utstring.h,
 -- utringbuffer.h, utstack.h) in /usr/include. xcb-imdkit builds with them.

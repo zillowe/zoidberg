@@ -1,0 +1,41 @@
+LIST='main/python/dbus-fast main/python/proton-core main/python/proton-keyring-linux main/python/proton-vpn-api-core main/proton-vpn-gtk-app main/python/pygit2 main/python/liblore main/python/ezgb extra/b4'
+set -uo pipefail
+mkdir -p out built; git config --system --add safe.directory '*'
+zoi sync --full-history >/dev/null 2>&1 || zoi sync --full-history | tail -5
+REG=/var/lib/zoi/pkgs/db/zoidberg; API=https://gitlab.com/api/v4/projects/71125308/packages/generic
+for x in $LIST ${WITH:-}; do f=$x/${x##*/}.pkg.lua; install -D -m644 "$f" "$REG/$f"; done
+# A mirror on this machine: archives built here, else a redirect to the registry.
+mkdir -p /tmp/mirror; cat > /tmp/mirror.py <<'P'
+import http.server,os,hashlib
+ROOT='/tmp/mirror'; API=os.environ['API']
+class H(http.server.BaseHTTPRequestHandler):
+    def do_GET(s,body=True):
+        p=os.path.normpath(s.path.lstrip('/')); f=os.path.join(ROOT,p); data=None
+        if os.path.isfile(f): data=open(f,'rb').read()
+        elif p.endswith('.hash') and os.path.isfile(f[:-5]): data=hashlib.sha512(open(f[:-5],'rb').read()).hexdigest().encode()+b'  '+os.path.basename(f[:-5]).encode()+b'\n'
+        elif os.path.isdir(os.path.dirname(f)): s.send_error(404); return
+        if data is None: s.send_response(302); s.send_header('Location',API+'/'+p); s.send_header('Content-Length','0'); s.end_headers(); return
+        s.send_response(200); s.send_header('Content-Length',str(len(data))); s.end_headers()
+        if body: s.wfile.write(data)
+    def do_HEAD(s): s.do_GET(False)
+    def log_message(s,*a): pass
+http.server.ThreadingHTTPServer(('127.0.0.1',8099),H).serve_forever()
+P
+API=$API python3 -I /tmp/mirror.py & sleep 1
+sed -i "s|$API/|http://127.0.0.1:8099/|" $REG/repo.yaml
+rm -f $REG.db; zoi --offline sync >out/sync.log 2>&1; tail -3 out/sync.log
+sum=
+for r in $LIST; do f=$r/${r##*/}.pkg.lua; n=${r//\//.}; nn=${r##*/}; d=$PWD/built/$n; mkdir -p $d; t=$SECONDS
+  [ -e "$r/lua-utils" ] || cp -r lua-utils "$r/lua-utils"
+  timeout ${LIMIT:-2400} zoi package build "$f" --pure --overwrite=/etc/os-release --test --yes --no-zsa -o "$d" </dev/null >out/$n.log 2>&1; rc=$?
+  echo "#### $r rc=$rc $((SECONDS-t))s"; sum="$sum $r=$rc"
+  if [ $rc != 0 ]; then tail -n ${TAIL:-50} out/$n.log | cut -c1-300; continue; fi
+  sh scripts/lint-archives.sh "$f" $(find $d -name '*.zpa' ! -name '*.debug.zpa') 2>&1 | tail -n 12 | cut -c1-250
+  a=$(find $d -name '*.zpa' ! -name '*.debug.zpa' | sort | head -1); v=$(basename $a); v=${v#$nn-}; v=${v%%-linux-*}
+  mkdir -p /tmp/mirror/$n/$v; cp $d/*.zpa /tmp/mirror/$n/$v/
+  old=$(curl -s "https://gitlab.com/api/v4/projects/71125308/packages?package_name=$n&order_by=created_at&sort=desc&per_page=5" | jq -r '.[]|select(.name=="'$n'")|.version' | head -1)
+  for a in $(find $d -name '*.zpa' ! -name '*.debug.zpa' | sort); do o="$nn-$old-linux-${a##*-linux-}"
+    if curl -fsSLo old.zpa "$API/$n/$old/$o"; then zoi package abi-diff old.zpa $a 2>&1 | tail -n 8 | cut -c1-220; zoi package list old.zpa >o.l 2>/dev/null; else echo "   no old $o"; fi
+  done
+done
+echo "SUMMARY$sum"

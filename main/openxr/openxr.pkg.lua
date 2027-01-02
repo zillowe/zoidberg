@@ -1,16 +1,12 @@
-local version = ZOI.VERSION or "1.1.60"
+local version = ZOI.VERSION or "1.1.67"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball, pinned by Arch Linux's sha512sums (Fedora
--- packages a later git archive instead). Arch Linux also checks its
--- signature, by Rylie Pavlik (45207B2B1E53E1F2755FF63CC5A2D593A61DBC9D),
--- whose signing subkey expired on 2026-12-02 (on keys.openpgp.org and
--- keyserver.ubuntu.com): Sequoia's policy accepts no signing key of it
--- today, so the hash is pinned without the signature check.
+-- GitHub's archive of the release tag, pinned by hash: upstream attaches
+-- no tarball and no signature to this release.
 local sha512 =
-	"cfb661729c7b79a2b8ad12b441fab1327814de020df987b8855e6e53b0a760651819fc08b10b46653e5cebac0167e0f089a1f05c494007f229f24ff1ef83c455"
+	"2f0e04cc9e9f7e15df698ecc74b58b6851c358b1a24ed9379f97b2966d57b8012718c43bb68cd903aba534acaf51e6109695539a2ded2222d2c5ec838bdf4ca5"
 
 -- As Arch Linux builds it: the shared OpenXR loader on the system JsonCpp,
 -- the API layers (API dump, core and best-practices validation), the
@@ -73,11 +69,10 @@ metadata({
 	tags = { "c++", "library", "vr", "xr", "khronos" },
 	sources = {
 		{
-			url = "https://github.com/KhronosGroup/OpenXR-SDK-Source/releases/download/release-"
-				.. version
-				.. "/OpenXR-SDK-Source-release-"
+			url = "https://github.com/KhronosGroup/OpenXR-SDK-Source/archive/refs/tags/release-"
 				.. version
 				.. ".tar.gz",
+			name = "OpenXR-SDK-Source-release-" .. version .. ".tar.gz",
 			sha512 = sha512,
 		},
 	},
@@ -180,7 +175,7 @@ function test(args)
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/openxr/openxr.h"
-			# The version of the API: 1.1, also in 1.1.60.
+			# The version of the API: major and minor only.
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion openxr)" = "${VER%.*}"
 			test -f "$ROOT/usr/lib/cmake/openxr/OpenXRConfig.cmake"
 		]],

@@ -1,22 +1,22 @@
-local version = ZOI.VERSION or "1.2.0"
+local version = ZOI.VERSION or "1.4.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the v1.2.0 tag; the hash matches Alpine Linux's
--- APKBUILD (sha512), which builds whisper.cpp 1.9.6 and llama.cpp 1.1.1
--- (@main/whisper-cpp, @main/llama-cpp) on this release. Arch Linux builds
--- 1.3.0 from git, which nobody publishes an archive hash for. Upstream
--- signs nothing.
+-- GitHub's archive of the release tag, hashed from a download: no
+-- distribution publishes a hash of it. Arch Linux builds the same tag from
+-- git. Upstream signs nothing.
 local sha512 =
-	"39a1c100b138ad34c4a7b2b38a3ca5e68877072555b5b663693b53aa10a4abc2889625143d16ada24cb5f8b69ccafa377aa8f7b0b443725c782d46f4a690631b"
+	"f2be170ff6924df3e9f284e01bbabedcc925c469ff1bf90144f0fb39aa48ed08cacb5912d5558aabb61ac3f954d1d4fe03ce84cf81dee679b15f6514286ff08b"
 
 -- ggml, the tensor library under whisper.cpp and llama.cpp, shared by both
 -- as Arch Linux's ggml pkgbase builds it: backends as modules loaded at run
 -- time from /usr/lib/ggml (GGML_BACKEND_DL), the CPU backend built for
 -- every CPU level of the architecture (GGML_CPU_ALL_VARIANTS, the best one
 -- picked at run time), with OpenMP; and Arch's BLAS (OpenBLAS,
--- @main/openblas) and Vulkan backends. Release build type, as Arch Linux
+-- @main/openblas) and Vulkan backends. The Vulkan backend compiles its shaders
+-- at run time, here with @core/shaderc (patches/) instead of a copy that
+-- upstream's build downloads. Release build type, as Arch Linux
 -- (which also builds without the distribution's compiler flags). Left off:
 -- the CUDA, HIP, SYCL and OpenVINO backends (Arch's ggml-cuda, ggml-hip,
 -- ggml-sycl, ggml-openvino), whose toolkits are not in main. Upstream's
@@ -67,7 +67,7 @@ metadata({
 	scopes = { "system" },
 	platforms = { "linux-amd64" },
 	ci = {
-		-- every CPU variant and the Vulkan shaders
+		-- every CPU variant
 		tags = {
 			["linux-amd64"] = "saas-linux-2xlarge-amd64",
 			linux = "saas-linux-2xlarge-amd64",
@@ -110,6 +110,7 @@ dependencies({
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
 					"zoi:@core/ninja",
+					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/shaderc",
 					"zoi:@core/spirv-headers",
@@ -148,6 +149,7 @@ dependencies({
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
+					"zoi:@core/shaderc",
 					"zoi:@core/vulkan-icd-loader",
 					"zoi:@main/ggml",
 				},
@@ -171,6 +173,12 @@ local dev_files = {
 }
 local blas_files = { "usr/lib/ggml/libggml-blas.so" }
 local vulkan_files = { "usr/lib/ggml/libggml-vulkan.so" }
+
+function prepare()
+	once.run("prepared", function()
+		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-vulkan-use-the-system-s-shaderc.patch"]], { SRC = src })
+	end)
+end
 
 function build()
 	once.run("built", function()
@@ -251,6 +259,7 @@ function test(args)
 		vulkan = [[
 			test -f "$ROOT/usr/lib/ggml/libggml-vulkan.so"
 			readelf -d "$ROOT/usr/lib/ggml/libggml-vulkan.so" | grep -q 'libvulkan\.so\.1'
+			readelf -d "$ROOT/usr/lib/ggml/libggml-vulkan.so" | grep -q 'libshaderc_shared\.so\.1'
 			readelf -Ws --dyn-syms "$ROOT/usr/lib/ggml/libggml-vulkan.so" | grep -q ' ggml_backend_init$'
 		]],
 		dev = [[

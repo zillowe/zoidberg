@@ -1,18 +1,18 @@
-local version = ZOI.VERSION or "2.7.0"
+local version = ZOI.VERSION or "2.9.1"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball (GitHub release); the hash matches Alpine Linux's APKBUILD and Fedora's sources file
--- (sha512). Upstream signs nothing (Arch Linux builds the git tag).
+-- Upstream's release tarball (GitHub release); pinned by hash.
+-- Upstream signs nothing (Arch Linux builds the git tag).
 local sha512 =
-	"83d0398b75ea9e610e49b4b96a7675b854c7551d4faf3e82e74c5c45cf04bbd95478cc40688f0995742e6a50601744d2a36641d0673aa7cc413f5ce2ec42f2d4"
+	"3eaff2fda7ef694c878a7bdcdbf4fd10b5340e5100f5874c98b92fa99152d21c6b1e3401ea06388174257f548c54620d849de973b26b97a8847a3637884109ae"
 
 -- Apple property list (binary, XML, JSON, OpenStep) library of the
 -- libimobiledevice project, as Arch Linux builds it: libplist and libplist++,
 -- the plistutil tool and the Python bindings (Cython), with a fix for
 -- dictionaries with str keys (patches/0001). Split into:
---   main:   libplist-2.0.so.4, libplist++-2.0.so.4 and plistutil
+--   main:   libplist-2.0.so.12, libplist++-2.0.so.12 and plistutil
 --   dev:    their headers, .so links and pkg-config files
 --   python: the plist Python module (optional in Arch Linux)
 
@@ -56,7 +56,7 @@ metadata({
 	-- one (scripts/gen-compat.py, from the published file lists).
 	sub_compat = {
 		main = {
-			libs = { "libplist-2.0.so.4" },
+			libs = { "libplist-2.0.so.12" },
 			commands = { "plistutil" },
 			hints = { dnf = "libplist", pacman = "libplist", apt = "libplist-2.0-4" },
 		},
