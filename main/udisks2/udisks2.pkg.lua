@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "2.12.0"
+local version = ZOI.VERSION or "2.12.1"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball (configure already generated). Upstream signs
--- nothing; the hash matches Fedora's sources file (sha512), published for
--- 2.12.0 (Arch Linux builds the 2.12.1 git tag).
+-- Upstream's release tarball (configure already generated), pinned by hash.
+-- Upstream signs nothing (Arch Linux builds the git tag).
 local sha512 =
-	"b9967fc5acf744599e8255520d21eb601450f0cd79082d2c2019497027915e08e9ed2d6147889cddbe969a944881e67b52d1f0cc9cd89b3c230b9310c463e2cc"
+	"afe013134c891d67af57e45e08842caf3dfe8aedd7da5b7a9850dd22b6aa059a5a7323b9fc7c4cd34462ed80642a6c7748b904692eb993dada39c979b87f2428"
 
 -- The disk management daemon desktops use (GNOME Disks, Nautilus and gvfs,
 -- KDE's Solid), built and split as Arch Linux's udisks2 packages (the Btrfs

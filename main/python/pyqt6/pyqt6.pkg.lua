@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "6.12.1"
+local version = ZOI.VERSION or "6.12.2"
 local sh = REQUIRE("sh")
 -- The PyPI source distribution; the hash matches Arch Linux's PKGBUILD
 -- (sha256). Upstream does not sign releases.
-local sha256 = "17bb18b3ae953ab54b23026291ecea2579b028597b56c281a752c8ed66dd1a58"
+local sha256 = "204397b3bdb604f675f196701136891aad757484945b76a69d6545819d07c903"
 
 -- PyQt6, the Python bindings for Qt 6 (firewalld's tray applet), as Arch
 -- Linux builds its python-pyqt6 (sip-build with PyQt-builder against
