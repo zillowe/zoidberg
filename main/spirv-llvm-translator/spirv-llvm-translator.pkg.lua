@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "23.1.1"
+local version = ZOI.VERSION or "23.1.5"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the v23.1.1 tag, pinned by hash; it matches Alpine
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- builds a later point release (23.1.4) from git, for which no tarball hash
 -- is published.
 local sha512 =
-	"fe2de5bfaffa95d20b81a15a11e6fdf6f7f190eebb4d6991cc36cd4670235d427e764437adbb5e572e5522cdfe8f0281a38e2fa088d9cadfc01f92cc844bba69"
+	"d3918f6d6883d44988b6025221be6df96062edc72f28df98a3673dac98005e9768905711f9d739ef70755b6bc6482d00e2ad4dd5b90836823beb9277675688ca"
 
 -- As Arch Linux: the shared LLVMSPIRVLib and llvm-spirv, for the LLVM major
 -- version of @core/llvm (the translator's major version must match it),

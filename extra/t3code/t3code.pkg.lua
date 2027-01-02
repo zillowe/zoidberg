@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "0.1.17"
+local version = ZOI.VERSION or "0.1.18"
 local sh = REQUIRE("sh")
 -- Upstream publishes no source tarball or signature, and nobody publishes
 -- a hash of GitHub's archive of the v0.1.17 tag (Terra builds it online;
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- were the same; the commit in the tar's header is the tag's
 -- (7d83e0cad934e53da313b1e4e410695d9706669d), and the archive's files equal
 -- a clone of that commit.
-local sha512 = "f45d5a224736209ef23b058aa32d0491d5dc8b57efca4e72922fe59be31de68afbded67f0a37d3ffbd818160f562334fec367e19a05084371e1fae180841c22d"
+local sha512 = "f4eafb6b032a68d6618fa61202cadb45ad1ef67a56c898c5d164157bfbb88ae82e023b0a283c771f0035ba80041a90f38c05c3b6bea8d0a0d5e5538a3e332a4e"
 
 -- A source build in the extra tier with prebuilt components (Zoidberg
 -- guidelines, 3.4), as Terra's t3code builds it: upstream's packaging
@@ -80,7 +80,7 @@ metadata({
 	name = "t3code",
 	repo = "extra",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- Electron's and the npm packages' binaries stay as upstream ships them.
 	debug = { strip = false },
 	description = "Desktop GUI for coding agents",

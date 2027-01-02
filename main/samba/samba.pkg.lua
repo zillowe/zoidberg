@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "4.25.3"
+local version = ZOI.VERSION or "4.25.4"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- only). samba.org signs the uncompressed tar (.tar.asc), which Zoi cannot
 -- verify against the compressed download.
 local sha512 =
-	"c4b7a2b7ee5795ca07fd0644643dcc71fc856aa5f07550212a5fd9354fc91c8fcb49efed6b4ff8f7a3be12da5838a07e237771f1bc42a84fffa7efdece8076a8"
+	"637a3b3893dd1f8eca960702ce45b5d359992fd0816281650a2f2426f14ea6207d56dcd34ed1e8bcd9ac32c6a34bcc3d7fe43a8f63e1ff82015583575265555c"
 
 -- Samba, built and split as Arch Linux's samba packages, so that desktops
 -- get the SMB client side (gvfs-smb, GNOME Settings' file sharing, KDE's
@@ -50,7 +50,7 @@ metadata({
 	name = "samba",
 	repo = "main",
 	version = version,
-	revision = "5",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "SMB/CIFS file, print and login server and client for Unix",
 	website = "https://www.samba.org/",

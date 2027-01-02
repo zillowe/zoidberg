@@ -1,10 +1,9 @@
-local version = ZOI.VERSION or "81"
+local version = ZOI.VERSION or "83"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
--- The R81 sdist on PyPI, pinned by the sha256 PyPI publishes for it (Arch
--- Linux builds the git tag; Fedora is at R79). PyPI sdists are not
--- PGP-signed.
-local sha256 = "3bf6c90ad737e8ffc5605b05a1ff29cd884f8632fbe0eb49a2705942073a96be"
+-- The sdist on PyPI, pinned by the sha256 PyPI publishes for it (Arch Linux
+-- builds the git tag). PyPI sdists are not PGP-signed.
+local sha256 = "f3aa83bb4497893f3183b69393edb2ebd2fa904696e11f0f2341ba3b9d87f365"
 
 -- As Arch Linux: one package, built as a wheel with meson-python and
 -- installed with installer. The core, libvsscript, vspipe, the headers and

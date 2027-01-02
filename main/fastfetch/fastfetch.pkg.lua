@@ -1,14 +1,14 @@
-local version = ZOI.VERSION or "2.72.0"
-local sha512 = "155cd0a3ceddb76ef2036640314e2b57c5184bc9379afbbc5764d5d041983c65849bb8ca6a5a096ffe34603c9a21f4571332d4514f0bb1e30347d56f7d3fad13"
+local version = ZOI.VERSION or "2.74.0"
+local sha512 = "1f098fcbea509a72d19c0d362981b7ddd0e3e4f57cae46dfaa8b8bb783fe9c674ba518754d95fbfb7e5323d579618eb3d2fe4582d10d806bfe2e1995eedac561"
 -- Upstream publishes no source tarball or signature; this is GitHub's
--- archive of the 2.72.0 tag, pinned by hash. The hash matches Gentoo's
+-- archive of the release tag, pinned by hash. The hash matches Gentoo's
 -- Manifest and Alpine's APKBUILD (sha512).
 
 metadata({
 	name = "fastfetch",
 	repo = "main",
 	version = version,
-	revision = "7",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A feature-rich and performance oriented neofetch like system information tool",
 	website = "https://github.com/fastfetch-cli/fastfetch",

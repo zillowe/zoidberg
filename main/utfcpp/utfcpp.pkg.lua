@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "4.2.1"
+local version = ZOI.VERSION or "5.0.2"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the tag; the hash matches Arch Linux's utf8cpp
 -- PKGBUILD (sha256; the distributions that publish a sha512 carry 5.0.1,
 -- whose CMake files need a patch). Upstream signs nothing.
-local sha256 = "6d6a5493a111884cc085ee31babfe6d9960c8fb08fc80a64852eaeea8323dbc1"
+local sha256 = "45513ca4a755cdefcf15f72bb56c27974bc6aa35fe0bb8803f2aae39360cb2b0"
 
 -- UTF8-CPP, header-only UTF-8 handling for C++, as Arch Linux's utf8cpp
 -- builds it: the headers (/usr/include/utf8cpp) and the CMake package

@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "0.9.6"
+local version = ZOI.VERSION or "0.9.7"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- Upstream does not sign releases. This is GitHub's archive of the tag,
 -- pinned by hash.
 local sha512 =
-	"19f49735d0b98ce0a29f4b55e14a7d9464ba4038fc85685937401c41ebef854e24dbc3eb7e8fa0507f649238edc7c720be18c70f523e223b7dcdd21dc75ce321"
+	"15aee32f4b9908ffb68f93f37a17e6432b5c461f1dc77dc1b8b9ce73e0f09fbcc695a5886325520230373d7987785c066c470b33c5e867faf230e7bc72140752"
 
 -- Built with its C module, which setup.py skips with only a warning when it
 -- cannot be compiled: test() checks that it is there.
