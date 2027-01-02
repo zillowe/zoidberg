@@ -1,12 +1,12 @@
-local version = ZOI.VERSION or "5.5.5"
+local version = ZOI.VERSION or "5.5.6"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the release tag (what Arch Linux builds); the hash
--- matches Fedora's sources file (SHA512). Upstream signs nothing.
+-- GitHub's archive of the release tag (what Arch Linux builds), pinned by
+-- hash. Upstream signs nothing.
 local sha512 =
-	"550ec98393e213b49e530e5f3c5f0153c85eeb2bc885d1453320e13aecd37eec2b9260bb411bc78b76592c9ca8c39c35f765bebe04336bc5d1e3eb4b3fc258bb"
+	"127762c872744c567654937b6128330ba5615441a46ed538674bb5fa4a2769f2acd3e8f2515b037bbae30a3c9072fa325b948768250e18d631b67bd1b0238d82"
 
 -- Tesseract, the OCR engine, as Arch Linux builds it: the library and the
 -- tesseract program over @main/leptonica, with OpenMP, curl (images from

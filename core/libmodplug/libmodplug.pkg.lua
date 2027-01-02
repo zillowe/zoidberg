@@ -3,8 +3,9 @@ local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- The hash matches Alpine Linux's APKBUILD (sha512) for upstream's release
--- tarball. Upstream publishes no signature.
+-- Upstream's release tarball, pinned by hash: the sources are those of the
+-- release's git tag, which Arch Linux and Fedora build. Upstream publishes no
+-- signature.
 local sha512 =
 	"880e10154fd367ee24ace53ca7e32a5c1fee7dfff1f934e6499944c12779427da63e2f55f8d6ce25db0a42a5b4424053bf64305b31dbfc4ef6a8909924d655fd"
 

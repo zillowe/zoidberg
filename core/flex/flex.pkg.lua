@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "2.7.22"
+local version = ZOI.VERSION or "2.7.29"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
 local sha512 =
-	"1e9f592fa84fa688cd19eb1a874bb871dba15b24a7f171cd17333843fdb60ea390a2acb72341f86419cc67b617edcb6abe493ba31af64a47be6a725fc9a2ea20"
+	"f3e0f61c5793ae034b764850e0672d1a97c8b0b2e6a3217a8ae91c32d5035f50a3d5c8422281960544780b804b913802aabdfae74099dcc4f44b3d9ccb7e222f"
 -- Release signing key (Flex Releases), published with every upstream release
 -- and in the release announcement.
 local signing_key = "56D664C70CC2364CF5164914B7DFE8BB6C241FED"
@@ -14,7 +14,7 @@ metadata({
 	name = "flex",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A tool for generating text-scanning programs",
 	website = "https://github.com/westes/flex",
@@ -96,9 +96,7 @@ end
 function test()
 	-- Upstream's test suite, as Arch Linux runs it; then the staged flex
 	-- (and lex) makes a scanner that counts words.
-	-- yyinput_eof_c99.l uses its yywrap() before declaring it, an error
-	-- since GCC 14.
-	autotools.check(src, { "CFLAGS=-g -O2 -Wno-error=implicit-function-declaration" })
+	autotools.check(src)
 	sh.run(
 		[[
 		export LD_LIBRARY_PATH="$ROOT/usr/lib"

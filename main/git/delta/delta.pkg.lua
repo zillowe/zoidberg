@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "0.25.0"
-local sha256 = "061c0d3dc26df60a0b3ec2fb6d785cd7e2bdb3dba53199989cb948789963749e"
+local version = ZOI.VERSION or "0.26.3"
+local sha256 = "9477f5d12ef50641c150cd12be788e9e517831ceacc4ac11c1f8417775bddc50"
 -- Upstream publishes no signature or release tarball (Arch Linux clones the
 -- tag). The source is the git-delta crate on crates.io (upstream's own
 -- `cargo publish` of the tag, with its Cargo.lock), pinned by the sha256

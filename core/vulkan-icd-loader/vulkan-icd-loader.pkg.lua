@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "1.4.360"
+local version = ZOI.VERSION or "1.4.372"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
--- GitHub's archive of the v1.4.360 tag, pinned by hash; it matches Alpine
+-- GitHub's archive of the tag, pinned by hash; it matches Alpine
 -- Linux's APKBUILD (vulkan-loader, sha512). Upstream publishes no tarball or
 -- signature (Arch Linux builds the vulkan-sdk git tag).
 local sha512 =
-	"035b76e82235d1a56655577b09c818e6394ae19f1fd6cfaa283259e7bec7600af14ae879ed91005db32331c9735abea87b97f7620d0690cbe61f90d20659074e"
+	"186d60665819b04165da4908eda1640f7ec50f44cf236e20fbb877d6f7f2b1f900830ed1b8ee3a20f59e6fbb6b5cfc86d6c301f466610c98daea4517fabdb19b"
 
 -- As Arch Linux: libvulkan, the loader that finds the installed drivers
 -- (ICDs, /usr/share/vulkan/icd.d) and layers, with the XCB, Xlib and Wayland
@@ -20,7 +20,7 @@ metadata({
 	name = "vulkan-icd-loader",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Vulkan Installable Client Driver (ICD) Loader",
 	website = "https://www.vulkan.org/",
