@@ -1,20 +1,20 @@
-local version = ZOI.VERSION or "26.15.0"
+local version = ZOI.VERSION or "26.15.1"
 local once = REQUIRE("once")
-local sha512 = "07c2a1cbcc805622a632725ce2ad949abccdc4553c80352745a5cfd1f71c8a46f50eeefaf9c3bd695c14de42c23876b96525e594ef29c3f0bf6d518f1f148d74"
+local sha512 = "ac014b7992e51a7cb095a33d18447c45b31ee0b05baff1e5bb6de0082b941da954edefc455e33bd4f20af660f7ce65a3750aea7a0e188303922b1b9a1e35a878"
 -- Node.js publishes sha256 checksums only, in SHASUMS256.txt, signed by the
 -- releaser. The sha512 pinned here is Gentoo's (its Manifest for
--- node-v26.15.0.tar.xz); prepare() also checks the tarball against the
+-- the same tarball); prepare() also checks the tarball against the
 -- signed SHASUMS256.txt, so both upstream's signature and the pinned hash
 -- must match.
 --
--- 26.15.0 was released (and SHASUMS256.txt signed) by Antoine du Hamel,
+-- This version was released (and SHASUMS256.txt signed) by Rafael Gonzaga,
 -- whose key is listed among the releasers in the release's README.md and
 -- was taken from github.com/nodejs/release-keys. Releases are signed by
 -- different releasers: a version update may need the signer's key added
 -- (see SHASUMS256.txt.sig).
-local signing_key = "5BE8A3F6C8A5C01D106C0AD820B1A390B168D356"
+local signing_key = "890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4"
 -- The release's signed SHASUMS256.txt.
-local sums_sha512 = "2153fb9095718897c8c1edb17037375ab1f4a11886c655adf2c95505d30b088e0ce59ca04fd730857185ce24491622ed24af92b576536ba9e4b5e8278f742eea"
+local sums_sha512 = "c27cf61e3a36817bacd9ae44ce4534a65832966ba441076727d232cda1bcf35f9f0afba41c600f1300310153f63e8629ee74c1803cfaa840160d27681e5847b3"
 
 -- As Arch Linux's nodejs, but with npm (bundled in the tarball, as Node.js
 -- itself installs it) as a sub-package, and the headers split off for
@@ -23,7 +23,7 @@ metadata({
 	name = "nodejs",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Evented I/O for V8 javascript",
 	website = "https://nodejs.org/",

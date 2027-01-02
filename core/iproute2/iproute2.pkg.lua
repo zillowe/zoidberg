@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "7.3.0"
+local version = ZOI.VERSION or "7.4.0"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 local sha512 =
-	"1a8d1cdb16514348c9fcfd8f8ff753e258d3344a1810cd4c632f666397bff0cdbe3b9a96b519a50f4e7e9f1bd70e00d6af1a00f9a78a9ff0cc8739d76c3fea92"
+	"104ae86d2cbf8bb1b0e47365cff74cc2034c2c7936233119c3277e1cfa3940b2489ed1ed4056501967b6847e4e6dba17cff1261c4823926f1988914562fb18fd"
 -- Release signing key (Stephen Hemminger), matching Arch Linux's validpgpkeys.
 local signing_key = "9F6FC345B05BE7E766B83C8F80A77F6095CDE47E"
 
@@ -14,7 +14,7 @@ metadata({
 	name = "iproute2",
 	repo = "core",
 	version = version,
-	revision = "8",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "IP Routing Utilities (ip, tc, ss, bridge, devlink)",
 	website = "https://wiki.linuxfoundation.org/networking/iproute2",

@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "1.18.0"
+local version = ZOI.VERSION or "1.19.0"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
--- The same release and pin as @core/doxygen: Doxygen releases are not
--- signed; the hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
+-- The same release and pin as @core/doxygen: Upstream's release tarball,
+-- pinned by hash. Doxygen releases are not signed.
 local sha512 =
-	"c5f009ed91394870940aeb21d1094f7e610324f8e0f07b232fb9399040b083fc7a0be8c90dee484ccc3d38bf00f204a01484e0e2f5a63b62d2fb97337840b746"
+	"8a2a13e09b40d631cdac97570bae6fb5331d7aebcbd6f98ac6df2d416c3e06e222ab501c9a289ab3e4b3bee43e531ffdb82844ba8ba0d465430defbd33e7e083"
 
 -- doxywizard, Doxygen's Qt 6 front end for writing a Doxyfile and running
 -- doxygen, which Arch Linux builds into its doxygen package

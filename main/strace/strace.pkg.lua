@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "7.3"
-local sha512 = "177f6de73ba731cba4e71ea8407e663d8f96a4bd59b6aeba4db9b57c55b438d4b764b5f694ec4011e867ba70c55f75cecf6747b0afd0311aa4f23fc51a5351f6"
+local version = ZOI.VERSION or "7.4"
+local sha512 = "8dafeca8d74b119aed092a1048fd9f3d3a1b186874f3c2fc50cac446ce06a23f80b7fbc65d2edb453ef8707d3fb15d25ab2c9d2aae86f1d19b2f3b94c7c6fd4a"
 -- Upstream's release tarball, pinned by the sha512 Fedora's `sources`
 -- publishes for it, and checked against its signature with the key Arch
 -- Linux lists (Dmitry V. Levin; the same key core/pam checks with).

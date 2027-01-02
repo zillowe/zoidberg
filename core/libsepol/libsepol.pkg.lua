@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "3.12.1"
+local version = ZOI.VERSION or "3.12.2"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -51,7 +51,7 @@ metadata({
 	sources = {
 		{
 			url = base .. "libsepol-" .. version .. ".tar.gz",
-			sha512 = "f27ea1fd751865d91f423252585b9a65aa45cb83fd6a39cb7946bda016457d16739a184ca527e5bd6d58e74feede834bdd37ad97678e4fe063bc7d76a532d518",
+			sha512 = "a45bdae9843b9af50e2c09558c485162b44c48841d1edfdaeea94492c14b48a6d364a349493e1f0faaf64121b0f6f543a610eb2064e1d2191a00d981964cc602",
 			sig = ".asc",
 			keys = { signing_key },
 		},
