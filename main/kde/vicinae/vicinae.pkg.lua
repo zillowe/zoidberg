@@ -1,14 +1,13 @@
-local version = ZOI.VERSION or "0.31.2"
+local version = ZOI.VERSION or "0.31.3"
 local cmake = REQUIRE("cmake")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the v0.31.2 tag (upstream publishes no source
--- tarball and signs nothing). The hash is the AUR's vicinae sha256sums
--- (a source build of this tag); nobody publishes a sha512.
-local sha256 = "b7581eac665d6ddf706a7ce8c83408822c106ca557e0a601e17b2d95a62e5f4b"
+-- GitHub's archive of the release tag, pinned by hash (upstream publishes
+-- no source tarball and signs nothing).
+local sha256 = "708e1222082bc525cdb249b3c647cb27615fbc4bcd2a0b26d3d05956fd0f241b"
 -- The tag's commit, which `vicinae version` reports (the archive has no
 -- git history; the AUR asks GitHub's API for it at build time).
-local commit = "ed0e22a"
+local commit = "ef5b4f4"
 
 -- JKQtMathText (LaTeX rendering for the calculator and notes), built into
 -- Vicinae from the JKQtPlotter commit upstream's cmake/MathText.cmake pins,

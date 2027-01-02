@@ -1,24 +1,19 @@
-local version = ZOI.VERSION or "1.8.3"
+local version = ZOI.VERSION or "1.10.0"
 local autotools = REQUIRE("autotools")
-local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 local sha512 =
-	"732c9b74635cf4e65bc90fd5b9a4b90fe5968c7fcce6cc704295038f0d41b848f78a59d725e813072e78df72ff8fc77001096abdfb9ef1c73e3bd82433987679"
--- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
+	"bcf79e2029ce6704da97ddd3720b35775c2913d500b84e41ba63446930b19a8f9dd63e04e2d9a2e6dc4bf86fd5f09f2fb338525351ad91ab52ce53658a252afb"
+-- Release signing key (Stephen M. Webb, a libunwind maintainer), one of the
+-- two in Arch Linux's validpgpkeys.
+local signing_key = "F86EB09F72717426F20D36470A0FF845B7DB3427"
 
--- Upstream signs releases (Stephen M. Webb, a libunwind maintainer, key
--- 42FA3D4C00D0AA116C3F45DAA4CCF616E0FF69D2; listed as a valid key by Arch
--- Linux), but the key is bound only with SHA-1 self-signatures, which Zoi's
--- verifier (Sequoia's standard policy) rejects. The pinned hash, checked as
--- above, is the trust anchor.
-
--- As Arch Linux builds it, with its GCC 15 fix and upstream's test suite.
+-- As Arch Linux builds it, with upstream's test suite.
 
 metadata({
 	name = "libunwind",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Portable and efficient C programming interface (API) to determine the call-chain of a program",
 	website = "https://www.nongnu.org/libunwind/",
@@ -45,8 +40,8 @@ metadata({
 			"libunwind-coredump.so.0",
 			"libunwind-ptrace.so.0",
 			"libunwind-setjmp.so.0",
-			"libunwind-x86_64.so.8",
-			"libunwind.so.8",
+			"libunwind-x86_64.so.11",
+			"libunwind.so.11",
 		},
 		hints = { dnf = "libunwind", pacman = "libunwind" },
 	},
@@ -56,6 +51,8 @@ metadata({
 		{
 			url = "https://github.com/libunwind/libunwind/releases/download/v" .. version .. "/libunwind-" .. version .. ".tar.gz",
 			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
 		},
 	},
 })
@@ -65,14 +62,10 @@ dependencies({
 		types = {
 			source = {
 				required = {
-					"zoi:@core/autoconf",
-					"zoi:@core/automake",
 					"zoi:@core/gcc",
 					-- The man pages are written in LaTeX and converted by it.
 					"zoi:@core/latex2man",
-					"zoi:@core/libtool",
 					"zoi:@core/make",
-					"zoi:@core/patch",
 					"zoi:@core/xz",
 					"zoi:@core/zlib",
 				},
@@ -89,20 +82,6 @@ dependencies({
 })
 
 local src = "libunwind-" .. version
-
-function prepare()
-	-- Arch Linux's patch (upstream commit b67d508a): builds with GCC 15.
-	once.run("prepared", function()
-		sh.run(
-			[[
-			cd "$SRC"
-			patch -Np1 -i "$PKGLUADIR/patches/0001-fix-build-with-gcc-15.patch"
-			autoreconf -fvi
-		]],
-			{ SRC = src }
-		)
-	end)
-end
 
 function build()
 	-- Arch Linux's options, with the man pages (made with latex2man).
@@ -122,14 +101,17 @@ function package()
 		rm -rf "$ROOT/usr/libexec"
 		rm -f "$ROOT"/usr/lib/*.la
 	]])
-	zlicense(src .. "/COPYING")
+	zlicense(src .. "/LICENSE")
 end
 
 function test()
 	-- Upstream's test suite (local and remote unwinding, signal frames,
 	-- ptrace), as Arch Linux runs it; then a program built against the
 	-- staged library unwinds its own stack through two named frames.
-	autotools.check(src)
+	-- NM: check-namespace.sh looks at the exported symbols only. Link-time
+	-- optimization with -g leaves a hidden label of the debug information
+	-- (dl_iterate_phdr.c.HASH), which it would report.
+	autotools.check(src, { "NM=nm -D" })
 	sh.run([[
 		ls "$ROOT"/usr/share/man/man3/libunwind.3* >/dev/null
 		w="$(mktemp -d "$PWD/libunwind-test.XXXXXX")"

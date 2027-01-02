@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "3.11.4"
+local version = ZOI.VERSION or "3.11.5"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 local sha256 =
-	"c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead"
+	"83f67474e06186dd2e60ff10c324dcdb90342479a83d9d16413b39ab3e4899d8"
 -- PyPI sdists are not PGP-signed. The sha256 is the one PyPI publishes
 -- for the sdist (Alpine Linux and Arch Linux build the tag archive).
 

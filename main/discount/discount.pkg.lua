@@ -1,11 +1,10 @@
-local version = ZOI.VERSION or "3.0.0d"
+local version = ZOI.VERSION or "3.0.2.0"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the v3.0.0d tag, as Arch Linux downloads it (Arch
--- Linux calls this release 3.0.2.0); the hash matches Arch Linux's PKGBUILD
--- (sha256: Fedora still packages 2.2.7). Upstream signs nothing.
-local sha256 = "0ed8cc27ac5d46dc6a8beedd5e5673ac8b466a6474bdb7d35f37c815f670385f"
+-- GitHub's archive of the release tag; the hash matches Alpine Linux's
+-- APKBUILD. Upstream signs nothing.
+local sha256 = "99f6db36d3fff6c99acd21d4c6096176d4ac8785eab319d0faf77ad995b8b7c5"
 
 -- Discount, David Parsons' Markdown implementation in C, as Arch Linux
 -- builds it: the shared libmarkdown with all the extensions on (fenced code
