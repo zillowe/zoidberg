@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "7.5.7"
+local version = ZOI.VERSION or "7.5.8"
 local sh = REQUIRE("sh")
--- Upstream's release tarball; the hash matches Fedora's sources file and
--- Alpine Linux's APKBUILD (sha512). Arch Linux builds the git tag (and so
+-- Upstream's release tarball; the hash matches Fedora's sources file
+-- (sha512). Arch Linux builds the git tag (and so
 -- regenerates the manuals with po4a); the tarball ships them built.
 local sha512 =
-	"f3a466bfb92459a4be4c784a74739aed37e3b1fde89978401030d7afcaf116ff03f60f26631b7e269d3cd850fd359f656403970fef13365fddabc1529e7377a8"
+	"4dbe70a0c0803c8928b56179d15ead7ec606389681bc55b5bfd0cfc1624b5bb7ca01e2f54cc18b37817bb84dfaaa02a3b1888c8c52819228dbd35ead020c209c"
 
 -- dos2unix, unix2dos, mac2unix and unix2mac, as Arch Linux builds them:
 -- line-break conversion with UTF-16 and code page support, translated

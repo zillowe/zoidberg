@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "9.1.0"
+local version = ZOI.VERSION or "10.0.0"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the v<version> tag (upstream publishes no tarball of
--- its own); the hash is Arch Linux's sha256sums. Nobody publishes a
--- sha512; upstream signs nothing.
-local sha256 = "55f8a675397c505f9bee6c160e1c26b0085868f185d04d7a7727531fdbff4bd4"
+-- its own); hashed from a download: no distribution publishes a
+-- hash of it. Upstream signs nothing.
+local sha256 = "f97b9cded54ac8f3b25b77e8c338b16bb731332345a8ca8c456755df1286e77f"
 
 -- Glaze, a header-only C++23 library for JSON, BEVE, CSV, TOML and other
 -- formats with compile-time reflection, as Arch Linux packages it: the
