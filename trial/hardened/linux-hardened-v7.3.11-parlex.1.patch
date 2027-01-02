@@ -1,0 +1,1293 @@
+From: Zaid Al Shareef <zillowez@proton.me>
+Subject: [PATCH] Parlex Linux branding, for linux-hardened
+
+Add the Parlex Linux patchset's release to linux-hardened's EXTRAVERSION.
+
+---
+ Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -2,7 +2,7 @@
+ VERSION = 7
+ PATCHLEVEL = 3
+ SUBLEVEL = 11
+-EXTRAVERSION = -hardened1
++EXTRAVERSION = -hardened1-parlex.1
+ NAME = Baby Opossum Posse
+ 
+ # *DOCUMENTATION*
+
+From: Arun R Murthy <arun.r.murthy@intel.com>
+Date: Tue, 15 Sep 2026 04:23:00 +0000
+Subject: [PATCH] drm/i915/dp: On DPCD init wake the DPRx for eDP
+
+Its observed that on AUX_CH failure, even if the retry is increased to
+1000, it does not succeed. Either the command might be wrong or sink in
+an unknown/sleep state can cause this. So try waking the sink device.
+Before reading the DPCD caps wake the sink for eDP.
+
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4391
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/16654
+Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
+Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
+Link: https://patch.msgid.link/20260915042300.2201757-1-arun.r.murthy@intel.com
+[From Arch Linux's v7.3.11-arch1]
+---
+ drivers/gpu/drm/i915/display/intel_dp.c | 38 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index d79b6367cd57f696539fdfb6e6e65b0eb724b0a9..28cc65fd75c060b4250a048dca1d4b66b3d6a536 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -4785,6 +4785,38 @@ intel_edp_set_sink_rates(struct intel_dp *intel_dp)
+ 	intel_edp_set_data_override_rates(intel_dp);
+ }
+ 
++static void intel_edp_wake_sink(struct intel_dp *intel_dp)
++{
++	u8 value = 0;
++	int ret;
++
++	/*
++	 * Read the current sink power state. drm_dp_dpcd_read_byte() already
++	 * retries the AUX transaction internally, so a single read suffices.
++	 * First commercial eDP panels are Ver1.0 or 1.1, on which DPCD
++	 * DP_SET_POWER is supported.
++	 */
++	ret = drm_dp_dpcd_read_byte(&intel_dp->aux, DP_SET_POWER, &value);
++
++	/*
++	 * If the AUX read failed the sink may be asleep and not responding,
++	 * or it read back D3; in either case wake it up to D0.
++	 * In case of AUX read failure which is usually a POR case, the
++	 * remaining bits of register 0x600 is set to '0' on POR. So a bare
++	 * write should be fine.
++	 */
++	if (ret < 0 || value == DP_SET_POWER_D3) {
++		value &= ~DP_SET_POWER_MASK;
++		value |= DP_SET_POWER_D0;
++		drm_dp_dpcd_write_byte(&intel_dp->aux, DP_SET_POWER,
++				       value);
++		/* After setting to D0 need a min of 1ms to wake (Spec DP2.1 sec 2.3.1.2) */
++		fsleep(1000);
++		drm_dp_dpcd_write_byte(&intel_dp->aux, DP_SET_POWER,
++				       value);
++	}
++}
++
+ static bool
+ intel_edp_init_dpcd(struct intel_dp *intel_dp, struct intel_connector *connector)
+ {
+@@ -4795,6 +4827,12 @@ intel_edp_init_dpcd(struct intel_dp *intel_dp, struct intel_connector *connector
+ 	/* this function is meant to be called only once */
+ 	drm_WARN_ON(display->drm, intel_dp->dpcd[DP_DPCD_REV] != 0);
+ 
++	/*
++	 * Spec DP2.1 Section 3.5.2.16 page 966.
++	 * Also if sink is asleep, this will wake the sink.
++	 */
++	intel_edp_wake_sink(intel_dp);
++
+ 	if (drm_dp_read_dpcd_caps(&intel_dp->aux, intel_dp->dpcd) != 0)
+ 		return false;
+ 
+
+From: Zaid Al Shareef <zillowez@proton.me>
+Subject: [PATCH] x86/efi: Allocate the virtual memory map below 4 GiB in mixed mode
+
+A 64-bit kernel on 32-bit UEFI firmware (EFI mixed mode) passes the new
+memory map to SetVirtualAddressMap() by physical address, and the 32-bit
+firmware only gets the low 32 bits of it. realloc_pages() allocates the map
+with GFP_KERNEL, so on a machine with memory above 4 GiB it can end up out
+of the firmware's reach: the firmware then reads unrelated memory as the
+map. With QEMU's IA32 OVMF and 4 GiB of RAM or more the boot hangs in the
+firmware:
+
+  ASSERT_EFI_ERROR (Status = Not Found)
+  ASSERT .../ReportStatusCodeRouterRuntimeDxe.c(358)
+
+Allocate it with __GFP_DMA32 in mixed mode, as efi_setup_page_tables()
+already does for the mixed mode stack.
+
+---
+ arch/x86/platform/efi/efi.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
+index a649f282aacd56cb10429a093e5994d59ec4b356..6a2ea9f7914da96ffe3bfc719cb6ce9056455658 100644
+--- a/arch/x86/platform/efi/efi.c
++++ b/arch/x86/platform/efi/efi.c
+@@ -571,9 +571,17 @@ static void __init efi_merge_regions(void)
+ 
+ static void *realloc_pages(void *old_memmap, int old_shift)
+ {
++	gfp_t gfp = GFP_KERNEL;
+ 	void *ret;
+ 
+-	ret = (void *)__get_free_pages(GFP_KERNEL, old_shift + 1);
++	/*
++	 * The physical address of this map is passed to the firmware, and
++	 * 32-bit firmware only takes the low 32 bits of it.
++	 */
++	if (efi_is_mixed())
++		gfp |= __GFP_DMA32;
++
++	ret = (void *)__get_free_pages(gfp, old_shift + 1);
+ 	if (!ret)
+ 		goto out;
+ 
+
+From: Zaid Al Shareef <zillowez@proton.me>
+Subject: [PATCH] x86/boot/KASLR: Keep the kernel below 4 GiB on 32-bit EFI firmware
+
+In EFI mixed mode, a runtime services call returns to the physical address
+of the kernel's return trampoline, which __efi64_thunk() hands to the 32-bit
+firmware as its return address: only the low 32 bits of it. The EFI stub
+allocates the kernel below 4 GiB for this, but when the boot loader starts
+the kernel without the stub (GRUB's i386-efi linux loader), the
+decompressor picks the physical address, up to MAXMEM. With RAM above
+4 GiB the kernel may land there, and the first call,
+SetVirtualAddressMap(), returns to the truncated address:
+
+  kernel tried to execute NX-protected page - exploit attempt? (uid: 0)
+  BUG: unable to handle page fault for address: 000000000482c479
+  RIP: 0008:0x482c479
+  Kernel panic - not syncing: Attempted to kill the idle task!
+
+With 8 GiB of RAM in QEMU, 5 of 9 boots crashed: all 5 that had placed the
+kernel above 4 GiB, and none of the 4 that had not.
+
+Limit the physical address to 4 GiB when the firmware is 32-bit.
+
+---
+ arch/x86/boot/compressed/kaslr.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/arch/x86/boot/compressed/kaslr.c b/arch/x86/boot/compressed/kaslr.c
+index 22267a83e064aef1a9693fd77d09462ce7c6e62e..6d409a84cfbb6d929280d91cb663f10d6ecad430 100644
+--- a/arch/x86/boot/compressed/kaslr.c
++++ b/arch/x86/boot/compressed/kaslr.c
+@@ -857,6 +857,19 @@ static unsigned long find_random_virt_addr(unsigned long minimum,
+ 	return random_addr * CONFIG_PHYSICAL_ALIGN + minimum;
+ }
+ 
++/*
++ * Whether 32-bit EFI firmware booted the kernel. Runtime services calls then
++ * return to the kernel's physical address, which 32-bit firmware only knows
++ * the low 32 bits of, so the kernel has to stay below 4 GiB.
++ */
++static bool booted_from_efi32(void)
++{
++	char *signature = (char *)&boot_params_ptr->efi_info.efi_loader_signature;
++
++	return IS_ENABLED(CONFIG_EFI_MIXED) &&
++	       !strncmp(signature, EFI32_LOADER_SIGNATURE, 4);
++}
++
+ /*
+  * Since this function examines addresses much more numerically,
+  * it takes the input and output pointers as 'unsigned long'.
+@@ -878,6 +891,8 @@ void choose_random_location(unsigned long input,
+ 
+ 	if (IS_ENABLED(CONFIG_X86_32))
+ 		mem_limit = KERNEL_IMAGE_SIZE;
++	else if (booted_from_efi32())
++		mem_limit = SZ_4G;
+ 	else
+ 		mem_limit = MAXMEM;
+ 
+
+From: David Howells <dhowells@redhat.com>
+Subject: [PATCH] efi: Lock down the kernel if booted in secure boot mode
+
+UEFI Secure Boot provides a mechanism for ensuring that the firmware will
+only load signed bootloaders and kernels.  Certain use cases may also
+require that all kernel modules also be signed.  Add a configuration option
+to lock down the kernel - which includes requiring validly signed
+modules - if the kernel is secure-booted.
+
+Without Secure Boot (off in the firmware, off in shim with "mokutil
+--disable-validation", unsupported, or a BIOS) nothing changes.
+
+These are the patches of Fedora's kernel
+(https://gitlab.com/cki-project/kernel-ark) for x86, as one:
+
+  - efi: Add an EFI_SECURE_BOOT flag to indicate secure boot mode
+    (David Howells)
+  - efi: Lock down the kernel if booted in secure boot mode
+    (David Howells, 22517303e56f)
+  - security: lockdown: expose a hook to lock the kernel down
+    (Jeremy Cline, 1a6746d7df5e)
+  - efi,lockdown: fix kernel lockdown on Secure Boot
+    (Ondrej Mosnacek, 0e33ef89ecdf)
+
+[Parlex: left out arm64, s390 and the EFI error strings; the Secure Boot
+ state is logged once, where it is read.]
+
+Signed-off-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Jeremy Cline <jcline@redhat.com>
+Signed-off-by: Ondrej Mosnacek <omosnace@redhat.com>
+
+---
+ arch/x86/kernel/setup.c           |   22 ++++++++-------------
+ drivers/firmware/efi/Makefile     |    1 +
+ drivers/firmware/efi/secureboot.c |   38 +++++++++++++++++++++++++++++++++++++
+ include/linux/efi.h               |   19 ++++++++++++-------
+ include/linux/security.h          |    9 +++++++++
+ security/lockdown/Kconfig         |   13 +++++++++++++
+ security/lockdown/lockdown.c      |   11 +++++++++++
+ 7 files changed, 92 insertions(+), 21 deletions(-)
+
+diff --git a/arch/x86/kernel/setup.c b/arch/x86/kernel/setup.c
+index cda6adb9f69c429fe84332756cf3e56217cc09d3..4d955e8d2b9726352c7e7ac64a040b95d951129e 100644
+--- a/arch/x86/kernel/setup.c
++++ b/arch/x86/kernel/setup.c
+@@ -23,6 +23,7 @@
+ #include <linux/pci.h>
+ #include <linux/random.h>
+ #include <linux/root_dev.h>
++#include <linux/security.h>
+ #include <linux/static_call.h>
+ #include <linux/sysfb.h>
+ #include <linux/swiotlb.h>
+@@ -1007,6 +1008,13 @@ void __init setup_arch(char **cmdline_p)
+ 	if (efi_enabled(EFI_BOOT))
+ 		efi_init();
+ 
++	efi_set_secure_boot(boot_params.secure_boot);
++
++#ifdef CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT
++	if (efi_enabled(EFI_SECURE_BOOT))
++		security_lock_kernel_down("EFI Secure Boot mode", LOCKDOWN_INTEGRITY_MAX);
++#endif
++
+ 	reserve_ibft_region();
+ 	x86_init.resources.dmi_setup();
+ 
+@@ -1168,20 +1176,6 @@ void __init setup_arch(char **cmdline_p)
+ 	/* Allocate bigger log buffer */
+ 	setup_log_buf(1);
+ 
+-	if (efi_enabled(EFI_BOOT)) {
+-		switch (boot_params.secure_boot) {
+-		case efi_secureboot_mode_disabled:
+-			pr_info("Secure boot disabled\n");
+-			break;
+-		case efi_secureboot_mode_enabled:
+-			pr_info("Secure boot enabled\n");
+-			break;
+-		default:
+-			pr_info("Secure boot could not be determined\n");
+-			break;
+-		}
+-	}
+-
+ 	reserve_initrd();
+ 
+ 	acpi_table_upgrade();
+diff --git a/drivers/firmware/efi/Makefile b/drivers/firmware/efi/Makefile
+index 8efbcf699e4ff9d0717eda19bd029f6a89110de7..96d5a1ca981df8d041fe2409b69ca1426c968750 100644
+--- a/drivers/firmware/efi/Makefile
++++ b/drivers/firmware/efi/Makefile
+@@ -25,6 +25,7 @@ subdir-$(CONFIG_EFI_STUB)		+= libstub
+ obj-$(CONFIG_EFI_BOOTLOADER_CONTROL)	+= efibc.o
+ obj-$(CONFIG_EFI_TEST)			+= test/
+ obj-$(CONFIG_EFI_DEV_PATH_PARSER)	+= dev-path-parser.o
++obj-$(CONFIG_EFI)			+= secureboot.o
+ obj-$(CONFIG_APPLE_PROPERTIES)		+= apple-properties.o
+ obj-$(CONFIG_EFI_RCI2_TABLE)		+= rci2-table.o
+ obj-$(CONFIG_EFI_EMBEDDED_FIRMWARE)	+= embedded-firmware.o
+diff --git a/drivers/firmware/efi/secureboot.c b/drivers/firmware/efi/secureboot.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..de0a3714a5d4484935213012a56280d525d64737
+--- /dev/null
++++ b/drivers/firmware/efi/secureboot.c
+@@ -0,0 +1,38 @@
++/* Core kernel secure boot support.
++ *
++ * Copyright (C) 2017 Red Hat, Inc. All Rights Reserved.
++ * Written by David Howells (dhowells@redhat.com)
++ *
++ * This program is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU General Public Licence
++ * as published by the Free Software Foundation; either version
++ * 2 of the Licence, or (at your option) any later version.
++ */
++
++#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
++
++#include <linux/efi.h>
++#include <linux/kernel.h>
++#include <linux/printk.h>
++
++/*
++ * Decide what to do when UEFI secure boot mode is enabled.
++ */
++void __init efi_set_secure_boot(enum efi_secureboot_mode mode)
++{
++	if (efi_enabled(EFI_BOOT)) {
++		switch (mode) {
++		case efi_secureboot_mode_disabled:
++			pr_info("Secure boot disabled\n");
++			break;
++		case efi_secureboot_mode_enabled:
++			set_bit(EFI_SECURE_BOOT, &efi.flags);
++			pr_info("Secure boot enabled\n");
++			break;
++		default:
++			pr_warn("Secure boot could not be determined (mode %u)\n",
++				   mode);
++			break;
++		}
++	}
++}
+diff --git a/include/linux/efi.h b/include/linux/efi.h
+index 7cfe85e6b0b41189d770134d1d062c0cbb5fb414..1e9bacd6c01284fe5385b5f3af59dc22adac940e 100644
+--- a/include/linux/efi.h
++++ b/include/linux/efi.h
+@@ -847,6 +847,14 @@ extern int __init parse_efi_signature_list(
+ #define EFI_MEM_ATTR		9	/* Did firmware publish an EFI_MEMORY_ATTRIBUTES table? */
+ #define EFI_MEM_NO_SOFT_RESERVE	10	/* Is the kernel configured to ignore soft reservations? */
+ #define EFI_PRESERVE_BS_REGIONS	11	/* Are EFI boot-services memory segments available? */
++#define EFI_SECURE_BOOT		12	/* Are we in Secure Boot mode? */
++
++enum efi_secureboot_mode {
++	efi_secureboot_mode_unset,
++	efi_secureboot_mode_unknown,
++	efi_secureboot_mode_disabled,
++	efi_secureboot_mode_enabled,
++};
+ 
+ #ifdef CONFIG_EFI
+ /*
+@@ -858,6 +866,8 @@ static inline bool efi_enabled(int feature)
+ }
+ extern void efi_reboot(enum reboot_mode reboot_mode, const char *__unused);
+ 
++extern void __init efi_set_secure_boot(enum efi_secureboot_mode mode);
++
+ bool __pure __efi_soft_reserve_enabled(void);
+ 
+ static inline bool __pure efi_soft_reserve_enabled(void)
+@@ -879,6 +889,8 @@ static inline bool efi_enabled(int feature)
+ static inline void
+ efi_reboot(enum reboot_mode reboot_mode, const char *__unused) {}
+ 
++static inline void efi_set_secure_boot(enum efi_secureboot_mode mode) {}
++
+ static inline bool efi_soft_reserve_enabled(void)
+ {
+ 	return false;
+@@ -1110,13 +1122,6 @@ extern unsigned long efi_call_virt_save_flags(void);
+ 
+ void efi_runtime_assert_lock_held(void);
+ 
+-enum efi_secureboot_mode {
+-	efi_secureboot_mode_unset,
+-	efi_secureboot_mode_unknown,
+-	efi_secureboot_mode_disabled,
+-	efi_secureboot_mode_enabled,
+-};
+-
+ static inline
+ enum efi_secureboot_mode efi_get_secureboot_mode(efi_get_variable_t *get_var)
+ {
+diff --git a/include/linux/security.h b/include/linux/security.h
+index 153e9043058f884feaf525a5b2d55adbc9d2a442..2ee3a8990968ad17ba1728e42360358516b1b543 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -2439,4 +2439,13 @@ static inline void security_initramfs_populated(void)
+ }
+ #endif /* CONFIG_SECURITY */
+ 
++#ifdef CONFIG_SECURITY_LOCKDOWN_LSM
++extern int security_lock_kernel_down(const char *where, enum lockdown_reason level);
++#else
++static inline int security_lock_kernel_down(const char *where, enum lockdown_reason level)
++{
++	return 0;
++}
++#endif /* CONFIG_SECURITY_LOCKDOWN_LSM */
++
+ #endif /* ! __LINUX_SECURITY_H */
+diff --git a/security/lockdown/Kconfig b/security/lockdown/Kconfig
+index e84ddf48401010bcc0829a32db58e6f12bfdedcb..d0501353a4b95f15748bb2e8f06282756f476da3 100644
+--- a/security/lockdown/Kconfig
++++ b/security/lockdown/Kconfig
+@@ -16,6 +16,19 @@ config SECURITY_LOCKDOWN_LSM_EARLY
+ 	  subsystem is fully initialised. If enabled, lockdown will
+ 	  unconditionally be called before any other LSMs.
+ 
++config LOCK_DOWN_IN_EFI_SECURE_BOOT
++	bool "Lock down the kernel in EFI Secure Boot mode"
++	default n
++	depends on EFI && SECURITY_LOCKDOWN_LSM_EARLY
++	help
++	  UEFI Secure Boot provides a mechanism for ensuring that the firmware
++	  will only load signed bootloaders and kernels.  Secure boot mode may
++	  be determined from EFI variables provided by the system firmware if
++	  not indicated by the boot parameters.
++
++	  Enabling this option results in kernel lockdown being triggered if
++	  EFI Secure Boot is set.
++
+ choice
+ 	prompt "Kernel default lockdown mode"
+ 	default LOCK_DOWN_KERNEL_FORCE_NONE
+diff --git a/security/lockdown/lockdown.c b/security/lockdown/lockdown.c
+index 8d46886d2cca080230f85bef6a3d3c4dcaae0515..14a9cdff942b99c7c84716817e0d3c14333531b9 100644
+--- a/security/lockdown/lockdown.c
++++ b/security/lockdown/lockdown.c
+@@ -72,6 +72,17 @@ static int lockdown_is_locked_down(enum lockdown_reason what)
+ 	return 0;
+ }
+ 
++/**
++ * security_lock_kernel_down() - Put the kernel into lock-down mode.
++ *
++ * @where: Where the lock-down is originating from (e.g. command line option)
++ * @level: The lock-down level (can only increase)
++ */
++int security_lock_kernel_down(const char *where, enum lockdown_reason level)
++{
++	return lock_kernel_down(where, level);
++}
++
+ static struct security_hook_list lockdown_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(locked_down, lockdown_is_locked_down),
+ };
+
+From: Robert Holmes <robeholmes@gmail.com>
+Subject: [PATCH] KEYS: Make use of platform keyring for module signature verify
+
+This patch completes commit 278311e417be ("kexec, KEYS: Make use of
+platform keyring for signature verify") which, while adding the
+platform keyring for bzImage verification, neglected to also add
+this keyring for module verification.
+
+As such, kernel modules signed with keys from the MokList variable
+were not successfully verified.
+
+From Fedora's kernel (https://gitlab.com/cki-project/kernel-ark,
+245319644fce).
+
+[Parlex: made it an option, CONFIG_MODULE_SIG_PLATFORM_KEYRING, so that a
+ kernel's configuration tells whether it accepts these keys. Fedora's
+ follows CONFIG_INTEGRITY_PLATFORM_KEYRING.]
+
+Signed-off-by: Robert Holmes <robeholmes@gmail.com>
+Signed-off-by: Jeremy Cline <jcline@redhat.com>
+
+---
+ kernel/module/Kconfig   |   12 ++++++++++++
+ kernel/module/signing.c |   15 +++++++++++----
+ 2 files changed, 23 insertions(+), 4 deletions(-)
+
+diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
+index 43b1bb01fd27388b50034067fa31dfac7882fcd7..879f6453c1d4ff87c9472e7f8bafa7e648f11bdf 100644
+--- a/kernel/module/Kconfig
++++ b/kernel/module/Kconfig
+@@ -278,6 +278,18 @@ config MODULE_SIG_FORCE
+ 	  Reject unsigned modules or signed modules for which we don't have a
+ 	  key.  Without this, such modules will simply taint the kernel.
+ 
++config MODULE_SIG_PLATFORM_KEYRING
++	bool "Accept modules signed with a key of the platform keyring"
++	depends on MODULE_SIG && INTEGRITY_PLATFORM_KEYRING
++	help
++	  Also accept modules signed with a key the kernel took over from the
++	  firmware: the certificates of the UEFI Secure Boot "db" variable
++	  and shim's Machine Owner Keys.  The owner of a machine can then
++	  sign the modules built on it with the key that signs its kernels.
++
++	  Whoever may sign a boot loader for this machine may then sign
++	  modules for it as well.  If unsure, say N.
++
+ if MODULE_SIG || IMA_APPRAISE_MODSIG
+ 
+ config MODULE_SIG_ALL
+diff --git a/kernel/module/signing.c b/kernel/module/signing.c
+index 590ba29c85aba3b794be49b6ccddf94a2ee9907a..2d1201b4087fc787a979a4c2f2ad6b3e0c0ed556 100644
+--- a/kernel/module/signing.c
++++ b/kernel/module/signing.c
+@@ -61,10 +61,17 @@ int mod_verify_sig(const void *mod, struct load_info *info)
+ 	modlen -= sig_len + sizeof(ms);
+ 	info->len = modlen;
+ 
+-	return verify_pkcs7_signature(mod, modlen, mod + modlen, sig_len,
+-				      VERIFY_USE_SECONDARY_KEYRING,
+-				      VERIFYING_MODULE_SIGNATURE,
+-				      NULL, NULL);
++	ret = verify_pkcs7_signature(mod, modlen, mod + modlen, sig_len,
++				     VERIFY_USE_SECONDARY_KEYRING,
++				     VERIFYING_MODULE_SIGNATURE,
++				     NULL, NULL);
++	if (ret == -ENOKEY && IS_ENABLED(CONFIG_MODULE_SIG_PLATFORM_KEYRING)) {
++		ret = verify_pkcs7_signature(mod, modlen, mod + modlen, sig_len,
++					     VERIFY_USE_PLATFORM_KEYRING,
++					     VERIFYING_MODULE_SIGNATURE,
++					     NULL, NULL);
++	}
++	return ret;
+ }
+ 
+ int module_sig_check(struct load_info *info, int flags)
+
+From: Zaid Al Shareef <zillowez@proton.me>
+Subject: [PATCH] drm/panic: Show Parlex's panic screen
+
+Next to the QR code, say in plain words what happened and what to do: the
+Parlex logo, a title in larger text, the steps, and the panic description,
+wrapped when it is long. The font is scaled with the screen, as the kernel
+picks 8x16 up to about 1080p.
+
+Where that does not fit (upright or small screens), the QR code stays
+above the message as before, and without room for a QR code there is only
+the message. Both have the logo and Parlex's text in place of Tux and
+"KERNEL PANIC!".
+
+Below the description is the kernel's version ("uname -r"), in every
+layout, so that a photo of the screen says which kernel it was.
+
+What to do depends on what the kernel does next: with a panic timeout
+(CONFIG_PANIC_TIMEOUT, "panic=") the computer restarts by itself, without
+one ("panic=0") it has to be turned off. The text is chosen when the screen
+is drawn, from panic_timeout; the other CPUs are stopped by then.
+
+The logo is drawn here instead of with CONFIG_LOGO, which would also show
+it on fbcon at every boot. Nothing is allocated in the panic path.
+
+---
+ drivers/gpu/drm/drm_panic.c | 197 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 178 insertions(+), 19 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_panic.c b/drivers/gpu/drm/drm_panic.c
+index 1dca0b05e9240e1f32570ebfbbbd00ca127316fa..bb5a99e646390b73d479eed4c66187e2b6afbe34 100644
+--- a/drivers/gpu/drm/drm_panic.c
++++ b/drivers/gpu/drm/drm_panic.c
+@@ -18,6 +18,7 @@
+ #include <linux/math.h>
+ #include <linux/module.h>
+ #include <linux/overflow.h>
++#include <linux/panic.h>
+ #include <linux/printk.h>
+ #include <linux/types.h>
+ #include <linux/utsname.h>
+@@ -78,26 +79,60 @@ struct drm_panic_line {
+ #define PANIC_LINE(s) {.len = sizeof(s) - 1, .txt = s}
+ 
+ static struct drm_panic_line panic_msg[] = {
+-	PANIC_LINE("KERNEL PANIC!"),
++	PANIC_LINE("Parlex Linux had to stop."),
++	PANIC_LINE(""), /* will be replaced if there is a QR code */
++	PANIC_LINE(""), /* these two will be replaced by what to do */
+ 	PANIC_LINE(""),
+-	PANIC_LINE("Please reboot your computer."),
+ 	PANIC_LINE(""),
+ 	PANIC_LINE(""), /* will be replaced by the panic description */
++	PANIC_LINE(""), /* will be replaced by the kernel's version */
+ };
+ 
+ static const size_t panic_msg_lines = ARRAY_SIZE(panic_msg);
+ 
+-static const struct drm_panic_line logo_ascii[] = {
+-	PANIC_LINE("     .--.        _"),
+-	PANIC_LINE("    |o_o |      | |"),
+-	PANIC_LINE("    |:_/ |      | |"),
+-	PANIC_LINE("   //   \\ \\     |_|"),
+-	PANIC_LINE("  (|     | )     _"),
+-	PANIC_LINE(" /'\\_   _/`\\    (_)"),
+-	PANIC_LINE(" \\___)=(___/"),
++#define PANIC_CODE_LINE 1
++#define PANIC_TODO_LINE 2
++#define PANIC_DESC_LINE (ARRAY_SIZE(panic_msg) - 2)
++#define PANIC_KERNEL_LINE (ARRAY_SIZE(panic_msg) - 1)
++
++/* What to do: [1] if the kernel restarts the computer by itself, [0] if it does not ("panic=0") */
++static const struct drm_panic_line panic_todo[2][2] = {
++	{
++		PANIC_LINE("Hold the power button to turn the computer off,"),
++		PANIC_LINE("then start it again."),
++	}, {
++		PANIC_LINE("The computer restarts by itself."),
++		PANIC_LINE("If not, hold the power button."),
++	},
+ };
+ 
+-static const size_t logo_ascii_lines = ARRAY_SIZE(logo_ascii);
++static const struct drm_panic_line panic_code[2] = {
++	PANIC_LINE(""),
++	PANIC_LINE("Scan the code to see what happened."),
++};
++
++/* Complete the message, for a screen with or without a QR code */
++static void drm_panic_set_todo(bool qr_code)
++{
++	const struct drm_panic_line *todo = panic_todo[panic_timeout != 0];
++
++	panic_msg[PANIC_CODE_LINE] = panic_code[qr_code];
++	panic_msg[PANIC_TODO_LINE] = todo[0];
++	panic_msg[PANIC_TODO_LINE + 1] = todo[1];
++}
++
++/* "Kernel " and what "uname -r" says, written once at boot */
++static char panic_kernel[sizeof("Kernel ") + __NEW_UTS_LEN];
++
++/* The Parlex logo, 7x7 squares, one bit each */
++#define PARLEX_LOGO_SIZE 7
++static const u8 parlex_logo[PARLEX_LOGO_SIZE] = { 0xc6, 0xee, 0x7c, 0x38, 0x7c, 0xee, 0xc6 };
++
++/* Pixels per square of the logo, next to text of this height */
++static unsigned int parlex_logo_scale(unsigned int text_height)
++{
++	return max(text_height * 2 / 3, 1);
++}
+ 
+ #if defined(CONFIG_LOGO) && !defined(MODULE)
+ static const struct linux_logo *logo_mono;
+@@ -460,9 +495,9 @@ static void drm_panic_logo_rect(struct d
+ 	if (logo_mono) {
+ 		drm_rect_init(rect, 0, 0, logo_mono->width, logo_mono->height);
+ 	} else {
+-		int logo_width = get_max_line_len(logo_ascii, logo_ascii_lines) * font->width;
++		int size = PARLEX_LOGO_SIZE * parlex_logo_scale(font->height);
+ 
+-		drm_rect_init(rect, 0, 0, logo_width, logo_ascii_lines * font->height);
++		drm_rect_init(rect, font->height, font->height, size, size);
+ 	}
+ }
+ 
+@@ -476,8 +511,7 @@ static void drm_panic_logo_draw(struct d
+ 		drm_panic_blit(sb, rect, logo_mono->data,
+ 			       DIV_ROUND_UP(drm_rect_width(rect), 8), 1, fg_color);
+ 	else
+-		draw_txt_rectangle(sb, font, logo_ascii, logo_ascii_lines, false, rect,
+-				   fg_color);
++		drm_panic_blit(sb, rect, parlex_logo, 1, parlex_logo_scale(font->height), fg_color);
+ }
+ 
+ static void draw_panic_screen_user(struct drm_scanout_buffer *sb)
+@@ -496,6 +530,7 @@ static void draw_panic_screen_user(struc
+ 	r_screen = DRM_RECT_INIT(0, 0, sb->width, sb->height);
+ 	drm_panic_logo_rect(&r_logo, font);
+ 
++	drm_panic_set_todo(false);
+ 	msg_width = min(get_max_line_len(panic_msg, panic_msg_lines) * font->width, sb->width);
+ 	msg_height = min(panic_msg_lines * font->height, sb->height);
+ 	r_msg = DRM_RECT_INIT(0, 0, msg_width, msg_height);
+@@ -740,6 +775,121 @@ static int drm_panic_get_qr_code(u8 **qr
+ 		return drm_panic_get_qr_code_raw(qr_image);
+ }
+ 
++/* Draw one line of text, each pixel of the font as scale x scale pixels */
++static void draw_line_scaled(struct drm_scanout_buffer *sb, const struct font_desc *font,
++			     const struct drm_panic_line *line, int x, int y,
++			     unsigned int scale, u32 color)
++{
++	unsigned int i;
++
++	for (i = 0; i < line->len; i++) {
++		struct drm_rect r = DRM_RECT_INIT(x, y, font->width * scale, font->height * scale);
++		const u8 *src = font_data_glyph_buf(font->data, font->width, font->height,
++						    (unsigned char)line->txt[i]);
++
++		if (src)
++			drm_panic_blit(sb, &r, src, DIV_ROUND_UP(font->width, 8), scale, color);
++		x += font->width * scale;
++	}
++}
++
++/* The same, on as many lines as it takes. Return the y-offset of the next line. */
++static int draw_line_wrapped(struct drm_scanout_buffer *sb, const struct font_desc *font,
++			     const struct drm_panic_line *line, int x, int y, int line_height,
++			     unsigned int columns, unsigned int scale, u32 color)
++{
++	struct drm_panic_line part = { .txt = line->txt };
++	unsigned int left;
++
++	for (left = line->len; left; left -= part.len, part.txt += part.len, y += line_height) {
++		part.len = min(left, columns);
++		draw_line_scaled(sb, font, &part, x, y, scale, color);
++	}
++	return y;
++}
++
++static const struct drm_panic_line side_title[] = {
++	PANIC_LINE("Parlex Linux"),
++	PANIC_LINE("had to stop"),
++};
++
++/* As panic_todo: [1] if the kernel restarts the computer by itself, [0] if it does not */
++static const struct drm_panic_line side_msg[2][8] = {
++	{
++		PANIC_LINE("Something went wrong that it cannot"),
++		PANIC_LINE("recover from."),
++		PANIC_LINE(""),
++		PANIC_LINE("1. Scan the code with your phone to"),
++		PANIC_LINE("   see what happened."),
++		PANIC_LINE("2. Hold the power button to turn the"),
++		PANIC_LINE("   computer off, then start it again."),
++		PANIC_LINE(""),
++	}, {
++		PANIC_LINE("Something went wrong that it cannot"),
++		PANIC_LINE("recover from."),
++		PANIC_LINE(""),
++		PANIC_LINE("1. Scan the code with your phone to"),
++		PANIC_LINE("   see what happened."),
++		PANIC_LINE("2. The computer restarts by itself."),
++		PANIC_LINE("   If not, hold the power button."),
++		PANIC_LINE(""),
++	},
++};
++
++/*
++ * Parlex's layout, in lines of text: the logo (6 lines with the space below it), the title in
++ * twice the size (4), a space (1), the message, the panic description and the kernel's version,
++ * which can take more than one line each. The QR code is on the right. The largest text that fits
++ * is used, up to about 1/33 of the screen's height.
++ * Return false, with nothing drawn, if it does not fit; otherwise r_qr is moved to its place.
++ */
++static bool draw_side_by_side(struct drm_scanout_buffer *sb, const struct font_desc *font,
++			      struct drm_rect *r_qr, u32 fg_color, u32 bg_color)
++{
++	const struct drm_panic_line *msg = side_msg[panic_timeout != 0];
++	const int chars = get_max_line_len(msg, ARRAY_SIZE(side_msg[0]));
++	const int width = sb->width, height = sb->height, margin = width / 16;
++	const int qr_x = width - margin - drm_rect_width(r_qr);
++	struct drm_rect r_screen = DRM_RECT_INIT(0, 0, width, height);
++	const struct drm_panic_line *desc = &panic_msg[PANIC_DESC_LINE];
++	const struct drm_panic_line *kernel = &panic_msg[PANIC_KERNEL_LINE];
++	struct drm_rect r_logo;
++	int scale, line, columns, rows, logo, y, i;
++
++	for (scale = max(height / (int)(33 * font->height), 1); scale; scale--) {
++		line = font->height * scale * 9 / 8;
++		columns = (qr_x - margin - margin / 2) / (int)(font->width * scale);
++		if (columns < chars)
++			continue;
++		rows = 6 + 4 + 1 + ARRAY_SIZE(side_msg[0]) + DIV_ROUND_UP(desc->len, columns) +
++		       DIV_ROUND_UP(kernel->len, columns);
++		if (rows <= height / line)
++			break;
++	}
++	if (!scale)
++		return false;
++
++	drm_rect_translate(r_qr, qr_x, (height - drm_rect_height(r_qr)) / 2);
++	y = min(r_qr->y1, (height - rows * line) / 2);
++
++	drm_panic_fill(sb, &r_screen, bg_color);
++
++	logo = parlex_logo_scale(font->height * scale);
++	drm_rect_init(&r_logo, margin, y, PARLEX_LOGO_SIZE * logo, PARLEX_LOGO_SIZE * logo);
++	drm_panic_blit(sb, &r_logo, parlex_logo, 1, logo, fg_color);
++	y += 6 * line;
++
++	for (i = 0; i < ARRAY_SIZE(side_title); i++, y += 2 * line)
++		draw_line_scaled(sb, font, &side_title[i], margin, y, 2 * scale, fg_color);
++	y += line;
++
++	for (i = 0; i < ARRAY_SIZE(side_msg[0]); i++, y += line)
++		draw_line_scaled(sb, font, &msg[i], margin, y, scale, fg_color);
++	y = draw_line_wrapped(sb, font, desc, margin, y, line, columns, scale, fg_color);
++	draw_line_wrapped(sb, font, kernel, margin, y, line, columns, scale, fg_color);
++	return true;
++}
++
+ /*
+  * Draw the panic message at the center of the screen, with a QR Code
+  */
+@@ -763,6 +913,7 @@ static int _draw_panic_screen_qr_code(st
+ 
+ 	drm_panic_logo_rect(&r_logo, font);
+ 
++	drm_panic_set_todo(true);
+ 	msg_width = min(get_max_line_len(panic_msg, panic_msg_lines) * font->width, sb->width);
+ 	msg_height = min(panic_msg_lines * font->height, sb->height);
+ 	r_msg = DRM_RECT_INIT(0, 0, msg_width, msg_height);
+@@ -782,14 +933,15 @@ static int _draw_panic_screen_qr_code(st
+ 	pr_debug("QR width %d and scale %d\n", qr_width, scale);
+ 	r_qr_canvas = DRM_RECT_INIT(0, 0, qr_canvas_width * scale, qr_canvas_width * scale);
+ 
++	if (draw_side_by_side(sb, font, &r_qr_canvas, fg_color, bg_color))
++		goto draw_qr;
++
+ 	v_margin = sb->height - drm_rect_height(&r_qr_canvas) - drm_rect_height(&r_msg);
+ 	if (v_margin < 0)
+ 		return -ENOSPC;
+ 	v_margin /= 5;
+ 
+ 	drm_rect_translate(&r_qr_canvas, (sb->width - r_qr_canvas.x2) / 2, 2 * v_margin);
+-	r_qr = DRM_RECT_INIT(r_qr_canvas.x1 + QR_MARGIN * scale, r_qr_canvas.y1 + QR_MARGIN * scale,
+-			     qr_width * scale, qr_width * scale);
+ 
+ 	/* Center the panic message */
+ 	drm_rect_translate(&r_msg, (sb->width - r_msg.x2) / 2,
+@@ -803,6 +955,10 @@ static int _draw_panic_screen_qr_code(st
+ 
+ 	draw_txt_rectangle(sb, font, panic_msg, panic_msg_lines, true, &r_msg, fg_color);
+ 
++draw_qr:
++	r_qr = DRM_RECT_INIT(r_qr_canvas.x1 + QR_MARGIN * scale, r_qr_canvas.y1 + QR_MARGIN * scale,
++			     qr_width * scale, qr_width * scale);
++
+ 	/* Draw the qr code */
+ 	qr_pitch = DIV_ROUND_UP(qr_width, 8);
+ 	drm_panic_fill(sb, &r_qr_canvas, fg_color);
+@@ -909,7 +1065,7 @@ static void drm_panic_set_description(co
+ 	u32 len;
+ 
+ 	if (description) {
+-		struct drm_panic_line *desc_line = &panic_msg[panic_msg_lines - 1];
++		struct drm_panic_line *desc_line = &panic_msg[PANIC_DESC_LINE];
+ 
+ 		desc_line->txt = description;
+ 		len = strlen(description);
+@@ -922,7 +1078,7 @@ static void drm_panic_set_description(co
+ 
+ static void drm_panic_clear_description(void)
+ {
+-	struct drm_panic_line *desc_line = &panic_msg[panic_msg_lines - 1];
++	struct drm_panic_line *desc_line = &panic_msg[PANIC_DESC_LINE];
+ 
+ 	desc_line->len = 0;
+ 	desc_line->txt = NULL;
+@@ -1087,6 +1243,9 @@ void __init drm_panic_init(void)
+ 			CONFIG_DRM_PANIC_SCREEN);
+ 		drm_panic_type = DRM_PANIC_TYPE_USER;
+ 	}
++	panic_msg[PANIC_KERNEL_LINE].len = scnprintf(panic_kernel, sizeof(panic_kernel),
++						     "Kernel %s", init_utsname()->release);
++	panic_msg[PANIC_KERNEL_LINE].txt = panic_kernel;
+ 	drm_panic_qr_init();
+ }
+ 
+
+
+From: Zaid Al Shareef <zillowez@proton.me>
+Subject: [PATCH] x86/efi: Pass runtime service arguments below 4 GiB in mixed mode
+
+A 64-bit kernel on 32-bit UEFI firmware (EFI mixed mode) passes the
+arguments of the runtime services by physical address, and the 32-bit
+firmware only gets the low 32 bits of it: the thunks store what
+virt_to_phys_or_null() returns in a u32, without a check. The arguments are
+wherever the caller has them, often on its stack, so on a machine with
+memory above 4 GiB they are mostly out of the firmware's reach. It then
+reads and writes unrelated memory at the truncated address. Mostly this
+goes unnoticed, but where nothing is mapped at that address, the kernel
+crashes. With QEMU's IA32 OVMF and 8 GiB of RAM, 2 of 8 boots did, before
+the first console showed anything (R15 has the whole address, RSI and CR2
+what the firmware got of it):
+
+  RIP: 0008:0xbf8c828d
+  RSI: 0000000000887d68 R15: 0000000100887cf0 CR2: 0000000000887d68
+  Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000009
+
+Pass all arguments in a buffer that is allocated below 4 GiB, as the mixed
+mode stack is, and guarded by efi_runtime_lock, which the thunks hold
+already. As it is physically contiguous, arguments that cross a page no
+longer fail either. Data larger than the buffer (almost 128 KiB) is refused.
+
+---
+ arch/x86/platform/efi/efi_64.c | 259 +++---
+ 1 file changed, 148 insertions(+), 111 deletions(-)
+
+diff --git a/arch/x86/platform/efi/efi_64.c b/arch/x86/platform/efi/efi_64.c
+--- a/arch/x86/platform/efi/efi_64.c
++++ b/arch/x86/platform/efi/efi_64.c
+@@ -32,6 +32,7 @@
+ #include <linux/io.h>
+ #include <linux/reboot.h>
+ #include <linux/slab.h>
++#include <linux/sizes.h>
+ #include <linux/ucs2_string.h>
+ #include <linux/cc_platform.h>
+ #include <linux/sched/task.h>
+@@ -151,36 +152,37 @@ void efi_sync_low_kernel_mappings(void)
+ }
+ 
+ /*
+- * Wrapper for slow_virt_to_phys() that handles NULL addresses.
++ * 32-bit firmware only gets the low 32 bits of an address, while the callers'
++ * arguments (often on their vmapped stack) can be anywhere in memory. So all of
++ * them are passed in this buffer, which is allocated below 4 GiB, physically
++ * contiguous and guarded by efi_runtime_lock.
+  */
+-static inline phys_addr_t
+-virt_to_phys_or_null_size(void *va, unsigned long size)
+-{
+-	phys_addr_t pa;
+-
+-	if (!va)
+-		return 0;
+-
+-	if (virt_addr_valid(va))
+-		return virt_to_phys(va);
+-
+-	pa = slow_virt_to_phys(va);
+-
+-	/* check if the object crosses a page boundary */
+-	if (WARN_ON((pa ^ (pa + size - 1)) & PAGE_MASK))
+-		return 0;
+-
+-	return pa;
+-}
+-
+-#define virt_to_phys_or_null(addr)				\
+-	virt_to_phys_or_null_size((addr), sizeof(*(addr)))
++#define EFI_MIXED_BUF_ORDER	get_order(SZ_128K)
++#define EFI_MIXED_DATA_SIZE	\
++	((PAGE_SIZE << EFI_MIXED_BUF_ORDER) - sizeof(struct efi_mixed_buf))
++
++struct efi_mixed_buf {
++	efi_guid_t	vendor;
++	u32		attr;
++	u32		size;
++	u64		storage_space;
++	u64		remaining_space;
++	u64		max_variable_size;
++	efi_char16_t	name[EFI_VAR_NAME_LEN];
++	u8		data[] __aligned(8);
++};
++
++static struct efi_mixed_buf *efi_mixed_buf __ro_after_init;
++
++/* The physical address of a member of the buffer, or 0 for a NULL argument */
++#define efi_mixed_pa(member)	((u32)virt_to_phys(&efi_mixed_buf->member))
++#define efi_mixed_pa_or_null(arg, member)	((arg) ? efi_mixed_pa(member) : 0)
+ 
+ int __init efi_setup_page_tables(unsigned long pa_memmap, unsigned num_pages)
+ {
+ 	extern const u8 __efi64_thunk_ret_tramp[];
+ 	unsigned long pfn, text, pf, rodata, tramp;
+-	struct page *page;
++	struct page *page, *buf;
+ 	unsigned npages;
+ 	pgd_t *pgd = efi_mm.pgd;
+ 
+@@ -237,7 +239,15 @@ int __init efi_setup_page_tables(unsigne
+ 		return 1;
+ 	}
+ 
++	buf = alloc_pages(GFP_KERNEL|__GFP_DMA32, EFI_MIXED_BUF_ORDER);
++	if (!buf) {
++		pr_err("Unable to allocate EFI runtime argument buffer < 4GB\n");
++		__free_page(page);
++		return 1;
++	}
++
+ 	efi_mixed_mode_stack_pa = page_to_phys(page + 1); /* stack grows down */
++	efi_mixed_buf = page_address(buf);
+ 
+ 	npages = (_etext - _text) >> PAGE_SHIFT;
+ 	text = __pa(_text);
+@@ -588,67 +598,89 @@ efi_thunk_set_wakeup_time(efi_bool_t ena
+ 	return EFI_UNSUPPORTED;
+ }
+ 
+-static unsigned long efi_name_size(efi_char16_t *name)
++/* Copies a variable's name and vendor to the buffer */
++static bool efi_mixed_copy_name(const efi_char16_t *name, const efi_guid_t *vendor)
+ {
+-	return ucs2_strsize(name, EFI_VAR_NAME_LEN) + 1;
++	unsigned long len;
++
++	if (!name || !vendor)
++		return false;
++
++	len = ucs2_strnlen(name, EFI_VAR_NAME_LEN);
++	if (len == EFI_VAR_NAME_LEN)
++		return false;
++
++	memcpy(efi_mixed_buf->name, name, len * sizeof(*name));
++	efi_mixed_buf->name[len] = 0;
++	efi_mixed_buf->vendor = *vendor;
++	return true;
+ }
+ 
+ static efi_status_t
+ efi_thunk_get_variable(efi_char16_t *name, efi_guid_t *vendor,
+ 		       u32 *attr, unsigned long *data_size, void *data)
+ {
+-	u8 buf[24] __aligned(8);
+-	efi_guid_t *vnd = PTR_ALIGN((efi_guid_t *)buf, sizeof(*vnd));
+-	efi_status_t status;
+-	u32 phys_name, phys_vendor, phys_attr;
+-	u32 phys_data_size, phys_data;
+-	unsigned long flags;
++	efi_status_t status = EFI_INVALID_PARAMETER;
++	unsigned long flags, size;
+ 
+ 	spin_lock_irqsave(&efi_runtime_lock, flags);
+ 
+-	*vnd = *vendor;
++	if (!efi_mixed_copy_name(name, vendor))
++		goto unlock;
+ 
+-	phys_data_size = virt_to_phys_or_null(data_size);
+-	phys_vendor = virt_to_phys_or_null(vnd);
+-	phys_name = virt_to_phys_or_null_size(name, efi_name_size(name));
+-	phys_attr = virt_to_phys_or_null(attr);
+-	phys_data = virt_to_phys_or_null_size(data, *data_size);
+-
+-	if (!phys_name || (data && !phys_data))
+-		status = EFI_INVALID_PARAMETER;
+-	else
+-		status = efi_thunk(get_variable, phys_name, phys_vendor,
+-				   phys_attr, phys_data_size, phys_data);
++	/* What the firmware may write: a larger variable is reported as such */
++	size = data ? min(*data_size, EFI_MIXED_DATA_SIZE) : 0;
++	efi_mixed_buf->size = size;
++	efi_mixed_buf->attr = 0;
++
++	status = efi_thunk(get_variable, efi_mixed_pa(name),
++			   efi_mixed_pa(vendor),
++			   efi_mixed_pa_or_null(attr, attr),
++			   efi_mixed_pa(size),
++			   efi_mixed_pa_or_null(data, data));
++
++	if (status == EFI_SUCCESS || status == EFI_BUFFER_TOO_SMALL) {
++		if (status == EFI_SUCCESS && data)
++			memcpy(data, efi_mixed_buf->data,
++			       min(efi_mixed_buf->size, size));
++		if (attr)
++			*attr = efi_mixed_buf->attr;
++		*data_size = efi_mixed_buf->size;
++	}
+ 
++unlock:
+ 	spin_unlock_irqrestore(&efi_runtime_lock, flags);
+ 
+ 	return status;
+ }
+ 
++/* Called with efi_runtime_lock held */
++static efi_status_t
++__efi_thunk_set_variable(efi_char16_t *name, efi_guid_t *vendor,
++			 u32 attr, unsigned long data_size, void *data)
++{
++	if (!efi_mixed_copy_name(name, vendor) || (data_size && !data))
++		return EFI_INVALID_PARAMETER;
++
++	if (data_size > EFI_MIXED_DATA_SIZE)
++		return EFI_OUT_OF_RESOURCES;
++
++	if (data)
++		memcpy(efi_mixed_buf->data, data, data_size);
++
++	return efi_thunk(set_variable, efi_mixed_pa(name), efi_mixed_pa(vendor),
++			 attr, data_size, efi_mixed_pa_or_null(data, data));
++}
++
+ static efi_status_t
+ efi_thunk_set_variable(efi_char16_t *name, efi_guid_t *vendor,
+ 		       u32 attr, unsigned long data_size, void *data)
+ {
+-	u8 buf[24] __aligned(8);
+-	efi_guid_t *vnd = PTR_ALIGN((efi_guid_t *)buf, sizeof(*vnd));
+-	u32 phys_name, phys_vendor, phys_data;
+ 	efi_status_t status;
+ 	unsigned long flags;
+ 
+ 	spin_lock_irqsave(&efi_runtime_lock, flags);
+-
+-	*vnd = *vendor;
+-
+-	phys_name = virt_to_phys_or_null_size(name, efi_name_size(name));
+-	phys_vendor = virt_to_phys_or_null(vnd);
+-	phys_data = virt_to_phys_or_null_size(data, data_size);
+-
+-	if (!phys_name || (data && !phys_data))
+-		status = EFI_INVALID_PARAMETER;
+-	else
+-		status = efi_thunk(set_variable, phys_name, phys_vendor,
+-				   attr, data_size, phys_data);
+-
++	status = __efi_thunk_set_variable(name, vendor, attr, data_size, data);
+ 	spin_unlock_irqrestore(&efi_runtime_lock, flags);
+ 
+ 	return status;
+@@ -659,27 +691,13 @@ efi_thunk_set_variable_nonblocking(efi_c
+ 				   u32 attr, unsigned long data_size,
+ 				   void *data)
+ {
+-	u8 buf[24] __aligned(8);
+-	efi_guid_t *vnd = PTR_ALIGN((efi_guid_t *)buf, sizeof(*vnd));
+-	u32 phys_name, phys_vendor, phys_data;
+ 	efi_status_t status;
+ 	unsigned long flags;
+ 
+ 	if (!spin_trylock_irqsave(&efi_runtime_lock, flags))
+ 		return EFI_NOT_READY;
+ 
+-	*vnd = *vendor;
+-
+-	phys_name = virt_to_phys_or_null_size(name, efi_name_size(name));
+-	phys_vendor = virt_to_phys_or_null(vnd);
+-	phys_data = virt_to_phys_or_null_size(data, data_size);
+-
+-	if (!phys_name || (data && !phys_data))
+-		status = EFI_INVALID_PARAMETER;
+-	else
+-		status = efi_thunk(set_variable, phys_name, phys_vendor,
+-				   attr, data_size, phys_data);
+-
++	status = __efi_thunk_set_variable(name, vendor, attr, data_size, data);
+ 	spin_unlock_irqrestore(&efi_runtime_lock, flags);
+ 
+ 	return status;
+@@ -690,29 +708,32 @@ efi_thunk_get_next_variable(unsigned lon
+ 			    efi_char16_t *name,
+ 			    efi_guid_t *vendor)
+ {
+-	u8 buf[24] __aligned(8);
+-	efi_guid_t *vnd = PTR_ALIGN((efi_guid_t *)buf, sizeof(*vnd));
+ 	efi_status_t status;
+-	u32 phys_name_size, phys_name, phys_vendor;
+-	unsigned long flags;
++	unsigned long flags, size;
+ 
+-	spin_lock_irqsave(&efi_runtime_lock, flags);
++	if (!name || !vendor)
++		return EFI_INVALID_PARAMETER;
+ 
+-	*vnd = *vendor;
++	spin_lock_irqsave(&efi_runtime_lock, flags);
+ 
+-	phys_name_size = virt_to_phys_or_null(name_size);
+-	phys_vendor = virt_to_phys_or_null(vnd);
+-	phys_name = virt_to_phys_or_null_size(name, *name_size);
+-
+-	if (!phys_name)
+-		status = EFI_INVALID_PARAMETER;
+-	else
+-		status = efi_thunk(get_next_variable, phys_name_size,
+-				   phys_name, phys_vendor);
++	/* The caller's buffer can be larger than ->name, so this uses ->data */
++	size = min(*name_size, EFI_MIXED_DATA_SIZE);
++	memcpy(efi_mixed_buf->data, name, size);
++	efi_mixed_buf->vendor = *vendor;
++	efi_mixed_buf->size = size;
++
++	status = efi_thunk(get_next_variable, efi_mixed_pa(size),
++			   efi_mixed_pa(data), efi_mixed_pa(vendor));
++
++	if (status == EFI_SUCCESS) {
++		memcpy(name, efi_mixed_buf->data, size);
++		*vendor = efi_mixed_buf->vendor;
++	}
++	if (status == EFI_SUCCESS || status == EFI_BUFFER_TOO_SMALL)
++		*name_size = efi_mixed_buf->size;
+ 
+ 	spin_unlock_irqrestore(&efi_runtime_lock, flags);
+ 
+-	*vendor = *vnd;
+ 	return status;
+ }
+ 
+@@ -726,14 +747,20 @@ static void
+ efi_thunk_reset_system(int reset_type, efi_status_t status,
+ 		       unsigned long data_size, efi_char16_t *data)
+ {
+-	u32 phys_data;
+ 	unsigned long flags;
+ 
+ 	spin_lock_irqsave(&efi_runtime_lock, flags);
+ 
+-	phys_data = virt_to_phys_or_null_size(data, data_size);
++	/* The data only says why: rather reset without it than not at all */
++	if (!data || data_size > EFI_MIXED_DATA_SIZE) {
++		data = NULL;
++		data_size = 0;
++	}
++	if (data)
++		memcpy(efi_mixed_buf->data, data, data_size);
+ 
+-	efi_thunk(reset_system, reset_type, status, data_size, phys_data);
++	efi_thunk(reset_system, reset_type, status, data_size,
++		  efi_mixed_pa_or_null(data, data));
+ 
+ 	spin_unlock_irqrestore(&efi_runtime_lock, flags);
+ }
+@@ -750,27 +777,42 @@ efi_thunk_update_capsule(efi_capsule_hea
+ 	return EFI_UNSUPPORTED;
+ }
+ 
++/* Called with efi_runtime_lock held */
++static efi_status_t
++__efi_thunk_query_variable_info(u32 attr, u64 *storage_space,
++				u64 *remaining_space, u64 *max_variable_size)
++{
++	efi_status_t status;
++
++	status = efi_thunk(query_variable_info, attr,
++			   efi_mixed_pa(storage_space),
++			   efi_mixed_pa(remaining_space),
++			   efi_mixed_pa(max_variable_size));
++
++	if (status == EFI_SUCCESS) {
++		*storage_space = efi_mixed_buf->storage_space;
++		*remaining_space = efi_mixed_buf->remaining_space;
++		*max_variable_size = efi_mixed_buf->max_variable_size;
++	}
++
++	return status;
++}
++
+ static efi_status_t
+ efi_thunk_query_variable_info(u32 attr, u64 *storage_space,
+ 			      u64 *remaining_space,
+ 			      u64 *max_variable_size)
+ {
+ 	efi_status_t status;
+-	u32 phys_storage, phys_remaining, phys_max;
+ 	unsigned long flags;
+ 
+ 	if (efi.runtime_version < EFI_2_00_SYSTEM_TABLE_REVISION)
+ 		return EFI_UNSUPPORTED;
+ 
+ 	spin_lock_irqsave(&efi_runtime_lock, flags);
+-
+-	phys_storage = virt_to_phys_or_null(storage_space);
+-	phys_remaining = virt_to_phys_or_null(remaining_space);
+-	phys_max = virt_to_phys_or_null(max_variable_size);
+-
+-	status = efi_thunk(query_variable_info, attr, phys_storage,
+-			   phys_remaining, phys_max);
+-
++	status = __efi_thunk_query_variable_info(attr, storage_space,
++						 remaining_space,
++						 max_variable_size);
+ 	spin_unlock_irqrestore(&efi_runtime_lock, flags);
+ 
+ 	return status;
+@@ -782,7 +824,6 @@ efi_thunk_query_variable_info_nonblockin
+ 					  u64 *max_variable_size)
+ {
+ 	efi_status_t status;
+-	u32 phys_storage, phys_remaining, phys_max;
+ 	unsigned long flags;
+ 
+ 	if (efi.runtime_version < EFI_2_00_SYSTEM_TABLE_REVISION)
+@@ -791,13 +832,9 @@ efi_thunk_query_variable_info_nonblockin
+ 	if (!spin_trylock_irqsave(&efi_runtime_lock, flags))
+ 		return EFI_NOT_READY;
+ 
+-	phys_storage = virt_to_phys_or_null(storage_space);
+-	phys_remaining = virt_to_phys_or_null(remaining_space);
+-	phys_max = virt_to_phys_or_null(max_variable_size);
+-
+-	status = efi_thunk(query_variable_info, attr, phys_storage,
+-			   phys_remaining, phys_max);
+-
++	status = __efi_thunk_query_variable_info(attr, storage_space,
++						 remaining_space,
++						 max_variable_size);
+ 	spin_unlock_irqrestore(&efi_runtime_lock, flags);
+ 
+ 	return status;
+
