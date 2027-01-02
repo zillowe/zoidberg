@@ -32344,7 +32344,7 @@
       "repo_type": "official",
       "version": "2026.12",
       "epoch": 0,
-      "revision": "3",
+      "revision": "4",
       "description": "What the installers offer and install on Parlex Linux",
       "scope": "system",
       "scopes": [
@@ -32354,7 +32354,7 @@
       "main_sub_packages": [],
       "vuln": [],
       "dependencies": null,
-      "license": "Apache-2.0 AND CC-BY-4.0 AND CC-BY-SA-4.0",
+      "license": "Apache-2.0 AND CC-BY-SA-4.0",
       "website": "https://zillowe.qzz.io/docs/parlex/linux",
       "tags": [
         "parlex",
@@ -49585,7 +49585,7 @@
       "repo_type": "official",
       "version": "45.34",
       "epoch": 0,
-      "revision": "6",
+      "revision": "7",
       "description": "SELinux policy (targeted)",
       "scope": "system",
       "scopes": [
@@ -154403,7 +154403,7 @@
       "repo_type": "official",
       "version": "2026.12",
       "epoch": 0,
-      "revision": "7",
+      "revision": "8",
       "description": "Package sets for the Parlex Linux desktops (KDE Plasma and GNOME)",
       "scope": "system",
       "scopes": [

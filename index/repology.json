@@ -5655,11 +5655,11 @@
   {
     "name": "parlex-installer",
     "version": "2026.12",
-    "full_version": "2026.12-3",
+    "full_version": "2026.12-4",
     "path": "core/parlex/installer",
     "summary": "What the installers offer and install on Parlex Linux",
     "website": "https://zillowe.qzz.io/docs/parlex/linux",
-    "license": "Apache-2.0 AND CC-BY-4.0 AND CC-BY-SA-4.0",
+    "license": "Apache-2.0 AND CC-BY-SA-4.0",
     "maintainer": "contact@zillowe.qzz.io",
     "sources": []
   },
@@ -9373,7 +9373,7 @@
   {
     "name": "selinux-policy",
     "version": "45.34",
-    "full_version": "45.34-6",
+    "full_version": "45.34-7",
     "path": "core/selinux-policy",
     "summary": "SELinux policy (targeted)",
     "website": "https://github.com/fedora-selinux/selinux-policy",
