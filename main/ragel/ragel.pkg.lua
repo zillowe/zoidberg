@@ -1,15 +1,16 @@
-local version = ZOI.VERSION or "6.10"
+local version = ZOI.VERSION or "6.11"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
--- Upstream's release tarball; the hash matches Gentoo's Manifest (SHA512).
--- Upstream's signature (made with Adrian Thurston's key, the one Arch Linux
--- lists for 7.x) is not checked: no published file names that key for 6.10.
+-- Upstream's release tarball, pinned by hash. Upstream's signature (Adrian
+-- Thurston's key, the one Arch Linux lists for 7.x,
+-- C3260F001EE3780F1BC3D4F650FE47277DC196FB) is good, but made with SHA-1,
+-- which Zoi rejects.
 local sha512 =
-	"6c1fe4f6fa8546ae28b92ccfbae94355ff0d3cea346b9ae8ce4cf6c2bdbeb823e0ccd355332643ea72d3befd533a8b3030ddbf82be7ffa811c2c58cbb01aaa38"
+	"223529a5475d5f7da57e5c3c2c91a99ee98f7833f9a315eac45210a41af31bbef7a0dc6c8f55c9a096e3662089924fdb84e8ff6801c93953db5e52061639f78f"
 
 -- Ragel, the state machine compiler, 6.x series as Alpine Linux, Debian and
 -- Gentoo ship it: standalone (Arch Linux packages 7.x, which needs the colm
--- language and builds its manual with TeX; 6.10 needs neither), without the
+-- language and builds its manual with TeX; 6.x needs neither), without the
 -- LaTeX manual. main/roc-toolkit generates its address parsers with it.
 
 metadata({

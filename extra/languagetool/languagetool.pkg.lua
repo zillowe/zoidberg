@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "6.3"
+local version = ZOI.VERSION or "6.6"
 local sh = REQUIRE("sh")
 -- Repackaged upstream build (Zoidberg guidelines, 3.4): LanguageTool is
 -- built with Maven, which Zoidberg does not package, from a dependency
@@ -13,13 +13,11 @@ local sh = REQUIRE("sh")
 --
 -- Upstream's stand-alone release zip from its download server: the
 -- programs, the language modules and their data, and the libraries the
--- assembly bundles (libs/). Version 6.3, the newest zip whose hash any
--- trusted source publishes: the sha512 is Gentoo's Manifest. Upstream
--- signs nothing and publishes no checksums; its newest zip is 6.6, and
--- 6.7 and later are only released as source and on Maven Central. To move
--- to 6.6, download LanguageTool-6.6.zip and record its sha512.
+-- assembly bundles (libs/). Upstream signs nothing and publishes no
+-- checksums: the hash is of our own download. 6.6 is its newest zip; 6.7
+-- and later are only released as source and on Maven Central.
 local sha512 =
-	"c5c3726ef358ad6ad5e984c7b65192ff6f2858bd5bd6e9d3ad935409b17135d84eec5e660accd097de93fbd16ecfc428d70458d2ea28a6875361d87a0219cefc"
+	"6a4dfc120094c6ddd1e6ae5ece0d3dadc5aa99bbd86642ddf761b9d381fdf6b418ccbc664991f53f6094f86c300f224fb72f12a76d0eb900f7b82d71d98c9141"
 
 -- LanguageTool, the style and grammar checker for more than 30 languages:
 -- the zip unpacked as upstream ships it into /usr/share/languagetool, the

@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "2026.4"
+local version = ZOI.VERSION or "2026.8"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,10 +6,9 @@ local sh = REQUIRE("sh")
 -- Upstream's release tarball (GitHub release asset, with the bsdiff and
 -- libglnx submodules in it); the hash matches Alpine Linux's APKBUILD and
 -- Fedora's sources file (sha512). Upstream signs nothing (Arch Linux
--- builds the git tag, currently 2026.6, for which no tarball hash is
--- published).
+-- builds the git tag).
 local sha512 =
-	"5f207090e9063fb5f9ed4da30ce395db37c70e22c9b24fcc188b47a27c11e5df6613fa9a9a3dfddbc6fd33ee601174de763f19474a5ed5d5dc2ea388c4748144"
+	"3c1bc90db9316d62ddd887fb3bd4b5c804e3e16c16e49ba56f2a0132e00a5daebae22baa8ed87096aac581a9209a33c38656a4293fe2a84edbd4b1512bf030c6"
 
 -- libostree and the ostree tool (content-addressed operating system and
 -- application trees; Flatpak stores its applications and runtimes in

@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "0.6.5"
+local version = ZOI.VERSION or "0.6.6"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- GitHub's archive of the release tag; the hash matches Fedora's sources
 -- file (SHA512). Upstream signs nothing (Arch Linux builds the git tag).
 local sha512 =
-	"b0cee466ac7bcb5533e175eddef219afa880c54d9e06d97045b7842bbfc371f65a3884da1cac9f73b5cf0b396da128b8b4bfb70c64416da1b4507448b355b67c"
+	"a8bbeabf52b69c544614ad80e083a29c1c8319902fb89376b9315a865b75b3a6db23e604207d3e5898471af102e8b2260440b47889fb09c12dbbf824f9ef67ee"
 
 -- squashfuse, which mounts SquashFS images through FUSE without root, as
 -- Arch Linux builds it: the build system is generated (autoreconf), FUSE 3

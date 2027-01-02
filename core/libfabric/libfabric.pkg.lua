@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "2.7.0"
+local version = ZOI.VERSION or "2.8.0"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Matches Arch Linux's sha512sums. Upstream publishes no signature.
 local sha512 =
-	"1f1614aeb8fac2166ccc0e6dffb9c32704dbff7cbc4988126e5603280fc33f6b65d22cd29ae4fe16516999b5fb44be46b6f6ecd823e2bc2cc586d26242389c9e"
+	"0f150407bd35e00b6cfb0389be3786f6ef8ad7e96245e53abd5fa1630a568dcbbda2e9ca7492af3e616550f08f886526d1a07a248e0c0ba34c938b77981bcaa7"
 
 -- OpenFabrics Interfaces: as Rocky Linux's libfabric and libfabric-devel, with
 -- the verbs and RDMA CM providers (rdma-core) as Rocky builds them. Without

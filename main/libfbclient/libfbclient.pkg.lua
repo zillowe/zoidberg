@@ -1,15 +1,15 @@
-local version = ZOI.VERSION or "5.0.4"
+local version = ZOI.VERSION or "5.0.5"
 -- Firebird's build number of this release, part of its tarball's name.
-local build_no = "1812"
+local build_no = "2084"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Firebird's release source tarball; the hash matches Fedora's sources
--- file (SHA512). Arch Linux builds the same release from the git tag.
+-- Firebird's release source tarball, pinned by hash. Arch Linux builds the
+-- same release from the git tag.
 -- Firebird does not sign its releases.
 local sha512 =
-	"b0680584487b8f25c11ed6ee8cc7df67494f2aceb341e368054743eafd20b6d00e83d4e70733d028751c6830bf772d8e79953ff075628833718600d7e5827540"
+	"bc2f936e681e500acd015364352007a1ee884faf4afeae37b5e157f514967116a3ac4079a6fcc878298ae1507fa18380218e4e64fc6483a57b68bca071739d76"
 
 -- Arch Linux's libfbclient: Firebird's client library, built from the full
 -- Firebird tree (the build bootstraps the engine), with only the client
@@ -29,6 +29,11 @@ metadata({
 	repo = "main",
 	version = version,
 	revision = "1",
+	-- Without the registry's flags for link-time optimisation.
+	build_flags = {
+		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
+		ldflags = { remove = { "-flto=auto" } },
+	},
 	debug = { sub_package = true },
 	description = "Client library for the Firebird SQL database",
 	website = "https://www.firebirdsql.org/",
