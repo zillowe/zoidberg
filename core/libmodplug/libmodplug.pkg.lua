@@ -1,12 +1,12 @@
-local version = ZOI.VERSION or "0.8.9.0"
+local version = ZOI.VERSION or "0.8.9.2"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- The hash matches Alpine Linux's APKBUILD (sha512) for upstream's release
--- tarball. Upstream publishes no signature.
+-- GitHub's archive of the release tag, which Arch Linux builds too; the hash
+-- matches Fedora's sources file. Upstream publishes no signature.
 local sha512 =
-	"880e10154fd367ee24ace53ca7e32a5c1fee7dfff1f934e6499944c12779427da63e2f55f8d6ce25db0a42a5b4424053bf64305b31dbfc4ef6a8909924d655fd"
+	"182270922d79c66c113b0bcd6acc45114606f5fc7421887ea23fd03c832bbf2a35f535ac7b8799782012a31ae230e3b99f53672353fe2b7553e4c197e042744e"
 
 -- As Arch Linux builds it: its patch (patches/, matching its sha256sums)
 -- that drops -ffast-math, which otherwise leaks into programs loading the
@@ -61,7 +61,7 @@ metadata({
 	sources = {
 		{
 			url = {
-				"https://downloads.sourceforge.net/modplug-xmms/libmodplug-" .. version .. ".tar.gz",
+				"https://github.com/Konstanty/libmodplug/archive/v" .. version .. "/libmodplug-" .. version .. ".tar.gz",
 				"https://src.fedoraproject.org/repo/pkgs/libmodplug/libmodplug-" .. version .. ".tar.gz/sha512/" .. sha512 .. "/libmodplug-" .. version .. ".tar.gz",
 			},
 			sha512 = sha512,

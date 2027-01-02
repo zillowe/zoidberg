@@ -1,12 +1,12 @@
-local version = ZOI.VERSION or "1.38.2"
+local version = ZOI.VERSION or "1.40.0"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball (SourceForge, the download think-async.com
--- links); the hash matches Gentoo's Manifest (sha512). Arch Linux builds
--- the git tag of 1.39.0, for which nobody publishes a tarball hash;
--- releases are not signed.
+-- links); the hash matches Gentoo's Manifest and
+-- Fedora's sources file (sha512). Arch Linux builds
+-- the git tag; releases are not signed.
 local sha512 =
-	"8eeb5c13eaa38d61ae227cba6d20980ca3f2d82bf0d9d70460eb11ad4d60d5c81b883cc4be38c42ef45777790524e718b4093e6c24b107ae6e71e277c38495a8"
+	"89d555dba4eb23b2d3fdfde8491d60e89a85b7ab3ee63c538c344add6b4a604e82fec4b771c2c43a32867e473b59fceb4ff081e5b649ed1f40b13c9713e1cb6f"
 
 -- Asio, the header-only C++ library for asynchronous network and
 -- low-level I/O, standalone (without Boost: ASIO_STANDALONE), as Arch

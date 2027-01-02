@@ -1,15 +1,14 @@
-local version = ZOI.VERSION or "1.18.0"
+local version = ZOI.VERSION or "1.19.0"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
--- Doxygen releases are not signed. The hash matches Gentoo's Manifest and
--- Alpine Linux's APKBUILD (Arch Linux builds GitHub's archive of the tag;
--- this is the release tarball).
+-- Upstream's release tarball, pinned by hash (Arch Linux builds GitHub's
+-- archive of the tag). Doxygen releases are not signed.
 local sha512 =
-	"c5f009ed91394870940aeb21d1094f7e610324f8e0f07b232fb9399040b083fc7a0be8c90dee484ccc3d38bf00f204a01484e0e2f5a63b62d2fb97337840b746"
+	"8a2a13e09b40d631cdac97570bae6fb5331d7aebcbd6f98ac6df2d416c3e06e222ab501c9a289ab3e4b3bee43e531ffdb82844ba8ba0d465430defbd33e7e083"
 
 -- As Arch Linux builds it (libclang, and the system spdlog, SQLite and
 -- fmt), with upstream's tests as Arch runs them and Arch's patch updating
--- test 009's expected output (patches/0002), without doxywizard (the Qt
+-- test 009's expected output (patches/), without doxywizard (the Qt
 -- GUI, built from this source by @main/kde/doxywizard: building it here
 -- would be a build cycle with qt6-base) and the manual (LaTeX, Ghostscript and Graphviz; Arch's doxygen-docs).
 -- Rocky Linux (1.13.2) runs the same tests.
@@ -18,7 +17,7 @@ metadata({
 	name = "doxygen",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Documentation system for C++, C, Java, IDL and PHP",
 	website = "https://www.doxygen.nl/",
@@ -93,12 +92,10 @@ dependencies({
 local src = "doxygen-" .. version
 
 function prepare()
-	-- 0001: around a flex 2.7.9 bug (see the patch). 0002: Arch Linux's
-	-- update of test 009's expected output.
+	-- Arch Linux's update of test 009's expected output.
 	sh.run(
 		[[
 		cd "$SRC"
-		patch -Np1 -i "$PKGLUADIR/patches/0001-scanner-avoid-eof-rule-sharing-an-action.patch"
 		patch -Np1 -i "$PKGLUADIR/patches/0002-test-009-bug.patch"
 	]],
 		{ SRC = src }

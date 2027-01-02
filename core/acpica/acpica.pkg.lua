@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "20260930"
+local version = ZOI.VERSION or "20261217"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the release tag, as Arch Linux builds it; matches
 -- Arch's sha512sums. Upstream publishes no signature.
 local sha512 =
-	"9f6a5982e01f2befa0e150d704a85337036bde115b769bbbabfd781ea4e217973917b4d68765b622d0a2fbbc45acac3e4161693a4a1000f28cf48b74bef7ebd5"
+	"f2c041ea74c4685b403a6ebf2ca4b04c159e0434ebb102bceeecf24660aafb9b9d0e379add8d2bfd479f65383d96b391ad983aeb4835d424d4ee67449a85096c"
 
 -- The ACPI Component Architecture's tools, as Arch Linux builds them, with
 -- Rocky Linux's acpica-tools manual pages (files/; upstream ships none):
@@ -16,7 +16,7 @@ metadata({
 	name = "acpica",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "ACPI tools: the iasl compiler and disassembler, acpidump, acpixtract and more",
 	website = "https://www.intel.com/content/www/us/en/developer/topic-technology/open/acpica/overview.html",

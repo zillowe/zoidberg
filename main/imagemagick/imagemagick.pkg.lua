@@ -1,14 +1,14 @@
-local version = ZOI.VERSION or "7.1.2.38"
+local version = ZOI.VERSION or "7.1.2.39"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball; the hash matches Fedora's sources file and
--- Gentoo's Manifest (sha512). Its signature (.asc, by Dirk Lemstra, whom
+-- Upstream's release tarball; the hash matches Fedora's sources file
+-- (sha512). Its signature (.asc, by Dirk Lemstra, whom
 -- Arch Linux lists) is not checked: the key is not on the public
 -- keyservers, so it cannot be pinned here.
 local sha512 =
-	"65a191f1556e15f33f85b16f3a0ec890922bbb7db8ddd32ab91711df4fac7a8926d4d40ac35e799214f2a78ff7b083d990e940723559779d9df10bdcd94e32bb"
--- ImageMagick writes 7.1.2-38; Zoi's version is 7.1.2.38, as Arch Linux's.
+	"f0a2f1336888f7487beec2db7070aefa8338afce176e2133017cd5cb156cdc3e750db71a1d4ea361604dc4d21f14813c2d8643ec8d2e10039fd2b5f09ffdb27f"
+-- ImageMagick writes 7.1.2-N; the version here is 7.1.2.N, as Arch Linux's.
 local upstream_version = version:gsub("^(%d+%.%d+%.%d+)%.(%d+)$", "%1-%2")
 local series = version:match("^(%d+%.%d+%.%d+)")
 
@@ -32,7 +32,7 @@ metadata({
 	name = "imagemagick",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Image viewing, conversion and manipulation programs and libraries",
 	website = "https://imagemagick.org/",
@@ -332,11 +332,12 @@ end
 function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
-		-- Upstream's tests (Arch Linux's check(), with more open files),
-		-- then the staged magick lists the delegates it was built with and
-		-- converts between them.
+		-- Upstream's tests (Arch Linux's check(), with more open files;
+		-- without SOURCE_DATE_EPOCH, which cli-fx.tap does not expect,
+		-- upstream's 3e719e04f2), then the staged magick lists the
+		-- delegates it was built with and converts between them.
 		main = [[
-			(ulimit -n 4096 2>/dev/null || true; make -C "$SRC" check)
+			(ulimit -n 4096 2>/dev/null || true; env -u SOURCE_DATE_EPOCH make -C "$SRC" check)
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
 			export MAGICK_CONFIGURE_PATH="$ROOT/etc/ImageMagick-7:$ROOT/usr/lib/ImageMagick-$SERIES/config-Q16HDRI"
 			export MAGICK_CODER_MODULE_PATH="$ROOT/usr/lib/ImageMagick-$SERIES/modules-Q16HDRI/coders"
