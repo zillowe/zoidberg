@@ -1,17 +1,20 @@
-local version = ZOI.VERSION or "10.86.51"
+local version = ZOI.VERSION or "10.86.52"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Netpbm releases are not signed. The hash matches Arch Linux's sha256sums
--- for the super_stable release tarball.
-local sha256 = "17d41387e7343da10925690b813ba91c6bd901b417e51500ba4272556a4e5302"
+-- Netpbm releases are not signed. This is the super_stable release tarball,
+-- hashed from a download.
+local sha256 = "71a7a72ff121327d4de4dea96c6b20a8a6f784aee1d235eb71eb2d16cdbbf65a"
 
 -- As Arch Linux builds it: the super_stable series of the Netpbm image
 -- toolkit (the pnm/pbm/pgm/ppm/pam converters and filters groff's
 -- pre-grohtml and gts' happrox use) and libnetpbm, with TIFF, JPEG, PNG,
 -- zlib, JBIG and libxml2 (svgtopam), and Arch's security patches
 -- (patches/: CAN-2005-2471 in pstopnm, and Fedora's code and script
--- hardening). Differences from Arch: JBIG-KIT is linked as the shared
+-- hardening, without its checks in ximtoppm and for the comments in
+-- rle_getrow, where upstream checks the sizes itself), and one of our own:
+-- rletopnm wrote a byte past the end of a comment without its NUL.
+-- Differences from Arch: JBIG-KIT is linked as the shared
 -- library @core/jbigkit builds (Arch links its static one), and there are
 -- no manual pages or HTML user guide: Arch generates both from the user
 -- guide in upstream's Subversion repository, which has no release archive
@@ -129,7 +132,8 @@ function prepare()
 		sh.run(
 			[[
 			cd "$SRC"
-			for p in netpbm-CAN-2005-2471.patch netpbm-security-code.patch netpbm-security-scripts.patch; do
+			for p in netpbm-CAN-2005-2471.patch netpbm-security-code.patch netpbm-security-scripts.patch \
+				netpbm-rle-comment-heap.patch; do
 				patch -Np1 -i "$PKGLUADIR/patches/$p"
 			done
 			# Arch Linux's configuration, without the interactive configure.

@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "2.31.6"
+local version = ZOI.VERSION or "2.31.8"
 local autotools = REQUIRE("autotools")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball (GitHub release asset, with its generated
--- configure script); the hash matches Alpine Linux's APKBUILD and
--- Fedora 43's sources file (sha512). Upstream signs nothing (Arch Linux
--- builds the git tag). Fedora's 2.31.7 has no upstream release or tag.
+-- configure script); the hash matches Fedora's sources file
+-- (sha512). Upstream signs nothing (Arch Linux builds the git tag).
 local sha512 =
-	"62a516d7f195a159f414d41ead9a42fe2e4ccf26bb6a2f21874f163e077812bea498ce9ccef3c5a866549ebff46e877b51f27491da699ac4f48a680bb4bc08f1"
+	"a6a0aa1a90c95309cbbd76594725f31c2bad5a1bea389b274ae08d0ae20182ee75216d8af91e77fc09d88cd9134d2df88a5e5e2e92c6d361f6eb9886d0592601"
 
 -- ibus-typing-booster, IBus's predictive input method: word completion
 -- from the Hunspell dictionaries (through PyEnchant,

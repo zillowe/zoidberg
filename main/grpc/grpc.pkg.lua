@@ -1,11 +1,12 @@
-local version = ZOI.VERSION or "1.85.4"
+local version = ZOI.VERSION or "1.86.1"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the tag; the hash matches Alpine Linux's APKBUILD
--- (sha512). Arch Linux builds the git tag; upstream signs nothing.
+-- and Gentoo's Manifest (sha512). Arch Linux builds the git tag; upstream
+-- signs nothing.
 local sha512 =
-	"5bdfa6c13a3eb7da1e50ce8b3d6bdaeb915b3065865f4b13edc6175933b117c807f82f24bb9d6a62c08f559daa2578a8193b6dbc77767084a44458ced0ab793b"
+	"529b29f42060bc82df9eaf3631b41be0f563d311cd8da7ec96bd57a6ca67bfa8db46217fc3beca949a92243ca80c5e5f825f0c26c8920699b7969473ffc2ff51"
 -- The grpc-proto submodule (the .proto files gRPC builds its health,
 -- reflection and channelz services from; not in the tag's archive since
 -- 1.85), at the commit the tag pins; the hash matches Alpine Linux's
@@ -17,8 +18,8 @@ local proto_sha512 =
 -- Linux's workaround (grpc/grpc#41755: gRPC still includes protobuf
 -- headers that 34.0 stopped installing); GitHub's archive, the sha256 in
 -- Arch Linux's PKGBUILD.
-local protobuf_version = "37.0"
-local protobuf_sha256 = "4183b5142e70e8be782db7dcb63b97b6ae2e7583800d850c50d11d40ddf0f58f"
+local protobuf_version = "37.1"
+local protobuf_sha256 = "8925a1372fbf57fdacf5968eb957f8f0812b25bbe4a683021cee06ce1073fad7"
 
 -- gRPC, the RPC framework, as Arch Linux's grpc package builds it: the C
 -- core and C++ libraries (shared, C++17) against the system Abseil,

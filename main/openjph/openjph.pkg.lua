@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "0.32.0"
+local version = ZOI.VERSION or "0.33.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the 0.32.0 tag; the hash matches Fedora's sources
--- file (sha512; Arch Linux builds 0.33.0 from git, whose checksum is not
--- a tarball's). Upstream signs nothing.
+-- GitHub's archive of the release tag; the hash matches Fedora's sources
+-- file (sha512). Upstream signs nothing.
 local sha512 =
-	"4207570b05deef8e46ca6d8b2dba0d5fd4a02e3bed8ddcc5d950b4404368505d918a6047c716143a56cd38e8e778f62c046b6472d7ff8bc0a71a2ab694bfdd07"
+	"32cae0a395bc07d0a7b9e74026bac88c28475bb8cb7909eaeb19d6f762e4e0bb8b8abd813f7fc9e991101265e1161d6f7f608e716288d3a4d64a937067254161"
 
 -- OpenJPH, an implementation of High-Throughput JPEG 2000 (HTJ2K, JPEG
 -- 2000 Part 15), as Arch Linux builds it: the shared library with its SIMD
@@ -17,7 +16,7 @@ local sha512 =
 -- Google Test and a branch of upstream's test codestreams at build time;
 -- test() round-trips images through the tools instead. Not built: the
 -- Doxygen API reference (Arch Linux's openjph-doc). Split:
---   main: libopenjph.so.0.32, ojph_compress and ojph_expand
+--   main: libopenjph.so.0.33, ojph_compress and ojph_expand
 --   dev:  the headers, .so link, pkg-config file and CMake package
 
 metadata({
@@ -58,8 +57,8 @@ metadata({
 	-- one (scripts/gen-compat.py, from the published file lists).
 	sub_compat = {
 		main = {
-			libs = { "libopenjph.so.0.32" },
-			hints = { dnf = "libopenjph", pacman = "openjph", apt = "libopenjph0.32" },
+			libs = { "libopenjph.so.0.33" },
+			hints = { dnf = "libopenjph", pacman = "openjph", apt = "libopenjph0.33" },
 		},
 	},
 	tags = { "c++", "library", "image", "jpeg2000", "htj2k" },
