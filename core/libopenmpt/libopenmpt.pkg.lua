@@ -1,13 +1,13 @@
-local version = ZOI.VERSION or "0.8.10"
+local version = ZOI.VERSION or "0.8.11"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- The hash matches Arch Linux's PKGBUILD and Alpine Linux's APKBUILD
+-- The hash matches Arch Linux's PKGBUILD and Gentoo's Manifest
 -- (sha512) for upstream's autotools release tarball. Upstream publishes no
 -- signature.
 local sha512 =
-	"c6eba868e1f9b65a1c8a4829b461ffe8a1411527336de31131e1f2494f271d2f364ec6f884cbcd93bea7dedb85e18a601fb4537ebdee8f7a3c1eb6116ca7d592"
+	"c8a8421fd0e6034ba1ba82211904c153ad2c22396a8aaae4f4592789d4a98c8d3b616f8dd4029f9b7315742b02da09375ebe031898ef6354d21770c4a86536d6"
 
 -- As Arch Linux builds it (autotools, --as-needed, mpg123, Ogg/Vorbis and
 -- zlib for the library; openmpt123 with PulseAudio, PortAudio (main/portaudio),
@@ -23,7 +23,7 @@ metadata({
 	name = "libopenmpt",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Library to render tracker music (MOD, XM, S3M, IT, MPTM, ...)",
 	website = "https://lib.openmpt.org/libopenmpt/",

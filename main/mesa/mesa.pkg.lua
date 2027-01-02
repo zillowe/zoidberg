@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "26.3.2"
+local version = ZOI.VERSION or "26.3.3"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Mesa's release tarball, pinned by Alpine Linux's sha512sums (Arch Linux
 -- pins the same file by sha256, a517285d...), and checked against its
 -- signature.
 local sha512 =
-	"5310730e3f3e4b8c258667dc0d38cb363da9ba29898ab20f47616e229817ca023ba6b2e660abf4392f72911e3211320d36ead699d09a615b3316060cbfd3b31a"
+	"cdf57f90f9bec7e9d6480cbce6f449652916c48ff5279cea79ebda1c0e373f5e83044c73fe54555ef36e4a5bfa37ba8864b91726e10d3005a30003c7b6b7760d"
 -- Mesa's release managers, as listed by Arch Linux; the committed keys are
 -- keys.openpgp.org's copies. Arch also lists Andres Gomez
 -- (946D09B5E4C9845E63075FF1D961C596A7203456) and Juan A. Suarez Romero
@@ -19,7 +19,7 @@ local signing_keys = {
 	"71C4B75620BC75708B4BDB254C95FAAB3EB073EC", -- Dylan Baker
 	"57551DE15B968F6341C248F68D8E31AFC32428A6", -- Eric Engestrom
 }
-local revision = "3"
+local revision = "1"
 -- The Venus protocol generator, which Mesa wants in exactly the version its
 -- subprojects/venus-protocol.wrap names. Arch Linux packages it; as only
 -- Mesa's build uses it (it makes headers for the virtio Vulkan driver), it is

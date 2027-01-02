@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "2.5.1"
-local sha512 = "b23c7d59b0e414eef4dae9b38e995e529eefacc14d9a6661572a6915dd61670467dc43568f69a2c6ef16996e326249e51921fb32212f54883fcec58ff6f3ec39"
+local version = ZOI.VERSION or "2.7.0"
+local sha512 = "9e3ade7b8e09dab7b95274794b8df6a14c3aab8b01ccbb1723dd558d18623189a20fb0a367ee59d9ff2d10aa8d871436da34b034eca84784d6eaa7b9c1372487"
 -- Upstream publishes no source tarball or signature. This is GitHub's
--- archive of the v2.5.1 tag, pinned by hash.
+-- archive of the release's tag, pinned by hash.
 
 -- A source build in the extra tier with prebuilt components (Zoidberg
 -- guidelines, 3.4), as Arch Linux builds opencode: the TypeScript (the CLI,
@@ -10,8 +10,8 @@ local sha512 = "b23c7d59b0e414eef4dae9b38e995e529eefacc14d9a6661572a6915dd616704
 --
 -- * Embedded in the binary:
 --   - the Bun runtime (`bun build --compile`), from @extra/bun;
---   - @opentui/core-linux-x64 0.9.13 (the terminal UI's native core, Zig);
---   - @opencode/pty-linux-x64-gnu 0.6.0 (pseudo-terminals);
+--   - @opentui/core-linux-x64 0.9.18 (the terminal UI's native core, Zig);
+--   - @opencode/pty-linux-x64-gnu 0.6.1 (pseudo-terminals);
 --   - @parcel/watcher-linux-x64-glibc 2.5.1 (file watching, C++);
 --   - @number0/iroh-linux-x64-gnu 1.2.0 (the machine link, Rust);
 --   - @ff-labs/fff-bin-linux-x64-gnu 0.10.5 (file search).
@@ -23,7 +23,7 @@ metadata({
 	name = "opencode",
 	repo = "extra",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- A compiled Bun program keeps its code after the ELF, which stripping
 	-- would destroy.
 	debug = { strip = false },

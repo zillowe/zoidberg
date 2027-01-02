@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "2026_12_04.a39d958"
+local version = ZOI.VERSION or "2026_12_23.4f22a85"
 -- Upstream tags releases <date>.<commit> and publishes them as cgit
 -- snapshots (unsigned). The hash of the zstd snapshot matches Arch Linux's
 -- PKGBUILD (sha512).
 local sha512 =
-	"9e99412cd7bb37389db2470b5dfc5137ecfce27973acfe6ea4fe3f3da03817f7f964df22869137e5cfec92f1a40d12053ca9a856e1ac9d84d11e46f7ec51d030"
+	"38318a7b7376a905c0256cf08869626dfb9a024bbdd6d06c120510842ed183d3d7e5798e13a418727ffcf9a00b28e941437df29c231d82c6225e8feea2bc4fd9"
 
 -- passt and pasta, user-mode networking for virtual machines (passt) and
 -- network namespaces (pasta), as Arch Linux builds them: passt, pasta,

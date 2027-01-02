@@ -1,12 +1,11 @@
-local version = ZOI.VERSION or "1.4.1"
+local version = ZOI.VERSION or "1.5.1"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the v1.4.1 tag (upstream signs nothing and publishes
--- no tarball of its own), pinned by the sha512 of Gentoo's Manifest; its
--- BLAKE2b there matches Arch Linux's PKGBUILD.
+-- GitHub's archive of the release tag (upstream signs nothing and publishes
+-- no tarball of its own); the hash matches Gentoo's Manifest (sha512).
 local sha512 =
-	"2f7a826032bedb85473b06684e075d9e57105068c44f21b00217f94a7ebbefaa8700c7bf4675c382060a7b00aceb01c90023fdfbe4024a412e05432b852d6dc2"
+	"3322b676c7edcfa8c0cef4389b380f86a8870824bb13ccc068ef887fceb9b9f33c767ce5e1b957862126a12ea93c652d4c12e9170ca3e59d25740a5f428c753f"
 
 -- Minimalistic C client library for Redis and Valkey, which ccache
 -- (@main/ccache) uses for its Redis storage backend. Built as Arch Linux
@@ -52,7 +51,7 @@ metadata({
 	types = { "source" },
 	sub_compat = {
 		main = {
-			libs = { "libhiredis.so.1.4.0" },
+			libs = { "libhiredis.so.1.5.0" },
 			hints = { dnf = "hiredis", pacman = "hiredis", apt = "libhiredis1.1.0" },
 		},
 	},
@@ -130,8 +129,8 @@ function test(args)
 		-- The staged library's SONAME, then a program built against the
 		-- source tree's headers and the staged library parses a reply.
 		main = [=[
-			lib="$ROOT/usr/lib/libhiredis.so.1.4.0"
-			readelf -d "$lib" | grep -q 'SONAME.*libhiredis.so.1.4.0'
+			lib="$ROOT/usr/lib/libhiredis.so.1.5.0"
+			readelf -d "$lib" | grep -q 'SONAME.*libhiredis.so.1.5.0'
 			test -L "$ROOT/usr/lib/libhiredis.so.1"
 			t="$(mktemp -d "$PWD/hiredis-test.XXXXXX")"
 			cat > "$t/reader.c" <<'EOF'
@@ -163,8 +162,8 @@ EOF
 		dev = [[
 			test -f "$ROOT/usr/include/hiredis/hiredis.h"
 			test -f "$ROOT/usr/lib/libhiredis.a"
-			test "$(readlink "$ROOT/usr/lib/libhiredis.so")" = libhiredis.so.1.4.0
-			# The .pc file carries the header's version (1.4.0 for 1.4.1).
+			test "$(readlink "$ROOT/usr/lib/libhiredis.so")" = libhiredis.so.1.5.0
+			# The .pc file carries the header's version (1.5.0 for 1.5.1).
 			pc="$ROOT/usr/lib/pkgconfig"
 			want="$(awk '/define HIREDIS_SONAME/ { print $3 }' "$SRC/hiredis.h")"
 			test "$(pkg-config --with-path="$pc" --modversion hiredis)" = "$want"

@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "3.12.1"
+local version = ZOI.VERSION or "3.12.2"
 local autotools = REQUIRE("autotools")
 local once = REQUIRE("once")
 local python = REQUIRE("python")
@@ -53,7 +53,7 @@ metadata({
 	sources = {
 		{
 			url = base .. "libselinux-" .. version .. ".tar.gz",
-			sha512 = "ba36c8e353251d892c4e141089ed333806ed09550acedd5c8f2ac6f21361a46d13a1cff75cc010a1c14ce3a49e05c5a35c50e84c397bce30258554769336845a",
+			sha512 = "f525f9a34523f183428d74c6656b11fd2fdb2551cd9d046218d5fa2eebe68b105033b432abab524b2335f6346532efa4974c7e1a2181ff644af16d87a3c80d0f",
 			sig = ".asc",
 			keys = { signing_key },
 		},
