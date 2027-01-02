@@ -1,26 +1,25 @@
-local version = ZOI.VERSION or "1.2.6"
+local version = ZOI.VERSION or "1.3.0"
 local autotools = REQUIRE("autotools")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- SourceForge's release tarball; the hash matches Fedora's sources file
--- (SHA512). Upstream does not sign releases.
-local sha512 =
-	"6f2f1ae4ed74c7b725777de0fb0895eb78639527647ec3dcb3d148e2b7f7ef3354e9cdb71eab8de97a8f815435ce8945bae85ac5a70e6a63493c792f3cf71988"
+-- Upstream's release tarball (GitHub release asset); the sha256 is the digest
+-- GitHub publishes for it. Upstream does not sign releases.
+local sha256 = "b759f90e471311b2fc1e18cf8e872f300a8504ffa9fd8cd15d5f44b68c1cc092"
 
 -- cdrdao, which records audio and data CDs in disk-at-once (DAO) mode (K3b
--- drives it), its TOC and CUE tools and gcdmaster, its GTK 3 front end, as
--- Arch Linux builds and splits them (LAME for toc2mp3, Ogg Vorbis and MP3
--- decoding through libao, libmad and libvorbis; gtkmm 3 for gcdmaster).
+-- drives it), its TOC and CUE tools and gcdmaster, its GTK 4 front end, as
+-- Arch Linux builds and splits them (LAME for toc2mp3; Ogg Vorbis, MP3 and
+-- FLAC decoding through libvorbis, libmad and FLAC with libsamplerate).
 -- Upstream has no tests; test() runs the staged tools.
---   main:      cdrdao, cue2toc, toc2cddb, toc2cue, toc2mp3 [cdrdao]
---   gcdmaster: the GUI, its UI files, GSettings schema, desktop entry and
---              MIME types [gcdmaster]
+--   main:      cdrdao, cue2toc, toc2cddb, toc2cdt, toc2cue, toc2mp3
+--              [cdrdao]
+--   gcdmaster: the GUI, its desktop entry, icons and MIME types [gcdmaster]
 
 metadata({
 	name = "cdrdao",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Records audio/data CD-Rs in disk-at-once (DAO) mode",
 	long_description = [[
@@ -51,7 +50,7 @@ On the command line, `cdrdao` records from a text file that describes the disc.
 	sub_packages = { "main", "gcdmaster" },
 	main_subs = { "main" },
 	sub_bins = {
-		main = { "cdrdao", "cue2toc", "toc2cddb", "toc2cue", "toc2mp3" },
+		main = { "cdrdao", "cue2toc", "toc2cddb", "toc2cdt", "toc2cue", "toc2mp3" },
 		gcdmaster = { "gcdmaster" },
 	},
 	scope = "system",
@@ -74,16 +73,12 @@ On the command line, `cdrdao` records from a text file that describes the disc.
 	tags = { "cd-burning", "audio-cd", "cli" },
 	sources = {
 		{
-			-- SourceForge often sends CI another file.
-			url = {
-				"https://downloads.sourceforge.net/cdrdao/cdrdao-" .. version .. ".tar.bz2",
-				"https://src.fedoraproject.org/repo/pkgs/rpms/cdrdao/cdrdao-" .. version .. ".tar.bz2/sha512/"
-					.. sha512
-					.. "/cdrdao-"
-					.. version
-					.. ".tar.bz2",
-			},
-			sha512 = sha512,
+			url = "https://github.com/cdrdao/cdrdao/releases/download/rel_"
+				.. version:gsub("%.", "_")
+				.. "/cdrdao-"
+				.. version
+				.. ".tar.bz2",
+			sha256 = sha256,
 		},
 	},
 })
@@ -93,14 +88,16 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"zoi:@core/flac:dev",
 					"zoi:@core/gcc",
 					"zoi:@core/glib2:dev",
 					"zoi:@core/lame:dev",
+					"zoi:@core/libsamplerate:dev",
 					"zoi:@core/libvorbis:dev",
 					"zoi:@core/make",
 					"zoi:@core/pkgconf",
-					"zoi:@main/gnome/gtkmm-3.0:dev",
-					"zoi:@main/gnome/libsigc-2.0:dev",
+					"zoi:@main/gnome/gtkmm-4.0:dev",
+					"zoi:@main/gnome/libsigc-3.0:dev",
 					"zoi:@main/libao:dev",
 					"zoi:@main/libmad:dev",
 				},
@@ -111,9 +108,12 @@ dependencies({
 		sub_packages = {
 			main = {
 				required = {
+					"zoi:@core/flac:libs",
+					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@core/lame:libs",
+					"zoi:@core/libsamplerate",
 					"zoi:@core/libvorbis",
 					"zoi:@main/libao",
 					"zoi:@main/libmad",
@@ -121,20 +121,19 @@ dependencies({
 			},
 			gcdmaster = {
 				required = {
+					"zoi:@core/flac:libs",
 					"zoi:@core/gcc:libgcc",
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glib2",
 					"zoi:@core/glibc",
+					"zoi:@core/libsamplerate",
 					"zoi:@core/libvorbis",
 					"zoi:@main/cdrdao",
-					"zoi:@main/dconf",
-					"zoi:@main/gnome/atkmm-1.6",
-					"zoi:@main/gnome/cairomm-1.0",
-					"zoi:@main/gnome/glibmm-2.4",
-					"zoi:@main/gnome/gtk3",
-					"zoi:@main/gnome/gtkmm-3.0",
-					"zoi:@main/gnome/libsigc-2.0",
-					"zoi:@main/gnome/pangomm-1.4",
+					"zoi:@main/gnome/cairomm-1.16",
+					"zoi:@main/gnome/glibmm-2.68",
+					"zoi:@main/gnome/gtkmm-4.0",
+					"zoi:@main/gnome/libsigc-3.0",
+					"zoi:@main/gnome/pangomm-2.48",
 					"zoi:@main/libao",
 					"zoi:@main/libmad",
 				},
@@ -153,6 +152,7 @@ function build()
 			"--with-lame",
 			"--with-ogg-support",
 			"--with-mp3-support",
+			"--with-flac-support",
 			"--with-gcdmaster",
 		})
 		autotools.make(src)
@@ -184,24 +184,22 @@ function test(args)
 	local checks = {
 		-- The staged tools: a CUE sheet converted to a TOC file.
 		main = [[
-			for b in cdrdao cue2toc toc2cddb toc2cue toc2mp3; do
+			for b in cdrdao cue2toc toc2cddb toc2cdt toc2cue toc2mp3; do
 				test -x "$ROOT/usr/bin/$b"
 			done
 			test ! -e "$ROOT/usr/bin/gcdmaster"
 			readelf -d "$ROOT/usr/bin/toc2mp3" | grep -q 'libmp3lame'
+			readelf -d "$ROOT/usr/bin/cdrdao" | grep -q 'libFLAC++'
 			test -d "$ROOT/usr/share/cdrdao"
 			printf 'FILE "a.wav" WAVE\n  TRACK 01 AUDIO\n    INDEX 01 00:00:00\n' > t.cue
 			"$ROOT/usr/bin/cue2toc" -o t.toc t.cue
 			grep -q 'a.wav' t.toc
 			rm t.cue t.toc
 		]],
-		-- gcdmaster links gtkmm 3, and its schema and desktop entry are
-		-- valid.
+		-- gcdmaster links gtkmm 4, and has its desktop entry.
 		gcdmaster = [[
 			test -x "$ROOT/usr/bin/gcdmaster"
-			readelf -d "$ROOT/usr/bin/gcdmaster" | grep -q 'libgtkmm-3.0'
-			test -d "$ROOT/usr/share/gcdmaster/glade"
-			glib-compile-schemas --strict --dry-run "$ROOT/usr/share/glib-2.0/schemas"
+			readelf -d "$ROOT/usr/bin/gcdmaster" | grep -q 'libgtkmm-4.0'
 			grep -q '^Exec=gcdmaster' "$ROOT/usr/share/applications/gcdmaster.desktop"
 			test -f "$ROOT/usr/share/mime/packages/gcdmaster.xml"
 			ls "$ROOT"/usr/share/man/man1/gcdmaster.1* >/dev/null

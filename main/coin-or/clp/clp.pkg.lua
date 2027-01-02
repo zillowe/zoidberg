@@ -1,21 +1,20 @@
-local version = ZOI.VERSION or "1.17.11"
+local version = ZOI.VERSION or "1.17.12"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the release tag, pinned by Fedora's sources file
--- (sha512). Arch Linux builds the same tag from git; upstream publishes
+-- GitHub's archive of the release tag, hashed from a download: no
+-- distribution publishes a hash of it. Arch Linux builds the same tag from git; upstream publishes
 -- no signature.
 local sha512 =
-	"212b5a928db66130d7c844c01e40bbecc4f9267944137ec9cfd3efb089f2c91c2113a0a593d4cf66ab3957df8c4cf6a701e10b33a637a7568deaef2253a746d9"
+	"39c8804cbd88c4a137409cbd83f775a0a9d326f987ec98760aa98572e737cd46743c974103217b7941c2d57afb10d823ae1ebd864e7eb01df77bf3edd1e6803b"
 
 -- The COIN-OR simplex and interior point LP solver, with the clp
 -- command, as Arch Linux builds it (libtool linking --as-needed,
 -- implicit function declarations tolerated in configure tests, as Arch),
 -- with the CHOLMOD and AMD Cholesky factorizations from @main/suitesparse
--- for the interior point solver (and Arch's fix-build.patch for them,
--- patches/), and upstream's tests (make test). Left off: the AMPL
--- interface (coin-or-asl), which Zoidberg does not package.
+-- for the interior point solver, and upstream's tests (make test). Left
+-- off: the AMPL interface (coin-or-asl), which Zoidberg does not package.
 --
 -- main: libClp, libClpSolver, libOsiClp and the clp command
 -- dev:  the headers, .so links and pkg-config files
@@ -24,7 +23,7 @@ metadata({
 	name = "clp",
 	repo = "main/coin-or",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "COIN-OR linear programming solver",
 	website = "https://github.com/coin-or/Clp",
@@ -87,7 +86,6 @@ dependencies({
 				required = {
 					"zoi:@core/gcc",
 					"zoi:@core/make",
-					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@main/coin-or/coinutils:dev",
 					"zoi:@main/coin-or/data-sample",
@@ -128,15 +126,6 @@ local dev_files = {
 	"usr/lib/libOsiClp.so",
 	"usr/lib/pkgconfig",
 }
-
-function prepare()
-	once.run("prepared", function()
-		sh.run(
-			[[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-fix-build-with-suitesparse.patch"]],
-			{ SRC = src }
-		)
-	end)
-end
 
 function build()
 	once.run("built", function()
