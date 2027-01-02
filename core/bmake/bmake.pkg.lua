@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "20261212"
+local version = ZOI.VERSION or "20261221"
 local sh = REQUIRE("sh")
 local sha512 =
-	"9e17c6eb51f7509bf3a7bd08d84ec856a4daaff96000deb0104552fde1a95f4abf839eda345ebf441cf78966cd38da0b38b8fa48499d11f481ad7026f553348a"
+	"390c91406f378b122f2b9f6ce58c37267d0aa2dfe40da5c82f3ce5700aa0b74d9bde34577613fc9f281d499545d7bf1ef6116afe5d7ce1e45acd4ca64002620a"
 -- Hashed from a download, whose signature gpg verified with the key below
 -- (no distribution had this release yet).
 
@@ -18,7 +18,7 @@ metadata({
 	name = "bmake",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Portable version of the NetBSD make build tool",
 	website = "https://www.crufty.net/help/sjg/bmake.html",

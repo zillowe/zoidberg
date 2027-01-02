@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "2.21.0"
+local version = ZOI.VERSION or "2.21.1"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
-local sha512 = "c2d2e48556be345378004463d8f0f357b6b0652a6af0f33fa255b9f749f7ab42e4bdde0fd6870619bfe225b83d13dbb1cb891c989cf43d12a2cdaf6f89ab8279"
+local sha512 = "9063b362c6ea25c282b9451ae3b1feedde33b0484f4c2dc290fa57318b28c38d426faa0570966a14431533f849f9261af8bfa073a5802773433aaef1a09520c4"
 -- PyPI sdists are not PGP-signed. The hash matches Gentoo's Manifest.
 
 metadata({

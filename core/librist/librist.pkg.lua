@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "0.2.21"
+local version = ZOI.VERSION or "0.2.22"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- The hash matches Arch Linux's PKGBUILD (sha256) for VideoLAN's GitLab
 -- archive of the tag. Upstream publishes no signature.
-local sha256 = "3a177d3b1cf4bf9ed74229c97e1e7571552682a0d441268cf75a6a066b4a813d"
+local sha256 = "4e2a1b6383db0f9764b096141bd7f4eabede94b00ba0b16386b430f42104583b"
 
 -- As Arch Linux builds it (Meson, lz4, libmicrohttpd, the tools, upstream's
 -- tests with Arch Linux's patch that skips the multicast ones, which need a
@@ -23,7 +23,7 @@ metadata({
 	name = "librist",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Reliable Internet Stream Transport (RIST) protocol library",
 	website = "https://code.videolan.org/rist/librist",

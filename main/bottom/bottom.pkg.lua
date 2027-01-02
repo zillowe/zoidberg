@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "0.15.0"
-local sha512 = "23bdc185143936f01249d1e77639b75ea1915c3c2c27e304f37ebedc432f5de5d8e42c1fea018b41c4083a9216df335d0f2e6d2749998ba1ad8e82f0e23f0967"
+local version = ZOI.VERSION or "0.16.1"
+local sha512 = "7abf95a4f585ed37cdb10a95982cd5dfacfa5dbc7fffa5290adee78ea327e6f0d7fdddcc6a0a5fcc5df09f9680846796ae43ae75b29a5563f2bae2127ad2e212"
 -- Upstream publishes no signature. Arch Linux clones the 0.15.0 tag; this
 -- is GitHub's archive of it, pinned by hash. Its files are identical to the
 -- tag's, whose `git archive` matches Arch Linux's sha512.
@@ -8,7 +8,7 @@ metadata({
 	name = "bottom",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A graphical process/system monitor",
 	website = "https://bottom.pages.dev/",

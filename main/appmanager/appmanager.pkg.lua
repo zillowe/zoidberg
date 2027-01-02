@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "4.0.2"
+local version = ZOI.VERSION or "4.0.3"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- download: no distribution publishes a hash of it. Upstream signs neither
 -- its tags nor its releases.
 local sha512 =
-	"00c7b6f88fcb500d8cc4697b6d32841c543a21ce04f4765ad81d06224f9895f14e0dcdd31605b6295e797cc740d41d797429bb3d15462fd0f30920b31e96f80a"
+	"03a8b582e378f128a71d68e8514303c4d8b49c12aa3d3c141ad03f79cc407375c3f9c8fff23d76f0d53f829502b58cfdb7c0bf03a9b4f0d66eceba844c2449fc"
 
 -- AppManager, which installs, updates and removes AppImages for one user:
 -- opening an .AppImage shows a window to install it from, with a desktop

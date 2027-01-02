@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "1.4.360"
+local version = ZOI.VERSION or "1.4.372"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the v1.4.360 tag, pinned by hash; it matches Alpine
 -- Linux's APKBUILD (sha512). Upstream publishes no tarball or signature
 -- (Arch Linux builds the vulkan-sdk git tag).
 local sha512 =
-	"fb6c84ff6a344cdd12c667038208b66ab04f88c3094c4d533ee6aae01d27bec1b0f01c7b6a89fee25d15b482721792fd8b0406442e16a32872d37c77280b12c2"
+	"34353f0fef845dded76950f5e7979b71b31830254972394ba212e172eda11bf7879867d412c512daf14339e4fe82a0b53d53f90ae506304389452b2e7505c035"
 
 -- As Arch Linux: the Vulkan C and C++ (Vulkan-Hpp) headers, the API registry
 -- (XML and its Python tools, byte-compiled) and the CMake files. The Vulkan

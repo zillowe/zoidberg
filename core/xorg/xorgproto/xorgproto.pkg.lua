@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "2026.1"
+local version = ZOI.VERSION or "2026.2"
 local meson = REQUIRE("meson")
 local sh = REQUIRE("sh")
 -- Matches Arch Linux's sha512sums; the release is also checked against its
 -- signature.
 local sha512 =
-	"5d89ffd23edb3c57cbc33d3572b20b356f83ca0cef5c82e66c9073734fb1962c9a28b3169c9517a4d960256883dfd553078a47fd1149e91e86189d58c5079aea"
+	"a842ef6c83f93bfb13f566072a2c905ff7074aa20b581894564dc694718d772e0e3d13e10ed0092bae1efc1d94eb946e4325b1fbf16a415c3030f347f773d4b5"
 -- Alan Coopersmith, who signs X.Org releases (listed by Arch Linux).
 local signing_keys = {
 	"3AB285232C46AE43D8E192F4DAB0F78EA6E7E2D2",
@@ -20,7 +20,7 @@ metadata({
 	name = "xorgproto",
 	repo = "core/xorg",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "Combined X.Org X11 protocol headers",
 	website = "https://gitlab.freedesktop.org/xorg/proto/xorgproto",
 	git = "https://gitlab.freedesktop.org/xorg/proto/xorgproto",

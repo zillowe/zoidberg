@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "0.96"
-local sha512 = "893c5f4623ba437bca309633ce1911c900e33a51252fce5f68ea8e74885302f744198e5616ba0155b4e09fb34eedba7e41ac4507403dc9d657e295ccf66c7d31"
+local version = ZOI.VERSION or "0.97"
+local sha512 = "e1f049c7a5fc1f904c104d2c86102ef88871f85226e533bf3816983bcc0527254e83dd22a4d14bcca9fa7c5c61d3f060625ee8117053fe2116c9c7b9268c7057"
 -- Upstream publishes no release tarball of its own: this is GitHub's
 -- archive of the v<version> tag, as Arch Linux and Gentoo build it. The hash
 -- matches Arch's PKGBUILD, Gentoo's Manifest and Alpine Linux's APKBUILD
@@ -9,7 +9,7 @@ metadata({
 	name = "mtr",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Combines the functionality of traceroute and ping into one tool (CLI version)",
 	website = "https://www.bitwizard.nl/mtr/",

@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "3.2.2"
+local version = ZOI.VERSION or "3.2.3"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- Linux's APKBUILD (sha512). Arch Linux builds 3.2.3 from git, for which no
 -- tarball hash is published.
 local sha512 =
-	"492a624e4c0b59685d1ea58a3c2c63ddb4ba5ab9177c7d2a1b7e80be95d38ce02c74fafd2fe0982f7d21e5e75c938cc24a33a12d827dec32727cb8dcd5066450"
+	"a89556f178de90e4b3d62b4d3b34f3d3eb6d511c24f70e2c066e15dac1bf0e89908c486d195b0bc2da00292aee800376f8a241b83253c33688dfd85a048a252f"
 
 -- As Arch Linux builds it, with the Python bindings (-DPYTHON=ON: the
 -- imath and imathnumpy modules on libPyImath, through Boost.Python and its
@@ -20,7 +20,7 @@ metadata({
 	name = "imath",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "C++ library of 2D and 3D vector, matrix and math operations for computer graphics",
 	website = "https://imath.readthedocs.io/",

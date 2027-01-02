@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "0.16.0"
+local version = ZOI.VERSION or "0.17.0"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 local sha512 =
-	"2ac956675262de2cadb1f30e7bb573eba83a3d07470df470e2b9fb965465cfc1f6619e12a5fcb83e28948fb468ec3bc8a0b6466cee34f81c881f429769e7bea6"
+	"e30b16e9ae79fe308143f9b1cb24a3c871e69744a188859c35585f25ff020072d4457a3c05d726adfc2d0e182763558a0fa54db1c5b05731db9833c85924962d"
 -- PyPI sdists are not PGP-signed. The hash matches Alpine Linux's APKBUILD
 -- (sha512); Arch Linux builds the same release from GitHub's archive.
 

@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.14.61"
+local version = ZOI.VERSION or "1.14.62"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- and its sha256 GNOME's own checksum file. GNOME publishes no signature for
 -- it (Arch Linux builds the git tag, unsigned).
 local sha512 =
-	"cd055f4d55c775ef95555bf603181dd9ea97bba55f9258130a23ed5e69b84efb9479c96f49d9b2151aa8adb5717093d7e1243288805da674bbef4498e665dd8a"
+	"07a6f536d9c89f67a02e13a4b227caf60f0df7953d377c41d3bed0eec74155baa1090316f5ab8ccc270d8781c9aaf0cf828aa80436b07d65d2876b508dc22d60"
 local series = version:match("^(%d+%.%d+)")
 
 -- The GNOME Structured File library, as Arch Linux builds its libgsf

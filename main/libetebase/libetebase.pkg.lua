@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "0.5.8"
+local version = ZOI.VERSION or "0.7.0"
 local files = REQUIRE("files")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the release tag; the hash matches Alpine Linux's
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- is 0.5.8, the newest release with one (the C API KDE's EteSync resource
 -- uses is the same).
 local sha512 =
-	"7b3aab9d8522e4237e0ea34e348ab75fdddf400ecd8492a57a602a707b12e18706ee796eca6c4092846d772f5663fb5df749c7c83fca14a04b8c452ca45f55ea"
+	"ecbc741ea22b4d878b897131e45cb266a749b43993f9e5a60814b472a813aa9f54d2cf9cdecce809cfb7e5399c364a2ac635d40f9f729e8df6720da57c366820"
 
 -- The C library of Etebase, EteSync's end-to-end encrypted sync protocol,
 -- built as Arch Linux builds it: cargo with the locked crates (fetched in

@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.6.6"
+local version = ZOI.VERSION or "1.7.0"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- Tobias Brunner's key, the one Arch Linux lists. Arch Linux builds
 -- 1.6.4.
 local sha512 =
-	"964ff586d26fa80b690559eadccb4685c3e31a9a832da9c516a1fda089fe32f15e47f053443717a7bd00c40f5423d0cd728fe704334c50da2f66d323826c5e0a"
+	"ac6aa7e8bee6b887db60266b9e84a583fe0c6d51b44e480e638eeb9b285c66208e51a7ad39785f175963abf7d6368e3da0fb84d6eff6e3f18a39aee4e45cb9de"
 -- Tobias Brunner (listed by Arch Linux).
 local signing_keys = { "12538F8F689B5F1F15F07BE1765FE26C6B467584" }
 
@@ -31,7 +31,7 @@ metadata({
 	name = "strongswan",
 	repo = "core/networkmanager",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "NetworkManager VPN plugin for strongSwan",
 	website = "https://docs.strongswan.org/docs/latest/features/networkManager.html",

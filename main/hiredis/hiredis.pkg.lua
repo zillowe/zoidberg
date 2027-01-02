@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.4.1"
+local version = ZOI.VERSION or "1.5.1"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- no tarball of its own), pinned by the sha512 of Gentoo's Manifest; its
 -- BLAKE2b there matches Arch Linux's PKGBUILD.
 local sha512 =
-	"2f7a826032bedb85473b06684e075d9e57105068c44f21b00217f94a7ebbefaa8700c7bf4675c382060a7b00aceb01c90023fdfbe4024a412e05432b852d6dc2"
+	"3322b676c7edcfa8c0cef4389b380f86a8870824bb13ccc068ef887fceb9b9f33c767ce5e1b957862126a12ea93c652d4c12e9170ca3e59d25740a5f428c753f"
 
 -- Minimalistic C client library for Redis and Valkey, which ccache
 -- (@main/ccache) uses for its Redis storage backend. Built as Arch Linux

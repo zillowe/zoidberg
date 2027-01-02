@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "0.16.3"
+local version = ZOI.VERSION or "0.16.4"
 -- Upstream publishes no signature (Arch Linux builds the git tag). The
 -- source is the crates.io crate of the command line tool (wkg, with its
 -- Cargo.lock); the hash is crates.io's own published checksum (sha256, the
 -- "cksum" of the crates.io index).
-local sha256 = "3a067f38a181756ed5c9782380fe210c72c9c2cc8905f66a1254a7b4dcad6eb0"
+local sha256 = "b8f03a4ad2926c24e2834283bfef15f1701fd73ddb6872aa359c543ff3763858"
 
 -- wkg, the tool of wasm-pkg-tools: it fetches WIT packages and
 -- WebAssembly components from registries (OCI and warg), builds and

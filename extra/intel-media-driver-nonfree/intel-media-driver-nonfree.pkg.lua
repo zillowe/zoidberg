@@ -1,13 +1,13 @@
 -- Version: always @main/intel-media-driver's (the same release, archive and
 -- hash); update both recipes together.
-local version = ZOI.VERSION or "26.3.5"
+local version = ZOI.VERSION or "26.4.6"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the intel-media-26.3.5 tag, pinned by hash; it
 -- matches Alpine Linux's APKBUILD (sha512; Arch Linux pins it by sha256).
 -- Upstream publishes no signature.
 local sha512 =
-	"29d1032a1fe46e2102e337a826980bf9395cac161b60fee9b07ed9e784da01cdf5c3db2ac0e95300ce8900108bec2f66686058122ad75067639fcb2e4f66712a"
+	"8df6d25ff6054abe927230e09d245279ae0a20d32a430eb3958a8127117e45cb5a1fb37141ba153366d4c9fd0dfe723d7ab7aadcfbfbf5d4ec29f0eca3d59cbb"
 
 -- iHD, the VA-API driver for Intel GPUs from Broadwell on, exactly as Arch
 -- Linux builds intel-media-driver: with ENABLE_NONFREE_KERNELS (upstream's

@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "3.0.11"
+local version = ZOI.VERSION or "3.0.12"
 -- Upstream does not sign releases. The same tarball is published on
 -- distfiles.ariadne.space and as a GitHub release asset; the hash matches
 -- Gentoo's Manifest and the GitHub release asset digest (sha256).
-local sha512 = "4265c81027fea6ff4a193adb232d8e8c73d259743f172b2185457376ed0207e15cae17979dfae61c0306e814b58f575a5437743c474d6efcb40a4b197c7e3575"
+local sha512 = "c81cc03f6bb1a132ca42748350b0adb5d6205fa1c1ef0980f44cc0fb48ad17f3233c048558bdbadd607a3858af8bd34454606f85b9d4afef9f7272a70e846424"
 
 metadata({
 	name = "pkgconf",

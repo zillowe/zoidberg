@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "5.15.18"
+local version = ZOI.VERSION or "5.15.19"
 local once = REQUIRE("once")
 local files = REQUIRE("files")
 local sh = REQUIRE("sh")
 -- Qt's last open-source 5.15 release tarball; the hash matches Fedora's
 -- sources file (SHA512). Qt does not sign its tarballs.
 local sha512 =
-	"d39c831e6f3ddcd6a50f103ff60a0700b451f137782249508b7447a80066e3e9259c9b5038e6077ccf8df06b6afefec232c3c4dd331d85765089c92571708206"
+	"ced1141f5c8f7de26ba009f1cfd31259f2b320782497fac677ef3f5357b1e9df6b65045aa0c0c4d3c1c1de9d9a00bc286eceb4f9b097d2a62f0ceab39c6134b0"
 -- KDE's Qt 5 patch collection (the kde/5.15 branch since v5.15.18-lts-lgpl)
 -- as one patch, from Fedora's lookaside cache; the hash is Fedora's sources
 -- file's. Arch Linux builds the same branch from a git commit instead,
@@ -48,7 +48,7 @@ metadata({
 	name = "base",
 	repo = "main/kde/qt5",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A cross-platform application and UI framework (Qt 5)",
 	website = "https://www.qt.io",

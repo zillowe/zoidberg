@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "0.9.154"
-local sha512 = "ace18c57eafca51b12ee029af3b8e4dc7db1f0bdaa9cf44e9c230f8a226f656a827aeb489672f577f3d83a0b8fb36647b1dfad316e2e85a43a0f80bea0edfa79"
+local version = ZOI.VERSION or "0.9.155"
+local sha512 = "95c20ef29e0c81936d5c600f96de4702ce6f66f69a79c7e0090c2d67717e7027883b400b44d39ce85c65056ce378f3aa018938714e5bafd2469cc4a7195c416d"
 -- Upstream publishes no signature. The source is the crates.io crate, pinned by hash; its sha256 matches crates.io's checksum.
 -- Built without the self-update feature, as Arch Linux: Zoi updates it.
 

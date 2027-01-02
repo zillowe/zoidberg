@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "4.2.9"
+local version = ZOI.VERSION or "4.3.1"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- GitHub's archive of the tag; the hash matches Arch Linux's sha512sums.
 -- Upstream signs nothing.
 local sha512 =
-	"5c74521150f49a1055b909e01629ced3b97f222d0d81b0f5b42dcca4915fff11a11e247cc1ec37bcb669b819812892c950ec980275cbebe9897a2aec8b52ab3d"
+	"92f22980c25f838862896ed9522c779c85b9e19ff06feeee294bf912c0761aaf106ea000c3cdeec05e07ee32e920176ed007c35432f0a0714f41a656ce468f2e"
 
 -- JasPer, the JPEG 2000 Part 1 codec, as Arch Linux builds it: shared,
 -- libjpeg support, the OpenGL viewer jiv (freeglut, GLU), no RPATH, fat LTO

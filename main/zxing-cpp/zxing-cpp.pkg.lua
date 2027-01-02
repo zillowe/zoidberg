@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "3.1.1"
+local version = ZOI.VERSION or "3.2.3"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- Linux builds the 3.2.2 git tag, for which no tarball hash is published
 -- yet. Upstream publishes no signature.
 local sha512 =
-	"154a9ed31ef8a9b442f552ce479fd2beb1ebc5c6789fcffa2fbcbbc9ec2bbd57aabcc05cb1dd96d1d72459018524fc1f976dd85d95f2da0bc074fd5fe76ae8dc"
+	"5f970eaee4bf1c27dd712d3d20ea2f06c6bd6acfb85e85e1ca3cbfd4378dd096166c831bd58a3d2fa64ae07fed3317cce2200c9e4b1e3c6c469b5dd047f6d422"
 
 -- As Arch Linux builds it: the readers, the C API and both writer
 -- backends (the new one encodes through the system libzint, @main/zint,
@@ -21,7 +21,7 @@ metadata({
 	name = "zxing-cpp",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Multi-format 1D and 2D barcode reading and writing library",
 	website = "https://github.com/zxing-cpp/zxing-cpp",

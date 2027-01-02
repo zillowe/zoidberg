@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "26.3.5"
+local version = ZOI.VERSION or "26.4.6"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the intel-onevpl-26.3.5 tag, pinned by Arch Linux's
 -- sha256sums. Upstream publishes no signature.
-local sha256 = "92867a0f8c09d81419102a61713e9f98dfd2af3fc9c91c6f4fb6d0c784c8e442"
+local sha256 = "877626bf49cc20cd331ea55a34b564c49146e944f68a6081c80a5de68698580e"
 
 -- As Arch Linux: Intel's oneVPL runtime for GPUs from Tiger Lake on
 -- (libmfx-gen, which @core/libvpl's dispatcher loads for Quick Sync Video),

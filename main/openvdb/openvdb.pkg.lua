@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "13.1.0"
+local version = ZOI.VERSION or "14.0.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- GitHub's archive of the release tag; the hash is the one in Fedora's
 -- sources file. Upstream signs nothing.
 local sha512 =
-	"4b6b077a0c661251005e7875c86997ca02a95124d28e647e0bcde0fc004bb40612265d493368cfe1a311966210cb1126fd0cb1897fd09ed3bc631aa3fa806512"
+	"d237d36f5dd361c2a8e8ce8c12bde9876e7519b1fada87a3c0424a52a1845a4ef0e0175f84e6c51eb8349ac2dc9b42cf870fa430e809572f8811134717ea6829"
 
 -- OpenVDB, sparse volumes such as smoke and clouds, with NanoVDB's headers
 -- for GPUs. As Arch Linux builds it, without the static library, the

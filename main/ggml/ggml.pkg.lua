@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.2.0"
+local version = ZOI.VERSION or "1.4.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -9,7 +9,7 @@ local sh = REQUIRE("sh")
 -- 1.3.0 from git, which nobody publishes an archive hash for. Upstream
 -- signs nothing.
 local sha512 =
-	"39a1c100b138ad34c4a7b2b38a3ca5e68877072555b5b663693b53aa10a4abc2889625143d16ada24cb5f8b69ccafa377aa8f7b0b443725c782d46f4a690631b"
+	"f2be170ff6924df3e9f284e01bbabedcc925c469ff1bf90144f0fb39aa48ed08cacb5912d5558aabb61ac3f954d1d4fe03ce84cf81dee679b15f6514286ff08b"
 
 -- ggml, the tensor library under whisper.cpp and llama.cpp, shared by both
 -- as Arch Linux's ggml pkgbase builds it: backends as modules loaded at run

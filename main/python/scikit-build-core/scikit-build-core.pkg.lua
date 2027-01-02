@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "1.2.0"
+local version = ZOI.VERSION or "1.2.1"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- PyPI sdists are not PGP-signed. The hash is the sha256 PyPI publishes for
 -- the sdist (its JSON API); Arch Linux (1.1.1, b2sum only) and Alpine Linux
 -- (1.0.3) are behind. The sdist carries the version file hatch-vcs would
 -- read from git.
-local sha256 = "03ee1bc2e82c238fa175a805444f9d1587e0e36fd55243b14486c970d8601826"
+local sha256 = "551b512ec95dcaf83d9b7cbdbf75f3c48a32f957a0c276a278acbe026c1639d3"
 
 -- As Arch Linux's python-scikit-build-core: a wheel built with hatchling
 -- and hatch-vcs, installed with installer; CMake and Ninja at run time.

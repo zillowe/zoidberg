@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "2.5"
+local version = ZOI.VERSION or "2.6"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball; the hash matches Alpine Linux's APKBUILD and
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- key (as @main/libvoikko), whose user IDs are bound with SHA-1
 -- signatures, which Zoi does not accept: the hash stands in.
 local sha512 =
-	"6de3c6c13a9fb05a463a55177dc1707d5e4ca01c7ccf08e0f8ab73cb3a353ee4935adc23a1b5f6c5da568dbb075c081a700d8d46eb99b6bcbed0efb4d977f59a"
+	"2290a14a42e8f9283996513fb2d026bdad65b2e014255409659b75ce6812c52937133e8329b0684f8f3dadeb0098321be6acae7a4d16772d4e659bfc37d439ed"
 
 -- The Finnish dictionary of Voikko (@main/libvoikko): the morphology
 -- compiled with Foma (@main/foma) into Voikko's VFST format, as Alpine

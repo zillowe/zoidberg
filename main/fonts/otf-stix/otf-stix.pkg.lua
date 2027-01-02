@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "2.13b171"
+local version = ZOI.VERSION or "2.14"
 local sh = REQUIRE("sh")
 -- GitHub's archive of the release tag (upstream attaches no files to its
 -- releases); the hash matches Fedora's sources file (sha512,
 -- stixfonts-2.13b171.tar.gz). Upstream publishes no signature.
 local sha512 =
-	"6d034ce6f760ba9ea571c715eff7c9d874e20f942b97613178dfb62f059d472d4648b2f5f91ec7c2da2b4d4347465c406f0ba630cf8180244af5d6dd1a2d9d3c"
+	"15db00891e05c7a32836f095fac4cdf6b439abf4c5a11d417977f3fb8eff00f1e077485c9d001e4211c0f4ff2180848c1d453f2f5ed8659738437cc8389fddcf"
 
 -- STIX Two, the scientific and engineering typeface (text faces and the
 -- OpenType math font), as Fedora's stix-fonts packages it: the static

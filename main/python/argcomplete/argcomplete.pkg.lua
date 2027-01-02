@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "3.9.1"
+local version = ZOI.VERSION or "3.9.3"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- The PyPI sdist (its version from PKG-INFO, so hatch-vcs needs no git);
 -- the hash matches Fedora's sources file (sha512). Arch Linux builds the
 -- signed git tag of the same release; the sdist itself is not signed.
-local sha512 = "263d91cbe34cdeb16f7fae0809f9cf18b9f6b0a41a7a419c5c2a91505cc85fdd39dd273bacf867c92fcd7c69a9d1b343c3c1578ba1799f64b93f23fa43fffda3"
+local sha512 = "042f8c67f076afebd471d3670437c20f04fa591dfb6e8a533a7a303376808962432ffe150cd99c0b960baebf02bc86906e93dfd8b8f2e859765b517a9af441ac"
 
 -- Tab completion for argparse-based Python programs, as Arch Linux's
 -- python-argcomplete: the argcomplete module and the

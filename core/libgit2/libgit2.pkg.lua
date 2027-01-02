@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "1.9.8"
+local version = ZOI.VERSION or "2.0.0"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
 local sha512 =
-	"126f117ba5d360654cb8128e8c56ef3c2157b1731d7ca5f5ff077dbb0543446741fb8879c8c3c65a71f6669d6ea8b845de3c9d8c446681d0adf054bf3502b9a6"
+	"950697871777ad138f2c039d7b1f033cd7e5ed3a976c23afab314df04241887f49f052764f1445606b5584a9e5b3edc95360af151a6f162a300c45920ff8fdc7"
 -- Upstream publishes no source tarball or signature; this is GitHub's
 -- archive of the v1.9.8 tag, as Arch Linux uses it, pinned by hash. The hash
 -- matches Arch Linux's PKGBUILD (sha512).
@@ -15,7 +15,7 @@ metadata({
 	version = version,
 	-- As in Arch Linux, whose earlier libgit2 versions had a larger number.
 	epoch = 1,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A linkable library for Git",
 	website = "https://libgit2.org/",

@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "9.12"
+local version = ZOI.VERSION or "9.13"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
 local sha512 =
-	"f25514cf02fd25365252d9a8f6fc5f8ed063fffdcb11c7eff380e3fa632741105d11b45ded332a2af5e913f77a143b68a2bd1fbdca0085e127fb17c80c35279b"
+	"e193619d9e58880ed7f5b1c5d4a0073aff0c910357653edfe94e84238ab4e6377ca5d3cd1fcab440c13fd68b061dee769c4557acab54be037026183e2288bb9d"
 -- Upstream signs releases (key 6C37DC12121A5006BC1DB804DF6FD971306037D9,
 -- Pádraig Brady), but when 9.12 was signed the key was only bound with a
 -- SHA-1 self-signature, which Zoi's verifier rejects (its newer bindings
@@ -21,7 +21,7 @@ metadata({
 	name = "coreutils",
 	repo = "core",
 	version = version,
-	revision = "10",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "The basic file, shell and text manipulation utilities of the GNU operating system",
 	website = "https://www.gnu.org/software/coreutils/",

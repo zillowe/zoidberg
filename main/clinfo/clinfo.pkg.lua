@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "3.0.25.02.14"
+local version = ZOI.VERSION or "3.1.26.09.26"
 local sh = REQUIRE("sh")
 -- GitHub's archive of the 3.0.25.02.14 tag, pinned by Arch Linux's
 -- sha256sums. Upstream publishes no signature.
-local sha256 = "48b77dc33315e6f760791a2984f98ea4bff28504ff37d460d8291585f49fcd3a"
+local sha256 = "e944132329c6613b686ba0fcd373b15ebb553c367a01a734af8519ddb095c01f"
 
 -- As Arch Linux: clinfo, built against @core/ocl-icd's OpenCL loader, with
 -- its manual page.
