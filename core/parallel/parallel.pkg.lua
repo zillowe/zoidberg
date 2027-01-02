@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "20261122"
-local sha512 = "08c81ee820afd071b0f21f3d54d6a70b82fec87c9dcff6b99d24557f6f27cdef96a3d585c109e2a77121521057959dd90697b633198ffb82499184b5cfbb49c9"
+local version = ZOI.VERSION or "20261222"
+local sha512 = "d93e0aa17fda4c5e449873ed2c40e6f97e3f576cbe786ffbf6f4b09bd7baedc0bc1697f7aea5119fa677e886fd6ada572d7c7ba68b4df53010ae7603b49138ed"
 -- The hash matches Arch Linux's PKGBUILD.
 
 -- Upstream signs releases (Ole Tange, GNU parallel's author, key

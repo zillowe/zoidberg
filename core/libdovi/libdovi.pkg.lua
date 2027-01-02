@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "3.3.2"
+local version = ZOI.VERSION or "3.5.0"
 local files = REQUIRE("files")
 local sh = REQUIRE("sh")
 -- Upstream publishes no signature. The source is GitHub's archive of the
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- APKBUILD (sha512). Arch Linux packages 3.4.0 from git, with no published
 -- tarball hash.
 local sha512 =
-	"5883c9cb1106b41d3c5280685f0a30ee6e0edd6d9410c31d8669d9ad0da0fecc63840e1b5f20b5ab32637ccd946b06064da66185f2b7856fc6be23cd9830dc1a"
+	"564c50404b98d83a90dc32d45fbaef8067fba2473a2bfc4554b2314e1e5f8f840d8265dfe2a26dd3dc57abae65a0817fc4689e5c0d114b84a1a1e46a9dbf2e83"
 
 -- As Arch Linux builds it: the dolby_vision crate's C library (cargo-c),
 -- LTO with one codegen unit, shared only, with upstream's tests.

@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "5.15.18"
+local version = ZOI.VERSION or "5.15.19"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Qt's last open-source 5.15 release tarball; the hash matches Fedora's
 -- sources file (SHA512). Qt does not sign its tarballs.
 local sha512 =
-	"9e0d07a4a91eb6dd1bde6b211bae2b64f2035a28176c277adb86ab5d3a281c7740930dc304db94990c1d2277ef54d17b934f99326413719626fb161b612c033f"
+	"803c1b1e6c4c10604fb25d926b1f786f020b1ae422e98bd63c62c9d1a7352e9873e181a235830da029c21fe400b6047f0a611f9fb30af946f6e4e167d68c94c9"
 
 -- As Arch Linux builds it: the Wayland platform plugin, QtWaylandClient and
 -- QtWaylandCompositor for Qt 5, so Qt 5 applications run natively in a

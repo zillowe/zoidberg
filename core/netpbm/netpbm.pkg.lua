@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "10.86.51"
+local version = ZOI.VERSION or "10.86.52"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Netpbm releases are not signed. The hash matches Arch Linux's sha256sums
 -- for the super_stable release tarball.
-local sha256 = "17d41387e7343da10925690b813ba91c6bd901b417e51500ba4272556a4e5302"
+local sha256 = "71a7a72ff121327d4de4dea96c6b20a8a6f784aee1d235eb71eb2d16cdbbf65a"
 
 -- As Arch Linux builds it: the super_stable series of the Netpbm image
 -- toolkit (the pnm/pbm/pgm/ppm/pam converters and filters groff's

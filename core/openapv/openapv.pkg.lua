@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.1.3.0"
+local version = ZOI.VERSION or "1.1.4.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- GitHub's archive of the v1.1.3.0 tag; the hash matches Fedora's sources
 -- file (sha512). Upstream signs nothing.
 local sha512 =
-	"6432f26835e67cd83a1f31b10ff4f5a47b289e1b8ad886f35ef500598fe34adc224e0c81b07edaf09a447973e5cc7479ac485e0326a1a76daba8265ba3f40704"
+	"09a5fea0310e4218491d34d77d4544761c4aad04cde808636ccc3b0208ec672774531a6e3db40e77dc4fea2146cb7769f25827f9fcf42fbb487b64ef27150461"
 
 -- OpenAPV, the Academy Software Foundation's reference encoder and decoder
 -- of APV (Advanced Professional Video, the intra-frame mezzanine codec of

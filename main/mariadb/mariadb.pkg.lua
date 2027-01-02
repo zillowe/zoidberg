@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "13.1.2"
+local version = ZOI.VERSION or "13.3.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- is upstream's published sha512sums.txt for 13.1.2; the tarball is checked
 -- against its signature. (Arch Linux builds the signed git tag.)
 local sha512 =
-	"5bb837efc1c0660b1c9265bac1ecc8866cdc7476b46783f51b1a1d516b8e227a00458a4003bcf2deae77d1ce41b078f3f7c205446f1045d74b4558f74e0652cb"
+	"4271cd613eb429048dad96ae9e0bf837fac6b2b85a12048115bce75843c09d53d32f56d42132a1785615c8403f3e3b828f64cfe02f1c8671f1da4393b27f006b"
 -- MariaDB's release signing key (Arch Linux's validpgpkeys), the copy
 -- @core/mariadb-connector-c uses.
 local signing_key = "177F4010FE56CA3336300305F1656F24C74CD1D8"
@@ -93,7 +93,7 @@ metadata({
 	name = "mariadb",
 	repo = "main",
 	version = version,
-	revision = "4",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Fast SQL database server, derived from MySQL",
 	website = "https://mariadb.org/",

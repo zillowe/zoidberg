@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "3.5.1"
+local version = ZOI.VERSION or "3.5.3"
 local sh = REQUIRE("sh")
 -- GitHub's archive of the release tag; the hash matches Gentoo's Manifest.
 -- Upstream signs neither.
 local sha512 =
-	"29d87d7dc7f6a96d4a572700648e351cf3c5b7186a3c46aca97f373f25bc24fa7c17708390b6092d172b733beeab249a2906eddac5c59ac98f774054470ea0b6"
+	"5a527f8077dedaf91d091d4cb54f63715648da2f5eb66583c9f1cba252798be246467c5a259e92629943ffba49850231b5ca846af57fbacf8f2d700b82681a4d"
 
 -- DKMS, which builds kernel modules from source for each installed kernel, as
 -- Arch Linux builds it. Parlex's own drivers (nvidia-open, virtualbox-host,
@@ -16,7 +16,7 @@ metadata({
 	name = "dkms",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "Dynamic Kernel Module Support: builds out-of-tree modules for every kernel",
 	website = "https://github.com/dkms-project/dkms",
 	git = "https://github.com/dkms-project/dkms",

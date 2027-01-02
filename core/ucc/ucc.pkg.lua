@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.9.0"
+local version = ZOI.VERSION or "1.10.0"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- GitHub's archive of the tag, as Arch Linux builds it (upstream publishes no
 -- release tarball); hashed from a download, which matches Arch's b2sums.
 local sha512 =
-	"638d3c509dc22d0158cbfca202a1a096a176bb9b68da7a9fdedd4338a82c4554ef0fbb868fbff1aafd4c4b0d18216e7e6f9ca4ff623bc27afadd15d9de49d1e5"
+	"bc59bcebd6981e3cbf0991e317e0154f4c19e475dd26c5d237afff8698403d30209475f7d3f80e174dc804be2effd50784d04be8559672de06b3efa4ae2fa85e"
 
 -- Unified Collective Communication, over UCX: as Arch Linux's openucc, without
 -- CUDA, ROCm, NCCL and RCCL, which Zoidberg does not package, and without its

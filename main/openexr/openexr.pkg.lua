@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "3.4.19"
+local version = ZOI.VERSION or "3.5.5"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -9,7 +9,7 @@ local sh = REQUIRE("sh")
 -- Linux builds 3.5 from git (no tarball hash published), which also needs
 -- OpenJPH; the 3.4 series does not.
 local sha512 =
-	"4ae607e61b00a24d21387e91b9d437c4540f0a69292b7fad417f4977c8876f9e0ce96f1212ee09b2c1bf9dd0bba7c980edd147f44e3cc2fccf788cf40fa2fb68"
+	"df3f2bae270fbedc4fd1d09d06f24129c063d1d67362a64abd8dec8f78ee443fd06316c9c383a2114a312d427a6d9d3e54e05aae9582c6413dffb23d72f4d4ea"
 local images_commit = "e38ffb0790f62f05a6f083a6fa4cac150b3b7452"
 local images_sha512 =
 	"b038344145470acc8656bf528fad975877948483848cf5f6d3f1ba55da1c98710343fff0240e14fdd55ec8c4c32f27a31c4dea87526569e26cdbef86fc87da43"
@@ -31,7 +31,7 @@ metadata({
 	name = "openexr",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "High dynamic-range image file format library",
 	website = "https://www.openexr.com/",

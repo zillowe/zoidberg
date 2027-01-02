@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.5.0"
+local version = ZOI.VERSION or "1.6.1"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- GitHub's archive of the v1.5.0 tag, as Arch Linux builds it; the hash
 -- matches Arch Linux's PKGBUILD (sha512). Upstream does not sign it.
 local sha512 =
-	"d3072f590212d40010fa7946e000ac9fe927c9058fcda518c14275c7a217207db644d44a124398873d3875bb5f1f8e52dbeccfbc4b4c003e8e35fd83486fc343"
+	"8d5b1996bcd454ee4bb71da432eb6fdabe4c63e4542e6852cef25dca4d692865cfa1186e79ec9d13b87b4d910a6332fa8639df10b5f8eda1b5394f53e427f645"
 
 -- Cap'n Proto, the serialization and RPC system (sequoia-sq's key store
 -- talks to its server over it; its build compiles the schemas with capnp),

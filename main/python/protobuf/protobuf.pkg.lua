@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "7.37.0"
+local version = ZOI.VERSION or "7.37.1"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- PyPI's sdist (not PGP-signed); the sha256 is the one PyPI publishes for
 -- it. 7.37.0 is the Python release of Protocol Buffers 37.0, the version of
 -- @main/protobuf's protoc: generated code needs a runtime at least as new.
-local sha256 = "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
+local sha256 = "31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019"
 
 -- The Protocol Buffers runtime for Python, with its upb-based C extension
 -- (google._upb._message). Arch Linux's python-protobuf builds the same
@@ -17,7 +17,7 @@ metadata({
 	name = "protobuf",
 	repo = "main/python",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- No link-time optimisation, as Arch Linux (options=(!lto)).
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },

@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "2.18.4"
+local version = ZOI.VERSION or "2.19.0"
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Matches Alpine Linux's sha512sums. Upstream publishes the release tarball
 -- unsigned (Arch Linux builds the signed git tag, which needs a checkout).
 local sha512 =
-	"53b2759536963c649ef3950a94eb9971e9f2e3b96d8cc4e3265d4c3c2d14cb5cffa528435f04d5b22d0f43534e24e11c6e05822c933c77a58cb3a70dad2608d5"
+	"7b51387ab5ee06859196fdfda8ed4bee94315c1c18579267166c7542f10be88434223b75589912657c745fc0db9c6fb623b3459ed5c68ba2b4b86a0f1cbfe296"
 
 -- As Arch Linux builds it (Expat for the configuration, the bitmap and
 -- sub-pixel configurations left to the user), with the upstream commit Arch
@@ -22,7 +22,7 @@ metadata({
 	name = "fontconfig",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Library for configuring and customizing font access",
 	website = "https://www.freedesktop.org/wiki/Software/fontconfig/",

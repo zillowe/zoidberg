@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "0.12.0"
+local version = ZOI.VERSION or "0.13.0"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- signature. Arch Linux has 0.13.0 from git, with no published tarball
 -- hash.
 local sha512 =
-	"71d45123e47588c8028c0e01a7820c7a18d98df05c29b5318ab6858eaff5f249879763907201ba19a93f817c6ef75c393c1974d2a0cc8e461c4e2709ca6fa45f"
+	"f5a6cc4c875c9cdd217001096d34e5912afffdf3a58bae816c1c28c7e241eb0909ea37af0bef6d4b2fb8fae20ae94e29b2ef30fb65f778d4a7d62e07e20e3f85"
 local testdata_commit = "73695d303670c90e4d506ea89d9901b081385089"
 local testdata_sha512 =
 	"8c02a1b7752da9ec93c228436c4bbcdafb5b655e6386a76cf9ccfc4b1c5d4614d9ec3b9931281a57a5348720d4641ff518cb6ed9e06a5dcb0725fd9fda138618"
@@ -42,7 +42,7 @@ metadata({
 	name = "libjxl",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "JPEG XL image format reference implementation",
 	website = "https://jpeg.org/jpegxl/",

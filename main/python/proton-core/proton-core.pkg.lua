@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "0.7.0"
+local version = ZOI.VERSION or "0.7.4"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the release tag, as Debian took it (its orig
@@ -10,7 +10,7 @@ local sh = REQUIRE("sh")
 -- patches/ holds Debian's change capping the password handed to bcrypt at
 -- its 72 bytes: bcrypt 5 (@core/python/bcrypt) raises an error where
 -- older versions cut it silently, so the hashes stay the same.
-local sha256 = "7b917102785e85ed3960afc1813fb7e87de6742db3eb77153cc6b3dafa68cca7"
+local sha256 = "602f2554333a9165e56ab9fc4c42960dc6ebaf4eb8a64cbb2e1d95d72dcf20c2"
 
 -- Proton's core Python library (the Proton API session with SRP
 -- authentication, the transports with alternative routing, and the

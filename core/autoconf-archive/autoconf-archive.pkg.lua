@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "2026.11.11"
+local version = ZOI.VERSION or "2026.12.26"
 local autotools = REQUIRE("autotools")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- The hash matches Alpine Linux's APKBUILD.
 local sha512 =
-	"1d2f340c3485594da9b1feb25862a8e738eaacc6698c52514c92bd4c968554eaa6d79591dd776c4794c3580f1b3c8ef6d190b246dbd0875b96be15a564c9958f"
+	"fc20331a1784fabfef92632c6e963247a26454623e56987b15eb21fd8609f3ae845ad5c9319c1d861b11ed5454def7f067661a666fa59b3c19d7a368ea0dd96c"
 -- 1A4F63A13A4649B632F65EE141BC28FE99089D72: Peter Simons, the Autoconf Archive's maintainer; listed as a valid key by Arch Linux.
 local signing_keys = { "1A4F63A13A4649B632F65EE141BC28FE99089D72" }
 
@@ -15,7 +15,7 @@ metadata({
 	name = "autoconf-archive",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "A collection of freely re-usable Autoconf macros",
 	website = "https://www.gnu.org/software/autoconf-archive/",
 	license = "GPL-3.0-or-later WITH Autoconf-exception-3.0",

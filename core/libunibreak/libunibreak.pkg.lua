@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "7.0"
+local version = ZOI.VERSION or "8.0"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- The hash matches Arch Linux's PKGBUILD (sha256) for GitHub's archive of
 -- the tag. Upstream publishes no signature.
-local sha256 = "e4cb1a0d9aebb129c9856ec75e3d98e675997e385cce4e0106ef8f68e09afaa3"
+local sha256 = "35f1008184c13de55793fa292b62a0c10739f1294f401a3b6a772edc145a4b3b"
 local tag = "libunibreak_" .. version:gsub("%.", "_")
 
 -- As Arch Linux builds it (bootstrapped autotools, shared only), with

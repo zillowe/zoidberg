@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "2.5.1"
-local sha512 = "b23c7d59b0e414eef4dae9b38e995e529eefacc14d9a6661572a6915dd61670467dc43568f69a2c6ef16996e326249e51921fb32212f54883fcec58ff6f3ec39"
+local version = ZOI.VERSION or "2.7.0"
+local sha512 = "9e3ade7b8e09dab7b95274794b8df6a14c3aab8b01ccbb1723dd558d18623189a20fb0a367ee59d9ff2d10aa8d871436da34b034eca84784d6eaa7b9c1372487"
 -- Upstream publishes no source tarball or signature. This is GitHub's
 -- archive of the v2.5.1 tag, pinned by hash.
 
@@ -23,7 +23,7 @@ metadata({
 	name = "opencode",
 	repo = "extra",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- A compiled Bun program keeps its code after the ELF, which stripping
 	-- would destroy.
 	debug = { strip = false },

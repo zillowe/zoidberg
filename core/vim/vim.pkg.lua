@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "9.2.1531"
-local sha512 = "24a130b4f3ed384730f88a7675ef9f88ea5c8e53ee07bb133ea087016988cf3a22161f7bad3761d16e7c55a764e57f31a85e02ec2e4fb37a8030e2f57d933d43"
+local version = ZOI.VERSION or "9.2.1646"
+local sha512 = "75b8a6b961e2e90244251501e2dd39fffb95cad78e05d85c7be1e90e36688ac2afd984c0728d0bb65e056c2fed58482d4438aa17126b244bb7f45e72f480c82e"
 -- Upstream publishes no release tarballs, only signed git tags; this is
 -- GitHub's archive of the tag, pinned by hash. Hashed from a download:
 -- Gentoo had not reached this patch level yet, and Arch builds the git tag.
@@ -11,7 +11,7 @@ metadata({
 	name = "vim",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Vi Improved, a highly configurable, improved version of the vi text editor",
 	title = "Vim",

@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "3.0.0"
-local sha512 = "ba732b4e4ba38a404bb4c12ca8ded6cb820eb426d907958f1e5761f6815712a412ca10a9c2d737df8e692f7c25791fe612288e417549bba96a3d230bb99eb171"
+local version = ZOI.VERSION or "3.1.0"
+local sha512 = "77bbdc10337091226dcb78467018977858cb14bb8bb526dd9229041a8c6ba7246a60e811abae22c15ade5a01a0f3d0d2bdb3da43c46c0320ada5a064af7b56ff"
 -- Upstream publishes no signature or source tarball. This is GitHub's
 -- archive of the v3.0.0 tag, pinned by the sha512 Fedora's `sources`
 -- publishes for it (Arch Linux clones the tag).

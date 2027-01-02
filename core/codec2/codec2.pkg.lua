@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.3.0"
+local version = ZOI.VERSION or "2.0.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- GitHub's archive of the 1.3.0 tag; the hash matches Fedora's sources
 -- file (sha512; Arch Linux is still at 1.2.0). Upstream signs nothing.
 local sha512 =
-	"d95e8275491ffa7ba0b9b28565ecc90578d6412c21396ec60dc24bcb987e71aac53c95f59ee6e91ce084d90c04d8e941401bc54777c0e730a46bcc4e42ac5867"
+	"32e1fede65c80836e173f42380b84941be46d31f9ed8007bd680f3c1243955bb72fc666f699c03e032c3407d7c0b5079654c418789e830c4075ae9e8ce975d78"
 
 -- Codec 2, the low-bitrate speech codec of digital voice radio, and the
 -- FreeDV modems, built as Arch Linux builds it (CMake, no RPATH, the codec

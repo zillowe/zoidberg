@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.7.2"
+local version = ZOI.VERSION or "1.8.1"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- publishes a tarball hash yet. kernel.org signs the uncompressed tar
 -- (.tar.sign), which this does not check.
 local sha512 =
-	"30f3611175a5c29556282f3f2894701a5837eb869608d89d78c280af448bbc3a5b6c83f51c28f991847c0eb7c42aa57599bbc31433f1b3b2c8d162cb2169b91f"
+	"9a2987aab1e3be91b71a72e5aea7a4e3f88e66521e68fea25345f5e1f86189c0ed82668e31d4ce7869cb0e0277289ffa3b62bc2a002f2d18849be84aa4fab757"
 
 -- The Device Tree Compiler and libfdt (which QEMU's ARM, RISC-V and other
 -- machines use to build their device trees), as Arch Linux builds it: YAML

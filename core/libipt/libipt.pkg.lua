@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "2.2"
+local version = ZOI.VERSION or "2.2.2"
 local cmake = REQUIRE("cmake")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the v2.2 tag; the hash matches Fedora's sources file
 -- (sha512). Upstream signs nothing.
 local sha512 =
-	"04bf8a11334eb796df60aa648c2fc42e3d25178ece8d93e6e5b3ec6849fafde8a8aac119590fc4b0df04d8d4b54be9ecb1394866b4336d7d8ff6bfffa37b9d69"
+	"ef864096ac8f6fd9d36bb86d8df7c3e4a5432a95d066cb097c0e5f4d7eaf64bc828c790a4e3e9a3c66cbe80cfabebcb69cef61c618770733ee0bdb00b37f8c0d"
 
 -- libipt, Intel's Processor Trace decoder library: GDB (@core/gdb) uses
 -- it for `record btrace pt`, instruction and function-call history from
@@ -20,7 +20,7 @@ metadata({
 	name = "libipt",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Intel Processor Trace decoder library",
 	website = "https://github.com/intel/libipt",

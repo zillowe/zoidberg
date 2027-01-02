@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "7.0.2"
+local version = ZOI.VERSION or "8.1.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -7,7 +7,7 @@ local sh = REQUIRE("sh")
 -- Upstream signs nothing; the hash is the one in Arch Linux's PKGBUILD
 -- (sha512sums), the same as Fedora's sources file.
 local sha512 =
-	"722d7a65090153a9892749fc7b9513d86a75534f7ea49ad4ce18c3360c3740b0c7255e4510fd956215eb25f807fbdc668c1af0262a4cc87de678561198448f8b"
+	"29a07c5fbba638738eb9b5443f4d1be0c424b8a5bf6982c40fb791123cbefdd930fff0b04d5debb21151991168f3ebaebab6e7f03bc1c64013e62040bb6a55f4"
 
 -- Client library for NFS shares (gvfs-nfs, KDE's kio-extras), as Arch Linux
 -- builds it: TLS (GnuTLS) and Kerberos (krb5) support, multithreading, the

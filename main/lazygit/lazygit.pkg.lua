@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "0.68.0"
-local sha512 = "3b1d2a51a03004f0d97e250072979a534e9977f0cb2adf366aec7d85933624c9929eab893d00040d6fa436eac834588cf8fb87a273bf2be6b1a3c7e25196c522"
+local version = ZOI.VERSION or "0.69.0"
+local sha512 = "e66f76aa078fef517ac6dab9d1a4ff5c40096c14303a2d7481455d9f15e5573b7f3df8f01dd675145eb1979eb37d611a6b67005ab42bb33d1026f4b3da69dbbe"
 -- Upstream publishes no source tarball or signature; this is GitHub's
 -- archive of the v0.68.0 tag (the source Arch Linux's PKGBUILD uses),
 -- pinned by hash. The archive matches Arch's checksums.

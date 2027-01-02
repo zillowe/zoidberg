@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "202608"
+local version = ZOI.VERSION or "202611"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- GitHub's archives of the edk2 release tag and of brotli 1.2.1 (the
 -- submodule edk2's BaseTools build), as Gentoo pins them; the hashes match
 -- Gentoo's Manifest. Upstream publishes no signatures.
 local sha512 =
-	"1f59215623dc9686102c18738c5cbb20d859708d49c2ea3be74cb692f414b74285671742cd9cf79706b6dccc72258e01645a2ec3ac84a9bb53f036284f165dd2"
+	"c6b2f0201a316429176431b2c371cb4d2fab5a9e16412d593c6996c56c8dc79981289950d36663be7729b0e9a41d7c6419ebcaa676c01f462c23836bf28e2769"
 -- MIPI SyS-T, the submodule MdePkg's trace library builds with, at the
 -- commit edk2's tag pins (Gentoo's archive and hash).
 local mipisyst_commit = "370b5944c046bab043dd8b133727b2135af7747a"
@@ -27,7 +27,7 @@ metadata({
 	name = "edk2-shell",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "The UEFI Shell from TianoCore EDK II",
 	website = "https://www.tianocore.org/",
 	git = "https://github.com/tianocore/edk2",

@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "4.0"
+local version = ZOI.VERSION or "4.1"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- Upstream publishes no signature. The hash was computed from the download,
 -- which matches Arch Linux's b2sums (Gentoo had not reached 4.0).
 local sha512 =
-	"70fa51fe84dd499d171ebf6c05ec82399eb8b0148fb4c08470a61efe9cf826474132ee98166dc63ee5c3646b2c8e955680e4306dd26f590b7810732ab486dd8b"
+	"3dec4bff466acb4211eb4e4926cd8845c247438b80cb1e51f87f320bf9fab44c7a2b541744e3c1b7166c826359e95ce61e16298be03ec4de9dbbf379e10f2601"
 
 -- As Rocky Linux's lame, lame-libs and lame-devel, with Arch Linux's two
 -- patches for 4.0 (patches/): a symbol missing from the library's export list,
@@ -17,7 +17,7 @@ metadata({
 	name = "lame",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "MP3 encoder (LAME Ain't an MP3 Encoder) and its library",
 	website = "https://lame.sourceforge.io/",

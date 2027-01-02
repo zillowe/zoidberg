@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.23.2"
+local version = ZOI.VERSION or "1.24.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -9,7 +9,7 @@ local sh = REQUIRE("sh")
 -- (@main/onnxruntime) pins (cmake/deps.txt) and patches: a newer ONNX
 -- brings operator sets ONNX Runtime has not caught up with, so this
 -- follows onnxruntime's pin rather than ONNX's latest release.
-local sha256 = "008cb0467b2bbee41448acc7da8b6f4e704624cb0d327a2d5adafc7ce19bc5b8"
+local sha256 = "71c1e22aaca5228f64475bdc6b0ae95b71156967fcc0a0792df23ec186d46350"
 
 -- ONNX, the Open Neural Network Exchange format: its C++ library (the
 -- protobuf messages, operator schemas, checker, shape inference, parser

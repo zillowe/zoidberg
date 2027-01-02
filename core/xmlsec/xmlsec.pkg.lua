@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "1.3.13"
+local version = ZOI.VERSION or "1.3.14"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
 -- Upstream's signed release tarball. Arch Linux pins 1.3.13 by sha256 only
 -- (and skips the signature, which its tooling could not read); this sha512
 -- matches Gentoo's Manifest, whose build checks the same signature.
 local sha512 =
-	"c843f2b728a89cea8f68763274a6e1bb45b962f63520655f4b420050ed66cc264ebf2b8b77589743ca34f8113f3b658e9b047c268907438c42e1a64da305c005"
+	"fe293e38aca70f87c8665bb5cba41b84b4db89a15dd0bf28d1e8e4caff05f701dbd35f8e49a534cef200f541b20a7110704c540c1da39340192b131b1e0243b3"
 -- Aleksey Sanin's release key, from upstream's download page
 -- (https://www.aleksey.com/xmlsec/download/aleksey@aleksey.com.gpg), as
 -- Arch Linux lists it.
