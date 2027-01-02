@@ -1,16 +1,17 @@
-local version = ZOI.VERSION or "13.1.0"
+local version = ZOI.VERSION or "14.0.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the release tag; the hash is the one in Fedora's
--- sources file. Upstream signs nothing.
+-- GitHub's archive of the release tag, pinned by hash. Upstream signs
+-- nothing.
 local sha512 =
-	"4b6b077a0c661251005e7875c86997ca02a95124d28e647e0bcde0fc004bb40612265d493368cfe1a311966210cb1126fd0cb1897fd09ed3bc631aa3fa806512"
+	"d237d36f5dd361c2a8e8ce8c12bde9876e7519b1fada87a3c0424a52a1845a4ef0e0175f84e6c51eb8349ac2dc9b42cf870fa430e809572f8811134717ea6829"
 
 -- OpenVDB, sparse volumes such as smoke and clouds, with NanoVDB's headers
 -- for GPUs. As Arch Linux builds it, without the static library, the
--- logging through log4cplus, the Python bindings and the documentation.
+-- Python bindings and the documentation. Blosc is a reduced copy in the
+-- source, with its symbols renamed; upstream takes no other.
 -- OpenUSD (@main/usd) and Blender use it.
 --   main: the library and vdb_print
 --   dev:  the headers (OpenVDB and NanoVDB), the .so link and the CMake
@@ -32,7 +33,8 @@ metadata({
 	description = "Sparse volumetric data structure and tools",
 	website = "https://www.openvdb.org/",
 	git = "https://github.com/AcademySoftwareFoundation/openvdb",
-	license = "Apache-2.0",
+	-- Blosc BSD-3-Clause, with its LZ4 BSD-2-Clause and FastLZ MIT.
+	license = "Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause AND MIT",
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
@@ -60,7 +62,7 @@ metadata({
 	sub_compat = {
 		main = {
 				commands = { "vdb_print" },
-				libs = { "libopenvdb.so.13.1" },
+				libs = { "libopenvdb.so.14.0" },
 				hints = { dnf = "openvdb-libs", pacman = "openvdb", apt = "libopenvdb12.0t64" },
 		},
 	},
@@ -84,7 +86,7 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/tar",
 					"zoi:@core/zlib",
-					"zoi:@main/blosc:dev",
+					"zoi:@core/zstd",
 					"zoi:@main/imath:dev",
 					"zoi:@main/onetbb:dev",
 				},
@@ -99,7 +101,7 @@ dependencies({
 					"zoi:@core/gcc:libstdc++",
 					"zoi:@core/glibc",
 					"zoi:@core/zlib",
-					"zoi:@main/blosc",
+					"zoi:@core/zstd",
 					"zoi:@main/imath",
 					"zoi:@main/onetbb",
 				},
@@ -107,7 +109,7 @@ dependencies({
 			dev = {
 				required = {
 					"zoi:@core/zlib",
-					"zoi:@main/blosc:dev",
+					"zoi:@core/zstd",
 					"zoi:@main/imath:dev",
 					"zoi:@main/onetbb:dev",
 					"zoi:@main/openvdb",
@@ -133,10 +135,9 @@ function build()
 			"-DNANOVDB_BUILD_TOOLS=OFF",
 			"-DOPENVDB_CORE_STATIC=OFF",
 			"-DOPENVDB_ENABLE_RPATH=OFF",
-			"-DOPENVDB_USE_DELAYED_LOADING=OFF",
-			"-DUSE_BLOSC=ON",
 			"-DUSE_IMATH_HALF=ON",
 			"-DUSE_NANOVDB=ON",
+			"-DUSE_ZSTD=ON",
 		})
 		cmake.build("build")
 	end)
@@ -153,6 +154,9 @@ function package(args)
 	end
 
 	zlicense(src .. "/LICENSE")
+	zlicense(src .. "/ext/blosc/openvdb/ext/blosc/LICENSE.txt", "LICENSE.blosc")
+	zlicense(src .. "/ext/blosc/openvdb/ext/blosc/lz4/LICENSE", "LICENSE.lz4")
+	zlicense(src .. "/ext/blosc/openvdb/ext/blosc/LICENSES/FASTLZ.txt", "LICENSE.fastlz")
 end
 
 function test(args)
@@ -160,7 +164,8 @@ function test(args)
 	local checks = {
 		main = [[
 			LD_LIBRARY_PATH="$ROOT/usr/lib" "$ROOT/usr/bin/vdb_print" -version | grep -qF "$VER"
-			readelf -d "$ROOT/usr/lib/libopenvdb.so.13.1" | grep -q 'SONAME.*libopenvdb\.so\.13\.1'
+			readelf -d "$ROOT/usr/lib/libopenvdb.so.14.0" | grep -q 'SONAME.*libopenvdb\.so\.14\.0'
+			readelf -d "$ROOT/usr/lib/libopenvdb.so.14.0" | grep -q 'NEEDED.*libzstd'
 			test ! -e "$ROOT/usr/include"
 		]],
 		dev = [[

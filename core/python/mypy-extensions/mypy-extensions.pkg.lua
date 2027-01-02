@@ -1,15 +1,14 @@
-local version = ZOI.VERSION or "1.1.0"
+local version = ZOI.VERSION or "1.2.0"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 local sha512 =
-	"f31428ae3315675c7789eba1a92081a2155babc6d2b229482c2d2f2891e9bb50a182a589adaa5b2afee8c2d08c170946ba3eb3b4f76d219be92ba1876eff4b36"
--- GitHub's archive of the 1.1.0 tag; the hash matches Alpine Linux's
--- APKBUILD (sha512). Upstream signs nothing.
+	"fb3aae8befb64e0b5cb10dd0470cf22ad24c358ad81f340e04caf240da3f1f1883940c5afd0ad66bd04533c6050a689622393af72375d4ac19433163d098cbda"
+-- GitHub's archive of the release's tag, pinned by hash. Upstream signs
+-- nothing.
 
 -- As Arch Linux's python-mypy_extensions: a wheel built with flit-core and
 -- installed with installer, and upstream's tests (as Alpine Linux runs
--- them). patches/ has upstream's fix for Python 3.14, where a TypedDict class
--- lost the fields of its bases.
+-- them).
 
 metadata({
 	name = "mypy-extensions",
@@ -55,7 +54,6 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gzip",
-					"zoi:@core/patch",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/flit-core",
@@ -74,20 +72,8 @@ dependencies({
 
 local src = "mypy_extensions-" .. version
 
-function prepare()
-	sh.run(
-		[[
-		for p in "$PKGLUADIR"/patches/*.patch; do
-			patch -d "$SRC" -Np1 -i "$p"
-		done
-	]],
-		{ SRC = src }
-	)
-end
-
 function build()
-	-- (flit_core 4 builds it too; the project asks for an older one.)
-	python.build(src, { skip_dependency_check = true })
+	python.build(src)
 end
 
 function package()

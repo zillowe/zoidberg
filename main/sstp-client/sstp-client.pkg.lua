@@ -1,13 +1,11 @@
-local version = ZOI.VERSION or "1.0.21"
+local version = ZOI.VERSION or "1.0.22"
 local autotools = REQUIRE("autotools")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball (the GitLab release's dist package); the
--- hash matches Fedora's sources file (sha512). Upstream signs nothing.
--- Arch Linux builds 1.0.22 from the git tag, with no published tarball
--- hash; 1.0.21 is the latest release with one.
+-- Upstream's release tarball (the GitLab release's dist package); the hash
+-- matches Fedora's sources file (sha512). Upstream signs nothing.
 local sha512 =
-	"ae83cb8b684eb3cb32fb9d5960bd6ef14a8a0f3f0e1bf2a0d9ac4f93fcaa7cc198bf1f84da9fef52a253486953b4860794d4188ef6e059417d52937b615c185f"
+	"e3f1b80c443a93ef19192cf3ce44c48e5fe63b1a921a23ff4ecfb699895203ce601fbf0d675aebb4eae43f94460d0968a37a7c88276deea9142ef01a137a8658"
 
 -- sstpc, the client for Microsoft's Secure Socket Tunneling Protocol (PPP
 -- over TLS), as Arch Linux builds it: OpenSSL and libevent, the pppd

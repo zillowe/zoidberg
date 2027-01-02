@@ -1,12 +1,12 @@
-local version = ZOI.VERSION or "1.0.5"
+local version = ZOI.VERSION or "1.2.0"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball (GitHub release); the hash matches Fedora's sources file
--- (sha512). Upstream signs nothing (Arch Linux builds the git tag).
+-- Upstream's release tarball (GitHub release), pinned by hash. Upstream
+-- signs nothing (Arch Linux builds the git tag).
 local sha512 =
-	"5d683f9ee153f0958d2461f12017abccaf2f92d20dea6b219042f91a28daa5434df9a01315831a882acddbf6e0af1eb106c088f48efabff1c9f38c50f55a323f"
+	"86bd095ac6fe971231245ea56171b2329ed28c37798068a62b70c9895f0c94bb77aba29ff06506d52a2fb399f9228f372fba1cc62a651105abeba7fdd4116c2d"
 
 -- Communication with Apple's Tatsu Signing Server (personalized firmware and
 -- developer disk images for libimobiledevice), as Arch Linux builds it

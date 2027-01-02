@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "1.16.0"
+local version = ZOI.VERSION or "1.17.3"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream publishes no signature; this is GitHub's archive of the tag
 -- (Arch Linux builds the git tag). The hash matches Gentoo's Manifest.
-local sha512 = "38a55be72b3c9a05a02030af34288c09519ee1f36500c4bcb09348827bb24f0ada984352fac37303ac4729281864c9f29011608d9f2caae56c712c2624f0f825"
+local sha512 = "b0b44c49844cb9ceaf990ecc8b73ce2da9ff12709d2c27aeceda530f6615f8ac5e567da264fb6818050fe6315fd4934d38c2a27d6094a6e28697b09add711f37"
 
 metadata({
 	name = "maturin",

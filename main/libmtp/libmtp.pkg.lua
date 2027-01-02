@@ -1,16 +1,14 @@
-local version = ZOI.VERSION or "1.1.22"
+local version = ZOI.VERSION or "1.1.23"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball (SourceForge), as Arch Linux downloads it; the
--- hash matches Alpine Linux's APKBUILD and Fedora's sources file (sha512),
--- published for 1.1.22 (Arch Linux has 1.1.23). The signature is only on
--- SourceForge, which often sends CI something else; checked once, it is a
--- good one of the key Arch Linux lists (Marcus Meißner's,
--- 7C4AFD61D8AAE7570796A5172209D6902F969C95).
+-- Upstream's release tarball (SourceForge), as Arch Linux downloads it,
+-- pinned by hash. The signature is only on SourceForge, which often sends
+-- CI something else; checked once, it is a good one of the key Arch Linux
+-- lists (Marcus Meißner's, 7C4AFD61D8AAE7570796A5172209D6902F969C95).
 local sha512 =
-	"97094b29073681da0c714b6c4aea2e5f35253a8d06229e60c0af46727413470e9da6be422d873449fc4dec6f9b8efce6d3edc657b9251182cc0a709859e99baa"
+	"2411513f1b7f81d4418eb1455213d7e198bc7d36bfadc22d2c380c51ca1924fffe21b08b6522266586ec76cbfc760427ed5d1c31064a59f6906d6638f198d1af"
 
 -- The Media Transfer Protocol library (phones and media players: gvfs-mtp,
 -- KDE's kio-extras), as Arch Linux builds it: libgcrypt for the encrypted
