@@ -1,23 +1,17 @@
--- Version: the AMDGPU-PRO release and its build number (AUR's
--- 25.10_2202160, with a dot: Zoi keeps "_" for the epoch). The AMF runtime
--- inside is AMF 1.4.37.
-local version = ZOI.VERSION or "25.10.2202160"
-local major, build = string.match(version, "^(%d+%.%d+)%.(%d+)$")
-major = major or "25.10"
-build = build or "2202160"
+-- Version: the AMF release and its build number, as AMD's packages have it.
+local version = ZOI.VERSION or "26.20.618"
 local sh = REQUIRE("sh")
 -- Repackaged upstream binary (Zoidberg guidelines, 3.4): AMD's Advanced
 -- Media Framework runtime is proprietary and published only as binaries
 -- (Ubuntu packages in AMD's apt repository); there is no source to build.
 --
--- AMD's two Ubuntu 22.04 packages from the AMDGPU 6.4.4 repository, as the
--- AUR's amdgpu-pro-installer (amf-amdgpu-pro) repackages them: the AMF
--- runtime (libamfrt64) and the encoder core it drives (libamdenc64). Their
--- sha256 values are the AUR PKGBUILD's, and prepare() also checks them
--- against AMD's apt index: the repository's InRelease, clear-signed by AMD's
--- repository key (the one AMD's ROCm and AMDGPU installation guides tell apt
--- to trust, served at repo.radeon.com/rocm/rocm.gpg.key), lists the sha256
--- of the Packages index, which lists the sha256 of each package.
+-- AMD's two Ubuntu 24.04 packages from its AMF repository (the one its AMF
+-- installer sets up): the AMF runtime (libamfrt64) and the encoder core it
+-- drives (libamdenc64). prepare() checks the packages against AMD's apt
+-- index: the repository's Release file, signed by AMD's "AMF Signing
+-- Service" key (the one AMD's installer, a release asset of AMF on GitHub,
+-- tells apt to trust), lists the sha256 of the Packages index, which lists
+-- the sha256 of each package.
 --
 -- Local only (zpa = false, zsa = false): AMD's AMDGPU-PRO end user licence
 -- (the packages' copyright file) does not grant redistribution, no
@@ -28,35 +22,34 @@ local sh = REQUIRE("sh")
 -- @core/ffmpeg (its AMF encoders, built with @core/amf-headers) loads
 -- libamfrt64.so.1 when an AMF encoder is opened; AMF encodes through
 -- Vulkan, with Mesa's RADV (@main/mesa) as the AUR package uses it.
-local repo = "https://repo.radeon.com/amdgpu/6.4.4/ubuntu"
-local ubuntu = "22.04"
-local amf_ver = "1.4.37"
+local repo = "https://repo.radeon.com/amf/" .. string.match(version, "^(%d+%.%d+)") .. "/ubuntu"
+local codename = "noble"
 local debs = {
 	{
-		file = "amf-amdgpu-pro_" .. amf_ver .. "-" .. build .. "." .. ubuntu .. "_amd64.deb",
-		path = "/pool/proprietary/a/amf-amdgpu-pro/",
-		sha256 = "aca18c5f111010994e71725c0b548ee18657570bb5663fbac6afaae8e4abda90",
+		file = "amf-amdgpu-pro_" .. version .. "-1_amd64.deb",
+		sha256 = "3f5e06377fdc95b5f7355d0880482e256c394c23ac99c9513169bc37ced8a0b0",
 	},
 	{
-		file = "libamdenc-amdgpu-pro_" .. major .. "-" .. build .. "." .. ubuntu .. "_amd64.deb",
-		path = "/pool/proprietary/liba/libamdenc-amdgpu-pro/",
-		sha256 = "ddbf38c9158fae3ec46b05bdce74f09daa406f1ce620da7fd0cb4e96bf664c95",
+		file = "libamdenc-amdgpu-pro_" .. version .. "-1_amd64.deb",
+		sha256 = "ed511bab5244e89e6b41c03eda8bd9c5ecb288c9258e9d9bab9d6098b98496d0",
 	},
 }
 -- AMD's signing key for the repository.
-local signing_key = "CA8BB4727A47B4D09B4EE8969386B48A1A693C5C"
--- The jammy InRelease (dated 2025-09-18), pinned when this recipe was
--- written, and the sha256 of the proprietary amd64 Packages index it lists.
-local inrelease_sha512 =
-	"4aa0e32875113f6ae367e9ab851925492f1b19958f2ada2b0385b06e427dbabd8ba5555cfcbbdb3cf9e8df418c649315b0dd5ede22488bf823067897d1ed1776"
-local packages_sha256 = "2b8646a6d8ccda8a77b901a4b6278d4b7ce5f1d8ff178efb260c1e7249967d79"
+local signing_key = "4EFCA9C809E3CC7E7CA21A5E2DEF88C607F8EBCD"
+-- The repository's index for Ubuntu 24.04: the signed Release, its
+-- signature, and the amd64 Packages index it lists.
+local release_sha256 = "e9bfcda6b0d112d51d33dc020a96b11a4d956d1d0eeea4df223b094edcfecf66"
+local release_sig_sha256 = "755c37c53285326d8778bc5dbe3dcdff6ff221e21780289dcdb4f70d2a9ff47f"
+local packages_sha256 = "48c5044f68d349b978e0937d9341d47f54a8b8fd531edac6972a7731066b3687"
 
+local dist = repo .. "/dists/" .. codename
 local sources = {
-	{ url = repo .. "/dists/jammy/InRelease", sha512 = inrelease_sha512 },
-	{ url = repo .. "/dists/jammy/proprietary/binary-amd64/Packages", sha256 = packages_sha256 },
+	{ url = dist .. "/Release", sha256 = release_sha256 },
+	{ url = dist .. "/Release.gpg", sha256 = release_sig_sha256, extract = false },
+	{ url = dist .. "/main/binary-amd64/Packages", sha256 = packages_sha256 },
 }
 for _, deb in ipairs(debs) do
-	table.insert(sources, { url = repo .. deb.path .. deb.file, sha256 = deb.sha256, extract = false })
+	table.insert(sources, { url = repo .. "/pool/main/" .. codename .. "/" .. deb.file, sha256 = deb.sha256, extract = false })
 end
 
 metadata({
@@ -122,20 +115,9 @@ dependencies({
 })
 
 function prepare()
-	cmd(
-		[[
-		# InRelease is clear-signed: split it into the signed text (without
-		# the final newline, which is not signed) and a detached signature.
-		awk 'f == 0 && /^$/ { f = 1; next } /^-----BEGIN PGP SIGNATURE-----$/ { exit } f == 1' \
-			InRelease | sed 's/^- //' | head -c -1 > Release
-		sed -n '/^-----BEGIN PGP SIGNATURE-----$/,/^-----END PGP SIGNATURE-----$/p' \
-			InRelease > Release.sig
-	]],
-		{ check = true }
-	)
 	local key = LOCATION.PKGLUADIR .. "/keys/pgp/" .. signing_key .. ".asc"
-	if not verifySignature("Release", "Release.sig", key) then
-		error("bad AMD signature on the repository's InRelease")
+	if not verifySignature("Release", "Release.gpg", key) then
+		error("bad AMD signature on the repository's Release")
 	end
 	local checks = {}
 	for _, deb in ipairs(debs) do
@@ -144,7 +126,7 @@ function prepare()
 	cmd(
 		[[
 		# The signed Release lists the Packages index's sha256 ...
-		grep -q "^ $PACKAGES_SHA256 [0-9]* proprietary/binary-amd64/Packages\$" Release
+		grep -q "^ $PACKAGES_SHA256 [ 0-9]* main/binary-amd64/Packages\$" Release
 		# ... and Packages lists each package's.
 		for deb in $DEBS; do
 			sum="$(awk -v f="$deb" '$1 == "Filename:" { m = ($2 ~ ("/" f "$")) } m && $1 == "SHA256:" { print $2; exit }' Packages)"

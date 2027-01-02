@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "262.2"
+local version = ZOI.VERSION or "263"
 local once = REQUIRE("once")
-local sha512 = "111da2e78c999f299c40532a69d5ea7aa564e9f761e889d781777c90f771770767ba5625b79d7b4ae179830b191cae2f80dca85799dd5ad973144e82d0b3735d"
+local sha512 = "0ae47a48b6a468049a9c457a4aaf2de0790b736bd26aa5cfb49d321d92f21d1cca93669a3a609bc6c9fa99e0f9f7bd8e498955b6552a88f85bc779b497381bd0"
 -- systemd publishes no release tarball (only signed git tags), so this is
 -- GitHub's archive of the v<version> tag; stable point releases are tagged
--- in systemd/systemd itself. The hash matches the one Gentoo records for the
--- same archive (sys-apps/systemd Manifest).
+-- in systemd/systemd itself. The hash matches Fedora's sources file for the
+-- same archive (sha512).
 
 -- Dependents: main is used by 47 packages (zoi, parlex, util-linux, dbus,
 -- networkmanager, lvm2, cloud-init, dhcpcd and others), libs by 33 (dracut,
@@ -12,13 +12,13 @@ local sha512 = "111da2e78c999f299c40532a69d5ea7aa564e9f761e889d781777c90f7717707
 -- and ukify by none directly (Zoi's kernel pipeline runs ukify itself, not
 -- kernel-install). The split is Arch Linux's.
 --
--- Security: Rocky Linux 10 is on 257 with backports; 262.2 is newer. Arch's
--- one backport (auto-authorizing Thunderbolt devices) is a feature.
+-- Arch Linux builds this release without backports. Its one patch gives
+-- devices to groups of other names (optical, uucp, storage).
 metadata({
 	name = "systemd",
 	repo = "core",
 	version = version,
-	revision = "8",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "System and service manager for Linux",
 	website = "https://systemd.io",
@@ -421,6 +421,7 @@ function build()
 				-Dpam=enabled \
 				-Dpcre2=enabled \
 				-Dremote=enabled \
+				-Drust=enabled \
 				-Dseccomp=enabled \
 				-Dukify=enabled \
 				-Dxz=enabled \
@@ -647,8 +648,11 @@ function package(args)
 end
 
 -- Tests from upstream's suite (meson test names) that fail in the CI
--- container, each with its reason. Empty until CI shows any.
-local known_failures = {}
+-- container, each with its reason.
+-- test-fs-util makes a character device 0:0 in /tmp, which overlayfs (the
+-- builders' /tmp) refuses, as that is its whiteout. It runs again in
+-- /dev/shm, where it has to pass.
+local known_failures = { "test-fs-util" }
 
 -- Each sub-package is tested in its own staging root. main: upstream's test
 -- suite (as Arch Linux's check()), systemctl with TPM2, FIDO2, AppArmor,
@@ -673,6 +677,9 @@ with open(sys.argv[1]) as log:
 if failed:
     sys.exit("failed tests: " + ", ".join(failed))
 EOF
+			shm="$(mktemp -d /dev/shm/test-fs-util.XXXXXX)"
+			build/test-fs-util "$shm"
+			rm -rf "$shm"
 			export LD_LIBRARY_PATH="$ROOT/usr/lib/systemd:$ROOT/usr/lib"
 			out="$("$ROOT/usr/bin/systemctl" --version)"
 			echo "$out"

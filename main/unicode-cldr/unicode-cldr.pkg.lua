@@ -1,11 +1,10 @@
-local version = ZOI.VERSION or "49"
+local version = ZOI.VERSION or "49.1"
 local files = REQUIRE("files")
 local sh = REQUIRE("sh")
--- The Unicode Consortium's CLDR common data archive; the hash matches Arch
--- Linux's PKGBUILD and Fedora's sources file (sha512). Unicode does not
--- sign it.
+-- The Unicode Consortium's CLDR common data archive, pinned by hash.
+-- Unicode does not sign it.
 local sha512 =
-	"c704a2baf9ce4e28f40e242f8b2fbd0123579bb2c56daaaf8a92d72abd02485a1f60095c3cc4fe89eaf2d5c9f5fd07954c2eaee88839f97e18b1ff37cd62e2d8"
+	"ca7ba22c864c3a19a23ce0830e14c6d84b4ab1bd8295c43db1f4a76da37857cff56e6bb910533797f3ffd405bf228f2df03cf21ac38eb39a9f2d9a167c2bda2d"
 
 -- The Unicode Common Locale Data Repository's common data (XML locale
 -- data, supplemental data, the emoji annotations IBus's emoji picker,

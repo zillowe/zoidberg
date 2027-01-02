@@ -1,20 +1,20 @@
-local version = ZOI.VERSION or "1.3.0"
+local version = ZOI.VERSION or "2.0.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the 1.3.0 tag; the hash matches Fedora's sources
--- file (sha512; Arch Linux is still at 1.2.0). Upstream signs nothing.
+-- GitHub's archive of the release tag, pinned by hash. Upstream signs
+-- nothing.
 local sha512 =
-	"d95e8275491ffa7ba0b9b28565ecc90578d6412c21396ec60dc24bcb987e71aac53c95f59ee6e91ce084d90c04d8e941401bc54777c0e730a46bcc4e42ac5867"
+	"32e1fede65c80836e173f42380b84941be46d31f9ed8007bd680f3c1243955bb72fc666f699c03e032c3407d7c0b5079654c418789e830c4075ae9e8ce975d78"
 
 -- Codec 2, the low-bitrate speech codec of digital voice radio, and the
--- FreeDV modems, built as Arch Linux builds it (CMake, no RPATH, the codec
--- and modem programs installed from the build tree, ch renamed c2ch) with
--- Fedora's LPCNet support (@core/lpcnetfreedv, FreeDV 2020). core/ffmpeg
--- links it (--enable-libcodec2), as Fedora's ffmpeg does. Upstream's unit
--- tests need Octave and stay off. Split:
---   main: libcodec2.so.1.3 and the programs (c2enc, c2dec, freedv_tx, ...)
+-- FreeDV data modes for HF radio (HF_DATA, which upstream asks distributions
+-- to build), as Arch Linux builds it: CMake, no RPATH, the codec and modem
+-- programs installed from the build tree, ch renamed c2ch. core/ffmpeg links
+-- it (--enable-libcodec2), as Fedora's ffmpeg does. Upstream's tests of the
+-- speech codec run; those of the data modes need Octave. Split:
+--   main: libcodec2.so.2.0 and the programs (c2enc, c2dec, ofdm_mod, ...)
 --   dev:  the headers, .so link, pkg-config file and CMake package
 
 metadata({
@@ -23,7 +23,7 @@ metadata({
 	version = version,
 	revision = "1",
 	debug = { sub_package = true },
-	description = "Low-bitrate speech codec and FreeDV modems for digital voice radio",
+	description = "Low-bitrate speech codec for digital voice radio, with FreeDV's HF data modes",
 	website = "https://www.rowetel.com/codec2.html",
 	git = "https://github.com/drowe67/codec2",
 	license = "LGPL-2.1-only",
@@ -39,7 +39,7 @@ metadata({
 	sub_packages = { "main", "dev" },
 	main_subs = { "main" },
 	sub_bins = {
-		main = { "c2enc", "c2dec", "c2sim", "c2ch", "freedv_tx", "freedv_rx" },
+		main = { "c2enc", "c2dec", "c2sim", "c2ch", "freedv_data_raw_tx", "freedv_data_raw_rx" },
 		dev = {},
 	},
 	sub_provides = {
@@ -55,7 +55,7 @@ metadata({
 	-- one (scripts/gen-compat.py, from the published file lists).
 	sub_compat = {
 		main = {
-			libs = { "libcodec2.so.1.3" },
+			libs = { "libcodec2.so.2.0" },
 			hints = { dnf = "codec2", pacman = "codec2", apt = "libcodec2-1.2" },
 		},
 	},
@@ -75,8 +75,9 @@ dependencies({
 				required = {
 					"zoi:@core/cmake",
 					"zoi:@core/gcc",
-					"zoi:@core/lpcnetfreedv:dev",
 					"zoi:@core/ninja",
+					-- upstream's tests
+					"zoi:@core/python",
 				},
 			},
 		},
@@ -86,13 +87,11 @@ dependencies({
 			main = {
 				required = {
 					"zoi:@core/glibc",
-					"zoi:@core/lpcnetfreedv",
 				},
 			},
 			dev = {
 				required = {
 					"zoi:@core/codec2",
-					"zoi:@core/lpcnetfreedv:dev",
 				},
 			},
 		},
@@ -105,7 +104,7 @@ function build()
 	once.run("built", function()
 		cmake.configure(src, "build", {
 			"-DCMAKE_SKIP_RPATH=YES",
-			"-DLPCNET=ON",
+			"-DHF_DATA=ON",
 			"-DUNITTEST=OFF",
 		})
 		cmake.build("build")
@@ -119,7 +118,7 @@ function package(args)
 	-- Arch Linux's list of the programs to install from the build tree.
 	sh.run([[
 		find build -type f -regextype posix-extended \
-			-regex '.*/(c2(demo|dec|enc|sim)|ch|freedv_(t|r)x|(cohpsk|fdmdv|fsk|ldpc|ofdm)_.*)' \
+			-regex '.*/(c2(demo|dec|enc|sim)|ch|(freedv|ldpc|ofdm)_.*)' \
 			-executable -exec install -D -m755 -t "$ROOT/usr/bin" {} +
 		mv "$ROOT/usr/bin/ch" "$ROOT/usr/bin/c2ch"
 	]])
@@ -135,11 +134,16 @@ end
 function test(args)
 	local sub = (args and args.sub) or "main"
 	local checks = {
-		-- One second of 8 kHz noise through the 3200 and 1300 bit/s modes,
-		-- and the LPCNet modes are linked in.
+		-- Upstream's tests of the speech codec, in a build of their own: with
+		-- HF_DATA they need Octave. (Not its checks of the code's format, of
+		-- the PDF manual and of an installed copy.) Then one second of 8 kHz
+		-- noise through the 3200 and 1300 bit/s modes of the staged programs.
 		main = [[
+			cmake -S "$SRC" -B build-tests -G Ninja -DCMAKE_BUILD_TYPE=Release -DUNITTEST=ON
+			cmake --build build-tests
+			ctest --test-dir build-tests --output-on-failure -E 'clang_format|codec2_doc|test_install'
 			export LD_LIBRARY_PATH="$PWD/build/src"
-			readelf -d "$ROOT/usr/lib/libcodec2.so.1.3" | grep -q 'NEEDED.*\[liblpcnetfreedv\.so'
+			test -e "$ROOT/usr/lib/libcodec2.so.2.0"
 			w="$(mktemp -d "$PWD/codec2-test.XXXXXX")"
 			head -c 16000 /dev/urandom > "$w/in.raw"
 			for mode in 3200 1300; do
@@ -148,17 +152,17 @@ function test(args)
 				"$ROOT/usr/bin/c2dec" "$mode" "$w/$mode.c2" "$w/$mode.raw"
 				test -s "$w/$mode.raw"
 			done
-			# its usage lists the 2020 modes only when built with LPCNet
-			{ "$ROOT/usr/bin/freedv_tx" 2>&1 || true; } | grep -q '|2020|2020B'
+			test -x "$ROOT/usr/bin/freedv_data_raw_tx"
 			rm -rf "$w"
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/codec2/codec2.h"
+			test -f "$ROOT/usr/include/codec2/freedv_api.h"
 			test "$(pkg-config --with-path="$ROOT/usr/lib/pkgconfig" --modversion codec2)" = "$VER"
 		]],
 	}
 	if checks[sub] then
-		sh.run(checks[sub], { VER = version })
+		sh.run(checks[sub], { SRC = src, VER = version })
 	end
 	return true
 end

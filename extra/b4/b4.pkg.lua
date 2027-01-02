@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "0.15.2"
+local version = ZOI.VERSION or "0.16.0"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- kernel.org's release tarball, checked against its signature (of the
 -- uncompressed tar).
 local sha512 =
-	"082897ac89ebc17970ec8552d1461259a85c7d5a7d48b3ce636b3e5d971f98318bd8907b7af2a91b2dba1b1f8a2aa538f6e127ab4d1a6195faa89af0fa472b93"
+	"39789ddc27c94be5506a16619c19a0745de47764b8be0be328f2016962cd6df9b8b7223b32df2c7e8dcf0a457c609b6051ae1c8e07259a496267ff567f32299a"
 -- Konstantin Ryabitsev, whom Arch Linux lists too.
 -- The key file joins two states of it in kernel.org's pgpkeys repository: its
 -- owner made its own signatures anew on 2026-04-30 (no SHA-1), and with only
@@ -13,7 +13,8 @@ local signing_key = "DE0E66E32F1FDD0902666B96E63EDCA9329DD07E"
 
 -- b4, which fetches, checks, applies and sends patch series through public-inbox
 -- archives such as lore.kernel.org, as Arch Linux builds it. Without Textual,
--- which is not packaged, the full-screen `b4 review tui` is not available.
+-- which is not packaged, the full-screen `b4 review tui` and `b4 bugs tui` are
+-- not available.
 
 metadata({
 	name = "b4",
@@ -69,6 +70,12 @@ dependencies({
 					"zoi:@core/python/shtab",
 					"zoi:@core/python/wheel",
 					"zoi:@core/which",
+					-- b4 is imported for its shell completions
+					"zoi:@extra/patatt",
+					"zoi:@main/python/dkimpy",
+					"zoi:@main/python/ezgb",
+					"zoi:@main/python/liblore",
+					"zoi:@main/python/pygit2",
 				},
 			},
 		},
@@ -79,7 +86,10 @@ dependencies({
 			"zoi:@core/python/pytest",
 			"zoi:@core/python/pytest-asyncio",
 			"zoi:@extra/patatt",
-			"zoi:@main/git/git-filter-repo",
+			"zoi:@main/python/dkimpy",
+			"zoi:@main/python/ezgb",
+			"zoi:@main/python/liblore",
+			"zoi:@main/python/pygit2",
 			"zoi:@main/python/pynacl",
 		},
 	},
@@ -89,9 +99,11 @@ dependencies({
 			"zoi:@core/python",
 			"zoi:@core/python/requests",
 			"zoi:@extra/patatt",
-			"zoi:@main/git/git-filter-repo",
 			"zoi:@main/python/dkimpy",
 			"zoi:@main/python/dnspython",
+			"zoi:@main/python/ezgb",
+			"zoi:@main/python/liblore",
+			"zoi:@main/python/pygit2",
 		},
 	},
 })

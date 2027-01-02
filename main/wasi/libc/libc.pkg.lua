@@ -1,27 +1,23 @@
-local version = ZOI.VERSION or "34"
+local version = ZOI.VERSION or "35"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the wasi-sdk-34 tag, pinned by Fedora's sources file
--- (sha512). Upstream publishes no signature; Arch Linux builds the
--- wasi-sdk-35 tag from git, with no published archive hash.
+-- GitHub's archive of the wasi-sdk release tag, pinned by hash. Upstream
+-- publishes no signature (Arch Linux builds the tag from git).
 local sha512 =
-	"effe714d3ac75f22780ebe21b5cb7c4240fab72a5b0f1f75ce4cb842d1c60d9a5180ef50ce079d483391360819209e4ecfc22def0fec381d570dd2bdec1011ed"
+	"96a56c7e28efcced056f889775eae18d1a932fa2d3c94c3bacf881e35a9bf88dc6f1ebd5f6f915c7cbc6c4759963d1fb3353ce40346b4bf6dc8e0c92f226ca14"
 
 -- The C library for WebAssembly programs on WASI, in the sysroot
 -- /usr/share/wasi-sysroot, as Arch Linux's wasi-libc builds it (CMake, the
 -- options of wasi-sdk's wasi-sdk-sysroot.cmake, compiler-rt's builtins
 -- from @main/wasi/compiler-rt, dlmalloc, libc.so where the target allows
 -- it). Firefox's RLBox sandbox compiles third-party libraries against it.
--- Differences from Arch Linux:
---   * The wasi-sdk-34 release (Fedora's published hash) instead of
---     Arch Linux's wasi-sdk-35 git checkout.
---   * The bindings target is off (BINDINGS_TARGET): the release carries
---     the generated wasip2/wasip3 bindings, and regenerating them (a
---     maintainer task, not part of the build) runs wkg to fetch the WASI
---     WIT packages from a registry. @main/rust/wit-bindgen and
---     @main/rust/wasm-pkg-tools are packaged for that; the build needs
---     neither, and nothing is downloaded. wasm32-wasip2 (as Arch Linux,
---     with -fPIC) links with @main/rust/wasm-component-ld.
+-- Difference from Arch Linux: the bindings target is off
+-- (BINDINGS_TARGET). The release carries the generated wasip2/wasip3
+-- bindings, and regenerating them (a maintainer task, not part of the
+-- build) runs wkg to fetch the WASI WIT packages from a registry.
+-- @main/rust/wit-bindgen and @main/rust/wasm-pkg-tools are packaged for
+-- that; the build needs neither, and nothing is downloaded. wasm32-wasip2
+-- (as Arch Linux, with -fPIC) links with @main/rust/wasm-component-ld.
 -- The files are WebAssembly, not ELF: nothing is stripped, and none of the
 -- host's compiler flags apply (Arch Linux's !buildflags).
 
@@ -31,7 +27,7 @@ metadata({
 	name = "libc",
 	repo = "main/wasi",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { strip = "none" },
 	description = "WASI libc implementation for WebAssembly",
 	website = "https://github.com/WebAssembly/wasi-libc",
