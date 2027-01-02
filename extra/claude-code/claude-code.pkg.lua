@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "2.1.353"
+local version = ZOI.VERSION or "2.1.358"
 local sh = REQUIRE("sh")
 -- Non-free (Zoidberg guidelines, 3.5) and a repackaged upstream binary
 -- (3.4): Claude Code, Anthropic's coding agent for the terminal. Anthropic
@@ -23,10 +23,10 @@ local sh = REQUIRE("sh")
 -- itself is pinned and its signature checked, and prepare() checks the
 -- binary against it as well. Only amd64 is enabled for now.
 local sha256 = {
-	["linux-x64"] = "6c8bbf41f69362e84ab62bfc261cd6d191de8c8c004fe4c4a93774e4c08df399",
-	["linux-arm64"] = "c0a351036fc325af165946ea617f801764388bfa24adf211f778fcbcefb5b75c",
+	["linux-x64"] = "b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5",
+	["linux-arm64"] = "8e28298e689f84b8fbe66f09ecf9acade601a50383a2bf4631bb33dd1c21c401",
 }
-local manifest_sha512 = "e2f5b1782c751a692ed23442b6766804f99d9f73d20a7011560977b08c5416268ac3615812834e94c9a0700af5cb3e424f54a25d0744ea9bc10a1494a6f97afe"
+local manifest_sha512 = "9f182ad754eda20c27006a13df3fe1ba15affa4a54abde014860e68d371dd93d5f5f66a9397657d1c537372339ef62b90a7a4572dca347439884cfe3483cbea5"
 local signing_key = "31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
 -- Anthropic's platform names.
 local platform = ({ amd64 = "linux-x64", arm64 = "linux-arm64" })[SYSTEM.ARCH] or "linux-x64"

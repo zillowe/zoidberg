@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.27b"
+local version = ZOI.VERSION or "1.28b"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Zen's source release (zen.source.tar.zst, a release asset): Zen's
@@ -9,11 +9,11 @@ local sh = REQUIRE("sh")
 -- does not sign it and nobody publishes a sha512: this is the sha256 that
 -- GitHub's release metadata lists for the asset (its `digest`).
 local sha256 =
-	"13f1ee61aca11540db32e0348b875794edf3ecdeb903c59e2d49e10ea884855d"
+	"6063b21ca6abb3e8ef986ddd30300f9d487be264b5646d0fb24658bebaf89af0"
 -- The Firefox release this Zen release is built on (surfer.json's
 -- version.version at the tag), shown in Zen's about dialog. Update it with
 -- the version.
-local firefox_version = "162.0.1"
+local firefox_version = "162.0.2"
 
 -- Zen Browser, built from source the way @main/firefox builds Firefox (the
 -- same Firefox release, toolchain and .mozconfig), with Zen's settings
@@ -61,7 +61,7 @@ metadata({
 	name = "zen-browser",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- No link-time optimisation: Firefox sets up its own LTO.
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },

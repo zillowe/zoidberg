@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "0.1.17"
+local version = ZOI.VERSION or "0.1.18"
 local sh = REQUIRE("sh")
 -- Upstream publishes no source tarball or signature, and nobody publishes
--- a hash of GitHub's archive of the v0.1.17 tag (Terra builds it online;
+-- a hash of GitHub's archive of the tag (Terra builds it online;
 -- the AUR has only -bin and -git packages).
--- The hash is of our own downloads, on 2026-12-26: two, 20 minutes apart,
--- were the same; the commit in the tar's header is the tag's
--- (7d83e0cad934e53da313b1e4e410695d9706669d), and the archive's files equal
--- a clone of that commit.
-local sha512 = "f45d5a224736209ef23b058aa32d0491d5dc8b57efca4e72922fe59be31de68afbded67f0a37d3ffbd818160f562334fec367e19a05084371e1fae180841c22d"
+-- The hash is of our own download: the commit in the tar's header is the
+-- tag's (54edf6af83e72fefa86c2977afdd762b9075101c), and the archive's files
+-- equal a clone of that commit.
+local sha512 = "f4eafb6b032a68d6618fa61202cadb45ad1ef67a56c898c5d164157bfbb88ae82e023b0a283c771f0035ba80041a90f38c05c3b6bea8d0a0d5e5538a3e332a4e"
 
 -- A source build in the extra tier with prebuilt components (Zoidberg
 -- guidelines, 3.4), as Terra's t3code builds it: upstream's packaging
@@ -30,7 +29,7 @@ local sha512 = "f45d5a224736209ef23b058aa32d0491d5dc8b57efca4e72922fe59be31de68a
 -- (files/verify-stage-lock.mjs); build() then installs exactly that,
 -- offline (patches/0002).
 --
--- Electron is the release apps/desktop/package.json pins (44.12.2), pinned
+-- Electron is the release apps/desktop/package.json pins (44.13.3), pinned
 -- by the sha256 Electron's SHASUMS256.txt lists for it and given to
 -- electron-builder as electronDist; its Node headers (pinned by the
 -- SHASUMS256.txt of Electron's headers server) build node-pty
@@ -41,12 +40,12 @@ local sha512 = "f45d5a224736209ef23b058aa32d0491d5dc8b57efca4e72922fe59be31de68a
 -- * Shipped, from the npm packages the lockfile pins (the x64 ones):
 --   - @napi-rs/keyring-linux-x64-gnu 1.3.0 (Rust; the system keyring);
 --   - @crowecawcaw/xa11y-linux-x64-gnu 0.15.4 (Rust; accessibility tree);
---   - @yuuang/ffi-rs-linux-x64-gnu 1.3.2 (Rust; FFI);
---   - koffi 3.3.6 (@koromix/koffi-linux-x64, C++; FFI);
+--   - @yuuang/ffi-rs-linux-x64-gnu 1.3.7 (Rust; FFI);
+--   - koffi 3.3.6 and 3.3.8 (@koromix/koffi-linux-x64, C++; FFI);
 --   - @ff-labs/fff-bin-linux-x64-gnu 0.11.0 (Rust; file search);
 --   - @transcribe-cpp/linux-x64-cpu-vulkan 0.6.0 (whisper.cpp; dictation);
 --   - onnxruntime-node 1.31.1 (ONNX Runtime; dictation cleanup);
---   - @cursor/sdk-linux-x64 1.5.5 (the Cursor agent's helpers: ripgrep,
+--   - @cursor/sdk-linux-x64 1.7.0 (the Cursor agent's helpers: ripgrep,
 --     its sandbox helper and tree-sitter).
 -- * Used only while building, not shipped: Vite+ (vp, Rust), esbuild,
 --   rolldown, oxc, Lightning CSS, Tailwind's oxide, sharp and the other
@@ -56,12 +55,12 @@ local sha512 = "f45d5a224736209ef23b058aa32d0491d5dc8b57efca4e72922fe59be31de68a
 -- public Clerk and relay settings upstream's release builds compile in;
 -- they are set as Terra sets them. patches/0001 (Terra's) drops the glibc
 -- ceiling upstream's Ubuntu-based release check enforces.
-local electron_version = "44.12.2"
+local electron_version = "44.13.3"
 local electron_sha256 = {
-	x64 = "4cd0f3ae7a1c95dde0320681628023804f56beed5b7d109c586964e267dc9936",
-	arm64 = "909eb238381b193c2493f946989d629f9e3496ffbfb28114bbc62b0a2546169d",
+	x64 = "a0d99f3d753967b721265ecdd6d53ce57877604add9e63e345559a22e5d28bf2",
+	arm64 = "a9c55e445ee628367439ce7e958d8ad391207d4fa81f7ba631c0eedded9e147e",
 }
-local headers_sha256 = "b2d1d714b1defae352954f1ff44c08384480686271a74268921ec480bb6f3b7f"
+local headers_sha256 = "8d0a82c9e0deb2a4b4f8b5ba85e55bf0b067623440464cab392059e3aa3828dd"
 -- Upstream's (electron-builder's and Node's) architecture names.
 local tarch = ({ amd64 = "x64", arm64 = "arm64" })[SYSTEM.ARCH] or "x64"
 local unpacked = tarch == "x64" and "linux-unpacked" or "linux-arm64-unpacked"
@@ -80,7 +79,7 @@ metadata({
 	name = "t3code",
 	repo = "extra",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- Electron's and the npm packages' binaries stay as upstream ships them.
 	debug = { strip = false },
 	description = "Desktop GUI for coding agents",

@@ -1,10 +1,9 @@
-local version = ZOI.VERSION or "0.28"
+local version = ZOI.VERSION or "0.28.1"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
--- isl releases are not signed. This hash matches Gentoo's Manifest, and the
--- file's BLAKE2b matches Arch Linux's b2sums for the same release.
+-- Upstream's release tarball, pinned by hash. isl releases are not signed.
 local sha512 =
-	"fa43fe01d62b5a0c4962ec07b06b51143c5781b615de58d76e00e829a8cb35201130db5b1d467773be49e9ecf8f87a8641646c32a852ac6ce53f5add76e4d11a"
+	"8f160653b39f47c9d826c32befb429e2263cc3b41584d89ffb89be61ac5d02b0e656aa53b78ea7dbc50476c557e9aeb5b501d3093a6a562e34b761189ad2bfae"
 
 -- As Arch Linux builds it, with upstream's test suite. Arch runs it and
 -- ignores failures (`make check || true`); here a failure fails test().
@@ -12,7 +11,7 @@ metadata({
 	name = "libisl",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Library for manipulating sets and relations of integer points bounded by linear constraints",
 	website = "https://libisl.sourceforge.io",

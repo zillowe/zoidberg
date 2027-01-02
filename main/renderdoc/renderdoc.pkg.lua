@@ -1,16 +1,15 @@
-local version = ZOI.VERSION or "1.46"
+local version = ZOI.VERSION or "1.47"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the release tag and of RenderDoc's modified SWIG
--- (which builds the Python bindings); both hashes match Fedora's sources
--- file (SHA512). Arch Linux builds 1.47 from the signed git tag, for which
--- no tarball hash is published yet. Upstream signs the tag archive, but
--- Baldur Karlsson's key (1B039DB9A4718A2D699DE031AC612C3120C34695) is
+-- GitHub's archive of the release tag (the hash matches Alpine Linux's
+-- APKBUILD) and of RenderDoc's modified SWIG, which builds the Python
+-- bindings (Fedora's sources file, SHA512). Upstream signs the tag archive,
+-- but Baldur Karlsson's key (1B039DB9A4718A2D699DE031AC612C3120C34695) is
 -- bound only with SHA-1, which Zoi rejects: pinned by hash.
 local sha512 =
-	"e03407f935c9a4d2e117023c0f65d3f1fb219f2b659860cdfe5d4f786f2f0be89c08fddac6143445900726b5f735589a43281505a64ca3f29c6e62cb333019f6"
+	"237d8676cf7c172629f58ab8dd6df4b21aa0ae22d43a386a07295cb8789d801711850551bfa21d954905cda59b7edd63fee7f63b09ddbc83a1bb1fb73529d7b7"
 local swig = "swig-modified-7.tar.gz"
 local swig_sha512 =
 	"5285a65924c069cfb9f73104ad8a95251badac4001293a1757b97ebead5953730c03289159741f82da4c5afe4f61f7c826b105eaf82df044ed2fa21810242c86"

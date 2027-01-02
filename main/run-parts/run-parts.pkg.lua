@@ -1,12 +1,11 @@
-local version = ZOI.VERSION or "5.23.2"
+local version = ZOI.VERSION or "5.25"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Debian's debianutils source tarball (a native Debian package, so this
--- is upstream's release); the hash matches Gentoo's Manifest (sha512).
--- Arch Linux builds the signed git tag of 5.24, for which no tarball hash
--- is published; Debian signs the .dsc, not the tarball.
+-- Debian's debianutils source tarball (a native Debian package, so this is
+-- upstream's release), pinned by hash. Debian signs the .dsc, not the
+-- tarball.
 local sha512 =
-	"2ccc3993abee6be0b9e861d7937984a096a29a677584665f638e5a51057051d48fcc54283c1f43ab1179505298735600e5ebedd3b41386aa5bc697c8c91cef6e"
+	"227d831fc20bf667b2622a0b94f3b9d0724d620632d131d0b88de2eb2159aff520a0d9754b632349e0c085c751aea88c00627b7ce1c413ed3fef89be8649e4ba"
 
 -- run-parts from Debian's debianutils: runs the scripts or programs in a
 -- directory in lexical order, as cron's hourly, daily, weekly and monthly
@@ -125,7 +124,7 @@ function test()
 		find_src .. [[
 
 		R="$ROOT/usr/bin/run-parts"
-		# The version upstream's build files give (5.23.1 in 5.23.2).
+		# The version upstream's build files give (it can lag behind).
 		own="$(sed -n 's/^define(DEBIANUTILS_VERSION, *\(.*\))$/\1/p' "$SRC/acinclude.m4")"
 		test -n "$own"
 		"$R" --version | grep -F "$own"

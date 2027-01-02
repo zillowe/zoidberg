@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.4.42"
+local version = ZOI.VERSION or "1.4.43"
 local autotools = REQUIRE("autotools")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- configure script); the hash matches Fedora's sources file (sha512; the
 -- file Fedora keeps has the release asset's size). Upstream signs nothing.
 local sha512 =
-	"4ee54f279511bc917c894954afff8d2da65fa3cc61425bdb57f15d6dd70bbf5df6a1f30812c49ec584cfb88924109d6500cc21733f49f442baf212578bcd777d"
+	"9cfd6bff7925e641e525889d2108671ffa20dbc97e03274b1f1414c77416b5f0a886b9c2bc649ceb6cf4d68275b5b9f4d40fb48af7209022ecba20fc4987058f"
 
 -- IBus's m17n engine: the input methods of m17n-db (@main/m17n-db) for
 -- Indic, South-East Asian, African and many other scripts, through
