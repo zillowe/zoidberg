@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "1.4.341.0"
+local version = ZOI.VERSION or "1.4.370.0"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
--- GitHub's archive of the vulkan-sdk-1.4.341.0 tag, pinned by hash; it
+-- GitHub's archive of the vulkan-sdk release tag, pinned by hash; it
 -- matches Alpine Linux's APKBUILD (sha512). Upstream publishes no tarball
--- or signature (Arch Linux builds the git tag of a later SDK).
+-- or signature (Arch Linux builds the git tag).
 local sha512 =
-	"188fdbadff7dd99d1e04519f26dffc85f4d45e2af69d84a4806ee4bc02322a4099002211f327775ec20380744afe3ca7f41eb62dc7763cd8dc5ba8920fb8ef20"
+	"20c6e48fcda79f2268594985812c50e0d0ca40e4eda67ed0fc140ecd846a49a6240cb9a9f0591d70e562d940151611738c92ac327e8b94e2a2aebb35d0534061"
 
 -- As Arch Linux: the volk meta-loader as a static library with its header,
 -- source (for header-only use) and CMake package, which @main/vulkan-tools

@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "2026-12-14"
-local sha512 = "8894462c3e06cab2b7fba5f75ebdab5336fb1cf4e544a2e772aa56697dd59394d89f1bc6ef890b761aff8637307d87eb222b9e3ca4aee8e65bf239412af27d9a"
+local version = ZOI.VERSION or "2026-12-28"
+local sha512 = "202d0a9a4641d0b0993dc0640344f94e2b00d47af19abc1b53c18023f7eece12bdc21a06ee9652378c05ab2e4c3adaef97df41458b428db79a076edcd753587b"
 -- Upstream publishes no signature. The source is GitHub's archive of the
 -- tag (upstream publishes no source tarball, only binaries), pinned by
 -- hash. The version is upstream's tag,

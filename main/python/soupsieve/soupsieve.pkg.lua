@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "4.1.5"
+local version = ZOI.VERSION or "4.1.6"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- PyPI sdists are not PGP-signed. The hash is the sha256 PyPI publishes for
 -- the sdist (its JSON API).
-local sha256 = "ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646"
+local sha256 = "7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290"
 
 -- As Arch Linux's python-soupsieve: CSS selectors for Beautiful Soup, a
 -- wheel built with hatchling. Its tests need Beautiful Soup, which needs
