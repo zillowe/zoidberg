@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "5.2.0"
+local version = ZOI.VERSION or "5.2.1"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
-local sha512 = "32607af1d41a45d71bf5c9decf25369512eac33640390df9799df274887d0081b99dbc1da55d0e1dface0e89770f03c811a4cef39d35862a01941249a590a0c8"
+local sha512 = "6748f21efac3c778a428fd6dee74b6303e0d91bbaa72a450f79ff4b9181b9bd763fa007deeb003a7b4fc4fd68b4887ea89218597bddfb78c941b30f329a8b5d7"
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
 

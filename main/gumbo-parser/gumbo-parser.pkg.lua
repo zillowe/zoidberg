@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "0.14.1"
+local version = ZOI.VERSION or "0.14.2"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Codeberg's archive of the release tag; the hash matches Fedora's sources
--- file (SHA512). Arch Linux pins the same archive by BLAKE2b. Upstream
--- signs nothing.
+-- Codeberg's archive of the release tag; the hash matches Gentoo's
+-- Manifest (sha512). Upstream signs nothing.
 local sha512 =
-	"5567c933f6db70ceca01460ab1021845d874f452f01bf829166d85bcf5ba67a3c0c7d94595c471234552860175bad4347363c8c107c0d65c1372948e02b8faf1"
+	"3a3ae678858e4f0dd7aaa0171092078ac6dc3ba7f391b7511981f1ceb6ca165230063b3f3d9d43cfe268b452a4ee78e1fed32a9ef64505485d071ee7353f2198"
 
 -- The shared library, with upstream's GoogleTest suite. Built with Meson,
 -- which upstream recommends (its autotools build, which Arch Linux still
@@ -61,7 +60,7 @@ metadata({
 	tags = { "c", "library", "html", "parser" },
 	sources = {
 		{
-			url = "https://codeberg.org/grisha/gumbo-parser/archive/" .. version .. ".tar.gz",
+			url = "https://codeberg.org/gumbo-parser/gumbo-parser/archive/" .. version .. ".tar.gz",
 			sha512 = sha512,
 		},
 	},

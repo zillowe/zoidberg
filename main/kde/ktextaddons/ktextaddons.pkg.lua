@@ -1,17 +1,14 @@
-local version = ZOI.VERSION or "2.3.0"
+local version = ZOI.VERSION or "2.3.1"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- KDE's release tarball. No distribution publishes a SHA512 for 2.3.0, so
--- the hash is Arch Linux's sha256sums, which matches the checksum file
--- download.kde.org serves for it. Arch Linux also checks its signature, by
--- Laurent Montel (90A774939A973FF1ECC827788FFE4352ED54BB8A), whose key
--- expired on 2026-11-25 (in KDE's release keyring; the keyservers do not
--- carry it): Sequoia's policy accepts no signing key of it
--- today, so the hash is pinned without the signature check. Later releases
--- are signed with his newer key, 1EB764767FF749BD1D148339CC6BAD6449CA67C2.
-local sha256 = "dba60c5872e6b3197b4e3427ca952e9af7d0717ff6503ac52c2a7562ff62bc34"
+-- KDE's release tarball; the hash is Arch Linux's sha256sums, which matches
+-- the checksum file download.kde.org serves for it, and the tarball is
+-- checked against its signature, made with a key Arch Linux lists.
+local sha256 = "93d286626c75a6c4be76e8f2599a53d0bd3092efb8fa15a561e2edaa9f381e3a"
+-- Laurent Montel (listed by Arch Linux).
+local signing_keys = { "1EB764767FF749BD1D148339CC6BAD6449CA67C2" }
 -- The license texts upstream ships in LICENSES/.
 local licenses = {
 	"BSD-3-Clause",
@@ -42,7 +39,7 @@ metadata({
 	name = "ktextaddons",
 	repo = "main/kde",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Various text handling addons",
 	website = "https://invent.kde.org/libraries/ktextaddons",
@@ -115,6 +112,8 @@ metadata({
 		{
 			url = "https://download.kde.org/stable/ktextaddons/ktextaddons-" .. version .. ".tar.xz",
 			sha256 = sha256,
+			sig = ".sig",
+			keys = signing_keys,
 		},
 	},
 })

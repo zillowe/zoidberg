@@ -1,14 +1,12 @@
-local version = ZOI.VERSION or "2.5.33"
+local version = ZOI.VERSION or "2.5.34"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball (SourceForge); the hash matches Alpine Linux's
--- APKBUILD and Fedora's sources file (sha512), published for 2.5.33 (Arch
--- Linux builds the 2.5.34 git tag), and the tarball is checked against its
--- signature with the key Arch Linux lists.
+-- Upstream's release tarball (SourceForge), checked against its signature
+-- with the key Arch Linux lists.
 local sha512 =
-	"5a987fb712c704bbb276d4ff5319d96b9096a6e4be303d38f97e0eafc01b47def93ab4b6d3acb76cb7597edd846d2dac4b0227a3e8d2ec8634f5e52de69a6da4"
+	"a47add752c283343ae73abf99b663c032dba9a27b2f69e767cf87f32f04f752eff02b61a167fe36404af51cff944dc2b0a2b8ab24a8483cecef096a46b25c17a"
 -- Marcus Meißner, who signs the releases (listed by Arch Linux).
 local signing_keys = { "7C4AFD61D8AAE7570796A5172209D6902F969C95" }
 
@@ -17,7 +15,7 @@ local signing_keys = { "7C4AFD61D8AAE7570796A5172209D6902F969C95" }
 -- through libexif, JPEG, TIFF, GD, libcurl, libxml2, USB), and, as Arch Linux,
 -- the udev rules and hwdb generated from the camera list
 -- (print-camera-list), without the check-ptp-camera helper. Built with
--- upstream's configure (the release tarball; Arch's 2.5.34 git build uses
+-- upstream's configure (the release tarball; Arch's git build uses
 -- Meson with the same libraries). Split into:
 --   main: libgphoto2.so.6, libgphoto2_port.so.12, the camera and port
 --         drivers, udev rules and hwdb
@@ -29,7 +27,7 @@ metadata({
 	name = "libgphoto2",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Digital camera access library",
 	website = "http://www.gphoto.org/",

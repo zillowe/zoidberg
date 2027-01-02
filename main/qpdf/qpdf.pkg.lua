@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "12.4.3"
+local version = ZOI.VERSION or "12.4.4"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -9,7 +9,7 @@ local sh = REQUIRE("sh")
 -- C2C96B10011FE009E6D1DF828A75D10998012C7E) is bound with SHA-1
 -- self-signatures, which Zoi's policy rejects.
 local sha512 =
-	"1e647857effb990ca0ead41930bbe56ee50cbe21796df2a1cbbe428dbe853b9b74e610c8d1dcb43d89012cb1c8e30ce12cb3819ee03bc3376abd1062a1e2102c"
+	"4a6e1d4d6fbec2cbe6b98ad232f2aa0d5e29db11d44f36cfaa4292d894e147f7dd55afff95c53c5cd1f01b0ac84c5b7253ad258060a3056f67d1704725f857cb"
 
 -- Content-preserving PDF transformations (libcupsfilters and cups-filters
 -- use libqpdf for their PDF filters), as Arch Linux builds it: GnuTLS for
@@ -27,7 +27,7 @@ metadata({
 	name = "qpdf",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Content-preserving PDF transformation system",
 	website = "https://qpdf.sourceforge.io/",
