@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "5.2.5"
+local version = ZOI.VERSION or "7.0.0"
 local once = REQUIRE("once")
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
@@ -9,7 +9,7 @@ local sh = REQUIRE("sh")
 -- adds Rust services built from a Proton-hosted crate registry), but only
 -- with a hash of its git checkout, so this is the latest release with a
 -- published archive hash, and the one Debian pairs with the GTK app 4.15.
-local sha256 = "b0331d62b49aef3bd2103e36a5caaadddc1e004a1d8ec8ea11e553ec710a772e"
+local sha256 = "0114743a62766c64b3451245cc257930ac561dd54dd1a08e4c9a354be9ca2be0"
 
 -- Proton VPN's core API for Python, the facade the Proton VPN app
 -- (@main/proton-vpn-gtk-app) drives: sessions, server lists, connection

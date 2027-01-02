@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "7.12.2"
+local version = ZOI.VERSION or "7.14.1"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- Linux has 7.14.1, but only with a hash of its git checkout; Fedora is
 -- at 7.11.0.)
 local sha512 =
-	"0a7d070c90ef0a55c3ed821edf6567f4a84d5615250898b8fbacad19e1cf53dba199c38369c771465b4149ba5501bf0c1ae1352f29d0fb462fd10ca90e486cfa"
+	"7a3eba199f89bb6badcca93afbf792e09bb32df8c477ffc56d3d40b75adb1573bd2a3ffcd9d615d7718594f316a091d0b5bae00f78b853b5062f869661d61ae1"
 
 -- SuiteSparse, Tim Davis's sparse matrix libraries (UMFPACK, CHOLMOD, AMD,
 -- COLAMD, KLU, SPQR, LDL, BTF, CXSparse, Mongoose, ParU, SPEX, RBio,

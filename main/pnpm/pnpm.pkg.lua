@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "12.29.0"
-local sha512 = "a7de66c7490e5c0e2e3e79cd2ed13e95d3eb1663c163f5e4cb621181d6d3529ef7c822ed75986329ab41f8260637067f53a9684d07f6b7ab401bc95544b0f6ce"
+local version = ZOI.VERSION or "12.31.0"
+local sha512 = "07f3d27e2c537c0d5d882d3c47bb24150567c44d1ff1ad2def728705e04ae9d1c0ff65698db24906ac88da12b7b3f25bd77aa12f14510ac72e33806782bcc27d"
 -- Upstream signs its release tags (Zoltan Kochan,
 -- 7B74D1299568B586BA9962B5649E4D4AF74E7DEC, which Arch Linux checks) but
 -- publishes no source tarball. This is GitHub's archive of the v12.29.0

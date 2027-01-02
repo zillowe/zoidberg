@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "0.90.0"
+local version = ZOI.VERSION or "0.91.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- Linux's APKBUILD. 0.90.0 is the newest release with a published hash
 -- (Arch Linux builds the 0.90.1 git tag); Elisa needs 0.90.0 or later.
 local sha512 =
-	"f0509bffcf12d2709c3bb07706893bc5aa22bd1ffbd5eb716141432c035eab16de0f208aac833855f8ba402b99cd167fa34556ee9fa70567b4adbd5e70fc9989"
+	"ee07017dcce01de4f492e331faddd69df5862ea200a21b84841d9561e3fdf171eed1557c6bf82aa8706c78e84b4915d22552ef62de8c44046ef0120c8044fcf3"
 -- The license texts upstream ships in LICENSES/.
 local licenses = {
 	"BSD-3-Clause",

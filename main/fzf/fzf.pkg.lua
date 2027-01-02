@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "0.76.0"
-local sha512 = "bf857bf4949f6e9c9f999c791cc4ec3a3ac45cb89a8fd7e78ec72524c112b5db02273ccaf53e114d7a3e83f25da2c7609a29ea32965795b0797d6581f2dbc9a8"
+local version = ZOI.VERSION or "0.77.0"
+local sha512 = "5044ff6545f4f3c1e02d3e68943bcdec82f4dcbd5c680263dc2e01d5acde5221a08494826fad97dc83914a82ecb50057168d6d9b8d089d64459b2c1c274310be"
 -- Upstream publishes no source tarball (only signed git tags, by Junegunn
 -- Choi B5FB4AB5F32EC1A0C9DE9637254BC280FEF9C627 and
 -- 23F9CCD32FBC4A8D4E822AB8D9770615D226D94C as in Arch Linux's

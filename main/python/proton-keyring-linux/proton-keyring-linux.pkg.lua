@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "0.2.2"
+local version = ZOI.VERSION or "0.2.3"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the release tag, as Debian took it (its orig
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- python-proton-keyring-linux_0.2.2-1 .dsc, and the tarball comes from
 -- Debian's archive. Upstream signs nothing. Arch Linux has 0.2.3, but only
 -- with a hash of its git checkout.
-local sha256 = "cb5ae5ea394cb6e6ccbea0d1b3cf96d1cfdb494bff47011e010bda06bce26b9e"
+local sha256 = "6ac94f08057973f16dc14f09a457a578ac1001b75793314bd5245f32fd40048c"
 
 -- Proton's keyring plugins for Linux (@main/python/proton-core's loader):
 -- the Proton VPN app keeps its session in the desktop's password store

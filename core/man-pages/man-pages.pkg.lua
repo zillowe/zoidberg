@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "6.20"
-local sha512 = "3db5d0cbdb794952e596197166c0562790feab09dd0baff7f1cb7bc855acf95e92ce0065919a62b6367fdbeafdb9e85b132bdbdac42759b774ab536ca3094e40"
+local version = ZOI.VERSION or "6.21.1"
+local sha512 = "ee6f6786e0a5e7a5f54d6d093d597571e89c364d0de3ec68a1e7cbabedbad34940381cc6ea3c9fd7634fe8036997ae0d25b282e5dfea969d35a36e1288ec988a"
 -- Release signing key (Alejandro Colomar), as listed by Arch Linux. The
 -- signature covers the uncompressed tarball.
 local signing_key = "A9348594CE31283A826FBDD8D57633D441E25BB5"
@@ -8,7 +8,7 @@ metadata({
 	name = "man-pages",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "1",
 	description = "Linux man pages",
 	website = "https://www.kernel.org/doc/man-pages/",
 	git = "https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git",

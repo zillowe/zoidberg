@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "1.85.4"
+local version = ZOI.VERSION or "1.86.1"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the tag; the hash matches Alpine Linux's APKBUILD
 -- (sha512). Arch Linux builds the git tag; upstream signs nothing.
 local sha512 =
-	"5bdfa6c13a3eb7da1e50ce8b3d6bdaeb915b3065865f4b13edc6175933b117c807f82f24bb9d6a62c08f559daa2578a8193b6dbc77767084a44458ced0ab793b"
+	"529b29f42060bc82df9eaf3631b41be0f563d311cd8da7ec96bd57a6ca67bfa8db46217fc3beca949a92243ca80c5e5f825f0c26c8920699b7969473ffc2ff51"
 -- The grpc-proto submodule (the .proto files gRPC builds its health,
 -- reflection and channelz services from; not in the tag's archive since
 -- 1.85), at the commit the tag pins; the hash matches Alpine Linux's

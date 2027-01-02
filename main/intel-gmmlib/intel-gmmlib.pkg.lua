@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "22.10.2"
+local version = ZOI.VERSION or "22.11.0"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the intel-gmmlib-22.10.2 tag, pinned by hash; it
 -- matches Alpine Linux's APKBUILD (sha512; Arch Linux pins it by sha256).
 -- Upstream publishes no signature.
 local sha512 =
-	"577bb4b8ebe8d6e6dcf17b51bade741c0d523b462dfc188384e06d97f74419a27d3480c21f11f605801cb8b14c2d0d20c9d88e71e7da9af48a95590022081da5"
+	"b20a18d5fa97d8dac34d920e2be0630479616753809add02bb3109f81dbba913e0750d0b64e022c98f923456cb4999f8defa7ce2a3c3c98277e12524fb2002ce"
 
 -- As Arch Linux: Intel's graphics memory management library, for
 -- @main/intel-media-driver, with upstream's unit tests run as part of the

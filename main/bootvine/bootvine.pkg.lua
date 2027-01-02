@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "0.5.0"
+local version = ZOI.VERSION or "0.6.0"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Codeberg's archive of the release tag. The hash matches Arch Linux's
 -- PKGBUILD (sha256), and the content that of the tag in Git. Upstream signs
 -- neither the tag nor its commit.
-local sha256 = "15bb6d800b3c295dd50cb488933a0a030edbe7e42aaab1a1a87fc9782eeb7763"
+local sha256 = "605e9d40d0e94c6ab9873623eae5e1db8bf9ac3e5a9f1aff48ffc3f98d97eba0"
 
 -- Bootvine draws the systemd jobs of a boot (and of a shutdown) as a live
 -- tree on the console, asks for the disk's password there, and names what
