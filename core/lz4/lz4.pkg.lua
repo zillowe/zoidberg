@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "1.11.1"
-local sha512 = "1b9ecf6b5d0b53be6a7e28f85c63daeecfbf55dee2759dab5eb4647675975ccfe426152e382c30b8a8adb4038d40b312cceac4c56f348fb0977919869aa24669"
+local version = ZOI.VERSION or "1.12.0"
+local sha512 = "78554553748166f69c9073ff0cb42970674ed91f383e089d484ad314e7a46fbea0addd223dc87ac56c047924049639f43bc7f9a000068d8f648b667dd4321250"
 -- Upstream publishes the release tarball with a SHA-256 checksum but no
 -- signature; the hash below was checked against it.
 
@@ -7,7 +7,7 @@ metadata({
 	name = "lz4",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Extremely fast compression algorithm",
 	website = "https://lz4.org",

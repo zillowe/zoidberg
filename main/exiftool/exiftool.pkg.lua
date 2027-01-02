@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "13.68"
+local version = ZOI.VERSION or "13.72"
 local perl = REQUIRE("perl")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball (SourceForge mirror of exiftool.org's
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- perl-image-exiftool APKBUILD (sha512). Arch Linux builds the git tag;
 -- upstream signs nothing.
 local sha512 =
-	"9e2fa73a2e6e3da8ee42a4f603d95e7b7f3322ed7f3871360c93b0edee5d7a93d678ef48615a50b6ee3eb2a2e1ce0e4f54dc62e53147317a734091a4766cf9ae"
+	"3e4bcdf440eb5383a333500680d70d9189a445c19ea41466999023a304d31661aa604e71981ae1636b29acc3c4b7506770614f45cbfacf14229d52ef7657088b"
 
 -- ExifTool, the Image::ExifTool Perl library and the exiftool command that
 -- read and write EXIF, IPTC, XMP and other metadata in images, audio,

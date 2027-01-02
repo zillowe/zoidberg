@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "2.54.5"
+local version = ZOI.VERSION or "2.54.6"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
@@ -10,7 +10,7 @@ local sh = REQUIRE("sh")
 -- Campos' RSA key, 013A0127AC9C65B34FFA62526C1009B693975393, signs other
 -- releases.)
 local sha512 =
-	"d9a2b20facc5f1456cf0c6b71f717dab34416819ace9b8d1d54f5405ed7fe60f827b478cd6783763c84e71e4a246437f4a2c86847f6b655cc04ef53dec148330"
+	"44d84444d5382dcc0b4337a4c55afc1f48c5e189c6e92f6195c2c364143928b9cfd51596edbcfd8e39318219b2ae96914caca1a9aacb6bdd51e53097203af8e3"
 local x86 = SYSTEM.ARCH == "amd64"
 
 -- WebKitGTK, the web engine of GNOME (Epiphany, Evolution, Yelp, GNOME
@@ -77,7 +77,7 @@ metadata({
 	name = "webkitgtk",
 	repo = "main/gnome",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- No link-time optimisation: the link needs more memory than CI has.
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },

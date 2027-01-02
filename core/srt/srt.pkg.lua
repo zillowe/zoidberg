@@ -1,12 +1,11 @@
-local version = ZOI.VERSION or "1.5.5"
+local version = ZOI.VERSION or "1.5.7"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- The hash matches Alpine Linux's APKBUILD (sha512) for GitHub's archive of
--- the tag. Upstream publishes no signature. Arch Linux has 1.5.7 from git,
--- with no published tarball hash.
+-- GitHub's archive of the tag, hashed from a download (Arch Linux builds the
+-- git tag). Upstream publishes no signature.
 local sha512 =
-	"afb35de76be5c1b8558b3956586b8b7b044aa7709d7ce1b99b6b55e54f72c604eea50ae44962985c68ef681a69accb0a2a7f6a8678b8165e2aeee93632a0ff2f"
+	"7a7f4281339279db72f1327e83a358156d2161b30992918836f1de140cb753ab9959c3b0960765db8941c10f77152d8f82a227e96b78c548f40d3c5e715cbe02"
 
 -- As Arch Linux builds it (CMake, OpenSSL encryption, shared only, the
 -- test programs Arch Linux's check() runs), split:

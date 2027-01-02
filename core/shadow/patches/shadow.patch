@@ -774,7 +774,7 @@ Signed-off-by: David Runge <dvzrv@archlinux.org>
  2 files changed, 4 insertions(+), 282 deletions(-)
 
 diff --git a/etc/login.defs b/etc/login.defs
-index c052d5b7..f55900ce 100644
+index 388a774..f55900c 100644
 --- a/etc/login.defs
 +++ b/etc/login.defs
 @@ -3,6 +3,8 @@
@@ -833,7 +833,7 @@ index c052d5b7..f55900ce 100644
 -#
 -# Enable checking of time restrictions specified in /etc/porttime.
 -#
--PORTTIME_CHECKS_ENAB	yes
+-PORTTIME_CHECKS_ENAB	no
 -
 -#
 -# Enable setting of ulimit, umask, and niceness from passwd(5) gecos field.
@@ -1026,10 +1026,10 @@ index c052d5b7..f55900ce 100644
  # Select the HMAC cryptography algorithm.
  # Used in pam_timestamp module to calculate the keyed-hash message
 diff --git a/man/login.defs.5.xml b/man/login.defs.5.xml
-index b7cdf3e7..460de706 100644
+index d41e293..27efc69 100644
 --- a/man/login.defs.5.xml
 +++ b/man/login.defs.5.xml
-@@ -7,43 +7,24 @@
+@@ -7,44 +7,25 @@
  -->
  <!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook V4.5//EN"
    "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" [
@@ -1051,6 +1051,7 @@ index b7cdf3e7..460de706 100644
  <!ENTITY FAIL_DELAY            SYSTEM "login.defs.d/FAIL_DELAY.xml">
 -<!ENTITY FAILLOG_ENAB          SYSTEM "login.defs.d/FAILLOG_ENAB.xml">
 -<!ENTITY FAKE_SHELL            SYSTEM "login.defs.d/FAKE_SHELL.xml">
+ <!ENTITY FORCE_SHADOW          SYSTEM "login.defs.d/FORCE_SHADOW.xml">
 -<!ENTITY FTMP_FILE             SYSTEM "login.defs.d/FTMP_FILE.xml">
  <!ENTITY GID_MAX               SYSTEM "login.defs.d/GID_MAX.xml">
  <!ENTITY HMAC_CRYPTO_ALGO      SYSTEM "login.defs.d/HMAC_CRYPTO_ALGO.xml">
@@ -1073,7 +1074,7 @@ index b7cdf3e7..460de706 100644
  <!ENTITY NONEXISTENT           SYSTEM "login.defs.d/NONEXISTENT.xml">
  <!ENTITY OBSCURE_CHECKS_ENAB   SYSTEM "login.defs.d/OBSCURE_CHECKS_ENAB.xml">
  <!ENTITY PASS_ALWAYS_WARN      SYSTEM "login.defs.d/PASS_ALWAYS_WARN.xml">
-@@ -52,25 +33,18 @@
+@@ -53,25 +34,18 @@
  <!ENTITY PASS_MAX_DAYS         SYSTEM "login.defs.d/PASS_MAX_DAYS.xml">
  <!ENTITY PASS_WARN_AGE         SYSTEM "login.defs.d/PASS_WARN_AGE.xml">
  <!ENTITY PORTTIME_CHECKS_ENAB  SYSTEM "login.defs.d/PORTTIME_CHECKS_ENAB.xml">
@@ -1099,7 +1100,7 @@ index b7cdf3e7..460de706 100644
  <!ENTITY UMASK                 SYSTEM "login.defs.d/UMASK.xml">
  <!ENTITY USERDEL_CMD           SYSTEM "login.defs.d/USERDEL_CMD.xml">
  <!ENTITY USERGROUPS_ENAB       SYSTEM "login.defs.d/USERGROUPS_ENAB.xml">
-@@ -156,47 +130,25 @@
+@@ -170,48 +144,26 @@
      <para>The following configuration items are provided:</para>
  
      <variablelist remap='IP'>
@@ -1121,6 +1122,7 @@ index b7cdf3e7..460de706 100644
        &FAIL_DELAY;
 -      &FAILLOG_ENAB;
 -      &FAKE_SHELL;
+       &FORCE_SHADOW;
 -      &FTMP_FILE;
        &GID_MAX; <!-- documents also GID_MIN -->
        &HMAC_CRYPTO_ALGO;
@@ -1147,7 +1149,7 @@ index b7cdf3e7..460de706 100644
        &PASS_MAX_DAYS;
        &PASS_WARN_AGE;
        <para>
-@@ -207,11 +159,7 @@
+@@ -222,11 +174,7 @@
        </para>
        &PASS_MIN_LEN;
        &PORTTIME_CHECKS_ENAB;
@@ -1159,7 +1161,7 @@ index b7cdf3e7..460de706 100644
        &SUB_GID_COUNT; <!-- documents also SUB_GID_MIN SUB_GID_MAX SUB_GID_DETERMINISTIC UNSAFE_SUB_GID_DETERMINISTIC_WRAP -->
        &SUB_GID_STORE_BY_UID;
        &SUB_UID_COUNT; <!-- documents also SUB_UID_MIN SUB_UID_MAX SUB_UID_DETERMINISTIC UNSAFE_SUB_UID_DETERMINISTIC_WRAP -->
-@@ -219,13 +167,10 @@
+@@ -234,13 +182,10 @@
        &SYS_GID_MAX; <!-- documents also SYS_GID_MIN -->
        &SYS_UID_MAX; <!-- documents also SYS_UID_MIN -->
        &SYSLOG_SG_ENAB;
@@ -1173,7 +1175,7 @@ index b7cdf3e7..460de706 100644
        &UMASK;
        &USERDEL_CMD;
        &USERGROUPS_ENAB;
-@@ -286,7 +231,7 @@
+@@ -304,7 +249,7 @@
  	<term>chsh</term>
  	<listitem>
  	  <para>
@@ -1182,7 +1184,7 @@ index b7cdf3e7..460de706 100644
  	  </para>
  	</listitem>
        </varlistentry>
-@@ -349,34 +294,6 @@
+@@ -367,34 +312,6 @@
  	  <para>LASTLOG_UID_MAX</para>
  	</listitem>
        </varlistentry>
@@ -1217,7 +1219,7 @@ index b7cdf3e7..460de706 100644
        <varlistentry>
  	<term>newgrp / sg</term>
  	<listitem>
-@@ -448,32 +365,6 @@
+@@ -468,32 +385,6 @@
  	  </para>
  	</listitem>
        </varlistentry>
@@ -1250,22 +1252,6 @@ index b7cdf3e7..460de706 100644
        <varlistentry>
  	<term>useradd</term>
  	<listitem>
-@@ -518,14 +409,6 @@
- 	  </para>
- 	</listitem>
-       </varlistentry>
--      <varlistentry condition="tcb">
--	<term>vipw</term>
--	<listitem>
--	  <para>
--	    <phrase condition="tcb">USE_TCB</phrase>
--	  </para>
--	</listitem>
--      </varlistentry>
-     </variablelist>
-   </refsect1>
- 
-
 From f8f5102e8bde4e3052f30ce0dcb9e70dbfa41534 Mon Sep 17 00:00:00 2001
 From: David Runge <dvzrv@archlinux.org>
 Date: Mon, 31 Oct 2022 10:10:22 +0100

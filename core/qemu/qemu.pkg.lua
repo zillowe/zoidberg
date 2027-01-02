@@ -1,13 +1,13 @@
-local version = ZOI.VERSION or "11.1.4"
+local version = ZOI.VERSION or "11.2.0"
 local sh = REQUIRE("sh")
 local once = REQUIRE("once")
--- QEMU's release tarball, pinned by hash, which matches Alpine Linux's
--- APKBUILD and Arch Linux's PKGBUILD (sha512), as @core/qemu-guest-agent's.
+-- QEMU's release tarball, pinned by hash, which matches Arch Linux's
+-- PKGBUILD and Fedora's sources file (sha512), as @core/qemu-guest-agent's.
 -- Upstream signs its tarballs (Michael Roth,
 -- CEACC9E15534EBABB82D3FA03353C9CEF108B584, as Arch Linux checks them) but
 -- publishes the key only on key servers, so the signature is not checked.
 local sha512 =
-	"40102a009a539f9e7836d7aa9d26a2b31bd796531fd684fc9d8a88aee1cfe3f4ed50e43c4e9fa5968465e3762fbc3e7e946120b4471c32a5941fdd224368cc6b"
+	"81fba40ce491f8f1078a76214936af2e3973cc124264800a26e0dd0b6fb2321e8127fea3e1176dd7b3fdedb109deb06c315e696f711f9496bf9bd9135b574fd1"
 
 -- The QEMU machine emulator and virtualizer, built as Arch Linux builds it
 -- (modules, TPM, user networking with libslirp, coroutines with ucontext,
@@ -201,7 +201,7 @@ metadata({
 	name = "qemu",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "1",
 	debug = { sub_package = true, exclude = { "usr/share/qemu/**" } },
 	description = "A generic and open source machine emulator and virtualizer",
 	website = "https://www.qemu.org/",

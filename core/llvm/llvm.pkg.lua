@@ -21,7 +21,7 @@ metadata({
 	name = "llvm",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "4",
 	-- No link-time optimisation, as Arch Linux (options=(!lto)).
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },
@@ -55,6 +55,12 @@ metadata({
 		"llvm-strip",
 		"llvm-symbolizer",
 		"opt",
+	},
+	-- Of the clang sub-package: GCC (priority 100) stays the default where it
+	-- is installed.
+	alternatives = {
+		{ name = "cc", path = "${usrroot}/usr/bin/clang", link = "${usrroot}/usr/bin/cc", priority = 50 },
+		{ name = "c++", path = "${usrroot}/usr/bin/clang++", link = "${usrroot}/usr/bin/c++", priority = 50 },
 	},
 	sub_bins = {
 		libs = {},
@@ -207,8 +213,14 @@ dependencies({
 			},
 			clang = {
 				required = {
-					"zoi:@core/gcc",
+					-- The linker, GCC's start files and libgcc, and libstdc++
+					-- with its headers. Not the GCC compiler, so that Clang
+					-- can be the only one.
+					"zoi:@core/binutils",
+					"zoi:@core/gcc:dev",
 					"zoi:@core/gcc:libgcc",
+					"zoi:@core/gcc:libstdc++",
+					"zoi:@core/glibc",
 					"zoi:@core/libxml2",
 					"zoi:@core/llvm",
 					"zoi:@core/llvm:clang-libs",
@@ -573,6 +585,9 @@ LL
 			cc() { "$ROOT/usr/bin/clang" -resource-dir "$B/lib/clang/$MAJOR" "$@"; }
 			cxx() { "$ROOT/usr/bin/clang++" -resource-dir "$B/lib/clang/$MAJOR" "$@"; }
 			cc --version | grep -qF "clang version $VER"
+			# cc and c++ are alternatives, links that Zoi makes.
+			test ! -e "$ROOT/usr/bin/cc"
+			test ! -e "$ROOT/usr/bin/c++"
 			w="$(mktemp -d "$PWD/clang-test.XXXXXX")"
 			cd "$w"
 			printf '#include <stdio.h>\nint main(void) { printf("%%d\\n", 6 * 7); return 0; }\n' > c.c
@@ -594,6 +609,17 @@ int main()
 CPP
 			cxx -std=c++20 -O2 cxx.cpp -o cxx
 			test "$(./cxx)" = 123
+			# As where the GCC compiler is not installed: with only the linker on
+			# PATH. The start files, libgcc and libstdc++ are those of @core/gcc:dev.
+			mkdir only-ld
+			ln -s "$(command -v ld)" only-ld/ld
+			(
+				export PATH="$PWD/only-ld"
+				cc c.c -o c-alone
+				cxx -std=c++23 cxx.cpp -o cxx-alone
+			)
+			test "$(./c-alone)" = 42
+			test "$(./cxx-alone)" = 123
 			cc -fuse-ld="$B/bin/ld.lld" c.c -o c-lld
 			readelf -p .comment c-lld | grep -q 'Linker: LLD'
 			cat > prog.bpf.c <<'C'

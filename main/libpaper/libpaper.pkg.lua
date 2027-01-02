@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "2.2.8"
+local version = ZOI.VERSION or "2.3.1"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- Upstream's release tarball; the hash matches Alpine Linux's APKBUILD
 -- (sha512). Upstream publishes no signature.
 local sha512 =
-	"f216c35624cc4d0a5f947880943028f03d3ecfe445b71630ab680ef4c63ee1ad8e6a8852ab469d9e416f5283db2468eb1f52ed82ae47600949d0312ce9250afd"
+	"7bbb73b6ef2949b2b2588cc343716ba0c7141822ac1f85829169a8fa29c7562f7b44b42e68a7a74e74e2ec7331a677d49f5b0eff7d5bc563bb1d83f043c8efd2"
 
 -- Paper size handling, as Arch Linux builds it: libpaper with paper and
 -- paperconf, plus localepaper (files/, Arch Linux's copy with the same

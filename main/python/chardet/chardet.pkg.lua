@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "7.7.0"
+local version = ZOI.VERSION or "7.8.0"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- The PyPI sdist; the hash is PyPI's published sha256 (its JSON API).
 -- PyPI sdists are not PGP-signed. (Arch Linux is at 6.0.0.post1, from
 -- git.)
-local sha256 = "0ba38a05201b0abf7570c12d8af45c30b2af835bd5cc52bfc7105082eda82c1e"
+local sha256 = "6151f924ce02ecd5309740338e8b20968dfdc275ddaa2aa7fc8541ef2c208935"
 
 -- chardet, the universal character encoding detector, as Arch Linux's
 -- python-chardet (and its chardetect program). Inkscape's extensions

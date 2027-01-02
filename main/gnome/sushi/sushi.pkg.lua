@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "51.2"
+local version = ZOI.VERSION or "51.3"
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- GNOME's release tarball; the hash matches Fedora's sources file
 -- (sha512). GNOME publishes no signature for it (Arch Linux builds the git
 -- tag, unsigned).
-local sha512 = "00fcc24e94a402db0bcfa12748cab58fa6297d6dc9f57bd6c89b9805b9c14d7f4249fdce0652fac5c866bc2c19882c9531d5655284f11a9be56fb44366598764"
+local sha512 = "3721f3fc20d27e9966f2ab816fd9beddc456cd1bc0690edefc4175c5e6b4774552af81be65e6967cb7db6202a2d2084571f0dd2d8e816de2c103a43df2bc8b7f"
 local major = version:match("^(%d+)")
 
 -- GNOME's quick previewer for Files (the space bar in Files), as Arch Linux

@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "1.0.22"
+local version = ZOI.VERSION or "1.0.23"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball (Arch Linux builds the signed git tag). The
 -- hash matches Gentoo's Manifest (Alpine Linux pins the .tar.bz2, which
 -- upstream does not sign with OpenPGP).
 local sha512 =
-	"8f392de781f09578d9a32000a4198e8d199ab910743017af3b3c5cae8053f745bcc885a9417fcaffb03b832400d829aef3a93c065bbb77b92598d882b6dcf187"
+	"ece29e3d8c5f671d483998a7c44f3b98def91430439c97ccf3f40c58aad891ed1e43e8520e093731f02ae2ec99d43003f914b5936156f8a7dce103e970391ac5"
 -- Frank Denis's key, as Arch Linux lists it (the tarball is signed with
 -- its signing subkey 0C7983A8FD9A104C623172CB62F25B592B6F76DA).
 local signing_key = "54A2B8892CC3D6A597B92B6C210627AABA709FE1"

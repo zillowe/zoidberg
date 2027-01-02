@@ -1,12 +1,11 @@
-local version = ZOI.VERSION or "2026.1"
+local version = ZOI.VERSION or "2026.5"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the v2026.1 tag, pinned by hash; it matches Alpine
--- Linux's APKBUILD (sha512). Upstream publishes no signature. This is the
--- release Alpine Linux builds with glslang 1.4.341.0 and spirv-tools
--- 1.4.357.0 (Arch Linux is a release ahead, on the next Vulkan SDK).
+-- GitHub's archive of the tag, pinned by hash; it matches Arch Linux's
+-- PKGBUILD, Alpine Linux's APKBUILD and Gentoo's Manifest (sha512). Upstream
+-- publishes no signature.
 local sha512 =
-	"b8758884d5cd67f5536f30838295e618544df38e3ca3e2b1379757bc57464d333c3263c5fd19e5b4a735284fde7c3d4de9075a414691b2e86ba069bcff2cd616"
+	"e6b25ec313ab05a349a6f300d1b49300f791d046eba80ec5b94898f3a99d7426d6e239769bf91e00af9f40e93bef7c5654d1014799c2bffc03de099f24a00da2"
 
 -- As Arch Linux: libshaderc_shared and glslc, built against the system's
 -- glslang, SPIRV-Tools and SPIRV-Headers (the bundled third_party
