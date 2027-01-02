@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "2026.9.1"
+local version = ZOI.VERSION or "2026.12.2"
 local once = REQUIRE("once")
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
 local sha512 =
-	"183204755ac933d8032fdda503acd2d1f5bbb3f77a1d526f209c419d6c3880413dc479c9962ee8462725d718df5d3d1f7448242dcbd62c1dd0001520930fa15b"
+	"4231e035ba941c96b6e061a9cc9a270bbbb0ae1fd5ad1a5e1e98949b462915f9d6cf7c8516bdb7af739cb528d08aa867da1d32e6c887bafcff02891a89976eca"
 
 -- As Arch Linux's python-rpds-py and Rocky Linux's python3-rpds-py: a
 -- wheel built from the sdist and installed with installer, the Rust
@@ -17,7 +17,7 @@ metadata({
 	name = "rpds-py",
 	repo = "core/python",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Python bindings to the Rust rpds crate: persistent data structures",
 	website = "https://github.com/crate-py/rpds",

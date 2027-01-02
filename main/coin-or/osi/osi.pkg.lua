@@ -1,13 +1,13 @@
-local version = ZOI.VERSION or "0.108.12"
+local version = ZOI.VERSION or "0.108.13"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the release tag, pinned by Fedora's sources file
--- (sha512). Arch Linux builds the same tag from git; upstream publishes
+-- GitHub's archive of the release tag, hashed from a download: no
+-- distribution publishes a hash of it. Arch Linux builds the same tag from git; upstream publishes
 -- no signature.
 local sha512 =
-	"9f8f9da4d6e309530219d1b077a08d0f7e24f2bc36286667a412967f4f54d2df66b7dd7322328ed821ff1ab5211efc8eafaf29ef78293a7f8e6fab7cca09f870"
+	"f313c71a32741eaae3797262d069629757254f4bd256f9d7bd63536ee98bc4583e74926a99652a0765543c86b73df2f9f4f03e6e90a2b75463142449ee428baf"
 
 -- The solver-independent interface of COIN-OR (Clp, Cbc and Cgl use it),
 -- as Arch Linux builds it: against the system's CoinUtils, dependency

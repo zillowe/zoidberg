@@ -1,13 +1,13 @@
-local version = ZOI.VERSION or "2.10.13"
+local version = ZOI.VERSION or "2.10.14"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the release tag, pinned by Fedora's sources file
--- (sha512). Arch Linux builds the same tag from git; upstream publishes
+-- GitHub's archive of the release tag, hashed from a download: no
+-- distribution publishes a hash of it. Arch Linux builds the same tag from git; upstream publishes
 -- no signature.
 local sha512 =
-	"31a35e4b30181892c34065606b036702cfa5f9ba31589aa092a2da7293ba1c528ead3fa9aa9752470103b4cbe3609ef6fa1b89b1890534f1be10ad2bb60ac6e9"
+	"9280a11371df370542a508f12f2fb3e6742b81f742a5ef48900608a8f0d212ec23a98ec4599b872fffb948773a868bc7d443626c3663cba901369c8fc780e9da"
 
 -- The COIN-OR MIP solver, with the cbc command, as Arch Linux builds it:
 -- the parallel (threaded) branch-and-cut, libtool linking --as-needed,
@@ -23,7 +23,7 @@ metadata({
 	name = "cbc",
 	repo = "main/coin-or",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "COIN-OR branch-and-cut mixed integer programming solver",
 	website = "https://github.com/coin-or/Cbc",

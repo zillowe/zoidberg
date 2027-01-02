@@ -1,11 +1,10 @@
-local version = ZOI.VERSION or "0.5.1"
+local version = ZOI.VERSION or "0.6.1"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
--- GitHub's archive of the v0.5.1 tag, as Arch Linux and Alpine Linux
--- download it; the hash matches Alpine Linux's sha512sums (Arch Linux's
--- sha256sums list the same archive). Upstream signs nothing.
+-- GitHub's archive of the release's tag, pinned by hash. Upstream signs
+-- nothing.
 local sha512 =
-	"c5cb34f35fb5bc7ffb88c19eb3262dedbf6231c0ee2871dccbc0f9497193d8209fc20703d451a2bb41a5ff913e63abf7481f7a8f9886c953724e9cf71c34cb74"
+	"40f60d290d374b1a80392d94bb2f7699b978b605eb39078d67053f751ae60662affce1e2518c9ef51851e491bce269ed8f3ce87152af76e20e2c6bbb7e203ae7"
 
 -- The WHATWG Encoding standard's labels and decoders for Python, as Arch
 -- Linux's python-webencodings. html5lib needs it (Qt WebEngine's build
@@ -17,8 +16,8 @@ metadata({
 	version = version,
 	revision = "1",
 	description = "A Python implementation of the WHATWG Encoding standard",
-	website = "https://github.com/gsnedders/python-webencodings",
-	git = "https://github.com/gsnedders/python-webencodings",
+	website = "https://doc.courtbouillon.org/webencodings",
+	git = "https://github.com/CourtBouillon/webencodings",
 	license = "BSD-3-Clause",
 	maintainer = {
 		name = "Zillowe Foundation",
@@ -26,8 +25,8 @@ metadata({
 		email = "contact@zillowe.qzz.io",
 	},
 	author = {
-		name = "Simon Sapin and the webencodings contributors",
-		website = "https://github.com/gsnedders/python-webencodings",
+		name = "Simon Sapin and CourtBouillon",
+		website = "https://github.com/CourtBouillon/webencodings",
 	},
 	scope = "system",
 	scopes = { "system" },
@@ -37,8 +36,8 @@ metadata({
 	tags = { "python", "library", "web", "encoding" },
 	sources = {
 		{
-			url = "https://github.com/gsnedders/python-webencodings/archive/v" .. version .. ".tar.gz",
-			name = "python-webencodings-" .. version .. ".tar.gz",
+			url = "https://github.com/CourtBouillon/webencodings/archive/refs/tags/v" .. version .. ".tar.gz",
+			name = "webencodings-" .. version .. ".tar.gz",
 			sha512 = sha512,
 		},
 	},
@@ -51,9 +50,8 @@ dependencies({
 				required = {
 					"zoi:@core/python",
 					"zoi:@core/python/build",
+					"zoi:@core/python/flit-core",
 					"zoi:@core/python/installer",
-					"zoi:@core/python/setuptools",
-					"zoi:@core/python/wheel",
 					-- upstream's tests
 					"zoi:@core/python/pytest",
 				},
@@ -67,7 +65,7 @@ dependencies({
 	},
 })
 
-local src = "python-webencodings-" .. version
+local src = "webencodings-" .. version
 
 function build()
 	python.build(src)
@@ -82,8 +80,8 @@ function test()
 	-- Upstream's tests, then the packaged module resolving a label.
 	sh.run(
 		[=[
-		(cd "$SRC/webencodings" && python3 -m pytest -q tests.py)
 		site="$(find "$ROOT/usr/lib" -maxdepth 3 -type d -name site-packages)"
+		(cd "$SRC" && PYTHONPATH="$site" python3 -P -m pytest -q -p no:cacheprovider --import-mode=importlib tests)
 		PYTHONPATH="$site" python3 - "$VER" <<'PY'
 import sys
 from importlib.metadata import version

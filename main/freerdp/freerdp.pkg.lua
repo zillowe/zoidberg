@@ -1,13 +1,13 @@
-local version = ZOI.VERSION or "3.33.1"
+local version = ZOI.VERSION or "3.35.1"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the release tag; the hash matches Alpine Linux's
--- APKBUILD (sha512). Upstream signs no tarballs (Arch Linux builds the git
--- tag).
+-- GitHub's archive of the release tag; hashed from a download: no
+-- distribution publishes a hash of it. Upstream signs no tarballs
+-- (Arch Linux builds the git tag).
 local sha512 =
-	"639698e02bebdbd6cf59e0fe7eae3bf80ded3915d3d364e0cbdd681cbb4e1b8760347911317980241adb865691513eeb9be0d2ac5c5dc16c0ccaee55c0d412a5"
+	"e6b5de642f4ebde4249990de67a23cc22657a04534647f2d0be5a9278369b59803a84d62c6b736960734ffa7ad84d80b07bf97141153a246060e3c5a28ceea6e"
 local major = version:match("^(%d+)")
 
 -- FreeRDP 3, the Remote Desktop Protocol implementation, as Arch Linux
