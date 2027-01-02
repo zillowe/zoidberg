@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "3.12"
+local version = ZOI.VERSION or "3.13"
 local once = REQUIRE("once")
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- PyPI sdists are not PGP-signed. The hash was checked against PyPI's
 -- published sha256.
 local sha512 =
-	"8e56737a49841228998fa40c4b47ffaeeb2470e7c249ed3f43053eec9c28b899ce2df16206be9f324c559eeb4f376072cf6f218b76ff2aa77cb3c490d450967c"
+	"3a1a8acfaaa864139950ceba36ceea74803f3b3ba7348f90c6a3f4dcbe0096ce69cbf8a6beb295634d685b889550711508971e340add95add8f52687edb2cd05"
 
 -- As Arch Linux's python-jsonpointer and Rocky Linux's python3-jsonpointer: a
 -- wheel built from the sdist and installed with installer.
@@ -16,7 +16,7 @@ metadata({
 	name = "jsonpointer",
 	repo = "core/python",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "Identify specific nodes in a JSON document (RFC 6901)",
 	website = "https://github.com/stefankoegl/python-json-pointer",
 	git = "https://github.com/stefankoegl/python-json-pointer",

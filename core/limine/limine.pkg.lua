@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "12.12.0"
+local version = ZOI.VERSION or "12.13.0"
 local sh = REQUIRE("sh")
 -- The release tarball, also checked against its signature when building
 -- (Arch Linux builds the signed git tag).
 local sha512 =
-	"bc144c8e7f8241e82bd8edca20a62a0a7e3559588d6903c251ed5c49c40aa49e6403708fa5cc8833283207f4dac130165b55ea2619d4b6ad82d1c7445f55e85b"
+	"35a4680928293cfe83e44313758cca6233d74da8fac4c61167f615fe7f5fe025d82ec53664929b6f1ef9abfd8ae5ce5c6326a527460b6775f77a71a680bd03d3"
 -- Release signing key (Mintsuki), one of those Arch Linux lists.
 local signing_key = "05D29860D0A0668AAEFB9D691F3C021BECA23821"
 
@@ -11,7 +11,7 @@ metadata({
 	name = "limine",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Modern, secure, portable, multiprotocol bootloader and boot manager",
 	website = "https://limine-bootloader.org",

@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "2026.09.03"
-local sha512 = "625918883b65361081db2d5ede754af5d58892da969500655d6211f163c463bfa8c6ab671d3be17117651fc45c41fb3f960a3544c91236fb314179318c191aa2"
+local version = ZOI.VERSION or "2026.12.31"
+local sha512 = "fd7281557203b77796483aa6a53a79f3559c4d30cb46bae223b9b7b0e7a1228dd04bec3d12ecc3b58df3a8cee56803de23c56ddf8a55b4a2e06264f3f8b803ac"
 -- Release signing key (Chen-Yu Tsai), as listed by Arch Linux; kernel.org
 -- release tarballs are signed with its signing subkey.
 local signing_key = "B3F2469D78D78BD09D366F37C94035C21B4F2AEB"
@@ -8,7 +8,7 @@ metadata({
 	name = "wireless-regdb",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "Central Regulatory Domain Database",
 	website = "https://wireless.wiki.kernel.org/en/developers/regulatory/wireless-regdb",
 	-- The LICENSE file is the ISC license (Arch lists a custom license).

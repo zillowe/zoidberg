@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "0.8.0"
+local version = ZOI.VERSION or "0.8.2"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- The release tarball of the maintained fork (Adélie Linux); the hash
--- matches Alpine Linux's sha512sums. Arch Linux builds the same v0.8.0 git
--- tag. Upstream publishes no signature.
+-- matches Alpine Linux's sha512sums. Arch Linux builds the same git tag. Upstream publishes no signature.
 local sha512 =
-	"dbabc293ac5554b13ebbe43ca56278cb81478c5cc98b04c6805f5fc517a1484b0b7d23f5d6a64580d781f2976ff79e0646d9a1ebd48ab14005aa8d4128ecfeeb"
+	"579176caba705aa5ebdc86031aebc9922eedfe528e41b6e0c2d0b43514afac4bb8fb7e66fe0ecb39ea999d562aee9feae51d93f6b2265a1c99eac320a5d176ad"
 
 -- As Arch Linux builds it: the build system regenerated, the shared
 -- liba52, a52dec and extract_a52, and a52_internal.h installed with the
