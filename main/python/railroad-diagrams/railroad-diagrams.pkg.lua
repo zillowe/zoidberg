@@ -1,14 +1,14 @@
-local version = ZOI.VERSION or "4.0.0"
+local version = ZOI.VERSION or "4.0.2"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 local sha256 =
-	"5c7790b5e86f4cc3d128558cdf061576758b3c1478bbef597f3742a334026400"
+	"28b6621a5a800254044088fdfd6ab80daddf5c6b90103064b9b04a21ec08d67f"
 -- PyPI sdists are not PGP-signed. The sha256 is the one PyPI publishes for
 -- the sdist. (Arch Linux builds the git tag.)
 
 -- As Arch Linux's python-railroad-diagrams (pyparsing draws its grammar
--- diagrams with it): a wheel built with setuptools and installed with
--- installer. test() draws a diagram as SVG and as text with the staged
+-- diagrams with it): a wheel built with the uv_build backend (@main/uv:build)
+-- and installed with installer. test() draws a diagram as SVG and as text with the staged
 -- module.
 
 metadata({
@@ -58,9 +58,8 @@ dependencies({
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
-					"zoi:@core/python/setuptools",
-					"zoi:@core/python/wheel",
 					"zoi:@core/tar",
+					"zoi:@main/uv:build",
 				},
 			},
 		},
@@ -83,7 +82,8 @@ dependencies({
 local src = "railroad_diagrams-" .. version
 
 function build()
-	python.build(src)
+	-- Upstream pins a range of uv_build versions.
+	python.build(src, { skip_dependency_check = true })
 end
 
 function package()

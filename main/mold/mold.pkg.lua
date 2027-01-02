@@ -1,14 +1,13 @@
-local version = ZOI.VERSION or "3.0.0"
-local sha512 = "ba732b4e4ba38a404bb4c12ca8ded6cb820eb426d907958f1e5761f6815712a412ca10a9c2d737df8e692f7c25791fe612288e417549bba96a3d230bb99eb171"
+local version = ZOI.VERSION or "3.1.0"
+local sha512 = "77bbdc10337091226dcb78467018977858cb14bb8bb526dd9229041a8c6ba7246a60e811abae22c15ade5a01a0f3d0d2bdb3da43c46c0320ada5a064af7b56ff"
 -- Upstream publishes no signature or source tarball. This is GitHub's
--- archive of the v3.0.0 tag, pinned by the sha512 Fedora's `sources`
--- publishes for it (Arch Linux clones the tag).
+-- archive of the release tag, pinned by hash (Arch Linux clones the tag).
 
 -- mold, the fast linker (rewritten in Rust for 3.0), built as Arch Linux
--- builds it: the mold-cli crate with the system zlib and zstd, installed
--- by upstream's install-mold.sh with Arch's layout (patches/0001: the `ld`
--- link for gcc -B in /usr/lib/mold), with ld.mold, mold-wrapper.so (for
--- `mold -run`) and the man page. Upstream's tests run in test(), as Arch's
+-- builds it: the mold crate with the system zstd, installed by upstream's
+-- install-mold.sh with Arch's layout (the `ld` link for gcc -B in
+-- /usr/lib/mold), with ld.mold, the links for macOS and Windows programs
+-- and the man page. Upstream's tests run in test(), as Arch's
 -- check(). The crates are fetched (pinned by Cargo.lock) in prepare(), so
 -- the build is offline.
 
@@ -31,7 +30,7 @@ metadata({
 		name = "Rui Ueyama and the mold contributors",
 		website = "https://github.com/rui314/mold",
 	},
-	bins = { "mold", "ld.mold" },
+	bins = { "mold", "ld.mold", "ld64.mold", "mold-lib", "mold-link" },
 	scope = "system",
 	-- Compilers find it by its system paths (-fuse-ld=mold, -B/usr/lib/mold).
 	scopes = { "system" },
@@ -59,10 +58,8 @@ dependencies({
 					"zoi:@core/curl",
 					"zoi:@core/gcc",
 					"zoi:@core/git",
-					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/rust",
-					"zoi:@core/zlib",
 					"zoi:@core/zstd",
 				},
 			},
@@ -72,7 +69,6 @@ dependencies({
 		required = {
 			"zoi:@core/gcc:libgcc",
 			"zoi:@core/glibc",
-			"zoi:@core/zlib",
 			"zoi:@core/zstd",
 		},
 	},
@@ -90,13 +86,12 @@ local opts = {
 }
 
 function prepare()
-	-- Arch Linux's layout, then the crates (and the mimalloc fork upstream
+	-- The crates (and the mimalloc fork upstream
 	-- pins by commit) into the build directory, so the build is offline.
 	cmd(
 		[[
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "mold-$VER"
-		patch -Np1 -i "$PKGLUADIR/patches/0001-no-libexec.patch"
 		cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 	]],
 		opts
@@ -108,7 +103,7 @@ function build()
 		[[
 		export CARGO_HOME="$PWD/cargo-home"
 		cd "mold-$VER"
-		cargo build --frozen --release --package mold-cli
+		cargo build --frozen --release --package mold
 	]],
 		opts
 	)
@@ -118,7 +113,7 @@ function package()
 	cmd(
 		[[
 		cd "mold-$VER"
-		DESTDIR="$ROOT" PREFIX=/usr ./install-mold.sh
+		DESTDIR="$ROOT" PREFIX=/usr LIBEXECDIR=/usr/lib ./install-mold.sh
 		# The license goes where zlicense() puts it.
 		rm -f "$ROOT/usr/share/doc/mold/LICENSE"
 		rmdir --ignore-fail-on-non-empty "$ROOT/usr/share/doc/mold"
@@ -140,7 +135,7 @@ function test()
 		M="$ROOT/usr/bin/mold"
 		"$M" --version | grep -qF "mold $VER"
 		test "$(readlink "$ROOT/usr/bin/ld.mold")" = mold
-		test -f "$ROOT/usr/lib/mold/mold-wrapper.so"
+		readelf -d "$M" | grep -q 'NEEDED.*libzstd'
 		test -L "$ROOT/usr/lib/mold/ld"
 		test -s "$ROOT/usr/share/man/man1/mold.1"
 		w="$(mktemp -d "$PWD/mold-test.XXXXXX")"

@@ -1,20 +1,20 @@
-local version = ZOI.VERSION or "2.6.15"
+local version = ZOI.VERSION or "2.6.16"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball; the hash matches Fedora's sources file
+-- Upstream's release tarball; the hash matches Alpine Linux's APKBUILD
 -- (sha512), and the tarball is checked against its signature, made with
 -- Simon Josefsson's key, the one Arch Linux lists.
 local sha512 =
-	"9e202840215610629d32453b0b9dcedf12e36fa04b6ad84ad3c71f6fca23c34c96c4688c40e34fa7f30f985adef94208e074ff793a946a4fe28496649e5776f5"
+	"9dfa1e7e8ac73340b7c8bff271f2ffcbf62bdd8eda9babf433dca6f83f434be72067dbc6ae78879219df9d2f1829de095b78cab20ca3af330f47e21d22de58f1"
 -- Simon Josefsson (listed by Arch Linux).
 local signing_keys = { "B1D2BD1375BECB784CF4F8C4D73CF638C53C06BE" }
 
 -- The OATH Toolkit, as Arch Linux builds it: liboath and oathtool (HOTP
 -- and TOTP one-time passwords), the pam_oath PAM module, and libpskc with
 -- pskctool (Portable Symmetric Key Container files, signed and verified
--- through xmlsec), with Arch's patch for xmlsec 1.3.13 (patches/).
+-- through xmlsec).
 -- OpenConnect (@main/openconnect) reads PSKC token files with libpskc.
 -- Upstream's tests run in test(); as Arch Linux, failures there do not
 -- stop the build.
@@ -89,7 +89,6 @@ dependencies({
 					"zoi:@core/libxml2",
 					"zoi:@core/make",
 					"zoi:@core/pam",
-					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					"zoi:@core/xmlsec",
 				},
@@ -124,15 +123,6 @@ local dev_files = {
 	"usr/share/gtk-doc",
 	"usr/share/man/man3",
 }
-
-function prepare()
-	once.run("prepared", function()
-		sh.run(
-			[[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-xmlsec-1.3.13.patch"]],
-			{ SRC = src }
-		)
-	end)
-end
 
 function build()
 	once.run("built", function()

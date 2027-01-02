@@ -1,21 +1,18 @@
-local version = ZOI.VERSION or "1.7.2"
+local version = ZOI.VERSION or "1.8.1"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- The kernel.org release tarball; the hash matches Alpine Linux's APKBUILD
--- (sha512). Arch Linux builds the 1.8.1 git tag, for which no distribution
--- publishes a tarball hash yet. kernel.org signs the uncompressed tar
--- (.tar.sign), which this does not check.
+-- The kernel.org release tarball; the hash matches Fedora's sources file
+-- (sha512). kernel.org signs the uncompressed tar (.tar.sign), which this
+-- does not check.
 local sha512 =
-	"30f3611175a5c29556282f3f2894701a5837eb869608d89d78c280af448bbc3a5b6c83f51c28f991847c0eb7c42aa57599bbc31433f1b3b2c8d162cb2169b91f"
+	"9a2987aab1e3be91b71a72e5aea7a4e3f88e66521e68fea25345f5e1f86189c0ed82668e31d4ce7869cb0e0277289ffa3b62bc2a002f2d18849be84aa4fab757"
 
 -- The Device Tree Compiler and libfdt (which QEMU's ARM, RISC-V and other
 -- machines use to build their device trees), as Arch Linux builds it: YAML
 -- output (libyaml), split into main and dev. Without pylibfdt (Arch's
--- optional Python bindings): 1.7.2 installs them with `setup.py install`,
--- which current setuptools no longer supports. patches/ has upstream's fix
--- for the const qualifiers that glibc 2.43's memchr and strrchr keep.
+-- optional Python bindings), which nothing here uses.
 
 metadata({
 	name = "dtc",
@@ -94,7 +91,6 @@ dependencies({
 					"zoi:@core/libyaml",
 					"zoi:@core/meson",
 					"zoi:@core/ninja",
-					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
 					-- The test suite runs under it, as Arch Linux's.
 					"zoi:@core/valgrind",
@@ -123,12 +119,6 @@ dependencies({
 })
 
 local src = "dtc-" .. version
-
-function prepare()
-	once.run("prepared", function()
-		sh.run([[patch -d "$SRC" -Np1 -i "$PKGLUADIR/patches/0001-fix-discarded-const-qualifiers.patch"]], { SRC = src })
-	end)
-end
 
 function build()
 	once.run("built", function()

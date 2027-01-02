@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "13.13.1"
+local version = ZOI.VERSION or "13.13.2"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 -- The PyPI source distribution; the hash matches Arch Linux's PKGBUILD
 -- (sha256). Upstream does not sign releases.
-local sha256 = "83c3c9cb93b6c631af7048084fb0f234b610a01edbf9b2b44c4ee4bda4197efe"
+local sha256 = "a71f0dee08c8a89399bb7c1573de04a54a8c72eeef14cc21385b8a3c11976efa"
 
 -- PyQt6.sip, the sip runtime module PyQt6's extension modules share,
 -- built as Arch Linux's python-pyqt6-sip. Upstream has no tests; test()

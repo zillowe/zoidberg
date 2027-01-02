@@ -1,13 +1,13 @@
-local version = ZOI.VERSION or "162.0.1"
+local version = ZOI.VERSION or "162.0.2"
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Mozilla's source tarball. The hash is Mozilla's SHA512SUMS file for the
--- release (Arch Linux pins the same file by sha256, 7fd0dd43...), and the
+-- release (Arch Linux pins the same file by sha256, 179f6e20...), and the
 -- tarball is checked against its signature by Mozilla's release key
 -- (listed as valid by Arch Linux; the committed key is keys.openpgp.org's
 -- copy).
 local sha512 =
-	"1346b00738c3e6ec2fc21203b1b82df9855b1642923cc05ac840d3af3d5301aba6ea44e1f85fd3bb21d6bfebe723a84415e748b93a993b4302820ec2b4ab5f1a"
+	"312432a0453baa759c94f2470a2b3010a87e3b6ade026dc24eb3488b0872c233308c12c9a65ea04776f89393531259e90de2fa153fdf8146a295a625db8e8bb7"
 local signing_keys = {
 	"14F26682D0916CDD81E37B6D61B7B526D98F0353", -- Mozilla Software Releases
 }
@@ -59,7 +59,7 @@ metadata({
 	name = "firefox",
 	repo = "main",
 	version = version,
-	revision = "5",
+	revision = "1",
 	-- No link-time optimisation, as Arch Linux (options=(!lto)).
 	build_flags = {
 		cflags = { remove = { "-flto=auto", "-ffat-lto-objects" } },

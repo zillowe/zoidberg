@@ -1,0 +1,17 @@
+Zoidberg's own, not for upstream: anonymous crash reports and telemetry are
+sent only for those who turn them on in the app's settings. A saved choice is
+kept.
+
+--- a/proton/vpn/core/settings/settings.py
++++ b/proton/vpn/core/settings/settings.py
+@@ -46,8 +46,8 @@
+ DEFAULT_PROTOCOL = "wireguard"
+ DEFAULT_FREE_PROTOCOL = "protun-smart"
+ DEFAULT_KILLSWITCH = KillSwitchState.OFF.value
+-DEFAULT_ANONYMOUS_CRASH_REPORTS = True
+-DEFAULT_TELEMETRY = True
++DEFAULT_ANONYMOUS_CRASH_REPORTS = False
++DEFAULT_TELEMETRY = False
+ 
+ 
+ @settings

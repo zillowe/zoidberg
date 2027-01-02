@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "3.12.1"
+local version = ZOI.VERSION or "3.12.2"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball; the hash is checked again as pinned.
@@ -43,7 +43,7 @@ metadata({
 	sources = {
 		{
 			url = base .. "secilc-" .. version .. ".tar.gz",
-			sha512 = "81aba11a0b8c3058195597eddefa09ad1cbf0f16fe31d645323d24d37127292291b210cb76b7125681a9cf3d38548354adb752ac91bebe886b8da3a89691a072",
+			sha512 = "eff34f94657974c5ea862d948a525b7c5ad28b917f4aff01788ac8f768c56431761a4bf7008d60ddf02dcb999e3d86aa3bec7e54bd512979b4c5f077a3c84fbc",
 			sig = ".asc",
 			keys = { signing_key },
 		},
