@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "1.16.2"
+local version = ZOI.VERSION or "1.17.1"
 local meson = REQUIRE("meson")
 local sh = REQUIRE("sh")
 -- Upstream publishes no release tarball, so this is GitHub's archive of the
--- v1.16.2 tag, as Arch Linux and Alpine Linux build it; the hash matches
--- Alpine's APKBUILD (and Gentoo's Manifest). Upstream signs nothing.
+-- release tag, as Arch Linux and Alpine Linux build it; the hash matches
+-- Alpine's APKBUILD. Upstream signs nothing.
 local sha512 =
-	"e3a4b6d4906e7dc5f894042adc6490bc7e71bf096d39f216c8c742bc5c527a701a87cb3ee8eea305fa557d1b312513c3394f7d6030000e320a2d668c53215fb5"
+	"312a0e0a59c35ece6a56bd9e114578bc315daadf3e72dd02f25c124ebe0d4308ab6ac2af4d7067f036ba74cc42911be326c90a673d4760861d57362ac95216cc"
 
 -- The libnvme 1.x library (libnvme.so.1 and libnvme-mi.so.1, headers in
 -- /usr/include/nvme), which NetworkManager 1.58's NBFT support looks for.

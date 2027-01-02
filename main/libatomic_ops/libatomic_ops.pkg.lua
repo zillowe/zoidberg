@@ -1,12 +1,12 @@
-local version = ZOI.VERSION or "7.10.0"
+local version = ZOI.VERSION or "7.10.2"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Matches Fedora's sources file (sha512; Arch Linux is still on 7.8.2,
--- pinned by sha256). Upstream publishes no signature.
+-- The hash matches Fedora's sources file and Alpine Linux's APKBUILD
+-- (sha512). Upstream publishes no signature.
 local sha512 =
-	"22f6b5253b4756cce1687015849558c3391593b8298bddc8ef1a2c037847f633fe1291c013034b1f720dafd599787d545fba473325561179e9eb1bbcd24eee61"
+	"79a2929a06b5adb2e2365e811aeb9a5e796f791894a7d1e20a8a1142019ec8d2b582bc132eaad341300ab0548273139b7467db33147b14613ae7249e8203efeb"
 
 -- Semi-portable access to the processor's atomic memory operations (the
 -- Boehm GC's companion library; LibreOffice uses it, --with-system-

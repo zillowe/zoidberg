@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "2026.1213.22759"
+local version = ZOI.VERSION or "2026.1230.214704"
 local sh = REQUIRE("sh")
 -- Version: the stable desktop release upstream's own Linux packages ship
 -- (shell.latest_version in pkgs.fluxer.com/desktop/stable/linux/x64/
@@ -13,7 +13,7 @@ local sh = REQUIRE("sh")
 -- The hash is of our own downloads, on 2026-12-26: two, 20 minutes apart,
 -- were the same; the commit in the tar's header is the tag's and the one
 -- Flathub pins, and the archive's files equal a clone of that commit.
-local sha512 = "d43aa92f13f378658f46184ab22170de862449362dd6e2b62ac305749f59aa679a22ae74a8d1272664a9a7fe15db10cd2269e2566fe729bfa7b1403b7e4ee352"
+local sha512 = "f17bf4f9793c820decd447cbcdba510b20d7c997c8c65d0df42c1eb163a7a818ddb24cacec5194149bedc283f15a7f4763db687d626af569ea7aaed9a16304e7"
 
 -- A source build in the extra tier with prebuilt components (Zoidberg
 -- guidelines, 3.4), following upstream's guide for distributions
@@ -79,7 +79,7 @@ metadata({
 	name = "fluxer",
 	repo = "extra",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- Electron's binaries stay as upstream ships them.
 	debug = { strip = false },
 	description = "Free and open source instant messaging and VoIP app for friends, groups and communities",

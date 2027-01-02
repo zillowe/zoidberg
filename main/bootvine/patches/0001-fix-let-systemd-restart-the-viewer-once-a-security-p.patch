@@ -9,224 +9,155 @@ Executing itself again is not enough: from kernel_t, Fedora's policy sends a
 program in /usr/bin to kernel_generic_helper_t, which may not use the terminal
 or systemd's socket. A service that systemd starts gets the label of a
 service. So when the label of the process has changed by the time the manager
-of the real root answers, the viewer records the initrd's stage and the
-terminal that was in front, and exits with status 75, on which the unit starts
-again at once. Without a policy (or with AppArmor) the label stays the same,
-and nothing changes.
----
- bootvine-screen/src/boot_model/boot_change.rs |  10 ++
- .../src/boot_model/job_ingestion.rs           |  21 ++--
- bootvine-systemd/src/boot_feed.rs             |  57 +++++++++
- bootvine-systemd/src/lib.rs                   |   1 +
- bootvine-systemd/src/systemd_link.rs          |   5 +-
- bootvine-systemd/src/viewer_restart.rs        | 109 ++++++++++++++++++
- .../system-files/systemd/bootvine.service     |   3 +
- .../src/console_session/console_takeover.rs   |  33 +++++-
- 8 files changed, 226 insertions(+), 13 deletions(-)
- create mode 100644 bootvine-systemd/src/viewer_restart.rs
+of the real root answers, the viewer leaves its frame, the finished phases and
+the terminal that was in front to the next one, as it does for any viewer that
+follows, and exits with status 75, on which the unit starts again at once.
+Without a policy (or with AppArmor) the label stays the same, and nothing
+changes.
 
+A viewer that follows on the same virtual console takes over the record of the
+terminal that was in front, so it can switch back to it.
+---
+ .../src/console_session/console_takeover.rs        | 11 ++++---
+ bootvine-console/src/phases/viewer_succession.rs   |  8 +++++
+ bootvine-screen/src/boot_model/boot_change.rs      |  2 ++
+ .../src/screen_components/screen_application.rs    |  5 +++
+ bootvine-systemd/src/boot_feed.rs                  | 10 ++++++
+ bootvine-systemd/src/lib.rs                        |  1 +
+ bootvine-systemd/src/status_output.rs              |  9 ++++-
+ bootvine-systemd/src/viewer_restart.rs             | 38 ++++++++++++++++++++++
+ .../system-files/systemd/bootvine.service          |  3 ++
+ 9 files changed, 82 insertions(+), 5 deletions(-)
+
+diff --git a/bootvine-console/src/console_session/console_takeover.rs b/bootvine-console/src/console_session/console_takeover.rs
+index 0c9d3f1..5c967c6 100644
+--- a/bootvine-console/src/console_session/console_takeover.rs
++++ b/bootvine-console/src/console_session/console_takeover.rs
+@@ -25,7 +25,7 @@ use crate::{
+     console_session::virtual_console_ioctls::{
+         activate_virtual_console, active_virtual_console, console_unicode_pairs,
+     },
+-    phases::viewer_succession::HostedReturn,
++    phases::viewer_succession::{HostedReturn, take_recorded_earlier_terminal},
+ };
+ 
+ pub(crate) const VIRTUAL_TERMINAL_PREFIX: &str = "/dev/tty";
+@@ -206,10 +206,13 @@ pub(crate) enum HeldTerminal {
+ 
+ impl ForegroundVt {
+     fn take(own: u16) -> Result<Self, Errno> {
+-        let previous = active_virtual_console(stdin())?;
+-        if previous != own {
++        let active = active_virtual_console(stdin())?;
++        let previous = if active == own {
++            take_recorded_earlier_terminal().unwrap_or(own)
++        } else {
+             activate_virtual_console(stdin(), own)?;
+-        }
++            active
++        };
+         Ok(Self { own, previous })
+     }
+ 
+diff --git a/bootvine-console/src/phases/viewer_succession.rs b/bootvine-console/src/phases/viewer_succession.rs
+index 4469765..aaebb62 100644
+--- a/bootvine-console/src/phases/viewer_succession.rs
++++ b/bootvine-console/src/phases/viewer_succession.rs
+@@ -45,6 +45,14 @@ pub(crate) fn recorded_finished_phases() -> Result<CarriedPhases, ConsoleSession
+     Ok(toml::from_str(&recorded)?)
+ }
+ 
++pub(crate) fn take_recorded_earlier_terminal() -> Option<u16> {
++    let recorded = fs::read_to_string(EARLIER_TERMINAL_RECORD).ok()?;
++    if let Err(error) = fs::remove_file(EARLIER_TERMINAL_RECORD) {
++        warn!(error = %error, "could not remove the record of the earlier virtual console");
++    }
++    recorded.trim().parse().ok()
++}
++
+ pub(crate) struct EarlierTerminal {
+     own_terminal: File,
+     earlier: u16,
 diff --git a/bootvine-screen/src/boot_model/boot_change.rs b/bootvine-screen/src/boot_model/boot_change.rs
-index 1ea003b..f1cf632 100644
+index bcab5af..03c0bd3 100644
 --- a/bootvine-screen/src/boot_model/boot_change.rs
 +++ b/bootvine-screen/src/boot_model/boot_change.rs
-@@ -39,6 +39,11 @@ pub enum BootChange {
-     SwitchRoot {
+@@ -41,6 +41,7 @@ pub enum BootChange {
+     ManagerConnected {
          at: Duration,
      },
-+    ResumeAfterInitrd {
-+        reached_at: Duration,
-+        finished_units: usize,
-+        failed_units: usize,
-+    },
++    LeaveToFollowingViewer,
      ForgetJobs,
      ManagerExited {
          at: Duration,
-@@ -71,6 +76,11 @@ impl BootJobs {
-                 self.latest_report = self.latest_report.max(origin);
+@@ -79,6 +80,7 @@ impl BootTracker {
              }
              BootChange::SwitchRoot { at } => self.switch_root(at),
-+            BootChange::ResumeAfterInitrd {
-+                reached_at,
-+                finished_units,
-+                failed_units,
-+            } => self.leave_initrd(reached_at, finished_units, failed_units),
+             BootChange::ManagerConnected { at } => self.connect_in_real_root(at),
++            BootChange::LeaveToFollowingViewer => {}
              BootChange::ForgetJobs => self.forget_jobs(),
              BootChange::ManagerExited { at } => {
                  let at = at.max(self.origin);
-diff --git a/bootvine-screen/src/boot_model/job_ingestion.rs b/bootvine-screen/src/boot_model/job_ingestion.rs
-index 7cadd4c..aee2591 100644
---- a/bootvine-screen/src/boot_model/job_ingestion.rs
-+++ b/bootvine-screen/src/boot_model/job_ingestion.rs
-@@ -246,21 +246,26 @@ impl BootJobs {
+diff --git a/bootvine-screen/src/screen_components/screen_application.rs b/bootvine-screen/src/screen_components/screen_application.rs
+index 9c52082..da0acfb 100644
+--- a/bootvine-screen/src/screen_components/screen_application.rs
++++ b/bootvine-screen/src/screen_components/screen_application.rs
+@@ -182,6 +182,11 @@ impl BootWatch {
      }
  
-     pub fn switch_root(&mut self, at: Duration) {
--        let at = at.max(self.origin);
--        self.latest_report = self.latest_report.max(at);
-         let finished_here = self
-             .units
-             .values()
-             .filter(|record| matches!(record.progress, Progress::Finished(_)))
-             .count();
-+        let failed_here = self
-+            .units
-+            .values()
-+            .filter(|record| matches!(record.progress, Progress::Finished(Outcome::Failed(_))))
-+            .count();
-+        self.leave_initrd(at, finished_here, failed_here);
-+    }
-+
-+    pub fn leave_initrd(&mut self, at: Duration, finished_units: usize, failed_units: usize) {
-+        let at = at.max(self.origin);
-+        self.latest_report = self.latest_report.max(at);
-         self.finished_stages.push(FinishedStage {
-             label: Phase::Initrd.label(),
--            finished_units: finished_here,
--            failed_units: self
--                .units
--                .values()
--                .filter(|record| matches!(record.progress, Progress::Finished(Outcome::Failed(_))))
--                .count(),
-+            finished_units,
-+            failed_units,
-             started_at: self.origin,
-             reached_at: at,
-         });
+     fn follow_boot_changes(&mut self, changes: Vec<BootChange>, now: Duration) -> Vec<Command> {
++        if changes.contains(&BootChange::LeaveToFollowingViewer) {
++            self.boot_screen
++                .update(BootScreenMessage::Changed(changes), now);
++            return self.console_successor_answered(ConsoleSuccessor::FollowingViewer, now);
++        }
+         let origin = match self
+             .boot_screen
+             .update(BootScreenMessage::Changed(changes), now)
 diff --git a/bootvine-systemd/src/boot_feed.rs b/bootvine-systemd/src/boot_feed.rs
-index 1235dac..efd13f9 100644
+index 62e6f42..febc891 100644
 --- a/bootvine-systemd/src/boot_feed.rs
 +++ b/bootvine-systemd/src/boot_feed.rs
-@@ -33,6 +33,10 @@ use crate::{
+@@ -36,6 +36,7 @@ use crate::{
+         BusConnection, FetchedUnit, JobListing, Signal, SignalBatch, StatusOutput, UnitLookup,
      },
      systemd_names::systemd_unit_facts,
-     systemd_vocabulary::{HANDOFF_UNIT, systemd_vocabulary},
-+    viewer_restart::{
-+        InitrdStageRecord, SecurityLabel, restart_under_the_loaded_policy,
-+        take_recorded_initrd_stage,
-+    },
++    viewer_restart::SecurityLabel,
  };
  
  const PRIVATE_SOCKET_DIRECTORY: &str = "/run/systemd";
-@@ -156,6 +160,8 @@ struct BootTracker {
-     unit_paths: HashMap<OwnedObjectPath, String>,
-     explained_failures: HashSet<String>,
-     units_in_failed_state: HashSet<String>,
-+    finished_units: HashSet<String>,
-+    failed_units: HashSet<String>,
-     root_switch: RootSwitch,
-     pending_journal_reads: FuturesUnordered<JoinHandle<BootChange>>,
- }
-@@ -169,6 +175,9 @@ async fn reconnect_opportunity(socket_directory: io::Result<DirectoryWatch>) ->
+@@ -160,6 +161,7 @@ async fn reconnect_opportunity(socket_directory: io::Result<DirectoryWatch>) ->
  struct BusFeed {
      link: Link,
      tracker: BootTracker,
 +    label_at_start: SecurityLabel,
-+    followed_initrd: Option<InitrdStageRecord>,
-+    earlier_stage: Option<InitrdStageRecord>,
  }
  
  struct FeedProgress<'feed> {
-@@ -179,8 +188,19 @@ struct FeedProgress<'feed> {
- 
- impl BusFeed {
+@@ -172,6 +174,7 @@ impl BusFeed {
      fn new(phase: Phase, scope: Scope, target: RootRequest) -> Self {
-+        let earlier_stage = (phase == Phase::Initrd)
-+            .then(take_recorded_initrd_stage)
-+            .flatten();
-+        let phase = if earlier_stage.is_some() {
-+            Phase::Host
-+        } else {
-+            phase
-+        };
          Self {
              link: Link::connecting(ConnectAttempt::First),
 +            label_at_start: SecurityLabel::of_this_process(),
-+            followed_initrd: None,
-+            earlier_stage,
              tracker: BootTracker {
                  scope,
                  target,
-@@ -188,6 +208,8 @@ impl BusFeed {
-                 unit_paths: HashMap::new(),
-                 explained_failures: HashSet::new(),
-                 units_in_failed_state: HashSet::new(),
-+                finished_units: HashSet::new(),
-+                failed_units: HashSet::new(),
-                 root_switch: RootSwitch::NotQueued,
-                 pending_journal_reads: FuturesUnordered::new(),
-             },
-@@ -195,6 +217,18 @@ impl BusFeed {
-     }
- 
-     async fn next_inputs(&mut self) -> Option<Vec<FeedBatch>> {
-+        if let Some(InitrdStageRecord {
-+            reached_at,
-+            finished_units,
-+            failed_units,
-+        }) = self.earlier_stage.take()
-+        {
-+            return Some(vec![Ok(vec![BootChange::ResumeAfterInitrd {
-+                reached_at,
-+                finished_units,
-+                failed_units,
-+            }])]);
-+        }
-         match &mut self.link {
-             Link::Finished => None,
-             Link::Connecting { deadline, attempt } => {
-@@ -224,6 +258,11 @@ impl BusFeed {
-         attempt: ConnectAttempt,
+@@ -216,6 +219,13 @@ impl BusFeed {
      ) -> Result<Vec<BootChange>, LinkFailure> {
+         let connecting_since = monotonic_now();
          let mut connection = BusConnection::open(self.tracker.scope).await?;
-+        if let Some(initrd_stage) = self.followed_initrd
++        if attempt == ConnectAttempt::Again
 +            && SecurityLabel::of_this_process() != self.label_at_start
 +        {
-+            restart_under_the_loaded_policy(initrd_stage);
++            info!("a security policy was loaded after bootvine started, leaving the restart to systemd");
++            self.link = Link::Finished;
++            return Ok(vec![BootChange::LeaveToFollowingViewer]);
 +        }
          let changes = self
              .tracker
              .start_watching(&mut connection, attempt)
-@@ -269,6 +308,11 @@ impl BusFeed {
-             self.link = Link::Finished;
-             return vec![Err(LinkFailure::from(error).into())];
-         }
-+        self.followed_initrd = Some(InitrdStageRecord {
-+            reached_at: at,
-+            finished_units: tracker.finished_units.len(),
-+            failed_units: tracker.failed_units.len(),
-+        });
-         tracker.root_switch = RootSwitch::NotQueued;
-         tracker.unit_paths.clear();
-         tracker.explained_failures.clear();
-@@ -518,6 +562,7 @@ impl BootTracker {
-                 self.queue_new_job(connection, id, &job, unit, at).await?
-             }
-             Signal::JobRemoved { id, unit, result } => {
-+                self.count_finished(&unit, result);
-                 let explanation = match result {
-                     JobResult::Failed => self.explain_failure(connection, unit, "failed").await?,
-                     JobResult::Timeout => {
-@@ -548,6 +593,18 @@ impl BootTracker {
-         })
-     }
- 
-+    fn count_finished(&mut self, unit: &str, result: JobResult) {
-+        self.finished_units.insert(unit.to_owned());
-+        match result {
-+            JobResult::Failed | JobResult::Timeout | JobResult::Dependency => {
-+                self.failed_units.insert(unit.to_owned());
-+            }
-+            JobResult::Done | JobResult::Skipped | JobResult::Canceled | JobResult::Collected => {
-+                self.failed_units.remove(unit);
-+            }
-+        }
-+    }
-+
-     fn follow_failed_state(&mut self, unit: &str, activity: Activity) -> FailedStateChange {
-         match activity.state {
-             ActiveState::Failed if self.units_in_failed_state.insert(unit.to_owned()) => {
 diff --git a/bootvine-systemd/src/lib.rs b/bootvine-systemd/src/lib.rs
-index aa7c534..3d1db58 100644
+index 9b6a9a6..e71e1b0 100644
 --- a/bootvine-systemd/src/lib.rs
 +++ b/bootvine-systemd/src/lib.rs
 @@ -17,6 +17,7 @@ mod systemd_link;
@@ -237,69 +168,57 @@ index aa7c534..3d1db58 100644
  
  pub use crate::{
      bootvine_runs::{BootvineRun, LoggedVersion, RunRecordError, this_boot_bootvine_runs},
-diff --git a/bootvine-systemd/src/systemd_link.rs b/bootvine-systemd/src/systemd_link.rs
-index e8ba7b6..d74cc49 100644
---- a/bootvine-systemd/src/systemd_link.rs
-+++ b/bootvine-systemd/src/systemd_link.rs
-@@ -29,6 +29,7 @@ use crate::{
-     systemd_bus::{BusConnection, StatusOutput, UnitLookup},
-     systemd_install::{self, SystemdHealthFinding, SystemdInstallError},
-     systemd_vocabulary::{HANDOFF_UNIT, SHELL_UNITS, systemd_vocabulary},
-+    viewer_restart::initrd_stage_is_recorded,
+diff --git a/bootvine-systemd/src/status_output.rs b/bootvine-systemd/src/status_output.rs
+index eb07df1..b6b17f4 100644
+--- a/bootvine-systemd/src/status_output.rs
++++ b/bootvine-systemd/src/status_output.rs
+@@ -1,6 +1,7 @@
+ use std::{
+     future::{Future, ready},
+     pin::pin,
++    process,
  };
  
- #[derive(Clone, Copy, Debug, Default)]
-@@ -127,7 +128,9 @@ impl ServiceManager for SystemdLink {
-         match (request, scope) {
-             (RunRequest::Shutdown, _) => Phase::Shutdown,
-             (RunRequest::Boot, Scope::User) => Phase::User,
--            (RunRequest::Boot, Scope::System) if Path::new(INITRD_RELEASE).exists() => {
-+            (RunRequest::Boot, Scope::System)
-+                if Path::new(INITRD_RELEASE).exists() || initrd_stage_is_recorded() =>
-+            {
-                 Phase::Initrd
-             }
-             (RunRequest::Boot, Scope::System) => Phase::Host,
+ use bootvine_screen::{
+@@ -14,6 +15,7 @@ use tracing::{info, warn};
+ use crate::{
+     link_error::{LinkError, LinkFailure},
+     systemd_bus::{BusConnection, Signal, StatusOutput},
++    viewer_restart::{RESTART_STATUS, SecurityLabel},
+ };
+ 
+ async fn boot_finish_or_lost_connection() -> Result<(), LinkFailure> {
+@@ -64,6 +66,7 @@ pub(crate) async fn restore_status_after_watch<Failure: From<LinkError>>(
+ ) -> Result<(), Failure> {
+     let mut terminated = signal(SignalKind::terminate())
+         .map_err(|source| LinkError::from(LinkFailure::TerminationSignal(source)))?;
++    let label_at_start = SecurityLabel::of_this_process();
+     match watch.await {
+         Ok(StatusRelease::Immediately) => change_status_output(StatusOutput::Configured)
+             .await
+@@ -71,7 +74,11 @@ pub(crate) async fn restore_status_after_watch<Failure: From<LinkError>>(
+         Ok(StatusRelease::AtShutdown) => termination_or_boot_finish(&mut terminated)
+             .await
+             .map_err(LinkError::from)?,
+-        Ok(StatusRelease::ByFollowingViewer) => {}
++        Ok(StatusRelease::ByFollowingViewer) => {
++            if SecurityLabel::of_this_process() != label_at_start {
++                process::exit(RESTART_STATUS);
++            }
++        }
+         Err(watch_error) => {
+             async {
+                 termination_or_boot_finish(&mut terminated).await?;
 diff --git a/bootvine-systemd/src/viewer_restart.rs b/bootvine-systemd/src/viewer_restart.rs
 new file mode 100644
-index 0000000..754428d
+index 0000000..02a5b88
 --- /dev/null
 +++ b/bootvine-systemd/src/viewer_restart.rs
-@@ -0,0 +1,109 @@
-+use std::{fs, io, process, time::Duration};
-+
-+use tracing::{info, warn};
+@@ -0,0 +1,38 @@
++use std::fs;
 +
 +const OWN_SECURITY_LABEL: &str = "/proc/self/attr/current";
-+const RECORD: &str = "/run/bootvine/initrd-stage";
-+const RESTART_STATUS: i32 = 75;
-+
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub(crate) struct InitrdStageRecord {
-+    pub(crate) reached_at: Duration,
-+    pub(crate) finished_units: usize,
-+    pub(crate) failed_units: usize,
-+}
-+
-+impl InitrdStageRecord {
-+    fn to_line(self) -> String {
-+        format!(
-+            "{} {} {}",
-+            self.reached_at.as_micros(),
-+            self.finished_units,
-+            self.failed_units
-+        )
-+    }
-+
-+    fn from_line(line: &str) -> Option<Self> {
-+        let mut numbers = line.split_whitespace();
-+        Some(Self {
-+            reached_at: Duration::from_micros(numbers.next()?.parse().ok()?),
-+            finished_units: numbers.next()?.parse().ok()?,
-+            failed_units: numbers.next()?.parse().ok()?,
-+        })
-+    }
-+}
++pub(crate) const RESTART_STATUS: i32 = 75;
 +
 +#[derive(Clone, Debug, PartialEq, Eq)]
 +pub(crate) enum SecurityLabel {
@@ -313,50 +232,9 @@ index 0000000..754428d
 +    }
 +}
 +
-+pub(crate) fn initrd_stage_is_recorded() -> bool {
-+    matches!(fs::exists(RECORD), Ok(true))
-+}
-+
-+pub(crate) fn take_recorded_initrd_stage() -> Option<InitrdStageRecord> {
-+    let recorded = match fs::read_to_string(RECORD) {
-+        Ok(line) => InitrdStageRecord::from_line(&line),
-+        Err(error) if error.kind() == io::ErrorKind::NotFound => return None,
-+        Err(error) => {
-+            warn!(error = %error, "could not read the record of the initrd stage");
-+            None
-+        }
-+    };
-+    if let Err(error) = fs::remove_file(RECORD) {
-+        warn!(error = %error, "could not remove the record of the initrd stage");
-+    }
-+    recorded
-+}
-+
-+pub(crate) fn restart_under_the_loaded_policy(initrd_stage: InitrdStageRecord) -> ! {
-+    if let Err(error) = fs::write(RECORD, initrd_stage.to_line()) {
-+        warn!(error = %error, "could not record the initrd stage");
-+    }
-+    info!("a security policy was loaded after bootvine started, leaving the restart to systemd");
-+    process::exit(RESTART_STATUS)
-+}
-+
 +#[cfg(test)]
 +mod tests {
 +    use super::*;
-+
-+    #[test]
-+    fn a_recorded_initrd_stage_reads_back_the_same() {
-+        let initrd_stage = InitrdStageRecord {
-+            reached_at: Duration::from_micros(3_204_517),
-+            finished_units: 41,
-+            failed_units: 1,
-+        };
-+        assert_eq!(
-+            InitrdStageRecord::from_line(&initrd_stage.to_line()),
-+            Some(initrd_stage)
-+        );
-+        assert_eq!(InitrdStageRecord::from_line("3204517 41"), None);
-+    }
 +
 +    #[test]
 +    fn the_unit_restarts_at_once_on_the_status_of_a_restart() {
@@ -389,71 +267,3 @@ index 3f38181..fbb4df9 100644
  StandardInput=tty
  StandardOutput=tty
  StandardError=journal
-diff --git a/bootvine/src/console_session/console_takeover.rs b/bootvine/src/console_session/console_takeover.rs
-index 5862df7..6cea3bc 100644
---- a/bootvine/src/console_session/console_takeover.rs
-+++ b/bootvine/src/console_session/console_takeover.rs
-@@ -18,6 +18,7 @@ use crate::console_session::virtual_console_ioctls::{
- 
- pub(super) const VIRTUAL_TERMINAL_PREFIX: &str = "/dev/tty";
- pub(crate) const KERNEL_PRINTK: &str = "/proc/sys/kernel/printk";
-+const EARLIER_TERMINAL: &str = "/run/bootvine/earlier-terminal";
- const ALERTS_ONLY: &str = "1";
- const HIGHEST_LOW_GLYPH: u16 = 255;
- 
-@@ -194,11 +195,21 @@ pub(super) enum HeldTerminal {
- 
- impl ForegroundVt {
-     fn take(own: u16) -> Result<Self, Errno> {
--        let previous = active_virtual_console(stdin())?;
--        if previous != own {
--            activate_virtual_console(stdin(), own)?;
-+        let active = active_virtual_console(stdin())?;
-+        if active == own {
-+            return Ok(Self {
-+                own,
-+                previous: terminal_before_a_restart().unwrap_or(own),
-+            });
-         }
--        Ok(Self { own, previous })
-+        activate_virtual_console(stdin(), own)?;
-+        if let Err(error) = fs::write(EARLIER_TERMINAL, active.to_string()) {
-+            info!(error = %error, "could not record the terminal in front");
-+        }
-+        Ok(Self {
-+            own,
-+            previous: active,
-+        })
-     }
- 
-     pub(super) fn insist(&self) -> OwnTerminalPlacement {
-@@ -214,6 +225,7 @@ impl ForegroundVt {
-     }
- 
-     fn stay_switched(self) {
-+        forget_terminal_before_a_restart();
-         mem::forget(self);
-     }
- }
-@@ -252,8 +264,21 @@ impl HeldTerminal {
-     }
- }
- 
-+fn terminal_before_a_restart() -> Option<u16> {
-+    fs::read_to_string(EARLIER_TERMINAL)
-+        .ok()?
-+        .trim()
-+        .parse()
-+        .ok()
-+}
-+
-+fn forget_terminal_before_a_restart() {
-+    fs::remove_file(EARLIER_TERMINAL).ok();
-+}
-+
- impl Drop for ForegroundVt {
-     fn drop(&mut self) {
-+        forget_terminal_before_a_restart();
-         if let Err(error) = activate_virtual_console(stdin(), self.previous) {
-             warn!(error = %error, vt = self.previous, "could not switch back to the previous virtual console");
-         }

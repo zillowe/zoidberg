@@ -1,15 +1,12 @@
-local version = ZOI.VERSION or "1.4.9"
+local version = ZOI.VERSION or "1.5.0"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- GitHub's archive of the tag in the maintained fork Arch Linux and Fedora
 -- build (mircomir/jxrlib); the hash matches Fedora's sources file
--- (SHA512). Upstream signs nothing. Arch Linux builds 1.4.10 from the git
--- tag, and no tarball hash of 1.4.10 is published anywhere, so this is
--- 1.4.9, the newest release with one (1.4.10 adds two decoder fixes for
--- assertion failures on malformed files).
+-- (SHA512). Upstream signs nothing. Arch Linux builds the git tag.
 local sha512 =
-	"91b87151082e1f0e18cb8ccc5c012b0f1ca7281a6aed07264dbe09813cc4c4b863a9ed10706f9a6c178422d94701447d4b3a8515eea21480fb5144ca1757008a"
+	"f3beafa78f2356c22f2e7a65a83fd8b25684a2fd78d23e7f384865df3404659e707641498a01901dd202ab1bf59854907600172f1884d787d7f2652662499f2e"
 
 -- jxrlib, the JPEG XR reference codec (Microsoft's porting kit), as Arch
 -- Linux builds it: upstream's Makefile, shared (SHARED=1, with the
@@ -24,7 +21,7 @@ metadata({
 	name = "jxrlib",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Open source implementation of jpegxr",
 	website = "https://github.com/mircomir/jxrlib",
