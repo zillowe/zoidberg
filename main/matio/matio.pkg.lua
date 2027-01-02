@@ -1,18 +1,18 @@
-local version = ZOI.VERSION or "1.5.30"
+local version = ZOI.VERSION or "1.6.0"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball (SourceForge); the hash matches Fedora's
--- sources file (SHA512; the AUR's matio lists the SHA256 of the same
--- file). Arch Linux's libmatio builds the git tag. Upstream signs nothing.
+-- Upstream's release tarball (on GitHub), pinned by hash. Arch Linux's
+-- libmatio builds the git tag. Upstream signs nothing.
 local sha512 =
-	"2d4481ca503e0ac17c445e08b1037f0885e5473ab214e85e234c380715b86d48639f306d788d248c714aaab996b5e79985faaeb7aa6a4de28d850d5039b6a534"
+	"09bf293bc20ce085ab3331f3600243d3771c0c5e97aa4aa017509cf8c76941adb74a59ba3cf123959ddcf349c87d3fbb86b9e0d7c904b6331afe3ce3d73ffe0c"
 
 -- matio, the C library for MATLAB MAT files, as Arch Linux builds it (its
 -- libmatio package): shared, zlib (compressed v5 files), with upstream's
--- test suite. Difference: HDF5 is not packaged, so MAT 7.3 files (HDF5
--- based) are not supported (--without-hdf5); version 4 and 5 files are.
+-- test suite. Difference: without HDF5 (--without-hdf5), which every
+-- program that uses libvips would need, so MAT 7.3 files (HDF5 based) are
+-- not supported; version 4 and 5 files are.
 -- libvips reads MAT files with it.
 --   main: libmatio.so.14 and matdump
 --   dev:  the headers, .so link, pkg-config file and API manual pages
@@ -62,7 +62,7 @@ metadata({
 	tags = { "c", "library", "science", "matlab" },
 	sources = {
 		{
-			url = "https://downloads.sourceforge.net/project/matio/matio/" .. version .. "/matio-" .. version .. ".tar.gz",
+			url = "https://github.com/tbeu/matio/releases/download/v" .. version .. "/matio-" .. version .. ".tar.gz",
 			sha512 = sha512,
 		},
 	},

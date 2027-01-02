@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "5.15.18"
+local version = ZOI.VERSION or "5.15.19"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Qt's last open-source 5.15 release tarball; the hash matches Fedora's
--- sources file (SHA512). Qt does not sign its tarballs.
+-- Qt's last open-source 5.15 release tarball, pinned by hash. Qt does not
+-- sign its tarballs.
 local sha512 =
-	"73c45c47b5074b6bc1127abb1b3cf1cd751deeb80c2f9c86a675c7323fecf20bd83363fad95803bc72cf494ae4679c1f38a02387363f266c093c707e700c9ea2"
+	"3a39260ab3ce93c2bc56e2de97df0c8b188c58d27920040bb15c5509f48af41ded102430580db54b7523891d0c80699a295ad04a58c9192843d87a23e9ce7d3f"
 
 -- As Arch Linux builds it: QtQml and QtQuick for Qt 5 with the QML tools
 -- (with -qt5 links) and fat LTO static helper libraries. Split as

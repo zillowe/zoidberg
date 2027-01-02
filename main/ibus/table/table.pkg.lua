@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.19.1"
+local version = ZOI.VERSION or "1.19.2"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- sources file (sha512). Upstream signs nothing (Arch Linux builds the
 -- git tag).
 local sha512 =
-	"17fcf81958a8adcf5f7528c734cbe7ec80a9a5a22a22ac3f63883d93f5ce9c71c539ed155e5aeda1d0a80f0fc8748e6a30d5513ef3e00baf466dd449744df880"
+	"423b37071f8da7be4bb17d8968a6d5e063dbf4cd8e07319bfba4b016711221cc25396d28b7b51b70712764a3421abe58f85e699df537cec27c64ec32e125e0e5"
 
 -- IBus's table engine, the framework of the table-based input methods
 -- (Cangjie, Wubi, Array, ... in @main/ibus/table-chinese), as Fedora

@@ -1,0 +1,74 @@
+From 8d9023967283b15e59109cf194a064adf897c449 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Fri, 18 Dec 2026 16:26:21 +0100
+Subject: [PATCH] Adjust policy for systemd-networkd in systemd v263
+
+Changes:
+- systemd-networkd and networkctl have been merged into a single
+  multi-call binary
+- networkctl walks the /var/lib/systemd path to open /var/lib/systemd/network
+- networkctl notifies systemd-networkd that persistent storage is ready
+
+https://github.com/systemd/systemd/releases/tag/v263
+
+This commit addresses the following AVC denials:
+type=PROCTITLE msg=audit(12/18/2026 16:20:26.781:236) : proctitle=networkctl persistent-storage yes
+type=PATH msg=audit(12/18/2026 16:20:26.781:236) : item=0 name=/run/systemd/netif/io.systemd.Network inode=2311 dev=00:1e mode=socket,666 ouid=root ogid=root rdev=00:00 obj=system_u:object_r:systemd_networkd_var_run_t:s0 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0
+type=SOCKADDR msg=audit(12/18/2026 16:20:26.781:236) : saddr={ saddr_fam=local path=/run/systemd/netif/io.systemd.Network }
+type=SYSCALL msg=audit(12/18/2026 16:20:26.781:236) : arch=x86_64 syscall=connect success=no exit=EACCES(Permission denied) a0=0x4 a1=0x7ffcc10e8910 a2=0x28 a3=0x0 items=1 ppid=1 pid=1220 auid=unset uid=systemd-network gid=systemd-network euid=systemd-network suid=systemd-network fsuid=systemd-network egid=systemd-network sgid=systemd-network fsgid=systemd-network tty=(none) ses=unset comm=networkctl exe=/usr/bin/networkctl subj=system_u:system_r:systemd_networkd_t:s0 key=(null)
+type=AVC msg=audit(12/18/2026 16:20:26.781:236) : avc:  denied  { connectto } for  pid=1220 comm=networkctl path=/run/systemd/netif/io.systemd.Network scontext=system_u:system_r:systemd_networkd_t:s0 tcontext=system_u:system_r:systemd_networkd_t:s0 tclass=unix_stream_socket permissive=0
+
+type=PROCTITLE msg=audit(12/18/2026 16:21:48.313:267) : proctitle=networkctl persistent-storage yes
+type=PATH msg=audit(12/18/2026 16:21:48.313:267) : item=0 name=/var/lib/systemd/network/ nametype=UNKNOWN cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0
+type=SYSCALL msg=audit(12/18/2026 16:21:48.313:267) : arch=x86_64 syscall=openat success=no exit=EACCES(Permission denied) a0=AT_FDCWD a1=0x561d5543a1cf a2=O_RDONLY|O_DIRECTORY|O_CLOEXEC a3=0x0 items=1 ppid=1 pid=1292 auid=unset uid=systemd-network gid=systemd-network euid=systemd-network suid=systemd-network fsuid=systemd-network egid=systemd-network sgid=systemd-network fsgid=systemd-network tty=(none) ses=unset comm=networkctl exe=/usr/bin/networkctl subj=system_u:system_r:systemd_networkd_t:s0 key=(null)
+type=AVC msg=audit(12/18/2026 16:21:48.313:267) : avc:  denied  { search } for  pid=1292 comm=networkctl name=systemd dev="vda3" ino=222044 scontext=system_u:system_r:systemd_networkd_t:s0 tcontext=system_u:object_r:init_var_lib_t:s0 tclass=dir permissive=0
+
+Resolves: https://bugzilla.redhat.com/show_bug.cgi?id=2602601
+---
+ policy/modules/system/systemd.fc | 1 +
+ policy/modules/system/systemd.te | 6 ++++++
+ 2 files changed, 7 insertions(+)
+
+diff --git a/policy/modules/system/systemd.fc b/policy/modules/system/systemd.fc
+index 8c4c5c3a06..d6a251d492 100644
+--- a/policy/modules/system/systemd.fc
++++ b/policy/modules/system/systemd.fc
+@@ -11,6 +11,7 @@ HOME_DIR/\.config/systemd/user(/.*)?		gen_context(system_u:object_r:systemd_unit
+ /etc/systemd/zram-generator.conf        --      gen_context(system_u:object_r:systemd_zram_generator_conf_t,s0)
+ /etc/udev/.*hwdb.*	--	gen_context(system_u:object_r:systemd_hwdb_etc_t,s0)
+ 
++/usr/bin/networkctl	--	gen_context(system_u:object_r:systemd_networkd_exec_t,s0)
+ /usr/bin/systemctl				--	gen_context(system_u:object_r:systemd_systemctl_exec_t,s0)
+ /usr/bin/systemd-gnome-ask-password-agent	--		gen_context(system_u:object_r:systemd_passwd_agent_exec_t,s0)
+ /usr/bin/systemd-notify				--		gen_context(system_u:object_r:systemd_notify_exec_t,s0)
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index 0290bac7f1..f52bd7dbae 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -703,6 +703,7 @@ allow systemd_networkd_t self:netlink_generic_socket create_socket_perms;
+ allow systemd_networkd_t self:netlink_netfilter_socket create_socket_perms;
+ allow systemd_networkd_t self:netlink_route_socket { create_socket_perms nlmsg_read nlmsg_write };
+ allow systemd_networkd_t self:unix_dgram_socket create_socket_perms;
++allow systemd_networkd_t self:unix_stream_socket connectto;
+ allow systemd_networkd_t self:packet_socket create_socket_perms;
+ allow systemd_networkd_t self:udp_socket create_socket_perms;
+ allow systemd_networkd_t self:rawip_socket create_socket_perms;
+@@ -748,6 +749,7 @@ dev_write_kmsg(systemd_networkd_t)
+ init_create_pid_dirs(systemd_networkd_t)
+ init_named_pid_filetrans(systemd_networkd_t, systemd_networkd_var_run_t, sock_file, "io.systemd.Network")
+ init_named_pid_filetrans(systemd_logind_t, systemd_networkd_var_run_t, dir, "netif")
++init_search_var_lib_dirs(systemd_networkd_t)
+ 
+ sysnet_manage_config(systemd_networkd_t)
+ sysnet_manage_config_dirs(systemd_networkd_t)
+@@ -769,6 +771,10 @@ optional_policy(`
+ 	logging_send_syslog_msg(systemd_networkd_t)
+ ')
+ 
++optional_policy(`
++	modemmanager_dbus_chat(systemd_networkd_t)
++')
++
+ optional_policy(`
+ 	mount_read_pid_files(systemd_networkd_t)
+ ')

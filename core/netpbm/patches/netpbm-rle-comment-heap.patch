@@ -1,0 +1,15 @@
+readComments() puts a NUL after the last comment when it is missing, at
+commentHeap[comlen]. With an even comlen, MIN() leaves no room for it: the
+buffer is comlen bytes long. Not from upstream.
+
+--- a/urt/rle_getrow.c
++++ b/urt/rle_getrow.c
+@@ -98,7 +98,7 @@
+         unsigned int i, j;
+         const char ** comments;
+ 
+-        MALLOCARRAY(commentHeap, MIN(heaplen, wordlen * 2));
++        MALLOCARRAY(commentHeap, MAX(heaplen, wordlen * 2));
+ 
+         if (commentHeap == NULL) {
+             pm_error("Malloc failed for comment heap of size %u "
