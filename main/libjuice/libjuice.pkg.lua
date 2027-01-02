@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "1.7.3"
+local version = ZOI.VERSION or "1.7.7"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the release tag; the hash matches Arch Linux's
--- PKGBUILD (sha512), the only published hash (newer releases have none
--- yet). Upstream publishes no tarball of its own and signs nothing.
+-- GitHub's archive of the release tag, pinned by hash. Upstream publishes
+-- no tarball of its own and signs nothing.
 local sha512 =
-	"7e2dadbdb1fed947caac8080df81bf8126d9d8f7ee99df3d6e0973c1e58cff03a9df9f444b3a8cf8830f3641026aa168e43436eeda7e9dd173e27b0bcc8f06eb"
+	"42c34266392936d7e8b2d86e234c736a4c22af3f6c6a88e9c8fa0418b07e8676894ba8b13de5f7f433efbf84bf1e2e154e580b419713456e6f4767ae33cccbd7"
 
 -- libjuice, the UDP Interactive Connectivity Establishment (ICE) library
 -- (with its STUN/TURN server), as Arch Linux builds it: a shared library,

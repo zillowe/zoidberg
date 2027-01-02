@@ -2,7 +2,7 @@
 # musl, i686, AArch64 or WebAssembly targets). The recipe fills in
 # %description% and %clangdir%.
 profile = "dist"
-change-id = 162423
+change-id = 163731
 
 [llvm]
 download-ci-llvm = false
@@ -37,6 +37,8 @@ tools = [
 ]
 sanitizers = true
 profiler = true
+# cargo's libgit2 bindings are for an older libgit2 than the system's.
+tool.cargo.features = ["vendored-libgit2"]
 docs = false
 
 [install]
