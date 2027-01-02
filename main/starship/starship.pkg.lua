@@ -1,6 +1,6 @@
-local version = ZOI.VERSION or "1.28.0"
-local sha512 = "8053b14e74d75feb273d78fd53593c22f25a01f562f59b577b847bdbb5d1c2dcd36e5bb73a5a475ccfcceb5425cf62d08deeb95fd7982ef1c41150c3145e5ea8"
--- Upstream publishes no signature. Arch Linux clones the v1.28.0 tag; this
+local version = ZOI.VERSION or "1.28.1"
+local sha512 = "cb49b43821b68858e61374547424b93566b8cf45a8749df0167040156012c3f911b04367828928385316c2639378b35f84c89619e79e1b88683c81faac250192"
+-- Upstream publishes no signature. Arch Linux clones the release tag; this
 -- is GitHub's archive of it, pinned by the hash in Gentoo's Manifest
 -- (sha512), which fetches the same archive.
 
