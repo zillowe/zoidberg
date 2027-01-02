@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "0.150"
+local version = ZOI.VERSION or "0.152"
 local perl = REQUIRE("perl")
 local sh = REQUIRE("sh")
--- CPAN releases are not signed. The hash matches Fedora's sources file and Alpine
--- Linux's APKBUILD (SHA512).
+-- CPAN releases are not signed. The hash matches Fedora's sources file
+-- (SHA512).
 local sha512 =
-	"638ff4bf9b2a13c68793be8201a5452392ce38408a9d561a2d58067b40e5d24d27912964972f3e49cb4a3bc829ff7a4a86b47bda6b884c6edae6a4381839dec2"
+	"e76338f03821084e1aab776c7dfaf8788643968427b8cd756bb872247a9c02286cfd0360c5718872cde140080462a633435001cd5fb4f7bfe9eba1a1072ead2b"
 
 -- Path::Tiny, a small file path utility module, as Arch Linux builds it
 -- (Makefile.PL into the vendor directories). @main/freecell-solver's and

@@ -1,7 +1,7 @@
-local version = ZOI.VERSION or "1.6.7"
+local version = ZOI.VERSION or "1.7.0"
 -- The commit the v<version> tag named when this version was packaged:
 -- the clone is checked against it (upstream publishes no signed archive).
-local commit = "8bcea714dcb067f336aa90e7f88fe31d5c7e4c6f"
+local commit = "8a3f5aafa935f82452186e359c08f71a481c9bb8"
 
 metadata({
 	name = "zbsdiff",

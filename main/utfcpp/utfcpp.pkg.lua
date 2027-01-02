@@ -1,16 +1,13 @@
-local version = ZOI.VERSION or "4.2.1"
+local version = ZOI.VERSION or "5.0.2"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
--- GitHub's archive of the tag; the hash matches Arch Linux's utf8cpp
--- PKGBUILD (sha256; the distributions that publish a sha512 carry 5.0.1,
--- whose CMake files need a patch). Upstream signs nothing.
-local sha256 = "6d6a5493a111884cc085ee31babfe6d9960c8fb08fc80a64852eaeea8323dbc1"
+-- GitHub's archive of the tag, pinned by hash. Upstream signs nothing.
+local sha256 = "45513ca4a755cdefcf15f72bb56c27974bc6aa35fe0bb8803f2aae39360cb2b0"
 
 -- UTF8-CPP, header-only UTF-8 handling for C++, as Arch Linux's utf8cpp
 -- builds it: the headers (/usr/include/utf8cpp) and the CMake package
--- (utf8cpp::utf8cpp). Upstream's tests need its ftest submodule, which the
--- archive lacks (Arch Linux runs none); test() converts strings with the
--- staged headers. @main/taglib builds against it instead of its bundled
+-- (utf8cpp::utf8cpp). Upstream's tests are off (as Arch Linux);
+-- test() converts strings with the staged headers. @main/taglib builds against it instead of its bundled
 -- copy.
 
 metadata({
@@ -68,11 +65,7 @@ dependencies({
 local src = "utfcpp-" .. version
 
 function build()
-	cmake.configure(src, "build", {
-		"-DUTF8_TESTS=OFF",
-		"-DUTF8_SAMPLES=OFF",
-		"-Wno-dev",
-	})
+	cmake.configure(src, "build", { "-DUTF8CPP_ENABLE_TESTS=OFF", "-Wno-dev" })
 	cmake.build("build")
 end
 
