@@ -1,14 +1,9 @@
-local version = ZOI.VERSION or "4.15.3"
+local version = ZOI.VERSION or "4.22.0"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
--- GitHub's archive of the release tag, as Debian took it (its orig
--- tarball); the hash is the sha256 in Debian's proton-vpn-gtk-app_4.15.3-1
--- .dsc, and the tarball comes from Debian's archive. Upstream signs
--- nothing. Arch Linux has 4.22.0 (with python-proton-vpn-api-core 7 and a
--- separate proton-vpn-daemon), but only with a hash of its git checkout,
--- so this is the latest release with a published archive hash; Debian
--- ships it with the same libraries packaged here.
-local sha256 = "75b944d7248574eb89096659a1aa058c64688352e5c5e1525e9f0ab3f1b597b9"
+-- GitHub's archive of the release's tag, pinned by hash. Upstream signs
+-- nothing.
+local sha256 = "4c6dac41b588b7fdac43178c30b087e573beac2e9e3dd063de53e774c004d78c"
 
 -- The Proton VPN app (GTK), as Arch Linux's proton-vpn-gtk-app: a Python
 -- wheel with the desktop entry and icons Arch installs. It is a GTK 4
@@ -23,18 +18,20 @@ local sha256 = "75b944d7248574eb89096659a1aa058c64688352e5c5e1525e9f0ab3f1b597b9
 -- NetworkManager) and the Python libraries. The password store is any
 -- Secret Service provider, optional: GNOME Keyring, or KWallet's Secret
 -- Service on Plasma.
--- "Share anonymous crash reports" in its settings is off by default,
--- unlike upstream: the default is @main/python/proton-vpn-api-core's, which
--- is patched there; the app has none of its own.
--- Upstream's unit tests run in test() on an Xvfb display, as Debian runs
--- them.
+-- Anonymous crash reports and usage statistics (telemetry) in its settings
+-- are off by default, unlike upstream: the defaults are
+-- @main/python/proton-vpn-api-core's, which is patched there; the app has
+-- none of its own. Split tunneling needs Proton's proton-vpn-daemon, which
+-- is not packaged: the app works without it, as upstream's own packages do
+-- not require it.
+-- Upstream's unit tests run in test() on an Xvfb display.
 
 metadata({
 	name = "proton-vpn-gtk-app",
 	repo = "main",
 	version = version,
 	revision = "1",
-	description = "Proton VPN GTK app (anonymous crash reports are off by default)",
+	description = "Proton VPN GTK app (crash reports and telemetry are off by default)",
 	title = "Proton VPN",
 	long_description = [[
 Proton VPN sends the connections of this computer through one of Proton's servers, encrypted. Websites see the address of the server, and the local network does not see which sites are visited.
@@ -44,7 +41,7 @@ Proton VPN sends the connections of this computer through one of Proton's server
 - Can block connections outside of the VPN (kill switch)
 - Blocks ads, trackers and malware with NetShield, in the paid plans
 
-A Proton account is needed. There is a free plan with fewer countries. In this package, anonymous crash reports are off until they are switched on.
+A Proton account is needed. There is a free plan with fewer countries. In this package, anonymous crash reports and usage statistics are off until they are switched on.
 ]],
 	screenshots = {
 		{ url = "https://res.cloudinary.com/dbulfrlrz/images/v1776676476/wp-vpn/proton-vpn-linux-gui/proton-vpn-linux-gui.png", caption = "Connected, with the list of countries" },
@@ -74,16 +71,11 @@ A Proton account is needed. There is a free plan with fewer countries. In this p
 	tags = { "vpn", "proton", "gtk", "gui", "network", "privacy" },
 	sources = {
 		{
-			url = {
-				"https://deb.debian.org/debian/pool/main/p/proton-vpn-gtk-app/proton-vpn-gtk-app_"
-					.. version
-					.. ".orig.tar.gz",
-				"https://github.com/ProtonVPN/proton-vpn-gtk-app/archive/v"
-					.. version
-					.. "/proton-vpn-gtk-app-"
-					.. version
-					.. ".tar.gz",
-			},
+			url = "https://github.com/ProtonVPN/proton-vpn-gtk-app/archive/v"
+				.. version
+				.. "/proton-vpn-gtk-app-"
+				.. version
+				.. ".tar.gz",
 			name = "proton-vpn-gtk-app-" .. version .. ".tar.gz",
 			sha256 = sha256,
 		},
@@ -95,6 +87,8 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					-- msgfmt, for the translations
+					"zoi:@core/gettext",
 					"zoi:@core/python",
 					"zoi:@core/python/build",
 					"zoi:@core/python/installer",
@@ -162,11 +156,6 @@ dependencies({
 
 local src = "proton-vpn-gtk-app-" .. version
 
-function prepare()
-	-- Debian's copy unpacks into ProtonVPN-<name>-<commit>.
-	sh.run([[[ -d "$SRC" ] || mv ProtonVPN-*/ "$SRC"]], { SRC = src })
-end
-
 function build()
 	python.build(src)
 end
@@ -205,6 +194,7 @@ function test()
 		desktop-file-validate "$ROOT/usr/share/applications/proton.vpn.app.gtk.desktop"
 		test -s "$ROOT/usr/share/icons/hicolor/scalable/apps/proton-vpn-logo.svg"
 		test -x "$ROOT/usr/bin/protonvpn-app"
+		test -n "$(find "$site/proton/vpn/app/gtk/locale/binaries" -name proton-vpn-gtk-app.mo)"
 		PYTHONPATH="$site" xvfb-run -a -s '-nolisten local' dbus-run-session -- python3 -P - "$VER" <<'PY'
 import sys
 from importlib.metadata import version
@@ -214,6 +204,10 @@ from gi.repository import Gtk
 assert Gtk.get_major_version() == 4
 from proton.vpn.app.gtk.app import App
 from proton.vpn.app.gtk.widgets.main import tray_icon
+# The defaults the app shows and applies.
+from proton.vpn.core.settings import Settings
+assert Settings.from_dict({}).anonymous_crash_reports is False
+assert Settings.from_dict({}).telemetry is False
 PY
 	]=],
 		{ SRC = src, VER = version }

@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "2.099"
+local version = ZOI.VERSION or "2.100"
 local perl = REQUIRE("perl")
 local sh = REQUIRE("sh")
 local sha512 =
-	"6e83451806ffdeb843099046ff13250fb1b66f5233f74d807b1a159f2387fab577928967f320d453507821a678bb8e87762f1cdb65aecba358ffa692d8993cfe"
+	"af97de1c23457f2f04e391323abcbfeafc101778b3caf95b56dbf44cac78c6592e6feafaa3c96b8c888257baf19a87e7c5d2b2eca6e4e6ab8f1bafb7f436347f"
 -- CPAN releases are not signed. The hash matches Arch Linux's PKGBUILD
 -- (sha512); its sha256 is the one MetaCPAN publishes.
 

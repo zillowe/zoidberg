@@ -1,11 +1,10 @@
-local version = ZOI.VERSION or "1.9.6"
+local version = ZOI.VERSION or "1.10.0"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 local sha256 =
-	"f9d440ac69d82781df69bc231b1f48b09f8578766c3baed45d2eb734ae320b46"
+	"d54418207fc47ff3f32e74cc06935709514bf059e4a03f1827d894f0c1e16af4"
 -- PyPI sdists are not PGP-signed. The sha256 is the one PyPI publishes
--- for the sdist (Arch Linux builds the tag; Alpine Linux is still at the
--- original project's 1.7.4).
+-- for the sdist (Arch Linux builds the tag).
 
 -- As Arch Linux's python-passlib (the maintained continuation of
 -- passlib, which now publishes it on PyPI): a wheel built from the sdist
@@ -18,7 +17,7 @@ metadata({
 	name = "passlib",
 	repo = "core/python",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "Comprehensive password hashing framework supporting over 30 schemes",
 	website = "https://github.com/notypecheck/passlib",
 	git = "https://github.com/notypecheck/passlib",
