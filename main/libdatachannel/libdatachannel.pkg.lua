@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "0.24.8"
+local version = ZOI.VERSION or "0.25.1"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- (sha512). Arch Linux builds the git tag of an older release; upstream
 -- signs nothing.
 local sha512 =
-	"99eaecf794695534bd2220469b9d575bc110eb777131d158ef529acacc2812fd8793b827eb7685e2ea6f48aa224ad87633e379b83e2ccb898fca8bb91917f64c"
+	"9d6fa652446a8aace24079bec99013b699b2f414d0ee62e2939901344529dd41e34443c72e5dded6969978bd69f361e5d5cfe7eb0edbab8145e3055fecf374c0"
 
 -- libdatachannel, the C/C++ WebRTC network library (data channels, media
 -- transport, WebSockets), as Arch Linux builds it: OpenSSL for DTLS and
