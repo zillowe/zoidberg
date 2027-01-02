@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "11.1.4"
+local version = ZOI.VERSION or "11.2.0"
 local sha512 =
-	"40102a009a539f9e7836d7aa9d26a2b31bd796531fd684fc9d8a88aee1cfe3f4ed50e43c4e9fa5968465e3762fbc3e7e946120b4471c32a5941fdd224368cc6b"
--- QEMU's release tarball, pinned by hash, which matches Alpine Linux's
--- APKBUILD and Arch Linux's PKGBUILD (sha512). Upstream signs its tarballs
+	"81fba40ce491f8f1078a76214936af2e3973cc124264800a26e0dd0b6fb2321e8127fea3e1176dd7b3fdedb109deb06c315e696f711f9496bf9bd9135b574fd1"
+-- QEMU's release tarball, pinned by hash, which matches Arch Linux's
+-- PKGBUILD and Fedora's sources file (sha512). Upstream signs its tarballs
 -- but publishes the signing key only on key servers, not on its own site,
 -- so the signature is not checked.
 
@@ -13,7 +13,7 @@ metadata({
 	name = "qemu-guest-agent",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "QEMU Guest Agent, for guests of QEMU/KVM virtual machines",
 	website = "https://wiki.qemu.org/Features/GuestAgent",

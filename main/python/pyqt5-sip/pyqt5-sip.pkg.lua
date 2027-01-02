@@ -1,10 +1,10 @@
-local version = ZOI.VERSION or "12.20.1"
+local version = ZOI.VERSION or "12.20.2"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
--- The PyPI source distribution; the hash matches Alpine Linux's APKBUILD
--- (sha512) and Arch Linux's (sha256). Upstream does not sign releases.
+-- The PyPI source distribution; the hash matches Arch Linux's (sha256)
+-- and Fedora's (sha512). Upstream does not sign releases.
 local sha512 =
-	"68986d54b301725a9b9e539204e02130a635a82c93bc5d09ed64e4438d114dc6ae68899355ada47cb1940a866881ac371ba5d56564a0d2a45d26bda86634cf29"
+	"5129412e9a8636b88c2fb9d633e168c3cdc82d1242b0743b74a9737e7f27b1241c5e981e700da64d6719951265773c0c39b3ab944e11a089ee609f31052b291e"
 
 -- PyQt5.sip, the sip runtime module PyQt5's extension modules share,
 -- built as Arch Linux's python-pyqt5-sip. Upstream has no tests; test()
