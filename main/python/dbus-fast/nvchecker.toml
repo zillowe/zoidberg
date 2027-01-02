@@ -1,0 +1,4 @@
+# Upstream releases (PyPI).
+[python-dbus-fast]
+source = "pypi"
+pypi = "dbus-fast"

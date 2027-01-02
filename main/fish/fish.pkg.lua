@@ -1,16 +1,12 @@
-local version = ZOI.VERSION or "4.9.3"
--- Upstream's release tarball. The sha512 is Gentoo's Manifest's for it; the
--- sha256 is the digest GitHub publishes for the release asset. Both are
--- checked.
-local sha512 = "df4655c14a3757a429fd0b9e252b376d7b9995e26264263e375a3bc3ad3d851315760511c9fd55a0e2b4668fad99ef7e9e8adfcf1bbe8c31c3992e1768a1776a"
-local sha256 = "20998a25f73217ddcc19f499055fd587e9912d1ad6e7109120fbcf2871f0b98c"
--- Not signature-checked: fish-4.9.3.tar.xz.asc is made by
--- 7580377F08ADABFB3A9B1D6B7A6ED2326511A2ED, but the key the release notes
--- point to (github.com/krobelus.gpg) is now another one,
--- CC1E1BB8CF008BBFF34DA8E9EA68846AE9EBC122, created 2026-12-18, and no
--- keyserver has the signing key; Arch Linux has its validpgpkeys commented
--- out. Pinned by the two published digests instead. Check `sig`/`keys` again
--- with the next release.
+local version = ZOI.VERSION or "4.10.0"
+-- Upstream's release tarball, checked against its signature. The sha256 is
+-- the digest GitHub publishes for the release asset.
+local sha512 = "9f7b29eed06f9f03acd281796b2fa69d3ff13b86299b8d2cc05e950005014af974518c4cd09b55188ff365e6e169d5faa359097ba05861d81b0cf66e08fa5edc"
+local sha256 = "bb9e3147840f6160f0e45c495981ae78409e699df1f99df81f93f0b408482e98"
+-- The key the release notes point to (github.com/krobelus.gpg).
+local signing_keys = {
+	"CC1E1BB8CF008BBFF34DA8E9EA68846AE9EBC122", -- Johannes Altmanninger
+}
 
 -- fish 4 (Rust, driven by CMake), built as Arch Linux builds it: the system
 -- PCRE2, the man pages and HTML documentation (Sphinx), message translations
@@ -64,6 +60,8 @@ metadata({
 				.. ".tar.xz",
 			sha512 = sha512,
 			sha256 = sha256,
+			sig = ".asc",
+			keys = signing_keys,
 		},
 	},
 })

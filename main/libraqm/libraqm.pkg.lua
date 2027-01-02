@@ -1,12 +1,12 @@
-local version = ZOI.VERSION or "0.10.5"
+local version = ZOI.VERSION or "0.11.0"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball, which has no signature. No distribution
--- publishes a hash of this version: this one is of the download.
+-- Upstream's release tarball, which has no signature. The hash matches
+-- Fedora's sources file (sha512).
 local sha512 =
-	"01e0b2b6f44cc92d7d4bb28281c6da1e55e9615652236ca8ab1e7870415002351ac0a6abf6e229519e196c4c099191ed8f338ab75ef0a86fe715a8bb5b1b2bd0"
+	"734afe1f9b55c5c9370a8e54eeb96610beb4fe028b2510025879e37075f478011a83be4c6efbd42622e453d551f62b4a71ffd54bae0fd5e1b5fb8953f20e4b04"
 
 -- Complex text layout (bidirectional text with FriBidi, shaping with
 -- HarfBuzz, FreeType fonts), as Arch Linux builds it with the API reference

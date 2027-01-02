@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "1.26.0"
+local version = ZOI.VERSION or "1.27.1"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
 local sha512 =
-	"3f4ecf8720d3b43034b120111e804e453044d159fe1a69134a599260be80f6c600810679b2d285c271321e9e88b3ce127c6793d5c142a746278038d807208bbf"
+	"3ec831f1d1402abc902b2835de2de66ec64448d626c10ea6f4da3b7da6776d19fbafd4741f6e02b3f8a42cc2880cc5f5998c37b6f1e5d6933364d3bbe824b7f7"
 -- Upstream signs releases (subkey 516B622918D15C478AB1EA3A5339A2BE82E07DEC of
 -- key F4F3B91474D1EB29889BD0EF7E8403D5D673C366, Tatsuhiro Tsujikawa, Arch's
 -- validpgpkeys), but the subkey is only bound with a SHA-1 signature, which
@@ -17,7 +17,7 @@ metadata({
 	name = "libngtcp2",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Implementation of IETF QUIC protocol",
 	website = "https://github.com/ngtcp2/ngtcp2",
