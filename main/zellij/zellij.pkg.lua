@@ -1,14 +1,14 @@
-local version = ZOI.VERSION or "0.46.1"
-local sha512 = "574101dccf225479bb94c564c711b911188f407ed2e3c97085d419cdac17167948495da199f278faa09fdd2f5eae4079c563289b4f7a25a47e942127cf57e0a0"
--- Upstream publishes no signature; this is GitHub's archive of the v0.46.1
+local version = ZOI.VERSION or "0.46.2"
+local sha512 = "5df580a2cd0ba3436af8736bc465d80ce035db046bb9623c12d44f3c228fb90c1285a2464900853b6b7606637fa7b62b77de6dd3f5d73576296f36d08a258a75"
+-- Upstream publishes no signature; this is GitHub's archive of the release
 -- tag, as Arch Linux uses it, pinned by hash. The hash matches Arch Linux's
--- PKGBUILD and Gentoo's Manifest (sha512).
+-- PKGBUILD (sha512).
 
 metadata({
 	name = "zellij",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A terminal multiplexer",
 	title = "Zellij",

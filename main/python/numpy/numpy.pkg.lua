@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "2.5.5"
+local version = ZOI.VERSION or "2.6.0"
 local sh = REQUIRE("sh")
--- The release sdist upstream attaches to the v2.5.5 GitHub release (it
+-- The PyPI source distribution (it
 -- carries the vendored Meson, Highway, x86-simd-sort, pocketfft, SVML and
 -- pythoncapi-compat trees that Arch Linux checks out as git submodules); the
--- hash matches Alpine Linux's APKBUILD (sha512). Upstream signs nothing.
+-- file matches the sha256 PyPI publishes. Upstream signs nothing.
 local sha512 =
-	"a2a390a834bc9f619fecf099ade86b53866b6b55b599ff577488a2422e67fb18e1bbecc43c49106596e7e195e9bac2516a9b1aefd52b08c69151dd09e0463372"
+	"4864a1168c0e658b5cf8c8881f51d7dfbd711896d9f3750918c9a1451d83d33a81453244ead6687cc79d41dc465a7d09afeb00196b9cf6811e2de047c5c5a435"
 
 -- As Arch Linux's python-numpy: a wheel built with meson-python (numpy's
 -- vendored Meson) and Cython against the reference CBLAS and LAPACK
@@ -24,8 +24,8 @@ metadata({
 	website = "https://numpy.org/",
 	git = "https://github.com/numpy/numpy",
 	-- numpy's own BSD-3-Clause, and the licences of the vendored trees it
-	-- ships compiled in (LICENSES_bundled.txt).
-	license = "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 AND Apache-2.0",
+	-- ships compiled in (pyproject.toml).
+	license = "BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0",
 	maintainer = {
 		name = "Zillowe Foundation",
 		website = "https://zillowe.qzz.io",
@@ -50,7 +50,7 @@ metadata({
 	tags = { "python", "library", "math", "science", "arrays" },
 	sources = {
 		{
-			url = "https://github.com/numpy/numpy/releases/download/v" .. version .. "/numpy-" .. version .. ".tar.gz",
+			url = "https://files.pythonhosted.org/packages/source/n/numpy/numpy-" .. version .. ".tar.gz",
 			sha512 = sha512,
 		},
 	},

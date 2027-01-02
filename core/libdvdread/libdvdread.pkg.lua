@@ -1,13 +1,14 @@
-local version = ZOI.VERSION or "6.1.3"
-local autotools = REQUIRE("autotools")
+local version = ZOI.VERSION or "7.1.1"
 local files = REQUIRE("files")
+local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- The hash matches Alpine Linux's APKBUILD (sha512) for VideoLAN's release
--- tarball. Arch Linux has 7.1.1 (now built with Meson) from git, with no
--- published tarball hash.
+-- VideoLAN's release tarball; the hash matches Gentoo's Manifest. VideoLAN
+-- signs it (key 65F7C6B4206BD057A7EB73787180713BE58D1ADC, which Arch Linux
+-- lists too) with SHA-1, which Zoi's verifier rejects. gpg verifies the
+-- signature; the pinned hash is the trust anchor.
 local sha512 =
-	"c98055829ccbbe2bb7b5df48f6e279cf6e91ecab39a35c37081581452f7df7531c1d7b8abd641c55eeee357235b2658b31478dbc307995cffdf8c011bd0dd0bc"
+	"4516788708698dbce07181627a228a67daccaaee27d706aa5478dafb02a4e520fbb89c8f8a028f8a135d162eb96ffb36169134c3da75c709be7a2bcb7477d34b"
 
 -- As Arch Linux and Alpine Linux build it: shared only, libdvdcss not
 -- linked (it is loaded at run time if present; it is not packaged).
@@ -65,7 +66,7 @@ metadata({
 				.. version
 				.. "/libdvdread-"
 				.. version
-				.. ".tar.bz2",
+				.. ".tar.xz",
 			sha512 = sha512,
 		},
 	},
@@ -77,7 +78,8 @@ dependencies({
 			source = {
 				required = {
 					"zoi:@core/gcc",
-					"zoi:@core/make",
+					"zoi:@core/meson",
+					"zoi:@core/ninja",
 					"zoi:@core/pkgconf",
 				},
 			},
@@ -103,19 +105,16 @@ local src = "libdvdread-" .. version
 
 function build()
 	once.run("built", function()
-		autotools.configure(src, { "--disable-static" })
-		autotools.as_needed(src)
-		autotools.make(src)
+		meson.setup(src, "build", { "-Ddefault_library=shared", "-Dlibdvdcss=disabled" })
+		meson.compile("build")
 	end)
 end
 
 function package(args)
 	local sub = (args and args.sub) or "main"
 
-	-- Installed whole, then each sub-package keeps its files; no libtool
-	-- archives or duplicated documentation.
-	autotools.install(src)
-	files.remove({ "usr/lib/*.la", "usr/share/doc" })
+	-- Installed whole, then each sub-package keeps its files.
+	meson.install("build")
 	if sub == "main" then
 		files.keep({ "usr/lib/libdvdread.so.*" })
 	elseif sub == "dev" then

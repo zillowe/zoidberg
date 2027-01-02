@@ -1,15 +1,15 @@
-local version = ZOI.VERSION or "5.0.3"
-local sha512 = "f18dda086e5afd3f7265384ae824011cc1dbdb20c2ab5b15fb33708c4bf9038116455ae0c1c8b97556c6fcd6d98d626a13776fcf10f81d076a20150aab9f7c75"
+local version = ZOI.VERSION or "5.0.4"
+local sha512 = "b4e1926c85f84aa94080f14291efdd2bd663a40211664f7aae9780bcd4731d0e71126ba760237e8da2fbb7bb61e723d0be9cec2b179d5bb35418f6df8fbb5f57"
 -- Release signing key (Alexander Naumov, screen's maintainer), from the
 -- GNU Savannah keyring of screen's project members. The hash matches
--- Gentoo's Manifest and Alpine Linux's APKBUILD (sha512).
+-- Alpine Linux's APKBUILD (sha512).
 local signing_key = "7832918905C6D316DFB54313898D726C87C5AFE3"
 
 metadata({
 	name = "screen",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Full-screen window manager that multiplexes a physical terminal",
 	website = "https://www.gnu.org/software/screen/",

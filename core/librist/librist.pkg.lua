@@ -1,18 +1,18 @@
-local version = ZOI.VERSION or "0.2.21"
+local version = ZOI.VERSION or "0.2.22"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- The hash matches Arch Linux's PKGBUILD (sha256) for VideoLAN's GitLab
 -- archive of the tag. Upstream publishes no signature.
-local sha256 = "3a177d3b1cf4bf9ed74229c97e1e7571552682a0d441268cf75a6a066b4a813d"
+local sha256 = "4e2a1b6383db0f9764b096141bd7f4eabede94b00ba0b16386b430f42104583b"
 
 -- As Arch Linux builds it (Meson, lz4, libmicrohttpd, the tools, upstream's
 -- tests with Arch Linux's patch that skips the multicast ones, which need a
 -- network; patches/, matching its sha256sums): AES encryption and SRP
 -- authentication with Mbed TLS 3 (@main/mbedtls3, found through its CMake
--- package and headers under /usr/include/mbedtls3, as Arch Linux) and the
--- system cJSON (@main/cjson) instead of the bundled copies.
+-- package and headers under /usr/include/mbedtls3, as Arch Linux). Its cJSON
+-- is its own hardened copy, which upstream no longer lets a build replace.
 -- Split:
 --   main:  librist.so.4
 --   dev:   the headers, librist.so and the pkg-config file
@@ -23,7 +23,7 @@ metadata({
 	name = "librist",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Reliable Internet Stream Transport (RIST) protocol library",
 	website = "https://code.videolan.org/rist/librist",
@@ -91,7 +91,6 @@ dependencies({
 					"zoi:@core/ninja",
 					"zoi:@core/patch",
 					"zoi:@core/pkgconf",
-					"zoi:@main/cjson:dev",
 					"zoi:@main/mbedtls3:dev",
 				},
 			},
@@ -103,15 +102,12 @@ dependencies({
 				required = {
 					"zoi:@core/glibc",
 					"zoi:@core/lz4",
-					"zoi:@main/cjson",
 					"zoi:@main/mbedtls3",
 				},
 			},
 			dev = {
 				required = {
 					"zoi:@core/librist",
-					-- Its .pc files require these.
-					"zoi:@main/cjson:dev",
 				},
 			},
 			tools = {
@@ -156,7 +152,6 @@ function build()
 				-Duse_mbedtls=true \
 				-Dbuiltin_mbedtls=false \
 				-Duse_gnutls=false \
-				-Dbuiltin_cjson=false \
 				-Dtest=true
 		]],
 			{ SRC = src }
@@ -187,7 +182,6 @@ function test(args)
 			meson test -C build --print-errorlogs --no-rebuild
 			test -e "$ROOT/usr/lib/librist.so.4"
 			readelf -d "$ROOT/usr/lib/librist.so.4" | grep -qF '[libmbedcrypto.so.16]'
-			readelf -d "$ROOT/usr/lib/librist.so.4" | grep -qF '[libcjson.so.1]'
 		]],
 		dev = [[
 			test -f "$ROOT/usr/include/librist/librist.h"

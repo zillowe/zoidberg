@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "2.0.0"
+local version = ZOI.VERSION or "2.1.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- lists, but that key's user IDs are bound with SHA-1 signatures only,
 -- which Zoi does not accept: the hash stands in.
 local sha512 =
-	"9ed2395ea2bd2a9d1520bc5641cb3223d545949c487576087cc4a180e8059f3bab86529c9b2199f05ffe26aac91415e5dd3b6c73bbf48ae88b61c7cd0bc73728"
+	"9826221b6101da6f47307bce4da625530727cf750951b83fcbaab64ab6aafccc5c1d418ca6fb9eb1de87f834c3072dab805e6f70461eb170235a1261098ed7e7"
 
 -- par2cmdline, the PAR 2.0 parity file tool (verification and repair), as
 -- Arch Linux builds it: CMake, with assertions kept (PAR2_KEEP_ASSERTS),

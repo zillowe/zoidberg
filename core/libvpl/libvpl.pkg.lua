@@ -1,12 +1,11 @@
-local version = ZOI.VERSION or "2.17.0"
+local version = ZOI.VERSION or "2.18.0"
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- The hash matches Alpine Linux's APKBUILD (sha512; Arch Linux's sha256
--- pins the same file) for GitHub's archive of the tag. Upstream publishes
--- no signature.
+-- GitHub's archive of the tag, the file Arch Linux pins (by sha256). Upstream
+-- publishes no signature.
 local sha512 =
-	"4bf891a575541412b1f07d3ac85550e66026bc513996ad76685cb222eb312c496de8bd2a4715739f377dcd2650e91a998b66ef0383f74741a7d7422ffd7b56fa"
+	"105b550b359d55df43d818bfcfba6af6fed60211984852d3c22bbac624d1de3fd7c150233f55132cc980c97e72f3bbd955f3b640af903185bd604979d9e7ffad"
 
 -- Intel's Video Processing Library dispatcher (oneVPL), as Arch Linux
 -- builds it: CMake, NDEBUG, upstream's _FORTIFY_SOURCE instead of the
@@ -21,7 +20,7 @@ metadata({
 	name = "libvpl",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Intel Video Processing Library (oneVPL) dispatcher",
 	website = "https://intel.github.io/libvpl/",
