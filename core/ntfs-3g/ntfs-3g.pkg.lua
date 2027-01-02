@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "2026.11.30"
+local version = ZOI.VERSION or "2026.12.17"
 local once = REQUIRE("once")
 -- The release tarball (Arch Linux builds the git tag). Upstream does not
--- sign it; the hash matches Gentoo's Manifest (sys-fs/ntfs3g).
-local sha512 = "059f06894f5b7a35482cd3d53cbfb63fb255114525aa3a35b63e58e6d3df66efeb933ade950511dbe78a0813165b3f10311c83976a5f47d49ceb3de0658f3bc9"
+-- sign it; the hash matches Fedora's sources file (sha512).
+local sha512 = "be6151638dc600dab55884dab3e39fa9ecf13e8eeda461798109a9c57ed42d1dbd9e9a2bcc9913e3cd9dfd0439d9654d7d52745ef5a228d614fddd6c21d86961"
 
 metadata({
 	name = "ntfs-3g",

@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.5.5"
+local version = ZOI.VERSION or "1.6.0"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- The hash matches Alpine Linux's APKBUILD (sha512) for VideoLAN's GitLab
 -- archive of the tag. Upstream publishes no signature.
 local sha512 =
-	"1bd117c17b6cb0a40278d87c068e76bffef80baa196662b08711b9fa4b10b8ac37fecb2ba00c77cfac9c3d1d94eb3e942663f7bf0fa3e4168723e4d08d937152"
+	"bde9a178955a5f7dac61af560ebd74eb838ae53821e7f6d4baaca76ea467db89e5306871aebfb092d90003593dcfe89dc0de5fe4742918fa15b04d9b27b16034"
 
 -- As Arch Linux builds it (Meson, the library and the dav1d tool), with
 -- upstream's checkasm tests and the Doxygen HTML documentation (with
@@ -18,7 +18,7 @@ metadata({
 	name = "dav1d",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "AV1 cross-platform decoder focused on speed and correctness",
 	website = "https://code.videolan.org/videolan/dav1d",

@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "1.4.357.0"
+local version = ZOI.VERSION or "1.4.370.0"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
--- GitHub's archive of the vulkan-sdk-1.4.357.0 tag, pinned by hash; it
--- matches Alpine Linux's APKBUILD (sha512). Upstream publishes no tarball
+-- GitHub's archive of the vulkan-sdk tag, pinned by hash; it matches
+-- Gentoo's Manifest and Fedora's sources file (sha512). Upstream publishes no tarball
 -- or signature (Arch Linux builds the git tag).
 local sha512 =
-	"e853b7a08d1d1001a45e8d8f7179be7b02d803959d598bd9d097f096b33fd2a380bcecc8c9c1c446941b9df41018271b45d7995f79f8d360e15feb0c32d43f39"
+	"b8543d2255eabd5496016150eb661ac01142012a09b2599b4fa26ac9ff692a19f669bd73ecc687bc3accc28a0753204642adb64ba17e6276aab6cd4496b5533f"
 
 -- As Arch Linux: shared libraries (no static ones), the command-line tools,
 -- built against @core/spirv-headers of the same SDK release, without
@@ -21,7 +21,7 @@ metadata({
 	name = "spirv-tools",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "API and commands for processing SPIR-V modules",
 	website = "https://www.khronos.org/spirv/",

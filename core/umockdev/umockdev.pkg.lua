@@ -1,12 +1,13 @@
-local version = ZOI.VERSION or "0.20.0"
+local version = ZOI.VERSION or "0.21.0"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball (a GitHub release asset); the hash matches
--- Alpine Linux's APKBUILD (sha512). Upstream publishes no signature.
+-- Gentoo's Manifest, Alpine Linux's APKBUILD and Fedora's sources file
+-- (sha512). Upstream publishes no signature.
 local sha512 =
-	"9ec485e6d631e53630287d645274c1cbc09b578e3d42569ff421f1f03747f1a947f1e62b5a58a0ba863b82fbd9bdb58fdbb2b102adf79d6d399ff7fc8e2c23cb"
+	"95567c6d1d64d55ebc6937f6b28745e90dc8edea55ac7678ca3d0f27d690f6a21afd71d7c9225015a93c289b2f1f033e977c8f97acb0cd8b234cb9138a9ebb3c"
 
 -- Records and mocks hardware devices (sysfs, uevents, ioctls, USB and
 -- evdev) for bug reports and the test suites of libgudev, upower,
@@ -21,7 +22,7 @@ metadata({
 	name = "umockdev",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Record and mock hardware devices for bug reports and regression tests",
 	website = "https://github.com/martinpitt/umockdev",
