@@ -1,29 +1,29 @@
-local version = ZOI.VERSION or "26.09.0"
+local version = ZOI.VERSION or "26.12.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball; the hash matches Gentoo's Manifest (sha512),
--- and the release is also checked against its signature, made with the
--- key Arch Linux lists. Arch Linux builds 26.12.0 from git, with no
--- published tarball hash; 26.09.0 is the latest release with one.
+-- Upstream's release tarball, checked against its signature, made with the
+-- key Arch Linux lists (Arch Linux builds the git tag).
 local sha512 =
-	"c5207d7b97cfe72153b94a7b3a2634a188fcef1fc4a192a0b15b798d2c385e3dae27e10c5da36f226740baa9cf334062beb05c7d2c18de26f4d1f8a1e989e642"
+	"853393fe23daec3edeae582e519dae998d6d2be43fbe2dc4d62546e0839069a3241cc3fda77e19557ee441b572ac6fdf78df919d74fddb5318477995590cab23"
 -- Albert Astals Cid (listed by Arch Linux).
 local signing_keys = {
 	"CA262C6C83DE4D2FB28A332A3A6A4DB839EAA6D7",
 }
--- upstream's test documents, at the commit Gentoo pairs with 26.09.0
--- (GitLab's archive; the hash matches Gentoo's Manifest, sha512).
+-- upstream's test documents (GitLab's archive; the hash matches Gentoo's
+-- Manifest, sha512), and the one added since, up to the commit Arch Linux
+-- pairs with the release.
 local test_commit = "48b6219b84fc0a708040cb279d51095cc4e1c603"
 local test_sha512 =
 	"cffca02e949829a82533b0d9241de01d016f3f2b29d00b5582cdd1dabd2d97aadf78d9a23fcd083d59a49e3c482efad02af1ed592a93231477b74299af86cfa4"
+local new_test_commit = "0ef006dca68d2206387eca1d36ae06733812e387"
 
 -- As Arch Linux builds its poppler pkgbase (CMake, the unstable API
 -- headers, Splash (with Boost's headers) and cairo output, the C++ and
 -- GLib frontends, libcurl, NSS and GPGME signatures, Little CMS, OpenJPEG,
--- libjpeg, libpng, libtiff and HarfBuzz, the pdf* utilities and the GLib
--- API reference with gtk-doc), split as Arch Linux splits it:
+-- Brotli, libjpeg, libpng, libtiff and HarfBuzz, the pdf* utilities and the
+-- GLib API reference with gtk-doc), split as Arch Linux splits it:
 --   main: libpoppler, libpoppler-cpp and the pdf* utilities
 --   glib: libpoppler-glib and its typelib (Arch's poppler-glib)
 --   qt5:  libpoppler-qt5 with its headers, .so link and pkg-config file
@@ -42,7 +42,7 @@ metadata({
 	name = "poppler",
 	repo = "main",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "PDF rendering library based on xpdf 3.0",
 	website = "https://poppler.freedesktop.org/",
@@ -136,6 +136,13 @@ metadata({
 			},
 			sha512 = test_sha512,
 		},
+		{
+			url = "https://gitlab.freedesktop.org/poppler/test/-/raw/"
+				.. new_test_commit
+				.. "/unittestcases/richmedia_instance_asset.pdf",
+			name = "richmedia_instance_asset.pdf",
+			sha512 = "80ab19ea879be20c71adcf9a49b43dfdc9cb5739ed42216adeb9e92d711c505a6eecf1733061742831fcba99eacf86ba49ca6175ec9fecb8aa30dfafacc9e097",
+		},
 	},
 })
 
@@ -144,6 +151,7 @@ dependencies({
 		types = {
 			source = {
 				required = {
+					"zoi:@core/brotli",
 					"zoi:@core/cmake",
 					"zoi:@core/curl",
 					"zoi:@core/fontconfig",
@@ -188,6 +196,7 @@ dependencies({
 		sub_packages = {
 			main = {
 				required = {
+					"zoi:@core/brotli",
 					"zoi:@core/curl",
 					"zoi:@core/fontconfig",
 					"zoi:@core/freetype2",
@@ -309,12 +318,16 @@ function build()
 			"-DENABLE_QT6=ON",
 			"-DENABLE_GPGME=ON",
 			"-DENABLE_BOOST=ON",
+			"-DENABLE_BROTLI=ON",
 			"-DBUILD_GTK_TESTS=ON",
 			"-DINSTALL_GLIB_DEMO=OFF",
 			"-DBUILD_CPP_TESTS=ON",
 		})
 		-- The test documents, by absolute path.
-		sh.run([[cmake -S "$SRC" -B build -DTESTDATADIR="$PWD/$TESTDATA"]], { SRC = src, TESTDATA = testdata })
+		sh.run([[
+			cp richmedia_instance_asset.pdf "$TESTDATA/unittestcases/"
+			cmake -S "$SRC" -B build -DTESTDATADIR="$PWD/$TESTDATA"
+		]], { SRC = src, TESTDATA = testdata })
 		cmake.build("build")
 	end)
 end
@@ -361,6 +374,7 @@ function test(args)
 			ls "$ROOT"/usr/lib/libpoppler.so.* >/dev/null
 			readelf -d "$ROOT"/usr/lib/libpoppler.so.[0-9]* | grep -q 'libgpgmepp'
 			readelf -d "$ROOT"/usr/lib/libpoppler.so.[0-9]* | grep -q 'libnss3'
+			readelf -d "$ROOT"/usr/lib/libpoppler.so.[0-9]* | grep -q 'libbrotlidec'
 			pdf="$(ls "$TESTDATA"/unittestcases/*.pdf | head -1)"
 			"$ROOT/usr/bin/pdfinfo" "$pdf" | grep -q '^Pages:'
 			"$ROOT/usr/bin/pdftoppm" -png -r 36 -f 1 -l 1 "$pdf" poppler-test

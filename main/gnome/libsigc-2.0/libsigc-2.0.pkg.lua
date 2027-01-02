@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "2.12.1"
+local version = ZOI.VERSION or "2.12.2"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GNOME's release tarball; the hash is GNOME's own checksum file
--- (libsigc++-2.12.1.sha256sum on download.gnome.org). It is not signed
--- (Arch Linux builds the git tag).
-local sha256 = "a9dbee323351d109b7aee074a9cb89ca3e7bcf8ad8edef1851f4cf359bd50843"
-local series = version:match("^(%d+%.%d+)")
+-- Upstream's release tarball (GitHub release asset); the hash is the sha256
+-- digest GitHub publishes for that asset in the release's metadata. It is
+-- not signed (Arch Linux builds the git tag).
+local sha256 = "7d4cdf1e4332ebfee8085ad960075045e7763cb291b3ccf4744d7cbf08a22b75"
 
 -- libsigc++ 2, the typesafe signal and callback framework of the C++
 -- bindings of the GTK 3 generation (glibmm-2.4, gtkmm-3.0, used by
@@ -73,10 +72,12 @@ metadata({
 	tags = { "c++", "library", "callbacks", "signals" },
 	sources = {
 		{
-			url = {
-				"https://download.gnome.org/sources/libsigc++/" .. series .. "/libsigc++-" .. version .. ".tar.xz",
-				"https://ftp.gnome.org/pub/GNOME/sources/libsigc++/" .. series .. "/libsigc++-" .. version .. ".tar.xz",
-			},
+			url = "https://github.com/libsigcplusplus/libsigcplusplus/releases/download/"
+				.. version
+				.. "/libsigc%2B%2B-"
+				.. version
+				.. ".tar.xz",
+			name = "libsigc++-" .. version .. ".tar.xz",
 			sha256 = sha256,
 		},
 	},
