@@ -21,7 +21,7 @@ metadata({
 	name = "blender",
 	repo = "main",
 	version = version,
-	revision = "1",
+	revision = "2",
 	debug = { sub_package = true },
 	-- As Arch Linux: no LTO, no checks in the C++ library's containers (they
 	-- slow down every render), and format warnings stay warnings.
@@ -242,6 +242,8 @@ local series = version:match("^%d+%.%d+")
 function prepare()
 	-- As Arch Linux: install() has no such option, and CMake 4.5 says so.
 	sh.run([[sed -i '/^ *DEPENDS blender$/d' "$SRC/source/creator/CMakeLists.txt"]], { SRC = src })
+	-- OpenVDB 14 has no delayed loading, which Blender turns off here.
+	sh.run([[sed -i 's/file\.open(delay_load);/file.open();/' "$SRC/source/blender/blenkernel/intern/volume_grid_file_cache.cc"]], { SRC = src })
 end
 
 function build()
