@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "2026.1213.22759"
+local version = ZOI.VERSION or "2026.1230.214704"
 local sh = REQUIRE("sh")
 -- Version: the stable desktop release upstream's own Linux packages ship
 -- (shell.latest_version in pkgs.fluxer.com/desktop/stable/linux/x64/
@@ -8,12 +8,12 @@ local sh = REQUIRE("sh")
 --
 -- Upstream publishes no source tarball or signature, and nobody publishes
 -- a hash of GitHub's archive of the tag (Flathub's app.fluxer.Fluxer pins
--- the tag's commit, c486c52f73b3b124da8f0fb2225cfbbf8554ab2d, Terra builds
--- online, the AUR has only -bin and -git packages).
--- The hash is of our own downloads, on 2026-12-26: two, 20 minutes apart,
--- were the same; the commit in the tar's header is the tag's and the one
--- Flathub pins, and the archive's files equal a clone of that commit.
-local sha512 = "d43aa92f13f378658f46184ab22170de862449362dd6e2b62ac305749f59aa679a22ae74a8d1272664a9a7fe15db10cd2269e2566fe729bfa7b1403b7e4ee352"
+-- a commit itself, Terra builds online, the AUR has only -bin and -git
+-- packages).
+-- The hash is of our own download: the commit in the tar's header is the
+-- tag's (a100389991409fdb991864f562d04ef0640094dc), and the archive's files
+-- equal a clone of that commit.
+local sha512 = "f17bf4f9793c820decd447cbcdba510b20d7c997c8c65d0df42c1eb163a7a818ddb24cacec5194149bedc283f15a7f4763db687d626af569ea7aaed9a16304e7"
 
 -- A source build in the extra tier with prebuilt components (Zoidberg
 -- guidelines, 3.4), following upstream's guide for distributions
@@ -24,7 +24,9 @@ local sha512 = "d43aa92f13f378658f46184ab22170de862449362dd6e2b62ac305749f59aa67
 -- (each checked against its integrity hash by `pnpm install
 -- --frozen-lockfile`) and the crates its Cargo.lock pins (`cargo fetch
 -- --locked`, crates.io checksums). It stays in extra because Electron is
--- upstream's binary: Zoidberg does not build Chromium.
+-- upstream's binary: Zoidberg does not build Chromium. Upstream's stable
+-- channel leaves out its new voice module (fluxer_voice/desktop, with an
+-- FFmpeg of its own), so it is not built here either.
 --
 -- Rust's standard library for wasm32-unknown-unknown, linked into the
 -- three .wasm files, is built here from @core/rust:src: @core/rust has only
@@ -33,7 +35,7 @@ local sha512 = "d43aa92f13f378658f46184ab22170de862449362dd6e2b62ac305749f59aa67
 --
 -- These come prebuilt:
 --
--- * Electron 44.10.0, the release fluxer_desktop/package.json pins, pinned
+-- * Electron 44.13.3, the release fluxer_desktop/package.json pins, pinned
 --   by the sha256 Electron's SHASUMS256.txt lists for it and given to
 --   electron-builder as electronDist (FLUXER_ALLOW_STOCK_ELECTRON=1: stock
 --   Electron, without the VA-API fix upstream's own packages carry), with
@@ -51,10 +53,10 @@ local sha512 = "d43aa92f13f378658f46184ab22170de862449362dd6e2b62ac305749f59aa67
 --   its SWC plugins, esbuild, Tailwind's oxide, Lightning CSS).
 local pnpm_version = "11.27.0"
 local pnpm_sha512 = "ad12821463bb143295f1fa3ecde77a6b9b97a7990386da800ff57bffc3964dc64b7b1c7559d5dbe5c337aea659ed9c8937d4370bd198ca2009bc6fa0249808e7"
-local electron_version = "44.10.0"
+local electron_version = "44.13.3"
 local electron_sha256 = {
-	x64 = "62df9375ef035f2835a18cd7f9bff1959a185da22f2ecba1daa37cd9caee1dc5",
-	arm64 = "558ae899d98b70236325d81da44bb6b2c988dd9a7bd16be17cea25f06e56cc14",
+	x64 = "a0d99f3d753967b721265ecdd6d53ce57877604add9e63e345559a22e5d28bf2",
+	arm64 = "a9c55e445ee628367439ce7e958d8ad391207d4fa81f7ba631c0eedded9e147e",
 }
 -- Upstream's (electron-builder's) architecture names.
 local farch = ({ amd64 = "x64", arm64 = "arm64" })[SYSTEM.ARCH] or "x64"
@@ -79,7 +81,7 @@ metadata({
 	name = "fluxer",
 	repo = "extra",
 	version = version,
-	revision = "2",
+	revision = "1",
 	-- Electron's binaries stay as upstream ships them.
 	debug = { strip = false },
 	description = "Free and open source instant messaging and VoIP app for friends, groups and communities",

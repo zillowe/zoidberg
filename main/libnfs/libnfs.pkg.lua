@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "7.0.2"
+local version = ZOI.VERSION or "8.1.0"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the libnfs-7.0.2 tag, as Arch Linux downloads it.
--- Upstream signs nothing; the hash is the one in Arch Linux's PKGBUILD
--- (sha512sums), the same as Fedora's sources file.
+-- GitHub's archive of the release tag, pinned by hash. Upstream signs
+-- nothing.
 local sha512 =
-	"722d7a65090153a9892749fc7b9513d86a75534f7ea49ad4ce18c3360c3740b0c7255e4510fd956215eb25f807fbdc668c1af0262a4cc87de678561198448f8b"
+	"29a07c5fbba638738eb9b5443f4d1be0c424b8a5bf6982c40fb791123cbefdd930fff0b04d5debb21151991168f3ebaebab6e7f03bc1c64013e62040bb6a55f4"
 
 -- Client library for NFS shares (gvfs-nfs, KDE's kio-extras), as Arch Linux
 -- builds it: TLS (GnuTLS) and Kerberos (krb5) support, multithreading, the
@@ -108,7 +107,13 @@ local dev_files = { "usr/include", "usr/lib/libnfs.so", "usr/lib/pkgconfig", "us
 
 function build()
 	once.run("built", function()
-		cmake.configure(src, "build", { "-DENABLE_DOCUMENTATION=ON", "-DENABLE_UTILS=ON", "-DENABLE_MULTITHREADING=ON" })
+		cmake.configure(src, "build", {
+			"-DENABLE_DOCUMENTATION=ON",
+			"-DENABLE_MULTITHREADING=ON",
+			-- NFS over RDMA would add rdma-core to everything that reads NFS.
+			"-DENABLE_RDMA=OFF",
+			"-DENABLE_UTILS=ON",
+		})
 		cmake.build("build")
 	end)
 end
@@ -131,7 +136,7 @@ function test(args)
 	local checks = {
 		main = [[
 			export LD_LIBRARY_PATH="$ROOT/usr/lib"
-			ls "$ROOT"/usr/lib/libnfs.so.* >/dev/null
+			test -e "$ROOT/usr/lib/libnfs.so.18"
 			readelf -d "$ROOT"/usr/lib/libnfs.so.*.* | grep -q 'libgnutls'
 			"$ROOT/usr/bin/nfs-ls" 2>&1 | grep -qi 'usage'
 			ls "$ROOT"/usr/share/man/man1/nfs-ls.1* >/dev/null

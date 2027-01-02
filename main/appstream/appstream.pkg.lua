@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.2.3"
+local version = ZOI.VERSION or "1.2.4"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
@@ -8,7 +8,7 @@ local sh = REQUIRE("sh")
 -- checked against its signature with the key Arch Linux lists for the git
 -- tag it builds.
 local sha512 =
-	"8c2ac4ec88cc2b998f73975f910237ad1c2c59c41809e0c09d4a5c91be250343ac982850c4220a6e444b79d1499ac815b8d9fbb7c85852a2c44d87c1744f8d96"
+	"21d9a1e50b8c0d7cb1d60ea027eb83789f0b7c8554045ab9cdea00f5d854c4fc946f8784fc83081ad88dd18e5a26455d3e05410dbfe6495cd9d23c05f2d04868"
 -- Matthias Klumpp, who signs AppStream releases (listed by Arch Linux).
 local signing_keys = { "D33A3F0CA16B0ACC51A60738494C8A5FBF4DECEB" }
 
@@ -40,7 +40,7 @@ metadata({
 	name = "appstream",
 	repo = "main",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Provides a standard for creating app stores across distributions",
 	website = "https://www.freedesktop.org/wiki/Distributions/AppStream/",

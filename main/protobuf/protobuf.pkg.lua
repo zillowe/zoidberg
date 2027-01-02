@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "37.0"
+local version = ZOI.VERSION or "37.1"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- Upstream's release tarball (GitHub release asset of v37.0); the hash is
--- the sha256 digest GitHub publishes for that asset in the release's
--- metadata (no distribution lists 37.0 from a tarball: Arch Linux builds
--- the git tag). Upstream does not sign it.
-local sha256 = "d754516f16e6b7ebe8a7bb7584e58660732cfff9e26a06d559153d72ed52467d"
+-- Upstream's release tarball (GitHub release asset); the hash is the sha256
+-- digest GitHub publishes for that asset in the release's metadata (Arch
+-- Linux builds the git tag). Upstream does not sign it.
+local sha256 = "860ce50b453364b758cec7edd13d9adbb999e00eca5a535bc5bbe5c0d2e7cb61"
 
 -- Protocol Buffers for C++: libprotobuf, libprotobuf-lite, libprotoc and
 -- the protoc compiler (libphonenumber for evolution-data-server, protobuf-c

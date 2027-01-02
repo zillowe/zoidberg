@@ -1,13 +1,13 @@
-local version = ZOI.VERSION or "0.2.46"
+local version = ZOI.VERSION or "0.2.47"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the tag; the hash matches Fedora's sources file
--- (SHA512). Arch Linux builds the git tag (its signature check is
--- commented out); no detached signature is published for 0.2.46.
+-- GitHub's archive of the tag, pinned by hash. Arch Linux builds the git
+-- tag (its signature check is commented out); upstream publishes no
+-- detached signature.
 local sha512 =
-	"61d87331690730ebdd494d27cc7315b0386e97d4dc92cef4e90286b0eccca2ee452632baf37221ef47835d1ca56b883abd7315fb5c7cdf78fb9f04bb03b5e3ff"
+	"3375ccf04b95ae06a832fbfc90635189b5f28b6dd933a7a0d715b0cdd98aafd84c832d9a3a84b1f10892b95a0f5113c654a5f122746ce02a5f0a5ab0f1fea9ec"
 
 -- ZVBI, the VBI capture and decoding library (teletext, closed captions),
 -- as Arch Linux builds it: autogen.sh, programs in /usr/bin, PNG export

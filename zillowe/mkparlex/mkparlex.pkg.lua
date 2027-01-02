@@ -1,8 +1,8 @@
 -- mkparlex is versioned with the Parlex images it builds: each release is
 -- the vYYYY.MM.DD tag of the images repository, so the package carries the
 -- profiles that built that release's images.
-local version = ZOI.VERSION or "2026.12.18"
-local sha512 = "af5f94dd606a2f4e9e2e0e7b07b5337d3b4004620bc361ae387921c991f19db9b684c78e20c886b060a524e96187dd260f95a7ebb7af5044f340497849e4e444"
+local version = ZOI.VERSION or "2026.12.28"
+local sha512 = "def3b50c66698921cdc6cfab9bc4a35e10dcda7947feaeb8c04f348e466468627cb40cd027b6b584b31ebc2eebc8088eb5deff26862f899317f9ffd9b8a09704"
 local archive = "https://gitlab.com/zillowe/zillowex/parlex/linux/images/-/archive/v"
 	.. version
 	.. "/images-v"
@@ -13,7 +13,7 @@ metadata({
 	name = "mkparlex",
 	repo = "zillowe",
 	version = version,
-	revision = "2",
+	revision = "1",
 	description = "Builds, tests and serves Parlex Linux images (the live ISO, VM, cloud, WSL and container images) from Zoidberg packages",
 	website = "https://gitlab.com/zillowe/zillowex/parlex/linux/images",
 	git = "https://gitlab.com/zillowe/zillowex/parlex/linux/images.git",
@@ -52,8 +52,9 @@ dependencies({
 		},
 	},
 	runtime = {
-		-- The image's own tools (dracut, mksquashfs, grub-mkrescue) come
-		-- from Zoidberg packages installed into the image, not from here.
+		-- The image's own tools (dracut) and those that write the ISO
+		-- (mksquashfs, grub-mkrescue) come from Zoidberg packages installed
+		-- into roots of their own, not from here.
 		required = {
 			"zoi:@core/bash",
 			"zoi:@core/bubblewrap",
@@ -78,6 +79,9 @@ dependencies({
 			"zoi:@core/ipxe: for mkparlex serve",
 			"zoi:@core/qemu: for mkparlex vm, test and run",
 			"zoi:@core/edk2-ovmf: UEFI firmware for mkparlex vm, test and run",
+			"zoi:@core/swtpm: the TPM2 of mkparlex's uefi-secure firmware",
+			"zoi:@core/openssl: for mkparlex iso --secure-boot-key",
+			"zoi:@core/sbsigntools: sbsign, for mkparlex iso --secure-boot-key without systemd-sbsign",
 		},
 	},
 })
@@ -109,8 +113,8 @@ function test()
 	cmd(
 		[[
 		test "$("$ROOT/usr/bin/mkparlex" --version)" = "mkparlex $VER"
-		test -f "$ROOT/usr/share/mkparlex/profiles/live/system.lua"
-		test -f "$ROOT/usr/share/mkparlex/profiles/live/grub.cfg"
+		test -f "$ROOT/usr/share/mkparlex/profiles/minimal/system.lua"
+		test -f "$ROOT/usr/share/mkparlex/profiles/minimal/grub.cfg"
 		test -f "$ROOT/usr/share/mkparlex/profiles/container/system.lua"
 	]],
 		opts

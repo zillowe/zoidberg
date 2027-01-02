@@ -1,12 +1,12 @@
-local version = ZOI.VERSION or "1.20.1"
+local version = ZOI.VERSION or "1.23.0"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball, hashed from a download (Arch Linux builds
--- GitHub's archive of the tag; Gentoo had not reached 1.20.1).
+-- GitHub's archive of the tag).
 local sha512 =
-	"4fdc9ae518ff24e5ada008e11e844a2f332074b3a20a0c644fa1b534686325cb56c387d8ea0d3e023c4fab49294af0e3f49cae8d5d6427de3a8a1f39944ca2b1"
+	"b70f4006518edf8d1acee27b02c98b2f9c9b781f26bdc79944dc7378ca69c30aeaebaa60b78fa7af27fae88e2aa277bfc3e83460a6a577d609deff3b8b14036d"
 
 -- Unified Communication X: as Rocky Linux's ucx and ucx-devel, with Arch
 -- Linux's transports (verbs, RC, UD, DC, mlx5) and multithreading, through

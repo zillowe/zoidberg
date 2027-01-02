@@ -1,11 +1,11 @@
-local version = ZOI.VERSION or "3.4.9"
+local version = ZOI.VERSION or "3.4.12"
 local cmake = REQUIRE("cmake")
 local sh = REQUIRE("sh")
--- The release tarball from upstream's archive. The hash is upstream's
--- published sha512sums.txt for 3.4.9, whose signature by the key below was
--- checked. (Alpine Linux builds GitHub's archive of the tag instead.)
+-- The release tarball from upstream's archive. The hash matches Gentoo's
+-- Manifest and Fedora's sources file (sha512). (Alpine Linux builds
+-- GitHub's archive of the tag instead.)
 local sha512 =
-	"92377a63e98db723b7160525e0c4f4af72c781cae7306e0ff91a915c8e7fd92a161f4fce87476fb1af4fda29997c666d0867650ce18fe5273a25b7f1872166e4"
+	"5d34f1c9aaece46d344b6f02a9aedf1fe22e5d1d4205d5071ff32caa904cf0d3c7b0465450cf7c33bca93122979821a5a8ed7b4ee0bb6fb0eb04ae0c3c08aaa1"
 -- MariaDB's release signing key, as Arch Linux's validpgpkeys (mariadb).
 local signing_key = "177F4010FE56CA3336300305F1656F24C74CD1D8"
 

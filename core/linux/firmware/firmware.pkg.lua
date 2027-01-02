@@ -1,6 +1,6 @@
-local version = ZOI.VERSION or "20261124"
+local version = ZOI.VERSION or "20261224"
 local sh = REQUIRE("sh")
-local sha512 = "27afc319dc1b6fd27d7c86dfc234fe1ce453c327a6676200f68aafbe56cd859c4fdf09570e8e509d849b8de2a47ea592b34d162d77b00a82c4f3682a925b68e5"
+local sha512 = "b27c3b8f1e20e782273756cb1b102aa350497095863217470c77ceb800e752ec80c2c8857793c48cd47e85f972a93b599f900deef45b6b15f3a17daeef8679e3"
 -- Release signing key (Josh Boyer), from kernel.org's pgpkeys repository
 -- (keys/A31B6BD72486CFD6.asc), listed in Arch Linux's validpgpkeys.
 local signing_key = "4CDE8575E547BF835FE15807A31B6BD72486CFD6"
@@ -9,7 +9,7 @@ metadata({
 	name = "firmware",
 	repo = "core/linux",
 	version = version,
-	revision = "3",
+	revision = "1",
 	-- Firmware blobs can be ELF files for other processors (DSPs, Wi-Fi and
 	-- GPU microcontrollers) and must reach the device byte-for-byte.
 	debug = { strip = "none" },
@@ -207,7 +207,7 @@ end
 -- belongs to `other`.
 local split = {
 	amd_ucode = "amd-ucode",
-	amd = "amd amdnpu amdtee",
+	amd = "amd amd_sev_* amdnpu amdtee",
 	amdgpu = "amdgpu",
 	atheros = "ar[0-9]* ath* carl9170* htc_* qca wil6210*",
 	broadcom = "bnx2* brcm cypress tigon",

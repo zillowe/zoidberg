@@ -1,9 +1,16 @@
-local version = ZOI.VERSION or "1.12.1"
+local version = ZOI.VERSION or "1.13.1"
 -- The hash matches Gentoo's Manifest and Alpine Linux's APKBUILD.
-local sha512 = "64c75f9e4165e35059d560c8bb1e13f61893e391396974bf7b8b229491cd712f81e69d8ccabc55e2b49b1268d957ac8d365c258fce3e2c65c7634d140612da02"
--- Release signing key (Jussi Pakkanen), meson's lead developer; listed as a
--- valid key by Arch Linux.
-local signing_key = "19E2D6D9B46D8DAA6288F877C24E631BABB1FE70"
+local sha512 = "772858da8538ddde12350f086a01085c274b564134ae52e3c5a106fcc4aa1f17527266f92153580b20c81621313ab3c4da0c9aa97c5a32aeb10a94e0558cc711"
+-- (Fedora builds GitHub's archive of the tag, a different file with the same
+-- code.)
+-- Meson's release managers, from upstream's docs/markdown/Releasing.md, both
+-- listed as valid keys by Arch Linux: Jussi Pakkanen, who makes most
+-- releases, and Eli Schwartz, who signs with the subkey
+-- 60411304C09D36628340EEFFCEB167EFB5722BD6.
+local signing_keys = {
+	"19E2D6D9B46D8DAA6288F877C24E631BABB1FE70",
+	"BD27B07A5EF45C2ADAF70E0484818A6819AF4A9B",
+}
 
 metadata({
 	name = "meson",
@@ -41,7 +48,7 @@ metadata({
 			url = "https://github.com/mesonbuild/meson/releases/download/" .. version .. "/meson-" .. version .. ".tar.gz",
 			sha512 = sha512,
 			sig = ".asc",
-			keys = { signing_key },
+			keys = signing_keys,
 		},
 	},
 })

@@ -1,13 +1,12 @@
-local version = ZOI.VERSION or "4.9.8"
+local version = ZOI.VERSION or "4.9.10"
 local files = REQUIRE("files")
 local meson = REQUIRE("meson")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
 -- GitLab's archive of the release tag (upstream publishes no tarball of its
--- own), as Arch Linux and Alpine Linux build it; the hash matches both
--- (sha512).
+-- own), as Arch Linux builds it, pinned by hash.
 local sha512 =
-	"f722c89cefa08be34884bce0339f1016c3ee5d7ae49e1a14a3510441bd8515e02b3d906d6c0703a8103bd619a75132d025153c1a6ecb88cc1591ba51e334a1aa"
+	"485a132d3f0399d59fff5f0a17788f01def6e7da5f979d7c595bdc6f7e5a43b35205249a9de6bcc075f66caf637eba8d35e7c3d4720d9d33b33a6ecff3d8c0bb"
 
 -- The user-mode TCP/IP stack behind QEMU's user networking (-nic user) and
 -- slirp4netns, as Arch Linux builds it, split into main and dev.
