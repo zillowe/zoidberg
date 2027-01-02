@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "5.4.1"
+local version = ZOI.VERSION or "5.6.1"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- GitHub's archive of the tag; the hash matches Arch Linux's PKGBUILD
 -- (sha256; no distribution publishes a sha512 for 5.4.1). Upstream signs
 -- nothing.
-local sha256 = "69441a278d01f834d3af21b6298ed7943afebfd04053b3830d584b2c4149f646"
+local sha256 = "376812f4f80689f085514720f69196fb22a8db839eb64e77c6b8f1e5bd63e742"
 
 -- simdjson, the SIMD JSON parser, as Arch Linux builds it: the shared
 -- library, its headers and CMake package, and upstream's test suite

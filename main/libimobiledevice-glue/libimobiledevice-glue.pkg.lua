@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "1.3.2"
+local version = ZOI.VERSION or "1.4.0"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -6,7 +6,7 @@ local sh = REQUIRE("sh")
 -- Upstream's release tarball (GitHub release); the hash matches Alpine Linux's APKBUILD and Fedora's sources file
 -- (sha512). Upstream signs nothing (Arch Linux builds the git tag).
 local sha512 =
-	"d12b853dedec39a28c34c19dc1a2d26e81d9aba0e64d9c7ed03aa921feee5613598a30e9c51bd79d9ec840399a97091525fc5e4c5ac4b20d68ea8c96a35fc7d1"
+	"5a56e20501fabf4f4233d76a62b977059f7aacfe28910c3685f3d19ca54c5412e1c5ef1d92339f332a58d4157bbfe97934eb768c43447267a53040dc371bbcb3"
 
 -- Common code (sockets, threads, utilities) shared by the libimobiledevice
 -- libraries and tools, as Arch Linux builds it. Split into:

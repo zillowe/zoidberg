@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "2.3.0"
+local version = ZOI.VERSION or "2.3.1"
 local cmake = REQUIRE("cmake")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
@@ -11,7 +11,7 @@ local sh = REQUIRE("sh")
 -- carry it): Sequoia's policy accepts no signing key of it
 -- today, so the hash is pinned without the signature check. Later releases
 -- are signed with his newer key, 1EB764767FF749BD1D148339CC6BAD6449CA67C2.
-local sha256 = "dba60c5872e6b3197b4e3427ca952e9af7d0717ff6503ac52c2a7562ff62bc34"
+local sha256 = "93d286626c75a6c4be76e8f2599a53d0bd3092efb8fa15a561e2edaa9f381e3a"
 -- The license texts upstream ships in LICENSES/.
 local licenses = {
 	"BSD-3-Clause",
@@ -42,7 +42,7 @@ metadata({
 	name = "ktextaddons",
 	repo = "main/kde",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Various text handling addons",
 	website = "https://invent.kde.org/libraries/ktextaddons",

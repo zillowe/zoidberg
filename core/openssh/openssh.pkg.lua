@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "10.6p2"
-local sha512 = "70696ed12bd1be04f67440415528f1ced1ef68c8ee7836e587395618d0992f3fd20c9498c44d46ad9f5806b9a73ce256fd6a2807f9c5c02e6496cf06816c749e"
+local version = ZOI.VERSION or "10.7p2"
+local sha512 = "3eed63031736c1dd9d6569d2fabf1731239bce469d533eb5c8e0836a0e07242afb3cae52b4975762ce7a7321163a10d2be1b9de75d3beef6e84b811e83ff5b47"
 -- Release signing key (Damien Miller), matches Arch's validpgpkeys.
 local signing_key = "7168B983815A5EEF59A4ADFD2A3F414E736060BA"
 
@@ -7,7 +7,7 @@ metadata({
 	name = "openssh",
 	repo = "core",
 	version = version,
-	revision = "5",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "SSH protocol implementation for remote login, command execution and file transfer",
 	website = "https://www.openssh.com/portable.html",
@@ -148,7 +148,8 @@ function build()
 	-- Options as Arch Linux: PAM, Kerberos 5/GSSAPI, libedit for sftp and
 	-- built-in FIDO/U2F security-key support (libfido2). Rocky Linux's
 	-- patch set (GSSAPI key exchange, FIPS mode, backports to 9.9) is not
-	-- taken: 10.6p2 is current upstream.
+	-- taken. LDNS (DNSSEC for SSHFP records) stays off: upstream calls it
+	-- experimental and unsafe to rely on.
 	cmd(
 		[[
 		cd "openssh-$VER"
@@ -254,7 +255,7 @@ function test()
 		if [ "$(id -u)" != 0 ] || [ -d /usr/share/empty.sshd ]; then
 			"$B/sshd" -t "$@"
 			"$B/sshd" -T "$@" > "$w/effective"
-			# (OpenSSH 10.6 writes the options' names as the manual does.)
+			# (OpenSSH writes the options' names as the manual does.)
 			grep -qix 'usepam yes' "$w/effective"
 			grep -qix 'kbdinteractiveauthentication no' "$w/effective"
 			grep -qix 'printmotd no' "$w/effective"

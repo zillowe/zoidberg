@@ -1,13 +1,13 @@
-local version = ZOI.VERSION or "0.60.10"
+local version = ZOI.VERSION or "0.60.11"
 local autotools = REQUIRE("autotools")
 local files = REQUIRE("files")
 local once = REQUIRE("once")
 local sh = REQUIRE("sh")
--- GitHub's archive of the release tag, pinned by Fedora's sources file
--- (sha512). Arch Linux builds the same tag from git; upstream publishes
+-- GitHub's archive of the release tag, hashed from a download: no
+-- distribution publishes a hash of it. Arch Linux builds the same tag from git; upstream publishes
 -- no signature.
 local sha512 =
-	"b422e9ad00d647602fa122a650264e77cefc25106a99cf4e101f117f9ee72c4256728faa9fa7d81f1ad9fd2461d147b9e771827b6121562e274812a13d5988b1"
+	"71451f56e4a865ade7d5d292265779c6e04001162f7f51e789c1018842a887369e267c453781820388dbd414faa958772ed772e228913c13b9e60fad99ef3d7a"
 
 -- The cutting plane generators of COIN-OR's branch-and-cut (Cbc), as
 -- Arch Linux builds it: libtool linking --as-needed, upstream's tests
