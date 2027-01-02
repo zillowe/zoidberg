@@ -1,4 +1,4 @@
-local version = ZOI.VERSION or "3.12.1"
+local version = ZOI.VERSION or "3.12.2"
 local autotools = REQUIRE("autotools")
 local once = REQUIRE("once")
 local python = REQUIRE("python")
@@ -25,7 +25,7 @@ metadata({
 	name = "policycoreutils",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Programs to manage SELinux on a system",
 	website = "https://github.com/SELinuxProject/selinux/wiki",
@@ -61,25 +61,25 @@ metadata({
 	sources = {
 		{
 			url = base .. "policycoreutils-" .. version .. ".tar.gz",
-			sha512 = "a38718f3a3400c613e9f04a002a05c2134c506d2c7e03b8d0c50853bb5c3120755543ba8cfaa4aa6a7eda4668992b4e6a94d74ccecdea0cb89988f9c58aeb3ab",
+			sha512 = "93c1b5f3f5cab481547c89d8b595e1148d4300942342d28f6432d38dc5ba333a9c45c48058f73b3ae38855e73590f388f7c88dc0ef5fd9771bdf4d4a2c8218ea",
 			sig = ".asc",
 			keys = { signing_key },
 		},
 		{
 			url = base .. "semodule-utils-" .. version .. ".tar.gz",
-			sha512 = "5f46f6cafc6831a3c47e9769da5b7a5ddc11f80dd0d85e44364779a1c7b93beace2ca21f34c561119713d3d6f18f3962aa8119044261f334311166376d9630f6",
+			sha512 = "cccaf6f6349ad1c49135ad7aea960016417601a39b335cae4eeb54a8d9b3e793327adb3b12018ee9023c6cfa41fbccce97f2be87d3eda71aafe370db79b4d9d3",
 			sig = ".asc",
 			keys = { signing_key },
 		},
 		{
 			url = base .. "selinux-python-" .. version .. ".tar.gz",
-			sha512 = "0d4fad656a3ba521a100f46c88d25c83a64812fc3b6c5d206163cdc2b62fb120f754392014616991ef17879af153959eaa6d7e23aa3e11d001625b08dde1c360",
+			sha512 = "67504e072897f17eb8b30a6be1de1afe7d524d6d33acd61e3c7c9b5764ebfc5dc8cb47f9342c3f7eeafa060b90f8a0eaea4c85acf55968e52cc46530dbb15a92",
 			sig = ".asc",
 			keys = { signing_key },
 		},
 		{
 			url = base .. "restorecond-" .. version .. ".tar.gz",
-			sha512 = "3f19fce64d45a856f15d8bc511c209c2278a5fab3e53281f9adc7bcfc243bd2bfc6143a86b710c70dc8b7836ab033311cfe867236acec2467a7cc630ec3522ea",
+			sha512 = "31a4e7712b23c6298cd086b915e5d54d2191321c12f78e70b2ab92a295b0b6a804781f12eb21ffc4e599cfa91811df1c9e4ec84668e53e300392da28f6e60965",
 			sig = ".asc",
 			keys = { signing_key },
 		},

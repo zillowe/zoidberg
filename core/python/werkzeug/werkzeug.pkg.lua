@@ -1,11 +1,10 @@
-local version = ZOI.VERSION or "3.1.8"
+local version = ZOI.VERSION or "3.1.9"
 local python = REQUIRE("python")
 local sh = REQUIRE("sh")
 local sha512 =
-	"78c1a4fe38b5e071defe7003af58bf50c38a5cc8132641c69e9ecaaa6ddba00856919082c239a1f1c8eeb2fe44e2a5d20a769baffc8ce3c110450461517eda87"
--- PyPI sdists are not PGP-signed. The hash matches Alpine Linux's
--- APKBUILD (sha512) for 3.1.8; Arch Linux builds 3.1.9 from git and
--- publishes no hash of an archive.
+	"668991c145512cba51a37af78ed3e34dfa6edbeda3e1c9c1d9451a561679827f30b1bc996563da436607590926220f0b778f16cd33228bd6d5f9fb34d43d4b61"
+-- PyPI sdists are not PGP-signed. The file matches the sha256 PyPI
+-- publishes.
 
 -- As Arch Linux's python-werkzeug: a wheel built from the sdist and
 -- installed with installer. Upstream's tests run without the ones that need

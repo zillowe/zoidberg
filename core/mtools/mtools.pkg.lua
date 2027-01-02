@@ -1,5 +1,5 @@
-local version = ZOI.VERSION or "4.0.50"
-local sha512 = "4c895b4d9d84d885c1dbcaf394712ed063298347f60fb5abe0fe518918eae5ca17397850c3b600dcc6df130c19fe3e83a16aa57d49dadf1e5c33f51429837d8d"
+local version = ZOI.VERSION or "4.0.51"
+local sha512 = "01f112b7e9b28ce21b97ec7c2e0fcb4ba685d93c8789d5d84b1bf20469d298f9718acc74b46f74f95804f01ca8f5052f4e2dd0f61bbc866425bfcb898d3aae99"
 -- Release signing key (Alain Knaff), listed as a valid key by Arch Linux.
 local signing_key = "51A23D9D7C4DF41AA48FA893E99CF5537790B839"
 
@@ -11,7 +11,7 @@ metadata({
 	version = version,
 	-- As in Arch Linux, whose earlier mtools versions had a larger number.
 	epoch = 1,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "A collection of utilities to access MS-DOS disks",
 	website = "https://www.gnu.org/software/mtools/",

@@ -1,9 +1,7 @@
-local version = ZOI.VERSION or "2.5.5"
--- The release tarball (Arch Linux builds the signed git tag). No
--- distribution publishes a sha512 for 2.5.5 yet (Gentoo and Alpine are at
--- older releases), so this one was computed from the download, whose
--- upstream signature was checked against the key below.
-local sha512 = "cb235b12cd242ad562692cb72c4f0d7df11cc504739c11f7c2bc46587fca3ff257840cbe18a5eeceddd68ba018f39ee015b359c1b0de0d6422eb62855ddf4f87"
+local version = ZOI.VERSION or "2.5.6"
+-- The release tarball (Arch Linux builds the signed git tag). Hashed
+-- from a download, whose upstream signature is checked against the key below.
+local sha512 = "66fc2a5ce4297bbe269fb01f673be29a47de17a04e3613c1c214b45d0cb680504777855e02901b212fe771709b7a04bf23f9e815ffc45b4a1f4b0532f7fa9f01"
 -- Release signing key (Ludovic Rousseau), as listed by Arch Linux.
 local signing_key = "F5E11B9FFE911146F41D953D78A1B4DFE8F9C57E"
 
@@ -11,7 +9,7 @@ metadata({
 	name = "pcsclite",
 	repo = "core",
 	version = version,
-	revision = "3",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "PC/SC Architecture smartcard middleware library",
 	website = "https://pcsclite.apdu.fr/",

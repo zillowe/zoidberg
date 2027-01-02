@@ -1,9 +1,9 @@
-local version = ZOI.VERSION or "0.3.0"
+local version = ZOI.VERSION or "0.4.0"
 local meson = REQUIRE("meson")
 local sh = REQUIRE("sh")
 -- Upstream's release tarball, pinned by Arch Linux's sha256sums, and checked
 -- against its signature.
-local sha256 = "6ae77cd937f9cf7d1321d35c116062c4911e8447010a6a713ac4286f7a9d5987"
+local sha256 = "43b180baa143e2035654759d84e2b2f5ee77d5fe817c423838c7fe59c0d68459"
 -- Simon Ser, who signs libdisplay-info releases (listed by Arch Linux); the
 -- committed key is keys.openpgp.org's copy, as @core/libdrm's.
 local signing_keys = {

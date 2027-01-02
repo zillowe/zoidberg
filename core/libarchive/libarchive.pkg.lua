@@ -1,8 +1,8 @@
-local version = ZOI.VERSION or "3.8.11"
+local version = ZOI.VERSION or "3.8.12"
 local autotools = REQUIRE("autotools")
 local sh = REQUIRE("sh")
 local sha512 =
-	"7e9145c51d389ae5fa4e64c9a791dcbe4960ae064ebefa40d73d6079180af17795d7d0f9dffc939f9d050b9be2669f45115bb89a9466f43617e731edab57ccf1"
+	"65fc43dfa70a26f07d06c647d5e01f64969c7ae88d80c7e098919562e8dcfa32fd8538aeed18e3e421d5cc73862984acd245cdfbbe2a4b3f29699bb4a1c35d47"
 -- Release signing key (Martin Matuska <mm@FreeBSD.org>), one of the two
 -- keys in Arch Linux's validpgpkeys. The hash is Gentoo's
 -- (app-arch/libarchive Manifest).
@@ -16,7 +16,7 @@ metadata({
 	name = "libarchive",
 	repo = "core",
 	version = version,
-	revision = "2",
+	revision = "1",
 	debug = { sub_package = true },
 	description = "Multi-format archive and compression library",
 	website = "https://libarchive.org/",

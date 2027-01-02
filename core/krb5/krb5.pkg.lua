@@ -1,23 +1,18 @@
-local version = ZOI.VERSION or "1.22.4"
+local version = ZOI.VERSION or "1.22.5"
 local sh = REQUIRE("sh")
 local sha512 =
-	"969021454c4bf0c0498dfe39741df95162df00245bffb60e48686f3ff49df63456639071b61e87fa8880aff706d63f21826cd71e51070b885152e985afce00e5"
--- Upstream signs releases (key C4493CB739F4A89F9852CBC20CBA08575F8372DF,
--- Greg Hudson, listed in Arch's validpgpkeys; it is the issuer of the
--- 1.22.4 .asc), but the key is only bound with SHA-1 self-signatures, which
--- Zoi's verifier rejects. The hash matches the one Gentoo records for the
--- same tarball (app-crypt/mit-krb5 Manifest); the pinned hash is the trust
--- anchor.
+	"dd49c36e06e1df8cfc1ddc81f37c46488c26370cffc8e0468d40736da8a87bc464449826233d53acd8f5c7c7d72d2541235f2d888f17a7dbd92ac362397c7691"
+-- Release signing key (Greg Hudson), matching Arch Linux's validpgpkeys.
+local signing_key = "C4493CB739F4A89F9852CBC20CBA08575F8372DF"
 
--- As Arch Linux builds it, now with the system libverto as Arch does
--- (libverto is packaged). Rocky Linux ships 1.21.3 with backports; every
--- 2026 CVE fix it carries is in 1.22.4.
+-- As Arch Linux builds it, with the system libverto. Rocky Linux ships 1.21.3
+-- with backports; every CVE fix of 2026 it carries is in this release.
 
 metadata({
 	name = "krb5",
 	repo = "core",
 	version = version,
-	revision = "4",
+	revision = "1",
 	-- No link-time optimisation: upstream's ASN.1 encoding test crashes
 	-- with it.
 	build_flags = {
@@ -100,6 +95,8 @@ metadata({
 				"https://web.mit.edu/kerberos/dist/krb5/" .. (version:match("^(%d+%.%d+)")) .. "/krb5-" .. version .. ".tar.gz",
 			},
 			sha512 = sha512,
+			sig = ".asc",
+			keys = { signing_key },
 		},
 	},
 })
@@ -244,8 +241,8 @@ function test()
 		"$B/krb5-config" --version | grep -qF "$VER"
 		test -d "$ROOT/etc/krb5.conf.d"
 		# The KDC links @core/libverto, not the libverto.so.0 an older krb5
-		# in the build environment brings along, as 1.22.4-2 did: it did not
-		# start on a system without that one.
+		# in the build environment brings along: it would not start on a
+		# system without that one.
 		if ls "$ROOT"/usr/lib/libverto*; then exit 1; fi
 		readelf -d "$B/krb5kdc" | grep -qF '[libverto.so.1]'
 		if grep -rlF libverto.so.0 "$B" "$ROOT/usr/lib"; then exit 1; fi
