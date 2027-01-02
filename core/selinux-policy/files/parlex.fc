@@ -76,6 +76,10 @@
 /usr/lib/e2fsprogs(/.*)?	system_u:object_r:bin_t:s0
 /usr/lib/git-core(/.*)?	system_u:object_r:bin_t:s0
 /usr/lib/kf6/[^/]+	--	system_u:object_r:bin_t:s0
+# KAuth's helpers, which D-Bus starts as root for KDE's programs. As
+# libraries they stayed in init_t, where Plasma Setup's could not remove its
+# own login setting, and so came back at every start.
+/usr/lib/kf6/kauth(/.*)?	system_u:object_r:bin_t:s0
 /usr/lib/man-db/(globbing|manconv|zsoelim)	--	system_u:object_r:bin_t:s0
 /usr/lib/os-prober/newns	--	system_u:object_r:bin_t:s0
 /usr/lib/(linux-boot-probes|os-probes)(/.*)?	system_u:object_r:bin_t:s0

@@ -23,7 +23,7 @@ metadata({
 	name = "selinux-policy",
 	repo = "core",
 	version = version,
-	revision = "6",
+	revision = "7",
 	description = "SELinux policy (targeted)",
 	website = "https://github.com/fedora-selinux/selinux-policy",
 	git = "https://github.com/fedora-selinux/selinux-policy",
@@ -301,6 +301,7 @@ function test(args)
 		label /usr/lib/gdm-wayland-session bin_t
 		label /usr/lib/gdm-runtime-config xdm_exec_t
 		label /usr/lib/virtiofsd bin_t
+		label /usr/lib/kf6/kauth/plasma-setup-auth-helper bin_t
 		label /usr/lib/os-release lib_t
 		# The installer's swap file, and its directory on btrfs.
 		label /swapfile swapfile_t
